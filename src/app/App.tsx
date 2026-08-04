@@ -70,6 +70,9 @@ const SearchScreen = lazy(() => import("./screens/SearchScreen").then((module) =
 const ProgressScreen = lazy(() =>
   import("./screens/ProgressScreen").then((module) => ({ default: module.ProgressScreen })),
 );
+const CustomCounterScreen = lazy(() =>
+  import("./screens/CustomCounterScreen").then((module) => ({ default: module.CustomCounterScreen })),
+);
 const FridayModeScreen = lazy(() =>
   import("./screens/FridayModeScreen").then((module) => ({ default: module.FridayModeScreen })),
 );
@@ -853,6 +856,7 @@ function AppContent() {
                 onSearch={() => push("search")}
                 savedZikrIds={savedZikrIds}
                 routineModes={routineModes}
+                onOpenCustomCounter={() => push("custom_counter")}
               />
             )}
             {view === "progress" && (
@@ -1064,6 +1068,14 @@ function AppContent() {
                 onZikr={(catId, i) => {
                   openReader(catId, i, "complete");
                 }}
+              />
+            )}
+            {view === "custom_counter" && (
+              <CustomCounterScreen
+                isArabic={isArabic}
+                direction={layoutDirection}
+                onBack={pop}
+                hapticFeedback={hapticFeedback}
               />
             )}
           </Suspense>

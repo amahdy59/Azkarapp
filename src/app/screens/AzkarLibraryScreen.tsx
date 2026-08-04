@@ -39,6 +39,7 @@ export function AzkarLibraryScreen({
   onSearch: () => void;
   savedZikrIds: Set<string>;
   routineModes: Record<RoutineCategoryId, RoutineMode>;
+  onOpenCustomCounter?: () => void;
 }) {
   const [section, setSection] = useState<LibrarySection>("collections");
   const isArabic = language === "ar";
@@ -90,6 +91,31 @@ export function AzkarLibraryScreen({
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5" role="tabpanel">
         {section === "collections" ? (
           <>
+            {onOpenCustomCounter && (
+              <button
+                type="button"
+                onClick={onOpenCustomCounter}
+                className="interactive-elem mb-4 flex h-14 w-full items-center justify-between gap-3 rounded-card border border-primary/30 bg-primary/10 px-4 text-start transition-all hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    ✨
+                  </div>
+                  <div>
+                    <h3 className="text-[0.9375rem] font-bold text-foreground">
+                      {isArabic ? "المسبحة الإلكترونية الأذكار المأثورة" : "Tasbeeh Counter & Authentic Zikr"}
+                    </h3>
+                    <p className="text-[0.75rem] text-muted-foreground">
+                      {isArabic
+                        ? "عداد 100، 1000، 33 مع اختيار أذكار موثقة"
+                        : "Counter 100, 1000, 33 with authentic Hadith collection"}
+                    </p>
+                  </div>
+                </div>
+                <ChevronNext size={18} className="shrink-0 text-primary" />
+              </button>
+            )}
+
             <div className="space-y-3">
               {CATEGORIES.filter((category) => category.id !== "friday_kahf").map((category) => {
                 const isComprehensiveDuas = category.id === "comprehensive_duas";

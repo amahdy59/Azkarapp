@@ -153,6 +153,7 @@ export function HomeScreen({
   onOpenFridayMode?: () => void;
   routineModes: Record<RoutineCategoryId, RoutineMode>;
   onSetRoutineMode?: (categoryId: RoutineCategoryId, mode: RoutineMode) => void;
+  onOpenCustomCounter?: () => void;
 }) {
   const isArabic = language === "ar";
   const [now, setNow] = useState(() => new Date());
@@ -438,6 +439,17 @@ export function HomeScreen({
                 )}
                 <span>{ctaLabel}</span>
               </button>
+
+              {onOpenCustomCounter && (
+                <button
+                  type="button"
+                  onClick={onOpenCustomCounter}
+                  className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[14px] border border-white/20 bg-black/20 text-[0.875rem] font-bold text-white backdrop-blur-md transition-all active:scale-[0.98] hover:bg-black/30"
+                >
+                  <span>✨</span>
+                  <span>{isArabic ? "المسبحة الإلكترونية الأذكار المأثورة" : "Tasbeeh Counter & Authentic Zikr"}</span>
+                </button>
+              )}
             </div>
           </section>
         )}
