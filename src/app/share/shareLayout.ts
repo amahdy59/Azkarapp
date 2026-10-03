@@ -2,6 +2,7 @@ import type { AppLanguage, ThemeMode, RoutineMode, PrayerName, Zikr } from "../t
 import { t } from "../i18n";
 import { isLongSurah } from "../content/mushafPages";
 import { getLocalizedSourceReference, getLocalizedZikrBenefit } from "../content/localizedZikr";
+import { getResolvedWordMeanings } from "./zikrShareCard";
 
 export type ShareFormat = "story" | "square" | "portrait" | "tall";
 export type ShareAppearance = "olive" | "gold" | "lavender";
@@ -17,7 +18,7 @@ export const SHARE_UI_FONT = '"Noto Sans Arabic Variable", system-ui, sans-serif
 export const SHARE_PILL = { top: 28, height: 50, gap: 4, textTop: 82, bottom: 36 } as const;
 
 export interface ShareSection {
-  key: "arabic" | "translation" | "transliteration" | "benefit" | "source" | "reading";
+  key: "arabic" | "translation" | "transliteration" | "benefit" | "source" | "wordMeanings" | "reading";
   text: string;
   direction: "rtl" | "ltr";
 }
@@ -29,6 +30,8 @@ export interface ShareItem {
   transliteration?: string;
   benefit?: string;
   sourceReference?: string;
+  wordMeanings?: string;
+  benefitEvidence?: string;
   repetitionCount?: number;
   reminder?: boolean;
   readingUrl?: string;
@@ -51,6 +54,8 @@ export function toShareItem(zikr: Zikr, language: AppLanguage, baseUrl?: string)
     transliteration: reminder ? undefined : zikr.transliteration,
     benefit: getLocalizedZikrBenefit(zikr, language),
     sourceReference: getLocalizedSourceReference(zikr, language),
+    wordMeanings: getResolvedWordMeanings({ language, arabicText: zikr.arabicText }),
+    benefitEvidence: zikr.hadithText ? getLocalizedZikrBenefit(zikr, language) : undefined,
     repetitionCount: zikr.repetitionCount,
     reminder,
     readingUrl: reminder ? getMushafShareUrl(zikr.mushafPages![0]!.page, baseUrl) : undefined,
@@ -71,6 +76,8 @@ export interface ShareContentOptions {
   meaning?: boolean;
   pronunciation?: boolean;
   benefit?: boolean;
+  sources?: boolean;
+  wordMeanings?: boolean;
   qr?: boolean;
 }
 export interface MeasuredSection extends ShareSection {
@@ -129,17 +136,24 @@ export function getShareSections(item: ShareItem, options: ShareContentOptions =
     sections.push({ key: "translation", text: item.translation, direction: "ltr" });
   if (options.pronunciation && item.transliteration?.trim())
     sections.push({ key: "transliteration", text: item.transliteration, direction: "ltr" });
-  if ((options.benefit || item.reminder) && item.benefit?.trim())
+  const benefitText = item.benefitEvidence ?? item.benefit;
+  if ((options.benefit || item.reminder) && benefitText?.trim())
     sections.push({
       key: "benefit",
-      text: item.benefit,
-      direction: /[\u0600-\u06ff]/u.test(item.benefit) ? "rtl" : "ltr",
+      text: benefitText,
+      direction: /[\u0600-\u06ff]/u.test(benefitText) ? "rtl" : "ltr",
     });
-  if (item.sourceReference?.trim())
+  if ((options.sources ?? true) && item.sourceReference?.trim())
     sections.push({
       key: "source",
       text: item.sourceReference,
       direction: /[\u0600-\u06ff]/u.test(item.sourceReference) ? "rtl" : "ltr",
+    });
+  if (options.wordMeanings && item.wordMeanings?.trim())
+    sections.push({
+      key: "wordMeanings",
+      text: item.wordMeanings,
+      direction: /[\u0600-\u06ff]/u.test(item.wordMeanings) ? "rtl" : "ltr",
     });
   if (item.reminder)
     sections.push({

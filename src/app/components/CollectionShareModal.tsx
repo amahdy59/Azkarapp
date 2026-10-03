@@ -88,6 +88,8 @@ export function CollectionShareModal({
   const [exportLanguage, setExportLanguage] = useState<AppLanguage>(language);
   const [pronunciation, setPronunciation] = useState(false);
   const [benefit, setBenefit] = useState(false);
+  const [sources, setSources] = useState(true);
+  const [wordMeanings, setWordMeanings] = useState(false);
   const [qr, setQr] = useState(false);
   const [mode, setMode] = useState<"image" | "text" | "link">("image");
   const [inspect, setInspect] = useState(false);
@@ -116,7 +118,10 @@ export function CollectionShareModal({
   const itemsJson = JSON.stringify({ items, shareItems });
   const stableInput = useMemo(() => JSON.parse(itemsJson) as { items: Zikr[]; shareItems?: ShareItem[] }, [itemsJson]);
   const title = (exportLanguage === "ar" ? collectionTitleArabic : collectionTitleEnglish) ?? collectionTitle;
-  const content = useMemo(() => ({ meaning, pronunciation, benefit, qr }), [meaning, pronunciation, benefit, qr]);
+  const content = useMemo(
+    () => ({ meaning, pronunciation, benefit, sources, wordMeanings, qr }),
+    [meaning, pronunciation, benefit, sources, wordMeanings, qr],
+  );
   const exportItems = useMemo<ShareItem[]>(
     () =>
       (stableInput.shareItems ?? stableInput.items.map((z) => toShareItem(z, exportLanguage))).map((item) =>
@@ -689,7 +694,19 @@ export function CollectionShareModal({
                   key: "benefit",
                   value: benefit,
                   set: setBenefit,
-                  available: exportItems.some((item) => item.benefit && !item.reminder),
+                  available: exportItems.some((item) => (item.benefitEvidence ?? item.benefit) && !item.reminder),
+                },
+                {
+                  key: "sources",
+                  value: sources,
+                  set: setSources,
+                  available: exportItems.some((item) => item.sourceReference),
+                },
+                {
+                  key: "wordMeanings",
+                  value: wordMeanings,
+                  set: setWordMeanings,
+                  available: exportItems.some((item) => item.wordMeanings),
                 },
                 {
                   key: "qr",
