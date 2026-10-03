@@ -532,10 +532,12 @@ export function MushafImmersiveReader({
           onClick={onComplete}
           data-testid="mushaf-immersive-return"
           aria-label={t(language, "reader.immersiveComplete")}
-          className="flex h-8 items-center gap-1.5 rounded-full bg-primary px-3.5 text-xs font-black text-primary-foreground shadow-xs backdrop-blur-md transition-[color,background-color,transform] active:scale-95 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+          className="group flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
         >
-          <CheckCircle2 size={16} aria-hidden="true" />
-          <span className="truncate">{t(language, "reader.immersiveComplete")}</span>
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3.5 text-xs font-black text-primary-foreground shadow-xs backdrop-blur-md transition-[color,background-color] hover:bg-primary/90">
+            <CheckCircle2 size={16} aria-hidden="true" />
+            <span className="truncate">{t(language, "reader.immersiveComplete")}</span>
+          </span>
         </button>
       ) : (
         <button

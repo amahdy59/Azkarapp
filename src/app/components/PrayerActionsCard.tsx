@@ -103,13 +103,18 @@ export function PrayerActionsCard({
           data-testid="prayer-actions-more-info"
           aria-haspopup="dialog"
           aria-label={t(language, "prayerActions.moreInfoAria", { prayer: infoData.prayerName })}
-          className={`flex size-11 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
-            onGlass
-              ? "border-white/20 bg-on-media-surface/60 text-white backdrop-blur-md hover:border-white/40 hover:bg-on-media-surface/60"
-              : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-          }`}
+          className="group/info relative flex size-11 -me-2.5 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none"
         >
-          <Info size={20} aria-hidden="true" />
+          <span
+            aria-hidden="true"
+            className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-[background-color,border-color,transform,box-shadow] duration-standard ease-standard group-active/info:scale-90 group-focus-visible/info:ring-[3px] group-focus-visible/info:ring-ring ${
+              onGlass
+                ? "border-white/70 bg-on-media-surface/60 text-white/90 backdrop-blur-md group-hover/info:border-white group-hover/info:bg-white/15 group-hover/info:text-white"
+                : "border-border-control bg-card text-muted-foreground group-hover/info:border-primary group-hover/info:bg-primary/10 group-hover/info:text-primary"
+            }`}
+          >
+            <Info size={14} strokeWidth={2.5} />
+          </span>
         </button>
       </div>
 
@@ -220,35 +225,40 @@ export function PrayerActionsCard({
               </p>
             ) : (
               <ul
-                className={`divide-y list-disc ps-5 m-0 ${onGlass ? "divide-white/20" : "divide-border/20"}`}
+                className={`divide-y list-disc ps-5 m-0 ${
+                  onGlass ? "divide-white/15 marker:text-on-media-accent" : "divide-border/40 marker:text-primary"
+                }`}
                 data-testid="prayer-info-points"
               >
                 {infoData.sunnahItems.map((item, idx) => (
-                  <li key={`${item.position}-${idx}`} className="space-y-2 py-3.5">
+                  <li key={`${item.position}-${idx}`} className="space-y-2.5 py-4 first:pt-2 last:pb-2">
                     {/* Header Row: Title on start, Badges on end */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h4 className={`text-base font-bold ${onGlass ? "text-white" : "text-foreground"}`} dir="auto">
+                      <h4
+                        className={`text-base font-extrabold tracking-tight ${onGlass ? "text-white" : "text-foreground"}`}
+                        dir="auto"
+                      >
                         {item.title}
                       </h4>
                       <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-micro font-medium ${
+                          className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-micro font-bold border ${
                             onGlass
-                              ? "border border-white/20 bg-white/10 text-white"
-                              : "bg-muted text-foreground font-semibold"
+                              ? "border-white/20 bg-white/10 text-white/90"
+                              : "border-border/60 bg-muted text-foreground"
                           }`}
                         >
                           {item.rakahsLabel}
                         </span>
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-micro font-semibold ${
+                          className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-micro font-bold border ${
                             item.rank === "confirmed"
                               ? onGlass
-                                ? "border border-success/40 bg-success/20 text-success"
-                                : "bg-success/15 text-success"
+                                ? "border-success/40 bg-success/20 text-success"
+                                : "border-success/40 bg-success/15 text-success"
                               : onGlass
-                                ? "border border-white/20 bg-white/5 text-white/80"
-                                : "bg-muted/60 text-muted-foreground"
+                                ? "border-white/20 bg-white/10 text-white/80"
+                                : "border-border/50 bg-muted/60 text-muted-foreground"
                           }`}
                         >
                           {item.rankLabel}
@@ -258,7 +268,7 @@ export function PrayerActionsCard({
 
                     {/* Short Explanation */}
                     <p
-                      className={`text-sm leading-relaxed ${onGlass ? "text-white/80" : "text-muted-foreground"}`}
+                      className={`text-sm leading-relaxed ${onGlass ? "text-white/85" : "text-muted-foreground"}`}
                       dir="auto"
                     >
                       {item.description}
@@ -267,26 +277,42 @@ export function PrayerActionsCard({
                     {/* Supporting Hadith Evidence - rendered only when distinct from the overarching rawatib banner */}
                     {item.sunnah.evidence &&
                       item.sunnah.evidence.textArabic !== infoData.rawatibVirtue?.evidence.textArabic && (
-                        <details className="group mt-0.5">
-                          <summary className="flex min-h-11 cursor-pointer list-none select-none items-center justify-between rounded-xl py-1 text-sm font-bold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
-                            <span className="flex items-center gap-1.5">
-                              <BookOpen
-                                size={14}
-                                className={onGlass ? "text-on-media-accent" : "text-primary"}
+                        <details className="group mt-2">
+                          <summary
+                            className={`flex min-h-11 w-full cursor-pointer list-none select-none items-center justify-between rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold shadow-xs transition-all duration-fast focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring active:scale-[0.99] ${
+                              onGlass
+                                ? "border-white/20 bg-white/10 text-white hover:border-white/35 hover:bg-white/15 group-open:border-white/35 group-open:bg-white/15"
+                                : "border-border/80 bg-muted/50 text-foreground hover:border-border hover:bg-muted group-open:border-primary/40 group-open:bg-muted/80"
+                            }`}
+                          >
+                            <span className="flex items-center gap-2">
+                              <span
+                                className={`flex size-6 shrink-0 items-center justify-center rounded-md ${
+                                  onGlass ? "bg-on-media-accent/20 text-on-media-accent" : "bg-primary/15 text-primary"
+                                }`}
                                 aria-hidden="true"
-                              />
-                              <span>{t(language, "prayerActions.hadithReference")}</span>
+                              >
+                                <BookOpen size={14} />
+                              </span>
+                              <span className={onGlass ? "text-white" : "text-foreground"}>
+                                {t(language, "prayerActions.hadithReference")}
+                              </span>
                             </span>
-                            <ChevronDown
-                              size={15}
-                              className="shrink-0 text-muted-foreground transition-transform duration-standard group-open:rotate-180"
+                            <span
+                              className={`flex size-6 shrink-0 items-center justify-center rounded-md transition-transform duration-standard group-open:rotate-180 ${
+                                onGlass
+                                  ? "bg-white/10 text-white/90"
+                                  : "bg-foreground/5 text-muted-foreground group-hover:text-foreground"
+                              }`}
                               aria-hidden="true"
-                            />
+                            >
+                              <ChevronDown size={14} />
+                            </span>
                           </summary>
                           <blockquote
-                            className={`mt-1.5 rounded-xl border-s-2 p-3 text-start ${
+                            className={`mt-2 rounded-xl border-s-4 p-3.5 text-start shadow-xs transition-colors ${
                               onGlass
-                                ? "border-on-media-accent bg-white/5 text-white"
+                                ? "border-on-media-accent bg-black/25 text-white backdrop-blur-xs"
                                 : "border-primary bg-muted/40 text-foreground"
                             }`}
                             dir={isArabic || !item.sunnah.evidence.textEnglish ? "rtl" : "ltr"}
@@ -303,7 +329,7 @@ export function PrayerActionsCard({
                             </p>
                             <footer
                               className={`mt-2 flex flex-wrap items-center justify-between gap-2 text-micro font-medium ${
-                                onGlass ? "text-white/70" : "text-muted-foreground"
+                                onGlass ? "text-white/75" : "text-muted-foreground"
                               }`}
                             >
                               <span>
@@ -330,40 +356,63 @@ export function PrayerActionsCard({
             {/* Rawatib Virtue Foundation Banner */}
             {infoData.rawatibVirtue && (
               <details
-                className={`group mt-3 flex flex-col rounded-2xl p-3.5 transition-colors ${
+                className={`group mt-4 flex flex-col rounded-2xl border transition-all duration-fast ${
                   onGlass
-                    ? "border border-white/15 bg-white/5 text-white"
-                    : "border border-primary/20 bg-primary/5 text-foreground"
+                    ? "border-white/20 bg-white/5 hover:border-white/30"
+                    : "border-primary/25 bg-primary/5 hover:border-primary/35"
                 }`}
                 data-testid="rawatib-virtue-banner"
               >
-                <summary className="flex min-h-11 cursor-pointer list-none select-none items-center justify-between gap-2.5 rounded-xl text-sm font-bold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
-                  <div className="flex items-center gap-2">
-                    <PrayerRug
-                      size={18}
-                      className={`shrink-0 ${onGlass ? "text-on-media-accent" : "text-primary"}`}
+                <summary
+                  className={`flex min-h-12 cursor-pointer list-none select-none items-center justify-between gap-3 rounded-2xl p-3.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                    onGlass ? "hover:bg-white/10 active:bg-white/15" : "hover:bg-primary/10 active:bg-primary/15"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-xl border ${
+                        onGlass
+                          ? "border-on-media-accent/30 bg-on-media-accent/20 text-on-media-accent"
+                          : "border-primary/30 bg-primary/15 text-primary"
+                      }`}
                       aria-hidden="true"
-                    />
-                    <span className={onGlass ? "text-white" : "text-foreground"}>{infoData.rawatibVirtue.title}</span>
+                    >
+                      <PrayerRug size={18} />
+                    </span>
+                    <span
+                      className={`truncate text-sm sm:text-base font-extrabold ${onGlass ? "text-white" : "text-foreground"}`}
+                    >
+                      {infoData.rawatibVirtue.title}
+                    </span>
                   </div>
-                  <ChevronDown
-                    size={16}
-                    className="shrink-0 text-muted-foreground transition-transform duration-standard group-open:rotate-180"
+
+                  <span
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-full border transition-transform duration-standard group-open:rotate-180 ${
+                      onGlass
+                        ? "border-white/25 bg-white/10 text-white group-hover:bg-white/20"
+                        : "border-primary/25 bg-primary/10 text-primary group-hover:bg-primary/20"
+                    }`}
                     aria-hidden="true"
-                  />
+                  >
+                    <ChevronDown size={15} />
+                  </span>
                 </summary>
-                <div className="mt-2 flex flex-col gap-2.5 pt-1">
+                <div
+                  className={`flex flex-col gap-2.5 border-t px-3.5 pb-3.5 pt-3 ${
+                    onGlass ? "border-white/15" : "border-primary/15"
+                  }`}
+                >
                   <p
                     className={`text-xs font-semibold leading-relaxed sm:text-sm ${
-                      onGlass ? "text-white/80" : "text-muted-foreground"
+                      onGlass ? "text-white/85" : "text-muted-foreground"
                     }`}
                     dir="auto"
                   >
                     {infoData.rawatibVirtue.description}
                   </p>
                   <blockquote
-                    className={`rounded-xl border-s-2 p-3 ${
-                      onGlass ? "border-on-media-accent bg-white/5 text-white" : "border-primary bg-card"
+                    className={`rounded-xl border-s-4 p-3 text-start shadow-xs transition-colors ${
+                      onGlass ? "border-on-media-accent bg-black/25 text-white" : "border-primary bg-card"
                     }`}
                     dir={isArabic || !infoData.rawatibVirtue.evidence.textEnglish ? "rtl" : "ltr"}
                   >
@@ -378,7 +427,7 @@ export function PrayerActionsCard({
                         : (infoData.rawatibVirtue.evidence.textEnglish ?? infoData.rawatibVirtue.evidence.textArabic)}
                     </p>
                     <footer
-                      className={`mt-1.5 text-micro font-medium ${onGlass ? "text-white/70" : "text-muted-foreground"}`}
+                      className={`mt-1.5 text-micro font-medium ${onGlass ? "text-white/75" : "text-muted-foreground"}`}
                     >
                       {isArabic
                         ? infoData.rawatibVirtue.evidence.referenceArabic

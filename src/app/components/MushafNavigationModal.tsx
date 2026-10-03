@@ -88,11 +88,17 @@ export function MushafNavigationModal({
   const quickPages = useMemo(() => {
     const start = pageRange ? pageRange.first : 1;
     const end = pageRange ? pageRange.last : 604;
+    const span = end - start + 1;
+    // Scale step dynamically: for the full 604-page Mushaf (or spans > 120 pages),
+    // use multiples of 15 (42 items total). In a 6-column grid, this produces
+    // exactly 7 full rows (6 × 7 = 42) that fit on one screen without scrolling.
+    // Smaller spans scale down (5, 2, 1) so the user gets meaningful jump targets.
+    const step = span > 120 ? 15 : span > 40 ? 5 : span > 15 ? 2 : 1;
     const list: number[] = [];
-    if (start % 5 !== 0) list.push(start);
-    const firstMultiple = Math.ceil(start / 5) * 5;
-    for (let p = firstMultiple; p <= end; p += 5) list.push(p);
-    if (end % 5 !== 0 && !list.includes(end)) list.push(end);
+    if (start % step !== 0) list.push(start);
+    const firstMultiple = Math.ceil(start / step) * step;
+    for (let p = firstMultiple; p <= end; p += step) list.push(p);
+    if (end % step !== 0 && !list.includes(end)) list.push(end);
     return list;
   }, [pageRange]);
 
@@ -289,8 +295,8 @@ export function MushafNavigationModal({
 
             {/* Jump to Page Tab */}
             {activeTab === "jump" && (
-              <div className="flex flex-col gap-5 py-1">
-                <form onSubmit={handleInputSubmit} className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-4 py-1 sm:gap-5">
+                <form onSubmit={handleInputSubmit} className="flex flex-col gap-2">
                   <label htmlFor="page-jump-input" className={FIELD_LABEL_CLASS}>
                     {pageRange
                       ? t(language, "mushaf.enterPageNumberInRange", {
@@ -321,9 +327,9 @@ export function MushafNavigationModal({
                 </form>
 
                 {/* Direct Page Selection Grid */}
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-2">
                   <span className="text-xs font-bold text-muted-foreground">{t(language, "mushaf.quickJump")}</span>
-                  <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+                  <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
                     {quickPages.map((p) => {
                       const isCurrentPage = p === currentPage;
                       return (
@@ -333,7 +339,8 @@ export function MushafNavigationModal({
                           onClick={() => handleJump(p)}
                           onMouseEnter={() => prefetchMushafPage(p)}
                           onPointerDown={() => prefetchMushafPage(p)}
-                          className={`flex min-h-11 items-center justify-center rounded-xl border px-3 py-2 text-sm font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                          aria-current={isCurrentPage ? "page" : undefined}
+                          className={`flex min-h-11 items-center justify-center rounded-xl border px-1.5 py-2 text-xs font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring sm:text-sm ${
                             isCurrentPage
                               ? "border-primary bg-primary text-primary-foreground shadow-xs"
                               : "border-border/70 bg-muted/40 text-foreground hover:border-border hover:bg-muted"
