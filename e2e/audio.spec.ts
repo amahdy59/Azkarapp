@@ -51,18 +51,26 @@ for (const language of ["ar", "en"] as const) {
       await clickReaderOption(page, "Play English translation");
     }
     const player = page.getByRole("region", { name: language === "ar" ? "مشغل الصوت" : "Audio player", exact: true });
-    await expect(player.getByRole("button")).toHaveCount(3); // Close, Play and Expand; context is not a duplicate button.
+    await expect(player.getByRole("button")).toHaveCount(4); // Stop, title expansion, Play and Expand are keyboard actions.
     await expect(player.getByRole("slider")).toHaveCount(0);
     await player.getByTestId("audio-compact-title").click();
-    const continuation = player.getByRole("switch", {
+    const options = page.getByRole("button", {
+      name: language === "ar" ? "خيارات الصوت" : "Audio options",
+      exact: true,
+    });
+    await options.click();
+    const continuation = page.getByRole("switch", {
       name: language === "ar" ? "تشغيل الذكر التالي تلقائيًا" : "Play next zikr automatically",
     });
     await expect(continuation).toHaveAttribute("aria-checked", "false");
+    await page.keyboard.press("Escape");
     const reader = page.getByTestId("reader-screen");
     const firstId = await reader.getAttribute("data-zikr-id");
     await player.getByRole("button", { name: language === "ar" ? "الذكر التالي" : "Next item", exact: true }).click();
     await expect(reader).not.toHaveAttribute("data-zikr-id", firstId!);
+    await options.click();
     await expect(continuation).toHaveAttribute("aria-checked", "false");
+    await page.keyboard.press("Escape");
     await player
       .getByRole("button", { name: language === "ar" ? "الذكر السابق" : "Previous item", exact: true })
       .click();
@@ -93,7 +101,9 @@ for (const language of ["ar", "en"] as const) {
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __seekAudio: HTMLMediaElement }).__seekAudio.currentTime))
       .toBeLessThan(80);
+    await options.click();
     await expect(continuation).toHaveAttribute("aria-checked", "false");
+    await page.keyboard.press("Escape");
   });
 }
 
@@ -149,7 +159,8 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
   await clickReaderOption(page, "Repeat prescribed count");
   const player = page.getByRole("region", { name: "Audio player", exact: true });
   await player.getByRole("button", { name: "Expand player" }).click();
-  await expect(player.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
+  await player.getByRole("button", { name: "Audio options", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -158,11 +169,12 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
     (window as unknown as { repetitionAudio: EventTarget }).repetitionAudio.dispatchEvent(new Event("ended")),
   );
   await expect(player).toContainText("2 / 100");
-  await player.getByRole("button", { name: "Repeat 100 times", exact: true }).click();
-  await expect(player.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
+  await page.getByRole("button", { name: "Repeat 100 times", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
     "aria-pressed",
     "false",
   );
+  await page.keyboard.press("Escape");
   await player.getByRole("button", { name: "Stop audio and close player" }).click();
   await expect(page.getByTestId("counter-surface")).toBeFocused();
 });
@@ -440,7 +452,8 @@ test("expanded queue controls stay inside a 320px phone viewport", async ({ page
   await expect(page.getByRole("dialog", { name: "Audio player" })).toHaveCount(0);
   const textViewport = player.getByRole("region", { name: "Now playing" });
   expect((await textViewport.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-  const voice = player.getByTestId("audio-reciter-select");
+  await player.getByRole("button", { name: "Audio options", exact: true }).click();
+  const voice = page.getByRole("dialog", { name: "Audio options" }).getByTestId("audio-reciter-select");
   await voice.click();
   await expect(page.getByRole("listbox")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -451,6 +464,7 @@ test("expanded queue controls stay inside a 320px phone viewport", async ({ page
     expect(bounds?.width, await button.getAttribute("aria-label")).toBeGreaterThanOrEqual(44);
     expect(bounds?.height).toBeGreaterThanOrEqual(44);
   }
+  await page.keyboard.press("Escape");
   await player.screenshot({ path: testInfo.outputPath("audio-expanded-320-en.png") });
   await page.keyboard.press("Escape");
   await expect(player).toHaveAttribute("data-variant", "compact");

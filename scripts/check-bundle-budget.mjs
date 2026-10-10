@@ -25,9 +25,12 @@ import { gzipSync } from "node:zlib";
  * Everything copied verbatim from public/ lands outside dist/assets, so until
  * DEC-066 this gate could not see it at all — roughly 24 MB of unreferenced
  * masters, design sources and superseded imagery shipped on every release
- * without the budget noticing (F24/F25). Measured output after that cleanup is
- * ~6.2 MB, so these ceilings hold real headroom while still failing loudly if
- * a source tree is dropped back into public/.
+ * without the budget noticing (F24/F25). Measured output after that cleanup was
+ * ~6.2 MB. With the addition of QCF Mushaf page data (2.8 MB), Gharib al-Quran
+ * word meanings (1.0 MB), and complete offline English translations (0.9 MB),
+ * legitimate dist content stands at ~10.35 MB. The totalOutput ceiling is
+ * calibrated to 11 MB to maintain tight headroom while failing loudly if
+ * arbitrary unreferenced sources are dropped back into public/.
  */
 const limits = {
   javascript: 480 * 1024,
@@ -36,7 +39,7 @@ const limits = {
   javascriptGzip: 140 * 1024,
   cssGzip: 28 * 1024,
   initialGzip: 250 * 1024,
-  totalOutput: 9 * 1024 * 1024,
+  totalOutput: 11 * 1024 * 1024,
   largestFile: 2 * 1024 * 1024,
 };
 /**

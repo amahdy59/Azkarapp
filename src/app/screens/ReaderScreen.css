@@ -83,3 +83,98 @@
   box-shadow: none;
   background: var(--background);
 }
+
+/* Two centered action rows retain their geometry when tools are hidden. */
+[data-testid="reader-counter-stack"] {
+  container: reader-footer / inline-size;
+}
+.reader-session-footer {
+  max-width: 42rem;
+}
+.reader-footer-composition {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.reader-tools-actions {
+  grid-column: 1 / 4;
+  grid-row: 1;
+}
+.reader-tools-disclosure {
+  grid-column: 4;
+  grid-row: 1;
+  padding-block: 0;
+}
+.reader-tools-disclosure > span {
+  display: none;
+}
+.reader-tools-disclosure button {
+  width: 100%;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+.reader-footer-composition[data-expanded="false"] .reader-tools-actions {
+  display: none;
+}
+.reader-footer-composition[data-expanded="false"] .reader-tools-disclosure {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: auto;
+}
+.reader-footer-composition[data-expanded="false"] .reader-tools-disclosure button {
+  width: auto;
+  min-width: 9rem;
+  padding-inline: 16px;
+}
+.reader-footer-composition[data-expanded="false"] .reader-tools-disclosure button > span {
+  display: inline-grid !important;
+}
+.reader-primary-actions {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: min(100%, 35rem);
+  justify-self: center;
+}
+[data-testid="reader-support-actions"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+[data-testid="reader-support-actions"] .devotional-secondary-action {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 12px;
+}
+[data-testid="reader-support-actions"] .devotional-secondary-action > span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.reader-text-scroll .reading-measure > div {
+  min-height: 100%;
+}
+@container reader-footer (max-width: 37.5rem) {
+  .reader-footer-composition {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    gap: 8px;
+  }
+  [data-testid="reader-support-actions"] {
+    gap: 8px;
+  }
+  [data-testid="reader-support-actions"] .devotional-secondary-action {
+    padding-inline: 0;
+  }
+  [data-testid="reader-support-actions"] .devotional-secondary-action > span {
+    display: none;
+  }
+  .reader-tools-disclosure button {
+    font-size: 0.875rem;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .reader-tools-disclosure button > span {
+    display: none;
+  }
+}

@@ -10,6 +10,7 @@ import {
   type MutableRefObject,
   type CSSProperties,
 } from "react";
+import "./mushaf-magnification.css";
 import type { AppLanguage, MushafPageTheme, MushafTextScale } from "../types";
 import { getQuranWordMeaningEntry, type QuranWordMeaning } from "../content/quranWordMeanings";
 import { t } from "../i18n";
@@ -469,6 +470,10 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
 
     let frame = 0;
     let cancelled = false;
+    let fittedScale = "1";
+    let fittedMeasure = 0;
+    let hasMagnified = false;
+    let fittedViewport = "";
 
     const fit = () => {
       const column = canvas.firstElementChild as HTMLElement | null;
@@ -481,6 +486,18 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
          owns its own measure: the vars are set on its canvas and inherited by
          its column. */
       const page = canvas;
+      const magnification = Number.parseFloat(getComputedStyle(canvas).getPropertyValue("--mushaf-magnification")) || 1;
+      const paper = canvas.closest(".mushaf-paper, .audio-listening-arabic");
+      const bounds = paper?.getBoundingClientRect();
+      // Native scrollbar space changes clientWidth during enlargement. It
+      // must not be mistaken for a new reading viewport and refit the ink.
+      const viewport = `${bounds?.width}:${bounds?.height}`;
+      if (magnification > 1) hasMagnified = true;
+      if (hasMagnified && fittedMeasure > 0 && viewport === fittedViewport) {
+        page.style.setProperty("--mushaf-fit", fittedScale);
+        page.style.setProperty("--mushaf-measure", `${Math.round(fittedMeasure * magnification)}px`);
+        return;
+      }
 
       // Reset measure & fit to base before measuring
       page.style.setProperty("--mushaf-measure", "100%");
@@ -519,14 +536,16 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
       }
 
       const lineHeight = first.offsetHeight;
-      const responsiveInkAllowance = window.innerWidth >= 768 ? Math.max(0.58, inkAllowance - 0.06) : inkAllowance;
-      const verticalScale = lineHeight > 0 ? (slotHeight * responsiveInkAllowance) / lineHeight : 1;
+      const verticalScale = lineHeight > 0 ? (slotHeight * inkAllowance) / lineHeight : 1;
       const measure = Math.min(widest * verticalScale, available);
       const scale = Math.min(Math.max(widest > 0 ? measure / widest : 1, 0.6), 2.4);
 
       // Single write pass: apply calculated scale and transforms
       page.style.setProperty("--mushaf-measure", `${Math.round(measure)}px`);
       page.style.setProperty("--mushaf-fit", scale.toFixed(3));
+      fittedScale = scale.toFixed(3);
+      fittedMeasure = measure / magnification;
+      fittedViewport = viewport;
 
       for (let i = 0; i < lineCount; i++) {
         const content = contents[i]!;
@@ -1115,6 +1134,7 @@ export function MushafPageViewer({
   theme = "light",
   isBookmarked = false,
   paperStyle,
+  magnification = 100,
   useQcfGlyphs = false,
   showWordMeanings = false,
   headerContent,
@@ -1130,6 +1150,7 @@ export function MushafPageViewer({
   hapticFeedback = false,
   textScale = "medium",
   facingPage,
+  facingContent,
   onAyahAction,
   highlightedVerseKey,
   onSurahClick,
@@ -1151,6 +1172,7 @@ export function MushafPageViewer({
   pageNumber: number;
   /** The left-hand page of a spread, when the screen has room for one. */
   facingPage?: { pageNumber: number; lines: MushafWordToken[][]; useQcfGlyphs: boolean };
+  facingContent?: ReactNode;
   surahName: string;
   juzNumber: number;
   direction: "ltr" | "rtl";
@@ -1182,6 +1204,7 @@ export function MushafPageViewer({
    * whole screen appear to slide rather than the page.
    */
   paperStyle?: CSSProperties;
+  magnification?: number;
   pageTransitionDirection?: "forward" | "backward";
   reduceMotion?: boolean;
   hapticFeedback?: boolean;
@@ -1204,6 +1227,16 @@ export function MushafPageViewer({
   onNext?: () => void;
 }) {
   const formattedJuz = `${t(language, "common.juz")} ${formatNumerals(juzNumber, language)}`;
+
+  useLayoutEffect(() => {
+    const paper = paperRef?.current;
+    if (!paper) return;
+    const updateHeight = () => paper.style.setProperty("--mushaf-page-height", `${paper.clientHeight}px`);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(paper);
+    return () => observer.disconnect();
+  }, [paperRef, pageNumber]);
 
   useLayoutEffect(() => {
     const paper = paperRef?.current;
@@ -1510,8 +1543,14 @@ export function MushafPageViewer({
       <div
         key={`${pageNumber}:${facingPage?.pageNumber ?? "single"}`}
         ref={paperRef}
-        style={paperStyle}
-        className={`mushaf-paper flex min-h-0 min-w-0 flex-1 ${facingPage ? "mushaf-spread" : ""}`}
+        style={
+          { ...paperStyle, "--mushaf-magnification": Math.max(1, Math.min(2, magnification / 100)) } as CSSProperties
+        }
+        data-magnified={magnification > 100}
+        role={magnification > 100 ? "region" : undefined}
+        aria-label={magnification > 100 ? t(language, "mushaf.magnification") : undefined}
+        tabIndex={magnification > 100 ? 0 : undefined}
+        className={`mushaf-paper flex min-h-0 min-w-0 flex-1 ${facingPage || facingContent ? "mushaf-spread" : ""}`}
         data-page-transition={pageTransitionDirection}
         dir="rtl"
         onPointerDown={(event) => {
@@ -1530,7 +1569,7 @@ export function MushafPageViewer({
         onPointerCancel={() => {
           paperTap.current = null;
         }}
-        onPointerUp={handlePaperPointerUp}
+        onPointerUp={magnification > 100 ? undefined : handlePaperPointerUp}
       >
         {/* Plain visual words step aside from the accessibility tree until
             study mode is enabled; ayah-marker buttons remain operable in
@@ -1546,7 +1585,7 @@ export function MushafPageViewer({
             useQcfGlyphs={useQcfGlyphs}
             showWordMeanings={showWordMeanings}
             inkStroke={inkStroke}
-            spreadSide={facingPage ? "right" : undefined}
+            spreadSide={facingPage || facingContent ? "right" : undefined}
             textScale={textScale}
             showPageIdentity={showPageIdentity}
             hasTopCenterControl={Boolean(topCenterControl)}
@@ -1581,6 +1620,14 @@ export function MushafPageViewer({
                 onJuzClick={onJuzClick}
                 onPageClick={onPageClick}
               />
+            </>
+          )}
+          {facingContent && !facingPage && (
+            <>
+              <div className="mushaf-spread__gutter" aria-hidden="true" />
+              <div className="mushaf-spread__page flex min-h-0 min-w-0 flex-1 items-center justify-center">
+                {facingContent}
+              </div>
             </>
           )}
         </div>
@@ -1621,6 +1668,7 @@ export function MushafListeningPage({
   highlightedWord,
   theme = "light",
   textScale = "medium",
+  magnification = 100,
 }: {
   lines: MushafWordToken[][];
   language: AppLanguage;
@@ -1628,17 +1676,24 @@ export function MushafListeningPage({
   useQcfGlyphs: boolean;
   theme?: MushafPageTheme;
   textScale?: MushafTextScale;
+  magnification?: number;
   highlightedVerseKey?: string | null;
   highlightedWord?: { verseKey: string; position: number } | null;
 }) {
   return (
     <>
       <div
+        style={
+          {
+            "--mushaf-magnification": Math.max(1, Math.min(2, magnification / 100)),
+            width: `${magnification}%`,
+            height: `max(${(36 * magnification) / 100}rem, calc(100cqh * ${magnification / 100} - 3rem))`,
+          } as CSSProperties
+        }
         aria-hidden="true"
-        className={`theme-${theme} relative isolate flex w-full flex-col rounded-lg bg-background text-foreground`}
+        className={`audio-listening-page theme-${theme} relative isolate flex w-full flex-col rounded-lg bg-background text-foreground`}
         dir="rtl"
         lang="ar"
-        style={{ height: "36rem", minHeight: "36rem" }}
       >
         <MushafPageCanvas
           lines={lines}

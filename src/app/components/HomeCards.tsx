@@ -92,7 +92,7 @@ export function PrayerRoutineCard({
                 itemClassName={(selected) =>
                   `flex min-h-11 flex-1 items-center justify-center rounded-2xl px-4 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                     selected
-                      ? "bg-primary text-primary-foreground shadow-sm"
+                      ? "text-primary-foreground"
                       : onGlass
                         ? "text-on-media-muted hover:bg-on-media-surface/60 hover:text-on-media"
                         : "text-muted-foreground hover:bg-card hover:text-foreground"

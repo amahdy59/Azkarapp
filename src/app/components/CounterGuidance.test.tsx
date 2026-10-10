@@ -64,7 +64,8 @@ describe("combined counting guidance", () => {
       fireEvent.click(hand);
       expect(hand).toHaveAttribute("aria-expanded", String(click % 2 === 0));
       const explanation = document.getElementById(hand.getAttribute("aria-controls")!);
-      expect(explanation?.hidden).toBe(click % 2 !== 0);
+      expect(explanation).toHaveAttribute("aria-hidden", String(click % 2 !== 0));
+      expect(explanation).toHaveStyle({ visibility: click % 2 === 0 ? "visible" : "hidden" });
     }
   });
 });

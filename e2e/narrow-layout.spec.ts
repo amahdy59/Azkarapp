@@ -82,8 +82,8 @@ test("Arabic large text remains readable at 320px", async ({ page }) => {
   } else {
     await page.getByTestId("nav-settings").click();
   }
-  await page.getByRole("button", { name: "Accessibility", exact: true }).click();
-  await page.getByTestId("text-size-option-large").click();
+  await page.getByTestId("settings-sub-reading").click();
+  await page.getByTestId("reading-text-size-large").click();
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await page.getByTestId("settings-language-ar").click();
   await page.getByTestId("nav-home").click();

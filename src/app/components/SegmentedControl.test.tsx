@@ -63,6 +63,25 @@ describe("SegmentedControl", () => {
     expect(screen.getByRole("radio", { name: "Abbreviated" })).toHaveClass("unselected");
   });
 
+  it("applies default AAA-compliant classes when itemClassName is omitted", () => {
+    const onChange = vi.fn();
+    render(
+      <SegmentedControl
+        value="complete"
+        onChange={onChange}
+        options={OPTIONS}
+        direction="ltr"
+        aria-label="Routine mode"
+      />,
+    );
+
+    const checked = screen.getByRole("radio", { name: "Complete" });
+    const unchecked = screen.getByRole("radio", { name: "Abbreviated" });
+
+    expect(checked).toHaveClass("text-primary-foreground");
+    expect(unchecked).toHaveClass("text-muted-foreground");
+  });
+
   it("passes through option test ids", () => {
     renderControl({
       options: [

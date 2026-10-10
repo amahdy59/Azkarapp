@@ -322,3 +322,17 @@ Counter guidance follows the same boundary: `CounterGuidance` owns presentation 
 ## Quran listening presentation and alignment
 
 Phase 88 reuses the shared Mushaf canvas in the expanded player with display-only page state and no progress/bookmark writes. Playback plans carry reviewed page/range metadata and resolved recording checksums. Exact-file annotations must pass runtime review/identity validation and the semantic authoring check before following is enabled. The shipped timing catalog is empty. See [timing authoring](audio/QURAN_TIMING_AUTHORING.md).
+
+## Settings and recording coverage — 2026-10-09
+
+Settings has independent `#/settings/location` and `#/settings/notifications` routes. PrayerLocationPanel owns transient city/manual drafts, geolocation request identity and calculation preferences; it saves through the existing onLocationChange callback. NotificationsPanel owns permission, scheduling and test delivery. Reading owns text size, zikr font, translation and transliteration, with an Accessibility navigation shortcut. Shared subsection headings receive focus in both compact and two-pane layouts. Existing notification links remain valid. No state shape, synchronization or prayer calculation changes.
+
+Prayer coverage clamps the selected Gregorian/Hijri period to the local date through getElapsedPeriod. It counts all elapsed calendar days, including unrecorded days, and never interprets missing data as missed worship. Historical periods keep their full length; future periods have no rate. Friday totals similarly exclude future Fridays. Month/year routine coverage uses the three canonical main categories counted by its numerator, excluding future restored records without modifying stored history. Quran remains independent.
+
+Reader footer tool visibility is transient screen-owned state in ReaderScreen. ReaderFooterTools is controlled presentation with native disclosure semantics and no persistence/network access. Item changes preserve the mounted Reader's choice; leaving the Reader resets it. The existing audio dock owns active playback and focus-mode CSS removes the tool disclosure and hidden actions from layout/accessibility order.
+
+Owner follow-up: ReaderFooterTools and CounterTapHint reserve hidden-content dimensions instead of removing those rows from layout. Visibility and hidden semantics exclude undisclosed actions/instructions while preserving Reader text geometry. This supersedes the earlier normal-disclosure layout-removal behavior; focus mode remains separate.
+
+### Local Mushaf magnification
+
+Reading screens own session-local magnification; MushafMagnificationControl is controlled presentation with native input semantics and no persistence/network calls. MushafPageViewer enlarges its canvas inside the native paper scroll viewport. KhatmahReaderScreen and MushafImmersiveReader yield gestures and scroll keys to magnified reading. QuranListeningReader passes the same scale to read-only MushafListeningPage. Existing stored textScale and reviewed content remain unchanged.

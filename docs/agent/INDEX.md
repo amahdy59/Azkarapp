@@ -1,5 +1,9 @@
 # AI Improvement System Index
 
+[Paired Quran translation](phases/PAIRED_QURAN_TRANSLATION.md) records the owner-requested local-only page meaning, responsive paired reading, synchronized verse emphasis and native background-media following.
+
+[Reading-first audio layout](phases/READING_FIRST_AUDIO_LAYOUT.md) applies the owner-approved desktop, mobile and collapsed player refinement.
+
 [Phase 91](phases/PHASE_91_OWNER_ACCEPTED_AUDIO_HIGHLIGHTS.md) records the owner's explicit batch acceptance of generated Arabic/English/Quran timings for app testing, with full review deferred and uncertain intervals left as gaps.
 
 [Phase 90](phases/PHASE_90_FIRST_REVIEWED_WORD_TIMING.md) activates the owner's exported, reviewed Friday dua word timings through the existing exact-recording registration contract.
@@ -227,3 +231,13 @@ Apple/Microsoft-informed control spacing and alignment improvements.
 [Phase 85](phases/PHASE_85_STARTUP_PERFORMANCE.md) records throttled startup evidence, deferred cache maintenance and audio loading at reading intent.
 
 [Phase 86](phases/PHASE_86_READER_OPTIONS.md) records the owner-approved compact Reader options sheet, explicit list selector and scoped action labels.
+
+[Settings and Progress clarity](phases/SETTINGS_AND_PROGRESS_CLARITY.md) records the active owner-approved local-only metric, Settings navigation and responsive accessibility refinements.
+
+[Pending changes review](phases/PENDING_CHANGES_REVIEW_2026_10_09.md) records verified sharing, Settings and Progress repairs across the pending working tree, local verification, and the continued publication hold. [Sharing recommendations review](reports/SHARING_REVIEW_2026_10_09.md) compares the proposed window, controls, palettes and card artwork with current approved contracts; visual redesign remains unimplemented.
+
+[Reader footer tools disclosure](phases/READER_FOOTER_TOOLS_DISCLOSURE.md) records the owner-approved collapsible Benefit, Listen and Share row, retained primary controls and local verification.
+
+[Stable Reader disclosures](phases/STABLE_READER_DISCLOSURES.md) records the owner's superseding fixed-geometry toggle behavior, refined controls, standard sharing glyph and local review.
+
+[Responsive Reader controls and Mushaf magnification](phases/RESPONSIVE_READER_CONTROL_REFINEMENT.md) is the active local owner-review phase for balanced footer/audio controls and 100–200% printed-page enlargement.

@@ -32,6 +32,8 @@ import { AyahInteractionSheet } from "../components/AyahInteractionSheet";
 import { MushafSettingsSheet } from "../components/MushafSettingsSheet";
 import { MUSHAF_RAIL_WIDTH, MushafToolRail, type SurahAudioControl } from "../components/MushafToolRail";
 import { MushafQuickMenu } from "../components/MushafQuickMenu";
+import { QuranPageTranslationPanel } from "../components/QuranPageTranslationPanel";
+import { QuranBilingualStreamView } from "../components/QuranBilingualStreamView";
 import {
   getSurahDisplayName,
   getSurahShortName,
@@ -232,11 +234,28 @@ export function KhatmahReaderScreen({
     return () => window.clearTimeout(timer);
   }, [highlightedVerseKey]);
 
+  const [readingMode, setReadingMode] = useState<"mushaf" | "bilingual">("mushaf");
+  const [showPageTranslation, setShowPageTranslation] = useState(false);
+  const [internalLayout, setInternalLayout] = useState<MushafLayout>(mushafLayout);
+
+  useEffect(() => {
+    if (mushafLayout) setInternalLayout(mushafLayout);
+  }, [mushafLayout]);
+
+  const handleSelectLayout = useCallback(
+    (newLayout: MushafLayout) => {
+      setInternalLayout(newLayout);
+      setMushafLayout?.(newLayout);
+    },
+    [setMushafLayout],
+  );
+
   const shell = useMushafShell();
 
   // The Mushaf always keeps one canonical page. Wide landscape surfaces place
   // the same reading actions in a right-side rail so the page gains vertical
   // room; compact and portrait surfaces retain the four corner actions.
+  const [pageMagnification, setPageMagnification] = useState(100);
   const autoSpreadRoom = shell.spreadRoom && shell.pageAspect >= 0.78;
   /**
    * Whether the reading type size can change anything here.
@@ -248,7 +267,11 @@ export function KhatmahReaderScreen({
   const typeSizeApplies = shell.pageAspect >= PAPER_ASPECT;
   // A stored desktop preference never forces two pages onto a phone or tall
   // tablet. The physical fit gate is authoritative; settings only opt out.
-  const spreadRoom = shell.spreadRoom && (mushafLayout === "spread" || (mushafLayout === "auto" && autoSpreadRoom));
+  const spreadRoom =
+    pageMagnification === 100 &&
+    shell.spreadRoom &&
+    !showPageTranslation &&
+    (internalLayout === "spread" || (internalLayout === "auto" && autoSpreadRoom));
   const useRail = shell.rail;
 
   // Re-resolve both visible pages when a timed-out QCF font finishes later.
@@ -593,6 +616,12 @@ export function KhatmahReaderScreen({
       if (target && target !== document.body && target.id !== "main-content" && !root?.contains(target)) return;
       if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (
+        pageMagnification > 100 &&
+        target?.closest(".mushaf-paper") &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)
+      )
+        return;
       let handled = true;
       if (e.key === "ArrowLeft" || e.key === "PageDown") paginate(1);
       else if (e.key === "ArrowRight" || e.key === "PageUp") paginate(-1);
@@ -614,6 +643,7 @@ export function KhatmahReaderScreen({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
+    pageMagnification,
     activeAyah,
     baqarahAudio,
     pageData,
@@ -946,11 +976,18 @@ export function KhatmahReaderScreen({
         ref={readerRootRef}
         tabIndex={-1}
         className="relative flex min-h-0 flex-1 flex-col overflow-hidden outline-none"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerCancel}
-        style={{ touchAction: "pan-y pinch-zoom" }}
+        onPointerDown={readingMode === "mushaf" && pageMagnification === 100 ? onPointerDown : undefined}
+        onPointerMove={readingMode === "mushaf" && pageMagnification === 100 ? onPointerMove : undefined}
+        onPointerUp={readingMode === "mushaf" && pageMagnification === 100 ? onPointerEnd : undefined}
+        onPointerCancel={readingMode === "mushaf" ? onPointerCancel : undefined}
+        style={{
+          touchAction:
+            readingMode === "mushaf" && pageMagnification > 100
+              ? "pan-x pan-y pinch-zoom"
+              : readingMode === "mushaf"
+                ? "pan-y pinch-zoom"
+                : "auto",
+        }}
       >
         {!pageData && !error && <MushafLoadingPlaceholder language={language} spread={spreadRoom} />}
 
@@ -968,7 +1005,33 @@ export function KhatmahReaderScreen({
           </div>
         )}
 
-        {pageData && (
+        {pageData && readingMode === "bilingual" ? (
+          <QuranBilingualStreamView
+            pageNumber={displayPage}
+            surahName={surahName}
+            juzNumber={juzNumber}
+            pageData={pageData}
+            language={language}
+            direction={direction}
+            bookmarkedVerses={initialVerseBookmarks}
+            onToggleVerseBookmark={(verseKey, pageNum) => {
+              const exists = initialVerseBookmarks.some((b) => b.verseKey === verseKey);
+              const next = exists
+                ? initialVerseBookmarks.filter((b) => b.verseKey !== verseKey)
+                : [...initialVerseBookmarks, { verseKey, page: pageNum }];
+              onUpdateVerseBookmarks?.(next);
+            }}
+            onAyahAction={handleAyahAction}
+            showWordMeanings={showWordMeanings}
+            onPaginate={paginate}
+            atFirstPage={currentPage <= 1}
+            atLastPage={currentPage >= LAST_PAGE}
+            theme={theme}
+            appTheme={appTheme}
+            onBack={onBack}
+            onOpenMore={() => setIsQuickMenuOpen(true)}
+          />
+        ) : pageData ? (
           <div className="h-full w-full">
             <MushafPageViewer
               lines={spreadReady && rightSide ? rightSide.lines : lines}
@@ -986,6 +1049,17 @@ export function KhatmahReaderScreen({
                 spreadReady && leftSide
                   ? { pageNumber: leftSide.page, lines: leftSide.lines, useQcfGlyphs: spreadQcf }
                   : undefined
+              }
+              facingContent={
+                showPageTranslation && shell.spreadRoom && pageData ? (
+                  <QuranPageTranslationPanel
+                    pageNumber={displayPage}
+                    surahName={surahName}
+                    verses={pageData}
+                    language={language}
+                    direction={direction}
+                  />
+                ) : undefined
               }
               headerContent={undefined}
               footerContent={undefined}
@@ -1018,7 +1092,8 @@ export function KhatmahReaderScreen({
               onNext={() => paginate(1)}
               progressBar={wirdProgressBar}
               paperRef={paperRef}
-              verticalGestures
+              verticalGestures={pageMagnification === 100}
+              magnification={pageMagnification}
               showFloatingPageIndicator={!isFocusMode}
               pageTransitionDirection={pageTransitionDirection}
               reduceMotion={reduceMotion}
@@ -1028,7 +1103,7 @@ export function KhatmahReaderScreen({
             />
             {isFocusMode && focusHandle}
           </div>
-        )}
+        ) : null}
         {isFocusMode && (
           <p className="sr-only" role="status" aria-live="polite">
             {t(language, "mushaf.focusModeActive")}
@@ -1135,9 +1210,11 @@ export function KhatmahReaderScreen({
         theme={theme}
         appTheme={appTheme}
         onSelectTheme={handleSelectTheme}
-        mushafLayout={mushafLayout}
-        onSelectLayout={setMushafLayout}
+        mushafLayout={internalLayout}
+        onSelectLayout={handleSelectLayout}
         autoSpreadRoom={shell.spreadRoom}
+        magnification={pageMagnification}
+        onSelectMagnification={setPageMagnification}
         textScale={mushafTextScale}
         onSelectTextScale={setMushafTextScale}
         textScaleApplies={typeSizeApplies}
@@ -1160,6 +1237,16 @@ export function KhatmahReaderScreen({
         surahName={surahName}
         juzNumber={juzNumber}
         pageNumber={displayPage}
+        readingMode={readingMode}
+        onSelectReadingMode={setReadingMode}
+        mushafLayout={internalLayout}
+        onSelectLayout={handleSelectLayout}
+        showLayoutOptions={shell.spreadRoom}
+        showPageTranslation={showPageTranslation}
+        onTogglePageTranslation={shell.spreadRoom ? () => setShowPageTranslation((prev) => !prev) : undefined}
+        theme={theme}
+        appTheme={appTheme}
+        onSelectTheme={handleSelectTheme}
         showWordMeanings={showWordMeanings}
         isLoadingWordMeanings={isLoadingWordMeanings}
         isPageBookmarked={isPageBookmarked}

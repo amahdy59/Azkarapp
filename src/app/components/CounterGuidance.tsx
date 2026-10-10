@@ -12,18 +12,21 @@ export function CounterGuidance({
   reader = false,
   placement,
   hasStarted = false,
+  hideWhenDismissed = false,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
   reader?: boolean;
   placement?: "above" | "below";
   hasStarted?: boolean;
+  hideWhenDismissed?: boolean;
 }) {
   const wide = useMediaQuery("(min-width: 768px)");
   const { expanded, reopen, dismiss } = useCounterGuidance(hasStarted);
   if ((placement === "above" && wide) || (placement === "below" && !wide)) return null;
+  if (hideWhenDismissed && !expanded) return null;
   return (
-    <div className="w-full shrink-0" data-reading-shortcuts={placement === "below" ? true : undefined}>
+    <div className="w-full shrink-0" data-reading-shortcuts>
       <CounterTapHint
         expanded={expanded}
         onToggle={expanded ? dismiss : reopen}
