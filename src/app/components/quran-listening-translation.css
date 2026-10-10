@@ -1,0 +1,91 @@
+.audio-listening-translation {
+  width: 100%;
+  max-width: 64ch;
+  margin-inline: auto;
+  border-block-start: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.audio-listening-translation summary {
+  list-style: none;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.audio-listening-translation summary::-webkit-details-marker {
+  display: none;
+}
+
+.audio-listening-translation[open] summary > svg {
+  transform: rotate(180deg);
+}
+
+.audio-listening-translation-text {
+  padding: 0.5rem 0.75rem 1.5rem;
+  line-height: 1.65;
+  text-align: start;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 0.75rem;
+  max-height: 36rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.audio-listening-translation-text p {
+  margin: 0 0 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0.5rem;
+}
+
+.audio-listening-translation-text p[aria-current="true"] {
+  border-inline-start-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--background));
+}
+
+.audio-translation-marker {
+  margin-inline-end: 0.5rem;
+  font-size: 0.8125em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.audio-listening-body[data-listening-magnified="true"] > .audio-listening-arabic {
+  overflow: auto;
+  max-height: max(36rem, calc(100cqh - 3rem));
+  overscroll-behavior: contain;
+}
+
+.audio-listening-arabic:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+@container (min-width: 62rem) {
+  .audio-listening-body:not([data-listening-magnified="true"]):has(.audio-listening-translation[open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .audio-listening-body:not([data-listening-magnified="true"]) > .audio-listening-translation[open] {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 3rem;
+    height: max(18rem, calc(100cqh - 3rem));
+    min-height: 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: 0.75rem;
+  }
+
+  .audio-listening-body:not([data-listening-magnified="true"]) .audio-listening-translation-text {
+    min-height: 0;
+    height: calc(max(18rem, calc(100cqh - 3rem)) - 3rem);
+    max-height: calc(max(18rem, calc(100cqh - 3rem)) - 3rem);
+    scrollbar-gutter: stable;
+  }
+}
