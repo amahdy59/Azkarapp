@@ -762,6 +762,8 @@ test("shared reader links preserve content across recipient routine preferences"
     // recipient identity/completion checks at the project's supplied width,
     // then expose that sidebar for the explicit preference-change assertion.
     await destination.setViewportSize({ width: 1440, height: 900 });
+    await destination.getByRole("button", { name: "Reader options" }).click();
+    await destination.getByRole("menuitem", { name: "Show sidebar", exact: true }).click();
     await destination.getByTestId("routine-mode-filter").click();
     await destination.getByRole("menuitemradio", { name: /^Core/u }).click();
     await expect(destination.getByTestId("reader-screen")).toBeVisible();
