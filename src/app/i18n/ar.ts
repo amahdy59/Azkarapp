@@ -2850,6 +2850,13 @@ const ar = {
     image: "صورة",
     imageCopyUnavailable: "نسخ الصور غير متاح لهذا الاختيار. احفظ الصور، أو استخدم زر نسخ النص.",
     curatedTab: "البطاقات الجاهزة",
+    downloadCards: "تنزيل البطاقات ({count})",
+    changeSelection: "تغيير الاختيار",
+    shareThisCard: "مشاركة هذه البطاقة",
+    downloadImage: "تنزيل الصورة",
+    shareSelectionHint: "شارك البطاقات المحددة كصور منفصلة.",
+    preparedShareUnavailable:
+      "لا يدعم متصفحك مشاركة الصور مباشرة. انسخ الصورة والصقها في تطبيق المراسلة، أو احفظها وأرفقها هناك.",
     curatedDescription: "بطاقات جاهزة للمجموعة",
     generatedDescription: "اختر المحتوى والتصميم",
     curatedHint: "بطاقات مصممة تحوي الورد كاملاً بجودة عالية",

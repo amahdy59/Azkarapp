@@ -206,7 +206,9 @@
 .sharing-surface [data-sharing-body] {
   min-height: 180px;
 }
-.sharing-surface:not([data-scroll-whole]) [data-sharing-body] {
+/* Prepared artwork sizes its dialog from the content; size containment would
+   collapse that intrinsic height and clip the card navigation. */
+.sharing-surface:not([data-scroll-whole]):not([data-curated]) [data-sharing-body] {
   container-type: size;
 }
 .sharing-surface[data-scroll-whole] {
@@ -588,4 +590,64 @@
 .sharing-collection[data-curated] .sharing-export-actions > button:first-child {
   grid-column: 1 / -1;
   white-space: normal;
+}
+
+/* Prepared cards are a preview-and-export task. Keep the artwork primary and
+   capability-dependent actions out of the resting layout. */
+.sharing-collection[data-curated] .sharing-dialog-header {
+  padding-block: 12px;
+}
+.sharing-collection[data-curated] .sharing-header-icon {
+  display: none;
+}
+.sharing-collection[data-curated] .sharing-source-tabs {
+  background: var(--muted);
+  border-color: transparent;
+  margin-block: 12px 4px;
+  padding: 3px;
+}
+.sharing-collection[data-curated] .sharing-source-tabs .sharing-choice {
+  position: relative;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: var(--ds-radius-control);
+  font-size: var(--text-sm);
+}
+.sharing-collection[data-curated] .sharing-source-tabs input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.sharing-collection[data-curated] .sharing-source-tabs .sharing-choice:has(:checked) {
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+.sharing-collection[data-curated] .sharing-preview > div:first-child {
+  margin-block-end: 4px;
+}
+.sharing-collection[data-curated] [data-testid="sharing-preview-toggle"] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.sharing-collection[data-curated] .sharing-preview-image img {
+  --sharing-preview-height: clamp(160px, 44dvh, 440px);
+}
+.sharing-collection[data-curated] .sharing-card-navigation {
+  gap: 1rem;
+}
+.sharing-collection[data-curated] [data-testid="sharing-actions"] {
+  padding: 12px 16px 16px;
+}
+.sharing-collection[data-curated] .sharing-export-actions {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+.sharing-collection[data-curated] .sharing-export-actions [data-sharing-download] {
+  order: 0;
+}
+.sharing-collection[data-curated] .sharing-export-actions [data-unavailable="true"] {
+  display: none;
 }

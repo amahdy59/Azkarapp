@@ -33,7 +33,7 @@ export function compactChunkStrings(code: string): string | undefined {
       // Directives must remain literal expression statements in their scope.
       if (!key && !module && !ts.isExpressionStatement(parent)) {
         const literal = node.getText(source);
-        if (literal.length >= 20) {
+        if (literal.length >= 8) {
           const occurrences = candidates.get(literal) ?? [];
           occurrences.push(node);
           candidates.set(literal, occurrences);

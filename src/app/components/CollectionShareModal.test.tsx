@@ -942,8 +942,9 @@ describe("CollectionShareModal", () => {
       "fetch",
       vi.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(["image"], { type: "image/jpeg" }) }),
     );
-    const { shareMultipleFiles } = await import("../share/shareDispatcher");
+    const { shareMultipleFiles, shareSingleFile } = await import("../share/shareDispatcher");
     vi.mocked(shareMultipleFiles).mockClear();
+    vi.mocked(shareSingleFile).mockClear();
 
     render(
       <CollectionShareModal
@@ -967,6 +968,18 @@ describe("CollectionShareModal", () => {
     fireEvent.click(nextBtn);
     expect(await screen.findByAltText(/أذكار الصباح - البطاقة الثانية/)).toBeInTheDocument();
 
+    const singleShare = screen.getByRole("button", { name: "مشاركة هذه البطاقة" });
+    await waitFor(() => expect(singleShare).toBeEnabled());
+    fireEvent.click(singleShare);
+    await waitFor(() =>
+      expect(shareSingleFile).toHaveBeenCalledWith(
+        expect.any(File),
+        expect.objectContaining({ downloadFallback: false }),
+      ),
+    );
+    expect(shareMultipleFiles).not.toHaveBeenCalled();
+    await waitFor(() => expect(singleShare).toBeEnabled());
+    fireEvent.click(screen.getByRole("radio", { name: "بطاقات مختارة", exact: true }));
     const shareBtn = screen.getByRole("button", { name: "مشاركة ٣ بطاقات", exact: true });
     await waitFor(() => expect(shareBtn).toBeEnabled());
     fireEvent.click(shareBtn);
@@ -985,6 +998,42 @@ describe("CollectionShareModal", () => {
     expect(customStudioBtn).toBeChecked();
     expect(await screen.findByAltText("أذكار الصباح - صفحة 1 من 5")).toBeInTheDocument();
     vi.unstubAllGlobals();
+  });
+
+  it("keeps unsupported sharing explicit and downloads a single image only by request", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(["image"], { type: "image/jpeg" }) }),
+    );
+    const { canShareMultipleFiles, saveFile } = await import("../share/shareDispatcher");
+    vi.mocked(saveFile).mockClear();
+    vi.mocked(canShareMultipleFiles).mockReturnValue(false);
+    try {
+      render(
+        <CollectionShareModal
+          open
+          onClose={vi.fn()}
+          collectionTitle="Morning"
+          categoryId="morning"
+          items={SAMPLE_ITEMS}
+          language="en"
+        />,
+      );
+      await waitFor(() => expect(screen.getByRole("button", { name: "Download image" })).toBeEnabled());
+      expect(screen.getByRole("button", { name: "Share this card" })).toBeEnabled();
+      fireEvent.click(screen.getByRole("button", { name: "Share this card" }));
+      expect(await screen.findByText(/Your browser cannot open image sharing/)).toBeInTheDocument();
+      expect(saveFile).not.toHaveBeenCalled();
+      await waitFor(() => expect(screen.getByRole("button", { name: "Download image" })).toBeEnabled());
+      fireEvent.click(screen.getByRole("button", { name: "Download image" }));
+      await waitFor(() => expect(saveFile).toHaveBeenCalledTimes(1));
+      expect(vi.mocked(saveFile).mock.lastCall![0].type).toMatch(/^image\//);
+
+      expect(screen.getByRole("button", { name: "Download image" })).not.toHaveAttribute("data-unavailable");
+    } finally {
+      vi.mocked(canShareMultipleFiles).mockReturnValue(true);
+      vi.unstubAllGlobals();
+    }
   });
 
   it("recovers to generated cards when curated artwork is missing", async () => {

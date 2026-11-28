@@ -5,6 +5,15 @@ import { describe, expect, it } from "vitest";
 import { compactChunkStrings, compactChunkStringsPlugin } from "./compact-chunk-strings.ts";
 
 describe("emitted string compaction", () => {
+  it("compacts frequent shorter labels only when the emitted bytes shrink", () => {
+    const code = `result=[${Array(30).fill('"same-label"').join(",")}];`;
+    const compacted = compactChunkStrings(code);
+    const context = { result: null };
+    runInNewContext(compacted, context);
+    expect(Array.from(context.result)).toEqual(Array(30).fill("same-label"));
+    expect(Buffer.byteLength(compacted)).toBeLessThan(Buffer.byteLength(code));
+    expect(compactChunkStrings('result=["same-label","same-label"];')).toBeUndefined();
+  });
   it("preserves exact Arabic, escaping, object keys and local bindings while reducing bytes", () => {
     const value = 'نص عربي كامل مع علامات التشكيل: السَّلامُ عَلَيْكُمْ \\ "';
     const literal = JSON.stringify(value);

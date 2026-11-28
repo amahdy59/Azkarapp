@@ -2864,6 +2864,13 @@ const en = {
     imageCopyUnavailable:
       "Image copying is unavailable for this selection. Save the images, or use Copy text to copy words.",
     curatedTab: "Ready-made cards",
+    downloadCards: "Download cards ({count})",
+    changeSelection: "Change selection",
+    shareThisCard: "Share this card",
+    downloadImage: "Download image",
+    shareSelectionHint: "Share the selected cards as separate images.",
+    preparedShareUnavailable:
+      "Your browser cannot open image sharing. Copy this image to paste into your messaging app, or save the image and attach it there.",
     curatedDescription: "Ready-made collection artwork",
     generatedDescription: "Choose the content and style",
     curatedHint: "Designed cards containing the full routine in high resolution",

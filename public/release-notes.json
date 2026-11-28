@@ -1,15 +1,15 @@
 {
-  "release": "2026-11-28.1",
+  "release": "2026-11-28.2",
   "ar": [
-    "اقرأ صفحة القرآن مكبّرة ثم عد إلى المصحف من عنوان واحد، واستمع بالأصوات المتاحة مع خيارات أوضح وتظليل تقديري وألوان قراءة متناسقة.",
-    "افتح الكتب العربية المصححة وملفاتها واحفظ مواردها، واستعد النص المحفوظ السابق عند تعذّر النسخة الأحدث مع بيان نطاق النسخ ومراجعتها.",
-    "اختر موقع الصلاة بالجهاز أو بتصفّح المدن، وشارك التطبيق برابطه ورمزه، مع قوائم قراءة وأزرار مشاركة ظاهرة في النوافذ الصغيرة والنص المكبّر.",
-    "أكمل الذكر بتحية وتذكير موثّق ومشاركة المجموعة، وافتح تفاصيل الجلسة والتقدم عند الحاجة، مع ألفاظ وأعداد ومراجع أذكار مصححة."
+    "كبّر صفحة القرآن وعد إلى المصحف من عنوان واحد، واضبط ألوان القراءة وخيارات الاستماع مع الأصوات المتاحة والتظليل التقديري للكلمات.",
+    "اقرأ الكتب العربية المصححة وافتح ملفاتها واحفظ مواردها، مع استعادة النص المحفوظ السابق عند تعذّر النسخة الأحدث وبيان نطاق المراجعة.",
+    "تصفّح المدن أو استخدم جهازك لتحديد موقع الصلاة، وشارك رابط التطبيق ورمزه، وشارك بطاقة الذكر المعروضة كصورة بأزرار أبسط وتنزيل اختياري للصور.",
+    "أكمل الذكر بتحية هادئة وتذكير موثّق ومشاركة المجموعة، مع تفاصيل اختيارية للجلسة وتقدم أبسط وألفاظ وأعداد ومراجع أذكار مصححة."
   ],
   "en": [
-    "Read an enlarged Quran page and return through one header, with available voices, clearer listening options, estimated word highlights and consistent reading colors.",
-    "Open corrected Arabic books and PDFs, save their resources, and recover earlier saved text when the latest edition is unavailable, with clear scope and review notices.",
-    "Choose prayer location from your device or browse cities, share the app link and QR, and keep reading menus and sharing controls usable in short windows and enlarged text.",
-    "Complete dhikr with a calmer greeting, sourced reminder and collection sharing, with optional session details, simpler progress and source-checked wording, counts and references."
+    "Enlarge a Quran page and return through one header, adjust reading colors and listening options, and use available voices with estimated word highlights.",
+    "Read corrected Arabic books, open their PDFs and save resources, with earlier saved text available when a newer edition cannot load and clear review notices.",
+    "Browse cities or use your device for prayer location, share the app link and QR, and share the displayed devotional card as an image with simpler controls and optional image downloads.",
+    "Finish dhikr with a calm greeting, sourced reminder and collection sharing, plus optional session details, simpler progress and source-checked wording, counts and references."
   ]
 }

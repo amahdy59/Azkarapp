@@ -72,6 +72,7 @@ for (const language of ["en", "ar"] as const) {
         { width: 390, height: 844 },
       ]) {
         await page.setViewportSize(viewport);
+        await expect(image).toBeInViewport({ ratio: 1 });
         await outwardPair(previous, next, language);
         await expect(previous).toBeInViewport({ ratio: 1 });
         await expect(next).toBeInViewport({ ratio: 1 });

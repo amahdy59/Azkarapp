@@ -150,6 +150,7 @@ export function CollectionShareModal({
     curatedPack ? "curated" : "generated",
   );
   const [curatedIndex, setCuratedIndex] = useState(0);
+  const [curatedScope, setCuratedScope] = useState<"current" | "selected">("current");
   const [selectedCurated, setSelectedCurated] = useState<number[]>(
     () => curatedPack?.cards.map((_, index) => index) ?? [],
   );
@@ -317,7 +318,9 @@ export function CollectionShareModal({
   const isCuratedActive = mode === "image" && Boolean(curatedPack) && imageSource === "curated";
   const currentCuratedCard: CuratedRoutineCard | undefined = curatedPack?.cards[curatedIndex];
   const totalCurated = curatedPack?.cards.length ?? 0;
-  const scopedCuratedFiles = curatedFiles.filter((_, index) => selectedCurated.includes(index));
+  const scopedCuratedFiles = curatedFiles.filter((_, index) =>
+    curatedScope === "current" ? index === curatedIndex : selectedCurated.includes(index),
+  );
   const hasPreview = isCuratedActive ? Boolean(currentCuratedCard) : Boolean(previewPage);
   const reservePreview =
     mode === "image" && currentStep === "content" && Boolean(curatedPack) && !isCuratedActive && !inspect && !failed;
@@ -592,10 +595,10 @@ export function CollectionShareModal({
       : isCuratedActive
         ? curatedLoading
           ? t(language, "shareStoryPack.generating")
-          : selectedCurated.length === 0
+          : scopedCuratedFiles.length === 0
             ? t(language, "shareStudio.chooseCards")
-            : selectedCurated.length > 1
-              ? t(language, "shareStudio.archiveCount", { count: formatNumerals(selectedCurated.length, language) })
+            : scopedCuratedFiles.length > 1
+              ? t(language, "shareStudio.shareSelectionHint")
               : ""
         : fitFailed
           ? t(language, "shareStudio.chooseSize")
@@ -1050,11 +1053,28 @@ export function CollectionShareModal({
                 {currentStep === "share" && isCuratedActive && curatedPack && (
                   <details className="sharing-prepared-selection space-y-3">
                     <summary className="sharing-prepared-summary">
-                      {t(language, "shareStudio.selectedCount", {
-                        count: formatNumerals(selectedCurated.length, language),
-                      })}
-                      <span className="text-muted-foreground">{t(language, "shareStudio.chooseCards")}</span>
+                      {curatedScope === "current"
+                        ? t(language, "shareStudio.scopecurrent")
+                        : t(language, "shareStudio.selectedCount", {
+                            count: formatNumerals(selectedCurated.length, language),
+                          })}
+                      <span className="text-muted-foreground">{t(language, "shareStudio.changeSelection")}</span>
                     </summary>
+                    <fieldset className="flex flex-wrap gap-2">
+                      <legend className="sr-only">{t(language, "shareStudio.scope")}</legend>
+                      {(["current", "selected"] as const).map((value) => (
+                        <label key={value} className="sharing-choice text-sm">
+                          <input
+                            type="radio"
+                            name={`${scopeId}-prepared`}
+                            checked={curatedScope === value}
+                            disabled={busy}
+                            onChange={() => setCuratedScope(value)}
+                          />
+                          {t(language, `shareStudio.scope${value}`)}
+                        </label>
+                      ))}
+                    </fieldset>
                     <p className="text-xs text-muted-foreground">{t(language, "shareStudio.curatedHint")}</p>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p role="status">
@@ -1471,7 +1491,7 @@ export function CollectionShareModal({
                 className={`sharing-export-actions grid gap-2 ${wide ? "ms-auto max-w-xl" : ""}`}
               >
                 <Button
-                  variant={(mode === "image" ? scopedNative : nativeText) ? "default" : "outline"}
+                  variant={isCuratedActive || (mode === "image" ? scopedNative : nativeText) ? "default" : "outline"}
                   className="min-h-12 gap-1 px-2 whitespace-nowrap"
                   aria-describedby={
                     !(mode === "image" ? scopedNative : nativeText)
@@ -1485,10 +1505,19 @@ export function CollectionShareModal({
                       ? t(language, "shareStudio.shareUnavailable")
                       : undefined
                   }
-                  disabled={busy || (mode === "image" ? !scopeReady || !scopedNative : !nativeText || !payloadReady)}
+                  disabled={
+                    busy ||
+                    (mode === "image"
+                      ? !scopeReady || (!isCuratedActive && !scopedNative)
+                      : !nativeText || !payloadReady)
+                  }
                   aria-busy={busy}
                   onClick={() =>
                     void run(async () => {
+                      if (isCuratedActive && !scopedNative) {
+                        setStatus(t(language, "shareStudio.preparedShareUnavailable"));
+                        return;
+                      }
                       if (mode !== "image") {
                         await shareText(payload);
                       } else if (isCuratedActive) {
@@ -1531,41 +1560,54 @@ export function CollectionShareModal({
                   <Share2 aria-hidden="true" />
                   <span className="min-w-0 max-w-full break-words">
                     {isCuratedActive
-                      ? t(language, "shareStudio.shareCount", {
-                          count: formatNumerals(selectedCurated.length, language),
-                        })
+                      ? scopedCuratedFiles.length === 1
+                        ? t(language, "shareStudio.shareThisCard")
+                        : t(language, "shareStudio.shareCount", {
+                            count: formatNumerals(scopedCuratedFiles.length, language),
+                          })
                       : t(language, "shareStudio.share")}
                   </span>
                 </Button>
                 <Button
-                  variant={(mode === "image" ? scopedNative : nativeText) ? "outline" : "default"}
+                  data-sharing-download
+                  variant={isCuratedActive || (mode === "image" ? scopedNative : nativeText) ? "outline" : "default"}
                   className="min-h-12 gap-1 px-2 whitespace-nowrap"
                   disabled={busy || (mode === "image" ? !scopeReady : !payloadReady)}
                   aria-describedby={actionHint ? actionHintId : undefined}
                   onClick={() =>
                     void run(async () => {
+                      if (isCuratedActive) {
+                        for (const file of scopedCuratedFiles) await saveFile(file);
+                        notify("downloaded");
+                        return;
+                      }
                       await saveFile(
                         mode !== "image"
                           ? new File([payload], "azkar.txt", { type: "text/plain;charset=utf-8" })
-                          : isCuratedActive
-                            ? scopedCuratedFiles.length === 1
-                              ? scopedCuratedFiles[0]!
-                              : await createShareArchive(scopedCuratedFiles, captionText)
-                            : scopedPages.length === 1
-                              ? scopedPages[0]!.file
-                              : await createShareArchive(
-                                  scopedPages.map((page) => page.file),
-                                  scopedText,
-                                ),
+                          : scopedPages.length === 1
+                            ? scopedPages[0]!.file
+                            : await createShareArchive(
+                                scopedPages.map((page) => page.file),
+                                scopedText,
+                              ),
                       );
                       notify("downloaded");
                     })
                   }
                 >
                   <Download aria-hidden="true" />
-                  <span className="min-w-0 max-w-full break-words">{t(language, "shareStudio.save")}</span>
+                  <span className="min-w-0 max-w-full break-words">
+                    {isCuratedActive
+                      ? scopedCuratedFiles.length === 1
+                        ? t(language, "shareStudio.downloadImage")
+                        : t(language, "shareStudio.downloadCards", {
+                            count: formatNumerals(scopedCuratedFiles.length, language),
+                          })
+                      : t(language, "shareStudio.save")}
+                  </span>
                 </Button>
                 <Button
+                  data-unavailable={isCuratedActive && !copyAsImage ? "true" : undefined}
                   variant="ghost"
                   className="min-h-12 gap-1 px-2 whitespace-nowrap"
                   aria-describedby={copyHintId}
@@ -1583,7 +1625,11 @@ export function CollectionShareModal({
                   onClick={() =>
                     void run(async () => {
                       if (isCuratedActive && curatedPack) {
-                        if (!(await copyCuratedCardImage(curatedPack.cards[selectedCurated[0]!]!))) {
+                        if (
+                          !(await copyCuratedCardImage(
+                            curatedPack.cards[curatedScope === "current" ? curatedIndex : selectedCurated[0]!]!,
+                          ))
+                        ) {
                           setError(true);
                           setStatus(t(language, "shareStudio.copyCuratedError"));
                           return;
