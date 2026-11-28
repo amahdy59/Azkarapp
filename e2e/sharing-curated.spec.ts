@@ -3,24 +3,6 @@ import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { t } from "../src/app/i18n";
 
-function storedZipImages(archive: Buffer) {
-  const entries: { name: string; bytes: Buffer }[] = [];
-  let offset = 0;
-  while (archive.readUInt32LE(offset) === 0x04034b50) {
-    expect(archive.readUInt16LE(offset + 8)).toBe(0);
-    const size = archive.readUInt32LE(offset + 18);
-    const nameSize = archive.readUInt16LE(offset + 26);
-    const extraSize = archive.readUInt16LE(offset + 28);
-    const name = archive.subarray(offset + 30, offset + 30 + nameSize).toString("utf8");
-    const start = offset + 30 + nameSize + extraSize;
-    const bytes = archive.subarray(start, start + size);
-    expect(bytes.length).toBe(size);
-    if (/\.(?:webp|png|jpg)$/u.test(name)) entries.push({ name, bytes });
-    offset = start + size;
-  }
-  return entries;
-}
-
 for (const category of ["morning", "evening", "before_sleep"] as const) {
   test(`curated ${category} cards preview and save actual images @cross-browser`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -53,14 +35,25 @@ for (const category of ["morning", "evening", "before_sleep"] as const) {
       canvas.getContext("2d")!.drawImage(node, 0, 0);
       return canvas.toDataURL("image/png");
     });
-    const download = page.waitForEvent("download");
-    await modal.getByRole("button", { name: "حفظ", exact: true }).click();
-    const saved = await download;
-    const archive = await readFile((await saved.path())!);
-    expect(archive.subarray(0, 2).toString()).toBe("PK");
-    const images = storedZipImages(archive);
-    expect(images).toHaveLength(category === "morning" ? 3 : 2);
-    for (let i = 1; i <= images.length; i++) {
+    const next = modal.getByRole("button", { name: "البطاقة التالية" });
+    await modal.getByRole("button", { name: "البطاقة السابقة" }).click();
+    await expect(image).toHaveAttribute("alt", firstName!);
+    const count = category === "morning" ? 3 : 2;
+    for (let i = 1; i <= count; i++) {
+      await expect(
+        modal.getByRole("button", { name: t("ar", "shareStudio.shareThisCard"), exact: true }),
+      ).toHaveAttribute("data-variant", "default");
+      const download = page.waitForEvent("download");
+      await modal.getByRole("button", { name: t("ar", "shareStudio.downloadImage"), exact: true }).click();
+      const saved = await download;
+      expect(saved.suggestedFilename()).toMatch(/\.(png|webp)$/u);
+      const bytes = await readFile((await saved.path())!);
+      if (saved.suggestedFilename().endsWith(".png"))
+        expect([...bytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+      else {
+        expect(bytes.subarray(0, 4).toString()).toBe("RIFF");
+        expect(bytes.subarray(8, 12).toString()).toBe("WEBP");
+      }
       const original = await readFile(`public/assets/cards/routine-${category}-${i}.${extension}`);
       const imageEvidence = await page.evaluate(
         async ({ original, exported, preview }) => {
@@ -134,7 +127,7 @@ for (const category of ["morning", "evening", "before_sleep"] as const) {
         },
         {
           original: `data:image/${extension === "jpg" ? "jpeg" : "webp"};base64,${original.toString("base64")}`,
-          exported: `data:image/${images[i - 1]!.name.endsWith(".png") ? "png" : "webp"};base64,${images[i - 1]!.bytes.toString("base64")}`,
+          exported: `data:image/${saved.suggestedFilename().endsWith(".png") ? "png" : "webp"};base64,${bytes.toString("base64")}`,
           preview: i === 2 ? preview : null,
         },
       );
@@ -144,6 +137,11 @@ for (const category of ["morning", "evening", "before_sleep"] as const) {
       expect(imageEvidence.worstTile).toBeLessThan(10);
       expect(imageEvidence.lightGlyphs).toBeGreaterThan(100);
       expect(imageEvidence.previewMismatch).toBe(0);
+      if (i < count) {
+        const before = await image.getAttribute("alt");
+        await next.click();
+        await expect(image).not.toHaveAttribute("alt", before!);
+      }
       await testInfo.attach(`curated-${category}-${i}-pixels.json`, {
         body: JSON.stringify(imageEvidence),
         contentType: "application/json",
