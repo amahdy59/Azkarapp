@@ -3,7 +3,7 @@
   "status": "complete-original-source-english-review-editions",
   "independentReview": "pending",
   "inputs": {
-    "scripts/source-english-editions.mjs": "c14672250c942e3a2e8c3fdad7f6fe89e7ff489985ca254fa98adc07d38e5aba",
+    "scripts/source-english-editions.mjs": "26ce18c9fc9fc4153489158fa6931381b271b54b9f808183521ca9b35bb82de8",
     "scripts/build-source-english-editions.mjs": "e252626d2785068707387187a15c55432e05f737b3bf173f842c2c95991f0e4d",
     "scripts/validate-original-english-drafts.mjs": "8276e4f60ae0395f4977c71e315b883000bf31fb9b317d793e20f644cba18f85",
     "scripts/validate-full-umrah-english.mjs": "54f077e512fe794f7819d37731fa4a5b0ce6563643b04b78d08b6d16d1a715c6",
@@ -28,28 +28,28 @@
       "originalPages": 64,
       "quranPairs": 70,
       "pack": {
-        "path": "79d644250a52eb919f6a224b709e61832eae3e00d20b26533910ad7793a52390.bin",
-        "sha256": "79d644250a52eb919f6a224b709e61832eae3e00d20b26533910ad7793a52390",
+        "path": "23eb767f32a7e043c01a1dab3cecae33bfb94d3f950789c4e7f7685618643153.bin",
+        "sha256": "23eb767f32a7e043c01a1dab3cecae33bfb94d3f950789c4e7f7685618643153",
         "bytes": 29014,
         "mime": "application/gzip"
       },
       "images": [],
       "pdfs": {
         "light": {
-          "path": "4c34a79b08fce048489c56dd7b3581be48dbafdc361c4e8ebcc82aa78a2b83d2.pdf",
-          "sha256": "4c34a79b08fce048489c56dd7b3581be48dbafdc361c4e8ebcc82aa78a2b83d2",
+          "path": "d89623d0c51312185467a252c94d17aa460b473428a798f1fe2b50a472890a8a.pdf",
+          "sha256": "d89623d0c51312185467a252c94d17aa460b473428a798f1fe2b50a472890a8a",
           "bytes": 823602,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "f2cf129854a0d7e9d09f0e521c918bfcf8580e48b74c61a455857622a41d6448.pdf",
-          "sha256": "f2cf129854a0d7e9d09f0e521c918bfcf8580e48b74c61a455857622a41d6448",
+          "path": "8e68d1f24d0a1388d5b07aef32b86374e28d083c55dc05d4441a7cb843214193.pdf",
+          "sha256": "8e68d1f24d0a1388d5b07aef32b86374e28d083c55dc05d4441a7cb843214193",
           "bytes": 825489,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "52a46ec2d13013aa499919a83d5bd490e8c8095e4c1fb2e660ede0687e75b8ba.pdf",
-          "sha256": "52a46ec2d13013aa499919a83d5bd490e8c8095e4c1fb2e660ede0687e75b8ba",
+          "path": "235128a7aff260a8f29bac2622ce7041bfad9d408bf452bf9494ea18f069254b.pdf",
+          "sha256": "235128a7aff260a8f29bac2622ce7041bfad9d408bf452bf9494ea18f069254b",
           "bytes": 824297,
           "mime": "application/pdf"
         }
@@ -68,28 +68,28 @@
       "originalPages": 137,
       "quranPairs": 74,
       "pack": {
-        "path": "b15e5d7da8ccd3feae28baceb762b03455500d1e29f8666a5dfe420866213434.bin",
-        "sha256": "b15e5d7da8ccd3feae28baceb762b03455500d1e29f8666a5dfe420866213434",
+        "path": "9d305edb45b5780796b24607787d60499b2b5af9e335add7d2b6b3f3cb69b2d5.bin",
+        "sha256": "9d305edb45b5780796b24607787d60499b2b5af9e335add7d2b6b3f3cb69b2d5",
         "bytes": 46827,
         "mime": "application/gzip"
       },
       "images": [],
       "pdfs": {
         "light": {
-          "path": "ae53f5fa039c2b14cc6ab5eb56050ffc2734568734b572d9cb725bdcc04bb87f.pdf",
-          "sha256": "ae53f5fa039c2b14cc6ab5eb56050ffc2734568734b572d9cb725bdcc04bb87f",
+          "path": "9de68a615115a9ada170fecbcf689735f447b394a93574c55b6dfe4401c6c857.pdf",
+          "sha256": "9de68a615115a9ada170fecbcf689735f447b394a93574c55b6dfe4401c6c857",
           "bytes": 1195465,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "77a00dcd2f43ccc43b27e65e7859bba8ed947ca1d4ae2ea8b5afa3c8aec59b11.pdf",
-          "sha256": "77a00dcd2f43ccc43b27e65e7859bba8ed947ca1d4ae2ea8b5afa3c8aec59b11",
+          "path": "7e4414d0a78fc82f3996e90b250cec82ab3d3228e478849667e9ab032a196c8a.pdf",
+          "sha256": "7e4414d0a78fc82f3996e90b250cec82ab3d3228e478849667e9ab032a196c8a",
           "bytes": 1198499,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "991b1307b3645454f19cf7aad7f5fe4ac959b26325e981e86299f4fce4c56b36.pdf",
-          "sha256": "991b1307b3645454f19cf7aad7f5fe4ac959b26325e981e86299f4fce4c56b36",
+          "path": "e83dee725f08a4208852c251ca96fb4605599b2d1656a2310a68a45d3544297c.pdf",
+          "sha256": "e83dee725f08a4208852c251ca96fb4605599b2d1656a2310a68a45d3544297c",
           "bytes": 1196560,
           "mime": "application/pdf"
         }
@@ -108,8 +108,8 @@
       "originalPages": 138,
       "quranPairs": 104,
       "pack": {
-        "path": "bce8ee8b3522c3f27763d7e6d2cd49ec6e2a23f61220dac3fab48c5a221376d5.bin",
-        "sha256": "bce8ee8b3522c3f27763d7e6d2cd49ec6e2a23f61220dac3fab48c5a221376d5",
+        "path": "f2bc02926ae33f4620bfa9cb66309e8fd5fccf010e1fffb41a4f95753b997bfd.bin",
+        "sha256": "f2bc02926ae33f4620bfa9cb66309e8fd5fccf010e1fffb41a4f95753b997bfd",
         "bytes": 87684,
         "mime": "application/gzip"
       },
@@ -141,20 +141,20 @@
       ],
       "pdfs": {
         "light": {
-          "path": "0613a5f5f54d041ad431bbfc0847bbe2991365b4de25bac5742219299234c716.pdf",
-          "sha256": "0613a5f5f54d041ad431bbfc0847bbe2991365b4de25bac5742219299234c716",
+          "path": "83040ced598fac0fc06d5ccadd443c3351f6cac537071f7d84970f524fbc4684.pdf",
+          "sha256": "83040ced598fac0fc06d5ccadd443c3351f6cac537071f7d84970f524fbc4684",
           "bytes": 11140210,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "e31e668d54780e7e46e96e73f773a3d3d3c8c5241abca60ddca42247ac2a9d98.pdf",
-          "sha256": "e31e668d54780e7e46e96e73f773a3d3d3c8c5241abca60ddca42247ac2a9d98",
+          "path": "d88e3209a41e72e970663600326aafa685c0b55b3c6eb9288d59195cde4c954a.pdf",
+          "sha256": "d88e3209a41e72e970663600326aafa685c0b55b3c6eb9288d59195cde4c954a",
           "bytes": 11143957,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "a922e765e3ac69126a5594b478c22e7dfb3f4b8b33fc6554c04c94791f15eccf.pdf",
-          "sha256": "a922e765e3ac69126a5594b478c22e7dfb3f4b8b33fc6554c04c94791f15eccf",
+          "path": "93a5515891d97eca2f7bc00e4a635e0c63ccb54e8e6000484c6f69a469d18923.pdf",
+          "sha256": "93a5515891d97eca2f7bc00e4a635e0c63ccb54e8e6000484c6f69a469d18923",
           "bytes": 11141768,
           "mime": "application/pdf"
         }

@@ -34,7 +34,7 @@
     },
     {
       "file": "docs/learning/source-editions/english-source-runtime.json",
-      "sha256": "7601f4d5a0c32b3014bb50dfc672cb3b99d16cd19fc4266a7367a4f3d8985cee"
+      "sha256": "992bce915e83849afc90b2fc1f8e59dbf0bf3a2f25d30db32e53324e0f8fceb0"
     }
   ],
   "summary": {
@@ -34208,7 +34208,7 @@
     {
       "id": "al-mukhtar",
       "language": "en",
-      "packSha256": "79d644250a52eb919f6a224b709e61832eae3e00d20b26533910ad7793a52390",
+      "packSha256": "23eb767f32a7e043c01a1dab3cecae33bfb94d3f950789c4e7f7685618643153",
       "units": [
         {
           "unitId": "p-1",
@@ -41120,7 +41120,7 @@
     {
       "id": "al-wird-an-nabawi",
       "language": "en",
-      "packSha256": "b15e5d7da8ccd3feae28baceb762b03455500d1e29f8666a5dfe420866213434",
+      "packSha256": "9d305edb45b5780796b24607787d60499b2b5af9e335add7d2b6b3f3cb69b2d5",
       "units": [
         {
           "unitId": "p-1",
@@ -48410,7 +48410,7 @@
     {
       "id": "dalil-al-mutamir-full",
       "language": "en",
-      "packSha256": "bce8ee8b3522c3f27763d7e6d2cd49ec6e2a23f61220dac3fab48c5a221376d5",
+      "packSha256": "f2bc02926ae33f4620bfa9cb66309e8fd5fccf010e1fffb41a4f95753b997bfd",
       "units": [
         {
           "unitId": "p-1",

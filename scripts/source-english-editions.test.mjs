@@ -37,6 +37,7 @@ describe("complete source English reading editions", () => {
   });
   it.each(sourceEnglishDefinitions)("preserves every authored field and Quran pair in $id", (definition) => {
     const edition = compileSourceEnglishEdition(definition);
+    expect([...edition.bytes.subarray(0, 10)]).toEqual([31, 139, 8, 0, 0, 0, 0, 0, 2, 255]);
     expect(JSON.parse(gunzipSync(edition.bytes))).toEqual(edition.pack);
     expect(edition.pack.language).toBe("en");
     expect(edition.pack.units).toHaveLength(definition.pages);

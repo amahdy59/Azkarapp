@@ -177,7 +177,11 @@ export function compileSourceEnglishEdition(definition) {
     for (const unit of units)
       if (!unit.title.startsWith("Original page")) contents.push({ title: unit.title, unitId: unit.id });
   const pack = { schema: 1, resourceId: definition.id, language: "en", units, contents };
-  return { definition, file, draft, report, pack, images, bytes: gzipSync(JSON.stringify(pack), { level: 9 }) };
+  const bytes = gzipSync(JSON.stringify(pack), { level: 9 });
+  // RFC 1952 OS=255 (unknown): zlib otherwise emits the host OS here, making
+  // identical publication text acquire different addressed hashes in CI.
+  bytes[9] = 255;
+  return { definition, file, draft, report, pack, images, bytes };
 }
 
 const escape = (value) =>
