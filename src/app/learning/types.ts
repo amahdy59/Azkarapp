@@ -2,10 +2,10 @@
 export type LearningResourceKind = "book" | "guide" | "hadith-collection";
 export type LearningResourceId = "al-mukhtar" | "dalil-al-mutamir" | "al-wird-an-nabawi" | "dalil-al-mutamir-full";
 export type LearningLanguage = "ar" | "en";
-export type LearningEditionId = LearningResourceId | "dalil-al-mutamir:en";
+export type LearningEditionId = LearningResourceId | `${LearningResourceId}:en`;
 /** Keep legacy Arabic record/cache identities intact. */
 export function learningEditionId(resource: { id: LearningResourceId; language: LearningLanguage }): LearningEditionId {
-  return resource.language === "en" && resource.id === "dalil-al-mutamir" ? "dalil-al-mutamir:en" : resource.id;
+  return resource.language === "en" ? `${resource.id}:en` : resource.id;
 }
 export type PdfEdition = "light" | "dark" | "navy";
 

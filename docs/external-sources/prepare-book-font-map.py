@@ -26,6 +26,18 @@ for data in json.loads(raw).values():
         text = toUnicode(glyph)
         if text:
             known.setdefault(glyph, unicodedata.normalize("NFKC", text))
+    # Amiri's contextual expansion appends this connecting stroke after the
+    # unchanged hah/jeem/khah glyph. It is a kashida, not another base letter.
+    if font["name"].getDebugName(6) == "AmiriQuran-Regular":
+        expansion_sources = set()
+        for lookup in font["GSUB"].table.LookupList.Lookup:
+            for table in lookup.SubTable:
+                table = getattr(table, "ExtSubTable", table)
+                for source, target in getattr(table, "mapping", {}).items():
+                    if target == [source, "glyph01172"]:
+                        expansion_sources.add(source)
+        assert expansion_sources == {"glyph00624", "glyph00625", "glyph00626", "glyph00812", "glyph00813", "glyph00814"}
+        known["glyph01172"] = "\u0640"
     lookups = font["GSUB"].table.LookupList.Lookup if "GSUB" in font else []
     for _ in range(12):
         previous = len(known)

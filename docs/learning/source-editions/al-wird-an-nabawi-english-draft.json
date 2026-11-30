@@ -1,0 +1,3562 @@
+{
+  "schema": 1,
+  "resourceId": "al-wird-an-nabawi",
+  "language": "en",
+  "status": "complete-original-page-translation-draft-not-activated",
+  "originalPdfSha256": "8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816",
+  "sourceCandidateFile": "docs/learning/audit/source-candidates-2026-11-27.json",
+  "policy": "First original-page draft from the immutable PDF, manually read against rendered original pp1–137. Candidate extraction hashes detect input changes but are not accepted Arabic transcription. Preserve source chains, named grading assessments, printed page-crossing Quran quotations and historical bibliographic data. Publisher contact clipping is described without guessing. Independent language/religious review remains pending. The back-cover prose is image-only and was recovered from the enlarged original, not inferred from the empty candidate. Printed contents page numbers remain faithful, including the printed bowing-page discrepancy. Owner-approved earlier draft pages remain hash-bound in the approval record; newly completed pages are subsequent authoring.",
+  "pages": [
+    {
+      "sourcePage": 1,
+      "sourceCandidatePageSha256": "cd236fe281dd4a517e6126a89237188feb4211074463ca811489b9ae9bf53ee0",
+      "comparedImageSha256": "16e125cc8cffa0cf71f2b029f6eeb8ea622e7e79dc79ee0eea5c9591c8e49b89",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Gift edition."
+        },
+        {
+          "type": "heading",
+          "text": "The Prophetic Wird"
+        },
+        {
+          "type": "paragraph",
+          "text": "By Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz."
+        },
+        {
+          "type": "paragraph",
+          "text": "Printed at the expense of Shaykh Abd al-Rahman ibn Abd Allah al-Uwayshiz, may Allah have mercy on him and forgive him."
+        },
+        {
+          "type": "paragraph",
+          "text": "Second edition, 1446 AH."
+        }
+      ]
+    },
+    {
+      "sourcePage": 2,
+      "sourceCandidatePageSha256": "6e959d4f7f8218869a503bdfe4e7e9123decba0bc2a457cdebc097064c7d6c10",
+      "comparedImageSha256": "46c6d7c5b6fb8760b96a36f910c1de41d522ec7c19c8436f552a43701691f97c",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Prophetic Wird"
+        },
+        {
+          "type": "paragraph",
+          "text": "Remembrances, daily litanies and supplications transmitted from the Messenger, peace and blessings be upon him, at the beginning and ends of the day and the beginning and end of the night."
+        },
+        {
+          "type": "paragraph",
+          "text": "By Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz."
+        }
+      ]
+    },
+    {
+      "sourcePage": 3,
+      "sourceCandidatePageSha256": "18e0f8fa86ef5584390c59db934e874da33764d5e4ddd908ce4b861468922f33",
+      "comparedImageSha256": "22f209947e58b9246726bba043c709bd1bf60bdfcee04a56253b21a89cf59633",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["1:1", 1, 4]],
+          "meaning": {
+            "ref": "1:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Copyright: Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz, 1445 AH."
+        },
+        {
+          "type": "paragraph",
+          "text": "King Fahd National Library cataloguing. The Prophetic Wird / Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz. First edition, Dammam, 1445 AH. 135 pages; 12 × 8 cm. Deposit number 1445/11446. ISBN 978-603-04-8666-3."
+        },
+        {
+          "type": "paragraph",
+          "text": "Second edition, 1446 AH. All printing rights reserved."
+        },
+        {
+          "type": "paragraph",
+          "text": "Available from Mithaq: Mithaq Ilm Foundation for Academic and Educational Consultations."
+        },
+        {
+          "type": "source-artwork",
+          "description": "Publisher logo and contact line remain in the immutable original PDF. The visible line includes +966 55 484 3444, the account mqealam and an email beginning mqealam@gm; the end of the printed email is clipped. No completed address or current contact validity is invented."
+        }
+      ]
+    },
+    {
+      "sourcePage": 4,
+      "sourceCandidatePageSha256": "97c2aac37aa811b447aa339abe4883f1f179eaf90b9bfced52ddac2da2ad83b7",
+      "comparedImageSha256": "6a39d7b9e9df91544332a30596aa410815c0284d2190dedc4aac761e619d6ce3",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "All praise is due to Allah. We praise Him, seek His help and ask His forgiveness. We seek refuge in Allah from the evil within ourselves and our bad deeds. Whoever Allah guides cannot be led astray, and whoever He lets go astray has no guide. I testify that there is no deity except Allah alone, without partner, and that Muhammad is His servant and Messenger, peace and blessings be upon him."
+        },
+        {
+          "type": "quran",
+          "ranges": [["3:102", 1, 12]],
+          "meaning": {
+            "ref": "3:102",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al Imran]."
+        },
+        {
+          "type": "quran",
+          "ranges": [["4:1", 1, 28]],
+          "meaning": {
+            "ref": "4:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[An-Nisa]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 5,
+      "sourceCandidatePageSha256": "c8f4d060fc6315f5042e827acdbdd4a24bb2119ffdbaf16f0f7c6b1d4f561599",
+      "comparedImageSha256": "388193b8b0b9841815f15c1a4d308dd40572d3e33c2fcb3a5ba196c1cd1ce094",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [
+            ["33:70", 1, 8],
+            ["33:71", 1, 14]
+          ],
+          "meanings": [
+            {
+              "ref": "33:70",
+              "mode": "full"
+            },
+            {
+              "ref": "33:71",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Ahzab]."
+        },
+        {
+          "type": "paragraph",
+          "text": "To proceed: the truest speech is Allah’s Book, the best guidance is the guidance of Muhammad, peace and blessings be upon him, and the worst affairs are newly introduced matters. Every newly introduced religious matter is an innovation, and every religious innovation is misguidance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Remembering Allah Most High is among the servants’ best and most virtuous deeds: most beloved, noble, pure and great with Allah; most elevating of a servant’s standing with their Lord; and most pleasing to Him. Remembrance is proof of the heart’s life, soundness, purity and return to Allah. Through it life becomes good, the chest opens, the heart finds tranquillity and the eyes find comfort."
+        }
+      ]
+    },
+    {
+      "sourcePage": 6,
+      "sourceCandidatePageSha256": "c023896f98bc2b6446c747a952d53a1f0a312db0175c1eead07f916d1b02daad",
+      "comparedImageSha256": "e4956bc4499787648f9aa71af6be90b0c557b1f72858ed8faeadfd36fe197225",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Remembrance plants the gardens of Paradise. Al-Qasim ibn Abd al-Rahman ibn Abd Allah ibn Mas’ud narrated from his father, from his grandfather Abd Allah ibn Mas’ud, may Allah be pleased with him, that the Messenger of Allah said: “I met Ibrahim on the night I was taken on the Night Journey. He said: Muhammad, convey my greetings of peace to your community and tell them that Paradise has good soil and sweet water, and is an open plain whose planting is: Glory be to Allah, all praise is due to Allah, there is no deity except Allah, and Allah is the Greatest.” Narrated by at-Tirmidhi, who noted a related report from Abu Ayyub and said: This is a Hasan Gharib hadith through this route from Ibn Mas’ud."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because of the great standing of remembrance, Allah commanded His Prophet and Messenger Muhammad to remember Him, saying:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["7:205", 1, 12]],
+          "meaning": {
+            "ref": "7:205",
+            "start": "And remember your Lord",
+            "end": "the evenings."
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 7,
+      "sourceCandidatePageSha256": "404d2b63e8c84a17289a18a871bd8040a0996c0046983b3c5eeab5eb4e5874cb",
+      "comparedImageSha256": "394203258d29d1a1279cab6d70afcf0590476d6b70d2b46bba6cda4014f80091",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["7:205", 13, 16]],
+          "meaning": {
+            "ref": "7:205",
+            "start": "And do not be",
+            "end": "the heedless."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-A’raf: 205]. He also said to him:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["73:8", 1, 6]],
+          "meaning": {
+            "ref": "73:8",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Muzzammil: 8]. He said to him:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["76:25", 1, 5]],
+          "meaning": {
+            "ref": "76:25",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Insan: 25]. He said to him:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["18:24", 5, 17]],
+          "meaning": {
+            "ref": "18:24",
+            "start": "And remember your Lord",
+            "end": "right conduct."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Kahf: 24]. He likewise commanded the messengers, peace be upon them, to remember Him. When Zakariyya requested a sign, Allah Most High said:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["3:41", 6, 20]],
+          "meaning": {
+            "ref": "3:41",
+            "start": "He Said,",
+            "end": "the morning."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al Imran: 41]. When Musa, peace be upon him, interceded for his brother to be a prophet—the greatest intercession to occur on earth—he said:"
+        },
+        {
+          "type": "quran",
+          "ranges": [
+            ["20:29", 1, 5],
+            ["20:30", 1, 2],
+            ["20:31", 1, 3],
+            ["20:32", 1, 3],
+            ["20:33", 1, 3]
+          ],
+          "meanings": [
+            {
+              "ref": "20:29",
+              "mode": "full"
+            },
+            {
+              "ref": "20:30",
+              "mode": "full"
+            },
+            {
+              "ref": "20:31",
+              "mode": "full"
+            },
+            {
+              "ref": "20:32",
+              "mode": "full"
+            },
+            {
+              "ref": "20:33",
+              "mode": "full"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 8,
+      "sourceCandidatePageSha256": "27e7435af61bf0bde64125a67a5d252faa2cd4cd6ab411d9a307078699274bff",
+      "comparedImageSha256": "029669bbdb0c5638ab3513a2ee6b44474e5b76886f927a611c46c00cccb85776",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["20:34", 1, 2]],
+          "meaning": {
+            "ref": "20:34",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Ta-Ha]. Allah said:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["20:42", 1, 8]],
+          "meaning": {
+            "ref": "20:42",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Ta-Ha: 42]. Abd Allah ibn Abbas, may Allah be pleased with them both, explained “do not slacken” as: Do not delay or become weak. Narrated by at-Tabari."
+        },
+        {
+          "type": "paragraph",
+          "text": "Allah has commanded the believers with what He commanded the messengers, saying:"
+        },
+        {
+          "type": "quran",
+          "ranges": [
+            ["33:41", 1, 7],
+            ["33:42", 1, 3]
+          ],
+          "meanings": [
+            {
+              "ref": "33:41",
+              "mode": "full"
+            },
+            {
+              "ref": "33:42",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Ahzab]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:152", 1, 6]],
+          "meaning": {
+            "ref": "2:152",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Baqarah]. Allah praised those who remember Him and promised them great reward, saying:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["33:35", 1, 10]],
+          "meaning": {
+            "ref": "33:35",
+            "start": "Indeed, the Muslim men",
+            "end": "the patient men"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 9,
+      "sourceCandidatePageSha256": "26075302f8e098b7dc3c89c783d132b76d7a2ed485a0e124a325a91604496c8f",
+      "comparedImageSha256": "a5f6302dbc5ccbc2f7a9e1aa559d3612d4005201fdd28603156d690e64e53f6e",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["33:35", 11, 30]],
+          "meaning": {
+            "ref": "33:35",
+            "start": "and patient women",
+            "end": "a great reward."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Ahzab]. Allah explained that people of sound reason and understanding are those who remember Him. He, Glorified, says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["3:190", 1, 11]],
+          "meaning": {
+            "ref": "3:190",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["3:191", 1, 21]],
+          "meaning": {
+            "ref": "3:191",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al Imran]. As for people of faith, certainty and truthfulness, nothing distracts them"
+        }
+      ]
+    },
+    {
+      "sourcePage": 10,
+      "sourceCandidatePageSha256": "f483778b24d46939d5ab35569b67afd39fec591d4060782927813d112f6fa61a",
+      "comparedImageSha256": "6ae9c5c2e08e86c8fc733321e14d530014a4645eb0138586c01613d784e37f29",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "from remembering Allah, Exalted:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["24:37", 1, 19]],
+          "meaning": {
+            "ref": "24:37",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[An-Nur]. Allah warned the believers against neglecting His remembrance, saying:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["63:9", 1, 17]],
+          "meaning": {
+            "ref": "63:9",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Munafiqun: 9]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["43:36", 1, 11]],
+          "meaning": {
+            "ref": "43:36",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Az-Zukhruf: 36]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["20:124", 1, 12]],
+          "meaning": {
+            "ref": "20:124",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Ta-Ha: 124]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["72:17", 3, 10]],
+          "meaning": {
+            "ref": "72:17",
+            "start": "And whoever turns away",
+            "end": "arduous punishment."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Jinn]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["58:19", 1, 8]],
+          "meaning": {
+            "ref": "58:19",
+            "start": "Satan has overcome them",
+            "end": "Those are the party of"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 11,
+      "sourceCandidatePageSha256": "f3ad802322cc39b486274e33110481d55aba14e41f405a70a30d22109e9b4a36",
+      "comparedImageSha256": "5c6533072393461bf698388e8229e87ee46e62553845ecd7ba34b7e6cc91ec54",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["58:19", 9, 15]],
+          "meaning": {
+            "ref": "58:19",
+            "start": "Satan. Unquestionably,",
+            "end": "they will be the losers."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Mujadilah]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["4:142", 1, 19]],
+          "meaning": {
+            "ref": "4:142",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[An-Nisa]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["5:91", 1, 20]],
+          "meaning": {
+            "ref": "5:91",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Ma’idah]. Allah described the believer’s state when He is remembered, saying, Glorified:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["8:2", 1, 17]],
+          "meaning": {
+            "ref": "8:2",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Anfal]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["13:28", 1, 11]],
+          "meaning": {
+            "ref": "13:28",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Ar-Ra’d]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 12,
+      "sourceCandidatePageSha256": "e1aa52cbf62de5b362226cff2acdd9269565ef9e195f8adfe1d0129c951af5a7",
+      "comparedImageSha256": "509cc6644ddbce6dc3a26cb1f7871b4cc75d1a55b63f359a27092ed4bc8e0a63",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Allah commands the believers to remember Him in all their circumstances. He singled out certain circumstances in His Mighty Book, including:"
+        },
+        {
+          "type": "paragraph",
+          "text": "After prayer:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["4:103", 1, 20]],
+          "meaning": {
+            "ref": "4:103",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[An-Nisa]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:239", 1, 15]],
+          "meaning": {
+            "ref": "2:239",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Baqarah]. And after Friday prayer:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["62:9", 1, 21]],
+          "meaning": {
+            "ref": "62:9",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["62:10", 1, 15]],
+          "meaning": {
+            "ref": "62:10",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Jumu’ah]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 13,
+      "sourceCandidatePageSha256": "baa05e34f7e235e59f2df1341836acf76f4107c208ed1013d94c3c9df592c184",
+      "comparedImageSha256": "e13f3066ec634869c27b03a565d811006b83893790ef248b910901042f8818dd",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "And after completing the rites of Hajj:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:200", 1, 24]],
+          "meaning": {
+            "ref": "2:200",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Baqarah]. And in jihad:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["8:45", 1, 12]],
+          "meaning": {
+            "ref": "8:45",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Anfal]. Remembrance of Allah is greater than everything:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["29:45", 1, 21]],
+          "meaning": {
+            "ref": "29:45",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Ankabut]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 14,
+      "sourceCandidatePageSha256": "e6ccc12c82c56c1352e48e5a939950700e5d27b006f238ce675478186da4e5c6",
+      "comparedImageSha256": "1d14d81db6791ea1585d78253b6eba140b5ae56643c1f9b209351ce9c5659501",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Those who remember Allah are foremost in every good deed, righteousness and virtue. Al-Ala ibn Abd al-Rahman ibn Ya’qub narrated from his father, from Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, was travelling on the road to Makkah. He passed a mountain called Jumdan and said: “Proceed; this is Jumdan. The mufarridun have gone ahead.” They asked: “Who are the mufarridun, O Messenger of Allah?” He replied: “The men who remember Allah often and the women who do so.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu al-Darda, may Allah be pleased with him, reported that the Prophet, peace and blessings be upon him, said: “Shall I tell you of the best of your deeds, the purest of them before your Sovereign and the highest in your ranks; better for you than spending gold and silver, and better for you than meeting your enemy and striking their necks while they strike yours?” They said: “Yes.” He said: “Remembrance of Allah, Exalted.” Mu’adh ibn"
+        }
+      ]
+    },
+    {
+      "sourcePage": 15,
+      "sourceCandidatePageSha256": "ede257c34c94434cbcc77cf7583bf05baec42b3cfbb4bbfcf1f1f57889213cde",
+      "comparedImageSha256": "26c9e12a83ed6e3c8804069ef029dc8336f29d23407e1c80749266ec9c8e7af4",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jabal said: Nothing is more effective in saving one from Allah’s punishment than remembrance of Allah. Narrated by Ahmad, at-Tirmidhi and Ibn Majah."
+        },
+        {
+          "type": "paragraph",
+          "text": "To proceed: These are some of the prophetic remembrances and regular devotions that our Messenger, peace and blessings be upon him, would recite and encourage people to say and worship Allah through. They benefit people in their religion and worldly life and contain magnification, sanctification, glorification, proclamation of greatness, praise and declaration of oneness for the Lord, Creator, Protector, Great and Exalted. Glorious is His Majesty and holy are His Names."
+        },
+        {
+          "type": "paragraph",
+          "text": "I have included the hadiths with their narrators from the Companions, may Allah be pleased with them, and the Successors, may Allah have mercy on them. I have kept the source references concise to make the texts easier for students of knowledge to memorize. I have also mentioned a number of word meanings to help readers understand the devotions and comprehend the remembrances."
+        }
+      ]
+    },
+    {
+      "sourcePage": 16,
+      "sourceCandidatePageSha256": "fc59fb3b3fb038619e62a9f1783d2809581db7c184c615c76a8ac9dbb118eba9",
+      "comparedImageSha256": "d3c1a579360957d43a9a88e417f3cdaa81519c7b6b5712f38363a7065049fb42",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "I ask Allah to have mercy on me and on you, dear reader granted success, and to guide us along the path of people of faith, piety, truthfulness and certainty in our words, deeds, condition and final outcome. My Lord is Near, Answering, Generous, Noble and abundant in bounty and giving. We ask Him of His great bounty. We ask Him of His great bounty. We ask Him of His great bounty. May Allah send blessings upon Muhammad, the Seal of the Prophets, upon his good family, his wives the Mothers of the Believers, his noble and blessed Companions, and those who follow them with excellence until the Day of Judgment, and grant everlasting peace for all eternity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Written by Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz, on the morning of Friday, the fifth of Rabi al-Thani, 1445 AH."
+        },
+        {
+          "type": "source-artwork",
+          "description": "Small green ornamental flourish below the compiler’s dated signature. The printed date is retained as historical bibliographic information; no Gregorian conversion or weekday validation is implied."
+        }
+      ]
+    },
+    {
+      "sourcePage": 17,
+      "sourceCandidatePageSha256": "6ecab934f66731c1b9bee1ac3376a06c5a9db505a3d85d856f32a3e27adf0316",
+      "comparedImageSha256": "f6aaf24f38ca5423b73a061a79fdfe49b8521ff8749713cbb79f437aac49367c",
+      "blocks": [
+        {
+          "type": "source-artwork",
+          "description": "Blank source page apart from the running ornamental header and printed page16. No devotional prose or supplication is printed on this leaf."
+        }
+      ]
+    },
+    {
+      "sourcePage": 18,
+      "sourceCandidatePageSha256": "0b89f66421db8e91bbc1c7cdb22c5156920c0ff953e0419ef71bc596aca08b5d",
+      "comparedImageSha256": "8c14cbc107207bae16a0e45fc80f1d96db6db0857f8a16a4d9623d194f20e8ff",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Morning and evening devotions"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Yazid narrated from Abd Allah ibn Mas’ud, may Allah be pleased with him, who said: When evening came, the Prophet of Allah, peace and blessings be upon him, would say:"
+        },
+        {
+          "type": "paragraph",
+          "text": "“We have entered the evening, and all dominion belongs to Allah. All praise is due to Allah. There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. My Lord, I ask You for the good of this night and the good of what follows it. I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and the evil of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 19,
+      "sourceCandidatePageSha256": "ab07e8baa2a695746be8b0f12ea08fc6dc40b365eab8f47c128883d5db611c5e",
+      "comparedImageSha256": "3a7291227cf558c8ba677dd51973cad525199ea25da5fbb9ece9683581c10ee6",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When morning came, he would say the same, beginning: “We have entered the morning, and all dominion belongs to Allah …” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "I seek refuge: I turn for protection, holding fast and remaining attached.",
+            "Al-kibr/al-kibar: reported with the ba silent or carrying a fathah. With sukun it means acting arrogantly towards people; with fathah it means decrepitude, senility and being returned to the most feeble stage of life."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Salih al-Samman narrated from Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, would teach his Companions, saying: “When one of you enters the morning, let him say: O Allah, through You we enter the morning and through You we enter the evening; through You we live and through You we die, and to You is the resurrection. When evening comes, let him say: O Allah, through You we enter the evening and through You we enter the morning; through You we live and through You we die, and to You is the return.” Al-Bukhari narrated it in Al-Adab al-Mufrad with this wording. Ahmad and the compilers of the Sunan narrated versions"
+        }
+      ]
+    },
+    {
+      "sourcePage": 20,
+      "sourceCandidatePageSha256": "c1fddbf15596ec1bc8217800f07aa766c0338736c0e3e1f65a33dc9513d8b7a6",
+      "comparedImageSha256": "ab84dfd1f1d066ee25bd401be92e045fa8499fb54258995b9b75277bc332d34d",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "that differ in the two words “resurrection” and “return.”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Resurrection (an-nushur): the dead person rises to life after death. Allah raises him: that is, gives him life.",
+            "Return (al-masir): the place or act of returning. Arabic uses related forms of the verb for going or returning to someone."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn Abd al-Rahman ibn Abza narrated from his father, may Allah be pleased with him, that the Prophet, peace and blessings be upon him, would say in the morning and evening: “We have entered the morning upon the natural disposition of Islam, the word of sincerity, the religion of our Prophet Muhammad, peace and blessings be upon him, and the way of our father Ibrahim, inclining to truth as a Muslim, and he was not among those who associate partners with Allah.” Narrated by Ahmad."
+        },
+        {
+          "type": "paragraph",
+          "text": "It is supported by what al-Bazzar narrated from Abd al-Rahman ibn Yazid, from Abd Allah ibn Mas’ud, may Allah be pleased with him, who said: In the morning the Messenger of Allah, peace and blessings be upon him, would say: “We have entered the morning upon the natural disposition of Islam, the word of sincerity and the way of our father Ibrahim, making religion sincerely for Him.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 21,
+      "sourceCandidatePageSha256": "e093570f660fdf001fe8c1a8b0aced4655f3822eb3d5700e76e1583af615d48c",
+      "comparedImageSha256": "84b58e00d80a5a489fd976049f6367fcdbc394e05de74c96f476e1467767f74d",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "And when evening came, he would say the same."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bushayr ibn Ka’b al-Adawi said: Shaddad ibn Aws, may Allah be pleased with him, narrated to me from the Prophet, peace and blessings be upon him: “The foremost way of seeking forgiveness is to say: O Allah, You are my Lord; there is no deity except You. You created me and I am Your servant. I keep Your covenant and promise as far as I am able. I seek refuge in You from the evil I have done. I acknowledge Your favour upon me and acknowledge my sin before You. Forgive me, for none forgives sins except You.” He said: “Whoever says it during the day with certainty in it and dies that day before evening is among the people of Paradise. Whoever says it at night with certainty in it and dies before morning is among the people of Paradise.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I keep Your covenant and promise”: I remain committed to the covenant I made with You of"
+        }
+      ]
+    },
+    {
+      "sourcePage": 22,
+      "sourceCandidatePageSha256": "7ed4ff94e4970887b6bb33349eb47d9e86f6ff076494dd11a022f43232ad087a",
+      "comparedImageSha256": "f67452e35802fbdc053461fbd99afa210ef788f2ed7a0c967fdb28b7317b90ec",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "believing in You and acknowledging Your oneness, and I do not depart from it."
+        },
+        {
+          "type": "paragraph",
+          "text": "“I acknowledge” (abu’u): I undertake and return, admitting and confessing. The word’s root conveys remaining bound."
+        },
+        {
+          "type": "paragraph",
+          "text": "Makhul al-Dimashqi narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “Whoever says in the morning or evening: O Allah, I have entered the morning calling You, the bearers of Your Throne, Your angels and all Your creation to witness that You are Allah, there is no deity except You, and Muhammad is Your servant and Messenger—Allah frees a quarter of him from the Fire. Whoever says it twice, Allah frees half of him. Whoever says it three times, Allah frees three quarters of him. If he says it four times, Allah frees him from the Fire.” Narrated by Abu Dawud and an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn Anbasah narrated from Abd Allah ibn Ghannam al-Bayadi, may Allah be pleased with him, from the Messenger of Allah, peace and blessings be upon him, that he"
+        }
+      ]
+    },
+    {
+      "sourcePage": 23,
+      "sourceCandidatePageSha256": "73135fa22e2602085042013f3dab43379df582690cccc29ff4494f2d7cf42cad",
+      "comparedImageSha256": "e7bd087c2b07e9df5cd259707fefb2031cc4e7c925afc00890a4afe8b19d629f",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "said: “Whoever says in the morning: O Allah, whatever favour has come to me or to any of Your creation this morning is from You alone, without partner. To You belongs all praise and to You belongs all thanks—has discharged the thanks of that day. Whoever says the same in the evening has discharged the thanks of that night.” Narrated by Abu Dawud. An-Nasa’i narrated it without the evening clause. Ibn Hibban and al-Diya authenticated it through Ibn Anbasah from Ibn Abbas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Zur’ah ibn Amr ibn Jarir al-Bajali narrated from Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: “When one of you enters the morning, let him say: I have entered the morning praising You, and I bear witness that there is no deity except Allah—three times. When evening comes, let him say the same.” Narrated by an-Nasa’i in Al-Kubra; its chain is Hasan."
+        }
+      ]
+    },
+    {
+      "sourcePage": 24,
+      "sourceCandidatePageSha256": "a38eec241304e4cba09656b817a1b10e39fe6bda0b97cab2089e71e42fa52465",
+      "comparedImageSha256": "0c1954af6befc3a482b4b1c071cb545cdf88b006bae9dbc67b315eaefa051ee5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jubayr ibn Abi Sulayman ibn Jubayr ibn Mut’im said: I heard Abd Allah ibn Umar, may Allah be pleased with them both, say: The Messenger of Allah, peace and blessings be upon him, never left these supplications in the morning or evening: “O Allah, I ask You for well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, worldly life, family and wealth. O Allah, conceal my vulnerabilities and calm my fears. O Allah, protect me from in front of me, from behind me, from my right, from my left and from above me. I seek refuge in Your greatness from being struck unexpectedly from beneath me.” Narrated by Abu Dawud, an-Nasa’i and Ibn Majah."
+        },
+        {
+          "type": "list",
+          "items": [
+            "My vulnerabilities: plural of awrah, everything one would be ashamed to have exposed.",
+            "My fears: plural of raw’ah, an occurrence of fright or alarm.",
+            "Being struck unexpectedly from beneath me: affliction reaching me from where I do not perceive it; this includes the earth swallowing one up."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 25,
+      "sourceCandidatePageSha256": "9f071a5a1ef72e70b4022f3e65dc7290e2853e826fed246f0062ac8fdda77552",
+      "comparedImageSha256": "129243514dde59790654a8e7a3c7ae766bf1a1125205b3ac1ae2c019e4fc4956",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Amr ibn Asim al-Thaqafi narrated from Abu Hurayrah, may Allah be pleased with him, who said: Abu Bakr, may Allah be pleased with him, said: “O Messenger of Allah, instruct me in something to say in the morning and evening.” He said: “Say: O Allah, Originator of the heavens and earth, Knower of the unseen and the seen, Lord and Sovereign of everything, I bear witness that there is no deity except You. I seek refuge in You from the evil of myself and from the evil of Satan and his associating partners with You.” He said: “Say it in the morning, in the evening and when you take to your bed.” Narrated by Abu Dawud and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "A report from Abd Allah ibn Amr resembles Abu Hurayrah’s report, may Allah be pleased with them, but adds at the end: “And from committing evil against myself or bringing it upon a Muslim.” Narrated by Ahmad and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Originator: Creator without a preceding example."
+        }
+      ]
+    },
+    {
+      "sourcePage": 26,
+      "sourceCandidatePageSha256": "cb5aeb4083cd6b6df22d4c4677bd5c5bf3996ceb220472cbcbd7795d263569bd",
+      "comparedImageSha256": "947504af67cba17d4b9689ece19dabdf5c6f5bceec1610f1b478ba1e05240863",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "His associating partners: what Satan invites people to and whispers about associating partners with Allah. Another reading, with fathah on shin and ra, means his snares and traps.",
+            "Commit (aqtarif): acquire through contact and involvement."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Aban ibn Uthman said: I heard Uthman ibn Affan, may Allah be pleased with him, say: The Messenger of Allah, peace and blessings be upon him, said: “Whoever says at the beginning of his day or night: In the Name of Allah, with whose Name nothing in the earth or heaven can cause harm, and He is the Hearing, the Knowing—three times—nothing will harm him that day or that night.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Sallam said: A man passed through the mosque of Hims, and people said: “This man served the Prophet, peace and blessings be upon him.” I rose to him and said: “Tell me a hadith you heard from the Messenger of"
+        }
+      ]
+    },
+    {
+      "sourcePage": 27,
+      "sourceCandidatePageSha256": "16248d88a24e78ac3a61a26b096aea1d8f94c703e44b65fc71bbed5daafdb662",
+      "comparedImageSha256": "f431944c132f01f4f6c8b4a00a46f61c995069a12eca61ff222907190eab72d1",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Allah, peace and blessings be upon him, without other men transmitting it between you and him.” He said: The Messenger of Allah, peace and blessings be upon him, said: “No Muslim servant says three times in the morning and evening: I am content with Allah as Lord, Islam as religion and Muhammad, peace and blessings be upon him, as Prophet—without it being a right upon Allah to make him content on the Day of Resurrection.” Narrated by Ahmad, Abu Dawud and Ibn Majah."
+        },
+        {
+          "type": "paragraph",
+          "text": "“Without other men transmitting it between you and him”: there was no intermediary between you and the Prophet, peace and blessings be upon him."
+        },
+        {
+          "type": "paragraph",
+          "text": "Uthman ibn Mawhab al-Hashimi said: I heard Anas ibn Malik, may Allah be pleased with him, say: The Prophet, peace and blessings be upon him, said to Fatimah, may Allah be pleased with her: “What prevents you from listening to what I advise you: to say in the morning and evening: O Ever-Living, O Sustainer, I seek help through Your mercy. Set all my affairs"
+        }
+      ]
+    },
+    {
+      "sourcePage": 28,
+      "sourceCandidatePageSha256": "f62f52aad359ceda3fa8f9d02b23a237975a01de6cf1e45d6e4ada2a0007b46c",
+      "comparedImageSha256": "d7a115885fddec05e5e610cd328df1de3559c6cbc1b515ce6b6d43a94cebff99",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "right, and do not leave me to myself for the blink of an eye.” Narrated by an-Nasa’i in Al-Kubra, al-Hakim and al-Diya in Al-Mukhtarah."
+        },
+        {
+          "type": "list",
+          "items": [
+            "I seek help: the Arabic letters sin and ta indicate asking; ghawth is aid and rescue in distress. The meaning is: I ask for Your aid and rescue, O Allah, in my hardship and distress.",
+            "Leave me to myself: leave me to someone other than You.",
+            "The blink of an eye: an instant or glance."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Kurayb ibn Abi Muslim narrated from Ibn Abbas, from Juwayriyah, may Allah be pleased with them, that the Prophet, peace and blessings be upon him, left her early in the morning after praying the dawn prayer, while she was in her prayer place. He returned after the morning had advanced, and she was still sitting. He asked: “Are you still in the same state in which I left you?” She said: “Yes.” The Prophet, peace and blessings be upon him, said: “After leaving you, I said four phrases three times. If they were weighed against what you have said since today began, they would outweigh it: Glory and praise be to Allah, as numerous as His creation, to the extent of the pleasure of"
+        }
+      ]
+    },
+    {
+      "sourcePage": 29,
+      "sourceCandidatePageSha256": "ee098c5b4ad5ea9df83f95c3c10ad2714028b4900da540ce2ed10f526e030e6e",
+      "comparedImageSha256": "b244acee756a9bcd4f28e8553b1644b870a45e47abef5f223fa5eab50a03830f",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Himself, the weight of His Throne and the ink of His words.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "In another version in Muslim she said: The Messenger of Allah, peace and blessings be upon him, passed by her when he prayed the dawn prayer—or after he had prayed it—and related a similar account, except that he said: “Glory be to Allah as numerous as His creation; glory be to Allah to the extent of His own pleasure; glory be to Allah to the weight of His Throne; glory be to Allah to the ink of His words.”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Early morning (bukrah): the beginning of the day.",
+            "In her prayer place: the place where she prayed in her home.",
+            "The morning had advanced: the time of duha had begun, when the sun has risen and become clearly visible.",
+            "They would outweigh it: they would surpass it in reward and recompense.",
+            "Glory and praise be to Allah: I declare Allah free of imperfection, exalting and sanctifying Him, while mentioning His attributes of perfection and majesty with love and worship.",
+            "As numerous as His creation: to the number of Allah’s creatures, which none but He can count.",
+            "To the extent of His own pleasure: to the measure that pleases my Lord, exalted is He.",
+            "The weight of His Throne: to the weight of the Throne of the Most Merciful; only He knows its weight."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 30,
+      "sourceCandidatePageSha256": "0008cf116a573f95cfd83cb6aa0d5363e044fbda47865a23071cfb22a754126f",
+      "comparedImageSha256": "7c205dbc93cd7d4f24462bfc325a5226e58135d17ad3f7109084000fd736f995",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The ink of His words: to the measure of ink for Allah’s inexhaustible words of revelation and decree."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Salih al-Samman narrated from Abu Hurayrah, may Allah be pleased with him, who said: A man came to the Prophet, peace and blessings be upon him, and said: “O Messenger of Allah, how I suffered from a scorpion that stung me last night!” He said: “Had you said in the evening: I seek refuge in Allah’s perfect words from the evil of what He created—it would not have harmed you.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Allah’s words: His words of universal decree through which creation and governance take place, and His religious words of revelation to His messengers and prophets, the greatest of which is the Quran.",
+            "Perfect: reaching the fullest, greatest and most beneficial perfection, with no deficiency or fault in any respect."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Salih al-Samman narrated from Abu Hurayrah, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “Whoever says: Glory"
+        }
+      ]
+    },
+    {
+      "sourcePage": 31,
+      "sourceCandidatePageSha256": "ccbe31e0470ace7877cb3483250c935e93dd2b542709796f832b7d445f5b5cd6",
+      "comparedImageSha256": "130ce2df4777293613eae7027395a4e18ad5e3e5c97e01649582a90784f0725e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "and praise be to Allah—a hundred times in a day—his sins are removed even if they are like the foam of the sea.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "The foam of the sea: what rises on the surface when the sea’s waves surge and churn. It illustrates an exceedingly large quantity."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Salih al-Samman narrated from Abu Hurayrah, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “Whoever says in a day a hundred times: There is no deity except Allah alone, without partner; to Him belongs all dominion and all praise, and He is able to do all things—will have the equivalent of freeing ten slaves, a hundred good deeds will be recorded for him and a hundred bad deeds removed. It will protect him against Satan that day until evening. No one will bring anything better than what he has brought except someone who does more than that.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Equivalent (adl): an equal counterpart.",
+            "Protection (hirz): safeguarding with enclosure and preservation."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 32,
+      "sourceCandidatePageSha256": "802b88ff455335d2adcf886d9af02ec4a8eede0b282994cf5b2cb45eb431a69e",
+      "comparedImageSha256": "9f98f223e18b4e436852224b9c6a4a7e1928d02c347b8c4d25391daa55939495",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Abu Burdah said: I heard al-Agharr al-Muzani, a Companion of the Prophet, peace and blessings be upon him, narrating to Ibn Umar, may Allah be pleased with them: The Messenger of Allah, peace and blessings be upon him, said: “O people, repent to Allah, for I repent to Him a hundred times a day.” Narrated by Muslim. Another version in Muslim says: “A covering comes over my heart, and I seek Allah’s forgiveness a hundred times a day.”"
+        },
+        {
+          "type": "list",
+          "items": ["A covering comes over it: his heart was covered, enveloped and veiled."]
+        },
+        {
+          "type": "paragraph",
+          "text": "The prophetic daily devotion, then, is to say a hundred times a day: “I seek Allah’s forgiveness”; or “I seek Allah’s forgiveness and repent to Him”; or “I seek forgiveness from Allah, besides whom there is no deity, the Ever-Living, the Sustainer, and repent to Him”; or “O Allah, forgive us, have mercy on us and accept our repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord, forgive me and accept my repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 33,
+      "sourceCandidatePageSha256": "17c92a6793f8608864d07bb01cba8f50fe461429735e6bfed0060f00e8ea36dc",
+      "comparedImageSha256": "ca676ffc8ece535b3e41d185f15bc944c97952db0d35bfb5d5dfd8bcc5ffec24",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "forgive and have mercy, and You are the best of the merciful”; or other formulas for seeking forgiveness."
+        }
+      ]
+    },
+    {
+      "sourcePage": 34,
+      "sourceCandidatePageSha256": "ed1e4820cb998309503f4c8fbba852d52b4ffa7d2746b059d1c59b89c7751e44",
+      "comparedImageSha256": "5aa3defe4eeb70d4a2779efd101ce318d45b4c99b8475b7890bbcbaefef03b92",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Bedtime devotions"
+        },
+        {
+          "type": "paragraph",
+          "text": "Urwah narrated from Aishah, may Allah be pleased with her, that every night when the Prophet, peace and blessings be upon him, went to bed, he brought his palms together, blew lightly into them and recited into them:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["112:1", 1, 4]],
+          "meaning": {
+            "ref": "112:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "and"
+        },
+        {
+          "type": "quran",
+          "ranges": [["113:1", 1, 4]],
+          "meaning": {
+            "ref": "113:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "and"
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:1", 1, 4]],
+          "meaning": {
+            "ref": "114:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Then he wiped with them as much of his body as he could, beginning with his head, face and the front of his body. He did that three times. Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Blew lightly (nafatha): the basic meaning is something coming out of the mouth or elsewhere with the slightest sound. It resembles blowing and is less than spitting lightly (tafl), which necessarily includes some saliva."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 35,
+      "sourceCandidatePageSha256": "ae4aee974dfcc6cc4f631272e12193e8461ae6a6ff2a264de1af40e3daed752e",
+      "comparedImageSha256": "31692d8a7b342ce76a4336f30b58d5e179d33af5a15ac102197c84ca4a869b6e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Muhammad ibn Sirin narrated from Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, put me in charge of guarding the Ramadan charity. Someone came and began scooping up food. I seized him and said: “I shall take you to the Messenger of Allah, peace and blessings be upon him.” He then related the account. The man said: “When you go to bed, recite the Verse of the Throne:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:255", 1, 50]],
+          "meaning": {
+            "ref": "2:255",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Then a guardian from Allah will remain with you, and no devil will approach you until morning.” The Prophet, peace and blessings be upon him, said: “He told you the truth, though he is a persistent liar. That was a devil.” Narrated by"
+        }
+      ]
+    },
+    {
+      "sourcePage": 36,
+      "sourceCandidatePageSha256": "da9aff65e9d244b6d482a22c5018b03a5b1b1ed2f19e69ac6f69001ad0e7b263",
+      "comparedImageSha256": "94ee0a61e775ae553f015461acac40d45fae741f98fa7bf15377bc7a16f0bfdc",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "al-Bukhari in a suspended narration expressed decisively; an-Nasa’i and Ibn Khuzaymah transmitted it with a connected chain."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Scooping up: taking with both palms.",
+            "Drowsiness (sinah): the beginning of sleep.",
+            "It does not tire Him: it neither troubles nor burdens Him."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Yazid narrated from Alqamah, from Abu Mas’ud al-Badri, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: “The two verses at the end of Surat al-Baqarah:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:285", 1, 27]],
+          "meaning": {
+            "ref": "2:285",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:286", 1, 22]],
+          "meaning": {
+            "ref": "2:286",
+            "mode": "excerpt",
+            "start": "Allah does not charge",
+            "end": "and lay not"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 37,
+      "sourceCandidatePageSha256": "1221aa70c31a52b8cf291af4a6b5cf81e966430006ac8ff0b187ac95205a4fdc",
+      "comparedImageSha256": "1ea2ae41c90c35b8995cdd274a1d05229cf4fc34856d2b74662b8718a124a654",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["2:286", 23, 49]],
+          "meaning": {
+            "ref": "2:286",
+            "mode": "excerpt",
+            "start": "upon us a burden",
+            "end": "disbelieving people.\""
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Whoever recites them during a night, they will suffice him.” Abd al-Rahman said: I met Abu Mas’ud, may Allah be pleased with him, while he was circumambulating the House, asked him, and he narrated it to me. Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "A burden (isr): originally something that binds, causing weight and hardship, such as a solemn covenant or pledge difficult to fulfil.",
+            "They will suffice him: against every evil and everything he fears, or in place of night prayer. The object of “suffice” is omitted, which suggests a general meaning."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Hurayrah, may Allah be pleased with him, narrated that the Prophet, peace and blessings be upon him, said: “When one of you comes to bed, let him shake it out with the edge of his garment three times and say: In Your Name, my Lord, I lay down my side, and through You I raise it. If You retain my soul, forgive it; and if"
+        }
+      ]
+    },
+    {
+      "sourcePage": 38,
+      "sourceCandidatePageSha256": "9c6b05f45d45f147aec540a6fd0b6d1abf83fb107fdbcc24a9cbcd3f0eaf43a1",
+      "comparedImageSha256": "7bc792654a61c725be10c4d8c22259a2c21c07015e6a2bca7465e8946b50412f",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You release it, protect it as You protect Your righteous servants.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": ["The edge (sanifah): an edge of the garment on whichever side."]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn al-Harith narrated from Abd Allah ibn Umar, may Allah be pleased with them both, that he instructed a man, when lying down to sleep, to say: “O Allah, You created my soul and You take it. Its death and life belong to You. If You keep it alive, protect it; and if You cause it to die, forgive it. O Allah, I ask You for well-being.” A man asked him: “Did you hear this from Umar?” He replied: “From someone better than Umar: from the Messenger of Allah, peace and blessings be upon him.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "His resting place: the root of lying down means touching the ground on one’s side. Here it means his sleeping place."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Abi Layla narrated from Ali that Fatimah, may Allah be pleased with her, came to the Prophet, peace and blessings be upon him, to complain"
+        }
+      ]
+    },
+    {
+      "sourcePage": 39,
+      "sourceCandidatePageSha256": "00c82dd367e22aed2bc248b0096c739bf25f8cd192114985616f4fc493a040b0",
+      "comparedImageSha256": "424756d6433739d598eead740551c015f952b33e4dfc29f0b3373b4039dcfbeb",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "about the hardship the hand mill caused her hand. She had heard that captives had come to him. She did not find him, so she told Aishah. When he returned, Aishah told him. Ali said: He came to us after we had gone to bed. We started to get up, but he said: “Stay where you are.” He came and sat between us until I felt the coolness of his feet on my belly. He said: “Shall I direct you to something better than what you asked for? When you lie down to sleep or go to bed, glorify Allah thirty-three times, praise Him thirty-three times and proclaim His greatness thirty-four times. That is better for you than a servant.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hand mill: a grinding implement made of two round stones, one above the other, with the upper stone turned on a fixed axis."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The prophetic bedtime devotion, then, is to say: “Glory be to Allah” thirty-three times, “All praise is due to Allah” thirty-three times and “Allah is greatest” thirty-four times."
+        }
+      ]
+    },
+    {
+      "sourcePage": 40,
+      "sourceCandidatePageSha256": "9c899637c8e2bc06adceb0a3ed180828643981bf4cde4e05d30bc38436ea5fc2",
+      "comparedImageSha256": "bf128110bc1b7bbb8c7c39ff128e72cd2c5136ff6edff0b34097d342f9bccc43",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suhayl ibn Abi Salih said: Abu Salih would instruct us, when one of us intended to sleep, to lie on his right side and then say: “O Allah, Lord of the heavens, Lord of the earth and Lord of the mighty Throne, our Lord and Lord of everything, Splitter of grain and date stones, Revealer of the Torah, Gospel and Criterion, I seek refuge in You from the evil of everything whose forelock You hold. O Allah, You are the First, with nothing before You; You are the Last, with nothing after You; You are the Manifest, with nothing above You; and You are the Hidden, with nothing nearer than You. Discharge our debt and enrich us against poverty.” He related this from Abu Hurayrah, from the Prophet, peace and blessings be upon him. Narrated by Muslim. Another version in Muslim says: Fatimah, may Allah be pleased with her, came to the Prophet, peace and blessings be upon him, asking for a servant. He said to her: “Say:"
+        }
+      ]
+    },
+    {
+      "sourcePage": 41,
+      "sourceCandidatePageSha256": "0d4c213c72ac7945f698ba31a497e5fdf57b5b4d99ecbcc89c00e0cd8454ef5d",
+      "comparedImageSha256": "7b5e0d8da84c740e291b129f55ccfb83b0fc9fffa1c54e0790e53d1f2879114c",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "O Allah, Lord of the seven heavens …”—the rest of the hadith."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Splitter of grain and date stones: He splits the grain so an ear of grain comes forth, and the date stone so a palm tree comes forth.",
+            "Its forelock: the hair of the head hanging over the forehead."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Thabit narrated from Anas, may Allah be pleased with him, that when the Messenger of Allah, peace and blessings be upon him, went to bed, he said: “All praise is due to Allah who has fed us, given us drink, sufficed us and sheltered us. How many have no one to suffice or shelter them!” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Amr ibn Asim narrated from Abu Hurayrah that Abu Bakr al-Siddiq, may Allah be pleased with them both, said: “O Messenger of Allah, instruct me in words to say in the morning and evening.” He said: “Say: O Allah, Originator of the heavens and earth, Knower of the unseen and the seen, Lord and Sovereign of everything, I bear witness that there is no deity except You. I seek refuge in You from the evil of myself and the evil of"
+        }
+      ]
+    },
+    {
+      "sourcePage": 42,
+      "sourceCandidatePageSha256": "f9e262146d8c1f4743408c5c4d546df1899f5a56532e43f97307eea0caad1bd4",
+      "comparedImageSha256": "55843ab81a5ea34af23d9b3304e08697820554fc1e5e72eb0570d82c5d01b90a",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Satan and his associating partners with You.” He said: “Say it in the morning, in the evening and when you lie down to sleep.” Narrated by Abu Dawud and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Khalid ibn Ma’dan narrated from Abu al-Azhar al-Anmari, may Allah be pleased with him, that when the Messenger of Allah, peace and blessings be upon him, lay down at night, he said: “In Allah’s Name I lay down my side. O Allah, forgive my sin, drive away my devil, release me from what holds me in pledge and place me in the highest assembly.” Narrated by Abu Dawud, al-Hakim and at-Tabarani in Al-Kabir. A version in al-Hakim says: “And place me in the highest company.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sawa’ al-Khuza’i narrated from Hafsah, daughter of Umar and wife of the Prophet, peace and blessings be upon him, who said: When the Messenger of Allah, peace and blessings be upon him, went to bed, he placed his right hand beneath his cheek"
+        }
+      ]
+    },
+    {
+      "sourcePage": 43,
+      "sourceCandidatePageSha256": "1db4f02811994a8861394d9217e17ceb7b22e8f43da2d6058d940f2b46f415d3",
+      "comparedImageSha256": "288c8fbc32ab1d95fa63391ad0a48aa40d206589b7fe48cb99777c10122214ee",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "and said: “My Lord, protect me from Your punishment on the day You resurrect Your servants”—three times. Narrated by Ahmad, Abu Dawud and an-Nasa’i. It is also narrated from al-Bara’ ibn Azib by Ahmad, an-Nasa’i and at-Tirmidhi, and from Abd Allah ibn Mas’ud by Ahmad, an-Nasa’i and Ibn Majah. Some versions of al-Bara’s and Ibn Mas’ud’s reports say: “On the day You gather Your servants,” without saying three times."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa’d ibn Ubaydah narrated from al-Bara’ ibn Azib, may Allah be pleased with him, who said: The Prophet, peace and blessings be upon him, said: “When you go to bed, perform ablution as you would for prayer, then lie on your right side and say: O Allah, I submit my face to You, entrust my affairs to You and place my back in Your protection, in hope and fear of You. There is no refuge or escape from You except"
+        }
+      ]
+    },
+    {
+      "sourcePage": 44,
+      "sourceCandidatePageSha256": "428540087058d674ec95644fe7dfd37df0d6a8f046328b556263a5f7a98e554b",
+      "comparedImageSha256": "b107c21557ae4331d3ae6976d7c6639f8ac4076202c6059e32561595101229dc",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "to You. O Allah, I believe in Your Book which You revealed and in Your Prophet whom You sent. If you die that night, you will be upon the natural disposition. Make these the last words you say.” Al-Bara’ said: I repeated them to the Prophet, peace and blessings be upon him. When I reached “O Allah, I believe in Your Book which You revealed,” I said “and Your Messenger.” He said: “No: and Your Prophet whom You sent.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Rib’i ibn Hirash narrated from Hudhayfah, may Allah be pleased with him, who said: When the Prophet, peace and blessings be upon him, intended to sleep, he said: “In Your Name, O Allah, I die and live.” When he awoke, he said: “All praise is due to Allah who has given us life after causing us to die, and to Him is the resurrection.” Narrated by al-Bukhari. He also narrated it from Kharashah ibn al-Hurr, from Abu Dharr al-Ghifari."
+        },
+        {
+          "type": "paragraph",
+          "text": "Al-Maqburi narrated from Abu Hurayrah, may Allah be pleased with him,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 45,
+      "sourceCandidatePageSha256": "21a85a62dfdf86d4373ab9ab6293e922f6bf7786729721bab1bb15d9ecfbcb41",
+      "comparedImageSha256": "c01eae06b8a97da378b12cdc69debc028c54ce2d3d72d2627617e8109aeea7b0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "that the Messenger of Allah, peace and blessings be upon him, said: “When he wakes, let him say: All praise is due to Allah who has granted my body well-being, returned my soul to me and permitted me to remember Him.” Narrated by at-Tirmidhi."
+        }
+      ]
+    },
+    {
+      "sourcePage": 46,
+      "sourceCandidatePageSha256": "d14edd59a01dd49d88601e3101fd909b284a36e3eb4737b8354f48af54eb6941",
+      "comparedImageSha256": "d874608feabb2184ab0d30c89ac647417889bd517179e3692d25ad695ac0e703",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Prophetic instructions for someone who has a dream"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yahya ibn Sa’id said: I heard Abu Salamah say: I heard Abu Qatadah say: I heard the Prophet, peace and blessings be upon him, say: “A true dream is from Allah and a disturbing dream is from Satan. When one of you sees something he dislikes, let him blow lightly three times when he wakes and seek refuge from its evil; it will not harm him.” Abu Salamah said: I used to have dreams that weighed more heavily on me than a mountain. Since hearing this hadith, I pay them no attention. Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another wording says: “A good dream is from Allah. When one of you sees"
+        }
+      ]
+    },
+    {
+      "sourcePage": 47,
+      "sourceCandidatePageSha256": "373249529de098cbaf7307637f035708bfaa13367a44fc8340d6b00001a1201b",
+      "comparedImageSha256": "1852700c4353c1c75b321428381c646e96645d3e745fc8261ab0e21e39c617b3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "something he likes, let him tell only someone he loves. When he sees something he dislikes, let him seek refuge in Allah from its evil and from Satan’s evil, spit lightly three times and tell no one about it; it will not harm him.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "A version in Muslim says: “And let him turn away from the side he was lying on.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn Khabbab narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, that he heard the Prophet, peace and blessings be upon him, say: “When one of you has a dream he likes, it is from Allah, so let him praise Allah for it and tell of it. If he sees something else that he dislikes, it is from Satan, so let him seek refuge from its evil and mention it to no one; it will not harm him.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": ["I pay it no attention: I give it no consideration or concern."]
+        }
+      ]
+    },
+    {
+      "sourcePage": 48,
+      "sourceCandidatePageSha256": "7902e0cd7f324c79bd930673b1b969256dd4d2f0a3dcccb015f6f4444ff8c330",
+      "comparedImageSha256": "e61852df757c6c86827400ff816570668818bd321196909a3e699cc2ab247a35",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Amr ibn Shu’ayb ibn Muhammad ibn Abd Allah ibn Amr ibn al-As, may Allah be pleased with them both, narrated from his father, from his grandfather, that the Messenger of Allah, peace and blessings be upon him, said: “When one of you is frightened in his sleep, let him say: I seek refuge in Allah’s perfect words from His anger and punishment, the evil of His servants, the incitements of devils and their presence with me. They will not harm him.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "The prophetic instructions for someone who sees something he dislikes in his sleep are:"
+        },
+        {
+          "type": "list",
+          "items": ["First: blow lightly three times.", "Second: seek refuge in Allah from its evil and Satan’s evil."]
+        },
+        {
+          "type": "paragraph",
+          "text": "“I seek refuge in Allah’s perfect words from His anger and punishment, the evil of His servants, the incitements of devils and their presence with me.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 49,
+      "sourceCandidatePageSha256": "155ecd88073ae199f85b14c60dbd745296586f32f1318adbb7d300f027c3bd00",
+      "comparedImageSha256": "c4dd8e4722c9d120d7bf7240480602aeaf8326c8eb8f01197962be2944aac879",
+      "blocks": [
+        {
+          "type": "list",
+          "items": ["Third: turn away from the side he was lying on.", "Fourth: tell no one about it."]
+        },
+        {
+          "type": "paragraph",
+          "text": "If he sees something he likes, he should praise Allah and tell only someone he loves."
+        }
+      ]
+    },
+    {
+      "sourcePage": 50,
+      "sourceCandidatePageSha256": "1e95f9557cb1915a86992f6272c54088f6d331128892eea6fb30432392a82e4b",
+      "comparedImageSha256": "519ac2cd7edb47cdb7475bd104e2f7898db2ad4f5dacb43bc7ad3861c03affe6",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Prophetic devotion when waking during the night"
+        },
+        {
+          "type": "paragraph",
+          "text": "Junadah ibn Abi Umayyah said: Ubadah ibn al-Samit, may Allah be pleased with him, narrated to me that the Prophet, peace and blessings be upon him, said: “Whoever wakes during the night and says: There is no deity except Allah alone, without partner; to Him belongs all dominion and all praise, and He is able to do all things. All praise is due to Allah; glory be to Allah; there is no deity except Allah; Allah is greatest; there is no power or strength except through Allah—then says: O Allah, forgive me—or makes a supplication, will be answered. If he performs ablution, his prayer will be accepted.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": ["Wakes (ta’arra): wakefulness accompanied by a sound."]
+        }
+      ]
+    },
+    {
+      "sourcePage": 51,
+      "sourceCandidatePageSha256": "663796bb6a92746e92f7d8bdbf2f3a8920208a47c1b184fcc02a35cc52fcca86",
+      "comparedImageSha256": "daa7a0965f799b7c1463111549a52a7e6cae84804a987c7f05019a026af3b684",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when entering the lavatory"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Aziz ibn Suhayb said: I heard Anas, may Allah be pleased with him, say: When the Prophet, peace and blessings be upon him, entered the lavatory, he said: “O Allah, I seek refuge in You from male and female evil beings.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Al-khubuth is the plural of khabith, and al-khaba’ith the plural of khabithah: the opposite of good or wholesome. Everything characterized by evil is included; male devils are especially included in al-khubuth and female devils in al-khaba’ith."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 52,
+      "sourceCandidatePageSha256": "5b93c1582866c7f58cb1ba0c22e9c489c6448c50db355fa488cef564dc4b92c9",
+      "comparedImageSha256": "c6877d86c9bad830a7432a471aa09e9149366492c1de41b7158a14be6988bc22",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when leaving the lavatory"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yusuf ibn Abi Burdah narrated from his father, who said: Aishah, may Allah be pleased with her, narrated to me that when the Prophet, peace and blessings be upon him, came out after relieving himself, he said: “I ask Your forgiveness.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi."
+        }
+      ]
+    },
+    {
+      "sourcePage": 53,
+      "sourceCandidatePageSha256": "25d72c7e5299eaad30bab5125cbfee1bbdb424e3610680eb66e44cc851547e4d",
+      "comparedImageSha256": "dd2d9f9eb492c76a4ea07608decd3ca86beb3074c112a65a3929979e59e9c3a1",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrance after completing ablution"
+        },
+        {
+          "type": "paragraph",
+          "text": "Uqbah ibn Amir narrated from Umar ibn al-Khattab, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: “Any one of you who performs ablution, bringing it to completion—or performing it thoroughly—then says: I bear witness that there is no deity except Allah and that Muhammad is Allah’s servant and Messenger—will have the eight gates of Paradise opened to him, to enter through whichever he wishes.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Performs it thoroughly: completes and perfects the ablution, bringing the water to its proper places."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 54,
+      "sourceCandidatePageSha256": "4474b45a0723bfd7327ea38b45598dc0b49e76ff4a72bc99938d1fbdd6b5e2b9",
+      "comparedImageSha256": "9b6903cfc7ed18ea203fe8cdd659654485db35fabb765dea9cc6afb9f1436163",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrance when entering the home"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu al-Zubayr narrated from Jabir ibn Abd Allah, may Allah be pleased with them both, that he heard the Prophet, peace and blessings be upon him, say: “When a man enters his house and mentions Allah upon entering and when eating, Satan says: There is no lodging or supper for you. If he enters without mentioning Allah upon entering, Satan says: You have found lodging. If he does not mention Allah when eating, he says: You have found lodging and supper.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "The prophetic devotion when entering the home is to mention Allah, for example by saying “In Allah’s Name,” and to greet one’s family with peace."
+        }
+      ]
+    },
+    {
+      "sourcePage": 55,
+      "sourceCandidatePageSha256": "53fba4bda3b7d8ae2a27c42a98e7a42730af8915cd0487e794b233f538cc8a4c",
+      "comparedImageSha256": "bcdf78ec711947a37a738ab9f9e5057d29e0ed6b61c445271e8130c38347dcaf",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrance when leaving the home"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ishaq ibn Abd Allah ibn Abi Talhah narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When a man leaves his house and says: In Allah’s Name; I place my trust in Allah; there is no power or strength except through Allah—he is then told: You have been guided, sufficed and protected. The devils move away from him, and another devil says: How can you approach a man who has been guided, sufficed and protected?” Narrated by Abu Dawud and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Al-Sha’bi narrated from Umm Salamah, may Allah be pleased with her, who said: The Messenger of Allah, peace and blessings be upon him, never left my house without raising his gaze to the sky and saying: “O Allah, I seek refuge in You lest I"
+        }
+      ]
+    },
+    {
+      "sourcePage": 56,
+      "sourceCandidatePageSha256": "b6d34cf9b5eb37e3666d2b46d68eecb605a8936b5dcdde9e5d2fd0c63000d37d",
+      "comparedImageSha256": "4d079b20ad1db7d89f5986926de8e86213bdfee2440bc7e18e54ba75c3e1e437",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "go astray or be led astray, slip or be made to slip, wrong others or be wronged, act ignorantly or be treated ignorantly.” Narrated by the five compilers."
+        }
+      ]
+    },
+    {
+      "sourcePage": 57,
+      "sourceCandidatePageSha256": "27fc65a72e094657b992d293fa922f74d129c6375ee98ea90ac999bbb2c2b024",
+      "comparedImageSha256": "c75369fcfa1d25c58eba86d8812f0886229d17ecb90aa5f6ebea155a88061123",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when wearing a new garment, and what to say to its wearer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Nadrah narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, obtained a new garment, he named it—a shirt or a turban—and then said: “O Allah, to You belongs all praise. You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Nadrah said: When a Companion of the Prophet, peace and blessings be upon him, wore a new garment, he would be told: “May you wear it out, and may Allah Most High replace it.” Narrated by Abu Dawud."
+        }
+      ]
+    },
+    {
+      "sourcePage": 58,
+      "sourceCandidatePageSha256": "71e96218feb742f3a5ac4fad759b7f418675c64a76d1a55192ff819d28d83b07",
+      "comparedImageSha256": "7003343ac2f1c30b7c6ae593aad9fd080c2dc289ed0e9187c4e62c61afd01f0d",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Khalid ibn Sa’id narrated from his father, from Umm Khalid, daughter of Khalid ibn Sa’id, may Allah be pleased with her, who said: I came to the Messenger of Allah, peace and blessings be upon him, with my father, wearing a yellow shirt. The Messenger of Allah, peace and blessings be upon him, said: “Sanah, sanah.” Abd Allah said: In Abyssinian, that means beautiful. She said: I began playing with the seal of prophethood, and my father rebuked me. The Messenger of Allah, peace and blessings be upon him, said: “Leave her.” Then he said: “May you wear it out and replace it; may you wear it out and replace it; may you wear it out and replace it.” Abd Allah said: It lasted until he mentioned its long endurance. Narrated by al-Bukhari."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another version says: “May you wear it out and make it threadbare.”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wear it out (abli): a garment changes, becomes worn and ages, perhaps through much use.",
+            "Replace it (akhlifi): from a root whose meanings include one thing coming after another. It is a prayer that the wearer lives until the garment wears out and Allah replaces it with another."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 59,
+      "sourceCandidatePageSha256": "61bb3d66b725b49cf0c4f525900f2b3c708a6062fb992f1513073bcf051ccc14",
+      "comparedImageSha256": "c331fcca5f917cd620289cb7f6a989151c758a827979fe7378ae2830aba0cb6e",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Make it threadbare (akhliqi): from a word meaning that a garment changes, becomes smooth and tears. It is a prayer that the wearer lives until the garment wears out and becomes threadbare."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 60,
+      "sourceCandidatePageSha256": "b0f0c268100545a3e2d07f87840eaf22595af61bafa7c67c52614a153d52edcf",
+      "comparedImageSha256": "c3f24f5f0749953d3c09b249d0e06c4aedf993deaa22e017907fc6e4db26b19b",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when going to the mosque"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ali ibn Abd Allah ibn Abbas narrated from his father, Abd Allah ibn Abbas, may Allah be pleased with them both, that he spent the night with the Messenger of Allah, peace and blessings be upon him. The hadith continues until: The caller gave the call to prayer, and he went out to pray, saying: “O Allah, place light in my heart and light on my tongue. Place light in my hearing and light in my sight. Place light behind me and before me. Place light above me and beneath me. O Allah, grant me light.” Narrated by al-Bukhari and Muslim; the wording is Muslim’s."
+        }
+      ]
+    },
+    {
+      "sourcePage": 61,
+      "sourceCandidatePageSha256": "16b1459bc39dddbe54b1a6dd5b4898f91ec854ce7a24fc5c8f50b19ab8cd811d",
+      "comparedImageSha256": "8e7f672c2bab37665e39930fded1d8f46af5223319326e153aa9ce06db450a40",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when entering and leaving the mosque"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Malik ibn Sa’id narrated from Abu Humayd—or Abu Usayd—who said: The Messenger of Allah, peace and blessings be upon him, said: “When one of you enters the mosque, let him say: O Allah, open for me the gates of Your mercy. When he leaves, let him say: O Allah, I ask You of Your bounty.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Haywah ibn Shurayh said: I met Uqbah ibn Muslim and said to him: I have heard that you narrated from Abd Allah ibn Amr ibn al-As, may Allah be pleased with them both, that when the Prophet, peace and blessings be upon him, entered the mosque, he said: “I seek refuge in Allah the Magnificent, His noble Face and His eternal authority, from Satan the accursed.” He said:"
+        }
+      ]
+    },
+    {
+      "sourcePage": 62,
+      "sourceCandidatePageSha256": "45568ec17afecdd66c5d75952b7e80bd7b1854907fac9097b76f3db2f5c710a2",
+      "comparedImageSha256": "4c56ed1adcac252f435e31280c73b768498630de096ba3f98f78f2cb02a6d3d0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "“Is that all?” I said: “Yes.” He said: When he says that, Satan says: “He is protected from me for the rest of the day.” Narrated by Abu Dawud."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Is that all? (a-qat): the initial hamzah marks a question; qat means enough. Uqbah was asking Haywah: Has only this much of the hadith reached you from me?"
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 63,
+      "sourceCandidatePageSha256": "f79c0127c0bae890efd60360b592e3280f16f0b77d8cd66a062e38e687f616c8",
+      "comparedImageSha256": "bd8bb5ac369d6561f1ad2d1a6405feb949d0e868670500b6b5cf12c747a264ae",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrance at the call to prayer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ata’ ibn Yazid al-Laythi narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When you hear the call, say what the caller says.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Al-Hakim ibn Abd Allah narrated from Amir ibn Sa’d ibn Abi Waqqas, from Sa’d ibn Abi Waqqas, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “Whoever says when he hears the caller: I bear witness that there is no deity except Allah alone, without partner, and that Muhammad is His servant and Messenger. I am content with Allah as Lord, Muhammad as Messenger and Islam as religion—will have his"
+        }
+      ]
+    },
+    {
+      "sourcePage": 64,
+      "sourceCandidatePageSha256": "4637ccd5c50aebfd1581f3bd76c68039dc997d3719da51ff5fc126abf67aefa4",
+      "comparedImageSha256": "31c840cc630161e1caf7fb24d79f6e529654a75948d3292e426d248589e97f80",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "sin forgiven.” Ibn Rumh’s version says: Whoever says when he hears the caller: “And I bear witness.” Qutaybah did not mention the words “And I.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mu’awiyah’s report in al-Bukhari and Umar’s report in Muslim state that at “Come to prayer” and “Come to success,” one says: “There is no power or strength except through Allah.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Jubayr narrated from Abd Allah ibn Amr ibn al-As that he heard the Prophet, peace and blessings be upon him, say: “When you hear the caller, say what he says, then invoke blessings upon me. Whoever invokes one blessing upon me, Allah blesses him ten times for it. Then ask Allah to grant me al-Wasilah: it is a rank in Paradise fitting for only one of Allah’s servants, and I hope"
+        }
+      ]
+    },
+    {
+      "sourcePage": 65,
+      "sourceCandidatePageSha256": "ffeb4c57049bf59becc611087152efc5a01babf7c9947d6365b698d6fb6c9e5b",
+      "comparedImageSha256": "e38b53ff1d94128de4dc85b94f178e4873359bde6c3245ddd57fa841e2672277",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "to be that servant. Whoever asks for al-Wasilah for me will be entitled to intercession.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "The prophetic instruction to invoke blessings upon him is fulfilled by saying: “O Allah, send blessings upon Muhammad and the family of Muhammad as You sent blessings upon Ibrahim and the family of Ibrahim. You are indeed Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad as You blessed Ibrahim and the family of Ibrahim. You are indeed Praiseworthy, Glorious.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Or say: “O Allah, send blessings upon Muhammad and the family of Muhammad as You sent blessings upon the family of Ibrahim. You are indeed Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad as You blessed the family of Ibrahim. You are indeed Praiseworthy, Glorious.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "This formula and the preceding one are in the two Sahih collections through"
+        }
+      ]
+    },
+    {
+      "sourcePage": 66,
+      "sourceCandidatePageSha256": "23cf31c7c1ca48da5f4e2176ef456205cf6d9b449a36190dac9020a27468f058",
+      "comparedImageSha256": "309ff938e62d1cd77cd1a078b9f799dc3f2dbe6eec39071872142c17bbb47927",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "the report of Ka’b ibn Ujrah, may Allah be pleased with him."
+        },
+        {
+          "type": "paragraph",
+          "text": "Or say: “O Allah, send blessings upon Muhammad, his wives and his descendants as You sent blessings upon the family of Ibrahim. Bless Muhammad, his wives and his descendants as You blessed the family of Ibrahim. You are indeed Praiseworthy, Glorious.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "This formula is in the two Sahih collections through the report of Abu Humayd al-Sa’idi, may Allah be pleased with him."
+        },
+        {
+          "type": "paragraph",
+          "text": "Or say: “O Allah, send blessings upon Muhammad, Your servant and Messenger, as You sent blessings upon the family of Ibrahim. Bless Muhammad and the family of Muhammad as You blessed Ibrahim.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "This formula is in al-Bukhari through the report of Abu Sa’id al-Khudri, may Allah be pleased with him."
+        }
+      ]
+    },
+    {
+      "sourcePage": 67,
+      "sourceCandidatePageSha256": "c3800fec26d761e3318644c45a7d0207c11e3d3082a9ed48962e3f354b9fc874",
+      "comparedImageSha256": "a225a55178d5a48767cbedda404501ef3dc90821d58a43f68b01ef4b53a8c802",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Any wording invoking blessings upon the Prophet suffices, such as: “O Allah, send blessings upon Muhammad.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Within prayer, after the testimony, one should confine oneself to the transmitted wording as a precaution in religion and in following the Sunnah."
+        },
+        {
+          "type": "paragraph",
+          "text": "Muhammad ibn al-Munkadir narrated from Jabir ibn Abd Allah, may Allah be pleased with them both, that the Messenger of Allah, peace and blessings be upon him, said: “Whoever says when he hears the call: O Allah, Lord of this perfect call and established prayer, grant Muhammad al-Wasilah and excellence, and raise him to the praised station You have promised him—will be entitled to my intercession on the Day of Resurrection.” Narrated by al-Bukhari."
+        }
+      ]
+    },
+    {
+      "sourcePage": 68,
+      "sourceCandidatePageSha256": "22adcaafd3dc72e59772ae8f3548cb205af5a5ce4b6fcb7ae2d905febf1ed8b1",
+      "comparedImageSha256": "33d7e07b5eae08a64a27ab8b3236316e04d7e5347e95e8f8e75863bfecf99310",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrance in prayer"
+        },
+        {
+          "type": "heading",
+          "text": "Opening supplication"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Zur’ah said: Abu Hurayrah, may Allah be pleased with him, narrated to us: The Messenger of Allah, peace and blessings be upon him, would pause silently between the opening proclamation of greatness and the recitation—I think he said briefly. I said: “May my father and mother be sacrificed for you, O Messenger of Allah! During your silence between the proclamation and recitation, what do you say?” He said: “I say: O Allah, put distance between me and my sins as You have put distance between east and west. O Allah, cleanse me of sins as a white garment is cleansed of dirt. O Allah, wash away my sins with water, snow and hail.” Narrated by al-Bukhari and Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 69,
+      "sourceCandidatePageSha256": "cb55f085b5020ca8b0625ba0df5a42ee0b6c6c4028db7fc602b50bef44243176",
+      "comparedImageSha256": "9af91135ca41c721685d9e71ba3209bcff87edc38e0429fd895310d870c1f321",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Briefly (hunayyah): also hunayhah, a diminutive of hanah, a little of something.",
+            "Put distance, cleanse me, wash away: these supplications may refer to time—distancing for the future, cleansing for the present and washing for the past."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman al-A’raj narrated from Ubayd Allah ibn Abi Rafi’, from Ali ibn Abi Talib, may Allah be pleased with him, that when the Messenger of Allah, peace and blessings be upon him, stood for prayer, he said: “I turn my face to the One who originated the heavens and earth, inclining to truth, and I am not among those who associate partners with Allah. My prayer, sacrifice, life and death belong to Allah, Lord of all worlds, without partner. This I have been commanded, and I am among the Muslims. O Allah, You are the Sovereign; there is no deity except You. You are my Lord and I am Your servant. I have wronged myself and acknowledge my sin, so forgive all my sins; none forgives sins except You. Guide me to the best character; none guides to its best except You."
+        }
+      ]
+    },
+    {
+      "sourcePage": 70,
+      "sourceCandidatePageSha256": "7c56230f990cdbc000af23c7d7db9c9fd7ce6123594f76500a622f35ff456100",
+      "comparedImageSha256": "a9602e83ccace4e131149e4dba4cb63ddf749d7b67695381c0d89a695641bf11",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Turn its bad qualities away from me; none turns them away except You. I remain at Your service and in obedience to You. All good is in Your hands, and evil is not attributed to You. I exist through You and return to You. Blessed and exalted are You. I seek Your forgiveness and repent to You.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "At Your service (labbayk): the root means staying in a place. The meaning is: I remain in Your obedience continually, with sincerity and love.",
+            "In obedience to You (sa’dayk): grant us happiness and aid repeatedly; or, continually assisting Your command and following Your religion."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abdah ibn Abi Lubabah narrated that Umar ibn al-Khattab, may Allah be pleased with him, would recite these words aloud: “Glory and praise be to You, O Allah. Blessed is Your Name, exalted is Your majesty, and there is no deity besides You.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Razzaq’s Musannaf relates through Ikrimah ibn Khalid that Umar, may Allah be pleased with him, would teach people that when"
+        }
+      ]
+    },
+    {
+      "sourcePage": 71,
+      "sourceCandidatePageSha256": "82a04a43d6316f019d4ad2088c057b5a91b39e64e2c5d4f412fb1b6fe4155206",
+      "comparedImageSha256": "1970bbab0a03ffb88531f0550a024f9d5148a61ba7d463460722f1235ad8e483",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "a man stood for prayer, he should say before reciting: “Glory and praise be to You, O Allah. Blessed is Your Name, exalted is Your majesty, and there is no deity besides You.”"
+        },
+        {
+          "type": "list",
+          "items": ["Your majesty (jadduk): Your greatness, glory and freedom from need."]
+        },
+        {
+          "type": "paragraph",
+          "text": "Awn ibn Abd Allah ibn Utbah narrated from Ibn Umar, may Allah be pleased with them both, who said: While we were praying with the Messenger of Allah, peace and blessings be upon him, a man among the people said: “Allah is greatest indeed; all praise is due to Allah abundantly; glory be to Allah morning and evening.” The Messenger of Allah, peace and blessings be upon him, asked: “Who said those words?” A man said: “I did, O Messenger of Allah.” He said: “I marvelled at them! The gates of heaven were opened for them.” Ibn Umar said: I have never left them since hearing the Messenger of Allah, peace and blessings be upon him, say that. Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": ["Morning and evening: at the beginning and end of the day."]
+        }
+      ]
+    },
+    {
+      "sourcePage": 72,
+      "sourceCandidatePageSha256": "4f99fc9ab62b03dc22b4105101cd1d38b57443cb683ca4cf27f461d33f8e10ac",
+      "comparedImageSha256": "3819c3906388f7db25d77f40c603c8a45a2997b782adff72ed68643ad49ef4c8",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hammad ibn Salamah narrated: Qatadah ibn Di’amah, Thabit al-Bunani and Humayd al-Tawil informed us, from Anas, may Allah be pleased with him, that a man came and joined the row, out of breath, saying: “All praise is due to Allah, abundant, good and blessed praise.” When the Messenger of Allah, peace and blessings be upon him, completed his prayer, he asked: “Which of you spoke those words?” The people were silent. He asked: “Which of you spoke them? He said nothing wrong.” A man said: “I came out of breath and said them.” He said: “I saw twelve angels racing to be the one to raise them up.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Out of breath: his breathing troubled and hurried him because he had rushed intensely to prayer.",
+            "They were silent (aramma): they remained silent and did not answer. Another reading is azama, with zay and a single mim, with the same meaning; azm means refraining from food and speech.",
+            "Racing: competing and hurrying towards them."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 73,
+      "sourceCandidatePageSha256": "cce4aadbbc541ba29ea9960d083104dbe41f2e8e2b175c3c126a8b0eabc38a77",
+      "comparedImageSha256": "d6835ad56f4aa363f37085b4878b0958e67b29bb22a0787dff84bda85d10a498",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tawus narrated from Ibn Abbas, may Allah be pleased with them both: When the Prophet, peace and blessings be upon him, rose at night for voluntary prayer, he said: “O Allah, to You belongs all praise. You are the Light of the heavens, earth and all within them. To You belongs all praise. You are the Sustainer of the heavens, earth and all within them. To You belongs all praise. You are the Truth; Your promise is true; Your word is true; meeting You is true; Paradise is true; the Fire is true; the Hour is true; the prophets are true; and Muhammad is true. O Allah, to You I submit, in You I trust, in You I believe, to You I turn, through You I dispute and to You I seek judgment. Forgive what I have done before and what I have yet to do, what I have concealed and what I have made public. You bring forward and defer. There is no deity except You—or, there is no deity besides You.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sustainer (qayyim), also qayyam in another version: self-subsisting and sustaining His creatures, maintaining them through His governance and care."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 74,
+      "sourceCandidatePageSha256": "a390bdb6fa7a1cda6f84225fe7fad4fd321862003b2b68c38f4671a76c342439",
+      "comparedImageSha256": "3480ef4350edf997380ff7f2c7be039fddd9b0c4996cbd367695428ff7f8076a",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Yahya ibn Abi Kathir narrated: Abu Salamah ibn Abd al-Rahman ibn Awf told me: I asked Aishah, Mother of the Believers, may Allah be pleased with her: “With what did Allah’s Prophet, peace and blessings be upon him, open his prayer when he rose at night?” She said: When he rose at night, he opened his prayer with: “O Allah, Lord of Jibril, Mika’il and Israfil, Originator of the heavens and earth, Knower of the unseen and the seen, You judge between Your servants concerning their differences. By Your permission, guide me to the truth concerning which there is disagreement. You guide whom You will to a straight path.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 75,
+      "sourceCandidatePageSha256": "5e1f74503888b59e83a9b371fc99ac3870f7662a2acf412200cb71d5c7b96462",
+      "comparedImageSha256": "50473259570e83329430db0548319273600285fbf257ab5de5f10d6568f3d080",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication while bowing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Silah ibn Zufar narrated from Hudhayfah, may Allah be pleased with him, who said: I prayed with the Prophet, peace and blessings be upon him, one night. He began al-Baqarah … then bowed and kept saying: “Glory be to my Lord, the Magnificent.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Masruq narrated from Aishah, may Allah be pleased with her, who said: The Prophet, peace and blessings be upon him, often said while bowing and prostrating: “Glory and praise be to You, O Allah, our Lord. O Allah, forgive me,” putting the Quran into practice. Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Putting the Quran into practice: obeying Allah’s command in His words:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["110:3", 1, 7]],
+          "meaning": {
+            "ref": "110:3",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Mutarrif ibn Abd Allah ibn al-Shikhkhir reported that Aishah, may Allah be pleased with her, told him that the Messenger of Allah, peace and blessings be upon him, used to"
+        }
+      ]
+    },
+    {
+      "sourcePage": 76,
+      "sourceCandidatePageSha256": "63fb905c9d452ed1c52079cdcc640638f8409248825ece3deb21ea7651912476",
+      "comparedImageSha256": "f971535cab7590cc9caf6b79a07d86fa7b68aa021e9d25bec657baade2cc4d51",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "say while bowing and prostrating: “All-Glorious, All-Holy, Lord of the angels and the Spirit.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "All-Glorious, All-Holy (Subbuh, Quddus): the One glorified and sanctified. Subbuh means free and clear of every deficiency and fault. Quddus means purified and exalted above everything unfitting for Him, blessed and exalted is He.",
+            "The Spirit: it is said to be a mighty angel; it may be Jibril, peace be upon him; or creatures whom the angels cannot see, just as we cannot see the angels. Allah knows best."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Asim ibn Humayd narrated from Awf ibn Malik al-Ashja’i, may Allah be pleased with him, who said: I stood in prayer with the Messenger of Allah, peace and blessings be upon him, one night. He stood reciting Surat al-Baqarah. At every verse of mercy he paused and asked, and at every verse of punishment he paused and sought refuge. Then he bowed for as long as he had stood, saying while bowing: “Glory be to the Possessor of irresistible power, sovereignty, grandeur and greatness.” Narrated by Ahmad, Abu Dawud and an-Nasa’i."
+        }
+      ]
+    },
+    {
+      "sourcePage": 77,
+      "sourceCandidatePageSha256": "912f4c1db51bdd362e321a3b6bfe499a9e2bfbc45b5af86502ff4e099396250e",
+      "comparedImageSha256": "5ecff1ce53390863b17afc39622945b4c244639f4cb62c85eb7880f8abf2e8be",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Irresistible power (jabarut): an intensive form from overpowering, subduing and prevailing.",
+            "Sovereignty (malakut): an intensive form from outward and inward dominion."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman al-A’raj narrated from Ubayd Allah ibn Abi Rafi’, from Ali ibn Abi Talib, may Allah be pleased with him, concerning the Messenger of Allah, peace and blessings be upon him: “… When he bowed, he said: O Allah, to You I bow, in You I believe and to You I submit. My hearing, sight, brain, bones and sinews humble themselves before You.” Narrated by Muslim."
+        },
+        {
+          "type": "heading",
+          "text": "Supplication when rising from bowing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Four prophetic formulas of praise to Allah Most High are established for this position:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "First: “Our Lord, to You belongs all praise.” Narrated by al-Bukhari and Muslim.",
+            "Second: “Our Lord, and to You belongs all praise.” Narrated by al-Bukhari and Muslim."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 78,
+      "sourceCandidatePageSha256": "74d301036aaffd7d4eb1f55b8699ce40200de43e2c7a9c1986b1a32e73216ffd",
+      "comparedImageSha256": "5d9daf139b16e26a2c2b23a24a6a302d42ced58c02794b551fd7aa60707b5538",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Third: “O Allah, our Lord, to You belongs all praise.” Narrated by al-Bukhari and Muslim.",
+            "Fourth: “O Allah, our Lord, and to You belongs all praise.” Narrated by al-Bukhari."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The completion of the remembrance in this position appears in the following reports:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ali ibn Yahya ibn Khallad al-Zuraqi narrated from his father, from Rifa’ah ibn Rafi’ al-Zuraqi, may Allah be pleased with him, who said: One day we were praying behind the Prophet, peace and blessings be upon him. When he raised his head from bowing, he said: “Allah hears whoever praises Him.” A man behind him said: “Our Lord, and to You belongs all praise, abundant, good and blessed praise.” After finishing, he asked: “Who spoke?” The man said: “I did.” He said: “I saw over thirty angels racing to be the first to record it.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman al-A’raj also narrated from Ubayd"
+        }
+      ]
+    },
+    {
+      "sourcePage": 79,
+      "sourceCandidatePageSha256": "4c484c4e6ee6f405efd2b4778700aac0cf2a0b50cbca659b4341fe7e226f5fda",
+      "comparedImageSha256": "2550ba68b09a7f710cdc8f2067276fb9e883b41072d5b580ad6c816ad2ce4973",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Allah ibn Abi Rafi’, from Ali ibn Abi Talib, may Allah be pleased with him, concerning the Messenger of Allah, peace and blessings be upon him: “… When he rose, he said: O Allah, our Lord, to You belongs all praise, filling the heavens, filling the earth, filling what is between them and filling whatever else You will.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Qaza’ah ibn Yahya narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, raised his head from bowing, he said: “Our Lord, to You belongs all praise, filling the heavens and earth and whatever else You will. You are worthy of praise and glory—the truest thing a servant has said, and we are all Your servants. O Allah, none can withhold what You give or give what You withhold, and no possessor of worldly fortune can benefit from his fortune against You.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "The truest thing a servant has said: praising and glorifying Allah, including affirming His oneness, is the most truthful and firmly established thing a servant says."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 80,
+      "sourceCandidatePageSha256": "f924a12bae7168e93c394db486e2be9fcfe14db3d066ae1c697aa5d690862eb2",
+      "comparedImageSha256": "691ae5c75e1397c224f4df42847d0d797c041cd6c34d45c1820e7339c0d65fec",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hudhayfah, may Allah be pleased with him, narrated that he prayed with the Messenger of Allah, peace and blessings be upon him, one night. The report includes: When he raised his head from bowing, he said: “To my Lord belongs all praise; to my Lord belongs all praise …”—the rest of the hadith. Narrated by Ahmad, Abu Dawud and an-Nasa’i."
+        },
+        {
+          "type": "heading",
+          "text": "Supplication while prostrating"
+        },
+        {
+          "type": "paragraph",
+          "text": "Silah ibn Zufar narrated from Hudhayfah, may Allah be pleased with him, who said: I prayed with the Prophet, peace and blessings be upon him, one night. He began al-Baqarah … then prostrated and said: “Glory be to my Lord, the Most High.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Masruq narrated from Aishah, may Allah be pleased with her, who said: The Prophet, peace and blessings be upon him, often said while bowing and prostrating: “Glory and praise be to You, O Allah, our Lord. O Allah, forgive me,” putting the Quran into practice. Narrated by al-Bukhari and Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 81,
+      "sourceCandidatePageSha256": "d910e8974ec613f11453f80cf30c72e798e2a38a42fb94df1d00e4586af7d25a",
+      "comparedImageSha256": "60c68bef1ac52a00e0c72b7dc542ea41288752fd74d7e226858dd52eb853a5e4",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mutarrif ibn Abd Allah ibn al-Shikhkhir reported that Aishah, may Allah be pleased with her, told him that the Messenger of Allah, peace and blessings be upon him, said while bowing and prostrating: “All-Glorious, All-Holy, Lord of the angels and the Spirit.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Asim ibn Humayd narrated from Awf ibn Malik al-Ashja’i, may Allah be pleased with him, who said: I stood in prayer with the Messenger of Allah, peace and blessings be upon him, one night. He stood reciting Surat al-Baqarah. At every verse of mercy he paused and asked, and at every verse of punishment he paused and sought refuge. Then he prostrated for as long as he had stood, saying in prostration: “Glory be to the Possessor of irresistible power, sovereignty, grandeur and greatness.” Narrated by Ahmad, Abu Dawud and an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman al-A’raj narrated from Ubayd Allah ibn Abi Rafi’, from Ali ibn Abi Talib, may Allah be pleased with him,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 82,
+      "sourceCandidatePageSha256": "4bb02486b606c668b9992fda8a578ccebf618f96543d5e76b38f072bb888b65a",
+      "comparedImageSha256": "335f8f143ed31a226a4f73d834fec647405b781b57650545c8e7d90166106c3b",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "concerning the Messenger of Allah, peace and blessings be upon him: “… When he prostrated, he said: O Allah, to You I prostrate, in You I believe and to You I submit. My face prostrates to the One who created and shaped it and opened its hearing and sight. Blessed is Allah, the best of creators.” Narrated by Muslim."
+        },
+        {
+          "type": "heading",
+          "text": "Supplication while sitting between the two prostrations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hudhayfah, may Allah be pleased with him, narrated that he came to the Prophet, peace and blessings be upon him, and stood beside him. He said: “… Between the two prostrations he would say: My Lord, forgive me; my Lord, forgive me.” Narrated by Ahmad and the four Sunan compilers except at-Tirmidhi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa’id ibn Jubayr narrated from Ibn Abbas, may Allah be pleased with them both, who said: Between the two prostrations the Prophet, peace and blessings be upon him, would say: “O Allah, forgive me, have mercy on me, grant me well-being, guide me and provide for me.” Narrated by Abu Dawud; this is his wording."
+        }
+      ]
+    },
+    {
+      "sourcePage": 83,
+      "sourceCandidatePageSha256": "957a1d4a051cfcb5cd005fc709b7a0532ee42b36289f38bc06e0e884d5c6beb8",
+      "comparedImageSha256": "caa57cb736a7379eb4bcf9a6001253dd1c6560cc5ab3b2b19cf157a8c973910e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At-Tirmidhi narrated it with the wording: “O Allah, forgive me, have mercy on me, restore me, guide me and provide for me.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibn Majah narrated it with the wording: “My Lord, forgive me, have mercy on me, restore me, provide for me and raise me.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ahmad narrated it with the wording: “My Lord, forgive me, have mercy on me, raise me, provide for me and guide me.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Al-Bazzar narrated it with the wording: “My Lord, forgive me, have mercy on me, guide me, protect me and grant me well-being”—or words to that effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "Taken together, the transmitted requests in this position are eight: “O Allah, forgive me, have mercy on me, restore me, guide me, provide for me, grant me well-being, raise me and protect me.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 84,
+      "sourceCandidatePageSha256": "06706eea6c00c8569b87c4df1d6bec236b1cde4b3a6bbcbcdf7026708bf00c9b",
+      "comparedImageSha256": "2b3581ae7b5a729594df426569c4c86a48603fb51140a21c9a808d03dcdf4fd9",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The testimony while seated (tashahhud)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Shaqiq ibn Salamah said: Abd Allah ibn Mas’ud, may Allah be pleased with him, said: When we prayed behind the Prophet, peace and blessings be upon him, we would say: “Peace be upon Jibril and Mika’il; peace be upon so-and-so and so-and-so.” The Messenger of Allah, peace and blessings be upon him, turned to us and said: “Allah is Peace. When one of you prays, let him say: All greetings, prayers and good things belong to Allah. Peace be upon you, O Prophet, and Allah’s mercy and blessings. Peace be upon us and Allah’s righteous servants. When you say that, it reaches every righteous servant of Allah in heaven and earth. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is His servant and Messenger.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa’id ibn Jubayr and Tawus narrated from Ibn"
+        }
+      ]
+    },
+    {
+      "sourcePage": 85,
+      "sourceCandidatePageSha256": "12e0c1dc3373dc73772d3428e0c1c7ed595d16ce08a9e5bf132e68aedc7e8920",
+      "comparedImageSha256": "66cb590929350d0ccf1dd4e85fcb83b01ebed744671e4a7e62a127a9d7072abf",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Abbas, may Allah be pleased with them both, who said: The Messenger of Allah, peace and blessings be upon him, taught us the testimony just as he taught us a surah of the Quran. He would say: “All blessed greetings, prayers and good things belong to Allah. Peace be upon you, O Prophet, and Allah’s mercy and blessings. Peace be upon us and Allah’s righteous servants. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is Allah’s Messenger.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hittan ibn Abd Allah al-Raqashi said: I prayed a prayer with Abu Musa al-Ash’ari, may Allah be pleased with him … “When sitting, let the first words one of you says be: All greetings, good things and prayers belong to Allah. Peace be upon you, O Prophet, and Allah’s mercy and blessings. Peace be upon us and Allah’s righteous servants. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is His servant and Messenger.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 86,
+      "sourceCandidatePageSha256": "f81fb153314a8b2b5426bb1e83798089608d2e87eaf6f30aea0f99012151fd67",
+      "comparedImageSha256": "dbbf416e858b8ee1a0ed3e8f1d344cee64aa94091a9599e7248cf62bd22371f4",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Invoking blessings upon the Prophet after the testimony"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Abi Layla said: Ka’b ibn Ujrah, may Allah be pleased with him, met me and said: “Shall I give you a gift I heard from the Prophet, peace and blessings be upon him?” I said: “Yes, give it to me.” He said: We asked the Messenger of Allah, peace and blessings be upon him: “O Messenger of Allah, how should we invoke blessings upon you, the people of the household? Allah has taught us how to greet you with peace.” He said: “Say: O Allah, send blessings upon Muhammad and the family of Muhammad as You sent blessings upon Ibrahim and the family of Ibrahim. You are indeed Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad as You blessed Ibrahim and the family of Ibrahim. You are indeed Praiseworthy, Glorious.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another wording in both collections says: “O Allah, send blessings upon Muhammad and the family of Muhammad as You sent blessings upon the family of Ibrahim. You are indeed Praiseworthy,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 87,
+      "sourceCandidatePageSha256": "09cf401844cbf92e8d7c29c16f50f92905517dee92c35ceeea62a0239b6f224c",
+      "comparedImageSha256": "23f379c3972796f397a133a2e57f4b0a7ac6b8451f201a885ae7a614bcf5002b",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Glorious. O Allah, bless Muhammad and the family of Muhammad as You blessed the family of Ibrahim. You are indeed Praiseworthy, Glorious.”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Send blessings upon Muhammad: Allah’s blessing upon His Prophet is His praising him in the highest assembly."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Amr ibn Sulaym al-Zuraqi reported: Abu Humayd al-Sa’idi, may Allah be pleased with him, told me that they asked: “O Messenger of Allah, how should we invoke blessings upon you?” The Messenger of Allah, peace and blessings be upon him, said: “Say: O Allah, send blessings upon Muhammad, his wives and his descendants as You sent blessings upon the family of Ibrahim. Bless Muhammad, his wives and his descendants as You blessed the family of Ibrahim. You are indeed Praiseworthy, Glorious.” Narrated by al-Bukhari and Muslim; this is al-Bukhari’s wording. Muslim adds “and upon his wives” in both places."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn Khabbab narrated from Abu Sa’id"
+        }
+      ]
+    },
+    {
+      "sourcePage": 88,
+      "sourceCandidatePageSha256": "b11ecac68f9687e9c3e8ad0b0af44ba566d2a55708929d8339d04055957edc8b",
+      "comparedImageSha256": "66d3a8eb9fa77de9e67bc3283c373c0d29287168d8683ba354fe0ff6c242f6be",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "al-Khudri, may Allah be pleased with him, who said: We said: “O Messenger of Allah, this is the greeting of peace; how should we invoke blessings upon you?” He said: “Say: O Allah, send blessings upon Muhammad, Your servant and Messenger, as You sent blessings upon the family of Ibrahim. Bless Muhammad and the family of Muhammad as You blessed Ibrahim.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another wording in al-Bukhari says: “O Allah, send blessings upon Muhammad, Your servant and Messenger, as You sent blessings upon Ibrahim. Bless Muhammad and the family of Muhammad as You blessed Ibrahim and the family of Ibrahim.”"
+        },
+        {
+          "type": "heading",
+          "text": "Supplication after the final testimony, before the greeting of peace"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Salamah narrated from Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: “When one of you recites the testimony, let him seek refuge in Allah from four things, saying: O Allah, I seek refuge in You"
+        }
+      ]
+    },
+    {
+      "sourcePage": 89,
+      "sourceCandidatePageSha256": "9607fd944e57e2724ed88c921f92a49051138c549e995ccd80db35f31c266366",
+      "comparedImageSha256": "1066be715996099d80d4028c8a6fd6ac3af0a33dd4abd8b2ad940c58b4bc9ccf",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "from the punishment of Hell, the punishment of the grave, the trial of life and death and the evil of the trial of the False Messiah.” Narrated by al-Bukhari and Muslim; this is Muslim’s wording. A wording in an-Nasa’i says: “Then he supplicates for himself as he wishes.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Urwah ibn al-Zubayr reported that Aishah, wife of the Prophet, peace and blessings be upon him, told him that the Messenger of Allah, peace and blessings be upon him, used to supplicate in prayer: “O Allah, I seek refuge in You from the punishment of the grave. I seek refuge in You from the trial of the False Messiah. I seek refuge in You from the trial of life and the trial of death. O Allah, I seek refuge in You from sin and debt.” Someone asked: “How often you seek refuge from debt!” He said: “When a man falls into debt, he speaks and lies, and promises and breaks his promise.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn Amr narrated from Abu Bakr"
+        }
+      ]
+    },
+    {
+      "sourcePage": 90,
+      "sourceCandidatePageSha256": "5c1c243e0b25bf76e70529338c68929825f79c95c91a58c0ffdfb77948f1a467",
+      "comparedImageSha256": "488cdbdcb4083af2467b5b5491e018a12e6870068ae1b7886d50a512343dcfe7",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "al-Siddiq, may Allah be pleased with him, that he said to the Messenger of Allah, peace and blessings be upon him: “Teach me a supplication to use in my prayer.” He said: “Say: O Allah, I have greatly wronged myself, and none forgives sins except You. Grant me forgiveness from Yourself and have mercy on me. You are indeed the Forgiving, the Merciful.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ata’ ibn al-Sa’ib narrated from his father, who said: Ammar ibn Yasir led us in a prayer and made it brief. Some people said to him: “You made the prayer light—or brief.” He said: “Even so, I used supplications in it that I heard from the Messenger of Allah, peace and blessings be upon him.” When he rose, a man followed him—it was my father, though he referred to himself indirectly—and asked about the supplication. He returned and told the people: “O Allah, by Your knowledge of the unseen and Your power over creation, keep me alive as long as You know"
+        }
+      ]
+    },
+    {
+      "sourcePage": 91,
+      "sourceCandidatePageSha256": "186387141f4c105c127c50d28257607b002ac14d182498dc4d75f15d5ad21f40",
+      "comparedImageSha256": "03e308da2766205b7ff7802aa4b28fb41e8dfc33ac5b39bd72fd59350a698ebe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "life to be better for me, and cause me to die when You know death to be better for me. O Allah, I ask You for fear of You in private and public, truthful speech in contentment and anger, moderation in poverty and wealth, bliss that does not run out, delight that never ends, contentment after Your decree and a cool, pleasant life after death. I ask You for the delight of looking upon Your Face and longing to meet You, without harmful adversity or misleading trial. O Allah, adorn us with faith’s adornment and make us rightly guided guides.” Narrated by an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Abd al-Rahman al-Hubuli narrated from al-Sunabihi, from Mu’adh ibn Jabal, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, took his hand and said: “O Mu’adh, by Allah, I"
+        }
+      ]
+    },
+    {
+      "sourcePage": 92,
+      "sourceCandidatePageSha256": "022cad855d393787f235fd423ff623455c0174f0c6261091eab8e6b1c2b1dba4",
+      "comparedImageSha256": "ad27f8e077ac2c73caabac2c1900ccb8408b14023adeac03c4abd579abe98f24",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "love you.” He said: “I advise you, O Mu’adh: never omit saying at the end of every prayer: O Allah, help me to remember You, thank You and worship You well.” Mu’adh advised al-Sunabihi to do this, and al-Sunabihi advised Abu Abd al-Rahman. Narrated by Ahmad, Abu Dawud and an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman al-A’raj narrated from Ubayd Allah ibn Abi Rafi’, from Ali ibn Abi Talib, may Allah be pleased with him, that when the Messenger of Allah, peace and blessings be upon him, stood for prayer … the hadith continues, then says: Among the last things he said between the testimony and greeting of peace was: “O Allah, forgive what I have done before and what I have yet to do, what I have concealed and what I have made public, my excesses and what You know better than I. You bring forward and defer. There is no deity except You.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 93,
+      "sourceCandidatePageSha256": "8cc1d13a08b2582acd9fbc7400e220fac19a7893251c2422eee13cbf613bd0ae",
+      "comparedImageSha256": "7157da5339f095577d9625b289320afd416d77332736d415697c13c8cfd989d3",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrances after the greeting of peace ending prayer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Asma’ narrated from Thawban, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, finished his prayer, he sought forgiveness three times and said: “O Allah, You are Peace and from You comes peace. Blessed are You, Possessor of majesty and honour.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aishah, may Allah be pleased with her, said: After giving the greeting of peace, the Prophet, peace and blessings be upon him, sat only as long as it took to say: “O Allah, You are Peace and from You comes peace. Blessed are You, Possessor of majesty and honour.” Another version says: “O Possessor of majesty and honour.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Warrad, secretary of al-Mughirah ibn Shu’bah, said: Al-Mughirah ibn Shu’bah dictated to me in a letter to Mu’awiyah that after every obligatory prayer the Prophet, peace and blessings be upon him, would say:"
+        }
+      ]
+    },
+    {
+      "sourcePage": 94,
+      "sourceCandidatePageSha256": "90ef6f067744bf291d6e39224c47e4d8cf3342626fddd1238cce42b296d55e55",
+      "comparedImageSha256": "4a9b94f5288aa8509de5aa9d0b9dadecb72c9bce21eb341d34ecfd622eff1b30",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "“There is no deity except Allah alone, without partner. To Him belongs all dominion and all praise, and He is able to do all things. O Allah, none can withhold what You give or give what You withhold, and no possessor of worldly fortune can benefit from his fortune against You.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "A version in al-Bukhari places “three times” after “and He is able to do all things.”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "No possessor of fortune can benefit from his fortune against You: a wealthy, fortunate person’s wealth does not avail him against You."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu al-Zubayr said: At the end of each prayer, upon giving the greeting of peace, Ibn al-Zubayr would say: “There is no deity except Allah alone, without partner. To Him belongs all dominion and all praise, and He is able to do all things. There is no power or strength except through Allah. There is no deity except Allah, and we worship none but Him. His are all favour, bounty and good praise. There is no deity except Allah, making our religion sincerely His, even if"
+        }
+      ]
+    },
+    {
+      "sourcePage": 95,
+      "sourceCandidatePageSha256": "6712b810298fdf685af7739dd30494680e491f180d55a4123c42e012d20d35bc",
+      "comparedImageSha256": "82c02fd49896d41de4337d71322c196fd6c78deb92ae3743aa8e2f88b721d8be",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "the disbelievers dislike it.” He said: The Messenger of Allah, peace and blessings be upon him, used to proclaim Allah’s oneness with these words after every prayer. Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ubayd ibn al-Bara’ narrated from al-Bara’, may Allah be pleased with him, who said: When we prayed behind the Messenger of Allah, peace and blessings be upon him, we liked to be on his right so that he would turn his face towards us. He said: I heard him say: “My Lord, protect me from Your punishment on the day You resurrect—or gather—Your servants.” Narrated by Muslim."
+        },
+        {
+          "type": "heading",
+          "text": "Glorification, praise and proclamation of greatness after prayer"
+        },
+        {
+          "type": "paragraph",
+          "text": "“Glory be to Allah,” “All praise is due to Allah” and “Allah is greatest”—thirty-three times; then, to complete a hundred: “There is no deity except Allah alone, without partner. To Him belongs all dominion and all praise, and He is able to do all things.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 96,
+      "sourceCandidatePageSha256": "d9f3716be5be64368dfd470ee3933fcb3ae838d346d58eb449bfb0871cbd8c90",
+      "comparedImageSha256": "87e8c067822c62030b67904e1c131fc1e722b48744f45e848525b086b34b74e4",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One may combine the glorification, praise and proclamation of greatness, or say each separately."
+        },
+        {
+          "type": "list",
+          "items": [
+            "“Glory be to Allah” thirty-three times, “All praise is due to Allah” thirty-three times and “Allah is greatest” thirty-four times. Narrated by Muslim.",
+            "“Glory be to Allah” twenty-five times, “All praise is due to Allah” twenty-five times, “Allah is greatest” twenty-five times and “There is no deity except Allah” twenty-five times. Narrated by Ahmad, an-Nasa’i and at-Tirmidhi.",
+            "“Glory be to Allah” ten times, “All praise is due to Allah” ten times and “Allah is greatest” ten times. Narrated by al-Bukhari and Muslim."
+          ]
+        },
+        {
+          "type": "quran",
+          "ranges": [["112:1", 1, 4]],
+          "meaning": {
+            "ref": "112:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["112:2", 1, 2]],
+          "meaning": {
+            "ref": "112:2",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["112:3", 1, 4]],
+          "meaning": {
+            "ref": "112:3",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["112:4", 1, 4]],
+          "meaning": {
+            "ref": "112:4",
+            "mode": "excerpt",
+            "start": "Nor is there",
+            "end": "to Him"
+          },
+          "translationNote": "The Arabic verse continues with its final word on the next original page. The English meaning uses its natural word order across that boundary."
+        }
+      ]
+    },
+    {
+      "sourcePage": 97,
+      "sourceCandidatePageSha256": "6a464d78ab85e0ef226e2ba7ba4af62d45551dc9625feaa6667ed8895471b403",
+      "comparedImageSha256": "3b76512eeacbaa6cbfdfb7ae570edfe8c42396d10fa00e2dc3797b8130ba108f",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["112:4", 5, 5]],
+          "meaning": {
+            "ref": "112:4",
+            "mode": "excerpt",
+            "start": "any equivalent",
+            "end": "equivalent.\""
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Narrated by the five compilers except Ibn Majah."
+        },
+        {
+          "type": "quran",
+          "ranges": [["113:1", 1, 4]],
+          "meaning": {
+            "ref": "113:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["113:2", 1, 4]],
+          "meaning": {
+            "ref": "113:2",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["113:3", 1, 5]],
+          "meaning": {
+            "ref": "113:3",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["113:4", 1, 5]],
+          "meaning": {
+            "ref": "113:4",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["113:5", 1, 5]],
+          "meaning": {
+            "ref": "113:5",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Narrated by the five compilers except Ibn Majah."
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:1", 1, 4]],
+          "meaning": {
+            "ref": "114:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:2", 1, 2]],
+          "meaning": {
+            "ref": "114:2",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:3", 1, 2]],
+          "meaning": {
+            "ref": "114:3",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:4", 1, 4]],
+          "meaning": {
+            "ref": "114:4",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:5", 1, 5]],
+          "meaning": {
+            "ref": "114:5",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["114:6", 1, 3]],
+          "meaning": {
+            "ref": "114:6",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Narrated by the five compilers except Ibn Majah."
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:255", 1, 31]],
+          "meaning": {
+            "ref": "2:255",
+            "mode": "excerpt",
+            "start": "Allah -",
+            "end": "and what will be"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 98,
+      "sourceCandidatePageSha256": "476ebce24e55ce51e0e8d13c39d340fd2ce4d97ff24d5737546d4c67e44a1a43",
+      "comparedImageSha256": "4f0a5ae86271a594e6dcf8a0cedabbb7055da6ced1ae7aec3fdb5cc14dd4d15d",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["2:255", 32, 50]],
+          "meaning": {
+            "ref": "2:255",
+            "mode": "excerpt",
+            "start": "after them,",
+            "end": "the Most Great."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Narrated by an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "“There is no deity except Allah alone, without partner. To Him belongs all dominion and all praise. He gives life and causes death, and He is able to do all things”—ten times after the sunset and dawn prayers. Narrated by Ahmad and at-Tirmidhi."
+        },
+        {
+          "type": "heading",
+          "text": "Glorification after witr"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa’id ibn Abd al-Rahman ibn Abza narrated from his father, from Ubayy ibn Ka’b, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, prayed witr in three units … When he finished, he said: “Glory be to the Sovereign, the All-Holy”—three times, prolonging the last. Narrated by an-Nasa’i."
+        }
+      ]
+    },
+    {
+      "sourcePage": 99,
+      "sourceCandidatePageSha256": "92403057899796821d811a205d4ede039355c5f00efd9000a6160f65ffc0b6cc",
+      "comparedImageSha256": "bcd2dc75294aafc9be0a905a0b024fc48b7a5b662849012a8d32321dc12b6d18",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ahmad and an-Nasa’i also relate from Abd al-Rahman ibn Abza, attributed to the Prophet: “And he raises his voice on the third.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 100,
+      "sourceCandidatePageSha256": "0b36aba22bc781c716a234ff088ec93d17f55110f4d310a49741aa60f87cbf60",
+      "comparedImageSha256": "631cae04f0a8aa5deddbed5b640a4e6670f86db01add16db04a1d81e7301b5ec",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What to say when eating"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wahb ibn Kaysan reported that he heard Umar ibn Abi Salamah, may Allah be pleased with him, say: I was a boy in the care of the Messenger of Allah, peace and blessings be upon him, and my hand wandered around the dish. The Messenger of Allah, peace and blessings be upon him, said to me: “Boy, mention Allah’s Name, eat with your right hand and eat from what is nearest you.” That has remained my way of eating ever since. Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Wandered: moved lightly, taking from every side.",
+            "Dish (sahfah): a vessel holding enough to satisfy five people."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd Allah ibn Ubayd ibn Umayr narrated from Aishah, may Allah be pleased with her, that the Prophet, peace and blessings be upon him, was eating with six Companions. A Bedouin came and ate it in two mouthfuls."
+        }
+      ]
+    },
+    {
+      "sourcePage": 101,
+      "sourceCandidatePageSha256": "a8434437ac649ebae96c80bf88ae76d18ea29618341ffa1349752dd9b69e7402",
+      "comparedImageSha256": "639af3473857c53db469f4d25fde15f215d599cbe482fcb8c24ef3dcd86f5726",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Prophet, peace and blessings be upon him, said: “Had he mentioned Allah’s Name, it would have sufficed you. When one of you eats, let him mention Allah’s Name. If he forgets to mention Allah’s Name at the start, let him say: In Allah’s Name, its beginning and its end.” Narrated by Ahmad and the four Sunan compilers."
+        },
+        {
+          "type": "paragraph",
+          "text": "An-Nasa’i’s wording is: “In Allah’s Name, at its beginning and at its end.” At-Tirmidhi and Ibn Majah have: “In Allah’s Name, at its beginning and its end.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "The prophetic devotion is to say before eating: “In Allah’s Name.” If one forgets at the beginning, the prophetic instruction is to say:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "“In Allah’s Name, its beginning and its end.”",
+            "Or: “In Allah’s Name, at its beginning and at its end.”",
+            "Or: “In Allah’s Name, at its beginning and its end.”"
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 102,
+      "sourceCandidatePageSha256": "92f57346713be25f0b6af891120aa049cb6486631f78c416d9459dfc7f1e9266",
+      "comparedImageSha256": "d73f9c043bfa3acb3c3caae58e7fcbd3defcde68a8becb956196470fd5beda1e",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What to say after finishing food"
+        },
+        {
+          "type": "paragraph",
+          "text": "Khalid ibn Ma’dan narrated from Abu Umamah, may Allah be pleased with him, that when the Prophet, peace and blessings be upon him, finished his food—or, on one occasion, when his table was cleared—he said: “All praise is due to Allah who has sufficed us and quenched our thirst, without rejecting or denying His favour.” On another occasion he said: “All praise is due to Allah, our Lord, without rejecting, abandoning or dispensing with Him, our Lord.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Makfiyy: rejected.",
+            "Makfur: having His bounty and favour denied.",
+            "Muwadda’: abandoned.",
+            "Mustaghna: cast aside and turned away from."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sahl ibn Mu’adh ibn Anas al-Juhani narrated"
+        }
+      ]
+    },
+    {
+      "sourcePage": 103,
+      "sourceCandidatePageSha256": "063b45352423e769706101487f36de56fab0de58a2ab593f64efefd771b3be0b",
+      "comparedImageSha256": "2a66d13e79f8e79305698db0dc86220847075ddb806a81ffe25209b4f0a0b525",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "from his father that the Messenger of Allah, peace and blessings be upon him, said: “Whoever eats food and then says: All praise is due to Allah who fed me this and provided it for me without any power or strength of my own—Allah forgives his previous sins.” Narrated by Ahmad and the four Sunan compilers except an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Jubayr reported that a man who had served the Prophet, peace and blessings be upon him, for eight years told him: When food was brought to the Prophet, peace and blessings be upon him, he said: “In Allah’s Name.” After finishing, he said: “O Allah, You have fed, given drink, enriched, bestowed possessions, guided and chosen. To You belongs all praise for what You have given.” Narrated by Ahmad and an-Nasa’i."
+        }
+      ]
+    },
+    {
+      "sourcePage": 104,
+      "sourceCandidatePageSha256": "977bdf1ab5552ef0bae49863a93e79dbe1afe4fad52f6c9e577f34d305af70a1",
+      "comparedImageSha256": "caddbb27ab5ed0d8aa6f75450bed1fad446080313b23a286e64e5c1e11f0331d",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A guest’s supplication for the host"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yazid ibn Khumayr narrated from Abd Allah ibn Busr al-Sulami, who said: The Messenger of Allah, peace and blessings be upon him, came to my father and stayed with him. He brought him food, hays, sawiq and dates, then a drink, which he passed to the person on his right. He ate dates, placing their stones on the backs of his index and middle fingers before discarding them. Then he supplicated for them: “O Allah, bless what You have provided them, forgive them and have mercy on them.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Thabit narrated from Anas, may Allah be pleased with him, that the Prophet, peace and blessings be upon him, came to Sa’d ibn Ubadah, who brought bread and oil,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 105,
+      "sourceCandidatePageSha256": "5b6ae53c65c65e3aba545e98d2a6e6c2530e6e13a6588f10dcab5758a4ce2b3f",
+      "comparedImageSha256": "fcb8c3a45e70e2a44f967f5220004b929187fbb86bc2eb19e66d74623a6ce26e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "and he ate. Then the Prophet, peace and blessings be upon him, said: “May fasting people break their fast with you, righteous people eat your food and angels invoke blessings upon you.” Narrated by Ahmad, Abu Dawud and an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "A wording in Ahmad and an-Nasa’i says: “And may the angels descend upon you.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 106,
+      "sourceCandidatePageSha256": "a24a41c2a95206baea5237745b93886e87911953c0840c58be1b9be5878a78b7",
+      "comparedImageSha256": "147e67166df4f7218251b48a0ca5239b627a8e28be58324cb0ddeec4658faffa",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Expiation for a gathering"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yazid ibn Khusayfah said: Al-Sa’ib ibn Yazid narrated to me that the Messenger of Allah, peace and blessings be upon him, said: “Anyone who has been in a gathering and says when intending to rise: Glory and praise be to You, O Allah. There is no deity except You. I seek Your forgiveness and repent to You—will be forgiven for what occurred in that gathering.” Narrated by Ahmad."
+        }
+      ]
+    },
+    {
+      "sourcePage": 107,
+      "sourceCandidatePageSha256": "32f16743200ef1c9ce6ff96d65df1a69d231827be1d26cf6c21493827fe1d3d6",
+      "comparedImageSha256": "b9ad14d6f086556521bb174033d687aa7e0a2ac3e9fd5996d6688fd27b7eaaff",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Prophetic devotion when stopping at a place"
+        },
+        {
+          "type": "paragraph",
+          "text": "Busr ibn Sa’id said: I heard Sa’d ibn Abi Waqqas say: I heard Khawlah bint Hakim al-Sulamiyyah, may Allah be pleased with her, say: I heard the Messenger of Allah, peace and blessings be upon him, say: “Whoever stops at a place and then says: I seek refuge in Allah’s perfect words from the evil of what He created—nothing will harm him until he leaves that place.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 108,
+      "sourceCandidatePageSha256": "c5d1bf856ba11e4242c592dbd3f2a7b450253aadbbccaf0e154eeb69898e2faa",
+      "comparedImageSha256": "947e8f7457a8612dc45e803460d8658e4644fc8b117f46857798aae1cdeebb78",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication for someone struck by a calamity"
+        },
+        {
+          "type": "paragraph",
+          "text": "Umar ibn Safinah narrated from Umm Salamah that she said: I heard the Messenger of Allah, peace and blessings be upon him, say: “No Muslim is struck by a calamity and says what Allah commanded: We belong to Allah, and to Him we return. O Allah, reward me in my calamity and replace it for me with something better—without Allah replacing it with something better.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 109,
+      "sourceCandidatePageSha256": "2ded45d0650fa64883f2469bc79075a1c6abe3ef8efd2140bf66aa652e393558",
+      "comparedImageSha256": "81be5735bf4e934580738c6870e533542cb1617d9717bd003917fa699c0044f2",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Prophetic instruction for someone with bodily pain"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nafi’ ibn Jubayr ibn Mut’im narrated from Uthman ibn Abi al-As al-Thaqafi, may Allah be pleased with him, that he complained to the Messenger of Allah, peace and blessings be upon him, of pain he had felt in his body since becoming Muslim. The Messenger of Allah, peace and blessings be upon him, told him: “Place your hand on the painful part of your body and say: In Allah’s Name—three times. Then say seven times: I seek refuge in Allah and His power from the evil of what I feel and fear.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 110,
+      "sourceCandidatePageSha256": "261f678d56ea1cf54e74d7ae9d20c5c9df69e7d9505f5b0fcae5a7e0c0124946",
+      "comparedImageSha256": "860c5adbe5f6e3e357b3cf7b497b369ffaa0e717fc9cb2ea9488a216ede5c304",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication for anxiety and sorrow"
+        },
+        {
+          "type": "paragraph",
+          "text": "Al-Qasim ibn Abd al-Rahman narrated from his father, from his grandfather Abd Allah ibn Mas’ud, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: “No one is ever struck by anxiety or sorrow and says: O Allah, I am Your servant, the son of Your servant and the son of Your female servant. My forelock is in Your hand; Your judgment over me takes effect, and Your decree concerning me is just. I ask You by every Name that belongs to You, by which You named Yourself, taught one of Your creatures, revealed in Your Book or kept to Yourself in the knowledge of the unseen with You: make the Quran the spring of my heart, the light of my breast, the clearing of my sorrow and the removal of my anxiety—without Allah removing his anxiety and sorrow and replacing them with joy.” He said:"
+        }
+      ]
+    },
+    {
+      "sourcePage": 111,
+      "sourceCandidatePageSha256": "1652b828b6986b955d0d014827f9008a2dbb61be5a0b805b73a36c41fc329d5a",
+      "comparedImageSha256": "f819acf620b4f223a55205bd090959a9ad957905550a51d2bab73f6c4c7e7722",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "It was asked: “O Messenger of Allah, should we not learn it?” He said: “Indeed; whoever hears it should learn it.” Narrated by Ahmad."
+        },
+        {
+          "type": "list",
+          "items": [
+            "The spring of my heart: its happiness and joy, because spring’s mildness and beauty bring happiness and joy."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Amr ibn Abi Amr narrated from Anas ibn Malik, may Allah be pleased with him, that the Prophet, peace and blessings be upon him, said to Abu Talhah: “Find me a boy from among your boys to serve me until I go to Khaybar.” Abu Talhah took me out riding behind him; I was a boy approaching puberty. I served the Messenger of Allah, peace and blessings be upon him, whenever he stopped, and often heard him say: “O Allah, I seek refuge in You from anxiety, sorrow, incapacity, laziness, miserliness, cowardice, the burden of debt and being overpowered by men.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Approaching puberty: nearing maturity.",
+            "Incapacity: weakness through inability to do or complete something."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 112,
+      "sourceCandidatePageSha256": "111fc67347a8684017edf399778ee32ab5daf15cfc6eef2f00ecc4cc4ba0ef4c",
+      "comparedImageSha256": "419e8b06baf7ce61068d440dea7840714e0a376810506c95438ebf78f9fa6ec0",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Laziness: sluggishness and failure to do or complete something. The difference between the incapable and the lazy is that the first wants to but cannot, while the second can but does not want to.",
+            "The burden of debt: its weight. Dala’ means crookedness: it weighs someone down until he inclines away from uprightness and balance.",
+            "Being overpowered by men: their forceful domination and subjugation."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 113,
+      "sourceCandidatePageSha256": "f867c798f5c4b7ec2e19ae7678ec60c313b7fa84d0cd6f774dc53dcf83820a14",
+      "comparedImageSha256": "d1a189de1ffa1b24392e723a6b03a2db1d546fff3cf52a9bdd0b282f715f848a",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrance in distress"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu al-Duha Muslim ibn Subayh narrated from Ibn Abbas, may Allah be pleased with them both:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["3:173", 14, 17]],
+          "meaning": {
+            "ref": "3:173",
+            "mode": "excerpt",
+            "start": "Sufficient for us",
+            "end": "affairs.\""
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibrahim, peace be upon him, said it when he was thrown into the fire. Muhammad, peace and blessings be upon him, said it when they said:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["3:173", 5, 17]],
+          "meaning": {
+            "ref": "3:173",
+            "mode": "excerpt",
+            "start": "Indeed, the people",
+            "end": "affairs.\""
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": ["Sufficient for us: He suffices us, leaving us in no need of anyone else."]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu al-Aliyah narrated from Ibn Abbas, may Allah be pleased with them both, who said: In distress the Prophet, peace and blessings be upon him, used to say: “There is no deity except Allah, the All-Knowing, the Forbearing. There is no deity except Allah, Lord of the mighty Throne. There is no deity except Allah, Lord of the heavens, Lord of the earth,",
+          "translationNote": "The immutable original prints al-Alim (All-Knowing). The selected digital reading corrects it to al-Azim (Magnificent) using the documented primary-source correction; the faithful original-page translation preserves the printed difference."
+        }
+      ]
+    },
+    {
+      "sourcePage": 114,
+      "sourceCandidatePageSha256": "020e91fe2f60c213b5e072ccef73d0baadba0f70a776eeac5bf0113edbae20f0",
+      "comparedImageSha256": "0403b06e582a3ded65453b57042b8647fb7bdd4f8de80c44f5f04306004d2af5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Lord of the noble Throne.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Abd al-Rahman ibn Abi Bakrah narrated from his father, who said: The Messenger of Allah, peace and blessings be upon him, said: “The supplications of the distressed are: O Allah, I hope for Your mercy. Do not leave me to myself for the blink of an eye. Set all my affairs right. There is no deity except You.” Narrated by Ahmad and Abu Dawud."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibrahim ibn Muhammad ibn Sa’d narrated from his father, from his grandfather Sa’d ibn Abi Waqqas, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: “The supplication of Dhu al-Nun when he called from within the fish was: There is no deity except You; glory be to You; I was indeed among the wrongdoers. No Muslim man ever supplicates with it concerning anything without Allah answering him.” Narrated by Ahmad, at-Tirmidhi and al-Diya in Al-Mukhtarah."
+        }
+      ]
+    },
+    {
+      "sourcePage": 115,
+      "sourceCandidatePageSha256": "7abbd42a77139b378ca39ea3385025d3c521c9b53b0e87903f83ca3ae5952bac",
+      "comparedImageSha256": "44f68c650300ff38a20b34cf2214a66819bd49d9ecc9fb2c56513dfe1d2b6fc2",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication and ruqyah for the sick"
+        },
+        {
+          "type": "paragraph",
+          "text": "Masruq narrated from Aishah, may Allah be pleased with her, that when the Messenger of Allah, peace and blessings be upon him, visited a sick person or one was brought to him, he said: “Remove the suffering, Lord of mankind. Heal, for You are the Healer. There is no healing except Your healing, a healing that leaves no illness.” Narrated by al-Bukhari and Muslim. Urwah’s report from her has: “Wipe away the suffering, Lord of mankind. In Your hand is healing; none can remove it except You.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Amrah narrated from Aishah, may Allah be pleased with her, that the Prophet, peace and blessings be upon him, would say for a sick person: “In Allah’s Name: the earth of our land, with the saliva of one of us, heals our sick by our Lord’s permission.” Narrated by al-Bukhari and Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 116,
+      "sourceCandidatePageSha256": "dc0fc4f1a3d1d952870419fd91556be9653084adf9330fbbdffda0f1458dd455",
+      "comparedImageSha256": "8374bd46a61d94bab57225b315b75bcaf199977fc982be772c61d50da7adbc03",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Abu Nadrah narrated from Abu Sa’id that Jibril came to the Prophet, peace and blessings be upon him, and asked: “O Muhammad, are you unwell?” He said: “Yes.” He said: “In Allah’s Name I perform ruqyah for you, from everything that harms you, from the evil of every soul or envious eye. May Allah heal you. In Allah’s Name I perform ruqyah for you.” Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 117,
+      "sourceCandidatePageSha256": "9f6435febea0dfe73704792427957662e8ffd4b68fd9881bd347ae2e93cd1235",
+      "comparedImageSha256": "572b1ad052bebf5f729ae419486ed35bb08eaa103d9339ff8f14012df1ee4e30",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Seeking protection for a child"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa’id ibn Jubayr narrated from Ibn Abbas, may Allah be pleased with them both, who said: The Prophet, peace and blessings be upon him, sought protection for al-Hasan and al-Husayn, saying: “Your forefather used these words to seek protection for Isma’il and Ishaq: I seek refuge in Allah’s perfect words from every devil and venomous creature, and from every harmful eye.” Narrated by al-Bukhari."
+        }
+      ]
+    },
+    {
+      "sourcePage": 118,
+      "sourceCandidatePageSha256": "63ecbf7b04e0f73e619b757b2129cb3da27b1010c9c3946c2468c09541c17778",
+      "comparedImageSha256": "4731ca7de4d53584a0677a145ceb897d5c360dd89f575dcd3f561a72fc2a6e1b",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when the wind blows"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ata’ ibn Abi Rabah narrated from Aishah, wife of the Prophet, peace and blessings be upon him, who said: When the wind blew strongly, the Prophet, peace and blessings be upon him, said: “O Allah, I ask You for its good, the good within it and the good with which it was sent. I seek refuge in You from its evil, the evil within it and the evil with which it was sent.” She said: When clouds gathered in the sky, his complexion changed; he went in and out, forwards and backwards. When it rained, his anxiety lifted, and I could see that in his face. Aishah said: I asked him, and he said: “Perhaps, O Aishah, it is as the people of Ad said:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["46:24", 1, 9]],
+          "meaning": {
+            "ref": "46:24",
+            "mode": "excerpt",
+            "start": "And when they saw",
+            "end": "bringing us rain!\""
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 119,
+      "sourceCandidatePageSha256": "275483fbb14e5eee00c8c6040144f4332cdd8844ee64a94733ba5398acf995ca",
+      "comparedImageSha256": "d06191de6fadec3757a6839475b657156b350d24b2ef84b7e483c4c2ab24b7bf",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Al-Zuhri narrated from Thabit al-Zuraqi, who said: I heard Abu Hurayrah, may Allah be pleased with him, say: I heard the Messenger of Allah, peace and blessings be upon him, say: “The wind is from Allah’s mercy. It brings mercy and it brings punishment, so do not curse it. Ask Allah for its good and seek refuge from its evil.” Narrated by Ahmad, Abu Dawud and Ibn Majah."
+        }
+      ]
+    },
+    {
+      "sourcePage": 120,
+      "sourceCandidatePageSha256": "25e2c0769100b154344c84a5b96a40d775e058bb1189c7197a98d43c81ef55cd",
+      "comparedImageSha256": "55da52aa782ead48c895e623ef36b2b58f14e9dfc889a90dd3b5ccc8c0751d58",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What to say when rain falls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Al-Qasim ibn Muhammad narrated from Aishah that when the Messenger of Allah, peace and blessings be upon him, saw rain, he said: “O Allah, make it a beneficial downpour.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another route from Aishah has: “O Allah, make it a welcome downpour.” Narrated by Ahmad, Abu Dawud and an-Nasa’i."
+        },
+        {
+          "type": "paragraph",
+          "text": "A wording in an-Nasa’i has: “O Allah, make it a beneficial outpouring.”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Outpouring (sayb), with an unvowelled ya: from a verb meaning to flow, referring to rain flowing over the earth through its abundance, or meaning a gift."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ata’ ibn Abi Rabah reported that he heard Aishah, wife of the Prophet, may Allah be pleased with her, say: The Messenger of Allah, peace and blessings be upon him, used to"
+        }
+      ]
+    },
+    {
+      "sourcePage": 121,
+      "sourceCandidatePageSha256": "f519b53a6d454bd9c5728235db781a11ec530ae62e03a1d577c5ca9d72bd8025",
+      "comparedImageSha256": "d8407fe76e15e760300a74af8bcdbc8dda9b922d804032ae72683ae18473114e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "show visible concern on windy, cloudy days, walking forwards and backwards. When it rained, he was pleased and that concern left him. Aishah said: I asked him, and he said: “I feared it might be a punishment imposed upon my community.” When he saw rain, he would say: “Mercy.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ubayd Allah ibn Abd Allah ibn Utbah ibn Mas’ud narrated from Zayd ibn Khalid al-Juhani, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, led us in the dawn prayer at al-Hudaybiyah after rain during the night. When he finished, he turned to the people and asked: “Do you know what your Lord said?” They said: “Allah and His Messenger know best.” He said: “Some of My servants have entered the morning believing in Me and others disbelieving. Whoever says: We have received rain through Allah’s bounty and mercy—believes in Me and disbelieves"
+        }
+      ]
+    },
+    {
+      "sourcePage": 122,
+      "sourceCandidatePageSha256": "5c113dade400f0d3510022d0ddfd1157e84577e0a755269a4efa4b6536085d04",
+      "comparedImageSha256": "f743b438f8a4b95c1d0cf9433c14ec2f2e7d6d5f7a5ac0d88fc2810c5fddc028",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "in the star. Whoever says: Through the rising or setting of such-and-such a star—disbelieves in Me and believes in the star.” Narrated by al-Bukhari and Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "A wording in al-Bukhari says: “We have received rain through Allah’s mercy, Allah’s provision and Allah’s bounty.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 123,
+      "sourceCandidatePageSha256": "2c07d46ca09736f4edfb13956bb6672ac9b68a39116c9013abf559989adda150",
+      "comparedImageSha256": "2ce7f71f6169e8ee9855f6019169a3ab09fdfa5752685a35c380c7e7aa98d716",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication for seeking the better choice (istikharah)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Muhammad ibn al-Munkadir narrated from Jabir ibn Abd Allah, may Allah be pleased with them both, who said: The Messenger of Allah, peace and blessings be upon him, taught us to seek the better choice in our affairs just as he taught us a surah of the Quran. He said: “When one of you intends a matter, let him pray two units apart from the obligatory prayer, then say: O Allah, I ask You to choose for me by Your knowledge, and I ask You to grant me ability by Your power, and I ask You of Your immense bounty. You have power and I do not; You know and I do not; You are the Knower of all unseen things. O Allah, if You know that this matter is good for me in my religion, livelihood and the outcome of my affairs—or he said: my immediate and later affairs—then decree it"
+        }
+      ]
+    },
+    {
+      "sourcePage": 124,
+      "sourceCandidatePageSha256": "fc29c420c9c6562b714151512a076b1f566ef0ac8c55440530e4486760b5fbd4",
+      "comparedImageSha256": "801b7579b338161f059f895819ac7517f9fe18dcba7204b8173ba6e327fdaef7",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "for me, make it easy for me and bless it for me. If You know that this matter is bad for me in my religion, livelihood and the outcome of my affairs—or he said: my immediate and later affairs—then turn it away from me and turn me away from it. Decree good for me wherever it may be, then make me content.” He said: “And he names his need.” Narrated by al-Bukhari."
+        },
+        {
+          "type": "list",
+          "items": [
+            "I ask You to choose (astakhiruka): sin and ta indicate asking. The meaning is: I ask You, my Lord, to choose what is most beneficial and sound for me.",
+            "I ask You to grant me ability (astaqdiruka): sin and ta indicate asking. The meaning is: I ask You, my Lord, to make me capable of it."
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 125,
+      "sourceCandidatePageSha256": "cad18659e7757d76d20a6807ecaaa00777320e34edd6c6aa519cab3ee3a4fc62",
+      "comparedImageSha256": "fe6430256b9b073d8b4b5a235a0aa7cec971f76e92c6600dbb161926e06b6050",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Travel supplication"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibn Jurayj said: Abu al-Zubayr informed me that Ali al-Azdi informed him that Ibn Umar taught them that when the Messenger of Allah, peace and blessings be upon him, mounted his camel to set out on a journey, he proclaimed Allah’s greatness three times, then said:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["43:13", 12, 20]],
+          "meaning": {
+            "ref": "43:13",
+            "mode": "excerpt",
+            "start": "Exalted is He",
+            "end": "subdued it."
+          }
+        },
+        {
+          "type": "quran",
+          "ranges": [["43:14", 1, 4]],
+          "meaning": {
+            "ref": "43:14",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "“O Allah, we ask You on this journey for righteousness, piety and deeds that please You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the companion on the journey and the guardian of the family left behind. O Allah, I seek refuge in You from the hardships of travel, a distressing sight and an unhappy return concerning wealth"
+        }
+      ]
+    },
+    {
+      "sourcePage": 126,
+      "sourceCandidatePageSha256": "00993857d0a848db12e01cb5c795332c29eef020f229d09af4b42d11b1d2e3fc",
+      "comparedImageSha256": "3cfe79073b2f16f9a7256d3e7aae5b302a736d586fe1530d3420f6793b3ded1b",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "and family.” On returning, he said those words and added: “Returning, repenting, worshipping and praising our Lord.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Able to subdue (muqrinin): capable and in control.",
+            "Shorten (itwi): bring near and shorten the distance of our journey so we travel it easily.",
+            "Hardships of travel: its severity and difficulty.",
+            "A distressing sight: the soul becoming broken through intense worry and sorrow caused by something it sees.",
+            "An unhappy return: a return that brings distress rather than joy."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Salim ibn Abi al-Ja’d narrated from Jabir ibn Abd Allah, may Allah be pleased with them both, who said: When we ascended, we proclaimed Allah’s greatness, and when we descended, we glorified Him. Narrated by al-Bukhari."
+        }
+      ]
+    },
+    {
+      "sourcePage": 127,
+      "sourceCandidatePageSha256": "0d3e88614a08031f005f32266b44ea04ee00b437cec3916418b0bbadef9993d5",
+      "comparedImageSha256": "676a343ca1d30f3d93007bd1ccc27c85c31900264a4d4baff31ad748e4c381c5",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What a traveller says before dawn"
+        },
+        {
+          "type": "paragraph",
+          "text": "Suhayl ibn Abi Salih narrated from his father, from Abu Hurayrah, may Allah be pleased with him, that when the Prophet, peace and blessings be upon him, was travelling and reached the time before dawn, he said: “Let a hearer hear our praise of Allah and His gracious favour upon us. Our Lord, accompany us and bestow favour upon us. I seek refuge in Allah from the Fire.” Narrated by Muslim."
+        },
+        {
+          "type": "list",
+          "items": ["Reached the time before dawn: entered the final part of the night."]
+        }
+      ]
+    },
+    {
+      "sourcePage": 128,
+      "sourceCandidatePageSha256": "b586a0d461a9dc218d8919ab05b42f245d3764afa2c653bc955bbc71dec884c6",
+      "comparedImageSha256": "b5473e0d29fe2fbeef9704a628743d17c9a8377551cff876d9adecdecec06584",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication for the deceased in the funeral prayer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jubayr ibn Nufayr said: I heard Awf ibn Malik say: The Messenger of Allah, peace and blessings be upon him, prayed over a deceased person, and I memorized from his supplication: “O Allah, forgive him, have mercy on him, grant him well-being and pardon him. Honour his reception and expand his entrance. Wash him with water, snow and hail, and cleanse him of sins as You cleanse a white garment of dirt. Replace his home with a better home, his family with a better family and his spouse with a better spouse. Admit him to Paradise and protect him from the punishment of the grave—or from the punishment of the Fire.” He said: I even wished I were that deceased person. Narrated by Muslim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 129,
+      "sourceCandidatePageSha256": "cf145e901056aa59c911f029a45ff1dcb23eeb06a1d718c1c9c9ce4094161d1f",
+      "comparedImageSha256": "354614f193e851303ea9ba56556199fe39a17faf2ef86e4a8f246584c910b5cd",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Honour his reception: nuzul is what is prepared for a guest.",
+            "Expand his entrance: every place he enters, such as his grave and his dwellings in the Hereafter."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Salamah narrated from Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, prayed over a deceased person and said: “O Allah, forgive our living and dead, our young and old, our males and females, those present and those absent. O Allah, whoever You keep alive among us, keep him alive upon faith; whoever You cause to die among us, cause him to die upon Islam. O Allah, do not deprive us of his reward or lead us astray after him.” Narrated by the five compilers."
+        },
+        {
+          "type": "paragraph",
+          "text": "Yunus ibn Maysarah ibn Halbas narrated from Wathilah ibn al-Asqa’, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, led us in prayer over a Muslim man. I heard him say: “O Allah, so-and-so son of so-and-so is in Your protection and the bond of Your safeguarding,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 130,
+      "sourceCandidatePageSha256": "1049819acaf335a5681845465b96206643e5492c76c5b65c5b76d1e13051db6a",
+      "comparedImageSha256": "3d465b5f88b868c148aa6e3e4087205d0c21fc30ccce4689046b561db47e9a91",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "so protect him from the trial of the grave and the punishment of the Fire. You are faithful and true. O Allah, forgive him and have mercy on him. You are indeed the Forgiving, the Merciful.” Narrated by Ahmad, Abu Dawud and Ibn Majah."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ja’far ibn Muhammad narrated from his father, from Yazid ibn Abd Allah ibn Rukanah ibn al-Muttalib, who said: When the Messenger of Allah, peace and blessings be upon him, stood to pray over a deceased person, he said: “O Allah, Your servant and the son of Your female servant is in need of Your mercy, while You have no need to punish him. If he did good, increase his goodness; if he did wrong, pardon him.” Narrated by al-Hakim."
+        }
+      ]
+    },
+    {
+      "sourcePage": 131,
+      "sourceCandidatePageSha256": "13e5aa889d00c98c8dc27b6289beecd428662ffc3351365b9a5913160a5e6f22",
+      "comparedImageSha256": "0c457964c66f6a7bd9ca0a9c5bf1a2ee6ab2b025c950af8eb98c1c1b54606672",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplication when visiting graves"
+        },
+        {
+          "type": "paragraph",
+          "text": "Muhammad ibn Qays ibn Makhramah ibn al-Muttalib said one day: “Shall I tell you about me and my mother?” We thought he meant the mother who bore him. He said: Aishah, may Allah be pleased with her, said: “Shall I tell you about me and the Messenger of Allah, peace and blessings be upon him?” We said: “Yes.” The hadith continues until Jibril, peace be upon him, tells the Prophet, peace and blessings be upon him: “Your Lord commands you to go to the people of al-Baqi’ and ask forgiveness for them.” She said: I asked: “What should I say to them, O Messenger of Allah?” He said: “Say: Peace be upon the inhabitants of these dwellings among the believers and Muslims. May Allah have mercy on those of us who have gone before and those who come later. Allah willing, we shall"
+        }
+      ]
+    },
+    {
+      "sourcePage": 132,
+      "sourceCandidatePageSha256": "81cc68e6505aae0b178083a11f93903eabbebb6804e9343a6921a323424dae60",
+      "comparedImageSha256": "375915a85941d4658ef328f0eb23f0625addc3a1fb55e6c85dad302be9215b7f",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "join you.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another version in Muslim, from Ata’ ibn Yasar, from Aishah, may Allah be pleased with her, says: “Peace be upon you, dwelling of believing people. What you were promised has come to you; tomorrow you await your appointed time. Allah willing, we shall join you.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sulayman ibn Buraydah narrated from his father, Buraydah ibn al-Husayb, who said: The Messenger of Allah, peace and blessings be upon him, taught them, when going out to the graves, to say: “Peace be upon the inhabitants of these dwellings among the believers and Muslims. Allah willing, we shall join you. I ask Allah for well-being for us and for you.” Narrated by Muslim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another version in Muslim says: “Peace be upon you, inhabitants of these dwellings.”"
+        }
+      ]
+    },
+    {
+      "sourcePage": 133,
+      "sourceCandidatePageSha256": "87c5dcba72f8d54d83e439cdeff8f4fb3f3e1d93b5d180fa0f52352a28506317",
+      "comparedImageSha256": "ebccf1f611a0d7f55f2ccfc47a6c6bd53bb4b321c9c773d9bc18373ebcf538c6",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A version in Ahmad and an-Nasa’i says: “You have gone before us, and we follow you.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "A version in al-Bazzar says: “May Allah the Magnificent forgive us and you, and have mercy on us and you.”"
+        },
+        {
+          "type": "list",
+          "items": ["Gone before (farat): those who precede others."]
+        },
+        {
+          "type": "paragraph",
+          "text": "Completed, with all praise to Allah. May Allah send blessings upon our Prophet Muhammad, his family and Companions, and grant them abundant peace."
+        }
+      ]
+    },
+    {
+      "sourcePage": 134,
+      "sourceCandidatePageSha256": "a897fd8cc048c14654544d2dd5fecae7591a8e32266cba97349f79c3a828a4d9",
+      "comparedImageSha256": "8281626fdc2483833308f585be7045af3ce76b5b96aa2f135ec8d712c873dd89",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Contents"
+        },
+        {
+          "type": "contents",
+          "entries": [
+            {
+              "label": "Introduction",
+              "printedPage": 3
+            },
+            {
+              "label": "Morning and evening devotions",
+              "printedPage": 17
+            },
+            {
+              "label": "Bedtime devotions",
+              "printedPage": 33
+            },
+            {
+              "label": "Prophetic instructions for someone who has a dream",
+              "printedPage": 45
+            },
+            {
+              "label": "Prophetic devotion when waking during the night",
+              "printedPage": 49
+            },
+            {
+              "label": "Supplication when entering the lavatory",
+              "printedPage": 50
+            },
+            {
+              "label": "Supplication when leaving the lavatory",
+              "printedPage": 51
+            },
+            {
+              "label": "Remembrance after completing ablution",
+              "printedPage": 52
+            },
+            {
+              "label": "Remembrance when entering the home",
+              "printedPage": 53
+            },
+            {
+              "label": "Remembrance when leaving the home",
+              "printedPage": 54
+            },
+            {
+              "label": "Supplication when wearing a new garment, and what to say to its wearer",
+              "printedPage": 56
+            },
+            {
+              "label": "Supplication when going to the mosque",
+              "printedPage": 59
+            },
+            {
+              "label": "Supplication when entering and leaving the mosque",
+              "printedPage": 60
+            },
+            {
+              "label": "Remembrance at the call to prayer",
+              "printedPage": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 135,
+      "sourceCandidatePageSha256": "671f1408c816cd6168f7fd73fae562a4fe78c95534efc5935f03e2c69786b920",
+      "comparedImageSha256": "69d6a96c8040cb132e222794d0ffa962824eb03378940eaba9c0006257b19c32",
+      "blocks": [
+        {
+          "type": "contents",
+          "entries": [
+            {
+              "label": "Remembrance in prayer",
+              "printedPage": 67
+            },
+            {
+              "label": "Opening supplication",
+              "printedPage": 67
+            },
+            {
+              "label": "Supplication while bowing",
+              "printedPage": 75
+            },
+            {
+              "label": "Supplication when rising from bowing",
+              "printedPage": 76
+            },
+            {
+              "label": "Supplication while prostrating",
+              "printedPage": 79
+            },
+            {
+              "label": "Supplication while sitting between the two prostrations",
+              "printedPage": 81
+            },
+            {
+              "label": "The testimony while seated",
+              "printedPage": 83
+            },
+            {
+              "label": "Invoking blessings upon the Prophet after the testimony",
+              "printedPage": 85
+            },
+            {
+              "label": "Supplication after the final testimony, before the greeting of peace",
+              "printedPage": 87
+            },
+            {
+              "label": "Remembrances after the greeting of peace ending prayer",
+              "printedPage": 92
+            },
+            {
+              "label": "Glorification, praise and proclamation of greatness after prayer",
+              "printedPage": 94
+            },
+            {
+              "label": "Glorification after witr",
+              "printedPage": 97
+            },
+            {
+              "label": "What to say when eating",
+              "printedPage": 99
+            },
+            {
+              "label": "What to say after finishing food",
+              "printedPage": 101
+            },
+            {
+              "label": "A guest’s supplication for the host",
+              "printedPage": 103
+            },
+            {
+              "label": "Expiation for a gathering",
+              "printedPage": 105
+            },
+            {
+              "label": "Prophetic devotion when stopping at a place",
+              "printedPage": 106
+            },
+            {
+              "label": "Supplication for someone struck by a calamity",
+              "printedPage": 107
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 136,
+      "sourceCandidatePageSha256": "1827a4de702914045c927d8a4cb3a72dd6176bd57f6c331ba7f6036f8ad63e34",
+      "comparedImageSha256": "e6c9babf632949e148f6444e4c79de1a2ddb87fccb6dc3ed588764c656d3f480",
+      "blocks": [
+        {
+          "type": "contents",
+          "entries": [
+            {
+              "label": "Prophetic instruction for someone with bodily pain",
+              "printedPage": 108
+            },
+            {
+              "label": "Supplication for anxiety and sorrow",
+              "printedPage": 109
+            },
+            {
+              "label": "Remembrance in distress",
+              "printedPage": 112
+            },
+            {
+              "label": "Supplication and ruqyah for the sick",
+              "printedPage": 114
+            },
+            {
+              "label": "Seeking protection for a child",
+              "printedPage": 116
+            },
+            {
+              "label": "Supplication when the wind blows",
+              "printedPage": 117
+            },
+            {
+              "label": "What to say when rain falls",
+              "printedPage": 119
+            },
+            {
+              "label": "Supplication for seeking the better choice",
+              "printedPage": 122
+            },
+            {
+              "label": "Travel supplication",
+              "printedPage": 124
+            },
+            {
+              "label": "What a traveller says before dawn",
+              "printedPage": 126
+            },
+            {
+              "label": "Supplication for the deceased in the funeral prayer",
+              "printedPage": 127
+            },
+            {
+              "label": "Supplication when visiting graves",
+              "printedPage": 130
+            },
+            {
+              "label": "Contents",
+              "printedPage": 133
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 137,
+      "sourceCandidatePageSha256": "3ffe8cb9ea8239e77794d81696c1e4e900873cba24da0f609d89258d234d8c77",
+      "comparedImageSha256": "9b16043276ca41d442745d4f82b7e15b921cb0f0cdfed83c763fc9ee85de786b",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "So that you may be content"
+        },
+        {
+          "type": "paragraph",
+          "text": "Remembrance is the best and most excellent of deeds, the most beloved and honourable to Allah. It is the purest and greatest with Allah, and the highest in raising the servant’s station with his Lord and most pleasing to Him."
+        },
+        {
+          "type": "paragraph",
+          "text": "Remembrance is evidence of the heart’s life, soundness, purity and sincere turning to Allah. Through remembrance, life becomes pleasant, the breast opens, the heart finds reassurance and the eyes find delight."
+        },
+        {
+          "type": "paragraph",
+          "text": "So remember your Lord, that you may be content. Remember your Lord, that you may be content. Remember your Creator, that you may be happy, enjoy blessings and be content in this world and the next."
+        },
+        {
+          "type": "paragraph",
+          "text": "The author."
+        },
+        {
+          "type": "paragraph",
+          "text": "To request a paper copy of the book, the back cover prints: +966 55 484 3444; X account mqealam; mqealam@gmail.com. These are historical printed contact details; current availability and ownership have not been verified."
+        },
+        {
+          "type": "source-artwork",
+          "description": "The original back cover has a navy background and barcode 9786030486663. Its prose is embedded as artwork and absent from the extraction candidate; it was translated by reading the enlarged original image."
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,15 @@ import {
 const edition = await resolveEnglishEdition("english-umrah.json");
 
 describe("complete English editions", () => {
+  it("includes the complete source-bound comprehensive dua and identifies the original abbreviation", () => {
+    const page = edition.pages.find((page) => page.sourcePage === 15);
+    expect(page.blocks.find((block) => block.type === "quote").text).toContain("I seek refuge in You from the Fire");
+    expect(page.blocks.find((block) => block.type === "quote").text).toContain(
+      "every decree You have decreed for me good",
+    );
+    expect(page.blocks.find((block) => block.type === "note").text).toContain("The Arabic adaptation abbreviates");
+    expect(page.blocks.find((block) => block.type === "reference").url).toBe("https://sunnah.com/ibnmajah:3846");
+  });
   it("covers every source page exactly once, including continuation sheets", () => {
     expect(edition.pages.map((page) => page.sourcePage)).toEqual(Array.from({ length: 16 }, (_, index) => index + 1));
     for (const page of edition.pages) {

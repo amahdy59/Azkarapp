@@ -1,0 +1,38 @@
+[
+  {
+    "id": "al-mukhtar",
+    "title": "Selected Authentic Supplications",
+    "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
+    "pack": ["79d644250a52eb919f6a224b709e61832eae3e00d20b26533910ad7793a52390", 29014, "bin"],
+    "images": [],
+    "pdfs": {
+      "light": ["4c34a79b08fce048489c56dd7b3581be48dbafdc361c4e8ebcc82aa78a2b83d2", 823602, "pdf"],
+      "dark": ["f2cf129854a0d7e9d09f0e521c918bfcf8580e48b74c61a455857622a41d6448", 825489, "pdf"],
+      "navy": ["52a46ec2d13013aa499919a83d5bd490e8c8095e4c1fb2e660ede0687e75b8ba", 824297, "pdf"]
+    }
+  },
+  {
+    "id": "al-wird-an-nabawi",
+    "title": "The Prophetic Wird",
+    "author": "Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz",
+    "pack": ["b15e5d7da8ccd3feae28baceb762b03455500d1e29f8666a5dfe420866213434", 46827, "bin"],
+    "images": [],
+    "pdfs": {
+      "light": ["ae53f5fa039c2b14cc6ab5eb56050ffc2734568734b572d9cb725bdcc04bb87f", 1195465, "pdf"],
+      "dark": ["77a00dcd2f43ccc43b27e65e7859bba8ed947ca1d4ae2ea8b5afa3c8aec59b11", 1198499, "pdf"],
+      "navy": ["991b1307b3645454f19cf7aad7f5fe4ac959b26325e981e86299f4fce4c56b36", 1196560, "pdf"]
+    }
+  },
+  {
+    "id": "dalil-al-mutamir-full",
+    "title": "The Umrah Guide — Full Original",
+    "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
+    "pack": ["bce8ee8b3522c3f27763d7e6d2cd49ec6e2a23f61220dac3fab48c5a221376d5", 87684, "bin"],
+    "images": [],
+    "pdfs": {
+      "light": ["0613a5f5f54d041ad431bbfc0847bbe2991365b4de25bac5742219299234c716", 11140210, "pdf"],
+      "dark": ["e31e668d54780e7e46e96e73f773a3d3d3c8c5241abca60ddca42247ac2a9d98", 11143957, "pdf"],
+      "navy": ["a922e765e3ac69126a5594b478c22e7dfb3f4b8b33fc6554c04c94791f15eccf", 11141768, "pdf"]
+    }
+  }
+]

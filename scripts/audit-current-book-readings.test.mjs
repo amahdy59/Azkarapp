@@ -18,7 +18,7 @@ it("inventories every current edition and reproduces the actual reader's atomic 
   );
   const audit = buildCurrentReadingAudit();
   expect(read(currentReadingAuditPath)).toEqual(audit);
-  expect(audit.books.map((book) => book.units.length)).toEqual([64, 16, 137, 16, 138]);
+  expect(audit.books.map((book) => book.units.length)).toEqual([64, 16, 137, 16, 138, 64, 137, 138]);
   expect(audit.summary.fullyVerifiedBooks).toBe(0);
   for (const resource of read("src/app/learning/catalogue.json")) {
     const original = JSON.parse(gunzipSync(fs.readFileSync(`docs/learning/assets/${resource.pack.path}`)));

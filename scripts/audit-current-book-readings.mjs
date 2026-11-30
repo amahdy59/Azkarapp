@@ -51,6 +51,7 @@ export function buildCurrentReadingAudit() {
     "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
     "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
     "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
+    "docs/learning/source-editions/english-source-runtime.json",
   ];
   const catalogue = read(inputs[0]);
   const changes = read(inputs[1]).changes;
@@ -59,6 +60,11 @@ export function buildCurrentReadingAudit() {
   const editions = [
     ...catalogue,
     { id: "dalil-al-mutamir-full", language: "ar", pack: { sha256: full[0], path: `${full[0]}.${full[2]}` } },
+    ...read(inputs[7]).map((resource) => ({
+      id: resource.id,
+      language: "en",
+      pack: { sha256: resource.pack[0], path: `${resource.pack[0]}.${resource.pack[2]}` },
+    })),
   ];
   const sources = new Map(
     Object.entries(read(inputs[6]))

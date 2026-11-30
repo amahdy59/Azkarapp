@@ -22,11 +22,31 @@ for (const file of ["primary-source-snapshots", "supplementary-primary-sources"]
   };
   for (const source of sources.records) sourceUrls.set(source.id, source.url);
 }
+for (const source of JSON.parse(fs.readFileSync("docs/learning/audit/original-source-excerpts-2026-11-30.json", "utf8"))
+  .records)
+  sourceUrls.set(source.id, source.url);
 
 const resource = (id: string, sha256: string) => ({ id, language: "ar", pack: { sha256 } }) as LearningResource;
 const editorial: LearningEditorialData = decodeLearningEditorialData(
   gunzipSync(fs.readFileSync("src/app/learning/editorialData.runtime.bin")),
 );
+
+it("completes the abridged Umrah dua with the intact identified primary route", () => {
+  const change = changes.changes.find((change) => change.id === "complete-umrah-comprehensive-dua-ibnmajah-3846")!;
+  expect(change.resourceId).toBe("dalil-al-mutamir");
+  expect(change.unitId).toBe("p-15");
+  expect(change.sourceIds).toEqual(["ibnmajah:3846"]);
+  expect(change.before).not.toContain("الْجَنَّةَ");
+  expect(change.after).toContain("اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ");
+  expect(change.after).toContain("وَأَعُوذُ بِكَ مِنَ النَّارِ");
+  expect(change.after).toMatch(/خَيْرًا$/);
+  const corrected = applyLearningReadingCorrections(
+    load(change.resourceId, change.packSha256),
+    resource(change.resourceId, change.packSha256),
+    editorial,
+  );
+  expect(corrected.units.find((unit) => unit.id === "p-15")!.text).toContain(change.after);
+});
 function load(id: string, sha256: string): LearningPack {
   const pack = JSON.parse(gunzipSync(fs.readFileSync(`docs/learning/assets/${sha256}.bin`)).toString()) as LearningPack;
   expect(pack.resourceId).toBe(id);

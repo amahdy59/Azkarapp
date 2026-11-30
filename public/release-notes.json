@@ -1,13 +1,15 @@
 {
-  "release": "2026-11-30.2",
+  "release": "2026-11-30.3",
   "ar": [
-    "اقرأ صفحات الورد النبوي بترتيب أوضح، مع استعادة النصوص المتصلة والشروح وإزالة العناوين المكررة.",
-    "افتح توضيحات موثقة لتصحيحات إضافية في الأدعية ومراجعها؛ مراجعة الكتب الشاملة ما زالت مستمرة.",
-    "استخدم شريط تقديم الصوت بعرض مريح على الشاشات الضيقة ومع تكبير النص، مع بقاء الأوقات وأزرار التشغيل واضحة."
+    "تصفح دليل العمرة الكامل والمختصر بوضوح، واقرأ صفحات الورد والأدعية المصححة مع توضيحات المراجع داخل القارئ وفي ملفات الكتب.",
+    "اقرأ دليل العمرة الإنجليزي بأدعية أكمل وعرض أوضح، مع بقاء تنبيهات مراجعة المحتوى ظاهرة.",
+    "اختر أصوات القرآن الإضافية واحفظ التسجيلات دون اتصال، واستخدم شريط تقديم أوسع على الشاشات الضيقة ومع تكبير النص.",
+    "في نسخة أندرويد المعاد بناؤها، أضف أدوات الصلاة والورد والحديث والقرآن والتسبيح إلى الشاشة الرئيسية، واحفظ الصوت في ملفات دائمة وتحكم في تشغيل الخلفية؛ يلزم تثبيت النسخة الجديدة."
   ],
   "en": [
-    "Read restored Wird pages in the correct order, with complete continuations, clearer explanations and no repeated opening headings.",
-    "Open sourced explanations for additional supplication and reference corrections; the complete book review is still ongoing.",
-    "Seek through audio with a wider timeline on narrow screens and enlarged text, while keeping timestamps and playback controls clear."
+    "Browse distinct full and abridged Umrah books, restored Wird pages and corrected supplications with source explanations in the reader and book downloads.",
+    "Read the English Umrah guide with complete supplications and clearer presentation, while keeping its content-review notices visible.",
+    "Choose additional Quran voices, save recordings offline, and seek through audio with a wider timeline on narrow screens and enlarged text.",
+    "In the rebuilt Android app, add prayer, Wird, hadith, Quran and tasbih home-screen widgets, keep durable audio downloads and control background playback; install the new build for native features."
   ]
 }

@@ -132,7 +132,7 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
   await enter(page);
   const card = page
     .getByRole("article")
-    .filter({ has: page.getByRole("heading", { name: "دليل المعتمر", exact: true }) });
+    .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true }) });
   await card.getByRole("radio", { name: "English", exact: true }).focus();
   await page.keyboard.press("Space");
   const english = page
@@ -230,7 +230,7 @@ test("@cross-browser English offline reopening and removal preserve the saved Ar
     await enter(page, "#/settings/downloads", "en", origin.url);
     const books = page.locator("details").filter({ has: page.locator("summary").filter({ hasText: /^Books$/ }) });
     await books.locator("summary").click();
-    const arabic = books.getByRole("region", { name: "دليل المعتمر", exact: true });
+    const arabic = books.getByRole("region", { name: "دليل المعتمر — المختصر", exact: true });
     const english = books.getByRole("region", { name: "The Umrah Guide", exact: true });
     await arabic.getByRole("button", { name: "Save offline", exact: true }).click();
     await expect(arabic.getByText("Available offline", { exact: true })).toBeVisible();
@@ -400,7 +400,7 @@ test("saved books reopen offline, report eviction and retain bookmarks after rem
   await enter(page);
   const book = page
     .getByRole("article")
-    .filter({ has: page.getByRole("heading", { name: "دليل المعتمر", exact: true }) });
+    .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true }) });
   await book.getByRole("button", { name: "Save offline", exact: true }).click();
   await expect(book.getByText("Available offline", { exact: true })).toBeVisible();
   await book.getByRole("button", { name: "Read book", exact: true }).click();
@@ -418,7 +418,7 @@ test("saved books reopen offline, report eviction and retain bookmarks after rem
   await page.goto("/#/settings/downloads");
   const books = page.locator("details").filter({ has: page.locator("summary").filter({ hasText: /^Books$/ }) });
   await books.locator("summary").click();
-  const downloaded = books.getByRole("region", { name: "دليل المعتمر" });
+  const downloaded = books.getByRole("region", { name: "دليل المعتمر — المختصر", exact: true });
   await downloaded.getByRole("button", { name: "Remove saved book" }).click();
   await expect(downloaded.getByText("Internet needed for first reading", { exact: true })).toBeVisible();
   expect(

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "reviewer": "repository-owner",
+  "status": "owner-draft-review-complete",
+  "instruction": "I approve of the draft. makr as complete unless there's anything major you need me to pay attention to.",
+  "scope": "Owner approval of the available draft snapshot; complete draft coverage is recorded per edition. Approval does not assert that every source page was personally reviewed by the owner.",
+  "editions": [
+    {
+      "resourceId": "al-mukhtar",
+      "file": "docs/learning/source-editions/al-mukhtar-english-draft.json",
+      "sha256": "b7b4640e04e75877cda6552dd65671318f4f0e6e96249779737f5ce5444640e6",
+      "sourcePagesDrafted": 64,
+      "originalPageCount": 64,
+      "draftStatus": "complete-original-page-translation-draft-not-activated",
+      "ownerDraftApproval": "approved",
+      "draftingComplete": true
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "file": "docs/learning/source-editions/al-wird-an-nabawi-english-draft.json",
+      "sha256": "5cf1b522ab8c619622a8e784366b778cbafe5e55fc39f681f68602f4a3748f3e",
+      "sourcePagesDrafted": 12,
+      "originalPageCount": 137,
+      "draftStatus": "partial-original-page-translation-draft-not-activated",
+      "ownerDraftApproval": "approved",
+      "draftingComplete": false
+    },
+    {
+      "resourceId": "dalil-al-mutamir-full",
+      "file": "docs/learning/source-editions/umrah-full-english-draft.json",
+      "sha256": "8fe4b6a316537984c4c45147db165621d1a192f816e10c906ba828a23d4df7e4",
+      "sourcePagesDrafted": 138,
+      "originalPageCount": 138,
+      "draftStatus": "complete-source-translation-draft-not-activated",
+      "ownerDraftApproval": "approved",
+      "draftingComplete": true
+    }
+  ],
+  "displayedReview": {
+    "file": "output/books-lessons-audit-2026-11-30/original-english-drafts-review.html",
+    "sha256": "da2e3ddcebb914a1dd2c5de73b95ff06eefe61aa7012569d940388d6cca451ca"
+  },
+  "remainingMajorWork": [
+    "Wird original pages13–137 have no integrated English draft (125 pages). Prepared output-only batches are not accepted edition coverage.",
+    "Full Umrah and Al-Mukhtar English drafts are not yet integrated into the production reader and derived English PDFs.",
+    "Complete primary-reference audit and qualified independent language/religious review remain open; owner draft approval is recorded separately."
+  ],
+  "publication": "No commit, push, deployment or runtime activation authorized by this approval record."
+}

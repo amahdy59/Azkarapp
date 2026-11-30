@@ -1,0 +1,316 @@
+/* global document */
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
+import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
+import { JSDOM } from "jsdom";
+import { format, resolveConfig } from "prettier";
+import { BOOK_SOURCES, extractBook } from "./pack-learning-books.mjs";
+import { extractFullUmrahPack } from "./pack-umrah-source-edition.mjs";
+import { sourceReviewHtml } from "./render-umrah-source-review.mjs";
+import { paginateBookDocument } from "../docs/external-sources/book-presentation.mjs";
+import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+const root = path.resolve(import.meta.dirname, "..");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
+const hash = (b) => createHash("sha256").update(b).digest("hex");
+const assetDirectory = path.join(root, "docs/learning/assets");
+export const correctedPdfManifestPath = "docs/learning/corrected-arabic-pdf-manifest.json";
+const escape = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const textOf = (n) => (typeof n === "string" ? n : n.children.map(textOf).join(""));
+// Explicit RTL HTML owns direction in exports. Imported bidi controls otherwise
+// split Skia/PDF extraction runs in the middle of a complete Arabic clause.
+export const publicationReadingText = (text) => text.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "");
+export const publicationReadingRuns = (text) => text.match(/[^،.؛:;]*[،.؛:;]+|[^،.؛:;]+$/gu) ?? [text];
+const storeAsset = async (bytes, mime, extension) => {
+  const sha256 = hash(bytes);
+  return { path: `${sha256}.${extension}`, sha256, bytes: bytes.length, mime };
+};
+export function arabicPdfResources() {
+  return [
+    ...read("src/app/learning/catalogue.json").filter((r) => r.language === "ar"),
+    read("docs/learning/source-editions/umrah-full-export-manifest.json").resource,
+  ];
+}
+
+/** Apply the reader's exact atomic correction set to the unchanged publication DOM. */
+export async function correctedArabicDocument(resource, theme = "light", overrides = {}) {
+  const bytes = fs.readFileSync(path.join(assetDirectory, resource.pack.path));
+  if (hash(bytes) !== resource.pack.sha256 || bytes.length !== resource.pack.bytes)
+    throw Error("Changed publication pack");
+  const originalPack = JSON.parse(gunzipSync(bytes));
+  const objectSources = new Map(),
+    sourceResults = new Map();
+  const onNode = (result, source) => {
+    sourceResults.set(source, result);
+    if (result && typeof result === "object") objectSources.set(result, source);
+  };
+  let document, extracted;
+  if (resource.id === "dalil-al-mutamir-full") {
+    extracted = extractFullUmrahPack(sourceReviewHtml({ includeArtwork: true, theme }), {
+      onNode,
+      onDocument: (d) => (document = d),
+    });
+  } else {
+    const source = BOOK_SOURCES.find((s) => s.id === resource.id);
+    if (!source) throw Error("Unknown Arabic export");
+    document = new JSDOM(
+      fs.readFileSync(path.join(root, "docs/external-sources", source.folder, `${source.file}_light.html`), "utf8"),
+    ).window.document;
+    extracted = await extractBook(document, storeAsset, { onNode });
+    // One canonical body for every appearance: legacy dark/navy exports can have stale text.
+    if (theme !== "light") {
+      const appearance = new JSDOM(
+        fs.readFileSync(
+          path.join(root, "docs/external-sources", source.folder, `${source.file}_${theme}.html`),
+          "utf8",
+        ),
+      ).window.document;
+      for (const style of document.querySelectorAll("head style")) style.remove();
+      for (const style of appearance.querySelectorAll("head style"))
+        document.head.append(document.importNode(style, true));
+      document.documentElement.setAttribute("data-edition", theme);
+    }
+  }
+  if (JSON.stringify(extracted.units) !== JSON.stringify(originalPack.units))
+    throw Error(`Publication DOM differs from immutable pack: ${resource.id}/${theme}`);
+  const editorial =
+    overrides.editorial ??
+    loadTypeScriptModule("src/app/learning/editorialCodec.ts").decodeLearningEditorialData(
+      gunzipSync(fs.readFileSync(path.join(root, "src/app/learning/editorialData.runtime.bin"))),
+    );
+  const { applyLearningReadingCorrections } = loadTypeScriptModule(
+    path.join(root, "src/app/learning/readingCorrections.ts"),
+  );
+  const corrected = applyLearningReadingCorrections(originalPack, resource, editorial);
+  const selected = editorial.corrections.resources
+    .filter(([id, digest]) => id === resource.id && digest === resource.pack.sha256)
+    .flatMap(([, , edits]) => edits);
+  if (selected.length && corrected === originalPack) throw Error("Reader correction set rejected; export stopped");
+  const replacements = [];
+  for (const [unitId, nodePath, before, , noteIndex] of selected) {
+    const unit = extracted.units.find((u) => u.id === unitId),
+      updated = corrected.units.find((u) => u.id === unitId);
+    let parent = { children: unit.nodes },
+      target = { children: updated.nodes };
+    for (const i of nodePath.slice(0, -1)) {
+      parent = parent.children[i];
+      target = target.children[i];
+    }
+    const index = nodePath.at(-1),
+      old = parent.children[index],
+      next = target.children[index];
+    if (textOf(old) !== before) throw Error("Changed correction target");
+    let source;
+    if (typeof old === "object") source = objectSources.get(old);
+    else {
+      const container = objectSources.get(parent);
+      const candidates = [...container.childNodes].filter((n) => sourceResults.has(n) && sourceResults.get(n) !== null);
+      source = candidates[index];
+    }
+    if (!source) throw Error(`Missing exact DOM target ${unitId}/${nodePath}`);
+    replacements.push({ source, text: textOf(next), unitId, noteIndex, nodePath });
+  }
+  // Resolve every target first; no partial continuation is exported on a stale binding.
+  for (const { source, text } of replacements) {
+    if (source.nodeType === 3) {
+      const span = document.createElement("span");
+      span.className = "source-corrected-reading";
+      span.textContent = publicationReadingText(text);
+      source.replaceWith(span);
+    } else {
+      source.textContent = publicationReadingText(text);
+      source.classList.add("source-corrected-reading");
+    }
+  }
+  for (const reading of document.querySelectorAll(".source-corrected-reading")) {
+    const parts = publicationReadingRuns(reading.textContent);
+    if (parts.length === 1) continue;
+    reading.replaceChildren(
+      ...parts.map((text) => {
+        const run = document.createElement("bdi");
+        run.dir = "rtl";
+        run.style.display = "inline-block";
+        run.style.maxInlineSize = "100%";
+        run.textContent = text;
+        return run;
+      }),
+    );
+  }
+  const fonts = read("docs/external-sources/fonts_base64.json");
+  const correctionStyle = document.createElement("style");
+  correctionStyle.textContent = `@font-face{font-family:CorrectedArabic;src:url(data:font/woff2;base64,${fonts.amiri}) format('woff2');font-weight:400}.source-corrected-reading{font-family:CorrectedArabic,sans-serif!important;display:block;direction:rtl;unicode-bidi:isolate}.corrected-source-references a{color:inherit;text-decoration:underline}`;
+  document.head.append(correctionStyle);
+  const noteFonts = document.createElement("style");
+  noteFonts.textContent = `@font-face{font-family:PublicationArabic;src:url(data:font/woff2;base64,${fonts.plex400}) format('woff2');font-weight:400}@font-face{font-family:PublicationArabic;src:url(data:font/woff2;base64,${fonts.plex600}) format('woff2');font-weight:600}`;
+  document.head.append(noteFonts);
+  document.body.classList.add("pdf-corrected-edition");
+  const presentationStyle = document.createElement("style");
+  presentationStyle.textContent = fs.readFileSync(
+    path.join(root, "docs/external-sources/corrected-publication.css"),
+    "utf8",
+  );
+  document.head.append(presentationStyle);
+  const notes = editorial.notes.filter((n) =>
+    n.bindings.some((b) => b.resourceId === resource.id && b.packSha256 === resource.pack.sha256),
+  );
+  for (const unit of extracted.units) {
+    const bound = notes.filter((n) =>
+      n.bindings.some(
+        (b) => b.unitId === unit.id && b.resourceId === resource.id && b.packSha256 === resource.pack.sha256,
+      ),
+    );
+    if (!bound.length) continue;
+    const host =
+      resource.id === "dalil-al-mutamir-full"
+        ? document.getElementById(unit.id)
+        : [...document.querySelectorAll(".page")]
+            .filter((p) => Number(p.dataset.sourcePage) === unit.sourcePage)
+            .at(-1)
+            ?.querySelector(".book-flow");
+    if (!host) throw Error("Missing source-note export host");
+    for (const n of bound) {
+      const aside = document.createElement("aside");
+      aside.className = "source-note corrected-source-references";
+      aside.setAttribute("data-corrected-unit", unit.id);
+      aside.setAttribute("data-source-note", n.id);
+      aside.innerHTML = `<h3>${escape(n.title.ar)} · توثيق الطبعة الرقمية</h3><p>${escape(n.explanation.ar)}</p><p>${n.references.map((r) => `<a href="${escape(r.url)}">${escape(r.collection.ar)} <bdi dir="ltr">${escape(r.number)}</bdi></a>`).join("؛ ")}</p>`;
+      host.append(aside);
+    }
+  }
+  for (const script of document.querySelectorAll("script")) script.remove();
+  return {
+    html: document.documentElement.outerHTML,
+    corrections: replacements.map(({ unitId, nodePath, noteIndex }) => ({
+      unitId,
+      nodePath,
+      sourceNoteId: editorial.notes[noteIndex].id,
+    })),
+    sourceNotes: notes.map((n) => n.id),
+    packSha256: resource.pack.sha256,
+  };
+}
+
+export async function buildCorrectedArabicPdfs() {
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch();
+  const output = path.join(root, "output/books-lessons-audit-2026-11-30/corrected-arabic-pdfs");
+  fs.mkdirSync(output, { recursive: true });
+  const resources = [];
+  try {
+    for (const resource of arabicPdfResources()) {
+      const pdfs = {};
+      let evidence;
+      for (const theme of ["light", "dark", "navy"]) {
+        const result = await correctedArabicDocument(resource, theme);
+        evidence = result;
+        const htmlFile = path.join(output, `${resource.id}-${theme}.html`),
+          pdfFile = htmlFile.replace(/\.html$/, ".pdf");
+        fs.writeFileSync(htmlFile, "<!doctype html>" + result.html);
+        const page = await browser.newPage();
+        await page.emulateMedia({ media: "print" });
+        await page.goto(pathToFileURL(htmlFile).href);
+        await page.evaluate(() => globalThis.document.fonts.ready);
+        if (resource.id !== "dalil-al-mutamir-full") {
+          // Recombine existing continuations before pagination so longer corrected readings flow naturally.
+          await page.evaluate(() => {
+            const groups = new Map();
+            for (const p of document.querySelectorAll(".page")) {
+              const id = p.dataset.sourcePage;
+              if (!groups.has(id)) groups.set(id, p);
+              else {
+                groups
+                  .get(id)
+                  .querySelector(".book-flow")
+                  .append(...p.querySelector(".book-flow").childNodes);
+                p.remove();
+              }
+            }
+          });
+          await page.evaluate(paginateBookDocument);
+        }
+        const geometry = await page.evaluate(() =>
+          [...document.querySelectorAll(".page")]
+            .filter((p) => {
+              const footer = p.querySelector(".page-footer");
+              return (
+                footer &&
+                [...p.querySelector(".book-flow").children].some(
+                  (c) => c.getBoundingClientRect().bottom > footer.getBoundingClientRect().top - 7,
+                )
+              );
+            })
+            .map((p) => p.dataset.sourcePage),
+        );
+        if (geometry.length) throw Error(`PDF reading overlaps footer: ${resource.id} ${geometry}`);
+        await page.pdf({
+          path: pdfFile,
+          format: "A5",
+          printBackground: true,
+          preferCSSPageSize: true,
+          tagged: true,
+          outline: true,
+          ...(resource.id === "dalil-al-mutamir-full" ? {} : { margin: { top: 0, right: 0, bottom: 0, left: 0 } }),
+        });
+        execFileSync(process.env.BOOK_PYTHON || "python", [
+          path.join(root, "docs/external-sources/finalize-book-pdf.py"),
+          pdfFile,
+        ]);
+        if (resource.id === "dalil-al-mutamir-full")
+          execFileSync(process.env.BOOK_PYTHON || "python", [
+            path.join(root, "scripts/finalize-english-edition-pdf.py"),
+            pdfFile,
+            theme,
+          ]);
+        const bytes = fs.readFileSync(pdfFile);
+        const asset = await storeAsset(bytes, "application/pdf", "pdf");
+        fs.writeFileSync(path.join(assetDirectory, asset.path), bytes);
+        pdfs[theme] = asset;
+        fs.writeFileSync(htmlFile, await page.content());
+        await page.close();
+        console.log(
+          `${resource.id}/${theme}: ${result.corrections.length} corrected occurrences, ${result.sourceNotes.length} notes, ${bytes.length} bytes`,
+        );
+      }
+      resources.push({
+        resourceId: resource.id,
+        packSha256: evidence.packSha256,
+        corrections: evidence.corrections,
+        sourceNotes: evidence.sourceNotes,
+        pdfs,
+      });
+    }
+  } finally {
+    await browser.close();
+  }
+  const inputs = {};
+  for (const f of [
+    "src/app/learning/readingCorrections.json",
+    "src/app/learning/editorialData.runtime.bin",
+    "scripts/build-corrected-arabic-pdfs.mjs",
+    "scripts/pack-learning-books.mjs",
+    "scripts/pack-umrah-source-edition.mjs",
+    "docs/external-sources/corrected-publication.css",
+    "docs/external-sources/fonts_base64.json",
+    "docs/external-sources/assets/font-unicode-map.json",
+  ])
+    inputs[f] = hash(fs.readFileSync(path.join(root, f)));
+  const manifest = {
+    schema: 1,
+    status: "owner-authorized-corrected-digital-editions-independent-review-pending",
+    originalsUnchanged: true,
+    inputs,
+    resources,
+  };
+  fs.writeFileSync(
+    path.join(root, correctedPdfManifestPath),
+    await format(JSON.stringify(manifest), {
+      ...(await resolveConfig(path.join(root, correctedPdfManifestPath))),
+      parser: "json",
+    }),
+  );
+  return manifest;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await buildCorrectedArabicPdfs();

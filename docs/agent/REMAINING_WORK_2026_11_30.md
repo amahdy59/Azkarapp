@@ -2,7 +2,13 @@
 
 This ledger reconciles current main-checkout reports with the separate dirty learning worktree. An implemented feature, a passing automated check, deployed source and human/device acceptance are different milestones. Historical local-only reports retain their original evidence; the current release request supersedes their main-batch publication holds.
 
-The owner explicitly chose to preserve the unfinished prayer/ablution prototype separately and report its remaining work. Its worktree is not part of this release.
+The later owner instruction includes all pending source work in the combined release, superseding the earlier decision to exclude the unfinished prototype. Its implementation/evidence is integrated behind the existing review gate; unavailable/rejected media is not activated. Original worktrees and recoverable snapshots remain preserved.
+
+## Latest combined checkpoint
+
+All 339 original-page English drafts, three source-English reader/export editions and twelve corrected Arabic PDF exports are now integrated. All 21 saved PDFs pass content/link/structure/checksum verification. The source-English editions retain their review-only production boundary; independent language/religious acceptance is still pending. The combined generator has 105 sourced findings, 176 exact edits and 140 Info bindings; the current-reader inventory spans eight editions / 710 units / 4,990 paragraphs. The reference ledger still has 110 scoped checks and does not claim complete acceptance.
+
+Native persistent downloads and five widget families are merged, with a successful combined Android build/lint/release bundle and 24 native unit passes. Actual process-death/storage-pressure/launcher/OEM/TalkBack acceptance remains. Lesson/practice code and evidence are integrated with 12 three-engine browser passes; narration production still records zero generated files/uploads and missing recordings remain explicit. The table and earlier checkpoint below retain their historical pre-integration state; the combined report supersedes their implementation/translation gaps, not their independent-review or device requirements.
 
 ## Book-audit continuation checkpoint
 

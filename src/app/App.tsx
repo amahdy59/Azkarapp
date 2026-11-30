@@ -148,9 +148,13 @@ const MoreScreen = retryableScreen(() =>
 const LearnScreen = retryableScreen(() =>
   import("./screens/LearnScreen").then((module) => ({ default: module.LearnScreen })),
 );
-const WorshipGuideScreen = retryableScreen(() =>
-  import("./screens/WorshipGuideScreen").then((module) => ({ default: module.WorshipGuideScreen })),
-);
+declare const __LEARNING_REVIEW__: boolean;
+const WorshipGuideScreen =
+  import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)
+    ? retryableScreen(() =>
+        import("./screens/WorshipGuideScreen").then((module) => ({ default: module.WorshipGuideScreen })),
+      )
+    : () => null;
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );

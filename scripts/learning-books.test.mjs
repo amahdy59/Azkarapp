@@ -95,7 +95,21 @@ describe("published learning assets", () => {
         const original = await fs.readFile(
           path.join(root, "docs/external-sources", source.folder, `${source.file}_${edition}.pdf`),
         );
-        expect(createHash("sha256").update(original).digest("hex")).toBe(asset.sha256);
+        // The owner now requires corrected derived PDFs. Retain the former
+        // source export as evidence, and verify the new publication manifest.
+        const originalSha256 = createHash("sha256").update(original).digest("hex");
+        const preserved = await fs.readFile(path.join(root, "docs/learning/assets", `${originalSha256}.pdf`));
+        expect(preserved.length).toBe(original.length);
+        expect(createHash("sha256").update(preserved).digest("hex")).toBe(originalSha256);
+        const corrected = JSON.parse(
+          await fs.readFile(path.join(root, "docs/learning/corrected-arabic-pdf-manifest.json"), "utf8"),
+        );
+        const publication = corrected.resources.find((item) => item.resourceId === resource.id);
+        expect(corrected.originalsUnchanged).toBe(true);
+        expect(publication.packSha256).toBe(resource.pack.sha256);
+        expect(publication.pdfs[edition]).toEqual(asset);
+        expect(publication.corrections.length).toBeGreaterThan(0);
+        expect(publication.sourceNotes.length).toBeGreaterThan(0);
       }
     }
   });

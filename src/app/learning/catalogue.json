@@ -64,21 +64,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c.pdf",
-        "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
-        "bytes": 3934635,
+        "path": "24c5c3cd887c5d98446308d51c8fe86276373a5a74c89925ec607ceed40ad44c.pdf",
+        "sha256": "24c5c3cd887c5d98446308d51c8fe86276373a5a74c89925ec607ceed40ad44c",
+        "bytes": 4538663,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf.pdf",
-        "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
-        "bytes": 3935298,
+        "path": "51e5df38eca7358f7aff8417a7fcb244d357211788b09321c36514dd10e583a3.pdf",
+        "sha256": "51e5df38eca7358f7aff8417a7fcb244d357211788b09321c36514dd10e583a3",
+        "bytes": 4539235,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953.pdf",
-        "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
-        "bytes": 3935248,
+        "path": "9a861def4477d3ab511be8c56188b1ecb28afe7415f2430a27dff2d0cc74bd9b.pdf",
+        "sha256": "9a861def4477d3ab511be8c56188b1ecb28afe7415f2430a27dff2d0cc74bd9b",
+        "bytes": 4539102,
         "mime": "application/pdf"
       }
     }
@@ -129,21 +129,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "18884a05b27b5cc090937d679cecee97ba66630c58930b4cae5fca35fe5ba04d.pdf",
-        "sha256": "18884a05b27b5cc090937d679cecee97ba66630c58930b4cae5fca35fe5ba04d",
-        "bytes": 1466182,
+        "path": "aa685357ab916c7fbbdad6f3045a770c8ec975e377d14a8d977351682dcbdd4b.pdf",
+        "sha256": "aa685357ab916c7fbbdad6f3045a770c8ec975e377d14a8d977351682dcbdd4b",
+        "bytes": 1538384,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "aebc651522d7c28a74cf993d485959d7abfaa0a70c28ecd9ed489cc37a4a1b71.pdf",
-        "sha256": "aebc651522d7c28a74cf993d485959d7abfaa0a70c28ecd9ed489cc37a4a1b71",
-        "bytes": 1466325,
+        "path": "6b2d124a119311af4516cdcc7a333c23de12bb05b11db1c4af916f32c7584699.pdf",
+        "sha256": "6b2d124a119311af4516cdcc7a333c23de12bb05b11db1c4af916f32c7584699",
+        "bytes": 1538572,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "7dd7efa18636f6782b540a2dc9c023d82fb0f28fdaa2a68d553093a0241197d2.pdf",
-        "sha256": "7dd7efa18636f6782b540a2dc9c023d82fb0f28fdaa2a68d553093a0241197d2",
-        "bytes": 1466250,
+        "path": "83b26f7f26b4dee01fcedd97ae4ecf467d194fc9c51dd715c44f7896c5eebe46.pdf",
+        "sha256": "83b26f7f26b4dee01fcedd97ae4ecf467d194fc9c51dd715c44f7896c5eebe46",
+        "bytes": 1538512,
         "mime": "application/pdf"
       }
     }
@@ -255,21 +255,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "378caa5256a39028681462b034ccaaf520ffe3fbe92e0d286dbcf59df3b9aa97.pdf",
-        "sha256": "378caa5256a39028681462b034ccaaf520ffe3fbe92e0d286dbcf59df3b9aa97",
-        "bytes": 3508588,
+        "path": "85c64e8decd7c9a7a716b0cb40e2f7a5da9e53977900d0f973a3c18cdcf07d24.pdf",
+        "sha256": "85c64e8decd7c9a7a716b0cb40e2f7a5da9e53977900d0f973a3c18cdcf07d24",
+        "bytes": 3672526,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "5bf09962287db1fefd365e0454b8f42c370e2cab5c5e9764420c136f9de017d6.pdf",
-        "sha256": "5bf09962287db1fefd365e0454b8f42c370e2cab5c5e9764420c136f9de017d6",
-        "bytes": 3509448,
+        "path": "e280da1f2efc3f31dddef8e599f3d02e47f6d027d6e67e6711302ad738ba3925.pdf",
+        "sha256": "e280da1f2efc3f31dddef8e599f3d02e47f6d027d6e67e6711302ad738ba3925",
+        "bytes": 3673235,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "d284ed6c1a29bf1903443516c45324e280bcec14f53f8413e759fcaa64ea598c.pdf",
-        "sha256": "d284ed6c1a29bf1903443516c45324e280bcec14f53f8413e759fcaa64ea598c",
-        "bytes": 3509159,
+        "path": "44884f01e54f4237df7e4bc08ae1de96d5808f121b63ef4289b633adcd179854.pdf",
+        "sha256": "44884f01e54f4237df7e4bc08ae1de96d5808f121b63ef4289b633adcd179854",
+        "bytes": 3673272,
         "mime": "application/pdf"
       }
     }
@@ -282,11 +282,25 @@
     "title": "The Umrah Guide",
     "author": "Compiled by Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
     "pack": {
-      "path": "1af08d344e6ceb2d4fd34f826b57f54d79c46f517f81474ab29a179f50f56bcc.bin",
-      "sha256": "1af08d344e6ceb2d4fd34f826b57f54d79c46f517f81474ab29a179f50f56bcc",
-      "bytes": 11401,
+      "path": "87c4c943d0e12dc888512b48ffe1beab80d2b2413a0937f3aa60cc39e34657df.bin",
+      "sha256": "87c4c943d0e12dc888512b48ffe1beab80d2b2413a0937f3aa60cc39e34657df",
+      "bytes": 11944,
       "mime": "application/gzip"
     },
+    "previousPacks": [
+      {
+        "path": "dcfa17b0253fbb6b842e6f023d39402944c4a7507b38e5ba42eb255516969daa.bin",
+        "sha256": "dcfa17b0253fbb6b842e6f023d39402944c4a7507b38e5ba42eb255516969daa",
+        "bytes": 11578,
+        "mime": "application/gzip"
+      },
+      {
+        "path": "1af08d344e6ceb2d4fd34f826b57f54d79c46f517f81474ab29a179f50f56bcc.bin",
+        "sha256": "1af08d344e6ceb2d4fd34f826b57f54d79c46f517f81474ab29a179f50f56bcc",
+        "bytes": 11401,
+        "mime": "application/gzip"
+      }
+    ],
     "images": [
       {
         "path": "3f221d3499254316257765de43c7722c8f5e8edc2c4fda3ee645fb826c8a49ac.jpeg",
@@ -309,21 +323,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "ea7a97cf4490170f01e21b570a009ae05721fb8547dbd5549cebc5bc3e183e11.pdf",
-        "sha256": "ea7a97cf4490170f01e21b570a009ae05721fb8547dbd5549cebc5bc3e183e11",
-        "bytes": 1274040,
+        "path": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba.pdf",
+        "sha256": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba",
+        "bytes": 1282200,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "eb497de1c2c75e2e9ba6759e09822b1d088c4ae040fd1c48966b938318775ea3.pdf",
-        "sha256": "eb497de1c2c75e2e9ba6759e09822b1d088c4ae040fd1c48966b938318775ea3",
-        "bytes": 1274023,
+        "path": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976.pdf",
+        "sha256": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976",
+        "bytes": 1282211,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "99f7d273d0a384d6bf5c0a107fc184ebd1f61a95b1b8e3485a2c56bda01d7e79.pdf",
-        "sha256": "99f7d273d0a384d6bf5c0a107fc184ebd1f61a95b1b8e3485a2c56bda01d7e79",
-        "bytes": 1274036,
+        "path": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0.pdf",
+        "sha256": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0",
+        "bytes": 1282223,
         "mime": "application/pdf"
       }
     }

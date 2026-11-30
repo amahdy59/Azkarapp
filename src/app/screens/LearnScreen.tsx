@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { ArrowPrevious, BookOpen, Download } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
@@ -15,8 +15,13 @@ import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import "./learn.css";
-import { WorshipGuideCards } from "../components/WorshipGuideCards";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
+
+declare const __LEARNING_REVIEW__: boolean;
+const WorshipGuideCards =
+  import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)
+    ? lazy(() => import("../components/WorshipGuideCards").then((module) => ({ default: module.WorshipGuideCards })))
+    : () => null;
 
 export function LearnScreen({
   language,
@@ -58,7 +63,9 @@ export function LearnScreen({
           elevateOnScroll={false}
           style={{ position: "static", paddingInline: 0 }}
         />
-        <WorshipGuideCards language={language} onOpen={onOpenGuide} />
+        <Suspense fallback={null}>
+          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
+        </Suspense>
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 id="learn-books-title" className="text-title font-bold">

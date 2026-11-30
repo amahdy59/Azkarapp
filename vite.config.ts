@@ -8,6 +8,7 @@ import { AUDIO_MANIFEST_VERSION } from "./src/app/audio/audioManifest";
 import { ignoreGeneratedWatchPath } from "./scripts/generated-watch-paths";
 import { compactBuildManifest } from "./scripts/compact-build-manifest";
 import { compactAudioLiterals } from "./scripts/compact-audio-literals";
+import { compactLearningCatalogue } from "./scripts/compact-learning-catalogue";
 import reminderManifest from "./src/app/content/homeReminderManifest.json";
 import { learningAssetsPlugin } from "./scripts/learning-assets-plugin";
 import { compactChunkStringsPlugin } from "./scripts/compact-chunk-strings";
@@ -295,6 +296,7 @@ export default defineConfig(({ mode, command }) => {
       unwrapColorMixGuards(),
       flattenAndroidCascadeLayers(mode === "android"),
       compactAudioLiterals(),
+      compactLearningCatalogue(),
       compactBuildManifest(),
       contentSecurityPolicy(audioBaseUrl, cloudflareApiUrl, liveUpdateManifestUrl),
       VitePWA({

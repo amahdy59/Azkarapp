@@ -2,6 +2,9 @@ import { translateDictionary } from "./index";
 import type { AppLanguage } from "../types";
 
 const en = {
+  sourceEnglishShort: "Complete English translation · review copy",
+  sourceEnglish:
+    "Translates every printed page; Arabic reader corrections are documented separately. Independent language/religious review is pending.",
   sourceNotes: "Text and source notes",
   primaryReading: "Wording in the cited source",
   primaryReferences: "Primary references",
@@ -14,6 +17,7 @@ const en = {
   closeContents: "Close contents",
   reviewBadge: "Review copy",
   editionDetails: "About this edition",
+  fiqhScope: "Fiqh follows the compiler’s selected positions; recognized scholarly opinions may differ.",
   englishNotAvailable: "An English edition is not available yet.",
   previousShort: "Previous",
   nextShort: "Next",
@@ -50,7 +54,7 @@ const en = {
   fullMutamirTitle: "دليل المعتمر — الأصل الكامل",
   fullMutamirDescription:
     "All 138 original source pages, with selectable Arabic, source illustrations and linked contents.",
-  fullUmrahReviewShort: "Complete 138-page source · local review copy",
+  fullUmrahReviewShort: "Complete 138-page source · review copy",
   fullUmrahReview:
     "All 138 source pages have comparison records. This Arabic review edition preserves the original figures and compiler attribution. Independent Arabic and religious-source review is pending. Its reading position and bookmarks are separate from the earlier adaptation.",
   umrahScope:
@@ -132,7 +136,7 @@ const en = {
   source: "Publication details",
   mukhtarTitle: "المختار من صحيح الأدعية والأذكار",
   mukhtarDescription: "Supplications and remembrance, organised by topic, with references.",
-  mutamirTitle: "دليل المعتمر",
+  mutamirTitle: "دليل المعتمر — المختصر",
   mutamirDescription: "Umrah guidance, illustrated stages, common mistakes and visiting Madinah.",
   wirdTitle: "الورد النبوي الصغير",
   wirdDescription: "Daily and occasional remembrance, with explanations of unfamiliar words.",
@@ -141,6 +145,9 @@ const en = {
 };
 
 const ar: typeof en = {
+  sourceEnglishShort: "ترجمة إنجليزية كاملة · نسخة مراجعة",
+  sourceEnglish:
+    "ترجمة لجميع صفحات الأصل المطبوع؛ تصحيحات القارئ العربي موثقة بصورة منفصلة. المراجعة اللغوية والعلمية المستقلة لم تكتمل.",
   sourceNotes: "توضيح النص والمصدر",
   primaryReading: "الصيغة الواردة في المصدر",
   primaryReferences: "المراجع الأصلية",
@@ -153,6 +160,7 @@ const ar: typeof en = {
   closeContents: "إغلاق الفهرس",
   reviewBadge: "مراجعة",
   editionDetails: "حول هذه النسخة",
+  fiqhScope: "الأحكام الفقهية من اختيارات جامع الكتاب، وقد توجد أقوال علمية معتبرة أخرى.",
   englishNotAvailable: "النسخة الإنجليزية غير متاحة بعد.",
   previousShort: "السابق",
   nextShort: "التالي",
@@ -187,7 +195,7 @@ const ar: typeof en = {
   umrahScopeShort: "نسخة مختصرة من ١٦ صفحة مصدر · مقتطفات مختارة",
   fullMutamirTitle: "دليل المعتمر — الأصل الكامل",
   fullMutamirDescription: "صفحات المصدر الأصلية الـ١٣٨، بنص عربي قابل للتحديد ورسوم المصدر وفهرس مرتبط.",
-  fullUmrahReviewShort: "الأصل الكامل من ١٣٨ صفحة · نسخة مراجعة محلية",
+  fullUmrahReviewShort: "الأصل الكامل من ١٣٨ صفحة · نسخة مراجعة",
   fullUmrahReview:
     "لكل صفحة من صفحات المصدر الـ١٣٨ سجل مقارنة. تحتفظ نسخة المراجعة العربية برسوم الأصل ونسبة الجمع لصاحبها. المراجعة العربية والعلمية المستقلة لم تكتمل. موضع القراءة والعلامات المرجعية منفصلة عن النسخة المختصرة السابقة.",
   umrahScope:

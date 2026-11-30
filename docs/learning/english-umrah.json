@@ -176,8 +176,12 @@
         },
         {
           "type": "quote",
-          "text": "O Allah, on this journey of ours we ask You for righteousness, mindfulness of You and deeds that please You. O Allah, make this journey easy for us and shorten its distance for us.",
+          "text": "O Allah, on this journey of ours we ask You for righteousness, mindfulness of You and deeds that please You. O Allah, make this journey easy for us and shorten its distance for us. O Allah, You are the Companion on the journey and the Guardian of the family we leave behind. O Allah, I seek refuge in You from the hardship of travel, from a distressing sight, and from an ill return in property and family.",
           "reference": "Reported by Muslim in his Sahih, from Ibn Umar, may Allah be pleased with them both."
+        },
+        {
+          "type": "note",
+          "text": "The adaptation abbreviates the outward-journey supplication. This reading completes it from Muslim 1342. The report places three declarations of Allah's greatness before it. On returning, the same supplication is followed by: “We are returning, repenting, worshipping and praising our Lord.”"
         },
         {
           "type": "heading",
@@ -338,6 +342,16 @@
           "type": "reference",
           "text": "Sahih Muslim, Book of Pilgrimage, chapter on the Hajj of the Prophet, hadith 1218.",
           "url": "https://sunnah.com/muslim:1218a"
+        },
+        {
+          "type": "reference",
+          "text": "Idtiba': Sunan Abi Dawud 1883 (hasan, al-Albani).",
+          "url": "https://sunnah.com/abudawud:1883"
+        },
+        {
+          "type": "reference",
+          "text": "Supplication between the two corners: Sunan Abi Dawud 1892 (hasan, al-Albani).",
+          "url": "https://sunnah.com/abudawud:1892"
         }
       ]
     },
@@ -372,15 +386,15 @@
         },
         {
           "type": "quote",
-          "text": "We begin with what Allah began with."
+          "text": "I begin with what Allah began with."
         },
         {
           "type": "paragraph",
-          "text": "2. Remembrance at al-Safa: face the Ka'bah and supplicate: “There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things…”"
+          "text": "2. Remembrance at al-Safa: face the Ka'bah and say: “There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. There is no deity except Allah alone. He fulfilled His promise, helped His servant and defeated the confederates alone.”"
         },
         {
           "type": "note",
-          "text": "The ellipsis above is present in the source adaptation; it is not presented as the complete wording."
+          "text": "The adaptation uses “We begin” and abbreviates the remembrance with an ellipsis. The corrected readings above follow Muslim 1218a. The report repeats the remembrance three times with supplication between, and describes doing the same at al-Marwah."
         },
         {
           "type": "paragraph",
@@ -589,7 +603,16 @@
         },
         {
           "type": "quote",
-          "text": "O Allah, I ask You for all good, immediate and later, what I know of it and what I do not know. I seek refuge in You from all evil, immediate and later, what I know of it and what I do not know. O Allah, I ask You for the good that Your servant and prophet asked You for, and I seek refuge in You from the evil from which Your servant and prophet sought refuge."
+          "text": "O Allah, I ask You for all good, immediate and later, what I know of it and what I do not know. I seek refuge in You from all evil, immediate and later, what I know of it and what I do not know. O Allah, I ask You for the good that Your servant and prophet asked You for, and I seek refuge in You from the evil from which Your servant and prophet sought refuge. O Allah, I ask You for Paradise and whatever brings me nearer to it in word or deed. I seek refuge in You from the Fire and whatever brings me nearer to it in word or deed. I ask You to make every decree You have decreed for me good."
+        },
+        {
+          "type": "note",
+          "text": "The Arabic adaptation abbreviates this supplication. This corrected reading supplies the complete supplication in Sunan Ibn Majah 3846; the archived original is preserved."
+        },
+        {
+          "type": "reference",
+          "text": "Sunan Ibn Majah 3846, from Aishah.",
+          "url": "https://sunnah.com/ibnmajah:3846"
         },
         {
           "type": "heading",

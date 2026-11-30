@@ -6,11 +6,11 @@
   "inputs": [
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "85b0b3c6e2fbf911c915dfca70c059dab1090e14b7970c34688d6f3dfdfc76a9"
+      "sha256": "213a7af293b75178865f9e9e71d53af452060ea3725278d0fd4876b22d9f8ffe"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
-      "sha256": "0fcbf8391e9df1eeb329b07c5d27949e1628a4892ce062c3081e019707f8cb52"
+      "sha256": "875d0a42df5ade62ad76da5a11cdc51274e5d9d97093a5c40101009c768fe09c"
     },
     {
       "file": "docs/learning/audit/primary-reference-checks-2026-11-29.json",

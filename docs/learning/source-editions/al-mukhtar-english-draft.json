@@ -1,0 +1,2444 @@
+{
+  "schema": 1,
+  "resourceId": "al-mukhtar",
+  "language": "en",
+  "status": "complete-original-page-translation-draft-not-activated",
+  "originalPdfSha256": "bad86e98b231009379cf29c3b19d2cfba04ff6145af5d32fd47b5cebed0e9e51",
+  "sourceCandidateFile": "docs/learning/audit/source-candidates-2026-11-27.json",
+  "policy": "First original-page draft from the immutable PDF, manually read against rendered original pp1–64. Candidate extraction hashes detect input changes but are not accepted Arabic transcription. Preserve compiler attributions, source pronouns and named grading assessments. Current reader additions and source heading changes are not silently translated as original prose. Independent language/religious review remains pending.",
+  "pages": [
+    {
+      "sourcePage": 1,
+      "sourceCandidatePageSha256": "94dbe50974293d1b97f2b07234e7bd4885a5d3d76ee0b051d35b9b5ca1584c40",
+      "comparedImageSha256": "ca2cf4e028c3cd8a0ae7cc33d78f54ce145e3ae896b516f195ae5719801cc8c6",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Selected Authentic Supplications"
+        },
+        {
+          "type": "paragraph",
+          "text": "Collected with care by Abu Muhammad Yusuf ibn Zabn Allah al-Utayr."
+        },
+        {
+          "type": "paragraph",
+          "text": "Distributed free of charge; not for sale."
+        },
+        {
+          "type": "paragraph",
+          "text": "Twelfth edition."
+        }
+      ]
+    },
+    {
+      "sourcePage": 2,
+      "sourceCandidatePageSha256": "ac58ba77c76a3d79a78d774f786a7e0fbb5f054b4802e608be1258ea4f4f2002",
+      "comparedImageSha256": "cecc20fe4dba883dee8fcbb4a3bcfdb24e38266dd7c8afb357b198d5eecdf939",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Contents"
+        },
+        {
+          "type": "contents",
+          "entries": [
+            {
+              "label": "Introduction",
+              "printedPage": 4
+            },
+            {
+              "label": "Encouragement to supplicate abundantly and its virtue",
+              "printedPage": 6
+            },
+            {
+              "label": "Some etiquette of supplication and causes of its being answered",
+              "printedPage": 8
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Supplications and remembrances:"
+        },
+        {
+          "type": "contents",
+          "entries": [
+            {
+              "label": "Praise and glorification of Allah, and blessings and peace upon His Messenger",
+              "printedPage": 9
+            },
+            {
+              "label": "Asking for forgiveness and mercy",
+              "printedPage": 12
+            },
+            {
+              "label": "Reliance upon Allah",
+              "printedPage": 15
+            },
+            {
+              "label": "Asking for guidance and steadfastness in religion",
+              "printedPage": 16
+            },
+            {
+              "label": "Setting right religion, worldly life and the Hereafter",
+              "printedPage": 18
+            },
+            {
+              "label": "Asking for Paradise and seeking refuge from the Fire",
+              "printedPage": 24
+            },
+            {
+              "label": "Seeking refuge from the evil of Satan, oneself and creation",
+              "printedPage": 26
+            },
+            {
+              "label": "Asking for knowledge and good character",
+              "printedPage": 31
+            },
+            {
+              "label": "Supplications concerning parents, spouses and descendants",
+              "printedPage": 32
+            },
+            {
+              "label": "General comprehensive supplications",
+              "printedPage": 34
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 3,
+      "sourceCandidatePageSha256": "377b0f0255c40c1a4e977aa3e9f4175221269e2d538e8f274d7c978dc741e161",
+      "comparedImageSha256": "5e373a5086a4af20501456393274b0252fd966774117c3f8e4e4cbecfaefa753",
+      "blocks": [
+        {
+          "type": "contents",
+          "entries": [
+            {
+              "label": "Supplications concerning wind and thunder",
+              "printedPage": 47
+            },
+            {
+              "label": "The supplication for seeking guidance in a decision",
+              "printedPage": 47
+            },
+            {
+              "label": "Opening supplications",
+              "printedPage": 48
+            },
+            {
+              "label": "Supplications said while bowing",
+              "printedPage": 52
+            },
+            {
+              "label": "Supplications said after rising from bowing",
+              "printedPage": 53
+            },
+            {
+              "label": "Supplications said in prostration",
+              "printedPage": 54
+            },
+            {
+              "label": "The supplication said while sitting between the two prostrations",
+              "printedPage": 56
+            },
+            {
+              "label": "Supplications said at the end of the final tashahhud",
+              "printedPage": 57
+            },
+            {
+              "label": "An important note specifically for pilgrims performing Hajj and Umrah",
+              "printedPage": 60
+            },
+            {
+              "label": "Remembrances and supplications during tawaf and sa’i",
+              "printedPage": 61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 4,
+      "sourceCandidatePageSha256": "18ad6a8de3389efc33c2cfe9dfe77da35f3aa095c422bb4908f3777b5d9d669c",
+      "comparedImageSha256": "aecbab81712d627ae0a335ca0b894db68509ee441e890dcf3477a1be176d9c26",
+      "blocks": [
+        {
+          "type": "quran",
+          "ranges": [["1:1", 1, 4]],
+          "meaning": {
+            "ref": "1:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "Praise be to Allah, who has placed no intermediary between Himself and His servants in supplication. He says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:186", 1, 11]],
+          "meaning": {
+            "ref": "2:186",
+            "start": "And when My servants ask you",
+            "end": "calls upon Me."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Al-Baqarah: 186]. He also says:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["40:60", 1, 5]],
+          "meaning": {
+            "ref": "40:60",
+            "start": "And your Lord says,",
+            "end": "respond to you."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Ghafir: 60]. Blessings and peace be upon His trustworthy Messenger, who said: “Supplication is worship.” [Ahmad and others]. He also said: “Whoever does not ask Allah incurs His anger.” [At-Tirmidhi]."
+        },
+        {
+          "type": "paragraph",
+          "text": "To proceed: supplicating to Allah and persisting in asking Him was the practice of our Prophet Muhammad, peace and blessings be upon him, the prophets before him and the righteous. There is no matter of this world or the Hereafter for whose attainment Allah, Mighty and Majestic, has not made supplication a key."
+        }
+      ]
+    },
+    {
+      "sourcePage": 5,
+      "sourceCandidatePageSha256": "f9c74f1aea6cdc5040d4561f2495f53ea55cdbb20d14c62e6632db48a627f504",
+      "comparedImageSha256": "44462a454f67fcce65bfa8c90dcff760e38ac6f51bbdb085895bf6a947efc1da",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Allah loves those who persist in supplication and answers the supplication of those in urgent need."
+        },
+        {
+          "type": "quran",
+          "ranges": [["27:62", 1, 5]],
+          "meaning": {
+            "ref": "27:62",
+            "start": "Is He [not best] who responds",
+            "end": "he calls upon Him"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[An-Naml: 62]. The best supplications and remembrances are taken from the words of our Lord, blessed and exalted is He, and the Sunnah of our Prophet Muhammad, peace and blessings be upon him."
+        },
+        {
+          "type": "paragraph",
+          "text": "To cooperate in righteousness and mindfulness of Allah, and make things easier for my fellow Muslims, especially those who have not memorized supplications, Allah has made it possible to gather these supplications from the Quran and authentic Sunnah. I hope for reward from Allah, Mighty and Majestic, and that He will benefit me and my fellow Muslims through this collection."
+        },
+        {
+          "type": "paragraph",
+          "text": "May Allah send blessings and peace upon our Prophet Muhammad, his family and all his Companions."
+        },
+        {
+          "type": "paragraph",
+          "text": "One who prays for your good, Abu Muhammad."
+        }
+      ]
+    },
+    {
+      "sourcePage": 6,
+      "sourceCandidatePageSha256": "72ea52ebff149c0cc941529aa376f30a731cdba32d9996e28669086c89b62576",
+      "comparedImageSha256": "7e23a11ac5e34438e6ec692611c6c1e3ccbce35fa536af6485dc84022c005817",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Encouragement to supplicate abundantly and its virtue"
+        },
+        {
+          "type": "paragraph",
+          "text": "Abu Hurayrah, may Allah be pleased with him, reported that the Messenger of Allah said: “Allah, Mighty and Majestic, says: I am as My servant thinks of Me, and I am with them when they supplicate to Me.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "text": "An-Nu’man ibn Bashir, may Allah be pleased with them both, reported that the Prophet said: “Supplication is worship.” He then recited:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["40:60", 1, 13]],
+          "meaning": {
+            "ref": "40:60",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "[Authentic: Abu Dawud and others]."
+        },
+        {
+          "type": "paragraph",
+          "text": "It is also narrated from him, may Allah be pleased with him, that the Messenger of Allah said: “Nothing is more honoured with Allah Most High than supplication.” [Hasan: at-Tirmidhi].",
+          "translationNote": "The printed source says “from him” after the Nu’man report; Tirmidhi 3370 identifies Abu Hurayrah. Preserve the original wording but resolve this narrator ambiguity explicitly in an edited edition. At-Tirmidhi says Hasan Gharib, while the displayed Darussalam assessment is Da’if. The source’s Hasan label is its attributed assessment, not a consensus grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "Anas ibn Malik, may Allah be pleased with him, said: I heard the Messenger of Allah say: “Allah Most High said: Child of Adam, so long as you call upon Me and hope in Me, I forgive what you have done and do not mind.” [Hasan through supporting routes: at-Tirmidhi]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 7,
+      "sourceCandidatePageSha256": "974623978286299e1fd6be6099f8a2ae7f25debf97c99aad7a70c4e9b01bf942",
+      "comparedImageSha256": "12eafc4c89fd3795e8258f0ba7f1a8d7ee25f4f62adcfe046f372d4c5a2d8d1d",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Abu Sa’id al-Khudri, may Allah be pleased with him, reported that the Prophet said: “No Muslim makes a supplication containing neither sin nor severing of family ties without Allah giving them one of three things: hastening its answer, storing it for them in the Hereafter, or averting an equivalent evil from them.” They said: Then we shall supplicate abundantly. He said: “Allah is more abundant.” [Hasan Sahih: Ahmad]."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ibn Umar, may Allah be pleased with them both, reported that the Messenger of Allah said: “Supplication benefits against what has descended and what has not descended. Servants of Allah, therefore keep supplicating.” [Hasan through supporting routes: at-Tirmidhi]."
+        },
+        {
+          "type": "paragraph",
+          "text": "Salman al-Farisi, may Allah be pleased with him, reported that the Messenger of Allah said: “Allah is Modest and Generous. When a man raises his hands to Him, He is too modest to return them empty and disappointed.” [Narrated by Abu Dawud and others; authentic.]"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thawban, may Allah be pleased with him, reported that the Messenger of Allah said: “Nothing repels the decree except supplication, and nothing increases lifespan except righteousness.” [Narrated by Ibn Hibban and others; Hasan.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 8,
+      "sourceCandidatePageSha256": "fd8a0bf9482ffcc88d12b1489f3f343263fda4ee4bc1b98bdbc99c90002fd711",
+      "comparedImageSha256": "7dad40d150b4358df7a55e1378f58acd3a56bd080c94a4afa1729a06952d0d25",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Some etiquette of supplication and causes of its being answered"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sincerity to Allah Most High and devotion to Him alone.",
+            "Observing Allah’s commands, avoiding His prohibitions and increasing voluntary worship.",
+            "Repenting to Allah Most High from all sins.",
+            "Showing the utmost humility and dependence upon Allah Most High.",
+            "Having lawful food, drink and clothing.",
+            "Taking advantage of virtuous times and honoured places.",
+            "Beginning with praise and glorification of Allah and blessings and peace upon His Messenger before supplicating.",
+            "Supplicating to Allah Most High through His most beautiful names and highest attributes.",
+            "Being firm in asking and certain of an answer.",
+            "Repeating and persisting in supplication, for Allah loves those who persist in supplication."
+          ]
+        },
+        {
+          "type": "footnote",
+          "text": "(1) See The Manner of Umrah, followed by Comprehensive Supplications, prepared by the Department of Quran Copies and Books at the Sacred Mosque."
+        }
+      ]
+    },
+    {
+      "sourcePage": 9,
+      "sourceCandidatePageSha256": "22a8a44c5dc96633e0c46117c630b88e1c68efdc7c08a914547f0a5e4db01384",
+      "comparedImageSha256": "10edb1d005076c717d68d7285f40b11294c84c5fe2bb464a4e5bd8b847b81643",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplications and remembrances"
+        },
+        {
+          "type": "heading",
+          "text": "Praise and glorification of Allah, and blessings and peace upon His Messenger"
+        },
+        {
+          "type": "quran",
+          "number": 1,
+          "ranges": [
+            ["1:2", 1, 4],
+            ["1:3", 1, 2],
+            ["1:4", 1, 3]
+          ],
+          "meanings": [
+            {
+              "ref": "1:2",
+              "mode": "full"
+            },
+            {
+              "ref": "1:3",
+              "mode": "full"
+            },
+            {
+              "ref": "1:4",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "quran",
+          "number": 2,
+          "ranges": [["6:1", 1, 9]],
+          "meaning": {
+            "ref": "6:1",
+            "start": "[All] praise is [due] to Allah,",
+            "end": "the darkness and the light."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 3,
+          "ranges": [["34:1", 1, 17]],
+          "meaning": {
+            "ref": "34:1",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 4,
+          "ranges": [["7:43", 12, 23]],
+          "meaning": {
+            "ref": "7:43",
+            "start": "Praise to Allah,",
+            "end": "if Allah had not guided us."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 5,
+          "text": "“All praise is due to Allah: abundant, good and blessed praise.” [At-Tabarani and al-Bayhaqi, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 6,
+          "text": "“There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise. He gives life and causes death; in His hand is all good, and He has power over all things.” [Ahmad and others, with a Hasan chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 10,
+      "sourceCandidatePageSha256": "554779d53b21694f5fab4891a89129a5f47d7592134d4183a066daa2e62f936e",
+      "comparedImageSha256": "ca99a268b8d9fe81cf701d9592835eb7ce8b2faf87f5f5e111e5dc0e4c5bdbbf",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 7,
+          "text": "“There is no deity except Allah, the Magnificent, the Forbearing. There is no deity except Allah, Lord of the magnificent Throne. There is no deity except Allah, Lord of the heavens, Lord of the earth and Lord of the noble Throne.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 8,
+          "text": "“There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. All praise is due to Allah, glory be to Allah, there is no deity except Allah, Allah is the Greatest, and there is no power and no strength except through Allah.” [Al-Bukhari]."
+        },
+        {
+          "type": "paragraph",
+          "number": 9,
+          "text": "“O Allah, I ask You by my testimony that You are Allah; there is no deity except You, the One, the Eternal Refuge, who neither begets nor is born, and to whom none is equivalent.” [Abu Dawud, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 10,
+          "text": "“O Allah, to You belongs all praise. You are the Light of the heavens, the earth and those within them. To You belongs all praise. You are the Sustainer of the heavens, the earth and those within them. To You belongs all praise. You are the Truth; Your promise is true, Your word is true, meeting You is true, Paradise is true, the Fire is true, the Hour is true, the prophets are true, and Muhammad, peace and blessings be upon him, is true.” [Ad-Darimi, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 11,
+      "sourceCandidatePageSha256": "d99be480c8b407d9db2743bab553ee919e3d4f4ba4a367959ed8d521a082edf0",
+      "comparedImageSha256": "9be56d10c8e975fe8515d2114306647862b070c7017e26ff6d69627663e7a79e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 11,
+          "text": "“Our Lord, to You belongs all praise, filling the heavens and earth and whatever else You will. You are worthy of praise and glory. The truest words a servant can say—and we are all Your servants—are: O Allah, none can withhold what You give, none can give what You withhold, and no possessor of worldly fortune can benefit from their fortune against You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 12,
+          "text": "“Glory be to Allah, all praise is due to Allah, there is no deity except Allah, and Allah is the Greatest.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 13,
+          "text": "“Most Glorified, Most Holy, Lord of the angels and the Spirit.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 14,
+          "text": "“Glory be to the Possessor of might, dominion, grandeur and greatness.” [An-Nasa’i and Abu Dawud, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 15,
+          "text": "“Allah, Allah is my Lord. I associate nothing with Him.” [Abu Dawud, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 16,
+          "text": "“O Allah, send blessings upon Muhammad and the family of Muhammad as You sent blessings upon Ibrahim and the family of Ibrahim. You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy and Glorious.” [Al-Bukhari and Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 12,
+      "sourceCandidatePageSha256": "d84de317cfb6729aae7a794bac98e3eb46c4225aab1d105eab8cf0fb3f36571d",
+      "comparedImageSha256": "10029f58e7beb30d553b3479697fdc33a7bda9e0b9110739b2825c898a0c8b1e",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Asking for forgiveness and mercy"
+        },
+        {
+          "type": "quran",
+          "number": 17,
+          "ranges": [["28:16", 2, 7]],
+          "meaning": {
+            "ref": "28:16",
+            "start": "My Lord, indeed I have wronged myself",
+            "end": "so forgive me,"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 18,
+          "ranges": [["23:118", 2, 7]],
+          "meaning": {
+            "ref": "23:118",
+            "start": "My Lord, forgive",
+            "end": "best of the merciful."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 19,
+          "ranges": [["7:23", 2, 12]],
+          "meaning": {
+            "ref": "7:23",
+            "start": "Our Lord, we have wronged",
+            "end": "among the losers."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 20,
+          "ranges": [["3:147", 7, 13]],
+          "meaning": {
+            "ref": "3:147",
+            "start": "Our Lord, forgive us our sins",
+            "end": "in our affairs"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 21,
+          "ranges": [["23:109", 7, 14]],
+          "meaning": {
+            "ref": "23:109",
+            "start": "Our Lord, we have believed",
+            "end": "best of the merciful."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 22,
+          "ranges": [["59:10", 6, 12]],
+          "meaning": {
+            "ref": "59:10",
+            "start": "Our Lord, forgive us",
+            "end": "preceded us in faith"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 23,
+          "ranges": [["3:16", 3, 11]],
+          "meaning": {
+            "ref": "3:16",
+            "start": "Our Lord, indeed we have believed",
+            "end": "punishment of the Fire,"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 24,
+          "ranges": [["3:193", 1, 20]],
+          "meaning": {
+            "ref": "3:193",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 25,
+          "ranges": [["7:155", 34, 41]],
+          "meaning": {
+            "ref": "7:155",
+            "start": "You are our Protector,",
+            "end": "best of forgivers."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 26,
+          "ranges": [["2:285", 22, 27]],
+          "meaning": {
+            "ref": "2:285",
+            "start": "We hear and we obey.",
+            "end": "[final] destination."
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 13,
+      "sourceCandidatePageSha256": "1e326f8f572e7a93166475b1ed60a0bf1374d99a03d08fada7a7a9b6bf7e0fcb",
+      "comparedImageSha256": "eb5badcaeb78d415d6f1d0732c2c3506d310b8fee9819d9fb14c8d8dcbed56c8",
+      "blocks": [
+        {
+          "type": "quran",
+          "number": 27,
+          "ranges": [["18:10", 7, 16]],
+          "meaning": {
+            "ref": "18:10",
+            "start": "Our Lord, grant us",
+            "end": "right guidance."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 28,
+          "text": "“O Allah, You are my Lord; there is no deity except You. You created me and I am Your servant. I keep Your covenant and promise as far as I am able. I seek refuge in You from the evil I have done. I acknowledge Your favour upon me and acknowledge to You my sin. Forgive me, for none forgives sins except You.” [Al-Bukhari]."
+        },
+        {
+          "type": "paragraph",
+          "number": 29,
+          "text": "“O Allah, I have greatly wronged myself, and none forgives sins except You. Grant me forgiveness from Yourself and have mercy on me. You are the Forgiving, the Merciful.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 30,
+          "text": "“O Allah, I ask You, O Allah, the One, the Eternal Refuge, who neither begets nor is born and to whom none is equivalent, to forgive my sins. You are the Forgiving, the Merciful.” [Abu Dawud, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 31,
+          "text": "“O Allah, forgive me, have mercy on me and grant me well-being.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 32,
+          "text": "“O Allah, forgive all my sin, its small and great, its first and last, its public and secret.” [Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 14,
+      "sourceCandidatePageSha256": "b8d57cad6145b7390679643d4e4af4ee49ddf8edbf00e0b8de51dcfcc50112b0",
+      "comparedImageSha256": "94968d96d72f421db23c19a9908ef75bb43bcac5c333cc425f0c6c3c93949c34",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 33,
+          "text": "“O Allah, purify me from sins and errors. O Allah, cleanse me of them as a white garment is cleansed of dirt. O Allah, purify me with snow, hail and cold water.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 34,
+          "text": "“O Allah, You are Pardoning and love to pardon, so pardon me.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 35,
+          "text": "“O Allah, it is Your mercy that I hope for. Do not leave me to myself for the blink of an eye. Set all my affairs right. There is no deity except You.” [Ahmad and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 36,
+          "text": "“There is no deity except Allah alone, without partner. Allah is the Greatest, with great greatness. All praise is due to Allah abundantly, and glory be to Allah, Lord of the worlds. There is no power and no strength except through Allah, the Mighty, the Wise. O Allah, forgive me, have mercy on me, guide me and provide for me.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 37,
+          "text": "“My Lord, forgive me and accept my repentance. You are the Accepter of repentance, the Forgiving.” [Abu Dawud and others, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 15,
+      "sourceCandidatePageSha256": "ed25e1e6755efee1364d39ecf5808c2be43d12f6e86cb3126d5fd1e419e23906",
+      "comparedImageSha256": "9ce6a973ea611c620e1cd1b24c569aed14d72050800c3c5e347f2858945b0f76",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 38,
+          "text": "“My Lord, forgive my error, ignorance and excess in all my affairs, and what You know better than I do. O Allah, forgive my mistakes, deliberate acts, ignorance and jest, all of which are present in me. O Allah, forgive what I have sent ahead and left behind, what I have concealed and made public. You are the One who brings forward and delays, and You have power over all things.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 39,
+          "text": "“I seek forgiveness from Allah the Magnificent, besides whom there is no deity, the Ever-Living, Sustainer of all, and I repent to Him.” [At-Tirmidhi, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 40,
+          "text": "“O Allah, call me to an easy account.” [Ahmad and others, with a good chain.]"
+        },
+        {
+          "type": "heading",
+          "text": "Reliance upon Allah"
+        },
+        {
+          "type": "quran",
+          "number": 41,
+          "ranges": [
+            ["60:4", 46, 52],
+            ["60:5", 1, 13]
+          ],
+          "meanings": [
+            {
+              "ref": "60:4",
+              "start": "Our Lord, upon You",
+              "end": "is the destination."
+            },
+            {
+              "ref": "60:5",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "quran",
+          "number": 42,
+          "ranges": [["67:29", 2, 7]],
+          "meaning": {
+            "ref": "67:29",
+            "start": "He is the Most Merciful;",
+            "end": "we have relied."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 43,
+          "ranges": [["7:89", 31, 33]],
+          "meaning": {
+            "ref": "7:89",
+            "start": "Upon Allah we have relied.",
+            "end": "Upon Allah we have relied."
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 16,
+      "sourceCandidatePageSha256": "aa88cc9b7cfc031cc4a3e88cd118e455ff3a693451e73a2f23df35c833cd31f5",
+      "comparedImageSha256": "44fc8308bc559f3868db83867460b459f24c16eab656eb0baa8649640f10a5c1",
+      "blocks": [
+        {
+          "type": "quran",
+          "number": 44,
+          "ranges": [["9:129", 4, 15]],
+          "meaning": {
+            "ref": "9:129",
+            "start": "Sufficient for me is Allah;",
+            "end": "Great Throne."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 45,
+          "ranges": [["3:173", 14, 17]],
+          "meaning": {
+            "ref": "3:173",
+            "start": "Sufficient for us is Allah,",
+            "end": "best Disposer of affairs."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 46,
+          "text": "“O Allah, none can withhold what You give, none can give what You withhold, and no possessor of worldly fortune can benefit from their fortune against You.” [Al-Bukhari]."
+        },
+        {
+          "type": "heading",
+          "text": "Asking for guidance and steadfastness in religion"
+        },
+        {
+          "type": "quran",
+          "number": 47,
+          "ranges": [
+            ["1:6", 1, 3],
+            ["1:7", 1, 9]
+          ],
+          "meanings": [
+            {
+              "ref": "1:6",
+              "mode": "full"
+            },
+            {
+              "ref": "1:7",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "quran",
+          "number": 48,
+          "ranges": [["3:8", 1, 15]],
+          "meaning": {
+            "ref": "3:8",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 49,
+          "ranges": [["12:101", 10, 21]],
+          "meaning": {
+            "ref": "12:101",
+            "start": "Creator of the heavens and earth,",
+            "end": "with the righteous."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 50,
+          "text": "“O Allah, Lord of Jibril, Mika’il and Israfil, Originator of the heavens and earth, Knower of the unseen and the seen,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 17,
+      "sourceCandidatePageSha256": "6a3141a24ab013b34d26f489152a8b40c89205d0f2e6db253643ca483529578b",
+      "comparedImageSha256": "107052767eed2e3d8b492941224cc19d8c6bfc679df57056bc57f2998181e5e5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 50,
+          "text": "You judge between Your servants concerning that over which they used to differ. Guide me, by Your permission, to the truth concerning which there is disagreement. You guide whom You will to a straight path.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 51,
+          "text": "“O Allah, to You I have submitted, in You I believe, upon You I rely, to You I turn, and by You I argue my case. O Allah, I seek refuge in Your might—there is no deity except You—from Your leading me astray. You are the Ever-Living who does not die, while jinn and humans die.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 52,
+          "text": "“O Allah, guide me and direct me aright. O Allah, I ask You for guidance and right direction.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 53,
+          "text": "“O Allah, I ask You for guidance, piety, chastity and self-sufficiency.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 54,
+          "text": "“O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care among those You have taken into Your care, bless what You have given me, and protect me from the evil of what You have decreed. Whoever You befriend will not be humiliated,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 18,
+      "sourceCandidatePageSha256": "420fd9fd437515af4a0655be6e59b4c8500d1a9e17555320a9ae4ce99977f90f",
+      "comparedImageSha256": "2b007cb89a68bf99aba2f7e835a7db4b150cae699af1738b455920f78384439e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 54,
+          "text": "Blessed are You, our Lord, and Exalted.” [Ahmad, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 55,
+          "text": "“O Allah, I ask You for steadfastness in the matter and determination upon right guidance.” [At-Tabarani in Al-Kabir, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 56,
+          "text": "“O Allah, Director of hearts, direct our hearts to obey You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 57,
+          "text": "“O Turner of hearts, keep my heart firm upon Your religion.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "heading",
+          "text": "Well-being in religion, this world and the Hereafter"
+        },
+        {
+          "type": "quran",
+          "number": 58,
+          "ranges": [["2:201", 4, 14]],
+          "meaning": {
+            "ref": "2:201",
+            "start": "Our Lord, give us",
+            "end": "punishment of the Fire."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 59,
+          "text": "“O Allah, set right my religion, which safeguards my affairs; set right my worldly life, in which is my livelihood; and set right my Hereafter, to which is my return. Make life an increase for me in every good, and make death"
+        }
+      ]
+    },
+    {
+      "sourcePage": 19,
+      "sourceCandidatePageSha256": "cf06b04ab34bc0f308deeeebf9b7ce4889eab46e0660a861a5ce5710e9747712",
+      "comparedImageSha256": "8b417e078ecaaaa4271a651d76029151f8a27824193e5bc6b2b1282f291662f3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 59,
+          "text": "a relief for me from every evil.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 60,
+          "text": "“O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly life, my family and my wealth. O Allah, conceal my vulnerabilities and calm my fears. Protect me from in front of me, from behind me, from my right, from my left and from above me. I seek refuge in Your greatness from being struck unexpectedly from beneath me.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 61,
+          "text": "“O Allah, by Your knowledge of the unseen and Your power over creation, keep me alive as long as You know life is better for me, and cause me to die when You know death is better for me. O Allah, I ask You for fear of You in private and in public. I ask You for truthful speech in contentment and anger. I ask You for moderation in poverty and wealth. I ask You for"
+        }
+      ]
+    },
+    {
+      "sourcePage": 20,
+      "sourceCandidatePageSha256": "b66deb23e36ddf1e1e206111fd9d63c58eb4b9ddfaede6755a278e98000f07f9",
+      "comparedImageSha256": "78ceb1138b92ff45ab59d0c6e7300ac2ecb6be3aaa76574c36a54ebb2d603f39",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 61,
+          "text": "bliss that never runs out and delight that never ceases. I ask You for contentment after the decree, for a pleasant life after death, for the delight of looking upon Your Face and longing to meet You, without harmful affliction or misguiding trial. O Allah, adorn us with the adornment of faith and make us guides who are rightly guided.” [An-Nasa’i, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 62,
+          "text": "“O Allah, I ask You for the best asking, the best supplication, the best success, the best deeds, the best reward, the best life and the best death. Keep me steadfast, make my scales heavy, bring my faith to fulfilment, raise my ranks, accept my prayer and forgive my sin. I ask You for the highest ranks of Paradise. O Allah, I ask You for the beginnings of good, its endings, its comprehensive forms, its first part, its outward and inward aspects, and the highest ranks of Paradise,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 21,
+      "sourceCandidatePageSha256": "0cd8e98c75c87ed88f11cc9ceeb37d2870aa3ffca71c722832539df43234041c",
+      "comparedImageSha256": "8ccfcc186dada25d662a1e924c74d7359f3bdc7054772717c3cc1fc8a9771c23",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 62,
+          "text": "Amen. O Allah, I ask You for the best of what I undertake, the best of what I do, the best of what I work at, the best of what is hidden and what is apparent, and the highest ranks of Paradise, Amen. O Allah, I ask You to raise my renown, remove my burden, set my affairs right, purify my heart, protect my chastity, illuminate my heart and forgive my sin. I ask You for the highest ranks of Paradise, Amen. O Allah, I ask You to bless me in myself, my hearing, my sight, my spirit, my physical form, my character, my family, my life, my death and my deeds. Accept my good deeds. I ask You for the highest ranks of Paradise, Amen.” [Al-Hakim, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 63,
+          "text": "“O Allah, I seek refuge in You from the distress of this world"
+        }
+      ]
+    },
+    {
+      "sourcePage": 22,
+      "sourceCandidatePageSha256": "d5bdae705afa0b228ac983ba0f0be790b33d473c02bd2b7d92250a2f825f50e8",
+      "comparedImageSha256": "dabba90fc90bd30935c3cb88f2ac1ae85a842eb3d1795251b10cb3f234d647c2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 63,
+          "text": "and the distress of the Day of Resurrection.” [Abu Dawud, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 64,
+          "text": "“O Allah, I ask You of Your bounty and mercy, for none possesses them except You.” [At-Tabarani, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 65,
+          "text": "“O Allah, forgive my sin, make my home spacious for me and bless my provision.” [An-Nasa’i, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 66,
+          "text": "“O Allah, apportion for us such fear of You as will keep us from disobeying You, such obedience to You as will bring us to Your Paradise, and such certainty as will ease for us the calamities of this world. O Allah, let us enjoy our hearing, sight and strength as long as You keep us alive, and let them remain with us to the end. Grant us redress against those who wrong us, and help us against those who show us enmity. Do not let our calamity be in our religion. Do not make this world our greatest concern or the limit of our knowledge. Do not give power over us to anyone who will not show us mercy.” [At-Tirmidhi, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 23,
+      "sourceCandidatePageSha256": "6c845d22ce2612a04e905ae24e3d6ca05733f40be6ade6bb563d033f0137798b",
+      "comparedImageSha256": "6279b1d812c9174ba3153dbdd8846f892c6d2a18bc98007a198308acd4549d32",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 67,
+          "text": "“O Allah, make the outcome of all our affairs good, and protect us from disgrace in this world and punishment in the Hereafter.” [Ahmad]."
+        },
+        {
+          "type": "paragraph",
+          "number": 68,
+          "text": "“O Allah, all praise belongs to You. O Allah, none can withhold what You extend, and none can extend what You withhold. None can guide whom You lead astray, and none can lead astray whom You guide. None can give what You withhold, and none can withhold what You give. None can bring near what You distance, and none can distance what You bring near. O Allah, spread over us Your blessings, mercy, bounty and provision. O Allah, I ask You for enduring bliss that neither changes nor passes away. O Allah, I ask You for bliss on the day of want and security on the day of fear. O Allah, I seek refuge in You from the evil of what You have given us and the evil of what You have withheld. O Allah, make faith beloved to us and adorn it in our hearts. Make disbelief, wickedness and disobedience hateful to us, and make us among the rightly guided."
+        }
+      ]
+    },
+    {
+      "sourcePage": 24,
+      "sourceCandidatePageSha256": "5fa050e668af164a23591687c6c1237d2e9f0ffa9ffddfcfb6ed11cdb1c00785",
+      "comparedImageSha256": "230927a6708b24271855d2f478da9f8bbed537a5e0ff250c9732db624da450b5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 68,
+          "text": "O Allah, cause us to die as Muslims, keep us alive as Muslims and join us with the righteous, neither disgraced nor put to trial. O Allah, fight the disbelievers who deny Your messengers and turn people away from Your path, and send Your wrath and punishment upon them. O Allah, fight the disbelievers who were given the Scripture, O God of truth.” [Ahmad, with an authentic chain.]"
+        },
+        {
+          "type": "heading",
+          "text": "Asking for Paradise and seeking refuge from the Fire"
+        },
+        {
+          "type": "quran",
+          "number": 69,
+          "ranges": [["66:11", 10, 16]],
+          "meaning": {
+            "ref": "66:11",
+            "start": "My Lord, build for me",
+            "end": "a house in Paradise"
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 70,
+          "text": "My Lord,"
+        },
+        {
+          "type": "quran",
+          "number": 70,
+          "ranges": [
+            ["26:83", 5, 6],
+            ["26:84", 1, 6],
+            ["26:85", 1, 5]
+          ],
+          "meanings": [
+            {
+              "ref": "26:83",
+              "start": "join me",
+              "end": "with the righteous."
+            },
+            {
+              "ref": "26:84",
+              "mode": "full"
+            },
+            {
+              "ref": "26:85",
+              "mode": "full"
+            }
+          ],
+          "translationNote": "The original prints My Lord outside the following quotation, then join me with the righteous. It omits grant me authority from 26:83. This pairing covers only the final clause of 26:83, followed by 26:84–85; it does not silently restore the omitted clause. Canonical Quran pairing retains the conjunction attached to the selected word."
+        },
+        {
+          "type": "quran",
+          "number": 71,
+          "ranges": [["25:65", 3, 11]],
+          "meaning": {
+            "ref": "25:65",
+            "start": "Our Lord, avert from us",
+            "end": "ever adhering;"
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 72,
+          "text": "“O Allah, I ask You by virtue of all praise belonging to You. There is no deity except You alone, without partner, the Bestower, O Originator of the heavens and earth, O Possessor of majesty"
+        }
+      ]
+    },
+    {
+      "sourcePage": 25,
+      "sourceCandidatePageSha256": "ce3a69aeb655cefdcfca625ab345ba4a5030df77d45026cac122491e29daec6b",
+      "comparedImageSha256": "8bd6e51263b0877270e4c10a32fa97953983f32fa239921a12e3adecad4d9fda",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 72,
+          "text": "and honour, O Ever-Living, O Sustainer, I ask You for Paradise and seek refuge in You from the Fire.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 73,
+          "text": "“O Allah, I ask You for Paradise and whatever words or deeds bring one nearer to it. I seek refuge in You from the Fire and whatever words or deeds bring one nearer to it.” [Ibn Majah, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 74,
+          "text": "“O Allah, I ask You for faith that does not turn back, bliss that never runs out, and the companionship of Muhammad, peace and blessings be upon him, in the highest part of the everlasting Garden.” [Ahmad, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 75,
+          "text": "“O Allah, Lord of Jibril and Mika’il, and Lord of Israfil, I seek refuge in You from the heat of the Fire and the punishment of the grave.” [An-Nasa’i, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 76,
+          "text": "“O Allah, I seek refuge in You from the punishment of Hell and the punishment of the grave. I seek refuge in You from the trial of the false Messiah, and I seek refuge in You from the trials of life and death.” [Al-Bukhari and Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 26,
+      "sourceCandidatePageSha256": "ff429447acb575d1a556990352c4b72aab01387458cc628ef7244da99853e57f",
+      "comparedImageSha256": "48cf5e9207f4366fa0528c4a79c4623ac53bac115df55cbacd152a152ef37776",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 77,
+          "text": "“O Allah, we ask You for the means that bring Your mercy and the assurances of Your forgiveness, safety from every sin, a share of every good, success in attaining Paradise and deliverance from the Fire.” [Al-Hakim and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 78,
+          "text": "“O Allah, protect me from Your punishment on the day You resurrect Your servants.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "heading",
+          "text": "Seeking refuge from the evil of Satan, oneself and creation"
+        },
+        {
+          "type": "quran",
+          "number": 79,
+          "ranges": [
+            ["23:97", 2, 7],
+            ["23:98", 1, 5]
+          ],
+          "meanings": [
+            {
+              "ref": "23:97",
+              "start": "My Lord, I seek refuge",
+              "end": "incitements of the devils,"
+            },
+            {
+              "ref": "23:98",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "number": 80,
+          "text": "“I seek refuge in the perfect words of Allah from His anger, His punishment, the evil of His servants, the incitements of the devils and their being present with me.” [Ahmad and others; it is Hasan.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 81,
+          "text": "“O Allah, forgive my sin, drive away my devil, release me from my pledge and place me in"
+        }
+      ]
+    },
+    {
+      "sourcePage": 27,
+      "sourceCandidatePageSha256": "f08f690d7dff59e505beda3350609228fa957dd197d277b59e795ccd79d4efec",
+      "comparedImageSha256": "08d11f4da2db3934904d81a0e714371a841cb884bef5abd7502c7fb93773b917",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 81,
+          "text": "the highest assembly.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 82,
+          "text": "“O Allah, Knower of the unseen and the seen, Originator of the heavens and earth, Lord and Sovereign of everything, I bear witness that there is no deity except You. I seek refuge in You from the evil of myself and the evil of Satan and his associating partners with You.” [At-Tirmidhi and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 83,
+          "text": "“O Allah, inspire me to right guidance and protect me from the evil of myself.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 84,
+          "text": "“O Allah, I seek refuge in You from the evil of what I have done and the evil of what I have not done.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 85,
+          "text": "“O Allah, protect me from the evil of myself and grant me firm resolve upon the soundest course in my affairs. O Allah, forgive what I have concealed and what I have made public, what I have done mistakenly and deliberately, and what I have known and what I have not known.” [Ahmad and others, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 28,
+      "sourceCandidatePageSha256": "092e3cf5873081f18b03204de742394a58e6509afeaedc1a4fc857d0efa17612",
+      "comparedImageSha256": "5884a501516ff30a924980144759dcb4a4e8a101ceb6377edea23650dcf32844",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 86,
+          "text": "“O Allah, I seek refuge in You from a heart that is not humble, a supplication that is not heard, a soul that is not satisfied and knowledge that does not benefit. I seek refuge in You from these four.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 87,
+          "text": "“O Allah, I seek refuge in You from knowledge that does not benefit, deeds that are not raised, a heart that is not humble and speech that is not heard.” [Ibn Hibban, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 88,
+          "text": "“O Allah, I seek refuge in You from the evil of my hearing, the evil of my sight, the evil of my tongue, the evil of my heart and the evil of my semen.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 89,
+          "text": "“I seek refuge in the perfect words of Allah, which neither the righteous nor the wicked can pass beyond, from the evil of what He has created, brought forth and originated; from the evil of what descends from heaven and what ascends into it; from the evil of what He has brought forth in the earth"
+        }
+      ]
+    },
+    {
+      "sourcePage": 29,
+      "sourceCandidatePageSha256": "2338c63fdcd341fb32906b790eebc9eafc12bc5a343cd0d25492939e97dd81dd",
+      "comparedImageSha256": "f2e09e82cb2ac62979d6db168bbb063db5bae0a70dc2459b4d0508e3cf9a766b",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 89,
+          "text": "and what emerges from it; from the evil of the trials of night and day; and from the evil of every night visitor, except a visitor who comes with good, O Most Merciful.” [Ahmad and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 90,
+          "text": "“I seek refuge in all the perfect words of Allah from the evil of what He has created.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 91,
+          "text": "“I seek refuge in the perfect words of Allah from the evil of what He has created.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 92,
+          "text": "“Allah is the Greatest. Allah is mightier than all His creation. Allah is mightier than what I fear and beware of. I seek refuge in Allah, besides whom there is no deity, who holds the seven heavens from falling upon the earth except by His permission, from the evil of Your servant so-and-so [1], his troops, followers and supporters among jinn and humans. O Allah, be my protector against their evil. Glorious is Your praise,"
+        },
+        {
+          "type": "footnote",
+          "text": "[1] Name the person."
+        }
+      ]
+    },
+    {
+      "sourcePage": 30,
+      "sourceCandidatePageSha256": "ef1ac4b94f5d8c42f346cd8a4ea73f837edd6899a26a3c3df089def8eb73d6bf",
+      "comparedImageSha256": "5fa701a9aaf245ba5a40cc2ba68ee7d2a7bba89d0d9686861a87ea4a51d43387",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 92,
+          "text": "mighty is Your protection, and blessed is Your Name. There is no deity other than You.” Three times. [Ibn Abi Shaybah and al-Bayhaqi, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 93,
+          "text": "“O Allah, Lord of the seven heavens and Lord of the Mighty Throne, be my protector against so-and-so son of so-and-so [1] and his factions among Your creatures, lest any of them deal hastily with me or transgress. Mighty is Your protection and glorious is Your praise. There is no deity except You.” [Ibn Abi Shaybah, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 94,
+          "text": "“There is no deity except Allah, the Magnificent, the Forbearing. There is no deity except Allah, Lord of the Mighty Throne. There is no deity except Allah, Lord of the heavens, Lord of the earth and Lord of the Noble Throne. O Allah, turn away from me the evil of so-and-so [1].” [At-Tabarani, with an authentic chain.]"
+        },
+        {
+          "type": "footnote",
+          "text": "[1] Name the person."
+        }
+      ]
+    },
+    {
+      "sourcePage": 31,
+      "sourceCandidatePageSha256": "67cb040828926845fd0663706b78cccc6476a4493b3e49108c972b9c015aa877",
+      "comparedImageSha256": "0e1ed77d1569ddcdcdb7263e35fc9c7c7c364785cdd6a92c997fabbd2abfa4e7",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Asking for knowledge and good character"
+        },
+        {
+          "type": "quran",
+          "number": 95,
+          "ranges": [["20:114", 15, 17]],
+          "meaning": {
+            "ref": "20:114",
+            "start": "My Lord, increase me",
+            "end": "in knowledge."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 96,
+          "text": "“O Allah, benefit me through what You have taught me, teach me what benefits me and increase me in knowledge.” [At-Tirmidhi and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 97,
+          "text": "“O Allah, I ask You for beneficial knowledge, good provision and accepted deeds.” [Ibn Majah and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 98,
+          "text": "“O Allah, You are the Sovereign; there is no deity except You. You are my Lord and I am Your servant. I have wronged myself and acknowledged my sin, so forgive all my sins, for none forgives sins except You. Guide me to the best character, for none guides to the best of it except You. Turn its evil away from me, for none turns its evil away from me except You. I am at Your service and at Your disposal. All good is in Your hands, and evil is not attributed to You. I exist through You and return to You. Blessed and Exalted are You. I seek Your forgiveness and repent to You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 99,
+          "text": "“O Allah, keep me away from objectionable character, deeds, desires and illnesses.” [Al-Hakim and others, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 32,
+      "sourceCandidatePageSha256": "d139faf0d7a9cf15c89b92e537045c548c2c8495d441de3bc97bfaab8dae50d7",
+      "comparedImageSha256": "fca10af752c394676ef7b9e9c255434c596a99d05ae114d3bd8acb1c94b0c5e1",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplications concerning parents, spouses and offspring"
+        },
+        {
+          "type": "quran",
+          "number": 100,
+          "ranges": [["71:28", 1, 4]],
+          "meaning": {
+            "ref": "71:28",
+            "start": "My Lord, forgive me",
+            "end": "and my parents"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 101,
+          "ranges": [["27:19", 6, 24]],
+          "meaning": {
+            "ref": "27:19",
+            "start": "My Lord, enable me",
+            "end": "Your righteous servants."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 102,
+          "ranges": [["46:15", 22, 45]],
+          "meaning": {
+            "ref": "46:15",
+            "start": "My Lord, enable me",
+            "end": "I am of the Muslims."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 103,
+          "ranges": [["17:24", 8, 12]],
+          "meaning": {
+            "ref": "17:24",
+            "start": "My Lord, have mercy",
+            "end": "[when I was] small."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 104,
+          "ranges": [
+            ["14:40", 1, 9],
+            ["14:41", 1, 8]
+          ],
+          "meanings": [
+            {
+              "ref": "14:40",
+              "mode": "full"
+            },
+            {
+              "ref": "14:41",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "quran",
+          "number": 105,
+          "ranges": [["3:38", 6, 15]],
+          "meaning": {
+            "ref": "3:38",
+            "start": "My Lord, grant me",
+            "end": "Hearer of supplication."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 106,
+          "ranges": [["37:100", 1, 5]],
+          "meaning": {
+            "ref": "37:100",
+            "mode": "full"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 33,
+      "sourceCandidatePageSha256": "c402ead95c6d1f4690c9b452a493e501045af2596bc68228457af912d9b6a4a8",
+      "comparedImageSha256": "48233228439ea2cd323128228fbfff92780f6022685e67b917e4a16c3075e9db",
+      "blocks": [
+        {
+          "type": "quran",
+          "number": 107,
+          "ranges": [["25:74", 3, 13]],
+          "meaning": {
+            "ref": "25:74",
+            "start": "Our Lord, grant us",
+            "end": "for the righteous."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 108,
+          "text": "“O Allah, Owner of sovereignty, You give sovereignty to whom You will and take sovereignty away from whom You will. You honour whom You will and humble whom You will. In Your hand is all good. You have power over everything. Most Merciful and Merciful in this world and the Hereafter, You give them to whom You will and withhold from them whom You will. Have mercy on me with a mercy that makes me independent of the mercy of anyone other than You.” [At-Tabarani in As-Saghir, with a good chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 109,
+          "text": "“O Allah, I seek refuge in You from anxiety and grief, incapacity and laziness, miserliness and cowardice, the burden of debt and being overpowered by people.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 110,
+          "text": "“O Allah, suffice me with what You have made lawful instead of what You have forbidden, and through Your bounty make me independent of anyone other than You.” [At-Tirmidhi, with a Hasan chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 34,
+      "sourceCandidatePageSha256": "ddbdff62347ea4e1a364b5e6bd3d66ed0db2f2c69b7d2ea54779a9fc0274606c",
+      "comparedImageSha256": "09cb0187c50a2789c57beeaf9ec95035e4b8b2a892bc50f57bc100f659aa3bb4",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Comprehensive general supplications"
+        },
+        {
+          "type": "quran",
+          "number": 111,
+          "ranges": [["2:286", 13, 49]],
+          "meaning": {
+            "ref": "2:286",
+            "start": "Our Lord, do not impose",
+            "end": "the disbelieving people."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 112,
+          "ranges": [["3:53", 1, 9]],
+          "meaning": {
+            "ref": "3:53",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "quran",
+          "number": 113,
+          "ranges": [
+            ["20:25", 2, 5],
+            ["20:26", 1, 3]
+          ],
+          "meanings": [
+            {
+              "ref": "20:25",
+              "start": "My Lord, expand",
+              "end": "[with assurance]"
+            },
+            {
+              "ref": "20:26",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "quran",
+          "number": 114,
+          "ranges": [["12:101", 13, 21]],
+          "meaning": {
+            "ref": "12:101",
+            "start": "You are my protector",
+            "end": "with the righteous."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 115,
+          "ranges": [["17:80", 2, 14]],
+          "meaning": {
+            "ref": "17:80",
+            "start": "My Lord, cause me",
+            "end": "a supporting authority."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 116,
+          "ranges": [["29:30", 2, 6]],
+          "meaning": {
+            "ref": "29:30",
+            "start": "My Lord, support me",
+            "end": "the corrupting people."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 117,
+          "ranges": [
+            ["26:83", 1, 6],
+            ["26:84", 1, 6],
+            ["26:85", 1, 5]
+          ],
+          "meanings": [
+            {
+              "ref": "26:83",
+              "mode": "full"
+            },
+            {
+              "ref": "26:84",
+              "mode": "full"
+            },
+            {
+              "ref": "26:85",
+              "mode": "full"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePage": 35,
+      "sourceCandidatePageSha256": "6cb8e0815baf836a7bc6d6b3951f9608ee771dde2fc94cb170b806d39ad8f87a",
+      "comparedImageSha256": "724c9678d864bb6fed6a93e25c96f3de93986873d5089c7f73e6dbe8f3162155",
+      "blocks": [
+        {
+          "type": "quran",
+          "number": 118,
+          "ranges": [["7:126", 11, 16]],
+          "meaning": {
+            "ref": "7:126",
+            "start": "Our Lord, pour upon",
+            "end": "[in submission to You]."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 119,
+          "ranges": [["2:250", 6, 15]],
+          "meaning": {
+            "ref": "2:250",
+            "start": "Our Lord, pour upon",
+            "end": "the disbelieving people."
+          }
+        },
+        {
+          "type": "quran",
+          "number": 120,
+          "ranges": [
+            ["10:85", 5, 10],
+            ["10:86", 1, 5]
+          ],
+          "meanings": [
+            {
+              "ref": "10:85",
+              "start": "Our Lord, make us not",
+              "end": "the wrongdoing people"
+            },
+            {
+              "ref": "10:86",
+              "mode": "full"
+            }
+          ]
+        },
+        {
+          "type": "quran",
+          "number": 121,
+          "ranges": [["21:87", 15, 23]],
+          "meaning": {
+            "ref": "21:87",
+            "start": "There is no deity",
+            "end": "of the wrongdoers."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 122,
+          "text": "“My Lord, help me and do not help against me. Grant me victory and do not grant victory over me. Plan in my favour and do not plan against me. Guide me and make guidance easy for me. Grant me victory over whoever transgresses against me. My Lord, make me abundantly grateful to You, remembering You often, deeply fearful of You, fully obedient to You, humble before You and constantly turning to You in supplication and repentance. My Lord, accept my repentance, wash away my sin, answer my supplication, establish my proof, direct my tongue aright, guide my heart and draw out the rancour from my chest.” [At-Tirmidhi, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 36,
+      "sourceCandidatePageSha256": "46dba8fc41c91b4d41557d8edc5f76d1a7c02509e10ab4474c9c412261641e35",
+      "comparedImageSha256": "15cfe6c251266942f441b214ff15cd0b32ba8d5029de5ac9c8680f1ebc678770",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 123,
+          "text": "“O Allah, I ask You to enable me to do good deeds, leave objectionable deeds, love the poor, and to forgive me and have mercy on me. When You intend a trial for a people, cause me to die without being put to trial. I ask You for Your love, the love of those who love You and the love of deeds that bring me nearer to Your love.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 124,
+          "text": "“O Allah, I am Your servant, the son of Your servant and the son of Your female servant. My forelock is in Your hand. Your judgment over me takes effect and Your decree concerning me is just. I ask You by every Name belonging to You, by which You have named Yourself, revealed in Your Book, taught to any of Your creation, or kept to Yourself in the knowledge of the unseen with You, to make the Quran the spring of my heart, the light of my chest, the removal of my sadness and the departure of my anxiety.” [Ahmad and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 125,
+          "text": "“O Allah, I seek refuge in You from evil unmixed with anything else.” [Ibn Asakir, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 37,
+      "sourceCandidatePageSha256": "5adb91db1db9a5c090073683d3b9c3d67da31b389bb1b90bc821a9ea859c9cd4",
+      "comparedImageSha256": "b0a6e68090e1140c1583679e4e960dd14ba31d4be7a30e5dd42e2e96f1818b97",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 126,
+          "text": "“O Allah, I ask You for all good, immediate and later, what I know of it and what I do not know. I seek refuge in You from all evil, immediate and later, what I know of it and what I do not know. O Allah, I ask You for the good that Your servant and Prophet asked You for, and I seek refuge in You from the evil from which Your servant and Prophet sought refuge. O Allah, I ask You for Paradise and whatever words or deeds bring one nearer to it. I seek refuge in You from the Fire and whatever words or deeds bring one nearer to it. I ask You to make every decree You have decreed for me good.” [Ibn Majah, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 127,
+          "text": "“O Allah, I seek refuge in You from knowingly associating anything with You, and I seek Your forgiveness for what I do not know.” [Abu Ya’la, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 128,
+          "text": "“O Allah, protect me through Islam while I am standing, protect me through Islam while I am sitting, and protect me through Islam while I am lying down. Do not let an enemy or an envier rejoice at my misfortune. O Allah, I ask You for every good whose treasures are in Your hand, and I seek refuge in You"
+        }
+      ]
+    },
+    {
+      "sourcePage": 38,
+      "sourceCandidatePageSha256": "096e64de302d266b9339c30416678622d7f7a50fe3cf4f594334bb0871bfe32b",
+      "comparedImageSha256": "c2037dcbad8509bba9a04fb27dffaae39b0ee2032808b5e1b2d8e782293a7980",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 128,
+          "text": "from every evil whose treasures are in Your hand.” [Al-Hakim, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 129,
+          "text": "“O Allah, I ask You for well-being.” [Ahmad, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 130,
+          "text": "“O Allah, I ask You for well-being in this world and the Hereafter.” [Ibn Majah, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 131,
+          "text": "“My Lord, protect me from Your punishment on the day You resurrect Your servants.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 132,
+          "text": "“O Originator of the heavens, O Ever-Living, O Sustainer, I ask You … [1]” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 133,
+          "text": "“O Allah, grant me Your love and the love of those whose love benefits me with You. O Allah, make whatever You grant me of what I love a source of strength for me in what You love. O Allah, make whatever You withhold from me of what I love an opportunity for me to devote myself to what You love.” [At-Tirmidhi, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 134,
+          "text": "“O Allah, nothing is easy except what You make easy, and You make difficulty easy if You will.” [Ibn Hibban and others, with an authentic chain.]"
+        },
+        {
+          "type": "footnote",
+          "text": "[1] The person supplicating names their need."
+        }
+      ]
+    },
+    {
+      "sourcePage": 39,
+      "sourceCandidatePageSha256": "e76040e5013c1dbc2eca79fdf92efad859dd9c929c62b9c5d480543c78cf16bc",
+      "comparedImageSha256": "ac8b2d32065994be55811cfbc91637bf3f0d4cb908c17ca002325560d459349e",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 135,
+          "text": "“O Allah, place light in my heart, light upon my tongue, light in my hearing, light in my sight, light above me, light beneath me, light to my right, light to my left, light in front of me and light behind me. Place light within me and make my light great.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 136,
+          "text": "“O Allah, I ask You for steadfastness in the matter and determination upon right guidance. I ask You for the means that bring Your mercy and the assurances of Your forgiveness. I ask You to enable me to give thanks for Your favour and to worship You well. I ask You for a sound heart and a truthful tongue. I ask You for the good of what You know, seek refuge in You from the evil of what You know, and seek Your forgiveness for what You know. You are the Knower of all unseen things.” [At-Tabarani, with a Hasan chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 40,
+      "sourceCandidatePageSha256": "6f0dc95c63075fe396619cad31941f667416098d4b0fbe18019653dc3b162a92",
+      "comparedImageSha256": "dcc7083d61ea700051d66a93095fe48304e78dcc56d09444d7ce2b9693fa0947",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 137,
+          "text": "“O Allah, Lord of the heavens, Lord of the earth and Lord of the Mighty Throne, our Lord and the Lord of everything, Splitter of grain and date stones, Revealer of the Torah, Gospel and Criterion, I seek refuge in You from the evil of everything whose forelock You hold. O Allah, You are the First, with nothing before You, and You are the Last, with nothing after You. You are the Manifest, with nothing above You, and You are the Hidden, with nothing nearer than You. Settle our debt and free us from poverty.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 138,
+          "text": "“O Allah, I seek refuge in Your pleasure from Your anger, and in Your pardon from Your punishment. I seek refuge in You from You. I cannot enumerate Your praise. You are as You have praised Yourself.” [Muslim].",
+          "translationNote": "The Arabic mu‘afah is rendered pardon here in its contrast with punishment. Independent language/religious review remains open; the checked Muslim486 route omits the initial inni printed in the book."
+        },
+        {
+          "type": "paragraph",
+          "number": 139,
+          "text": "“O Allah, I seek refuge in You from the loss of Your favour, the change of Your well-being, the sudden coming of Your punishment and all Your displeasure.” [Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 41,
+      "sourceCandidatePageSha256": "3b4c37407b9844065b04ee5293003772d71146e0cf483f8fbf81a7e1f8e4ddf0",
+      "comparedImageSha256": "4535f2002778a700e90921ac92e5c1cfbf968e46c5f219022f8e102bf751bea3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 140,
+          "text": "“O Allah, I seek refuge in You from laziness, decrepitude, sin and debt; from the trial of the grave and its punishment; from the trial of the Fire and its punishment; and from the evil of the trial of wealth. I seek refuge in You from the trial of poverty and the trial of the false Messiah. O Allah, wash away my sins with snow-water and hail. Cleanse my heart of sins as You cleanse a white garment of dirt, and distance me from my sins as You have distanced the east from the west.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 141,
+          "text": "“O Allah, I seek refuge in You from incapacity, laziness, cowardice, miserliness, decrepitude and punishment of the grave. O Allah, grant my soul its piety and purify it, for You are the best to purify it. You are its Guardian and Protector. O Allah, I seek refuge in You from knowledge that does not benefit, a heart that is not humble, a soul that is not satisfied and a supplication that is not answered.” [Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 42,
+      "sourceCandidatePageSha256": "e129ecd76218bdc504f84da81b0fdd3b5878cdd6b723c7fbba237443339b432e",
+      "comparedImageSha256": "659340569d8a96b2b2f1fb85724d1ca0ccc737da53fb62d9f3767eb09b2da3fb",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 142,
+          "text": "“O Allah, I seek refuge in You from miserliness and cowardice. I seek refuge in You from being returned to the most feeble stage of life. I seek refuge in You from the trial of this world and punishment of the grave.” [Al-Bukhari]."
+        },
+        {
+          "type": "paragraph",
+          "number": 143,
+          "text": "“O Allah, I seek refuge in You from hunger, for it is an evil companion, and I seek refuge in You from treachery, for it is an evil inward trait.” [Abu Dawud, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 144,
+          "text": "“O Allah, I seek refuge in You from severe affliction, the depths of misery, an evil decree and the gloating of enemies.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 145,
+          "text": "“O Allah, make me content with what You have provided me, bless it for me, and replace with good everything absent from me.” [Al-Hakim and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 146,
+          "text": "“O Allah, I seek refuge in You from a prayer that does not benefit.” [Abu Dawud, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 43,
+      "sourceCandidatePageSha256": "5594eca7836d638f145d150ed7935cda4809bf3e7d15beb6233e7f9382619c4a",
+      "comparedImageSha256": "effdcb8072b871d9cf36e34773d489fd0df70a10a88a6143f1998a20275cff12",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 147,
+          "text": "“O Allah, I seek refuge in You from decrepitude, falling from a height, collapsing buildings, distress, drowning and burning. I seek refuge in You from Satan confounding me at death. I seek refuge in You from dying while retreating from Your path, and I seek refuge in You from dying from a venomous bite or sting.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 148,
+          "text": "“O Allah, help me to remember You, thank You and worship You well.” [Abu Dawud and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 149,
+          "text": "“O Allah, I seek refuge in You from an evil day, an evil night, an evil hour, an evil companion and an evil neighbour in my permanent home.” [At-Tabarani, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 150,
+          "text": "“O Allah, I seek refuge in You from an evil neighbour, a spouse who makes me grey before old age, a child who becomes a master over me, wealth that becomes"
+        }
+      ]
+    },
+    {
+      "sourcePage": 44,
+      "sourceCandidatePageSha256": "cd2dcac229389c682d9c25b9460e25ab0090020e256a18514e442002edc9fcd1",
+      "comparedImageSha256": "2cba66ef361d1e7db5d29cba905f5861f4a40c03954d44bb63edcc63511063ca",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 150,
+          "text": "a punishment for me, and a deceitful close friend whose eyes see me and whose heart watches me: if he sees a good deed, he conceals it, and if he sees a bad deed, he broadcasts it.” [At-Tabarani, with a good chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 151,
+          "text": "“O Allah, I seek refuge in You from being overwhelmed by debt, being overcome by the enemy and the gloating of enemies.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 152,
+          "text": "“O Allah, grant me well-being in my body. O Allah, grant me well-being in my hearing. O Allah, grant me well-being in my sight. There is no deity except You. O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from punishment of the grave. There is no deity except You.” [Abu Dawud, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 153,
+          "text": "“O Allah, let me enjoy my hearing and sight, and let them remain with me to the end. Grant me victory over whoever wrongs me, and secure my redress from him.” [At-Tirmidhi and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 154,
+          "text": "“O Allah, I seek refuge in You from vitiligo,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 45,
+      "sourceCandidatePageSha256": "e2b75fe2730f16a640b150ef8dab99af2fd28f281dfe274c0e5fedd9abd6aa45",
+      "comparedImageSha256": "2e6c55159ecc872cfd2c1695d807800e41c3e432fddb4bc554001160b8c6dd2c",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 154,
+          "text": "insanity, leprosy and evil illnesses.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 155,
+          "text": "“O Allah, forgive me, guide me, provide for me and grant me well-being. I seek refuge in Allah from the distress of the standing place on the Day of Resurrection.” [An-Nasa’i and others, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 156,
+          "text": "“O Allah, I seek refuge in You from poverty, scarcity and humiliation. I seek refuge in You from wronging others or being wronged.” [Abu Dawud and an-Nasa’i, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 157,
+          "text": "“O Allah, unite our hearts, set right our relations and guide us to the paths of peace. Deliver us from darkness into light and keep us away from shameful deeds, both outward and hidden. Bless our hearing, sight, hearts, spouses and offspring. Accept our repentance, for You are the Accepter of repentance, the Merciful. Make us thankful for Your favour, praising You for it, accepting it, and complete it for us.” [Abu Dawud and others, with an authentic chain.]"
+        }
+      ]
+    },
+    {
+      "sourcePage": 46,
+      "sourceCandidatePageSha256": "3e0d23cc67c75fa864753fd731885e3c51035e50268852b9db236f2d6e6982e3",
+      "comparedImageSha256": "6ee3e584070d3e4dc8e23d28ba6a2417917a62896435fdd6aa39cd5914c98bf3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 158,
+          "text": "“O Allah, increase us and do not diminish us. Honour us and do not humiliate us. Give to us and do not deprive us. Favour us and do not favour others over us. Make us content and be pleased with us.” [At-Tirmidhi, with a Hasan chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 159,
+          "text": "“There is no deity except You. Glory be to You. I have been among the wrongdoers.” [At-Tirmidhi and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 160,
+          "text": "“O Ever-Living, O Sustainer, I seek help through Your mercy. Set all my affairs right and do not leave me to myself for the blink of an eye.” [An-Nasa’i in Al-Kubra, with a Hasan chain.]"
+        },
+        {
+          "type": "quran",
+          "number": 161,
+          "ranges": [["2:127", 8, 14]],
+          "meaning": {
+            "ref": "2:127",
+            "start": "Our Lord, accept",
+            "end": "the Hearing, the Knowing."
+          }
+        },
+        {
+          "type": "paragraph",
+          "number": 162,
+          "text": "“O Allah, send blessings upon Muhammad and the family of Muhammad as You sent blessings upon Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.” [Al-Bukhari and Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 47,
+      "sourceCandidatePageSha256": "78159df33e1f12c790aee7086d4b623ea3a2a00b379521fd2914499db6194bd3",
+      "comparedImageSha256": "a37800a2df6a4ea355d7e3f54e46a920c71c95c03fdff565e0b95a03779cc0b1",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplications for wind and thunder"
+        },
+        {
+          "type": "paragraph",
+          "number": 163,
+          "text": "“O Allah, we ask You for the good of this wind, the good within it and the good for which it was sent. We seek refuge in You from the evil of this wind, the evil within it and the evil for which it was sent.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 164,
+          "text": "“Glory be to Him whom thunder glorifies with praise, and the angels from fear of Him.” [Ahmad and others, with an authentic chain.]"
+        },
+        {
+          "type": "heading",
+          "text": "The supplication for seeking Allah’s choice"
+        },
+        {
+          "type": "paragraph",
+          "number": 165,
+          "text": "“When a person intends a matter, let him pray two rak’ahs and then say: ‘O Allah, I seek Your choice through Your knowledge, seek ability through Your power, and ask You of Your great bounty. You have power and I do not; You know and I do not; and You are the Knower of unseen things. O Allah, if You know that this"
+        }
+      ]
+    },
+    {
+      "sourcePage": 48,
+      "sourceCandidatePageSha256": "e3acf9c17f5d0711a4eb99e0c8192c68cf540cc27dcd712d2d6896c77fcc0cd6",
+      "comparedImageSha256": "d788e816b60b08727139181bf883682cb1d425ec1cf09c02d7e1142737f74a3a",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 165,
+          "text": "matter is good for me in my religion, livelihood and the outcome of my affair—or he said: in the immediate and later part of my affair—then decree it for me. If You know that this matter is bad for me in my religion, livelihood and outcome—or he said: the immediate and later part of my affair—then turn it away from me and turn me away from it. Decree good for me wherever it may be, then make me content.’ He names his need.” [Al-Bukhari].",
+          "translationNote": "The original abridges this supplication: the checked Bukhari1166 route also states that the two rak’ahs are non-obligatory and includes make it easy for me, then bless it for me after decree it for me, plus with it in the final request. The faithful original-page translation does not silently insert those missing clauses. The digital reader already restores these clauses through istikhara-restore-complete-bukhari; derived corrected PDF exports now consume that same source-bound correction. This original-page English comparison remains faithful to the printed original."
+        },
+        {
+          "type": "heading",
+          "text": "Opening supplications"
+        },
+        {
+          "type": "paragraph",
+          "number": 166,
+          "text": "“O Allah, distance me from my sins as You have distanced the east from the west. O Allah, cleanse me of my sins as a white garment is cleansed of dirt. O Allah, wash me of my sins with snow, water and hail.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 167,
+          "text": "“O Allah, Lord of Jibra’il, Mika’il and Israfil,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 49,
+      "sourceCandidatePageSha256": "0ffb92ecad45bc5425710b1559ef4559584e54e9305c1f22f5cf488e72278c8f",
+      "comparedImageSha256": "3673fe97995b8941edc53b9618a9e0c91e758b6177e0d2891d13de5f15955f3a",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 167,
+          "text": "Originator of the heavens and earth, Knower of the unseen and the seen, You judge between Your servants concerning that over which they used to differ. Guide me, by Your permission, to the truth concerning which there is disagreement. You guide whom You will to a straight path.” [Muslim; concerning what the Prophet, peace and blessings be upon him, would do when he rose at night.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 168,
+          "text": "“Glory and praise be to You, O Allah. Blessed is Your Name and exalted is Your Majesty. There is no deity other than You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 169,
+          "text": "“I turn my face towards the One who originated the heavens and earth, inclining to truth, and I am not among those who associate partners with Allah. My prayer, sacrifice, life and death are for Allah, Lord of the worlds, without partner. This is what I have been commanded, and I am among the Muslims. O Allah, You are the Sovereign; there is no deity except You. You are my Lord and I am Your servant. I have wronged myself and acknowledged my sin, so forgive all my sins, for none forgives sins except You. Guide me to the best character, for none guides to the best of it except You. Turn its evil away from me,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 50,
+      "sourceCandidatePageSha256": "11418c004c5bdb7515365e4f893f1d1ca7429b670d31b0f1e5de04a2cc1d6d44",
+      "comparedImageSha256": "87fca7be7360e0c16039fcd99f2c68a4acee37b4afd77a5372b6ed5a660d34ce",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 169,
+          "text": "for none turns its evil away from me except You. I am at Your service and at Your disposal. All good is in Your hands, and evil is not attributed to You. I exist through You and return to You. Blessed and Exalted are You. I seek Your forgiveness and repent to You.” [Muslim; concerning what the Prophet, peace and blessings be upon him, would say when he rose to pray.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 170,
+          "text": "“O Allah, to You belongs all praise. You are the Sustainer of the heavens, the earth and those within them. To You belongs all praise. Yours is the dominion of the heavens, the earth and those within them. To You belongs all praise. You are the Light of the heavens, the earth and those within them. To You belongs all praise. You are the Sovereign of the heavens and earth. To You belongs all praise—in another narration: ‘To You belongs all praise. You are the Lord of the heavens, the earth and those within them’—You are the Truth. Your promise is true; meeting You is true; Your word is true; Paradise is true; the Fire is true; the prophets are true; Muhammad, peace and blessings be upon him, is true; and the Hour is true. O Allah, to You I have submitted, and in You"
+        }
+      ]
+    },
+    {
+      "sourcePage": 51,
+      "sourceCandidatePageSha256": "b10a4407af4709998c402f9378d706ff330bba4ac57692f04a54ce2eb0b8b7ab",
+      "comparedImageSha256": "cfc308e1c77740925166faeddca674e16daaa1f788a895905b0d512f3325ad04",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 170,
+          "text": "I believe. Upon You I rely, to You I turn, by You I argue my case and to You I refer for judgment. Forgive what I have done before and what I have done later, what I have concealed and what I have made public. You bring forward and You put back. There is no deity except You—or: there is no deity other than You.” Sufyan said: Abd al-Karim Abu Umayyah added: “There is no power and no strength except through Allah.” [Al-Bukhari; concerning what the Prophet, peace and blessings be upon him, would do when he rose at night for tahajjud.]"
+        },
+        {
+          "type": "paragraph",
+          "number": 171,
+          "text": "“All praise is due to Allah: abundant, good and blessed praise.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 172,
+          "text": "“Allah is supremely Great. All praise is due to Allah abundantly. Glory be to Allah morning and evening.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 173,
+          "text": "“Allah is the Greatest, Possessor of dominion, might, grandeur and greatness.” [Ahmad, Abu Dawud and an-Nasa’i]."
+        },
+        {
+          "type": "paragraph",
+          "number": 174,
+          "text": "When the Prophet, peace and blessings be upon him, rose at night, he proclaimed Allah’s greatness ten times, praised Allah ten times, glorified Him ten times, declared His oneness ten times,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 52,
+      "sourceCandidatePageSha256": "233c699de627badfc1410159c01fca9dccbe68c82987f7ccf764ce7f34745b3b",
+      "comparedImageSha256": "d90119da5be36e0c7b23397ec91e2c51181072d647c483e796d6d66eebe06555",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 174,
+          "text": "sought forgiveness ten times, and said: “O Allah, forgive me, guide me, provide for me and grant me well-being.” He sought refuge from the distress of the standing place on the Day of Resurrection. In another narration: “O Allah, I seek refuge in You from the distress of this world and the distress of the Day of Resurrection.” [Abu Dawud]."
+        },
+        {
+          "type": "paragraph",
+          "number": 175,
+          "text": "“Allah is supremely Great. All praise is due to Allah abundantly. Glory be to Allah morning and evening”—three times—“O Allah, I seek refuge in You from Satan, the expelled, from his incitement, his puffing up and his blowing.” [Abu Dawud and Ibn Majah]."
+        },
+        {
+          "type": "heading",
+          "text": "Supplications said while bowing"
+        },
+        {
+          "type": "paragraph",
+          "number": 176,
+          "text": "He says while bowing: “Glory be to my Lord, the Magnificent.” Three times, which is the minimum of completeness. [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 177,
+          "text": "“O Allah, to You I have bowed, in You I believe and to You I have submitted. My hearing, sight, marrow, bones and sinews submit humbly to You.” [Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 53,
+      "sourceCandidatePageSha256": "fe238c93c0e31f0dd27a44e15ae5aeac8b47fba0faa0dccdef3a48d8b903c395",
+      "comparedImageSha256": "ddfac06979e3a0c9deb16b402f9e217f6d8c8778c6b7000f2b209edc1c73561b",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 178,
+          "text": "“Most Glorified, Most Holy, Lord of the angels and the Spirit.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 179,
+          "text": "“Glory be to the Possessor of might, dominion, grandeur and greatness.” [Ahmad, Abu Dawud and an-Nasa’i]."
+        },
+        {
+          "type": "paragraph",
+          "number": 180,
+          "text": "“Glory and praise be to You, O Allah, our Lord. O Allah, forgive me.” [Ahmad, Abu Dawud and an-Nasa’i]."
+        },
+        {
+          "type": "paragraph",
+          "number": 181,
+          "text": "“Glory and praise be to You. There is no deity except You.” [Muslim]."
+        },
+        {
+          "type": "heading",
+          "text": "Supplications said after rising from bowing"
+        },
+        {
+          "type": "paragraph",
+          "number": 182,
+          "text": "“Our Lord, to You belongs all praise: abundant, good and blessed praise.” [Malik in Al-Muwatta and Ahmad]."
+        },
+        {
+          "type": "paragraph",
+          "number": 183,
+          "text": "“Our Lord, to You belongs all praise, filling the heavens and earth and whatever else You will. You are worthy of praise and glory. The truest words a servant can say—and we are all Your servants—are: O Allah, none can withhold what You give, and none can give what"
+        }
+      ]
+    },
+    {
+      "sourcePage": 54,
+      "sourceCandidatePageSha256": "c4c4f8230961ffe2c1913bbc70d9c11d98e14c0f62a7e926f761d54d6abbc8c3",
+      "comparedImageSha256": "ada7711036319359bbb7357cfb92d378ea77f5b0157ade83e70948e152f87be5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 183,
+          "text": "You withhold, and no possessor of worldly fortune can benefit from their fortune against You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 184,
+          "text": "“O Allah, our Lord, to You belongs all praise, filling the heavens, the earth, what is between them and whatever else You will. O Allah, purify me with snow, hail and cold water. O Allah, purify me from sins and errors as a white garment is cleansed of dirt.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 185,
+          "text": "“To my Lord belongs all praise. To my Lord belongs all praise.” [Ahmad, Abu Dawud and an-Nasa’i]."
+        },
+        {
+          "type": "heading",
+          "text": "Supplications said in prostration"
+        },
+        {
+          "type": "paragraph",
+          "number": 186,
+          "text": "He says in prostration: “Glory be to my Lord, the Most High.” Three times, which is the minimum of completeness. [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 187,
+          "text": "“Glory and praise be to You. There is no deity except You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 188,
+          "text": "“Most Glorified, Most Holy, Lord of the angels and the Spirit.” [Muslim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 55,
+      "sourceCandidatePageSha256": "5264e30d6620d6339c04de0d9320c529f1baa042700260a78a12c3621303ee4f",
+      "comparedImageSha256": "9055a9e5f4c920ff012c100e9132db4ae5f4a5cf1899b3b2b2e4d4bcf6343c2d",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 189,
+          "text": "“Glory and praise be to You, O Allah, our Lord. O Allah, forgive me.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 190,
+          "text": "“O Allah, forgive all my sin: its small and great, its first and last, and its public and secret.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 191,
+          "text": "“O Allah, to You I have prostrated, in You I believe and to You I have submitted. My face prostrates to the One who created and fashioned it and opened its hearing and sight. Blessed is Allah, the best of creators.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 192,
+          "text": "“O Allah, I seek refuge in Your pleasure from Your anger, and in Your pardon from Your punishment. I seek refuge in You from You. I cannot enumerate Your praise. You are as You have praised Yourself.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 193,
+          "text": "“O Allah, place light in my heart, light in my hearing, light in my sight and light to my right,"
+        }
+      ]
+    },
+    {
+      "sourcePage": 56,
+      "sourceCandidatePageSha256": "838bda28efb1f542ed4416600cc70d9a7518397decce7df35ce0f2a71d770be8",
+      "comparedImageSha256": "4b725a6b79a15fa5817ee61c8c8daf2b7abf9d184030d56a68bfe86440794654",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 193,
+          "text": "light to my left, light in front of me, light behind me, light above me and light beneath me. Grant me light—or he said: make me light.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 194,
+          "text": "“O Allah, my body and form prostrate to You, and my heart believes in You. I acknowledge Your favour upon me, and this is what I have brought upon myself. O Magnificent, O Magnificent, forgive me, for none forgives great sins except the Magnificent Lord.” [Al-Hakim in Al-Mustadrak]."
+        },
+        {
+          "type": "heading",
+          "text": "The supplication said while sitting between the two prostrations"
+        },
+        {
+          "type": "paragraph",
+          "number": 195,
+          "text": "“My Lord, forgive me”—three times. [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 196,
+          "text": "“O Allah, forgive me, have mercy on me, mend my condition, raise me, guide me, provide for me and grant me well-being.” [Ahmad, at-Tirmidhi and al-Hakim]."
+        }
+      ]
+    },
+    {
+      "sourcePage": 57,
+      "sourceCandidatePageSha256": "0a3d07c5ff30d8f908d0bea01adb013b4c319c86d87f67d90d60bdde9a245767",
+      "comparedImageSha256": "a5e59ca1ea73708daffb0d808e1012e03957ab876bcec31333c8ece38311759f",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Supplications said at the end of the final tashahhud"
+        },
+        {
+          "type": "paragraph",
+          "number": 197,
+          "text": "“O Allah, I seek refuge in You from the punishment of Hell, the punishment of the grave, the trials of life and death, and the evil of the trial of the false Messiah.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 198,
+          "text": "“O Allah, I seek refuge in You from sin and debt.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 199,
+          "text": "“O Allah, I seek refuge in You from miserliness and cowardice. I seek refuge in You from being returned to the most feeble stage of life. I seek refuge in You from the trial of this world and punishment of the grave.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 200,
+          "text": "“O Allah, help me to remember You, thank You and worship You well.” [Abu Dawud and an-Nasa’i]."
+        },
+        {
+          "type": "paragraph",
+          "number": 201,
+          "text": "“O Allah, forgive what I have done before and what I have done later, what I have concealed and what I have made public, and what"
+        }
+      ]
+    },
+    {
+      "sourcePage": 58,
+      "sourceCandidatePageSha256": "476a6146d91672e9d442ad83be0b62cf6936e2296eb176a9cdb10411b184d44d",
+      "comparedImageSha256": "fb582fa79202cc0d21548e35873f435181b3097105b416f96c5b5627487aed12",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 201,
+          "text": "I have done excessively and what You know better than I. You bring forward and You put back. There is no deity except You.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 202,
+          "text": "“O Allah, I have greatly wronged myself, and none forgives sins except You. Grant me forgiveness from Yourself and have mercy on me. You are the Forgiving, the Merciful.” [Al-Bukhari and Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 203,
+          "text": "“O Allah, I seek refuge in You from the evil of what I have done and the evil of what I have not done.” [Muslim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 204,
+          "text": "“O Allah, call me to an easy account.” [Ahmad and al-Hakim]."
+        },
+        {
+          "type": "paragraph",
+          "number": 205,
+          "text": "“O Allah, I ask You for Paradise and seek refuge in You from the Fire.” [Abu Dawud]."
+        },
+        {
+          "type": "paragraph",
+          "number": 206,
+          "text": "“O Allah, I ask You, O Allah, by virtue of Your being the One, the Unique, the Eternal Refuge, who"
+        }
+      ]
+    },
+    {
+      "sourcePage": 59,
+      "sourceCandidatePageSha256": "a88388bad61f26d8f1b4d8a3c1f2549154bf9c3dfa4579397d66f378fe841c5e",
+      "comparedImageSha256": "e3a153c898d871e9f8add776a4bd7ef4b41a395db7f607e569074eef78ef3c6f",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "number": 206,
+          "text": "neither begets nor is born, and to whom none is equivalent, to forgive my sins. You are the Forgiving, the Merciful.” [Abu Dawud and an-Nasa’i]."
+        },
+        {
+          "type": "paragraph",
+          "number": 207,
+          "text": "“O Allah, I ask You by virtue of all praise belonging to You. There is no deity except You, the Bestower, O Originator of the heavens and earth, O Possessor of majesty and honour, O Ever-Living, O Sustainer, I ask You …” [Ahmad]."
+        },
+        {
+          "type": "source-artwork",
+          "description": "Green decorative closing ornament below the final numbered supplication. The source leaves the personal request as an ellipsis."
+        }
+      ]
+    },
+    {
+      "sourcePage": 60,
+      "sourceCandidatePageSha256": "47b10349136e445aa1ff51c4d7b4d4915be031af72dca63853cd58c02c368c17",
+      "comparedImageSha256": "a2ac64137ca24d7a6ec6e8df3f9ef25eed390411a9a1e789622acceb87f1488a",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "An important note specifically for Hajj and Umrah pilgrims"
+        },
+        {
+          "type": "heading",
+          "text": "Are there particular supplications for tawaf or sa’i? What is the ruling on supplicating during Umrah from books of supplications?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Shaykh Muhammad al-Uthaymin, may Allah have mercy on him, said: “The questioner is referring to a small ritual handbook carried by Hajj and Umrah pilgrims. It specifies a supplication for each circuit: the first circuit, the second circuit, the third circuit, and so on. This is an innovation by agreement of the jurists, an innovation that only increases one’s distance from Allah, because the Prophet, peace and blessings be upon him, said: ‘Beware of newly introduced matters, for every innovation is misguidance and every misguidance is in the Fire.’ [An-Nasa’i].” [1]",
+          "translationNote": "The consensus/innovation statement is attributed to the quoted scholar as printed, not independently established by this draft. The two secondary-book references and the exact an-Nasa’i route still require individual source comparison."
+        },
+        {
+          "type": "paragraph",
+          "text": "He also said: “If a person does not know a transmitted supplication and wishes to write down transmitted supplications to carry and read from, there is no harm in that.” [2]"
+        },
+        {
+          "type": "footnote",
+          "text": "[1] See Al-Liqa al-Shahri (7/6, as printed). [2] See Jalasat al-Hajj, p. 91."
+        }
+      ]
+    },
+    {
+      "sourcePage": 61,
+      "sourceCandidatePageSha256": "92c07f0e22650e7f2961b4bb4570b865f0d82e7a55b3723c52109ade876c37f9",
+      "comparedImageSha256": "b8b4de706d6147c72377e4dc9660ccd56397135c4d47aa35b0a4a7c1487601ca",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrances and supplications established in the Sunnah that are recommended during tawaf and sa’i"
+        },
+        {
+          "type": "heading",
+          "text": "Remembrances and supplications recommended during tawaf"
+        },
+        {
+          "type": "paragraph",
+          "text": "Say “Allah is the Greatest” when touching and kissing the Black Stone, or when pointing towards it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Supplicate with the following between the Yemeni Corner and the Black Stone:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:201", 4, 14]],
+          "meaning": {
+            "ref": "2:201",
+            "start": "Our Lord, give us",
+            "end": "punishment of the Fire."
+          }
+        },
+        {
+          "type": "heading",
+          "text": "The remembrance recommended at the Station of Ibrahim"
+        },
+        {
+          "type": "paragraph",
+          "text": "Recite the following words of Allah, Exalted, when heading towards the Station:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:125", 7, 11]],
+          "meaning": {
+            "ref": "2:125",
+            "start": "And take, [O believers],",
+            "end": "a place of prayer."
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": 62,
+      "sourceCandidatePageSha256": "319d54115383b798180245be0cac050fa777bdfa8b6e64b2bb44c3316cd3b25f",
+      "comparedImageSha256": "618e1136fbe073b80fa78e1a944487e5faf5a54e8d49600696dbf24da0e662b4",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrances and supplications recommended on Safa"
+        },
+        {
+          "type": "paragraph",
+          "text": "When approaching Safa, it is prescribed to recite the following words of Allah, Exalted:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:158", 1, 24]],
+          "meaning": {
+            "ref": "2:158",
+            "mode": "full"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "And the Prophet’s words, peace and blessings be upon him: “I begin with what Allah began with.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "It is recommended to face the Qibla on Safa and say: “There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. There is no deity except Allah alone. He fulfilled His promise, supported His servant and defeated the confederates alone.” Then supplicate as you wish, raising your hands. Then repeat the preceding remembrance without a supplication.",
+          "translationNote": "This is the compiler’s printed sequence, not a newly certified count. The exact Muslim1218a route describes three repetitions of the remembrance with supplication between them; compare the existing digital correction and source note before claiming that this printed abridgement states that complete sequence."
+        }
+      ]
+    },
+    {
+      "sourcePage": 63,
+      "sourceCandidatePageSha256": "c9333ad88c2920d2b80acb8590534572459aa2dadb7850bff2b8aa249ca653fd",
+      "comparedImageSha256": "0bbcebeabbc1a3ddab13252232fde1265991a4f69673b9738d181c918b16dae5",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Remembrances and supplications recommended on Marwah"
+        },
+        {
+          "type": "paragraph",
+          "text": "Say and do on Marwah what you said and did on Safa, apart from reciting the following words of Allah, Exalted:"
+        },
+        {
+          "type": "quran",
+          "ranges": [["2:158", 1, 6]],
+          "meaning": {
+            "ref": "2:158",
+            "start": "Indeed, as-Safa and al-Marwah",
+            "end": "symbols of Allah."
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "That is prescribed only when ascending Safa in the first passage."
+        },
+        {
+          "type": "paragraph",
+          "text": "Note: Remembrance and supplication on Safa and Marwah take place throughout all seven passages."
+        }
+      ]
+    },
+    {
+      "sourcePage": 64,
+      "sourceCandidatePageSha256": "931c184d383a746e18c016b8169310d339bfb2f3dd68827596c1cf7326b20c4e",
+      "comparedImageSha256": "0eb175998f3c3efe5c4fa8ed11ee485d0077dfd7c7764a53eaea91c29b519549",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "“Glory and praise be to You, O Allah. I bear witness that there is no deity except You. I seek Your forgiveness and repent to You.”"
+        },
+        {
+          "type": "paragraph",
+          "text": "All praise is due to Allah, by whose favour good deeds are completed."
+        },
+        {
+          "type": "source-artwork",
+          "description": "Green closing ornament below the final praise. The visual original has one closing supplication; the extraction candidate’s doubled letters are not repeated in the English draft."
+        }
+      ]
+    }
+  ]
+}

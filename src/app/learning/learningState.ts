@@ -22,6 +22,9 @@ const ids: LearningStateId[] = [
 
   "guide-wudu",
   "guide-prayer",
+  "al-mukhtar:en",
+  "al-wird-an-nabawi:en",
+  "dalil-al-mutamir-full:en",
 ];
 const validUnit = (id: unknown): id is string => typeof id === "string" && /^p-[1-9]\d{0,3}$/.test(id);
 
@@ -39,7 +42,7 @@ export function normalizeLearningState(value: unknown): LearningState {
       bookmarks: Array.isArray(bookmarks) ? [...new Set(bookmarks.filter(validPosition))].slice(0, 1000) : [],
       ...(guide && (audience === "adult" || audience === "child") ? { audience } : {}),
       ...(typeof lastReadAt === "number" && Number.isSafeInteger(lastReadAt) && lastReadAt > 0 ? { lastReadAt } : {}),
-      ...(id === "dalil-al-mutamir" && (contentLanguage === "ar" || contentLanguage === "en")
+      ...(!guide && !id.endsWith(":en") && (contentLanguage === "ar" || contentLanguage === "en")
         ? { contentLanguage }
         : {}),
       ...(position && validPosition(position.unitId) && Number.isFinite(position.offset)

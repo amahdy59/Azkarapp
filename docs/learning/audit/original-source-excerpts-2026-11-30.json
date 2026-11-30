@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "reviewer": "coding-agent",
+  "independentReview": "not-claimed",
+  "records": [
+    {
+      "id": "wird-original:137",
+      "resourceId": "al-wird-an-nabawi",
+      "sourcePage": 137,
+      "originalPdfSha256": "8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816",
+      "comparedImageSha256": "bd6dd38081f7c9a75b79b08699b0fff56d1a0dd719d68720841ce84a33b18767",
+      "url": "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137",
+      "text": "الذكر خير الأعمال وأفضلها، وأحبها إلى الله وأشرفها..\nوأزكاها عند الله وأعظمها، وأرفعها لمقام العبد عند ربه وأرضاها..\nوالذكر برهان على حياة القلب وسلامته، وطهارته وإنابته..\nوبالذكر تطيب الحياة، وينشرح الصدر، ويطمئن القلب، وتقر العين..\nفاذكر ربك لعلك ترضى.. اذكر ربك لعلك ترضى..\nاذكر خالقك لعلك تسعد وتنعم وترضى في الدنيا والأخرى..",
+      "textSha256": "f435f47a2170b0872a969f5a8cdfa120ce4f88defed2df6173012addee649ff0",
+      "review": "Manually read the enlarged image-only original back cover. These are compiler closing words, not a hadith or a new authentication."
+    }
+  ]
+}

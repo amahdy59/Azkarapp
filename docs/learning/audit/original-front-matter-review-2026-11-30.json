@@ -1,0 +1,1418 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "reviewer": "coding-agent",
+  "status": "mukhtar-original-pages-1-64-and-wird-1-137-agent-compared-independent-review-open",
+  "method": "Rendered and opened each original PDF page 1–8 for both books. Read original text, headings, metadata, contents and Quran boundaries against the first English draft. Candidate extraction is fingerprinted for freshness, not accepted as a substitute for the original scan. Enlarged Wird cover, title and catalogue scans were also read before finalizing their draft metadata. Original PDFs and runtime Arabic remain unchanged. Then rendered and read Al-Mukhtar original pp9–16; compared numbered items1–50, exact Quran ranges and the p16/p17 continuation against the next English batch. Then rendered and read Al-Mukhtar pp17–24 and enlarged p24, checking items50–72, all page continuations and the omitted first clause of 26:83. No complete primary-reference acceptance is inferred. Then rendered and read Wird pp9–12, including the cross-page Quran continuations and all prose/citation labels. Rendered and read Al-Mukhtar pp25–32, comparing numbered items72–106, both personal-name footnotes, the three-times instruction and each page continuation. Rendered and read Al-Mukhtar pp33–40, comparing numbered items107–139, all quotations and labels, the p37/p38 continuation and item132’s explicit personal-need ellipsis. Rendered and read Al-Mukhtar pp41–48, comparing items140–167, cross-page continuations, printed collection labels and the abridged istikharah wording. Rendered and opened every remaining Al-Mukhtar original p49–64; compared items167–207, narrator variants and repetition statements, concluding attributed fiqh discussion, Quran excerpts and closing artwork. This establishes complete original-page draft coverage, not full primary-route or independent acceptance. Then rendered and read all remaining Wird original pp13–137. Preserved narrators, named grading attributions, alternative formulas/counts, explanatory glosses, original page continuations, all contents entries and original wording differences. Enlarged the image-only p137 back cover to recover its prose and printed contacts despite an empty extraction candidate. Original contents p135 prints bowing page75 although the source heading is on printed74; retain the original contents value, do not silently repair source evidence. This is complete original-page translation coverage, not verification of every primary route.",
+  "independentLanguageReview": "pending",
+  "independentReligiousReview": "pending",
+  "renderCommand": "pdftoppm -f 1 -l 8 -r 95 -png <immutable-original.pdf> <output-prefix>",
+  "findings": [
+    {
+      "id": "mukhtar-contents-and-reader-additions",
+      "resourceId": "al-mukhtar",
+      "pages": [1, 2, 3, 4, 5, 6, 7, 8],
+      "finding": "Cover, both contents pages and all introductory paragraphs/reports/list items retained. Original contents labels stay distinct from restored reader heading additions, generated photograph captions and reader-pagination explanations. The ten etiquette items retain their original order and footnote."
+    },
+    {
+      "id": "mukhtar-honoured-supplication-narrator-grade",
+      "resourceId": "al-mukhtar",
+      "pages": [6],
+      "references": ["https://sunnah.com/tirmidhi:3370"],
+      "finding": "The original prints وعنه after the Nu’man narration. The checked Tirmidhi Arabic identifies Abu Hurayrah for the nothing-more-honoured report. Preserve the printed pronoun in the faithful draft and explain the ambiguity separately. At-Tirmidhi says Hasan Gharib; the displayed Darussalam assessment is Da’if. The book’s Hasan label is attributed, not a consensus grade."
+    },
+    {
+      "id": "mukhtar-not-asking-grade-scope",
+      "resourceId": "al-mukhtar",
+      "pages": [4],
+      "references": ["https://sunnah.com/tirmidhi:3373"],
+      "finding": "The checked route identifies Abu Hurayrah and supports locating the wording. The displayed Darussalam assessment is Da’if. The introduction itself prints a collection label without an explicit grade; the draft does not invent a unanimous authentication or replace the author’s source label."
+    },
+    {
+      "id": "wird-cover-and-subtitle-close-reading",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [1, 2, 3],
+      "finding": "Enlarged originals resolve the cover: printed at the expense of Shaykh Abd al-Rahman ibn Abd Allah al-Uwayshiz, followed by a prayer for mercy and forgiveness. The subtitle concerns the beginning/ends of the day and night. Corrected the preliminary draft’s mistaken dedication and travel reading before recording these fingerprints. Kept the 135-page bibliographic description distinct from the 137 PDF-file pages. The email is clipped in the original and is not completed or offered as a verified current contact."
+    },
+    {
+      "id": "wird-introduction-quran-continuations",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [4, 5, 6, 7, 8],
+      "finding": "Opening sermon, Ibn Mas’ud chain and named Tirmidhi assessment retained. Quran 7:205 spans PDF pp6–7, Ta-Ha 20:29–34 spans pp7–8 and 33:35 continues beyond p8. Preserve the actual printed segment on each page; source commentary on intercession remains attributed. The draft’s p8 endpoint does not imply the introduction or book is complete."
+    },
+    {
+      "id": "mukhtar-numbered-first-fifty-source-boundaries",
+      "resourceId": "al-mukhtar",
+      "pages": [9, 10, 11, 12, 13, 14, 15, 16],
+      "finding": "Read all numbered items1–50 against original scans, including Quran excerpts, all source collection/grade labels and p16 item50 continuing onto p17. Keep original wording and citations separate from runtime source corrections, including the original Abu Dawud attribution for the pardon supplication and printed Forgiving ending in item37. Identical meanings shared with the Umrah draft were compared before reuse; different source labels and selected clauses remain distinct. Numbered Quran meanings are editorial attributed pairings, not extra original prose. Primary reference acceptance of every report remains open."
+    },
+    {
+      "id": "mukhtar-pages-17-24-continuations-and-quran-omission",
+      "resourceId": "al-mukhtar",
+      "pages": [17, 18, 19, 20, 21, 22, 23, 24],
+      "finding": "Preserve continuation of items50,54,59,61,62,63,68 and unfinished item72. Keep named collection/grade labels, including the source Al-Hakim authentication for item62, distinct from independent route verification. Enlarged p24 shows My Lord outside the quotation before join me with the righteous: do not add grant me authority from 26:83. The old numbered Quran-correction inventory only lists 26:84–85 for item70; this original-page draft separately pairs the printed last clause of 26:83. Original and runtime correction inputs remain unchanged."
+    },
+    {
+      "id": "mukhtar-item53-muslim-guidance",
+      "resourceId": "al-mukhtar",
+      "pages": [17],
+      "references": ["https://sunnah.com/muslim:2721a"],
+      "finding": "Compared the four requested qualities in item53 with the Arabic report of Ibn Mas’ud. Guidance, piety, chastity and freedom from want are retained. This verifies this occurrence, not the surrounding reports."
+    },
+    {
+      "id": "mukhtar-item55-parallel-not-original-route",
+      "resourceId": "al-mukhtar",
+      "pages": [18],
+      "references": ["https://sunnah.com/nasai:1304"],
+      "finding": "The checked Shaddad report contains the two opening requests and further requests absent from the book excerpt; the displayed Darussalam assessment is Hasan. This is a parallel source only. It does not verify the book’s specifically cited Al-Mu’jam al-Kabir route or replace its named chain assessment. That exact route remains pending."
+    },
+    {
+      "id": "mukhtar-item56-muslim-reference-disambiguated",
+      "resourceId": "al-mukhtar",
+      "pages": [18],
+      "references": ["https://sunnah.com/muslim:2655"],
+      "finding": "Compared the quoted supplication with the Arabic Abdullah ibn Amr report. The Director/turning wording is retained and is distinct from the following item’s Turner/steadfastness wording. In this numbering the relevant report is 2655; 2654 concerns a different report and was rejected as a candidate."
+    },
+    {
+      "id": "mukhtar-item59-life-death-continuation",
+      "resourceId": "al-mukhtar",
+      "pages": [18, 19],
+      "references": ["https://sunnah.com/muslim:2720"],
+      "finding": "Compared all five requests with the Abu Hurayrah Arabic report, including the life/death contrast spanning the printed page boundary. The draft retains all clauses and the Muslim attribution."
+    },
+    {
+      "id": "mukhtar-item60-composite-wording-boundary",
+      "resourceId": "al-mukhtar",
+      "pages": [19],
+      "references": ["https://sunnah.com/abudawud:5074", "https://sunnah.com/ibnmajah:3871"],
+      "finding": "The original combines pardon plus well-being in its opening, plural vulnerabilities, no repeated O Allah before protect me, and by Your greatness in the ending. The checked Abu Dawud route has well-being alone in the opening and includes greatness; the checked Ibn Majah route includes pardon but omits greatness in its ending. Do not label the entire printed composite an exact quotation of either checked route alone. Preserve the original’s Abu Dawud and others attribution and flag exact composite-route verification as pending. Both sources explain the final danger as being swallowed by the earth; the draft avoids the checked English Ibn Majah gloss disgrace."
+    },
+    {
+      "id": "mukhtar-item66-named-grades-and-small-wording-difference",
+      "resourceId": "al-mukhtar",
+      "pages": [22],
+      "references": ["https://sunnah.com/tirmidhi:3502"],
+      "finding": "Compared the full Ibn Umar Arabic report with item66. The sequence of requests is retained, including enduring hearing/sight/strength and redress against wrongdoers. The source book inserts O Allah before enjoyment where this checked route has a conjunction. The book’s authentic-chain label remains attributed; Tirmidhi calls the report Hasan Gharib and the page separately displays Sahih from Darussalam. These named assessments are not conflated into a unanimous grade."
+    },
+    {
+      "id": "wird-pages-9-12-quran-and-prose-boundaries",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [9, 10, 11, 12],
+      "finding": "Compared original-page prose and all 18 Quran meaning pairings. Complete the 33:35 continuation from p8 only with words11–30 on p9; split 58:19 after party of at the p10/p11 boundary. Al-Jinn72:17 begins at its second clause, so the initial test-them clause is absent. Preserve the compiler’s after-Friday-prayer heading even though the following quotation includes both 62:9 and 62:10. Quran English is the exact locally attributed Saheeh International text, paired to the selected canonical Arabic word ranges; it is not extra original English prose."
+    },
+    {
+      "id": "mukhtar-pages25-32-wording-counts-and-footnotes",
+      "resourceId": "al-mukhtar",
+      "pages": [25, 26, 27, 28, 29, 30, 31, 32],
+      "finding": "Preserve item72 from the previous page; items81,89,92 cross page boundaries. Item92 alone has the printed three-times instruction. Personal-name footnotes on pp29–30 are retained for the placeholders in items92–94. Item82 has the printed shirk reading rather than silently substituting the snare variant. Keep item88’s explicit physical term and item98’s attributed theological wording faithful. Added Quran meanings use the actual selected ranges, including the parent supplications on p32, rather than assuming the older correction register is a complete Quran inventory. All original collection/chain labels are attributed; every primary route is not yet verified."
+    },
+    {
+      "id": "mukhtar-pages33-40-excerpts-and-original-completions",
+      "resourceId": "al-mukhtar",
+      "pages": [33, 34, 35, 36, 37, 38, 39, 40],
+      "finding": "Preserve all original requests and named chain assessments; Quran pairings follow selected original ranges. Item126’s original is already comprehensive: do not translate a runtime correction as extra original prose or omit its final good-decree request. Item132 intentionally leaves a personal-need ellipsis with its footnote and is not a missing English sentence. Item136 has additional requests absent from the earlier short item55; do not call a shorter parallel report the complete route. Selected theological descriptions in items125 and137 remain source-faithful and need independent language/religious acceptance. Named Bukhari/Muslim collection labels are preserved without claiming every phrase has yet been found in both."
+    },
+    {
+      "id": "mukhtar-pages41-48-original-and-primary-scope",
+      "resourceId": "al-mukhtar",
+      "pages": [41, 42, 43, 44, 45, 46, 47, 48],
+      "finding": "Preserve items150,154,165 and167 across page boundaries, original named grading labels, and selected salawat formula. Item152’s original does not print a count; the three-times morning/evening context in Abu Dawud5090 is separate primary evidence, not silently added original prose. Item159 quotes the Yunus supplication through a hadith attribution; item161 is paired with the selected 2:127 excerpt. Item165 omits clauses present in the checked Bukhari1166 route; the draft records the omission rather than silently repairing the immutable original."
+    },
+    {
+      "id": "mukhtar-item88-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [28],
+      "references": ["https://sunnah.com/abudawud:1551"],
+      "finding": "Compared all five protections with the Arabic Shakl ibn Humayd route, retaining the explicit physical final term rather than dropping it. The displayed assessment is Sahih from al-Albani."
+    },
+    {
+      "id": "mukhtar-item91-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [29],
+      "references": ["https://sunnah.com/muslim:2708a"],
+      "finding": "Compared the exact perfect-words refuge phrase with Khawlah’s Arabic report. Its stopping-place context and promise remain outside the printed selected supplication and are not invented as original prose."
+    },
+    {
+      "id": "mukhtar-item98-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [31],
+      "references": ["https://sunnah.com/muslim:771a"],
+      "finding": "Compared the selected passage from Ali’s longer prayer report. Preserve its best-character requests and theological clauses, without substituting the displayed English explanatory gloss for exact Arabic equivalence."
+    },
+    {
+      "id": "mukhtar-item138-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [40],
+      "references": ["https://sunnah.com/muslim:486"],
+      "finding": "Compared the pleasure/anger, pardon/punishment and praise clauses. The book prints inni before a’udhu, absent in this checked route; retain the original and record the wording distinction."
+    },
+    {
+      "id": "mukhtar-item141-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [41],
+      "references": ["https://sunnah.com/muslim:2722"],
+      "finding": "Compared the complete Zayd ibn Arqam Arabic supplication, retaining both purification requests and all four final refuges."
+    },
+    {
+      "id": "mukhtar-item146-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [42],
+      "references": ["https://sunnah.com/abudawud:1549"],
+      "finding": "Compared the brief refuge from unbeneficial prayer with the Anas Arabic report and its displayed al-Albani Sahih assessment."
+    },
+    {
+      "id": "mukhtar-item152-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [44],
+      "references": ["https://sunnah.com/abudawud:5090"],
+      "finding": "Compared the bodily well-being and disbelief/poverty/grave sections with the Abu Bakrah Arabic report. Morning/evening three-times repetition belongs to the primary narration context and is not printed in this selected book item. Displayed assessment Hasan in chain is distinguished from a global grade."
+    },
+    {
+      "id": "mukhtar-item165-primary-comparison",
+      "resourceId": "al-mukhtar",
+      "pages": [47, 48],
+      "references": ["https://sunnah.com/bukhari:1166"],
+      "finding": "Compared both printed pages with the Jabir Arabic report. Original omits the non-obligatory qualification, ease/blessing requests after decree, amri after the second aqibati and bihi in the final request. Preserve original draft fidelity and record these gaps for a separately source-bound reader correction. Closure check: the native correction already exists across p47/p48 and its citation. The derived PDF builder consumes this exact atomic correction set; the original-page English draft explicitly distinguishes these readings."
+    },
+    {
+      "id": "mukhtar-pages49-64-final-original-draft",
+      "resourceId": "al-mukhtar",
+      "pages": [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
+      "finding": "Retain all page continuations, numbered items167–207, the explicitly named variant/addition in item170, all printed ten-/three-times statements and source collection labels. These counts and attributions remain distinct from the already corrected runtime readings. Preserve item207’s intentional personal-request ellipsis. Attribute the p60 consensus/innovation claim to the quoted scholar, retain both secondary references and distinguish general lawful personal supplication from circuit-specific prescribed forms. Read all Quran boundaries including full2:158 and the partial opening on p63. Closing p64 is one visual supplication; candidate extraction duplicates its letters and is not accepted transcription. Original-page English draft remains inactive and needs independent language/religious review."
+    },
+    {
+      "id": "wird-complete-original-pages-and-image-only-back-cover",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [
+        13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+        41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+        69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96,
+        97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119,
+        120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137
+      ],
+      "finding": "Compared all remaining original scans with the English draft. Kept route alternatives and printed count conditions separate. p137 is not blank: image-only back-cover prose and historical contacts are now translated. p113 faithfully retains the original All-Knowing wording and explicitly distinguishes the source-corrected Magnificent reading in the digital/PDF editions. Quran excerpts are separately bound to exact source word ranges and existing attributed meanings."
+    }
+  ],
+  "books": [
+    {
+      "resourceId": "al-mukhtar",
+      "file": "docs/learning/source-editions/al-mukhtar-english-draft.json",
+      "originalPdfSha256": "bad86e98b231009379cf29c3b19d2cfba04ff6145af5d32fd47b5cebed0e9e51",
+      "reviewedOriginalPages": [
+        {
+          "sourcePage": 1,
+          "sourceCandidatePageSha256": "94dbe50974293d1b97f2b07234e7bd4885a5d3d76ee0b051d35b9b5ca1584c40",
+          "comparedImageSha256": "ca2cf4e028c3cd8a0ae7cc33d78f54ce145e3ae896b516f195ae5719801cc8c6",
+          "englishPageSha256": "ed38fd587585bbc48974075e4bcdbccf5af874072909280de80cf0a73316cd16"
+        },
+        {
+          "sourcePage": 2,
+          "sourceCandidatePageSha256": "ac58ba77c76a3d79a78d774f786a7e0fbb5f054b4802e608be1258ea4f4f2002",
+          "comparedImageSha256": "cecc20fe4dba883dee8fcbb4a3bcfdb24e38266dd7c8afb357b198d5eecdf939",
+          "englishPageSha256": "a8e557fef80987e0f401543961c42b5b61eff17a94a82bc00236072662ed44b6"
+        },
+        {
+          "sourcePage": 3,
+          "sourceCandidatePageSha256": "377b0f0255c40c1a4e977aa3e9f4175221269e2d538e8f274d7c978dc741e161",
+          "comparedImageSha256": "5e373a5086a4af20501456393274b0252fd966774117c3f8e4e4cbecfaefa753",
+          "englishPageSha256": "9d1a6503e5e8eafe5cb191d69142a82148a0d96cb1c9a669541e3db5e4e57e64"
+        },
+        {
+          "sourcePage": 4,
+          "sourceCandidatePageSha256": "18ad6a8de3389efc33c2cfe9dfe77da35f3aa095c422bb4908f3777b5d9d669c",
+          "comparedImageSha256": "aecbab81712d627ae0a335ca0b894db68509ee441e890dcf3477a1be176d9c26",
+          "englishPageSha256": "1311d41c2d5b261321a32d12859229d91e0b5e1e460f66e50d58925bcbf82176"
+        },
+        {
+          "sourcePage": 5,
+          "sourceCandidatePageSha256": "f9c74f1aea6cdc5040d4561f2495f53ea55cdbb20d14c62e6632db48a627f504",
+          "comparedImageSha256": "44462a454f67fcce65bfa8c90dcff760e38ac6f51bbdb085895bf6a947efc1da",
+          "englishPageSha256": "9ab5d46a92d5c60183bacb742dfb5c5b2fb81ff9446bf31a56818d38241b02ff"
+        },
+        {
+          "sourcePage": 6,
+          "sourceCandidatePageSha256": "72ea52ebff149c0cc941529aa376f30a731cdba32d9996e28669086c89b62576",
+          "comparedImageSha256": "7e23a11ac5e34438e6ec692611c6c1e3ccbce35fa536af6485dc84022c005817",
+          "englishPageSha256": "67f4d4d4abe1f2968c4edae3929c686c6867e4d49ba63e6344bbf8fd0a6af248"
+        },
+        {
+          "sourcePage": 7,
+          "sourceCandidatePageSha256": "974623978286299e1fd6be6099f8a2ae7f25debf97c99aad7a70c4e9b01bf942",
+          "comparedImageSha256": "12eafc4c89fd3795e8258f0ba7f1a8d7ee25f4f62adcfe046f372d4c5a2d8d1d",
+          "englishPageSha256": "2ce991d858c9ef7b3b2b09251633d8c992cb700631fc59f783d9df42be13d376"
+        },
+        {
+          "sourcePage": 8,
+          "sourceCandidatePageSha256": "fd8a0bf9482ffcc88d12b1489f3f343263fda4ee4bc1b98bdbc99c90002fd711",
+          "comparedImageSha256": "7dad40d150b4358df7a55e1378f58acd3a56bd080c94a4afa1729a06952d0d25",
+          "englishPageSha256": "e0eda1f9af4e4568e51dc1a31c36671f501194fd2692eadfe6616e1d5b3902ec"
+        },
+        {
+          "sourcePage": 9,
+          "sourceCandidatePageSha256": "22a8a44c5dc96633e0c46117c630b88e1c68efdc7c08a914547f0a5e4db01384",
+          "comparedImageSha256": "10edb1d005076c717d68d7285f40b11294c84c5fe2bb464a4e5bd8b847b81643",
+          "englishPageSha256": "49c1199693c11ce51d8ef909a8c8a8a42cb93cb0e9f73d88a73a5d8f92f35316"
+        },
+        {
+          "sourcePage": 10,
+          "sourceCandidatePageSha256": "554779d53b21694f5fab4891a89129a5f47d7592134d4183a066daa2e62f936e",
+          "comparedImageSha256": "ca99a268b8d9fe81cf701d9592835eb7ce8b2faf87f5f5e111e5dc0e4c5bdbbf",
+          "englishPageSha256": "8382434c1aa20acb3635dbb1500f3490d2c8474b6af00dc2d6964be18a325f20"
+        },
+        {
+          "sourcePage": 11,
+          "sourceCandidatePageSha256": "d99be480c8b407d9db2743bab553ee919e3d4f4ba4a367959ed8d521a082edf0",
+          "comparedImageSha256": "9be56d10c8e975fe8515d2114306647862b070c7017e26ff6d69627663e7a79e",
+          "englishPageSha256": "62b5888cc99f4c909c910b6cf44ebe19c4fb1654a26542f8aa42522532556e56"
+        },
+        {
+          "sourcePage": 12,
+          "sourceCandidatePageSha256": "d84de317cfb6729aae7a794bac98e3eb46c4225aab1d105eab8cf0fb3f36571d",
+          "comparedImageSha256": "10029f58e7beb30d553b3479697fdc33a7bda9e0b9110739b2825c898a0c8b1e",
+          "englishPageSha256": "e71fd45a027b6691c489384c6e2ad90cc091bfbf6feff478ffdb24a3eedeb940"
+        },
+        {
+          "sourcePage": 13,
+          "sourceCandidatePageSha256": "1e326f8f572e7a93166475b1ed60a0bf1374d99a03d08fada7a7a9b6bf7e0fcb",
+          "comparedImageSha256": "eb5badcaeb78d415d6f1d0732c2c3506d310b8fee9819d9fb14c8d8dcbed56c8",
+          "englishPageSha256": "a5b03d69492107e697aa3a09c0751477f9f8af683973adcb6008a487c7097cab"
+        },
+        {
+          "sourcePage": 14,
+          "sourceCandidatePageSha256": "b8d57cad6145b7390679643d4e4af4ee49ddf8edbf00e0b8de51dcfcc50112b0",
+          "comparedImageSha256": "94968d96d72f421db23c19a9908ef75bb43bcac5c333cc425f0c6c3c93949c34",
+          "englishPageSha256": "951d80cd8bb0f9bcbd51c0ad4a2e9a8004a260804890500d8b6cac2d40e7478a"
+        },
+        {
+          "sourcePage": 15,
+          "sourceCandidatePageSha256": "ed25e1e6755efee1364d39ecf5808c2be43d12f6e86cb3126d5fd1e419e23906",
+          "comparedImageSha256": "9ce6a973ea611c620e1cd1b24c569aed14d72050800c3c5e347f2858945b0f76",
+          "englishPageSha256": "a656cf285bedb2381bace6e6af97c6244348c45a329270a03261eecf5f11402a"
+        },
+        {
+          "sourcePage": 16,
+          "sourceCandidatePageSha256": "aa88cc9b7cfc031cc4a3e88cd118e455ff3a693451e73a2f23df35c833cd31f5",
+          "comparedImageSha256": "44fc8308bc559f3868db83867460b459f24c16eab656eb0baa8649640f10a5c1",
+          "englishPageSha256": "630cece8ac3cc63ea50bfaaa85d3de77e281fc0b82fa59fe3672af6114b84c4f"
+        },
+        {
+          "sourcePage": 17,
+          "sourceCandidatePageSha256": "6a3141a24ab013b34d26f489152a8b40c89205d0f2e6db253643ca483529578b",
+          "comparedImageSha256": "107052767eed2e3d8b492941224cc19d8c6bfc679df57056bc57f2998181e5e5",
+          "englishPageSha256": "2be1e3a2ad8acc8b980b1ec950bc729370ed446f277735bc37fefc24428180a8"
+        },
+        {
+          "sourcePage": 18,
+          "sourceCandidatePageSha256": "420fd9fd437515af4a0655be6e59b4c8500d1a9e17555320a9ae4ce99977f90f",
+          "comparedImageSha256": "2b007cb89a68bf99aba2f7e835a7db4b150cae699af1738b455920f78384439e",
+          "englishPageSha256": "570f55176c18d52841d36aa418c9e3ab5e97549b5fee394617a123f3769ecdd0"
+        },
+        {
+          "sourcePage": 19,
+          "sourceCandidatePageSha256": "cf06b04ab34bc0f308deeeebf9b7ce4889eab46e0660a861a5ce5710e9747712",
+          "comparedImageSha256": "8b417e078ecaaaa4271a651d76029151f8a27824193e5bc6b2b1282f291662f3",
+          "englishPageSha256": "1ba583cd36e88e1f080260f05dcc5e3bc017f95458b4cea2374857af2223d45f"
+        },
+        {
+          "sourcePage": 20,
+          "sourceCandidatePageSha256": "b66deb23e36ddf1e1e206111fd9d63c58eb4b9ddfaede6755a278e98000f07f9",
+          "comparedImageSha256": "78ceb1138b92ff45ab59d0c6e7300ac2ecb6be3aaa76574c36a54ebb2d603f39",
+          "englishPageSha256": "9048b21be472f0a6c1b95a77d40e9692830107cbe0767cf3d6b953b0e39e34ad"
+        },
+        {
+          "sourcePage": 21,
+          "sourceCandidatePageSha256": "0cd8e98c75c87ed88f11cc9ceeb37d2870aa3ffca71c722832539df43234041c",
+          "comparedImageSha256": "8ccfcc186dada25d662a1e924c74d7359f3bdc7054772717c3cc1fc8a9771c23",
+          "englishPageSha256": "bd6cd7e5213e8b3716ae0a57077ea8d3b69ba5e6871d2c17591288e647ab53c1"
+        },
+        {
+          "sourcePage": 22,
+          "sourceCandidatePageSha256": "d5bdae705afa0b228ac983ba0f0be790b33d473c02bd2b7d92250a2f825f50e8",
+          "comparedImageSha256": "dabba90fc90bd30935c3cb88f2ac1ae85a842eb3d1795251b10cb3f234d647c2",
+          "englishPageSha256": "d7f37fc20e52054077e1f3943e2da11a053b954d86dee73bad875181b1ea29ba"
+        },
+        {
+          "sourcePage": 23,
+          "sourceCandidatePageSha256": "6c845d22ce2612a04e905ae24e3d6ca05733f40be6ade6bb563d033f0137798b",
+          "comparedImageSha256": "6279b1d812c9174ba3153dbdd8846f892c6d2a18bc98007a198308acd4549d32",
+          "englishPageSha256": "d301a9bca8691c5d1038939cdff103a4103a019219fefba8f793851563e2536c"
+        },
+        {
+          "sourcePage": 24,
+          "sourceCandidatePageSha256": "5fa050e668af164a23591687c6c1237d2e9f0ffa9ffddfcfb6ed11cdb1c00785",
+          "comparedImageSha256": "230927a6708b24271855d2f478da9f8bbed537a5e0ff250c9732db624da450b5",
+          "englishPageSha256": "81c3d40f99814ce1e0c45f352116901d60178e938562628cc27ab8d8005483c2"
+        },
+        {
+          "sourcePage": 25,
+          "sourceCandidatePageSha256": "ce3a69aeb655cefdcfca625ab345ba4a5030df77d45026cac122491e29daec6b",
+          "comparedImageSha256": "8bd6e51263b0877270e4c10a32fa97953983f32fa239921a12e3adecad4d9fda",
+          "englishPageSha256": "bfb16013b9290a9fe72e78cfe0e53edfeceab5889c4c6e4a257d0834bf2bf62f"
+        },
+        {
+          "sourcePage": 26,
+          "sourceCandidatePageSha256": "ff429447acb575d1a556990352c4b72aab01387458cc628ef7244da99853e57f",
+          "comparedImageSha256": "48cf5e9207f4366fa0528c4a79c4623ac53bac115df55cbacd152a152ef37776",
+          "englishPageSha256": "3686d7ce64e82835c5e546a84619c62ff7cd7f4d9b02d980f63a0853ce3017b4"
+        },
+        {
+          "sourcePage": 27,
+          "sourceCandidatePageSha256": "f08f690d7dff59e505beda3350609228fa957dd197d277b59e795ccd79d4efec",
+          "comparedImageSha256": "08d11f4da2db3934904d81a0e714371a841cb884bef5abd7502c7fb93773b917",
+          "englishPageSha256": "6b43a0bba785c1038fada6828505f5e8f20875410ebd04d6856b1e550752ed36"
+        },
+        {
+          "sourcePage": 28,
+          "sourceCandidatePageSha256": "092e3cf5873081f18b03204de742394a58e6509afeaedc1a4fc857d0efa17612",
+          "comparedImageSha256": "5884a501516ff30a924980144759dcb4a4e8a101ceb6377edea23650dcf32844",
+          "englishPageSha256": "c095c9a4d21910c197ed15b557cd23c8bccb54d50a539308d01490fde550d312"
+        },
+        {
+          "sourcePage": 29,
+          "sourceCandidatePageSha256": "2338c63fdcd341fb32906b790eebc9eafc12bc5a343cd0d25492939e97dd81dd",
+          "comparedImageSha256": "f2e09e82cb2ac62979d6db168bbb063db5bae0a70dc2459b4d0508e3cf9a766b",
+          "englishPageSha256": "f268b4465e04da4769094af64b96eba0ae882d2fc62201e2f5953603737bf570"
+        },
+        {
+          "sourcePage": 30,
+          "sourceCandidatePageSha256": "ef1ac4b94f5d8c42f346cd8a4ea73f837edd6899a26a3c3df089def8eb73d6bf",
+          "comparedImageSha256": "5fa701a9aaf245ba5a40cc2ba68ee7d2a7bba89d0d9686861a87ea4a51d43387",
+          "englishPageSha256": "048f2ad1104990a30408fcc43d4c91da90542fd43e686aadcf84f25a53853c0b"
+        },
+        {
+          "sourcePage": 31,
+          "sourceCandidatePageSha256": "67cb040828926845fd0663706b78cccc6476a4493b3e49108c972b9c015aa877",
+          "comparedImageSha256": "0e1ed77d1569ddcdcdb7263e35fc9c7c7c364785cdd6a92c997fabbd2abfa4e7",
+          "englishPageSha256": "e969c453d38d020499179ce8e45a06faafe042c8a49a5dd8cbae0f59082b71e2"
+        },
+        {
+          "sourcePage": 32,
+          "sourceCandidatePageSha256": "d139faf0d7a9cf15c89b92e537045c548c2c8495d441de3bc97bfaab8dae50d7",
+          "comparedImageSha256": "fca10af752c394676ef7b9e9c255434c596a99d05ae114d3bd8acb1c94b0c5e1",
+          "englishPageSha256": "fff3f4d3f82c9609748cc84434d376ba087cddd4f30196e009c607268727e539"
+        },
+        {
+          "sourcePage": 33,
+          "sourceCandidatePageSha256": "c402ead95c6d1f4690c9b452a493e501045af2596bc68228457af912d9b6a4a8",
+          "comparedImageSha256": "48233228439ea2cd323128228fbfff92780f6022685e67b917e4a16c3075e9db",
+          "englishPageSha256": "6baed32f8eccc7f315d465f152f347a4705a1b0abcc13c5d3671d80906c39a46"
+        },
+        {
+          "sourcePage": 34,
+          "sourceCandidatePageSha256": "ddbdff62347ea4e1a364b5e6bd3d66ed0db2f2c69b7d2ea54779a9fc0274606c",
+          "comparedImageSha256": "09cb0187c50a2789c57beeaf9ec95035e4b8b2a892bc50f57bc100f659aa3bb4",
+          "englishPageSha256": "18a88236e02946d8d01d5bb156018f73f57bdedbe575c07550a628852e24a0a1"
+        },
+        {
+          "sourcePage": 35,
+          "sourceCandidatePageSha256": "6cb8e0815baf836a7bc6d6b3951f9608ee771dde2fc94cb170b806d39ad8f87a",
+          "comparedImageSha256": "724c9678d864bb6fed6a93e25c96f3de93986873d5089c7f73e6dbe8f3162155",
+          "englishPageSha256": "62a5517e6a5dfaf06be7be41090d90213a36a751cde492b725133f99b8eedc25"
+        },
+        {
+          "sourcePage": 36,
+          "sourceCandidatePageSha256": "46dba8fc41c91b4d41557d8edc5f76d1a7c02509e10ab4474c9c412261641e35",
+          "comparedImageSha256": "15cfe6c251266942f441b214ff15cd0b32ba8d5029de5ac9c8680f1ebc678770",
+          "englishPageSha256": "16b6428dd806369ff593e1c089c2004ab7ac360311de1ade06cbed11d29860c8"
+        },
+        {
+          "sourcePage": 37,
+          "sourceCandidatePageSha256": "5adb91db1db9a5c090073683d3b9c3d67da31b389bb1b90bc821a9ea859c9cd4",
+          "comparedImageSha256": "b0a6e68090e1140c1583679e4e960dd14ba31d4be7a30e5dd42e2e96f1818b97",
+          "englishPageSha256": "55573261b5e1517c9dc16c8f1ed184d666e30e68f0743166f693847fb4e65f63"
+        },
+        {
+          "sourcePage": 38,
+          "sourceCandidatePageSha256": "096e64de302d266b9339c30416678622d7f7a50fe3cf4f594334bb0871bfe32b",
+          "comparedImageSha256": "c2037dcbad8509bba9a04fb27dffaae39b0ee2032808b5e1b2d8e782293a7980",
+          "englishPageSha256": "e94a6bde79362c73825dac22caceb83580883547c096478a728de248b3d5d515"
+        },
+        {
+          "sourcePage": 39,
+          "sourceCandidatePageSha256": "e76040e5013c1dbc2eca79fdf92efad859dd9c929c62b9c5d480543c78cf16bc",
+          "comparedImageSha256": "ac8b2d32065994be55811cfbc91637bf3f0d4cb908c17ca002325560d459349e",
+          "englishPageSha256": "ca5a1256c81b9c61782b4839d079ded810b184ab7914edc29a721f1dc5dc12ca"
+        },
+        {
+          "sourcePage": 40,
+          "sourceCandidatePageSha256": "6f0dc95c63075fe396619cad31941f667416098d4b0fbe18019653dc3b162a92",
+          "comparedImageSha256": "dcc7083d61ea700051d66a93095fe48304e78dcc56d09444d7ce2b9693fa0947",
+          "englishPageSha256": "eea38dcafef53f27b466ead9ea47a94f2c0c7cc5e4bc6d5d49632a2c9299f124"
+        },
+        {
+          "sourcePage": 41,
+          "sourceCandidatePageSha256": "3b4c37407b9844065b04ee5293003772d71146e0cf483f8fbf81a7e1f8e4ddf0",
+          "comparedImageSha256": "4535f2002778a700e90921ac92e5c1cfbf968e46c5f219022f8e102bf751bea3",
+          "englishPageSha256": "e89b69ce9c17eb328d8322f224c406e14966cec2dfbe93886d186029a339389a"
+        },
+        {
+          "sourcePage": 42,
+          "sourceCandidatePageSha256": "e129ecd76218bdc504f84da81b0fdd3b5878cdd6b723c7fbba237443339b432e",
+          "comparedImageSha256": "659340569d8a96b2b2f1fb85724d1ca0ccc737da53fb62d9f3767eb09b2da3fb",
+          "englishPageSha256": "998b11e1eda4fa56311e1d263ff0d63757e6522556a22406f75fbc6aec2a4e11"
+        },
+        {
+          "sourcePage": 43,
+          "sourceCandidatePageSha256": "5594eca7836d638f145d150ed7935cda4809bf3e7d15beb6233e7f9382619c4a",
+          "comparedImageSha256": "effdcb8072b871d9cf36e34773d489fd0df70a10a88a6143f1998a20275cff12",
+          "englishPageSha256": "e496068875778b255d05c74a37c6809762bed48799d633f3141898e39e6d214d"
+        },
+        {
+          "sourcePage": 44,
+          "sourceCandidatePageSha256": "cd2dcac229389c682d9c25b9460e25ab0090020e256a18514e442002edc9fcd1",
+          "comparedImageSha256": "2cba66ef361d1e7db5d29cba905f5861f4a40c03954d44bb63edcc63511063ca",
+          "englishPageSha256": "7909d6ddb06728f9214b186b3aca9c26f3b607469c9a28d152325ed4770a2a77"
+        },
+        {
+          "sourcePage": 45,
+          "sourceCandidatePageSha256": "e2b75fe2730f16a640b150ef8dab99af2fd28f281dfe274c0e5fedd9abd6aa45",
+          "comparedImageSha256": "2e6c55159ecc872cfd2c1695d807800e41c3e432fddb4bc554001160b8c6dd2c",
+          "englishPageSha256": "7e41e570fdee4be358cc4a522c653e33a4569ca369539add45996c05869c02a8"
+        },
+        {
+          "sourcePage": 46,
+          "sourceCandidatePageSha256": "3e0d23cc67c75fa864753fd731885e3c51035e50268852b9db236f2d6e6982e3",
+          "comparedImageSha256": "6ee3e584070d3e4dc8e23d28ba6a2417917a62896435fdd6aa39cd5914c98bf3",
+          "englishPageSha256": "ea43d7197c29d79418f0352fa3548d42b82357177d2601d2c7aed67258d6abca"
+        },
+        {
+          "sourcePage": 47,
+          "sourceCandidatePageSha256": "78159df33e1f12c790aee7086d4b623ea3a2a00b379521fd2914499db6194bd3",
+          "comparedImageSha256": "a37800a2df6a4ea355d7e3f54e46a920c71c95c03fdff565e0b95a03779cc0b1",
+          "englishPageSha256": "1025c9f4df52dad2ec8bc5a6ddb0d81acc16161b1347169d6497dc1f4fb86be4"
+        },
+        {
+          "sourcePage": 48,
+          "sourceCandidatePageSha256": "e3acf9c17f5d0711a4eb99e0c8192c68cf540cc27dcd712d2d6896c77fcc0cd6",
+          "comparedImageSha256": "d788e816b60b08727139181bf883682cb1d425ec1cf09c02d7e1142737f74a3a",
+          "englishPageSha256": "3d6768461fbfe5db99dbef80efc988e684c3e4fc75ebdc936599afbd1c2d64e5"
+        },
+        {
+          "sourcePage": 49,
+          "sourceCandidatePageSha256": "0ffb92ecad45bc5425710b1559ef4559584e54e9305c1f22f5cf488e72278c8f",
+          "comparedImageSha256": "3673fe97995b8941edc53b9618a9e0c91e758b6177e0d2891d13de5f15955f3a",
+          "englishPageSha256": "3432f4c261f0bf595e1ee61ea659c090b3685536a5568968d52c9fc4418feac3"
+        },
+        {
+          "sourcePage": 50,
+          "sourceCandidatePageSha256": "11418c004c5bdb7515365e4f893f1d1ca7429b670d31b0f1e5de04a2cc1d6d44",
+          "comparedImageSha256": "87fca7be7360e0c16039fcd99f2c68a4acee37b4afd77a5372b6ed5a660d34ce",
+          "englishPageSha256": "dad0685752ec6f8b538004484358777a0080d89825c57786cc800414ea7efcb1"
+        },
+        {
+          "sourcePage": 51,
+          "sourceCandidatePageSha256": "b10a4407af4709998c402f9378d706ff330bba4ac57692f04a54ce2eb0b8b7ab",
+          "comparedImageSha256": "cfc308e1c77740925166faeddca674e16daaa1f788a895905b0d512f3325ad04",
+          "englishPageSha256": "e0552bffffce08abd2509e71da293264d5747d3bcb4cf74d2d623c91dc7b2778"
+        },
+        {
+          "sourcePage": 52,
+          "sourceCandidatePageSha256": "233c699de627badfc1410159c01fca9dccbe68c82987f7ccf764ce7f34745b3b",
+          "comparedImageSha256": "d90119da5be36e0c7b23397ec91e2c51181072d647c483e796d6d66eebe06555",
+          "englishPageSha256": "d2e0ad8b26f3be5c63684547ea336680a7d77b202b286205470cb7b206adf893"
+        },
+        {
+          "sourcePage": 53,
+          "sourceCandidatePageSha256": "fe238c93c0e31f0dd27a44e15ae5aeac8b47fba0faa0dccdef3a48d8b903c395",
+          "comparedImageSha256": "ddfac06979e3a0c9deb16b402f9e217f6d8c8778c6b7000f2b209edc1c73561b",
+          "englishPageSha256": "c2aafd7c346276477b53723a209775bfce07b79fbe502080c4b04b39555539ed"
+        },
+        {
+          "sourcePage": 54,
+          "sourceCandidatePageSha256": "c4c4f8230961ffe2c1913bbc70d9c11d98e14c0f62a7e926f761d54d6abbc8c3",
+          "comparedImageSha256": "ada7711036319359bbb7357cfb92d378ea77f5b0157ade83e70948e152f87be5",
+          "englishPageSha256": "f90aac63f75d98757436990b4dc18722082e7c7b2237f3019dd7a8c377a42e53"
+        },
+        {
+          "sourcePage": 55,
+          "sourceCandidatePageSha256": "5264e30d6620d6339c04de0d9320c529f1baa042700260a78a12c3621303ee4f",
+          "comparedImageSha256": "9055a9e5f4c920ff012c100e9132db4ae5f4a5cf1899b3b2b2e4d4bcf6343c2d",
+          "englishPageSha256": "3bd4901ae16418050ade35e9b24edec9f120524deb01ee99e4013929d7d04891"
+        },
+        {
+          "sourcePage": 56,
+          "sourceCandidatePageSha256": "838bda28efb1f542ed4416600cc70d9a7518397decce7df35ce0f2a71d770be8",
+          "comparedImageSha256": "4b725a6b79a15fa5817ee61c8c8daf2b7abf9d184030d56a68bfe86440794654",
+          "englishPageSha256": "cf56011935326a8c759963985eba7a0838409e62b1c73803badc83bb45445a43"
+        },
+        {
+          "sourcePage": 57,
+          "sourceCandidatePageSha256": "0a3d07c5ff30d8f908d0bea01adb013b4c319c86d87f67d90d60bdde9a245767",
+          "comparedImageSha256": "a5e59ca1ea73708daffb0d808e1012e03957ab876bcec31333c8ece38311759f",
+          "englishPageSha256": "376a61e17c76dae8a0b32c5dcdee09f7d2112bfc260eef0e340e864c6f37187e"
+        },
+        {
+          "sourcePage": 58,
+          "sourceCandidatePageSha256": "476a6146d91672e9d442ad83be0b62cf6936e2296eb176a9cdb10411b184d44d",
+          "comparedImageSha256": "fb582fa79202cc0d21548e35873f435181b3097105b416f96c5b5627487aed12",
+          "englishPageSha256": "6743ebf7d5de644f7ff0622e4c1596da6ce3c550a28b6b183f41f2533c845357"
+        },
+        {
+          "sourcePage": 59,
+          "sourceCandidatePageSha256": "a88388bad61f26d8f1b4d8a3c1f2549154bf9c3dfa4579397d66f378fe841c5e",
+          "comparedImageSha256": "e3a153c898d871e9f8add776a4bd7ef4b41a395db7f607e569074eef78ef3c6f",
+          "englishPageSha256": "3ba352a629146f94ed17d854fc0cf8b95b0aa02be62ec5a0a84d443d1b72fcda"
+        },
+        {
+          "sourcePage": 60,
+          "sourceCandidatePageSha256": "47b10349136e445aa1ff51c4d7b4d4915be031af72dca63853cd58c02c368c17",
+          "comparedImageSha256": "a2ac64137ca24d7a6ec6e8df3f9ef25eed390411a9a1e789622acceb87f1488a",
+          "englishPageSha256": "4efe2fa8a28f5a09cbe5531994fff474ff5bd0198b15091979c97cc465c016a8"
+        },
+        {
+          "sourcePage": 61,
+          "sourceCandidatePageSha256": "92c07f0e22650e7f2961b4bb4570b865f0d82e7a55b3723c52109ade876c37f9",
+          "comparedImageSha256": "b8b4de706d6147c72377e4dc9660ccd56397135c4d47aa35b0a4a7c1487601ca",
+          "englishPageSha256": "44593aad087a3f04472342023bb086c9cf71309baeaaec52ff6b279bb8d32e2b"
+        },
+        {
+          "sourcePage": 62,
+          "sourceCandidatePageSha256": "319d54115383b798180245be0cac050fa777bdfa8b6e64b2bb44c3316cd3b25f",
+          "comparedImageSha256": "618e1136fbe073b80fa78e1a944487e5faf5a54e8d49600696dbf24da0e662b4",
+          "englishPageSha256": "9d1ef6fbd00476d8f8e98d22eca2b5e908551b11a560a078788d58205f7a8fbb"
+        },
+        {
+          "sourcePage": 63,
+          "sourceCandidatePageSha256": "c9333ad88c2920d2b80acb8590534572459aa2dadb7850bff2b8aa249ca653fd",
+          "comparedImageSha256": "0bbcebeabbc1a3ddab13252232fde1265991a4f69673b9738d181c918b16dae5",
+          "englishPageSha256": "ee27765c02a0ac4b93b6587eb2eeb26a2cac63045ebcda4cb7ae2cfb000a990f"
+        },
+        {
+          "sourcePage": 64,
+          "sourceCandidatePageSha256": "931c184d383a746e18c016b8169310d339bfb2f3dd68827596c1cf7326b20c4e",
+          "comparedImageSha256": "0eb175998f3c3efe5c4fa8ed11ee485d0077dfd7c7764a53eaea91c29b519549",
+          "englishPageSha256": "a600bc0e94d90eb29d7fa6b255b9a276e1acd72c31a75c0dbcc8ba400fbe57c7"
+        }
+      ]
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "file": "docs/learning/source-editions/al-wird-an-nabawi-english-draft.json",
+      "originalPdfSha256": "8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816",
+      "reviewedOriginalPages": [
+        {
+          "sourcePage": 1,
+          "sourceCandidatePageSha256": "cd236fe281dd4a517e6126a89237188feb4211074463ca811489b9ae9bf53ee0",
+          "comparedImageSha256": "16e125cc8cffa0cf71f2b029f6eeb8ea622e7e79dc79ee0eea5c9591c8e49b89",
+          "englishPageSha256": "c82217cc66f8eb1ed4df0a993c598c0d821d8e0687be0c9aa5599a61ec504bcf"
+        },
+        {
+          "sourcePage": 2,
+          "sourceCandidatePageSha256": "6e959d4f7f8218869a503bdfe4e7e9123decba0bc2a457cdebc097064c7d6c10",
+          "comparedImageSha256": "46c6d7c5b6fb8760b96a36f910c1de41d522ec7c19c8436f552a43701691f97c",
+          "englishPageSha256": "2748a7efd15a7b055f3c08a2334b3fab50c241baef602de6832c004bf93d4218"
+        },
+        {
+          "sourcePage": 3,
+          "sourceCandidatePageSha256": "18e0f8fa86ef5584390c59db934e874da33764d5e4ddd908ce4b861468922f33",
+          "comparedImageSha256": "22f209947e58b9246726bba043c709bd1bf60bdfcee04a56253b21a89cf59633",
+          "englishPageSha256": "88e1a171e4c158d33b346bdbe8e9cb0aa769f090350c2b88510b37cb9826d973"
+        },
+        {
+          "sourcePage": 4,
+          "sourceCandidatePageSha256": "97c2aac37aa811b447aa339abe4883f1f179eaf90b9bfced52ddac2da2ad83b7",
+          "comparedImageSha256": "6a39d7b9e9df91544332a30596aa410815c0284d2190dedc4aac761e619d6ce3",
+          "englishPageSha256": "9f5ac85a2ffdd8b9422508b5dd096e5f847a30d656c0ef953d058ab51b48204b"
+        },
+        {
+          "sourcePage": 5,
+          "sourceCandidatePageSha256": "c8f4d060fc6315f5042e827acdbdd4a24bb2119ffdbaf16f0f7c6b1d4f561599",
+          "comparedImageSha256": "388193b8b0b9841815f15c1a4d308dd40572d3e33c2fcb3a5ba196c1cd1ce094",
+          "englishPageSha256": "5cec31e6671f30ca8e720dd86dfc9ad6ddcfbb904169288a3b91312c3441aa3d"
+        },
+        {
+          "sourcePage": 6,
+          "sourceCandidatePageSha256": "c023896f98bc2b6446c747a952d53a1f0a312db0175c1eead07f916d1b02daad",
+          "comparedImageSha256": "e4956bc4499787648f9aa71af6be90b0c557b1f72858ed8faeadfd36fe197225",
+          "englishPageSha256": "fba4b6e52745902d1f13ec810193e0c59a6eee81d46e43c7d7c511365b37964f"
+        },
+        {
+          "sourcePage": 7,
+          "sourceCandidatePageSha256": "404d2b63e8c84a17289a18a871bd8040a0996c0046983b3c5eeab5eb4e5874cb",
+          "comparedImageSha256": "394203258d29d1a1279cab6d70afcf0590476d6b70d2b46bba6cda4014f80091",
+          "englishPageSha256": "257888aeddbb028e27cdc5fd1d1c9f8b1c711a10376b6f2fe5ef6ab7d7e67e05"
+        },
+        {
+          "sourcePage": 8,
+          "sourceCandidatePageSha256": "27e7435af61bf0bde64125a67a5d252faa2cd4cd6ab411d9a307078699274bff",
+          "comparedImageSha256": "029669bbdb0c5638ab3513a2ee6b44474e5b76886f927a611c46c00cccb85776",
+          "englishPageSha256": "4df7192395a325d8a91e1950731e0782d928bcd04e459789126692806e3d55d0"
+        },
+        {
+          "sourcePage": 9,
+          "sourceCandidatePageSha256": "26075302f8e098b7dc3c89c783d132b76d7a2ed485a0e124a325a91604496c8f",
+          "comparedImageSha256": "a5f6302dbc5ccbc2f7a9e1aa559d3612d4005201fdd28603156d690e64e53f6e",
+          "englishPageSha256": "f6032d3c45c1fe2315eef94dcb411b616d4ea49b0d1966bad6da367ffa99bbf7"
+        },
+        {
+          "sourcePage": 10,
+          "sourceCandidatePageSha256": "f483778b24d46939d5ab35569b67afd39fec591d4060782927813d112f6fa61a",
+          "comparedImageSha256": "6ae9c5c2e08e86c8fc733321e14d530014a4645eb0138586c01613d784e37f29",
+          "englishPageSha256": "c83d3778ebbed02c74e95aed05b105a4ace756421a410fd87d60644c8b93f313"
+        },
+        {
+          "sourcePage": 11,
+          "sourceCandidatePageSha256": "f3ad802322cc39b486274e33110481d55aba14e41f405a70a30d22109e9b4a36",
+          "comparedImageSha256": "5c6533072393461bf698388e8229e87ee46e62553845ecd7ba34b7e6cc91ec54",
+          "englishPageSha256": "07c02f2299f8f62ed7eff9ff6fe6a6f37ef44e063e2bc2e8a74c52ece6171e43"
+        },
+        {
+          "sourcePage": 12,
+          "sourceCandidatePageSha256": "e1aa52cbf62de5b362226cff2acdd9269565ef9e195f8adfe1d0129c951af5a7",
+          "comparedImageSha256": "509cc6644ddbce6dc3a26cb1f7871b4cc75d1a55b63f359a27092ed4bc8e0a63",
+          "englishPageSha256": "96341cacb1ae1c58087fe7df6c80a4fc2d4c01fe26e1ec3ce056a1be508235de"
+        },
+        {
+          "sourcePage": 13,
+          "sourceCandidatePageSha256": "baa05e34f7e235e59f2df1341836acf76f4107c208ed1013d94c3c9df592c184",
+          "comparedImageSha256": "e13f3066ec634869c27b03a565d811006b83893790ef248b910901042f8818dd",
+          "englishPageSha256": "963fcd4decfe519b4985fbfeb4e8f41a70fd67de71aac8e7956098d3c5e10754"
+        },
+        {
+          "sourcePage": 14,
+          "sourceCandidatePageSha256": "e6ccc12c82c56c1352e48e5a939950700e5d27b006f238ce675478186da4e5c6",
+          "comparedImageSha256": "1d14d81db6791ea1585d78253b6eba140b5ae56643c1f9b209351ce9c5659501",
+          "englishPageSha256": "7f8bae26334adcfc7e52441df3a68afae65773089d44a5a5292ae88fe5a7cf27"
+        },
+        {
+          "sourcePage": 15,
+          "sourceCandidatePageSha256": "ede257c34c94434cbcc77cf7583bf05baec42b3cfbb4bbfcf1f1f57889213cde",
+          "comparedImageSha256": "26c9e12a83ed6e3c8804069ef029dc8336f29d23407e1c80749266ec9c8e7af4",
+          "englishPageSha256": "8c7238c70f98f66854461a4990ab7b9ee2233971d575363fb3a386dd0eb7503c"
+        },
+        {
+          "sourcePage": 16,
+          "sourceCandidatePageSha256": "fc59fb3b3fb038619e62a9f1783d2809581db7c184c615c76a8ac9dbb118eba9",
+          "comparedImageSha256": "d3c1a579360957d43a9a88e417f3cdaa81519c7b6b5712f38363a7065049fb42",
+          "englishPageSha256": "715af3a58e2d7c3281808ea80a898d6b717f6fc66e5c065418fdf49b0324add4"
+        },
+        {
+          "sourcePage": 17,
+          "sourceCandidatePageSha256": "6ecab934f66731c1b9bee1ac3376a06c5a9db505a3d85d856f32a3e27adf0316",
+          "comparedImageSha256": "f6aaf24f38ca5423b73a061a79fdfe49b8521ff8749713cbb79f437aac49367c",
+          "englishPageSha256": "bb1a16244ca1f3f62eb67a461bd0a8d70c42b74fca509e6917926e49ad3e592c"
+        },
+        {
+          "sourcePage": 18,
+          "sourceCandidatePageSha256": "0b89f66421db8e91bbc1c7cdb22c5156920c0ff953e0419ef71bc596aca08b5d",
+          "comparedImageSha256": "8c14cbc107207bae16a0e45fc80f1d96db6db0857f8a16a4d9623d194f20e8ff",
+          "englishPageSha256": "b116e6881a6ea24ead8121450111a991760cf8d8ea1d487b46475074196e7327"
+        },
+        {
+          "sourcePage": 19,
+          "sourceCandidatePageSha256": "ab07e8baa2a695746be8b0f12ea08fc6dc40b365eab8f47c128883d5db611c5e",
+          "comparedImageSha256": "3a7291227cf558c8ba677dd51973cad525199ea25da5fbb9ece9683581c10ee6",
+          "englishPageSha256": "7916885f4a1c397796337c91482b5aedba3beb11d17bbab42620365a8c475c4b"
+        },
+        {
+          "sourcePage": 20,
+          "sourceCandidatePageSha256": "c1fddbf15596ec1bc8217800f07aa766c0338736c0e3e1f65a33dc9513d8b7a6",
+          "comparedImageSha256": "ab84dfd1f1d066ee25bd401be92e045fa8499fb54258995b9b75277bc332d34d",
+          "englishPageSha256": "6dd5656fab28e1561acac7cbf1f992ac971b2ca8d479094e38651e9460a6b64c"
+        },
+        {
+          "sourcePage": 21,
+          "sourceCandidatePageSha256": "e093570f660fdf001fe8c1a8b0aced4655f3822eb3d5700e76e1583af615d48c",
+          "comparedImageSha256": "84b58e00d80a5a489fd976049f6367fcdbc394e05de74c96f476e1467767f74d",
+          "englishPageSha256": "f13238a5e51e012bbed02fa85d5123b27c168e3b85f189f071723ffaa021a138"
+        },
+        {
+          "sourcePage": 22,
+          "sourceCandidatePageSha256": "7ed4ff94e4970887b6bb33349eb47d9e86f6ff076494dd11a022f43232ad087a",
+          "comparedImageSha256": "f67452e35802fbdc053461fbd99afa210ef788f2ed7a0c967fdb28b7317b90ec",
+          "englishPageSha256": "7529f8d188ada687fdc9d9a98444e72e8c50aa231917d34432c280069ae7dee9"
+        },
+        {
+          "sourcePage": 23,
+          "sourceCandidatePageSha256": "73135fa22e2602085042013f3dab43379df582690cccc29ff4494f2d7cf42cad",
+          "comparedImageSha256": "e7bd087c2b07e9df5cd259707fefb2031cc4e7c925afc00890a4afe8b19d629f",
+          "englishPageSha256": "c7a689128955a093f5e9841e50391ec795f8509fee08fe880de17f792152cfa9"
+        },
+        {
+          "sourcePage": 24,
+          "sourceCandidatePageSha256": "a38eec241304e4cba09656b817a1b10e39fe6bda0b97cab2089e71e42fa52465",
+          "comparedImageSha256": "0c1954af6befc3a482b4b1c071cb545cdf88b006bae9dbc67b315eaefa051ee5",
+          "englishPageSha256": "023f07ec9d8c66eab2379ad71238d3621aa744bf49be1d60770a5a3a43c59fc0"
+        },
+        {
+          "sourcePage": 25,
+          "sourceCandidatePageSha256": "9f071a5a1ef72e70b4022f3e65dc7290e2853e826fed246f0062ac8fdda77552",
+          "comparedImageSha256": "129243514dde59790654a8e7a3c7ae766bf1a1125205b3ac1ae2c019e4fc4956",
+          "englishPageSha256": "80800616c94e90eef7df71e2c0709c52af6fbfdca657186395657af39e7e7e5c"
+        },
+        {
+          "sourcePage": 26,
+          "sourceCandidatePageSha256": "cb5aeb4083cd6b6df22d4c4677bd5c5bf3996ceb220472cbcbd7795d263569bd",
+          "comparedImageSha256": "947504af67cba17d4b9689ece19dabdf5c6f5bceec1610f1b478ba1e05240863",
+          "englishPageSha256": "44410dd324476bd3f1aea2501af95f7248926f7272b543330dbd257d37ffe59a"
+        },
+        {
+          "sourcePage": 27,
+          "sourceCandidatePageSha256": "16248d88a24e78ac3a61a26b096aea1d8f94c703e44b65fc71bbed5daafdb662",
+          "comparedImageSha256": "f431944c132f01f4f6c8b4a00a46f61c995069a12eca61ff222907190eab72d1",
+          "englishPageSha256": "5bb65ee562c5b1e0fe0fcf1c3a916c20a3372a7bf76896fd031f4e4f7ff71717"
+        },
+        {
+          "sourcePage": 28,
+          "sourceCandidatePageSha256": "f62f52aad359ceda3fa8f9d02b23a237975a01de6cf1e45d6e4ada2a0007b46c",
+          "comparedImageSha256": "d7a115885fddec05e5e610cd328df1de3559c6cbc1b515ce6b6d43a94cebff99",
+          "englishPageSha256": "29c412339b675ae5b90861808e7ab9bcf6d3d332d6cc9a965308507692e2004c"
+        },
+        {
+          "sourcePage": 29,
+          "sourceCandidatePageSha256": "ee098c5b4ad5ea9df83f95c3c10ad2714028b4900da540ce2ed10f526e030e6e",
+          "comparedImageSha256": "b244acee756a9bcd4f28e8553b1644b870a45e47abef5f223fa5eab50a03830f",
+          "englishPageSha256": "96c191e1660a35e9c0f6401527e70e86d41f0146a356d4254a66174b489ae54b"
+        },
+        {
+          "sourcePage": 30,
+          "sourceCandidatePageSha256": "0008cf116a573f95cfd83cb6aa0d5363e044fbda47865a23071cfb22a754126f",
+          "comparedImageSha256": "7c205dbc93cd7d4f24462bfc325a5226e58135d17ad3f7109084000fd736f995",
+          "englishPageSha256": "b2847f787c1020173a83cefd3cdbb4942ef9500e7be15658021afd4c61eabb66"
+        },
+        {
+          "sourcePage": 31,
+          "sourceCandidatePageSha256": "ccbe31e0470ace7877cb3483250c935e93dd2b542709796f832b7d445f5b5cd6",
+          "comparedImageSha256": "130ce2df4777293613eae7027395a4e18ad5e3e5c97e01649582a90784f0725e",
+          "englishPageSha256": "24a2dac764075a98a9ca588a3ba5cb0f62e59e0ddfa3b6a85f143cd68e1abe2c"
+        },
+        {
+          "sourcePage": 32,
+          "sourceCandidatePageSha256": "802b88ff455335d2adcf886d9af02ec4a8eede0b282994cf5b2cb45eb431a69e",
+          "comparedImageSha256": "9f98f223e18b4e436852224b9c6a4a7e1928d02c347b8c4d25391daa55939495",
+          "englishPageSha256": "8548ce30da77cb811815fe66686775e5f2cf58a1771e9c22205b1a1b6d270e2d"
+        },
+        {
+          "sourcePage": 33,
+          "sourceCandidatePageSha256": "17c92a6793f8608864d07bb01cba8f50fe461429735e6bfed0060f00e8ea36dc",
+          "comparedImageSha256": "ca676ffc8ece535b3e41d185f15bc944c97952db0d35bfb5d5dfd8bcc5ffec24",
+          "englishPageSha256": "ab25b11e98319b9728c292a45aa798bdbd2e02dc63e9bae86ed775d6d09fe98e"
+        },
+        {
+          "sourcePage": 34,
+          "sourceCandidatePageSha256": "ed1e4820cb998309503f4c8fbba852d52b4ffa7d2746b059d1c59b89c7751e44",
+          "comparedImageSha256": "5aa3defe4eeb70d4a2779efd101ce318d45b4c99b8475b7890bbcbaefef03b92",
+          "englishPageSha256": "d500d58b8d09533098435eb0ad586960867b4a4a02f1ec0c9327ae570611fddc"
+        },
+        {
+          "sourcePage": 35,
+          "sourceCandidatePageSha256": "ae4aee974dfcc6cc4f631272e12193e8461ae6a6ff2a264de1af40e3daed752e",
+          "comparedImageSha256": "31692d8a7b342ce76a4336f30b58d5e179d33af5a15ac102197c84ca4a869b6e",
+          "englishPageSha256": "75f91342968b3beb4028961985bc0587bee2101695ab7e2b1c8335767f529ddc"
+        },
+        {
+          "sourcePage": 36,
+          "sourceCandidatePageSha256": "da9aff65e9d244b6d482a22c5018b03a5b1b1ed2f19e69ac6f69001ad0e7b263",
+          "comparedImageSha256": "94ee0a61e775ae553f015461acac40d45fae741f98fa7bf15377bc7a16f0bfdc",
+          "englishPageSha256": "b73e9c493c75c091a3422bd7536699292604159b45311e9c5738ee2c89ba4f4e"
+        },
+        {
+          "sourcePage": 37,
+          "sourceCandidatePageSha256": "1221aa70c31a52b8cf291af4a6b5cf81e966430006ac8ff0b187ac95205a4fdc",
+          "comparedImageSha256": "1ea2ae41c90c35b8995cdd274a1d05229cf4fc34856d2b74662b8718a124a654",
+          "englishPageSha256": "fa2ffb994c9b3bcd7f702ebb76c05502e0cbf77e4f69af2f9e980f3fb3f1a471"
+        },
+        {
+          "sourcePage": 38,
+          "sourceCandidatePageSha256": "9c6b05f45d45f147aec540a6fd0b6d1abf83fb107fdbcc24a9cbcd3f0eaf43a1",
+          "comparedImageSha256": "7bc792654a61c725be10c4d8c22259a2c21c07015e6a2bca7465e8946b50412f",
+          "englishPageSha256": "7216de30ac6ee690a9baf861abee9d3edfab808ea7ac6fbe4df52f22a17c9313"
+        },
+        {
+          "sourcePage": 39,
+          "sourceCandidatePageSha256": "00c82dd367e22aed2bc248b0096c739bf25f8cd192114985616f4fc493a040b0",
+          "comparedImageSha256": "424756d6433739d598eead740551c015f952b33e4dfc29f0b3373b4039dcfbeb",
+          "englishPageSha256": "c46c93ff13441a7540717eee0dbf0f3c76de6df9a8fa94e17473b81bd6e3b97b"
+        },
+        {
+          "sourcePage": 40,
+          "sourceCandidatePageSha256": "9c899637c8e2bc06adceb0a3ed180828643981bf4cde4e05d30bc38436ea5fc2",
+          "comparedImageSha256": "bf128110bc1b7bbb8c7c39ff128e72cd2c5136ff6edff0b34097d342f9bccc43",
+          "englishPageSha256": "0af2a7028525553f4295ea5ac7676333ccfdb8d27ac66232081bf08c10f1f450"
+        },
+        {
+          "sourcePage": 41,
+          "sourceCandidatePageSha256": "0d4c213c72ac7945f698ba31a497e5fdf57b5b4d99ecbcc89c00e0cd8454ef5d",
+          "comparedImageSha256": "7b5e0d8da84c740e291b129f55ccfb83b0fc9fffa1c54e0790e53d1f2879114c",
+          "englishPageSha256": "87e9d1ff09adeb57aee70326492ae159ff8248c24ba3145d8148bd7346216b04"
+        },
+        {
+          "sourcePage": 42,
+          "sourceCandidatePageSha256": "f9e262146d8c1f4743408c5c4d546df1899f5a56532e43f97307eea0caad1bd4",
+          "comparedImageSha256": "55843ab81a5ea34af23d9b3304e08697820554fc1e5e72eb0570d82c5d01b90a",
+          "englishPageSha256": "aef72c3a6827d053a044c8a025e72b9b6453d76dc9c13ae6ea54c3382bbd327f"
+        },
+        {
+          "sourcePage": 43,
+          "sourceCandidatePageSha256": "1db4f02811994a8861394d9217e17ceb7b22e8f43da2d6058d940f2b46f415d3",
+          "comparedImageSha256": "288c8fbc32ab1d95fa63391ad0a48aa40d206589b7fe48cb99777c10122214ee",
+          "englishPageSha256": "84fc03a777989c185ff793cd15997adcff30f2c8df6298f5a599a34c9e861df3"
+        },
+        {
+          "sourcePage": 44,
+          "sourceCandidatePageSha256": "428540087058d674ec95644fe7dfd37df0d6a8f046328b556263a5f7a98e554b",
+          "comparedImageSha256": "b107c21557ae4331d3ae6976d7c6639f8ac4076202c6059e32561595101229dc",
+          "englishPageSha256": "f12123f4c5a864056573e4af1ca55b6ad9a68710629b86eccf098e24a697f3e2"
+        },
+        {
+          "sourcePage": 45,
+          "sourceCandidatePageSha256": "21a85a62dfdf86d4373ab9ab6293e922f6bf7786729721bab1bb15d9ecfbcb41",
+          "comparedImageSha256": "c01eae06b8a97da378b12cdc69debc028c54ce2d3d72d2627617e8109aeea7b0",
+          "englishPageSha256": "28cef5cab55ae0b26590f085cb05a553e40404f4efe148b3297dfb9902bf5124"
+        },
+        {
+          "sourcePage": 46,
+          "sourceCandidatePageSha256": "d14edd59a01dd49d88601e3101fd909b284a36e3eb4737b8354f48af54eb6941",
+          "comparedImageSha256": "d874608feabb2184ab0d30c89ac647417889bd517179e3692d25ad695ac0e703",
+          "englishPageSha256": "6f3554e5cd77c1ea55d1820ab7700d3c28912c753e4212493d91ed5fc5f90e5f"
+        },
+        {
+          "sourcePage": 47,
+          "sourceCandidatePageSha256": "373249529de098cbaf7307637f035708bfaa13367a44fc8340d6b00001a1201b",
+          "comparedImageSha256": "1852700c4353c1c75b321428381c646e96645d3e745fc8261ab0e21e39c617b3",
+          "englishPageSha256": "c1d36ba7d4559b85b34f5a299d32a9402fbe970cf75f430bc1c6a3012755a0d3"
+        },
+        {
+          "sourcePage": 48,
+          "sourceCandidatePageSha256": "7902e0cd7f324c79bd930673b1b969256dd4d2f0a3dcccb015f6f4444ff8c330",
+          "comparedImageSha256": "e61852df757c6c86827400ff816570668818bd321196909a3e699cc2ab247a35",
+          "englishPageSha256": "f3ccb42aef6d175013d843eefc44f6d8a803e94fd9f6b05eb8b2baf8c47711f9"
+        },
+        {
+          "sourcePage": 49,
+          "sourceCandidatePageSha256": "155ecd88073ae199f85b14c60dbd745296586f32f1318adbb7d300f027c3bd00",
+          "comparedImageSha256": "c4dd8e4722c9d120d7bf7240480602aeaf8326c8eb8f01197962be2944aac879",
+          "englishPageSha256": "dcefcd0bbffd2da07994dbcb12e7168a3a16c73d69b26f41b46d8601f1a72712"
+        },
+        {
+          "sourcePage": 50,
+          "sourceCandidatePageSha256": "1e95f9557cb1915a86992f6272c54088f6d331128892eea6fb30432392a82e4b",
+          "comparedImageSha256": "519ac2cd7edb47cdb7475bd104e2f7898db2ad4f5dacb43bc7ad3861c03affe6",
+          "englishPageSha256": "426ec5b5f216ce7a3769609aa229396fd1b3acda6cc06f0bf69b5d099b9da7f2"
+        },
+        {
+          "sourcePage": 51,
+          "sourceCandidatePageSha256": "663796bb6a92746e92f7d8bdbf2f3a8920208a47c1b184fcc02a35cc52fcca86",
+          "comparedImageSha256": "daa7a0965f799b7c1463111549a52a7e6cae84804a987c7f05019a026af3b684",
+          "englishPageSha256": "500bbdc84eb522e644d77e4bb300a97f5f4b39877ac6a3d1c1f90789d3704a94"
+        },
+        {
+          "sourcePage": 52,
+          "sourceCandidatePageSha256": "5b93c1582866c7f58cb1ba0c22e9c489c6448c50db355fa488cef564dc4b92c9",
+          "comparedImageSha256": "c6877d86c9bad830a7432a471aa09e9149366492c1de41b7158a14be6988bc22",
+          "englishPageSha256": "22ad6698ac1c9a60fcc985f8ef8a27ec3eea1905b675e61ab233f20901b1da62"
+        },
+        {
+          "sourcePage": 53,
+          "sourceCandidatePageSha256": "25d72c7e5299eaad30bab5125cbfee1bbdb424e3610680eb66e44cc851547e4d",
+          "comparedImageSha256": "dd2d9f9eb492c76a4ea07608decd3ca86beb3074c112a65a3929979e59e9c3a1",
+          "englishPageSha256": "25ff26e019517d485fafb5885e5037237572dc90f20cf6c9ff73c91c6fd9ffe1"
+        },
+        {
+          "sourcePage": 54,
+          "sourceCandidatePageSha256": "4474b45a0723bfd7327ea38b45598dc0b49e76ff4a72bc99938d1fbdd6b5e2b9",
+          "comparedImageSha256": "9b6903cfc7ed18ea203fe8cdd659654485db35fabb765dea9cc6afb9f1436163",
+          "englishPageSha256": "5c9453a23989f1ba1edddda275d6451e1ad8291e87a2bba1cd451db05370f175"
+        },
+        {
+          "sourcePage": 55,
+          "sourceCandidatePageSha256": "53fba4bda3b7d8ae2a27c42a98e7a42730af8915cd0487e794b233f538cc8a4c",
+          "comparedImageSha256": "bcdf78ec711947a37a738ab9f9e5057d29e0ed6b61c445271e8130c38347dcaf",
+          "englishPageSha256": "81384cc9706a42ed50922bd4a604ec96fabd9933a9326a8342ce2bee5d3ef6c4"
+        },
+        {
+          "sourcePage": 56,
+          "sourceCandidatePageSha256": "b6d34cf9b5eb37e3666d2b46d68eecb605a8936b5dcdde9e5d2fd0c63000d37d",
+          "comparedImageSha256": "4d079b20ad1db7d89f5986926de8e86213bdfee2440bc7e18e54ba75c3e1e437",
+          "englishPageSha256": "92e70fc7785326d01dbb0e55ac5a769d75cdecca52a0de613a033c3d0bd03b97"
+        },
+        {
+          "sourcePage": 57,
+          "sourceCandidatePageSha256": "27fc65a72e094657b992d293fa922f74d129c6375ee98ea90ac999bbb2c2b024",
+          "comparedImageSha256": "c75369fcfa1d25c58eba86d8812f0886229d17ecb90aa5f6ebea155a88061123",
+          "englishPageSha256": "97cf522c61ba3ab4a4a3bb30e5b1d652b26ea7f073c15ae43c6de8a758013a31"
+        },
+        {
+          "sourcePage": 58,
+          "sourceCandidatePageSha256": "71e96218feb742f3a5ac4fad759b7f418675c64a76d1a55192ff819d28d83b07",
+          "comparedImageSha256": "7003343ac2f1c30b7c6ae593aad9fd080c2dc289ed0e9187c4e62c61afd01f0d",
+          "englishPageSha256": "37a0636d58bf771ea7a79e273e29804eb326248819f9a63465bb4266ab884292"
+        },
+        {
+          "sourcePage": 59,
+          "sourceCandidatePageSha256": "61bb3d66b725b49cf0c4f525900f2b3c708a6062fb992f1513073bcf051ccc14",
+          "comparedImageSha256": "c331fcca5f917cd620289cb7f6a989151c758a827979fe7378ae2830aba0cb6e",
+          "englishPageSha256": "d51c5c0edb6f9e79fec61106545c4e5ff654f2abacb2414500f021394e7de482"
+        },
+        {
+          "sourcePage": 60,
+          "sourceCandidatePageSha256": "b0f0c268100545a3e2d07f87840eaf22595af61bafa7c67c52614a153d52edcf",
+          "comparedImageSha256": "c3f24f5f0749953d3c09b249d0e06c4aedf993deaa22e017907fc6e4db26b19b",
+          "englishPageSha256": "7762494835bf71cbb70e2d561353d7765c6cbd40d78f87207519cc8848e5bf29"
+        },
+        {
+          "sourcePage": 61,
+          "sourceCandidatePageSha256": "16b1459bc39dddbe54b1a6dd5b4898f91ec854ce7a24fc5c8f50b19ab8cd811d",
+          "comparedImageSha256": "8e7f672c2bab37665e39930fded1d8f46af5223319326e153aa9ce06db450a40",
+          "englishPageSha256": "ce8c7aef9d73bf33471eda80f957a06ec843c0f1a2aadf1cde409163a7ceef34"
+        },
+        {
+          "sourcePage": 62,
+          "sourceCandidatePageSha256": "45568ec17afecdd66c5d75952b7e80bd7b1854907fac9097b76f3db2f5c710a2",
+          "comparedImageSha256": "4c56ed1adcac252f435e31280c73b768498630de096ba3f98f78f2cb02a6d3d0",
+          "englishPageSha256": "8d6d5908dd3cb38eb1ed3371ad61fded07763d34e1ae90b0b5f6376e76e9b427"
+        },
+        {
+          "sourcePage": 63,
+          "sourceCandidatePageSha256": "f79c0127c0bae890efd60360b592e3280f16f0b77d8cd66a062e38e687f616c8",
+          "comparedImageSha256": "bd8bb5ac369d6561f1ad2d1a6405feb949d0e868670500b6b5cf12c747a264ae",
+          "englishPageSha256": "83025faed2fe90d9bd0f00dff119b913b44540f3f7bc666d45dc20a81a8f8c54"
+        },
+        {
+          "sourcePage": 64,
+          "sourceCandidatePageSha256": "4637ccd5c50aebfd1581f3bd76c68039dc997d3719da51ff5fc126abf67aefa4",
+          "comparedImageSha256": "31c840cc630161e1caf7fb24d79f6e529654a75948d3292e426d248589e97f80",
+          "englishPageSha256": "64183d6e85c217e45ace5d999d0aafbf0c4b8ac1b454d540599b5906ec6d05c5"
+        },
+        {
+          "sourcePage": 65,
+          "sourceCandidatePageSha256": "ffeb4c57049bf59becc611087152efc5a01babf7c9947d6365b698d6fb6c9e5b",
+          "comparedImageSha256": "e38b53ff1d94128de4dc85b94f178e4873359bde6c3245ddd57fa841e2672277",
+          "englishPageSha256": "46442132c7433e82ca97abd70cde7fee6d77b22f65878c514c68f9506f22613c"
+        },
+        {
+          "sourcePage": 66,
+          "sourceCandidatePageSha256": "23cf31c7c1ca48da5f4e2176ef456205cf6d9b449a36190dac9020a27468f058",
+          "comparedImageSha256": "309ff938e62d1cd77cd1a078b9f799dc3f2dbe6eec39071872142c17bbb47927",
+          "englishPageSha256": "9c07ade464738135d6f49b66a0f322e9075a5036fa224577adeea17e98801698"
+        },
+        {
+          "sourcePage": 67,
+          "sourceCandidatePageSha256": "c3800fec26d761e3318644c45a7d0207c11e3d3082a9ed48962e3f354b9fc874",
+          "comparedImageSha256": "a225a55178d5a48767cbedda404501ef3dc90821d58a43f68b01ef4b53a8c802",
+          "englishPageSha256": "c4d71ee1d730b33286af56d5fc59e972b6241a13b4111f402c5d448135840d80"
+        },
+        {
+          "sourcePage": 68,
+          "sourceCandidatePageSha256": "22adcaafd3dc72e59772ae8f3548cb205af5a5ce4b6fcb7ae2d905febf1ed8b1",
+          "comparedImageSha256": "33d7e07b5eae08a64a27ab8b3236316e04d7e5347e95e8f8e75863bfecf99310",
+          "englishPageSha256": "676b7252cdc72da4e1db2dd7218c23367131a1e6a1378f228accc56cdf1754c0"
+        },
+        {
+          "sourcePage": 69,
+          "sourceCandidatePageSha256": "cb55f085b5020ca8b0625ba0df5a42ee0b6c6c4028db7fc602b50bef44243176",
+          "comparedImageSha256": "9af91135ca41c721685d9e71ba3209bcff87edc38e0429fd895310d870c1f321",
+          "englishPageSha256": "f3c7915a67a8956f7af7ea5adf562e0473072037f34604f629258fb9850b5d60"
+        },
+        {
+          "sourcePage": 70,
+          "sourceCandidatePageSha256": "7c56230f990cdbc000af23c7d7db9c9fd7ce6123594f76500a622f35ff456100",
+          "comparedImageSha256": "a9602e83ccace4e131149e4dba4cb63ddf749d7b67695381c0d89a695641bf11",
+          "englishPageSha256": "4513f493626c4fe33eb95456f494ca3045e0c847c4d9452eb567d4bb36d5b1bd"
+        },
+        {
+          "sourcePage": 71,
+          "sourceCandidatePageSha256": "82a04a43d6316f019d4ad2088c057b5a91b39e64e2c5d4f412fb1b6fe4155206",
+          "comparedImageSha256": "1970bbab0a03ffb88531f0550a024f9d5148a61ba7d463460722f1235ad8e483",
+          "englishPageSha256": "88143675f7d0dbfc72a49a4c7cb5e6f1c3db60e2c3795bd02c528d2fd9aa6d7b"
+        },
+        {
+          "sourcePage": 72,
+          "sourceCandidatePageSha256": "4f99fc9ab62b03dc22b4105101cd1d38b57443cb683ca4cf27f461d33f8e10ac",
+          "comparedImageSha256": "3819c3906388f7db25d77f40c603c8a45a2997b782adff72ed68643ad49ef4c8",
+          "englishPageSha256": "da0856e0dc801e38e579d3035929ab654989f03725e9ba6afc385a6ba20488f8"
+        },
+        {
+          "sourcePage": 73,
+          "sourceCandidatePageSha256": "cce4aadbbc541ba29ea9960d083104dbe41f2e8e2b175c3c126a8b0eabc38a77",
+          "comparedImageSha256": "d6835ad56f4aa363f37085b4878b0958e67b29bb22a0787dff84bda85d10a498",
+          "englishPageSha256": "16153be39e0ea3eaed1a9b4bd79b5e527dd2f913d21d2b8e54959c4d19e365d2"
+        },
+        {
+          "sourcePage": 74,
+          "sourceCandidatePageSha256": "a390bdb6fa7a1cda6f84225fe7fad4fd321862003b2b68c38f4671a76c342439",
+          "comparedImageSha256": "3480ef4350edf997380ff7f2c7be039fddd9b0c4996cbd367695428ff7f8076a",
+          "englishPageSha256": "f0ff378ad2999fe931caeaf651c133794356057ae19267616b1de6693ca97f8c"
+        },
+        {
+          "sourcePage": 75,
+          "sourceCandidatePageSha256": "5e1f74503888b59e83a9b371fc99ac3870f7662a2acf412200cb71d5c7b96462",
+          "comparedImageSha256": "50473259570e83329430db0548319273600285fbf257ab5de5f10d6568f3d080",
+          "englishPageSha256": "42416e7a17c6165c0484a549e61f7ec5bb37627f08825b41d145b87aa09e8d82"
+        },
+        {
+          "sourcePage": 76,
+          "sourceCandidatePageSha256": "63fb905c9d452ed1c52079cdcc640638f8409248825ece3deb21ea7651912476",
+          "comparedImageSha256": "f971535cab7590cc9caf6b79a07d86fa7b68aa021e9d25bec657baade2cc4d51",
+          "englishPageSha256": "a8088ca8300df5bc601ea5906fc41374c682daca2d4f69e4a10385efc5e8c19e"
+        },
+        {
+          "sourcePage": 77,
+          "sourceCandidatePageSha256": "912f4c1db51bdd362e321a3b6bfe499a9e2bfbc45b5af86502ff4e099396250e",
+          "comparedImageSha256": "5ecff1ce53390863b17afc39622945b4c244639f4cb62c85eb7880f8abf2e8be",
+          "englishPageSha256": "4ddaf89df73ff01959edbb1e69b9a557ab879190f6f29dd9fdcc9ca8f247fbbe"
+        },
+        {
+          "sourcePage": 78,
+          "sourceCandidatePageSha256": "74d301036aaffd7d4eb1f55b8699ce40200de43e2c7a9c1986b1a32e73216ffd",
+          "comparedImageSha256": "5d9daf139b16e26a2c2b23a24a6a302d42ced58c02794b551fd7aa60707b5538",
+          "englishPageSha256": "68b2893afef1ecc9d89512d40c18bec8953faa63dd0d1a976c0dd881b1fc0a60"
+        },
+        {
+          "sourcePage": 79,
+          "sourceCandidatePageSha256": "4c484c4e6ee6f405efd2b4778700aac0cf2a0b50cbca659b4341fe7e226f5fda",
+          "comparedImageSha256": "2550ba68b09a7f710cdc8f2067276fb9e883b41072d5b580ad6c816ad2ce4973",
+          "englishPageSha256": "3d6da23bd4e154c8fd930021a594e305ad89dd9523e85d51b8fa760efb86b379"
+        },
+        {
+          "sourcePage": 80,
+          "sourceCandidatePageSha256": "f924a12bae7168e93c394db486e2be9fcfe14db3d066ae1c697aa5d690862eb2",
+          "comparedImageSha256": "691ae5c75e1397c224f4df42847d0d797c041cd6c34d45c1820e7339c0d65fec",
+          "englishPageSha256": "cea8b8f2c0e450830e022cf79c89eebc7cc9e5992d58a1b3e667e3e68d37cf49"
+        },
+        {
+          "sourcePage": 81,
+          "sourceCandidatePageSha256": "d910e8974ec613f11453f80cf30c72e798e2a38a42fb94df1d00e4586af7d25a",
+          "comparedImageSha256": "60c68bef1ac52a00e0c72b7dc542ea41288752fd74d7e226858dd52eb853a5e4",
+          "englishPageSha256": "906648a6c36e5750f22910c6dd4e5d501400604c5dcd4ea24339cd39e94cd28b"
+        },
+        {
+          "sourcePage": 82,
+          "sourceCandidatePageSha256": "4bb02486b606c668b9992fda8a578ccebf618f96543d5e76b38f072bb888b65a",
+          "comparedImageSha256": "335f8f143ed31a226a4f73d834fec647405b781b57650545c8e7d90166106c3b",
+          "englishPageSha256": "ee8333a3c92e193b74b9a03e8ae513da24465b0ce2aa7e5225f1894694a7f96b"
+        },
+        {
+          "sourcePage": 83,
+          "sourceCandidatePageSha256": "957a1d4a051cfcb5cd005fc709b7a0532ee42b36289f38bc06e0e884d5c6beb8",
+          "comparedImageSha256": "caa57cb736a7379eb4bcf9a6001253dd1c6560cc5ab3b2b19cf157a8c973910e",
+          "englishPageSha256": "a71b1ccb5b4d610989b9647b5c218cd26311f34dfd0fde3119427f286dc23e92"
+        },
+        {
+          "sourcePage": 84,
+          "sourceCandidatePageSha256": "06706eea6c00c8569b87c4df1d6bec236b1cde4b3a6bbcbcdf7026708bf00c9b",
+          "comparedImageSha256": "2b3581ae7b5a729594df426569c4c86a48603fb51140a21c9a808d03dcdf4fd9",
+          "englishPageSha256": "8ac1eaf28dee8672a8780d79eceee844fdb52b66dc742819dda8e60d8ee74f60"
+        },
+        {
+          "sourcePage": 85,
+          "sourceCandidatePageSha256": "12e0c1dc3373dc73772d3428e0c1c7ed595d16ce08a9e5bf132e68aedc7e8920",
+          "comparedImageSha256": "66cb590929350d0ccf1dd4e85fcb83b01ebed744671e4a7e62a127a9d7072abf",
+          "englishPageSha256": "4b4388d732b4908f9cea2e8d904492ace7ed1eb747316cec39c7060458fe5345"
+        },
+        {
+          "sourcePage": 86,
+          "sourceCandidatePageSha256": "f81fb153314a8b2b5426bb1e83798089608d2e87eaf6f30aea0f99012151fd67",
+          "comparedImageSha256": "dbbf416e858b8ee1a0ed3e8f1d344cee64aa94091a9599e7248cf62bd22371f4",
+          "englishPageSha256": "a826537208b56e306e8570b37ca24d340ad932b7a36944b64ce6a3b8bc155456"
+        },
+        {
+          "sourcePage": 87,
+          "sourceCandidatePageSha256": "09cf401844cbf92e8d7c29c16f50f92905517dee92c35ceeea62a0239b6f224c",
+          "comparedImageSha256": "23f379c3972796f397a133a2e57f4b0a7ac6b8451f201a885ae7a614bcf5002b",
+          "englishPageSha256": "2c7236fd35846a03136e7a86ae97a9fb3961da84f53ba8bfb8a04a6eed4aa89f"
+        },
+        {
+          "sourcePage": 88,
+          "sourceCandidatePageSha256": "b11ecac68f9687e9c3e8ad0b0af44ba566d2a55708929d8339d04055957edc8b",
+          "comparedImageSha256": "66d3a8eb9fa77de9e67bc3283c373c0d29287168d8683ba354fe0ff6c242f6be",
+          "englishPageSha256": "d9ff465086db08528b461bd1b7e2331aae2256b7a538efadfe2e4a2afc0afe49"
+        },
+        {
+          "sourcePage": 89,
+          "sourceCandidatePageSha256": "9607fd944e57e2724ed88c921f92a49051138c549e995ccd80db35f31c266366",
+          "comparedImageSha256": "1066be715996099d80d4028c8a6fd6ac3af0a33dd4abd8b2ad940c58b4bc9ccf",
+          "englishPageSha256": "8fbcbd1564e6b913a8b129ced2e105e9add4d9871c686e66ee48b4325b46acb2"
+        },
+        {
+          "sourcePage": 90,
+          "sourceCandidatePageSha256": "5c1c243e0b25bf76e70529338c68929825f79c95c91a58c0ffdfb77948f1a467",
+          "comparedImageSha256": "488cdbdcb4083af2467b5b5491e018a12e6870068ae1b7886d50a512343dcfe7",
+          "englishPageSha256": "237f5aada7992634d31deac1a575d241b0af64321a1963aea75e9abbbbcb0a18"
+        },
+        {
+          "sourcePage": 91,
+          "sourceCandidatePageSha256": "186387141f4c105c127c50d28257607b002ac14d182498dc4d75f15d5ad21f40",
+          "comparedImageSha256": "03e308da2766205b7ff7802aa4b28fb41e8dfc33ac5b39bd72fd59350a698ebe",
+          "englishPageSha256": "acd2230539cf57d9db2ce61bc5793d385d4528e2b186870024e4c3cdba15f2b5"
+        },
+        {
+          "sourcePage": 92,
+          "sourceCandidatePageSha256": "022cad855d393787f235fd423ff623455c0174f0c6261091eab8e6b1c2b1dba4",
+          "comparedImageSha256": "ad27f8e077ac2c73caabac2c1900ccb8408b14023adeac03c4abd579abe98f24",
+          "englishPageSha256": "7a9662fbb5daac293ad3e1124bba9a47625b29b6e47d7a87de9463d7c7bd93a6"
+        },
+        {
+          "sourcePage": 93,
+          "sourceCandidatePageSha256": "8cc1d13a08b2582acd9fbc7400e220fac19a7893251c2422eee13cbf613bd0ae",
+          "comparedImageSha256": "7157da5339f095577d9625b289320afd416d77332736d415697c13c8cfd989d3",
+          "englishPageSha256": "ae573f61489c9164fc89a54b8ad9d8fd0820564c496883c899a51b20bc59f4b6"
+        },
+        {
+          "sourcePage": 94,
+          "sourceCandidatePageSha256": "90ef6f067744bf291d6e39224c47e4d8cf3342626fddd1238cce42b296d55e55",
+          "comparedImageSha256": "4a9b94f5288aa8509de5aa9d0b9dadecb72c9bce21eb341d34ecfd622eff1b30",
+          "englishPageSha256": "ed82b89b626b6cb99e413f7aaebc035e2f8b6c075d5ac3449c6967213d5dd76f"
+        },
+        {
+          "sourcePage": 95,
+          "sourceCandidatePageSha256": "6712b810298fdf685af7739dd30494680e491f180d55a4123c42e012d20d35bc",
+          "comparedImageSha256": "82c02fd49896d41de4337d71322c196fd6c78deb92ae3743aa8e2f88b721d8be",
+          "englishPageSha256": "281cc6035d66d2e04e282483201392e32fb8b0dbd767572577a39f1444a535eb"
+        },
+        {
+          "sourcePage": 96,
+          "sourceCandidatePageSha256": "d9f3716be5be64368dfd470ee3933fcb3ae838d346d58eb449bfb0871cbd8c90",
+          "comparedImageSha256": "87e8c067822c62030b67904e1c131fc1e722b48744f45e848525b086b34b74e4",
+          "englishPageSha256": "8d3920505ac2f56b5200e3265a45b96f2ee4ca83d936c29db0af446ec52ab1e8"
+        },
+        {
+          "sourcePage": 97,
+          "sourceCandidatePageSha256": "6a464d78ab85e0ef226e2ba7ba4af62d45551dc9625feaa6667ed8895471b403",
+          "comparedImageSha256": "3b76512eeacbaa6cbfdfb7ae570edfe8c42396d10fa00e2dc3797b8130ba108f",
+          "englishPageSha256": "1c41aff9339e82071be40400f8823fe49c6b3198fe373a4f737c880caf7a30fd"
+        },
+        {
+          "sourcePage": 98,
+          "sourceCandidatePageSha256": "476ebce24e55ce51e0e8d13c39d340fd2ce4d97ff24d5737546d4c67e44a1a43",
+          "comparedImageSha256": "4f0a5ae86271a594e6dcf8a0cedabbb7055da6ced1ae7aec3fdb5cc14dd4d15d",
+          "englishPageSha256": "128fd102097d5cb936b53af3b834a0a55d47fe5598d054fbc3a3f3aef409ea9b"
+        },
+        {
+          "sourcePage": 99,
+          "sourceCandidatePageSha256": "92403057899796821d811a205d4ede039355c5f00efd9000a6160f65ffc0b6cc",
+          "comparedImageSha256": "bcd2dc75294aafc9be0a905a0b024fc48b7a5b662849012a8d32321dc12b6d18",
+          "englishPageSha256": "bbb5c3b388ae7edbca35fdcdd7b3bf337c56da5b1ed74e83bbfa1f8438dac207"
+        },
+        {
+          "sourcePage": 100,
+          "sourceCandidatePageSha256": "0b36aba22bc781c716a234ff088ec93d17f55110f4d310a49741aa60f87cbf60",
+          "comparedImageSha256": "631cae04f0a8aa5deddbed5b640a4e6670f86db01add16db04a1d81e7301b5ec",
+          "englishPageSha256": "348785512fe4df52775cb4929b3b5c67bda2c3349062c016da494709c2b9911b"
+        },
+        {
+          "sourcePage": 101,
+          "sourceCandidatePageSha256": "a8434437ac649ebae96c80bf88ae76d18ea29618341ffa1349752dd9b69e7402",
+          "comparedImageSha256": "639af3473857c53db469f4d25fde15f215d599cbe482fcb8c24ef3dcd86f5726",
+          "englishPageSha256": "001cf0872b0276d2252cb4b63fc5e1410e1804bdb80cf368253b6162cb06bb56"
+        },
+        {
+          "sourcePage": 102,
+          "sourceCandidatePageSha256": "92f57346713be25f0b6af891120aa049cb6486631f78c416d9459dfc7f1e9266",
+          "comparedImageSha256": "d73f9c043bfa3acb3c3caae58e7fcbd3defcde68a8becb956196470fd5beda1e",
+          "englishPageSha256": "1de23570b68339c9672fe20836c77373b0b047938605bf80a4e39e2ec19e9809"
+        },
+        {
+          "sourcePage": 103,
+          "sourceCandidatePageSha256": "063b45352423e769706101487f36de56fab0de58a2ab593f64efefd771b3be0b",
+          "comparedImageSha256": "2a66d13e79f8e79305698db0dc86220847075ddb806a81ffe25209b4f0a0b525",
+          "englishPageSha256": "543535abb94592f8f9d1517bf3c984e4ac14cd12e63972b69a100c43a3fd7c34"
+        },
+        {
+          "sourcePage": 104,
+          "sourceCandidatePageSha256": "977bdf1ab5552ef0bae49863a93e79dbe1afe4fad52f6c9e577f34d305af70a1",
+          "comparedImageSha256": "caddbb27ab5ed0d8aa6f75450bed1fad446080313b23a286e64e5c1e11f0331d",
+          "englishPageSha256": "fd7546b36f9a88a9387ac9d99cce0a444f47ee175d75678880374ea780828396"
+        },
+        {
+          "sourcePage": 105,
+          "sourceCandidatePageSha256": "5b6ae53c65c65e3aba545e98d2a6e6c2530e6e13a6588f10dcab5758a4ce2b3f",
+          "comparedImageSha256": "fcb8c3a45e70e2a44f967f5220004b929187fbb86bc2eb19e66d74623a6ce26e",
+          "englishPageSha256": "699718aa814749ac9a1eae04020d21066a75c53edbdc3a58fe697fb61461a7f6"
+        },
+        {
+          "sourcePage": 106,
+          "sourceCandidatePageSha256": "a24a41c2a95206baea5237745b93886e87911953c0840c58be1b9be5878a78b7",
+          "comparedImageSha256": "147e67166df4f7218251b48a0ca5239b627a8e28be58324cb0ddeec4658faffa",
+          "englishPageSha256": "67e36d3a843204ab7a71435391d3ed79b2eccb1ddb0703bfc0be657eb0bdc4de"
+        },
+        {
+          "sourcePage": 107,
+          "sourceCandidatePageSha256": "32f16743200ef1c9ce6ff96d65df1a69d231827be1d26cf6c21493827fe1d3d6",
+          "comparedImageSha256": "b9ad14d6f086556521bb174033d687aa7e0a2ac3e9fd5996d6688fd27b7eaaff",
+          "englishPageSha256": "e89f636ec7361bc4d378eac779fe53ec4b03b5090793cc80bd9b7b908e168279"
+        },
+        {
+          "sourcePage": 108,
+          "sourceCandidatePageSha256": "c5d1bf856ba11e4242c592dbd3f2a7b450253aadbbccaf0e154eeb69898e2faa",
+          "comparedImageSha256": "947e8f7457a8612dc45e803460d8658e4644fc8b117f46857798aae1cdeebb78",
+          "englishPageSha256": "edcb0aea255202416a0683bf7befe528f58555d4c5f98ba0f6edf741f6f0ebfd"
+        },
+        {
+          "sourcePage": 109,
+          "sourceCandidatePageSha256": "2ded45d0650fa64883f2469bc79075a1c6abe3ef8efd2140bf66aa652e393558",
+          "comparedImageSha256": "81be5735bf4e934580738c6870e533542cb1617d9717bd003917fa699c0044f2",
+          "englishPageSha256": "b2bd46bb37177f8b8a2be3dc17ee9cc01d95a7256fa094b3eb494cd36a2d9309"
+        },
+        {
+          "sourcePage": 110,
+          "sourceCandidatePageSha256": "261f678d56ea1cf54e74d7ae9d20c5c9df69e7d9505f5b0fcae5a7e0c0124946",
+          "comparedImageSha256": "860c5adbe5f6e3e357b3cf7b497b369ffaa0e717fc9cb2ea9488a216ede5c304",
+          "englishPageSha256": "4a70d738f65ac06da36a5005247a2989bc28e7aeaccc95803d7b2e2e0669e6bc"
+        },
+        {
+          "sourcePage": 111,
+          "sourceCandidatePageSha256": "1652b828b6986b955d0d014827f9008a2dbb61be5a0b805b73a36c41fc329d5a",
+          "comparedImageSha256": "f819acf620b4f223a55205bd090959a9ad957905550a51d2bab73f6c4c7e7722",
+          "englishPageSha256": "7747fc5df41c07faaceee4bf3b627a0d84da7d67b2d0c5ebdc49655cded10ec9"
+        },
+        {
+          "sourcePage": 112,
+          "sourceCandidatePageSha256": "111fc67347a8684017edf399778ee32ab5daf15cfc6eef2f00ecc4cc4ba0ef4c",
+          "comparedImageSha256": "419e8b06baf7ce61068d440dea7840714e0a376810506c95438ebf78f9fa6ec0",
+          "englishPageSha256": "e4989408fe1ed13677e446446a68fd37586fcd7e223866ce30873c96035f1e0c"
+        },
+        {
+          "sourcePage": 113,
+          "sourceCandidatePageSha256": "f867c798f5c4b7ec2e19ae7678ec60c313b7fa84d0cd6f774dc53dcf83820a14",
+          "comparedImageSha256": "d1a189de1ffa1b24392e723a6b03a2db1d546fff3cf52a9bdd0b282f715f848a",
+          "englishPageSha256": "2bd6241b615e875b6d8bb2ce73e354487d192976eab85c22f7f74f90d9d798a5"
+        },
+        {
+          "sourcePage": 114,
+          "sourceCandidatePageSha256": "020e91fe2f60c213b5e072ccef73d0baadba0f70a776eeac5bf0113edbae20f0",
+          "comparedImageSha256": "0403b06e582a3ded65453b57042b8647fb7bdd4f8de80c44f5f04306004d2af5",
+          "englishPageSha256": "11cf41d1fef39ceea2793f23021c873c17c83899d685287dbf9735d7ddb91a8d"
+        },
+        {
+          "sourcePage": 115,
+          "sourceCandidatePageSha256": "7abbd42a77139b378ca39ea3385025d3c521c9b53b0e87903f83ca3ae5952bac",
+          "comparedImageSha256": "44f68c650300ff38a20b34cf2214a66819bd49d9ecc9fb2c56513dfe1d2b6fc2",
+          "englishPageSha256": "f4a35b916e2bd16092af38e30c7a2750462704b1d25d7ef33cbed16d03f0ddee"
+        },
+        {
+          "sourcePage": 116,
+          "sourceCandidatePageSha256": "dc0fc4f1a3d1d952870419fd91556be9653084adf9330fbbdffda0f1458dd455",
+          "comparedImageSha256": "8374bd46a61d94bab57225b315b75bcaf199977fc982be772c61d50da7adbc03",
+          "englishPageSha256": "b91fa78ecf98f9ab68b3c733dc9bd7ad5d4ea8538fcce4288bcc872e0990c3db"
+        },
+        {
+          "sourcePage": 117,
+          "sourceCandidatePageSha256": "9f6435febea0dfe73704792427957662e8ffd4b68fd9881bd347ae2e93cd1235",
+          "comparedImageSha256": "572b1ad052bebf5f729ae419486ed35bb08eaa103d9339ff8f14012df1ee4e30",
+          "englishPageSha256": "6151eb8ae08ff8f655d1304d7432bdc19e6605c352f7e30aede2d7533929b2bf"
+        },
+        {
+          "sourcePage": 118,
+          "sourceCandidatePageSha256": "63ecbf7b04e0f73e619b757b2129cb3da27b1010c9c3946c2468c09541c17778",
+          "comparedImageSha256": "4731ca7de4d53584a0677a145ceb897d5c360dd89f575dcd3f561a72fc2a6e1b",
+          "englishPageSha256": "e95ca9d6bf7f11ca0f4fb90230c963cf8d4d946904b961abc052fb00db5ca1f8"
+        },
+        {
+          "sourcePage": 119,
+          "sourceCandidatePageSha256": "275483fbb14e5eee00c8c6040144f4332cdd8844ee64a94733ba5398acf995ca",
+          "comparedImageSha256": "d06191de6fadec3757a6839475b657156b350d24b2ef84b7e483c4c2ab24b7bf",
+          "englishPageSha256": "e9c1191d6c9748e47fecc12ac43ddb9c7760a53f5be3825388a9671d42d8541c"
+        },
+        {
+          "sourcePage": 120,
+          "sourceCandidatePageSha256": "25e2c0769100b154344c84a5b96a40d775e058bb1189c7197a98d43c81ef55cd",
+          "comparedImageSha256": "55da52aa782ead48c895e623ef36b2b58f14e9dfc889a90dd3b5ccc8c0751d58",
+          "englishPageSha256": "3504c7c584e73cc6a5f4c8f03dd6297969bbc2218ae0ae4f7004d56af618c5b5"
+        },
+        {
+          "sourcePage": 121,
+          "sourceCandidatePageSha256": "f519b53a6d454bd9c5728235db781a11ec530ae62e03a1d577c5ca9d72bd8025",
+          "comparedImageSha256": "d8407fe76e15e760300a74af8bcdbc8dda9b922d804032ae72683ae18473114e",
+          "englishPageSha256": "8db62ec4022ab4f10eb287ea41d14ae94bf3eed5cf17116acccb684aa919c7d6"
+        },
+        {
+          "sourcePage": 122,
+          "sourceCandidatePageSha256": "5c113dade400f0d3510022d0ddfd1157e84577e0a755269a4efa4b6536085d04",
+          "comparedImageSha256": "f743b438f8a4b95c1d0cf9433c14ec2f2e7d6d5f7a5ac0d88fc2810c5fddc028",
+          "englishPageSha256": "e9efb78af1984dac76270aa43e020bf1025cc1a373b36a2dc7e817083b289288"
+        },
+        {
+          "sourcePage": 123,
+          "sourceCandidatePageSha256": "2c07d46ca09736f4edfb13956bb6672ac9b68a39116c9013abf559989adda150",
+          "comparedImageSha256": "2ce7f71f6169e8ee9855f6019169a3ab09fdfa5752685a35c380c7e7aa98d716",
+          "englishPageSha256": "b94da671ae9ae543715dc15f86658c71c682cdf868e0254161ef2765f5c640fa"
+        },
+        {
+          "sourcePage": 124,
+          "sourceCandidatePageSha256": "fc29c420c9c6562b714151512a076b1f566ef0ac8c55440530e4486760b5fbd4",
+          "comparedImageSha256": "801b7579b338161f059f895819ac7517f9fe18dcba7204b8173ba6e327fdaef7",
+          "englishPageSha256": "9b331d26d0e3e628e9608a8cd34604af0be0922c8e7999b04dfa9bc359b3882b"
+        },
+        {
+          "sourcePage": 125,
+          "sourceCandidatePageSha256": "cad18659e7757d76d20a6807ecaaa00777320e34edd6c6aa519cab3ee3a4fc62",
+          "comparedImageSha256": "fe6430256b9b073d8b4b5a235a0aa7cec971f76e92c6600dbb161926e06b6050",
+          "englishPageSha256": "79c3bc99c1c39fbdf3ebc34bea48d962ea5a50a2aaca734ca5e10be3a1bd6d51"
+        },
+        {
+          "sourcePage": 126,
+          "sourceCandidatePageSha256": "00993857d0a848db12e01cb5c795332c29eef020f229d09af4b42d11b1d2e3fc",
+          "comparedImageSha256": "3cfe79073b2f16f9a7256d3e7aae5b302a736d586fe1530d3420f6793b3ded1b",
+          "englishPageSha256": "c18f2f44793f81bf526b7c0ee18e52205ff375cb40270e24d4daaab8994e05aa"
+        },
+        {
+          "sourcePage": 127,
+          "sourceCandidatePageSha256": "0d3e88614a08031f005f32266b44ea04ee00b437cec3916418b0bbadef9993d5",
+          "comparedImageSha256": "676a343ca1d30f3d93007bd1ccc27c85c31900264a4d4baff31ad748e4c381c5",
+          "englishPageSha256": "816bdb22687db15039148f82abfafef766478ae9a249eb8570ce5cce85766de8"
+        },
+        {
+          "sourcePage": 128,
+          "sourceCandidatePageSha256": "b586a0d461a9dc218d8919ab05b42f245d3764afa2c653bc955bbc71dec884c6",
+          "comparedImageSha256": "b5473e0d29fe2fbeef9704a628743d17c9a8377551cff876d9adecdecec06584",
+          "englishPageSha256": "d41945f60e8f5a44a16a908ad87e529a8943d552a03d8e45ba48a582fd46c114"
+        },
+        {
+          "sourcePage": 129,
+          "sourceCandidatePageSha256": "cf145e901056aa59c911f029a45ff1dcb23eeb06a1d718c1c9c9ce4094161d1f",
+          "comparedImageSha256": "354614f193e851303ea9ba56556199fe39a17faf2ef86e4a8f246584c910b5cd",
+          "englishPageSha256": "5720107936c72b4bb50087a0afaca4837388d18d0eb8862c94ef21c00ab168e2"
+        },
+        {
+          "sourcePage": 130,
+          "sourceCandidatePageSha256": "1049819acaf335a5681845465b96206643e5492c76c5b65c5b76d1e13051db6a",
+          "comparedImageSha256": "3d465b5f88b868c148aa6e3e4087205d0c21fc30ccce4689046b561db47e9a91",
+          "englishPageSha256": "df5e3ffad51a90a145a5219be46b732764abcba81072ede665f46cf4bede3e75"
+        },
+        {
+          "sourcePage": 131,
+          "sourceCandidatePageSha256": "13e5aa889d00c98c8dc27b6289beecd428662ffc3351365b9a5913160a5e6f22",
+          "comparedImageSha256": "0c457964c66f6a7bd9ca0a9c5bf1a2ee6ab2b025c950af8eb98c1c1b54606672",
+          "englishPageSha256": "c26de12c62faf75803227525be66590e2f9580a261ef8f5e214cbe5894b94ccd"
+        },
+        {
+          "sourcePage": 132,
+          "sourceCandidatePageSha256": "81cc68e6505aae0b178083a11f93903eabbebb6804e9343a6921a323424dae60",
+          "comparedImageSha256": "375915a85941d4658ef328f0eb23f0625addc3a1fb55e6c85dad302be9215b7f",
+          "englishPageSha256": "247ebe0ce019b8061e42c513f654ce8ca49fba945d84c983fb383733ccf8ab50"
+        },
+        {
+          "sourcePage": 133,
+          "sourceCandidatePageSha256": "87c5dcba72f8d54d83e439cdeff8f4fb3f3e1d93b5d180fa0f52352a28506317",
+          "comparedImageSha256": "ebccf1f611a0d7f55f2ccfc47a6c6bd53bb4b321c9c773d9bc18373ebcf538c6",
+          "englishPageSha256": "5d018499875881b42d32938a2deffe98a16b38a5734cd54cdd3eb87e0b00ee52"
+        },
+        {
+          "sourcePage": 134,
+          "sourceCandidatePageSha256": "a897fd8cc048c14654544d2dd5fecae7591a8e32266cba97349f79c3a828a4d9",
+          "comparedImageSha256": "8281626fdc2483833308f585be7045af3ce76b5b96aa2f135ec8d712c873dd89",
+          "englishPageSha256": "76a501163289b69b3c26b21cc81c26192438747cb6e392d24a45b2c83b732117"
+        },
+        {
+          "sourcePage": 135,
+          "sourceCandidatePageSha256": "671f1408c816cd6168f7fd73fae562a4fe78c95534efc5935f03e2c69786b920",
+          "comparedImageSha256": "69d6a96c8040cb132e222794d0ffa962824eb03378940eaba9c0006257b19c32",
+          "englishPageSha256": "9bab39a6505fd01d2f5b67440a3dc3ca267388090145fbee942b69c27fac7003"
+        },
+        {
+          "sourcePage": 136,
+          "sourceCandidatePageSha256": "1827a4de702914045c927d8a4cb3a72dd6176bd57f6c331ba7f6036f8ad63e34",
+          "comparedImageSha256": "e6c9babf632949e148f6444e4c79de1a2ddb87fccb6dc3ed588764c656d3f480",
+          "englishPageSha256": "25bcd96ef6a9bb03d7332b8d0c736991c3ef84eb1b76ada13380017a33d63ef6"
+        },
+        {
+          "sourcePage": 137,
+          "sourceCandidatePageSha256": "3ffe8cb9ea8239e77794d81696c1e4e900873cba24da0f609d89258d234d8c77",
+          "comparedImageSha256": "9b16043276ca41d442745d4f82b7e15b921cb0f0cdfed83c763fc9ee85de786b",
+          "englishPageSha256": "03ebdc8bcf97ba819c8a0865562cf1ed2b19ccbf00095a9b7cba50cecded33a8"
+        }
+      ]
+    }
+  ]
+}
