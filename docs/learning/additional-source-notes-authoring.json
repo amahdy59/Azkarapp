@@ -1,0 +1,1180 @@
+{
+  "schema": 1,
+  "findings": [
+    {
+      "id": "distress-restore-conjunction",
+      "title": {
+        "ar": "دعاء الكرب",
+        "en": "Supplication in distress"
+      },
+      "explanation": {
+        "ar": "أُثبتت «وأصلح» وفق سنن أبي داود ٥٠٩٠؛ إسناده حسن عند الألباني.",
+        "en": "Restored وأصلح following Abu Dawud 5090, whose chain Al-Albani grades hasan."
+      },
+      "sourceIds": ["abudawud:5090"],
+      "preferredReading": {
+        "sourceId": "abudawud:5090",
+        "text": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ",
+        "sourceArabicSha256": "31c6fddc46cd17428aa32c1b336b8fd5504e27473b3555950c6ccc239c67fc39"
+      }
+    },
+    {
+      "id": "purification-intact-muslim-route",
+      "title": {
+        "ar": "دعاء الطهارة من الخطايا",
+        "en": "Supplication for cleansing sins"
+      },
+      "explanation": {
+        "ar": "اختير نص رواية مسلم ٤٧٦ج كاملًا بدل جمع ألفاظ من روايات مختلفة.",
+        "en": "Uses the complete wording of Muslim 476c instead of combining wording from different routes."
+      },
+      "sourceIds": ["muslim:476c"],
+      "preferredReading": {
+        "sourceId": "muslim:476c",
+        "text": "اللَّهُمَّ لَكَ الْحَمْدُ مِلْءَ السَّمَاءِ وَمِلْءَ الأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَىْءٍ بَعْدُ اللَّهُمَّ طَهِّرْنِي بِالثَّلْجِ وَالْبَرَدِ وَالْمَاءِ الْبَارِدِ اللَّهُمَّ طَهِّرْنِي مِنَ الذُّنُوبِ وَالْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الْوَسَخِ",
+        "sourceArabicSha256": "b02723ba704038235dc8ea0624200cda912611cb887c8f71d3bd65e6f45b354f"
+      }
+    },
+    {
+      "id": "refuge-preserve-muslim-wording",
+      "title": {
+        "ar": "الاستعاذة برضا الله",
+        "en": "Seeking refuge in Allah’s pleasure"
+      },
+      "explanation": {
+        "ar": "أُثبت نص مسلم ٤٨٦ دون إضافة «إني».",
+        "en": "Follows Muslim 486 without the added إني."
+      },
+      "sourceIds": ["muslim:486"],
+      "preferredReading": {
+        "sourceId": "muslim:486",
+        "text": "اللَّهُمَّ أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ وَأَعُوذُ بِكَ مِنْكَ لاَ أُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ",
+        "sourceArabicSha256": "3da2d39a6cc0d7a661d3cf8fbb2e30d6b67c0ff028dfdb7182ff024fa7df7e98"
+      }
+    },
+    {
+      "id": "trials-intact-muslim-route",
+      "title": {
+        "ar": "الاستعاذة من الفتن",
+        "en": "Seeking refuge from trials"
+      },
+      "explanation": {
+        "ar": "أُثبت ترتيب الرواية و«شر فتنة الفقر» وفق مسلم ٥٨٩ب.",
+        "en": "Restores the route’s order and شر فتنة الفقر, following Muslim 589b."
+      },
+      "sourceIds": ["muslim:589b"],
+      "preferredReading": {
+        "sourceId": "muslim:589b",
+        "text": "اللَّهُمَّ فَإِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ وَعَذَابِ النَّارِ وَفِتْنَةِ الْقَبْرِ وَعَذَابِ الْقَبْرِ وَمِنْ شَرِّ فِتْنَةِ الْغِنَى وَمِنْ شَرِّ فِتْنَةِ الْفَقْرِ وَأَعُوذُ بِكَ مِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ اللَّهُمَّ اغْسِلْ خَطَايَاىَ بِمَاءِ الثَّلْجِ وَالْبَرَدِ وَنَقِّ قَلْبِي مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَبَاعِدْ بَيْنِي وَبَيْنَ خَطَايَاىَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ اللَّهُمَّ فَإِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ وَالْمَأْثَمِ وَالْمَغْرَمِ",
+        "sourceArabicSha256": "af2f5f9633f6016326bb27780b4aded852ffbaf1e3deb88a2328f353a44cd7f7"
+      }
+    },
+    {
+      "id": "refuge-intact-bukhari-route",
+      "title": {
+        "ar": "الاستعاذة من الجبن والبخل",
+        "en": "Seeking refuge from cowardice and miserliness"
+      },
+      "explanation": {
+        "ar": "اختيرت صيغة البخاري ٦٣٧٤ بترتيبها وحروفها دون مزج الروايات.",
+        "en": "Uses the intact wording and order of Bukhari 6374."
+      },
+      "sourceIds": ["bukhari:6374"],
+      "preferredReading": {
+        "sourceId": "bukhari:6374",
+        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَعَذَابِ الْقَبْرِ",
+        "sourceArabicSha256": "387aee81cc04aab88e3384931a8b43dba5f5d396f8af13d3c8c4426a5514073d"
+      }
+    },
+    {
+      "id": "calamities-intact-abudawud-route",
+      "title": {
+        "ar": "الاستعاذة من المهالك",
+        "en": "Seeking refuge from calamities"
+      },
+      "explanation": {
+        "ar": "اختيرت رواية أبي داود ١٥٥٢ كاملة؛ صححها الألباني.",
+        "en": "Uses the complete route of Abu Dawud 1552, graded sahih by Al-Albani."
+      },
+      "sourceIds": ["abudawud:1552"],
+      "preferredReading": {
+        "sourceId": "abudawud:1552",
+        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَدْمِ وَأَعُوذُ بِكَ مِنَ التَّرَدِّي وَأَعُوذُ بِكَ مِنَ الْغَرَقِ وَالْحَرَقِ وَالْهَرَمِ وَأَعُوذُ بِكَ أَنْ يَتَخَبَّطَنِي الشَّيْطَانُ عِنْدَ الْمَوْتِ وَأَعُوذُ بِكَ أَنْ أَمُوتَ فِي سَبِيلِكَ مُدْبِرًا وَأَعُوذُ بِكَ أَنْ أَمُوتَ لَدِيغًا",
+        "sourceArabicSha256": "74b357675566fc6ee922ef6b81567c071b3c3f92b9f4ffb2f3976af704f2a8d4"
+      }
+    },
+    {
+      "id": "hearts-restore-primary-wording",
+      "title": {
+        "ar": "دعاء الألفة وصلاح الحال",
+        "en": "Supplication for unity and wellbeing"
+      },
+      "explanation": {
+        "ar": "أُثبتت «مثنين بها قابليها وأتمها علينا» وفق أبي داود ٩٦٩؛ صححه الألباني.",
+        "en": "Restores مثنين بها قابليها وأتمها علينا following Abu Dawud 969, graded sahih by Al-Albani."
+      },
+      "sourceIds": ["abudawud:969"],
+      "preferredReading": {
+        "sourceId": "abudawud:969",
+        "text": "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا وَاهْدِنَا سُبُلَ السَّلاَمِ وَنَجِّنَا مِنَ الظُّلُمَاتِ إِلَى النُّورِ وَجَنِّبْنَا الْفَوَاحِشَ مَا ظَهَرَ مِنْهَا وَمَا بَطَنَ وَبَارِكْ لَنَا فِي أَسْمَاعِنَا وَأَبْصَارِنَا وَقُلُوبِنَا وَأَزْوَاجِنَا وَذُرِّيَّاتِنَا وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ وَاجْعَلْنَا شَاكِرِينَ لِنِعْمَتِكَ مُثْنِينَ بِهَا قَابِلِيهَا وَأَتِمَّهَا عَلَيْنَا",
+        "sourceArabicSha256": "aa7a21895cbd61261b614bf21331a7ecdf31eb5b29acdd164d14d4ddbd9efe38"
+      }
+    },
+    {
+      "id": "between-prostrations-intact-route",
+      "title": {
+        "ar": "الدعاء بين السجدتين",
+        "en": "Supplication between prostrations"
+      },
+      "explanation": {
+        "ar": "اختيرت صيغة أبي داود ٨٥٠ دون جمع زيادات من روايات أخرى؛ حسنها الألباني.",
+        "en": "Uses Abu Dawud 850 without combining additions from other routes; Al-Albani grades it hasan."
+      },
+      "sourceIds": ["abudawud:850"],
+      "preferredReading": {
+        "sourceId": "abudawud:850",
+        "text": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَاهْدِنِي وَارْزُقْنِي",
+        "sourceArabicSha256": "3c3635a6cd0a719d7a310f4ff05c85a3590a19264651a4b75dc4e37182948f31"
+      }
+    },
+    {
+      "id": "fear-ruler-ibn-abbas-attribution",
+      "title": {
+        "ar": "أثر ابن عباس",
+        "en": "A statement of Ibn Abbas"
+      },
+      "explanation": {
+        "ar": "هذا الدعاء وعددُه من قول ابن عباس في الأدب المفرد ٧٠٨، وليس لفظًا مرفوعًا إلى النبي ﷺ.",
+        "en": "This supplication and its count are Ibn Abbas’s own words in Al-Adab al-Mufrad 708, rather than a prophetic quotation."
+      },
+      "sourceIds": ["adab:708"],
+      "preferredReading": null
+    },
+    {
+      "id": "fear-ruler-ibn-masud-attribution",
+      "title": {
+        "ar": "أثر ابن مسعود",
+        "en": "A statement of Ibn Masud"
+      },
+      "explanation": {
+        "ar": "هذا الدعاء من قول عبد الله بن مسعود في الأدب المفرد ٧٠٧.",
+        "en": "This supplication is Abdullah ibn Masud’s own statement in Al-Adab al-Mufrad 707."
+      },
+      "sourceIds": ["adab:707"],
+      "preferredReading": null
+    },
+    {
+      "id": "tahlil-identified-tirmidhi-route",
+      "title": {
+        "ar": "التهليل",
+        "en": "Declaration of faith"
+      },
+      "explanation": {
+        "ar": "اختير لفظ الترمذي ٣٤٧٤ دون مزج الزيادات. سياق الرواية عشر مرات بعد الفجر قبل الكلام؛ وصفها الترمذي بحسن غريب صحيح.",
+        "en": "Uses the intact wording in Tirmidhi 3474. Its tenfold practice is after Fajr before speaking; Tirmidhi calls the report hasan gharib sahih."
+      },
+      "sourceIds": ["tirmidhi:3474"],
+      "preferredReading": {
+        "sourceId": "tirmidhi:3474",
+        "text": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        "sourceArabicSha256": "3708f5b03603028dd9a63df6be4dd14f268672dc4c950675f4c250cf2e5faa25"
+      }
+    },
+    {
+      "id": "qunut-intact-witr-route",
+      "title": {
+        "ar": "قنوت الوتر",
+        "en": "Witr qunut"
+      },
+      "explanation": {
+        "ar": "أُثبت الدعاء متصلًا من أبي داود ١٤٢٥، بما فيه الجمل المحذوفة. علّمه النبي ﷺ الحسن بن علي في الوتر؛ صححه الألباني.",
+        "en": "Restores the continuous prayer in Abu Dawud 1425, including the omitted clauses. The Prophet taught it to Al-Hasan ibn Ali for Witr; Al-Albani grades it sahih."
+      },
+      "sourceIds": ["abudawud:1425"],
+      "preferredReading": {
+        "sourceId": "abudawud:1425",
+        "text": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+        "sourceArabicSha256": "bc57975a3089f3d817c4c9434970ee0782c3a1ef131168a360180c3027e00a32"
+      }
+    },
+    {
+      "id": "gathering-intact-tirmidhi-route",
+      "title": {
+        "ar": "دعاء المجلس",
+        "en": "Supplication in a gathering"
+      },
+      "explanation": {
+        "ar": "أُثبتت «ومتعنا» وسائر ألفاظ الرواية دون إعادة تركيبها. الترمذي ٣٥٠٢؛ قال الترمذي: حسن غريب.",
+        "en": "Restores ومتعنا and the complete route without recombining its wording. Tirmidhi 3502; Tirmidhi calls it hasan gharib."
+      },
+      "sourceIds": ["tirmidhi:3502"],
+      "preferredReading": {
+        "sourceId": "tirmidhi:3502",
+        "text": "اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا يَحُولُ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ وَمِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مُصِيبَاتِ الدُّنْيَا وَمَتِّعْنَا بِأَسْمَاعِنَا وَأَبْصَارِنَا وَقُوَّتِنَا مَا أَحْيَيْتَنَا وَاجْعَلْهُ الْوَارِثَ مِنَّا وَاجْعَلْ ثَأْرَنَا عَلَى مَنْ ظَلَمَنَا وَانْصُرْنَا عَلَى مَنْ عَادَانَا وَلاَ تَجْعَلْ مُصِيبَتَنَا فِي دِينِنَا وَلاَ تَجْعَلِ الدُّنْيَا أَكْبَرَ هَمِّنَا وَلاَ مَبْلَغَ عِلْمِنَا وَلاَ تُسَلِّطْ عَلَيْنَا مَنْ لاَ يَرْحَمُنَا",
+        "sourceArabicSha256": "7de5a84babf44a7de37dfd954c97682dd7fda143b2c5ad2816ba0bb8041bb474"
+      }
+    },
+    {
+      "id": "morning-refuge-restore-connector",
+      "title": {
+        "ar": "الاستعاذة صباحًا ومساءً",
+        "en": "Morning and evening refuge"
+      },
+      "explanation": {
+        "ar": "أُثبتت «ومن شر الشيطان» وفق الترمذي ٣٣٩٢. ورد الدعاء صباحًا ومساءً وعند النوم؛ قال الترمذي: حسن صحيح.",
+        "en": "Restores ومن شر الشيطان following Tirmidhi 3392. The prayer is for morning, evening and bedtime; Tirmidhi calls it hasan sahih."
+      },
+      "sourceIds": ["tirmidhi:3392"],
+      "preferredReading": {
+        "sourceId": "tirmidhi:3392",
+        "text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ",
+        "sourceArabicSha256": "f33b317a254db1fda4d69dab8c4b0b585a4c2e1e6139ae0d3638f2b181098a11"
+      }
+    },
+    {
+      "id": "istikhara-restore-complete-bukhari",
+      "title": {
+        "ar": "صلاة الاستخارة",
+        "en": "Istikhara prayer"
+      },
+      "explanation": {
+        "ar": "أُعيدت «ويسره لي ثم بارك لي فيه» و«ثم أرضني به» من البخاري ١١٦٦، مع حفظ بدائل الراوي. قبل الدعاء ركعتان من غير الفريضة، وتُسمّى الحاجة.",
+        "en": "Restores ويسره لي ثم بارك لي فيه and ثم أرضني به from Bukhari 1166, retaining the narrator’s alternatives. Offer two non-obligatory rak‘ahs first and name the matter."
+      },
+      "sourceIds": ["bukhari:1166"],
+      "preferredReading": {
+        "sourceId": "bukhari:1166",
+        "text": "إِذَا هَمَّ أَحَدُكُمْ بِالأَمْرِ فَلْيَرْكَعْ رَكْعَتَيْنِ مِنْ غَيْرِ الْفَرِيضَةِ ثُمَّ لِيَقُلِ اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ وَتَعْلَمُ وَلاَ أَعْلَمُ وَأَنْتَ عَلاَّمُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي ـ أَوْ قَالَ عَاجِلِ أَمْرِي وَآجِلِهِ ـ فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي ـ أَوْ قَالَ فِي عَاجِلِ أَمْرِي وَآجِلِهِ ـ فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ",
+        "sourceArabicSha256": "80b8d314a8ce997ac76b95c198aa87a5a76aa224abb2683bbb4dab58420a0f8b"
+      }
+    },
+    {
+      "id": "wudu-prayer-chain-qualification",
+      "title": {
+        "ar": "دعاء المغفرة وسعة الدار",
+        "en": "Forgiveness and a spacious home"
+      },
+      "explanation": {
+        "ar": "المصدر سنن النسائي الكبرى ٩٩٠٨، لا المجتبى. في اتصال إسناد أبي مجلز عن أبي موسى خلاف؛ لذا أزيل الجزم بصحة الإسناد.",
+        "en": "The source is an-Nasai’s al-Sunan al-Kubra 9908, rather than al-Mujtaba. Whether Abu Mijlaz heard Abu Musa is disputed, so the unconditional chain claim is removed."
+      },
+      "sourceIds": ["nasai-kubra:9908"],
+      "preferredReading": null
+    },
+    {
+      "id": "ibn-masud-approved-personal-prayer",
+      "title": {
+        "ar": "دعاء ابن مسعود",
+        "en": "Ibn Masud’s supplication"
+      },
+      "explanation": {
+        "ar": "هذه دعوة ابن مسعود في خبر أقرّه فيه النبي ﷺ، وليست نقلًا لدعاء قاله النبي نفسه. أُثبت لفظ ابن حبان ٧٠٦٧.",
+        "en": "This is Ibn Masud’s own supplication in a report of the Prophet’s approval, rather than words spoken by the Prophet himself. Uses Ibn Hibban 7067."
+      },
+      "sourceIds": ["ibnhibban:7067"],
+      "preferredReading": {
+        "sourceId": "ibnhibban:7067",
+        "text": "اللهم إني أسألك إيمانا لا يرتد، ونعيما لا ينفد، ومرافقة نبينا محمد في أعلى جنة الخلد",
+        "sourceArabicSha256": "433288649b10c0617a8b2956ad82ed1e481eddb859dfa76580025baf6afa9d41"
+      }
+    },
+    {
+      "id": "angels-refuge-nasai-grade",
+      "title": {
+        "ar": "الاستعاذة من النار والقبر",
+        "en": "Refuge from fire and the grave"
+      },
+      "explanation": {
+        "ar": "المصدر النسائي ٥٥١٩. تقييم دار السلام المعروض حسن؛ لا يُنسب إليه تصحيح مطلق.",
+        "en": "The source is an-Nasai 5519. The displayed Darussalam assessment is hasan; it is not represented as an unconditional sahih assessment."
+      },
+      "sourceIds": ["nasai:5519"],
+      "preferredReading": null
+    },
+    {
+      "id": "unbeneficial-knowledge-exact-reference",
+      "title": {
+        "ar": "الاستعاذة من علم لا ينفع",
+        "en": "Refuge from unbeneficial knowledge"
+      },
+      "explanation": {
+        "ar": "تُحيل الألفاظ الأربعة إلى ابن حبان ٨٣ في الطبعة المعروضة؛ ليست هي الألفاظ الأربعة المختلفة في النسائي ٥٤٧٠.",
+        "en": "The four requests occur in Ibn Hibban 83 in the displayed edition. They differ from the four requests in an-Nasai 5470."
+      },
+      "sourceIds": ["ibnhibban:83"],
+      "preferredReading": null
+    },
+    {
+      "id": "evening-refuge-exact-ahmad-route",
+      "title": {
+        "ar": "الاستعاذة مساءً",
+        "en": "Seeking refuge in the evening"
+      },
+      "explanation": {
+        "ar": "«كلهن» ثابتة في أحمد ٢٣٠٨٣. سياق الخبر قولها عند المساء للحماية من لدغ العقرب حتى الصباح؛ لا يُعمّم الوعد على كل استعمال.",
+        "en": "كلهن occurs in Ahmad 23083. The report concerns saying it in the evening against a scorpion sting until morning; its promise is not generalized to every use."
+      },
+      "sourceIds": ["ahmad:23083"],
+      "preferredReading": null
+    },
+    {
+      "id": "blameworthy-traits-intact-hakim",
+      "title": {
+        "ar": "اجتناب منكرات الأخلاق",
+        "en": "Avoiding blameworthy traits"
+      },
+      "explanation": {
+        "ar": "أُثبت ترتيب الأخلاق والأهواء والأعمال والأدواء في المستدرك ١٩٤٩. قوله «صحيح الإسناد على شرط مسلم» حكم الحاكم نفسه.",
+        "en": "Restores the order of traits, desires, deeds and ailments in al-Mustadrak 1949. The assessment “sahih according to Muslim’s conditions” is Al-Hakim’s own."
+      },
+      "sourceIds": ["hakim:1949"],
+      "preferredReading": {
+        "sourceId": "hakim:1949",
+        "text": "اللهم جنبني منكرات الأخلاق، والأهواء، والأعمال والأدواء",
+        "sourceArabicSha256": "d66e51e0f751e12abca0a75f6876b69498f56ce096321c420239ee8fbf53ecf7"
+      }
+    },
+    {
+      "id": "contentment-ibn-abbas-attribution",
+      "title": {
+        "ar": "دعاء القناعة",
+        "en": "Supplication for contentment"
+      },
+      "explanation": {
+        "ar": "اختير أثر ابن عباس في الأدب المفرد ٦٨١، مع حذف «لي» الزائدة. يُنسب الدعاء هنا إلى ابن عباس؛ لا يُجزم برفعه إلى النبي ﷺ.",
+        "en": "Uses Ibn Abbas’s statement in al-Adab al-Mufrad 681, removing the extra لي. It is attributed here to Ibn Abbas rather than asserted as prophetic speech."
+      },
+      "sourceIds": ["adab:681"],
+      "preferredReading": {
+        "sourceId": "adab:681",
+        "text": "اللَّهُمَّ قَنَّعْنِي بِمَا رَزَقْتَنِي، وَبَارِكْ لِي فِيهِ، وَاخْلُفْ عَلَيَّ كُلَّ غَائِبَةٍ بِخَيْرٍ",
+        "sourceArabicSha256": "50a86f46172371b48ac65a08067be051cdfdca1e5f468f99ace99b2ba681dca7"
+      }
+    },
+    {
+      "id": "bad-day-exact-tabarani-reference",
+      "title": {
+        "ar": "الاستعاذة من السوء",
+        "en": "Seeking refuge from harm"
+      },
+      "explanation": {
+        "ar": "عُيّن خبر عقبة بن عامر في المعجم الكبير ٨١٠ بدل الإحالة العامة إلى الطبراني. حسنه الألباني في صحيح الجامع ١٢٩٩.",
+        "en": "Identifies Uqbah ibn Amir’s report in al-Mujam al-Kabir 810. Al-Albani grades it hasan in Sahih al-Jami 1299."
+      },
+      "sourceIds": ["tabarani-kabir:810"],
+      "preferredReading": null
+    },
+    {
+      "id": "debt-refuge-nasai-assessment",
+      "title": {
+        "ar": "الاستعاذة من غلبة الدين",
+        "en": "Refuge from overwhelming debt"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية النسائي ٥٤٧٥ بألفاظها. تقييم دار السلام لها حسن؛ لم يُنقل حكم إسناد رواية أخرى إليها.",
+        "en": "Identifies the wording in an-Nasai 5475, graded hasan by Darussalam. A different route’s chain assessment is not transferred to it."
+      },
+      "sourceIds": ["nasai:5475"],
+      "preferredReading": null
+    },
+    {
+      "id": "hearing-sight-tirmidhi-edition",
+      "title": {
+        "ar": "دعاء السمع والبصر",
+        "en": "Supplication for hearing and sight"
+      },
+      "explanation": {
+        "ar": "رقم هذا الخبر في الطبعة المشار إليها ٣٦٠٤ (م ٧)، ويُرقّم ٣٦٨١ في طبعات أخرى. يختلف عن حديث الاستعاذات الأربع في رابط الترمذي ٣٦٠٤ المعتاد؛ قال الترمذي: حسن غريب.",
+        "en": "This edition labels the report 3604 (M7), numbered 3681 elsewhere. It differs from the four-refuges report at the usual Tirmidhi 3604 URL. Tirmidhi calls it hasan gharib."
+      },
+      "sourceIds": ["tirmidhi:3604-m7"],
+      "preferredReading": null
+    },
+    {
+      "id": "living-sustainer-kubra-reference",
+      "title": {
+        "ar": "يا حي يا قيوم",
+        "en": "O Ever-Living, O Sustainer"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية أنس عن وصية فاطمة صباحًا ومساءً في الكبرى ١٠٤٠٥. فيها «برحمتك أستغيث»؛ لا تُخلط بالرواية التي فيها «بك أستغيث».",
+        "en": "Identifies Anas’s report of the advice to Fatimah for morning and evening, al-Kubra 10405. Its برحمتك أستغيث is kept distinct from the route with بك أستغيث."
+      },
+      "sourceIds": ["nasai-kubra:10405"],
+      "preferredReading": null
+    },
+    {
+      "id": "affairs-exact-busr-reference",
+      "title": {
+        "ar": "عاقبة الأمور",
+        "en": "The outcome of our affairs"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية بسر بن أبي أرطاة في أحمد ١٧٦٢٨. حُفظ الدعاء بصيغة الجمع دون إلحاق وعد أو عدد من رواية أخرى.",
+        "en": "Identifies Busr ibn Abi Artah’s report in Ahmad 17628. Retains its plural wording without importing a promise or count from another route."
+      },
+      "sourceIds": ["ahmad:17628"],
+      "preferredReading": null
+    },
+    {
+      "id": "uhud-intact-long-route-reference",
+      "title": {
+        "ar": "الثناء يوم أحد",
+        "en": "Praise on the day of Uhud"
+      },
+      "explanation": {
+        "ar": "النص الطويل رواية أحمد ١٥٤٩٢. يختلف عن الصيغة الأقصر في الأدب المفرد ٦٩٩؛ لا تُجمع زياداتهما في نص واحد.",
+        "en": "The long prayer follows Ahmad 15492. It differs from the shorter al-Adab al-Mufrad 699 wording; the routes are not combined."
+      },
+      "sourceIds": ["ahmad:15492"],
+      "preferredReading": null,
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "mercy-prayer-qualify-chain",
+      "title": {
+        "ar": "دعاء الرحمة والمغفرة",
+        "en": "Mercy and forgiveness"
+      },
+      "explanation": {
+        "ar": "هذا اقتباس من رواية المستدرك ١٩٢٥؛ في لفظها «بعونك». صحح الحاكم إسنادها، ونبّه الألباني إلى راوٍ اختلط. تُقرأ هنا دعاءً عامًا دون الجزم بصحة نسبتها إلى النبي ﷺ.",
+        "en": "This is an abridgment of al-Mustadrak 1925, whose wording includes بعونك. Al-Hakim authenticated its chain; Al-Albani noted a narrator’s deterioration. It is presented as a general prayer without asserting authentic prophetic attribution."
+      },
+      "sourceIds": ["hakim:1925"],
+      "preferredReading": null
+    },
+    {
+      "id": "long-refuge-route-qualification",
+      "title": {
+        "ar": "الاستعاذة الطويلة",
+        "en": "The longer prayer of refuge"
+      },
+      "explanation": {
+        "ar": "اللفظ الطويل في أحمد ١٥٤٦١. التحقيق المشار إليه يصف إسناده بالضعف؛ لا يُنقل إليه حكم الرواية الأقصر ١٥٤٦٠. يُعرض دعاءً دون الجزم بصحة هذا الإسناد.",
+        "en": "The longer wording is in Ahmad 15461. The linked edition marks its chain weak; the shorter 15460 route’s assessment is not transferred to it. It is presented as a prayer without asserting this chain’s authenticity."
+      },
+      "sourceIds": ["ahmad:15461"],
+      "preferredReading": null,
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 28
+        }
+      ]
+    },
+    {
+      "id": "good-deeds-intact-tirmidhi-wording",
+      "title": {
+        "ar": "فعل الخيرات",
+        "en": "Doing good deeds"
+      },
+      "explanation": {
+        "ar": "أُثبتت «أسألك حبك» و«عمل يقرب إلى حبك» من الترمذي ٣٢٣٥ بدل إدخال كلمات من صيغ أخرى. قال الترمذي: حسن صحيح.",
+        "en": "Restores أسألك حبك and عمل يقرب إلى حبك from Tirmidhi 3235 without inserting words from other versions. Tirmidhi calls it hasan sahih."
+      },
+      "sourceIds": ["tirmidhi:3235"],
+      "preferredReading": {
+        "sourceId": "tirmidhi:3235",
+        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ وَتَرْكَ الْمُنْكَرَاتِ وَحُبَّ الْمَسَاكِينِ وَأَنْ تَغْفِرَ لِي وَتَرْحَمَنِي وَإِذَا أَرَدْتَ فِتْنَةَ قَوْمٍ فَتَوَفَّنِي غَيْرَ مَفْتُونٍ أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ وَحُبَّ عَمَلٍ يُقَرِّبُ إِلَى حُبِّكَ",
+        "sourceArabicSha256": "dbed09722567c566b55d47f3455329dfb82c5628ff8063a74feb0f90bab865aa"
+      }
+    },
+    {
+      "id": "hidden-shirk-maqil-reference",
+      "title": {
+        "ar": "الاستعاذة من الشرك",
+        "en": "Seeking refuge from shirk"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية معقل بن يسار في الأدب المفرد ٧١٦؛ أبو بكر مخاطَب في القصة وليس الراوي المسمى في هذا الطريق.",
+        "en": "Identifies Maqil ibn Yasar’s report in al-Adab al-Mufrad 716. Abu Bakr is addressed in the account rather than being the named narrator of this route."
+      },
+      "sourceIds": ["adab:716"],
+      "preferredReading": null
+    },
+    {
+      "id": "after-prayer-narrator-alternative",
+      "title": {
+        "ar": "الوقاية من العذاب بعد الصلاة",
+        "en": "Protection from punishment after prayer"
+      },
+      "explanation": {
+        "ar": "حُفظ شك الراوي «تبعث أو تجمع» في مسلم ٧٠٩أ، وسياقه بعد الصلاة. لا يُحوّل إلى صيغة جازمة أو يُخلط بسياق النوم في طرق أخرى.",
+        "en": "Retains the narrator’s alternative تبعث أو تجمع in Muslim 709a, in the after-prayer context. It is not converted into a single certain wording or combined with bedtime reports."
+      },
+      "sourceIds": ["muslim:709a"],
+      "preferredReading": {
+        "sourceId": "muslim:709a",
+        "text": "رَبِّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ - أَوْ تَجْمَعُ - عِبَادَكَ",
+        "sourceArabicSha256": "56a6e5aa1af49581d43cc89dcf03af293780e40c9fdd6ee8508b97e033fad5e3"
+      }
+    },
+    {
+      "id": "steadfastness-exact-long-tabarani-route",
+      "title": {
+        "ar": "الثبات في الأمر",
+        "en": "Steadfastness"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية شداد بن أوس الطويلة في المعجم الكبير ٧١٣٥، وفيها موجبات الرحمة وعزائم المغفرة. صحح الألباني إسنادها في السلسلة الصحيحة ٣٢٢٨.",
+        "en": "Identifies Shaddad ibn Aws’s longer report in al-Mujam al-Kabir 7135, including the mercy and forgiveness requests. Al-Albani authenticates its chain in al-Silsilah al-Sahihah 3228."
+      },
+      "sourceIds": ["tabarani-kabir:7135"],
+      "preferredReading": null
+    },
+    {
+      "id": "prostration-hakim-chain-qualification",
+      "title": {
+        "ar": "دعاء السجود المنقول",
+        "en": "The reported prostration prayer"
+      },
+      "explanation": {
+        "ar": "ورد في المستدرك ١٩٥٧، وصحح الحاكم إسناده، لكن الذهبي ذكر جرح حميد الأعرج في هذا الطريق. يُعرض دعاءً عامًا دون الجزم بصحة نسبته إلى النبي ﷺ أو تخصيصه بالسجود كسنة ثابتة.",
+        "en": "Al-Mustadrak 1957 contains it and Al-Hakim authenticates its chain, but Al-Dhahabi records criticism of Humayd al-Araj in this route. It is presented as a general prayer without asserting authentic prophetic attribution or an established prostration practice."
+      },
+      "sourceIds": ["hakim:1957"],
+      "preferredReading": null
+    },
+    {
+      "id": "praise-intact-bukhari-excerpt",
+      "title": {
+        "ar": "الثناء في صلاة الليل",
+        "en": "Praise in night prayer"
+      },
+      "explanation": {
+        "ar": "اختير مقطع متصل من البخاري ١١٢٠ بدل ترتيب من ألفاظ متعددة. هو مقتطف من خبر ابن عباس في صلاة الليل.",
+        "en": "Uses a continuous excerpt of Bukhari 1120 instead of rearranging several versions. It is an excerpt of Ibn Abbas’s night-prayer report."
+      },
+      "sourceIds": ["bukhari:1120"],
+      "preferredReading": {
+        "sourceId": "bukhari:1120",
+        "text": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ",
+        "sourceArabicSha256": "3788485752f50d55f83c9000bfc3ffb0f33c56d4913b9370597c38c2878c87d8"
+      }
+    },
+    {
+      "id": "rising-praise-muslim-vocalization",
+      "title": {
+        "ar": "الثناء بعد الركوع",
+        "en": "Praise after bowing"
+      },
+      "explanation": {
+        "ar": "أُثبت ضبط الألفاظ وفق مسلم ٤٧٧، ولا سيما «ذا الجَدِّ منك الجَدُّ». السياق عند الرفع من الركوع دون عدد زائد.",
+        "en": "Restores the vocalization in Muslim 477, especially ذا الجد منك الجد. The context is rising from bowing, without adding a repetition count."
+      },
+      "sourceIds": ["muslim:477"],
+      "preferredReading": {
+        "sourceId": "muslim:477",
+        "text": "رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَوَاتِ وَالأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَىْءٍ بَعْدُ أَهْلَ الثَّنَاءِ وَالْمَجْدِ أَحَقُّ مَا قَالَ الْعَبْدُ وَكُلُّنَا لَكَ عَبْدٌ اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ وَلاَ مُعْطِيَ لِمَا مَنَعْتَ وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "sourceArabicSha256": "5f98e71f72721689352386a1291d77303dc54f595ff38cfd5a419b107844ec24"
+      },
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 53
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 54
+        }
+      ]
+    },
+    {
+      "id": "wellbeing-intact-ibn-majah-route",
+      "title": {
+        "ar": "دعاء العفو والعافية",
+        "en": "Forgiveness and well-being"
+      },
+      "explanation": {
+        "ar": "اختير نص ابن ماجه ٣٨٧١ كاملًا لصباح ومساء، دون مزج آخره «وأعوذ بك» بلفظ أبي داود «وأعوذ بعظمتك». صححه دار السلام.",
+        "en": "Uses the complete morning/evening prayer in Ibn Majah 3871. Its ending وأعوذ بك is not combined with Abu Dawud’s وأعوذ بعظمتك. Darussalam grades it sahih."
+      },
+      "sourceIds": ["ibnmajah:3871"],
+      "preferredReading": {
+        "sourceId": "ibnmajah:3871",
+        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَاىَ وَأَهْلِي وَمَالِي اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي وَاحْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي وَأَعُوذُ بِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+        "sourceArabicSha256": "08bb0fac1bee682fd258d6a5182e42a6e01845c4c98d789e3a5d733efa07de85"
+      }
+    },
+    {
+      "id": "four-refuges-muslim-order",
+      "title": {
+        "ar": "الاستعاذات الأربع",
+        "en": "The four refuges"
+      },
+      "explanation": {
+        "ar": "أُثبت ترتيب مسلم ٥٨٨أ ولفظ «من شر فتنة المسيح الدجال». موضعه بعد التشهد في الصلاة.",
+        "en": "Restores Muslim 588a’s order and من شر فتنة المسيح الدجال. Its context is after tashahhud in prayer."
+      },
+      "sourceIds": ["muslim:588a"],
+      "preferredReading": {
+        "sourceId": "muslim:588a",
+        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ وَمِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
+        "sourceArabicSha256": "2e7c1b4652d54029c7b86ff1efc34751b918e2d39f941bf3e9c3f7a9ecda2925"
+      }
+    },
+    {
+      "id": "four-unbeneficial-refuges-exact-route",
+      "title": {
+        "ar": "الاستعاذة من الأربع",
+        "en": "Seeking refuge from four things"
+      },
+      "explanation": {
+        "ar": "اختير نص أبي داود ١٥٤٨ بترتيبه وروابطه دون جمع صيغ مختلفة. صححه الألباني.",
+        "en": "Uses Abu Dawud 1548 with its complete order and connectors, without combining versions. Al-Albani grades it sahih."
+      },
+      "sourceIds": ["abudawud:1548"],
+      "preferredReading": {
+        "sourceId": "abudawud:1548",
+        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الأَرْبَعِ مِنْ عِلْمٍ لاَ يَنْفَعُ وَمِنْ قَلْبٍ لاَ يَخْشَعُ وَمِنْ نَفْسٍ لاَ تَشْبَعُ وَمِنْ دُعَاءٍ لاَ يُسْمَعُ",
+        "sourceArabicSha256": "c630892c00feba9fabe40b7b5a5d69fe174648f62f430a715ed95bd88953c2a4"
+      }
+    },
+    {
+      "id": "light-prayer-intact-muslim-route",
+      "title": {
+        "ar": "دعاء النور",
+        "en": "Supplication for light"
+      },
+      "explanation": {
+        "ar": "اختيرت رواية مسلم ٧٦٣ج كاملة، مع حفظ شك الراوي في النهاية «واجعل لي نورًا أو قال واجعلني نورًا»، بدل جمع زيادات الطرق.",
+        "en": "Uses the intact Muslim 763g prayer and preserves the narrator’s alternative ending واجعل لي نورا أو قال واجعلني نورا, rather than combining additions from different routes."
+      },
+      "sourceIds": ["muslim:763g"],
+      "preferredReading": {
+        "sourceId": "muslim:763g",
+        "text": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي سَمْعِي نُورًا وَفِي بَصَرِي نُورًا وَعَنْ يَمِينِي نُورًا وَعَنْ شِمَالِي نُورًا وَأَمَامِي نُورًا وَخَلْفِي نُورًا وَفَوْقِي نُورًا وَتَحْتِي نُورًا وَاجْعَلْ لِي نُورًا أَوْ قَالَ وَاجْعَلْنِي نُورًا",
+        "sourceArabicSha256": "a7d817e11d739ed0605353786cb9043f2efa773a2f78bcccdec8a2cb950f56f7"
+      }
+    },
+    {
+      "id": "wind-intact-muslim-singular",
+      "title": {
+        "ar": "الدعاء عند اشتداد الريح",
+        "en": "Supplication in strong wind"
+      },
+      "explanation": {
+        "ar": "أُثبتت صيغة المفرد في خبر عائشة، مسلم ٨٩٩ب، بدل نقل صيغة جماعية على أنها لفظ الرواية.",
+        "en": "Restores the singular wording of Aisha’s report, Muslim 899b, rather than presenting a plural adaptation as the narrated wording."
+      },
+      "sourceIds": ["muslim:899b"],
+      "preferredReading": {
+        "sourceId": "muslim:899b",
+        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ",
+        "sourceArabicSha256": "6c7b5a458818dbe06eed8bf9eae822601e021a3a207ebd795b6606eb2105ab89"
+      }
+    },
+    {
+      "id": "sin-debt-muslim-exact-ending",
+      "title": {
+        "ar": "الاستعاذة من المأثم والمغرم",
+        "en": "Refuge from sin and debt"
+      },
+      "explanation": {
+        "ar": "أُثبتت «فإني» من ختام رواية مسلم ٥٨٩ب. هذا مقتطف من الدعاء الأطول، وليس الرواية كاملة.",
+        "en": "Restores فإني from the ending of Muslim 589b. This is an excerpt of the longer prayer rather than the entire report."
+      },
+      "sourceIds": ["muslim:589b"],
+      "preferredReading": {
+        "sourceId": "muslim:589b",
+        "text": "اللَّهُمَّ فَإِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ وَالْمَأْثَمِ وَالْمَغْرَمِ",
+        "sourceArabicSha256": "af2f5f9633f6016326bb27780b4aded852ffbaf1e3deb88a2328f353a44cd7f7"
+      }
+    },
+    {
+      "id": "greatest-name-intact-abu-dawud",
+      "title": {
+        "ar": "الدعاء باسم الله العظيم",
+        "en": "Supplication with Allah’s greatest name"
+      },
+      "explanation": {
+        "ar": "اختير نص أبي داود ١٤٩٥ المتصل، المصحح عند الألباني، بدل مزج طرق وإضافة طلب غير موجود في هذا الطريق.",
+        "en": "Uses the continuous Abu Dawud 1495 invocation, graded sahih by Al-Albani, rather than combining routes and adding a request absent from this route."
+      },
+      "sourceIds": ["abudawud:1495"],
+      "preferredReading": {
+        "sourceId": "abudawud:1495",
+        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لاَ إِلَهَ إِلاَّ أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَوَاتِ وَالأَرْضِ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ يَا حَىُّ يَا قَيُّومُ",
+        "sourceArabicSha256": "ee61bf3b7895b4240ee4e08d0248a2c2a98194b79a767a60887fb20d1b58013a"
+      },
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 24
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "id": "islam-protection-intact-hakim",
+      "title": {
+        "ar": "الحفظ بالإسلام",
+        "en": "Protection through Islam"
+      },
+      "explanation": {
+        "ar": "اختير لفظ المستدرك ١٩٢٤ وفيه «عدوًا حاسدًا» و«واللهم»، دون جمعه بلفظ الطريق الآخر. تصحيح الإسناد في المصدر منسوب إلى الحاكم.",
+        "en": "Uses al-Mustadrak 1924, including عدوا حاسدا and واللهم, without combining a different route. The source’s chain authentication is attributed to Al-Hakim."
+      },
+      "sourceIds": ["hakim:1924"],
+      "preferredReading": {
+        "sourceId": "hakim:1924",
+        "text": "اللهم احفظني بالإسلام قائما، واحفظني بالإسلام قاعدا، واحفظني بالإسلام راقدا، ولا تشمت بي عدوا حاسدا، واللهم إني أسألك من كل خير خزائنه بيدك، وأعوذ بك من كل شر خزائنه بيدك",
+        "sourceArabicSha256": "39a44615bcea825a261d38e093bbc018a7121679d8f7ac71b564f0356c9e29ec"
+      },
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 37
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "id": "night-prayer-intact-bukhari-route",
+      "title": {
+        "ar": "دعاء صلاة الليل",
+        "en": "Night-prayer supplication"
+      },
+      "explanation": {
+        "ar": "اختير طريق البخاري ١١٢٠ المتصل، مع حفظ بديل «لا إله غيرك». زيادة «ولا حول ولا قوة إلا بالله» نقلها سفيان عن عبد الكريم أبي أمية بعد انتهاء هذا الطريق؛ لم تُدمج فيه.",
+        "en": "Uses the continuous Bukhari 1120 route, retaining لا إله غيرك as an alternative. Sufyan separately attributes the added ولا حول ولا قوة إلا بالله to Abd al-Karim Abu Umayyah; it is not merged into this route."
+      },
+      "sourceIds": ["bukhari:1120"],
+      "preferredReading": {
+        "sourceId": "bukhari:1120",
+        "text": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ وَلَكَ الْحَمْدُ، لَكَ مُلْكُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاؤُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ، وَالسَّاعَةُ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لاَ إِلَهَ إِلاَّ أَنْتَ ـ أَوْ لاَ إِلَهَ غَيْرُكَ",
+        "sourceArabicSha256": "3788485752f50d55f83c9000bfc3ffb0f33c56d4913b9370597c38c2878c87d8"
+      },
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 50
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 51
+        }
+      ]
+    },
+    {
+      "id": "praise-requests-separate-dialogue",
+      "title": {
+        "ar": "الثناء ثم المسألة",
+        "en": "Praise followed by a request"
+      },
+      "explanation": {
+        "ar": "في مسلم ٢٦٩٦ جوابان يفصل بينهما سؤال الأعرابي «فهؤلاء لربي فما لي؟»: الثناء أولًا، ثم «اللهم اغفر لي…». ليسا قولًا واحدًا متصلًا في الرواية.",
+        "en": "Muslim 2696 gives two answers separated by the Bedouin’s question فهؤلاء لربي فما لي: praise first, then اللهم اغفر لي…. They are not one uninterrupted quotation."
+      },
+      "sourceIds": ["muslim:2696"],
+      "preferredReading": null
+    },
+    {
+      "id": "fright-intact-abu-dawud-route",
+      "title": {
+        "ar": "الدعاء عند الفزع",
+        "en": "Supplication when frightened"
+      },
+      "explanation": {
+        "ar": "اختيرت الكلمات النبوية في أبي داود ٣٨٩٣ دون مزجها بلفظ الترمذي ٣٥٢٨ المختلف أو إدراج ممارسة تعليق المكتوب الواردة بعد الدعاء.",
+        "en": "Uses the prophetic prayer in Abu Dawud 3893 without combining Tirmidhi 3528’s different wording or including the later account of hanging written text."
+      },
+      "sourceIds": ["abudawud:3893"],
+      "preferredReading": {
+        "sourceId": "abudawud:3893",
+        "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَشَرِّ عِبَادِهِ وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+        "sourceArabicSha256": "ca15db426fdcc7af679c35ebc4453d478a49229a84fbbcb37b22e5d222f5a2ad"
+      }
+    },
+    {
+      "id": "husayn-prayers-distinct-occasions",
+      "title": {
+        "ar": "دعاءان في خبر حصين",
+        "en": "Two prayers in Husayn’s report"
+      },
+      "explanation": {
+        "ar": "أحمد ١٩٩٩٢ يروي دعوتين في موضعين: «قني شر نفسي…» قبل إسلام حصين، و«اغفر لي ما أسررت…» بعدما أسلم. لا يُنسب جمعهما إلى قول واحد متصل.",
+        "en": "Ahmad 19992 reports two prayers on separate occasions: قني شر نفسي… before Husayn embraced Islam, and اغفر لي ما أسررت… afterward. Their combination is not attributed as one continuous utterance."
+      },
+      "sourceIds": ["ahmad:19992"],
+      "preferredReading": null
+    },
+    {
+      "id": "distress-separate-unverified-addition",
+      "title": {
+        "ar": "ذكر الكرب",
+        "en": "Remembrance in distress"
+      },
+      "explanation": {
+        "ar": "أُثبت ذكر الكرب من مسلم ٢٧٣٠أ. لم يُلحق به طلب «اصرف عني شر فلان» على أنه جزء من هذه الرواية؛ الزيادة محفوظة في الأصل المصوّر.",
+        "en": "Uses the distress remembrance in Muslim 2730a. The added request اصرف عني شر فلان is not presented as part of this narration; it remains in the original source edition."
+      },
+      "sourceIds": ["muslim:2730a"],
+      "preferredReading": {
+        "sourceId": "muslim:2730a",
+        "text": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+        "sourceArabicSha256": "c74315670b3de7c9ea2c23b7f85861f2c1f0c449aeb277528bcf7b89cf7371b6"
+      }
+    },
+    {
+      "id": "debt-relief-diya-exact-route",
+      "title": {
+        "ar": "دعاء قضاء الدين",
+        "en": "Supplication concerning debt"
+      },
+      "explanation": {
+        "ar": "اللفظ الذي يتضمن «ورحيمهما» في الأحاديث المختارة ٢٦٣٣. طبعة المعجم الصغير ٥٥٨ المشار إليها تخلو من هذه الكلمة؛ لا تُسوّى الروايتان لفظًا.",
+        "en": "The wording with ورحيمهما occurs in al-Ahadith al-Mukhtarah 2633. The linked al-Mujam al-Saghir 558 edition lacks that word; the versions are not represented as identical."
+      },
+      "sourceIds": ["diya:2633"],
+      "preferredReading": null
+    },
+    {
+      "id": "anxiety-exact-bukhari-reference",
+      "title": {
+        "ar": "الاستعاذة من الهم والحزن",
+        "en": "Refuge from anxiety and sorrow"
+      },
+      "explanation": {
+        "ar": "عُيّن لفظ البخاري ٦٣٦٣ في خبر أنس. لا تُثبت الإحالة المشتركة إلى مسلم بمجرد تشابه بعض الكلمات.",
+        "en": "Identifies the wording in Anas’s report, Bukhari 6363. A joint Muslim attribution is not inferred merely from shared phrases."
+      },
+      "sourceIds": ["bukhari:6363"],
+      "preferredReading": null
+    },
+    {
+      "id": "wellbeing-ibn-majah-chain-qualification",
+      "title": {
+        "ar": "سؤال المعافاة",
+        "en": "Asking for well-being"
+      },
+      "explanation": {
+        "ar": "الطلب في ابن ماجه ٣٨٥١، وفي إسناده خلاف؛ ضعفه دار السلام في الموضع المشار إليه. لا يُنقل إليه حكم خبر آخر في سؤال العافية.",
+        "en": "The request occurs in Ibn Majah 3851, whose chain is disputed; Darussalam grades it weak in the linked edition. Another report about well-being does not establish this route’s chain."
+      },
+      "sourceIds": ["ibnmajah:3851"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "ease-ibn-sunni-exact-order",
+      "title": {
+        "ar": "دعاء تيسير العسير",
+        "en": "Supplication for ease"
+      },
+      "explanation": {
+        "ar": "الترتيب «الحزن إذا شئت سهلًا» في عمل اليوم والليلة لابن السني ٣٥١؛ يختلف ترتيب ابن حبان ٩٧٤.",
+        "en": "The order الحزن إذا شئت سهلا occurs in Ibn al-Sunni’s Amal al-Yawm wa-l-Laylah 351; Ibn Hibban 974 has a different order."
+      },
+      "sourceIds": ["ibnsunni:351"],
+      "preferredReading": null
+    },
+    {
+      "id": "hardship-refuge-narrator-caution",
+      "title": {
+        "ar": "الاستعاذة من البلاء",
+        "en": "Seeking refuge from hardship"
+      },
+      "explanation": {
+        "ar": "البخاري ٦٣٤٧ يروي تعوذ النبي ﷺ؛ صيغة «اللهم إني» هنا تحويل للدعاء إلى المتكلم. صرّح سفيان بأنه زاد واحدة من الخصال الأربع ولا يدري أيها، فلا يُحذف هذا القيد.",
+        "en": "Bukhari 6347 describes the Prophet seeking refuge; اللهم إني here adapts that account into a personal prayer. Sufyan states that he added one of the four matters and cannot identify which; that qualification is retained."
+      },
+      "sourceIds": ["bukhari:6347"],
+      "preferredReading": null
+    },
+    {
+      "id": "morning-evening-two-prayers-context",
+      "title": {
+        "ar": "دعاء العافية صباحًا ومساءً",
+        "en": "Morning and evening well-being"
+      },
+      "explanation": {
+        "ar": "أبو داود ٥٠٩٠ يذكر مجموعتين من الدعاء في خبر عبد الرحمن عن أبي بكرة، مع ثلاث مرات صباحًا ومساءً لكل مجموعة؛ لا يُستنبط عدد جديد من جمعهما في عرض واحد.",
+        "en": "Abu Dawud 5090 reports two groups of requests from Abd al-Rahman about Abu Bakrah, each said three times morning and evening. Combining their display does not create a new count."
+      },
+      "sourceIds": ["abudawud:5090"],
+      "preferredReading": null
+    },
+    {
+      "id": "diseases-exact-abu-dawud-reference",
+      "title": {
+        "ar": "الاستعاذة من سيئ الأسقام",
+        "en": "Refuge from serious illness"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية أنس في أبي داود ١٥٥٤ بألفاظها؛ صححها الألباني.",
+        "en": "Identifies Anas’s report in Abu Dawud 1554 with its wording; Al-Albani grades it sahih."
+      },
+      "sourceIds": ["abudawud:1554"],
+      "preferredReading": null,
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 44
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 45
+        }
+      ]
+    },
+    {
+      "id": "night-waking-sequence-context",
+      "title": {
+        "ar": "الذكر عند الاستيقاظ ليلًا",
+        "en": "Remembrance on waking at night"
+      },
+      "explanation": {
+        "ar": "المصدر أبو داود ٥٠٨٥. السياق سلسلة أذكار عند الاستيقاظ من الليل قبل افتتاح الصلاة، كل منها عشرًا؛ المقطع المختار وحده لا يمثل السلسلة كاملة. حسنه وصححه الألباني.",
+        "en": "The source is Abu Dawud 5085: a sequence on waking at night before beginning prayer, each ten times. The selected excerpt is not the full sequence. Al-Albani grades it hasan sahih."
+      },
+      "sourceIds": ["abudawud:5085"],
+      "preferredReading": null,
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 51
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 52
+        }
+      ]
+    },
+    {
+      "id": "poverty-exact-abu-dawud-reference",
+      "title": {
+        "ar": "الاستعاذة من الفقر والظلم",
+        "en": "Refuge from poverty and injustice"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية أبي هريرة في أبي داود ١٥٤٤؛ صححها الألباني.",
+        "en": "Identifies Abu Hurayrah’s report in Abu Dawud 1544; Al-Albani grades it sahih."
+      },
+      "sourceIds": ["abudawud:1544"],
+      "preferredReading": null
+    },
+    {
+      "id": "opening-threefold-chain-qualification",
+      "title": {
+        "ar": "ذكر افتتاح الصلاة المنقول",
+        "en": "The reported prayer opening"
+      },
+      "explanation": {
+        "ar": "هذه صيغة مختصرة من خبر أبي داود ٧٦٤، الذي ضعفه الألباني. لا يُنقل إليه تصحيح الرواية المختلفة ٧٧٥، ولا يُجعل التثليث هنا سنة ثابتة بهذا الإسناد.",
+        "en": "This is an abridgment of Abu Dawud 764, graded weak by Al-Albani. The different 775 route’s authentication is not transferred to it, nor is its threefold practice established by this chain."
+      },
+      "sourceIds": ["abudawud:764"],
+      "preferredReading": null
+    },
+    {
+      "id": "sorrow-intact-ahmad-primary",
+      "title": {
+        "ar": "دعاء الهم والحزن",
+        "en": "Supplication for anxiety and sorrow"
+      },
+      "explanation": {
+        "ar": "اختير نص المسند ٣٧١٢ من أصول الحديث، لا من شرح ثانوي، مع ترتيب «أو علمته… أو أنزلته». لم يُمزج بلفظ ابن حبان الذي فيه «نور بصري».",
+        "en": "Uses the primary Musnad 3712 wording, including the order أو علمته… أو أنزلته, rather than a secondary explanation. It is not combined with Ibn Hibban’s نور بصري wording."
+      },
+      "sourceIds": ["ahmad:3712"],
+      "preferredReading": {
+        "sourceId": "ahmad:3712",
+        "text": "اللهم إني عبدك، ابن عبدك، ابن أمتك ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك سميت به نفسك، أو علمته أحدا من خلقك، أو أنزلته في كتابك، أو استأثرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي",
+        "sourceArabicSha256": "b4f48013db0fbb9abd86a005bc497e4433b66abead41d7611384b7b3084fa323"
+      }
+    },
+    {
+      "id": "bowing-prostration-bukhari-reference",
+      "title": {
+        "ar": "التسبيح في الركوع والسجود",
+        "en": "Glorification in bowing and prostration"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية عائشة في البخاري ٧٩٤. كان النبي ﷺ يكثر من هذا الدعاء في الركوع والسجود؛ لا يُضاف إليه عدد من رواية أخرى.",
+        "en": "Identifies Aisha’s report in Bukhari 794. The Prophet frequently said this prayer in bowing and prostration; no count is imported from another report."
+      },
+      "sourceIds": ["bukhari:794"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "approved-praise-muslim-identity",
+      "title": {
+        "ar": "الثناء المقرّ في الصلاة",
+        "en": "Praise approved in prayer"
+      },
+      "explanation": {
+        "ar": "هذا قول رجل أقرّه النبي ﷺ في خبر أنس، مسلم ٦٠٠. اختير هذا المصدر المحدد بدل الإحالات العامة غير المحددة.",
+        "en": "These are a man’s words approved by the Prophet in Anas’s report, Muslim 600. Uses this identified source in place of unresolved general attributions."
+      },
+      "sourceIds": ["muslim:600"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "majesty-bowing-abu-dawud-identity",
+      "title": {
+        "ar": "التسبيح في الركوع",
+        "en": "Glorification in bowing"
+      },
+      "explanation": {
+        "ar": "عُيّن خبر حذيفة في أبي داود ٨٧٣. لا يُستدل به على إسناد كل إحالة عامة أخرى أو على عدد لم يرد في المقطع.",
+        "en": "Identifies Hudhayfah’s report in Abu Dawud 873. This does not authenticate every other general attribution or establish an unmentioned count."
+      },
+      "sourceIds": ["abudawud:873"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "salawat-intact-bukhari-identity",
+      "title": {
+        "ar": "الصلاة الإبراهيمية",
+        "en": "Abrahamic salawat"
+      },
+      "explanation": {
+        "ar": "اللفظ المختار طريق البخاري ٣٣٧٠ بذكر إبراهيم وآل إبراهيم في الموضعين. لم يُجمع مع ألفاظ طريق أبي مسعود المختلف في مسلم.",
+        "en": "The selected wording follows Bukhari 3370, mentioning Ibrahim and his family in both clauses. It is not combined with Muslim’s different Abu Masud route."
+      },
+      "sourceIds": ["bukhari:3370"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "abu-bakr-forgiveness-bukhari-identity",
+      "title": {
+        "ar": "دعاء أبي بكر في الصلاة",
+        "en": "Abu Bakr’s prayer supplication"
+      },
+      "explanation": {
+        "ar": "عُيّن البخاري ٨٣٤ بلفظ «ظلمًا كثيرًا». لم يُستبدل هذا اللفظ ببديل من طريق آخر.",
+        "en": "Identifies Bukhari 834 with ظلما كثيرا. It is not replaced with an alternative from another route."
+      },
+      "sourceIds": ["bukhari:834"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "ahad-samad-intact-forgiveness-route",
+      "title": {
+        "ar": "المغفرة بالأحد الصمد",
+        "en": "Forgiveness by the One, the Eternal"
+      },
+      "explanation": {
+        "ar": "اختير نص أبي داود ٩٨٥ دون زيادة «بأنك الواحد» من صيغة أخرى. صححه الألباني.",
+        "en": "Uses Abu Dawud 985 without the added بأنك الواحد from a different form. Al-Albani grades it sahih."
+      },
+      "sourceIds": ["abudawud:985"],
+      "preferredReading": {
+        "sourceId": "abudawud:985",
+        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ يَا اللَّهُ الأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ أَنْ تَغْفِرَ لِي ذُنُوبِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+        "sourceArabicSha256": "a241dec495f5f47a47332d078997c87dabf53603eccc045ccac5008e9ce3299d"
+      },
+      "additionalSourcePages": [
+        {
+          "resourceId": "al-mukhtar",
+          "page": 58
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "page": 59
+        }
+      ]
+    },
+    {
+      "id": "easy-account-ahmad-displayed-edition",
+      "title": {
+        "ar": "الحساب اليسير",
+        "en": "An easy reckoning"
+      },
+      "explanation": {
+        "ar": "عُيّن خبر عائشة في المسند برقم ٢٣٦٩٥ في طبعة إسلام ويب المعروضة؛ قد يختلف الرقم في طبعات أخرى. لا يثبت المقتطف عددًا للتكرار.",
+        "en": "Identifies Aisha’s Musnad report as 23695 in the displayed Islamweb edition; other editions may number it differently. The excerpt establishes no repetition count."
+      },
+      "sourceIds": ["ahmad-islamweb:23695"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "steadfast-heart-tirmidhi-qualification",
+      "title": {
+        "ar": "ثبات القلب",
+        "en": "Steadfastness of the heart"
+      },
+      "explanation": {
+        "ar": "اختير خبر أم سلمة في الترمذي ٣٥٢٢. قال الترمذي: حسن، ودرجته كذلك عند دار السلام؛ لم يُنقل إليه تصحيح طريق آخر.",
+        "en": "Uses Umm Salamah’s report in Tirmidhi 3522. Tirmidhi and Darussalam grade it hasan; another route’s sahih assessment is not transferred to it."
+      },
+      "sourceIds": ["tirmidhi:3522"],
+      "preferredReading": null
+    },
+    {
+      "id": "love-prayer-intact-qualified-tirmidhi",
+      "title": {
+        "ar": "سؤال محبة الله",
+        "en": "Asking for Allah’s love"
+      },
+      "explanation": {
+        "ar": "أُثبت «فاجعله لي فراغًا» و«اللهم وما زويت» من الترمذي ٣٤٩١. قال الترمذي: حسن غريب، وضعفه دار السلام؛ يبقى اختلاف التقييم ظاهرًا.",
+        "en": "Restores فاجعله لي فراغا and اللهم وما زويت from Tirmidhi 3491. Tirmidhi calls it hasan gharib; Darussalam grades it weak. The difference is explicit."
+      },
+      "sourceIds": ["tirmidhi:3491"],
+      "preferredReading": {
+        "sourceId": "tirmidhi:3491",
+        "text": "اللَّهُمَّ ارْزُقْنِي حُبَّكَ وَحُبَّ مَنْ يَنْفَعُنِي حُبُّهُ عِنْدَكَ اللَّهُمَّ مَا رَزَقْتَنِي مِمَّا أُحِبُّ فَاجْعَلْهُ قُوَّةً لِي فِيمَا تُحِبُّ اللَّهُمَّ وَمَا زَوَيْتَ عَنِّي مِمَّا أُحِبُّ فَاجْعَلْهُ لِي فَرَاغًا فِيمَا تُحِبُّ",
+        "sourceArabicSha256": "7dc3dac50f07c077aecc658e694185215e3907222e61e4f545e79bde40cc5d78"
+      }
+    },
+    {
+      "id": "muadh-dhikr-exact-abu-dawud-reference",
+      "title": {
+        "ar": "الإعانة على الذكر",
+        "en": "Help in remembering Allah"
+      },
+      "explanation": {
+        "ar": "عُيّنت رواية معاذ في أبي داود ١٥٢٢ بصيغة المفرد. عبارة «دبر كل صلاة» في الخبر، وتفسير موضعها قبل السلام أو بعده مسألة فقهية منفصلة.",
+        "en": "Identifies Muadh’s singular wording in Abu Dawud 1522. The report says دبر كل صلاة; interpreting its position before or after salam is a separate jurisprudential question."
+      },
+      "sourceIds": ["abudawud:1522"],
+      "preferredReading": null,
+      "additionalSourcePages": []
+    },
+    {
+      "id": "increase-prayer-relative-chain-assessment",
+      "title": {
+        "ar": "دعاء الزيادة والإكرام",
+        "en": "Increase and honour"
+      },
+      "explanation": {
+        "ar": "الترمذي ٣١٧٣ يفضّل الطريق الذي يذكر يونس بن يزيد. لفظ «أصح» هنا مقارنة بين طريقين، وليس وحده حكمًا مطلقًا بصحة الحديث.",
+        "en": "Tirmidhi 3173 prefers the route including Yunus ibn Yazid. أصح here compares two routes; it does not by itself give an unconditional sahih assessment."
+      },
+      "sourceIds": ["tirmidhi:3173"],
+      "preferredReading": null
+    },
+    {
+      "id": "rifaa-approved-praise-bukhari-reference",
+      "title": {
+        "ar": "الحمد بعد الرفع من الركوع",
+        "en": "Praise on rising from bowing"
+      },
+      "explanation": {
+        "ar": "عُيّن البخاري ٧٩٩ في خبر رفاعة بن رافع: قال الرجل الثناء وأقرّه النبي ﷺ. اختير هذا الطريق بدل الإحالات العامة غير المحددة.",
+        "en": "Identifies Bukhari 799 in Rifaa ibn Rafi’s report: a man said the praise and the Prophet approved it. Uses this route in place of unresolved general attributions."
+      },
+      "sourceIds": ["bukhari:799"],
+      "preferredReading": null
+    }
+  ]
+}

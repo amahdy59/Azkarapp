@@ -1,0 +1,301 @@
+import fs from "node:fs";
+import { Buffer } from "node:buffer";
+import { createHash } from "node:crypto";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { pathToFileURL } from "node:url";
+import { format, resolveConfig } from "prettier";
+import { normalizePrimaryWords } from "./compare-book-primary-passages.mjs";
+
+export const sourceNotesPath = "src/app/learning/sourceNotes.json";
+export const sourceNotesEvidencePath = "docs/learning/audit/applied-source-notes-2026-11-29.json";
+export const readingCorrectionsRuntimePath = "src/app/learning/readingCorrections.runtime.json";
+export const editorialDataRuntimePath = "src/app/learning/editorialData.runtime.bin";
+const authoringPath = "docs/learning/source-notes-authoring.json";
+const proposalsPath = "docs/learning/audit/preferred-reading-proposals-2026-11-29.json";
+const primaryPath = "docs/learning/audit/primary-source-snapshots-2026-11-29.json";
+const archivePath = "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json";
+const cataloguePath = "src/app/learning/catalogue.json";
+const fullPath = "docs/learning/source-editions/umrah-full-runtime.json";
+const additionalAuthoringPath = "docs/learning/additional-source-notes-authoring.json";
+const supplementaryPath = "docs/learning/audit/supplementary-primary-sources-2026-11-29.json";
+const correctionsPath = "src/app/learning/readingCorrections.json";
+const hash = (value) => createHash("sha256").update(value).digest("hex");
+const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+const names = {
+  muslim: { ar: "صحيح مسلم", en: "Sahih Muslim" },
+  abudawud: { ar: "سنن أبي داود", en: "Sunan Abi Dawud" },
+  tirmidhi: { ar: "جامع الترمذي", en: "Jami at-Tirmidhi" },
+  ibnmajah: { ar: "سنن ابن ماجه", en: "Sunan Ibn Majah" },
+  adab: { ar: "الأدب المفرد", en: "Al-Adab al-Mufrad" },
+  ahmad: { ar: "مسند أحمد", en: "Musnad Ahmad" },
+  bukhari: { ar: "صحيح البخاري", en: "Sahih al-Bukhari" },
+  nasai: { ar: "سنن النسائي", en: "Sunan an-Nasai" },
+  "nasai-kubra": { ar: "السنن الكبرى للنسائي", en: "Al-Sunan al-Kubra (an-Nasai)" },
+  ibnhibban: { ar: "صحيح ابن حبان", en: "Sahih Ibn Hibban" },
+  hakim: { ar: "المستدرك للحاكم", en: "Al-Mustadrak (al-Hakim)" },
+  "tabarani-kabir": { ar: "المعجم الكبير للطبراني", en: "Al-Mujam al-Kabir (at-Tabarani)" },
+  diya: { ar: "الأحاديث المختارة للضياء", en: "Al-Ahadith al-Mukhtarah (ad-Diya)" },
+  ibnsunni: { ar: "عمل اليوم والليلة لابن السني", en: "Amal al-Yawm wa-l-Laylah (Ibn al-Sunni)" },
+  "ahmad-islamweb": { ar: "مسند أحمد، طبعة إسلام ويب", en: "Musnad Ahmad, Islamweb edition" },
+};
+
+/** Return the actual primary Arabic slice, retaining its spelling and vocalization. */
+export function primaryArabicExcerpt(source, preferred) {
+  if (!preferred) return null;
+  // Arabic base letters and their following combining marks are deliberately one token.
+  // eslint-disable-next-line no-misleading-character-class
+  const words = [...source.matchAll(/[\u0621-\u064a\u0671][\u0621-\u064a\u064b-\u065f\u0670\u0671\u06d6-\u06edـ]*/g)]
+    .map((match) => ({ text: normalizePrimaryWords(match[0]), start: match.index, end: match.index + match[0].length }))
+    .filter((word) => word.text);
+  const target = normalizePrimaryWords(preferred).split(" ");
+  if (target.length < 3) throw new Error("Preferred reading is too short to identify safely");
+  const index = words.findIndex((_, start) => target.every((word, offset) => words[start + offset]?.text === word));
+  if (index < 0) throw new Error("Preferred reading is not a complete sequence in its primary source");
+  return source.slice(words[index].start, words[index + target.length - 1].end);
+}
+
+export function buildLearningSourceNotes() {
+  const proposals = read(proposalsPath).items;
+  const authoring = read(authoringPath).notes;
+  if (authoring.length !== 12 || proposals.length !== 12)
+    throw new Error("Expected the twelve owner-authorized findings");
+  const primary = new Map(Object.entries(read(archivePath)).map(([id, value]) => [id, { id, ...value }]));
+  read(primaryPath).records.forEach((source) => primary.set(source.id, source));
+  read(supplementaryPath).records.forEach((source) => {
+    if (hash(source.arabicWithChain) !== source.arabicSha256) throw new Error("Changed supplementary primary Arabic");
+    primary.set(source.id, source);
+  });
+  const resources = read(cataloguePath).filter((resource) => resource.language === "ar");
+  const full = read(fullPath).pack;
+  resources.push({ id: "dalil-al-mutamir-full", pack: { path: `${full[0]}.${full[2]}`, sha256: full[0] } });
+  const packs = new Map(
+    resources.map((resource) => {
+      const bytes = fs.readFileSync(`docs/learning/assets/${resource.pack.path}`);
+      if (hash(bytes) !== resource.pack.sha256) throw new Error("Changed source edition");
+      return [resource.id, { resource, pack: JSON.parse(gunzipSync(bytes)) }];
+    }),
+  );
+  const evidence = [];
+  const notes = authoring.map((copy) => {
+    const proposal = proposals.find((item) => item.id === copy.id);
+    if (!proposal) throw new Error("Missing source proposal");
+    const preferred = proposal.preferredReading;
+    const source = primary.get(preferred.sourceId);
+    if (!source || hash(source.arabicWithChain) !== preferred.sourceArabicSha256)
+      throw new Error("Changed primary Arabic");
+    const reading = primaryArabicExcerpt(source.arabicWithChain, preferred.text);
+    const bindings = proposal.originals.flatMap((original) => {
+      if (hash(original.text) !== original.textSha256) throw new Error("Changed original excerpt");
+      const { resource, pack } = packs.get(original.book);
+      return original.pdfPages.map((page) => {
+        const unit = pack.units.find((unit) => unit.sourcePage === page);
+        if (!unit) throw new Error("Missing exact source unit");
+        return { resourceId: resource.id, unitId: unit.id, packSha256: resource.pack.sha256 };
+      });
+    });
+    const uniqueBindings = [
+      ...new Map(bindings.map((binding) => [`${binding.resourceId}:${binding.unitId}`, binding])).values(),
+    ];
+    const references = copy.sourceIds.map((id) => {
+      const reference = primary.get(id);
+      const [collection, number] = id.split(":");
+      if (
+        !reference ||
+        !names[collection] ||
+        !/^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+      )
+        throw new Error("Unrecognized primary source reference");
+      return { collection: names[collection], number: number.replace("-m7", " (M7)"), url: reference.url };
+    });
+    if (!copy.explanation.ar || !copy.explanation.en || !copy.title.ar || !copy.title.en)
+      throw new Error("Missing bilingual annotation");
+    evidence.push({
+      id: copy.id,
+      application: "separate-sourced-reader-annotation",
+      originalTextChanged: false,
+      independentReview: "not-claimed",
+      bindings: uniqueBindings,
+      primarySourceId: source.id,
+      primaryArabicSha256: hash(source.arabicWithChain),
+      preferredReadingSha256: reading ? hash(reading) : null,
+      referenceUrls: references.map((reference) => reference.url),
+    });
+    return {
+      id: copy.id,
+      title: copy.title,
+      explanation: copy.explanation,
+      reading,
+      references,
+      bindings: uniqueBindings,
+    };
+  });
+  const corrections = read(correctionsPath).changes;
+  for (const copy of read(additionalAuthoringPath).findings) {
+    if (notes.some((note) => note.id === copy.id)) throw new Error("Duplicate source note");
+    const source = primary.get(copy.preferredReading?.sourceId ?? copy.sourceIds[0]);
+    if (!source) throw new Error("Missing additional primary source");
+    const preferred = copy.preferredReading;
+    if (preferred && hash(source.arabicWithChain) !== preferred.sourceArabicSha256)
+      throw new Error("Changed additional primary Arabic");
+    const reading = preferred ? primaryArabicExcerpt(source.arabicWithChain, preferred.text) : null;
+    const edits = corrections.filter((change) => change.sourceNoteId === copy.id);
+    if (!edits.length) throw new Error("Source note has no applied correction");
+    for (const edit of edits) {
+      const entry = packs.get(edit.resourceId);
+      if (!entry || entry.resource.pack.sha256 !== edit.packSha256) throw new Error("Changed correction edition");
+      let node = { children: entry.pack.units.find((unit) => unit.id === edit.unitId)?.nodes };
+      for (const index of edit.nodePath) node = node?.children?.[index];
+      const nodeText = (value) => (typeof value === "string" ? value : value?.children?.map(nodeText).join(""));
+      if (nodeText(node) !== edit.before || hash(edit.before) !== edit.beforeSha256)
+        throw new Error("Changed original correction target");
+      if (!edit.sourceIds.every((id) => copy.sourceIds.includes(id))) throw new Error("Missing correction source");
+      if (
+        !edit.id.endsWith("/citation") &&
+        (!reading ||
+          primaryArabicExcerpt(source.arabicWithChain, edit.after) !== edit.after ||
+          !reading.includes(edit.after))
+      )
+        throw new Error("Correction must use the exact identified primary reading");
+    }
+    const bindings = [
+      ...new Map(
+        edits.map(({ resourceId, unitId, packSha256 }) => [
+          `${resourceId}:${unitId}`,
+          { resourceId, unitId, packSha256 },
+        ]),
+      ).values(),
+    ];
+    for (const { resourceId, page } of copy.additionalSourcePages ?? []) {
+      const entry = packs.get(resourceId);
+      const unit = entry?.pack.units.find((unit) => unit.sourcePage === page);
+      if (!unit) throw new Error("Missing continuation source page");
+      if (!bindings.some((binding) => binding.resourceId === resourceId && binding.unitId === unit.id))
+        bindings.push({ resourceId, unitId: unit.id, packSha256: entry.resource.pack.sha256 });
+    }
+    const references = copy.sourceIds.map((id) => {
+      const reference = primary.get(id);
+      const [collection, number] = id.split(":");
+      if (
+        !reference ||
+        !names[collection] ||
+        !/^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+      )
+        throw new Error("Unrecognized additional primary reference");
+      return { collection: names[collection], number: number.replace("-m7", " (M7)"), url: reference.url };
+    });
+    if (!copy.explanation.ar || !copy.explanation.en || !copy.title.ar || !copy.title.en)
+      throw new Error("Missing bilingual correction note");
+    notes.push({ id: copy.id, title: copy.title, explanation: copy.explanation, reading, references, bindings });
+    evidence.push({
+      id: copy.id,
+      application: "sourced-loaded-reading-correction",
+      originalTextChanged: false,
+      independentReview: "not-claimed",
+      bindings,
+      primarySourceId: source.id ?? copy.sourceIds[0],
+      primaryArabicSha256: hash(source.arabicWithChain),
+      preferredReadingSha256: reading ? hash(reading) : null,
+      referenceUrls: references.map((reference) => reference.url),
+    });
+  }
+  const words = [];
+  const wordIndices = new Map();
+  const encodeReplacement = (before, after) => {
+    let prefix = 0;
+    let suffix = 0;
+    while (prefix < before.length && prefix < after.length && before[prefix] === after[prefix]) prefix++;
+    while (
+      suffix < before.length - prefix &&
+      suffix < after.length - prefix &&
+      before.at(-1 - suffix) === after.at(-1 - suffix)
+    )
+      suffix++;
+    const delta = [prefix, suffix, after.slice(prefix, after.length - suffix)];
+    return Buffer.byteLength(JSON.stringify(delta)) < Buffer.byteLength(JSON.stringify(after)) ? delta : after;
+  };
+  const encodeOriginal = (text) =>
+    text.split(" ").map((word) => {
+      if (!wordIndices.has(word)) {
+        wordIndices.set(word, words.length);
+        words.push(word);
+      }
+      return wordIndices.get(word);
+    });
+  const runtimeResources = [...new Set(corrections.map((change) => change.resourceId))].map((resourceId) => {
+    const edits = corrections.filter((change) => change.resourceId === resourceId);
+    return [
+      resourceId,
+      edits[0].packSha256,
+      edits.map((change) => [
+        change.unitId,
+        change.nodePath,
+        encodeOriginal(change.before),
+        notes.find((note) => note.id === change.sourceNoteId)?.reading === change.after
+          ? null
+          : encodeReplacement(change.before, change.after),
+        notes.findIndex((note) => note.id === change.sourceNoteId),
+      ]),
+    ];
+  });
+  return {
+    notes,
+    // Keep original evidence in authoring; ship only fields the reader uses and reuse modal readings.
+    corrections: { words, resources: runtimeResources },
+    evidence: {
+      schema: 1,
+      date: "2026-11-29",
+      scope: "owner-authorized-sourced-reader-corrections-and-notes",
+      authorization:
+        "Owner authorizes applying the twelve findings and continuing the remaining source-supported fixes, with references behind Info. Work remains local without push.",
+      inputs: [
+        authoringPath,
+        proposalsPath,
+        primaryPath,
+        archivePath,
+        cataloguePath,
+        fullPath,
+        additionalAuthoringPath,
+        supplementaryPath,
+        correctionsPath,
+      ].map((file) => ({
+        file,
+        sha256: hash(fs.readFileSync(file)),
+      })),
+      notes: evidence,
+    },
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result = buildLearningSourceNotes();
+  for (const [file, value] of [
+    [sourceNotesPath, result.notes],
+    [sourceNotesEvidencePath, result.evidence],
+    [readingCorrectionsRuntimePath, result.corrections],
+  ])
+    fs.writeFileSync(file, await format(JSON.stringify(value), { ...(await resolveConfig(file)), filepath: file }));
+  fs.writeFileSync(
+    editorialDataRuntimePath,
+    gzipSync(
+      JSON.stringify({
+        notes: result.notes,
+        corrections: {
+          resources: result.corrections.resources.map(([id, digest, edits]) => [
+            id,
+            digest,
+            edits.map(([unit, path, words, ...tail]) => [
+              unit,
+              path,
+              words.map((index) => result.corrections.words[index]).join(" "),
+              ...tail,
+            ]),
+          ]),
+        },
+      }),
+      { level: 9 },
+    ),
+  );
+  console.log(
+    `${result.notes.length} sourced annotations; ${result.notes.reduce((sum, note) => sum + note.bindings.length, 0)} exact edition/unit bindings`,
+  );
+}

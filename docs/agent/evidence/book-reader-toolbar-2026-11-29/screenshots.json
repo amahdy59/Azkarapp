@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-29",
+  "scope": "Final 72 actual-app captures after narrow enlarged toolbar/footer reflow; all three books, English Umrah, RTL/LTR, themes/materials and three engines. Full 60-case content/layout checkpoint preceded the final targeted 24-case presentation rerun.",
+  "inputs": [
+    {
+      "file": "src/app/screens/learn.css",
+      "sha256": "a6dd34cfa3f9c2fed11310b0aa9fb5516af5d422124bf9a73f19f024718a91d6"
+    },
+    {
+      "file": "src/app/screens/LearningReaderScreen.tsx",
+      "sha256": "3bfcb4c80f263a74fded091807ec00572c5c0197f48d2424ebf9fcbf4e152c20"
+    },
+    {
+      "file": "src/app/components/LearningReaderHeader.tsx",
+      "sha256": "77545c91fe90b064c2de5c2870430805434b70598822d4a165f6a815f9c2308f"
+    },
+    {
+      "file": "src/app/components/LearningContents.tsx",
+      "sha256": "e813e182b28db0b0379735445ffaaf5ae9ad6da2f34d349aff59534b93dcc399"
+    },
+    {
+      "file": "src/app/i18n/learning.ts",
+      "sha256": "47bdd38987365e4133071058b63a4beea000470de25a73deceafbcac5f726b27"
+    },
+    {
+      "file": "src/app/learning/catalogue.json",
+      "sha256": "8ba0b5cf04825cc1e0e31e8440fec258c0eb9c82ca50c238837584cdc5ca9aae"
+    },
+    {
+      "file": "docs/external-sources/book-source-corrections.json",
+      "sha256": "21b7db15195e395c9cc74c8c28c02205db7007ca863b1239f6a7027a8d5d8361"
+    }
+  ],
+  "images": [
+    {
+      "file": "chromium-reader-toolbar-390-ar-edition.png",
+      "sha256": "66736db73d6619c3e3a254f2969b1e71ca2a4ad959a88b8ee396936eec5b17e3"
+    },
+    {
+      "file": "chromium-reader-toolbar-390-ar-english.png",
+      "sha256": "6f9fdb6e43dccf9593ce828b91442e36e0f62a6a80ffab3b215b0dbd0407098a"
+    },
+    {
+      "file": "chromium-reader-toolbar-390-ar-saved.png",
+      "sha256": "a60a6b364d9e975ba48520924ae8a9973070fdeaabf3be22472302f0b52f1f98"
+    },
+    {
+      "file": "firefox-reader-toolbar-390-ar-edition.png",
+      "sha256": "0b927529e0103272e40afa59932608eec390effdc015ec01ff57602b0f61c2c8"
+    },
+    {
+      "file": "firefox-reader-toolbar-390-ar-english.png",
+      "sha256": "1cc6ff77f993514d5fe0a835fb6cbcd38689f16d0959ec271f4d18700cf8b16a"
+    },
+    {
+      "file": "firefox-reader-toolbar-390-ar-saved.png",
+      "sha256": "76620f997d403d1abd76677c959eb1bf65930e29db4623ccd52476c01753c946"
+    },
+    {
+      "file": "webkit-reader-toolbar-390-ar-edition.png",
+      "sha256": "42df9c7f8d8f088f8ca369b3850f21a3038f5857d277c96b4b89c699b47fff45"
+    },
+    {
+      "file": "webkit-reader-toolbar-390-ar-english.png",
+      "sha256": "4774aeb7865287023755af5f04bf92cae0ec5341b06c640357a010f4a26e6c0e"
+    },
+    {
+      "file": "webkit-reader-toolbar-390-ar-saved.png",
+      "sha256": "80e69f7f014c5fdc43385eb541ef3a3de348b1b8e70c82e19538971845bec726"
+    },
+    {
+      "file": "chromium-reader-toolbar-1280-ar-edition.png",
+      "sha256": "8a012406ba5207fd2d051388ffbbd9d5655f924162637148022f62b853be45f5"
+    },
+    {
+      "file": "chromium-reader-toolbar-1280-ar-english.png",
+      "sha256": "ca5370c1c2e2c11c8c90213285a76041595c054252a5e3f7629377cab7035934"
+    },
+    {
+      "file": "chromium-reader-toolbar-1280-ar-saved.png",
+      "sha256": "a8d78aaa2d1a9d84e6b63657fa0ef7fc50c2fb7bf5cbfb2d57135edc99b9f53f"
+    },
+    {
+      "file": "firefox-reader-toolbar-1280-ar-edition.png",
+      "sha256": "8c74e086932756f60a8316db2b6ebac228c6de463ebb26e7930ecdcf8c41a33e"
+    },
+    {
+      "file": "firefox-reader-toolbar-1280-ar-english.png",
+      "sha256": "6a63731c145c3408ea96b0c7903e26f2653e3967a75d02788e207a1221db310e"
+    },
+    {
+      "file": "firefox-reader-toolbar-1280-ar-saved.png",
+      "sha256": "3f80b2da315f570a1f1c70c8bb28fd65cac5f12c91fb74a83a0e38f7c3be11e1"
+    },
+    {
+      "file": "webkit-reader-toolbar-1280-ar-edition.png",
+      "sha256": "cf19604a596f4fe9e2e9d8c3e188338f365fa353b3390cc666bd89b40b090c36"
+    },
+    {
+      "file": "webkit-reader-toolbar-1280-ar-english.png",
+      "sha256": "5a0a75435696c5f9db70741145e0a0f9966137837fdb62930ecd19891f82c9af"
+    },
+    {
+      "file": "webkit-reader-toolbar-1280-ar-saved.png",
+      "sha256": "2e43f18dce07f749c5e8844d26a8b92c92e68b6f21f773dc90d5418947fe704f"
+    },
+    {
+      "file": "chromium-reader-toolbar-1280-en-edition.png",
+      "sha256": "41f34499dc926863f6a044afd3ac7e60361eb89ff21970d4d583c68b6349d2ce"
+    },
+    {
+      "file": "chromium-reader-toolbar-1280-en-english.png",
+      "sha256": "3494524031cd71dd324e8c343d5f0c364ea782992ea71539588ba8c9de6dbf69"
+    },
+    {
+      "file": "chromium-reader-toolbar-1280-en-saved.png",
+      "sha256": "0d8399710f6fa1af64dbd6bb885b930a5cb0a7270ecb493f5a544523c83357ec"
+    },
+    {
+      "file": "firefox-reader-toolbar-1280-en-edition.png",
+      "sha256": "7ec25e3fff03bb535e0188f4c235abf4c0ea05c819b3188204d808019b2eecbd"
+    },
+    {
+      "file": "firefox-reader-toolbar-1280-en-english.png",
+      "sha256": "7807e1334fd785805c194dfdfda4194ba7c6f02b5b460243a5987cbc50ff0cfa"
+    },
+    {
+      "file": "firefox-reader-toolbar-1280-en-saved.png",
+      "sha256": "d635ad1c5b823b0b6bf521a68f7639954e63322ff3a17574d5f8396fd877f522"
+    },
+    {
+      "file": "webkit-reader-toolbar-1280-en-edition.png",
+      "sha256": "e5c51ddeb7a0703a84454ced87ca514d9b86531a1701d3fb13ed5d90484cdf5d"
+    },
+    {
+      "file": "webkit-reader-toolbar-1280-en-english.png",
+      "sha256": "a4aa8f14e3bf838e078cc9b14bc4973e4ba59dbac9586573a9ebcf6c96ccd2b2"
+    },
+    {
+      "file": "webkit-reader-toolbar-1280-en-saved.png",
+      "sha256": "ef0dbc2f6607c75e18dd7012295e6599cd80a3ed19054df622a0d86e8e6d7293"
+    },
+    {
+      "file": "chromium-reader-toolbar-320-ar-edition.png",
+      "sha256": "2e2f0dbc6c717d43d73c1e28e7725b7fe9994c8d99072310460a81688c28a077"
+    },
+    {
+      "file": "chromium-reader-toolbar-320-ar-english.png",
+      "sha256": "04bf38b9934ac1d9de7ba62c9c1d805b41cc18efe2c4d2eaf4925143107cbe3f"
+    },
+    {
+      "file": "chromium-reader-toolbar-320-ar-saved.png",
+      "sha256": "e0371b987d4603ab50657130130f183f9378593bd352041065f74908d092abb3"
+    },
+    {
+      "file": "firefox-reader-toolbar-320-ar-edition.png",
+      "sha256": "d5cba13ba6235c0a18acd4c29974be2b6baecfea8bfc23d53552922febd189dd"
+    },
+    {
+      "file": "firefox-reader-toolbar-320-ar-english.png",
+      "sha256": "9fd144c48b099ea4e408ad8f3f231bb44ad5caa41cd2d88967a461d2e41db633"
+    },
+    {
+      "file": "firefox-reader-toolbar-320-ar-saved.png",
+      "sha256": "c0d2258ed9db81fb4264e9631bb1b4fd6123d5511a34916b1f7cd8f958d05a32"
+    },
+    {
+      "file": "webkit-reader-toolbar-320-ar-edition.png",
+      "sha256": "be55c0a350179434be81783cddff446bc8ee6430f4bbb3a49ef560dd893b43e3"
+    },
+    {
+      "file": "webkit-reader-toolbar-320-ar-english.png",
+      "sha256": "51e63d12d0c149e5bb62cef4252bd93f5a7c1b7e547ce60c1c1d129ca3bd4acb"
+    },
+    {
+      "file": "webkit-reader-toolbar-320-ar-saved.png",
+      "sha256": "41047127e31a124544d56f943cbcae50fe6dd46fa9aaebfbc0e8ff0313592c68"
+    },
+    {
+      "file": "chromium-al-mukhtar-320.png",
+      "sha256": "14b8d6ea12e87f8854e45ce94882411a6556a80c428c680cd2bc464282fda75d"
+    },
+    {
+      "file": "chromium-al-wird-an-nabawi-320.png",
+      "sha256": "628d54f4713142040946be3651db6a2038ea519dabb16e3b9a220b88acc64677"
+    },
+    {
+      "file": "chromium-dalil-al-mutamir-full-320.png",
+      "sha256": "bea1a02f2714e5e5ac4a6d0aa494e9bf126f3cdb141b4990a671411c2ab81d59"
+    },
+    {
+      "file": "firefox-al-mukhtar-320.png",
+      "sha256": "d20009aacc537f0385954bd46725218e6047f98fc6d32685c5496c1dc9501b35"
+    },
+    {
+      "file": "firefox-al-wird-an-nabawi-320.png",
+      "sha256": "a65143537c9d52775c2d88d0be71de893d0c67af66392d81c30c1ae50a694938"
+    },
+    {
+      "file": "firefox-dalil-al-mutamir-full-320.png",
+      "sha256": "806dd538a6501eab05159056995919640422521b1444bb615a68c2b2ced8f2c8"
+    },
+    {
+      "file": "webkit-al-mukhtar-320.png",
+      "sha256": "cb1c352ed491d466fbc2f6fa6dde2adbfe8da970a6708e33774a32882570f325"
+    },
+    {
+      "file": "webkit-al-wird-an-nabawi-320.png",
+      "sha256": "fc5135881424923cb86190e1c527d946ea14d417a5622d1ecf03878289f1ab89"
+    },
+    {
+      "file": "webkit-dalil-al-mutamir-full-320.png",
+      "sha256": "adbe78d6bb1e6df68ced1b8b1830ae8712f589336d8208e490af9a486a05dd45"
+    },
+    {
+      "file": "chromium-al-mukhtar-1280.png",
+      "sha256": "c62fe2a1d9a23c7408059df3625e7b896f5d3523add46d8263e798439f38efb2"
+    },
+    {
+      "file": "chromium-al-wird-an-nabawi-1280.png",
+      "sha256": "57e8c62a904cc0c775db5ce699a603e19461ed30be56e2be02c70e2dfee85182"
+    },
+    {
+      "file": "chromium-dalil-al-mutamir-full-1280.png",
+      "sha256": "72138f719cc11f5eaea2e0b8ecbc98351b69d45700827ca6e1a715562783996a"
+    },
+    {
+      "file": "firefox-al-mukhtar-1280.png",
+      "sha256": "33f11e702b993a81e0d7cf0f1e3b549418c471e138b686d2938d5aa44e37e0d4"
+    },
+    {
+      "file": "firefox-al-wird-an-nabawi-1280.png",
+      "sha256": "254e7103ed8329e8a69aa711c462248276d4ae626cb481e1f2d55835fcd18285"
+    },
+    {
+      "file": "firefox-dalil-al-mutamir-full-1280.png",
+      "sha256": "5c96c45b5a0aab98eece4348b9e7f22e4b52aa69fbbe9fd1cb3c98f177ce2fac"
+    },
+    {
+      "file": "webkit-al-mukhtar-1280.png",
+      "sha256": "d358d5ec126abcd64127a91fde95a803607a4443df273c073fcadf0d3fa35167"
+    },
+    {
+      "file": "webkit-al-wird-an-nabawi-1280.png",
+      "sha256": "859e077bbaa3441a65bb4ca496d850eb512bca6caa960012ec8501b7aa0479d4"
+    },
+    {
+      "file": "webkit-dalil-al-mutamir-full-1280.png",
+      "sha256": "8bb630503158ae8b66d595f4a19b82cb487fa9b09b0e3beddbf1cb76a17a56d0"
+    },
+    {
+      "file": "chromium-al-mukhtar-390.png",
+      "sha256": "387086aa0d19a84832c66d2a4d92b80438a56e47b2e73dcdba6ba6e7bda3b6c4"
+    },
+    {
+      "file": "chromium-al-wird-an-nabawi-390.png",
+      "sha256": "0a5a0ad4a40d128f23294cd6e4dfc4f6334b732fd1207c0668e540c41253cfce"
+    },
+    {
+      "file": "chromium-dalil-al-mutamir-full-390.png",
+      "sha256": "068b9e3b780455c1b5deb568e4c33989574fffd4d061b4e8aee905b0e41858e6"
+    },
+    {
+      "file": "firefox-al-mukhtar-390.png",
+      "sha256": "a3094c9656aa3265035d6d063cb3d6030f1c11dd5a2a19905aabdccccb3797ec"
+    },
+    {
+      "file": "firefox-al-wird-an-nabawi-390.png",
+      "sha256": "35d21f1ec921b40c94c8e8d2272b25a41fce9aab914095c2e1b4bfe2a668d80e"
+    },
+    {
+      "file": "firefox-dalil-al-mutamir-full-390.png",
+      "sha256": "cc24d50989f82cf47fcfffb6d3534f90fb5f8d99119327d66a7b04a33d77c40b"
+    },
+    {
+      "file": "webkit-al-mukhtar-390.png",
+      "sha256": "1f56254865565161efe546828304625975784e0b86ce8ed014fa110e50e1e46c"
+    },
+    {
+      "file": "webkit-al-wird-an-nabawi-390.png",
+      "sha256": "1c4611de82fe7a9b80a4c88cda27f7377133e57f7c6d46636671e79941fe8d04"
+    },
+    {
+      "file": "webkit-dalil-al-mutamir-full-390.png",
+      "sha256": "dd5afe9f79287e2329d32407a44073c3f0dcab46c57a925c14b440711da4e6f7"
+    },
+    {
+      "file": "chromium-al-mukhtar-768.png",
+      "sha256": "03673bf4c5388d3ca08cbdf3183cf630eb4ed4468ee5cc727208749e978f88f7"
+    },
+    {
+      "file": "chromium-al-wird-an-nabawi-768.png",
+      "sha256": "9b51f398d749e87da78bb698990fd0f6d42815a125d25ee34acc8ba9a1dadb0b"
+    },
+    {
+      "file": "chromium-dalil-al-mutamir-full-768.png",
+      "sha256": "ac7a17cd7756e8d649357180dfab9951939c5288c8af883309df186fc2ef06dc"
+    },
+    {
+      "file": "firefox-al-mukhtar-768.png",
+      "sha256": "d7c0923bc5833fc77dfcb1d7e540d6b93a652f57155a25fc5c5562c0f24b36aa"
+    },
+    {
+      "file": "firefox-al-wird-an-nabawi-768.png",
+      "sha256": "27e7c6e5f8801a3349f614b1ec7ce017bebdeb1144d958bce241b4467b47f9d8"
+    },
+    {
+      "file": "firefox-dalil-al-mutamir-full-768.png",
+      "sha256": "a1b2b0413ee542299c50b903c8d2af8df7b45423b71f1b62d5bf9d4d43209f56"
+    },
+    {
+      "file": "webkit-al-mukhtar-768.png",
+      "sha256": "5d97b80c55b8f0daa8177b273c777413a73de8e301ca7fa25bbe172b4adc955f"
+    },
+    {
+      "file": "webkit-al-wird-an-nabawi-768.png",
+      "sha256": "a96c613d9906768c13c5cda3ccee4d2d0dd14b55082047ff5a553c2495c433be"
+    },
+    {
+      "file": "webkit-dalil-al-mutamir-full-768.png",
+      "sha256": "b5ddc4f0747e02b68ab8986cf1125d32f7379896b8e5e4751261c64274c4f669"
+    }
+  ]
+}

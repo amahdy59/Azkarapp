@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "platform": "Android 15 API 35 x86_64 emulator",
+  "viewport": "720x1280 320dpi",
+  "apkVersionCode": 5,
+  "apkSHA256": "ffb3a1af5677d679aec41299d0a5b62a58718a7c8b749dc8acd4451e61c14e56",
+  "fullNativeSuite": "5 passed, 14.927s",
+  "darkCapture": "1 passed, 9.097s",
+  "enlargedCapture": "1 passed, 7.861s",
+  "finalLightCapture": "1 passed, 7.099s",
+  "manualSequence": [
+    "24",
+    "Add 25",
+    "Undo 24",
+    "Add 25",
+    "PIN lock",
+    "Add 26 while secure keyguard showing",
+    "End",
+    "Restore 26"
+  ],
+  "physicalDeviceAcceptance": "pending",
+  "sourceContent": "Existing R05 catalogue and existing i18n titles; no text edits",
+  "deployment": "none"
+}

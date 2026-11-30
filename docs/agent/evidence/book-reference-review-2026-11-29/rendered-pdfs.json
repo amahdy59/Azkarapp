@@ -1,0 +1,149 @@
+[
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "7516c2201a7dedc26d587a3dbbb116f3c27963566fa3e195995ac289582ffb51",
+    "physicalPage": 1,
+    "sourceTarget": "cover",
+    "image": "al_mukhtar-light-cover.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "7516c2201a7dedc26d587a3dbbb116f3c27963566fa3e195995ac289582ffb51",
+    "physicalPage": 79,
+    "sourceTarget": "closing",
+    "image": "al_mukhtar-light-closing.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_light.pdf",
+    "sha256": "ba5bbb1539e2b7e32c4d3f41d5bebc1d3a24a19a4b7d8a347c14a2fa1e6786d2",
+    "physicalPage": 56,
+    "sourceTarget": 54,
+    "image": "al_wird_an_nabawi-light-54.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_light.pdf",
+    "sha256": "ba5bbb1539e2b7e32c4d3f41d5bebc1d3a24a19a4b7d8a347c14a2fa1e6786d2",
+    "physicalPage": 66,
+    "sourceTarget": 64,
+    "image": "al_wird_an_nabawi-light-64.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_light.pdf",
+    "sha256": "ba5bbb1539e2b7e32c4d3f41d5bebc1d3a24a19a4b7d8a347c14a2fa1e6786d2",
+    "physicalPage": 77,
+    "sourceTarget": 75,
+    "image": "al_wird_an_nabawi-light-75.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_light.pdf",
+    "sha256": "ba5bbb1539e2b7e32c4d3f41d5bebc1d3a24a19a4b7d8a347c14a2fa1e6786d2",
+    "physicalPage": 78,
+    "sourceTarget": "75-continuation",
+    "image": "al_wird_an_nabawi-light-75-continuation.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_light.pdf",
+    "sha256": "ba5bbb1539e2b7e32c4d3f41d5bebc1d3a24a19a4b7d8a347c14a2fa1e6786d2",
+    "physicalPage": 116,
+    "sourceTarget": 113,
+    "image": "al_wird_an_nabawi-light-113.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "2d0020503a15fac2583a13848f260772a4eaf60f050d6683596f6606dba4a29e",
+    "physicalPage": 1,
+    "sourceTarget": "cover",
+    "image": "al_mukhtar-dark-cover.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "2d0020503a15fac2583a13848f260772a4eaf60f050d6683596f6606dba4a29e",
+    "physicalPage": 79,
+    "sourceTarget": "closing",
+    "image": "al_mukhtar-dark-closing.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_dark.pdf",
+    "sha256": "f5e38939352f51098ba85e7a5f35d941c177e0a31854bfd10473664bc621967f",
+    "physicalPage": 56,
+    "sourceTarget": 54,
+    "image": "al_wird_an_nabawi-dark-54.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_dark.pdf",
+    "sha256": "f5e38939352f51098ba85e7a5f35d941c177e0a31854bfd10473664bc621967f",
+    "physicalPage": 66,
+    "sourceTarget": 64,
+    "image": "al_wird_an_nabawi-dark-64.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_dark.pdf",
+    "sha256": "f5e38939352f51098ba85e7a5f35d941c177e0a31854bfd10473664bc621967f",
+    "physicalPage": 77,
+    "sourceTarget": 75,
+    "image": "al_wird_an_nabawi-dark-75.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_dark.pdf",
+    "sha256": "f5e38939352f51098ba85e7a5f35d941c177e0a31854bfd10473664bc621967f",
+    "physicalPage": 78,
+    "sourceTarget": "75-continuation",
+    "image": "al_wird_an_nabawi-dark-75-continuation.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_dark.pdf",
+    "sha256": "f5e38939352f51098ba85e7a5f35d941c177e0a31854bfd10473664bc621967f",
+    "physicalPage": 116,
+    "sourceTarget": 113,
+    "image": "al_wird_an_nabawi-dark-113.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "087b938e9c88f38897b015aaf0c9c720272b468cb652ffd066baee210d944883",
+    "physicalPage": 1,
+    "sourceTarget": "cover",
+    "image": "al_mukhtar-navy-cover.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "087b938e9c88f38897b015aaf0c9c720272b468cb652ffd066baee210d944883",
+    "physicalPage": 79,
+    "sourceTarget": "closing",
+    "image": "al_mukhtar-navy-closing.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_navy.pdf",
+    "sha256": "857c4cfa91c8cc6d9ee1168ffbd5ed44663b844f6d3080dbe7fab2034eea4ce8",
+    "physicalPage": 56,
+    "sourceTarget": 54,
+    "image": "al_wird_an_nabawi-navy-54.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_navy.pdf",
+    "sha256": "857c4cfa91c8cc6d9ee1168ffbd5ed44663b844f6d3080dbe7fab2034eea4ce8",
+    "physicalPage": 66,
+    "sourceTarget": 64,
+    "image": "al_wird_an_nabawi-navy-64.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_navy.pdf",
+    "sha256": "857c4cfa91c8cc6d9ee1168ffbd5ed44663b844f6d3080dbe7fab2034eea4ce8",
+    "physicalPage": 77,
+    "sourceTarget": 75,
+    "image": "al_wird_an_nabawi-navy-75.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_navy.pdf",
+    "sha256": "857c4cfa91c8cc6d9ee1168ffbd5ed44663b844f6d3080dbe7fab2034eea4ce8",
+    "physicalPage": 78,
+    "sourceTarget": "75-continuation",
+    "image": "al_wird_an_nabawi-navy-75-continuation.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book3_al_wird_an_nabawi\\al_wird_an_nabawi_navy.pdf",
+    "sha256": "857c4cfa91c8cc6d9ee1168ffbd5ed44663b844f6d3080dbe7fab2034eea4ce8",
+    "physicalPage": 116,
+    "sourceTarget": 113,
+    "image": "al_wird_an_nabawi-navy-113.png"
+  }
+]

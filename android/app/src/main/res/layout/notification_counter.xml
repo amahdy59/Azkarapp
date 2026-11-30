@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/notification_content" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="2dp" android:paddingBottom="2dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/notification_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textStyle="bold" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" android:textDirection="firstStrong" />
+            <TextView android:id="@+id/notification_body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textSize="17sp" android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+                android:maxLines="3" android:ellipsize="end" android:textDirection="rtl" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="92dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical" android:gravity="center_horizontal">
+            <FrameLayout android:layout_width="80dp" android:layout_height="80dp">
+                <ImageView android:id="@+id/counter_ring" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/counter_count" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:textSize="26sp" android:textStyle="bold" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" android:textDirection="ltr" />
+            </FrameLayout>
+            <TextView android:id="@+id/counter_target" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:textSize="12sp" android:textAppearance="@style/TextAppearance.Compat.Notification" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
+        <Button android:id="@+id/counter_add" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:minWidth="48dp"
+            android:background="@drawable/notification_button" android:textColor="@color/notification_on_accent" android:textSize="20sp" android:textStyle="bold" android:textDirection="ltr" android:padding="0dp" />
+        <Button android:id="@+id/counter_undo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+            android:background="@android:color/transparent" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" android:textSize="14sp" android:textAllCaps="false" android:padding="0dp" />
+        <Button android:id="@+id/counter_end" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+            android:background="@android:color/transparent" android:textAppearance="@style/TextAppearance.Compat.Notification" android:textSize="14sp" android:textAllCaps="false" android:padding="0dp" />
+    </LinearLayout>
+</LinearLayout>

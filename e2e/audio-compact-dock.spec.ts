@@ -1,0 +1,192 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { t } from "../src/app/i18n";
+
+const scenarios = [
+  { name: "phone-ar-light", language: "ar", width: 390, height: 844, theme: "light", material: "solid", scale: 1 },
+  {
+    name: "phone-ar-midnight",
+    language: "ar",
+    width: 390,
+    height: 844,
+    theme: "midnight",
+    material: "glass",
+    scale: 1,
+  },
+  { name: "phone-en-light", language: "en", width: 390, height: 844, theme: "light", material: "solid", scale: 1 },
+  { name: "tablet-ar-dark", language: "ar", width: 834, height: 1112, theme: "dark", material: "glass", scale: 1 },
+  { name: "desktop-en-light", language: "en", width: 1440, height: 1000, theme: "light", material: "solid", scale: 1 },
+  {
+    name: "desktop-ar-midnight",
+    language: "ar",
+    width: 1440,
+    height: 1000,
+    theme: "midnight",
+    material: "glass",
+    scale: 1,
+  },
+  { name: "narrow-ar-200", language: "ar", width: 320, height: 700, theme: "light", material: "solid", scale: 2 },
+  { name: "narrow-en-200", language: "en", width: 320, height: 700, theme: "midnight", material: "glass", scale: 2 },
+] as const;
+
+for (const scenario of scenarios) {
+  test(`compact dock ${scenario.name} @cross-browser`, async ({ page }, info) => {
+    const { language } = scenario;
+    await page.setViewportSize(scenario);
+    await page.route(/\/__browser-test-api(?:\/|\?|$)/, (route) => route.abort());
+    await page.addInitScript((scenario) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: {
+            language: scenario.language,
+            themeMode: scenario.theme,
+            appMaterial: scenario.material,
+            reduceMotion: true,
+          },
+          profile: { isGuest: true },
+        }),
+      );
+      class CompactAudio extends EventTarget {
+        src = "";
+        currentTime = 0;
+        duration = 522;
+        volume = 1;
+        muted = false;
+        playbackRate = 1;
+        paused = true;
+        ended = false;
+        constructor() {
+          super();
+          Object.assign(window, { __compactAudio: this });
+        }
+        load() {
+          this.dispatchEvent(new Event("loadedmetadata"));
+          this.dispatchEvent(new Event("canplay"));
+        }
+        play() {
+          this.paused = false;
+          this.dispatchEvent(new Event("playing"));
+          return Promise.resolve();
+        }
+        pause() {
+          this.paused = true;
+          this.dispatchEvent(new Event("pause"));
+        }
+        removeAttribute() {
+          this.src = "";
+        }
+      }
+      Object.defineProperty(window, "Audio", { value: CompactAudio });
+    }, scenario);
+    await page.goto("/#/quran/562");
+    await expect(page.locator("[data-mushaf-line-content]").first()).toBeVisible();
+    const listen = page.getByTestId("mushaf-rail-listen");
+    if (await listen.isVisible()) await listen.click();
+    else {
+      await page.getByTestId("mushaf-more-actions").click();
+      await page.getByTestId("mushaf-quick-audio").click();
+    }
+    const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
+    await expect(player).toHaveAttribute("data-variant", "compact");
+    await page.evaluate(() => {
+      location.hash = "#/";
+    });
+    await expect(player).not.toHaveAttribute("data-reading-overlay", "true");
+    if (scenario.scale > 1)
+      await page.locator("html").evaluate((node) => {
+        node.style.fontSize = "32px";
+      });
+    await page.evaluate(() => {
+      const audio = (window as unknown as { __compactAudio: HTMLAudioElement }).__compactAudio;
+      audio.currentTime = 138;
+      audio.dispatchEvent(new Event("timeupdate"));
+    });
+
+    const previous = player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true });
+    const next = player.getByRole("button", { name: t(language, "audioPlayer.nextSurah"), exact: true });
+    await expect(previous).toBeEnabled();
+    await expect(next).toBeEnabled();
+    await expect(player.getByRole("button")).toHaveCount(5);
+    await expect(player.getByRole("slider")).toHaveCount(1);
+    await expect(player.locator(".audio-compact-meta")).not.toContainText(/\d/);
+    const chevronGap = await player.locator(".audio-compact-context").evaluate((node) => {
+      const names = node.querySelector(".audio-compact-names")!.getBoundingClientRect();
+      const chevron = node.querySelector(".audio-compact-chevron")!.getBoundingClientRect();
+      return Math.max(chevron.left - names.right, names.left - chevron.right);
+    });
+    expect(chevronGap).toBeLessThanOrEqual(8);
+
+    const geometry = await player.evaluate((node) => {
+      const row = node.querySelector(".audio-compact-row")!;
+      const identity = row.querySelector(".audio-compact-context")!.getBoundingClientRect();
+      const transport = row.querySelector(".audio-compact-transport")!.getBoundingClientRect();
+      const progress = node.querySelector(".audio-compact-progress")!.getBoundingClientRect();
+      const bounds = node.getBoundingClientRect();
+      const targets = Array.from(node.querySelectorAll("button, input")).map((target) => {
+        const box = target.getBoundingClientRect();
+        const center = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return {
+          width: box.width,
+          height: box.height,
+          inside: box.left >= bounds.left - 1 && box.right <= bounds.right + 1,
+          hit: target === center || target.contains(center),
+        };
+      });
+      return {
+        targets,
+        identityY: identity.y + identity.height / 2,
+        transportY: transport.y + transport.height / 2,
+        progressY: progress.y + progress.height / 2,
+        height: bounds.height,
+        overflow: node.scrollWidth - node.clientWidth,
+      };
+    });
+    for (const target of geometry.targets) {
+      expect(target.width).toBeGreaterThanOrEqual(44);
+      expect(target.height).toBeGreaterThanOrEqual(44);
+      expect(target.inside).toBe(true);
+      expect(target.hit).toBe(true);
+    }
+    expect(geometry.overflow).toBeLessThanOrEqual(1);
+    if (scenario.scale === 1) {
+      expect(Math.abs(geometry.identityY - geometry.transportY)).toBeLessThanOrEqual(1);
+      if (scenario.width === 390) expect(geometry.height).toBeLessThanOrEqual(120);
+      if (scenario.width >= 834) expect(Math.abs(geometry.identityY - geometry.progressY)).toBeLessThanOrEqual(1);
+    }
+    expect(Math.sign((await previous.boundingBox())!.x - (await next.boundingBox())!.x)).toBe(
+      language === "ar" ? 1 : -1,
+    );
+    const docOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(docOverflow).toBeLessThanOrEqual(1);
+    const results = await new AxeBuilder({ page })
+      .include(".floating-audio-player")
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    await page.screenshot({ path: info.outputPath(`${scenario.name}.png`), scale: "css" });
+    await player.screenshot({ path: info.outputPath(`${scenario.name}-dock.png`), scale: "css" });
+
+    await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
+    await next.click();
+    await expect(player.getByTestId("audio-compact-title")).not.toContainText(language === "ar" ? "الملك" : "Al-Mulk");
+    await expect(player.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true })).toBeVisible();
+    await previous.click();
+    await expect(player.getByTestId("audio-compact-title")).toContainText(language === "ar" ? "الملك" : "Al-Mulk");
+    const seek = player.getByRole("slider");
+    await seek.focus();
+    await page.keyboard.press("Home");
+    await expect(seek).toHaveValue("0");
+    await page.keyboard.press(language === "ar" ? "ArrowLeft" : "ArrowRight");
+    await expect(seek).toHaveValue("5");
+    const expand = player.getByTestId("reader-audio-expand");
+    await expand.focus();
+    await page.keyboard.press("Enter");
+    await expect(player).toHaveAttribute("data-variant", "expanded");
+    await page.keyboard.press("Escape");
+    await expect(expand).toBeFocused();
+    await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();
+    await expect(player).toHaveCount(0);
+  });
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_channel">تشغيل الصوت</string>
+    <string name="audio_play">تشغيل</string>
+    <string name="audio_pause">إيقاف مؤقت</string>
+    <string name="audio_previous">التسجيل السابق</string>
+    <string name="audio_next">التسجيل التالي</string>
+    <string name="audio_stop">إيقاف</string>
+</resources>

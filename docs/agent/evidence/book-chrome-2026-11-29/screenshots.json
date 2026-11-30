@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-29",
+  "kind": "actual-app-not-mockups",
+  "inputs": [
+    {
+      "file": "src/app/components/LearningReaderHeader.tsx",
+      "sha256": "b05a0594329fa28b9557be98514ecaf8a981d0588a59c4ad144ccb1daf8948fb"
+    },
+    {
+      "file": "src/app/components/LearningContents.tsx",
+      "sha256": "68330b58a301a65744bc1392043a94bd553e7eb3d275f227b67dc7fee4a75ca3"
+    },
+    {
+      "file": "src/app/screens/LearningReaderScreen.tsx",
+      "sha256": "f2d8ebfae70f48de5a123150ae52e26d9f1ffc223ec7651a6d875000c9ab6e8a"
+    },
+    {
+      "file": "src/app/screens/learn.css",
+      "sha256": "eabbd381d4cc636ba9c7416a535120dc5fea72bf9f33e29ff4d807084b83ae47"
+    },
+    {
+      "file": "src/app/i18n/learning.ts",
+      "sha256": "911b18f8d3e85bcdae60de041a31aa71d9aa6ed7aef6e6c2ac6a3401ae3456ac"
+    },
+    {
+      "file": "e2e/book-reader-toolbar.spec.ts",
+      "sha256": "3254fe9f8c78f4d63f91c6695c668bee7fc03a9f4f7514eb22d791f33192c7cb"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "reader-toolbar-390-ar-contents.png",
+      "sha256": "12a1215e097beaebae9f3e0acfde4724327710014125a0bc8348054b8239cb11",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-19570--and-stable-feedback-390-ar-desktop-chromium\\reader-toolbar-390-ar-contents.png"
+    },
+    {
+      "file": "reader-toolbar-390-ar-edition.png",
+      "sha256": "f17a52cc92a11ad5bf836eff5c530d6bdcff28780b489c632e0b038e21e9bc6f",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-19570--and-stable-feedback-390-ar-desktop-chromium\\reader-toolbar-390-ar-edition.png"
+    },
+    {
+      "file": "reader-toolbar-390-ar-saved.png",
+      "sha256": "b96c0c9fc4fe2e08cbd14b96ce3868170dfbbff704fee80ba734fc5910cf6ce8",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-19570--and-stable-feedback-390-ar-desktop-chromium\\reader-toolbar-390-ar-saved.png"
+    },
+    {
+      "file": "reader-toolbar-1280-ar-contents.png",
+      "sha256": "082fdd06f99c2d3c8da8aeb274b03635a7b8206ed305d97ce3b2ad85c40c8fed",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-23a21-and-stable-feedback-1280-ar-desktop-chromium\\reader-toolbar-1280-ar-contents.png"
+    },
+    {
+      "file": "reader-toolbar-1280-ar-edition.png",
+      "sha256": "42252c9cb6a97f8ffd36e167060e60eeb2884b95832dd092a8d1eb9bea965fea",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-23a21-and-stable-feedback-1280-ar-desktop-chromium\\reader-toolbar-1280-ar-edition.png"
+    },
+    {
+      "file": "reader-toolbar-1280-ar-saved.png",
+      "sha256": "6f22452438f05c75b93b22be1cc378707d44f00cadc91beca9b3eb2d1ec255d4",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-23a21-and-stable-feedback-1280-ar-desktop-chromium\\reader-toolbar-1280-ar-saved.png"
+    },
+    {
+      "file": "reader-toolbar-768-en-contents.png",
+      "sha256": "bcef375b953622d859d49f31c4b319b4839750b0845a4f21b64bc65457a120e2",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-51b79--and-stable-feedback-768-en-desktop-chromium\\reader-toolbar-768-en-contents.png"
+    },
+    {
+      "file": "reader-toolbar-768-en-edition.png",
+      "sha256": "ca0c4c95c0d6f998e3249ff8d5829abaa5881f4287262ca0a4752ab5dcdab288",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-51b79--and-stable-feedback-768-en-desktop-chromium\\reader-toolbar-768-en-edition.png"
+    },
+    {
+      "file": "reader-toolbar-768-en-saved.png",
+      "sha256": "ba6d436e482a26ec62f24ac0bde9a24df44d05fb530b7a562902b4fd47d3847a",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-51b79--and-stable-feedback-768-en-desktop-chromium\\reader-toolbar-768-en-saved.png"
+    },
+    {
+      "file": "reader-toolbar-1280-en-contents.png",
+      "sha256": "2a4787a4461d729f146282bffd1e09f373491250fe4cbd3e0daf7a0030d743eb",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-5a74c-and-stable-feedback-1280-en-desktop-chromium\\reader-toolbar-1280-en-contents.png"
+    },
+    {
+      "file": "reader-toolbar-1280-en-edition.png",
+      "sha256": "f6695cc4bf9972e88811db9be89bbb37a2d7cb67bbf83fe22bcc536f822a587f",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-5a74c-and-stable-feedback-1280-en-desktop-chromium\\reader-toolbar-1280-en-edition.png"
+    },
+    {
+      "file": "reader-toolbar-1280-en-saved.png",
+      "sha256": "ba4efd5b7e05311e9f31b28cb03188a7c958bb8ca92f337e2d43630df32c2995",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-5a74c-and-stable-feedback-1280-en-desktop-chromium\\reader-toolbar-1280-en-saved.png"
+    },
+    {
+      "file": "reader-toolbar-320-en-contents.png",
+      "sha256": "211e5d077fda1448dd85905f692e3f74273d7d735db3cf2d9f02e331c0ed1ce5",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-e402b--and-stable-feedback-320-en-desktop-chromium\\reader-toolbar-320-en-contents.png"
+    },
+    {
+      "file": "reader-toolbar-320-en-edition.png",
+      "sha256": "589238c2c2d6f0e6e15fe187fb173fc5288e9a5ceb277f79e2b53b54ba39f190",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-e402b--and-stable-feedback-320-en-desktop-chromium\\reader-toolbar-320-en-edition.png"
+    },
+    {
+      "file": "reader-toolbar-320-en-saved.png",
+      "sha256": "9e392de93672a8470749c2881907cfcc23f8aa5b2d7fcb4d8fd945985c264edb",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-e402b--and-stable-feedback-320-en-desktop-chromium\\reader-toolbar-320-en-saved.png"
+    },
+    {
+      "file": "reader-toolbar-320-ar-contents.png",
+      "sha256": "9e6a65375a44c164c509ad6ddb228958ed2f44a40207adf3525e3e5b06216cbb",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-f6a2d--and-stable-feedback-320-ar-desktop-chromium\\reader-toolbar-320-ar-contents.png"
+    },
+    {
+      "file": "reader-toolbar-320-ar-edition.png",
+      "sha256": "652a2c7bd19cbfbc9c36ca6fa5f6e82e1b3760995bc38037c7cb0d566f47e27a",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-f6a2d--and-stable-feedback-320-ar-desktop-chromium\\reader-toolbar-320-ar-edition.png"
+    },
+    {
+      "file": "reader-toolbar-320-ar-saved.png",
+      "sha256": "98a59d8e0844bf405068fcf14b859fabd24a767e9f368a8a4799abe8897f9407",
+      "engine": "Chromium",
+      "source": "output\\book-index-final-capture-20261129\\book-reader-toolbar--cross-f6a2d--and-stable-feedback-320-ar-desktop-chromium\\reader-toolbar-320-ar-saved.png"
+    }
+  ]
+}

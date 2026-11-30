@@ -1,0 +1,74 @@
+[
+  {
+    "capture": "phone-ar-reciter-choices.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-77a2b-s-ar-390-Abdullah-Al-Juhani-desktop-chromium/reciter-choices.png",
+    "method": "Real Al-Ikhlas original, verified cache hash and matching persisted timing; pointer acquisition with keyboard offline recovery",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "phone-ar-saved-recitation.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-b1569--downloads-ar-390-Ali-Jaber-desktop-chromium/saved-recitation.png",
+    "method": "Real Al-Ikhlas original, verified cache hash and matching persisted timing; pointer acquisition with keyboard offline recovery",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "desktop-en-reciter-choices.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-29c30--en-1440-Abdullah-Al-Juhani-desktop-chromium/reciter-choices.png",
+    "method": "Real Al-Ikhlas original, verified cache hash and matching persisted timing; pointer acquisition with keyboard offline recovery",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "desktop-en-saved-recitation.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-35588-downloads-en-1440-Ali-Jaber-desktop-chromium/saved-recitation.png",
+    "method": "Real Al-Ikhlas original, verified cache hash and matching persisted timing; pointer acquisition with keyboard offline recovery",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "narrow-en-200-reciter-choices.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-9594f-s-en-320-Abdullah-Al-Juhani-desktop-chromium/reciter-choices.png",
+    "method": "Real Al-Ikhlas original, verified cache hash and matching persisted timing; pointer acquisition with keyboard offline recovery",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "narrow-en-200-saved-recitation.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-e2103--downloads-en-320-Ali-Jaber-desktop-chromium/saved-recitation.png",
+    "method": "Real Al-Ikhlas original, verified cache hash and matching persisted timing; pointer acquisition with keyboard offline recovery",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "juhani-highlighted-reciter.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-cfc17-ting-for-Abdullah-Al-Juhani-desktop-chromium/highlighted-reciter.png",
+    "method": "Controlled media clock at exact-file word boundary; no acoustic/human approval claimed",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "baleela-highlighted-reciter.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-33645-lighting-for-Bandar-Baleela-desktop-chromium/highlighted-reciter.png",
+    "method": "Controlled media clock at exact-file word boundary; no acoustic/human approval claimed",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "jaber-highlighted-reciter.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-38694--highlighting-for-Ali-Jaber-desktop-chromium/highlighted-reciter.png",
+    "method": "Controlled media clock at exact-file word boundary; no acoustic/human approval claimed",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "narrow-ar-200-accessible-picker.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-2b5c0-icker-geometry-ar-320-solid-desktop-chromium/protected-picker.png",
+    "method": "Picker bounds, opaque surface, hit testing, target and focus checks",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "tablet-ar-glass-picker.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-0d6cb-icker-geometry-ar-820-glass-desktop-chromium/protected-picker.png",
+    "method": "Picker bounds, opaque surface, hit testing, target and focus checks",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  },
+  {
+    "capture": "tablet-en-solid-picker.png",
+    "source": "output/playwright/haram-reciters/verified-local/audio-haram-downloads--cro-0b408-icker-geometry-en-820-solid-desktop-chromium/protected-picker.png",
+    "method": "Picker bounds, opaque surface, hit testing, target and focus checks",
+    "catalogue": "Post-cancellation-fix app; 342 hosted originals; no image edits"
+  }
+]
