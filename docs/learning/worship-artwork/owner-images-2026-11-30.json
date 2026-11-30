@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "sourceDirectory": "C:\\Users\\AhmedMahdy\\Downloads\\prayer images",
+  "ownerStatement": "Yes, I created them and authorize app publication",
+  "visibleEyesAllowed": true,
+  "independentTeachingReview": "pending",
+  "generatedOrigin": "owner-supplied files named ChatGPT Image; no real-photo or named-person endorsement inferred",
+  "images": [
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_36 PM-1.png",
+      "bytes": 2182416,
+      "sha256": "44de1fbd3a0fabd917462d65884a55d31f8981f1aa87b282313991cf5668a0fa",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_38 PM-2.png",
+      "bytes": 2134983,
+      "sha256": "345e401dbcc269f4faadd82f08d2d9c15dde7ac2b81fe9e02e126d08704e0429",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_39 PM-3.png",
+      "bytes": 2141057,
+      "sha256": "408f623e0bec4626e96c0c1f064bc0268a689b914b9b5214780fda6b889e4a41",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_41 PM-4.png",
+      "bytes": 2251784,
+      "sha256": "f22b66ccb3b9b9bd269368630e6115bdc6d15c6aaff4192db46d1395b04967b7",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_43 PM-5.png",
+      "bytes": 2051823,
+      "sha256": "be0568972ae6b1d90b077cdeb9a983c77f4e787c525a554385f1c34b1339a27d",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_45 PM-6.png",
+      "bytes": 2222500,
+      "sha256": "30470741661d400796e3d4df111394e2a5a0830454b7b31fed63d90be724f6a3",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_46 PM-7.png",
+      "bytes": 2348672,
+      "sha256": "1d6bc7017f5fbce06834816f8f84f50d6c4f9fffec0943160b279c5b81799318",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_48 PM-8.png",
+      "bytes": 2279793,
+      "sha256": "02568970e9230d8e4b279580c61659cac4b20fd84d6447cb6a927910943d39cc",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_50 PM-9.png",
+      "bytes": 2306556,
+      "sha256": "535904eca708bd2ea2d6488ec2a8449f4b16109c2557b3ea339fb01dfe450496",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    },
+    {
+      "file": "ChatGPT Image Nov 29, 2026, 11_47_52 PM-10.png",
+      "bytes": 2182710,
+      "sha256": "468c3d53a162f5b09f1492c6c7898ffd7717a4007bddf667848849f2658919f0",
+      "width": 1086,
+      "height": 1448,
+      "status": "visually-inspected-not-teaching-approved"
+    }
+  ]
+}

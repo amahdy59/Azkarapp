@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-27",
+  "status": "visual-references-only",
+  "ownerDirection": "Replace cartoonish clay graphics with photographic references for now; maintain no visible eyes and modest presentation.",
+  "productionAssetsChanged": false,
+  "paidGenerationSubmitted": false,
+  "references": [
+    {
+      "id": "wudu-arm-framing",
+      "sourcePage": "https://lifeinsaudiarabia.net/procedure-to-perform-wudu-ablution/",
+      "imageUrl": "https://lifeinsaudiarabia.net/wp-content/uploads/2015/03/1228-How-to-Perform-Wudu-Ablution-5.jpg",
+      "visibleCredit": "EDC / edc.org.kw",
+      "purpose": "Close framing makes the forearm and elbow visible while eyes remain outside the frame.",
+      "inspected": true,
+      "approvedAsTeachingAsset": false
+    },
+    {
+      "id": "prayer-rear-framing",
+      "sourcePage": "https://unsplash.com/photos/man-praying-on-a-red-carpet-in-a-mosque-g5pA3E3c8HY",
+      "imageUrl": "https://images.unsplash.com/photo-1757035310029-480105c0096f?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+      "photographer": "Alim",
+      "purpose": "Rear camera angle, natural material and light; the supplication scene is a framing reference, not a checked lesson posture.",
+      "inspected": true,
+      "approvedAsTeachingAsset": false
+    }
+  ]
+}

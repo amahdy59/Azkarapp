@@ -15,17 +15,21 @@ import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import "./learn.css";
+import { WorshipGuideCards } from "../components/WorshipGuideCards";
+import type { WorshipGuideId } from "../learning/worshipIdentity";
 
 export function LearnScreen({
   language,
   direction,
   onBack,
   onOpenResource,
+  onOpenGuide,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
   onBack: () => void;
   onOpenResource: (id: LearningResourceId, unitId?: string, contentLanguage?: LearningLanguage) => void;
+  onOpenGuide: (id: WorshipGuideId, stageId?: string) => void;
 }) {
   const state = useLearningState();
   const editions = useMemo(() => learningEditions(language), [language]);
@@ -54,6 +58,7 @@ export function LearnScreen({
           elevateOnScroll={false}
           style={{ position: "static", paddingInline: 0 }}
         />
+        <WorshipGuideCards language={language} onOpen={onOpenGuide} />
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 id="learn-books-title" className="text-title font-bold">

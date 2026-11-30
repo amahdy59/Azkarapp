@@ -1,3 +1,7 @@
+## Cinematic worship-learning candidate — local 2026-11-27
+
+The accepted generated style replaces the unaccepted procedural scene. `worshipArtwork.json` pins 17 WebP assets, intrinsic dimensions, bilingual alternatives and bounded detail focus; `worshipArtwork.ts` explicitly maps all 33 stages. The shared image component owns only transient full/detail/loading/error state. Routes, normalized device-only continuation and single-controller learning audio remain in their existing owners. Three.js and its types/chunks are removed. Originals and prompt/hash provenance stay in `design-sources/worship-learning` and `docs/learning/worship-artwork`; optional immutable WebP bytes use the existing local learning-asset middleware. No image is mirrored in RTL or installed with ordinary production while this guide is gated. Image/pose/source review is recorded separately from owner style approval. See the cinematic phase and report.
+
 ## Quran/Progress clarity — local 2026-11-26
 
 Progress keeps normalized facts, existing date boundaries and Settings export. Fixed summaries and heatmap own Overview; Trends owns automatic charts, contextual prayer/routine details and explicit Friday/individual-zikr history. Removed garden presentation does not delete shared domain logic or records. Quran reuses all plan/reading callbacks with one weekly presentation.

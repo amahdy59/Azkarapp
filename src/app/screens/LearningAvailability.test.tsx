@@ -72,7 +72,9 @@ it("shows useful empty catalogue and download recovery without save/open actions
   vi.mocked(learningCatalogue).mockReturnValueOnce([]);
   vi.mocked(allLearningEditions).mockReturnValueOnce([]);
   const open = vi.fn();
-  const view = render(<LearnScreen language="en" direction="ltr" onBack={vi.fn()} onOpenResource={open} />);
+  const view = render(
+    <LearnScreen language="en" direction="ltr" onBack={vi.fn()} onOpenResource={open} onOpenGuide={vi.fn()} />,
+  );
   expect(screen.getByText("No books are available in this release yet.")).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Read book" })).not.toBeInTheDocument();
   expect(open).not.toHaveBeenCalled();

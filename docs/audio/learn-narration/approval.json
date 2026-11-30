@@ -1,0 +1,12 @@
+{
+  "scriptId": "learn-audio-ar-2026-11-27-v2",
+  "approvedBy": "repository-owner",
+  "approvedAt": "2026-11-27",
+  "scope": "Revised Arabic text, local interactive implementation and audio production/immutable R2 hosting",
+  "voiceSelectionDelegated": true,
+  "freeModelAuthorized": "heygen-voice-1-turbo-free",
+  "independentScholarlyReviewCompleted": false,
+  "poseReviewCompleted": false,
+  "recordingListeningReviewCompleted": false,
+  "applicationPublicationApproved": false
+}
