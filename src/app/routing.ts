@@ -18,6 +18,7 @@ import { CATEGORIES } from "./content/categories";
 import { isPrayerName } from "./content/prayerTimes";
 import type { CategoryId, PrayerName, RoutineMode, View } from "./types";
 import type { LearningResourceId } from "./learning/types";
+import { isWorshipGuide, isWorshipStage, type WorshipGuideId } from "./learning/worshipIdentity";
 
 export type LibraryRouteSection = "collections" | "saved";
 export type ProgressRoutePeriod = "day" | "week" | "month" | "year" | "last30";
@@ -52,6 +53,8 @@ export interface RouteState {
   learningResourceId?: LearningResourceId;
   learningUnitId?: string;
   learningLanguage?: "ar" | "en";
+  guideId?: WorshipGuideId;
+  guideStageId?: string;
   progressPeriod?: ProgressRoutePeriod;
   settingsPanel?: SettingsRoutePanel;
   /** Temporary reading context for shared links; never a persisted preference. */
@@ -101,6 +104,9 @@ export function routeToHash(route: RouteState): string | null {
   const suffix = context.size ? `?${context}` : "";
 
   if (view === "library") return librarySection === "saved" ? "#/azkar/saved" : "#/azkar";
+  if (view === "learning_guide" && route.guideId) {
+    return `#/learn/guides/${route.guideId}${route.guideStageId ? `/${route.guideStageId}` : ""}`;
+  }
   if (view === "learning_reader" && route.learningResourceId) {
     return `#/learn/${route.learningResourceId}${route.learningUnitId ? `/${route.learningUnitId}` : ""}${route.learningLanguage === "en" ? "?lang=en" : ""}`;
   }
@@ -153,6 +159,12 @@ export function parseHash(hash: string): RouteState | null {
   const path = raw.startsWith("/") ? raw : `/${raw}`;
   const segments = path.split("/").filter(Boolean);
 
+  if (segments[0] === "learn" && segments[1] === "guides") {
+    const guideId = segments[2];
+    if (!isWorshipGuide(guideId) || segments.length > 4 || (segments[3] && !isWorshipStage(guideId, segments[3])))
+      return null;
+    return { view: "learning_guide", guideId, ...(segments[3] ? { guideStageId: segments[3] } : {}) };
+  }
   if (segments[0] === "learn" && segments.length >= 2) {
     const resourceId = segments[1];
     if (

@@ -1,0 +1,377 @@
+.worship-hub {
+  padding-block: 1.5rem 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.worship-eyebrow {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  font-weight: 600;
+}
+.worship-guide-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.worship-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+}
+.worship-guide-card > button {
+  margin-block-start: auto;
+}
+.worship-cover {
+  aspect-ratio: 3 / 2;
+  border-radius: 1rem;
+  background: #eee9df;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.worship-cover img {
+  inline-size: 100%;
+  height: 100%;
+  max-inline-size: 100%;
+}
+.worship-page {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: 1rem var(--space-page, 1.25rem) 2rem;
+}
+.worship-topline,
+.worship-heading,
+.worship-stage-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.worship-heading {
+  margin-block: 1.5rem 1rem;
+}
+.worship-heading h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.worship-audience {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.worship-audience label {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-radius: 0.75rem;
+}
+.worship-audience label:has(input:checked) {
+  background: var(--background);
+  box-shadow: 0 1px 4px #0001;
+}
+.worship-audience input {
+  accent-color: var(--primary);
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.worship-audience label:focus-within {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.worship-review-notice {
+  padding-block: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.worship-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-block-end: 1px solid var(--border);
+  margin-block-end: 1.5rem;
+  padding-block: 0.5rem;
+}
+.worship-tabs > button {
+  flex: 1;
+}
+.worship-tabs [aria-current] {
+  color: var(--primary);
+  background: var(--muted);
+  box-shadow: inset 0 -2px var(--primary);
+}
+.worship-progress {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.worship-progress progress {
+  margin-inline-start: auto;
+  width: min(40%, 12rem);
+  height: 5px;
+  appearance: none;
+  border: 0;
+  border-radius: 5px;
+  background: var(--muted);
+  accent-color: var(--primary);
+}
+.worship-progress progress::-webkit-progress-bar {
+  background: var(--muted);
+  border-radius: 5px;
+}
+.worship-progress progress::-webkit-progress-value {
+  background: var(--primary);
+  border-radius: 5px;
+}
+.worship-stage-title {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.7;
+  margin-block: 0.75rem 1.25rem;
+  outline-offset: 0.4rem;
+}
+.worship-lesson-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+.worship-visual {
+  min-width: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.worship-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #eee9df;
+  border-radius: 1.5rem;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border);
+}
+.worship-image-wrap img {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+.worship-image-wrap.is-text {
+  aspect-ratio: auto;
+}
+.worship-image-wrap.is-text .worship-image-recovery {
+  position: relative;
+  overflow: visible;
+}
+.worship-image-caption {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+.worship-image-recovery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--card);
+  color: var(--foreground);
+  text-align: center;
+  overflow-y: auto;
+}
+.worship-visual[data-still] img,
+.reduce-motion .worship-visual img {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .worship-visual img {
+    transition: none;
+  }
+}
+.worship-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  background: var(--muted);
+  border-radius: 1rem;
+  padding: 0.2rem;
+}
+.worship-segmented [aria-pressed="true"] {
+  background: var(--background);
+  color: var(--primary);
+  box-shadow: 0 1px 4px #0002;
+}
+.worship-instruction {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 1.5rem;
+  min-inline-size: 0;
+}
+.worship-explanation {
+  font-size: 1.125rem;
+  line-height: 2.15;
+  margin-block-start: 0.5rem;
+  white-space: pre-line;
+}
+.worship-sacred {
+  font-size: 1.25rem;
+  line-height: 2.2;
+  white-space: pre-line;
+}
+.worship-words {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.worship-audio-pending {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  padding-block-start: 0.75rem;
+}
+.worship-child-hint {
+  background: var(--muted);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  line-height: 1.8;
+}
+.worship-stage-navigation {
+  margin-block: 1.5rem;
+}
+.worship-stage-navigation > button {
+  flex: 1 1 10rem;
+  max-inline-size: 24rem;
+}
+.worship-local-notice {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  margin-block-start: 1.5rem;
+  line-height: 1.8;
+}
+.worship-source-link {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--primary);
+}
+.worship-source-link:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+html[data-app-material-resolved="glass"]:not(.high-contrast) :is(.worship-instruction, .worship-image-recovery) {
+  background: var(--on-media-surface);
+}
+.worship-practice {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}
+.worship-order-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 1rem;
+}
+.worship-order-card > span:nth-child(2) {
+  min-inline-size: min(9rem, 100%);
+}
+.worship-step-thumbnail {
+  inline-size: 4.5rem;
+  block-size: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  object-fit: contain;
+  background: #eee9df;
+}
+.worship-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  background: var(--muted);
+  color: var(--foreground);
+  border-radius: 50%;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+.worship-feedback {
+  min-block-size: 2rem;
+  line-height: 1.8;
+}
+.worship-step-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.worship-step-list button {
+  inline-size: 100%;
+  justify-content: start;
+  text-align: start;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+}
+.worship-step-list [aria-current] {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+@media (max-width: 700px) {
+  .worship-guide-cards,
+  .worship-lesson-grid,
+  .worship-step-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .worship-page {
+    padding-inline: 1rem;
+  }
+  .worship-instruction {
+    padding: 1rem;
+  }
+  .worship-topline > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    max-inline-size: 50%;
+  }
+}
+@media (forced-colors: active) {
+  .worship-tabs [aria-current],
+  .worship-step-list [aria-current],
+  .worship-segmented [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

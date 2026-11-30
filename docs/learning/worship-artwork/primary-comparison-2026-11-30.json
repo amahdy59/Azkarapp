@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "reviewer": "coding-agent",
+  "status": "scoped-primary-display-comparison-independent-teaching-review-pending",
+  "scriptId": "learn-audio-ar-2026-11-27-v2",
+  "method": "Read displayed Arabic reports at the exact URLs and compare with these bound teaching clips. Source parallels and stated limitations are explicit. No posture or pronunciation acceptance inferred.",
+  "checks": [
+    {
+      "sourceId": "b735",
+      "url": "https://sunnah.com/bukhari:735",
+      "stageIds": ["p01", "p05", "p06"],
+      "disposition": "Arabic supports raising hands to shoulder level at opening, bowing and rising; it does not establish hand anatomy from a still or require the same raising in prostration."
+    },
+    {
+      "sourceId": "b740",
+      "url": "https://sunnah.com/bukhari:740",
+      "stageIds": ["p02"],
+      "disposition": "Arabic specifies right hand on left forearm; the concise script retains right over left. It does not specify exact chest height or certify the partly obscured supplied grip."
+    },
+    {
+      "sourceId": "b757",
+      "url": "https://sunnah.com/bukhari:757",
+      "stageIds": ["p00", "p03"],
+      "disposition": "Arabic supports takbir, Quran recitation and settled positions but this route does not explicitly mention Qibla. Corrected its misleading source title and preparation binding to the separately checked 6251."
+    },
+    {
+      "sourceId": "b6251",
+      "url": "https://sunnah.com/bukhari:6251",
+      "stageIds": ["p00", "p01"],
+      "disposition": "Arabic explicitly includes thorough ablution, facing Qibla and then takbir. Added this precise source to preparation and opening, preserving every spoken-text byte and transcript hash."
+    },
+    {
+      "sourceId": "b776",
+      "url": "https://sunnah.com/bukhari:776",
+      "stageIds": ["p04", "p10", "p16"],
+      "disposition": "Arabic distinguishes Fatihah plus another surah in the first two from Fatihah in the latter two of Zuhr; it describes Asr and Fajr too. The chosen Ikhlas example is editorial and not a unique requirement of this report."
+    },
+    {
+      "sourceId": "b780",
+      "url": "https://sunnah.com/bukhari:780",
+      "stageIds": ["p04"],
+      "disposition": "Arabic supports Amin and includes congregational timing context. The individual-prayer lesson does not claim its separate Ikhlas example or all detailed timing rules come from this report."
+    },
+    {
+      "sourceId": "b795",
+      "url": "https://sunnah.com/bukhari:795",
+      "stageIds": ["p05", "p06", "p07", "p09", "p10"],
+      "disposition": "Arabic includes Allahumma in its praise formula, unlike 735’s selected variant. Keep the selected clip route distinct and do not silently combine variants or convert the route’s compressed movement description into extra takbir at rising from bowing."
+    },
+    {
+      "sourceId": "b812",
+      "url": "https://sunnah.com/bukhari:812",
+      "stageIds": ["p07"],
+      "disposition": "Arabic supports forehead with indicated nose, both hands, knees and ends of both feet. Supports teaching contacts; a side-view still alone does not prove all far-side contacts."
+    },
+    {
+      "sourceId": "m397",
+      "url": "https://sunnah.com/muslim:397a",
+      "stageIds": ["p05", "p06", "p07", "p08", "p09", "p18"],
+      "disposition": "Arabic requires settled bowing, standing erect, settled prostration and settled sitting. This route does not give a numeric duration or independently prove the Qibla preparation claim."
+    },
+    {
+      "sourceId": "b162",
+      "url": "https://sunnah.com/bukhari:162",
+      "stageIds": ["w04"],
+      "disposition": "Arabic distinguishes bringing water into the nose and expelling it. The fasting qualification remains supported by separately cited routes rather than being ascribed to this report."
+    },
+    {
+      "sourceId": "b157",
+      "url": "https://sunnah.com/bukhari:157",
+      "stageIds": ["w13"],
+      "disposition": "Arabic records washing once; preserve this alternative without treating the three-wash demonstration as mandatory."
+    },
+    {
+      "sourceId": "b158",
+      "url": "https://sunnah.com/bukhari:158",
+      "stageIds": ["w13"],
+      "disposition": "Arabic records washing twice; preserve this alternative separately from once and three times."
+    }
+  ],
+  "clipBindings": [
+    {
+      "id": "say-opening-bukhari-744",
+      "transcriptSha256": "7541c629303f7af467a8c627da5686170678b2e70795ea7f134264401fe1ae5d",
+      "sourceIds": ["b744"]
+    },
+    {
+      "id": "say-in-prayer-ruku-tasbih",
+      "transcriptSha256": "37c9aff1a135fbfcd877a2e96a232c797c83f76104fb2bd223da2a2a2c5f2051",
+      "sourceIds": ["h33"]
+    },
+    {
+      "id": "say-in-prayer-rising-praise",
+      "transcriptSha256": "2138a66bd2e3b26b919bfa8307d3564a0e99bf2796f7409b4efec1d4af18117f",
+      "sourceIds": ["b795", "b735"]
+    },
+    {
+      "id": "say-in-prayer-sujud-tasbih",
+      "transcriptSha256": "b0b3b81c534cc2b09d7179e40d22c2d1fd36910f99c6c5e6e6fcd7117f3f1b9d",
+      "sourceIds": ["h41"]
+    },
+    {
+      "id": "say-in-prayer-between-prostrations-brief",
+      "transcriptSha256": "255d2520ab7b5e12686049f872278e306bb3fb2ec241b2036497691bb0097a87",
+      "sourceIds": ["ad874"]
+    },
+    {
+      "id": "say-takbir",
+      "transcriptSha256": "0f55d2e0475912f34c3a5198ed454c3525e63b40cbc2dddd9ca3d6eda3f69b68",
+      "sourceIds": ["m498", "b795"]
+    },
+    {
+      "id": "say-refuge-before-reading",
+      "transcriptSha256": "2f94e22a8ce609aa71feca88ae048a9b87b55c984e3d5224bf95dafa6df44a14",
+      "sourceIds": ["q16-98", "guide"]
+    },
+    {
+      "id": "say-amin",
+      "transcriptSha256": "f19e4d9f0c371311d4512dad1c660fbc568468d61f1af83b384e70734d7b51ca",
+      "sourceIds": ["b780"]
+    },
+    {
+      "id": "quran-1",
+      "transcriptSha256": "2ba2195e4abc07d8551ba06ed4df0b956322f5106c777ff3bee0bdc805a0810a",
+      "sourceIds": []
+    },
+    {
+      "id": "quran-112",
+      "transcriptSha256": "d7e6b7a6e7e349b372b2d24b5f240a2af4e8eb0e7f67bfb103db0cde5d77c94b",
+      "sourceIds": []
+    },
+    {
+      "id": "w04-explain",
+      "transcriptSha256": "81f3ef1850e8be42d785ff84fc319a24233b6b3a5947defa98af36480fe36b7d",
+      "sourceIds": ["b162", "ad142", "t788", "fiqh-istinshaq"]
+    },
+    {
+      "id": "w13-explain",
+      "transcriptSha256": "5a47b7b0180a41855de1b82a9c483220314146ec1ac66ee659334e8a5c5683fd",
+      "sourceIds": ["b157", "b158", "b159", "wudu-guide"]
+    },
+    {
+      "id": "p00-explain",
+      "transcriptSha256": "6fba387c21869c489a81567e0c37b5ff76f69d70f4c1737fd6ddd838aa20c160",
+      "sourceIds": ["q4-103", "b6251", "b1", "guide"]
+    },
+    {
+      "id": "p01-explain",
+      "transcriptSha256": "b3bbc249f58421b36bfb4f98c3ed711cbe5d23d27008eaeaa206b62ea33668a0",
+      "sourceIds": ["b735", "m498", "b6251"]
+    },
+    {
+      "id": "p02-explain",
+      "transcriptSha256": "45924165f58bb46ac8b2bd23936ec9336d05c3c47bf9efd223ccf48f15732b93",
+      "sourceIds": ["b740", "b744"]
+    },
+    {
+      "id": "p03-explain",
+      "transcriptSha256": "272954e363818e9bbeef5f0de6127c38ffbfd630f21f84f74d47f47e10452156",
+      "sourceIds": ["q16-98", "b757", "guide"]
+    },
+    {
+      "id": "p04-explain",
+      "transcriptSha256": "eb59d4436ca778c6259415a7170cb62fd9921f8bc92933a2be3429de1c6ed63e",
+      "sourceIds": ["b780", "b776"]
+    },
+    {
+      "id": "p05-explain",
+      "transcriptSha256": "0b7905f7616be2dafb66b3357d76e09ee324a9dec8ddd3aa16ebc485ddb0a11a",
+      "sourceIds": ["b735", "b828", "m498", "m397", "b795"]
+    },
+    {
+      "id": "p06-explain",
+      "transcriptSha256": "b83adc76c5ddfe770770eabc824861fdd6706c335225ae5e7a85c35206af2dab",
+      "sourceIds": ["b735", "b795", "m397"]
+    },
+    {
+      "id": "p07-explain",
+      "transcriptSha256": "7f7032164ed8a3662978e2d6b447a63cb9486f8b3443a052cf50f0609ea3862d",
+      "sourceIds": ["b812", "m397", "b795"]
+    },
+    {
+      "id": "p08-explain",
+      "transcriptSha256": "6f47dbc5cbe05fa52968600927d79577a5e267ca09d6bea90a4fd5015c3a7a31",
+      "sourceIds": ["b795", "m397", "m498", "ad874"]
+    },
+    {
+      "id": "p09-explain",
+      "transcriptSha256": "e28b65b882cd00b29f8270d3f146db536ab23c82c23829d02d40aefa92c61201",
+      "sourceIds": ["b795", "m397", "m498"]
+    },
+    {
+      "id": "p10-explain",
+      "transcriptSha256": "d64aa06db98c8623196524abce0d23ccfbdec4389fc6fe2b3c36f3ddeee6887f",
+      "sourceIds": ["b795", "b776", "m498"]
+    },
+    {
+      "id": "p16-explain",
+      "transcriptSha256": "643ef3c6cb7d116ab382d2e4bc7a160d6e00c057582bd737220e31dc82364bac",
+      "sourceIds": ["b776", "guide"]
+    },
+    {
+      "id": "p18-explain",
+      "transcriptSha256": "1098921941bd7ef6e5b2bba96fb930ab85028fc0fd61e8b75d8384b400517a60",
+      "sourceIds": ["m397", "m498"]
+    }
+  ]
+}

@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 export const FEATURE_SPECS = {
   learning: [
     "books-audio-responsive.spec.ts",
+
+    "worship-learning.spec.ts",
     "home-learning-entry.spec.ts",
     "learning-library.spec.ts",
     "learning-production.spec.ts",

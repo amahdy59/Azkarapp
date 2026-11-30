@@ -134,6 +134,8 @@ export interface PlaybackPlan {
     category: CategoryId;
     routineMode: RoutineMode;
     source: "single" | "section" | "full-session";
+    /** Listening for instruction must never mark devotional completion. */
+    purpose?: "learning";
     subCategory?: string;
     fridayDuaFlow?: boolean;
   };

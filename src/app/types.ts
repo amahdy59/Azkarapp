@@ -95,6 +95,7 @@ export type View =
   | "library"
   | "learn"
   | "learning_reader"
+  | "learning_guide"
   | "progress"
   | "benefits"
   | "wird_benefits"

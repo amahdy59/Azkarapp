@@ -1,3 +1,11 @@
+## Cinematic prayer and ablution images — 2026-11-27, isolated review
+
+The owner accepts the generated stylized-realistic sample and replaces the rejected clay renderer. Images are still and paint at a stable 3:2 ratio. Full image is the initial view; an explicit Detail action applies one bounded 220ms scale change around an authored focus point. App and OS Reduce Motion remove that transition while retaining immediate detail/full controls. No background loop, WebGL context, animation timer, fictitious camera or simulated physical movement remains. Images never mirror with RTL. Instruction text, controls and captions stay stationary; failure recovery retains the complete approved text. The former renderer note below is historical and superseded.
+
+## Superseded prayer and ablution prototype — 2026-11-27
+
+The optional guide renderer paints on resize/camera change and runs a finite 2.4-second sequence only after Replay. It pauses on explicit Pause, hidden document, offscreen intersection, stage/tab change and unmount. App and OS Reduce Motion use a static vector equivalent plus the complete Arabic text and retain unrestricted navigation/practice. There is no idle animation loop, automatic media playback or movement of sacred text. Dispose every geometry/material, renderer/context and observer when a scene is replaced. Procedural poses remain review illustrations, not physical-worship assessment.
+
 ## Global overlay family — 2026-11-25, local
 
 Shared overlay surfaces use the existing 260ms entrance token/enter curve, 150ms exit token/exit curve and a restrained 16px edge-directed travel. Anchored popups use 8px travel from their collision-resolved side. Side panels retain physical horizontal direction; centered dialogs use opacity only. Scrims use the shared standard timing. Explicit selectors override Vaul's injected 500ms defaults. Reader bars and sacred text do not scale or move; one panel surface owns the transition. A reader-panel replacement removes the outgoing panel immediately to avoid two competing content layers; ordinary dismissal retains a short inert exiting surface. App and OS Reduce Motion suppress all overlay travel, animation and delays. No new animation dependency, loop, layout interpolation or animated blur.

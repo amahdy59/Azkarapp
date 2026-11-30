@@ -36,6 +36,27 @@ test.beforeAll(async ({ browserName }, testInfo) => {
   origin = `http://127.0.0.1:${port}`;
 });
 test.afterAll(() => server?.kill("SIGTERM"));
+
+test("ordinary production withholds unreviewed worship guides and preserves local continuation", async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "azkar.learning.v1",
+      JSON.stringify({ "guide-wudu": { bookmarks: [], position: { unitId: "w06", offset: 0 } } }),
+    ),
+  );
+  await page.goto(`${origin}/#/learn/guides/wudu/w06`);
+  await expect(
+    page.getByRole("heading", { name: "This guide is awaiting review and is not available in this release." }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem("azkar.learning.v1") || "{}")["guide-wudu"].position.unitId,
+    ),
+  ).toBe("w06");
+  await expect(page.getByTestId("worship-artwork")).toHaveCount(0);
+  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Explore the guide · Ablution" })).toHaveCount(0);
+});
 test.beforeEach(async ({ page }) => {
   await page.route(/\/__browser-test-api(?:\/|\?|$)/, (route) => route.abort());
   await page.addInitScript(() => {

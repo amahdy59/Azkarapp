@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "permissionInventory": "owner-images-2026-11-30.json",
+  "scope": "Isolated review prototype; supported overviews only. All other stages use written instructions. No independent teaching acceptance.",
+  "conversion": "WebP quality 80 method 6; original dimensions, framing and anatomical sides retained; no cropping, mirroring or synthesis.",
+  "images": [
+    {
+      "id": "owner-standing",
+      "original": {
+        "file": "ChatGPT Image Nov 29, 2026, 11_47_36 PM-1.png",
+        "bytes": 2182416,
+        "sha256": "44de1fbd3a0fabd917462d65884a55d31f8981f1aa87b282313991cf5668a0fa",
+        "width": 1086,
+        "height": 1448,
+        "status": "visually-inspected-not-teaching-approved"
+      },
+      "path": "d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a.webp",
+      "sha256": "d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a",
+      "bytes": 98490,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "id": "owner-raised-hands",
+      "original": {
+        "file": "ChatGPT Image Nov 29, 2026, 11_47_38 PM-2.png",
+        "bytes": 2134983,
+        "sha256": "345e401dbcc269f4faadd82f08d2d9c15dde7ac2b81fe9e02e126d08704e0429",
+        "width": 1086,
+        "height": 1448,
+        "status": "visually-inspected-not-teaching-approved"
+      },
+      "path": "5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204.webp",
+      "sha256": "5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204",
+      "bytes": 92272,
+      "width": 1086,
+      "height": 1448
+    }
+  ]
+}

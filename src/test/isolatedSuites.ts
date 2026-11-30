@@ -21,6 +21,9 @@ export const ISOLATED_SUITES = [
   "src/app/audio/audioWaveform.test.ts",
   "src/app/audio/optionalAudioResource.test.ts",
   "src/app/audio/mushafAudioDownloads.test.ts",
+
+  // Verifies real lazy planners; unrelated shared fake timers must not stall acquisition.
+  "src/app/hooks/useWorshipAudio.test.tsx",
   "src/app/native/systemBars.test.ts",
   "src/app/learning/learningAssets.test.ts",
   "src/app/learning/editorialData.test.ts",
