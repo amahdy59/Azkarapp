@@ -103,6 +103,7 @@ function RailButton({ action, highlight }: { action: MushafToolRailAction; highl
       title={action.hint ? `${action.label} — ${action.hint}` : action.label}
       data-testid={action.testId}
       data-tool={action.id}
+      data-primary={Boolean(highlight)}
       {...(isToggle ? { role: "switch" as const, "aria-checked": action.pressed } : {})}
       className={`${RAIL_CELL} ${action.id === "focus" ? "mushaf-rail-focus" : ""} disabled:cursor-not-allowed disabled:opacity-40 ${
         highlight

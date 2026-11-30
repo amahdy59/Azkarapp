@@ -143,12 +143,15 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
   await english.getByRole("button", { name: "Read book", exact: true }).click();
   await expect(page).toHaveURL(/\/p-4\?lang=en$/);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "Contents & search", exact: true }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("searchbox").fill("anticlockwise");
-  await dialog.getByRole("link").filter({ hasText: "Tawaf around the Ka'bah" }).click();
+  const wideContents = await page.evaluate(() => matchMedia("(min-width: 75rem)").matches);
+  if (!wideContents) await page.getByRole("button", { name: "Contents & search", exact: true }).click();
+  const contents = wideContents ? page.locator(".learn-sidebar") : page.getByRole("dialog");
+  await contents.getByRole("searchbox").fill("anticlockwise");
+  await contents.getByRole("link").filter({ hasText: "Tawaf around the Ka'bah" }).click();
   await expect(page).toHaveURL(/\/p-8\?lang=en$/);
   await expect(page.getByTestId("learning-reading-scroll")).toBeFocused();
+  if (wideContents)
+    await expect(contents.locator('a[aria-current="location"]')).toHaveAttribute("href", /\/p-8\?lang=en$/);
   await expect(page.locator('[data-diagram="tawaf"] svg')).toBeVisible();
   await expect(page.locator('.learn-quran [lang="ar"][dir="rtl"]').first()).toBeVisible();
   await expect(page.locator('.learn-quran [lang="en"][dir="ltr"]').first()).toBeVisible();
@@ -285,7 +288,7 @@ test("@cross-browser More and Home open one Learn catalogue and retain reader hi
   await page.getByRole("button", { name: /Learn Books and guidance/ }).click();
   await expect(page).toHaveURL(/#\/learn$/);
   await expect(page.getByRole("heading", { name: "Books", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Read book", exact: true })).toHaveCount(3);
+  await expect(page.getByRole("button", { name: "Read book", exact: true })).toHaveCount(4);
   await page.getByRole("button", { name: "Read book", exact: true }).first().click();
   await expect(page.getByTestId("learning-content")).toBeVisible();
   await expect(page).toHaveURL(/#\/learn\/al-mukhtar\/p-4$/);
@@ -314,9 +317,9 @@ test("@cross-browser Arabic search, bookmarks and protected contents work at nar
   await trigger.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toHaveAttribute("data-dropdown-surface", "");
-  await dialog.getByRole("tab", { name: "العلامات المرجعية", exact: true }).click();
+  await dialog.getByRole("tab", { name: "العلامات", exact: true }).click();
   await expect(dialog.getByRole("link")).toHaveCount(1);
-  await dialog.getByRole("tab", { name: "الفهرس والبحث", exact: true }).click();
+  await dialog.getByRole("tab", { name: "العناوين", exact: true }).click();
   await dialog.getByRole("searchbox").fill("ربنا");
   await expect(dialog.getByRole("link").first()).toBeVisible();
   const geometry = await dialog.evaluate((element) => {

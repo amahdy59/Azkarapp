@@ -1,6 +1,6 @@
 /** Resource identity is independent of navigation placement and publication format. */
 export type LearningResourceKind = "book" | "guide" | "hadith-collection";
-export type LearningResourceId = "al-mukhtar" | "dalil-al-mutamir" | "al-wird-an-nabawi";
+export type LearningResourceId = "al-mukhtar" | "dalil-al-mutamir" | "al-wird-an-nabawi" | "dalil-al-mutamir-full";
 export type LearningLanguage = "ar" | "en";
 export type LearningEditionId = LearningResourceId | "dalil-al-mutamir:en";
 /** Keep legacy Arabic record/cache identities intact. */
@@ -21,6 +21,8 @@ export interface LearningResource {
   kind: LearningResourceKind;
   language: LearningLanguage;
   status?: "draft-for-review";
+  /** Complete source review editions stay unavailable in ordinary production. */
+  reviewOnly?: true;
   title: string;
   author: string;
   pack: LearningAsset;
@@ -42,8 +44,9 @@ export type LearningNode =
       artwork?: number;
       lang?: LearningLanguage;
       dir?: "rtl" | "ltr";
+      scope?: "col" | "row";
       href?: string;
-      diagram?: "tawaf" | "sai";
+      diagram?: "tawaf" | "sai" | "tawaf-landmarks" | "sai-route";
       label?: string;
       children: LearningNode[];
     };

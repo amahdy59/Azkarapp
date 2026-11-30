@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_read">قراءة</string>
+    <string name="notification_dismiss">إغلاق</string>
+    <string name="notification_counter_channel">جلسة المسبحة</string>
+    <string name="notification_counter_title">المسبحة</string>
+    <string name="notification_counter_add">+١</string>
+    <string name="notification_counter_undo">تراجع</string>
+    <string name="notification_counter_end">إنهاء</string>
+    <string name="notification_counter_add_description">زيادة العدد بواحد</string>
+    <string name="notification_counter_of">من %1$s</string>
+</resources>

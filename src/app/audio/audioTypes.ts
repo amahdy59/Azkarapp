@@ -175,6 +175,9 @@ export interface AudioControllerState {
   announcement: string;
   completedEntryId: string | null;
   completionSequence: number;
+  /** Native natural endings may arrive together after background suspension. */
+  completedEntries?: readonly { sequence: number; zikrId: string; at: number }[];
+  completionSessionId?: string;
 }
 
 export type AudioResolution =

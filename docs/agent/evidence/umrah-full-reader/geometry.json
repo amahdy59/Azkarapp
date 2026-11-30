@@ -1,0 +1,39 @@
+[
+  {
+    "width": 358,
+    "height": 844,
+    "lang": "ar",
+    "unit": 7,
+    "theme": "light",
+    "scrollWidth": 358,
+    "file": "source-7-390.png"
+  },
+  {
+    "width": 736,
+    "height": 1000,
+    "lang": "en",
+    "unit": 103,
+    "theme": "light",
+    "scrollWidth": 736,
+    "file": "source-103-1440.png"
+  },
+  {
+    "width": 736,
+    "height": 1112,
+    "lang": "en",
+    "unit": 130,
+    "theme": "navy",
+    "scrollWidth": 736,
+    "file": "source-130-834.png"
+  },
+  {
+    "width": 256,
+    "height": 900,
+    "lang": "ar",
+    "unit": 134,
+    "theme": "light",
+    "enlarged": true,
+    "scrollWidth": 256,
+    "file": "source-134-320-200pct.png"
+  }
+]

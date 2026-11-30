@@ -1,0 +1,2932 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-11-29",
+  "status": "partial-reference-comparison-independent-review-pending",
+  "method": "Read the Arabic narration in the identified primary collection, accessed through Sunnah.com. Compare only the specified original-book excerpt and chain, retaining compiler abridgments and variants separately. This subset does not verify all references, authenticate a complete book, grant independent scholarly approval, or authorize replacing an author's printed wording.",
+  "checks": [
+    {
+      "id": "distress-primary-wording",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [10],
+          "item": 7,
+          "result": "selected-matn-matches"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [106],
+          "blockIndex": 8,
+          "result": "selected-matn-matches"
+        },
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [113, 114],
+          "result": "printed-wording-differs-review-required"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2730a",
+          "url": "https://sunnah.com/muslim:2730a"
+        },
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6346",
+          "url": "https://sunnah.com/bukhari:6346"
+        }
+      ],
+      "finding": "The checked primary narrations use العظيم الحليم. The original Wird PDF p113 visibly prints العليم الحليم. Al-Mukhtar p10 and full-source Umrah p106 use العظيم الحليم. Preserve the exact printed Wird reading in this faithful source edition and record the discrepancy; deciding an annotated correction or a separate verified devotional edition requires content-review acceptance. No runtime substitution is made.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "ibn-abbas-sufficiency-report",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [113],
+          "result": "selected-matn-and-chain-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "4563",
+          "url": "https://sunnah.com/bukhari:4563"
+        }
+      ],
+      "finding": "The Abu al-Duha / Ibn Abbas attribution and the two source excerpts agree. The book's second Quran quotation begins at 3:173 word 5; adding the verse's earlier introductory words would expand the printed report. Both source excerpts retain the exact local reviewed Quran word ranges.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "hudhayfah-bowing-excerpt",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [75],
+          "result": "abridged-selected-matn-and-chain-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "772",
+          "url": "https://sunnah.com/muslim:772"
+        }
+      ],
+      "finding": "The Sila ibn Zufar / Hudhayfah chain, night-prayer opening and bowing words agree. The compiler explicitly abbreviates the intervening account with dots; this source restoration retains that abridgment rather than presenting it as the complete primary narration.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "aisha-bowing-quran-report",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [75],
+          "result": "selected-matn-and-chain-match-with-introductory-variant"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "484a",
+          "url": "https://sunnah.com/muslim:484a"
+        }
+      ],
+      "finding": "The Masruq / Aisha attribution and selected prayer wording agree. The book introduces the report with النبي while this checked Muslim route uses رسول الله. Record the route/wording boundary without changing the printed compiler wording or treating the explanatory Quran paragraph as part of the narration.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "aisha-subbooh-report",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [75, 76],
+          "result": "selected-matn-and-chain-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "487a",
+          "url": "https://sunnah.com/muslim:487a"
+        }
+      ],
+      "finding": "The Mutarrif / Aisha chain begins at the bottom of original p75 and its selected matn continues on p76. Both agree with the checked primary narration. The source's explanatory glossary stays after the report and before the next chain.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "sleep-fright-report-variants",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [48],
+          "result": "selected-tirmidhi-matn-matches-other-route-and-grading-distinct"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3528",
+          "url": "https://sunnah.com/tirmidhi:3528"
+        },
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "3893",
+          "url": "https://sunnah.com/abudawud:3893"
+        }
+      ],
+      "finding": "The book's quoted sleep-fright wording agrees with the selected Tirmidhi route. The checked Abu Dawud route differs, including omission of the punishment phrase and the assurance clause. Tirmidhi's own Arabic commentary gives hasan gharib while the page's separate Darussalam label is daif; the checked Abu Dawud page attributes a qualified judgment to al-Albani. Do not merge route wording, grading identities, later Companion material or compiler instructions into a single authenticated claim. The source's three collection names are preserved; not all named routes are verified by this subset.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "ibn-masud-paradise-planting",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [6],
+          "result": "selected-matn-and-compiler-comment-match-grading-identities-distinct"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3462",
+          "url": "https://sunnah.com/tirmidhi:3462"
+        }
+      ],
+      "finding": "The selected Ibn Masud report and Tirmidhi commentary agree with the printed source, including the separate Abu Ayyub cross-reference and Tirmidhi own hasan gharib wording. The online page separately labels the report daif under Darussalam. Preserve attribution of these judgments and the source text; this comparison makes no new grading decision.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "mufarridun-jumdan-report",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [14],
+          "result": "selected-matn-and-local-chain-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2676",
+          "url": "https://sunnah.com/muslim:2676"
+        }
+      ],
+      "finding": "The Al-Ala / his father / Abu Hurayrah chain, travel setting at Jumdan, question and response agree with the printed excerpt. The book does not reproduce the complete collection chain; no missing upper transmitters are added.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-darda-remembrance-best-deeds",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [14, 15],
+          "result": "selected-matn-and-companion-comment-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3377",
+          "url": "https://sunnah.com/tirmidhi:3377"
+        }
+      ],
+      "finding": "The Abu al-Darda attribution, question and response agree in the selected Arabic text. The Muadh ibn Jabal statement is a separate Companion comment continuing onto PDF p15, not an extension of the prophetic quotation. The printed book also names Ahmad and Ibn Majah; those named routes are not verified by this subset.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-hurayrah-bedtime-kursi-excerpt",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [35, 36],
+          "result": "compiler-abridgment-and-selected-wording-variants-preserved"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "2311",
+          "url": "https://sunnah.com/bukhari:2311"
+        }
+      ],
+      "finding": "The Ibn Sirin / Abu Hurayrah attribution, Ramadan food custody setting, bedtime instruction and concluding identification belong to the checked Bukhari report. The compiler explicitly abbreviates the story and inserts the full Quran verse. The source uses a compressed ending and wording variants from the full report, including with you versus upon you; preserve the printed excerpt without presenting it as a verbatim full primary narration. Its attribution continues on PDF p36.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "anas-bedtime-food-shelter",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [41],
+          "result": "selected-matn-and-local-chain-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2715",
+          "url": "https://sunnah.com/muslim:2715"
+        }
+      ],
+      "finding": "The Thabit / Anas attribution, bedtime setting and selected supplication agree. Hamza spelling and ordinary punctuation differ across displays; the original book spelling is retained. The original extraction wrongly interleaved the citation with the end of the recitation.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-bakr-morning-evening-bedtime",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [41, 42],
+          "result": "abu-dawud-selected-wording-matches-tirmidhi-order-variant-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "5067",
+          "url": "https://sunnah.com/abudawud:5067"
+        },
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3392",
+          "url": "https://sunnah.com/tirmidhi:3392"
+        }
+      ],
+      "finding": "The printed Amr ibn Asim / Abu Hurayrah / Abu Bakr excerpt follows the checked Abu Dawud Arabic ordering and the morning, evening and bedtime instruction. The checked Tirmidhi route orders the opening attributes differently and has small wording differences; do not merge them or expand the source with another route.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-azhar-bedtime-report",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [42],
+          "result": "abu-dawud-selected-matn-match-other-cited-routes-pending"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "5054",
+          "url": "https://sunnah.com/abudawud:5054"
+        }
+      ],
+      "finding": "The Khalid ibn Madan / Abu al-Azhar chain and selected bedside supplication agree with the checked Abu Dawud report. The printed book also names al-Hakim and al-Tabarani and gives a separately attributed al-Hakim wording alternative. Those routes and the alternative are retained as printed and are not verified by this subset.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "ibn-umar-created-my-soul",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [38],
+          "result": "selected-matn-and-local-chain-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2712",
+          "url": "https://sunnah.com/muslim:2712"
+        }
+      ],
+      "finding": "The Abdullah ibn al-Harith / Ibn Umar attribution, bedtime prayer and clarification about its prophetic origin agree with the checked Arabic report. Retain the source excerpt without adding the full upper chain or the collection own alternate transmission note.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "fatima-bedtime-counts",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [38, 39],
+          "result": "selected-bukhari-wording-and-counts-match-other-route-variants-distinct"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "5361",
+          "url": "https://sunnah.com/bukhari:5361"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2727a",
+          "url": "https://sunnah.com/muslim:2727a"
+        },
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6318",
+          "url": "https://sunnah.com/bukhari:6318"
+        }
+      ],
+      "finding": "The selected Bukhari 5361 Arabic report matches the printed narrative and 33 tasbih / 33 tahmid / 34 takbir sequence. The checked Muslim 2727a route supports the same count assignments with a different order and narrative details. Bukhari 6318 displays another count/order variant and a separate Ibn Sirin comment. Preserve the compiler selected wording and identify route differences; do not imply every route has identical wording or counts.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-hurayrah-debt-bedtime-report",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [40, 41],
+          "result": "selected-suhayl-report-and-separate-abbreviated-variant-match"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2713a",
+          "url": "https://sunnah.com/muslim:2713a"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2713b",
+          "url": "https://sunnah.com/muslim:2713b"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2713c",
+          "url": "https://sunnah.com/muslim:2713c"
+        }
+      ],
+      "finding": "The Suhayl / Abu Salih / Abu Hurayrah context and selected long prayer agree with route 2713a. The separately introduced Fatima variant continuing on p41 corresponds to the explicitly abbreviated 2713c report. Route 2713b uses an animal-wording variation; do not merge it into the book selected wording. The glossary stays after the abbreviated variant.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "bara-bedtime-prophet-wording",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [43, 44],
+          "result": "selected-prayer-and-prophet-correction-supported-wording-variants-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6311",
+          "url": "https://sunnah.com/bukhari:6311"
+        }
+      ],
+      "finding": "The Sad ibn Ubaydah / al-Bara chain, right-side/ablution setting, prayer and correction of messenger to prophet are supported by the checked Arabic report. Surrounding compiler wording is not identical to this one primary display, including connectors and the concluding instruction; preserve the printed wording and do not label it a verbatim full quotation of this single route.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "shaddad-sayyid-istighfar",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [21],
+          "result": "selected-excerpt-compared-with-primary-wording-variants-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6306",
+          "url": "https://sunnah.com/bukhari:6306"
+        }
+      ],
+      "finding": "The Bushayr / Shaddad chain, selected prayer and separate daytime/nighttime conditions are present in the checked Arabic report. Preserve the printed sequence and both conditions; the glossary continuing on p22 is compiler explanation, not part of the primary narration.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "juwayriyah-four-phrases",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [28, 29],
+          "result": "selected-excerpt-compared-with-primary-wording-variants-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2726a",
+          "url": "https://sunnah.com/muslim:2726a"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2726b",
+          "url": "https://sunnah.com/muslim:2726b"
+        }
+      ],
+      "finding": "Route 2726a supports the Kurayb / Ibn Abbas / Juwayriyah context, four phrases and threefold instruction across the original page boundary. Route 2726b supports the separately introduced version repeating the glorification before each phrase. Keep both routes separate; the following glossary is compiler explanation.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-hurayrah-hundred-glorifications",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [30, 31],
+          "result": "selected-excerpt-compared-with-primary-wording-variants-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6405",
+          "url": "https://sunnah.com/bukhari:6405"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2691",
+          "url": "https://sunnah.com/muslim:2691",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The Abu Salih / Abu Hurayrah chain, hundred daily repetitions and sea-foam wording agree with the checked Bukhari narration. The selected prayer starts at the bottom of p30 and continues at the top of p31. Muslim 2691 also supports the same daily count and sea-foam outcome, using ولو where the selected Bukhari/book route uses وإن. Both collection legs are now identified and directly compared; they are supporting routes, not claims of identical full wording. Muslim 2692 is a different morning/evening report with a different stated outcome and must not be substituted for this daily report.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-hurayrah-hundred-tahlil",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [31],
+          "result": "selected-excerpt-compared-with-primary-wording-variants-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6403",
+          "url": "https://sunnah.com/bukhari:6403"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2691",
+          "url": "https://sunnah.com/muslim:2691",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 6403 and Muslim 2691 support a hundred daily repetitions, ten-slave equivalent, hundred good deeds and removals, and protection until evening. The ending's أحد / عمل choices follow Muslim 2691; Bukhari 6403 has رجل / كان. The book prints بأفضل whereas the checked Muslim Arabic has أفضل, so this is supporting-route identification, not full verbatim equality. This closes the previously unidentified Muslim leg while explicitly retaining the remaining preposition difference. Preserve the daily condition rather than merging the report with the distinct morning/evening Muslim 2692 report.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "mukhtar-night-awakening-excerpt",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [10],
+          "item": 8,
+          "result": "selected-recitation-excerpt-matches-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1154",
+          "url": "https://sunnah.com/bukhari:1154"
+        }
+      ],
+      "finding": "The selected recitation in item 8 matches the words in Bukhari 1154. The primary report attributes it to Ubadah ibn al-Samit and places it after awakening at night, followed by forgiveness/supplication and an ablution/prayer condition. The source book excerpt omits that surrounding narrative; verify the excerpt only and do not attach the report's stated outcomes to an unconditional repetition routine.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "mukhtar-greatest-name-buraydah-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [10],
+          "item": 9,
+          "result": "selected-excerpt-supported-by-named-alternate-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1493",
+          "url": "https://sunnah.com/abudawud:1493"
+        },
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3475",
+          "url": "https://sunnah.com/tirmidhi:3475"
+        }
+      ],
+      "finding": "Abu Dawud 1493 identifies Buraydah's report and supports the selected divine-name formula. Its displayed Arabic starts أسألك أني أشهد whereas the printed item has أسألك بأني أشهد. Direct comparison with Tirmidhi 3475 establishes the printed ba wording in that named primary route; it must not be deleted merely to match the other display. The selected supplication excerpt matches that Tirmidhi wording, not every surrounding narrative/transmission clause. Abu Dawud's displayed Al-Albani grade is Sahih; Tirmidhi's own concluding assessment is حسن غريب while the website's separately attributed Darussalam grade is Sahih. Preserve named assessments separately and do not invent a combined grade or claim this identifies every Abu Dawud edition variant.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "praise-opening-anass-report",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [9],
+          "item": 5,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [51],
+          "item": 171,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "600",
+          "url": "https://sunnah.com/muslim:600",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 600 contains the complete selected praise formula in Anas’s report of a man joining the prayer breathless, and the subsequent approval. Item 171’s Muslim attribution is identified; item 5’s printed Tabarani/Bayhaqi legs are not established by this alternative source. The phrase was uttered by a man and approved in the report; do not recast the whole narrative as a direct prophetic utterance or add a repetition target.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-5", "al-mukhtar:item-171"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:600"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "subbooh-bowing-prostration",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [11],
+          "item": 13,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [53],
+          "item": 178,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [54],
+          "item": 188,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "487a",
+          "url": "https://sunnah.com/muslim:487",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Aisha’s Muslim 487a report supplies the selected formula in both bowing and prostration. The requested web alias 487 displays 487a. These selected words and the two contexts are supported; this does not prescribe a numbered repetition or independently review every vowel.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-13", "al-mukhtar:item-178", "al-mukhtar:item-188"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:487a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "jabaroot-bowing-excerpt",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [11],
+          "item": 14,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [53],
+          "item": 179,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "873",
+          "url": "https://sunnah.com/abudawud:873",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The selected words agree with Abu Dawud 873 in the Hudhayfah bowing report. Preserve the primary context; the additional Ahmad/Nasai printed legs remain separate identification work and are not closed by this Abu Dawud match.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-14", "al-mukhtar:item-179"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:873"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "allah-rabbi-asmas-report",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [11],
+          "item": 15,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1525",
+          "url": "https://sunnah.com/abudawud:1525",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 1525 identifies Asma bint Umays’s report and the selected distress formula. The source supports the wording; no fixed daily count is inferred from this excerpt.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-15"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:1525"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "ibrahim-salawat-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [11],
+          "item": 16,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [46],
+          "item": 162,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [103],
+          "passageId": "dalil-al-mutamir-full:quote-126",
+          "result": "same-selected-wording-only"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [109],
+          "passageId": "dalil-al-mutamir-full:quote-155",
+          "result": "same-selected-wording-only"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [117],
+          "passageId": "dalil-al-mutamir-full:quote-195",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "3370",
+          "url": "https://sunnah.com/bukhari:3370",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "405",
+          "url": "https://sunnah.com/muslim:405",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 3370 supplies the selected version with Ibrahim and the family of Ibrahim in both clauses. Muslim 405 is a different Abu Masud route with its own wording; it must not be substituted clause-by-clause into the Bukhari version or treated as literal equality for every printed joint attribution. Prefer the intact Bukhari route when presenting this exact selected formula.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": [
+          "al-mukhtar:item-16",
+          "al-mukhtar:item-162",
+          "dalil-al-mutamir-full:quote-126",
+          "dalil-al-mutamir-full:quote-155",
+          "dalil-al-mutamir-full:quote-195"
+        ],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:3370", "muslim:405"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "master-forgiveness-shaddad",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [13],
+          "item": 28,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6306",
+          "url": "https://sunnah.com/bukhari:6306",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 6306 identifies Shaddad ibn Aws’s report and the selected full supplication. Its stated outcome has daytime/night-time, certainty and death-before-the-next-period conditions; an unconditional count or guarantee is not established by quoting only the supplication. Full Umrah p117 separately omits لك in وأبوء لك بذنبي, so that nearby wording is not a full exact match.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-28"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:6306"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "abu-bakr-forgiveness-selected",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [13],
+          "item": 29,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [58],
+          "item": 202,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [117],
+          "passageId": "dalil-al-mutamir-full:quote-192",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "834",
+          "url": "https://sunnah.com/bukhari:834",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6326",
+          "url": "https://sunnah.com/bukhari:6326",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Both checked Bukhari locations identify Abu Bakr’s request for a prayer supplication and support the complete selected words. The printed Muslim leg still needs its exact route; the two Bukhari matches do not close that leg. Preserve كثيرا rather than replacing it with a different reported variant.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-29", "al-mukhtar:item-202", "dalil-al-mutamir-full:quote-192"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:834", "bukhari:6326"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "ahad-samad-forgiveness-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [13],
+          "item": 30,
+          "result": "route-identified-wording-boundaries-retained"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [58, 59],
+          "item": 206,
+          "result": "route-identified-wording-boundaries-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "985",
+          "url": "https://sunnah.com/abudawud:985",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 985 supports item 30’s selected form. Item 206 adds بأنك الواحد before الأحد; that complete form is not established by this checked display. Its printed Nasai leg and the added-word route remain open. Do not blend the Buraydah greatest-name report with this distinct forgiveness report.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-30", "al-mukhtar:item-206"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:985"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "brief-forgiveness-excerpt",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [13],
+          "item": 31,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2697c",
+          "url": "https://sunnah.com/muslim:2697c",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2697c contains the selected three-request excerpt in the report about asking how to address one’s Lord. This is an excerpt of a longer supplication, not evidence that the omitted requests are absent from the primary report. No fixed three-repetition rule follows from three requests.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-31"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2697c"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "complete-sin-forgiveness-prostration",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [13],
+          "item": 32,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [55],
+          "item": 190,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [111],
+          "passageId": "dalil-al-mutamir-full:quote-168",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "483",
+          "url": "https://sunnah.com/muslim:483",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Hurayrah’s Muslim 483 report supports the complete selected supplication and its prostration context, including دقه وجله and the paired clauses. Keep its order intact; no extra repetition count is established.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-32", "al-mukhtar:item-190", "dalil-al-mutamir-full:quote-168"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:483"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "afuw-laylat-qadr-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [14],
+          "item": 34,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [116],
+          "passageId": "dalil-al-mutamir-full:quote-189",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Ibn Majah",
+          "number": "3850",
+          "url": "https://sunnah.com/ibnmajah:3850",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3513",
+          "url": "https://sunnah.com/tirmidhi:3513",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Ibn Majah 3850 supports the selected wording without كريم in Aisha’s Laylat al-Qadr question. The checked Tirmidhi display includes كريم. Preserve each displayed route separately. The book’s printed Abu Dawud label remains unlocated here; do not assert that an acquisition/identification gap proves absence from every Abu Dawud edition. Prefer the directly matching Ibn Majah route for this exact selected wording.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-34", "dalil-al-mutamir-full:quote-189"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["ibnmajah:3850", "tirmidhi:3513"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "repentance-ghafoor-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [14],
+          "item": 37,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3434",
+          "url": "https://sunnah.com/tirmidhi:3434",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3434 supports التواب الغفور and reports a hundred occurrences in a single sitting. The archived Abu Dawud 1516 route has الرحيم; retain that variant separately instead of deleting الغفور to match another route. The source’s own حسن صحيح غريب and separately displayed Darussalam Sahih remain distinct attributions.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-37"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3434"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "abu-musa-forgiveness-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [15],
+          "item": 38,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [117],
+          "passageId": "dalil-al-mutamir-full:quote-193",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "6398",
+          "url": "https://sunnah.com/bukhari:6398",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The complete selected supplication agrees consonantally with Bukhari 6398 in Abu Musa’s report. The printed Muslim leg and any differing word order require their own comparison. This match does not justify silently moving clauses to another route’s order.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-38", "dalil-al-mutamir-full:quote-193"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:6398"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "istighfar-zayd-grade-boundary",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [15],
+          "item": 39,
+          "result": "wording-supported-grading-disposition-open"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [117],
+          "passageId": "dalil-al-mutamir-full:quote-194",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3577",
+          "url": "https://sunnah.com/tirmidhi:3577",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3577 supports the selected formula including العظيم. Tirmidhi’s own conclusion calls the report غريب; the displayed Darussalam assessment is Hasan, while the book prints an isnad-Sahih label. Record named assessments rather than an invented unanimous Sahih grade. The excerpt alone does not carry all the surrounding reward conditions.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-39", "dalil-al-mutamir-full:quote-194"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3577"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "easy-account-aisha-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [15],
+          "item": 40,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [58],
+          "item": 204,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [114],
+          "passageId": "dalil-al-mutamir-full:quote-181",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Musnad Ahmad (Islamweb displayed edition)",
+          "number": "23695",
+          "url": "https://www.islamweb.net/ar/library/content/6/23084/?idfrom=&idto=&start=",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The checked Musnad Ahmad Arabic report from Aisha contains the exact four-word supplication and explains the easy account. Islamweb displays 23695 in its edition; this is not asserted to be the al-Risalah edition number. The selected excerpt does not prove a fixed repetition count, and the printed Hakim leg in item 204 remains separate.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-40", "al-mukhtar:item-204", "dalil-al-mutamir-full:quote-181"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["ahmad-islamweb:23695"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "submission-ibn-abbas-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [17],
+          "item": 51,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [110],
+          "passageId": "dalil-al-mutamir-full:quote-163",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2717",
+          "url": "https://sunnah.com/muslim:2717",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2717 identifies Ibn Abbas’s report and the complete selected supplication, including the refuge against being led astray and the final contrast between the Living One and created beings. Preserve the full coherent route; no count/timing is added.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-51", "dalil-al-mutamir-full:quote-163"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2717"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "guidance-two-separate-muslim-forms",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [17],
+          "item": 52,
+          "result": "two-supported-alternative-forms-not-one-continuous-matn"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [107],
+          "passageId": "dalil-al-mutamir-full:quote-139",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2725a",
+          "url": "https://sunnah.com/muslim:2725a",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "2725b",
+          "url": "https://sunnah.com/muslim:2725b",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2725a transmits اللهم اهدني وسددني, while 2725b supplies اللهم إني أسألك الهدى والسداد as its alternative wording. The book places both together. Both are supported separately; they must not be described as a single verbatim continuous matn. Preferred presentation is two labelled alternatives, with the original transcription retained.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-52", "dalil-al-mutamir-full:quote-139"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2725a", "muslim:2725b"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "guidance-taqwa-afaf-ghina",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [17],
+          "item": 53,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [110],
+          "passageId": "dalil-al-mutamir-full:quote-160",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2721a",
+          "url": "https://sunnah.com/muslim:2721a",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2721a supports the complete selected four-request supplication from Abdullah ibn Masud. The full-source Umrah p110 occurrence has the same selected wording. No fixed daily count or new benefit is inferred.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-53", "dalil-al-mutamir-full:quote-160"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2721a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "turner-hearts-numbering",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [18],
+          "item": 56,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [111],
+          "passageId": "dalil-al-mutamir-full:quote-167",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2655",
+          "url": "https://sunnah.com/muslim:2655",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The checked Sunnah display is Muslim 2655 and contains Abdullah ibn Amr’s report with the selected صرف قلوبنا على طاعتك. Another numbering tradition labels this report 2654; the checked Sunnah 2654 is a different narration. Bind the citation to the displayed text/URL, retain edition differences, and never treat a number alone as proof.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-56", "dalil-al-mutamir-full:quote-167"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2655"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "steadfast-heart-umm-salamah-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [18],
+          "item": 57,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [107],
+          "passageId": "dalil-al-mutamir-full:quote-143",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "2140",
+          "url": "https://sunnah.com/tirmidhi:2140",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3522",
+          "url": "https://sunnah.com/tirmidhi:3522",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The selected formula is present in the checked Anas and Umm Salamah Tirmidhi reports. Tirmidhi 3522’s own and Darussalam assessment are Hasan; item 57’s printed Ahmad/isnad-Sahih claim is not established by importing that assessment. Keep narrator, route and named grade separate.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-57", "dalil-al-mutamir-full:quote-143"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:2140", "tirmidhi:3522"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "rectify-religion-world-hereafter",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [18, 19],
+          "item": 59,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [110],
+          "passageId": "dalil-al-mutamir-full:quote-159",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2720",
+          "url": "https://sunnah.com/muslim:2720",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Hurayrah’s Muslim 2720 report supports the complete selected supplication, including its continuation from Mukhtar p18 onto p19. A space is required between the source cards; a parser-created joined word is not a printed content error. Full Umrah p110 shares the complete wording.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-59", "dalil-al-mutamir-full:quote-159"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2720"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "ammar-full-supplication",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [19, 20],
+          "item": 61,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [113],
+          "passageId": "dalil-al-mutamir-full:quote-177",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan an-Nasai",
+          "number": "1305",
+          "url": "https://sunnah.com/nasai:1305",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Nasai 1305 contains Ammar ibn Yasir’s prayer report and the complete selected long supplication, including the continuation across Mukhtar pp19–20. The displayed Darussalam grade is Hasan, consistent in strength with the book’s named Hasan claim but not an independent new grade. Nasai 1304 is a different Shaddad report; avoid the near-number substitution.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-61", "dalil-al-mutamir-full:quote-177"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["nasai:1305"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "narrowness-world-resurrection",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [21, 22],
+          "item": 63,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "5085",
+          "url": "https://sunnah.com/abudawud:5085",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 5085 supports the complete selected refuge formula. It occurs within a longer night-prayer sequence; the website’s Al-Albani assessment is Hasan Sahih, retained under its name. No fixed routine follows merely from extracting the closing phrase.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-63"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:5085"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "fadl-rahmah-tabarani-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [22],
+          "item": 64,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Al-Mujam al-Kabir",
+          "number": "10379",
+          "url": "https://dorar.net/h/8o5ovFcX?osoul=1",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The primary Arabic text in Tabarani, al-Mujam al-Kabir 10/220 no.10379, supports the complete selected supplication in Ibn Masud’s guest/food report. Dorar’s primary-roots display separately attributes isnad Sahih to Al-Albani, Silsilah Sahihah 1543. Preserve that named assessment; do not invent unanimity or an unqualified strongest-chain adjudication.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-64"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tabarani-kabir:10379"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "jannah-fire-aisha-long-and-excerpt",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [25],
+          "item": 73,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [37],
+          "item": 126,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [113],
+          "passageId": "dalil-al-mutamir-full:quote-176",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Ibn Majah",
+          "number": "3846",
+          "url": "https://sunnah.com/ibnmajah:3846",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Ibn Majah 3846 identifies Aisha’s report and supports item 126’s complete supplication, including the final request that every decree be good. Item 73 is the shorter selected paradise/fire excerpt from that report. Their different excerpt scopes are explicit; neither creates a prescribed count.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-73", "al-mukhtar:item-126", "dalil-al-mutamir-full:quote-176"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["ibnmajah:3846"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "upper-assembly-bedtime",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [26, 27],
+          "item": 81,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "5054",
+          "url": "https://sunnah.com/abudawud:5054",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 5054 supports the selected words, with the request to be placed in the highest assembly, in the bedtime report. The source display attributes Sahih to Al-Albani. Preserve the printed supplication and separately identify its bedtime context; no count is supplied by this excerpt.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-81"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:5054"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "rushd-route-and-grade-disagreement",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [27],
+          "item": 83,
+          "result": "wording-located-source-and-grade-disagreement-open"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [112],
+          "passageId": "dalil-al-mutamir-full:quote-173",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3483",
+          "url": "https://sunnah.com/tirmidhi:3483",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3483 supports the exact selected words ألهمني رشدي وأعذني من شر نفسي. Tirmidhi calls this حسن غريب; the separately displayed Darussalam grade is Daif. The book instead cites Ahmad with an isnad-Sahih label. Ahmad 19992 supports a distinct wording قني شر نفسي واعزم لي على أرشد أمري; do not borrow that route’s authenticity to certify these different exact words. Preserve the disagreement and routes.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-83", "dalil-al-mutamir-full:quote-173"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3483"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "evil-done-not-done",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [27],
+          "item": 84,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [58],
+          "item": 203,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [110],
+          "passageId": "dalil-al-mutamir-full:quote-158",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2716a",
+          "url": "https://sunnah.com/muslim:2716a",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1550",
+          "url": "https://sunnah.com/abudawud:1550",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2716a and Abu Dawud 1550 support Aisha’s selected refuge from the evil of what one has done and has not done. The sources and selected wording are identified; do not infer an additional fixed number or expand the supplication with nearby different reports.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-84", "al-mukhtar:item-203", "dalil-al-mutamir-full:quote-158"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2716a", "abudawud:1550"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "senses-heart-desire-shakal",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [28],
+          "item": 88,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [108],
+          "passageId": "dalil-al-mutamir-full:quote-150",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1551",
+          "url": "https://sunnah.com/abudawud:1551",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 1551 identifies Shakal ibn Humayd and supports the complete five-part supplication. The printed words are retained, including منيّي; no euphemistic replacement or new translation is made in this source audit. Al-Albani’s displayed Sahih remains attributed.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-88", "dalil-al-mutamir-full:quote-150"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:1551"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "knowledge-prayer-route-grade",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [31],
+          "item": 96,
+          "result": "wording-supported-named-grade-disagreement-open"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [112],
+          "passageId": "dalil-al-mutamir-full:quote-174",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3599",
+          "url": "https://sunnah.com/tirmidhi:3599",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3599 supports the selected three-request excerpt. Tirmidhi’s own concluding حسن غريب differs from the displayed Darussalam Daif, while the source book prints isnad Sahih. Other routes use وارزقني علما instead of وزدني علما; do not splice them or transfer a grade between wordings. The selected excerpt omits the primary report’s praise/refuge ending.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-96", "dalil-al-mutamir-full:quote-174"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3599"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "help-me-complete-ibn-abbas",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [35],
+          "item": 122,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [115],
+          "passageId": "dalil-al-mutamir-full:quote-184",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3551",
+          "url": "https://sunnah.com/tirmidhi:3551",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3551 supports the complete selected Ibn Abbas supplication, including ويسر الهدى لي, the ending وسدد لساني واهد قلبي and سخيمة صدري. Tirmidhi’s own Hasan Sahih and displayed Darussalam Sahih are named separately. Different endings in other routes must not silently replace this coherent version.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-122", "dalil-al-mutamir-full:quote-184"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3551"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "abu-darda-companion-attribution",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [36],
+          "item": 125,
+          "result": "companion-statement-not-prophetic-in-checked-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Al-Adab al-Mufrad",
+          "number": "675",
+          "url": "https://sunnah.com/adab:675",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The checked Al-Adab al-Mufrad 675 explicitly identifies Abu al-Darda saying the selected supplication. This is a companion statement in this route, not a quotation attributed there to the Prophet. The book’s printed Ibn Asakir leg and isnad-Sahih assessment remain separately unverified; the wording match cannot promote attribution.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-125"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["adab:675"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "love-prayer-grade-and-connector",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [38],
+          "item": 133,
+          "result": "named-grade-disagreement-and-wording-boundary"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3491",
+          "url": "https://sunnah.com/tirmidhi:3491",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3491 supplies Abdullah ibn Yazid’s report. Tirmidhi’s own assessment is Hasan gharib and the separately displayed Darussalam grade is Daif. Mukhtar includes اللهم وما زويت, matching that route; full Umrah p111 omits that second اللهم, so it is not an entire verbatim match to the checked display. Preserve the named disagreement and original wording.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-133"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3491"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "loss-blessing-ibn-umar",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [40],
+          "item": 139,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [111],
+          "passageId": "dalil-al-mutamir-full:quote-164",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2739",
+          "url": "https://sunnah.com/muslim:2739",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2739 identifies Ibn Umar’s report and supports all four selected requests in their order, including فجاءة نقمتك. The same selected wording occurs in full Umrah p111. No specific daily count is attached.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-139", "dalil-al-mutamir-full:quote-164"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2739"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "zayd-soul-purification",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [41],
+          "item": 141,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [108, 109],
+          "passageId": "dalil-al-mutamir-full:quote-152",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2722",
+          "url": "https://sunnah.com/muslim:2722",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2722 identifies Zayd ibn Arqam’s report and supplies the complete selected prayer, including the request for the soul’s taqwa/purification and the four final refuges. Preserve the ending دعوة لا يستجاب لها rather than swapping it with another narration’s دعاء لا يسمع.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-141", "dalil-al-mutamir-full:quote-152"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2722"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "hunger-treachery-abu-hurayrah",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [42],
+          "item": 143,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [109],
+          "passageId": "dalil-al-mutamir-full:quote-154",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1547",
+          "url": "https://sunnah.com/abudawud:1547",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 1547 supports Abu Hurayrah’s complete selected hunger/treachery supplication. The separately attributed Al-Albani grade is Hasan. This supports a named route, not independent unanimous grading.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-143", "dalil-al-mutamir-full:quote-154"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:1547"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "unbeneficial-prayer-anass",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [42],
+          "item": 146,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1549",
+          "url": "https://sunnah.com/abudawud:1549",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 1549 supports the selected refuge from an unbeneficial prayer. The printed primary source itself includes uncertainty in the introduction أرى أن أنسا and mentions another supplication without giving it. Preserve those source boundaries rather than reconstructing an omitted text.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-146"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:1549"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "muadh-help-dhikr-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [43],
+          "item": 148,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [57],
+          "item": 200,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "1522",
+          "url": "https://sunnah.com/abudawud:1522",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 1522 identifies Muadh’s report and supports the selected wording أعني على ذكرك وشكرك وحسن عبادتك. The phrase دبر كل صلاة belongs to the primary context; before/after-prayer interpretation is separate jurisprudence. Item 200’s Nasai leg remains distinct. Full Umrah p115 uses plural أعنا, so it must not be called the exact singular wording.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-148", "al-mukhtar:item-200"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:1522"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "increase-prayer-umar-chain-note",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [46],
+          "item": 158,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3173",
+          "url": "https://sunnah.com/tirmidhi:3173",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3173 supports the selected supplication in Umar’s revelation report. Its compiler note prefers the route including Yunus ibn Yazid over the route omitting him and explains the transmission difference. أصح here is a relative chain comparison, not by itself an unconditional Sahih judgment. The book’s printed Hasan assessment is retained as its attribution.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-158"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3173"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "thunder-ibn-zubayr-attribution",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [47],
+          "item": 164,
+          "result": "companion-statement-not-prophetic-in-checked-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Al-Adab al-Mufrad",
+          "number": "723",
+          "url": "https://sunnah.com/adab:723",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Al-Adab al-Mufrad 723 transmits through Malik from Amir ibn Abdullah ibn al-Zubayr that Abdullah ibn al-Zubayr said the selected thunder formula, then commented on its warning. This checked route is a companion statement, not a prophetic narration. The book’s printed Ahmad/isnad-Sahih leg is not established by a matching companion route.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-164"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["adab:723"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "opening-cleanse-abu-hurayrah",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [48],
+          "item": 166,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "598a-b",
+          "url": "https://sunnah.com/muslim:598a",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The checked Muslim display 598a-b supports Abu Hurayrah’s complete selected opening supplication and its context between the opening takbir and recitation. A bare request for 598 returned no source, while 598a resolves to the combined display; record the actual displayed identifier.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-166"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:598a-b"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "opening-umar-companion-route",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [49],
+          "item": 168,
+          "result": "companion-statement-in-checked-muslim-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "399c",
+          "url": "https://sunnah.com/muslim:399c",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 399c attributes the selected opening words to Umar ibn al-Khattab saying them aloud, followed by a separate Anas report concerning the opening recitation. Do not merge the two clauses and claim that this Muslim route directly attributes the selected supplication to the Prophet. Other marfu routes need their own evidence.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-168"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:399c"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "opening-takbir-ibn-umar",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [51],
+          "item": 172,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "601",
+          "url": "https://sunnah.com/muslim:601",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 601 supports the complete selected praise formula in Ibn Umar’s account of a man saying it during prayer and the subsequent approval. It is distinct from Muslim 600’s shorter praise report. No threefold count is established by this one selected formula.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-172"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:601"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "ali-prayer-positions-excerpts",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [31],
+          "item": 98,
+          "result": "selected-segments-supported-long-opening-spelling-difference"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [49, 50],
+          "item": 169,
+          "result": "selected-segments-supported-long-opening-spelling-difference"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [52],
+          "item": 177,
+          "result": "selected-segments-supported-long-opening-spelling-difference"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [55],
+          "item": 191,
+          "result": "selected-segments-supported-long-opening-spelling-difference"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [57, 58],
+          "item": 201,
+          "result": "selected-segments-supported-long-opening-spelling-difference"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [116],
+          "passageId": "dalil-al-mutamir-full:quote-190",
+          "result": "same-selected-wording-only"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "771a",
+          "url": "https://sunnah.com/muslim:771",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 771a identifies Ali’s report and contains the selected opening, bowing, prostration and final-before-salam supplications. Items 98/177/191/201 match their selected portions consonantally. Item 169’s longer opening differs in the written السماوات versus the display’s السموات with a small alif; the remaining selected word sequence agrees. Both have حنيفا وما أنا. Record this spelling difference separately from a changed narration word, and preserve each prayer position and the final between-tashahhud-and-salam context.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": [
+          "al-mukhtar:item-98",
+          "al-mukhtar:item-169",
+          "al-mukhtar:item-177",
+          "al-mukhtar:item-191",
+          "al-mukhtar:item-201",
+          "dalil-al-mutamir-full:quote-190"
+        ],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:771a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "aisha-brief-prostration",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [53],
+          "item": 181,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [54],
+          "item": 187,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "485",
+          "url": "https://sunnah.com/muslim:485",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 485 identifies Aisha’s report and supports the selected brief formula, with bowing/prostration alternatives in its narrative. Do not add a fixed count or combine this formula with the different Subbooh report as if one narration.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-181", "al-mukhtar:item-187"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:485"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "rifaa-post-bowing-praise",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [53],
+          "item": 182,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "799",
+          "url": "https://sunnah.com/bukhari:799",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 799 supports the selected words in Rifaa ibn Rafi’s report: a man says the praise on rising from bowing and receives the reported approval. The book’s printed Muwatta/Ahmad legs remain separate; a Bukhari alternative does not silently repair their citations.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-182"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:799"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "bowing-prostration-three-count-boundary",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [52],
+          "item": 176,
+          "result": "phrases-and-count-claims-require-separate-evidence"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [54],
+          "item": 186,
+          "result": "phrases-and-count-claims-require-separate-evidence"
+        },
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [56],
+          "item": 195,
+          "result": "phrases-and-count-claims-require-separate-evidence"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "772",
+          "url": "https://sunnah.com/muslim:772",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 772’s Hudhayfah night-prayer account supports سبحان ربي العظيم and سبحان ربي الأعلى, but does not establish the source book’s three repetitions or its compiler phrase وهو أدنى الكمال. The checked Muslim report also does not establish item 195’s رب اغفر لي ثلاث مرات. Separate recitation wording, compiler fiqh guidance and count evidence; keep all three count claims open rather than infer them from adjacent reports.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-176", "al-mukhtar:item-186", "al-mukhtar:item-195"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:772"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "four-refuges-final-tashahhud",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [57],
+          "item": 197,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "588a",
+          "url": "https://sunnah.com/muslim:588",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 588a supports Abu Hurayrah’s complete selected four-refuge formula and instructs it after tashahhud. Preserve this specific context and order; do not transfer another route’s connector choices or a fixed repetition count.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-197"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:588a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "paradise-fire-approved-prayer",
+      "books": [
+        {
+          "id": "al-mukhtar",
+          "pdfPages": [58],
+          "item": 205,
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "792",
+          "url": "https://sunnah.com/abudawud:792",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 792 supports the exact selected paradise/fire request in a man’s prayer, followed by prophetic approval حولها ندندن. The supplication is reported as the man’s words with approval; the record does not create a numbered repetition rule.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["al-mukhtar:item-205"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:792"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-understanding-religion",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [9],
+          "passageId": "dalil-al-mutamir-full:quote-2",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "71",
+          "url": "https://sunnah.com/bukhari:71",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 71 identifies Muawiyah’s report and supports the complete selected understanding-of-religion sentence. The joint printed Muslim leg remains separate. No individual legal ruling elsewhere in the guide is authenticated merely by quoting this general sentence.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-2"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:71"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-expiation-mabroor",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [10],
+          "passageId": "dalil-al-mutamir-full:quote-4",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [12],
+          "passageId": "dalil-al-mutamir-full:quote-16",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1773",
+          "url": "https://sunnah.com/bukhari:1773",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "1349a",
+          "url": "https://sunnah.com/muslim:1349",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Both checked primary reports identify Abu Hurayrah and support the complete selected Umrah/expiation and accepted-Hajj wording. The two guide occurrences share that text. This does not by itself resolve the separate jurisprudential question of whether Umrah is obligatory or replace the compiler’s explicitly attributed discussion.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-4", "dalil-al-mutamir-full:quote-16"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1773", "muslim:1349a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-jihad-elderly-excerpt",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [10],
+          "passageId": "dalil-al-mutamir-full:quote-5",
+          "result": "abridged-selection-omits-one-category"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan an-Nasai",
+          "number": "2626",
+          "url": "https://sunnah.com/nasai:2626",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Nasai 2626 contains جهاد الكبير والصغير والضعيف والمرأة الحج والعمرة, while the guide omits والصغير. Identify this as an abridged selection, not complete verbatim equality. The guide attributes Hasan li-ghayrihi; the checked display has no separate grade captured, so none is invented.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-5"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["nasai:2626"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-follow-hajj-umrah",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [10],
+          "passageId": "dalil-al-mutamir-full:quote-6",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "810",
+          "url": "https://sunnah.com/tirmidhi:810",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The complete selected Ibn Masud report agrees with Tirmidhi 810. The website separately displays Darussalam Hasan, while Tirmidhi’s own concluding assessment is Hasan Sahih gharib. Preserve each named assessment and the primary Hajj/Umrah context.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-6"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:810"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-ramadan-umm-sinan",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [11],
+          "passageId": "dalil-al-mutamir-full:quote-11",
+          "result": "primary-route-identified-context-retained"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [11],
+          "passageId": "dalil-al-mutamir-full:quote-12",
+          "result": "primary-route-identified-context-retained"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1863",
+          "url": "https://sunnah.com/bukhari:1863",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1863 identifies Ibn Abbas’s account concerning Umm Sinan and supplies both selected clauses. The joining particle in the display is typographically separated ف إن; ordinary word tokenization does not therefore label the full second clause an exact contiguous match. The primary Arabic supports the statement and its context; it does not say that Umrah discharges obligatory Hajj.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-11", "dalil-al-mutamir-full:quote-12"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1863"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-women-jihad-aisha",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [12],
+          "passageId": "dalil-al-mutamir-full:quote-14",
+          "result": "question-answer-excerpt-with-small-variants"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Ibn Majah",
+          "number": "2901",
+          "url": "https://sunnah.com/ibnmajah:2901",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Ibn Majah 2901 identifies Aisha’s question and the answer عليهن جهاد لا قتال فيه الحج والعمرة. The guide introduces the question with هل and omits the primary نعم in its selected answer. Preserve the abridgment/variant boundary; the displayed Darussalam grade is Sahih. The separately printed Ahmad leg remains to be identified.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-14"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["ibnmajah:2901"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-redress-injustice-wording",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [13],
+          "passageId": "dalil-al-mutamir-full:quote-18",
+          "result": "supporting-report-with-explicit-opening-variant"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "2449",
+          "url": "https://sunnah.com/bukhari:2449",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 2449 identifies Abu Hurayrah and supports the account of settling wrongs before there is no dinar or dirham. Its start is من كانت له مظلمة لأحد من عرضه أو شيء فليتحلله منه اليوم, while the guide has من كانت عنده مظلمة لأخيه من مال أو عرض فليتحلل اليوم. Identify the supporting report without calling the entire printed passage literal equality.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-18"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:2449"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-chaste-self-sufficiency",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [14],
+          "passageId": "dalil-al-mutamir-full:quote-20",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1469",
+          "url": "https://sunnah.com/bukhari:1469",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1469 supplies Abu Said al-Khudri’s report and the complete selected two clauses. The guide’s surrounding advice remains compiler prose, not part of those two quoted clauses.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-20"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1469"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-sincerity-abu-hurayrah",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [14],
+          "passageId": "dalil-al-mutamir-full:quote-21",
+          "result": "one-exact-occurrence-one-word-order-variant"
+        },
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [53],
+          "passageId": "dalil-al-mutamir-full:quote-66",
+          "result": "one-exact-occurrence-one-word-order-variant"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2985",
+          "url": "https://sunnah.com/muslim:2985",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 2985 identifies Abu Hurayrah’s qudsi report. The p53 quotation matches the primary selected wording; the p14 occurrence inserts تعالى and has أشرك معي فيه rather than أشرك فيه معي. Keep these distinct as reported editorial choices; do not present both as one literal route.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-21", "dalil-al-mutamir-full:quote-66"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:2985"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-travel-takbir-advice",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [15],
+          "passageId": "dalil-al-mutamir-full:quote-22",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "3445",
+          "url": "https://sunnah.com/tirmidhi:3445",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 3445 supports the selected travel advice عليك بتقوى الله والتكبير على كل شرف. Its explanation كل مرتفع in the guide is a compiler explanation, not an additional quoted primary clause. The displayed Darussalam grade is Hasan.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-22"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:3445"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-talbiyah-complete-route",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [20],
+          "passageId": "dalil-al-mutamir-full:quote-28",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1549",
+          "url": "https://sunnah.com/bukhari:1549",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "1184a",
+          "url": "https://sunnah.com/muslim:1184",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "1218a",
+          "url": "https://sunnah.com/muslim:1218a",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The selected talbiyah agrees consonantally across Bukhari 1549, Muslim 1184a and Jabir’s Muslim 1218a report. Muslim 1184a then separately identifies Ibn Umar’s additional words; do not blend those companion additions into the selected prophetic talbiyah. No new count is established here.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-28"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1549", "muslim:1184a", "muslim:1218a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-condition-dubaa",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [26],
+          "passageId": "dalil-al-mutamir-full:quote-38",
+          "result": "supporting-route-with-condition-wording-variant"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "5089",
+          "url": "https://sunnah.com/bukhari:5089",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 5089 identifies Aisha’s account of Dubaa’s illness and contains حجي واشترطي قولي اللهم محلي حيث حبستني. The guide uses حجي واشترطي أن محلي حيث حبستني. Identify the context and alternate wording without asserting complete equality or inventing the exact source of أن.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-38"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:5089"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-leave-doubtful",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [27],
+          "passageId": "dalil-al-mutamir-full:quote-39",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "2518",
+          "url": "https://sunnah.com/tirmidhi:2518",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Tirmidhi 2518 identifies al-Hasan ibn Ali and supports the selected opening clause دع ما يريبك إلى ما لا يريبك. It is an excerpt, with the primary explanation continuing afterward. The displayed Darussalam grade is Sahih; no other book prose is included in that authentication claim.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-39"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["tirmidhi:2518"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-mosque-entry-two-reports",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [33],
+          "passageId": "dalil-al-mutamir-full:quote-42",
+          "result": "two-supported-components-not-one-primary-matn"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "466",
+          "url": "https://sunnah.com/abudawud:466",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih Muslim",
+          "number": "713a",
+          "url": "https://sunnah.com/muslim:713a",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "The guide places the refuge formula and opening-mercy request in one quotation. Abu Dawud 466 identifies Abdullah ibn Amr’s refuge report; Muslim 713a identifies the separate mosque-entry request. Both components have primary support, but they are not one continuous matn in either checked report. Preserve separate citations rather than infer a single transmission or combined guarantee.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-42"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:466", "muslim:713a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-black-stone-umar",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [35],
+          "passageId": "dalil-al-mutamir-full:quote-47",
+          "result": "companion-statement-with-order-variant"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1597",
+          "url": "https://sunnah.com/bukhari:1597",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1597 identifies Umar’s statement and action at the Black Stone. The selected guide form changes the primary start إني أعلم أنك حجر لا تضر ولا تنفع to إني لأعلم أنك حجر ما تنفع ولا تضر. The statement belongs to Umar in the checked route, not a new prophetic saying.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-47"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1597"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-safa-dhikr-jabir",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [43],
+          "passageId": "dalil-al-mutamir-full:quote-55",
+          "result": "context-and-three-repetitions-supported-added-phrase-route-open"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "1218a",
+          "url": "https://sunnah.com/muslim:1218a",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Jabir’s long Muslim 1218a report establishes facing the qibla, declaring Allah’s oneness/greatness, the selected tahlil, supplication between and saying the like three times, with the like done on Marwah. This checked Arabic does not include the guide’s inserted يحيي ويميت in the tahlil. Preserve the intact Muslim version as the preferred route; do not treat the extra phrase as established by this text or derive seven repetitions from seven journeys.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-55"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:1218a"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-medina-dua-aisha",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [70],
+          "passageId": "dalil-al-mutamir-full:quote-72",
+          "result": "supporting-report-with-multiple-wording-variants"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1889",
+          "url": "https://sunnah.com/bukhari:1889",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1889 supports Aisha’s report and a Medina supplication, but has كحبنا مكة, a different clause order and وانقل حماها, while the guide prints كما حببت مكة, reordered requests and وحول حماها. Supporting report identification does not certify every printed word; another exact route is still needed.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-72"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1889"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-medina-faith",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [72],
+          "passageId": "dalil-al-mutamir-full:quote-75",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1876",
+          "url": "https://sunnah.com/bukhari:1876",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1876 identifies Abu Hurayrah and supports the complete selected statement about faith returning to Medina as a snake returns to its hole. The surrounding city names and compiler explanations are separate prose.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-75"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1876"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-medina-angels",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [73],
+          "passageId": "dalil-al-mutamir-full:quote-84",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1880",
+          "url": "https://sunnah.com/bukhari:1880",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1880 identifies Abu Hurayrah and supports the selected statement about angels at Medina’s approaches and plague/Dajjal not entering it. No additional guarantee beyond the primary statement is inferred.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-84"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1880"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-medina-harm",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [73],
+          "passageId": "dalil-al-mutamir-full:quote-87",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1877",
+          "url": "https://sunnah.com/bukhari:1877",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Bukhari 1877 identifies Sad and supports the selected warning about plotting against Medina’s people. The guide’s adjacent differently worded reports on the same page need their own source/grade comparisons.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-87"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["bukhari:1877"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-mosque-prayer-multiplier",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [75],
+          "passageId": "dalil-al-mutamir-full:quote-94",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "1394a",
+          "url": "https://sunnah.com/muslim:1394a",
+          "checkedDate": "2026-11-29"
+        },
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1190",
+          "url": "https://sunnah.com/bukhari:1190",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 1394a identifies Abu Hurayrah and supports the exact selected أفضل من ألف صلاة form. Bukhari 1190 uses خير من ألف صلاة. Preserve each route and the exception إلا المسجد الحرام; do not turn a wording difference into a blended quotation or remove the exception.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-94"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:1394a", "bukhari:1190"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-prophet-salutation-reaches",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [84],
+          "passageId": "dalil-al-mutamir-full:quote-109",
+          "result": "selected-excerpt-supported-with-scoped-limits"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "2042",
+          "url": "https://sunnah.com/abudawud:2042",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Abu Dawud 2042 identifies Abu Hurayrah and supports the selected closing clause concerning prayers upon the Prophet reaching him wherever the readers are. It is the closing excerpt of a longer report; the displayed Al-Albani Sahih is kept attributed and no uncited reward/count is added.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-109"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["abudawud:2042"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-death-three-deeds",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [96],
+          "passageId": "dalil-al-mutamir-full:quote-118",
+          "result": "supporting-hadith-with-opening-and-connector-variants"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "1631",
+          "url": "https://sunnah.com/muslim:1631",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 1631 identifies Abu Hurayrah and has إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة إلا من صدقة جارية أو علم ينتفع به أو ولد صالح يدعو له. The guide uses إذا مات العبد انقطع عمله إلا من ثلاث and shortens the following connectors. Identify the supporting hadith and its wording boundary. The guide’s surrounding tawassul argument is attributed jurisprudence, not authenticated merely by locating this hadith.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-118"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:1631"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    },
+    {
+      "id": "umrah-cemetery-salutation",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [86],
+          "passageId": "dalil-al-mutamir-full:quote-112",
+          "result": "primary-route-identified-with-continuation-variant"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "975",
+          "url": "https://sunnah.com/muslim:975",
+          "checkedDate": "2026-11-29"
+        }
+      ],
+      "finding": "Muslim 975 identifies Buraydah and records two opening variants, السلام على أهل الديار and السلام عليكم أهل الديار. Its continuation has وإنا إن شاء الله للاحقون, whereas the guide has وإنا إن شاء الله بكم لاحقون. Preserve those source variants and do not promote the entire printed form to literal equality from this display.",
+      "independentReview": "pending",
+      "evidence": {
+        "passageFile": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+        "passageIds": ["dalil-al-mutamir-full:quote-112"],
+        "primarySnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sourceIds": ["muslim:975"],
+        "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      }
+    }
+  ],
+  "acceleratedComparison": {
+    "file": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+    "sourceSnapshots": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+    "status": "wording-and-scoped-findings-only-no-blanket-acceptance"
+  }
+}

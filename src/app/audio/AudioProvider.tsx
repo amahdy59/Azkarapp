@@ -6,6 +6,7 @@ import {
 } from "./listeningBookmark";
 import { isNativeAndroid } from "../native/platform";
 import { nativeAudioSource } from "../native/cachedAudio";
+import { NativeAudioProvider, supportsNativeAudio } from "@azkar/native-audio";
 import {
   createContext,
   useCallback,
@@ -25,6 +26,7 @@ import { resolveAudioAssetById } from "./resolveAudioAsset";
 import type { AudioPreferences, PlaybackEntry, PlaybackPlan, ResolvedAudioSegment } from "./audioTypes";
 import { getNextPlaybackPosition } from "./playbackProgression";
 import { getAudioVoiceName } from "./audioVoices";
+import { getFullSurahNumber, useSurahTrackNavigation, type SurahTrackNavigation } from "./useSurahTrackNavigation";
 
 type PlaybackMode = "play-once" | "repeat-prescribed-count";
 
@@ -45,7 +47,7 @@ function enrichEntryVoices(entry: PlaybackEntry): PlaybackEntry {
   };
 }
 
-function enrichPlanVoices(plan: PlaybackPlan): PlaybackPlan {
+export function enrichPlanVoices(plan: PlaybackPlan): PlaybackPlan {
   let changed = false;
   const entries = plan.entries.map((entry) => {
     const next = enrichEntryVoices(entry);
@@ -56,6 +58,7 @@ function enrichPlanVoices(plan: PlaybackPlan): PlaybackPlan {
 }
 
 export interface AudioController {
+  surahNavigation?: SurahTrackNavigation;
   sleepDeadline?: number | null;
   setSleepTimer?: (minutes: number | null) => void;
   canResumeListening?: boolean;
@@ -90,9 +93,27 @@ export interface AudioController {
   setPlaybackMode: (mode: PlaybackMode) => void;
 }
 
-const AudioControllerContext = createContext<AudioController | null>(null);
+export const AudioControllerContext = createContext<AudioController | null>(null);
 
 export function AudioProvider({
+  children,
+  onControllerReady,
+  language = "ar",
+}: {
+  children?: ReactNode;
+  onControllerReady?: (controller: AudioController) => void;
+  language?: "ar" | "en";
+}) {
+  return supportsNativeAudio() ? (
+    <NativeAudioProvider onControllerReady={onControllerReady} language={language}>
+      {children}
+    </NativeAudioProvider>
+  ) : (
+    <WebAudioProvider onControllerReady={onControllerReady}>{children}</WebAudioProvider>
+  );
+}
+
+function WebAudioProvider({
   children,
   onControllerReady,
 }: {
@@ -161,7 +182,6 @@ export function AudioProvider({
     const isEnglishNarration = voiceId === "english-george";
     const metadataLanguage = isEnglishNarration ? "en" : "ar";
     const reciterName = getAudioVoiceName(voiceId, metadataLanguage) ?? voiceId;
-    const baseUrl = new URL(import.meta.env.BASE_URL, window.location.origin);
     navigator.mediaSession.metadata = new MediaMetadata({
       title: isEnglishNarration ? entry.titleEnglish : entry.titleArabic,
       artist: reciterName,
@@ -170,10 +190,6 @@ export function AudioProvider({
         : entry.contentKind === "quran"
           ? "القرآن الكريم"
           : "أذكار المسلم",
-      artwork: [
-        { src: new URL("192.png", baseUrl).href, sizes: "192x192", type: "image/png" },
-        { src: new URL("512.png", baseUrl).href, sizes: "512x512", type: "image/png" },
-      ],
     });
   }, [state.currentVoiceId, state.entryIndex, state.plan]);
 
@@ -221,6 +237,7 @@ export function AudioProvider({
       requestedVoice?: string,
     ) => void
   >(() => undefined);
+  const advanceSurahRef = useRef<() => void>(() => undefined);
 
   const advanceAfterEnded = useCallback(
     (plan: PlaybackPlan, entryIndex: number, segmentIndex: number, repetitionIndex: number, voiceId: string) => {
@@ -233,6 +250,11 @@ export function AudioProvider({
       if (completedThisEntry) dispatch({ type: "entry-complete", zikrId: entry!.zikrId });
       if (next.complete) {
         dispatch({ type: "complete", generation: generationRef.current });
+        const surah = getFullSurahNumber(stateRef.current);
+        if (surah !== null && surah < 114) {
+          dispatch({ type: "announce", announcement: "entry-completed" });
+          if (autoAdvanceRef.current) advanceSurahRef.current();
+        }
         return;
       }
       // A prescribed ritual round remains one run. Disable only the transition
@@ -252,6 +274,7 @@ export function AudioProvider({
         next.position.segmentIndex,
         next.position.repetitionIndex,
         true,
+        voiceId,
       );
     },
     [dispatch],
@@ -428,7 +451,7 @@ export function AudioProvider({
       const current = stateRef.current;
       if (!current.plan || entryIndex < 0 || entryIndex >= current.plan.entries.length) return false;
       const shouldPlay = autoPlay ?? ["playing", "buffering", "loading"].includes(current.status);
-      loadAt(current.plan, entryIndex, 0, 0, shouldPlay);
+      loadAt(current.plan, entryIndex, 0, 0, shouldPlay, current.currentVoiceId ?? undefined);
       return true;
     },
     [loadAt],
@@ -630,16 +653,57 @@ export function AudioProvider({
     };
   }, [pause]);
 
+  const readState = useCallback(() => stateRef.current, []);
+  const readPreferences = useCallback(() => preferencesRef.current, []);
+  const loadSurah = useCallback(
+    (plan: PlaybackPlan, autoPlay: boolean, voice: string) => {
+      loadAt(plan, 0, 0, 0, autoPlay, voice);
+    },
+    [loadAt],
+  );
+  const surahNavigation = useSurahTrackNavigation(state, readState, readPreferences, loadSurah);
+  const surahNavigationRef = useRef(surahNavigation);
+  surahNavigationRef.current = surahNavigation;
+  advanceSurahRef.current = () => {
+    const navigation = surahNavigationRef.current;
+    navigation?.select(navigation.index + 1, true);
+  };
+
   const next = useCallback(() => {
+    const navigation = surahNavigationRef.current;
+    if (navigation) {
+      navigation.select(navigation.index + 1);
+      return;
+    }
     const current = stateRef.current;
     if (current.plan && current.entryIndex + 1 < current.plan.entries.length) {
-      loadAt(current.plan, current.entryIndex + 1, 0, 0, true);
+      loadAt(
+        current.plan,
+        current.entryIndex + 1,
+        0,
+        0,
+        current.status !== "paused",
+        current.currentVoiceId ?? undefined,
+      );
     }
   }, [loadAt]);
 
   const previous = useCallback(() => {
+    const navigation = surahNavigationRef.current;
+    if (navigation) {
+      navigation.select(navigation.index - 1);
+      return;
+    }
     const current = stateRef.current;
-    if (current.plan && current.entryIndex > 0) loadAt(current.plan, current.entryIndex - 1, 0, 0, true);
+    if (current.plan && current.entryIndex > 0)
+      loadAt(
+        current.plan,
+        current.entryIndex - 1,
+        0,
+        0,
+        current.status !== "paused",
+        current.currentVoiceId ?? undefined,
+      );
   }, [loadAt]);
 
   const replay = useCallback(() => {
@@ -668,11 +732,15 @@ export function AudioProvider({
     else dispatch({ type: "complete", generation: generationRef.current });
   }, [dispatch, loadAt]);
 
-  const seek = useCallback((seconds: number) => {
-    const audio = audioRef.current;
-    if (!audio || !Number.isFinite(seconds)) return;
-    audio.currentTime = Math.max(0, Math.min(seconds, Number.isFinite(audio.duration) ? audio.duration : seconds));
-  }, []);
+  const seek = useCallback(
+    (seconds: number) => {
+      const audio = audioRef.current;
+      if (!audio || !Number.isFinite(seconds)) return;
+      audio.currentTime = Math.max(0, Math.min(seconds, Number.isFinite(audio.duration) ? audio.duration : seconds));
+      dispatch({ type: "time", currentTime: audio.currentTime, generation: generationRef.current });
+    },
+    [dispatch],
+  );
 
   const setVolume = useCallback(
     (volume: number) => {
@@ -815,6 +883,7 @@ export function AudioProvider({
   }, []);
   const controller = useMemo<AudioController>(
     () => ({
+      surahNavigation,
       sleepDeadline,
       setSleepTimer,
       canResumeListening,
@@ -848,6 +917,7 @@ export function AudioProvider({
       setPlaybackMode,
     }),
     [
+      surahNavigation,
       sleepDeadline,
       setSleepTimer,
       canResumeListening,

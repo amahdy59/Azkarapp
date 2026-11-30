@@ -1,0 +1,200 @@
+[
+  {
+    "edition": "al_mukhtar_dark.pdf",
+    "pages": 79,
+    "bookmarks": 23,
+    "links": 95,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 1351,
+      "/H1": 1,
+      "/P": 297,
+      "/H2": 22,
+      "/L": 2,
+      "/LI": 23,
+      "/Link": 95,
+      "/Figure": 2,
+      "/Caption": 1,
+      "/Aside": 2
+    },
+    "bytes": 3886258
+  },
+  {
+    "edition": "al_mukhtar_light.pdf",
+    "pages": 79,
+    "bookmarks": 23,
+    "links": 95,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 1351,
+      "/H1": 1,
+      "/P": 297,
+      "/H2": 22,
+      "/L": 2,
+      "/LI": 23,
+      "/Link": 95,
+      "/Figure": 2,
+      "/Caption": 1,
+      "/Aside": 2
+    },
+    "bytes": 3885693
+  },
+  {
+    "edition": "al_mukhtar_navy.pdf",
+    "pages": 79,
+    "bookmarks": 23,
+    "links": 95,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 1351,
+      "/H1": 1,
+      "/P": 297,
+      "/H2": 22,
+      "/L": 2,
+      "/LI": 23,
+      "/Link": 95,
+      "/Figure": 2,
+      "/Caption": 1,
+      "/Aside": 2
+    },
+    "bytes": 3886175
+  },
+  {
+    "edition": "dalil_al_mutamir_dark.pdf",
+    "pages": 20,
+    "bookmarks": 42,
+    "links": 39,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 416,
+      "/H1": 1,
+      "/H2": 15,
+      "/L": 2,
+      "/LI": 18,
+      "/Link": 37,
+      "/P": 26,
+      "/H3": 24,
+      "/Strong": 42,
+      "/Figure": 8,
+      "/H4": 2,
+      "/Caption": 2
+    },
+    "bytes": 1466325
+  },
+  {
+    "edition": "dalil_al_mutamir_light.pdf",
+    "pages": 20,
+    "bookmarks": 42,
+    "links": 39,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 416,
+      "/H1": 1,
+      "/H2": 15,
+      "/L": 2,
+      "/LI": 18,
+      "/Link": 37,
+      "/P": 26,
+      "/H3": 24,
+      "/Strong": 42,
+      "/Figure": 8,
+      "/H4": 2,
+      "/Caption": 2
+    },
+    "bytes": 1466182
+  },
+  {
+    "edition": "dalil_al_mutamir_navy.pdf",
+    "pages": 20,
+    "bookmarks": 42,
+    "links": 39,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 416,
+      "/H1": 1,
+      "/H2": 15,
+      "/L": 2,
+      "/LI": 18,
+      "/Link": 37,
+      "/P": 26,
+      "/H3": 24,
+      "/Strong": 42,
+      "/Figure": 8,
+      "/H4": 2,
+      "/Caption": 2
+    },
+    "bytes": 1466250
+  },
+  {
+    "edition": "al_wird_an_nabawi_dark.pdf",
+    "pages": 141,
+    "bookmarks": 89,
+    "links": 176,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 1298,
+      "/P": 392,
+      "/H1": 1,
+      "/H2": 44,
+      "/Link": 176,
+      "/Aside": 49,
+      "/H3": 44,
+      "/Figure": 2,
+      "/Caption": 1,
+      "/L": 4,
+      "/LI": 45
+    },
+    "bytes": 3687370
+  },
+  {
+    "edition": "al_wird_an_nabawi_light.pdf",
+    "pages": 141,
+    "bookmarks": 89,
+    "links": 176,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 1298,
+      "/P": 392,
+      "/H1": 1,
+      "/H2": 44,
+      "/Link": 176,
+      "/Aside": 49,
+      "/H3": 44,
+      "/Figure": 2,
+      "/Caption": 1,
+      "/L": 4,
+      "/LI": 45
+    },
+    "bytes": 3686392
+  },
+  {
+    "edition": "al_wird_an_nabawi_navy.pdf",
+    "pages": 141,
+    "bookmarks": 89,
+    "links": 176,
+    "language": "ar",
+    "roles": {
+      "/Document": 1,
+      "/NonStruct": 1298,
+      "/P": 392,
+      "/H1": 1,
+      "/H2": 44,
+      "/Link": 176,
+      "/Aside": 49,
+      "/H3": 44,
+      "/Figure": 2,
+      "/Caption": 1,
+      "/L": 4,
+      "/LI": 45
+    },
+    "bytes": 3687052
+  }
+]

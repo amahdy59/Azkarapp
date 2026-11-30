@@ -7,17 +7,25 @@ import {
   resolveLearningResource,
 } from "./catalogue";
 import { learningEditionId } from "./types";
+import fullExport from "../../../docs/learning/source-editions/umrah-full-export-manifest.json";
 
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 describe("language-specific Learn editions", () => {
-  it("exposes three Arabic books and only the completed English adaptation during local review", () => {
+  it("exposes the legacy Arabic books, separate full-source review and only the completed English adaptation locally", () => {
     vi.stubEnv("DEV", true);
     const arabic = learningCatalogue("en");
-    expect(arabic).toHaveLength(3);
-    expect(arabic.filter((item) => item.status).map((item) => item.id)).toEqual(["al-mukhtar", "al-wird-an-nabawi"]);
+    expect(arabic).toHaveLength(4);
+    expect(arabic.filter((item) => item.status).map((item) => item.id)).toEqual([
+      "al-mukhtar",
+      "al-wird-an-nabawi",
+      "dalil-al-mutamir-full",
+    ]);
+    expect(arabic[3]).toMatchObject({ id: "dalil-al-mutamir-full", language: "ar", reviewOnly: true });
+    expect(arabic[3]).toMatchObject(fullExport.resource);
+    expect(learningEditionNotice("en", arabic[3]!, true)).toContain("138");
     expect(learningEditionNotice("en", arabic[0]!)).toContain("Review copy");
     expect(learningEditionNotice("en", arabic[0]!)).not.toContain("English");
     const english = learningCatalogue("ar", "en");
@@ -36,7 +44,8 @@ describe("language-specific Learn editions", () => {
       ["dalil-al-mutamir", "ar"],
       ["al-wird-an-nabawi", "ar"],
     ]);
-    expect(allLearningEditions("en")).toHaveLength(4);
+    expect(allLearningEditions("en")).toHaveLength(5);
+    expect(resolveLearningResource("en", "dalil-al-mutamir-full", "ar")).toBeUndefined();
     expect(resolveLearningResource("en", "al-mukhtar", "ar")).toEqual(production[0]);
     expect(resolveLearningResource("en", "al-wird-an-nabawi", "ar")).toEqual(production[2]);
     expect(resolveLearningResource("en", "dalil-al-mutamir", "en")).toEqual(production[1]);
@@ -45,5 +54,6 @@ describe("language-specific Learn editions", () => {
     expect(learningEditionNotice("en", production[0]!, true)).toContain("Source verification is pending");
     vi.stubGlobal("__LEARNING_REVIEW__", true);
     expect(learningCatalogue("en", "en")).toHaveLength(1);
+    expect(resolveLearningResource("en", "dalil-al-mutamir-full", "ar")).toMatchObject({ reviewOnly: true });
   });
 });

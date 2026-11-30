@@ -88,7 +88,7 @@ describe("native reminder queue", () => {
           body: "Reminder",
           largeBody: "Reminder",
           schedule: { at: new Date(reminder.at), allowWhileIdle: true },
-          extra: { route: reminder.route, azkarappAt: reminder.at, azkarappExact: "granted" },
+          extra: { route: reminder.route, azkarappAt: reminder.at, azkarappExact: "granted", azkarLanguage: "en" },
         },
       ],
     });

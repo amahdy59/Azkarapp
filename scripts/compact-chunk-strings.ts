@@ -61,9 +61,13 @@ export function compactChunkStrings(code: string): string | undefined {
     for (const node of nodes) replacements.push({ start: node.getStart(source), end: node.end, name: `${name}()` });
   }
   if (!replacements.length) return;
-  for (const { start, end, name } of replacements.sort((a, b) => b.start - a.start))
-    // Quotes separate tokens in minified code: return"text" / "text"in obj.
-    code = code.slice(0, start) + ` ${name} ` + code.slice(end);
+  for (const { start, end, name } of replacements.sort((a, b) => b.start - a.start)) {
+    // A preceding keyword needs separation (return"text" → return getter()).
+    // The replacement ends in ')', which already separates following tokens,
+    // including minified `in`/`instanceof`; punctuation needs no extra padding.
+    const separator = /[\p{ID_Continue}$]/u.test(code.slice(Math.max(0, start - 1), start)) ? " " : "";
+    code = code.slice(0, start) + separator + name + code.slice(end);
+  }
   let insertion = 0;
   for (const statement of source.statements) {
     if (!ts.isExpressionStatement(statement) || !ts.isStringLiteral(statement.expression)) break;

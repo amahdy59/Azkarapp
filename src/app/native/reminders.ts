@@ -2,6 +2,7 @@ import { LocalNotifications } from "@capacitor/local-notifications";
 import { isNativeAndroid } from "./platform";
 import type { NativeReminder } from "./reminderPlan";
 import { parseHash } from "../routing";
+import { decorateNativeReminders } from "./notificationPresentation";
 
 let permission: NotificationPermission = "default";
 const FIRST_LAUNCH_PERMISSION_KEY = "azkarapp.native-notification-permission-requested.v1";
@@ -86,13 +87,14 @@ export function replaceNativeReminders(plan: NativeReminder[], rebuild = false):
       });
       if (changed.length)
         await LocalNotifications.schedule({
-          notifications: changed.map(({ at, route, ...entry }) => ({
+          notifications: changed.map(({ at, route, language = "en", ...entry }) => ({
             ...entry,
             largeBody: entry.body,
             schedule: { at: new Date(at), allowWhileIdle: true },
-            extra: { route, azkarappAt: at, azkarappExact: exact },
+            extra: { route, azkarappAt: at, azkarappExact: exact, azkarLanguage: language },
           })),
         });
+      await decorateNativeReminders([...wanted.keys()]);
       if (current === revision) rebuildRequested = false;
       queueFailed = false;
       window.dispatchEvent(new Event("azkar-reminder-queue"));

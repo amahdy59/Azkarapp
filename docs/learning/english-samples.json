@@ -18,7 +18,7 @@
           "title": "For one's parents",
           "number": "103",
           "kind": "quran",
-          "selector": "#p-32 .dua-card:nth-of-type(5) .dua-text",
+          "selector": ".page[data-source-page='32'] [data-recitation-number='103'] .dua-text",
           "quran": [{ "ref": "17:24", "mode": "excerpt", "start": "My Lord, have mercy", "end": "small." }]
         },
         {
@@ -26,7 +26,7 @@
           "title": "Prayer, descendants and forgiveness",
           "number": "104",
           "kind": "quran",
-          "selector": "#p-32-part-2 .dua-card:first-child .dua-text",
+          "selector": ".page[data-source-page='32'] [data-recitation-number='104'] .dua-text",
           "quran": [
             { "ref": "14:40", "mode": "full" },
             { "ref": "14:41", "mode": "full" }

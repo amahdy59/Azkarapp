@@ -1,0 +1,139 @@
+[
+  {
+    "width": 358,
+    "height": 844,
+    "kind": "tawaf",
+    "file": "tawaf-table-390-final.png",
+    "scrollWidth": 357,
+    "rows": 11,
+    "headers": [
+      {
+        "label": "رقم",
+        "width": 41,
+        "scrollWidth": 41
+      },
+      {
+        "label": "المعلم",
+        "width": 315,
+        "scrollWidth": 315
+      }
+    ]
+  },
+  {
+    "width": 358,
+    "height": 844,
+    "kind": "sai",
+    "file": "sai-table-390-final.png",
+    "scrollWidth": 357,
+    "rows": 8,
+    "headers": [
+      {
+        "label": "رقم",
+        "width": 41,
+        "scrollWidth": 41
+      },
+      {
+        "label": "من",
+        "width": 157,
+        "scrollWidth": 157
+      },
+      {
+        "label": "إلى",
+        "width": 157,
+        "scrollWidth": 157
+      }
+    ]
+  },
+  {
+    "width": 736,
+    "height": 1100,
+    "kind": "tawaf",
+    "file": "tawaf-table-1000-final.png",
+    "scrollWidth": 735,
+    "rows": 11,
+    "headers": [
+      {
+        "label": "رقم",
+        "width": 46,
+        "scrollWidth": 46
+      },
+      {
+        "label": "المعلم",
+        "width": 688,
+        "scrollWidth": 688
+      }
+    ]
+  },
+  {
+    "width": 736,
+    "height": 1100,
+    "kind": "sai",
+    "file": "sai-table-1000-final.png",
+    "scrollWidth": 735,
+    "rows": 8,
+    "headers": [
+      {
+        "label": "رقم",
+        "width": 46,
+        "scrollWidth": 46
+      },
+      {
+        "label": "من",
+        "width": 344,
+        "scrollWidth": 344
+      },
+      {
+        "label": "إلى",
+        "width": 344,
+        "scrollWidth": 344
+      }
+    ]
+  },
+  {
+    "width": 256,
+    "height": 900,
+    "enlarged": true,
+    "kind": "tawaf",
+    "file": "tawaf-table-320-200pct-final.png",
+    "scrollWidth": 255,
+    "rows": 11,
+    "headers": [
+      {
+        "label": "رقم",
+        "width": 83,
+        "scrollWidth": 83
+      },
+      {
+        "label": "المعلم",
+        "width": 171,
+        "scrollWidth": 171
+      }
+    ]
+  },
+  {
+    "width": 256,
+    "height": 900,
+    "enlarged": true,
+    "kind": "sai",
+    "file": "sai-table-320-200pct-final.png",
+    "scrollWidth": 255,
+    "rows": 8,
+    "headers": [
+      {
+        "label": "رقم",
+        "width": 83,
+        "scrollWidth": 83
+      },
+      {
+        "label": "من",
+        "width": 86,
+        "scrollWidth": 86
+      },
+      {
+        "label": "إلى",
+        "width": 86,
+        "scrollWidth": 86
+      }
+    ]
+  }
+]

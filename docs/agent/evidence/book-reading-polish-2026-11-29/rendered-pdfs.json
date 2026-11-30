@@ -1,0 +1,128 @@
+[
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
+    "physicalPage": 22,
+    "sourceTarget": 15,
+    "image": "al-mukhtar-pdf-light-15.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
+    "physicalPage": 23,
+    "sourceTarget": "15-continuation",
+    "image": "al-mukhtar-pdf-light-15-continuation.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
+    "physicalPage": 43,
+    "sourceTarget": 29,
+    "image": "al-mukhtar-pdf-light-29.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
+    "physicalPage": 72,
+    "sourceTarget": 50,
+    "image": "al-mukhtar-pdf-light-50.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
+    "physicalPage": 75,
+    "sourceTarget": 52,
+    "image": "al-mukhtar-pdf-light-52.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_light.pdf",
+    "sha256": "32010fd9f2bd2a2f598b1fbd101f91e9b4c12e4c94c7b89f5ac869f3d182021c",
+    "physicalPage": 81,
+    "sourceTarget": 56,
+    "image": "al-mukhtar-pdf-light-56.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
+    "physicalPage": 22,
+    "sourceTarget": 15,
+    "image": "al-mukhtar-pdf-dark-15.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
+    "physicalPage": 23,
+    "sourceTarget": "15-continuation",
+    "image": "al-mukhtar-pdf-dark-15-continuation.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
+    "physicalPage": 43,
+    "sourceTarget": 29,
+    "image": "al-mukhtar-pdf-dark-29.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
+    "physicalPage": 72,
+    "sourceTarget": 50,
+    "image": "al-mukhtar-pdf-dark-50.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
+    "physicalPage": 75,
+    "sourceTarget": 52,
+    "image": "al-mukhtar-pdf-dark-52.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_dark.pdf",
+    "sha256": "a944881f4898daad249f43096796a95362a42aca0eaa21d3448a7833ae87aeaf",
+    "physicalPage": 81,
+    "sourceTarget": 56,
+    "image": "al-mukhtar-pdf-dark-56.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
+    "physicalPage": 22,
+    "sourceTarget": 15,
+    "image": "al-mukhtar-pdf-navy-15.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
+    "physicalPage": 23,
+    "sourceTarget": "15-continuation",
+    "image": "al-mukhtar-pdf-navy-15-continuation.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
+    "physicalPage": 43,
+    "sourceTarget": 29,
+    "image": "al-mukhtar-pdf-navy-29.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
+    "physicalPage": 72,
+    "sourceTarget": 50,
+    "image": "al-mukhtar-pdf-navy-50.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
+    "physicalPage": 75,
+    "sourceTarget": 52,
+    "image": "al-mukhtar-pdf-navy-52.png"
+  },
+  {
+    "pdf": "docs\\external-sources\\book1_al_mukhtar\\al_mukhtar_navy.pdf",
+    "sha256": "4ddc5f016e7bcf02bb5392894be0f96eb89199e4b79e0f4f25abd87f2a3e9953",
+    "physicalPage": 81,
+    "sourceTarget": 56,
+    "image": "al-mukhtar-pdf-navy-56.png"
+  }
+]

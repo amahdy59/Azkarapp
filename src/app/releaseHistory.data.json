@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-11-30",
+    "ar": [
+      "استمع بواجهة أبسط وتنقّل بين السور، واختر الجهني أو بليلة أو علي جابر واحفظ تسجيلاتهم للاستماع دون اتصال مع تظليل تقديري للكلمات.",
+      "تابع العدّ أثناء ظهور مشغّل الصوت المصغّر، وافتح معاني كلمات القرآن في نافذة أوضح ومتناسقة مع خط القراءة.",
+      "اقرأ الكتب بفهرس أوضح وعنوان مختصر، وافتح ملاحظات المصادر والتصحيحات الموثّقة دون مزاحمة نص القراءة؛ مراجعة المحتوى الشاملة مستمرة.",
+      "في نسخة أندرويد المعاد بناؤها، تحكّم في الاستماع بالخلفية من مشغّل النظام وابدأ عدّ التسبيح اختياريًا من شاشة القفل؛ يلزم تثبيت النسخة الجديدة."
+    ],
+    "en": [
+      "Listen with simpler controls and surah navigation, choose Al-Juhani, Baleela or Ali Jaber, and save their recordings for offline listening with estimated word highlights.",
+      "Keep counting while the compact audio player is visible, and open Quran word meanings in a clearer panel using your reading font.",
+      "Read books with a clearer index and compact header, and open sourced correction notes without crowding the reading text; the comprehensive content review continues.",
+      "In the rebuilt Android app, control background listening from the system player and optionally count tasbih from the awake lock screen; installing the new app build is required."
+    ]
+  },
+  {
     "release": "2026-11-28.2",
     "ar": [
       "كبّر صفحة القرآن وعد إلى المصحف من عنوان واحد، واضبط ألوان القراءة وخيارات الاستماع مع الأصوات المتاحة والتظليل التقديري للكلمات.",

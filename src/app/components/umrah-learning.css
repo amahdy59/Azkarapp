@@ -1,0 +1,294 @@
+.umrah-teaching-diagram {
+  margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  break-inside: auto;
+}
+.umrah-teaching-diagram h3 {
+  margin-block: 0 0.5rem;
+}
+.umrah-teaching-diagram svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin: 0 auto;
+  color: var(--primary, #72510b);
+  direction: ltr;
+  transform: none;
+  break-inside: avoid;
+}
+.umrah-diagram-canvas {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  margin: 1rem auto 1.25rem;
+}
+.umrah-teaching-diagram .diagram-callout {
+  fill: none;
+  stroke: var(--foreground, #20211e);
+  stroke-width: 1.2;
+}
+.umrah-teaching-diagram .diagram-callout-target {
+  fill: var(--foreground, #20211e);
+}
+.umrah-teaching-diagram .diagram-start {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.umrah-teaching-diagram .diagram-route {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.umrah-teaching-diagram .diagram-wall {
+  fill: color-mix(in srgb, var(--foreground, #20211e) 12%, var(--card, #fff));
+  stroke: var(--foreground, #20211e);
+  stroke-width: 1.5;
+}
+.umrah-teaching-diagram .diagram-roof {
+  fill: var(--muted, #f0eade);
+  stroke: var(--foreground, #20211e);
+  stroke-width: 1.5;
+}
+.umrah-teaching-diagram .diagram-band,
+.umrah-teaching-diagram .diagram-base,
+.umrah-teaching-diagram .diagram-landmark {
+  fill: none;
+  stroke: var(--foreground, #20211e);
+  stroke-width: 3;
+}
+.umrah-teaching-diagram .diagram-door {
+  fill: var(--primary, #72510b);
+}
+.umrah-teaching-diagram .diagram-key {
+  fill: var(--primary, #72510b);
+  stroke: var(--card, #fff);
+  stroke-width: 2;
+}
+.umrah-teaching-diagram .diagram-key-number {
+  fill: var(--primary-foreground, #fff);
+  font: 600 22px sans-serif;
+}
+.umrah-teaching-diagram .diagram-middle {
+  fill: color-mix(in srgb, var(--primary, #72510b) 8%, transparent);
+}
+.umrah-teaching-diagram .diagram-marker {
+  fill: none;
+  stroke: var(--foreground, #20211e);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.learn-source-endpoints,
+.source-endpoints {
+  display: grid;
+  grid-template-columns: 27.5% 45% 27.5%;
+  align-items: end;
+  margin-block-end: 0.6rem;
+  text-align: center;
+  font-weight: 700;
+}
+.learn-source-endpoints > :last-child,
+.source-endpoints > :last-child {
+  grid-column: 3;
+}
+.source-marker-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  inline-size: 55%;
+  margin-inline: auto;
+  font-size: 0.75em;
+  text-align: center;
+  align-items: start;
+}
+.source-marker-labels > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: 0.4rem 0.2rem 0;
+  border-block-start: 1px solid var(--foreground, #20211e);
+}
+.umrah-teaching-diagram figcaption {
+  color: inherit;
+  font-size: 1em;
+}
+.source-original-artwork,
+.learn-original-artwork {
+  margin-block: 1rem;
+  font-size: 0.9em;
+}
+.source-original-artwork > summary,
+.learn-original-artwork > summary {
+  min-block-size: 44px;
+  padding-block: 0.5rem;
+  cursor: pointer;
+}
+.source-original-artwork > summary:focus-visible,
+.learn-original-artwork > summary:focus-visible {
+  outline: 3px solid var(--ring, #72510b);
+  outline-offset: 3px;
+}
+.source-recitation,
+.learn-prose .learn-recitation {
+  margin-block: 0 1.25rem;
+  padding-block: 1.1rem 1.25rem;
+  border-block-end: 1px solid var(--border, #b9b5a9);
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.source-recitation-label,
+.learn-prose .learn-recitation-label {
+  display: block;
+  margin-block: 0 0.4rem;
+  font-family: inherit;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--muted-foreground, #53584f);
+  break-after: avoid;
+}
+.source-recitation .quran,
+.source-recitation .source-recitation-text,
+.learn-prose .learn-recitation .learn-recitation-text,
+.learn-prose .learn-recitation .learn-quote {
+  padding: 0;
+  margin-block: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.12em;
+  line-height: 2.15;
+  overflow-wrap: anywhere;
+}
+.source-recitation-reference,
+.learn-prose .learn-recitation-reference {
+  margin-block: 0.5rem 0;
+  color: var(--muted-foreground, #53584f);
+  font-size: 0.8em;
+  line-height: 1.8;
+}
+@media (forced-colors: active) {
+  .umrah-teaching-diagram svg {
+    color: CanvasText;
+  }
+  .umrah-teaching-diagram .diagram-key {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+  .umrah-teaching-diagram .diagram-key-number {
+    fill: Canvas;
+  }
+}
+
+.umrah-key-table,
+.learn-prose .learn-key-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block: 1.25rem;
+  font-size: 0.9em;
+  line-height: 1.85;
+  border: 1px solid var(--border, #b9b5a9);
+  border-radius: 0.75rem;
+}
+.umrah-key-table caption,
+.learn-key-table caption {
+  text-align: start;
+  font-weight: 700;
+  padding-block: 0 0.6rem;
+  color: var(--foreground, #20211e);
+  break-after: avoid;
+}
+.umrah-key-table :is(th, td),
+.learn-key-table :is(th, td) {
+  padding: 0.65rem 0.35rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.umrah-key-table th,
+.learn-key-table th {
+  font-weight: 600;
+}
+.umrah-key-table thead th,
+.learn-key-table thead th {
+  background: var(--muted, #f0eade);
+  border-block-end: 1px solid var(--border, #b9b5a9);
+  font-size: 0.85em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.umrah-key-table tbody tr + tr > *,
+.learn-key-table tbody tr + tr > * {
+  border-block-start: 1px solid var(--border, #b9b5a9);
+}
+.umrah-key-table th:first-child:not(:only-child),
+.learn-key-table th:first-child:not(:only-child) {
+  inline-size: 3em;
+}
+.umrah-key-table th[scope="row"],
+.learn-key-table th[scope="row"] {
+  text-align: center;
+}
+.umrah-table-number,
+.learn-table-number {
+  display: inline-block;
+  min-inline-size: 1.7em;
+  text-align: center;
+  border: 1px solid var(--border, #b9b5a9);
+  border-radius: 50%;
+}
+@media print {
+  .umrah-key-table thead {
+    display: table-header-group;
+  }
+  .umrah-key-table tr {
+    break-inside: avoid;
+  }
+}
+
+.learn-facsimile {
+  margin: 1.25rem 0;
+}
+.learn-facsimile img,
+.learn-facsimile .learn-photo-placeholder {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 39 / 50;
+  object-fit: contain;
+  background: var(--muted);
+  border-radius: 0.75rem;
+}
+.learn-facsimile figcaption {
+  margin-block-start: 0.5rem;
+  font-size: 0.8em;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+.learn-prose dl dt {
+  font-weight: 700;
+  margin-block-start: 1rem;
+}
+.learn-prose dl dd {
+  margin: 0;
+}
+.learn-prose .learn-source-contents {
+  list-style: none;
+  padding: 0;
+}
+.learn-source-contents .learn-source-link {
+  display: flex;
+  flex-wrap: wrap;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  gap: 0.25rem 0.5rem;
+}
+.learn-source-contents .learn-source-link > span:first-child {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.learn-source-contents .learn-meta {
+  white-space: nowrap;
+}

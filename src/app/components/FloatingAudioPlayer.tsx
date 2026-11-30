@@ -1,10 +1,10 @@
-import { AudioQueueSheet } from "./AudioQueueSheet";
-import { useSafeAreaCollisionPadding } from "../hooks/useSafeAreaCollisionPadding";
-import { ToggleTrack } from "./SettingsRow";
+import { ListeningQueueContent } from "./ListeningQueueContent";
+import { AccessibleCombobox } from "./AccessibleCombobox";
+import { TabList, tabPanelProps } from "./Tabs";
 import { AudioControlLock } from "./AudioControlLock";
 import { Lock } from "./icons";
 import { AudioOptionToggle } from "./AudioOptionToggle";
-import { AudioOptionsSurface, useAudioOptionsDock } from "./AudioOptionsSurface";
+import { AudioOptionsSurface } from "./AudioOptionsSurface";
 import "./floating-audio-player.css";
 import { createPortal } from "react-dom";
 import { MushafMagnificationControl } from "./MushafMagnificationControl";
@@ -34,8 +34,6 @@ import {
   SkipBack,
   SkipForward,
   SlidersHorizontal,
-  List,
-  Repeat,
   Maximize,
   Minimize,
   X,
@@ -49,9 +47,9 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 import { usePopoverOutsideDismiss } from "../hooks/usePopoverOutsideDismiss";
 import * as Popover from "@radix-ui/react-popover";
 import { AudioVolumeControl } from "./AudioVolumeControl";
-import { getAudioWaveform } from "../audio/audioWaveform";
+import { getAudioWaveform, loadAudioWaveform } from "../audio/audioWaveform";
 import { motion, useReducedMotion } from "motion/react";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { t } from "../i18n";
 import { ReadingTextTransition } from "./ReadingTextTransition";
 import { AudioPlayerSurface } from "./AudioPlayerSurface";
@@ -122,15 +120,7 @@ function accessibleTime(current: number, duration: number, language: AppLanguage
     : `${describe(current)} of ${describe(duration)}`;
 }
 
-/**
- * A transport control with its name under it.
- *
- * Five unlabeled glyphs in a row asked the reader to tell a rewind from a
- * skip at a glance, on the surface they reach for while reciting. The visible
- * label is also the control's accessible name unless `ariaLabel` extends it —
- * which it only ever does by adding words around the same label, so the name
- * still contains what is on screen.
- */
+/** Distinct track/ten-second glyphs retain native names and full-size targets. */
 function TransportButton({
   label,
   ariaLabel,
@@ -166,6 +156,8 @@ export function FloatingAudioPlayer({
   overReadingSurface = false,
   preferCompactReading = false,
   dockedInReader = false,
+  dockSlots,
+  counterHostRef,
   onClose,
   textSize = "medium",
   mushafTheme = "light",
@@ -195,25 +187,33 @@ export function FloatingAudioPlayer({
   dockedInReader?: boolean;
   dockSlots?: {
     benefit?: ReactNode;
+    counter?: ReactNode;
   };
+  /** A Reader-owned manual tally may occupy this host when the floating dock covers it. */
+  counterHostRef?: (host: HTMLDivElement | null) => void;
   onClose?: () => void;
 }) {
   const { state, currentEntry, currentSegment } = controller;
-  const sleepMenuPadding = useSafeAreaCollisionPadding(16);
   /* A tablet or desktop has room for the player beside the page. */
   const hasRoomBesideReading = useMediaQuery("(min-width: 768px)");
   const coversReading = overReadingSurface && (preferCompactReading || !hasRoomBesideReading);
   const [isMinimized, setIsMinimized] = useState(true);
-  const [queueOpen, setQueueOpen] = useState(false);
+  const [menuTab, setMenuTab] = useState<"tracks" | "options">("options");
   const [controlsLocked, setControlsLocked] = useState(false);
+  const lockingControls = useRef(false);
+  const lockReturnRef = useRef<HTMLElement | null>(null);
   const [focusMode, setFocusMode] = useState(false);
   const focusEntryRef = useRef<HTMLButtonElement>(null);
   const focusExitRef = useRef<HTMLButtonElement>(null);
+  const enteringFocus = useRef(false);
   const previousFocusMode = useRef(false);
   useLayoutEffect(() => {
     if (!focusMode && !previousFocusMode.current) return;
     previousFocusMode.current = focusMode;
-    (focusMode ? focusExitRef.current : focusEntryRef.current)?.focus({ preventScroll: true });
+    const frame = requestAnimationFrame(() =>
+      (focusMode ? focusExitRef.current : optionsTrigger.current)?.focus({ preventScroll: true }),
+    );
+    return () => cancelAnimationFrame(frame);
   }, [focusMode]);
   const [readingDockHidden, setReadingDockHidden] = useState(false);
   const showDockRef = useRef<HTMLButtonElement>(null);
@@ -221,43 +221,14 @@ export function FloatingAudioPlayer({
   const readingOverlay = preferCompactReading && overReadingSurface && !dockedInReader;
   useEffect(() => setReadingDockHidden(false), [currentEntry?.entryId, readingOverlay]);
   const [audioOptionsHost, setAudioOptionsHost] = useState<HTMLDivElement | null>(null);
-  const [audioOptionsDockHost, setAudioOptionsDockHost] = useState<HTMLDivElement | null>(null);
-  const optionsDockAvailable = useAudioOptionsDock(audioOptionsDockHost);
   const [listeningRecoveryHost, setListeningRecoveryHost] = useState<HTMLDivElement | null>(null);
+  const [timingStatusHost, setTimingStatusHost] = useState<HTMLDivElement | null>(null);
   const [quranPreferencesHost, setQuranPreferencesHost] = useState<HTMLDivElement | null>(null);
-  const [repeatOpen, setRepeatOpen] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
-  // Quran keeps the printed page centered even while optional settings are open.
-  const canDockOptions = optionsDockAvailable && !focusMode && currentEntry?.contentKind !== "quran";
-  const dockedOptions = canDockOptions && optionsOpen;
-  const repeatTrigger = useRef<HTMLButtonElement>(null);
-  const repeatContent = useRef<HTMLDivElement>(null);
   const optionsTrigger = useRef<HTMLButtonElement>(null);
   const optionsContent = useRef<HTMLElement | null>(null);
-  const focusedOption = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    const remember = () => {
-      const active = document.activeElement;
-      focusedOption.current = active instanceof HTMLElement && optionsContent.current?.contains(active) ? active : null;
-    };
-    document.addEventListener("focusin", remember);
-    return () => document.removeEventListener("focusin", remember);
-  }, []);
-  useLayoutEffect(() => {
-    if (!focusedOption.current || focusedOption.current.isConnected) return;
-    // Reparenting between the sidebar and portal must not strand keyboard focus.
-    const target = dockedOptions
-      ? optionsContent.current?.querySelector<HTMLElement>('button:not([disabled]), [tabindex="0"], summary')
-      : optionsTrigger.current;
-    target?.focus();
-    focusedOption.current = null;
-    setVoiceMenuOpen(false);
-    setSpeedMenuOpen(false);
-    setOptionsOpen(false);
-  }, [dockedOptions]);
-  const repeatFocus = usePopoverOutsideDismiss(repeatOpen, () => setRepeatOpen(false), repeatTrigger, repeatContent);
   const optionsFocus = usePopoverOutsideDismiss(
-    optionsOpen && !dockedOptions,
+    optionsOpen,
     () => {
       setOptionsOpen(false);
       setVoiceMenuOpen(false);
@@ -354,7 +325,6 @@ export function FloatingAudioPlayer({
   const [showListeningWords, setShowListeningWords] = useState(true);
   const arabicTextId = useId();
   const compactDescriptionId = useId();
-  const continuationDescriptionId = useId();
   const audioOptionsId = useId();
   const controllerRef = useRef(controller);
   controllerRef.current = controller;
@@ -381,7 +351,8 @@ export function FloatingAudioPlayer({
   }, [state.status]);
 
   const jumpSeconds = useCallback((delta: number) => {
-    const { currentTime, duration } = timingRef.current;
+    const { duration } = timingRef.current;
+    const currentTime = controllerRef.current.getPlaybackTime?.() ?? timingRef.current.currentTime;
     controllerRef.current.seek(Math.max(0, Math.min(currentTime + delta, duration || 0)));
   }, []);
 
@@ -449,13 +420,21 @@ export function FloatingAudioPlayer({
   }, [isMinimized, jumpSeconds, state.status, direction]);
 
   const currentVoiceId = state.currentVoiceId ?? currentEntry?.defaultVoiceId;
-  const zikrArabicText = currentEntry ? currentEntry.arabicText?.trim() || currentEntry.titleArabic : "";
+  const zikrArabicText = currentEntry
+    ? currentEntry.arabicText?.trim()
+      ? currentEntry.arabicText
+      : currentEntry.titleArabic
+    : "";
   const isEnglishMode = language === "en" || currentVoiceId === "english-george";
   const englishFirst =
     (language === "en" || currentVoiceId === "english-george") && Boolean(currentEntry?.translation?.trim());
   const spokenLanguage = currentVoiceId === "english-george" ? "en" : "ar";
   const spokenText = spokenLanguage === "en" ? (currentEntry?.translation ?? "") : zikrArabicText;
-  const listeningTiming = useReviewedListeningTiming(currentSegment, spokenText, spokenLanguage);
+  const listeningTiming = useReviewedListeningTiming(
+    currentEntry?.contentKind === "quran" ? null : currentSegment,
+    spokenText,
+    spokenLanguage,
+  );
   const showArabic =
     arabicVisibility === "show" || (arabicVisibility === "auto" && spokenLanguage === "ar" && Boolean(listeningTiming));
   const liveListeningCue = useListeningWordCue(
@@ -471,6 +450,17 @@ export function FloatingAudioPlayer({
     `${currentSegment?.variantId ?? ""}:${currentSegment?.sha256 ?? ""}:${isMinimized}`,
   );
 
+  const [, setWaveformRevision] = useState(0);
+  useEffect(() => {
+    let active = true;
+    void loadAudioWaveform(currentSegment).then((value) => {
+      if (active && value) setWaveformRevision((revision) => revision + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentSegment]);
+
   if (!state.plan || !currentEntry) return null;
 
   const hasExcerpt = Boolean(MUSHAF_EXCERPTS[currentEntry.canonicalKey]);
@@ -478,8 +468,10 @@ export function FloatingAudioPlayer({
 
   const isPlaying = state.status === "playing";
   const isBusy = state.status === "loading" || state.status === "buffering";
-  const totalTracks = state.plan.entries.length;
-  const queuePosition = `${formatNumerals(state.entryIndex + 1, language)} / ${formatNumerals(totalTracks, language)}`;
+  const navigation = controller.surahNavigation;
+  const trackIndex = navigation?.index ?? state.entryIndex;
+  const totalTracks = navigation?.tracks.length ?? state.plan.entries.length;
+  const queuePosition = `${formatNumerals(trackIndex + 1, language)} / ${formatNumerals(totalTracks, language)}`;
   const embeddedRepetitions = currentEntry.embeddedRepetitions ?? 1;
   const currentRepetition =
     embeddedRepetitions > 1
@@ -527,13 +519,16 @@ export function FloatingAudioPlayer({
       : state.announcement === "sleep-timer-ended"
         ? t(language, "listening.sleepEnded")
         : state.announcement === "entry-completed"
-          ? t(language, "audioPlayer.entryCompleted")
+          ? t(
+              language,
+              currentEntry.contentKind === "quran" ? "audioPlayer.recordingCompleted" : "audioPlayer.entryCompleted",
+            )
           : state.announcement === "queue-completed"
             ? t(language, "audioPlayer.queueCompleted")
             : state.announcement === "repetition-completed"
               ? t(language, "audioPlayer.repetitionCompleted")
               : state.announcement === "track-changed"
-                ? `${t(language, "audioPlayer.trackChanged")}: ${title}`
+                ? `${t(language, "audioPlayer.trackChanged")}: ${title} · ${reciterDisplayName}`
                 : "";
 
   const waveform = getAudioWaveform(currentSegment);
@@ -604,7 +599,7 @@ export function FloatingAudioPlayer({
       aria-describedby={compactDescriptionId}
       dir={direction}
       data-variant="compact"
-      data-material-surface={dockedInReader ? undefined : ""}
+      data-material-surface={dockedInReader || counterHostRef ? undefined : ""}
       data-reading-overlay={readingOverlay ? "true" : undefined}
       data-player-hidden={readingOverlay && readingDockHidden ? "true" : undefined}
       style={{ insetInlineStart: readingOverlay && readingDockHidden ? "auto" : undefined }}
@@ -623,6 +618,7 @@ export function FloatingAudioPlayer({
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {liveMessage}
       </div>
+      {counterHostRef && <div ref={counterHostRef} className="reader-floating-counter-host" />}
       {readingOverlay && readingDockHidden ? (
         <button
           type="button"
@@ -643,120 +639,131 @@ export function FloatingAudioPlayer({
         </button>
       ) : (
         <div
-          className={`audio-compact-card relative w-full ${dockedInReader ? "max-w-2xl mx-auto rounded-2xl border border-border bg-card shadow-sm overflow-hidden" : ""}`}
+          className={`audio-compact-card relative w-full ${dockedInReader ? "mx-auto rounded-2xl border border-border bg-card shadow-sm overflow-hidden" : ""}`}
         >
-          <div className="audio-compact-row">
-            <button
-              type="button"
-              onClick={() => {
-                controller.stop();
-                onClose?.();
-              }}
-              aria-label={t(language, "audioPlayer.stop")}
-              className={AUDIO_ICON_ACTION}
-            >
-              <X size={19} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsMinimized(false)}
-              aria-label={`${t(language, "audioPlayer.openFullPlayer")}: ${title}`}
-              className={`audio-compact-context flex min-h-11 min-w-11 items-center gap-2 rounded-xl py-1 text-start hover:bg-muted ${ACTION_FOCUS}`}
-            >
-              <span className="audio-compact-context-icon shrink-0 items-center justify-center text-muted-foreground">
-                <Headphones size={20} aria-hidden="true" />
-              </span>
-              <motion.span
-                key={currentEntry.entryId}
-                initial={motionReduced ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={trackMetaTransition}
-                className="min-w-0 flex-1"
-              >
-                <span
-                  data-testid="audio-compact-title"
-                  title={title}
-                  className="truncate block text-label font-bold text-foreground"
-                >
-                  {title}
-                </span>
-                <span className="audio-compact-meta flex min-w-0 flex-wrap items-center gap-x-2 text-xs font-semibold text-muted-foreground">
-                  <span className="audio-compact-voice truncate" title={reciterDisplayName}>
-                    {reciterDisplayName}
-                  </span>
-                  <span dir="ltr" className="shrink-0 tabular-nums">
-                    {formatTime(state.currentTime, language)}
-                  </span>
-                </span>
-              </motion.span>
-            </button>
-            <button
-              style={{ borderRadius: 9999 }}
-              type="button"
-              onClick={isPlaying ? controller.pause : controller.play}
-              aria-label={isPlaying ? t(language, "audioPlayer.pause") : t(language, "audioPlayer.play")}
-              className={`flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-transform duration-fast active:scale-95 hover:bg-primary/90 ${ACTION_FOCUS}`}
-            >
-              {isPlaying ? <Pause size={22} aria-hidden="true" /> : <Play size={22} aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              ref={expandButtonRef}
-              data-testid="reader-audio-expand"
-              onClick={() => setIsMinimized(false)}
-              aria-label={t(language, "audioPlayer.expand")}
-              aria-describedby={compactDescriptionId}
-              aria-expanded={false}
-              className={AUDIO_ICON_ACTION}
-            >
-              <ChevronUp size={20} aria-hidden="true" />
-            </button>
-          </div>
-          <span id={compactDescriptionId} className="sr-only">
-            {title} · {reciterDisplayName} · {positionChip}
-          </span>
-          <div data-testid="audio-compact-progress" className="audio-compact-progress" dir={direction}>
-            {readingOverlay && (
+          <div className="audio-compact-layout">
+            <div className="audio-compact-row">
               <button
                 type="button"
-                ref={hideDockRef}
-                className={`flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted ${ACTION_FOCUS}`}
-                aria-label={t(language, "audioPlayer.hidePlayer")}
                 onClick={() => {
-                  setReadingDockHidden(true);
-                  requestAnimationFrame(() => showDockRef.current?.focus());
+                  controller.stop();
+                  onClose?.();
                 }}
+                aria-label={t(language, "audioPlayer.stop")}
+                className={`audio-compact-stop ${AUDIO_ICON_ACTION}`}
               >
-                <ChevronDown size={20} aria-hidden="true" />
+                <X size={19} aria-hidden="true" />
               </button>
-            )}
-            <span dir="ltr" className="text-xs tabular-nums text-muted-foreground">
-              <span className="sr-only">{t(language, "audioPlayer.elapsed")}: </span>
-              {formatTime(state.currentTime, language)}
+              <button
+                type="button"
+                ref={expandButtonRef}
+                data-testid="reader-audio-expand"
+                onClick={() => setIsMinimized(false)}
+                aria-label={t(language, "audioPlayer.expand")}
+                aria-describedby={compactDescriptionId}
+                aria-expanded={false}
+                className={`audio-compact-context flex min-h-11 min-w-11 items-center gap-2 rounded-xl py-1 text-start hover:bg-muted ${ACTION_FOCUS}`}
+              >
+                <motion.span
+                  key={currentEntry.entryId}
+                  initial={motionReduced ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={trackMetaTransition}
+                  className="audio-compact-names min-w-0"
+                >
+                  <span
+                    data-testid="audio-compact-title"
+                    title={title}
+                    className="block text-label font-bold text-foreground"
+                  >
+                    {title}
+                  </span>
+                  <span className="audio-compact-meta flex min-w-0 flex-wrap items-center gap-x-2 text-xs font-semibold text-muted-foreground">
+                    <span className="audio-compact-voice" title={reciterDisplayName}>
+                      {reciterDisplayName}
+                    </span>
+                  </span>
+                </motion.span>
+                <ChevronUp className="audio-compact-chevron shrink-0" size={16} aria-hidden="true" />
+              </button>
+              <div className="audio-compact-transport" data-tracks={totalTracks > 1 ? "multiple" : "single"}>
+                {totalTracks > 1 && (
+                  <TransportButton
+                    label={t(language, "audioPlayer.previousShort")}
+                    ariaLabel={t(language, navigation ? "audioPlayer.previousSurah" : "audioPlayer.previous")}
+                    onClick={controller.previous}
+                    disabled={trackIndex === 0 || navigation?.pendingIndex != null}
+                  >
+                    <SkipBack size={20} aria-hidden="true" data-rtl-flip />
+                  </TransportButton>
+                )}
+                <button
+                  style={{ borderRadius: 9999 }}
+                  type="button"
+                  onClick={isPlaying ? controller.pause : controller.play}
+                  aria-label={isPlaying ? t(language, "audioPlayer.pause") : t(language, "audioPlayer.play")}
+                  className={`flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-transform duration-fast active:scale-95 hover:bg-primary/90 ${ACTION_FOCUS}`}
+                >
+                  {isPlaying ? <Pause size={22} aria-hidden="true" /> : <Play size={22} aria-hidden="true" />}
+                </button>
+                {totalTracks > 1 && (
+                  <TransportButton
+                    label={t(language, "audioPlayer.nextShort")}
+                    ariaLabel={t(language, navigation ? "audioPlayer.nextSurah" : "audioPlayer.next")}
+                    onClick={controller.next}
+                    disabled={trackIndex === totalTracks - 1 || navigation?.pendingIndex != null}
+                  >
+                    <SkipForward size={20} aria-hidden="true" data-rtl-flip />
+                  </TransportButton>
+                )}
+              </div>
+            </div>
+            <span id={compactDescriptionId} className="sr-only">
+              {title} · {reciterDisplayName} · {positionChip}
             </span>
-            <input
-              type="range"
-              min={0}
-              max={Math.max(0, state.duration)}
-              step="any"
-              value={Math.min(state.currentTime, state.duration || 0)}
-              disabled={state.duration <= 0}
-              onChange={(event) => controller.seek(Number(event.currentTarget.value))}
-              onKeyDown={handleTimelineKeyDown}
-              aria-label={t(language, "audioPlayer.seek")}
-              aria-keyshortcuts="PageUp PageDown Home End"
-              aria-valuetext={accessibleTime(state.currentTime, state.duration, language)}
-              style={
-                {
-                  "--audio-range-fill": `linear-gradient(to ${direction === "rtl" ? "left" : "right"}, var(--primary) ${progressPercent}%, var(--muted-foreground) ${progressPercent}%)`,
-                } as CSSProperties
-              }
-              className={`audio-timeline-range audio-compact-range min-w-0 flex-1 cursor-pointer appearance-none rounded-lg accent-primary ${ACTION_FOCUS} disabled:cursor-default disabled:opacity-50`}
-            />
-            <span dir="ltr" className="text-xs tabular-nums text-muted-foreground">
-              <span className="sr-only">{t(language, "audioPlayer.totalTime")}: </span>
-              {formatTime(state.duration, language)}
-            </span>
+            <div data-testid="audio-compact-progress" className="audio-compact-progress" dir={direction}>
+              {readingOverlay && (
+                <button
+                  type="button"
+                  ref={hideDockRef}
+                  className={`flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted ${ACTION_FOCUS}`}
+                  aria-label={t(language, "audioPlayer.hidePlayer")}
+                  onClick={() => {
+                    setReadingDockHidden(true);
+                    requestAnimationFrame(() => showDockRef.current?.focus());
+                  }}
+                >
+                  <ChevronDown size={20} aria-hidden="true" />
+                </button>
+              )}
+              <span dir="ltr" className="text-xs tabular-nums text-muted-foreground">
+                <span className="sr-only">{t(language, "audioPlayer.elapsed")}: </span>
+                {formatTime(state.currentTime, language)}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={Math.max(0, state.duration)}
+                step="any"
+                value={Math.min(state.currentTime, state.duration || 0)}
+                disabled={state.duration <= 0}
+                onChange={(event) => controller.seek(Number(event.currentTarget.value))}
+                onKeyDown={handleTimelineKeyDown}
+                aria-label={t(language, "audioPlayer.seek")}
+                aria-keyshortcuts="PageUp PageDown Home End"
+                aria-valuetext={accessibleTime(state.currentTime, state.duration, language)}
+                style={
+                  {
+                    "--audio-range-fill": `linear-gradient(to ${direction === "rtl" ? "left" : "right"}, var(--primary) ${progressPercent}%, var(--muted-foreground) ${progressPercent}%)`,
+                  } as CSSProperties
+                }
+                className={`audio-timeline-range audio-compact-range min-w-0 flex-1 cursor-pointer appearance-none rounded-lg accent-primary ${ACTION_FOCUS} disabled:cursor-default disabled:opacity-50`}
+              />
+              <span dir="ltr" className="text-xs tabular-nums text-muted-foreground">
+                <span className="sr-only">{t(language, "audioPlayer.totalTime")}: </span>
+                {formatTime(state.duration, language)}
+              </span>
+            </div>
           </div>
         </div>
       )}
@@ -764,21 +771,34 @@ export function FloatingAudioPlayer({
   );
 
   if (isMinimized) {
-    return renderCompact();
+    return (
+      <>
+        {dockedInReader && dockSlots?.counter && (
+          <div className="reader-temporary-counter" dir={direction} data-testid="reader-temporary-counter">
+            {dockSlots.counter}
+          </div>
+        )}
+        {renderCompact()}
+      </>
+    );
   }
 
   const canonicalListening = Boolean(
     currentEntry.contentKind === "quran" && currentEntry.quranRange && currentEntry.mushafPages?.length,
   );
-  const listeningDesk = canonicalListening && totalTracks === 1 && !focusMode;
-  const focusToggle = (
+  const listeningDesk = canonicalListening && state.plan.entries.length === 1 && !focusMode;
+  const renderFocusToggle = (inFooter = false) => (
     <button
       type="button"
-      ref={focusMode ? focusExitRef : focusEntryRef}
+      ref={inFooter ? focusExitRef : focusEntryRef}
       data-testid="audio-focus-toggle"
       aria-pressed={focusMode}
       aria-label={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
-      onClick={() => setFocusMode(!focusMode)}
+      onClick={() => {
+        enteringFocus.current = !focusMode;
+        setOptionsOpen(false);
+        setFocusMode(!focusMode);
+      }}
       className={`audio-focus-toggle surface-control-finish flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-control bg-card px-3 text-sm font-semibold text-foreground ${ACTION_FOCUS}`}
     >
       {focusMode ? (
@@ -798,7 +818,9 @@ export function FloatingAudioPlayer({
       aria-label={t(language, "audioPlayer.lockControls")}
       title={t(language, "audioPlayer.lockControls")}
       onClick={(event) => {
-        event.currentTarget.focus();
+        lockReturnRef.current = focusMode ? event.currentTarget : optionsTrigger.current;
+        lockingControls.current = true;
+        setOptionsOpen(false);
         setControlsLocked(true);
       }}
       className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground hover:bg-muted ${ACTION_FOCUS}`}
@@ -808,17 +830,15 @@ export function FloatingAudioPlayer({
   );
   const transport = (
     <div className="audio-expanded-transport" data-tracks={totalTracks > 1 ? "multiple" : "single"} dir={direction}>
-      {totalTracks > 1 && (
-        <TransportButton
-          label={t(language, "audioPlayer.previousShort")}
-          ariaLabel={t(language, "audioPlayer.previous")}
-          onClick={controller.previous}
-          disabled={state.entryIndex === 0}
-        >
-          {/* data-rtl-flip mirrors the directional arrow in RTL context */}
-          <SkipBack size={20} aria-hidden="true" data-rtl-flip />
-        </TransportButton>
-      )}
+      <TransportButton
+        label={t(language, "audioPlayer.previousShort")}
+        ariaLabel={t(language, navigation ? "audioPlayer.previousSurah" : "audioPlayer.previous")}
+        onClick={controller.previous}
+        disabled={trackIndex === 0 || navigation?.pendingIndex != null}
+      >
+        {/* data-rtl-flip mirrors the directional arrow in RTL context */}
+        <SkipBack size={20} aria-hidden="true" data-rtl-flip />
+      </TransportButton>
 
       <TransportButton
         label={t(language, "audioPlayer.back10Short")}
@@ -856,22 +876,21 @@ export function FloatingAudioPlayer({
         </span>
       </TransportButton>
 
-      {totalTracks > 1 && (
-        <TransportButton
-          label={t(language, "audioPlayer.nextShort")}
-          ariaLabel={t(language, "audioPlayer.next")}
-          onClick={controller.next}
-          disabled={state.entryIndex === totalTracks - 1}
-        >
-          {/* data-rtl-flip mirrors the directional arrow in RTL context */}
-          <SkipForward size={20} aria-hidden="true" data-rtl-flip />
-        </TransportButton>
-      )}
+      <TransportButton
+        label={t(language, "audioPlayer.nextShort")}
+        ariaLabel={t(language, navigation ? "audioPlayer.nextSurah" : "audioPlayer.next")}
+        onClick={controller.next}
+        disabled={trackIndex === totalTracks - 1 || navigation?.pendingIndex != null}
+      >
+        {/* data-rtl-flip mirrors the directional arrow in RTL context */}
+        <SkipForward size={20} aria-hidden="true" data-rtl-flip />
+      </TransportButton>
     </div>
   );
 
   return (
     <AudioPlayerSurface
+      readingTheme={canonicalListening ? mushafTheme : undefined}
       fullScreen={focusMode}
       dockedInReader={dockedInReader}
       onCollapse={() => (focusMode ? setFocusMode(false) : setIsMinimized(true))}
@@ -887,13 +906,7 @@ export function FloatingAudioPlayer({
         data-listening-focus={focusMode || undefined}
         data-listening-desk={listeningDesk || undefined}
         data-canonical-listening={canonicalListening || undefined}
-        data-options-docked={dockedOptions || undefined}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && dockedOptions && !voiceMenuOpen && !speedMenuOpen) {
-            event.preventDefault();
-            setOptionsOpen(false);
-            optionsTrigger.current?.focus();
-          }
           event.stopPropagation();
           const viewport = readingTextRef.current;
           if (
@@ -925,7 +938,16 @@ export function FloatingAudioPlayer({
             {state.status === "buffering" ? t(language, "audioPlayer.buffering") : t(language, "audioPlayer.loading")}
           </p>
         )}
-        {controlsLocked && <AudioControlLock language={language} onUnlock={() => setControlsLocked(false)} />}
+        {controlsLocked && (
+          <AudioControlLock
+            language={language}
+            returnFocusRef={lockReturnRef}
+            onUnlock={() => {
+              lockingControls.current = false;
+              setControlsLocked(false);
+            }}
+          />
+        )}
         <motion.div
           initial={motionReduced ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -946,22 +968,7 @@ export function FloatingAudioPlayer({
             >
               <X size={19} aria-hidden="true" />
             </button>
-            {listeningDesk && (
-              <p className="audio-desk-title" dir="auto">
-                {title}
-              </p>
-            )}
-            <div
-              className="audio-expanded-identity flex min-w-0 flex-wrap items-center justify-center gap-2 px-1"
-              data-testid="audio-expanded-identity"
-            >
-              {!listeningDesk && (
-                <p className="audio-wide-title" dir="auto">
-                  {title}
-                </p>
-              )}
-              <div className="min-w-0 max-w-full" ref={setAudioOptionsHost} />
-            </div>
+            <div className="audio-expanded-identity" data-testid="audio-expanded-identity" ref={setAudioOptionsHost} />
             <button
               ref={collapseButtonRef}
               data-audio-initial-focus
@@ -1001,6 +1008,7 @@ export function FloatingAudioPlayer({
                       <QuranListeningReader
                         key={currentEntry.entryId}
                         recoveryHost={listeningRecoveryHost}
+                        statusHost={timingStatusHost}
                         preferencesHost={quranPreferencesHost}
                         entry={currentEntry}
                         segment={controller.currentSegment}
@@ -1136,127 +1144,44 @@ export function FloatingAudioPlayer({
 
             {/* Bottom Transport Controller Area: docked at the bottom where the counter normally sits */}
             <div className="audio-expanded-controls mx-auto w-full max-w-5xl shrink-0 pt-1">
-              <div
-                className="audio-expanded-feedback flex items-center justify-center text-xs text-muted-foreground"
-                dir={direction}
-              >
-                {totalTracks > 1 && (
-                  <Popover.Root open={queueOpen} onOpenChange={setQueueOpen}>
-                    <Popover.Trigger asChild>
-                      <button
-                        type="button"
-                        data-testid="audio-queue-trigger"
-                        aria-label={`${t(language, "listening.queue")} · ${queuePosition}`}
-                        className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3 text-xs font-semibold hover:bg-muted ${ACTION_FOCUS}`}
-                      >
-                        <List size={16} className="control-cue" aria-hidden="true" />
-                        <span className="audio-context-label">{t(language, "listening.queueShort")}</span>{" "}
-                        <bdi dir="ltr">{queuePosition}</bdi>
-                      </button>
-                    </Popover.Trigger>
-                    <AudioQueueSheet onClose={() => setQueueOpen(false)} controller={controller} language={language} />
-                  </Popover.Root>
-                )}
-                {(canRepeat || repetitionProgress) && (
-                  <Popover.Root open={repeatOpen} onOpenChange={setRepeatOpen}>
-                    <Popover.Trigger asChild>
-                      <button
-                        type="button"
-                        aria-label={`${t(language, "audioPlayer.repeatShort")}: ${repetitionProgress ?? (repeatEnabled ? repeatLabel : t(language, "audioPlayer.playOnce"))}`}
-                        className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3 font-semibold hover:bg-muted ${ACTION_FOCUS}`}
-                        data-testid="audio-repetition-progress"
-                        ref={repeatTrigger}
-                      >
-                        <Repeat size={16} className="control-cue" aria-hidden="true" />
-                        <span className="audio-context-label">{t(language, "audioPlayer.repeatShort")}</span>{" "}
-                        <bdi dir="ltr">
-                          {repetitionProgress ??
-                            (repeatEnabled
-                              ? formatNumerals(currentEntry.prescribedRepetitions, language)
-                              : formatNumerals(1, language))}
-                        </bdi>
-                      </button>
-                    </Popover.Trigger>
-                    <Popover.Portal>
-                      <Popover.Content
-                        ref={repeatContent}
-                        data-overlay-surface="contextual"
-                        onCloseAutoFocus={repeatFocus}
-                        data-dropdown-surface=""
-                        aria-label={t(language, "audioPlayer.repeatShort")}
-                        side="top"
-                        collisionPadding={sleepMenuPadding}
-                        dir={direction}
-                        className="audio-options-panel z-[120] w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-popover p-3 text-popover-foreground shadow-overlay"
-                        style={{ maxHeight: "var(--radix-popover-content-available-height)", overflowY: "auto" }}
-                      >
-                        <p className="mb-2 text-xs text-muted-foreground">{t(language, "listening.repeatHelp")}</p>
-                        {canRepeat && (
-                          <AudioOptionToggle
-                            className="audio-repeat-option"
-                            label={repeatLabel}
-                            checked={repeatEnabled}
-                            onChange={() =>
-                              controller.setPlaybackMode(repeatEnabled ? "play-once" : "repeat-prescribed-count")
-                            }
-                          />
-                        )}
-                      </Popover.Content>
-                    </Popover.Portal>
-                  </Popover.Root>
-                )}
-                {controller.sleepDeadline && (
-                  <span className="audio-timer-context inline-flex min-h-11 items-center gap-1 text-xs text-muted-foreground">
-                    <span aria-hidden="true">{t(language, "listening.timerShort")}</span>
-                    <span className="sr-only">
-                      {t(language, "listening.sleepAt", {
-                        time: new Intl.DateTimeFormat(language, { hour: "numeric", minute: "2-digit" }).format(
-                          controller.sleepDeadline,
-                        ),
-                      })}
-                    </span>
-                    <bdi dir="ltr" aria-hidden="true">
-                      {new Intl.DateTimeFormat(language, { hour: "numeric", minute: "2-digit" }).format(
-                        controller.sleepDeadline,
-                      )}
-                    </bdi>
-                  </span>
-                )}
-                <div className="audio-play-all-indicator" data-testid="audio-play-all-indicator">
-                  {totalTracks > 1 && (
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={controller.autoAdvance}
-                      aria-label={t(language, "listening.autoContinue")}
-                      title={t(language, "listening.autoContinueHelp")}
-                      aria-describedby={continuationDescriptionId}
-                      onClick={() => controller.setAutoAdvance(!controller.autoAdvance)}
-                      className={`audio-continuation-switch flex min-h-11 items-center justify-between gap-2 rounded-full border border-border px-3 py-2 text-start text-xs ${ACTION_FOCUS}`}
-                    >
-                      <span className="audio-continue-label min-w-0 font-semibold">
-                        {t(language, "listening.autoContinueShort")}
-                      </span>
-                      <ToggleTrack checked={controller.autoAdvance} />
-                    </button>
-                  )}
-                </div>
-                <span id={continuationDescriptionId} className="sr-only">
-                  {t(language, "listening.autoContinueHelp")}
-                </span>
-                {!listeningDesk && (
-                  <div className="audio-focus-actions">
-                    <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
-                    {focusToggle}
-                    {lockToggle}
-                  </div>
-                )}
-              </div>
-              {listeningDesk && (
-                <div className="audio-focus-actions audio-desk-recovery">
-                  <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
+              <div className="sr-only" ref={setTimingStatusHost} />
+              {navigation?.pendingIndex != null && (
+                <p role="status" className="audio-track-notice">
+                  {t(language, "audioPlayer.loadingTrack", {
+                    title:
+                      language === "ar"
+                        ? navigation.tracks[navigation.pendingIndex]!.nameArabic
+                        : navigation.tracks[navigation.pendingIndex]!.nameEnglish,
+                  })}
+                </p>
+              )}
+              {navigation?.errorIndex != null && (
+                <div className="audio-track-notice" role="status">
+                  <p>{t(language, "audioPlayer.trackLoadFailed")}</p>
+                  <button
+                    type="button"
+                    className={AUDIO_CHROME_ACTION}
+                    onClick={navigation.retry}
+                    aria-label={t(language, "audioPlayer.retry")}
+                    title={t(language, "audioPlayer.retry")}
+                  >
+                    <ClockRewind size={20} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className={AUDIO_CHROME_ACTION}
+                    onClick={navigation.dismissError}
+                    aria-label={t(language, "common.close")}
+                  >
+                    <X size={20} aria-hidden="true" />
+                  </button>
                 </div>
               )}
+              <div className="audio-focus-actions audio-desk-recovery">
+                <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
+                {focusMode && renderFocusToggle(true)}
+                {focusMode && lockToggle}
+              </div>
               {/* One waveform seek control with balanced time labels. */}
               <div className="audio-seek-row flex items-center gap-2 px-1" dir={direction}>
                 <span dir="ltr" className={AUDIO_TIME_LABEL}>
@@ -1293,15 +1218,7 @@ export function FloatingAudioPlayer({
                 </span>
               </div>
 
-              {listeningDesk ? (
-                <div className="audio-desk-transport">
-                  {focusToggle}
-                  {transport}
-                  {lockToggle}
-                </div>
-              ) : (
-                transport
-              )}
+              {transport}
 
               {audioOptionsHost &&
                 createPortal(
@@ -1319,24 +1236,33 @@ export function FloatingAudioPlayer({
                           ref={optionsTrigger}
                           onClick={(event) => event.currentTarget.focus({ preventScroll: true })}
                           aria-controls={optionsOpen ? audioOptionsId : undefined}
-                          aria-haspopup={canDockOptions ? undefined : "dialog"}
-                          className={`audio-options-trigger surface-control-finish inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted transition-colors duration-fast ${ACTION_FOCUS}`}
+                          aria-haspopup="dialog"
+                          className={`audio-options-trigger audio-header-trigger ${ACTION_FOCUS}`}
                         >
-                          <span className="audio-options-icon control-cue" aria-hidden="true">
-                            <SlidersHorizontal size={18} />
+                          <span className="audio-header-names">
+                            <span className="audio-desk-title">{title}</span>
+                            <span className="audio-header-reciter">{reciterDisplayName}</span>
                           </span>
-                          <span>{t(language, "audioPlayer.options")}</span>
-                          {controller.sleepDeadline && <Clock size={16} aria-hidden="true" />}
-                          <ChevronDown size={16} aria-hidden="true" />
+                          <Popover.Anchor asChild>
+                            <span className="audio-header-chevron" data-audio-menu-anchor="" aria-hidden="true">
+                              <ChevronDown size={16} />
+                            </span>
+                          </Popover.Anchor>
                         </button>
                       </Popover.Trigger>
                       <AudioOptionsSurface
                         id={audioOptionsId}
-                        docked={dockedOptions}
-                        dockHost={audioOptionsDockHost}
+                        docked={false}
                         panelRef={optionsContent}
                         data-overlay-surface="contextual"
-                        onCloseAutoFocus={optionsFocus}
+                        onCloseAutoFocus={(event) => {
+                          if (lockingControls.current) event.preventDefault();
+                          else if (enteringFocus.current) {
+                            enteringFocus.current = false;
+                            event.preventDefault();
+                            focusExitRef.current?.focus();
+                          } else optionsFocus(event);
+                        }}
                         side="bottom"
                         collisionPadding={8}
                         sideOffset={8}
@@ -1356,7 +1282,7 @@ export function FloatingAudioPlayer({
                             event.preventDefault();
                         }}
                         data-dropdown-surface=""
-                        className="audio-options-menu z-50 flex w-[22rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-overlay"
+                        className="audio-options-menu audio-unified-menu z-[110] flex flex-col overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-overlay"
                       >
                         <div className="audio-options-heading flex shrink-0 items-center justify-between border-b border-border/60">
                           <div className="flex items-center gap-2">
@@ -1380,73 +1306,74 @@ export function FloatingAudioPlayer({
                           }
                         </div>
 
-                        <div className="audio-options-scroll">
+                        <TabList
+                          value={menuTab}
+                          onChange={setMenuTab}
+                          direction={direction}
+                          idPrefix={audioOptionsId}
+                          aria-label={t(language, "audioPlayer.options")}
+                          className="audio-menu-tabs"
+                          itemClassName={(selected) =>
+                            `min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold ${selected ? "bg-muted text-foreground" : "text-muted-foreground"}`
+                          }
+                          tabs={[
+                            { value: "tracks", label: t(language, "listening.queueShort") },
+                            { value: "options", label: t(language, "audioPlayer.options") },
+                          ]}
+                        />
+                        <div
+                          {...tabPanelProps(audioOptionsId, "tracks")}
+                          hidden={menuTab !== "tracks"}
+                          className="audio-menu-track-panel"
+                        >
+                          <ListeningQueueContent
+                            controller={controller}
+                            language={language}
+                            onSelect={() => setOptionsOpen(false)}
+                          />
+                        </div>
+                        <div
+                          {...tabPanelProps(audioOptionsId, "options")}
+                          hidden={menuTab !== "options"}
+                          className="audio-options-scroll"
+                        >
+                          <AudioOptionToggle
+                            label={t(language, "listening.autoContinue")}
+                            checked={controller.autoAdvance}
+                            onChange={() => controller.setAutoAdvance(!controller.autoAdvance)}
+                            switchRole
+                          />
+                          {(canRepeat || repetitionProgress) && (
+                            <div>
+                              <AudioOptionToggle
+                                label={repeatLabel}
+                                checked={repeatEnabled}
+                                onChange={() =>
+                                  controller.setPlaybackMode(repeatEnabled ? "play-once" : "repeat-prescribed-count")
+                                }
+                              />
+                              {repetitionProgress && (
+                                <p data-testid="audio-repetition-progress" className="text-xs text-muted-foreground">
+                                  {repetitionProgress}
+                                </p>
+                              )}
+                            </div>
+                          )}
+
                           <div className="audio-options-section">
                             <div className={AUDIO_OPTION_GROUP}>
                               <div className="audio-reciter-field audio-option-field">
-                                <label
-                                  id="audio-voice-label"
-                                  htmlFor={reciterOptions.length > 1 ? "audio-voice-field" : undefined}
-                                  className="text-sm font-semibold"
-                                >
-                                  {t(language, "audioPlayer.reciterShort")}
-                                </label>
-                                {reciterOptions.length > 1 ? (
-                                  <Select
-                                    open={voiceMenuOpen}
-                                    onOpenChange={setVoiceMenuOpen}
-                                    value={displayedVoiceId}
-                                    onValueChange={controller.setVoice}
-                                    dir={language === "ar" ? "rtl" : "ltr"}
-                                  >
-                                    <SelectTrigger
-                                      aria-label={t(language, "audioPlayer.voice")}
-                                      data-testid="audio-reciter-select"
-                                      id="audio-voice-field"
-                                      size="sm"
-                                      className="h-auto min-h-11 w-full min-w-0 shrink justify-between gap-2 rounded-xl border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring"
-                                    >
-                                      <Headphones size={15} className="shrink-0 text-primary" aria-hidden="true" />
-                                      <SelectValue className="min-w-0 whitespace-normal text-start font-medium flex-1">
-                                        {reciterDisplayName}
-                                      </SelectValue>
-                                    </SelectTrigger>
-                                    <SelectContent
-                                      data-audio-options-child=""
-                                      align="start"
-                                      className="audio-option-list z-[110] max-w-[calc(100vw-2rem)]"
-                                      onEscapeKeyDown={(event) => {
-                                        event.preventDefault();
-                                        event.stopPropagation();
-                                        setVoiceMenuOpen(false);
-                                      }}
-                                    >
-                                      <SelectGroup>
-                                        {reciterOptions.map((option) => (
-                                          <SelectItem
-                                            key={option.id}
-                                            value={option.id}
-                                            disabled={option.disabled}
-                                            tabIndex={option.id === displayedVoiceId ? 0 : -1}
-                                            aria-label={option.label}
-                                          >
-                                            {option.label}
-                                          </SelectItem>
-                                        ))}
-                                      </SelectGroup>
-                                    </SelectContent>
-                                  </Select>
-                                ) : (
-                                  <div
-                                    id="audio-voice-field"
-                                    aria-labelledby="audio-voice-label"
-                                    data-testid="audio-reciter-current"
-                                    className="flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm font-medium text-foreground"
-                                  >
-                                    <Headphones size={15} className="shrink-0 text-primary" aria-hidden="true" />
-                                    <span className="min-w-0">{reciterDisplayName}</span>
-                                  </div>
-                                )}
+                                <AccessibleCombobox
+                                  id="audio-reciter-select"
+                                  className="audio-reciter-picker"
+                                  label={t(language, "audioPlayer.voice")}
+                                  options={reciterOptions}
+                                  value={displayedVoiceId}
+                                  onChange={(value) => controller.setVoice(String(value))}
+                                  searchPlaceholder={t(language, "audioPlayer.searchReciter")}
+                                  direction={direction}
+                                  language={language}
+                                />
                                 {language === "en" && (
                                   <span className="text-micro text-muted-foreground px-1">
                                     {t(
@@ -1503,7 +1430,7 @@ export function FloatingAudioPlayer({
                             </div>
                           </div>
                           {(currentEntry.contentKind === "quran" || englishFirst || listeningTiming) && (
-                            <details className="audio-options-section audio-reading-options">
+                            <details open className="audio-options-section audio-reading-options">
                               <summary
                                 className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl text-sm font-semibold ${ACTION_FOCUS}`}
                               >
@@ -1614,6 +1541,10 @@ export function FloatingAudioPlayer({
                             </div>
                           )}
 
+                          <div className="audio-menu-secondary-actions">
+                            {renderFocusToggle()}
+                            {lockToggle}
+                          </div>
                           <details className="audio-options-help text-sm text-foreground">
                             <summary
                               className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl font-semibold ${ACTION_FOCUS}`}
@@ -1685,7 +1616,6 @@ export function FloatingAudioPlayer({
               )}
             </div>
           </div>
-          <div className="audio-options-dock" ref={setAudioOptionsDockHost} />
         </motion.div>
       </motion.section>
     </AudioPlayerSurface>

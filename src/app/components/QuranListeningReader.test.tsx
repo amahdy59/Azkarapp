@@ -213,6 +213,30 @@ describe("read-only listening controls", () => {
     fireEvent.wheel(container.querySelector(".audio-expanded-text")!);
     expect(follow).toHaveAttribute("aria-pressed", "false");
   });
+  it("retains an English browsed page across translation gestures and playback updates until following resumes", () => {
+    vi.mocked(timings.resolveQuranTiming).mockReturnValue(annotation);
+    const show = (currentTime: number) => (
+      <div className="audio-expanded-text" tabIndex={-1}>
+        <QuranListeningReader entry={entry} segment={null} currentTime={currentTime} language="en" />
+      </div>
+    );
+    const { container, rerender } = render(show(3));
+    const follow = screen.getByRole("button", { name: "Follow recitation" });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
+    fireEvent.pointerDown(screen.getByTestId("quran-page-translation").querySelector("[role=region]")!);
+    rerender(show(4));
+    expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
+    expect(follow).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(follow);
+    expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "ArrowUp" });
+    expect(follow).toHaveAttribute("aria-pressed", "true");
+    fireEvent.keyDown(container.querySelector(".audio-expanded-text")!, { key: "PageUp" });
+    expect(follow).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(follow);
+    fireEvent.wheel(container.querySelector(".audio-expanded-text")!);
+    expect(follow).toHaveAttribute("aria-pressed", "false");
+  });
   it("makes word emphasis optional and clears it after a recording loses approved alignment", () => {
     vi.mocked(timings.resolveQuranTiming).mockReturnValue(annotation);
     const { container, rerender } = render(

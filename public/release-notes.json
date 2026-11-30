@@ -1,15 +1,15 @@
 {
-  "release": "2026-11-28.2",
+  "release": "2026-11-30",
   "ar": [
-    "كبّر صفحة القرآن وعد إلى المصحف من عنوان واحد، واضبط ألوان القراءة وخيارات الاستماع مع الأصوات المتاحة والتظليل التقديري للكلمات.",
-    "اقرأ الكتب العربية المصححة وافتح ملفاتها واحفظ مواردها، مع استعادة النص المحفوظ السابق عند تعذّر النسخة الأحدث وبيان نطاق المراجعة.",
-    "تصفّح المدن أو استخدم جهازك لتحديد موقع الصلاة، وشارك رابط التطبيق ورمزه، وشارك بطاقة الذكر المعروضة كصورة بأزرار أبسط وتنزيل اختياري للصور.",
-    "أكمل الذكر بتحية هادئة وتذكير موثّق ومشاركة المجموعة، مع تفاصيل اختيارية للجلسة وتقدم أبسط وألفاظ وأعداد ومراجع أذكار مصححة."
+    "استمع بواجهة أبسط وتنقّل بين السور، واختر الجهني أو بليلة أو علي جابر واحفظ تسجيلاتهم للاستماع دون اتصال مع تظليل تقديري للكلمات.",
+    "تابع العدّ أثناء ظهور مشغّل الصوت المصغّر، وافتح معاني كلمات القرآن في نافذة أوضح ومتناسقة مع خط القراءة.",
+    "اقرأ الكتب بفهرس أوضح وعنوان مختصر، وافتح ملاحظات المصادر والتصحيحات الموثّقة دون مزاحمة نص القراءة؛ مراجعة المحتوى الشاملة مستمرة.",
+    "في نسخة أندرويد المعاد بناؤها، تحكّم في الاستماع بالخلفية من مشغّل النظام وابدأ عدّ التسبيح اختياريًا من شاشة القفل؛ يلزم تثبيت النسخة الجديدة."
   ],
   "en": [
-    "Enlarge a Quran page and return through one header, adjust reading colors and listening options, and use available voices with estimated word highlights.",
-    "Read corrected Arabic books, open their PDFs and save resources, with earlier saved text available when a newer edition cannot load and clear review notices.",
-    "Browse cities or use your device for prayer location, share the app link and QR, and share the displayed devotional card as an image with simpler controls and optional image downloads.",
-    "Finish dhikr with a calm greeting, sourced reminder and collection sharing, plus optional session details, simpler progress and source-checked wording, counts and references."
+    "Listen with simpler controls and surah navigation, choose Al-Juhani, Baleela or Ali Jaber, and save their recordings for offline listening with estimated word highlights.",
+    "Keep counting while the compact audio player is visible, and open Quran word meanings in a clearer panel using your reading font.",
+    "Read books with a clearer index and compact header, and open sourced correction notes without crowding the reading text; the comprehensive content review continues.",
+    "In the rebuilt Android app, control background listening from the system player and optionally count tasbih from the awake lock screen; installing the new app build is required."
   ]
 }

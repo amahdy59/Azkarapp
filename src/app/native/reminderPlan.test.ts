@@ -20,7 +20,8 @@ describe("native reminder plan", () => {
     expect(plan).toHaveLength(7);
     expect(plan[0]).toMatchObject({
       title: expect.stringContaining("صلاة الفجر الساعة"),
-      body: expect.stringMatching(/مسلم|البخاري/),
+      body: expect.stringContaining("«"),
+      language: "ar",
     });
     expect(plan[0].route).toBe("#/prayer/fajr");
     expect(plan.every((entry) => entry.at > now.getTime())).toBe(true);

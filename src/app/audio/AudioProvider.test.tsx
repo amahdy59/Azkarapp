@@ -545,6 +545,7 @@ describe("AudioProvider integration", () => {
     expect(screen.getByRole("combobox", { name: /Speed/ })).toHaveTextContent("1.25×");
 
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     fireEvent.click(screen.getByTestId("audio-repetition-progress"));
     const repeat = screen.getByRole("button", { name: "Repeat 3 times" });
     expect(repeat).toHaveAttribute("aria-pressed", "true");
@@ -590,7 +591,7 @@ describe("AudioProvider integration", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "خيارات الصوت" }));
     expect(screen.queryByTestId("audio-recording-source")).not.toBeInTheDocument();
-    expect(screen.getByTestId("audio-reciter-current")).not.toHaveTextContent("المصدر");
+    expect(screen.getByTestId("audio-reciter-select")).not.toHaveTextContent("المصدر");
   });
 
   it("keeps lock-screen metadata and controls synchronized with the actual recording", async () => {
@@ -626,7 +627,7 @@ describe("AudioProvider integration", () => {
         artist: "English Translation",
         album: "Azkar English Translation",
       });
-      expect(mediaSession.metadata?.artwork).toHaveLength(2);
+      expect(mediaSession.metadata?.artwork ?? []).toEqual([]);
       expect(handlers.get("stop")).toBeTypeOf("function");
 
       handlers.get("pause")?.({ action: "pause" });

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_channel">Audio playback</string>
+    <string name="audio_play">Play</string>
+    <string name="audio_pause">Pause</string>
+    <string name="audio_previous">Previous track</string>
+    <string name="audio_next">Next track</string>
+    <string name="audio_stop">Stop</string>
+</resources>

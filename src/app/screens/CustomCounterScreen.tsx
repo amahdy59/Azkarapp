@@ -15,6 +15,7 @@ import {
   Check,
   Keyboard,
   List,
+  Lock,
   Maximize,
   Minimize,
   RotateCcw,
@@ -92,6 +93,7 @@ export function CustomCounterScreen({
   initialMasbahaState,
   onSaveMasbahaState,
   progressDayStartHour,
+  nativeCounter,
 }: {
   isArabic: boolean;
   direction: "ltr" | "rtl";
@@ -103,8 +105,19 @@ export function CustomCounterScreen({
   initialMasbahaState?: MasbahaSavedState;
   onSaveMasbahaState?: (state: MasbahaSavedState) => void;
   progressDayStartHour?: number;
+  nativeCounter?: {
+    available: boolean;
+    active: boolean;
+    busy: boolean;
+    error: boolean;
+    start: (state: MasbahaSavedState, text: string) => Promise<boolean>;
+    recover: () => Promise<void>;
+  };
 }) {
   const language: AppLanguage = isArabic ? "ar" : "en";
+  const nativeBlocked = Boolean(
+    nativeCounter?.available && (nativeCounter.active || nativeCounter.busy || nativeCounter.error),
+  );
   const { focusMode, setFocusMode, focusToggleRef, readingScrollRef } = useStandaloneReadingFocus();
   const currentDayKey = getProgressDayKey(new Date(), progressDayStartHour);
 
@@ -208,6 +221,7 @@ export function CustomCounterScreen({
   const suppressTapRef = useRef(false);
   const touchGesture = useRef<{ x: number; y: number; cancelled: boolean } | null>(null);
   const handleTap = useCallback(() => {
+    if (nativeCounter?.active || nativeCounter?.busy || nativeCounter?.error) return;
     if (suppressTapRef.current) return;
     if (isTargetComplete) {
       setShowCompletionDialog(true);
@@ -225,7 +239,16 @@ export function CustomCounterScreen({
     } else {
       vibrateIfEnabled(sessionHaptics, 8);
     }
-  }, [count, sessionHaptics, isTargetComplete, playClickFeedback, target]);
+  }, [
+    count,
+    sessionHaptics,
+    isTargetComplete,
+    playClickFeedback,
+    target,
+    nativeCounter?.active,
+    nativeCounter?.busy,
+    nativeCounter?.error,
+  ]);
 
   const undoCount = () => {
     setCount((value) => Math.max(0, value - 1));
@@ -371,7 +394,7 @@ export function CustomCounterScreen({
         activeElement.closest(
           'button, a[href], input, textarea, select, [contenteditable="true"], [role="button"], [role="checkbox"], [role="radio"], [role="search"], [role="switch"], [role="textbox"]',
         );
-      if (focusedControl || showReference) return;
+      if (focusedControl || showReference || nativeBlocked) return;
       if (event.key === " " || event.code === "Space") {
         event.preventDefault();
         handleTap();
@@ -382,7 +405,7 @@ export function CustomCounterScreen({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleTap, onBack, requestReset, showReference, setShowReference, focusMode, setFocusMode]);
+  }, [handleTap, onBack, requestReset, showReference, setShowReference, focusMode, setFocusMode, nativeBlocked]);
 
   const changeTarget = (nextTarget: number) => {
     setTarget(nextTarget);
@@ -424,6 +447,7 @@ export function CustomCounterScreen({
               type="button"
               className={READING_HEADER_ACTION_CLASS}
               data-testid="masbaha-settings-trigger"
+              disabled={nativeBlocked}
               aria-label={t(language, "counter.settings")}
               aria-haspopup="dialog"
               aria-expanded={settingsOpen}
@@ -442,11 +466,35 @@ export function CustomCounterScreen({
           role="region"
           aria-label={t(language, "reader.readingText")}
         >
+          {nativeCounter?.available && (nativeCounter.active || nativeCounter.error || nativeCounter.busy) && (
+            <section
+              className="mx-auto mb-3 w-full max-w-md rounded-xl border border-border bg-card p-4 text-center"
+              data-prevent-count="true"
+            >
+              <p className="text-sm" role="status">
+                {t(
+                  language,
+                  nativeCounter.error
+                    ? "counter.lockScreenError"
+                    : nativeCounter.busy
+                      ? "counter.lockScreenSaving"
+                      : "counter.lockScreenActive",
+                )}
+              </p>
+              {!nativeCounter.busy && (
+                <Button variant="outline" className="mt-3" onClick={() => void nativeCounter.recover()}>
+                  {t(language, "counter.lockScreenReturn")}
+                </Button>
+              )}
+            </section>
+          )}
           <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {counterAnnouncement}
           </p>
           <div
             className="masbaha-stage"
+            {...(nativeBlocked ? { inert: "" } : {})}
+            aria-disabled={nativeBlocked || undefined}
             data-testid="reader-card"
             data-counting-mode="canvas"
             {...surfaceProps}
@@ -598,6 +646,33 @@ export function CustomCounterScreen({
             setPanel(null);
           }}
           actions={[
+            ...(nativeCounter?.available
+              ? [
+                  {
+                    label: t(language, "counter.lockScreenStart"),
+                    icon: <Lock aria-hidden="true" />,
+                    disabled: nativeCounter.active || nativeCounter.busy || nativeCounter.error || isTargetComplete,
+                    onClick: () => {
+                      setPanel(null);
+                      void nativeCounter.start(
+                        {
+                          count,
+                          target,
+                          laps,
+                          selectedZikrId: selectedAuthentic.id,
+                          dayKey: currentDayKey,
+                          items: {
+                            ...savedItems,
+                            [selectedAuthentic.id]: { count, target, laps, dayKey: currentDayKey },
+                          },
+                        },
+                        activeText,
+                      );
+                    },
+                    testId: "counter-lock-screen-start",
+                  },
+                ]
+              : []),
             {
               label: t(language, "counter.virtueReference"),
               icon: <BookOpen aria-hidden="true" />,

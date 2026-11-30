@@ -168,6 +168,7 @@ export function AccessibleCombobox({
           <button
             ref={triggerRef}
             id={`${comboboxId}-trigger`}
+            data-testid={externalId}
             type="button"
             role="combobox"
             aria-expanded={isOpen}

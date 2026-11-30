@@ -11,6 +11,7 @@ import {
   useId,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import "../../styles/animations/ZikrAnimations.css";
 import "./ReaderScreen.css";
 import { useZikrCounter } from "../hooks/useZikrCounter";
@@ -215,6 +216,7 @@ export function ReaderScreen({
   counterResetKey,
   audioPlayer,
   audioController,
+  floatingCounterHost = null,
 }: {
   catId: CategoryId;
   subCategory?: string;
@@ -283,8 +285,9 @@ export function ReaderScreen({
   partialZikrCounts?: Record<string, number>;
   onPartialZikrCountChange?: (zikrId: string, count: number) => void;
   counterResetKey?: string;
-  audioPlayer?: React.ReactNode | ((onClose: () => void) => React.ReactNode);
+  audioPlayer?: React.ReactNode | ((onClose: () => void, dockSlots: { counter?: React.ReactNode }) => React.ReactNode);
   audioController?: AudioController | null;
+  floatingCounterHost?: HTMLDivElement | null;
 }) {
   const vibrate = useCallback(
     (pattern: number | number[]) => vibrateIfEnabled(hapticFeedback, pattern),
@@ -314,6 +317,52 @@ export function ReaderScreen({
       : `${category ? (isArabic ? category.nameArabic : category.name) : ""}`;
   const reducedMotion = shouldReduceMotion(reduceMotion);
   const longSurah = isLongSurah(z);
+  const isDesktopReader = useMediaQuery("(min-width: 768px)");
+  const counterPanelRef = useRef<HTMLDivElement>(null);
+  const [floatingCounterOverlap, setFloatingCounterOverlap] = useState<HTMLDivElement | null>(null);
+  const useFloatingCounter = Boolean(
+    floatingCounterHost && floatingCounterOverlap === floatingCounterHost && !audioModeActive && !longSurah,
+  );
+  useLayoutEffect(() => {
+    const player = floatingCounterHost?.closest<HTMLElement>('[data-variant="compact"]');
+    const panel = counterPanelRef.current;
+    if (!floatingCounterHost || !player || !panel || audioModeActive || longSurah) {
+      setFloatingCounterOverlap(null);
+      return;
+    }
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const counter = panel.querySelector('[data-testid="counter-surface"]')?.getBoundingClientRect();
+      const dock = player.getBoundingClientRect();
+      const covered =
+        counter &&
+        counter.width > 0 &&
+        counter.height > 0 &&
+        dock.width > 0 &&
+        dock.height > 0 &&
+        counter.left < dock.right &&
+        counter.right > dock.left &&
+        counter.top < dock.bottom &&
+        counter.bottom > dock.top;
+      setFloatingCounterOverlap(covered ? floatingCounterHost : null);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+    observer?.observe(panel);
+    observer?.observe(player);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule, true);
+    };
+  }, [floatingCounterHost, audioModeActive, longSurah, idx, isDesktopReader]);
   const surahNumber = longSurah && z ? getQuranSurahNumber(z) : null;
   const surahCardArt = surahNumber ? SURAH_CARD_ART[surahNumber] : undefined;
   const surahMeta = surahNumber ? getSurahMeta(surahNumber) : undefined;
@@ -327,7 +376,18 @@ export function ReaderScreen({
   const showEnglishOnly = !isArabic && translationOnly && Boolean(z?.translation) && !longSurah;
   const [immersiveOpen, setImmersiveOpen] = useState(false);
   const restoreAudioFocusRef = useRef(false);
+  const previousFloatingHost = useRef(floatingCounterHost);
+  const previousFloatingCounter = useRef(useFloatingCounter);
   useLayoutEffect(() => {
+    if (
+      ((previousFloatingHost.current && !floatingCounterHost) ||
+        (previousFloatingCounter.current && !useFloatingCounter)) &&
+      !document.querySelector(".audio-player-surface")
+    ) {
+      restoreAudioFocusRef.current = true;
+    }
+    previousFloatingHost.current = floatingCounterHost;
+    previousFloatingCounter.current = useFloatingCounter;
     if (audioModeActive || !restoreAudioFocusRef.current) return;
     // Wait for the stopped player's commit and inert cleanup, rather than
     // guessing how quickly the normal reading controls will remount.
@@ -340,7 +400,7 @@ export function ReaderScreen({
       target?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [audioModeActive]);
+  }, [audioModeActive, floatingCounterHost, useFloatingCounter]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const sidebarToggleRef = useRef<HTMLButtonElement>(null);
   const readerMenuRef = useRef<HTMLButtonElement>(null);
@@ -434,7 +494,6 @@ export function ReaderScreen({
   // (>=768px) rather than at the shell's "large" tier: tablets have the width
   // for the desktop reader, and running the phone layout there left a wide,
   // sparse column. Below 768px the phone layout takes over.
-  const isDesktopReader = useMediaQuery("(min-width: 768px)");
   const previousAudioLayout = useRef(isDesktopReader);
   useLayoutEffect(() => {
     const changed = previousAudioLayout.current !== isDesktopReader;
@@ -1339,7 +1398,7 @@ export function ReaderScreen({
   );
 
   const renderCounterPanel = () => (
-    <div className="w-full pb-1" data-testid="counter-panel">
+    <div ref={counterPanelRef} className="w-full pb-1" data-testid="counter-panel">
       <div className="adaptive-counter-row flex w-full items-stretch justify-center gap-2">
         <div className="flex">{renderNavigationButton("prev")}</div>
         <div className="flex min-w-0 flex-1 justify-center">
@@ -1365,16 +1424,37 @@ export function ReaderScreen({
     </div>
   );
 
+  const temporaryCounter = !longSurah ? (
+    <ZikrCounterSurface
+      presentation="temporary"
+      count={count}
+      total={z.repetitionCount}
+      complete={complete}
+      justCompleted={justCompleted}
+      onTap={handleTap}
+      language={language}
+      instructionText={t(language, "counter.countDisplayedDhikr")}
+      actionLabel={t(language, "reader.tapWhenFinished")}
+      testId="temporary-counter-surface"
+      reduceMotion={reduceMotion}
+    />
+  ) : undefined;
+
   const renderDock = () => {
     if (audioModeActive && audioPlayer) {
       const onClose = () => {
         restoreAudioFocusRef.current = true;
       };
+      // The player mounts this existing count only in its compact form. There
+      // is no separate tally or preference to reset when listening ends.
+      const dockSlots = {
+        counter: temporaryCounter,
+      };
       const player =
         typeof audioPlayer === "function"
-          ? audioPlayer(onClose)
+          ? audioPlayer(onClose, dockSlots)
           : isValidElement(audioPlayer) && typeof audioPlayer.type !== "string"
-            ? cloneElement(audioPlayer as React.ReactElement<Record<string, unknown>>, { dockSlots: {}, onClose })
+            ? cloneElement(audioPlayer as React.ReactElement<Record<string, unknown>>, { dockSlots, onClose })
             : audioPlayer;
       return player;
     }
@@ -1386,7 +1466,15 @@ export function ReaderScreen({
     if (longSurah) return null;
 
     return (
-      <div data-testid="reader-counter-stack">
+      <div
+        data-testid="reader-counter-stack"
+        aria-hidden={useFloatingCounter || undefined}
+        {...(useFloatingCounter ? { inert: "" } : {})}
+        style={{
+          visibility: useFloatingCounter ? "hidden" : undefined,
+          opacity: useFloatingCounter ? 0 : undefined,
+        }}
+      >
         <DevotionalFooter className="reader-session-footer">
           <ReaderFooterTools
             language={language}
@@ -1560,6 +1648,7 @@ export function ReaderScreen({
       data-counting-mode={longSurah ? "counter-only" : "canvas"}
       data-reader-layout={isDesktopReader ? "desktop" : "mobile"}
       data-reader-scroll-recovery={!showMushaf && !isDesktopReader ? "true" : undefined}
+      data-reader-audio-docked={audioModeActive && audioPlayer ? "true" : undefined}
       dir={direction}
       data-reader-category={catId}
       data-surah-entry={longSurah && !showMushaf ? "true" : undefined}
@@ -2137,6 +2226,14 @@ export function ReaderScreen({
           { keys: ["Esc"], label: t(language, "reader.shortcutBack") },
         ]}
       />
+      {useFloatingCounter &&
+        floatingCounterHost &&
+        createPortal(
+          <div className="reader-temporary-counter" dir={direction} data-testid="reader-temporary-counter">
+            {temporaryCounter}
+          </div>,
+          floatingCounterHost,
+        )}
     </ScreenContainer>
   );
 }

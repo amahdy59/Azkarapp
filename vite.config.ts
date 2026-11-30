@@ -352,6 +352,7 @@ export default defineConfig(({ mode, command }) => {
             "**/*.{js,css,html,svg,png,webp,avif,woff2}",
             "**/release-history-*.bin",
             "**/home-reminder-readings-*.bin",
+            "**/editorialData.runtime-*.bin",
             "assets/cards/routine-{morning,evening}-*.webp",
             "assets/cards/routine-before_sleep-*.jpg",
             "data/mushaf/{42,49,75,76,207,603,604}.json",
@@ -402,7 +403,7 @@ export default defineConfig(({ mode, command }) => {
               options: {
                 cacheName: "azkar-listening-timings-v1",
                 cacheableResponse: { statuses: [200] },
-                expiration: { maxEntries: 400, maxAgeSeconds: 365 * 24 * 60 * 60 },
+                expiration: { maxEntries: 800, maxAgeSeconds: 365 * 24 * 60 * 60 },
               },
             },
             // The Mushaf page data now ships with the app, so no api.quran.com
@@ -451,6 +452,9 @@ export default defineConfig(({ mode, command }) => {
     },
     resolve: {
       alias: {
+        "@azkar/native-audio": path.resolve(
+          isBrowserBuild ? "src/app/native/nativeAudio.browser.tsx" : "src/app/native/NativeAudioProvider.tsx",
+        ),
         "@capacitor/local-notifications": path.resolve(
           mode === "android"
             ? "node_modules/@capacitor/local-notifications"
@@ -459,6 +463,9 @@ export default defineConfig(({ mode, command }) => {
         "@": path.resolve(__dirname, "./src"),
         "@azkar/native-system-bars": path.resolve(
           isBrowserBuild ? "src/app/native/systemBars.browser.ts" : "src/app/native/systemBars.ts",
+        ),
+        "@azkar/native-counter": path.resolve(
+          isBrowserBuild ? "src/app/hooks/useNativeCounter.browser.ts" : "src/app/hooks/useNativeCounter.ts",
         ),
         "@azkar/native-mushaf-download": path.resolve(
           isGithubPages ? "src/app/content/nativeMushafDownload.browser.ts" : "src/app/content/nativeMushafDownload.ts",
@@ -498,7 +505,14 @@ export default defineConfig(({ mode, command }) => {
         // — a deliberately deferred, on-demand load (see src/app/audio/lazyAudio.ts).
         // Left alone, the browser fetches its ~480KB before a reader has
         // asked for audio at all, defeating the point of deferring it.
-        resolveDependencies: (_filename, deps) => deps.filter((dep) => !dep.includes("/audio-")),
+        resolveDependencies: (filename, deps) =>
+          // The explicitly requested audio owner can discover its JavaScript
+          // imports through the module loader. Avoid duplicating that large
+          // optional dependency graph in every caller's preload table; keep
+          // stylesheet preloads so the first player paint remains styled.
+          /\/audio-[^/]+\.js$/.test(filename)
+            ? deps.filter((dep) => dep.endsWith(".css"))
+            : deps.filter((dep) => !dep.includes("/audio-")),
       },
       rollupOptions: {
         output: {
@@ -550,6 +564,10 @@ export default defineConfig(({ mode, command }) => {
              * lazy application shell requests a reading surface.
              */
             if (id.endsWith("/src/app/content/azkarCore.ts")) return "content";
+            // Surah metadata serves Home/reading as well as the lazy virtual
+            // audio queue. Keep Rollup from absorbing that shared index into
+            // the audio owner and making Home fetch the entire audio graph.
+            if (id.endsWith("/src/app/content/surahInfo.ts")) return "surah-info";
             if (id.endsWith("/src/app/content/baqarahMetadata.ts")) return "baqarah-metadata";
             if (id.endsWith("/src/app/content/baqarahSurah.ts")) return "baqarah";
             if (id.includes("node_modules/motion")) return "motion";

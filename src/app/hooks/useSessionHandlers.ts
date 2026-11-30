@@ -399,6 +399,46 @@ export function useSessionHandlers({
     }
   };
 
+  /** A native session can deliver several natural endings after suspension.
+   * Apply them as one additive update; repeated snapshots must never toggle
+   * saved completion off or overwrite another ending in the same React batch. */
+  const completeAudioEntries = (
+    catId: CategoryId,
+    ids: readonly string[],
+    subCategory?: string,
+    mode = modeFor(catId),
+  ) => {
+    const azkar = sessionAzkar(catId, mode, subCategory);
+    const allowed = new Set(azkar.map((zikr) => zikr.id));
+    const incoming = [...new Set(ids)].filter((id) => allowed.has(id));
+    if (!incoming.length) return;
+    const effectiveBefore = getEffectiveCompletedForSubcategory(completed, catId, subCategory);
+    const effectiveNow = new Set([...effectiveBefore, ...incoming]);
+    setCompleted((previous) => ({
+      ...previous,
+      [catId]: new Set([...(previous[catId] ?? []), ...incoming.map((id) => prefixZikrId(catId, id, subCategory))]),
+    }));
+    if (isTrackedRoutine(catId))
+      onRecordZikrDay?.(
+        catId,
+        azkar.filter((item) => !item.isCollectionIntroduction).map((item) => item.id),
+        incoming,
+      );
+    if (!azkar.every((zikr) => effectiveBefore.has(zikr.id)) && azkar.every((zikr) => effectiveNow.has(zikr.id))) {
+      const growth = recordDailyCollectionCompletion(
+        dailyCompletions,
+        catId,
+        new Date(),
+        progressDayStartHour,
+        mode,
+        subCategory,
+      );
+      setDailyCompletions(growth.records);
+      if (catId === "after_prayer" && subCategory) onAfterPrayerCompleted?.(subCategory);
+      setLastGrowthEvent(growth.event);
+    }
+  };
+
   const advanceAfterCompletion = (idx: number) => {
     // The counter advances after a short delay. A routine or collection change
     // must invalidate callbacks that were scheduled against the previous list.
@@ -450,6 +490,7 @@ export function useSessionHandlers({
     toggleSavedZikr,
     markComplete,
     toggleZikrCompletion,
+    completeAudioEntries,
     advanceAfterCompletion,
     goHome,
   };

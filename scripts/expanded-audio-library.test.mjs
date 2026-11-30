@@ -17,10 +17,15 @@ const mushaf = JSON.parse(fs.readFileSync("src/app/audio/mushafAudio.data.json",
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 describe("automatically verified expanded recording library", () => {
   it("packs the exact source registry without changing any recording or content identity", () => {
-    const { MUSHAF_AUDIO_PACK } = loadTypeScriptModule("src/app/audio/mushafAudioPack.ts");
-    assert.deepEqual(JSON.parse(gunzipSync(Buffer.from(MUSHAF_AUDIO_PACK, "base64")).toString()), mushaf);
-    const { AUDIO_WAVEFORM_PACK } = loadTypeScriptModule("src/app/audio/audioWaveformPack.ts");
+    const { MUSHAF_AUDIO_PACK_SHA } = loadTypeScriptModule("src/app/audio/mushafAudioPack.ts");
+    const packed = fs.readFileSync(`docs/audio/timing-assets/${MUSHAF_AUDIO_PACK_SHA}.bin`);
+    assert.equal(hash(packed), MUSHAF_AUDIO_PACK_SHA);
+    assert.deepEqual(JSON.parse(gunzipSync(packed).toString()), mushaf);
+    const { AUDIO_WAVEFORM_PACK_SHA } = loadTypeScriptModule("src/app/audio/audioWaveformPack.ts");
     const original = JSON.parse(fs.readFileSync("src/app/audio/audioWaveforms.json", "utf8"));
+    const waveformBytes = fs.readFileSync(`docs/audio/timing-assets/${AUDIO_WAVEFORM_PACK_SHA}.bin`);
+    assert.equal(hash(waveformBytes), AUDIO_WAVEFORM_PACK_SHA);
+    const AUDIO_WAVEFORM_PACK = JSON.parse(gunzipSync(waveformBytes));
     assert.deepEqual(Object.keys(AUDIO_WAVEFORM_PACK).sort(), Object.keys(original).sort());
     for (const [checksum, values] of Object.entries(original))
       assert.deepEqual([...Buffer.from(AUDIO_WAVEFORM_PACK[checksum], "base64")], values);

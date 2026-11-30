@@ -93,3 +93,29 @@ test.each(["ar", "en"])("emitted %s interface copy retains every exact localized
   ]);
   expect(Buffer.byteLength(after.code)).toBeLessThan(Buffer.byteLength(before.code));
 });
+
+test("emitted surah/juz rows preserve every exact value, order and page lookup", async () => {
+  const original = readFileSync("src/app/content/surahInfo.ts", "utf8");
+  const result = compactAudioLiterals().transform(original, "/repo/src/app/content/surahInfo.ts");
+  const dependency = () => ({ normalizeSearchText: (value) => value });
+  const before = evaluate(original, dependency),
+    after = evaluate(result.code, dependency);
+  for (const [name, value] of Object.entries(before))
+    if (typeof value !== "function") expect(after[name], name).toEqual(value);
+  for (let page = 1; page <= 604; page++) {
+    expect(after.getSurahNumberForPage(page)).toBe(before.getSurahNumberForPage(page));
+    expect(after.getJuzNumberForPage(page)).toBe(before.getJuzNumberForPage(page));
+  }
+  const [plain, compact] = await Promise.all([
+    transformWithEsbuild(original, "surahInfo.ts", { minify: true }),
+    transformWithEsbuild(result.code, "surahInfo.ts", { minify: true }),
+  ]);
+  expect(Buffer.byteLength(compact.code)).toBeLessThan(Buffer.byteLength(plain.code) - 5000);
+});
+
+test("metadata packing refuses getters, reordered keys and executable initializers", () => {
+  const plugin = compactAudioLiterals(),
+    id = "/repo/src/app/content/surahInfo.ts";
+  for (const rows of ["[{a:1,b:2},{b:3,a:4}]", "[{get a(){return 1}}]", "[{a:doSomething()}]"])
+    expect(plugin.transform(`export const SURAHS=${rows}`, id)).toBeUndefined();
+});

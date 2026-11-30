@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { t } from "../i18n";
 import type { AppLanguage } from "../types";
 import { CollapseCorners, Eye } from "./icons";
+import { MushafChromeButton } from "./MushafReadingChrome";
 
 /** One discoverable 44px exit for either Mushaf owner; no fullscreen API. */
 export function MushafFocusExit({
@@ -19,7 +20,8 @@ export function MushafFocusExit({
     return () => cancelAnimationFrame(frame);
   }, []);
   return (
-    <button
+    <MushafChromeButton
+      appearance={iconOnly ? "icon" : "pill"}
       ref={ref}
       type="button"
       data-testid="mushaf-focus-exit"
@@ -36,12 +38,9 @@ export function MushafFocusExit({
           (trigger ?? reader)?.focus({ preventScroll: true });
         });
       }}
-      className="group flex min-h-11 items-center justify-center focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
     >
-      <span className="mushaf-furniture-pill gap-2">
-        {iconOnly ? <CollapseCorners size={16} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
-        {!iconOnly && t(language, "mushaf.focusModeExit")}
-      </span>
-    </button>
+      {iconOnly ? <CollapseCorners size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
+      {!iconOnly && t(language, "mushaf.focusModeExit")}
+    </MushafChromeButton>
   );
 }

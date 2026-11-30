@@ -1,0 +1,217 @@
+{
+  "book": "al-mukhtar",
+  "comparisonDate": "2026-11-29",
+  "originalPdfSha256": "bad86e98b231009379cf29c3b19d2cfba04ff6145af5d32fd47b5cebed0e9e51",
+  "scope": "Printed heading wording and boundaries only; no claim of complete narration or independent religious review.",
+  "pages": [
+    {
+      "page": 9,
+      "beforeLinesSha256": "b74ff0427b6d4ff0fa7b11c2a7febde169d975ee81efd6fe3f27ded8f8dbc2d7",
+      "imageSha256": "ff6bfa4b0329611c6c3d3f86efd374a0be2d74eb980bd8816f51c49c1cc1038e",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 3,
+          "title": "الأدعية والأذكار — حمد الله والثناء عليه، والصلاة والسلام على رسوله"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "beforeLinesSha256": "82288e7e3af5a51f227819f37593e6a4ef462af2efc6a42356cc749632d0cc4e",
+      "imageSha256": "e8e4104786add8e974bda2ae71425fca9de763b4dc03a0cdf51cbf6bdfed8e32",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 1,
+          "title": "سؤال المغفرة والرحمة"
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "beforeLinesSha256": "2612aa1e425f3d27fe3bb7349ec346d8be455ebf0ddd950ca98567692281b9d4",
+      "imageSha256": "55007a407d08152fd90bf6b8cd54f1cbfb34b367933e8437dc4bf7ce7c0e21b9",
+      "headings": [
+        {
+          "beforeLine": 10,
+          "consumeLines": 1,
+          "title": "التوكل على الله"
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "beforeLinesSha256": "bcb5c9aabb20cc548d58907bf14b4568adb672771935a7d2d95a54312c344f0f",
+      "imageSha256": "3fd36c7dc046f2be969583b5e12e3b729020dca3420ff79bf08846ed3ecf9c53",
+      "headings": [
+        {
+          "beforeLine": 4,
+          "consumeLines": 1,
+          "title": "سؤال الهدى، والثبات على الدين"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "beforeLinesSha256": "e90d322a2c55ad9ebc686d7adb08ce7719398067486c52499848cee3a2b8e8d4",
+      "imageSha256": "cca38f9f2ba961e5d193c95ba9c3a0bcde237d5d0439becbdcde93697751ba4a",
+      "headings": [
+        {
+          "beforeLine": 7,
+          "consumeLines": 1,
+          "title": "صلاح الدين والدنيا والآخرة"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "beforeLinesSha256": "1fd91e7668550b7905b2e4cf772622652ec22744bcc468104949e045b61cbf01",
+      "imageSha256": "dd312611ccc524f737fbec0081e70a17de9e65b2738d3b0386e032ad5589d869",
+      "headings": [
+        {
+          "beforeLine": 6,
+          "consumeLines": 1,
+          "title": "سؤال الجنة، والتعوذ من النار"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "beforeLinesSha256": "32200e1d13a484957e03282cc04f2c9703001f78f6ef018db9ba1fc4b0adc633",
+      "imageSha256": "bcb5def5020f79ac8e9bfe2e10592bcc9ea331182e2049ed2c9468eaf4e2a006",
+      "headings": [
+        {
+          "beforeLine": 6,
+          "consumeLines": 1,
+          "title": "التعوذ من شر الشيطان والنفس والخلق"
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "beforeLinesSha256": "255360fac1e214ffdcfbed1e6a798d93a59a572a82f181e8c8af3a7e2b978ecd",
+      "imageSha256": "89128f6051015f573cb81daf355283c52ad62ab6e328764848e63622475a6b84",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 1,
+          "title": "سؤال العلم، والأخلاق الحسنة"
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "beforeLinesSha256": "c0250fe03939cfcedd378fcebd775ddf92000d487e6d3df8dcaa0a1faa77af63",
+      "imageSha256": "341da96d436728e8a1cfcde45b3e47698747a2297009840475daef451658f2ce",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 0,
+          "title": "أدعية تتعلق بالوالدين والأزواج والذرية"
+        }
+      ]
+    },
+    {
+      "page": 34,
+      "beforeLinesSha256": "2972d747418d3723477978298f8510b4d8bbfe3bf6d91e57ebdacc3ca1c4a8f9",
+      "imageSha256": "fb8fcb32da40df3b0685024e84fc730a9c2aae76876e91e87f11473c998cf6ef",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 0,
+          "title": "أدعية عامة جامعة"
+        }
+      ]
+    },
+    {
+      "page": 47,
+      "beforeLinesSha256": "0f5e27c50b6310000463490fe297abd209e34f6cb69900a461f0269600fb230b",
+      "imageSha256": "ff01673436e6a1710487ad7db69a43bab40fef6f3444daef1e3d7451a13ebae9",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 1,
+          "title": "أدعية الريح والرعد"
+        },
+        {
+          "beforeLine": 7,
+          "consumeLines": 1,
+          "title": "دعاء الاستخارة"
+        }
+      ]
+    },
+    {
+      "page": 48,
+      "beforeLinesSha256": "015464f30e89af3aa4466efa5e7c49bb46eb9f9d274a27ace3e367462f058bd0",
+      "imageSha256": "796b9f8877ff855944f6ef5bb15b48db8eeb38be5ef65548310ad4a0e4a4f24e",
+      "headings": [
+        {
+          "beforeLine": 7,
+          "consumeLines": 1,
+          "title": "أدعية الاستفتاح"
+        }
+      ]
+    },
+    {
+      "page": 52,
+      "beforeLinesSha256": "e44d1ac79c5dd95c39d282d8354d6794981315064f08c388e7d80ccc78fadfb7",
+      "imageSha256": "78dd0993852d5bf80145a737e286d89688fc3a85d6e031568d3bb0d3a5aa790e",
+      "headings": [
+        {
+          "beforeLine": 8,
+          "consumeLines": 1,
+          "title": "الأدعية التي تقال في الركوع"
+        }
+      ]
+    },
+    {
+      "page": 53,
+      "beforeLinesSha256": "6159d4abfba15aee9065755355d19dd9b811307c7d3c8b6a0e2f56be6f259424",
+      "imageSha256": "98f08355bf55ae826eda88ee3877fc11f007ea7c03aa4c1986956431b98dc0a2",
+      "headings": [
+        {
+          "beforeLine": 6,
+          "consumeLines": 1,
+          "title": "الأدعية التي تقال بعد الرفع من الركوع"
+        }
+      ]
+    },
+    {
+      "page": 54,
+      "beforeLinesSha256": "fd8cb2b31a9ff728aab1140cbf815c1bf3ddc596ec469ac35338b6fffe21d66d",
+      "imageSha256": "fe7b76ce657c680f1d6a52498b9be905c9d21044c2c2b85f4e4ae9ab05fc7f36",
+      "headings": [
+        {
+          "beforeLine": 8,
+          "consumeLines": 1,
+          "title": "الأدعية التي تقال في السجود"
+        }
+      ]
+    },
+    {
+      "page": 56,
+      "beforeLinesSha256": "321513553fa327b2cda81f71d1ebb9c3f4a1a3158a067d8566771110387d4a3e",
+      "imageSha256": "84f0110d4c45f554aae86bd1eae06a28201a0f7f8000bdd47e8854e20291bce4",
+      "headings": [
+        {
+          "beforeLine": 8,
+          "consumeLines": 1,
+          "title": "الدعاء الذي يقال في الجلسة بين السجدتين"
+        }
+      ]
+    },
+    {
+      "page": 57,
+      "beforeLinesSha256": "67ecca7f75a2c8eb5503bce599deec98e7c48507a96b6fdbf1cc9c92bbc3b8cf",
+      "imageSha256": "73f9a9695e52a45401fde01233fade653c2c5b7f651c0f76c80daff44c8919f8",
+      "headings": [
+        {
+          "beforeLine": 0,
+          "consumeLines": 1,
+          "title": "الأدعية التي تقال في آخر التشهد الأخير"
+        }
+      ]
+    }
+  ]
+}

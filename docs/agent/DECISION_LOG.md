@@ -1,3 +1,51 @@
+## Consolidate, push and verify deployment — 2026-11-30
+
+The owner explicitly selects **Preserve separately and report remaining work** for the unfinished prayer/ablution learning prototype in codex/learn-worship. Its dirty files are outside this main release and remain untouched.
+
+The owner requests consolidating all changes so far, pushing and verifying proper deployment, with a full report of started but unfinished work. This supersedes the main-checkout batch's earlier commit/publication holds. Preserve review-only content gates and the separate learning prototype's rejected-media boundaries; deployment is not independent religious, listening or physical-device acceptance. Integrate already-deployed c49c5044 before testing and retain recoverable snapshots. Run the intact local hook, exact-commit Quality/verify and Pages build/deploy, then check production metadata/resources and actual application smoke. See phases/CONSOLIDATED_RELEASE_2026_11_30.md and REMAINING_WORK_2026_11_30.md.
+
+## Compact global audio dock approved locally — 2026-11-29
+
+The owner approves the supplied desktop and condensed-phone concepts and requests local implementation with actual screenshot evidence, explicitly no push. Phone names, Stop and Previous/Play/Pause/Next share one horizontal band with a slim seek row underneath; desktop uses the horizontal timeline. Their subsequent screenshot correction requires the expansion chevron directly beside the track/reciter text. Preserve independent local scopes, recordings/content/data, existing enlarged recovery and temporary Reader counter. No commit, deployment or release-note rewrite. See phases/COMPACT_AUDIO_DOCK_LOCAL_2026_11_29.md.
+
+## Temporary Reader counter — 2026-11-29, local
+
+The owner's screenshot follow-up rejects Share/Listen/Benefit icons showing behind the pill/player. Hide the entire covered original toolbar, including every child icon, and remove its interaction/accessibility exposure until recovery. The screenshot's different-recording case uses actual rectangle coverage of the global compact player: show the same temporary Reader-owned count only while needed and restore ordinary controls when coverage ends. Preserve stable layout, shared tally and the local/no-push boundary.
+
+The owner approves the compact pill mockup above the audio player, explicitly requires it to be temporary, and requests implementation without pushing. Reuse the existing displayed-zikr tally, completion, partial persistence and announcements. Mount it only in the compact Reader audio dock that displaces ordinary counter controls; pause retains it, expansion removes it, and Stop restores the normal counter with its count/focus. No extra permanent counter, persisted preference, media-derived manual count, content change or canonical Mushaf counter. This supersedes the earlier audio-dock presentation without a manual counter for this bounded surface only. Preserve all independent local work; no commit/push/publication.
+
+## One book header and quieter index — 2026-11-29, local
+
+The owner flags two headers, repeated “الفهرس” labels and excessive control spacing, and requests improving the look and feel. Consolidate book controls into one header and remove redundant index/reading furniture. This supersedes the preceding title-row-plus-toolbar presentation requirement: language availability and complete review details live in Reading options while the review badge stays visible. The shared header's Index action toggles desktop contents and opens compact contents; retain dialog close/focus recovery. Preserve source wording and all reading/bookmark/offline records. The current local-only publication hold remains.
+
+The owner additionally requests explicit index expand/collapse, removal of visible Index text from the header and a highlighted selected unit. Keep one named 44px icon action with exposed expanded state, state-specific hover labels and a mirrored panel glyph for the open desktop sidebar. Highlight the containing chapter on continuation pages and the exact unit in search/bookmarks; use a structural edge and stronger type as well as colour. Reopening/navigation/reflow reveals the selection within the index's own scroller without changing reading position or focus. Keep ordinary bars compact and all work local.
+
+## Complete book reference verification and preferred narration — 2026-11-29, local
+
+The owner directs: “complete the Full reference verification and close the gaps and do recommendations.” They further specify: “when narrations routes differ, provide the most authentic one and keep brief.” Prefer the strongest clearly supported primary narration, retaining its exact wording, attribution, conditions and counts with a brief citation. Do not blend routes or guess a grading preference. Preserve the original archived PDFs and separate source-transcription evidence from any explicitly source-compared correction or preferred-reading layer; do not label changed wording as an unchanged transcription. Independent scholarly approval is not inferred from coding-agent verification. This supersedes the earlier default of retaining a disputed printed choice as the only recommended reading; it does not authorize silent rewriting of originals or unrelated reviewed app collections. The existing no-commit/no-push/publication hold remains.
+
+The owner supplies four layout references and requests considering their improvements while retaining best practices. Apply compact shared book chrome, visible language availability, on-demand edition details, stable save feedback, clear primary navigation and mirrored RTL contents through existing accessible components. Preserve source content and reading state.
+
+## Three Haram reciters and offline downloads — 2026-11-29, local
+
+The owner reiterates: “don't push changes yet … I'll do the push later.” Leave commit/push to the owner, preserve their concurrent edits, and keep this phase local. No app release or release-note rewrite.
+
+The owner selects Abdullah Al-Juhani, Bandar Baleela and Ali Jaber with user-selectable downloads, following the discussion of exact-recording word highlighting. Reuse the existing source permission and automated media verification with explicitly estimated word cues; no independent human listening approval is inferred. Add one-surah/full-recitation offline acquisition through existing cache/session boundaries. Preserve defaults, prior downloads, reviewed text, independent pending scopes and this chat's no-commit/no-push/app-publication hold. See [the phase](phases/HARAM_RECITERS_DOWNLOADS_LOCAL_2026_11_29.md).
+
+## Audio navigation, synchronization and player refinement — 2026-11-28, local
+
+After the full local gate exposes unrelated book-source renderer errors, a canonical-reader separator assertion and offline-cache timeouts, the owner directs: “finish audio locally; report unrelated blockers.” Preserve those independent scopes, complete the audio-specific fixes/evidence and report the aggregate gate honestly. No publication or release-note rewrite.
+
+Owner screenshot feedback rejects the separate outlined/tinted surface behind the listening Mushaf. Blend scripture into one continuous player background, removing its nested Glass layer and decorative boundaries. Preserve word emphasis, functional focus, canonical geometry, and readable contrast when the selected Mushaf color differs from the application theme. This is part of the authorized local stabilization; no publication.
+
+The owner approves the proposed local stabilization and screenshot pass after reviewing the interrupted handoff: resolve current focus/following regressions, capture fresh responsive evidence, run the affected three-engine browser checks, complete `pnpm check` and the Pages build, and update the local report. This supersedes the preceding pause for review for these repairs. No commit, push, deployment or release-note rewrite.
+
+The owner approves applying all diagnosed transport, shared text-following and timing-coverage recommendations locally and authorizes further industry-standard player UX/visual refinements. Add separate track and ten-second actions, lazy Quran track navigation, same-voice continuity where available, truthful timing/loading/recovery states and shared exact-recording following. Extend estimates through compatible source data or the existing offline authoring boundaries; preserve reviewed religious text, exact checksums, offline use, persisted identities and natural-completion rules. No commit, push, deployment or release-note rewrite. See [the scoped plan](phases/AUDIO_NAVIGATION_SYNC_LOCAL_2026_11_28.md).
+
+Owner follow-up in this chat requires screenshots of the running local app along the way and approval before further implementation. Pause at the [visual checkpoint](reports/AUDIO_NAVIGATION_SYNC_LOCAL_2026_11_28_CHECKPOINT.md), retain its known English manual-browsing failure and await explicit feedback/approval before continuing fixes or refinements.
+
+The owner subsequently approves the revised header-led mobile/desktop concept boards and directs implementing all recommendations locally with efficient whitespace. Resume implementation: one clickable two-line track/surah + full-reciter header opens the unified Tracks/Options panel; remove the permanent estimate/status/metadata row and separate menu triggers; ordinary transport retains the seek row and five buttons. The searchable shared reciter dropdown supports future voices. Approximate timing remains explained inside Options. This supersedes the screenshot approval pause for this approved design, the prior separate queue/options/repeat controls and optional options side column. Capture actual-app evidence throughout; no commit, push, deployment or release-note rewrite.
+
 ## Approved completion greeting — 2026-11-27, local
 
 The owner requests more space above the greeting, removal of the completed-zikr tally and acceptance beside the greeting. After reviewing a generated comparison with source-based discussion, they approve the recommended `بارك الله فيك · تقبّل الله منك` and explicitly request local implementation without pushing. Use the corresponding English goodwill, one completed-collection h1, additional check-to-greeting spacing and optional existing streak inside Session details. Preserve the compact content-sized card, complete reviewed evidence/source, all actions, saved progress, actual collection/prayer/mode sharing and desktop modal with Close. This approves interface copy, not a newly prescribed formula after zikr or a claim that acceptance is assured. No commit, push, deployment or release-note rewrite. See [the greeting phase](phases/COMPLETION_GREETING_LOCAL_2026_11_27.md).
@@ -5690,3 +5738,45 @@ The owner approves the revised image depictions and requests local implementatio
 ## Verified aggregate main release authorized — 2026-11-28
 
 The owner requests checking the latest changes, resolving any issues/conflicts, pushing all changes to main and verifying deployment, with efficient tests where needed. This authorizes committing/publishing the complete pending batch and supersedes its historical local-only holds. Preserve every content/draft/timing/data-integrity boundary and unchanged release gate; no independent human or physical-device acceptance is inferred. See phases/VERIFIED_MAIN_RELEASE_2026_11_28.md.
+
+## Book visual direction accepted — 2026-11-28
+
+The owner selects **Keep this visual direction** after reviewing the source-confirmed Wird bedtime opening/context image and sa‘i schematic with visible selectable instructions. Retain this shared visual approach while continuing the incomplete all-book source review. This is visual acceptance only, not approval of every source transcription, citation, translation or religious attribution. The full 138-page Umrah edition remains outside activated reading content until its source restoration and verification are complete. See phases/BOOK_CONTENT_AUDIT_2026_11_27.md.
+
+## Native background audio approved — local 2026-11-29/30
+
+The owner's 2026-11-30 correction requests a simpler, more attractive player without an image background. Omit native large artwork (retain the small app icon) and give in-app listening a plain opaque theme surface. This supersedes the background-player plan's artwork requirement and the historical translucent/texture audio backdrop only; preserve system-owned geometry, useful transport, canonical text/themes, protected options and accessibility recovery. Keep it local.
+
+After the architecture decision request, the owner instructs applying the recommendations and explicitly withholds pushing. Allow one platform-native player/media session on Android builds exposing AzkarAudio, retaining one logical AudioProvider and browser/older-host fallback. This supersedes only the HTMLAudioElement-only Android ownership contract. Preserve exact reviewed recordings, embedded/prescribed repetition, canonical text/timing validation, existing downloads/bookmarks and normalized completion boundaries. Use existing Android APIs without a new runtime dependency; native service/permissions need a rebuilt binary. Verify system controls, offline/background queue/sleep and foreground reconciliation locally. Preserve independent pending scopes; no commit, push, publication or release-note rewrite.
+
+# Consistent Mushaf controls approved — local 2026-11-28
+
+The owner approves the pill and mobile actual-app proposals and requests a consistent, polished implementation. Use shared soft capsules and rounded icon buttons, clear existing labels, stable state/focus feedback, 44px minimum targets and content-aware compact bars: 56px desktop and 60px phone at ordinary text size. Preserve all canonical text/line geometry, one bottom action row, native inset ownership, enlarged-text recovery and both reader hosts. This supersedes the Mushaf-specific use of the global 20px desktop/12px phone edge rhythm, without changing other screens. No commit, push, deployment or release-note rewrite. See phases/MUSHAF_CONTROLS_LOCAL_2026_11_28.md.
+
+# Mushaf surrounding-control radius correction — local 2026-11-28
+
+The owner reports inconsistent surrounding pills/buttons and directs local continuation. Use one 14px corner radius and shared soft control surface across normal/enlarged headers, footer, icon actions, rail, tablet turns and printed-page furniture. This supersedes the earlier capsule-versus-icon shape distinction only; preserve primary/checked states, compact heights, source text, safe areas and keyboard recovery. No commit, push or deployment.
+
+## Umrah educational graphics and consistent reading treatment — local 2026-11-29
+
+The owner requests replacing the cluttered source scan as the main instructional graphic with clean accessible eLearning diagrams, giving Quran/reported supplications consistent treatment, and aligning every indication with its relevant graphic/text. This explicitly supersedes the full-reader phase's facsimile-only/no-redraw presentation restriction. Use fixed source geometry, numbered short callouts, physically aligned endpoint/marker labels, matching seven-passage keys and complete selectable source labels. Keep the exact scan in a native disclosure. All recitations share unfilled anatomy with explicit source labels and unchanged references; preserve every word, count, order, continuation and attribution. No new authentication or independent scholarly approval is inferred. Continue locally without commit, push or publication.
+
+The owner then explicitly requests structured, accessible tables for the text below the figures. Replace floating keys/guidance with captioned tables and scoped row/column headers in native and PDF output, preserving source wording and figure-number associations.
+
+## Accelerated books’ reference audit — local 2026-11-29
+
+The owner asks to complete the remaining books’ reference audit quickly and then reiterates: continue applying changes locally, without pushing. Continue the same controlled book phase with reusable primary Arabic evidence, complete-wording comparison, scoped citation/attribution/count/grade findings and separately traceable preferred readings. Preserve original transcription and independent audio/native work. Do not turn matching phrases or inventory coverage into full reference or independent scholarly acceptance. No commit, push, deployment or production activation. See [the audit report](reports/BOOK_PRIMARY_AUDIT_LOCAL_2026_11_29_REPORT.md).
+
+## Native notifications and optional lock-screen tasbih — local 2026-11-29
+
+The owner further requests removing the inset card for all notifications, explicitly including Masbaha. Apply the seamless native surface to its custom layout too; keep the jade ring/+1 button and native actions, text and durable counting unchanged. Verify actual Android screenshots locally; no commit/push.
+
+The owner subsequently approves all proposed seamless-reminder refinements: remove the nested green card/duplicate decorative crescent, use available native content width without custom horizontal inset, make the existing caption quieter than the quotation and tighten vertical spacing. Keep Read then Dismiss in the native action area, every text byte and the existing queue/counter behaviour. Android owns remaining outer insets; no edge-to-edge guarantee. Apply locally with fresh native evidence and no push.
+
+The owner accepts the refined notification/tasbih concepts and requests implementation locally with actual screenshot evidence. Preserve existing reminder titles, captions and quotations exactly. Remove references and grading from delivered notification bodies only; keep their catalogue metadata and existing in-app evidence access. Add an optional native saved counter handoff with +1/Undo/End, guarded recovery and the existing daily boundary. Android owns outer notification styling and lock-screen access; enlarged system text retains a standard native template fallback. No commit, push, deployment or release-note rewrite. See [the scoped plan](phases/NOTIFICATIONS_TASBIH_LOCAL_2026_11_29.md).
+
+## Quran meaning card approved — local 2026-11-29
+
+2026-11-30 follow-up: the owner requires the selected word bold and definition regular, with a slightly tighter gap. Keep the shared selected Reading font; use 700/400 weights and a 0.25rem word-to-definition gap. Canonical Mushaf text remains unchanged. No push.
+
+The owner accepts the image proposal in this chat and requests particular care with alignment and UX/visual design. Refine only the anchored meaning card: a quieter neutral outline/shadow, one selected Reading font family for all card text (the latest owner preference), using the existing --font-zikr token and unchanged settings choices/defaults, a larger readable explanation, aligned Arabic text and a separate left close target in both interface languages. Preserve exact reviewed wording, page theme/opacity, optional All meanings, dismissal/focus recovery and canonical reading geometry. Long meanings scroll below the stationary header/Close. The selected word uses a soft highlight/solid underline with the keyboard focus ring retained. No commit, push or publication. See [the scope](phases/QURAN_MEANING_CARD_LOCAL_2026_11_29.md).

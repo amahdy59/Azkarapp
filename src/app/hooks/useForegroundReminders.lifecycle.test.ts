@@ -45,7 +45,7 @@ describe("reminder lifecycle", () => {
     expect(delivery.show).toHaveBeenCalledOnce();
     expect(delivery.show).toHaveBeenCalledWith(
       "Morning adhkar",
-      expect.objectContaining({ body: expect.stringMatching(/Bukhari|Muslim|Abu Dawud/), lang: "en", dir: "ltr" }),
+      expect.objectContaining({ body: expect.stringContaining("«"), lang: "en", dir: "ltr" }),
       expect.any(Function),
     );
     await act(async () => {

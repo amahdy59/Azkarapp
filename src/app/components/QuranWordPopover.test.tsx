@@ -38,6 +38,54 @@ describe("QuranWordPopover and QuranWordMeaningSheet", () => {
     explanationArabic: "الذي يُلْقِي في النفس حديثًا خفيًا",
   };
 
+  it.each(["ar", "en"] as const)("keeps Arabic alignment and Close outside the scroll region in %s", (language) => {
+    const anchor = document.createElement("button");
+    document.body.append(anchor);
+    const view = render(
+      <QuranWordPopover
+        meanings={[sampleMeaning]}
+        anchorEl={anchor}
+        language={language}
+        direction={language === "ar" ? "rtl" : "ltr"}
+        onClose={vi.fn()}
+      />,
+    );
+    try {
+      const gloss = screen.getByRole("dialog");
+      const heading = gloss.querySelector(".quran-word-popover-heading");
+      const content = gloss.querySelector(".quran-word-popover-content");
+      expect(heading).toHaveAttribute("dir", "rtl");
+      expect(heading).toContainElement(screen.getByTestId("quran-word-popover-dismiss"));
+      expect(content).not.toContainElement(screen.getByTestId("quran-word-popover-dismiss"));
+      expect(content).toHaveTextContent(sampleMeaning.explanationArabic);
+      expect(gloss.querySelector(".quran-word-popover-explanation")).toHaveAttribute("dir", "rtl");
+    } finally {
+      view.unmount();
+      anchor.remove();
+    }
+  });
+
+  it("makes an overflowing explanation keyboard reachable without moving Close into the scroll region", () => {
+    const anchor = document.createElement("button");
+    document.body.append(anchor);
+    const scrollHeight = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(1000);
+    const clientHeight = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(200);
+    const view = render(
+      <QuranWordPopover meanings={[sampleMeaning]} anchorEl={anchor} language="en" direction="ltr" onClose={vi.fn()} />,
+    );
+    try {
+      const content = screen.getByRole("region");
+      expect(content).toHaveAttribute("tabindex", "0");
+      expect(content).toHaveAccessibleName();
+      expect(content).not.toContainElement(screen.getByTestId("quran-word-popover-dismiss"));
+    } finally {
+      view.unmount();
+      scrollHeight.mockRestore();
+      clientHeight.mockRestore();
+      anchor.remove();
+    }
+  });
+
   it("keeps the verse passive, describes the gloss and returns explicit close focus to its word", () => {
     const anchor = document.createElement("button");
     document.body.append(anchor);

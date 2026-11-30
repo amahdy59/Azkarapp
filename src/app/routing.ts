@@ -155,7 +155,12 @@ export function parseHash(hash: string): RouteState | null {
 
   if (segments[0] === "learn" && segments.length >= 2) {
     const resourceId = segments[1];
-    if (resourceId !== "al-mukhtar" && resourceId !== "dalil-al-mutamir" && resourceId !== "al-wird-an-nabawi")
+    if (
+      resourceId !== "al-mukhtar" &&
+      resourceId !== "dalil-al-mutamir" &&
+      resourceId !== "al-wird-an-nabawi" &&
+      resourceId !== "dalil-al-mutamir-full"
+    )
       return null;
     if (segments.length > 3 || (segments[2] && !/^p-[1-9]\d{0,3}$/.test(segments[2]))) return null;
     const contentLanguage = contextParams.get("lang");

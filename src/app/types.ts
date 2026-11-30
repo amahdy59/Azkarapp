@@ -536,6 +536,8 @@ export interface AppStateSnapshot {
    * Persisted state for custom digital masbaha counter.
    */
   masbahaState?: {
+    /** Device-only receipt for an already persisted native counter handoff. */
+    nativeSessionId?: string;
     count: number;
     target: number;
     laps: number;

@@ -1,0 +1,396 @@
+{
+  "date": "2026-11-29",
+  "scope": "Final actual-app captures after owner reference layouts: phone, 320px/200%, tablet, desktop, Arabic/English chrome, three themes, solid/Glass and all three engines. No generated design images.",
+  "inputs": [
+    {
+      "file": "src/app/screens/learn.css",
+      "sha256": "f7f311edd3d8d342884ffa2493abf5e799ff41ca976336f7e864508881e62422"
+    },
+    {
+      "file": "src/app/screens/LearningReaderScreen.tsx",
+      "sha256": "3bfcb4c80f263a74fded091807ec00572c5c0197f48d2424ebf9fcbf4e152c20"
+    },
+    {
+      "file": "src/app/components/LearningReaderHeader.tsx",
+      "sha256": "77545c91fe90b064c2de5c2870430805434b70598822d4a165f6a815f9c2308f"
+    },
+    {
+      "file": "src/app/components/LearningContents.tsx",
+      "sha256": "3f0bf15aea3c4db0941ca0cf2a8ad720da98c7aec59580209ce3b8d5be99097f"
+    },
+    {
+      "file": "src/app/i18n/learning.ts",
+      "sha256": "a93b31ec98c79934a1a614b7a6616a036ca0f08a3bd823d683c3b2faa1bb1af3"
+    },
+    {
+      "file": "src/app/learning/catalogue.json",
+      "sha256": "8ba0b5cf04825cc1e0e31e8440fec258c0eb9c82ca50c238837584cdc5ca9aae"
+    },
+    {
+      "file": "docs/external-sources/book-source-corrections.json",
+      "sha256": "21b7db15195e395c9cc74c8c28c02205db7007ca863b1239f6a7027a8d5d8361"
+    }
+  ],
+  "images": [
+    {
+      "file": "chromium-wird-source-dark-12.png",
+      "sha256": "1147523cf94fdb2122723a202f8dfa5384e3056a5295ff8f7b2bf73f2086f2e5"
+    },
+    {
+      "file": "chromium-wird-source-dark-8.png",
+      "sha256": "feec34a0ab0cec5d8bd9de6533b90f3ea2b3c5e32e9791106c6a4808b500a0ad"
+    },
+    {
+      "file": "firefox-wird-source-dark-12.png",
+      "sha256": "d7a66c4849948c41b65a3922b65eb4a3d2f9fc74f703d42492ae90793f33331e"
+    },
+    {
+      "file": "firefox-wird-source-dark-8.png",
+      "sha256": "9f5cf664b2825b7317bf22b019b6196f35de7f1dfdf687cbb71c074c49612254"
+    },
+    {
+      "file": "webkit-wird-source-dark-12.png",
+      "sha256": "8997110481df95e4c5fc4c7c2430bb0527ad84821f0b8c342c5ebba7cab62ef8"
+    },
+    {
+      "file": "webkit-wird-source-dark-8.png",
+      "sha256": "a5584ab0bc5353687a14178252799848af04ac559c2a6723172140e5e55eeaa2"
+    },
+    {
+      "file": "chromium-wird-source-navy-12.png",
+      "sha256": "3de5ccd0ffcdf7cf15f75f6f697acef3b6c4925bb5218cd84718e7080ed4ee54"
+    },
+    {
+      "file": "chromium-wird-source-navy-8.png",
+      "sha256": "04db9ed8f39fecdd81c639652dc4a9486fadc58c64389ea0f58a715684ed8961"
+    },
+    {
+      "file": "firefox-wird-source-navy-12.png",
+      "sha256": "e06ff0f26a4715dc5246584bd7287816c0099d3552e01efebd211474d210874d"
+    },
+    {
+      "file": "firefox-wird-source-navy-8.png",
+      "sha256": "ae85cf39c1ab310f1beb202b9d069692c2315c6ad2dfc6958b8067c45feb6401"
+    },
+    {
+      "file": "webkit-wird-source-navy-12.png",
+      "sha256": "de36159a31bac6463fc785a7ec87b56f8eab9c5c90c373b151a787b0ee596a84"
+    },
+    {
+      "file": "webkit-wird-source-navy-8.png",
+      "sha256": "cd9f8a13133ca4b0f4ad75a44de3d509e5617d3ba9d0b125988e9ee6f7666327"
+    },
+    {
+      "file": "chromium-wird-source-navy-35.png",
+      "sha256": "d36fce643a02772a74440bb67684d6b68721cf0449e92ec3606709ed6ba6f007"
+    },
+    {
+      "file": "chromium-wird-source-navy-39.png",
+      "sha256": "2634c3a7e8601d1d68aeb854e0960e1b70ac9a43ef97d2cd7f7a99ce93502fa5"
+    },
+    {
+      "file": "chromium-wird-source-navy-41.png",
+      "sha256": "9aa1dbb80b39c14e02d1cb14546e4c57e96f570d25c903430a779a82841c1b83"
+    },
+    {
+      "file": "chromium-wird-source-navy-43.png",
+      "sha256": "4d583678b813519a3997baea333f940c5b48e926a330286692d415f5f9336c8d"
+    },
+    {
+      "file": "firefox-wird-source-navy-35.png",
+      "sha256": "957babbae05af83b5b7bdd5f6473994cb1c0757b7fa538b6d23139692ba94c7d"
+    },
+    {
+      "file": "firefox-wird-source-navy-39.png",
+      "sha256": "df519d836a4216492769458f887d4c58f84c3f029fd4d2968417dc9398effb11"
+    },
+    {
+      "file": "firefox-wird-source-navy-41.png",
+      "sha256": "56d48cec54b1661ed2c975a891a9ef90d150d5912bd94b83b05d141d6c715121"
+    },
+    {
+      "file": "firefox-wird-source-navy-43.png",
+      "sha256": "a0a2e94fc0cb4c39f6cc726eeaa1cc2f1fa13b93e5b4ac0193e7c44a0944bc37"
+    },
+    {
+      "file": "webkit-wird-source-navy-35.png",
+      "sha256": "71281ef98462486bea684eb6d4cfb7df6400c48ea5bbedad3f45332dcecf180f"
+    },
+    {
+      "file": "webkit-wird-source-navy-39.png",
+      "sha256": "132fb47deaf83849c5aaa64a92141bfa4566387cf3effc1c2018977d09796de9"
+    },
+    {
+      "file": "webkit-wird-source-navy-41.png",
+      "sha256": "fc0ef8d87d387fa0b3812f592ccefd350ca10ba64a0a3dbdd056551fffc3bf14"
+    },
+    {
+      "file": "webkit-wird-source-navy-43.png",
+      "sha256": "10443802d3e350909727e8a731b0a7b84ed8e996a35bcaf9711c4574c44c6ce8"
+    },
+    {
+      "file": "chromium-wird-source-light-12.png",
+      "sha256": "562448c94120ebebab5788acb633d87677fcbcff3f3325c8bef780cdb44a4936"
+    },
+    {
+      "file": "chromium-wird-source-light-8.png",
+      "sha256": "30f2c1a10e8f99a73a80e26dc549d1c7ca387c0f0c23717e8a9503e0312553a3"
+    },
+    {
+      "file": "firefox-wird-source-light-12.png",
+      "sha256": "20b1db2e0eceaeaee9598af8e025f4a4591e87e6f27477cb6045a55919ce49c1"
+    },
+    {
+      "file": "firefox-wird-source-light-8.png",
+      "sha256": "549092d1892f8b97a9354c6f5c13051dec0904cbb54a4a81c0b2e1b3232bfbe3"
+    },
+    {
+      "file": "webkit-wird-source-light-12.png",
+      "sha256": "840da4ec1380468e2751ef3d05e0434e30926feafca90e9a7442988a96bcfd73"
+    },
+    {
+      "file": "webkit-wird-source-light-8.png",
+      "sha256": "3ae16c4d7554b11ea40a80a7fead0bd29c1fb213c2ce7a9f8c3880cb0fe4d7f7"
+    },
+    {
+      "file": "chromium-wird-source-light-29.png",
+      "sha256": "75590a2fa49669a521ee8e21ce6ae0bf00f629f5b2f21ccf0495b1bf73cb5465"
+    },
+    {
+      "file": "chromium-wird-source-light-31.png",
+      "sha256": "cafd997e2f5994865db6cf70a072df1e618a3b2521edc2f6d7fa0db6c6efb9e2"
+    },
+    {
+      "file": "firefox-wird-source-light-29.png",
+      "sha256": "95674d073ade3e219e9a5504747c716937e9d12be83695b700caef54a6f9bbe4"
+    },
+    {
+      "file": "firefox-wird-source-light-31.png",
+      "sha256": "4031ff16e21515d74dc1236d5158fb3900881f99016d4564ea122e6a24ca2ee9"
+    },
+    {
+      "file": "webkit-wird-source-light-29.png",
+      "sha256": "cf1e84215e0bd3a2ebe93048a00d6eefa3ff23d9163d3b0a6af1904a29cb70f5"
+    },
+    {
+      "file": "webkit-wird-source-light-31.png",
+      "sha256": "69a8fdd3a1cb2b5e94fc879de79563e02f6420d51a5e7dcae581be5c1fe9b8b3"
+    },
+    {
+      "file": "chromium-wird-source-light-19.png",
+      "sha256": "0cdfce263063518953dbead8d79bd223291acc6a4313a40ef99c7ed4f0f484a4"
+    },
+    {
+      "file": "chromium-wird-source-light-23.png",
+      "sha256": "dffcc33534917ac7de3c157f2aeaecc6f8d1bee1769bdd9c403ef0500f6757fe"
+    },
+    {
+      "file": "firefox-wird-source-light-19.png",
+      "sha256": "ecb7480056b2fcc8c4223b90b2bb2bb43be0d6e701d83db654232295796ecfba"
+    },
+    {
+      "file": "firefox-wird-source-light-23.png",
+      "sha256": "de0a9c31b3e6d5f72e5d0b7f4485443b4a9bb38602072bc2b979dfc869fec2e2"
+    },
+    {
+      "file": "webkit-wird-source-light-19.png",
+      "sha256": "0a6cdc07000028e70979725c3c8fb92e04f45b0b37db515b483a10d3a62a8800"
+    },
+    {
+      "file": "webkit-wird-source-light-23.png",
+      "sha256": "614ed8e1880685dc9b45d11c9c0c31de3567163d57b2070eef1b842a0b5f2830"
+    },
+    {
+      "file": "chromium-wird-source-dark-35.png",
+      "sha256": "794d01005068782d231cf30841991e7856764c634983a211024ed51bbbed9a46"
+    },
+    {
+      "file": "chromium-wird-source-dark-39.png",
+      "sha256": "387699e6e23dc9e12aee191dddd5b03ba63ab817727356b8573793a2774a3681"
+    },
+    {
+      "file": "chromium-wird-source-dark-41.png",
+      "sha256": "1e287755c5f3022c6db3e51dfcb626be2cf2c480ded5401c889e3e9099d33959"
+    },
+    {
+      "file": "chromium-wird-source-dark-43.png",
+      "sha256": "4caf88e1b6300e454bd0c0bd76e429e412c06e63f9be44391626a366cb2cf401"
+    },
+    {
+      "file": "firefox-wird-source-dark-35.png",
+      "sha256": "71fa1518cef71cc8c56c8bf12cfc0a7f8e512b8c5c116d5bdab3b66c569f6bbe"
+    },
+    {
+      "file": "firefox-wird-source-dark-39.png",
+      "sha256": "5ea057c7f143d843df9504766d865f28be97c05c67c9e82f62cd4cb1fb67b317"
+    },
+    {
+      "file": "firefox-wird-source-dark-41.png",
+      "sha256": "f220a9e1fd4c36b4e4628ed018adb893e2f08278c75e07e314041f01fece18a1"
+    },
+    {
+      "file": "firefox-wird-source-dark-43.png",
+      "sha256": "dc5eb4418db8e6dde8a7782f29a16f92cdee13147766d2042a1bcba8d580af6d"
+    },
+    {
+      "file": "webkit-wird-source-dark-35.png",
+      "sha256": "2fe1a1c2869a34c2e93e9d409224ec341790fcd582be255576a80ceb9eb0a06f"
+    },
+    {
+      "file": "webkit-wird-source-dark-39.png",
+      "sha256": "62b1631790d8cb519655b57a4445f9b2014abbe09b070cc6a0fe0d6a6fe5d39c"
+    },
+    {
+      "file": "webkit-wird-source-dark-41.png",
+      "sha256": "a4ed6153a457ada8fbd307569b938999a725093dfb717bfa76aff48c581a1b7c"
+    },
+    {
+      "file": "webkit-wird-source-dark-43.png",
+      "sha256": "17878b273fa0cf0aa4860693d6764c0f930b27d1be5567dcd72788e1a66449c7"
+    },
+    {
+      "file": "chromium-wird-source-dark-19.png",
+      "sha256": "a15868f68f9c842ec2b5588a98c1168cff8055bcf7aa9114ce21e0f1f81526f4"
+    },
+    {
+      "file": "chromium-wird-source-dark-23.png",
+      "sha256": "520a5cc5129b787433df63ae5943f1a0e935b6d7b2c09edb2add693cd6c3df77"
+    },
+    {
+      "file": "firefox-wird-source-dark-19.png",
+      "sha256": "00e51acdd50f87baa3b9078eb0869ba40b9c4d9914b65ceb240e2ce06069f35d"
+    },
+    {
+      "file": "firefox-wird-source-dark-23.png",
+      "sha256": "41e1b53eb70265f861b93fec521548f74a1569f8e1cebbed4c5fdb8d35c66960"
+    },
+    {
+      "file": "webkit-wird-source-dark-19.png",
+      "sha256": "bba8addb3398739c249a9cb543e7888edb706da42de7a5891f7f93591697e202"
+    },
+    {
+      "file": "webkit-wird-source-dark-23.png",
+      "sha256": "7e69c1a04d1caf671acfcc9562c5111f18da279b1849acb67d0f7f089cf21d5a"
+    },
+    {
+      "file": "chromium-wird-source-navy-19.png",
+      "sha256": "1c5563e1a81e8f6457a4176d8f498fc3ebe8b304fde4aae85912c42482bb4ae3"
+    },
+    {
+      "file": "chromium-wird-source-navy-23.png",
+      "sha256": "277ae17fb0b8a6c36ac9b1a928cbe01c229b0373515bad12a8446afe4cfd3cc8"
+    },
+    {
+      "file": "firefox-wird-source-navy-19.png",
+      "sha256": "f7aa917e16f5c1215dc681144a5fb7e3596c211ffe1ea655295367281bd66f13"
+    },
+    {
+      "file": "firefox-wird-source-navy-23.png",
+      "sha256": "ef7bc3db624b9f35f2612c6b7192b363187686b62b5c324a792a8d57a57ae75c"
+    },
+    {
+      "file": "webkit-wird-source-navy-19.png",
+      "sha256": "7b1a91ab6d6e232ffab0b6c13b4245e048ba6136ec243285fa05b8da95d330b7"
+    },
+    {
+      "file": "webkit-wird-source-navy-23.png",
+      "sha256": "60a582e544ecf14b5b678c2998b5944d60412f4d6fb057b3096bf003410bc1c8"
+    },
+    {
+      "file": "chromium-wird-source-dark-29.png",
+      "sha256": "36cc8a0ea4052246d12c503b466a242c1bfd12152b916469145333fe8ed7acc4"
+    },
+    {
+      "file": "chromium-wird-source-dark-31.png",
+      "sha256": "d6648a968bfb14d825f0d3066bfe2f6319ff3824a901d45ae6c59e4cc62e620f"
+    },
+    {
+      "file": "firefox-wird-source-dark-29.png",
+      "sha256": "2041edc8d10f52107c7f4a9eb8b10a7ef3a6b5893af20bbb6de4bdebf5de3024"
+    },
+    {
+      "file": "firefox-wird-source-dark-31.png",
+      "sha256": "4685437efbed0048ee66d9c50d06ddec4ff4c911746cc9174504fdc7d2b9c7d1"
+    },
+    {
+      "file": "webkit-wird-source-dark-29.png",
+      "sha256": "4c0ba2e18c78ce2383628948a41a7bfbdc02424b5251c060f9b02190cad8c482"
+    },
+    {
+      "file": "webkit-wird-source-dark-31.png",
+      "sha256": "3f04449a5995e0edb10156b3d0b8225d501f28a2de61b8293e181e4679768485"
+    },
+    {
+      "file": "chromium-wird-source-navy-29.png",
+      "sha256": "a7d1f30e27a4ec733437a9cd25f357ae564c784b603c6952268abb8bef1289ef"
+    },
+    {
+      "file": "chromium-wird-source-navy-31.png",
+      "sha256": "51ef67101aee0900cef4f986e7a252e22ed104170d385238decb69f8f0853dc5"
+    },
+    {
+      "file": "firefox-wird-source-navy-29.png",
+      "sha256": "2e0782b0487b32e6a638564bd14f6c01b034dcf6eea68149a15f474fd04a7fbb"
+    },
+    {
+      "file": "firefox-wird-source-navy-31.png",
+      "sha256": "9d4203cd4fc87dcfcb078c9cf404998e4d2e7a2a6e75724c03bf20087e2bcf33"
+    },
+    {
+      "file": "webkit-wird-source-navy-29.png",
+      "sha256": "8d42cf76e2c979eb9066f4eb3c5a7c2b9b70d3c4f055b65cb6435883a57e26f7"
+    },
+    {
+      "file": "webkit-wird-source-navy-31.png",
+      "sha256": "6c1fa4687f858adf72b8cfb016652ce4a305fd079ef79e2479f6dc430ae05b2c"
+    },
+    {
+      "file": "chromium-wird-source-light-35.png",
+      "sha256": "d7cf65cd0ee4019928f782c9d1ec0670dd2ec2676e22fcaeb96d5d5f0ef773fe"
+    },
+    {
+      "file": "chromium-wird-source-light-39.png",
+      "sha256": "48b2b610fdd865c35ffeb942d4bb753f26e36650c6a6c40f17d603cf94639fb6"
+    },
+    {
+      "file": "chromium-wird-source-light-41.png",
+      "sha256": "a2e0b9c0d3566034e6e2b3df761bad456506ed256a1b7f7c161bda8f3c94775d"
+    },
+    {
+      "file": "chromium-wird-source-light-43.png",
+      "sha256": "6a855b766936a062ebe16004eede268e19c09d6875d347242054fe08c1169605"
+    },
+    {
+      "file": "firefox-wird-source-light-35.png",
+      "sha256": "6d94a718733d751a854595a273a9ffe82cc78a95ee57e79b9b372aad41cf33e6"
+    },
+    {
+      "file": "firefox-wird-source-light-39.png",
+      "sha256": "96f1843d3359c5af7645b69464c574a53273a27eec69936d0f1ec709b56c2543"
+    },
+    {
+      "file": "firefox-wird-source-light-41.png",
+      "sha256": "5ef16264d06e8d9d8c6516ad6587dd3534946b34ceec93076d4a13600cfd694d"
+    },
+    {
+      "file": "firefox-wird-source-light-43.png",
+      "sha256": "c71adf930993d58a7d6375e6d69dd4953441e6cc5a76a31ae4db7066067b8af6"
+    },
+    {
+      "file": "webkit-wird-source-light-35.png",
+      "sha256": "425efc69a3976f33c5c3ed4f2a915bde42994fcd6e41a8a408e500946c5cd2c3"
+    },
+    {
+      "file": "webkit-wird-source-light-39.png",
+      "sha256": "43340b1e3952a4d1ee3b9dcf7841f3022d73059f34084a677640007f3074a550"
+    },
+    {
+      "file": "webkit-wird-source-light-41.png",
+      "sha256": "815e257a008359951032e1ed68a63d589e6b4f77ca35b759879e8db2132973dc"
+    },
+    {
+      "file": "webkit-wird-source-light-43.png",
+      "sha256": "0f8204dc49ebf9629a01895e72635905cc014b886b7c94d941790fedf3a769cb"
+    }
+  ]
+}

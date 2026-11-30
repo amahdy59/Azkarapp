@@ -112,6 +112,8 @@ for (const scenario of [
     await expect(paper).toHaveAttribute("data-magnified", "false");
     const header = page.getByTestId("quran-zoom-header");
     await expect(header).toHaveCount(1);
+    for (const face of await header.locator(".mushaf-furniture-pill").all())
+      await expect(face).toHaveCSS("border-radius", "14px");
     await page.screenshot({ path: info.outputPath(`zoom-${scenario.owner}-${scenario.width}.png`) });
     await header.getByRole("button", { name: t(scenario.language, "quranZoom.pageView"), exact: true }).click();
   });

@@ -359,3 +359,7 @@ The calculation popup's text-bearing ground is opaque at its first visible frame
 ### Home fold footprint repair — 2026-11-24 release
 
 The new overview's intrinsic expanded height and compact-row height are measured and observed separately. Their difference supplies --home-prayer-fold-range; CSS derives the reserved margin from the existing --home-prayer-expansion scalar in the same layout as folding. This prevents a transient document-height reduction that clamps Firefox/WebKit scroll positions near the footer. It replaces late observer-written margin correction. No corrective scrollTop write, new animation, timer, threshold, duration, easing or reduced-motion change is introduced. Repeated handoff tests assert settled footer coordinates and reachability in all three engines.
+
+## Mushaf control feedback — local 2026-11-28
+
+Shared Mushaf controls use the existing fast duration and standard easing for local color, border and fill only. Hover, press and focus never move the hit target or scripture. Checked and disabled states update immediately. Both app and OS Reduce Motion remove these transitions; no recurring animation, blur interpolation or page-fitting animation is added.

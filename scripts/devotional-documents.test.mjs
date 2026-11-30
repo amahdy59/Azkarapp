@@ -116,7 +116,7 @@ describe.each(editions)("standalone edition %s", (edition) => {
       }
       if (edition.startsWith("book1_"))
         expect([...d.querySelectorAll(".devotional-flow > aside.source-note")].map((note) => note.textContent)).toEqual(
-          ["(١) وَيُسَمِّيهِ.", "(١) وَيُسَمِّي الدَّاعِي حَاجَتَهُ."],
+          ["(١) ويُسمِّيه.", "(١) وَيُسَمِّيهِ.", "(١) وَيُسَمِّي الدَّاعِي حَاجَتَهُ."],
         );
       for (const img of d.images) {
         expect(img.alt.trim()).not.toBe("");

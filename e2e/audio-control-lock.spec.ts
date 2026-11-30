@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { t } from "../src/app/i18n";
 for (const language of ["ar", "en"] as const) {
   for (const focusMode of [false, true]) {
     test(`audio control lock ${language}/${focusMode ? "focus" : "normal"} @cross-browser`, async ({
@@ -47,6 +48,7 @@ for (const language of ["ar", "en"] as const) {
       await page.goto("/#/azkar/evening/1");
       await page.getByTestId("reader-audio-dock-button").click();
       await page.getByTestId("audio-compact-title").click();
+      await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
       const focus = page.getByTestId("audio-focus-toggle");
       if (focusMode) {
         await focus.click();
@@ -101,11 +103,14 @@ for (const language of ["ar", "en"] as const) {
       await page.clock.runFor(2001);
       await page.keyboard.up("Space");
       await expect(dialog).toHaveCount(0);
-      await expect(trigger).toBeFocused();
+      const optionsTrigger = page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
+      await expect(focusMode ? trigger : optionsTrigger).toBeFocused();
+      if (!focusMode) await optionsTrigger.click();
       await expect(focus).toHaveAttribute("aria-pressed", String(focusMode));
       await trigger.click();
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
+      if (!focusMode) await optionsTrigger.click();
       await trigger.click();
       // Let the newly mounted focus scope settle before starting pointer input.
       await page.clock.runFor(100);

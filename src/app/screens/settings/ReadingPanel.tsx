@@ -85,12 +85,16 @@ export function ReadingPanel({
           <h3 id="reading-zikr-font-title" className="sr-only">
             {t(language, "settings.zikrFont")}
           </h3>
+          <p id="reading-zikr-font-hint" className="mb-3 text-sm text-muted-foreground">
+            {t(language, "settings.zikrFontHint")}
+          </p>
           <RadioGroupPrimitive.Root
             dir={direction}
             value={zikrFont}
             onValueChange={(value) => onZikrFontChange(value as ZikrFontOption)}
             className="grid grid-cols-3 gap-2"
             aria-labelledby="reading-zikr-font-title"
+            aria-describedby="reading-zikr-font-hint"
           >
             {(
               [

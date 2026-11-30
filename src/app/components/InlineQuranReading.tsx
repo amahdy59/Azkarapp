@@ -7,7 +7,7 @@ import type { QuranReadingWord } from "./quranReadingPortions";
 import { useOverlayBack } from "../hooks/useOverlayBack";
 import { AyahMarker } from "./AyahMarker";
 import { BookOpen, Minus, Plus } from "./icons";
-import { Button } from "./ui/button";
+import { MushafChromeButton } from "./MushafReadingChrome";
 
 /** Shares the normal reader's header slot; 100% always means the printed page. */
 export function InlineQuranZoomHeader({
@@ -23,36 +23,29 @@ export function InlineQuranZoomHeader({
 }) {
   return (
     <div className="quran-zoom-header" data-testid="quran-zoom-header" dir={language === "ar" ? "rtl" : "ltr"}>
-      <Button
-        variant="outline"
-        onClick={onClose}
-        className="quran-page-view"
-        title={t(language, "quranZoom.returnMushaf")}
-      >
+      <MushafChromeButton onClick={onClose} className="quran-page-view" title={t(language, "quranZoom.returnMushaf")}>
         <BookOpen aria-hidden="true" />
         <span>{t(language, "quranZoom.pageView")}</span>
-      </Button>
+      </MushafChromeButton>
       <div className="quran-header-size" role="group" aria-label={t(language, "quranZoom.size")} dir="ltr">
-        <Button
-          variant="outline"
-          size="icon"
+        <MushafChromeButton
+          appearance="icon"
           aria-label={t(language, "quranZoom.smaller")}
           onClick={() => onScale(scale - 25)}
         >
           <Minus aria-hidden="true" />
-        </Button>
+        </MushafChromeButton>
         <output aria-live="polite" aria-atomic="true">
           {formatNumerals(scale, language)}%
         </output>
-        <Button
-          variant="outline"
-          size="icon"
+        <MushafChromeButton
+          appearance="icon"
           aria-label={t(language, "quranZoom.larger")}
           disabled={scale >= 250}
           onClick={() => onScale(scale + 25)}
         >
           <Plus aria-hidden="true" />
-        </Button>
+        </MushafChromeButton>
       </div>
     </div>
   );

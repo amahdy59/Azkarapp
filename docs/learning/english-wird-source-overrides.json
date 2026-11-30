@@ -101,7 +101,7 @@
       }
     }
   ],
-  "adaptationAfterRestorationSha256": "463f9fcfb07fbd5adb6bec029f9fc6f5e4b8fde95388dcfc1dd0e2fb39824799",
+  "adaptationAfterRestorationSha256": "a4d1a216403a7456eb83970afdaf977e4069ffcc90ce5c11f58be04596eb7b2f",
   "arabicRestorationLedger": "docs/learning/SOURCE_REPAIR_2026_11_27.md",
   "auditCheckpoint": {
     "previousAdaptationSha256": "d34dedc82521e456a1853c74cf9ed5279da4552b5a4b673c0731a1a5d7089c50",
@@ -123,6 +123,26 @@
     {
       "previousAdaptationSha256": "12068df0ff69b4a44e342ec361f034de77129ec0cc11195a30878ae998bf649c",
       "reason": "Source cover now restores the gift-copy designation and printing patron; no devotional body wording changes. Existing English override page hashes remain exact."
+    },
+    {
+      "previousAdaptationSha256": "463f9fcfb07fbd5adb6bec029f9fc6f5e4b8fde95388dcfc1dd0e2fb39824799",
+      "reason": "2026-11-29 source-image corrections on PDF pages 32,47-49,54,63-65,74-76,93-95,99-101,112-114. The exact per-page Arabic hashes of English overrides 18,125,126 are unchanged and revalidated; English wording and draft status are unchanged."
+    },
+    {
+      "previousAdaptationSha256": "4bff8e47a779a8a46ad4051938b8d1f1681955f868b2a580cf2086cda7e396a9",
+      "reason": "Original PDF pp4–15 introduction and pp35,41–42 sleep passages restored with precise Quran page boundaries, original narrator chains and references. Exact English override page hashes on pp18,125,126 verified unchanged. No English translation or grading changes."
+    },
+    {
+      "previousAdaptationSha256": "c17e0bf0412ae74b37fab486e7807e936a2d520a217c1e740f279218a8582247",
+      "reason": "Source-image continuation completes original introduction p16 and neighbouring sleep/dream reports pp38–40,43–46. Preserve 33/33/34 counts and source-specific repetition alternatives. Exact English-bound page hashes 18,125,126 reverified unchanged."
+    },
+    {
+      "previousAdaptationSha256": "84de8d8ad14f8f3f30fbcb08b2d0be55e130cb78e772ea594fee01b627ed32eb",
+      "reason": "Final source-image p39 comparison restores ordinary alifs in the 33/33/34 count quotations and preserves exact repetition note excerpts. Exact English-bound page hashes 18,125,126 remain unchanged."
+    },
+    {
+      "previousAdaptationSha256": "ad44bdb318946e42a51e37d1677f60adde8fd5dfb4fa15bb4ede4da0770a4119",
+      "reason": "Original PDF pp19–31 morning/evening reports restored from printed images, preserving chains, counts, glossary, alternate wording and continuations. Exact English-bound source hashes pp18,125,126 reverified unchanged; no English text or grading changes."
     }
   ],
   "graphicCheckpoint": {

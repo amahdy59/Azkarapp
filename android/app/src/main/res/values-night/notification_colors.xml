@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notification_surface">#1D2923</color>
+    <color name="notification_ink">#F5F2E6</color>
+    <color name="notification_muted">#C2CFC4</color>
+    <color name="notification_accent">#A0D5B2</color>
+    <color name="notification_track">#43534A</color>
+    <color name="notification_on_accent">#102A1A</color>
+    <color name="notification_gold">#E7CE8D</color>
+</resources>

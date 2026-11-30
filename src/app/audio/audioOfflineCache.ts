@@ -75,11 +75,18 @@ async function verifyDownload(buffer: ArrayBuffer, variant: AudioVariant) {
   if (toHex(digest) !== variant.sha256.toLowerCase()) throw new AudioDownloadError("integrity", variant.id);
 }
 
+export interface VerifiedAudioDownload {
+  assetId: string;
+  assetVersion: number;
+  variant: AudioVariant;
+  url: string;
+  zikr?: Zikr;
+  assetVariants?: readonly AudioVariant[];
+  quranReference?: { surah: number; ayahStart: number; ayahEnd: number };
+}
+
 function getDownloadVariants(zikrs: readonly Zikr[], preferences: AudioPreferences) {
-  const variants = new Map<
-    string,
-    { assetId: string; assetVersion: number; variant: AudioVariant; url: string; zikr?: Zikr }
-  >();
+  const variants = new Map<string, VerifiedAudioDownload>();
   for (const zikr of zikrs) {
     const resolution = resolveAudioAsset(zikr);
     if (!resolution.available) continue;
@@ -106,6 +113,7 @@ function getDownloadVariants(zikrs: readonly Zikr[], preferences: AudioPreferenc
           variant,
           url: resolved.url,
           zikr,
+          assetVariants: resolution.asset.segments.flatMap((segment) => segment.variants),
         });
       }
     }
@@ -207,7 +215,7 @@ export async function prepareSavedAudioFile(
   return new File([buffer], suggestedFileName ?? audioFileName(item.variant), { type: item.variant.mimeType });
 }
 
-async function isVerifiedCachedAudio(cache: Cache, item: ReturnType<typeof getDownloadVariants>[number]) {
+async function isVerifiedCachedAudio(cache: Cache, item: VerifiedAudioDownload) {
   return withAudioEntry(item.url, async () => {
     const discard = async () => {
       await cache.delete(item.url);
@@ -282,7 +290,16 @@ export async function getAudioDownloadStatuses(
   preferences: AudioPreferences,
   options: { signal?: AbortSignal } = {},
 ) {
-  const groups = collections.map((zikrs) => getDownloadVariants(zikrs, preferences));
+  return getVerifiedAudioStatuses(
+    collections.map((zikrs) => getDownloadVariants(zikrs, preferences)),
+    options,
+  );
+}
+
+export async function getVerifiedAudioStatuses(
+  groups: readonly (readonly VerifiedAudioDownload[])[],
+  options: { signal?: AbortSignal } = {},
+) {
   const verified = new Map<string, boolean>();
   if ("caches" in window) {
     const cache = await caches.open(AUDIO_CACHE_NAME);
@@ -315,8 +332,11 @@ export async function getAudioDownloadStatuses(
 
 /** Remove only the selected recordings, including files whose registry write failed. */
 export async function removeAudioForZikrs(zikrs: readonly Zikr[], preferences: AudioPreferences) {
+  return removeVerifiedAudioDownloads(getDownloadVariants(zikrs, preferences));
+}
+
+export async function removeVerifiedAudioDownloads(variants: readonly VerifiedAudioDownload[]) {
   if (!("caches" in window)) throw new Error("Offline audio is not supported in this browser.");
-  const variants = getDownloadVariants(zikrs, preferences);
   const cache = await caches.open(AUDIO_CACHE_NAME);
   const registry = loadRegistry();
   for (const item of variants) {
@@ -342,8 +362,19 @@ export async function downloadAudioForZikrs(
     onDetail?: (progress: AudioDownloadProgress) => void;
   } = {},
 ) {
+  return downloadVerifiedAudio(getDownloadVariants(zikrs, preferences), options);
+}
+
+export async function downloadVerifiedAudio(
+  downloads: readonly VerifiedAudioDownload[],
+  options: {
+    signal?: AbortSignal;
+    onProgress?: (completedBytes: number, totalBytes: number) => void;
+    onDetail?: (progress: AudioDownloadProgress) => void;
+    onSaved?: (item: VerifiedAudioDownload) => Promise<void>;
+  } = {},
+) {
   if (!("caches" in window)) throw new AudioDownloadError("unsupported", "");
-  const downloads = getDownloadVariants(zikrs, preferences);
   const totalBytes = downloads.reduce((total, item) => total + item.variant.byteSize, 0);
   const cache = await caches.open(AUDIO_CACHE_NAME);
   const records = new Map<string, DownloadedAssetRecord>();
@@ -397,6 +428,7 @@ export async function downloadAudioForZikrs(
       record.byteSize += item.variant.byteSize;
       records.set(item.assetId, record);
       notify("saved");
+      await options.onSaved?.(item);
     }
     options.signal?.throwIfAborted();
   } finally {
@@ -409,9 +441,13 @@ export async function downloadAudioForZikrs(
         for (let index = 0; index < previous.variantIds.length; index++) {
           const variantId = previous.variantIds[index]!;
           if (!record.variantIds.includes(variantId)) {
-            const variant = AUDIO_CATALOG.assets[assetId]?.segments
-              .flatMap((segment) => segment.variants)
-              .find((candidate) => candidate.id === variantId);
+            const variant =
+              downloads
+                .find((item) => item.assetId === assetId)
+                ?.assetVariants?.find((candidate) => candidate.id === variantId) ??
+              AUDIO_CATALOG.assets[assetId]?.segments
+                .flatMap((segment) => segment.variants)
+                .find((candidate) => candidate.id === variantId);
             if (variant && previous.urls[index]) {
               record.variantIds.push(variantId);
               record.urls.push(previous.urls[index]!);
@@ -457,13 +493,18 @@ export async function cleanupStaleAudioDownloads() {
   let registryChanged = false;
   const migratedCacheNames: string[] = [];
 
+  // Generated Mushaf catalogue is lazy. Preserve its stable v1 records without
+  // fetching optional metadata during startup maintenance.
+  const isMushaf = (record: DownloadedAssetRecord) =>
+    /^mushaf-surah-(?:[1-9]\d?|10\d|11[0-4])$/.test(record.assetId) && record.assetVersion === 1;
+
   // 1. Migrate still-valid downloads from older audio caches into the active cache
   for (const oldName of oldCacheNames) {
     try {
       const oldCache = await caches.open(oldName);
       for (const record of Object.values(registry)) {
         const asset = AUDIO_CATALOG.assets[record.assetId];
-        if (!asset || record.assetVersion !== asset.version) continue;
+        if ((!asset && !isMushaf(record)) || (asset && record.assetVersion !== asset.version)) continue;
         for (const url of record.urls) {
           const cachedInActive = await activeCache.match(url);
           if (!cachedInActive) {
@@ -489,7 +530,7 @@ export async function cleanupStaleAudioDownloads() {
   const staleIds = Object.values(registry)
     .filter((record) => {
       const asset = AUDIO_CATALOG.assets[record.assetId];
-      return !asset || record.assetVersion !== asset.version;
+      return asset ? record.assetVersion !== asset.version : !isMushaf(record);
     })
     .map((record) => record.assetId);
 

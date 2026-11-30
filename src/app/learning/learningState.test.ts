@@ -13,6 +13,26 @@ beforeEach(() => {
 });
 
 describe("device-local learning state", () => {
+  it("keeps full-source and both adaptation records independent when saving or removing full-source bookmarks", () => {
+    const legacy = {
+      "dalil-al-mutamir": { position: { unitId: "p-8", offset: 0.3 }, bookmarks: ["p-6"], contentLanguage: "en" },
+      "dalil-al-mutamir:en": { position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] },
+    };
+    localStorage.setItem(LEARNING_STATE_KEY, JSON.stringify(legacy));
+    updateLearningState("dalil-al-mutamir-full", () => ({
+      position: { unitId: "p-103", offset: 0.4 },
+      bookmarks: ["p-103"],
+    }));
+    expect(readLearningState()).toEqual({
+      ...legacy,
+      "dalil-al-mutamir-full": { position: { unitId: "p-103", offset: 0.4 }, bookmarks: ["p-103"] },
+    });
+    updateLearningState("dalil-al-mutamir-full", (previous) => ({ ...previous, bookmarks: [] }));
+    expect(readLearningState()["dalil-al-mutamir"]).toEqual(legacy["dalil-al-mutamir"]);
+    expect(readLearningState()["dalil-al-mutamir:en"]).toEqual(legacy["dalil-al-mutamir:en"]);
+    expect(readLearningState()["dalil-al-mutamir-full"]?.position?.unitId).toBe("p-103");
+    expect(normalizeLearningState({ "dalil-al-mutamir-full:en": { bookmarks: ["p-103"] } })).toEqual({});
+  });
   it("preserves optional visit recency while rejecting malformed values and retaining legacy records", () => {
     for (const invalid of [-1, 0, 1.5, NaN, Infinity, "100", null]) {
       expect(normalizeLearningState({ "al-mukhtar": { bookmarks: ["p-3"], lastReadAt: invalid } })).toEqual({

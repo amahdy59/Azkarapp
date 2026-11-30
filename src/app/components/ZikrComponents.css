@@ -178,6 +178,73 @@
   pointer-events: none;
 }
 
+/* A presentation of the existing tally, supplied only to the compact Reader
+   player. Intrinsic height keeps enlarged labels inside one generous target. */
+.adaptive-counter-surface--temporary {
+  --primary: color-mix(in srgb, var(--success) 60%, var(--info));
+  --primary-foreground: var(--success-foreground);
+  --ring: var(--primary);
+  width: 18rem;
+  min-height: 56px;
+  display: flex;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border-color: var(--border);
+  background: var(--card);
+  box-shadow: none;
+}
+
+.temporary-counter-label {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The accessible name always retains the full action and tally. Let the
+   supplementary visible label yield before enlarged numerals wrap into a stack. */
+@container temporary-counter (max-width: 14rem) {
+  .temporary-counter-label {
+    display: none;
+  }
+}
+
+.adaptive-counter-surface--temporary .adaptive-counter-content {
+  flex: 1;
+  padding: 0;
+}
+
+.temporary-counter-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: var(--primary);
+}
+
+.adaptive-counter-surface--temporary .counter-outline-progress {
+  inset: auto 16px 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.adaptive-counter-surface--temporary .counter-progress-fill {
+  background: var(--primary);
+}
+
+.adaptive-counter-surface--temporary.is-complete .temporary-counter-icon {
+  color: currentColor;
+}
+
 .counter-progress-fill {
   position: absolute;
   inset-block: 0;

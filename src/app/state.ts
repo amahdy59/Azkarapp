@@ -373,6 +373,9 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
     count,
     target,
     laps,
+    ...(typeof v.nativeSessionId === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(v.nativeSessionId)
+      ? { nativeSessionId: v.nativeSessionId }
+      : {}),
     ...(selectedZikrId ? { selectedZikrId } : {}),
     ...(dayKey ? { dayKey } : {}),
     ...(items ? { items } : {}),
@@ -1559,6 +1562,7 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
       const incItems = incM?.items ?? {};
       return normalizeMasbahaState({
         ...active,
+        nativeSessionId: baseM?.nativeSessionId,
         items: { ...baseItems, ...incItems },
       });
     })(),

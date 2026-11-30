@@ -1,11 +1,23 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi, afterEach } from "vitest";
+import { webcrypto } from "node:crypto";
+import { Blob } from "node:buffer";
+import { DecompressionStream } from "node:stream/web";
+import { readFileSync } from "node:fs";
 import { AUDIO_CATALOG } from "./audioManifest";
-import { getAudioWaveform } from "./audioWaveform";
+import { getAudioWaveform, loadAudioWaveform } from "./audioWaveform";
 import type { ResolvedAudioSegment } from "./audioTypes";
 import unavailable from "./audioWaveformUnavailable.json";
 
+afterEach(() => vi.unstubAllGlobals());
 describe("approved recording waveforms", () => {
-  it("accounts for every approved recording with verified peaks or an explicit failed source check", () => {
+  it("accounts for every approved recording with verified peaks or an explicit failed source check", async () => {
+    vi.stubGlobal("crypto", webcrypto);
+    vi.stubGlobal("Blob", Blob);
+    vi.stubGlobal("DecompressionStream", DecompressionStream);
+    vi.stubGlobal(
+      "fetch",
+      async (url: string) => new Response(readFileSync(`docs/audio/timing-assets/${url.split("/").pop()}`)),
+    );
     for (const asset of Object.values(AUDIO_CATALOG.assets)) {
       if (asset.reviewStatus !== "approved") continue;
       for (const segment of asset.segments)
@@ -19,7 +31,7 @@ describe("approved recording waveforms", () => {
             ).toBeNull();
             continue;
           }
-          const peaks = getAudioWaveform({
+          const peaks = await loadAudioWaveform({
             url: `https://audio.test/file?sha256=${variant.sha256}`,
           } as ResolvedAudioSegment);
           expect(peaks, variant.id).toHaveLength(96);

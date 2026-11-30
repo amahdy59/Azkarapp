@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import partitions from "../src/app/audio/ownerTimingPartitions.json" with { type: "json" };
 import { expandOwnerTiming, type OwnerTimingPack } from "../src/app/audio/ownerTimingPreviews";
+import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 
 test.use({ serviceWorkers: "block" });
 test("@cross-browser additional exact-file estimates load on demand, keep gaps and retain focus", async ({ page }) => {
@@ -82,7 +83,7 @@ test("@cross-browser additional exact-file estimates load on demand, keep gaps a
     ),
   ).toBe(record.s);
   const readingOptions = options.locator(".audio-reading-options");
-  await readingOptions.locator("summary").click();
+  await revealAudioReadingOptions(page);
   await expect(readingOptions.getByRole("button", { name: "Estimated word highlights", exact: true })).toBeVisible();
   expect(timingRequests).toHaveLength(1);
   expect(timingRequests[0]).toContain(partition.sha256);

@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from "react";
-import { Bookmark, List, Search } from "./icons";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Search } from "./icons";
 import { TabList, tabPanelProps } from "./Tabs";
 import { learningT } from "../i18n/learning";
 import { getSearchSnippet, normalizeSearchText } from "../content/searchNormalization";
@@ -28,6 +28,22 @@ export function LearningContents({
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<"contents" | "bookmarks">("contents");
   const normalized = normalizeSearchText(query);
+  const list = useRef<HTMLDivElement>(null);
+  const activeSection = useMemo(() => {
+    const order = new Map(pack.units.map((unit, index) => [unit.id, index]));
+    const current = unitId ? order.get(unitId) : undefined;
+    if (current === undefined) return undefined;
+    let nearest = -1;
+    let selected: (typeof pack.contents)[number] | undefined;
+    for (const entry of pack.contents) {
+      const position = order.get(entry.unitId);
+      if (position !== undefined && position <= current && position > nearest) {
+        nearest = position;
+        selected = entry;
+      }
+    }
+    return selected;
+  }, [pack, unitId]);
   const entries = useMemo(
     () =>
       normalized
@@ -41,6 +57,27 @@ export function LearningContents({
           : pack.contents,
     [normalized, query, mode, pack, bookmarks],
   );
+  useEffect(() => {
+    const region = list.current;
+    const selected = region?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!region || !selected) return;
+    // Reveal within the index only; leave reading position and keyboard focus alone.
+    const reveal = () => {
+      if (!region.clientHeight) return;
+      const bounds = region.getBoundingClientRect();
+      const item = selected.getBoundingClientRect();
+      const top = bounds.top + region.clientTop;
+      const bottom = top + region.clientHeight;
+      if (item.top < top || item.height > region.clientHeight) region.scrollTop += item.top - top;
+      else if (item.bottom > bottom) region.scrollTop += item.bottom - bottom;
+    };
+    reveal();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(reveal);
+    observer.observe(region);
+    observer.observe(selected);
+    return () => observer.disconnect();
+  }, [entries, activeSection, unitId, mode, normalized, pack]);
   return (
     <div className="learn-contents">
       <div className="space-y-3 p-3">
@@ -50,32 +87,22 @@ export function LearningContents({
           direction={direction}
           idPrefix={id}
           aria-label={learningT(language, "contents")}
-          className="flex flex-wrap gap-1"
-          itemClassName={(selected) =>
-            `flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 py-2 text-sm ${selected ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"} focus-visible:outline focus-visible:outline-ring`
+          className="learn-contents-tabs flex flex-wrap gap-1"
+          itemClassName={() =>
+            "flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 px-2 py-2 text-sm focus-visible:outline focus-visible:outline-ring"
           }
           tabs={[
             {
               value: "contents",
-              label: (
-                <>
-                  <List size={18} aria-hidden="true" />
-                  {learningT(language, "contents")}
-                </>
-              ),
+              label: learningT(language, "sections"),
             },
             {
               value: "bookmarks",
-              label: (
-                <>
-                  <Bookmark size={18} aria-hidden="true" />
-                  {learningT(language, "bookmarks")}
-                </>
-              ),
+              label: learningT(language, "bookmarksShort"),
             },
           ]}
         />
-        <label htmlFor={`${id}-search`} className="block text-sm font-semibold">
+        <label htmlFor={`${id}-search`} className="sr-only">
           {learningT(language, "search")}
         </label>
         <div className="relative">
@@ -88,13 +115,14 @@ export function LearningContents({
             id={`${id}-search`}
             type="search"
             dir="auto"
+            placeholder={learningT(language, "search")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             aria-describedby={`${id}-help`}
             className="min-h-11 w-full min-w-0 rounded-xl border border-border-control bg-background py-2 pe-3 ps-10 text-base text-foreground focus-visible:outline focus-visible:outline-ring"
           />
         </div>
-        <p id={`${id}-help`} className="text-sm leading-relaxed text-muted-foreground">
+        <p id={`${id}-help`} className="sr-only">
           {learningT(language, "searchHelp")}
         </p>
         {normalized && (
@@ -103,7 +131,7 @@ export function LearningContents({
           </p>
         )}
       </div>
-      <nav {...tabPanelProps(id, mode)} aria-label={learningT(language, mode)} className="learn-contents-list">
+      <div ref={list} {...tabPanelProps(id, mode)} role="tabpanel" className="learn-contents-list">
         {!entries.length && (
           <p className="p-3 text-sm text-muted-foreground">
             {learningT(language, normalized ? "noResults" : "noBookmarks")}
@@ -116,7 +144,11 @@ export function LearningContents({
                 href={linkFor(entry.unitId)}
                 lang={pack.language}
                 dir={pack.language === "ar" ? "rtl" : "ltr"}
-                aria-current={entry.unitId === unitId ? "location" : undefined}
+                aria-current={
+                  (normalized || mode === "bookmarks" ? entry.unitId === unitId : entry === activeSection)
+                    ? "location"
+                    : undefined
+                }
                 onClick={(event) => {
                   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                   event.preventDefault();
@@ -134,7 +166,7 @@ export function LearningContents({
             </li>
           ))}
         </ol>
-      </nav>
+      </div>
     </div>
   );
 }

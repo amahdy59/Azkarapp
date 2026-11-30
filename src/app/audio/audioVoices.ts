@@ -27,6 +27,9 @@ const QURAN_VOICES: readonly AudioVoice[] = Object.freeze([
   { id: "mp3quran-al-minshawi", nameArabic: "محمد صديق المنشاوي", nameEnglish: "Muhammad Siddiq Al-Minshawi" },
   { id: "mp3quran-al-hussary", nameArabic: "محمود خليل الحصري", nameEnglish: "Mahmoud Khalil Al-Hussary" },
   { id: "mp3quran-yasser-al-dosari", nameArabic: "ياسر الدوسري", nameEnglish: "Yasser Al-Dosari" },
+  { id: "mp3quran-abdullah-al-juhani", nameArabic: "عبدالله الجهني", nameEnglish: "Abdullah Al-Juhani" },
+  { id: "mp3quran-bandar-baleela", nameArabic: "بندر بليلة", nameEnglish: "Bandar Baleela" },
+  { id: "mp3quran-ali-jaber", nameArabic: "علي جابر", nameEnglish: "Ali Jaber" },
 ]);
 
 /**

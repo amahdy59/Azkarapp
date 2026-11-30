@@ -1,5 +1,8 @@
 import { useId, type ReactNode } from "react";
 import { learningT } from "../i18n/learning";
+import { UmrahSourceDiagram } from "./UmrahSourceDiagram";
+import type { UmrahDiagramKind } from "../learning/umrahDiagramGeometry";
+declare const __LEARNING_REVIEW__: boolean;
 
 /** Fixed source-verified geometry, never executable SVG from a content pack. */
 export function LearningDiagram({
@@ -9,7 +12,7 @@ export function LearningDiagram({
   children,
   language = "en",
 }: {
-  kind: "tawaf" | "sai";
+  kind: "tawaf" | "sai" | UmrahDiagramKind;
   title: string;
   description: string;
   children: ReactNode;
@@ -17,6 +20,15 @@ export function LearningDiagram({
 }) {
   const id = useId().replaceAll(":", "");
   const marker = `${id}-arrow`;
+  if (
+    (import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)) &&
+    (kind === "tawaf-landmarks" || kind === "sai-route")
+  )
+    return (
+      <UmrahSourceDiagram kind={kind} title={title} description={description} language={language}>
+        {children}
+      </UmrahSourceDiagram>
+    );
   return (
     <figure className="learn-diagram" data-diagram={kind}>
       <h3 id={`${id}-title`}>{title}</h3>

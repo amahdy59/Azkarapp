@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "status": "traceable-preferred-readings-original-source-preserved",
+  "purpose": "Concrete local reading/annotation proposals under the owner’s strongest-clearly-supported-route request. This ledger distinguishes original transcription from a preferred identified version, attribution clarification or unresolved claim; it is not an instruction to rewrite original PDFs or activate withheld editions. No independent second-person review or universal grading adjudication is claimed.",
+  "inputs": [
+    {
+      "file": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
+      "sha256": "2b3787084f642c18fd4f95520de3dd9a2d02f8e64c72f9cb484a93c377845af6"
+    },
+    {
+      "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+      "sha256": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34"
+    },
+    {
+      "file": "docs/learning/audit/primary-reference-checks-2026-11-29.json",
+      "sha256": "32d91df4772ee9fcb29984379979834dc14252ac988e339b6a6c14dc60d66bd8"
+    },
+    {
+      "file": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
+      "sha256": "56a42b81533df51193a6a325d8129dc8d1d7701d6a824dcb00d03c3f3e5fdf09"
+    }
+  ],
+  "items": [
+    {
+      "id": "wird-distress-greatness",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-wird-an-nabawi:quote-93",
+          "book": "al-wird-an-nabawi",
+          "pdfPages": [113, 114],
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ الْعَلِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ رَبُّ الْعَرْشِ الْكَرِيمُ",
+          "textSha256": "5bc8fa4d37152b0c56d9af370129e49c2ba16510ddf5f63fa0f9a177d74e1b68",
+          "printedReferences": []
+        }
+      ],
+      "preferredReading": {
+        "action": "Use the complete identified Muslim wording in an explicitly separate preferred reading; retain the original printed transcription.",
+        "text": "لا إله إلا الله العظيم الحليم لا إله إلا الله رب العرش العظيم لا إله إلا الله رب السموات ورب الأرض ورب العرش الكريم",
+        "sourceId": "muslim:2730a",
+        "url": "https://sunnah.com/muslim:2730a",
+        "sourceArabicSha256": "c74315670b3de7c9ea2c23b7f85861f2c1f0c449aeb277528bcf7b89cf7371b6",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "The printed العليم differs from the checked primary العظيم. Preserve this as a specific original-versus-primary discrepancy, not an unannounced source edit.",
+      "scopedCheckIds": ["distress-primary-wording"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "guidance-label-alternatives",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-52",
+          "book": "al-mukhtar",
+          "pdfPages": [17],
+          "text": "اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ",
+          "textSha256": "645420401d6946d53cc2581179a0b831a088262bb6a75c0a6e681cb60115f75e",
+          "printedReferences": ["[مسلم]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Present this intact form, with Muslim 2725b as a separately labelled alternative.",
+        "text": "اللهم اهدني وسددني",
+        "sourceId": "muslim:2725a",
+        "url": "https://sunnah.com/muslim:2725a",
+        "sourceArabicSha256": "35288e6cbc129db3067f11443b0788f034c78a4eb2fe5c803721809a7b45c3ac",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "Two supported forms must not be represented as one continuous quotation.",
+      "scopedCheckIds": ["guidance-two-separate-muslim-forms"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "afuw-identify-matching-source",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-34",
+          "book": "al-mukhtar",
+          "pdfPages": [14],
+          "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ، تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
+          "textSha256": "767d73144864c80719212d9104cd19e1b65e130a0d49285143bb45ea5b3e6870",
+          "printedReferences": ["[أبو داود وغيره، بإسناد صحيح ]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Use the matching Ibn Majah citation for the selected words in a preferred reading.",
+        "text": "اللهم إنك عفو تحب العفو فاعف عني",
+        "sourceId": "ibnmajah:3850",
+        "url": "https://sunnah.com/ibnmajah:3850",
+        "sourceArabicSha256": "a3c7f754ee0f7b5730c365c8dd5c3ee42d8f1dc99c9372860633ce6c5a4b7894",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "This exact form does not require adding كريم from the different checked Tirmidhi display; the printed Abu Dawud leg stays unresolved.",
+      "scopedCheckIds": ["afuw-laylat-qadr-route"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "abu-darda-label-companion",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-125",
+          "book": "al-mukhtar",
+          "pdfPages": [36],
+          "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الشَّرِّ، لَا يَخْلِطُهُ شَيْءٌ",
+          "textSha256": "3938c95aa63a912e9b34e1114e6a7418c11504c8418e24395ffe43900ff379a5",
+          "printedReferences": ["[ابن عساكر، بإسناد صحيح]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Label the checked route as a statement of Abu al-Darda; preserve the supplication.",
+        "text": null,
+        "sourceId": "adab:675",
+        "url": "https://sunnah.com/adab:675",
+        "sourceArabicSha256": "5bad535bf0bb923131e37e781343159616970584d7909108c862383a505b5b17",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "A matching companion statement does not establish prophetic attribution or verify the printed Ibn Asakir leg.",
+      "scopedCheckIds": ["abu-darda-companion-attribution"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "thunder-label-companion",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-164",
+          "book": "al-mukhtar",
+          "pdfPages": [47],
+          "text": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ، وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+          "textSha256": "4d7109f9e178e6b49486a461f7d3e89a10e908edfa58b90b603b8632e1e15e3a",
+          "printedReferences": ["[أحمد وغيره، بإسناد صحيح]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Label the checked route as a statement of Abdullah ibn al-Zubayr; preserve the supplication.",
+        "text": null,
+        "sourceId": "adab:723",
+        "url": "https://sunnah.com/adab:723",
+        "sourceArabicSha256": "3685f16b4fd0f3b9412becf8bfe2a0bb84df54a29f8dffbc0fa9361a1b9e9c0f",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "The checked chain explicitly attributes this practice to Ibn al-Zubayr, with a later comment by him.",
+      "scopedCheckIds": ["thunder-ibn-zubayr-attribution"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "opening-label-umar-route",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-168",
+          "book": "al-mukhtar",
+          "pdfPages": [49],
+          "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، تَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ",
+          "textSha256": "b20b1d061d082c67912f8aaa3bf42e69c283e3a7ecd2e0562b83b4ed43404650",
+          "printedReferences": ["[مسلم]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Label this checked Muslim route as Umar’s statement; keep other prophetic routes separate.",
+        "text": null,
+        "sourceId": "muslim:399c",
+        "url": "https://sunnah.com/muslim:399c",
+        "sourceArabicSha256": "4b65d599306e43b72f66cbe0eae9eb1a48d7c077852e05bd53c6f7e8c4a7e28e",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "The adjacent Anas account does not change who says the selected opening words in this route.",
+      "scopedCheckIds": ["opening-umar-companion-route"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "separate-count-evidence",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-176",
+          "book": "al-mukhtar",
+          "pdfPages": [52],
+          "text": "يَقُولُ فِي رُكُوعِهِ: «سُبْحَانَ رَبِّيَ الْعَظِيمِ» .- ثَلَاثَ مَرَّاتٍ، وَهُوَ أَدْنَى الْكَمَالٍِ -",
+          "textSha256": "bccab629b895ef1f69ceafabbc405d3737273082b97dc14f4107fafe7457816f",
+          "printedReferences": ["[مسلم]"]
+        },
+        {
+          "passageId": "al-mukhtar:item-186",
+          "book": "al-mukhtar",
+          "pdfPages": [54],
+          "text": "يَقُولُ فِي سُجُودِهِ: «سُبْحَانَ رَبِّيَ الْأَعْلَى» .- ثَلَاثَ مَرَّاتٍ، وَهُوَ أَدْنَى الْكَمَالِ -",
+          "textSha256": "630797788fcddf426ed93e4af8b24c7edc937940a68d50961a28dce99d5383e9",
+          "printedReferences": ["[مسلم]"]
+        },
+        {
+          "passageId": "al-mukhtar:item-195",
+          "book": "al-mukhtar",
+          "pdfPages": [56],
+          "text": "رَبِّ اغْفِرْ لِي» - ثَلَاثَ مَرَّاتٍ -.",
+          "textSha256": "4d3824fd09ba4fe7fd99b0148e171b77d67addd2a1353ddff39047f0310421e6",
+          "printedReferences": ["[مسلم]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Keep the source transcription; do not carry its fixed-three target or minimum-perfection commentary into a verified practice without separate count evidence.",
+        "text": null,
+        "sourceId": "muslim:772",
+        "url": "https://sunnah.com/muslim:772",
+        "sourceArabicSha256": "f29bb75138a1234d03bebd7e81472f5fca8eac46b8471e051416da9bb5ecf547",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "Muslim 772 supports bowing/prostration words and a long prayer, not these three independent fixed-count claims. No replacement count is invented.",
+      "scopedCheckIds": ["bowing-prostration-three-count-boundary"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "rushd-use-distinct-supported-route",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-83",
+          "book": "al-mukhtar",
+          "pdfPages": [27],
+          "text": "اللَّهُمَّ أَلْهِمْنِي رُشْدِي، وَأَعِذْنِي مِنْ شَرِّ نَفْسِي",
+          "textSha256": "09cae5243b300ce1f735e72789cab5451a9e33af2d163c3499f83fb953d59561",
+          "printedReferences": ["[أحمد وغيره، بإسناد صحيح]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Offer this as the separate Ahmad route with the named isnad-Sahih assessment, preserving the original alternative and named disagreement.",
+        "text": "اللهم قني شر نفسي واعزم لي على أرشد أمري",
+        "sourceId": "ahmad:19992",
+        "url": "https://dorar.net/h/ad3SFt5c?osoul=1",
+        "sourceArabicSha256": "27763116af3d0e97f04cef4ec6105605baad4dd8a2fbf77440dcd523d89e0a1f",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "Do not use Ahmad’s assessment to certify Tirmidhi’s different ألهمني رشدي wording. The captured Arnaut assessment applies to its own chain/form.",
+      "scopedCheckIds": ["rushd-route-and-grade-disagreement"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "knowledge-retain-named-grades",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-96",
+          "book": "al-mukhtar",
+          "pdfPages": [31],
+          "text": "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا",
+          "textSha256": "9f62a46606452c0ef8098e249e3d55cce30a6a747103d5c51ddc70dce1e0c07b",
+          "printedReferences": ["[الترمذي وغيره، بإسناد صحيح]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Identify the selected Tirmidhi route and display separately attributed assessments; leave any stronger alternate reading undecided until its exact wording/source is established.",
+        "text": null,
+        "sourceId": "tirmidhi:3599",
+        "url": "https://sunnah.com/tirmidhi:3599",
+        "sourceArabicSha256": "9c07243c2ec17ba8491f5322c3522edc7a58a24a24263c2708d02904f6924469",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "Tirmidhi’s own Hasan gharib and the displayed Darussalam Daif are different named assessments; no unanimous Sahih label is inferred.",
+      "scopedCheckIds": ["knowledge-prayer-route-grade"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "safa-intact-muslim-route",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "dalil-al-mutamir-full:quote-55",
+          "book": "dalil-al-mutamir-full",
+          "pdfPages": [43],
+          "text": "لا إله إلا الله، والله أكبر، لا إله إلا الله، وحده لا شريك له، له الملك، وله الحمد، يحيي ويميت، وهو على كل شيء قدير، لا إله إلا الله وحده، أنجز وعده، ونصر عبده، وهزم الأحزاب وحده",
+          "textSha256": "86362d27324f743743b9800648e0b6ed5fe40f2692a07fd72ad67dd684fb0fd9",
+          "printedReferences": []
+        }
+      ],
+      "preferredReading": {
+        "action": "Use this complete Muslim tahlil as the preferred route with its own surrounding instructions.",
+        "text": "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير لا إله إلا الله وحده أنجز وعده ونصر عبده وهزم الأحزاب وحده",
+        "sourceId": "muslim:1218a",
+        "url": "https://sunnah.com/muslim:1218a",
+        "sourceArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "The checked primary report gives the threefold sequence with intervening supplication. It does not contain the source book’s added يحيي ويميت in this formula.",
+      "scopedCheckIds": ["umrah-safa-dhikr-jabir"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "muadh-preserve-singular-route",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "dalil-al-mutamir-full:quote-185",
+          "book": "dalil-al-mutamir-full",
+          "pdfPages": [115],
+          "text": "اللهم أعنا على ذكرك، وشكرك، وحسن عبادتك",
+          "textSha256": "2e9cef39f0fd95a9108bd28aa4fc22e352f4501bf77918c4731f510ee95c802c",
+          "printedReferences": []
+        }
+      ],
+      "preferredReading": {
+        "action": "Keep the printed plural as the source transcription; use the singular only when presenting the explicitly identified Muadh route.",
+        "text": "اللهم أعني على ذكرك وشكرك وحسن عبادتك",
+        "sourceId": "abudawud:1522",
+        "url": "https://sunnah.com/abudawud:1522",
+        "sourceArabicSha256": "813f8685a65c97d530c9b09e07bcf4a7eaa6decd95d182226a495e4b8266e51a",
+        "sourceSnapshotFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
+      },
+      "reason": "The original guide’s أعنا is a grammatical adaptation; do not call it the exact wording of the singular primary report. Prayer timing interpretation remains separate jurisprudence.",
+      "scopedCheckIds": ["muadh-help-dhikr-route"],
+      "independentReview": "pending"
+    },
+    {
+      "id": "istighfar-name-grade-authority",
+      "status": "documented-separate-from-faithful-source",
+      "runtimeApplied": false,
+      "originals": [
+        {
+          "passageId": "al-mukhtar:item-39",
+          "book": "al-mukhtar",
+          "pdfPages": [15],
+          "text": "أَسْتَغْفِرُ اللّهَ الْعَظِيمَ، الَّذِي لَا إِلَهَ إِلَّا هُوَ، الْحَيَّ الْقَيُّومَ، وَأَتُوبُ إِلَيْهِ",
+          "textSha256": "fa833f0ae1d5d8da1471205bcb0c01bd1b2da155c0ed222f697f0dc3edcf6445",
+          "printedReferences": ["[الترمذي، بإسناد صحيح]"]
+        }
+      ],
+      "preferredReading": {
+        "action": "Retain the selected wording and name the grade authority rather than copy an unqualified isnad-Sahih assertion.",
+        "text": null,
+        "sourceId": "tirmidhi:3577",
+        "url": "https://sunnah.com/tirmidhi:3577",
+        "sourceArabicSha256": "b49cc402f9f8c98222f2046567581ddbce5e7c3b7be2e8c6b5034445902144b0",
+        "sourceSnapshotFile": "docs/learning/audit/primary-source-snapshots-2026-11-29.json"
+      },
+      "reason": "The captured Tirmidhi compiler note is Gharib and the separately displayed Darussalam grade is Hasan; those are not identical claims.",
+      "scopedCheckIds": ["istighfar-zayd-grade-boundary"],
+      "independentReview": "pending"
+    }
+  ]
+}

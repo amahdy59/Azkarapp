@@ -46,6 +46,28 @@ const annotation: QuranTimingAnnotation = {
 };
 
 describe("reviewed Quran timing boundary", () => {
+  it("follows explicit repeated word events, overlapping sounds and silence without relaxing sequential annotations", () => {
+    const value: QuranTimingAnnotation = {
+      ...annotation,
+      wordOccurrences: [
+        { verseKey: "67:1", position: 1, occurrence: 1, startMs: 200, endMs: 1500 },
+        { verseKey: "67:1", position: 2, occurrence: 1, startMs: 800, endMs: 1200 },
+        { verseKey: "67:1", position: 1, occurrence: 2, startMs: 1600, endMs: 1900 },
+        { verseKey: "67:2", position: 1, occurrence: 1, startMs: 2500, endMs: 4900 },
+      ],
+    };
+    expect(validateQuranTiming(value, segment)).toEqual([]);
+    expect(getQuranPlaybackCue(value, 0.9).word?.position).toBe(2);
+    expect(getQuranPlaybackCue(value, 1.3).word?.position).toBe(1);
+    expect(getQuranPlaybackCue(value, 1.7).word?.position).toBe(1);
+    expect(getQuranPlaybackCue(value, 2.1).word).toBeNull();
+    expect(getQuranPlaybackCue(value, 3).word?.verseKey).toBe("67:2");
+    for (const patch of [{ occurrence: 2 }, { position: 0 }, { startMs: -1 }, { endMs: 6000 }, { verseKey: "68:1" }]) {
+      expect(
+        validateQuranTiming({ ...value, wordOccurrences: [{ ...value.wordOccurrences![0]!, ...patch }] }, segment),
+      ).toContain("Word occurrence identity, order or interval is invalid.");
+    }
+  });
   it("permits owner-preview gaps without relaxing reviewed range coverage or interval order", () => {
     const preview = {
       ...annotation,

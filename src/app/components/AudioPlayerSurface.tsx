@@ -1,17 +1,20 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { isAudioControlLocked } from "../audioControlLock";
+import type { MushafPageTheme } from "../types";
 
 /** Expanded listening owns the main canvas, including the session header. */
 export function AudioPlayerSurface({
   dockedInReader,
   onCollapse,
   fullScreen = false,
+  readingTheme,
   children,
 }: {
   dockedInReader: boolean;
   onCollapse: () => void;
   fullScreen?: boolean;
+  readingTheme?: MushafPageTheme;
   children: ReactNode;
 }) {
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -129,7 +132,18 @@ export function AudioPlayerSurface({
     <div
       ref={surfaceRef}
       data-full-screen={fullScreen || undefined}
-      className={`audio-player-surface${host ? "" : " audio-player-surface--viewport"}`}
+      data-listening-canvas={readingTheme ? "" : undefined}
+      style={
+        readingTheme
+          ? ({
+              "--background": "var(--mushaf-paper)",
+              "--foreground": "var(--mushaf-ink)",
+              "--muted-foreground": "color-mix(in srgb, var(--mushaf-ink) 74%, var(--mushaf-paper))",
+              "--ring": "var(--mushaf-ink)",
+            } as CSSProperties)
+          : undefined
+      }
+      className={`audio-player-surface${readingTheme ? ` theme-${readingTheme}` : ""}${host ? "" : " audio-player-surface--viewport"}`}
     >
       {children}
     </div>

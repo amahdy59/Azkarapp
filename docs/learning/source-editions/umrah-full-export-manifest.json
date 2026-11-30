@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "local-review-only",
+  "originalPdfSha256": "3d6f6d9b148db8db04246e04da3e79ce84dc2b637e75ae6cfc23e37b0e0bb4a2",
+  "sourcePages": 138,
+  "contentsEntries": 103,
+  "inputs": {
+    "docs/learning/source-editions/umrah-full-source.ar.json": "a67ba86a27770fd6d8cb083b25373e5e4b312f649faa72bada7af11785ebffaa",
+    "docs/learning/source-editions/umrah-inline-quran.json": "7e3dda3b383c636cf9e3283d1d04ab06ba26d8b7760c7c14d35467608d57ccfd",
+    "docs/learning/source-editions/umrah-source-artwork.json": "f8309814500f7f340f47539ce2020e0fd39ec7d06dc60ca7de1efc3d4b324b6d",
+    "scripts/render-umrah-source-review.mjs": "d9b9feb4b9a35678a1ed7db72f8a446ac8f2d7ba94f9b4f1e21e93cdc8692818",
+    "scripts/umrah-source-content.mjs": "49bb14f1a85eaf3cc83e02fda2dc782e6fdd06d08045078b34e228b0826e9bb2",
+    "scripts/pack-umrah-source-edition.mjs": "f8fbe33993746d2329f3a0ce53d887727697adec4ca5a473bf92dce9fa459cb0",
+    "docs/external-sources/finalize-book-pdf.py": "a435623de26c6b78ee6becc72825a103bb50a7aded19017f767063c52ceb5f56",
+    "scripts/finalize-english-edition-pdf.py": "98053ba42bdeb69c0023c5829171f341b303f961917067b091df79ed0f6b2cf3",
+    "scripts/umrah-teaching-diagrams.mjs": "786676be543e255294fc0bd6463ed304c7cc10125adf8bdf85bc32ffdc38cc2c",
+    "src/app/learning/umrahDiagramGeometry.ts": "71c2086aa90bed3d0af0f0545ee744e0c80087df194763b3ce6337f3723d6cfc",
+    "src/app/components/umrah-learning.css": "3c21e17c52f65fe472b9437a016adc5caf1cd0b456c2119e7ad6480423ca7a05",
+    "docs/learning/source-editions/umrah-reading-presentation.json": "6aaeccdeed455b65982bc9f72dc045fa94fbd5ab2bf60269be653b5e2fd25166"
+  },
+  "resource": {
+    "id": "dalil-al-mutamir-full",
+    "kind": "book",
+    "language": "ar",
+    "status": "draft-for-review",
+    "reviewOnly": true,
+    "pack": {
+      "path": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2.bin",
+      "sha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "bytes": 81868,
+      "mime": "application/gzip"
+    },
+    "images": [
+      {
+        "path": "c9482227b88035d605c99dd60e7ccbd81b8d4071121b86c9c8a93d7f3cc01321.png",
+        "sha256": "c9482227b88035d605c99dd60e7ccbd81b8d4071121b86c9c8a93d7f3cc01321",
+        "bytes": 1646076,
+        "mime": "image/png"
+      },
+      {
+        "path": "b82367057a80b79c8822c9af8e5127ecdd4ca41193603d373f9e43a873cb8295.png",
+        "sha256": "b82367057a80b79c8822c9af8e5127ecdd4ca41193603d373f9e43a873cb8295",
+        "bytes": 1074117,
+        "mime": "image/png"
+      },
+      {
+        "path": "1fbcba1dcde9a2e27d489cad3f7fc6e28e761ab95d71c3898dda708e73be3322.png",
+        "sha256": "1fbcba1dcde9a2e27d489cad3f7fc6e28e761ab95d71c3898dda708e73be3322",
+        "bytes": 1075948,
+        "mime": "image/png"
+      },
+      {
+        "path": "d001fde559492d78c858cbbe6d92f696f5259a3b37f792e9ffde2fd27e18b5a3.png",
+        "sha256": "d001fde559492d78c858cbbe6d92f696f5259a3b37f792e9ffde2fd27e18b5a3",
+        "bytes": 1864419,
+        "mime": "image/png"
+      }
+    ],
+    "pdfs": {
+      "light": {
+        "path": "db2d4210d51208cafccbb1904625319f0410b9ab14ece30c82b7d13975be9fbf.pdf",
+        "sha256": "db2d4210d51208cafccbb1904625319f0410b9ab14ece30c82b7d13975be9fbf",
+        "bytes": 9454950,
+        "mime": "application/pdf"
+      },
+      "dark": {
+        "path": "43ceeac47b15bbab338b4e56c2c4538cd831d1c55b7cfd62631e4025a73fe0ed.pdf",
+        "sha256": "43ceeac47b15bbab338b4e56c2c4538cd831d1c55b7cfd62631e4025a73fe0ed",
+        "bytes": 9456810,
+        "mime": "application/pdf"
+      },
+      "navy": {
+        "path": "a8e0dbdabdd8b3b2ee17fee31a5becfbbc15695aa7d2a551d073d10e256c3e2f.pdf",
+        "sha256": "a8e0dbdabdd8b3b2ee17fee31a5becfbbc15695aa7d2a551d073d10e256c3e2f",
+        "bytes": 9456505,
+        "mime": "application/pdf"
+      }
+    }
+  }
+}

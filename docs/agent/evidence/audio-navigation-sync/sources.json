@@ -1,0 +1,102 @@
+[
+  {
+    "file": "phone-ar-reading.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-38eeb-d-seamless-reading-ar-390-1-desktop-chromium/player-word-following.png"
+  },
+  {
+    "file": "phone-ar-options.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-38eeb-d-seamless-reading-ar-390-1-desktop-chromium/player-options.png"
+  },
+  {
+    "file": "phone-ar-reciters.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-38eeb-d-seamless-reading-ar-390-1-desktop-chromium/player-reciter-picker.png"
+  },
+  {
+    "file": "phone-ar-tracks.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-bca33-and-Focus-recovery-ar-390-1-desktop-chromium/queue-current-surah.png"
+  },
+  {
+    "file": "phone-ar-focus.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-bca33-and-Focus-recovery-ar-390-1-desktop-chromium/player-focus.png"
+  },
+  {
+    "file": "tablet-ar-reading.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-39023-d-seamless-reading-ar-834-1-desktop-chromium/player-word-following.png"
+  },
+  {
+    "file": "tablet-ar-options.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-39023-d-seamless-reading-ar-834-1-desktop-chromium/player-options.png"
+  },
+  {
+    "file": "tablet-ar-reciters.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-39023-d-seamless-reading-ar-834-1-desktop-chromium/player-reciter-picker.png"
+  },
+  {
+    "file": "tablet-ar-tracks.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-1c1eb-and-Focus-recovery-ar-834-1-desktop-chromium/queue-current-surah.png"
+  },
+  {
+    "file": "tablet-ar-focus.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-1c1eb-and-Focus-recovery-ar-834-1-desktop-chromium/player-focus.png"
+  },
+  {
+    "file": "desktop-en-reading.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-12483--seamless-reading-en-1440-1-desktop-chromium/player-word-following.png"
+  },
+  {
+    "file": "desktop-en-options.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-12483--seamless-reading-en-1440-1-desktop-chromium/player-options.png"
+  },
+  {
+    "file": "desktop-en-reciters.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-12483--seamless-reading-en-1440-1-desktop-chromium/player-reciter-picker.png"
+  },
+  {
+    "file": "desktop-en-tracks.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-f70c4-nd-Focus-recovery-en-1440-1-desktop-chromium/queue-current-surah.png"
+  },
+  {
+    "file": "desktop-en-focus.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-f70c4-nd-Focus-recovery-en-1440-1-desktop-chromium/player-focus.png"
+  },
+  {
+    "file": "narrow-en-200-reading.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-9425f-d-seamless-reading-en-320-2-desktop-chromium/player-word-following.png"
+  },
+  {
+    "file": "narrow-en-200-options.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-9425f-d-seamless-reading-en-320-2-desktop-chromium/player-options.png"
+  },
+  {
+    "file": "narrow-en-200-reciters.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-9425f-d-seamless-reading-en-320-2-desktop-chromium/player-reciter-picker.png"
+  },
+  {
+    "file": "narrow-en-200-tracks.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-e0fb2-and-Focus-recovery-en-320-2-desktop-chromium/queue-current-surah.png"
+  },
+  {
+    "file": "narrow-en-200-focus.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-e0fb2-and-Focus-recovery-en-320-2-desktop-chromium/player-focus.png"
+  },
+  {
+    "file": "light-mushaf-dark-app-reading.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-cca56-d-seamless-reading-ar-412-1-desktop-chromium/player-word-following.png"
+  },
+  {
+    "file": "light-mushaf-dark-app-options.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-cca56-d-seamless-reading-ar-412-1-desktop-chromium/player-options.png"
+  },
+  {
+    "file": "light-mushaf-dark-app-reciters.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-contrast/audio-track-sync--cross-br-cca56-d-seamless-reading-ar-412-1-desktop-chromium/player-reciter-picker.png"
+  },
+  {
+    "file": "light-mushaf-dark-app-tracks.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-62f2b-and-Focus-recovery-ar-412-1-desktop-chromium/queue-current-surah.png"
+  },
+  {
+    "file": "light-mushaf-dark-app-focus.png",
+    "source": "output/audio-navigation-sync-20261128/stabilization-paper-focus/audio-track-sync--cross-br-62f2b-and-Focus-recovery-ar-412-1-desktop-chromium/player-focus.png"
+  }
+]

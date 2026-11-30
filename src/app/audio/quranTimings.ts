@@ -12,6 +12,10 @@ export interface QuranVerseTiming {
   endMs: number;
   words?: QuranWordTiming[];
 }
+export interface QuranWordOccurrence extends QuranWordTiming {
+  verseKey: string;
+  occurrence: number;
+}
 export interface QuranTimingAnnotation extends TimingApproval {
   variantId: string;
   sha256: string;
@@ -22,6 +26,9 @@ export interface QuranTimingAnnotation extends TimingApproval {
   reviewedBy: string;
   reviewedAt: string;
   verses: QuranVerseTiming[];
+  /** Explicit acoustic occurrences permit repeated words and idgham overlaps.
+   * Existing sequential verse/word annotations retain their strict contract. */
+  wordOccurrences?: QuranWordOccurrence[];
 }
 
 /** Authoring and runtime boundary. Approval is independent of structural validation. */
@@ -68,6 +75,35 @@ export function validateQuranTiming(annotation: QuranTimingAnnotation, segment: 
     previousAyah = ayah ?? 0;
   }
   if (!preview && previousAyah !== range?.ayahEnd) issues.push("Verse coverage is incomplete.");
+  if (annotation.wordOccurrences) {
+    if (
+      !Array.isArray(annotation.wordOccurrences) ||
+      !annotation.wordOccurrences.length ||
+      annotation.wordOccurrences.length > 100_000
+    )
+      return [...issues, "Word occurrences are missing or oversized."];
+    let previousStart = -1;
+    const occurrences = new Map<string, number>();
+    for (const word of annotation.wordOccurrences) {
+      const [surah, ayah] = word.verseKey.split(":").map(Number);
+      const key = `${word.verseKey}:${word.position}`;
+      if (
+        !/^\d+:\d+$/.test(word.verseKey) ||
+        surah !== range?.surah ||
+        !ayah ||
+        ayah < (range?.ayahStart ?? 1) ||
+        ayah > (range?.ayahEnd ?? 0) ||
+        !Number.isSafeInteger(word.position) ||
+        word.position < 1 ||
+        word.occurrence !== (occurrences.get(key) ?? 0) + 1 ||
+        !validInterval(word, 0, annotation.durationMs) ||
+        word.startMs < previousStart
+      )
+        issues.push("Word occurrence identity, order or interval is invalid.");
+      previousStart = word.startMs;
+      occurrences.set(key, word.occurrence);
+    }
+  }
   return issues;
 }
 
@@ -93,16 +129,61 @@ function findStartedInterval<T extends { startMs: number }>(items: readonly T[],
   return items[low - 1];
 }
 
+const occurrenceIndexes = new WeakMap<QuranWordOccurrence[], { ends: number[]; verses: Set<string> }>();
+function occurrenceCue(words: QuranWordOccurrence[], ms: number) {
+  let index = occurrenceIndexes.get(words);
+  if (!index) {
+    let end = 0;
+    index = {
+      ends: words.map((word) => (end = Math.max(end, word.endMs))),
+      verses: new Set(words.map((word) => word.verseKey)),
+    };
+    occurrenceIndexes.set(words, index);
+  }
+  let low = 0,
+    high = words.length;
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+    if (words[mid]!.startMs <= ms) low = mid + 1;
+    else high = mid;
+  }
+  const started = words[low - 1];
+  let active: QuranWordOccurrence | undefined;
+  // Prefix maxima stop at the first completed overlap group, including silence.
+  for (let i = low - 1; i >= 0 && index.ends[i]! > ms; i--) {
+    if (words[i]!.endMs > ms) {
+      active = words[i];
+      break;
+    }
+  }
+  return { started, active, verses: index.verses };
+}
+
 export function getQuranPlaybackCue(annotation: QuranTimingAnnotation | null, currentTime: number) {
   const ms = currentTime * 1000; // Media time already accounts for playback speed.
   const started = annotation && Number.isFinite(ms) ? findStartedInterval(annotation.verses, ms) : undefined;
   const verse = started && ms < started.endMs ? started : undefined;
   const word = verse?.words && findStartedInterval(verse.words, ms);
+  const followingWord = started?.words && findStartedInterval(started.words, ms);
+  const occurrence =
+    annotation?.wordOccurrences && Number.isFinite(ms) ? occurrenceCue(annotation.wordOccurrences, ms) : null;
+  const verseKey = occurrence?.active?.verseKey ?? verse?.verseKey ?? null;
   return {
-    followVerseKey: started?.verseKey ?? null,
-    verseKey: verse?.verseKey ?? null,
-    verseHasWords: Boolean(verse?.words?.length),
-    word: word && verse && ms < word.endMs ? { verseKey: verse.verseKey, position: word.position } : null,
+    followVerseKey: occurrence?.started?.verseKey ?? started?.verseKey ?? null,
+    followWord: occurrence?.started
+      ? { verseKey: occurrence.started.verseKey, position: occurrence.started.position }
+      : followingWord && started
+        ? { verseKey: started.verseKey, position: followingWord.position }
+        : null,
+    verseKey,
+    verseHasWords: Boolean(verse?.words?.length || (verseKey && occurrence?.verses.has(verseKey))),
+    word: annotation?.wordOccurrences
+      ? occurrence?.active
+        ? { verseKey: occurrence.active.verseKey, position: occurrence.active.position }
+        : null
+      : word && verse && ms < word.endMs
+        ? { verseKey: verse.verseKey, position: word.position }
+        : null,
   };
 }
 

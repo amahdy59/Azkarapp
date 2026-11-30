@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "review": "Coding-agent reference/word-range mapping of the nine bracketed inline Quran quotations in source-compared PDF pp58–79. Source prose and source spelling are preserved verbatim; ranges identify only the quoted excerpts. No independent scholarly approval is implied.",
+  "originalPdfSha256": "3d6f6d9b148db8db04246e04da3e79ce84dc2b637e75ae6cfc23e37b0e0bb4a2",
+  "entries": [
+    {
+      "page": 58,
+      "blockIndex": 1,
+      "field": "correct",
+      "occurrence": 0,
+      "quotation": "قل أتعلمون الله بدينكم",
+      "sourceTextSha256": "a68149b7338e1f73619acf608ac70df841817e59c3662c4eadb00e3a850d6700",
+      "ranges": [["49:16", 1, 4]],
+      "canonicalTextSha256": "3fbe9b2e84a43bff417e7015ca7a16ce49babcadf86185f449a27278e9e42313"
+    },
+    {
+      "page": 60,
+      "blockIndex": 2,
+      "field": "correct",
+      "occurrence": 0,
+      "quotation": "فلا رفث ولا فسوق ولا جدال في الحج",
+      "sourceTextSha256": "2808c39427506b2e63f555aec1747442bc5de7f7a8e49d252038bc61860c4885",
+      "ranges": [["2:197", 8, 15]],
+      "canonicalTextSha256": "c5b9d315d94450d08f829ca6aba4e249c378982d6acc54655ade282968f58ec3"
+    },
+    {
+      "page": 64,
+      "blockIndex": 0,
+      "field": "correct",
+      "occurrence": 0,
+      "quotation": "قل يا أيها الكافرون",
+      "sourceTextSha256": "b0f7297e3f71ec3ff5cc614af0f96968a36c8367f76c8c989462a2a23cb91edd",
+      "ranges": [["109:1", 1, 3]],
+      "canonicalTextSha256": "29d041bb7c6ac64aff1697b542e459af593b9ddfeefe5675ad3a38b1775c3f51"
+    },
+    {
+      "page": 64,
+      "blockIndex": 0,
+      "field": "correct",
+      "occurrence": 1,
+      "quotation": "قل هو الله أحد",
+      "sourceTextSha256": "b0f7297e3f71ec3ff5cc614af0f96968a36c8367f76c8c989462a2a23cb91edd",
+      "ranges": [["112:1", 1, 4]],
+      "canonicalTextSha256": "5479eee85e42dd3315cb339a95115328f2617f0d23214c832cc38f519d6ccd35"
+    },
+    {
+      "page": 64,
+      "blockIndex": 2,
+      "field": "correct",
+      "occurrence": 0,
+      "quotation": "ادعوا ربكم تضرعًا وخفية إنه لا يحب المعتدين",
+      "sourceTextSha256": "d8bcbe6fc962e04bc9246ca63ca1acd68fcf62da655806e49e83bd32a33f44db",
+      "ranges": [["7:55", 1, 8]],
+      "canonicalTextSha256": "968b532e98265f209c2eebd4504cd0fdd6c5d84bb8be4cf9bb674dfea216b643"
+    },
+    {
+      "page": 65,
+      "blockIndex": 1,
+      "field": "correct",
+      "occurrence": 0,
+      "quotation": "قل أتعلمون الله بدينكم",
+      "sourceTextSha256": "57829833d9f995df684f228572a61529739058a24ec2ca06b38b79d13ff0fec3",
+      "ranges": [["49:16", 1, 4]],
+      "canonicalTextSha256": "3fbe9b2e84a43bff417e7015ca7a16ce49babcadf86185f449a27278e9e42313"
+    },
+    {
+      "page": 65,
+      "blockIndex": 2,
+      "field": "error",
+      "occurrence": 0,
+      "quotation": "إن الصفا والمروة من شعائر الله",
+      "sourceTextSha256": "1145e834448db275a9fb7b35cc4198be6c877cb6e37dbedcab6fdea37f62d8f7",
+      "ranges": [["2:158", 1, 6]],
+      "canonicalTextSha256": "283e880eabc1368b8b1289131f6d5d9166cf1797e7054cf9e5f656bd417e7a6d"
+    },
+    {
+      "page": 69,
+      "blockIndex": 3,
+      "field": "correct",
+      "occurrence": 0,
+      "quotation": "محلقين رؤوسكم ومقصرين",
+      "sourceTextSha256": "f915e36ba3bc5e40df849f1997ffc7c60f91255fdf7700766d4df38622533690",
+      "ranges": [["48:27", 14, 16]],
+      "canonicalTextSha256": "e165727ed9479a87a947c503b5e1dfefd489d552e5a15fa25feeea1f8b8fd776"
+    },
+    {
+      "page": 79,
+      "blockIndex": 0,
+      "field": "text",
+      "occurrence": 0,
+      "quotation": "فليحذر الذين يخالفون عن أمره أن تصيبهم فتنة أو يصيبهم عذاب أليم",
+      "sourceTextSha256": "72449cce0cbf5565f290b47e4bc5bf1d33d0c7e16f6c95b67389cad78582db2d",
+      "ranges": [["24:63", 16, 27]],
+      "canonicalTextSha256": "32e562617fc95ef12f7f3f6d026b6c61579324c5ef81b75f74393931841b40cf"
+    }
+  ]
+}

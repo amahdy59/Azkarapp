@@ -47,6 +47,26 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test("ordinary production withholds the full-source review before asset or position hooks mount", async ({ page }) => {
+  const records = {
+    "dalil-al-mutamir": { position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },
+    "dalil-al-mutamir-full": { position: { unitId: "p-103", offset: 0.4 }, bookmarks: ["p-103"] },
+  };
+  await page.addInitScript((records) => localStorage.setItem("azkar.learning.v1", JSON.stringify(records)), records);
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/__learning-assets__/")) requests.push(request.url());
+  });
+  await page.goto(`${origin}/#/learn/dalil-al-mutamir-full/p-103`);
+  await expect(page.getByRole("heading", { name: "Book unavailable", exact: true })).toBeVisible();
+  await expect(page.getByTestId("learning-content")).toHaveCount(0);
+  expect(requests).toEqual([]);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!))).toEqual(records);
+  await page.getByRole("button", { name: "Back to Learn", exact: true }).click();
+  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true })).toHaveCount(0);
+});
+
 test("ordinary production exposes three Arabic books with PDF downloads and honest source notices", async ({
   page,
 }) => {
@@ -148,7 +168,8 @@ test("an unavailable English link recovers to the same book's saved Arabic posit
   await page.goto(`${origin}/#/learn/dalil-al-mutamir/p-9?lang=en`);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
   await expect(page).toHaveURL(/\/p-6$/);
-  await expect(page.getByText(/requested edition is unavailable/)).toBeVisible();
+  await expect(page.getByTestId("learning-reading-scroll").getByText(/requested edition is unavailable/)).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText(/requested edition is unavailable/);
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!)["dalil-al-mutamir:en"]),
   ).toEqual({ position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] });

@@ -1,6 +1,16 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { Modal } from "./ResponsiveSheet";
 import { Button } from "./ui/button";
+import { MushafChromeButton } from "./MushafReadingChrome";
 import { ExpandCorners, Plus } from "./icons";
 import { InlineQuranReading, InlineQuranZoomHeader } from "./InlineQuranReading";
 import { EnlargedReadingToolbar } from "./EnlargedReadingToolbar";
@@ -178,33 +188,27 @@ export function QuranReadingZoom({
     };
   }, [gestureSelector, open, disabled, inline, snapshot, scale, changeInlineScale]);
 
-  const trigger = (
-    <Button
-      ref={opener}
-      variant="outline"
-      className={`quran-zoom-trigger ${inline ? "mushaf-chrome-action" : ""}`}
-      aria-label={t(language, "quranZoom.open")}
-      title={t(language, "quranZoom.open")}
-      aria-haspopup={inline ? undefined : "dialog"}
-      aria-pressed={inline ? Boolean(snapshot) : undefined}
-      onClick={(event) => {
-        event.stopPropagation();
-        if (inline && snapshot) close();
-        else open();
-      }}
-      disabled={!words.length || disabled}
-    >
-      {inline ? (
-        <span className="mushaf-furniture-pill">
-          <ExpandCorners size={18} aria-hidden="true" />
-          <span className="quran-zoom-label">{t(language, "quranZoom.shortOpen")}</span>
-        </span>
-      ) : (
-        <>
-          <Plus size={16} aria-hidden="true" />
-          <span>{t(language, "quranZoom.open")}</span>
-        </>
-      )}
+  const triggerProps = {
+    ref: opener,
+    className: "quran-zoom-trigger",
+    "aria-label": t(language, "quranZoom.open"),
+    title: t(language, "quranZoom.open"),
+    disabled: !words.length || disabled,
+    onClick: (event: MouseEvent<HTMLButtonElement>) => {
+      event.stopPropagation();
+      if (inline && snapshot) close();
+      else open();
+    },
+  };
+  const trigger = inline ? (
+    <MushafChromeButton {...triggerProps} aria-pressed={Boolean(snapshot)} dir={language === "ar" ? "rtl" : "ltr"}>
+      <ExpandCorners size={20} aria-hidden="true" />
+      <span className="quran-zoom-label">{t(language, "quranZoom.shortOpen")}</span>
+    </MushafChromeButton>
+  ) : (
+    <Button {...triggerProps} variant="outline" aria-haspopup="dialog">
+      <Plus size={16} aria-hidden="true" />
+      <span>{t(language, "quranZoom.open")}</span>
     </Button>
   );
   return (

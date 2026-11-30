@@ -40,6 +40,23 @@ for (const scenario of [
     await page.evaluate(() => document.fonts.ready);
     if ("enlarged" in scenario) await page.locator("html").evaluate((node) => (node.style.fontSize = "200%"));
     await expect(reader).toHaveAttribute("data-desktop-chrome", String(desktop));
+    const controlRadii = await reader
+      .locator(".mushaf-furniture-pill, [data-testid='mushaf-tool-rail'] button, .mushaf-tablet-turns button")
+      .evaluateAll((nodes) =>
+        nodes
+          .filter((node) => node.getBoundingClientRect().width > 0)
+          .map((node) => {
+            const css = getComputedStyle(node);
+            return [
+              css.borderTopLeftRadius,
+              css.borderTopRightRadius,
+              css.borderBottomLeftRadius,
+              css.borderBottomRightRadius,
+            ];
+          }),
+      );
+    expect(controlRadii.length).toBeGreaterThan(0);
+    expect(controlRadii.every((corners) => corners.every((radius) => radius === "14px"))).toBe(true);
     if (scenario.width === 834) {
       const frame = await reader.locator(".mushaf-page-frame").evaluate((node) => {
         const style = getComputedStyle(node);
@@ -49,6 +66,13 @@ for (const scenario of [
       expect(frame.radius).toBeGreaterThanOrEqual(20);
     }
     if (desktop) {
+      await expect(reader.getByTestId("mushaf-desktop-header")).toHaveCSS("height", "56px");
+      await expect(reader.getByTestId("mushaf-desktop-footer")).toHaveCSS("height", "56px");
+      for (const control of await reader.locator(".mushaf-chrome-action").all()) {
+        const box = (await control.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
       const outward = await reader.getByTestId("mushaf-rail-back").evaluate((node) => {
         const path = node.querySelector("path")!;
         const tail = path.getPointAtLength(0).matrixTransform(path.getScreenCTM()!);

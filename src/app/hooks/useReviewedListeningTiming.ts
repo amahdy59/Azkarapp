@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ResolvedAudioSegment } from "../audio/audioTypes";
 import { resolveListeningTiming, type ListeningTimingAnnotation } from "../audio/listeningTimings";
 import { resolveQuranTiming, type QuranTimingAnnotation } from "../audio/quranTimings";
@@ -25,18 +25,29 @@ export function useReviewedListeningTiming(segment: ResolvedAudioSegment | null,
     (loaded?.segment === segment && loaded.text === text && loaded.language === language ? loaded.value : null)
   );
 }
-export function useReviewedQuranTiming(segment: ResolvedAudioSegment | null) {
+export function useReviewedQuranTimingState(segment: ResolvedAudioSegment | null) {
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((value) => value + 1), []);
   const bundled = useMemo(() => resolveQuranTiming(segment), [segment]);
-  const [loaded, setLoaded] = useState<{ segment: ResolvedAudioSegment; value: QuranTimingAnnotation | null } | null>(
-    null,
-  );
+  const [loaded, setLoaded] = useState<{
+    segment: ResolvedAudioSegment;
+    value: QuranTimingAnnotation | null;
+    attempt: number;
+  } | null>(null);
   useEffect(() => {
     if (!segment || bundled) return;
     const controller = new AbortController();
     void loadReviewedQuranTiming(segment, controller.signal).then((value) => {
-      if (!controller.signal.aborted) setLoaded({ segment, value });
+      if (!controller.signal.aborted) setLoaded({ segment, value, attempt });
     });
     return () => controller.abort();
-  }, [segment, bundled]);
-  return bundled ?? (loaded?.segment === segment ? loaded.value : null);
+  }, [segment, bundled, attempt]);
+  return {
+    timing: bundled ?? (loaded?.segment === segment ? loaded.value : null),
+    loading: Boolean(segment && !bundled && (loaded?.segment !== segment || loaded.attempt !== attempt)),
+    retry,
+  };
+}
+export function useReviewedQuranTiming(segment: ResolvedAudioSegment | null) {
+  return useReviewedQuranTimingState(segment).timing;
 }

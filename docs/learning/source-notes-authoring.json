@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "purpose": "Owner-authorized sourced annotations for the twelve prepared book findings. Original book text is preserved. These notes do not authenticate unreviewed references elsewhere in the books.",
+  "notes": [
+    {
+      "id": "wird-distress-greatness",
+      "title": {
+        "ar": "دعاء الكرب",
+        "en": "Supplication in distress"
+      },
+      "explanation": {
+        "ar": "صُحّحت «العليم الحليم» إلى «العظيم الحليم» وفق رواية مسلم ٢٧٣٠أ.",
+        "en": "Corrected العليم الحليم to العظيم الحليم following Muslim 2730a."
+      },
+      "sourceIds": ["muslim:2730a"]
+    },
+    {
+      "id": "guidance-label-alternatives",
+      "title": {
+        "ar": "صيغتان للدعاء بالهداية",
+        "en": "Two forms of the guidance supplication"
+      },
+      "explanation": {
+        "ar": "عُرضت الصيغتان بديلتين منفصلتين وفق روايتي مسلم ٢٧٢٥أ و٢٧٢٥ب.",
+        "en": "The two forms are shown as alternatives, following Muslim 2725a and 2725b."
+      },
+      "sourceIds": ["muslim:2725a", "muslim:2725b"]
+    },
+    {
+      "id": "afuw-identify-matching-source",
+      "title": {
+        "ar": "دعاء العفو ومصدر لفظه",
+        "en": "The pardon supplication and its wording"
+      },
+      "explanation": {
+        "ar": "مصدر هذه الصيغة دون «كريم»: ابن ماجه ٣٨٥٠.",
+        "en": "This form without كريم is reported in Ibn Majah 3850."
+      },
+      "sourceIds": ["ibnmajah:3850"]
+    },
+    {
+      "id": "abu-darda-label-companion",
+      "title": {
+        "ar": "أثر عن أبي الدرداء",
+        "en": "A statement of Abu al-Darda"
+      },
+      "explanation": {
+        "ar": "نُسب الدعاء إلى أبي الدرداء من قوله، وفق الأدب المفرد ٦٧٥.",
+        "en": "Attributed to Abu al-Darda’s own words, following Al-Adab al-Mufrad 675."
+      },
+      "sourceIds": ["adab:675"]
+    },
+    {
+      "id": "thunder-label-companion",
+      "title": {
+        "ar": "أثر ابن الزبير عند سماع الرعد",
+        "en": "Ibn al-Zubayr’s words on hearing thunder"
+      },
+      "explanation": {
+        "ar": "أثر عن عبد الله بن الزبير عند سماع الرعد؛ الأدب المفرد ٧٢٣.",
+        "en": "A report from Abdullah ibn al-Zubayr on hearing thunder; Al-Adab al-Mufrad 723."
+      },
+      "sourceIds": ["adab:723"]
+    },
+    {
+      "id": "opening-label-umar-route",
+      "title": {
+        "ar": "صيغة الاستفتاح في رواية مسلم",
+        "en": "The opening formula in this Muslim route"
+      },
+      "explanation": {
+        "ar": "هذه رواية عن عمر بن الخطاب؛ صحيح مسلم ٣٩٩ج.",
+        "en": "This Muslim route attributes the words to Umar ibn al-Khattab; 399c."
+      },
+      "sourceIds": ["muslim:399c"]
+    },
+    {
+      "id": "separate-count-evidence",
+      "title": {
+        "ar": "اللفظ وعدد التكرار",
+        "en": "Wording and repetition count"
+      },
+      "explanation": {
+        "ar": "عُرض اللفظ دون تحديد ثلاث مرات. يثبت مسلم ٧٧٢ ذكري الركوع والسجود، وأبو داود ٨٧٤ «رب اغفر لي»، ولا يثبت هذان المرجعان تحديدها بثلاث.",
+        "en": "The formulas are shown without a fixed three repetitions. Muslim 772 supports the bowing/prostration words; Abu Dawud 874 supports رب اغفر لي. These references do not establish a fixed three."
+      },
+      "sourceIds": ["muslim:772", "abudawud:874"]
+    },
+    {
+      "id": "rushd-use-distinct-supported-route",
+      "title": {
+        "ar": "لفظ الرواية وحكم المحدّث",
+        "en": "Keep wording and grading with their own route"
+      },
+      "explanation": {
+        "ar": "اختير لفظ أحمد ١٩٩٩٢ الذي نُقل تصحيح إسناده عن شعيب الأرناؤوط، بدل نقل حكمه إلى لفظ مختلف في الترمذي ٣٤٨٣.",
+        "en": "Uses Ahmad 19992’s distinct wording, whose chain is assessed as sound by Shuayb al-Arnaut, without transferring that assessment to Tirmidhi 3483’s different wording."
+      },
+      "sourceIds": ["ahmad:19992", "tirmidhi:3483"]
+    },
+    {
+      "id": "knowledge-retain-named-grades",
+      "title": {
+        "ar": "دعاء العلم وبيان اختلاف الحكم",
+        "en": "The knowledge supplication and differing assessments"
+      },
+      "explanation": {
+        "ar": "اللفظ المختار جزء من حديث الترمذي ٣٥٩٩. قال الترمذي: «حسن غريب من هذا الوجه»، ويعرض الموقع حكم دار السلام بالضعف. يُنسب كل حكم إلى صاحبه، ولا تُفهم عبارة الكتاب على أنها اتفاق على التصحيح.",
+        "en": "The selected words are an excerpt of Tirmidhi 3599. Tirmidhi calls the report Hasan gharib from this route, while the website displays Darussalam’s Daif assessment. These are separately named judgments, rather than a unanimous authentication."
+      },
+      "sourceIds": ["tirmidhi:3599"]
+    },
+    {
+      "id": "safa-intact-muslim-route",
+      "title": {
+        "ar": "الذكر على الصفا والمروة",
+        "en": "Remembrance on Safa and Marwah"
+      },
+      "explanation": {
+        "ar": "اعتُمد لفظ حديث جابر في مسلم ١٢١٨أ دون دمج زيادة «يحيي ويميت» فيه.",
+        "en": "Uses Jabir’s Muslim 1218a wording without inserting يحيي ويميت into that route."
+      },
+      "sourceIds": ["muslim:1218a"]
+    },
+    {
+      "id": "muadh-preserve-singular-route",
+      "title": {
+        "ar": "الصيغة المفردة في حديث معاذ",
+        "en": "The singular wording in Muadh’s report"
+      },
+      "explanation": {
+        "ar": "اعتُمد «اللهم أعني» بالإفراد، وفق حديث معاذ في أبي داود ١٥٢٢.",
+        "en": "Uses the singular أعني, following Muadh’s Abu Dawud 1522 report."
+      },
+      "sourceIds": ["abudawud:1522"]
+    },
+    {
+      "id": "istighfar-name-grade-authority",
+      "title": {
+        "ar": "الاستغفار ونسبة الحكم إلى صاحبه",
+        "en": "The forgiveness formula and its named assessments"
+      },
+      "explanation": {
+        "ar": "ترد الصيغة في الترمذي ٣٥٧٧، وقال الترمذي: «غريب»، ويعرض الموقع حكم دار السلام بأنه حسن. تبقى عبارة التصحيح المطبوعة في الكتاب منسوبة إلى مؤلفه، ولا تُقدَّم هذه الأحكام المختلفة على أنها حكم واحد متفق عليه.",
+        "en": "Tirmidhi 3577 contains the formula. Tirmidhi calls the report Gharib; the website separately displays Darussalam’s Hasan assessment. The book’s authentication label remains attributed to its compiler; these differing assessments are not merged into one judgment."
+      },
+      "sourceIds": ["tirmidhi:3577"]
+    }
+  ]
+}

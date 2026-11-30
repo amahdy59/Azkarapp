@@ -1,0 +1,134 @@
+[
+  {
+    "sourcePdfPage": 54,
+    "width": 390,
+    "height": 844,
+    "enlarged": false,
+    "file": "umrah-source-draft-p54-390.png",
+    "overflow": 0,
+    "labels": ["الخطأ", "الصواب", "الخطأ", "الصواب"],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 55,
+    "width": 390,
+    "height": 844,
+    "enlarged": false,
+    "file": "umrah-source-draft-p55-390.png",
+    "overflow": 0,
+    "labels": ["الخطأ", "الصواب", "الخطأ", "الصواب", "الخطأ", "الصواب"],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 70,
+    "width": 390,
+    "height": 844,
+    "enlarged": false,
+    "file": "umrah-source-draft-p70-390.png",
+    "overflow": 0,
+    "labels": [],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 79,
+    "width": 390,
+    "height": 844,
+    "enlarged": false,
+    "file": "umrah-source-draft-p79-390.png",
+    "overflow": 0,
+    "labels": [],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 54,
+    "width": 1440,
+    "height": 1000,
+    "enlarged": false,
+    "file": "umrah-source-draft-p54-1440.png",
+    "overflow": 0,
+    "labels": ["الخطأ", "الصواب", "الخطأ", "الصواب"],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 55,
+    "width": 1440,
+    "height": 1000,
+    "enlarged": false,
+    "file": "umrah-source-draft-p55-1440.png",
+    "overflow": 0,
+    "labels": ["الخطأ", "الصواب", "الخطأ", "الصواب", "الخطأ", "الصواب"],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 70,
+    "width": 1440,
+    "height": 1000,
+    "enlarged": false,
+    "file": "umrah-source-draft-p70-1440.png",
+    "overflow": 0,
+    "labels": [],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 79,
+    "width": 1440,
+    "height": 1000,
+    "enlarged": false,
+    "file": "umrah-source-draft-p79-1440.png",
+    "overflow": 0,
+    "labels": [],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 54,
+    "width": 320,
+    "height": 900,
+    "enlarged": true,
+    "file": "umrah-source-draft-p54-320-200pct.png",
+    "overflow": 0,
+    "labels": ["الخطأ", "الصواب", "الخطأ", "الصواب"],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 55,
+    "width": 320,
+    "height": 900,
+    "enlarged": true,
+    "file": "umrah-source-draft-p55-320-200pct.png",
+    "overflow": 0,
+    "labels": ["الخطأ", "الصواب", "الخطأ", "الصواب", "الخطأ", "الصواب"],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 70,
+    "width": 320,
+    "height": 900,
+    "enlarged": true,
+    "file": "umrah-source-draft-p70-320-200pct.png",
+    "overflow": 0,
+    "labels": [],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  },
+  {
+    "sourcePdfPage": 79,
+    "width": 320,
+    "height": 900,
+    "enlarged": true,
+    "file": "umrah-source-draft-p79-320-200pct.png",
+    "overflow": 0,
+    "labels": [],
+    "axeViolations": 0,
+    "editionStatus": "Incomplete source restoration draft; not an activated edition."
+  }
+]

@@ -1,0 +1,80 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { AudioController } from "../audio/AudioProvider";
+import type { AppLanguage } from "../types";
+import { normalizeSearchText } from "../content/searchNormalization";
+import { formatNumerals } from "../formatting";
+import { t } from "../i18n";
+
+/** Queue content shares the player's one protected panel. Search stays outside
+ * the scrolling list and playback selection preserves pause in the controller. */
+export function ListeningQueueContent({
+  controller,
+  language,
+  onSelect,
+}: {
+  controller: AudioController;
+  language: AppLanguage;
+  onSelect: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const current = useRef<HTMLButtonElement>(null);
+  const navigation = controller.surahNavigation;
+  const selected = navigation?.index ?? controller.state.entryIndex;
+  const tracks = useMemo(
+    () =>
+      navigation?.tracks.map((item) => ({ titleArabic: item.nameArabic, titleEnglish: item.nameEnglish })) ??
+      controller.state.plan?.entries ??
+      [],
+    [navigation?.tracks, controller.state.plan],
+  );
+  const filtered = tracks.flatMap((track, index) =>
+    !query.trim() ||
+    normalizeSearchText(`${track.titleArabic} ${track.titleEnglish} ${index + 1}`).includes(normalizeSearchText(query))
+      ? [{ track, index }]
+      : [],
+  );
+  useEffect(() => {
+    current.current?.scrollIntoView?.({ block: "nearest" });
+  }, [selected]);
+  return (
+    <>
+      <input
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        aria-label={t(language, "audioPlayer.searchTracks")}
+        placeholder={t(language, "audioPlayer.searchTracks")}
+        className="audio-queue-search min-h-11 rounded-xl border border-border bg-background px-3 text-sm"
+      />
+      <ol className="audio-unified-queue" data-testid="audio-queue-sheet">
+        {filtered.map(({ track, index }) => (
+          <li key={index}>
+            <button
+              type="button"
+              ref={index === selected ? current : undefined}
+              aria-current={index === selected ? "true" : undefined}
+              className="audio-queue-item"
+              onClick={() => {
+                const accepted = navigation ? navigation.select(index) : controller.selectEntry(index);
+                if (accepted) onSelect();
+              }}
+            >
+              <span className="tabular-nums">{formatNumerals(index + 1, language)}</span>
+              <span>
+                {language === "ar" ? track.titleArabic : track.titleEnglish}
+                {index === selected && (
+                  <span className="block text-xs text-muted-foreground">{t(language, "listening.current")}</span>
+                )}
+              </span>
+            </button>
+          </li>
+        ))}
+        {!filtered.length && (
+          <li role="status" className="p-3 text-sm">
+            {t(language, "mushaf.noResultsFound")}
+          </li>
+        )}
+      </ol>
+    </>
+  );
+}

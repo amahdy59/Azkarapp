@@ -37,6 +37,8 @@ export function QuranWordPopover({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState(false);
   const description = useId();
   const closeAndRestore = () => {
     onClose();
@@ -59,6 +61,8 @@ export function QuranWordPopover({
       const word = anchorEl.getBoundingClientRect();
       // Entrance transforms must not shorten the collision box.
       const box = { width: ref.current.offsetWidth, height: ref.current.offsetHeight };
+      const content = contentRef.current;
+      setScrollable(Boolean(content && content.scrollHeight > content.clientHeight));
       const margin = 8;
 
       const above = word.bottom + margin + box.height > window.innerHeight - safeBottom;
@@ -80,6 +84,7 @@ export function QuranWordPopover({
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(ref.current);
+    if (contentRef.current) observer.observe(contentRef.current);
     return () => observer.disconnect();
   }, [open, anchorEl, meanings, safeTop, safeRight, safeBottom, safeLeft]);
 
@@ -186,26 +191,34 @@ export function QuranWordPopover({
           : undefined
       }
     >
-      <div className="quran-word-popover-content">
-        <div className="quran-word-popover-heading">
-          <div className="quran-word-popover-reference">
-            <span className="quran-word-popover-word" lang="ar" dir="rtl">
-              {primary.word}
-            </span>
-            <bdi className="quran-word-popover-ayah">
-              {t(language, "reader.ayahLabel", { ayah: formatNumerals(primary.ayahNumber, language) })}
-            </bdi>
-          </div>
-          <button
-            type="button"
-            onClick={closeAndRestore}
-            aria-label={t(language, "reader.closeWordMeaning")}
-            data-testid="quran-word-popover-dismiss"
-            className="quran-word-popover-close"
-          >
-            <X size={18} aria-hidden="true" />
-          </button>
+      {/* Both source fields are Arabic; keep their edge alignment independent
+            of the surrounding interface language. Close stays at the left. */}
+      <div className="quran-word-popover-heading" dir="rtl">
+        <div className="quran-word-popover-reference">
+          <span className="quran-word-popover-word" lang="ar" dir="rtl">
+            {primary.word}
+          </span>
+          <bdi className="quran-word-popover-ayah">
+            {t(language, "reader.ayahLabel", { ayah: formatNumerals(primary.ayahNumber, language) })}
+          </bdi>
         </div>
+        <button
+          type="button"
+          onClick={closeAndRestore}
+          aria-label={t(language, "reader.closeWordMeaning")}
+          data-testid="quran-word-popover-dismiss"
+          className="quran-word-popover-close"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        ref={contentRef}
+        className="quran-word-popover-content"
+        tabIndex={scrollable ? 0 : undefined}
+        role={scrollable ? "region" : undefined}
+        aria-label={scrollable ? t(language, "reader.wordMeaningLabel") : undefined}
+      >
         <p id={description} className="quran-word-popover-explanation" lang="ar" dir="rtl">
           {primary.explanationArabic}
         </p>

@@ -62,6 +62,10 @@ for (const scenario of listeningScenarios) {
     await expect(player).toHaveAttribute("data-variant", "compact");
     const checkCompactContainment = async () => {
       const bounds = (await canvas.boundingBox())!;
+      if (scenario.name === "narrow" || "textScale" in scenario) {
+        await player.scrollIntoViewIfNeeded();
+        await expect(player.getByRole("slider")).toBeInViewport({ ratio: 1 });
+      }
       // The reader measures its dock after menu dismissal and resized text reflow.
       await expect
         .poll(async () => {
@@ -92,26 +96,37 @@ for (const scenario of listeningScenarios) {
         const context = row.querySelector(".audio-compact-context")!.getBoundingClientRect();
         const title = row.querySelector('[data-testid="audio-compact-title"]')!.getBoundingClientRect();
         const metadata = row.querySelector(".audio-compact-meta")!.getBoundingClientRect();
+        const transportControls = controls.slice(1);
         return {
           count: controls.length,
           alignment: Math.max(
-            ...controls.map((box) => Math.abs(box.y + box.height / 2 - (controls[0].y + controls[0].height / 2))),
+            ...transportControls.map((box) =>
+              Math.abs(box.y + box.height / 2 - (transportControls[0].y + transportControls[0].height / 2)),
+            ),
           ),
           textInside: [title, metadata].every((box) => box.x >= context.x - 1 && box.right <= context.right + 1),
-          collision: controls.some((box) => box.x < context.right - 1 && box.right > context.x + 1),
+          collision: controls.some(
+            (box) =>
+              box.x < context.right - 1 &&
+              box.right > context.x + 1 &&
+              box.y < context.bottom - 1 &&
+              box.bottom > context.y + 1,
+          ),
           direction: getComputedStyle(row).direction,
           closeAtStart: controls[0].x < context.x,
-          expandAtEnd: controls[2].x > context.x,
+          transportAtEnd: row.querySelector(".audio-compact-transport")!.getBoundingClientRect().x > context.x,
+          transportBelow: row.querySelector(".audio-compact-transport")!.getBoundingClientRect().top >= context.bottom,
           overflow: row.scrollWidth - row.clientWidth,
         };
       });
-      expect(compact.count).toBe(3);
+      expect(compact.count).toBe(4); // Stop and grouped Previous/Play/Next.
       expect(compact.alignment).toBeLessThanOrEqual(1);
       expect(compact.textInside).toBe(true);
       expect(compact.collision).toBe(false);
       expect(compact.direction).toBe(arabic ? "rtl" : "ltr");
       expect(compact.closeAtStart).toBe(!arabic);
-      expect(compact.expandAtEnd).toBe(!arabic);
+      if ("textScale" in scenario) expect(compact.transportBelow).toBe(true);
+      else expect(compact.transportAtEnd).toBe(!arabic);
       expect(compact.overflow).toBeLessThanOrEqual(1);
       const seek = player.getByRole("slider", { name: arabic ? "تقديم أو تأخير الصوت" : "Seek audio" });
       await expect(seek).toBeVisible();
@@ -213,64 +228,39 @@ for (const scenario of listeningScenarios) {
     expect(symmetry.mirrorError).toBeLessThanOrEqual(1);
     expect(symmetry.alignmentError).toBeLessThanOrEqual(1);
     await expect(player.getByTestId("audio-seek-waveform")).toBeVisible();
-    const context = player.locator(".audio-expanded-feedback");
-    await expect(context.getByTestId("audio-queue-trigger")).toBeVisible();
-    await expect(context.getByTestId("audio-lock-controls")).toBeVisible();
-    await expect(context.getByRole("switch")).toBeVisible();
-    const row = await context.evaluate((element) => {
-      const controls = [...element.querySelectorAll("button")].map((button) => button.getBoundingClientRect());
-      const bounds = element.getBoundingClientRect();
-      return controls.every(
-        (box) =>
-          box.width >= 44 &&
-          box.left >= bounds.left - 1 &&
-          box.right <= bounds.right + 1 &&
-          Math.abs(box.top + box.height / 2 - (bounds.top + bounds.height / 2)) <= 1,
-      );
-    });
-    expect(row).toBe(true);
-    const autoPlay = context.getByRole("switch");
-    const autoLabel = autoPlay.locator(".audio-continue-label");
-    await expect(autoLabel).toBeVisible();
-    await expect(autoLabel).toHaveText(arabic ? "تلقائي" : "Play next");
-    expect(await autoLabel.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
-    const pillSpacing = await autoPlay.evaluate((button) => {
-      const label = button.querySelector(".audio-continue-label")!.getBoundingClientRect();
-      const track = button.querySelector(".settings-toggle-track")!.getBoundingClientRect();
-      const style = getComputedStyle(button);
-      return {
-        gap: Math.max(label.left - track.right, track.left - label.right),
-        intendedGap: parseFloat(style.columnGap),
-        width: button.getBoundingClientRect().width,
-        content:
-          label.width +
-          track.width +
-          parseFloat(style.columnGap) +
-          parseFloat(style.paddingLeft) +
-          parseFloat(style.paddingRight) +
-          parseFloat(style.borderLeftWidth) +
-          parseFloat(style.borderRightWidth),
-      };
-    });
-    expect(pillSpacing.gap).toBeLessThanOrEqual(pillSpacing.intendedGap + 1);
-    expect(pillSpacing.width - pillSpacing.content).toBeLessThanOrEqual(2);
-    await context.screenshot({ path: testInfo.outputPath(`footer-row-${scenario.name}.png`) });
-
-    const contextBounds = (await context.boundingBox())!;
-    const seekBounds = (await player.locator(".audio-seek-row").boundingBox())!;
-    expect(contextBounds.y + contextBounds.height).toBeLessThanOrEqual(seekBounds.y + 1);
-
+    // Secondary preferences now share the header's protected panel.
+    await expect(player.locator(".audio-expanded-controls [role=switch]")).toHaveCount(0);
+    await expect(player.locator(".audio-expanded-controls [data-testid=audio-lock-controls]")).toHaveCount(0);
+    await expect(player.locator(".audio-header-names")).toBeVisible();
+    await expect(player.locator(".audio-header-reciter")).toBeVisible();
     const optionsTrigger = player.getByRole("button", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true });
-    await expect(
-      player.getByRole("switch", { name: arabic ? "تشغيل التالي تلقائيًا" : "Auto-play next", exact: true }),
-    ).toHaveAttribute("aria-checked", "true");
     await optionsTrigger.focus();
     await page.keyboard.press("Enter");
     const docked = await player.getByTestId("audio-options-sidebar").isVisible();
     const audioOptions = page
       .getByRole("dialog", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true })
       .or(player.getByTestId("audio-options-sidebar"));
-    await expect(audioOptions.getByRole("switch")).toHaveCount(0); // One visible footer switch; no duplicate preference.
+    const autoPlay = audioOptions.getByRole("switch", {
+      name: arabic ? "تشغيل التالي تلقائيًا" : "Auto-play next",
+      exact: true,
+    });
+    await expect(autoPlay).toHaveAttribute("aria-checked", "true");
+    await expect(audioOptions.getByRole("switch")).toHaveCount(1);
+    const autoLabel = autoPlay.locator(".font-semibold");
+    await expect(autoLabel).toBeVisible();
+    expect(await autoLabel.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+    const optionGeometry = await autoPlay.evaluate((node) => {
+      const bounds = node.getBoundingClientRect(),
+        check = node.querySelector(".audio-option-check")!.getBoundingClientRect();
+      return {
+        width: bounds.width,
+        height: bounds.height,
+        checkInside: check.left >= bounds.left && check.right <= bounds.right,
+      };
+    });
+    expect(optionGeometry.width).toBeGreaterThanOrEqual(44);
+    expect(optionGeometry.height).toBeGreaterThanOrEqual(44);
+    expect(optionGeometry.checkInside).toBe(true);
     expect((await new AxeBuilder({ page }).include(".audio-options-menu").analyze()).violations).toEqual([]);
     await expect(audioOptions.getByTestId("audio-reciter-select")).toBeVisible();
     await expect(
@@ -317,11 +307,10 @@ for (const scenario of listeningScenarios) {
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
     }
-    if (scenario.name === "phone") {
-      expect(
-        await audioOptions.locator(".audio-options-scroll").evaluate((node) => node.scrollHeight - node.clientHeight),
-      ).toBeLessThanOrEqual(1);
-    }
+    const scrollBounds = await audioOptions.locator(".audio-options-scroll").boundingBox();
+    const panelBounds = await audioOptions.boundingBox();
+    expect(scrollBounds!.height).toBeGreaterThan(44);
+    expect(scrollBounds!.y + scrollBounds!.height).toBeLessThanOrEqual(panelBounds!.y + panelBounds!.height + 1);
 
     if (!docked)
       await expect(audioOptions.getByRole("button", { name: arabic ? "إغلاق" : "Close", exact: true })).toBeVisible();
@@ -397,7 +386,7 @@ for (const scenario of listeningScenarios) {
       .getByRole("dialog", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true })
       .or(player.getByTestId("audio-options-sidebar"));
     const header = player.locator(".audio-expanded-header");
-    if (!docked) await expect(header).toContainText(arabic ? "خيارات الصوت" : "Audio options");
+    if (!docked) await expect(header.locator(".audio-header-names")).toBeVisible();
     const headerBounds = (await header.boundingBox())!;
     const optionsBounds = (await player.getByTestId("audio-expanded-identity").boundingBox())!;
     const transport = (await player.locator(".audio-expanded-transport").boundingBox())!;

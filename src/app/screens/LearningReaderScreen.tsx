@@ -1,19 +1,16 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The named reading scroll region must be keyboard reachable. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ArrowPrevious,
-  Bookmark,
-  BookmarkCheck,
-  ChevronNext,
-  ChevronPrevious,
-  Download,
-  List,
-  SlidersHorizontal,
-} from "../components/icons";
+import { ArrowPrevious, Bookmark, BookmarkCheck, ChevronNext, ChevronPrevious, Download } from "../components/icons";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
 import { Modal, SheetHeader } from "../components/ResponsiveSheet";
+import { LearningReaderHeader } from "../components/LearningReaderHeader";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { LearningContent } from "../components/LearningContent";
+import { LearningSourceNotes } from "../components/LearningSourceNotes";
+import { learningSourceNotes } from "../learning/sourceNotes";
+import { applyLearningReadingCorrections } from "../learning/readingCorrections";
+import { loadLearningEditorialData, type LearningEditorialData } from "../learning/editorialData";
 import { LearningContents } from "../components/LearningContents";
 import { LearningOfflineActions } from "../components/LearningOfflineActions";
 import { LearningLanguageChoices } from "../components/LearningLanguageChoices";
@@ -31,6 +28,8 @@ import type { LearningNode, LearningPack, LearningResource, LearningResourceId, 
 import "./learn.css";
 
 const emptyBookmarks: string[] = [];
+const containsHeading = (node: LearningNode): boolean =>
+  typeof node !== "string" && (/^h[1-6]$/.test(node.tag) || node.children.some(containsHeading));
 
 interface LearningReaderProps {
   language: AppLanguage;
@@ -92,10 +91,14 @@ function AvailableLearningReader({
   const { statuses, job, refresh } = useLearningOffline(resources);
   const pdf = useLearningPdf(resource);
   const [loadedPack, setPack] = useState<LearningPack | null>(null);
+  const [editorial, setEditorial] = useState<LearningEditorialData | null>(null);
   const pack = loadedPack?.language === resource.language ? loadedPack : null;
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [panel, setPanel] = useState<"contents" | "options" | null>(null);
+  const wide = useMediaQuery("(min-width: 75rem)");
+  const [showContents, setShowContents] = useState(true);
+  const contentsOpener = useRef<HTMLButtonElement>(null);
   const [notice, setNotice] = useState<
     "bookmarked" | "bookmarkRemoved" | "sessionOnly" | "sectionUnavailable" | "languageUnavailable" | null
   >(null);
@@ -121,10 +124,14 @@ function AvailableLearningReader({
     const request = new AbortController();
     setPack(null);
     setError(false);
-    void loadLearningPack(resource, request.signal)
-      .then((loaded) => {
+    void Promise.all([
+      loadLearningPack(resource, request.signal),
+      resource.language === "ar" ? loadLearningEditorialData() : Promise.resolve(null),
+    ])
+      .then(([loaded, data]) => {
         if (request.signal.aborted) return;
-        setPack(loaded);
+        setEditorial(data);
+        setPack(applyLearningReadingCorrections(loaded, resource, data));
         void refresh();
       })
       .catch(() => {
@@ -207,46 +214,37 @@ function AvailableLearningReader({
     setNotice(saved ? (isBookmarked ? "bookmarkRemoved" : "bookmarked") : "sessionOnly");
   };
 
+  const bookmarkFeedback = notice === "bookmarked" || notice === "bookmarkRemoved";
+  const panelTitle = learningT(language, panel === "contents" ? "contents" : "options");
+  const changeLanguage = (nextLanguage: LearningLanguage) => {
+    const next = editions.find((edition) => edition.language === nextLanguage)!;
+    const saved = updateLearningState(resourceId, (previous) => ({ ...previous, contentLanguage: nextLanguage }));
+    if (!saved) setNotice("sessionOnly");
+    onLanguageChange(nextLanguage, state[learningEditionId(next)]?.position?.unitId || unit?.id);
+  };
+
   return (
     <ScreenContainer dir={direction} className="learning-reader" screenName={resource.title}>
-      <header className="learn-reader-header">
-        <div className="learn-reader-tools">
-          <Button variant="ghost" className="learn-compact-action" onClick={onBack}>
-            <ArrowPrevious aria-hidden="true" />
-            <span className="learn-action-label">{learningT(language, "title")}</span>
-          </Button>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              className="learn-compact-action"
-              onClick={(event) => openPanel("contents", event.currentTarget)}
-              disabled={!pack}
-              aria-haspopup="dialog"
-            >
-              <List aria-hidden="true" />
-              <span className="learn-action-label">{learningT(language, "contents")}</span>
-            </Button>
-            <Button
-              variant="outline"
-              className="learn-compact-action"
-              onClick={(event) => openPanel("options", event.currentTarget)}
-              aria-haspopup="dialog"
-            >
-              <SlidersHorizontal aria-hidden="true" />
-              <span className="learn-action-label">{learningT(language, "options")}</span>
-            </Button>
-          </div>
-        </div>
-        <h1
-          lang={resource.language}
-          dir={resource.language === "ar" ? "rtl" : "ltr"}
-          className="text-title font-bold leading-relaxed"
-        >
-          {resource.title}
-        </h1>
-      </header>
+      <LearningReaderHeader
+        language={language}
+        bookLanguage={resource.language}
+        title={resource.title}
+        hasReview={Boolean(learningEditionNotice(language, resource))}
+        ready={Boolean(pack)}
+        wide={wide}
+        contentsExpanded={showContents}
+        contentsRef={contentsOpener}
+        onBack={onBack}
+        onContents={(opener) => {
+          if (wide) {
+            opener.focus({ preventScroll: true });
+            setShowContents((shown) => !shown);
+          } else openPanel("contents", opener);
+        }}
+        onOptions={(opener) => openPanel("options", opener)}
+      />
       <div className="learn-reading-layout">
-        {pack && (
+        {pack && (!wide || showContents) && (
           <aside className="learn-sidebar" aria-label={learningT(language, "contents")}>
             <LearningContents
               language={language}
@@ -288,26 +286,24 @@ function AvailableLearningReader({
                     {learningT(language, "previousEdition")}
                   </p>
                 )}
-                {learningEditionNotice(language, resource) && (
-                  <p className="learn-draft-notice text-sm" role="note">
-                    {learningEditionNotice(language, resource)}
-                  </p>
+                {notice && !bookmarkFeedback && (
+                  <p className="learn-draft-notice text-sm">{learningT(language, notice)}</p>
                 )}
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm text-muted-foreground">
-                    {learningT(language, "sourcePage", { page: formatNumerals(unit.sourcePage, language) })}
-                  </p>
-                  <Button
-                    variant="ghost"
-                    className="learn-compact-action"
-                    aria-pressed={isBookmarked}
-                    onClick={bookmark}
-                  >
-                    {isBookmarked ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}
-                    <span className="learn-action-label">
-                      {learningT(language, isBookmarked ? "removeBookmark" : "bookmark")}
-                    </span>
-                  </Button>
+                <div className="learn-section-context">
+                  {!unit.nodes.some(containsHeading) && (
+                    <h2
+                      className="learn-section-heading"
+                      lang={resource.language}
+                      dir={resource.language === "ar" ? "rtl" : "ltr"}
+                    >
+                      {unit.title}
+                    </h2>
+                  )}
+                  <LearningSourceNotes
+                    key={unit.id}
+                    notes={learningSourceNotes(resource, unit.id, Boolean(pack?.previousEdition), editorial)}
+                    language={language}
+                  />
                 </div>
                 {imageError && (
                   <div className="mb-3 text-sm" role="status">
@@ -319,6 +315,7 @@ function AvailableLearningReader({
                 )}
                 <article
                   className="learn-prose"
+                  data-book={resource.id}
                   data-text-size={textSize}
                   lang={resource.language}
                   dir={resource.language === "ar" ? "rtl" : "ltr"}
@@ -334,28 +331,50 @@ function AvailableLearningReader({
           )}
           {unit && pack && (
             <footer className="learn-reader-footer">
-              <p className="text-sm text-muted-foreground">
-                {learningT(language, "position", {
-                  current: formatNumerals(index + 1, language),
-                  total: formatNumerals(pack.units.length, language),
-                })}
-              </p>
-              <nav aria-label={learningT(language, "title")} className="flex flex-wrap gap-2">
+              <nav aria-label={learningT(language, "title")} className="learn-reader-navigation">
                 <Button
                   variant="outline"
-                  className="learn-compact-action"
+                  className="learn-turn learn-turn-previous"
+                  aria-label={learningT(language, "previous")}
                   disabled={index === 0}
                   onClick={() => go(pack.units[index - 1]!.id)}
                 >
                   <ChevronPrevious aria-hidden="true" />
-                  <span className="learn-action-label">{learningT(language, "previous")}</span>
+                  <span>{learningT(language, "previousShort")}</span>
                 </Button>
+                <div className="learn-reader-location">
+                  <p
+                    className="learn-reader-position text-sm text-muted-foreground"
+                    aria-label={`${learningT(language, "sourcePage", { page: formatNumerals(unit.sourcePage, language) })} · ${learningT(
+                      language,
+                      "position",
+                      {
+                        current: formatNumerals(index + 1, language),
+                        total: formatNumerals(pack.units.length, language),
+                      },
+                    )}`}
+                  >
+                    {learningT(language, "pageShort", { page: formatNumerals(unit.sourcePage, language) })}
+                  </p>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="learn-bookmark-button"
+                    aria-label={learningT(language, isBookmarked ? "removeBookmark" : "bookmark")}
+                    title={learningT(language, isBookmarked ? "removeBookmark" : "bookmark")}
+                    aria-pressed={isBookmarked}
+                    onClick={bookmark}
+                  >
+                    {isBookmarked ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}
+                  </Button>
+                </div>
                 <Button
-                  className="learn-compact-action"
+                  className="learn-turn learn-turn-next"
+                  aria-label={learningT(language, "next")}
                   disabled={index === pack.units.length - 1}
                   onClick={() => go(pack.units[index + 1]!.id)}
                 >
-                  <span className="learn-action-label">{learningT(language, "next")}</span>
+                  <span>{learningT(language, "nextShort")}</span>
                   <ChevronNext aria-hidden="true" />
                 </Button>
               </nav>
@@ -363,14 +382,14 @@ function AvailableLearningReader({
           )}
         </div>
       </div>
-      <p role="status" className={notice ? "learn-reader-notice text-sm" : "sr-only"}>
+      <p role="status" className="sr-only">
         {notice ? learningT(language, notice) : ""}
       </p>
       <Modal
         open={panel !== null}
         onClose={() => setPanel(null)}
         protectedSurface
-        title={learningT(language, panel === "contents" ? "contents" : "options")}
+        title={panelTitle}
         language={language}
         direction={direction}
         showCloseButton={false}
@@ -384,7 +403,7 @@ function AvailableLearningReader({
       >
         <SheetHeader
           className="learn-sheet-header"
-          title={learningT(language, panel === "contents" ? "contents" : "options")}
+          title={panelTitle}
           language={language}
           direction={direction}
           onClose={() => setPanel(null)}
@@ -406,16 +425,11 @@ function AvailableLearningReader({
               language={language}
               value={resource.language}
               choices={editions.map((edition) => edition.language)}
-              onChange={(nextLanguage) => {
-                const next = editions.find((edition) => edition.language === nextLanguage)!;
-                const saved = updateLearningState(resourceId, (previous) => ({
-                  ...previous,
-                  contentLanguage: nextLanguage,
-                }));
-                if (!saved) setNotice("sessionOnly");
-                onLanguageChange(nextLanguage, state[learningEditionId(next)]?.position?.unitId || unit?.id);
-              }}
+              onChange={changeLanguage}
             />
+            {!editions.some((edition) => edition.language === "en") && (
+              <p className="text-sm text-muted-foreground">{learningT(language, "englishNotAvailable")}</p>
+            )}
             <fieldset>
               <legend className="mb-2 font-bold">{learningT(language, "textSize")}</legend>
               <div className="flex flex-wrap gap-2">

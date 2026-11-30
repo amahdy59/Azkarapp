@@ -547,18 +547,24 @@
   flex: none;
   grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr);
   align-items: center;
-  padding: var(--chrome-edge-space) 10px;
+  padding: var(--mushaf-control-edge-space, var(--chrome-edge-space)) 10px;
 }
 .mushaf-control-band--top {
-  padding-block-start: max(var(--chrome-edge-space), var(--mushaf-safe-top, var(--app-safe-area-top)));
+  padding-block-start: max(
+    var(--mushaf-control-edge-space, var(--chrome-edge-space)),
+    var(--mushaf-safe-top, var(--app-safe-area-top))
+  );
 }
 .app-shell[data-native-android="true"] .mushaf-control-band--top {
   /* The Android app shell already reserves the physical status-bar inset.
      Keep web/PWA Mushaf safe-area behavior unchanged. */
-  padding-block-start: var(--chrome-edge-space);
+  padding-block-start: var(--mushaf-control-edge-space, var(--chrome-edge-space));
 }
 .mushaf-control-band--bottom {
-  padding-block-end: max(var(--chrome-edge-space), var(--mushaf-safe-bottom, var(--chrome-safe-bottom)));
+  padding-block-end: max(
+    var(--mushaf-control-edge-space, var(--chrome-edge-space)),
+    var(--mushaf-safe-bottom, var(--chrome-safe-bottom))
+  );
 }
 .mushaf-control-band--translation {
   grid-template-columns: 44px minmax(0, 1fr) 44px;

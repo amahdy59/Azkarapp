@@ -142,6 +142,7 @@ for (const profile of [
         }
         const player = page.getByRole("region", { name: t(profile.language, "audioPlayer.region"), exact: true });
         await player.getByRole("button", { name: t(profile.language, "audioPlayer.expand") }).click();
+        await player.getByRole("button", { name: t(profile.language, "audioPlayer.options"), exact: true }).click();
         const toggle = page.getByTestId("audio-focus-toggle");
         const pauses = () => page.evaluate(() => (window as unknown as { __focusPauses: number }).__focusPauses);
         const before = await pauses();
@@ -153,7 +154,7 @@ for (const profile of [
         await expect(toggle).toHaveAttribute("aria-pressed", "true");
         await expect(player.locator(".audio-expanded-transport")).toBeHidden();
         await expect(player.getByTestId("audio-lock-controls")).toBeVisible();
-        await expect(player.getByRole("slider")).toHaveCount(0);
+        await expect(player.getByRole("slider", { includeHidden: true })).toBeHidden();
         await expect(player.locator('[data-preserved-reading="true"]')).toBeVisible();
         const bounds = (await page.locator(".audio-player-surface").boundingBox())!;
         expect(Math.abs(bounds.x) + Math.abs(bounds.y)).toBeLessThanOrEqual(1);
@@ -167,13 +168,19 @@ for (const profile of [
         expect((await new AxeBuilder({ page }).include(".audio-player-surface").analyze()).violations).toEqual([]);
         await page.screenshot({ path: info.outputPath(`${reading}-focus.png`) });
         await page.keyboard.press("Escape");
-        await expect(toggle).toHaveAttribute("aria-pressed", "false");
-        await expect(toggle).toBeFocused();
+        const optionsTrigger = player.getByRole("button", {
+          name: t(profile.language, "audioPlayer.options"),
+          exact: true,
+        });
+        await expect(toggle).toHaveCount(0);
+        await expect(optionsTrigger).toBeFocused();
         await expect(player.locator(".audio-expanded-controls")).toBeVisible();
         expect(await pauses()).toBe(before);
+        await optionsTrigger.click();
         await toggle.click();
+        await expect(toggle).toHaveAttribute("aria-pressed", "true");
         await toggle.click();
-        await expect(toggle).toHaveAttribute("aria-pressed", "false");
+        await expect(optionsTrigger).toBeFocused();
       });
     }
   });

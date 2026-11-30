@@ -89,4 +89,19 @@ describe("emitted string compaction", () => {
     runInNewContext(`result=read();${compactChunkStrings(code)}`, compacted);
     expect(compacted.result).toBe(original.result);
   });
+
+  it("adds only necessary keyword separation to pooled calls", () => {
+    const literal = '"a sufficiently long repeated value for token separation"';
+    const code = `function value(){return${literal}}result=[${Array(8).fill(literal).join(",")},${literal}in{[${literal}]:true},value()];`;
+    const compacted = compactChunkStrings(code);
+    const before = { result: null };
+    const after = { result: null };
+    runInNewContext(code, before);
+    runInNewContext(compacted, after);
+    expect(JSON.stringify(after.result)).toBe(JSON.stringify(before.result));
+    expect(compacted).toContain("return _s0()");
+    expect(compacted).toContain("result=[_s0(),_s0()");
+    expect(compacted).toContain("_s0()in{");
+    expect(compacted).not.toContain(" _s0() ");
+  });
 });
