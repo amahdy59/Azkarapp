@@ -1,0 +1,112 @@
+Final local quality gate
+$ node scripts/run-checks.mjs "--serial"
+
+──── PASS  toolchain  (0.1s)
+
+
+──── PASS  unit tests  (204.4s)
+
+
+──── PASS  build  (26.9s)
+
+
+──── PASS  typecheck  (29.0s)
+
+
+──── PASS  lint  (37.2s)
+
+
+──── PASS  format  (100.6s)
+
+
+──── PASS  audio manifest  (0.7s)
+
+
+──── PASS  Quran timings  (0.8s)
+
+
+──── PASS  listening timings  (0.7s)
+
+
+──── PASS  owner timing previews  (2.0s)
+
+
+──── PASS  provider timing estimates  (1.5s)
+
+
+──── PASS  type scale  (0.3s)
+
+
+──── PASS  motion rules  (1.0s)
+
+
+──── PASS  bundle budget  (0.5s)
+
+
+──── PASS  css utilities  (0.1s)
+
+
+════ check passed in 410.9s
+
+
+Final browser smoke
+  ok 21 [desktop-chromium] › e2e\settings-experience.spec.ts:75:1 › Reading owns typography and Accessibility links to it (6.0s)
+  ok 22 [desktop-chromium] › e2e\settings-experience.spec.ts:90:1 › language changes in place from the Settings selector (5.5s)
+  ok 23 [desktop-chromium] › e2e\settings-experience.spec.ts:115:1 › segmented controls expose radio-group semantics and arrow-key focus movement (8.9s)
+  ok 24 [desktop-chromium] › e2e\settings-experience.spec.ts:153:1 › forced RTL updates settings controls and their keyboard direction (5.2s)
+  ok 25 [desktop-chromium] › e2e\settings-experience.spec.ts:176:1 › launch-critical settings screens are discoverable and accessible (14.3s)
+  ok 26 [desktop-chromium] › e2e\settings-experience.spec.ts:228:1 › prayer reminder lead time is configurable and persisted after opt-in (9.6s)
+  ok 27 [desktop-chromium] › e2e\settings-experience.spec.ts:267:1 › malformed legacy preferences recover without a blank screen (2.0s)
+  ok 28 [desktop-chromium] › e2e\settings-experience.spec.ts:292:1 › onboarding is shown once and returning users resume at Home (5.9s)
+
+  28 passed (4.0m)
+
+Final native integration
+
+m.azkar.com.WidgetIntegrationTest:........
+
+Time: 161.682
+
+OK (8 tests)
+
+
+
+Final native compile/lint/units
+> Task :capawesome-capacitor-live-update:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :capawesome-capacitor-live-update:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintReportDebug UP-TO-DATE
+> Task :app:lintDebug
+
+[Incubating] Problems report is available at: file:///C:/Users/AhmedMahdy/.codex/worktrees/android-widgets/Azkarapp/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 17s
+274 actionable tasks: 14 executed, 260 up-to-date
+
+Final release bundle
+> Task :app:packageReleaseBundle
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+
+[Incubating] Problems report is available at: file:///C:/Users/AhmedMahdy/.codex/worktrees/android-widgets/Azkarapp/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 54s
+226 actionable tasks: 69 executed, 157 up-to-date
+
+Pages build
+✓ built in 1m 42s
+
+PWA v1.3.0
+mode      generateSW
+precache  336 entries (7300.78 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-998283a6.js
+Home startup JavaScript, CSS and HTML: 538658 gzip bytes.
+Bundle budget passed.
+
+Production audit
+$ pnpm audit --prod
+No known vulnerabilities found

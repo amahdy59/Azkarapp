@@ -1,8 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_follow_app">Follow app</string>
+    <string name="widget_midnight">Midnight</string>
+    <string name="widget_of_target">of %1$s</string>
+    <string name="widget_open_counter">Open tasbih</string>
+    <string name="widget_hadith_short">Hadith</string>
+    <string name="widget_morning">Morning</string>
+    <string name="widget_evening">Evening</string>
+    <string name="widget_sleep">Sleep</string>
+    <string name="widget_quran_short">Quran</string>
+    <string name="widget_hadith">Relevant hadith</string>
+    <string name="widget_configure">Widget appearance</string>
+    <string name="widget_light">Light</string>
+    <string name="widget_dark">Dark</string>
+    <string name="widget_system">Follow device</string>
+    <string name="widget_apply">Apply</string>
+    <string name="widget_cancel">Cancel</string>
+    <string name="widget_next">Next prayer</string>
+    <string name="widget_wirds">My four wirds</string>
+    <string name="widget_done">✓ Completed</string>
+    <string name="widget_start">Read</string>
+    <string name="widget_continue">Continue reading</string>
+    <string name="widget_saved">Saved count</string>
+    <string name="widget_read_full">Read complete narration</string>
+    <string name="widget_meaning">Brief meaning</string>
+    <string name="widget_source_link">Open source</string>
+    <string name="widget_close">Close</string>
+    <string name="widget_refresh">Open app to refresh</string>
+    <string name="widget_prayer_refresh">Open app to refresh prayer times</string>
+    <string name="widget_configure_hint">Appearance applies only to this widget.</string>
     <string name="widget_open">Open Azkar to set up your widgets</string>
     <string name="widget_prayers">Prayer times</string>
-    <string name="widget_azkar">Daily azkar</string>
+    <string name="widget_azkar">My four wirds</string>
     <string name="widget_quran">Continue Quran</string>
     <string name="widget_tasbih">Tasbih</string>
+    <string name="widget_material">Surface</string>
+    <string name="widget_solid">Solid</string>
+    <string name="widget_glass">Glass</string>
+    <string name="widget_tomorrow">%1$s tomorrow</string>
+    <string name="widget_spacing">Card height</string>
+    <string name="widget_compact">Fit content</string>
+    <string name="widget_fill">Fill widget space</string>
 </resources>

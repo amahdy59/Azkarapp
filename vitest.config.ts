@@ -9,6 +9,7 @@ import { ISOLATED_SUITES } from "./src/test/isolatedSuites";
 const APP_SUITES = ["src/**/*.test.{ts,tsx}"];
 
 const nativeAliases = {
+  "@azkar/native-services": path.resolve("src/app/hooks/useNativeServices.ts"),
   "@azkar/native-audio": path.resolve("src/app/native/NativeAudioProvider.tsx"),
   "@azkar/native-counter": path.resolve("src/app/hooks/useNativeCounter.ts"),
   "@azkar/native-system-bars": path.resolve("src/app/native/systemBars.ts"),

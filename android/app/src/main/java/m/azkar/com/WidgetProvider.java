@@ -13,16 +13,17 @@ import org.json.JSONObject;
 
 /** Read-only projections. Counting remains in the app's normalized durable state. */
 public abstract class WidgetProvider extends AppWidgetProvider {
+    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class};
     protected abstract int cardIndex();
 
     static boolean validRoute(String route) {
-        return route != null && (route.equals("#/home") || route.equals("#/azkar")
-                || route.equals("#/counter") || route.matches("#/quran/([1-9]|[1-9][0-9]|[1-5][0-9]{2}|60[0-4])"));
+        return WidgetPolicy.validRoute(route);
     }
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
         for (int id : ids) render(context, manager, id);
+        WidgetRefreshReceiver.schedule(context);
     }
 
     @Override
@@ -31,6 +32,11 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     }
 
     private void render(Context context, AppWidgetManager manager, int id) {
+        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() == 4
+                || !context.getSharedPreferences(WidgetPlanStore.PREFERENCES, 0).contains("snapshot")) {
+            manager.updateAppWidget(id, WidgetRenderer.render(context, cardIndex(), id, manager.getAppWidgetOptions(id), System.currentTimeMillis()));
+            return;
+        }
         String title = context.getString(R.string.app_name);
         String body = context.getString(R.string.widget_open);
         String action = body;
@@ -67,9 +73,18 @@ public abstract class WidgetProvider extends AppWidgetProvider {
         manager.updateAppWidget(id, views);
     }
 
+    @Override public void onDeleted(Context context, int[] ids) {
+        android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
+        for (int id : ids) edit.remove("theme-" + id).remove("material-" + id).remove("density-" + id);
+        edit.apply();
+        WidgetRefreshReceiver.schedule(context);
+    }
+
+    @Override public void onDisabled(Context context) { WidgetRefreshReceiver.schedule(context); }
+
     static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget()};
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget()};
         for (WidgetProvider provider : providers) provider.onUpdate(context, manager,
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
     }

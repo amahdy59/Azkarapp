@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { buildWidgetPlan } from "./widgetPlan";
+import { DEFAULT_APP_STATE } from "../state";
+import { getProgressDayKey } from "../progress";
+import { parseHash } from "../routing";
+
+describe("native widget v2 projection", () => {
+  it("prepares bounded offline days and tomorrow's Fajr without exposing personal state or devotional text", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.appMaterial = "glass";
+    state.settings.reduceTransparency = true;
+    state.quranReadingPosition = { page: 42 };
+    state.masbahaState = { count: 12, target: 33, laps: 0 };
+    const plan = await buildWidgetPlan(state, new Date("2026-11-30T21:00:00Z"));
+    expect(plan.material).toBe("glass");
+    expect(plan.forceSolid).toBe(true);
+    expect(plan.prayerDays).toHaveLength(8);
+    expect(plan.prayerDays.every((day) => day.prayers.length === 5)).toBe(true);
+    expect(plan.quran.route).toBe("#/quran/42");
+    expect(plan.counter.zikrId).toBe("auth_subhanallah_wabihamdihi");
+    expect(plan.readings.length).toBeGreaterThan(0);
+    expect(plan.readings.at(-1)!.until).toBe(plan.prayerDays[6]!.until);
+    for (let i = 1; i < plan.readings.length; i++) expect(plan.readings[i]!.from).toBe(plan.readings[i - 1]!.until);
+    for (const item of [...plan.routines, ...plan.prayerDays.flatMap((day) => day.prayers)])
+      expect(parseHash(item.route)).not.toBeNull();
+    expect(JSON.stringify(plan)).not.toMatch(/latitude|longitude|email|profile|credential|hadithText|meaningArabic/);
+  });
+
+  it("uses date-specific selected-location DST rather than a fixed 24-hour day", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.location = {
+      latitude: 40.7128,
+      longitude: -74.006,
+      cityName: "New York",
+      timeZone: "America/New_York",
+      calculationMethod: 2,
+      autoDetect: false,
+    };
+    const plan = await buildWidgetPlan(state, new Date("2026-03-07T17:00:00Z"));
+    const change = plan.prayerDays[1]!;
+    expect(change.until - change.from).toBe(23 * 3_600_000);
+    for (let i = 1; i < plan.prayerDays.length; i++)
+      expect(plan.prayerDays[i]!.from).toBe(plan.prayerDays[i - 1]!.until);
+    expect(change.prayers[0]!.at).toBeGreaterThan(change.from);
+    expect(change.prayers[4]!.at).toBeLessThan(change.until);
+  });
+
+  it("expires morning at the progress boundary and preserves the existing before-sleep grace period", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    const now = new Date(2026, 10, 30, 1, 0);
+    state.dailyCompletions = [
+      { category: "morning", dayKey: getProgressDayKey(now, 0, "morning"), timeZone: "UTC" },
+      { category: "before_sleep", dayKey: getProgressDayKey(now, 0, "before_sleep"), timeZone: "UTC" },
+    ];
+    const plan = await buildWidgetPlan(state, now);
+    expect(plan.routines[0]!.complete).toBe(true);
+    expect(plan.routines[1]!.complete).toBe(false);
+    expect(plan.routines[2]!.complete).toBe(true);
+    expect(new Date(plan.routines[0]!.validUntil).getHours()).toBe(0);
+    expect(new Date(plan.routines[2]!.validUntil).getHours()).toBe(4);
+    expect(plan.routines[2]!.validUntil).toBeLessThan(plan.routines[0]!.validUntil);
+    state.settings.quietProgressEnabled = false;
+    expect((await buildWidgetPlan(state, now)).showProgress).toBe(false);
+  });
+
+  it("does not mutate app state or count an opening as reading", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    const before = structuredClone(state);
+    const plan = await buildWidgetPlan(state, new Date("2026-11-30T12:00:00Z"));
+    expect(plan.routines.every((item) => !item.complete)).toBe(true);
+    expect(state).toEqual(before);
+  });
+
+  it("cancels obsolete work before preparing a native publication", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      buildWidgetPlan(structuredClone(DEFAULT_APP_STATE), new Date(), controller.signal),
+    ).rejects.toMatchObject({ name: "AbortError" });
+  });
+});

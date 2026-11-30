@@ -1,3 +1,7 @@
+## Native Android widget projection
+
+Android hosts negotiate AzkarWidgets version 2 and receive a bounded display snapshot through the native-services hook. Browser builds resolve that hook to the platform no-op. Existing older hosts retain v1. Native providers render local reviewed content, validate allowlisted routes, schedule inexact boundary refreshes and never write devotional progress. Per-instance material/theme preferences stay native. See the [isolated widget report](agent/reports/ANDROID_WIDGETS_LOCAL_2026_11_30_REPORT.md).
+
 ## Background Android audio ownership — local 2026-11-30
 
 The owner approves one platform-native playback engine on installed hosts exposing AzkarAudio, alongside the existing single logical AudioProvider controller. NativeAudioProvider observes/controls AzkarAudioService; WebAudioProvider retains the current HTMLAudioElement for web and older native hosts. The existing Vite platform alias excludes native controller/service adapters from browser delivery. No runtime dependency, reviewed content, account payload or original download registry changes.

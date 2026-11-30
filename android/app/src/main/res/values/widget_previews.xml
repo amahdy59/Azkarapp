@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustrative picker values only; quotations copied exactly from reviewed native content. -->
+<resources>
+    <string name="widget_preview_prayer" formatted="false">"Asr 3:15 PM"</string>
+    <string name="widget_preview_surah" formatted="false">"Al-Baqarah"</string>
+    <string name="widget_preview_page" formatted="false">"Page 42 · Juz 3"</string>
+    <string name="widget_preview_count" formatted="false">"12"</string>
+    <string name="widget_preview_target" formatted="false">"of 33"</string>
+    <string name="widget_preview_dhikr" formatted="false">"Subhanallahi wa bihamdihi"</string>
+    <string name="widget_preview_hadith" formatted="false">"Do not dismiss any good deed, even meeting your brother with a cheerful face."</string>
+    <string name="widget_preview_source" formatted="false">"Sahih Muslim 2626"</string>
+</resources>

@@ -67,6 +67,7 @@ async function fetchManifest(): Promise<NativeLiveUpdateManifest | null> {
 }
 
 export async function checkForNativeLiveUpdate(): Promise<boolean> {
+  if (import.meta.env.VITE_WIDGET_PREVIEW === "true") return false;
   if (!isNativeAndroid() || !navigator.onLine) return false;
   const manifest = await fetchManifest();
   if (!manifest) return false;

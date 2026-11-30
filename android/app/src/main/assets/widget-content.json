@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "hadith": [
+    {
+      "id": "H02",
+      "contexts": [
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha",
+        "fajr"
+      ],
+      "ar": {
+        "text": "\"‏ صَلاَةُ الْجَمَاعَةِ تَفْضُلُ صَلاَةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً ‏\"‏‏.‏",
+        "meaning": "يبين الحديث فضل صلاة الجماعة على صلاة المنفرد بسبع وعشرين درجة.",
+        "reference": "صحيح البخاري ٦٤٥"
+      },
+      "en": {
+        "text": "‘Abdullah ibn ‘Umar (may Allah be pleased with them both) reported that the Messenger of Allah ﷺ said: “Prayer in congregation is better than prayer alone by twenty-seven degrees.”",
+        "meaning": "The report names a twenty-seven-degree advantage for congregational prayer over praying alone.",
+        "reference": "Sahih al-Bukhari 645"
+      },
+      "url": "https://sunnah.com/bukhari:645"
+    },
+    {
+      "id": "H03",
+      "contexts": [
+        "before_fajr"
+      ],
+      "ar": {
+        "text": "\"‏ رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا ‏\"‏ ‏.‏",
+        "meaning": "يبين الحديث عظم فضل ركعتي سنة الفجر، وأنهما خير من الدنيا وما فيها.",
+        "reference": "صحيح مسلم ٧٢٥أ"
+      },
+      "en": {
+        "text": "‘A’ishah (may Allah be pleased with her) reported from the Prophet ﷺ that he said: “The two cycles before the dawn prayer are better than the world and everything in it.”",
+        "meaning": "The report emphasizes the great value of the two Sunnah rakahs before Fajr, above the world and what it contains.",
+        "reference": "Sahih Muslim 725a"
+      },
+      "url": "https://sunnah.com/muslim:725a"
+    },
+    {
+      "id": "H04",
+      "contexts": [
+        "fajr"
+      ],
+      "ar": {
+        "text": "\"‏ مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ فَلاَ يَطْلُبَنَّكُمُ اللَّهُ مِنْ ذِمَّتِهِ بِشَىْءٍ فَيُدْرِكَهُ فَيَكُبَّهُ فِي نَارِ جَهَنَّمَ ‏\"‏ ‏.‏",
+        "meaning": "يذكر الحديث أن مصلي الصبح في عهد الله وأمانه، ويأتي معه وعيد شديد في شأن انتهاك هذه الذمة.",
+        "reference": "صحيح مسلم ٦٥٧أ"
+      },
+      "en": {
+        "text": "The Messenger of Allah ﷺ said: “Whoever prays the dawn prayer is under Allah’s protection. Do not let Allah demand anything from you concerning His protection, then seize him and cast him into the fire of Hell.”",
+        "meaning": "The report places the dawn worshipper under Allah’s protection and couples this with a severe warning concerning that protection.",
+        "reference": "Sahih Muslim 657a"
+      },
+      "url": "https://sunnah.com/muslim:657a"
+    },
+    {
+      "id": "H07",
+      "contexts": [
+        "fajr",
+        "asr"
+      ],
+      "ar": {
+        "text": "\"‏ مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ ‏\"",
+        "meaning": "البردان هما الفجر والعصر. وفي الحديث ترغيب في المحافظة عليهما بذكر دخول الجنة.",
+        "reference": "صحيح البخاري ٥٧٤"
+      },
+      "en": {
+        "text": "Abu Musa al-Ash‘ari (may Allah be pleased with him) reported that the Messenger of Allah ﷺ said: “Whoever prays the two cool prayers will enter Paradise.”",
+        "meaning": "The two cool prayers are Fajr and Asr. The promise of Paradise encourages guarding them.",
+        "reference": "Sahih al-Bukhari 574"
+      },
+      "url": "https://sunnah.com/bukhari:574"
+    },
+    {
+      "id": "H10",
+      "contexts": [
+        "dhuha",
+        "before_sleep"
+      ],
+      "ar": {
+        "text": "قَالَ أَوْصَانِي خَلِيلِي بِثَلاَثٍ لاَ أَدَعُهُنَّ حَتَّى أَمُوتَ صَوْمِ ثَلاَثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ، وَصَلاَةِ الضُّحَى، وَنَوْمٍ عَلَى وِتْرٍ‏.‏",
+        "meaning": "يروي أبو هريرة وصية النبي ﷺ له بصيام ثلاثة أيام من الشهر وصلاة الضحى والنوم على وتر.",
+        "reference": "صحيح البخاري ١١٧٨"
+      },
+      "en": {
+        "text": "Abu Hurayrah said: My close friend advised me of three things that I would not leave until death: fasting three days of every month, the Duha prayer, and going to sleep having prayed Witr.",
+        "meaning": "Abu Hurayrah reports counsel to fast three days a month, pray Duha and go to sleep having prayed Witr.",
+        "reference": "Sahih al-Bukhari 1178"
+      },
+      "url": "https://sunnah.com/bukhari:1178"
+    },
+    {
+      "id": "H13",
+      "contexts": [
+        "asr"
+      ],
+      "ar": {
+        "text": "\"‏ شَغَلُونَا عَنِ الصَّلاَةِ الْوُسْطَى صَلاَةِ الْعَصْرِ مَلأَ اللَّهُ بُيُوتَهُمْ وَقُبُورَهُمْ نَارًا ‏\"‏ ‏.‏ ثُمَّ صَلاَّهَا بَيْنَ الْعِشَاءَيْنِ بَيْنَ الْمَغْرِبِ وَالْعِشَاءِ ‏.‏",
+        "meaning": "يسمي الحديث صلاة العصر بالصلاة الوسطى، ويروي ما وقع يوم الأحزاب من تأخيرها ثم قضائها.",
+        "reference": "صحيح مسلم ٦٢٧و"
+      },
+      "en": {
+        "text": "On the day of the Confederates, the Messenger of Allah ﷺ said: “They kept us from the middle prayer, the Asr prayer. May Allah fill their homes and graves with fire.” He then performed it between Maghrib and Isha.",
+        "meaning": "The report identifies Asr as the middle prayer and recounts its delay and later performance during the Confederates’ siege.",
+        "reference": "Sahih Muslim 627f"
+      },
+      "url": "https://sunnah.com/muslim:627f"
+    },
+    {
+      "id": "H14",
+      "contexts": [
+        "asr"
+      ],
+      "ar": {
+        "text": "\"‏ الَّذِي تَفُوتُهُ صَلاَةُ الْعَصْرِ كَأَنَّمَا وُتِرَ أَهْلَهُ وَمَالَهُ ‏\" ‏‏.‏",
+        "meaning": "يشبه الحديث فوات العصر بفقد الأهل والمال، تعظيمًا لشأن المحافظة عليها.",
+        "reference": "صحيح البخاري ٥٥٢"
+      },
+      "en": {
+        "text": "Ibn ‘Umar (may Allah be pleased with them both) reported that the Messenger of Allah ﷺ said: “Whoever misses the afternoon prayer, it is as though he were bereft of his family and his wealth.”",
+        "meaning": "The comparison with losing family and property conveys the gravity of missing Asr.",
+        "reference": "Sahih al-Bukhari 552"
+      },
+      "url": "https://sunnah.com/bukhari:552"
+    },
+    {
+      "id": "H17",
+      "contexts": [
+        "before_sleep"
+      ],
+      "ar": {
+        "text": "\"‏ مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ‏\" ‏‏.‏",
+        "meaning": "يبين الحديث فضل قراءة الآيتين الأخيرتين من سورة البقرة في الليل وأنهما تكفيان قارئهما.",
+        "reference": "صحيح البخاري ٥٠٠٩"
+      },
+      "en": {
+        "text": "Abu Mas‘ud (may Allah be pleased with him) said: The Prophet ﷺ said: “Whoever recites the two verses from the end of Surat al-Baqarah at night, they will suffice him.”",
+        "meaning": "The report describes the merit of reading the last two verses of al-Baqarah at night and says they suffice for the reader.",
+        "reference": "Sahih al-Bukhari 5009"
+      },
+      "url": "https://sunnah.com/bukhari:5009"
+    },
+    {
+      "id": "H20",
+      "contexts": [
+        "friday"
+      ],
+      "ar": {
+        "text": "\"‏ خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ فِيهِ خُلِقَ آدَمُ وَفِيهِ أُدْخِلَ الْجَنَّةَ وَفِيهِ أُخْرِجَ مِنْهَا وَلاَ تَقُومُ السَّاعَةُ إِلاَّ فِي يَوْمِ الْجُمُعَةِ ‏\"‏ ‏.‏",
+        "meaning": "يذكر الحديث فضل يوم الجمعة، وأن فيه خلق آدم ودخوله الجنة وخروجه منها، وأن الساعة تقوم يوم الجمعة.",
+        "reference": "صحيح مسلم ٨٥٤ب"
+      },
+      "en": {
+        "text": "The Messenger of Allah ﷺ said: “The best day upon which the sun has risen is Friday. On it Adam was created, on it he entered Paradise, and on it he was brought out of it. The Hour will occur only on a Friday.”",
+        "meaning": "The report names Friday’s distinction, Adam’s creation, entry into and departure from Paradise, and the Hour occurring on a Friday.",
+        "reference": "Sahih Muslim 854b"
+      },
+      "url": "https://sunnah.com/muslim:854b"
+    },
+    {
+      "id": "H22",
+      "contexts": [
+        "monday"
+      ],
+      "ar": {
+        "text": "\"‏ فِيهِ وُلِدْتُ وَفِيهِ أُنْزِلَ عَلَىَّ ‏\"‏ ‏.‏",
+        "meaning": "في هذا اللفظ يبين النبي ﷺ أن الاثنين يوم مولده ويوم نزول الوحي عليه، جوابًا عن صيامه.",
+        "reference": "صحيح مسلم ١١٦٢هـ"
+      },
+      "en": {
+        "text": "The Messenger of Allah ﷺ was asked about fasting on Monday. He answered: “On it I was born, and on it revelation was sent down to me.”",
+        "meaning": "In this wording, the Prophet explains Monday fasting by naming his birth and the revelation sent to him on that day.",
+        "reference": "Sahih Muslim 1162e"
+      },
+      "url": "https://sunnah.com/muslim:1162e"
+    },
+    {
+      "id": "N02",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ ‏\"‏ ‏.‏",
+        "meaning": "يدعو الحديث إلى فعل الخير ولو بدا صغيرًا. ومنه أن تلقى أخاك ببشاشة؛ فاللقاء الطيب يؤنسه ويدخل السرور عليه.",
+        "reference": "صحيح مسلم 2626",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Do not dismiss any good deed, even meeting your brother with a cheerful face.",
+        "meaning": "The report encourages even small acts of good. A cheerful welcome is one way to comfort another person and bring them joy.",
+        "reference": "Sahih Muslim 2626",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/muslim:2626"
+    },
+    {
+      "id": "N03",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ إِنَّ الرِّفْقَ لاَ يَكُونُ فِي شَىْءٍ إِلاَّ زَانَهُ وَلاَ يُنْزَعُ مِنْ شَىْءٍ إِلاَّ شَانَهُ ‏\" ‏ ‏.‏",
+        "meaning": "الرفق يحسن التعامل، وغيابه يسيء إليه. يدعو الحديث إلى اللين في الأسلوب والتصرف.",
+        "reference": "صحيح مسلم 2594a",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Gentleness beautifies what it accompanies; its absence makes things worse.",
+        "meaning": "Gentleness improves an interaction, while its absence spoils it. The report encourages care in one’s manner and conduct.",
+        "reference": "Sahih Muslim 2594a",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/muslim:2594a"
+    },
+    {
+      "id": "N04",
+      "contexts": [
+        "helping_others"
+      ],
+      "ar": {
+        "text": "\"‏ كُلُّ مَعْرُوفٍ صَدَقَةٌ ‏\"‏‏.‏",
+        "meaning": "المعروف يشمل وجوه الخير والإحسان، ولا يقتصر على إعطاء المال.",
+        "reference": "صحيح البخاري 6021",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Every good deed is charity.",
+        "meaning": "Good deeds include different ways of helping and showing kindness, beyond giving money.",
+        "reference": "Sahih al-Bukhari 6021",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:6021"
+    },
+    {
+      "id": "N07",
+      "contexts": [
+        "helping_others"
+      ],
+      "ar": {
+        "text": "\"‏ تَرَى الْمُؤْمِنِينَ فِي تَرَاحُمِهِمْ وَتَوَادِّهِمْ وَتَعَاطُفِهِمْ كَمَثَلِ الْجَسَدِ إِذَا اشْتَكَى عُضْوًا تَدَاعَى لَهُ سَائِرُ جَسَدِهِ بِالسَّهَرِ وَالْحُمَّى ‏\"‏‏.‏",
+        "meaning": "يشبه الحديث تعاطف المؤمنين بالجسد الواحد؛ يتأثر بعضهم بألم بعض ويهتمون به.",
+        "reference": "صحيح البخاري 6011",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "The believers resemble one body in their mercy, affection and care: when one part suffers, the rest shares its sleeplessness and fever.",
+        "meaning": "The image of one body describes believers sharing concern for one another’s suffering.",
+        "reference": "Sahih al-Bukhari 6011",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:6011"
+    },
+    {
+      "id": "N08",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ ‏\"‏‏.‏",
+        "meaning": "القوة التي يثني عليها الحديث هي ضبط النفس عند الغضب، لا مجرد الغلبة البدنية.",
+        "reference": "صحيح البخاري 6114",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Strength is not defeating others in wrestling; it is controlling yourself when angry.",
+        "meaning": "The strength praised here is self-control during anger, beyond physical victory over another person.",
+        "reference": "Sahih al-Bukhari 6114",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:6114"
+    },
+    {
+      "id": "N09",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ ‏\"‏‏.‏",
+        "meaning": "يدعو الحديث إلى محبة الخير للآخرين كما يحبه الإنسان لنفسه، ويجعل ذلك من شأن الإيمان.",
+        "reference": "صحيح البخاري 13",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "None of you truly believes until he loves for his brother what he loves for himself.",
+        "meaning": "The report connects faith with wanting good for others as one wants it for oneself.",
+        "reference": "Sahih al-Bukhari 13",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:13"
+    },
+    {
+      "id": "N10",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ، وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ ‏\"",
+        "meaning": "يجمع الحديث بين كف أذى اللسان واليد وترك ما نهى الله عنه.",
+        "reference": "صحيح البخاري 10",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "The Prophet ﷺ said: “A Muslim is one from whose tongue and hand Muslims are safe, and an emigrant is one who abandons what Allah has forbidden.”",
+        "meaning": "The report joins keeping others safe from one’s speech and actions with abandoning what Allah has forbidden.",
+        "reference": "Sahih al-Bukhari 10",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:10"
+    },
+    {
+      "id": "N11",
+      "contexts": [
+        "helping_others"
+      ],
+      "ar": {
+        "text": "\"‏ مَا زَالَ يُوصِينِي جِبْرِيلُ بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ ‏\"‏‏.‏",
+        "meaning": "كثرة وصية جبريل بالجار تبين عظم حقه ووجوب العناية بحسن معاملته.",
+        "reference": "صحيح البخاري 6014",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Jibril kept urging me to care for the neighbor until I thought he would make the neighbor an heir.",
+        "meaning": "Jibril’s repeated counsel shows the importance of the neighbor’s rights and caring treatment.",
+        "reference": "Sahih al-Bukhari 6014",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:6014"
+    },
+    {
+      "id": "N13",
+      "contexts": [
+        "helping_others"
+      ],
+      "ar": {
+        "text": "سَأَلْتُ عَائِشَةَ ـ رضى الله عنها ـ مَا كَانَ النَّبِيُّ صلى الله عليه وسلم يَصْنَعُ فِي الْبَيْتِ قَالَتْ كَانَ فِي مِهْنَةِ أَهْلِهِ، فَإِذَا سَمِعَ الأَذَانَ خَرَجَ‏.‏",
+        "meaning": "هذا خبر عن فعل النبي ﷺ في بيته، يبين خدمته لأهله وخروجه للصلاة عند سماع الأذان.",
+        "reference": "صحيح البخاري 5363",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Al-Aswad ibn Yazid asked Aishah what the Prophet ﷺ used to do at home. She answered: “He used to serve his family, and when he heard the adhan he went out.”",
+        "meaning": "This is a report of the Prophet’s practice at home: serving his family and going out to prayer when the call came.",
+        "reference": "Sahih al-Bukhari 5363",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:5363"
+    },
+    {
+      "id": "N14",
+      "contexts": [
+        "helping_others"
+      ],
+      "ar": {
+        "text": "\"‏ مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَيُنْسَأَ لَهُ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ ‏\"‏‏.‏",
+        "meaning": "يرغب الحديث في صلة الأقارب، ويذكر بسط الرزق وتأخير الأثر من فضلها.",
+        "reference": "صحيح البخاري 5986",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Whoever wishes for expanded provision and a prolonged life should maintain family ties.",
+        "meaning": "The report encourages family ties and names expanded provision and prolonged life among their blessings.",
+        "reference": "Sahih al-Bukhari 5986",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:5986"
+    },
+    {
+      "id": "N15",
+      "contexts": [
+        "helping_others"
+      ],
+      "ar": {
+        "text": "\"‏ مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ ‏\"‏ ‏.‏",
+        "meaning": "يجمع الحديث بين فضل الصدقة والعفو والتواضع لله، ويذكر ما يقابلها من الخير والرفعة.",
+        "reference": "صحيح مسلم 2588",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "The Messenger of Allah ﷺ said: “Charity does not diminish wealth. Allah increases a servant through forgiveness only in honor, and whoever humbles himself for Allah is raised by Allah.”",
+        "meaning": "The report brings together charity, forgiveness and humility before Allah, and the honor and elevation associated with them.",
+        "reference": "Sahih Muslim 2588",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/muslim:2588"
+    },
+    {
+      "id": "N18",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا ‏\"‏‏.‏",
+        "meaning": "يوجه الحديث إلى التيسير والتبشير، وتجنب الأسلوب الذي ينفر الناس.",
+        "reference": "صحيح البخاري 69",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Make things easier, not harder; give glad tidings rather than driving people away.",
+        "meaning": "The report encourages making things manageable and giving encouragement, while avoiding conduct that drives people away.",
+        "reference": "Sahih al-Bukhari 69",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:69"
+    },
+    {
+      "id": "N19",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ الدِّينُ النَّصِيحَةُ ‏\"‏ قُلْنَا لِمَنْ قَالَ ‏\"‏ لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ ‏\" ‏ ‏.‏",
+        "meaning": "النصيحة هنا تشمل صدق الإيمان وإخلاص العمل لله، وتعظيم القرآن والعمل به، واتباع الرسول ﷺ. وتشمل إعانة أئمة المسلمين على الحق، والإحسان إلى المسلمين ومحبة الخير لهم وكف الأذى عنهم.",
+        "reference": "صحيح مسلم 55a",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "The Prophet ﷺ said: “Religion is sincere devotion.” We asked, “To whom?” He said: “To Allah, His Book, His Messenger, the leaders of the Muslims and their people.”",
+        "meaning": "Sincere devotion includes faith and worship of Allah, honoring and following His Book and Messenger, supporting Muslim leaders in what is right, and caring for Muslims without harming or deceiving them.",
+        "reference": "Sahih Muslim 55a",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/muslim:55a"
+    },
+    {
+      "id": "N20",
+      "contexts": [
+        "fasting_tomorrow"
+      ],
+      "ar": {
+        "text": "\"‏ تُعْرَضُ الأَعْمَالُ يَوْمَ الاِثْنَيْنِ وَالْخَمِيسِ فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ ‏\" ‏ ‏.‏ قَالَ أَبُو عِيسَى حَدِيثُ أَبِي هُرَيْرَةَ فِي هَذَا الْبَابِ حَدِيثٌ حَسَنٌ غَرِيبٌ ‏.‏",
+        "meaning": "يروي الحديث عرض الأعمال يومي الاثنين والخميس ومحبة النبي ﷺ أن يعرض عمله وهو صائم.",
+        "reference": "جامع الترمذي 747",
+        "grade": "حسن غريب — الترمذي (وحسن بتصنيف دار السلام)"
+      },
+      "en": {
+        "text": "Deeds are presented on Monday and Thursday, and I love my deeds to be presented while I am fasting.",
+        "meaning": "The report names the presentation of deeds on Mondays and Thursdays and the Prophet’s wish to be fasting then.",
+        "reference": "Jami at-Tirmidhi 747",
+        "grade": "Hasan gharib — al-Tirmidhi (also Hasan, Darussalam)"
+      },
+      "url": "https://sunnah.com/tirmidhi:747"
+    },
+    {
+      "id": "N22",
+      "contexts": [
+        "fasting_virtue"
+      ],
+      "ar": {
+        "text": "\"‏ مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ ‏\"‏‏.‏",
+        "meaning": "يؤكد الحديث أن الصيام يصاحبه ترك الكذب والعمل به، فلا يقتصر الاهتمام على الطعام والشراب.",
+        "reference": "صحيح البخاري 1903",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Whoever does not abandon false speech and acting on it: Allah has no need of that person leaving food and drink.",
+        "meaning": "The report warns against false speech and conduct during fasting, directing attention beyond food and drink alone.",
+        "reference": "Sahih al-Bukhari 1903",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:1903"
+    },
+    {
+      "id": "N24",
+      "contexts": [
+        "general_dua"
+      ],
+      "ar": {
+        "text": "\"‏ اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى ‏\" ‏ ‏.‏",
+        "meaning": "يجمع الدعاء سؤال الله الهداية والتقوى والعفة والغنى.",
+        "reference": "صحيح مسلم 2721a",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "O Allah, I ask You for true guidance, mindfulness of You, moral purity and restraint, and contented self-sufficiency.",
+        "meaning": "The supplication joins requests for guidance, piety, chastity and freedom from need.",
+        "reference": "Sahih Muslim 2721a",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/muslim:2721a"
+    },
+    {
+      "id": "N25",
+      "contexts": [
+        "general_dua"
+      ],
+      "ar": {
+        "text": "\"‏ قُلِ اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي وَاذْكُرْ بِالْهُدَى هِدَايَتَكَ الطَّرِيقَ وَالسَّدَادِ سَدَادَ السَّهْمِ ‏\" ‏ ‏.‏",
+        "meaning": "يجمع الحديث سؤال الله الهداية والسداد، ويقرب معناهما بصورة الطريق والسهم.",
+        "reference": "صحيح مسلم 2725a",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "The Messenger of Allah ﷺ said to Ali: “Say: O Allah, guide me and direct me rightly. When thinking of guidance, remember finding your way along a path; and of right direction, the straight aim of an arrow.”",
+        "meaning": "The report asks for guidance and sound direction, illustrating them through finding a path and aiming an arrow.",
+        "reference": "Sahih Muslim 2725a",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/muslim:2725a"
+    },
+    {
+      "id": "N28",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ ‏\"",
+        "meaning": "ينبه الحديث إلى نعمة الصحة والوقت المتاح، وإلى ما يفوت الإنسان عند إضاعتهما.",
+        "reference": "صحيح البخاري 6412",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "Many people lose out regarding two blessings: health and free time.",
+        "meaning": "The report draws attention to health and available time, and the loss involved in wasting them.",
+        "reference": "Sahih al-Bukhari 6412",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:6412"
+    },
+    {
+      "id": "N29",
+      "contexts": [
+        "character"
+      ],
+      "ar": {
+        "text": "\"‏ سَدِّدُوا وَقَارِبُوا، وَاعْلَمُوا أَنْ لَنْ يُدْخِلَ أَحَدَكُمْ عَمَلُهُ الْجَنَّةَ، وَأَنَّ أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللَّهِ، وَإِنْ قَلَّ ‏\"‏",
+        "meaning": "يجمع الحديث بين تسديد العمل والمقاربة والمداومة، ويذكر أن العمل وحده لا يدخل صاحبه الجنة.",
+        "reference": "صحيح البخاري 6464",
+        "grade": "صحيح"
+      },
+      "en": {
+        "text": "The Messenger of Allah ﷺ said: “Aim rightly and come as close as you can. Know that your deeds will not bring any of you into Paradise, and that the deeds most beloved to Allah are those continued consistently, even when small.”",
+        "meaning": "The report joins aiming rightly, doing what is manageable and remaining consistent, while saying that deeds alone do not secure entry to Paradise.",
+        "reference": "Sahih al-Bukhari 6464",
+        "grade": "Sahih"
+      },
+      "url": "https://sunnah.com/bukhari:6464"
+    }
+  ],
+  "counters": [
+    {
+      "id": "auth_subhanallah_wabihamdihi",
+      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "en": "Subhanallahi wa bihamdihi"
+    },
+    {
+      "id": "auth_subhanallah_alazeem",
+      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+      "en": "Subhanallahi wa bihamdihi..."
+    },
+    {
+      "id": "auth_la_ilaha_illallah_wahdahu",
+      "ar": "لا إِلَهَ إِلا اللَّهُ وَحْدَهُ...",
+      "en": "La ilaha illallah wahdahu..."
+    },
+    {
+      "id": "auth_la_hawla_wala_quwwata",
+      "ar": "الحوقلة",
+      "en": "Hawqalah"
+    },
+    {
+      "id": "auth_astaghfirullah_wa_atubu_ilaih",
+      "ar": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+      "en": "Astaghfirullaha wa atubu ilayh"
+    },
+    {
+      "id": "auth_salawat_on_prophet",
+      "ar": "الصلاة على النبي ﷺ",
+      "en": "Salawat on the Prophet ﷺ"
+    },
+    {
+      "id": "auth_baqiyat_salihat",
+      "ar": "الباقيات الصالحات",
+      "en": "Al-Baqiyat As-Salihat"
+    },
+    {
+      "id": "auth_subhanallah_adada_khalqihi",
+      "ar": "سبحان الله وبحمده عدد خلقه...",
+      "en": "Subhanallahi 'adada khalqihi..."
+    },
+    {
+      "id": "auth_sayyid_al_istighfar",
+      "ar": "سيد الاستغفار",
+      "en": "Sayyid al-Istighfar"
+    }
+  ]
+}

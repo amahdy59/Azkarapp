@@ -1,8 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_follow_app">حسب التطبيق</string>
+    <string name="widget_midnight">كحلي</string>
+    <string name="widget_of_target">من %1$s</string>
+    <string name="widget_open_counter">افتح السبحة</string>
+    <string name="widget_hadith_short">حديث</string>
+    <string name="widget_morning">الصباح</string>
+    <string name="widget_evening">المساء</string>
+    <string name="widget_sleep">النوم</string>
+    <string name="widget_quran_short">القرآن</string>
+    <string name="widget_hadith">حديث يذكّرك</string>
+    <string name="widget_configure">مظهر الويدجت</string>
+    <string name="widget_light">فاتح</string>
+    <string name="widget_dark">داكن</string>
+    <string name="widget_system">حسب الجهاز</string>
+    <string name="widget_apply">تطبيق</string>
+    <string name="widget_cancel">إلغاء</string>
+    <string name="widget_next">الصلاة القادمة</string>
+    <string name="widget_wirds">أورادي اليوم</string>
+    <string name="widget_done">✓ مكتمل</string>
+    <string name="widget_start">ابدأ القراءة</string>
+    <string name="widget_continue">متابعة القراءة</string>
+    <string name="widget_saved">العدد المحفوظ</string>
+    <string name="widget_read_full">اقرأ الحديث كاملًا</string>
+    <string name="widget_meaning">المعنى المختصر</string>
+    <string name="widget_source_link">افتح المصدر</string>
+    <string name="widget_close">إغلاق</string>
+    <string name="widget_refresh">افتح التطبيق للتحديث</string>
+    <string name="widget_prayer_refresh">افتح التطبيق لتحديث المواقيت</string>
+    <string name="widget_configure_hint">يُطبّق المظهر على هذا الويدجت فقط.</string>
     <string name="widget_open">افتح التطبيق لإعداد الأدوات</string>
     <string name="widget_prayers">مواقيت الصلاة</string>
-    <string name="widget_azkar">الأذكار اليومية</string>
+    <string name="widget_azkar">أورادي الأربعة</string>
     <string name="widget_quran">تابع قراءة القرآن</string>
     <string name="widget_tasbih">المسبحة</string>
+    <string name="widget_material">مظهر السطح</string>
+    <string name="widget_solid">معتم</string>
+    <string name="widget_glass">زجاجي</string>
+    <string name="widget_tomorrow">%1$s غدًا</string>
+    <string name="widget_spacing">ارتفاع البطاقة</string>
+    <string name="widget_compact">بحسب المحتوى</string>
+    <string name="widget_fill">ملء مساحة الأداة</string>
 </resources>

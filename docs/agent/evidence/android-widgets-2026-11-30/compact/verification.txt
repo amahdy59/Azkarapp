@@ -1,0 +1,77 @@
+$ node scripts/run-checks.mjs "--serial"
+
+──── PASS  toolchain  (0.2s)
+
+
+──── PASS  unit tests  (543.9s)
+
+
+──── PASS  build  (64.2s)
+
+
+──── PASS  typecheck  (52.3s)
+
+
+──── PASS  lint  (80.4s)
+
+
+──── PASS  format  (257.1s)
+
+
+──── PASS  audio manifest  (3.8s)
+
+
+──── PASS  Quran timings  (2.0s)
+
+
+──── PASS  listening timings  (1.3s)
+
+
+──── PASS  owner timing previews  (3.0s)
+
+
+──── PASS  provider timing estimates  (2.6s)
+
+
+──── PASS  type scale  (0.5s)
+
+
+──── PASS  motion rules  (1.8s)
+
+
+──── PASS  bundle budget  (1.3s)
+
+
+──── PASS  css utilities  (0.2s)
+
+
+════ check passed in 1024.4s
+
+
+m.azkar.com.WidgetIntegrationTest:..........
+
+Time: 171.871
+
+OK (10 tests)
+
+
+
+esToRuntimeJar UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes NO-SOURCE
+> Task :app:testDebugUnitTest UP-TO-DATE
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintReportDebug UP-TO-DATE
+> Task :app:lintDebug
+
+BUILD SUCCESSFUL in 20s
+274 actionable tasks: 7 executed, 267 up-to-date
+
+istingFileRedirect UP-TO-DATE
+> Task :app:bundleRelease
+
+[Incubating] Problems report is available at: file:///C:/Users/AhmedMahdy/.codex/worktrees/android-widgets/Azkarapp/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 42s
+226 actionable tasks: 50 executed, 176 up-to-date
