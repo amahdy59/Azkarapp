@@ -1,5 +1,6 @@
 import type { AudioVariant } from "./audioTypes";
 import { fetchNativeBinaryResource } from "@azkar/native-mushaf-download";
+import { streamAudioResponse } from "@azkar/audio-store";
 
 export type AudioDownloadPhase = "receiving" | "retrying" | "verifying" | "saved";
 export type AudioDownloadFailure = "network" | "server" | "integrity" | "unsupported";
@@ -22,6 +23,7 @@ async function receiveAudio(
   variant: AudioVariant,
   signal: AbortSignal | undefined,
   onBytes: (bytes: number) => void,
+  sink?: (response: Response) => Promise<void>,
 ) {
   const controller = new AbortController();
   const cancel = () => controller.abort(signal?.reason);
@@ -55,6 +57,8 @@ async function receiveAudio(
       throw new AudioDownloadError("integrity", variant.id);
     }
     keepAlive();
+    if (sink && streamAudioResponse && response.body)
+      return await streamAudioResponse(response, variant.byteSize, keepAlive, onBytes, sink);
     if (!response.body) {
       const buffer = await response.arrayBuffer();
       onBytes(buffer.byteLength);
@@ -105,14 +109,22 @@ function waitToRetry(delay: number, signal?: AbortSignal) {
 export async function transferAudio(
   url: string,
   variant: AudioVariant,
-  options: { signal?: AbortSignal; onTransfer: (phase: AudioDownloadPhase, bytes: number, attempt: number) => void },
+  options: {
+    signal?: AbortSignal;
+    onTransfer: (phase: AudioDownloadPhase, bytes: number, attempt: number) => void;
+    sink?: (response: Response) => Promise<void>;
+  },
 ) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     options.signal?.throwIfAborted();
     options.onTransfer("receiving", 0, attempt);
     try {
-      return await receiveAudio(url, variant, options.signal, (bytes) =>
-        options.onTransfer("receiving", bytes, attempt),
+      return await receiveAudio(
+        url,
+        variant,
+        options.signal,
+        (bytes) => options.onTransfer("receiving", bytes, attempt),
+        options.sink,
       );
     } catch (error) {
       options.signal?.throwIfAborted();

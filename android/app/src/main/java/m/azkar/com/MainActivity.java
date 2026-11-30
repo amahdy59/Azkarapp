@@ -27,6 +27,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AzkarNotificationsPlugin.class);
         registerPlugin(AzkarCounterPlugin.class);
         registerPlugin(AzkarAudioPlugin.class);
+        registerPlugin(AzkarAudioFilesPlugin.class);
         registerPlugin(AzkarFilesPlugin.class);
         registerPlugin(NativeSharingPlugin.class);
         registerPlugin(AzkarHapticsPlugin.class);

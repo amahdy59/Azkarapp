@@ -16,6 +16,7 @@
     "target": "ES2022",
     "types": ["vite/client", "vite-plugin-pwa/client"],
     "paths": {
+      "@azkar/audio-store": ["src/app/native/audioStore.ts"],
       "@azkar/native-audio": ["src/app/native/NativeAudioProvider.tsx"],
       "@azkar/native-counter": ["src/app/hooks/useNativeCounter.ts"],
       "@azkar/native-system-bars": ["src/app/native/systemBars.ts"],
