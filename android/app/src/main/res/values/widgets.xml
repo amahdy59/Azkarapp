@@ -38,4 +38,7 @@
     <string name="widget_solid">Solid</string>
     <string name="widget_glass">Glass</string>
     <string name="widget_tomorrow">%1$s tomorrow</string>
+    <string name="widget_spacing">Card height</string>
+    <string name="widget_compact">Fit content</string>
+    <string name="widget_fill">Fill widget space</string>
 </resources>

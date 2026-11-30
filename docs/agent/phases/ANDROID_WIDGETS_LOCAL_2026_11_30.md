@@ -29,3 +29,11 @@ The owner supplied evidence/android-widgets-2026-11-30/references/approved-solid
 ## Typography and graphic refinement
 
 The owner requests closer related text, clearer native type sizes and a refined tasbih graphic. Group title/detail/action content, use 4–6dp related gaps, retain scalable system text with Arabic fallback and 48dp actions, and replace the plain counter ring with a bounded beaded progress graphic. Preserve the approved physical metadata corners, theme/material behavior and devotional source integrity. Verify compact sizes, English/Arabic, 200% text and generated source freshness before collecting updated evidence.
+
+## Compact vertical spacing
+
+The owner requests a substantial reduction in related-text spacing and card top/bottom padding. Use 8dp outer vertical insets, 1dp explicit related gaps and 4dp routine-tile vertical insets. Keep 48dp action targets and existing type sizes, with complete quotation/source and enlarged-text verification.
+
+## Content-sized cards and native type
+
+The owner selects native accessible text after reviewing Android's custom-font restriction. Match the application's hierarchy using platform families. Default each widget to Fit content with a Fill widget space alternative in appearance settings. Keep full-surface material within the visible card and actions on that surface. Use a rounded progress arc with a neutral track and position marker for tasbih.

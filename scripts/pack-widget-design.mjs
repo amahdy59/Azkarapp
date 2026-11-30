@@ -222,12 +222,6 @@ for (const language of ["ar", "en"]) {
       .join("\n")}\n</resources>\n`,
   );
 }
-const beads = Array.from({ length: 33 }, (_, i) => {
-  const angle = ((-90 + (i * 360) / 33) * Math.PI) / 180;
-  const x = 128 + 115 * Math.cos(angle);
-  const y = 128 + 115 * Math.sin(angle);
-  return `<path android:fillColor="${i < 12 ? "#6d4800" : "#c4bcb0"}" android:pathData="M${(x - 3.6).toFixed(2)},${y.toFixed(2)} a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0"/>`;
-});
 const angle = ((-90 + (360 * 12) / 33) * Math.PI) / 180;
 const x = (128 + 102 * Math.cos(angle)).toFixed(2);
 const y = (128 + 102 * Math.sin(angle)).toFixed(2);
@@ -235,9 +229,55 @@ output(
   "android/app/src/main/res/drawable/widget_ring_preview.xml",
   `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="100dp" android:viewportWidth="256" android:viewportHeight="256">
-<path android:pathData="M128,26 a102,102 0 1,1 -0.1,0" android:fillColor="@android:color/transparent" android:strokeColor="#c4bcb0" android:strokeWidth="3"/>
-<path android:pathData="M128,26 A102,102 0 0,1 ${x},${y}" android:fillColor="@android:color/transparent" android:strokeColor="#6d4800" android:strokeWidth="3" android:strokeLineCap="round"/>
-${beads.join("\n")}
+<path android:pathData="M128,26 a102,102 0 1,1 -0.1,0" android:fillColor="@android:color/transparent" android:strokeColor="#c4bcb0" android:strokeWidth="10"/>
+<path android:pathData="M128,26 A102,102 0 0,1 ${x},${y}" android:fillColor="@android:color/transparent" android:strokeColor="#6d4800" android:strokeWidth="10" android:strokeLineCap="round"/>
 </vector>
 `,
 );
+
+// Compact cards size their visible surface to content within the launcher slot.
+for (const layout of ["prayer", "routines", "reading", "hadith", "tasbih", "tasbih_wide", "quran_compact"]) {
+  let source = readFileSync(`android/app/src/main/res/layout/widget_${layout}.xml`, "utf8");
+  source = source.replace(
+    'android:background="@drawable/widget_paper_light"',
+    'android:background="@android:color/transparent"',
+  );
+  source = source.replace(
+    /android:layout_height="0dp" android:layout_weight="1"/g,
+    'android:layout_height="wrap_content"',
+  );
+  source = source.replace(
+    /(<LinearLayout android:id="@\+id\/widget_content"[^>]*?)android:layout_height="match_parent"/,
+    '$1android:layout_height="wrap_content"',
+  );
+  source = source.replace(
+    /(<LinearLayout android:id="@\+id\/routine_cell_[0-3]"[^>]*?)android:layout_height="match_parent"/g,
+    '$1android:layout_height="wrap_content" android:minHeight="72dp"',
+  );
+  if (layout === "tasbih")
+    source = source.replace(
+      /(<FrameLayout android:id="@\+id\/widget_counter_frame"[^>]*?)android:layout_height="wrap_content"/,
+      '$1android:layout_height="108dp"',
+    );
+  if (layout === "prayer") {
+    const start = source.lastIndexOf(
+      '    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"',
+    );
+    const end = source.indexOf("    </FrameLayout>", start) + "    </FrameLayout>".length;
+    const button = source.slice(start, end).match(/<ImageButton[^>]+\/>/)[0];
+    source = source.slice(0, start) + source.slice(end);
+    const footer = source.lastIndexOf("        </FrameLayout>");
+    source = source.slice(0, footer) + button + source.slice(footer);
+    source = source.replace('android:layout_gravity="bottom|end"', 'android:layout_gravity="top|end"');
+    source = source
+      .replace(
+        'android:id="@+id/widget_details" android:layout_width="wrap_content"',
+        'android:id="@+id/widget_details" android:minHeight="48dp" android:gravity="start|center_vertical" android:layout_width="wrap_content"',
+      )
+      .replace(
+        'android:gravity="start" android:includeFontPadding="false" android:layout_marginTop="1dp"',
+        'android:includeFontPadding="false" android:layout_marginTop="1dp"',
+      );
+  }
+  output(`android/app/src/main/res/layout/widget_${layout}_dense.xml`, source);
+}

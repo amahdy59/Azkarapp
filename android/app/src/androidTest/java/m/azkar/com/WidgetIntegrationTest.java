@@ -163,7 +163,7 @@ public class WidgetIntegrationTest {
                         .putExtra("material", material).putExtra("wallpaper", true))) {
                     capture(language + "-prayer-" + material + "-wallpaper");
                     host.onActivity(activity -> {
-                        View root = activity.widget.findViewById(R.id.widget_root);
+                        View root = activity.widget.findViewById(R.id.widget_content);
                         View city = root.findViewById(R.id.widget_subtitle), date = root.findViewById(R.id.widget_details);
                         int[] cityXY = new int[2], dateXY = new int[2], rootXY = new int[2];
                         ((View) city.getParent()).getLocationOnScreen(cityXY); date.getLocationOnScreen(dateXY); root.getLocationOnScreen(rootXY);
@@ -178,7 +178,7 @@ public class WidgetIntegrationTest {
                         assertTrue(cityXY[1] - rootXY[1] < root.getHeight() / 4);
                         assertTrue(dateXY[1] - rootXY[1] > root.getHeight() * 2 / 3);
                         Bitmap surface = Bitmap.createBitmap(root.getWidth(), root.getHeight(), Bitmap.Config.ARGB_8888);
-                        root.getBackground().draw(new android.graphics.Canvas(surface));
+                        root.findViewById(R.id.widget_content).getBackground().draw(new android.graphics.Canvas(surface));
                         for (int part : new int[]{1, 2, 3}) {
                             int alpha = android.graphics.Color.alpha(surface.getPixel(surface.getWidth()/2, part * surface.getHeight()/4));
                             assertEquals(material.equals("glass") ? 204 : 255, alpha);
@@ -203,6 +203,26 @@ public class WidgetIntegrationTest {
         assertTrue(WidgetAppearance.glass(context, -100, plan));
         plan.put("forceSolid", true);
         assertFalse(WidgetAppearance.glass(context, -100, plan));
+    }
+
+    @Test public void compactSurfaceFitsContentAndExpandedOptionFillsSlot() throws Exception {
+        publish("ar");
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(2, "midnight", 340, 300))) {
+            capture("ar-quran-fit-content");
+            host.onActivity(activity -> {
+                View content = activity.widget.findViewById(R.id.widget_content);
+                assertTrue("Compact card removes spare bottom area", content.getHeight() < activity.widget.getHeight() * 0.8f);
+                assertGeometry(activity.widget);
+                activity.getSharedPreferences("azkar_widget_instances", 0).edit().putString("density-" + activity.widgetId, "fill").commit();
+                activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+            });
+            capture("ar-quran-fill-space");
+            host.onActivity(activity -> {
+                View content = activity.widget.findViewById(R.id.widget_content);
+                assertEquals(activity.widget.getHeight(), content.getHeight());
+                assertGeometry(activity.widget);
+            });
+        }
     }
 
     @Test public void counterGraphicPreservesCountAndHasCrispTransparentGeometry() {
@@ -286,10 +306,11 @@ public class WidgetIntegrationTest {
 
     void captureSurface(WidgetEvidenceActivity activity, String name) {
         View decor = activity.getWindow().getDecorView();
+        View card = activity.widget.findViewById(R.id.widget_content);
         int[] widgetXY = new int[2], decorXY = new int[2];
-        activity.widget.getLocationOnScreen(widgetXY);
+        card.getLocationOnScreen(widgetXY);
         decor.getLocationOnScreen(decorXY);
-        Bitmap bitmap = Bitmap.createBitmap(activity.widget.getWidth(), activity.widget.getHeight(), Bitmap.Config.ARGB_8888);
+        Bitmap bitmap = Bitmap.createBitmap(card.getWidth(), card.getHeight(), Bitmap.Config.ARGB_8888);
         android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
         canvas.translate(decorXY[0] - widgetXY[0], decorXY[1] - widgetXY[1]);
         decor.draw(canvas);

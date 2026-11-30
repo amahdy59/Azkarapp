@@ -1,3 +1,7 @@
+## Compact widget cards and accessible type — 2026-11-30
+
+The owner selects native accessible widget text after reviewing Android's RemoteViews restriction on bundled custom fonts. Match the application's type hierarchy while retaining native accessibility and enlargement. Cards default to Fit content, with a per-instance Fill widget space option. Reduce outer vertical padding to 8dp and related gaps to 1dp. Use a clean rounded tasbih progress arc and position marker. See the [spacing report](reports/ANDROID_WIDGETS_SPACING_2026_11_30_REPORT.md).
+
 ## Android home-screen widgets — 2026-11-30
 
 The owner approved the five [native widget designs](phases/ANDROID_WIDGETS_LOCAL_2026_11_30.md), with physical left corners for location and date and Glass covering the entire surface. Keep Arabic reading order, visible completion at large text, source integrity and solid accessibility fallbacks. Implementation and evidence stay on the isolated widget branch for later merge.

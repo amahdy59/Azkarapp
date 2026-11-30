@@ -34,13 +34,19 @@ public class WidgetConfigurationActivity extends Activity {
         String[] materials = {"app", "solid", "glass"};
         int[] materialLabels = {R.string.widget_follow_app, R.string.widget_solid, R.string.widget_glass};
         RadioGroup surfaces = choices(root, localized, dark, materials, materialLabels, prefs.getString("material-" + id, "app"));
+        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_spacing), 18, dark, true);
+        String[] densities = {"compact", "fill"};
+        RadioGroup spacing = choices(root, localized, dark, densities,
+                new int[]{R.string.widget_compact, R.string.widget_fill}, prefs.getString("density-" + id, "compact"));
         Button apply = WidgetActivityLayout.button(this, localized.getString(R.string.widget_apply), WidgetAppearance.palette(this, id), true);
         apply.setOnClickListener(view -> {
             RadioButton theme = choices.findViewById(choices.getCheckedRadioButtonId());
             RadioButton material = surfaces.findViewById(surfaces.getCheckedRadioButtonId());
-            if (theme == null || material == null) return;
+            RadioButton density = spacing.findViewById(spacing.getCheckedRadioButtonId());
+            if (theme == null || material == null || density == null) return;
             prefs.edit().putString("theme-" + id, (String) theme.getTag())
-                    .putString("material-" + id, (String) material.getTag()).apply();
+                    .putString("material-" + id, (String) material.getTag())
+                    .putString("density-" + id, (String) density.getTag()).apply();
             WidgetProvider.refreshAll(this);
             setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
             finish();

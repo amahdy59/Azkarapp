@@ -38,4 +38,7 @@
     <string name="widget_solid">معتم</string>
     <string name="widget_glass">زجاجي</string>
     <string name="widget_tomorrow">%1$s غدًا</string>
+    <string name="widget_spacing">ارتفاع البطاقة</string>
+    <string name="widget_compact">بحسب المحتوى</string>
+    <string name="widget_fill">ملء مساحة الأداة</string>
 </resources>

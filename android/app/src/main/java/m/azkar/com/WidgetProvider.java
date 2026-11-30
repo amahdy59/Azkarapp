@@ -75,7 +75,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
-        for (int id : ids) edit.remove("theme-" + id).remove("material-" + id);
+        for (int id : ids) edit.remove("theme-" + id).remove("material-" + id).remove("density-" + id);
         edit.apply();
         WidgetRefreshReceiver.schedule(context);
     }
