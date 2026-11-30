@@ -1,7 +1,9 @@
 import { translateDictionary } from "./index";
 import type { AppLanguage } from "../types";
+import { worshipAvailabilityAr, worshipAvailabilityEn } from "./worshipAvailability";
 
 const en = {
+  ...worshipAvailabilityEn,
   imageView: "Illustration view",
   textOnly: "Follow the complete written step below. A suitable illustration is not available yet.",
   fullImage: "Full image",
@@ -14,13 +16,10 @@ const en = {
   audioUnavailable: "A matching reviewed recording is not available yet. You can read the complete text.",
   title: "Learn through practice",
   subtitle: "Look closely. Understand each step. Try at your own pace.",
-  wudu: "Ablution",
-  prayer: "Prayer",
   wuduDescription: "Follow the water, from intention to the final remembrance.",
   prayerDescription: "Understand the movements and the words to say at each stage.",
   start: "Explore the guide",
   continue: "Continue learning",
-  back: "Learn",
   preview: "Review version · illustrations and recordings await specialist review.",
   step: "Step {current} of {total}",
   watch: "Explore",
@@ -59,7 +58,6 @@ const en = {
   incorrect: "Look at the step numbers in All steps, then try again. Each movement has its own place.",
   practiceNote:
     "This activity checks your understanding of the guide. It does not assess your physical prayer or ablution.",
-  unavailable: "This guide is awaiting review and is not available in this release.",
   completed: "You have explored every step. Return to any step whenever you need it.",
   arabic: "Arabic teaching text",
   illustration: "Illustration for this step. Read the full instruction for detail.",
@@ -68,6 +66,7 @@ const en = {
     "Teaching explanations summarize these references. Some valid details differ between schools of jurisprudence.",
 };
 const ar: Record<keyof typeof en, string> = {
+  ...worshipAvailabilityAr,
   imageView: "عرض الصورة",
   fullImage: "الصورة كاملة",
   detailImage: "شاهد التفصيل",
@@ -80,13 +79,10 @@ const ar: Record<keyof typeof en, string> = {
   audioUnavailable: "لا يتوفر تسجيل مُراجع مطابق لهذا النص بعد. يمكنك قراءة النص كاملًا.",
   title: "تعلّم بالمشاهدة والتجربة",
   subtitle: "شاهد بوضوح، وافهم كل خطوة، وتعلّم على مهل.",
-  wudu: "الوضوء",
-  prayer: "الصلاة",
   wuduDescription: "خطوة بخطوة، من النية إلى الذكر بعد الوضوء.",
   prayerDescription: "تعرّف إلى حركات الصلاة وما تقوله في كل موضع.",
   start: "ابدأ التعلّم",
   continue: "تابع التعلّم",
-  back: "تعلّم",
   preview: "نسخة للمراجعة · الرسوم والتسجيلات بانتظار المراجعة المتخصصة.",
   step: "الخطوة {current} من {total}",
   watch: "شاهد وافهم",
@@ -124,7 +120,6 @@ const ar: Record<keyof typeof en, string> = {
   correct: "هذا هو الترتيب الوارد في الدليل. تمهّل في كل خطوة.",
   incorrect: "راجع أرقام الخطوات في «كل الخطوات»، ثم حاول مرة أخرى. لكل حركة موضعها.",
   practiceNote: "هذا التدريب يساعدك على فهم الدليل، ولا يحكم على صحة صلاتك أو وضوئك في الواقع.",
-  unavailable: "هذا الدليل بانتظار المراجعة، وهو غير متاح في هذا الإصدار.",
   completed: "اطّلعت على كل الخطوات. يمكنك الرجوع إلى أي خطوة كلما احتجت.",
   arabic: "النص التعليمي بالعربية",
   illustration: "صورة توضيحية لهذه الخطوة. اقرأ الشرح كاملًا للتفاصيل.",

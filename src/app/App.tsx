@@ -154,7 +154,9 @@ const WorshipGuideScreen =
     ? retryableScreen(() =>
         import("./screens/WorshipGuideScreen").then((module) => ({ default: module.WorshipGuideScreen })),
       )
-    : () => null;
+    : retryableScreen(() =>
+        import("./screens/WorshipUnavailableScreen").then((module) => ({ default: module.WorshipUnavailableScreen })),
+      );
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );

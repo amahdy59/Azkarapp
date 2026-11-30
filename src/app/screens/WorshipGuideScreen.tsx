@@ -21,6 +21,7 @@ import type { AudioController } from "../audio/AudioProvider";
 import type { AppLanguage } from "../types";
 import "../components/worship.css";
 import { artworkForStage, worshipArtworkUrl } from "../learning/worshipArtwork";
+import { WorshipUnavailableScreen } from "./WorshipUnavailableScreen";
 
 interface Props {
   guide: WorshipGuideId;
@@ -34,15 +35,7 @@ interface Props {
   requestAudioModule?: () => void;
 }
 export function WorshipGuideScreen(props: Props) {
-  if (!worshipReviewAvailable())
-    return (
-      <ScreenContainer dir={props.direction} screenName={worshipT(props.language, props.guide)}>
-        <div className="worship-page">
-          <h1>{worshipT(props.language, "unavailable")}</h1>
-          <Button onClick={props.onBack}>{worshipT(props.language, "back")}</Button>
-        </div>
-      </ScreenContainer>
-    );
+  if (!worshipReviewAvailable()) return <WorshipUnavailableScreen {...props} />;
   return <WorshipGuide {...props} />;
 }
 function WorshipGuide({

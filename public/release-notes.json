@@ -1,15 +1,15 @@
 {
-  "release": "2026-11-30.3",
+  "release": "2026-11-30.4",
   "ar": [
-    "تصفح دليل العمرة الكامل والمختصر بوضوح، واقرأ صفحات الورد والأدعية المصححة مع توضيحات المراجع داخل القارئ وفي ملفات الكتب.",
-    "اقرأ دليل العمرة الإنجليزي بأدعية أكمل وعرض أوضح، مع بقاء تنبيهات مراجعة المحتوى ظاهرة.",
-    "اختر أصوات القرآن الإضافية واحفظ التسجيلات دون اتصال، واستخدم شريط تقديم أوسع على الشاشات الضيقة ومع تكبير النص.",
-    "في نسخة أندرويد المعاد بناؤها، أضف أدوات الصلاة والورد والحديث والقرآن والتسبيح إلى الشاشة الرئيسية، واحفظ الصوت في ملفات دائمة وتحكم في تشغيل الخلفية؛ يلزم تثبيت النسخة الجديدة."
+    "اقرأ دليل العمرة الكامل أو المختصر كإصدارين مستقلين، وصفحات الورد المستعادة والأدعية المصححة مع مراجعها في القارئ وملفات الكتب.",
+    "تابع دليل العمرة الإنجليزي بأدعية أكمل وعرض أوضح. تعرض روابط الدروس المنتظرة للمراجعة رسالة واضحة وخيار الرجوع إلى تعلّم.",
+    "استمع إلى أصوات القرآن الإضافية واحفظ التسجيلات دون اتصال، وتحكم في موضع التشغيل بشريط أوسع عند ضيق الشاشة أو تكبير النص.",
+    "ثبّت نسخة أندرويد المعاد بناؤها لإضافة أدوات الصلاة والورد والحديث والقرآن والتسبيح إلى الشاشة الرئيسية، وحفظ الصوت في ملفات دائمة والتحكم في تشغيل الخلفية."
   ],
   "en": [
-    "Browse distinct full and abridged Umrah books, restored Wird pages and corrected supplications with source explanations in the reader and book downloads.",
-    "Read the English Umrah guide with complete supplications and clearer presentation, while keeping its content-review notices visible.",
-    "Choose additional Quran voices, save recordings offline, and seek through audio with a wider timeline on narrow screens and enlarged text.",
-    "In the rebuilt Android app, add prayer, Wird, hadith, Quran and tasbih home-screen widgets, keep durable audio downloads and control background playback; install the new build for native features."
+    "Read the full and abridged Umrah books as separate editions, restored Wird pages and corrected supplications with sources in the reader and book downloads.",
+    "Continue the English Umrah guide with complete supplications and clearer presentation. Links to lessons awaiting review explain their status and offer a return to Learn.",
+    "Listen to additional Quran voices, save recordings offline and move through audio with a wider timeline on narrow screens or enlarged text.",
+    "Install the rebuilt Android app to add prayer, Wird, hadith, Quran and tasbih home-screen widgets, keep durable audio downloads and control background playback."
   ]
 }

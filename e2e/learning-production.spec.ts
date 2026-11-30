@@ -48,13 +48,20 @@ test("ordinary production withholds unreviewed worship guides and preserves loca
   await expect(
     page.getByRole("heading", { name: "This guide is awaiting review and is not available in this release." }),
   ).toBeVisible();
+  const back = page.getByRole("main").getByRole("button", { name: "Learn", exact: true });
+  await expect(back).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.locator("html").evaluate((element) => (element.style.fontSize = "200%"));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(
     await page.evaluate(
       () => JSON.parse(localStorage.getItem("azkar.learning.v1") || "{}")["guide-wudu"].position.unitId,
     ),
   ).toBe("w06");
   await expect(page.getByTestId("worship-artwork")).toHaveCount(0);
-  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await back.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/learn$/);
   await expect(page.getByRole("button", { name: "Explore the guide · Ablution" })).toHaveCount(0);
 });
 test.beforeEach(async ({ page }) => {

@@ -19,13 +19,16 @@ const plain = (value: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-for (let start = 0; start < pages.length; start += 10)
+// Bound each independent source comparison so WebKit's final axe scan does not
+// inherit the elapsed work of ten complete page navigations on Windows.
+const pagesPerCase = 5;
+for (let start = 0; start < pages.length; start += pagesPerCase)
   for (const variant of [
     { width: 390, height: 844, language: "ar", themeMode: "light", enlarged: false },
     { width: 320, height: 900, language: "ar", themeMode: "dark", enlarged: true },
     { width: 1280, height: 900, language: "en", themeMode: "navy", enlarged: false },
   ]) {
-    const selected = pages.slice(start, start + 10);
+    const selected = pages.slice(start, start + pagesPerCase);
     test(`@cross-browser remaining Wird source pages ${start + 1}-${start + selected.length} ${variant.width}-${variant.language}`, async ({
       page,
     }, testInfo) => {
