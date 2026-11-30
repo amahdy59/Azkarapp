@@ -343,7 +343,10 @@ export async function paginateBookDocument() {
     const cards = () =>
       [...before.children].filter((e) => e.matches(".dua-card,.section-box,.mistake-card,a.toc-item"));
     const height = (container) => [...container.children].reduce((sum, e) => sum + e.getBoundingClientRect().height, 0);
-    while (cards().length > 1 && height(after) < height(before) * 0.6) {
+    // A continuation containing a reference note needs less balancing than a
+    // second full reading sheet. Avoid pulling an entire following section
+    // away from an otherwise comfortably filled source page.
+    while (cards().length > 1 && height(after) < height(before) * 0.45) {
       const candidate = before.lastElementChild;
       if (!candidate.matches(".dua-card,.section-box,.mistake-card,a.toc-item")) break;
       after.prepend(candidate);
@@ -387,7 +390,7 @@ export async function paginateBookDocument() {
       }
     }
     const cards = [...p.querySelectorAll(".roadmap-card")];
-    if (cards.length) {
+    if (cards.length && !p.querySelector("ol.roadmap-grid")) {
       const list = doc.createElement("ol");
       list.className = "roadmap-grid";
       const grid = cards[0].parentElement;

@@ -2,7 +2,7 @@
   "schema": 1,
   "date": "2026-11-29",
   "scope": "owner-authorized-sourced-reader-corrections-and-notes",
-  "authorization": "Owner authorizes applying the twelve findings and continuing the remaining source-supported fixes, with references behind Info. Work remains local without push.",
+  "authorization": "Owner authorizes source-supported reader corrections with concise Info references, complete intact supplications and personal review after publication. Original PDFs remain unchanged; independent acceptance is not claimed.",
   "inputs": [
     {
       "file": "docs/learning/source-notes-authoring.json",
@@ -22,15 +22,15 @@
     },
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "8ba0b5cf04825cc1e0e31e8440fec258c0eb9c82ca50c238837584cdc5ca9aae"
+      "sha256": "971973248e424b1e578f1bf16b30a5ccba710d9e198c6d5c24e871e90f48f71b"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
-      "sha256": "0fcbf8391e9df1eeb329b07c5d27949e1628a4892ce062c3081e019707f8cb52"
+      "sha256": "779e199ec6669d6142d2bc97e493643b9e0b6b7c3f4740557a218d245be8f744"
     },
     {
       "file": "docs/learning/additional-source-notes-authoring.json",
-      "sha256": "9c27e34901d486f6356ca8b3f14cde5e981ef36a23f2dd11e7d2a20fdacf8f34"
+      "sha256": "c6ef8957b93155983cef2100f0b3283493f2046b4aca045ab3adae761be661c3"
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
@@ -38,7 +38,11 @@
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "e6d5999455e4f2d782eb2f35c47f8369d0032a7b692939e838db72e15f744506"
+      "sha256": "fb6470de2e1b0617173ffa5119fc58edd78d49cc9a99b65d3a6bcbb99b9977c1"
+    },
+    {
+      "file": "docs/learning/audit/original-source-excerpts-2026-11-30.json",
+      "sha256": "ec760d13a25a74ffe728037fc8a05db16401993f950ff06c6830604067bfd07d"
     }
   ],
   "notes": [
@@ -1626,6 +1630,146 @@
       "primaryArabicSha256": "8e76a3a121c7927611d1323cd14ca97653db2548df5312792f51cedc3e052ca3",
       "preferredReadingSha256": null,
       "referenceUrls": ["https://sunnah.com/bukhari:799"]
+    },
+    {
+      "id": "complete-umrah-comprehensive-dua-ibnmajah-3846",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir",
+          "unitId": "p-15",
+          "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-37",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "ibnmajah:3846",
+      "primaryArabicSha256": "be7b406915ddab9b0c3bf45ca4d5bc87c919e4ac07c06e53a3d29393fe440d25",
+      "preferredReadingSha256": "fc36eb87bb22f5cd290f9fb78091740d36bb449c4ce5fb32384178483bf59eb5",
+      "referenceUrls": ["https://sunnah.com/ibnmajah:3846"]
+    },
+    {
+      "id": "complete-umrah-travel-muslim-1342",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir",
+          "unitId": "p-5",
+          "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-15",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "muslim:1342",
+      "primaryArabicSha256": "318b0eb21518fdb7519454995cdbcb131454056387b40bd6fa8fe9a97ab874da",
+      "preferredReadingSha256": "39fe3252389defd072a19804c13191c51a63f11f4f2dcde7f9f47f926034163a",
+      "referenceUrls": ["https://sunnah.com/muslim:1342"]
+    },
+    {
+      "id": "complete-umrah-safa-muslim-1218a",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir",
+          "unitId": "p-9",
+          "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+        }
+      ],
+      "primarySourceId": "muslim:1218a",
+      "primaryArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26",
+      "preferredReadingSha256": "f5cddd9e96888902c973e58610931a50974fc3b8acc886bf26bb685aa72925b8",
+      "referenceUrls": ["https://sunnah.com/muslim:1218a"]
+    },
+    {
+      "id": "umrah-safa-begin-muslim-1218a",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir",
+          "unitId": "p-9",
+          "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-99",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "muslim:1218a",
+      "primaryArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26",
+      "preferredReadingSha256": "0ce17d772241b32c4ee6371e0dce8cbeef6f33b423641eed99ac9c7bcbbb51cf",
+      "referenceUrls": ["https://sunnah.com/muslim:1218a"]
+    },
+    {
+      "id": "wird-back-cover-raising-station",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-137",
+          "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+        }
+      ],
+      "primarySourceId": "wird-original:137",
+      "primaryArabicSha256": "f435f47a2170b0872a969f5a8cdfa120ce4f88defed2df6173012addee649ff0",
+      "preferredReadingSha256": "6c8eaddb37b0a68efb72aafc3ff6dfe8d456c7bdf3960c3d3a2d1c776195c79b",
+      "referenceUrls": [
+        "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
+      ]
+    },
+    {
+      "id": "wird-back-cover-turning-to-allah",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-137",
+          "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+        }
+      ],
+      "primarySourceId": "wird-original:137",
+      "primaryArabicSha256": "f435f47a2170b0872a969f5a8cdfa120ce4f88defed2df6173012addee649ff0",
+      "preferredReadingSha256": "2d14ed7bdf07d3b598d90ff14c4a1e073cfaaefe60b77a7aea231da4f23eda26",
+      "referenceUrls": [
+        "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
+      ]
+    },
+    {
+      "id": "wird-back-cover-contentment",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-137",
+          "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+        }
+      ],
+      "primarySourceId": "wird-original:137",
+      "primaryArabicSha256": "f435f47a2170b0872a969f5a8cdfa120ce4f88defed2df6173012addee649ff0",
+      "preferredReadingSha256": "63a7e0952b4c185518ac4b99f2989015bffbc4e0fe865d54f4fac9b7ca0dad18",
+      "referenceUrls": [
+        "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
+      ]
     }
   ]
 }

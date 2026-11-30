@@ -7,17 +7,30 @@ import { FONT_CACHE_NAME, MUSHAF_CACHE_NAME, getMushafPageUrl, getQcfFontUrl } f
 const pageBytes = readFileSync("public/data/mushaf/1.json", "utf8");
 const fontBytes = new Uint8Array(readFileSync("public/fonts/qcf-v2/2026-10-11/p42.woff2"));
 function installCaches() {
-  const stores = new Map<string, Map<string, Response>>();
+  // Cache.put consumes the body; Cache.match returns an independent response.
+  // Holding unconsumed Node Response.clone tees for 1,208 assets retains streams
+  // and MessagePorts, making the full coverage run time out under contention.
+  type StoredResponse = { bytes: ArrayBuffer; status: number; headers: Headers };
+  const stores = new Map<string, Map<string, StoredResponse>>();
   const open = vi.fn(async (name: string) => {
-    const entries = stores.get(name) ?? new Map<string, Response>();
+    const entries = stores.get(name) ?? new Map<string, StoredResponse>();
     stores.set(name, entries);
     const key = (url: RequestInfo | URL) =>
       new URL(url instanceof Request ? url.url : String(url), window.location.href).href;
     return {
       keys: async () => [...entries.keys()].map((url) => new Request(url)),
-      match: async (url: RequestInfo | URL) => entries.get(key(url))?.clone(),
+      match: async (url: RequestInfo | URL) => {
+        const stored = entries.get(key(url));
+        return stored
+          ? new Response(stored.bytes.slice(0), { status: stored.status, headers: stored.headers })
+          : undefined;
+      },
       put: vi.fn(async (url: RequestInfo | URL, response: Response) => {
-        entries.set(key(url), response.clone());
+        entries.set(key(url), {
+          bytes: await response.arrayBuffer(),
+          status: response.status,
+          headers: new Headers(response.headers),
+        });
       }),
       delete: vi.fn(async (url: RequestInfo | URL) => entries.delete(key(url))),
     };
@@ -37,6 +50,20 @@ afterEach(() => {
 });
 
 describe("mushafOfflineCache", () => {
+  it("models consumed cache writes and independent, repeatable cache reads", async () => {
+    const { open } = installCaches();
+    const cache = await open(MUSHAF_CACHE_NAME);
+    const response = new Response(pageBytes, { headers: { "content-type": "application/json" } });
+    await cache.put(getMushafPageUrl(1), response);
+    expect(response.bodyUsed).toBe(true);
+    const first = await cache.match(getMushafPageUrl(1));
+    const second = await cache.match(getMushafPageUrl(1));
+    expect(first).not.toBe(second);
+    expect(await first!.text()).toBe(pageBytes);
+    expect(second!.bodyUsed).toBe(false);
+    expect(second!.headers.get("content-type")).toBe("application/json");
+    expect(await second!.text()).toBe(pageBytes);
+  });
   it("downloads only selected pages and fonts, deduplicates the range, and rejects invalid input before fetching", async () => {
     const { stores } = installCaches();
     const fetchMock = vi.fn(

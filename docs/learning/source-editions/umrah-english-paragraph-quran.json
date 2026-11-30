@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "scope": "English authoring bindings for the source basmalah and the repeated Quran quotation split across original pp98–99. Source Arabic paragraphs and original PDFs remain unchanged. This does not alter the separate Arabic inline-rendering register or grant independent acceptance.",
+  "entries": [
+    {
+      "page": 8,
+      "blockIndex": 0,
+      "field": "text",
+      "ranges": [["1:1", 1, 4]],
+      "sourceTextSha256": "eb317ec70efb73776e898083ed3741ebbc35bed5921c286bee0be5d45881576b"
+    },
+    {
+      "page": 98,
+      "blockIndex": 9,
+      "field": "text",
+      "ranges": [["2:158", 1, 4]],
+      "sourceTextSha256": "e6f0e7b5810fc8abb0ede1959de6bdac8f5763fbe763838ce45be78150be1d0e"
+    },
+    {
+      "page": 99,
+      "blockIndex": 0,
+      "field": "text",
+      "ranges": [["2:158", 5, 6]],
+      "sourceTextSha256": "1e535a9ac97ed42120745c48ed96d3c930ff652e3c0ac11f8631feb7e321ea32"
+    }
+  ]
+}

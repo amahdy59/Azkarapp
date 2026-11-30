@@ -1,0 +1,103 @@
+/* Derived editions only: preserve the source text and its reading order. */
+.pdf-corrected-edition .page {
+  padding-inline: 11mm;
+  gap: 3.5mm;
+}
+.pdf-corrected-edition .book-flow {
+  gap: 3.5mm !important;
+}
+.pdf-corrected-edition .dua-card,
+.pdf-corrected-edition .hadith-card,
+.pdf-corrected-edition .section-box,
+.pdf-corrected-edition .intro-card-luxury {
+  padding: 4mm 4.5mm !important;
+  border-inline-start-width: 1px;
+  border-radius: 2mm;
+  gap: 2mm;
+}
+.pdf-corrected-edition .dua-card-header {
+  align-items: center;
+  margin-block-end: 1.2mm;
+}
+.pdf-corrected-edition .dua-num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7mm;
+  min-height: 6mm;
+  padding: 0.4mm 1.6mm;
+  font-variant-numeric: tabular-nums;
+}
+.pdf-corrected-edition .chapter-banner {
+  padding-block: 2mm 1mm;
+  break-after: avoid;
+}
+.pdf-corrected-edition .chapter-title {
+  font-size: 14pt !important;
+  line-height: 1.6 !important;
+}
+.pdf-corrected-edition .page .takhrij-inline,
+.pdf-corrected-edition .page .takhrij,
+.pdf-corrected-edition .page .takhrij-micro,
+.pdf-corrected-edition .page .ayah-ref,
+.pdf-corrected-edition .page .ayah-ref-inline {
+  display: block;
+  width: 100%;
+  margin-block: 2.2mm 0;
+  padding: 1.5mm 0 0 !important;
+  border: 0 !important;
+  border-block-start: 1px solid var(--book-line) !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--book-muted) !important;
+  text-align: start;
+  font-size: 8.5pt !important;
+  line-height: 1.7;
+}
+.pdf-corrected-edition .corrected-source-references {
+  margin-block: 0;
+  padding: 3mm 4mm;
+  border: 0;
+  border-inline-start: 2px solid var(--book-line, #d9cbb2);
+  border-radius: 1mm;
+  background: var(--book-soft, #f3ecde);
+  color: var(--book-ink, #231f19);
+  font-family: PublicationArabic, sans-serif;
+  text-align: start;
+  break-inside: avoid;
+}
+.pdf-corrected-edition .corrected-source-references h3 {
+  margin: 0 0 1mm;
+  color: var(--book-muted, inherit);
+  font-size: 9pt;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.pdf-corrected-edition .corrected-source-references p {
+  margin: 0;
+  font-size: 8.5pt;
+  line-height: 1.8;
+}
+.pdf-corrected-edition .corrected-source-references p + p {
+  margin-block-start: 1mm;
+}
+.pdf-corrected-edition .corrected-source-references a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.pdf-corrected-edition .narrator-line {
+  margin-block: 2mm 1mm;
+  color: var(--book-muted);
+}
+@media screen and (max-width: 600px) {
+  .pdf-corrected-edition .page {
+    padding-inline: 16px;
+  }
+  .pdf-corrected-edition .corrected-source-references {
+    padding: 12px 14px;
+  }
+  .pdf-corrected-edition .corrected-source-references h3,
+  .pdf-corrected-edition .corrected-source-references p {
+    font-size: calc(14px * var(--book-size, 1));
+  }
+}

@@ -100,9 +100,9 @@ describe("verified learning downloads", () => {
   it("rejects a withheld production edition before loading or saving any asset", async () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
-    const unavailable = learningEditions("en").find((edition) => edition.language === "en") ?? {
+    const unavailable = {
       ...resource,
-      id: "dalil-al-mutamir" as const,
+      id: "al-mukhtar" as const,
       language: "en" as const,
     };
     await expect(loadLearningPack(unavailable)).rejects.toThrow("unavailable");

@@ -11,7 +11,7 @@ describe("available-book source audit", () => {
     expect(new Set(current.units.map((unit) => `${unit.book}:${unit.language}:${unit.unitId}`)).size).toBe(233);
     expect(current.originals.map((original) => original.pages)).toEqual([64, 137, 138]);
     expect(current.completion).toBe("incomplete-source-reconciliation");
-    expect(current.publication).toBe("held");
+    expect(current.publication).toBe("owner-authorized-after-required-checks");
     expect(current.units.every((unit) => unit.independentReview === "pending")).toBe(true);
     const umrah = current.units.filter((unit) => unit.book === "dalil-al-mutamir");
     expect(umrah).toHaveLength(32);

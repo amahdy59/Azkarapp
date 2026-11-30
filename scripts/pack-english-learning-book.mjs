@@ -124,6 +124,9 @@ export async function extractEnglishLearningBook(edition, storeAsset) {
 }
 
 export async function packEnglishLearningBook(storeAsset) {
+  const previous = JSON.parse(await fs.readFile(path.resolve("src/app/learning/catalogue.json"), "utf8")).find(
+    (item) => item.id === "dalil-al-mutamir" && item.language === "en",
+  );
   await buildEnglishEditions();
   const edition = await resolveEnglishEdition("english-umrah.json");
   const { units, contents, images } = await extractEnglishLearningBook(edition, storeAsset);
@@ -139,6 +142,10 @@ export async function packEnglishLearningBook(storeAsset) {
       "application/pdf",
       "pdf",
     );
+  const prior = [previous?.pack, ...(previous?.previousPacks ?? [])].filter(
+    (asset) => asset && asset.sha256 !== pack.sha256,
+  );
+  const previousPacks = [...new Map(prior.map((asset) => [asset.sha256, asset])).values()];
   const authoring = await fs.readFile(path.resolve("docs/learning/english-umrah.json"));
   await fs.writeFile(
     path.resolve("docs/learning/english-export-manifest.json"),
@@ -163,6 +170,7 @@ export async function packEnglishLearningBook(storeAsset) {
     title: edition.title,
     author: edition.author,
     pack,
+    ...(previousPacks.length ? { previousPacks } : {}),
     images,
     pdfs,
   };

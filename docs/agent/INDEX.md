@@ -2,7 +2,7 @@
 
 ## Active phase
 
-[Consolidated release and unfinished-work audit](phases/CONSOLIDATED_RELEASE_2026_11_30.md) is the current owner-authorized phase: consolidate the main-checkout batch with already-deployed fixes, push through intact gates, verify exact-commit Quality/Pages/production and report unfinished work. This supersedes the historical local-only publication holds below, without activating review-only content or claiming human/device acceptance. See the [remaining-work ledger](REMAINING_WORK_2026_11_30.md) and [release report](reports/CONSOLIDATED_RELEASE_2026_11_30_REPORT.md). The separate dirty prayer/ablution prototype is preserved and inventoried independently.
+[Books, translations and worship lessons](phases/BOOKS_LESSONS_AUDIT_2026_11_30.md) is the owner's priority in this isolated checkout. Complete source comparison, source-bound corrections and missing translations; preserve the separate prayer/ablution prototype. The owner accepts full-source Umrah as the eventual main edition, a separately labelled abridgement, attributed fiqh and complete verified supplications, and chooses personal review after publication. Actual source/quality checks remain mandatory; independent acceptance is never inferred. The preceding [release and unfinished-work audit](phases/CONSOLIDATED_RELEASE_2026_11_30.md) remains historical release evidence, not this checkout's task.
 
 ## Consolidated feature checkpoints
 

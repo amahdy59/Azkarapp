@@ -25,13 +25,14 @@ const words = umrahSourceWords();
 const visit = (nodes) => nodes.flatMap((node) => (typeof node === "string" ? [] : [node, ...visit(node.children)]));
 
 describe("complete local Umrah review edition", () => {
-  it("uses an independent review-only identity and preserves the existing adaptation catalogue", () => {
+  it("uses a separate owner-published source identity and preserves the existing adaptation catalogue", () => {
+    expect(manifest.status).toBe("owner-authorized-draft-independent-review-pending");
     expect(resource).toMatchObject({
       id: "dalil-al-mutamir-full",
       language: "ar",
       status: "draft-for-review",
-      reviewOnly: true,
     });
+    expect(resource.reviewOnly).toBeUndefined();
     expect(pack.resourceId).toBe(resource.id);
     const legacy = read("src/app/learning/catalogue.json");
     expect(legacy).toHaveLength(4);

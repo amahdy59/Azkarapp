@@ -15,6 +15,9 @@ const ids: LearningEditionId[] = [
   "al-wird-an-nabawi",
   "dalil-al-mutamir:en",
   "dalil-al-mutamir-full",
+  "al-mukhtar:en",
+  "al-wird-an-nabawi:en",
+  "dalil-al-mutamir-full:en",
 ];
 const validUnit = (id: unknown): id is string => typeof id === "string" && /^p-[1-9]\d{0,3}$/.test(id);
 
@@ -28,9 +31,7 @@ export function normalizeLearningState(value: unknown): LearningState {
     result[id] = {
       bookmarks: Array.isArray(bookmarks) ? [...new Set(bookmarks.filter(validUnit))].slice(0, 1000) : [],
       ...(typeof lastReadAt === "number" && Number.isSafeInteger(lastReadAt) && lastReadAt > 0 ? { lastReadAt } : {}),
-      ...(id === "dalil-al-mutamir" && (contentLanguage === "ar" || contentLanguage === "en")
-        ? { contentLanguage }
-        : {}),
+      ...(!id.endsWith(":en") && (contentLanguage === "ar" || contentLanguage === "en") ? { contentLanguage } : {}),
       ...(position && validUnit(position.unitId) && Number.isFinite(position.offset)
         ? { position: { unitId: position.unitId, offset: Math.max(0, Math.min(1, position.offset)) } }
         : {}),
