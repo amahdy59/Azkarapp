@@ -1,3 +1,11 @@
+## Continued source and current-reader audit — 2026-11-30
+
+The continuation restores 62 remaining Wird body pages against original PDF images, including complete chains, alternate versions, glossary order, prayer conditions and counts. All 133 non-divider/non-contents source pages now have explicit source-restoration records; this is source fidelity, not complete primary-reference acceptance. Original PDFs and historical packs remain immutable.
+
+The reader now has 98 sourced findings, 166 fingerprinted edits and 130 unique Info-note bindings. The primary ledger has 110 scoped checks. Four full-source Umrah quotations use bounded primary-source replacements while retaining surrounding compiler guidance. `audit-current-book-readings.mjs` independently projects the actual reader corrections over all 371 units in five editions and inventories their paragraphs against archived primary displays. Its unit regression compares that projection with the actual runtime; matching words never imply acceptance of attribution, grades, repetition, fiqh or translations. Historical source-text comparisons remain separate.
+
+All three affected source PDF appearances were rebuilt. They remain faithful source exports, distinct from the reader's annotated primary corrections. Complete corrected-reader PDF exports and translation work in the separately active books/lessons checkout are not silently imported. Lesson narration remains a separate unfinished production/review scope; no audiobook is introduced by this reference audit.
+
 ## Complete-source Umrah review — local 2026-11-29
 
 The separate dalil-al-mutamir-full Arabic review edition covers all 138 original source pages with its own route, normalized device-only bookmarks/position and offline identity. Existing Arabic/English adaptation records and immutable assets remain unchanged. Its reviewOnly flag withholds it from ordinary production before content, download or position hooks mount; previously cached withheld files remain removable.

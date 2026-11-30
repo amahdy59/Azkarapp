@@ -1,5 +1,7 @@
 # Audio testing and QA
 
+At narrow player widths and enlarged text, the seek range occupies a full row below timestamps and recovery controls. Verify both RTL/LTR, long Quran durations, keyboard seeking, queue dismissal/focus recovery and a range width greater than 44px. The existing `audio-track-sync` transport matrix retains these assertions and captures the narrow timeline. Concurrent local browser runs must reserve distinct `E2E_PORT` values; the browser server now keeps a separate `output/browser-build-<port>` snapshot so one build cannot delete another active run's chunks.
+
 Run:
 
 ```sh

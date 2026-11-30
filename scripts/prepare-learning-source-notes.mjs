@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
-import { gunzipSync, gzipSync } from "node:zlib";
+import { gunzipSync } from "node:zlib";
+import { packLearningEditorialData } from "./pack-learning-editorial-data.mjs";
 import { pathToFileURL } from "node:url";
 import { format, resolveConfig } from "prettier";
 import { normalizePrimaryWords } from "./compare-book-primary-passages.mjs";
@@ -52,6 +53,26 @@ export function primaryArabicExcerpt(source, preferred) {
   const index = words.findIndex((_, start) => target.every((word, offset) => words[start + offset]?.text === word));
   if (index < 0) throw new Error("Preferred reading is not a complete sequence in its primary source");
   return source.slice(words[index].start, words[index + target.length - 1].end);
+}
+
+/** Replace only an identified quotation while preserving its surrounding author commentary. */
+export function verifyPrimaryReadingReplacement(source, reading, edit) {
+  const span = edit.sourceSpan;
+  const replacement = span?.replacement ?? edit.after;
+  if (!reading || primaryArabicExcerpt(source, replacement) !== replacement || !reading.includes(replacement))
+    throw new Error("Correction must use the exact identified primary reading");
+  if (span) {
+    if (
+      !Number.isInteger(span.start) ||
+      !Number.isInteger(span.end) ||
+      span.start < 0 ||
+      span.end <= span.start ||
+      span.end > edit.before.length ||
+      edit.before.slice(span.start, span.end) !== span.before ||
+      edit.after !== edit.before.slice(0, span.start) + replacement + edit.before.slice(span.end)
+    )
+      throw new Error("Changed quotation span or surrounding commentary");
+  }
 }
 
 export function buildLearningSourceNotes() {
@@ -149,13 +170,8 @@ export function buildLearningSourceNotes() {
       if (nodeText(node) !== edit.before || hash(edit.before) !== edit.beforeSha256)
         throw new Error("Changed original correction target");
       if (!edit.sourceIds.every((id) => copy.sourceIds.includes(id))) throw new Error("Missing correction source");
-      if (
-        !edit.id.endsWith("/citation") &&
-        (!reading ||
-          primaryArabicExcerpt(source.arabicWithChain, edit.after) !== edit.after ||
-          !reading.includes(edit.after))
-      )
-        throw new Error("Correction must use the exact identified primary reading");
+      if (edit.sourceSpan || !edit.id.endsWith("/citation"))
+        verifyPrimaryReadingReplacement(source.arabicWithChain, reading, edit);
     }
     const bindings = [
       ...new Map(
@@ -276,24 +292,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     fs.writeFileSync(file, await format(JSON.stringify(value), { ...(await resolveConfig(file)), filepath: file }));
   fs.writeFileSync(
     editorialDataRuntimePath,
-    gzipSync(
-      JSON.stringify({
-        notes: result.notes,
-        corrections: {
-          resources: result.corrections.resources.map(([id, digest, edits]) => [
-            id,
-            digest,
-            edits.map(([unit, path, words, ...tail]) => [
-              unit,
-              path,
-              words.map((index) => result.corrections.words[index]).join(" "),
-              ...tail,
-            ]),
+    packLearningEditorialData({
+      notes: result.notes,
+      corrections: {
+        resources: result.corrections.resources.map(([id, digest, edits]) => [
+          id,
+          digest,
+          edits.map(([unit, path, words, ...tail]) => [
+            unit,
+            path,
+            words.map((index) => result.corrections.words[index]).join(" "),
+            ...tail,
           ]),
-        },
-      }),
-      { level: 9 },
-    ),
+        ]),
+      },
+    }),
   );
   console.log(
     `${result.notes.length} sourced annotations; ${result.notes.reduce((sum, note) => sum + note.bindings.length, 0)} exact edition/unit bindings`,

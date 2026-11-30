@@ -3,9 +3,10 @@ import { gunzipSync } from "node:zlib";
 import { DecompressionStream } from "node:stream/web";
 import { expect, it, vi } from "vitest";
 import { loadLearningEditorialData } from "./editorialData";
+import { decodeLearningEditorialData } from "./editorialCodec";
 
 const bytes = fs.readFileSync("src/app/learning/editorialData.runtime.bin");
-const expected = JSON.parse(gunzipSync(bytes).toString());
+const expected = decodeLearningEditorialData(gunzipSync(bytes));
 
 it("decodes every precached source note and exact correction and shares concurrent work", async () => {
   vi.stubGlobal("DecompressionStream", DecompressionStream);

@@ -28,7 +28,7 @@ describe("all-three-book reference coverage", () => {
     ).toBe(true);
     expect(current.books[1].pages[0].printedPage).toBe(0);
     expect(current.completion).toMatch(/^incomplete-/);
-    expect(current.primaryReferenceSubset.checks).toBe(96);
+    expect(current.primaryReferenceSubset.checks).toBe(110);
     expect(current.books[0].pages[9].primaryReferenceChecks).toContain("distress-primary-wording");
     expect(current.books[1].pages[112].primaryReferenceChecks).toContain("distress-primary-wording");
     expect(current.books[2].pages[105].primaryReferenceChecks).toContain("distress-primary-wording");

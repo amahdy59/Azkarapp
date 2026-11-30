@@ -1,3 +1,9 @@
+## Continue the book-reference accuracy audit — 2026-11-30
+
+After the pre-existing CI failure is disclosed, the owner explicitly chooses **Include the audio repair and release verification**. Include the narrow seek-control layout repair and continue the full exact-commit release cycle, preserving all assertions and source/recording identities.
+
+The owner instructs continuing the audit, completing the work and fixing findings. Continue exact source-backed repairs through the established authoring and atomic reader boundaries. Preserve originals, saved identities and the independently active books/lessons checkout. This request is not evidence that all references, translations or narration are already complete; record remaining scope and actual test results. Do not generate or publish review-only teaching media by inferring acceptance from a book correction.
+
 ## Consolidate, push and verify deployment — 2026-11-30
 
 The owner explicitly selects **Preserve separately and report remaining work** for the unfinished prayer/ablution learning prototype in codex/learn-worship. Its dirty files are outside this main release and remain untouched.

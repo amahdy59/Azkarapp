@@ -6,7 +6,7 @@
   "inputs": [
     {
       "file": "docs/learning/audit/primary-passage-comparison-2026-11-29.json",
-      "sha256": "2b3787084f642c18fd4f95520de3dd9a2d02f8e64c72f9cb484a93c377845af6"
+      "sha256": "e1c265ba6af51e0ca54835f931adaadc6e94fd1e83b38e53cf665097b87616a9"
     },
     {
       "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
@@ -14,7 +14,7 @@
     },
     {
       "file": "docs/learning/audit/primary-reference-checks-2026-11-29.json",
-      "sha256": "32d91df4772ee9fcb29984379979834dc14252ac988e339b6a6c14dc60d66bd8"
+      "sha256": "2aaac22d9bea435fef6d2157602488c2a3bd978001d6d6a29f079884d69f21f1"
     },
     {
       "file": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
@@ -28,12 +28,13 @@
       "runtimeApplied": false,
       "originals": [
         {
-          "passageId": "al-wird-an-nabawi:quote-93",
+          "passageId": "al-wird-an-nabawi:quote-175",
           "book": "al-wird-an-nabawi",
           "pdfPages": [113, 114],
           "text": "لَا إِلَهَ إِلَّا اللَّهُ الْعَلِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ رَبُّ الْعَرْشِ الْكَرِيمُ",
           "textSha256": "5bc8fa4d37152b0c56d9af370129e49c2ba16510ddf5f63fa0f9a177d74e1b68",
-          "printedReferences": []
+          "printedReferences": [],
+          "previousPassageId": "al-wird-an-nabawi:quote-93"
         }
       ],
       "preferredReading": {

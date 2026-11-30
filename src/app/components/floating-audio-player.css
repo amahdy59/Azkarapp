@@ -569,6 +569,31 @@ html[data-mushaf-focus="true"] .floating-audio-player {
   min-width: 3.5em;
   white-space: nowrap;
 }
+/* Long timestamps and recovery controls must not squeeze the seek target. */
+@container audio-surface (max-width: 24rem) {
+  .audio-seek-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .audio-seek-row > span:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .audio-seek-row > span:last-of-type {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: end;
+  }
+  .audio-seek-row .audio-desk-recovery {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .audio-seek-control {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-inline-size: 44px;
+  }
+}
 [data-testid="audio-reciter-select"] {
   height: auto;
   min-height: 2.75rem;

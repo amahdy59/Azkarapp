@@ -1,5 +1,11 @@
 # Content authoring guide
 
+## Exact primary quotation spans — 2026-11-30
+
+A reading correction may supply `sourceSpan` with bounded `start`/`end` offsets, the exact original `before` substring and the exact primary `replacement`. The authoring validator requires that replacement in the archived primary Arabic display and the matching source note. The final paragraph must equal its untouched prefix, replacement and untouched suffix. This preserves compiler guidance, quotation marks and references around a corrected quotation. Full paragraph/pack fingerprints and atomic runtime matching still apply; a span grants no acceptance of surrounding fiqh, attribution or other references.
+
+The generated editorial asset uses versioned gzip data with an exact Unicode alphabet and compact, interleaved note/edit tuples. Its decoder restores the same notes, references, edition fingerprints and original correction order; authoring and evidence JSON stay unchanged. Round-trip tests compare every generated field with authoring output and the current-reader projection with actual runtime behavior. The bundled asset is precached and shares the existing failed-load retry boundary. Never hand-edit the binary or discard source text to satisfy a bundle ceiling.
+
 ## Full English authoring and original-source reconciliation — 2026-11-25
 
 The owner approves the three English samples, requires Arabic Quran beside attributed English meanings, and identifies the three supplied original references as authoritative for both languages. The [source ledger](learning/SOURCE_REVIEW_2026_11_25.md) records confirmed substitutions, missing/merged numbered entries and broken narration boundaries in earlier book extraction. Treat these as separately traceable content corrections; neither polished presentation nor extraction fidelity establishes agreement with the printed original. The current English Umrah draft covers only the available 16-page adaptation. Source restoration and full Al-Mukhtar/Wird translation remain ongoing, with independent review pending. Preserve the accepted Quran sample boundaries and keep unfinished language coverage out of the app catalogue.

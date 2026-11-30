@@ -2922,6 +2922,346 @@
         "sourceIds": ["muslim:975"],
         "archivedPrimaryFile": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json"
       }
+    },
+    {
+      "id": "wird-night-awakening-complete-bukhari",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [50],
+          "result": "printed-omission-corrected-in-current-reader"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1154",
+          "url": "https://sunnah.com/bukhari:1154"
+        }
+      ],
+      "finding": "Restores وصلى from Bukhari 1154: acceptance concerns ablution followed by prayer, not ablution alone. The original scan is preserved.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-night-awakening-complete-bukhari",
+      "sourceNoteSha256": "431f67225e4ce696066d7e262b63616ab1909575fe97d8c53f2c67e779718ab3",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-wudu-primary-reference",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [53],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "234a",
+          "url": "https://sunnah.com/muslim:234a"
+        }
+      ],
+      "finding": "Matching route: Muslim 234a. Retains both testimonies and the eight-gate promise without adding a repetition.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-wudu-primary-reference",
+      "sourceNoteSha256": "dacd8ae1c84995664b6130d8ace32921eed8d7a8cf77f0d8e1a07577d23ebca3",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-leaving-home-identified-routes",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [55, 56],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "5095",
+          "url": "https://sunnah.com/abudawud:5095"
+        },
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "5094",
+          "url": "https://sunnah.com/abudawud:5094"
+        }
+      ],
+      "finding": "The first remembrance is Abu Dawud 5095; Umm Salamah’s prayer continues on the next page and is 5094. Al-Albani grades both sahih. They remain separate reports.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-leaving-home-identified-routes",
+      "sourceNoteSha256": "1973bfde26c0ce66ebcd80dc1b8c39499b539e6ec442db67ee14deb93549878d",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-clothing-companion-boundary",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [57],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "4020",
+          "url": "https://sunnah.com/abudawud:4020"
+        }
+      ],
+      "finding": "The garment prayer is Abu Dawud 4020. Abu Nadrah attributes تبلي ويخلف الله to the Companions; it is not merged into the Prophet’s words.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-clothing-companion-boundary",
+      "sourceNoteSha256": "d2f8becb28eb23a1423946395d804248f023c5051088b98a5190de6bdf41b221",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-mosque-narrator-alternative",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [61, 62],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "713a",
+          "url": "https://sunnah.com/muslim:713a"
+        },
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "466",
+          "url": "https://sunnah.com/abudawud:466"
+        }
+      ],
+      "finding": "Muslim 713a retains the narrator’s uncertainty: Abu Humayd or Abu Usayd. The following refuge prayer is a separate report, Abu Dawud 466, graded sahih by Al-Albani.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-mosque-narrator-alternative",
+      "sourceNoteSha256": "23d95cbc8f0dc4caabc1d38baaf2015858e0410fdce449997a21b9cfa00524fa",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-opening-umar-companion-report",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [70],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "399c",
+          "url": "https://sunnah.com/muslim:399c"
+        }
+      ],
+      "finding": "Muslim 399c reports Umar’s practice; this route is not a statement attributed directly to the Prophet. The compiler’s separate Abd al-Razzaq citation is not authenticated by that reference.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-opening-umar-companion-report",
+      "sourceNoteSha256": "f50765f3c6f35b4b425bd7e6aa6c836ac438802bfa8cd45dbf7d824ec4e2fb7f",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-between-prostrations-route-boundary",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [83],
+          "result": "compiler-aggregate-qualified-not-a-single-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "850",
+          "url": "https://sunnah.com/abudawud:850"
+        },
+        {
+          "collection": "Jami at-Tirmidhi",
+          "number": "284",
+          "url": "https://sunnah.com/tirmidhi:284"
+        },
+        {
+          "collection": "Sunan Ibn Majah",
+          "number": "898",
+          "url": "https://sunnah.com/ibnmajah:898"
+        }
+      ],
+      "finding": "The eight-word compilation is not a single narration. Al-Albani grades Abu Dawud 850 hasan; the displayed Darussalam grades for Tirmidhi 284 and Ibn Majah 898 are da’if. Assessments remain attributed, without claiming consensus.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-between-prostrations-route-boundary",
+      "sourceNoteSha256": "414b5e63a8a8ed19ee6fb6c718396ae4ac253016708b91e88895106b57a513e8",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-pain-three-and-seven",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [109],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2202",
+          "url": "https://sunnah.com/muslim:2202"
+        }
+      ],
+      "finding": "Muslim 2202 specifies placing the hand on the painful area, saying the basmalah three times and the refuge prayer seven times. The two counts remain separate.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-pain-three-and-seven",
+      "sourceNoteSha256": "f027c3f5616774d0bbf75b3e5e47d817e410ae2aae9ab4ae97e0f523fc0f948a",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-funeral-faith-islam-route",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [129],
+          "result": "identified-matching-primary-route"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan Abi Dawud",
+          "number": "3201",
+          "url": "https://sunnah.com/abudawud:3201"
+        }
+      ],
+      "finding": "Abu Dawud 3201 uses iman for those kept alive and Islam for those taken in death. These words are not reversed to merge routes. This reference identifies the matching route only.",
+      "scope": "Identified route and stated finding only; other printed joint-source legs, compiler commentary and vowels are not automatically accepted.",
+      "sourceNoteId": "wird-funeral-faith-islam-route",
+      "sourceNoteSha256": "eb40b69e972e82adc8fc1738d17516b9de3a0dbbe41134cf1e7e40f2d0ef7206",
+      "independentReview": "pending"
+    },
+    {
+      "id": "wird-istikhara-primary-continuation",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "al-wird-an-nabawi",
+          "pdfPages": [123, 124],
+          "result": "printed-omission-corrected-in-current-reader"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "1166",
+          "url": "https://sunnah.com/bukhari:1166"
+        }
+      ],
+      "finding": "Retains the source page boundary and narrator alternatives. The printed Wird ending ثم أرضني omits به; the current-reader correction restores the exact Bukhari 1166 continuation without changing the source transcription or original PDF.",
+      "scope": "Istikhara continuation only; not acceptance of every paragraph on either source page.",
+      "independentReview": "pending"
+    },
+    {
+      "id": "umrah-hajj-young-restore-nasai",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [10],
+          "result": "exact-primary-quotation-restored-with-surrounding-guidance-preserved"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sunan an-Nasai",
+          "number": "2626",
+          "url": "https://sunnah.com/nasai:2626"
+        }
+      ],
+      "finding": "Restores والصغير from Nasai 2626, retaining Abu Hurayrah’s attribution without combining another route.",
+      "scope": "Only the exact identified quotation; compiler guidance, fiqh and other references on the page are not automatically accepted.",
+      "sourceNoteId": "umrah-hajj-young-restore-nasai",
+      "sourceNoteSha256": "855f00423471c3f085049ce26891caa50210f4ba117a1dfd3a1d4cef2632f06a",
+      "independentReview": "pending"
+    },
+    {
+      "id": "umrah-rights-intact-bukhari",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [13],
+          "result": "exact-primary-quotation-restored-with-surrounding-guidance-preserved"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih al-Bukhari",
+          "number": "2449",
+          "url": "https://sunnah.com/bukhari:2449"
+        }
+      ],
+      "finding": "Uses Bukhari 2449’s wording inside the quotation instead of the compiler’s paraphrase, preserving the surrounding guidance.",
+      "scope": "Only the exact identified quotation; compiler guidance, fiqh and other references on the page are not automatically accepted.",
+      "sourceNoteId": "umrah-rights-intact-bukhari",
+      "sourceNoteSha256": "1883f9f1652edd8591648efe0c9317232423ff4a6e8029993c8bb6755e8aa15b",
+      "independentReview": "pending"
+    },
+    {
+      "id": "umrah-good-earnings-muslim-wording",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [13],
+          "result": "exact-primary-quotation-restored-with-surrounding-guidance-preserved"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "1015",
+          "url": "https://sunnah.com/muslim:1015"
+        }
+      ],
+      "finding": "The excerpt follows Muslim 1015. The reverential word تعالى is outside the wording of this particular primary excerpt.",
+      "scope": "Only the exact identified quotation; compiler guidance, fiqh and other references on the page are not automatically accepted.",
+      "sourceNoteId": "umrah-good-earnings-muslim-wording",
+      "sourceNoteSha256": "3b3d8422245bd64dc0216c3f3bde817afacb756d7115dc034bbaf9d626c1fd47",
+      "independentReview": "pending"
+    },
+    {
+      "id": "umrah-sincerity-intact-qudsi",
+      "checkedDate": "2026-11-30",
+      "books": [
+        {
+          "id": "dalil-al-mutamir-full",
+          "pdfPages": [14],
+          "result": "exact-primary-quotation-restored-with-surrounding-guidance-preserved"
+        }
+      ],
+      "references": [
+        {
+          "collection": "Sahih Muslim",
+          "number": "2985",
+          "url": "https://sunnah.com/muslim:2985"
+        }
+      ],
+      "finding": "Uses Muslim 2985’s order and تبارك وتعالى, preserving the compiler’s surrounding guidance.",
+      "scope": "Only the exact identified quotation; compiler guidance, fiqh and other references on the page are not automatically accepted.",
+      "sourceNoteId": "umrah-sincerity-intact-qudsi",
+      "sourceNoteSha256": "bbd72c8b897dc2ad0899ea7d29d06abbdc930238af04802c4c07139eb0afc90d",
+      "independentReview": "pending"
     }
   ],
   "acceleratedComparison": {

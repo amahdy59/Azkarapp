@@ -30,8 +30,8 @@ describe("bounded book primary-source comparison", () => {
   it("reproduces the complete artifact and binds every input without changing authoring text", () => {
     expect(buildPrimaryPassageComparison()).toEqual(comparison);
     for (const input of comparison.inputs) expect(hash(fs.readFileSync(input.file))).toBe(input.sha256);
-    expect(comparison.summary.passageOccurrences).toBe(624);
-    expect(comparison.summary.distinctWordingGroups).toBe(530);
+    expect(comparison.summary.passageOccurrences).toBe(673);
+    expect(comparison.summary.distinctWordingGroups).toBe(570);
     expect(comparison.summary.fullyVerifiedBooks).toBe(0);
     expect(comparison.status).toBe("reproducible-wording-comparison-reference-audit-open");
     expect(new Set(comparison.passages.map((passage) => passage.id)).size).toBe(comparison.passages.length);
@@ -53,7 +53,13 @@ describe("bounded book primary-source comparison", () => {
     expect(
       comparison.passages.filter((entry) => entry.book === "al-mukhtar" && entry.kind === "quran-excerpt"),
     ).toHaveLength(49);
-    expect(comparison.passages.some((entry) => entry.kind === "unstructured-source-paragraph")).toBe(true);
+    // The remaining scrambled Wird paragraphs are now source-compared semantic paragraphs.
+    expect(comparison.passages.filter((entry) => entry.kind === "unstructured-source-paragraph")).toHaveLength(0);
+    expect(
+      comparison.passages.filter(
+        (entry) => entry.book === "al-wird-an-nabawi" && entry.kind === "explicit-quotation-candidate",
+      ),
+    ).toHaveLength(206);
     expect(comparison.passages.every((entry) => entry.referenceAcceptance === "not-inferred-from-wording-match")).toBe(
       true,
     );

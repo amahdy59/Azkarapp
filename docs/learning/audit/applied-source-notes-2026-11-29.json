@@ -10,7 +10,7 @@
     },
     {
       "file": "docs/learning/audit/preferred-reading-proposals-2026-11-29.json",
-      "sha256": "0a0c5970f341bdb73082a93576695f857ea734f2c7015efc6e0a024e2c45b0d0"
+      "sha256": "5f27364b14f28f77920e9883e3ca4cb79eb55c67160c7e97c60c581192620c51"
     },
     {
       "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
@@ -22,7 +22,7 @@
     },
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "8ba0b5cf04825cc1e0e31e8440fec258c0eb9c82ca50c238837584cdc5ca9aae"
+      "sha256": "85b0b3c6e2fbf911c915dfca70c059dab1090e14b7970c34688d6f3dfdfc76a9"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
@@ -30,15 +30,15 @@
     },
     {
       "file": "docs/learning/additional-source-notes-authoring.json",
-      "sha256": "9c27e34901d486f6356ca8b3f14cde5e981ef36a23f2dd11e7d2a20fdacf8f34"
+      "sha256": "ec039853ee3c49f3df0a722f6068c02dfcd2866452e904a864cc759b5ff0d874"
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
-      "sha256": "363a87a7df62cd6072ab1caf29865aadf4e9126fbc1613da59d39312da6cbe00"
+      "sha256": "d885dd50d58cdf5d78bb7df892542f6124f299b771be11614d3b768ead8af088"
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "e6d5999455e4f2d782eb2f35c47f8369d0032a7b692939e838db72e15f744506"
+      "sha256": "eabced7af5e90e259a4df924241b7abba487f9251d61c3a035962d2a43bc6ae5"
     }
   ],
   "notes": [
@@ -51,12 +51,12 @@
         {
           "resourceId": "al-wird-an-nabawi",
           "unitId": "p-113",
-          "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
         },
         {
           "resourceId": "al-wird-an-nabawi",
           "unitId": "p-114",
-          "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
         }
       ],
       "primarySourceId": "muslim:2730a",
@@ -529,6 +529,16 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-48",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-124",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-123",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
         }
       ],
       "primarySourceId": "bukhari:1166",
@@ -1626,6 +1636,241 @@
       "primaryArabicSha256": "8e76a3a121c7927611d1323cd14ca97653db2548df5312792f51cedc3e052ca3",
       "preferredReadingSha256": null,
       "referenceUrls": ["https://sunnah.com/bukhari:799"]
+    },
+    {
+      "id": "wird-night-awakening-complete-bukhari",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-50",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "bukhari:1154",
+      "primaryArabicSha256": "b3ceecbae989d93fa6415acc8f459bed04c866072dd2fc5494c2dd3d5aa4c565",
+      "preferredReadingSha256": "7e2897371a20d8b2da9473dbd97fb74f6aa26d8842046e0d7cb219dedd037d59",
+      "referenceUrls": ["https://sunnah.com/bukhari:1154"]
+    },
+    {
+      "id": "wird-wudu-primary-reference",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-53",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:234a",
+      "primaryArabicSha256": "8f2b3ae53d7121e54465449bd1c67bf05aec646c13a219c9e362f6f2d30f9ffc",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:234a"]
+    },
+    {
+      "id": "wird-leaving-home-identified-routes",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-55",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-56",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "abudawud:5095",
+      "primaryArabicSha256": "d55aa3a954efb77e36d045819ad1239b61b598e94194c6407a5bcc7eb7a9ff1c",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/abudawud:5095", "https://sunnah.com/abudawud:5094"]
+    },
+    {
+      "id": "wird-clothing-companion-boundary",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-57",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "abudawud:4020",
+      "primaryArabicSha256": "11e588a713a6e81e42db6fc06ad73af13b509e88c52f4d17ac17c4da5c23e43b",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/abudawud:4020"]
+    },
+    {
+      "id": "wird-mosque-narrator-alternative",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-61",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-62",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:713a",
+      "primaryArabicSha256": "b625b30ef863b72860054c184567f1de9e1e7fc7412246e26e0b87bd81e0de88",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:713a", "https://sunnah.com/abudawud:466"]
+    },
+    {
+      "id": "wird-opening-umar-companion-report",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-70",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:399c",
+      "primaryArabicSha256": "4b65d599306e43b72f66cbe0eae9eb1a48d7c077852e05bd53c6f7e8c4a7e28e",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:399c"]
+    },
+    {
+      "id": "wird-between-prostrations-route-boundary",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-83",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "abudawud:850",
+      "primaryArabicSha256": "3c3635a6cd0a719d7a310f4ff05c85a3590a19264651a4b75dc4e37182948f31",
+      "preferredReadingSha256": null,
+      "referenceUrls": [
+        "https://sunnah.com/abudawud:850",
+        "https://sunnah.com/tirmidhi:284",
+        "https://sunnah.com/ibnmajah:898"
+      ]
+    },
+    {
+      "id": "wird-pain-three-and-seven",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-109",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:2202",
+      "primaryArabicSha256": "b80d0bfa49852f607a88b07c004c75ec44514a271e56b47854613d70dea2df89",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:2202"]
+    },
+    {
+      "id": "wird-funeral-faith-islam-route",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-129",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "abudawud:3201",
+      "primaryArabicSha256": "4fc741a9d57948b256c0cc19374b90fd93304d6cd4e9af6e2c92ad6f69af7b6d",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/abudawud:3201"]
+    },
+    {
+      "id": "umrah-hajj-young-restore-nasai",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-10",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "nasai:2626",
+      "primaryArabicSha256": "f9331dd22d75552a3f439fdfbcfc87531af0ccb70d79a9042d396395346d880a",
+      "preferredReadingSha256": "cdc4a413dc41731784633e9407cb5d34df920a8a6bfac701c80ccbd5b918755e",
+      "referenceUrls": ["https://sunnah.com/nasai:2626"]
+    },
+    {
+      "id": "umrah-rights-intact-bukhari",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-13",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "bukhari:2449",
+      "primaryArabicSha256": "7d74876b87f38a8793b2c14aac8523aa66e0f26fb7144b201cd4bba8dafa948c",
+      "preferredReadingSha256": "d693177e232629ead4ef0e93f9771582e9163353e84036e405dfb21f41910474",
+      "referenceUrls": ["https://sunnah.com/bukhari:2449"]
+    },
+    {
+      "id": "umrah-good-earnings-muslim-wording",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-13",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "muslim:1015",
+      "primaryArabicSha256": "1f03102448dfe99f22edfb068949b514b3f0fb7d9d31ee775a9841279046337a",
+      "preferredReadingSha256": "861e15a763c10c4244b5f4d1ad365672570366ea91a4157ad42802edf6eb2bca",
+      "referenceUrls": ["https://sunnah.com/muslim:1015"]
+    },
+    {
+      "id": "umrah-sincerity-intact-qudsi",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-14",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "muslim:2985",
+      "primaryArabicSha256": "e1a172ee9aa1c44952e9526d3d82131d4b94b954416109c0ca2d021a123edfae",
+      "preferredReadingSha256": "be1fd0e297421679df944ab7a9e3e1b0537b4d62748d2329495655fbc39463df",
+      "referenceUrls": ["https://sunnah.com/muslim:2985"]
     }
   ]
 }

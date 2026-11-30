@@ -101,7 +101,7 @@
       }
     }
   ],
-  "adaptationAfterRestorationSha256": "a4d1a216403a7456eb83970afdaf977e4069ffcc90ce5c11f58be04596eb7b2f",
+  "adaptationAfterRestorationSha256": "b84c98c5531029e8f06353af8c9bb06ba6f2672639438c6ec1f78aceb9e0da72",
   "arabicRestorationLedger": "docs/learning/SOURCE_REPAIR_2026_11_27.md",
   "auditCheckpoint": {
     "previousAdaptationSha256": "d34dedc82521e456a1853c74cf9ed5279da4552b5a4b673c0731a1a5d7089c50",
@@ -148,5 +148,6 @@
   "graphicCheckpoint": {
     "previousSourceSha256": "c7cb1598a40eccf75a8e39e41873eb81311b467c674200595b5390572c537d2a",
     "reason": "Generated context figure at the source-confirmed bedtime opening on PDF p34 (printed p33). All English source override pages retain their exact recorded hashes."
-  }
+  },
+  "previousAdaptationAfterRestorationSha256": "a4d1a216403a7456eb83970afdaf977e4069ffcc90ce5c11f58be04596eb7b2f"
 }

@@ -5,6 +5,7 @@ import changes from "./readingCorrections.json";
 import notes from "./sourceNotes.json";
 import type { LearningEditorialData } from "./editorialData";
 import { applyLearningReadingCorrections } from "./readingCorrections";
+import { decodeLearningEditorialData } from "./editorialCodec";
 import type { LearningPack, LearningResource } from "./types";
 
 const sourceUrls = new Map<string, string>(
@@ -23,9 +24,9 @@ for (const file of ["primary-source-snapshots", "supplementary-primary-sources"]
 }
 
 const resource = (id: string, sha256: string) => ({ id, language: "ar", pack: { sha256 } }) as LearningResource;
-const editorial = JSON.parse(
-  gunzipSync(fs.readFileSync("src/app/learning/editorialData.runtime.bin")).toString(),
-) as LearningEditorialData;
+const editorial: LearningEditorialData = decodeLearningEditorialData(
+  gunzipSync(fs.readFileSync("src/app/learning/editorialData.runtime.bin")),
+);
 function load(id: string, sha256: string): LearningPack {
   const pack = JSON.parse(gunzipSync(fs.readFileSync(`docs/learning/assets/${sha256}.bin`)).toString()) as LearningPack;
   expect(pack.resourceId).toBe(id);
@@ -72,7 +73,9 @@ it("does not partially modify an edition when any source target has changed", ()
 it("retains complete primary passages across page boundaries, including restored istikhara and qunut clauses", () => {
   const findingIds = ["istikhara-restore-complete-bukhari", "qunut-intact-witr-route"];
   for (const id of findingIds) {
-    const edits = changes.changes.filter((change) => change.sourceNoteId === id && !change.id.endsWith("/citation"));
+    const edits = changes.changes.filter(
+      (change) => change.resourceId === "al-mukhtar" && change.sourceNoteId === id && !change.id.endsWith("/citation"),
+    );
     expect(edits).toHaveLength(2);
     const corrected = applyLearningReadingCorrections(
       load(edits[0].resourceId, edits[0].packSha256),
@@ -91,4 +94,30 @@ it("retains complete primary passages across page boundaries, including restored
   const istikhara = notes.find((note) => note.id === findingIds[0])!.reading!;
   expect(istikhara).toContain("وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ");
   expect(istikhara).toContain("ثُمَّ أَرْضِنِي بِهِ");
+});
+
+it("restores Wird prayer conditions and labels the compiler's combined wording without merging routes", () => {
+  const first = changes.changes.find((change) => change.id === "wird-night-awakening-complete-bukhari/reading")!;
+  const original = load(first.resourceId, first.packSha256);
+  const corrected = applyLearningReadingCorrections(original, resource(first.resourceId, first.packSha256), editorial);
+  const plain = (value: string) => value.normalize("NFC").replace(/[\u064b-\u065f\u0670ـ]/g, "");
+  const page = (number: number) => plain(corrected.units.find((unit) => unit.sourcePage === number)!.text);
+  expect(page(50)).toContain("فإن توضأ وصلى قبلت صلاته");
+  expect(page(124)).toContain("ثم أرضني به");
+  expect(page(124)).toContain("ويسمي حاجته");
+  expect(page(83)).toContain("هذه خلاصة المصنف لألفاظ روايات متعددة، وليست نص رواية واحدة");
+  expect(page(83)).not.toContain("فحاصل الكلمات المروية في هذا المقام ثمان كلمات");
+  const alternatives = page(83);
+  for (const source of ["الترمذي ولفظه", "ابن ماجه ولفظه", "أحمد ولفظه", "البزار ولفظه"])
+    expect(alternatives).toContain(source);
+  expect(page(109)).toContain("ثلاثا، وقل سبع مرات");
+  expect(page(129)).toContain("على الإيمان، ومن توفيته منا فتوفه على الإسلام");
+  const note = notes.find((note) => note.id === "wird-between-prostrations-route-boundary")!;
+  expect(note.explanation.en).toContain("Al-Albani");
+  expect(note.explanation.en).toContain("Darussalam");
+  expect(note.references.map((reference) => reference.url)).toEqual([
+    "https://sunnah.com/abudawud:850",
+    "https://sunnah.com/tirmidhi:284",
+    "https://sunnah.com/ibnmajah:898",
+  ]);
 });

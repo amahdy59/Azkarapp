@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { expect, it } from "vitest";
+import { decodeLearningEditorialData } from "../src/app/learning/editorialCodec.ts";
 import {
   buildLearningSourceNotes,
   primaryArabicExcerpt,
@@ -9,6 +10,7 @@ import {
   sourceNotesEvidencePath,
   readingCorrectionsRuntimePath,
   editorialDataRuntimePath,
+  verifyPrimaryReadingReplacement,
 } from "./prepare-learning-source-notes.mjs";
 
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -19,7 +21,7 @@ it("applies the authorized findings and continued corrections with references an
   expect(read(sourceNotesPath)).toEqual(result.notes);
   expect(read(sourceNotesEvidencePath)).toEqual(result.evidence);
   expect(read(readingCorrectionsRuntimePath)).toEqual(result.corrections);
-  expect(JSON.parse(gunzipSync(fs.readFileSync(editorialDataRuntimePath)))).toEqual({
+  expect(decodeLearningEditorialData(gunzipSync(fs.readFileSync(editorialDataRuntimePath)))).toEqual({
     notes: result.notes,
     corrections: {
       resources: result.corrections.resources.map(([id, digest, edits]) => [
@@ -66,9 +68,9 @@ it("applies the authorized findings and continued corrections with references an
         result.corrections.resources.findIndex(([id]) => id === b.resourceId),
     ),
   );
-  expect(result.notes).toHaveLength(85);
-  expect(new Set(result.notes.map((note) => note.id)).size).toBe(85);
-  expect(result.notes.reduce((sum, note) => sum + note.bindings.length, 0)).toBe(113);
+  expect(result.notes).toHaveLength(98);
+  expect(new Set(result.notes.map((note) => note.id)).size).toBe(98);
+  expect(result.notes.reduce((sum, note) => sum + note.bindings.length, 0)).toBe(130);
   for (const note of result.notes)
     expect(new Set(note.bindings.map((binding) => `${binding.resourceId}:${binding.unitId}`)).size).toBe(
       note.bindings.length,
@@ -117,4 +119,30 @@ it("rejects edited, reordered or invented preferred text and retains source voca
   expect(() => primaryArabicExcerpt(source, "اللهم سددني واهدني")).toThrow(/complete sequence/);
   expect(() => primaryArabicExcerpt(source, "اللهم اهدني دائما وسددني")).toThrow(/complete sequence/);
   expect(() => primaryArabicExcerpt(source, "اللهم اهدني")).toThrow(/too short/);
+});
+
+it("retains commentary and reference text around an exact primary quotation replacement", () => {
+  const source = "قال: اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي ثم قال";
+  const replacement = primaryArabicExcerpt(source, "اللهم اهدني وسددني");
+  const before = "تقديم المصنف: «نص قديم» [المصدر].";
+  const start = before.indexOf("نص قديم");
+  const end = start + "نص قديم".length;
+  const edit = {
+    before,
+    after: before.slice(0, start) + replacement + before.slice(end),
+    sourceSpan: { start, end, before: "نص قديم", replacement },
+  };
+  expect(() => verifyPrimaryReadingReplacement(source, replacement, edit)).not.toThrow();
+  expect(() => verifyPrimaryReadingReplacement(source, replacement, { ...edit, after: replacement })).toThrow(
+    /surrounding commentary/,
+  );
+  expect(() =>
+    verifyPrimaryReadingReplacement(source, replacement, { ...edit, sourceSpan: { ...edit.sourceSpan, start: -1 } }),
+  ).toThrow();
+  expect(() =>
+    verifyPrimaryReadingReplacement(source, replacement, {
+      ...edit,
+      sourceSpan: { ...edit.sourceSpan, replacement: "اللهم دائما اهدني وسددني" },
+    }),
+  ).toThrow(/complete sequence/);
 });

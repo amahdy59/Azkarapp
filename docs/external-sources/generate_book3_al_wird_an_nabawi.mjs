@@ -1,7 +1,12 @@
 import { chromium } from "playwright";
 import { exportBookEdition } from "./book-presentation.mjs";
 import { correctedSourceChapter, correctedSourcePage } from "./book-content.mjs";
-import { wirdContents, wirdChapterStarts, wirdInlineHeading } from "./wird-source-navigation.mjs";
+import {
+  wirdContents,
+  wirdChapterStarts,
+  wirdInlineHeading,
+  omitRepeatedWirdHeading,
+} from "./wird-source-navigation.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -188,6 +193,7 @@ function buildHtml(theme) {
       .replace(/[ \t]{2,}/g, " ")
       .trim();
     let readingHtml = correctedHtml || formatHadithContent(fullText, t);
+    if (isChapterStart && correctedHtml) readingHtml = omitRepeatedWirdHeading(readingHtml, p.chapter);
     if (inlineHeading?.headingPlacement.beforeLine !== undefined && !correctedHtml) {
       const boundary = inlineHeading.headingPlacement.beforeLine;
       const part = (lines) => formatHadithContent(lines.map(cleanWirdLine).filter(Boolean).join(" "), t);

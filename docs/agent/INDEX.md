@@ -2,6 +2,8 @@
 
 ## Active phase
 
+[Book-reference audit continuation](phases/BOOK_REFERENCE_AUDIT_CONTINUATION_2026_11_30.md) continues the owner's accuracy audit after the consolidated release. The current checkpoint restores 62 remaining Wird body pages and records 98 sourced findings, 166 exact reader edits, 130 Info-note bindings and 110 scoped primary checks. A new current-reader inventory covers all 371 units across five editions without treating literal matches as religious acceptance. Full reference, translation and narration completion remain explicitly open; preserve the independently active books/lessons checkout.
+
 [Consolidated release and unfinished-work audit](phases/CONSOLIDATED_RELEASE_2026_11_30.md) is the current owner-authorized phase: consolidate the main-checkout batch with already-deployed fixes, push through intact gates, verify exact-commit Quality/Pages/production and report unfinished work. This supersedes the historical local-only publication holds below, without activating review-only content or claiming human/device acceptance. See the [remaining-work ledger](REMAINING_WORK_2026_11_30.md) and [release report](reports/CONSOLIDATED_RELEASE_2026_11_30_REPORT.md). The separate dirty prayer/ablution prototype is preserved and inventoried independently.
 
 ## Consolidated feature checkpoints

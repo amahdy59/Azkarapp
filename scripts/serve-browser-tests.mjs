@@ -35,8 +35,11 @@ async function run(args) {
 
 try {
   const port = browserTestPort();
-  await run(["build", "--outDir", ".playwright-dist"]);
-  await run(["preview", "--outDir", ".playwright-dist", "--host", "127.0.0.1", "--port", String(port), "--strictPort"]);
+  // Independent browser runs already reserve distinct ports; their immutable
+  // build snapshots must be distinct too, or one build deletes another's chunks.
+  const output = path.join("output", `browser-build-${port}`);
+  await run(["build", "--outDir", output]);
+  await run(["preview", "--outDir", output, "--host", "127.0.0.1", "--port", String(port), "--strictPort"]);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

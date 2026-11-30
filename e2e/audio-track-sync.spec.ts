@@ -288,6 +288,15 @@ for (const scenario of scenarios) {
     expect(
       await player.locator(".audio-seek-control").evaluate((node) => node.getBoundingClientRect().width),
     ).toBeGreaterThan(44);
+    if (scenario.width === 320) {
+      const timeline = await player.locator(".audio-seek-control").boundingBox();
+      const times = await player
+        .locator(".audio-seek-row > span")
+        .evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().bottom));
+      expect(timeline).not.toBeNull();
+      expect(timeline!.y).toBeGreaterThanOrEqual(Math.max(...times));
+      await page.screenshot({ path: info.outputPath("narrow-seek-timeline.png"), scale: "css" });
+    }
     expect((await new AxeBuilder({ page }).include('[data-variant="expanded"]').analyze()).violations).toEqual([]);
   });
   test(`@cross-browser reading Focus preserves paused playback and returns header focus ${identity}`, async ({
