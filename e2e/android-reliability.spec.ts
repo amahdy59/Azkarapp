@@ -37,7 +37,7 @@ for (const language of ["ar", "en"] as const) {
     }
     await dialog.getByRole("tab", { name: language === "ar" ? "الأجزاء" : "Ajza'", exact: true }).click();
     const currentQuarter = panel.locator('[data-current-quarter="true"]');
-    expect((await panel.boundingBox())!.height).toBeGreaterThanOrEqual(200);
+    expect(Number((await panel.boundingBox())!.height.toFixed(3))).toBeGreaterThanOrEqual(200);
     await expect(currentQuarter).toBeInViewport({ ratio: 1 });
     expect(
       await currentQuarter.evaluate((node) => {

@@ -1,19 +1,23 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function prepareOpeningReader(page: Page, width: number) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.route("https://verses.quran.foundation/**", (route) => route.abort());
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({
+        settings: { language: "ar", theme: "midnight", reduceMotion: true, mushafLayout: "single" },
+        profile: { isGuest: true },
+      }),
+    );
+  });
+}
 
 for (const width of [390, 1440]) {
-  test(`opening pages and glossary retain readable geometry at ${width}px @cross-browser`, async ({ page }, info) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.route("https://verses.quran.foundation/**", (route) => route.abort());
-    await page.addInitScript(() => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      localStorage.setItem(
-        "azkarapp.state.v1",
-        JSON.stringify({
-          settings: { language: "ar", theme: "midnight", reduceMotion: true, mushafLayout: "single" },
-          profile: { isGuest: true },
-        }),
-      );
-    });
+  test(`opening pages retain readable geometry at ${width}px @cross-browser`, async ({ page }, info) => {
+    await prepareOpeningReader(page, width);
     const sizes: number[] = [];
     for (const number of [1, 2, 3]) {
       await page.goto(`/#/quran/${number}`);
@@ -59,6 +63,9 @@ for (const width of [390, 1440]) {
     }
     expect(sizes[0]).toBeGreaterThanOrEqual(sizes[2]! * 0.9);
     expect(sizes[1]).toBeGreaterThanOrEqual(sizes[2]! * 0.9);
+  });
+  test(`glossary retains stable geometry at ${width}px @cross-browser`, async ({ page }, info) => {
+    await prepareOpeningReader(page, width);
     await page.goto("/#/quran/42");
     await expect(page.locator("[data-mushaf-line-content]").first()).toBeVisible();
     await expect(page.locator('[data-mushaf-page="42"]')).toHaveAttribute("data-mushaf-rendering", "qcf-v2");

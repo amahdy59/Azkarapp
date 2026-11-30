@@ -317,7 +317,7 @@ test("Al-Kahf retains its default alongside verified Quran reciters and Escape p
   const options = page.getByRole("dialog", { name: "Audio options", exact: true });
   await expect(options.getByTestId("audio-reciter-select")).toContainText("Muhammad Shari");
   await options.getByTestId("audio-reciter-select").click();
-  await expect(page.getByRole("option")).toHaveCount(4);
+  await expect(page.getByRole("option")).toHaveCount(7);
   await expect(page.getByRole("option", { name: "Muhammad Shari", exact: true })).not.toHaveAttribute("data-disabled");
   for (const name of ["English Translation", "Abdullah Muhammad", "Muhammad Moataz"])
     await expect(page.getByRole("option", { name, exact: true })).toHaveCount(0);

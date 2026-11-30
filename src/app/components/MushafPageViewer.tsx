@@ -478,7 +478,7 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
         content.style.justifyContent = "";
       }
       const available = first.clientWidth;
-      const slotHeight = (first.parentElement as HTMLElement | null)?.clientHeight ?? 0;
+      const slotHeight = first.parentElement?.getBoundingClientRect().height ?? 0;
       if (available <= 0 || slotHeight <= 0) return;
 
       // Single read pass: measure natural width of all lines in one loop without style mutation in between
@@ -506,7 +506,9 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
         }
       }
 
-      const lineHeight = first.offsetHeight;
+      // Keep fractional height just as we keep fractional word advances.
+      // Integer DOM heights bias opening-page fitting differently by engine.
+      const lineHeight = first.getBoundingClientRect().height;
       if (!widest) widest = Math.max(...naturalWidths);
       // Mobile Chromium may defer inherited container-unit font updates during
       // a resize. Normalize by the font actually used for these measurements,
@@ -535,8 +537,8 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
 
       // Single write pass: apply calculated scale and transforms
       page.style.setProperty("--mushaf-measure", `${Math.round(measure * magnification)}px`);
-      page.style.setProperty("--mushaf-fit", scale.toFixed(3));
-      fittedScale = scale.toFixed(3);
+      page.style.setProperty("--mushaf-fit", scale.toFixed(6));
+      fittedScale = scale.toFixed(6);
       fittedMeasure = measure;
       fittedViewport = viewport;
 
@@ -1197,6 +1199,7 @@ export function MushafPageViewer({
   phoneBookmark,
   inlineIndex,
   inlineIndexOpen = false,
+  phoneControls = Boolean(inlineIndex),
   topRightControl,
   topCenterControl,
   themeNotice,
@@ -1267,6 +1270,7 @@ export function MushafPageViewer({
   phoneBookmark?: ReactNode;
   inlineIndex?: ReactNode;
   inlineIndexOpen?: boolean;
+  phoneControls?: boolean;
   topRightControl?: ReactNode;
   topCenterControl?: ReactNode;
   themeNotice?: ReactNode;
@@ -1455,7 +1459,7 @@ export function MushafPageViewer({
           data-reading-enlarged={Boolean(enlarged)}
           data-rail-side={railSide}
           data-focus-mode={focusMode}
-          data-phone-controls={Boolean(inlineIndex)}
+          data-phone-controls={phoneControls}
           data-toolbar-panel-frame=""
           data-reader-presentation={Boolean(desktopHeader || topCenterControl)}
           data-theme={theme === "oled" ? undefined : theme}

@@ -6,6 +6,7 @@ import { getAzkarForMode } from "../src/app/content/azkar";
 import partitions from "../src/app/audio/ownerTimingPartitions.json" with { type: "json" };
 import { expandOwnerTiming, type OwnerTimingPack } from "../src/app/audio/ownerTimingPreviews";
 import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
+import { AUDIO_WAVEFORM_PACK_SHA } from "../src/app/audio/audioWaveformPack";
 
 test.use({ serviceWorkers: "block" });
 test("@cross-browser additional exact-file estimates load on demand, keep gaps and retain focus", async ({ page }) => {
@@ -63,7 +64,9 @@ test("@cross-browser additional exact-file estimates load on demand, keep gaps a
   if (!("words" in annotation)) throw new Error("Expected ordinary-text estimates");
   const timingRequests: string[] = [];
   page.on("request", (request) => {
-    if (request.url().includes("__timing-assets__")) timingRequests.push(request.url());
+    // Waveform peaks share the immutable asset route but are not word timings.
+    if (request.url().includes("__timing-assets__") && !request.url().includes(AUDIO_WAVEFORM_PACK_SHA))
+      timingRequests.push(request.url());
   });
   await page.goto(`/#/azkar/evening/${index + 1}?mode=complete`);
   expect(timingRequests).toHaveLength(0);

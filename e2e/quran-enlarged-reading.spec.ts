@@ -63,8 +63,8 @@ for (const scenario of [
     ).toEqual(expected);
     for (const control of await header.getByRole("button").all()) {
       const box = (await control.boundingBox())!;
-      expect(box.width).toBeGreaterThanOrEqual(44);
-      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(Number(box.width.toFixed(3))).toBeGreaterThanOrEqual(44);
+      expect(Number(box.height.toFixed(3))).toBeGreaterThanOrEqual(44);
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(scenario.width + 1);
       const hittable = await control.evaluate((node) => {

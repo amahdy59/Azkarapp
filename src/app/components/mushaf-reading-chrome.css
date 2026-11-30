@@ -205,7 +205,8 @@
   --mushaf-control-edge-space: var(--chrome-edge-space);
   overflow: clip;
 }
-.mushaf-reader-viewer[data-phone-controls="true"] {
+.mushaf-reader-viewer[data-phone-controls="true"],
+.mushaf-control-band--translation[data-phone-controls="true"] {
   --mushaf-control-edge-space: 8px;
 }
 .mushaf-reader-viewer > .mushaf-control-band {

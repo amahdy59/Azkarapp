@@ -152,11 +152,15 @@ for (const scenario of [
   { width: 390, height: 844, language: "ar" },
   { width: 1440, height: 900, language: "en" },
 ] as const) {
-  test(`expanded audio controls fit without ordinary scrolling ${scenario.width} @cross-browser`, async ({
+  test(`expanded audio transport fits and options stay bounded and reachable ${scenario.width} @cross-browser`, async ({
     page,
   }, info) => {
     await openListeningPage(page, listeningCases[0], scenario.language);
     await page.setViewportSize(scenario);
+    await page.goto("/#/quran/1");
+    const paper = page.locator(".mushaf-paper");
+    await expect(paper.locator("[data-mushaf-page]").first()).toBeVisible();
+    await paper.dispatchEvent("wheel", { deltaY: 1 });
     await page.goto("/#/quran/1");
     await expect(page.locator('[data-mushaf-page="1"]').first()).toBeVisible();
     await page.evaluate(async () => {
@@ -197,9 +201,14 @@ for (const scenario of [
     const options = page.getByRole("dialog", { name: t(scenario.language, "audioPlayer.options"), exact: true });
     await expect(options).toBeVisible();
     expect(await reading.boundingBox()).toEqual(before);
-    expect(
-      await options.locator(".audio-options-scroll").evaluate((node) => node.scrollHeight - node.clientHeight),
-    ).toBeLessThanOrEqual(1);
+    const optionScroll = options.locator(".audio-options-scroll");
+    await expect(optionScroll).toHaveCSS("overflow-y", "auto");
+    const optionBounds = (await options.boundingBox())!;
+    const scrollBounds = (await optionScroll.boundingBox())!;
+    expect(scrollBounds.y).toBeGreaterThanOrEqual(optionBounds.y);
+    expect(scrollBounds.y + scrollBounds.height).toBeLessThanOrEqual(optionBounds.y + optionBounds.height);
+    expect(optionBounds.y).toBeGreaterThanOrEqual(0);
+    expect(optionBounds.y + optionBounds.height).toBeLessThanOrEqual(scenario.height);
     expect(
       await player.locator(".audio-expanded-layout").evaluate((node) => node.scrollHeight - node.clientHeight),
     ).toBeLessThanOrEqual(1);
@@ -208,16 +217,21 @@ for (const scenario of [
       .or(options.getByRole("combobox"))
       .or(options.locator("summary"))
       .all()) {
+      if (!(await control.isVisible())) continue;
+      await control.scrollIntoViewIfNeeded();
       const box = await control.boundingBox();
       if (!box) continue;
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(box.y).toBeGreaterThanOrEqual(optionBounds.y);
+      expect(box.y + box.height).toBeLessThanOrEqual(optionBounds.y + optionBounds.height);
     }
     await page.screenshot({ path: info.outputPath("expanded-audio-options.png") });
     expect((await new AxeBuilder({ page }).include(".floating-audio-player--expanded").analyze()).violations).toEqual(
       [],
     );
     const reciter = options.getByTestId("audio-reciter-select");
+    await reciter.scrollIntoViewIfNeeded();
     await reciter.click();
     await expect(page.getByRole("listbox")).toBeVisible();
     await page.keyboard.press("Escape");

@@ -8,6 +8,21 @@ Current intake: inspect the browser timing reports from successful Quality 41335
 
 Physical-device accessibility and notification-delivery acceptance are separate missing evidence, not flaky tests.
 
+## 2026-11-30 consolidated first-run retries
+
+Commit 5b544fa9, Quality 46352434355 completed all 5,326 identities: 5,191 expected passes, 129 failures and six passed-on-retry cases. The 129 consistent failures are tracked as integration defects/stale contracts in the consolidated release report, not called flakes. All failed job logs, merged results and failure groups are retained in output/consolidation-20261130 and .cache/consolidation-ci-failed-all.log.
+
+The six passed-on-retry identities remain open investigations owned by the consolidated release follow-up:
+
+- WebKit book-source-notes: source correction attribution/count case at line 51; delayed expected source note.
+- Firefox quran-entry-stability: warm Quran lettering return at line 121; glyph visibility.
+- Chromium app-motion-audit: Arabic app-reduced Downloads endpoint at line 127; active animation remains at observation.
+- Firefox app-motion-audit: Arabic default Downloads endpoint at line 127; active animation remains at observation.
+- Chromium glass-refinement: English 1440px Azkar header ownership at line 69; scroll-position discrepancy.
+- WebKit compact-prayer: Arabic 1440px Maghrib/Isha disclosure at line 164; 90-second journey deadline.
+
+The complete first-run report preserves every attempt, error and trace reference. No root cause or performance repair is inferred from retries passing. New exact-commit CI outcomes will be recorded independently; no assertion, retry policy or timeout is relaxed.
+
 ## 2026-11-29 local Haram-reciter verification
 
 This is an uncommitted candidate under the owner's publication hold, with no Quality run. Preserve `output/haram-reciters-20261129/browser-webkit-no-sw.log`: blocking service workers passed the three controlled-clock cases but failed three persisted-readiness reload cases. The independent `cache-block-probe.log` reproduces all three Cache Storage entries disappearing before app initialization, including an unrelated three-byte entry. `cache-route-probe.log` and `cache-large-probe.log` retain entries with the supported default mode. Removing the test-only override corrects that harness condition; it is not a product offline repair.

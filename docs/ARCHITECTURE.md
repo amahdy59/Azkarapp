@@ -40,6 +40,8 @@ Exact-commit release remediation keeps native reader index/settings panels above
 
 ## Canonical reading enlargement — local 2026-11-27
 
+Consolidated-release geometry repair (2026-11-30): phone-control spacing is an explicit presentation input independent of index visibility, including the compact translation toolbar, so toggling translation retains the same page height. The line fitter measures fractional line/slot bounds and retains six-decimal fit precision; canonical slots/text and ink allowances stay unchanged. Listening recovery occupies a reserved 44px timeline slot outside Focus instead of inserting another footer row. These repairs add no persisted state, service or content boundary.
+
 QuranReadingZoom keeps transient size/open state and supplies one header slot to MushafPageViewer. InlineQuranReading renders the source word array once in a native vertical scroll region, preserves a visible word anchor through size/viewport/font changes and registers Back recovery. The original canvas stays mounted, hidden/inert during enlargement, and returns at 100% with opener focus. Both reader hosts pause audio following and reset original-page magnification before enlargement, without changing the stored reading state. Excerpt/listening modal portion rendering remains separate. MushafSettingsSheet uses protected shared surfaces, existing normalized follow-app/theme callbacks and keyboard radio navigation; Advanced discloses existing original-page/layout/rail controls. No new persistence, services or dependency.
 
 ## Public application QR sharing — 2026-11-27, local

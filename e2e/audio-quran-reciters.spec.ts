@@ -75,7 +75,7 @@ for (const language of ["ar", "en"] as const) {
     ];
     for (const candidate of options) {
       await reciter.click();
-      await expect(page.getByRole("option")).toHaveCount(4);
+      await expect(page.getByRole("option")).toHaveCount(7);
       await expect(page.getByRole("option", { name: /English Translation|الترجمة الإنجليزية/ })).toHaveCount(0);
       if (candidate === options[0])
         await page.screenshot({ path: info.outputPath(`quran-options-${language}.png`), fullPage: true });

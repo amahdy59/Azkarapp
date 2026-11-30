@@ -153,8 +153,9 @@ for (const scenario of listeningScenarios) {
     await expect(player).toHaveAttribute("data-variant", "expanded");
     await expect(player.locator(".audio-expanded-header")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(page.locator("[data-audio-covered]").first()).toHaveCSS("opacity", "0");
-    await expect(page.locator(".audio-player-surface")).toHaveCSS("background-color", "rgba(15, 23, 42, 0.8)");
-    await expect(page.locator(".audio-player-surface")).toHaveCSS("backdrop-filter", "blur(28px) saturate(1.35)");
+    await expect(page.locator(".audio-player-surface")).toHaveCSS("background-color", "rgb(2, 6, 23)");
+    await expect(page.locator(".audio-player-surface")).toHaveCSS("backdrop-filter", "none");
+    await expect(page.locator(".audio-player-surface")).toHaveCSS("background-image", "none");
     await expect(player.getByTestId("audio-queue-position")).toHaveCount(0);
     await expect(player.getByTestId("audio-expanded-identity")).not.toContainText(arabic ? "المقطع" : "Track");
     const waveformContrast = await player.getByTestId("audio-seek-waveform").evaluate((element) => {

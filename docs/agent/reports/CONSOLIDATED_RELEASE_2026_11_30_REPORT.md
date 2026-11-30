@@ -58,7 +58,45 @@ Additional observed results:
 
 - Final targeted audio/compact-dock/book-toolbar/meaning-card sweep: **58 passed across Firefox and WebKit, 11.4m**, with the original deadlines and assertions; .cache/consolidation-browser-cross-engine.log. Combined with the corrected production-learning and eight-case Umrah runs, every affected identity from the initial 110-case selection has a passing result. The original mixed run and both remediation attempts remain recorded separately; a single green 110-case rerun is not claimed.
 
-Final hook, CI and production results are appended after observed completion. Until then this report does not claim a successful release.
+Release continuation observed on 2026-11-30:
+
+- The intact pre-push hook passed frozen install, complete `pnpm check` (185.8s), core browser smoke (28 passed, 1.5m) and Pages build. The push log is `.cache/consolidation-push.log`.
+- Release commit `5b544fa9af5a3ee04765d79ad3932a9a05e338b2` was pushed to `origin/main`.
+- [Quality run 46352434355](https://github.com/amahdy59/Azkarapp/actions/runs/46352434355) passed `checks`: complete `pnpm check` (169.2s), hosted-audio probes (257 zikr instances, 196 assets, 223 approved mappings), complete browser inventory, Pages build and production audit (no known vulnerabilities).
+- The same run passed Android compilation, lint, native unit tests and release bundle build. Its responsive browser shard passed all 156 cases in 4.6m.
+
+The complete first CI run finished with **5,191 expected passes, 129 failed cases, six cases passed on retry and zero skipped**, covering all 5,326 identities. Eight browser shards and the dependent verify job failed; Pages run 46360722846 was correctly skipped. This candidate is not a verified GitHub Pages release. Every failed job's log is preserved in .cache/consolidation-ci-failed-all.log, and the complete merged report and deduplicated findings are under output/consolidation-20261130/ci-complete and ci-failure-summary.json.
+
+### Complete-matrix remediation
+
+The 129 failures reduce to 19 groups across engines. Repair preserves the complete inventory, deadlines, assertions for unchanged behavior, coverage and hard budgets:
+
+- Updated superseded appearance/spacing expectations to the approved opaque image-free player, 6px book chrome and 14px Mushaf control radius.
+- Updated exact optional-reciter counts, preserving original/default identities, rejected-source checks and dua/Quran preference separation. Scope native voice counts to the actual listbox, excluding an unrelated page selector.
+- Exclude the checksum-bound waveform pack from the word-timing request inventory; retain exact timing checksum, on-demand acquisition, silence-gap and no-refetch checks.
+- Follow the visible Show Arabic disclosure after English/desktop presentation remounts; retain every exact font, size, weight, line-height and overflow assertion.
+- Exercise deliberate manual browsing before independent canonical-page journeys while recitation is active; preserve route, playback and page-identity checks.
+- Align source-order test text with the already committed fingerprinted corrections. No content/source data are edited by this remediation.
+- **Product repair:** reserve a 44px timeline recovery slot so Return to current verse does not add a row or change listening-page geometry.
+- **Product repair:** keep the phone-control spacing marker independent of index visibility, including the compact translation toolbar. All six RTL/LTR/width restoration cases pass the unchanged one-pixel limit.
+- **Measurement repair:** retain fractional line/slot heights and six-decimal fitting precision. Canonical line counts, text and containment rules remain unchanged. Keep the original 90% opening-page readability assertion; split opening-page and glossary journeys so each independent behavior has the existing deadline.
+- Normalize Firefox bounding-box representation to 0.001 CSS px for exact 44px/200px minimums, retaining the original thresholds rather than rejecting 43.999996 or 199.999969 floating-point representations.
+
+Local remediation evidence: first focused run **37 passed / four failed**; second **23 passed / one failed**; isolated corrected English typography **one passed**; third **53 passed / nine failed**; final source/audio/translation run **21 passed**. The intermediate failures informed the next correction and remain in .cache/consolidation-ci-remediation-{1,2,3,4}.log. The engine geometry run had **17 passed / one desktop WebKit journey timeout** after its opening-size assertions; its later glossary interaction exhausted the unchanged deadline. Separate opening/glossary cases subsequently passed across all three engines without removing either behavior.
+
+The six first-run retry identities (source-note arrival, warm Quran glyph return, two motion endpoints, Glass header scroll ownership and a wide prayer disclosure) are retained as timing/retry evidence, not described as proven fixed by this remediation. Final exact-commit CI and production outcomes are appended after observation.
+
+Final local remediation evidence:
+
+- Source ordering, real audio-library playback and compact translation restoration: **21 passed**, 1.0m; .cache/consolidation-ci-remediation-4.log.
+- Separate opening/glossary journeys with fractional fitting: **12 passed across all three engines**, 2.3m; .cache/consolidation-opening-final.log. The 90% readability and glyph containment assertions remain unchanged.
+- Continuous Arabic/English listening recovery: **four passed across Firefox/WebKit**, 1.9m; .cache/consolidation-recovery-cross-engine.log. The existing unchanged page/header/footer geometry checks pass. An earlier anchored grep selected no tests; its runner error is retained separately in output/consolidation-20261130/recovery-selection-error.log.
+- Initial targeted units: 116 passed / one failed because the old jsdom layout fixture provided integer dimensions but no rectangles. Updated fractional geometry fixture and its ink/slot regression: **26 passed**, 6.51s; .cache/consolidation-fractional-fit-units.log. Other targeted player/reader unit files passed in the initial run.
+- Updated complete inventory: **5,332 cases, exactly one shard each**, including the separate glossary cases; .cache/consolidation-inventory-remediation.log.
+- Default build and unchanged hard budgets: **passed**, 12,582,443 total bytes / 469 bytes below the 12 MiB ceiling; .cache/consolidation-remediation-budget.log. No additional optimization or ceiling increase was needed.
+- Release notes rewritten to **2026-11-30.1**, three current entries in each language, with archive retention. This summary covers the consolidated work since the previous verified GitHub Pages deployment, including the geometry repairs; no old published notes are reused.
+
+The remediation preserves every first-run result and still requires the intact final hook, successful exact-commit full CI and production verification.
 
 ## Visual/manual evidence
 
@@ -76,7 +114,7 @@ The current owner request lifts main-checkout publication holds. Review-only sou
 
 See the remaining-work ledger for explicit closure requirements: exhaustive book/source review, full English editions, full-source Umrah activation, separate prayer/ablution teaching media/narration, physical Android/audio/notifications/safe areas, persistent native downloads, listening/timing review, Qibla hardware and assistive-technology/performance acceptance.
 
-The measured local default build is 12,582,597 bytes, only 315 bytes below the unchanged 12 MiB backstop. Future feature work needs further size reduction; this release does not increase the ceiling or baseline.
+The measured remediation default build is 12,582,443 bytes, only 469 bytes below the unchanged 12 MiB backstop. Future feature work needs further size reduction; this release does not increase the ceiling or baseline.
 
 ## Out-of-scope findings
 

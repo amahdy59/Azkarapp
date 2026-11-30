@@ -62,7 +62,7 @@ for (const language of ["ar", "en"] as const)
       const reciter = panel.getByTestId("audio-reciter-select");
       await reciter.click();
       const menu = page.getByRole("listbox");
-      await expect(page.getByRole("option")).toHaveCount(4);
+      await expect(page.getByRole("option")).toHaveCount(7);
       await expect
         .poll(() =>
           menu.evaluate((element) => {

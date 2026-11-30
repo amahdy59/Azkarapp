@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-11-30.1",
+    "ar": [
+      "اختر الجهني أو بليلة أو علي جابر واحفظ التسجيلات دون اتصال، مع تظليل تقديري للكلمات وتحكم أبسط ومساحة قراءة ثابتة عند العودة إلى الآية.",
+      "تابع العد بجانب المشغّل المصغّر، وافتح معاني القرآن بوضوح وتصفح الكتب بأشرطة مختصرة وملاحظات تصحيح موثقة؛ مراجعة الكتب الشاملة مستمرة.",
+      "في تطبيق أندرويد المعاد بناؤه، تحكم في صوت الخلفية وابدأ التسبيح اختياريًا من شاشة القفل المستيقظة؛ يلزم تثبيت النسخة الجديدة للميزات الأصلية."
+    ],
+    "en": [
+      "Choose Al-Juhani, Baleela or Ali Jaber, save recordings offline, and follow estimated words with simpler controls and stable reading space when returning to the verse.",
+      "Keep counting beside the compact player, open clearer Quran meanings, and browse books with compact bars and sourced correction notes; the full book review continues.",
+      "In the rebuilt Android app, control background audio and optionally count tasbih from the awake lock screen; install the new build to use native features."
+    ]
+  },
+  {
     "release": "2026-11-30",
     "ar": [
       "استمع بواجهة أبسط وتنقّل بين السور، واختر الجهني أو بليلة أو علي جابر واحفظ تسجيلاتهم للاستماع دون اتصال مع تظليل تقديري للكلمات.",

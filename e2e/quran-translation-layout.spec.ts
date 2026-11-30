@@ -319,8 +319,9 @@ for (const language of ["ar", "en"] as const) {
         await page.getByTestId("mushaf-exit-translation").click();
         await expect(page.getByTestId("mushaf-top-center-index")).toBeFocused();
         await expect(canvas).toBeVisible();
-        const normalBounds = await canvas.boundingBox();
-        expect(Math.abs(normalBounds!.height - translatedBounds!.height)).toBeLessThanOrEqual(1);
+        await expect
+          .poll(async () => Math.abs((await canvas.boundingBox())!.height - translatedBounds!.height))
+          .toBeLessThanOrEqual(1);
         await expect(page).toHaveURL(/quran\/3$/);
       });
     }

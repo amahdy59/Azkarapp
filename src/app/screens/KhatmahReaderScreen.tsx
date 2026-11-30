@@ -1085,6 +1085,7 @@ export function KhatmahReaderScreen({
         {pageData && compactTranslation && (
           <div
             data-testid="mushaf-translation-toolbar"
+            data-phone-controls={isPhone}
             dir="ltr"
             className="mushaf-control-band mushaf-control-band--top mushaf-control-band--translation bg-background"
           >
@@ -1262,6 +1263,7 @@ export function KhatmahReaderScreen({
               phoneBookmark={isPhone && !compactTranslation ? mobileBookmark : undefined}
               inlineIndex={inlineIndex ? indexPanel : undefined}
               inlineIndexOpen={inlineIndex && isIndexOpen}
+              phoneControls={isPhone}
               bottomLeftControl={isPhone ? phoneFocus : mobileBookmark}
               zoomReplacesFocus={isPhone && !isFocusMode}
               bottomCenterControl={

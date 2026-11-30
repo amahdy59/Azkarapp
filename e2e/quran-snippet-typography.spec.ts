@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import { t } from "../src/app/i18n";
+import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 
 const passages = [
   { category: "morning", route: "morning", id: "m-hm-75" },
@@ -57,6 +58,15 @@ for (const language of ["ar", "en"] as const) {
       await page.getByTestId("reader-audio-dock-button").click();
       await page.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
       const excerpt = page.getByTestId("mushaf-excerpt");
+      const revealArabic = async () => {
+        if (language !== "en" || (await excerpt.isVisible())) return;
+        await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+        await revealAudioReadingOptions(page);
+        const showArabic = page.getByRole("button", { name: t(language, "audioPlayer.showArabic"), exact: true });
+        if (await showArabic.isVisible()) await showArabic.click();
+        await page.keyboard.press("Escape");
+      };
+      await revealArabic();
       await expect(excerpt).toBeVisible();
       expect(await excerpt.evaluate(metrics)).toEqual(reading);
       for (const width of [320, 390, 820, 1440]) {
@@ -69,6 +79,7 @@ for (const language of ["ar", "en"] as const) {
         await expect
           .poll(async () => {
             if (await expand.isVisible()) await expand.click();
+            await revealArabic();
             return excerpt.isVisible();
           })
           .toBe(true);
@@ -87,6 +98,7 @@ for (const language of ["ar", "en"] as const) {
       await expect
         .poll(async () => {
           if (await expand.isVisible()) await expand.click();
+          await revealArabic();
           return excerpt.isVisible();
         })
         .toBe(true);

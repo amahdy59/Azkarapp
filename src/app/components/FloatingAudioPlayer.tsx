@@ -1177,13 +1177,20 @@ export function FloatingAudioPlayer({
                   </button>
                 </div>
               )}
-              <div className="audio-focus-actions audio-desk-recovery">
-                <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
-                {focusMode && renderFocusToggle(true)}
-                {focusMode && lockToggle}
-              </div>
+              {focusMode && (
+                <div className="audio-focus-actions audio-desk-recovery">
+                  <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
+                  {renderFocusToggle(true)}
+                  {lockToggle}
+                </div>
+              )}
               {/* One waveform seek control with balanced time labels. */}
               <div className="audio-seek-row flex items-center gap-2 px-1" dir={direction}>
+                {canonicalListening && !focusMode && (
+                  <div className="audio-focus-actions audio-desk-recovery">
+                    <div className="audio-listening-recovery-host" ref={setListeningRecoveryHost} />
+                  </div>
+                )}
                 <span dir="ltr" className={AUDIO_TIME_LABEL}>
                   <span className="sr-only">{t(language, "audioPlayer.elapsed")}: </span>
                   {formatTime(state.currentTime, language)}

@@ -10,12 +10,12 @@ test("@cross-browser source corrections keep words, salutations and continuation
     localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { themeMode: "light", language: "ar" } }));
   });
   for (const sample of [
-    { page: 25, words: "ومرافقة محمد ﷺ في أعلى جنة" },
+    { page: 25, words: "ومرافقة نبينا محمد في أعلى جنة الخلد" },
     { page: 29, words: "اللهم كن لي جارا من شرهم، جل ثناؤك" },
-    { page: 50, words: "ومن فيهن» - أنت الحق" },
+    { page: 50, words: "ولك الحمد أنت الحق، ووعدك الحق" },
     { page: 51, words: "كان النبي ﷺ إذا قام من الليل" },
     { page: 52, words: "واستغفر عشرا، وقال: «اللهم اغفر لي، واهدني" },
-    { page: 54, words: "يقول في سجوده: «سبحان ربي الأعلى»" },
+    { page: 54, words: "سبحان ربي الأعلى" },
     { page: 56, words: "وعن شمالي نورا، وأمامي نورا، وخلفي نورا، وفوقي نورا، وتحتي نورا، واجعل لي" },
   ]) {
     await page.goto(`/#/learn/al-mukhtar/p-${sample.page}`);

@@ -371,8 +371,9 @@ html[data-mushaf-focus="true"] .floating-audio-player {
 [data-listening-desk] .audio-expanded-controls {
   display: block;
 }
-.audio-desk-recovery:has(.audio-listening-recovery-host:empty):not(:has(.audio-focus-toggle)) {
-  display: none;
+.audio-seek-row .audio-desk-recovery {
+  flex: 0 0 44px;
+  min-height: 44px;
 }
 .audio-unified-menu {
   width: min(28rem, calc(100vw - 24px));

@@ -14,6 +14,12 @@ for (const language of ["ar", "en"] as const) {
     await page.evaluate(() => {
       window.location.hash = "/quran/100";
     });
+    const paper = page.locator(".mushaf-paper");
+    await expect(paper.locator("[data-mushaf-page]").first()).toBeVisible();
+    await paper.dispatchEvent("wheel", { deltaY: 1 });
+    await page.evaluate(() => {
+      window.location.hash = "/quran/100";
+    });
     await expect(page.locator('[data-mushaf-page="100"]').first()).toBeVisible();
     const direct = page.getByTestId("mushaf-rail-listen");
     if (await direct.isVisible()) await direct.click();
@@ -33,6 +39,12 @@ for (const language of ["ar", "en"] as const) {
   test(`Mushaf keeps the selected audio surah on a shared page ${language} @cross-browser`, async ({ page }) => {
     await openListeningPage(page, listeningCases[0], language);
     await page.setViewportSize({ width: language === "ar" ? 390 : 1440, height: 900 });
+    await page.evaluate(() => {
+      window.location.hash = "/quran/604";
+    });
+    const paper = page.locator(".mushaf-paper");
+    await expect(paper.locator("[data-mushaf-page]").first()).toBeVisible();
+    await paper.dispatchEvent("wheel", { deltaY: 1 });
     await page.evaluate(() => {
       window.location.hash = "/quran/604";
     });
@@ -83,9 +95,12 @@ for (const language of ["ar", "en"] as const) {
       });
     }, language);
     const record = records.find((item) => item.surah === 1)!;
-    expect(record.variants).toHaveLength(2); // Source coverage rejected the third candidate.
+    expect(record.variants).toHaveLength(5); // Two original and three additive verified voices; Hussary remains excluded.
+    expect(record.variants.some((variant) => variant.voiceId === "mp3quran-al-hussary")).toBe(false);
     const files = new Map<string, Buffer>();
-    for (const variant of record.variants) {
+    for (const variant of record.variants.filter((variant) =>
+      ["mp3quran-al-minshawi", "mp3quran-yasser-al-dosari"].includes(variant.voiceId),
+    )) {
       const file = variant.voiceId === "mp3quran-al-minshawi" ? "fatihah-minshawi.mp3" : "fatihah-dosari.mp3";
       const bytes = await readFile(`docs/audio/expanded-library/media/${file}`);
       expect(createHash("sha256").update(bytes).digest("hex")).toBe(variant.sha256);
@@ -138,7 +153,7 @@ for (const language of ["ar", "en"] as const) {
     await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
     const reciter = page.getByTestId("audio-reciter-select");
     await reciter.click();
-    await expect(page.getByRole("option")).toHaveCount(2);
+    await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(5);
     await page
       .getByRole("option", { name: language === "ar" ? "ياسر الدوسري" : "Yasser Al-Dosari", exact: true })
       .click();

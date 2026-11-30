@@ -12,6 +12,12 @@ for (const language of ["ar", "en"] as const) {
     });
     await expect(player).toHaveAttribute("data-variant", "compact");
     const paper = page.locator(".mushaf-paper");
+    // Active recitation follows its page until deliberate manual browsing.
+    await expect(paper.locator("[data-mushaf-page]").first()).toBeVisible();
+    await paper.dispatchEvent("wheel", { deltaY: 1 });
+    await page.evaluate(() => {
+      window.location.hash = "/quran/3";
+    });
     await expect(paper.locator('[data-mushaf-page="3"]')).toBeVisible();
     const height = await paper.evaluate((node) => node.getBoundingClientRect().height);
     const before = await page.evaluate(() => {

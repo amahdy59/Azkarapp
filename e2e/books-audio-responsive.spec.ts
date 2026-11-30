@@ -44,7 +44,7 @@ test("@cross-browser books use readable mobile defaults, full-width text and rem
         overflow: document.documentElement.scrollWidth - innerWidth,
       };
     });
-  expect(await edges()).toEqual({ top: "12px", bottom: "12px", footerTop: "12px", footerBottom: "12px", overflow: 0 });
+  expect(await edges()).toEqual({ top: "6px", bottom: "6px", footerTop: "6px", footerBottom: "6px", overflow: 0 });
   await page.screenshot({ path: testInfo.outputPath("mobile-book-default.png") });
   await page.locator("html").evaluate((node) => {
     node.style.fontSize = "32px";

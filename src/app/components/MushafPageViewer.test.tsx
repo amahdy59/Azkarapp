@@ -54,7 +54,9 @@ describe("MushafPageViewer", () => {
   });
 
   it("matches the English frame to the measured Arabic page rather than a separate container-unit estimate", () => {
-    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function () {
+    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
       return {
         width: this.matches("[data-mushaf-page] .mushaf-page-frame") ? 360.5 : 0,
         height: 0,
@@ -441,9 +443,23 @@ describe("MushafPageViewer spread measure", () => {
     for (const name of sized) {
       Object.defineProperty(HTMLElement.prototype, name, { configurable: true, value: 400 });
     }
+    const bounds = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function () {
+      return {
+        x: 0,
+        y: 0,
+        top: 0,
+        left: 0,
+        right: 400,
+        bottom: this.matches("[data-mushaf-line-content]") ? 400.75 : 400.25,
+        width: 400,
+        height: this.matches("[data-mushaf-line-content]") ? 400.75 : 400.25,
+        toJSON: () => ({}),
+      };
+    });
     try {
       return run();
     } finally {
+      bounds.mockRestore();
       for (const [name, descriptor] of saved) {
         if (descriptor) Object.defineProperty(HTMLElement.prototype, name, descriptor);
         else Reflect.deleteProperty(HTMLElement.prototype, name);
@@ -482,6 +498,8 @@ describe("MushafPageViewer spread measure", () => {
       const line = canvas.querySelector<HTMLElement>("[data-mushaf-line-content]")!;
       expect(line).toHaveStyle({ maxWidth: "var(--mushaf-measure, 100%)", justifyContent: "center" });
       expect(line).not.toHaveClass("justify-between");
+      const fit = Number(canvas.style.getPropertyValue("--mushaf-fit"));
+      expect(400.75 * fit).toBeCloseTo(400.25 * resolveInkAllowance(false, "medium"), 3);
     }
   });
 });

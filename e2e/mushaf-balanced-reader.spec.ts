@@ -57,8 +57,9 @@ for (const scenario of [
     if (scenario.width < 1024 && !("focusMode" in scenario)) {
       const back = reader.getByTestId("mushaf-corner-top-right").getByRole("button");
       expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-      const shape = await back.locator("span").first().boundingBox();
-      if (shape) expect(shape.width).toBeGreaterThan(shape.height);
+      const bounds = (await back.boundingBox())!;
+      expect(bounds.width).toBeGreaterThanOrEqual(44);
+      await expect(back).toHaveCSS("border-radius", "14px");
     }
     await page.screenshot({ path: info.outputPath("reading.png"), scale: "css" });
     // Keep the existing theme notification visible while measuring its actual paint.
