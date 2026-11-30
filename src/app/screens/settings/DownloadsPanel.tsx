@@ -58,6 +58,9 @@ type AudioCollection = { id: string; titleKey: string; zikrs: readonly Zikr[]; b
 const LearningDownloadsPanel = lazy(() =>
   import("./LearningDownloadsPanel").then((module) => ({ default: module.LearningDownloadsPanel })),
 );
+const QuranRecordingDownloadsPanel = lazy(() =>
+  import("./QuranRecordingDownloadsPanel").then((module) => ({ default: module.QuranRecordingDownloadsPanel })),
+);
 type AudioStatus = { completed: number; total: number; remainingBytes: number };
 type OfflineStatus = {
   cacheCount: number;
@@ -85,6 +88,7 @@ export function DownloadsPanel({
   direction?: "ltr" | "rtl";
 }) {
   const [collections, setCollections] = useState<AudioCollection[]>([]);
+  const [quranOpen, setQuranOpen] = useState(false);
   const [learningOpen, setLearningOpen] = useState(false);
   const [status, setStatus] = useState<OfflineStatus | null>(null);
   const [mushafStatus, setMushafStatus] = useState(() => getPreviousMushafDownloadStatus());
@@ -289,7 +293,7 @@ export function DownloadsPanel({
   };
   useEffect(() => {
     const result = session.result;
-    if (!result) return;
+    if (!result || result.id.startsWith("quran-recordings:")) return;
     let active = true;
     const selectedResult = result.selection?.filter((id): id is DownloadCategory =>
       ["adhkar", "recitations", "mushaf"].includes(id),
@@ -590,16 +594,18 @@ export function DownloadsPanel({
   const activeTitle = job
     ? t(
         language,
-        job.id === "archive"
-          ? "downloads.archiveAll"
-          : job.id === "mushaf-pages"
-            ? "downloads.downloadPages"
-            : categories.find((category) => category.id === (job.group ?? job.id))?.id === "mushaf"
-              ? "downloads.pagesTitle"
-              : ((
-                  groupedResources.find((resource) => resource.id === (job.group ?? job.id)) ??
-                  collections.find((resource) => resource.id === job.id)
-                )?.titleKey ?? "downloads.title"),
+        job.id.startsWith("quran-recordings:")
+          ? "quranDownloads.title"
+          : job.id === "archive"
+            ? "downloads.archiveAll"
+            : job.id === "mushaf-pages"
+              ? "downloads.downloadPages"
+              : categories.find((category) => category.id === (job.group ?? job.id))?.id === "mushaf"
+                ? "downloads.pagesTitle"
+                : ((
+                    groupedResources.find((resource) => resource.id === (job.group ?? job.id)) ??
+                    collections.find((resource) => resource.id === job.id)
+                  )?.titleKey ?? "downloads.title"),
       )
     : "";
   const phase = job
@@ -1030,6 +1036,28 @@ export function DownloadsPanel({
         {status && !status.serviceWorkerReady && (
           <p className="text-sm text-muted-foreground">{t(language, "downloads.checkApp")}</p>
         )}
+        <Card as="section" padding="none">
+          <details
+            data-testid="quran-recording-disclosure"
+            onToggle={(event) => setQuranOpen(event.currentTarget.open)}
+          >
+            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl p-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+              <span>{t(language, "quranDownloads.title")}</span>
+              <ChevronDown size={18} aria-hidden="true" className="shrink-0" />
+            </summary>
+            {quranOpen && (
+              <Suspense
+                fallback={
+                  <p role="status" className="p-4">
+                    {t(language, "downloads.checking")}
+                  </p>
+                }
+              >
+                <QuranRecordingDownloadsPanel language={language} onChanged={refreshStatus} />
+              </Suspense>
+            )}
+          </details>
+        </Card>
         <Card as="section" padding="none">
           <details data-testid="download-management" onToggle={(event) => setManagementOpen(event.currentTarget.open)}>
             <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl p-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">

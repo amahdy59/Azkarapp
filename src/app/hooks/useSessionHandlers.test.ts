@@ -114,6 +114,32 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("useSessionHandlers", () => {
+  it("adds every suspended audio ending in one update and keeps repeated snapshots additive", () => {
+    const items = getAzkarForMode("morning", "core").filter((item) => !item.isCollectionIntroduction);
+    const { result, onRecordZikrDay } = renderSessionHarness({ activeRoutineMode: "core" });
+    const ids = items.slice(0, 3).map((item) => item.id);
+    act(() =>
+      result.current.handlers.completeAudioEntries("morning", [...ids, ids[0]!, "unreviewed-id"], undefined, "core"),
+    );
+    for (const id of ids) expect(result.current.completed.morning.has(id)).toBe(true);
+    expect(result.current.completed.morning.has("unreviewed-id")).toBe(false);
+    act(() => result.current.handlers.completeAudioEntries("morning", ids, undefined, "core"));
+    for (const id of ids) expect(result.current.completed.morning.has(id)).toBe(true);
+    expect(onRecordZikrDay).toHaveBeenLastCalledWith(
+      "morning",
+      items.map((item) => item.id),
+      ids,
+    );
+    act(() =>
+      result.current.handlers.completeAudioEntries(
+        "morning",
+        items.map((item) => item.id),
+        undefined,
+        "core",
+      ),
+    );
+    expect(result.current.dailyCompletions).toHaveLength(1);
+  });
   it("records the actual routine scope and completed items without changing earlier records on reset", () => {
     const items = getAzkarForMode("morning", "core");
     const { result, onRecordZikrDay } = renderSessionHarness({ activeRoutineMode: "core" });

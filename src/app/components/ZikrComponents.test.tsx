@@ -3,6 +3,38 @@ import { describe, expect, it, vi } from "vitest";
 import { ZikrCounterSurface } from "./ZikrComponents";
 
 describe("ZikrCounterSurface", () => {
+  it.each(["ar", "en"] as const)(
+    "keeps the temporary %s pill a single named action with decorative progress",
+    (language) => {
+      const onTap = vi.fn();
+      const { container, rerender } = render(
+        <ZikrCounterSurface presentation="temporary" count={7} total={10} onTap={onTap} language={language} />,
+      );
+      const counter = screen.getByRole("button");
+      expect(counter).toHaveAttribute("data-counter-shape", "pill");
+      expect(container.querySelector(".temporary-counter-label")).toHaveTextContent(
+        language === "ar" ? "تكرار" : "Count",
+      );
+      expect(container.querySelector(".temporary-counter-icon")).toHaveAttribute("aria-hidden", "true");
+      expect(container.querySelector(".counter-outline-progress")).toHaveAttribute("aria-hidden", "true");
+      expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+      fireEvent.click(counter);
+      expect(onTap).toHaveBeenCalledOnce();
+      rerender(
+        <ZikrCounterSurface
+          presentation="temporary"
+          count={10}
+          total={10}
+          complete
+          onTap={onTap}
+          language={language}
+        />,
+      );
+      fireEvent.click(counter);
+      expect(onTap).toHaveBeenCalledOnce();
+      expect(counter).toHaveAttribute("aria-disabled", "true");
+    },
+  );
   it("retains focus on completion without counting again", () => {
     const onTap = vi.fn();
     const { rerender } = render(<ZikrCounterSurface count={0} total={1} onTap={onTap} language="en" />);

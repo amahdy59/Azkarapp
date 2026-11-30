@@ -9,7 +9,13 @@ export interface LearningReadingState {
   contentLanguage?: LearningLanguage;
 }
 export type LearningState = Partial<Record<LearningEditionId, LearningReadingState>>;
-const ids: LearningEditionId[] = ["al-mukhtar", "dalil-al-mutamir", "al-wird-an-nabawi", "dalil-al-mutamir:en"];
+const ids: LearningEditionId[] = [
+  "al-mukhtar",
+  "dalil-al-mutamir",
+  "al-wird-an-nabawi",
+  "dalil-al-mutamir:en",
+  "dalil-al-mutamir-full",
+];
 const validUnit = (id: unknown): id is string => typeof id === "string" && /^p-[1-9]\d{0,3}$/.test(id);
 
 export function normalizeLearningState(value: unknown): LearningState {

@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { DEFAULT_APP_STATE } from "../src/app/state";
 import { reminderOccurrences } from "../src/app/reminderOccurrences";
+import { readFileSync } from "node:fs";
+
+const quotation = JSON.parse(readFileSync("src/app/content/notificationEvidence.json", "utf8")).P3 as {
+  arabic: string;
+  english: string;
+  captionArabic: string;
+  captionEnglish: string;
+};
 
 for (const language of ["ar", "en"] as const) {
   test(`Asr delivers its dated evidence once and opens Asr in ${language} @cross-browser`, async ({ page }, info) => {
@@ -50,8 +58,15 @@ for (const language of ["ar", "en"] as const) {
     await expect.poll(async () => (await captures()).length).toBe(1);
     expect((await captures())[0]).toMatchObject({
       title: expect.stringContaining(language === "ar" ? "العصر" : "Asr"),
-      options: { body: expect.stringMatching(/555|574/), data: { url: expect.stringContaining("#/prayer/asr") } },
+      options: {
+        body:
+          language === "ar"
+            ? `${quotation.captionArabic}\n«${quotation.arabic}»`
+            : `${quotation.captionEnglish}\n«${quotation.english}»`,
+        data: { url: expect.stringContaining("#/prayer/asr") },
+      },
     });
+    expect((await captures())[0].options.body).not.toMatch(/555|574/);
     await page.evaluate(() => {
       window.dispatchEvent(new Event("focus"));
       window.dispatchEvent(new Event("focus"));

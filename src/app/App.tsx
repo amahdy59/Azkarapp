@@ -1,6 +1,7 @@
 import { useControlFeedback } from "./hooks/useControlFeedback";
 import { recommendedReminders } from "./contextReminders";
 import { useNativeServices } from "./hooks/useNativeServices";
+import { useNativeCounter } from "@azkar/native-counter";
 import { useQueuedAudioAction } from "./hooks/useQueuedAudioAction";
 import "../styles/theme/materials.css";
 import "../styles/theme/paper-grain.css";
@@ -92,7 +93,8 @@ import { getLocationBasedReminders, useForegroundReminders } from "./hooks/useFo
 import { useAuthHandlers, type ConfirmDialogOptions, type GuestMigrationDecision } from "./hooks/useAuthHandlers";
 import { useSettingsHandlers } from "./hooks/useSettingsHandlers";
 import { useSessionHandlers } from "./hooks/useSessionHandlers";
-import { mergeZikrHistory } from "./zikrHistory";
+import { mergeZikrHistory, isTrackedRoutine } from "./zikrHistory";
+import { collectBackgroundCompletions } from "./audio/backgroundCompletions";
 import { usePwaLifecycle } from "./hooks/usePwaLifecycle";
 import { useAppStatePersistence } from "./hooks/useAppStatePersistence";
 import {
@@ -227,6 +229,7 @@ function AppContent({
   requestAudioModule,
   buildPlaybackPlan,
   getAudioCoverage,
+  onAudioLanguageChange,
 }: {
   loadStartupState?: () => AppStateSnapshot;
   /** `null` until the lazily-loaded audio chunk reports its controller. */
@@ -236,6 +239,7 @@ function AppContent({
   requestAudioModule: () => void;
   buildPlaybackPlan: AudioModule["buildPlaybackPlan"] | null;
   getAudioCoverage: AudioModule["getAudioCoverage"] | null;
+  onAudioLanguageChange?: (language: AppLanguage) => void;
 }) {
   const [initialState] = useState(loadStartupState ?? loadAppState);
   const [isNewInstallation] = useState(() => {
@@ -356,6 +360,9 @@ function AppContent({
   }, [audioController, view]);
 
   const [selectedLang, setSelectedLang] = useState<AppLanguage>(initialState.settings.language);
+  useEffect(() => {
+    onAudioLanguageChange?.(selectedLang);
+  }, [onAudioLanguageChange, selectedLang]);
   const audioCoverage = useMemo(
     () =>
       getAudioCoverage
@@ -925,6 +932,7 @@ function AppContent({
     toggleSavedZikr,
     markComplete,
     toggleZikrCompletion,
+    completeAudioEntries,
     advanceAfterCompletion,
     goHome,
   } = useSessionHandlers({
@@ -1146,8 +1154,10 @@ function AppContent({
   ]);
 
   const audioCompletionSequence = audioController?.state.completionSequence ?? 0;
+  const audioCompletionSession = audioController?.state.completionSessionId;
+  const audioCompletionReceipt = useRef({ session: "", sequence: 0 });
   useEffect(() => {
-    const zikrId = audioController?.state.completedEntryId;
+    let zikrId = audioController?.state.completedEntryId;
     const context = audioController?.state.plan?.context;
     if (!zikrId || !context) return;
 
@@ -1155,15 +1165,47 @@ function AppContent({
       context.category === "after_prayer" && isPrayerName(context.subCategory)
         ? getAzkarForPrayer(context.subCategory, context.routineMode)
         : getAzkarForMode(context.category, context.routineMode);
+    if (audioController?.state.completedEntries) {
+      const batch = collectBackgroundCompletions(
+        audioController.state,
+        audioCompletionReceipt.current,
+        progressDayStartHour,
+      );
+      audioCompletionReceipt.current = batch.receipt;
+      const allowed = new Set(planAzkar.map((zikr) => zikr.id));
+      const today = batch.today.filter((id) => allowed.has(id));
+      completeAudioEntries(context.category, today, context.subCategory, context.routineMode);
+      if (context.fridayDuaFlow && context.category === "comprehensive_duas")
+        for (const id of today)
+          updateFridayDuaProgress(
+            planAzkar.findIndex((zikr) => zikr.id === id),
+            true,
+          );
+      if (isTrackedRoutine(context.category)) {
+        const category = context.category;
+        const offeredIds = planAzkar.filter((zikr) => !zikr.isCollectionIntroduction).map((zikr) => zikr.id);
+        for (const [dayKey, ids] of batch.past) {
+          const completedIds = [...ids].filter((id) => allowed.has(id));
+          if (completedIds.length)
+            setZikrHistory((previous) => mergeZikrHistory(previous, [{ dayKey, category, offeredIds, completedIds }]));
+        }
+      }
+      zikrId = today.at(-1);
+      if (!zikrId) return;
+    }
     const completedIndex = planAzkar.findIndex((zikr) => zikr.id === zikrId);
     if (completedIndex < 0) return;
-    if (context.fridayDuaFlow && context.category === "comprehensive_duas") {
+    if (
+      !audioController?.state.completedEntries &&
+      context.fridayDuaFlow &&
+      context.category === "comprehensive_duas"
+    ) {
       updateFridayDuaProgress(completedIndex, true);
     }
     const alreadyCompleted = getEffectiveCompletedForSubcategory(completed, context.category, context.subCategory).has(
       zikrId,
     );
-    if (!alreadyCompleted) {
+    if (!audioController?.state.completedEntries && !alreadyCompleted) {
       toggleZikrCompletion(context.category, completedIndex, context.subCategory, context.routineMode);
     }
 
@@ -1196,7 +1238,7 @@ function AppContent({
     // completionSequence is the event identity; the plan freezes the category
     // context so navigation cannot redirect completion to another session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [audioCompletionSequence]);
+  }, [audioCompletionSequence, audioCompletionSession]);
 
   const markOnboardingComplete = useCallback(() => {
     if (isNewInstallation) setReminders((current) => recommendedReminders(current));
@@ -1352,6 +1394,14 @@ function AppContent({
 
   useCloudflareDeviceSync(appStateSnapshot, applyStateSnapshot);
   useNativeServices(appStateSnapshot);
+  const restoreNativeCounter = useCallback((state: NonNullable<AppStateSnapshot["masbahaState"]>) => {
+    setMasbahaState(state);
+    setCounterResetVersion((version) => version + 1);
+  }, []);
+  const saveMasbaha = useCallback((state: NonNullable<AppStateSnapshot["masbahaState"]>) => {
+    setMasbahaState((previous) => ({ ...state, nativeSessionId: previous?.nativeSessionId }));
+  }, []);
+  const nativeCounter = useNativeCounter(appStateSnapshot, restoreNativeCounter, view);
 
   useForegroundReminders({
     reminders,
@@ -1497,6 +1547,7 @@ function AppContent({
       active = false;
     };
   }, [view, azkar, activeIdx]);
+  const [readerFloatingCounterHost, setReaderFloatingCounterHost] = useState<HTMLDivElement | null>(null);
   const isAudioPlayerDockedInReader =
     view === "reader" &&
     !readerInMushafMode &&
@@ -1961,7 +2012,7 @@ function AppContent({
             data-view={view}
             tabIndex={-1}
             data-app-page={view}
-            data-material-ui={view !== "home" || undefined}
+            data-material-ui={(view !== "home" && view !== "learning_reader") || undefined}
             className="app-main-view flex-1 overflow-hidden flex flex-col"
           >
             <Suspense fallback={<ScreenFallback language={selectedLang} />}>
@@ -2585,9 +2636,10 @@ function AppContent({
                     audioController.state.plan?.entries.some((entry) => entry.zikrId === activeZikr.id) &&
                     ["loading", "ready", "playing", "paused", "buffering"].includes(audioController.state.status)
                   }
+                  floatingCounterHost={readerFloatingCounterHost}
                   audioPlayer={
                     isAudioPlayerDockedInReader && audioController
-                      ? (onClose) => (
+                      ? (onClose, dockSlots) => (
                           <Suspense fallback={null}>
                             <FloatingAudioPlayer
                               controller={audioController}
@@ -2598,7 +2650,7 @@ function AppContent({
                               direction={layoutDirection}
                               overReadingSurface
                               dockedInReader
-                              dockSlots={{}}
+                              dockSlots={dockSlots}
                               onClose={onClose}
                             />
                           </Suspense>
@@ -2848,6 +2900,8 @@ function AppContent({
               )}
               {view === "custom_counter" && (
                 <CustomCounterScreen
+                  key={counterResetVersion}
+                  nativeCounter={nativeCounter}
                   isArabic={selectedLang === "ar"}
                   direction={layoutDirection}
                   onBack={pop}
@@ -2856,7 +2910,7 @@ function AppContent({
                   textSize={textSize}
                   onTextSizeChange={setTextSize}
                   initialMasbahaState={masbahaState}
-                  onSaveMasbahaState={setMasbahaState}
+                  onSaveMasbahaState={saveMasbaha}
                   progressDayStartHour={progressDayStartHour}
                 />
               )}
@@ -2890,6 +2944,7 @@ function AppContent({
               mushafTextScale={mushafTextScale}
               language={selectedLang}
               direction={layoutDirection}
+              counterHostRef={view === "reader" && !readerInMushafMode ? setReaderFloatingCounterHost : undefined}
               overReadingSurface={
                 view === "khatmah" ||
                 view === "reader" ||
@@ -2987,6 +3042,7 @@ function AppContent({
 }
 
 export default function App({ loadStartupState }: { loadStartupState?: () => AppStateSnapshot } = {}) {
+  const [audioLanguage, setAudioLanguage] = useState<AppLanguage>("ar");
   const [audioModule, setAudioModule] = useState<AudioModule | null>(null);
   const [audioController, setAudioController] = useState<AudioController | null>(null);
   const [audioModuleLoading, setAudioModuleLoading] = useState(false);
@@ -3029,13 +3085,14 @@ export default function App({ loadStartupState }: { loadStartupState?: () => App
         requestAudioModule={requestAudioModule}
         buildPlaybackPlan={audioModule?.buildPlaybackPlan ?? null}
         getAudioCoverage={audioModule?.getAudioCoverage ?? null}
+        onAudioLanguageChange={setAudioLanguage}
       />
       {/* A sibling of AppContent, not an ancestor: the audio chunk loads in
           the background and reports its controller through this callback
           rather than through Context, so the rest of the app never waits on
           it to reach first paint, and AppContent never gets remounted (and
           its state lost) once the chunk arrives. */}
-      {audioModule && <audioModule.AudioProvider onControllerReady={setAudioController} />}
+      {audioModule && <audioModule.AudioProvider onControllerReady={setAudioController} language={audioLanguage} />}
     </ActiveVisitorPresence>
   );
 }

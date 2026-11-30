@@ -4,6 +4,16 @@ reader-focus-intent covers real Tab/Space and pointer/menu journeys in the three
 
 # Test and Evidence Strategy
 
+## Local Haram reciters — 2026-11-29
+
+`audio-haram-downloads.spec.ts` uses three tracked original Al-Ikhlas MP3 fixtures outside installation, with source SHA/size regressions. Every selected reciter is independently acquired, checked in Cache Storage and rediscovered after optional-network failure/reload in Arabic phone, English desktop and 320px/200% views. Each case retains all three visible reciter choices, checksum, readiness, accessibility and no-redownload assertions. Separating acquisition by reciter bounds journey length and extends reload coverage to all three voices; it does not increase timeouts or omit engine/scenario assertions. The download registry unit separately verifies two voices coexist through startup maintenance. Controlled-clock cases verify exact-file surah navigation and estimated word cues; they do not assess acoustic accuracy.
+
+Acquisition uses pointer interaction; post-reload selection uses real Enter/search/ArrowDown/Enter input and checks focus return, adding keyboard recovery coverage to the same offline assertions. Retain the preceding wide Windows/WebKit pointer timing failures independently of this input-path change; it is not a product performance fix. The complete current browser inventory remains in mandatory release CI.
+
+Use the browser's supported storage mode. A minimal WebKit probe with `serviceWorkers: "block"` empties Cache Storage on reload even for an unrelated three-byte entry; the default mode preserves both that entry and the real MP3 fixture. Do not add that harness override to this persisted-storage regression. Explicit no-service-worker Android-style access remains covered in optional-resource units. Additional picker cases check bounds, opaque backgrounds, hit testing, 44px targets, Escape focus and page overflow on Arabic 320px/200% with high contrast/reduced transparency, Arabic Glass tablet and English solid tablet. Physical-device/assistive-technology and independent timing listening acceptance remain separate.
+
+Audio stabilization (local 2026-11-28) separates long playback browser journeys by observable behavior: following/picker/material, each reciter's exact timing, paused queue/Focus, queue settings and timer/saved position. Shared helpers preserve the same real controller fixtures. The split retains every original assertion/capture and browser/scenario tag; test timeouts/retries remain unchanged. Record initial deadline failures and AST preservation evidence, then verify the new identities with `pnpm test:e2e:inventory`. This is test-duration control, not a relaxation of the complete CI inventory or release gate.
+
 The 2026-11-28 release adds explicit selection coverage for book/audio responsiveness, additional estimated timings, quiet reading tools, Android safe areas and Home/image/mobile sharing. Feature-selector regressions require these files under their owning commands. This improves targeted development feedback without removing any full-CI identity, engine, assertion, retry evidence or gate. Emitted-string compaction has exact-value VM regressions, including real audio catalogues and minified token boundaries; real-browser startup/feature and offline smoke remain necessary.
 
 ## Final-touch quality and motion — 2026-11-02

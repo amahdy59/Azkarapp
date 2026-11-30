@@ -62,7 +62,7 @@ export function correctedSourcePage(book, original, root = path.resolve(import.m
               .join("")
           : escapeHtml(block.text);
       const tag = block.kind === "title" ? "h1" : block.kind === "heading" ? "h3" : "p";
-      return `<${tag} class="${{ text: "body-text", meta: "source-note-meta narrator-line", note: "source-note", quran: "quran-quote", heading: "section-title", title: "source-cover-title" }[block.kind]}">${content}</${tag}>`;
+      return `<${tag} class="${{ text: "body-text", meta: "source-note-meta narrator-line", note: "source-note", quran: "quran-quote", heading: "section-title", title: "source-cover-title" }[block.kind]}${block.startsPassage ? " source-passage-start" : ""}">${content}</${tag}>`;
     })
     .join("\n");
 }
@@ -243,17 +243,19 @@ export function loadRestoredMukhtar(root = path.resolve(import.meta.dirname, "..
 // or match "أربعًا" inside "أربعًا وثلاثين" (p39).
 export const WIRD_NOTES = {
   26: {
-    repeat: ["ثَلَثَ مَرَّاتٍ"],
-    virtue: ["لَمْ يَضُرَّهُ شَيْءٌ فِي ذَلِكَ الْيَوْمِ أَوْ فِي تِلْكَ اللَّيْلَةِ"],
+    repeat: ["ثلاث مرات"],
+    virtue: ["لم يضره شيء في ذلك اليوم أو في تلك الليلة"],
   },
   31: {
-    repeat: ["فِي يَوْمٍ مِائَةَ مَرَّةٍ"],
-    virtue: ["وَكَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ يَوْمَهُ ذَلِكَ حَتَّى يُمْسِيَ"],
+    repeat: ["في يوم مائة مرة"],
+    virtue: ["وكانت له حرزا من الشيطان يومه ذلك حتى يمسي"],
   },
   32: { repeat: ["فِي الْيَوْمِ مِائَةَ مَرَّةٍ"] },
   34: { repeat: ["يَفْعَلُ ذَلِكَ ثَلَاثَ مَرَّاتٍ"] },
   37: { virtue: ["مَنْ قَرَأَهُمَا فِي لَيْلَةٍ كَفَتَاهُ"] },
-  39: { repeat: ["ثَلَثًا وَثَلَثِينَ، وَاحْمَدَا ثَلَثًا وَثَلَثِينَ،", "وَاللهُ أَكْبَرُ أَرْبَعًا وَثَلَثِينَ"] },
+  39: {
+    repeat: ["ثَلَاثًا وَثَلَاثِينَ، وَاحْمَدَا ثَلَاثًا وَثَلَاثِينَ،", "وَاللهُ أَكْبَرُ أَرْبَعًا وَثَلَاثِينَ"],
+  },
   107: { virtue: ["لَمْ يَضُرَّهُ شَيْءٌ حَتَّى", "يَرْتَحِلَ مِنْ مَنْزِلِهِ ذَلِكَ"], separated: true },
   109: { repeat: ["وَقُلْ: بِاسْمِ اللهِ ثَلَثًا، وَقُلْ سَبْعَ مَرَّاتٍ:"] },
   125: { repeat: ["كَبَّرَ ثَلَاثًا"] },

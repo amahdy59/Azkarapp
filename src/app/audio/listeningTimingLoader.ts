@@ -82,6 +82,9 @@ export async function loadReviewedQuranTiming(
         file.variantIds.includes(segment.variantId),
     );
     if (!candidates.length && files === REVIEWED_TIMING_FILES) {
+      const { loadProviderQuranTiming } = await import("./providerTimingLoader");
+      const providerTiming = await loadProviderQuranTiming(segment, signal);
+      if (providerTiming || signal.aborted) return providerTiming;
       const pack = await loadOwnerTimingForRecording(segment.sha256!, signal);
       const records =
         pack?.records.filter(

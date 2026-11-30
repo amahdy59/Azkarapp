@@ -7,7 +7,7 @@ android {
         applicationId "m.azkar.com"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 4
+        versionCode 5
         versionName new groovy.json.JsonSlurper().parse(file("../../package.json")).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -34,6 +34,9 @@ android {
             }
         }
     }
+    // Instrumentation reuses the unchanged owner-accepted source recordings;
+    // these assets are never included in the application APK.
+    sourceSets.androidTest.assets.srcDir(file("../../docs/audio/opendua-pilot/media"))
 }
 
 repositories {

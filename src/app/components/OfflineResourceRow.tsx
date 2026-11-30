@@ -34,6 +34,7 @@ export function OfflineResourceRow({
   onRemove,
   compact = false,
   hideRemove = false,
+  hasSavedFiles = completed > 0,
   showDownload = true,
   showTransfer = true,
   direction = language === "ar" ? "rtl" : "ltr",
@@ -56,6 +57,7 @@ export function OfflineResourceRow({
   onRemove: () => void;
   compact?: boolean;
   hideRemove?: boolean;
+  hasSavedFiles?: boolean;
   showDownload?: boolean;
   showTransfer?: boolean;
   direction?: "ltr" | "rtl";
@@ -127,7 +129,7 @@ export function OfflineResourceRow({
             {action}
           </Button>
         )}
-        {completed > 0 && !hideRemove && (
+        {hasSavedFiles && !hideRemove && (
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button

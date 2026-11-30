@@ -1094,6 +1094,39 @@
           "byteSize": 115965282,
           "sha256": "d390ae18bf320e6073e4736a72e8dd4a24ea363a80ab4696281e2b990d2aeb25",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "quran-002-mp3quran-abdullah-al-juhani-1d3e1c4f78f7",
+          "voiceId": "mp3quran-abdullah-al-juhani",
+          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/1d3e1c4f78f73bdda01369b21bc4253aec67cef248b512806d3c4c1d012901f7.mp3",
+          "durationMs": 5964000,
+          "byteSize": 95427205,
+          "sha256": "1d3e1c4f78f73bdda01369b21bc4253aec67cef248b512806d3c4c1d012901f7",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "quran-002-mp3quran-bandar-baleela-1677e8025c4f",
+          "voiceId": "mp3quran-bandar-baleela",
+          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8.mp3",
+          "durationMs": 6328790,
+          "byteSize": 202544646,
+          "sha256": "1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "quran-002-mp3quran-ali-jaber-512e2fc22621",
+          "voiceId": "mp3quran-ali-jaber",
+          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee.mp3",
+          "durationMs": 6227984,
+          "byteSize": 249129842,
+          "sha256": "512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
         }
       ]
     },
@@ -1125,6 +1158,39 @@
           "byteSize": 27902951,
           "sha256": "1da146d6f2abbdfc8dcadc0404ad66aa217da41c127b93c6b9f7687526105b92",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "quran-018-mp3quran-abdullah-al-juhani-881f6b6a516b",
+          "voiceId": "mp3quran-abdullah-al-juhani",
+          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/881f6b6a516b4529f0c9109b5c923348ea76582131f545c819690ae964df1cc8.mp3",
+          "durationMs": 1272000,
+          "byteSize": 20350975,
+          "sha256": "881f6b6a516b4529f0c9109b5c923348ea76582131f545c819690ae964df1cc8",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "quran-018-mp3quran-bandar-baleela-91712635244c",
+          "voiceId": "mp3quran-bandar-baleela",
+          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0.mp3",
+          "durationMs": 1451755,
+          "byteSize": 23234940,
+          "sha256": "91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "quran-018-mp3quran-ali-jaber-b97f333b701c",
+          "voiceId": "mp3quran-ali-jaber",
+          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0.mp3",
+          "durationMs": 1740016,
+          "byteSize": 41770883,
+          "sha256": "b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
         }
       ]
     },
@@ -1156,6 +1222,76 @@
           "byteSize": 7921996,
           "sha256": "43373a3f14481b1216c53ec2f0eeedac3a3f1c1427939fd427a73ed92d482385",
           "reviewStatus": "approved"
+        },
+        {
+          "id": "s-hm-110a-mp3quran-abdullah-al-juhani-40b16eec0e1e",
+          "voiceId": "mp3quran-abdullah-al-juhani",
+          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/40b16eec0e1e9e7adbb53612ac5da4813e59b550a751315c2c91e07264ee1e83.mp3",
+          "durationMs": 309000,
+          "byteSize": 4948355,
+          "sha256": "40b16eec0e1e9e7adbb53612ac5da4813e59b550a751315c2c91e07264ee1e83",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "s-hm-110a-mp3quran-bandar-baleela-5d7bbac28619",
+          "voiceId": "mp3quran-bandar-baleela",
+          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a.mp3",
+          "durationMs": 458240,
+          "byteSize": 7355199,
+          "sha256": "5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "s-hm-110a-mp3quran-ali-jaber-31e49918d7c1",
+          "voiceId": "mp3quran-ali-jaber",
+          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144.mp3",
+          "durationMs": 395024,
+          "byteSize": 9491063,
+          "sha256": "31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        }
+      ]
+    },
+    "s-hm-110b": {
+      "s-hm-110b-1": [
+        {
+          "id": "s-hm-110b-mp3quran-abdullah-al-juhani-15c427f738ea",
+          "voiceId": "mp3quran-abdullah-al-juhani",
+          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/15c427f738ea994ae54085c9944c8897d48248f6a251622a5b4ab658bb44141c.mp3",
+          "durationMs": 300996,
+          "byteSize": 4822015,
+          "sha256": "15c427f738ea994ae54085c9944c8897d48248f6a251622a5b4ab658bb44141c",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "s-hm-110b-mp3quran-bandar-baleela-0883be0a29ab",
+          "voiceId": "mp3quran-bandar-baleela",
+          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552.mp3",
+          "durationMs": 405473,
+          "byteSize": 12998482,
+          "sha256": "0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
+        },
+        {
+          "id": "s-hm-110b-mp3quran-ali-jaber-1bdc7be681e9",
+          "voiceId": "mp3quran-ali-jaber",
+          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255.mp3",
+          "durationMs": 373002,
+          "byteSize": 8962550,
+          "sha256": "1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255",
+          "reviewStatus": "approved",
+          "reviewedBy": "Automated exact-source verification under owner selection",
+          "reviewedAt": "2026-11-29"
         }
       ]
     }

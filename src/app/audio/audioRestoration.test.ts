@@ -1,13 +1,25 @@
-import { describe, expect, it } from "vitest";
+import { webcrypto } from "node:crypto";
+import { Blob } from "node:buffer";
+import { DecompressionStream } from "node:stream/web";
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi, afterEach } from "vitest";
 import { ALL_AZKAR } from "../content/azkar";
 import { COMPREHENSIVE_DUAS } from "../content/comprehensiveDuas";
 import { AUDIO_CATALOG } from "./audioManifest";
 import { buildPlaybackPlan } from "./buildPlaybackPlan";
-import { getAudioWaveform } from "./audioWaveform";
+import { loadAudioWaveform } from "./audioWaveform";
 
+afterEach(() => vi.unstubAllGlobals());
 describe("owner-reviewed Arabic audio restoration", () => {
   for (const id of ["m-hm-91", "e-hm-91", "misc-ref-3", "m-hm-96", "e-hm-96", "friday-dua-08"]) {
-    it(`plays the exact replacement for ${id} and retains explicit English narration`, () => {
+    it(`plays the exact replacement for ${id} and retains explicit English narration`, async () => {
+      vi.stubGlobal("crypto", webcrypto);
+      vi.stubGlobal("Blob", Blob);
+      vi.stubGlobal("DecompressionStream", DecompressionStream);
+      vi.stubGlobal(
+        "fetch",
+        async (url: string) => new Response(readFileSync(`docs/audio/timing-assets/${url.split("/").pop()}`)),
+      );
       const zikr = [...ALL_AZKAR, ...COMPREHENSIVE_DUAS].find((item) => item.id === id)!;
       const isDua = id === "friday-dua-08";
       const isIstighfar = id.endsWith("96");
@@ -48,7 +60,7 @@ describe("owner-reviewed Arabic audio restoration", () => {
       );
       expect(entry.repetitions).toBe(zikr.repetitionCount);
       expect(segment.embeddedRepetitions).toBe(1);
-      expect(getAudioWaveform(segment)).toHaveLength(96);
+      expect(await loadAudioWaveform(segment)).toHaveLength(96);
       const english = buildPlaybackPlan({ ...options, audioLanguage: "en" });
       expect(english.entries).toHaveLength(1);
       expect(english.entries[0]?.availableVoiceIds).toEqual(["english-george"]);

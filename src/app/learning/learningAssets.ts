@@ -33,6 +33,18 @@ const tags = new Set([
   "ul",
   "ol",
   "li",
+  "dl",
+  "dt",
+  "dd",
+  "details",
+  "summary",
+  "table",
+  "caption",
+  "thead",
+  "tbody",
+  "tr",
+  "th",
+  "td",
   "aside",
   "blockquote",
   "figure",
@@ -45,6 +57,17 @@ const tags = new Set([
 ]);
 const classes = new Set([
   "visual",
+  "facsimile",
+  "source-contents",
+  "recitation",
+  "recitation-label",
+  "recitation-text",
+  "recitation-reference",
+  "diagram-keys",
+  "diagram-guidance",
+  "original-artwork",
+  "key-table",
+  "table-number",
   "quran",
   "meaning",
   "photo",
@@ -135,9 +158,13 @@ function validateNode(value: unknown, images: Set<string>, depth = 0): value is 
     (node.alt === undefined || typeof node.alt === "string") &&
     (node.lang === undefined || node.lang === "ar" || node.lang === "en") &&
     (node.dir === undefined || node.dir === "rtl" || node.dir === "ltr") &&
+    (node.scope === undefined || (node.tag === "th" && (node.scope === "col" || node.scope === "row"))) &&
     (node.href === undefined || (typeof node.href === "string" && /^https:\/\/[^\s]+$/u.test(node.href))) &&
     (node.tag !== "diagram" ||
-      ((node.diagram === "tawaf" || node.diagram === "sai") &&
+      ((node.diagram === "tawaf" ||
+        node.diagram === "sai" ||
+        node.diagram === "tawaf-landmarks" ||
+        node.diagram === "sai-route") &&
         typeof node.label === "string" &&
         typeof node.alt === "string")) &&
     Array.isArray(node.children) &&

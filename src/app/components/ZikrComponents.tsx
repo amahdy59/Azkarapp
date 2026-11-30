@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { progressFillStyle } from "./progressFillStyle";
 import "./ZikrComponents.css";
-import { Check } from "./icons";
+import { Check, Plus } from "./icons";
 import { counterNumeralFontFamily, formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import { shouldReduceMotion } from "../motionPreferences";
@@ -67,7 +67,7 @@ export function CounterOutlineProgress({ count, total }: { count: number; total:
 }
 
 export interface ZikrCounterSurfaceProps {
-  presentation?: "standard" | "masbaha";
+  presentation?: "standard" | "masbaha" | "temporary";
   count: number;
   total: number;
   complete?: boolean;
@@ -163,7 +163,7 @@ export function ZikrCounterSurface({
     <button
       type="button"
       data-testid={testId}
-      data-counter-shape="rectangle"
+      data-counter-shape={presentation === "temporary" ? "pill" : "rectangle"}
       disabled={disabled}
       onClick={handleClick}
       onPointerDown={handlePointerDown}
@@ -186,7 +186,7 @@ export function ZikrCounterSurface({
       aria-disabled={disabled || (complete && !onCompleteTap)}
       aria-label={accessibleName}
       data-counter-variant={isSingleAction ? "action" : "tally"}
-      className={`adaptive-counter-surface ${presentation === "masbaha" ? "masbaha-counter" : ""} ${isSingleAction ? "adaptive-counter-surface--action" : ""} ${count === 0 && !complete ? "counter-ring-ready" : ""} ${isPressed ? "is-pressed" : ""} ${complete ? "is-complete" : ""} ${justCompleted ? "just-completed" : ""} ${className}`}
+      className={`adaptive-counter-surface ${presentation === "masbaha" ? "masbaha-counter" : ""} ${presentation === "temporary" ? "adaptive-counter-surface--temporary" : ""} ${isSingleAction ? "adaptive-counter-surface--action" : ""} ${count === 0 && !complete ? "counter-ring-ready" : ""} ${isPressed ? "is-pressed" : ""} ${complete ? "is-complete" : ""} ${justCompleted ? "just-completed" : ""} ${className}`}
     >
       {presentation === "masbaha" ? (
         <>
@@ -204,6 +204,11 @@ export function ZikrCounterSurface({
         </>
       ) : (
         <>
+          {presentation === "temporary" && !isSingleAction && (
+            <span className="temporary-counter-label" aria-hidden="true">
+              {t(language, "counter.temporaryLabel")}
+            </span>
+          )}
           {/* Keyed on the face it shows so React swaps the node — the number face
           and the completed face each play a 180ms fade/rise instead of
           snapping, which is also what carries the eye to the next zikr. */}
@@ -245,6 +250,11 @@ export function ZikrCounterSurface({
               </p>
             )}
           </div>
+          {presentation === "temporary" && (
+            <span className="temporary-counter-icon" aria-hidden="true">
+              {complete ? <Check size={20} /> : <Plus size={20} />}
+            </span>
+          )}
           <CounterOutlineProgress count={count} total={total} />
         </>
       )}

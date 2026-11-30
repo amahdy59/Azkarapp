@@ -4,7 +4,12 @@ import { parseHash, parseLocation, routeToHash } from "./routing";
 describe("routeToHash", () => {
   it("keeps Learn resource and source-section links stable without changing Azkar routes", () => {
     expect(routeToHash({ view: "learn" })).toBe("#/learn");
-    for (const learningResourceId of ["al-mukhtar", "dalil-al-mutamir", "al-wird-an-nabawi"] as const) {
+    for (const learningResourceId of [
+      "al-mukhtar",
+      "dalil-al-mutamir",
+      "al-wird-an-nabawi",
+      "dalil-al-mutamir-full",
+    ] as const) {
       const route = { view: "learning_reader" as const, learningResourceId, learningUnitId: "p-32" };
       expect(parseHash(routeToHash(route)!)).toEqual(route);
     }

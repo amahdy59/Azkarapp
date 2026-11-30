@@ -2,6 +2,7 @@ import { chromium } from "playwright";
 import { exportBookEdition } from "./book-presentation.mjs";
 import fs from "node:fs";
 import { loadRestoredMukhtar } from "./book-content.mjs";
+import { mukhtarSourceHeadings } from "./mukhtar-source-headings.mjs";
 import path from "node:path";
 
 const outputDir = path.resolve(import.meta.dirname, "book1_al_mukhtar");
@@ -76,45 +77,10 @@ function buildHtml(theme) {
 
   for (const p of pagesData) {
     if (p.page === 1) {
-      // Cover Page
-      pagesHtml += `
-      <div class="page cover-page" style="background: ${t.coverBg}; color: ${t.coverText}; text-align: center;">
-        <div class="page-frame-outer" style="border-color: ${t.gold}; opacity: 0.75;"></div>
-        <div class="page-frame-inner" style="border-color: ${t.gold}; opacity: 0.4;"></div>
-        
-        <div style="margin-top: 14mm;">
-          <div style="font-family:'IBM Plex Arabic'; font-size:8.5pt; color:${t.gold}; font-weight:700; letter-spacing:1px; margin-bottom:5mm;">
-            بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ
-          </div>
-          <div style="display:inline-block; border-bottom: 2px solid ${t.gold}; padding-bottom: 3.5mm; margin-bottom: 6mm;">
-            <h1 style="font-family:'Amiri Quran'; font-size:28pt; font-weight:700; color:#FFFFFF; line-height:1.25; margin:0;">
-              المُخْتَارُ
-            </h1>
-            <div style="font-family:'IBM Plex Arabic'; font-size:12pt; color:${t.gold}; font-weight:700; margin-top:2mm;">
-              مِنْ صَحِيحِ الأَدْعِيَةِ وَالأَذْكَارِ
-            </div>
-          </div>
-          <div style="font-family:'IBM Plex Arabic'; font-size:7.8pt; color:#CCCCCC; margin-bottom:12mm;">
-            مِنَ الكِتَابِ الكَرِيمِ وَالسُّنَّةِ النَّبَوِيَّةِ المُطَهَّرَةِ
-          </div>
-        </div>
-
-        <div style="background: rgba(255,255,255,0.035); border: 1px solid ${t.gold}; border-radius: 8px; padding: 5.5mm; margin: 0 4mm;">
-          <div style="font-family:'IBM Plex Arabic'; font-size:7pt; color:${t.gold}; margin-bottom:2mm;">اعْتَنَى بِجَمْعِهِ وَتَرْتِيبِهِ:</div>
-          <div style="font-family:'Amiri Quran'; font-size:14.5pt; font-weight:700; color:#FFFFFF;">أَبُو مُحَمَّدٍ يُوسُفُ بْنُ زَبْنِ اللهِ العُطَيْرِ</div>
-          <div style="font-family:'IBM Plex Arabic'; font-size:6.8pt; color:#AAAAAA; margin-top:2.5mm;">غَفَرَ اللهُ لَهُ وَلِوَالِدَيْهِ وَلِجَمِيعِ المُسْلِمِينَ</div>
-        </div>
-
-        <div style="margin-bottom: 12mm;">
-          <div style="display:inline-block; background:${t.gold}; color:#000000; font-family:'IBM Plex Arabic'; font-size:6.8pt; font-weight:700; padding:1.2mm 4mm; border-radius:20px; margin-bottom:2.5mm;">
-            الطَّبْعَةُ الثَّانِيَةَ عَشْرَةَ — مُرَاجَعَةٌ وَمَزِيدَةٌ
-          </div>
-          <div style="font-family:'IBM Plex Arabic'; font-size:6.8pt; color:${t.gold};">
-            يُوَزَّعُ مَجَّانًا وَلَا يُبَاعُ • وَقْفٌ للهِ تَعَالَى
-          </div>
-        </div>
-      </div>
-      `;
+      if (!p.correctedHtml) throw new Error("Missing source-compared cover");
+      pagesHtml += `<div class="page cover-page" style="background:${t.coverBg}; color:${t.coverText}; text-align:center;">
+        <div class="page-frame-outer"></div><div class="source-cover">${p.correctedHtml}</div>
+      </div>`;
       continue;
     }
 
@@ -306,52 +272,23 @@ function buildHtml(theme) {
       continue;
     }
 
-    // Special Page: Kaffarat al-Majlis (Page 64)
+    // The original closing leaf contains only these two source paragraphs.
     if (p.page === 64) {
-      pagesHtml += `
-      <div class="page" style="background:${t.bg}; color:${t.text};">
-        <div class="page-frame-outer"></div>
-        <div class="page-frame-inner"></div>
-
-        <div class="page-header">
-          <div class="header-book-title">${ICONS.bookOpen}<span>المختار من صحيح الأدعية والأذكار</span></div>
-          <a href="#p-2" class="header-chapter" style="text-decoration:none; color:inherit;" title="انتقل إلى الفهرس">كَفَّارَةُ المَجْلِسِ ↰</a>
-        </div>
-
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center;">
-          <div class="chapter-banner" style="margin-bottom:3mm;">
-            <div class="chapter-badge"><span>✦</span><span>خَاتِمَةُ الكِتَابِ</span></div>
-            <h2 class="chapter-title">دُعَاءُ كَفَّارَةِ المَجْلِسِ</h2>
-          </div>
-
-          <div class="conclusion-card">
-            <div class="dua-matn" style="font-size:12.8pt; line-height:2.2; text-align:center; color:${t.gold}; font-weight:700;">
-              «سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ»
-            </div>
-            <div class="takhrij" style="text-align:center; margin-top:3mm; font-size:8pt; color:${t.textMuted};">
-              [رواه الترمذي وأبو داود والنسائي، صحيح]
-            </div>
-            <div style="margin-top:6mm; border-top:0.75px solid ${t.divider}; padding-top:4mm; font-size:8.5pt; color:${t.text}; font-weight:600;">
-              تَمَّ بِحَمْدِ اللهِ وَتَوْفِيقِهِ جَمْعُ وَتَرْتِيبُ كِتَابِ «المُخْتَارِ مِنْ صَحِيحِ الأَدْعِيَةِ وَالأَذْكَارِ»
-            </div>
-          </div>
-        </div>
-
-        <div class="page-footer">
-          <span>المختار من صحيح الأدعية والأذكار</span>
-          <span class="footer-page-pill">— ص ٦٤ —</span>
-          <span>كفارة المجلس والخاتمة</span>
-        </div>
-      </div>
-      `;
+      if (!p.correctedHtml) throw new Error("Missing source-compared closing leaf");
+      pagesHtml += `<div class="page source-closing-page" style="background:${t.bg}; color:${t.text};">
+        <div class="page-frame-outer"></div><div class="page-frame-inner"></div>
+        <div class="devotional-body source-closing">${p.correctedHtml}</div>
+        <div class="page-footer"><span class="footer-page-pill">— ص ٦٤ —</span></div>
+      </div>`;
       continue;
     }
 
     // Normal Devotional Content Pages
-    const isChapterStart = [6, 9, 12, 15, 16, 18, 24, 26, 31, 32, 34, 47, 48, 52, 54, 57, 61].includes(p.page);
+    const sourceHeadings = mukhtarSourceHeadings(p);
+    const isChapterStart = !sourceHeadings.length && [6, 61].includes(p.page);
     const flowResult = p.correctedHtml
       ? { html: `<div class="dua-card">${p.correctedHtml}</div>`, count: 1 }
-      : formatLuxuryFlow(p.lines, t, p.chapter, p.footnoteLines);
+      : formatLuxuryFlow(p.lines, t, p.chapter, p.footnoteLines, sourceHeadings);
     let flowClass;
     if (flowResult.count >= 8) {
       flowClass = "flow-ultra-dense";
@@ -1033,12 +970,22 @@ function buildHtml(theme) {
 </html>`;
 }
 
-function formatLuxuryFlow(lines, t, chapter, footnoteLines = []) {
+function formatLuxuryFlow(lines, t, chapter, footnoteLines = [], headings = []) {
   const entries = [];
   const footnotes = [];
   let current = null;
 
   for (let i = 0; i < lines.length; i++) {
+    const heading = headings.find((entry) => entry.beforeLine === i);
+    if (heading) {
+      if (current) entries.push(current);
+      current = null;
+      entries.push({ heading: heading.title, lines: [] });
+      if (heading.consumeLines) {
+        i += heading.consumeLines - 1;
+        continue;
+      }
+    }
     let l = lines[i].trim();
     if (footnoteLines.includes(i)) {
       footnotes.push(l);
@@ -1076,16 +1023,17 @@ function formatLuxuryFlow(lines, t, chapter, footnoteLines = []) {
       const text = l.replace(endNumMatch[0], "").trim();
       current = { num, lines: [text] };
     } else if (
-      l.startsWith("عَنْ ") ||
-      l.startsWith("وَعَنْ ") ||
-      l.startsWith("عَنِ ") ||
-      l.startsWith("وَعَنِ ") ||
-      l.startsWith("عَنْهُ ") ||
-      l.startsWith("وَعَنْهُ ") ||
-      l.startsWith("الترغيب في ") ||
-      l.startsWith("من آداب ") ||
-      l.startsWith("• ") ||
-      l.startsWith("* ")
+      !current?.num &&
+      (l.startsWith("عَنْ ") ||
+        l.startsWith("وَعَنْ ") ||
+        l.startsWith("عَنِ ") ||
+        l.startsWith("وَعَنِ ") ||
+        l.startsWith("عَنْهُ ") ||
+        l.startsWith("وَعَنْهُ ") ||
+        l.startsWith("الترغيب في ") ||
+        l.startsWith("من آداب ") ||
+        l.startsWith("• ") ||
+        l.startsWith("* "))
     ) {
       if (current) entries.push(current);
       current = { num: "", lines: [l.replace(/^[•*]\s*/, "")] };
@@ -1107,6 +1055,10 @@ function formatLuxuryFlow(lines, t, chapter, footnoteLines = []) {
   let html = "";
   for (let j = 0; j < entries.length; j++) {
     const entry = entries[j];
+    if (entry.heading) {
+      html += `<h2 class="chapter-title source-heading">${entry.heading}</h2>`;
+      continue;
+    }
     let raw = entry.lines.join(" ").trim();
     if (!raw) continue;
 
@@ -1134,9 +1086,9 @@ function formatLuxuryFlow(lines, t, chapter, footnoteLines = []) {
 
     // Extract takhrij/reference
     let takhrij = "";
-    const refMatch = raw.match(
-      /(\[(?:صحيح|رواه|مسلم|البخاري|أحمد|الترمذي|أبو داود|النسائي|ابن ماجه|الطبراني|الحاكم|الدارمي|النووي|حسن|بإِسناد|بإسناد|الأعراف|البقرة|هود|إبراهيم|المؤمنون|الفرقان|القصص|الحشر|الأنبياء|الممتحنة|التحريم|التوبة|الأنعام|يونس|الكهف|الفاتحة|آل عمران|الأحقاف|نوح|النمل|الإسراء|الشعراء|الصافات|العنكبوت|طه|يوسف)[^\]]*\])/,
-    );
+    // Printed bracketed references have one shared presentation, including
+    // collections absent from the old publisher-name whitelist.
+    const refMatch = raw.match(/(\[[^\]]+\])/);
     if (refMatch) {
       takhrij = refMatch[1].trim();
       raw = raw.replace(takhrij, "").trim();
@@ -1151,36 +1103,38 @@ function formatLuxuryFlow(lines, t, chapter, footnoteLines = []) {
     // Check for narrator vs prophetic matn
     let narrator = "";
     let matn = raw;
+    // A colon in a recitation continuation ("وعن شمالي ... أو قال:")
+    // does not introduce a narrator. Require the opening matn quotation too.
     const splitMatch = raw.match(
-      /^(عَنْ[^:«»]+|وَعَنْ[^:«»]+|عَنِ[^:«»]+|وَعَنِ[^:«»]+|عَنْهُ[^:«»]+|وَعَنْهُ[^:«»]+)(:?\s*)(.*)$/,
+      /^(عَنْ[^«»]+|وَعَنْ[^«»]+|عَنِ[^«»]+|وَعَنِ[^«»]+|عَنْهُ[^«»]+|وَعَنْهُ[^«»]+):\s*«(.*)$/,
     );
     if (splitMatch) {
       narrator = splitMatch[1].trim();
-      matn = splitMatch[3].trim();
+      matn = splitMatch[2].trim();
     }
 
     html += `
-    <div class="dua-card">
+    <div class="dua-card"${numStr ? ` data-recitation-number="${numStr.replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))}"` : ""}>
       ${
-        numStr || narrator || takhrij
+        numStr || narrator
           ? `
       <div class="dua-card-header">
         <div class="dua-card-meta-right">
           ${numStr ? `<span class="dua-num-pill">${numStr}</span>` : ""}
           ${narrator ? `<span class="narrator-line">${narrator}:</span>` : ""}
         </div>
-        ${takhrij ? `<div class="takhrij-inline">${takhrij}</div>` : ""}
       </div>
       `
           : ""
       }
       <div class="dua-text">${matn}</div>
+      ${takhrij ? `<div class="takhrij-inline">${takhrij}</div>` : ""}
     </div>`;
   }
 
   return {
     html: html + footnotes.map((note) => `<aside class="source-note">${note}</aside>`).join(""),
-    count: entries.length,
+    count: entries.filter((entry) => !entry.heading).length,
     totalChars: entries.reduce((acc, e) => acc + e.lines.join(" ").length, 0),
   };
 }

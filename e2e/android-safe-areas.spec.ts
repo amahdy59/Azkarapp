@@ -159,7 +159,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(top).toBeVisible();
     await supply(page, buttons);
     expect((await top.boundingBox())!.y).toBeCloseTo(buttons.top, 0);
-    await expect(top).toHaveCSS("padding-block-start", "12px");
+    await expect(top).toHaveCSS("padding-block-start", "8px");
     await expect(bottom).toHaveCSS("padding-block-end", `${buttons.bottom}px`);
     for (const action of await top.locator("button:visible").all()) await expectInside(page, action, buttons);
     for (const action of await bottom.locator("button:visible").all()) await expectInside(page, action, buttons);

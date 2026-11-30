@@ -41,6 +41,19 @@ for (const { width, language, owner } of [
     const zoom = bottom.getByRole("button", { name: t(language, "quranZoom.open"), exact: true });
     const more = top.getByTestId(owner === "wird" ? "mushaf-more-actions" : "mushaf-immersive-more");
     const back = top.getByTestId(owner === "wird" ? "mushaf-top-left-back" : "mushaf-immersive-close");
+    if (width === 390) {
+      await expect(top).toHaveCSS("height", "60px");
+      await expect(bottom).toHaveCSS("height", "60px");
+      await expect(bottom.locator(".mushaf-control-label")).toHaveText(t(language, "mushaf.railMeanings"));
+    }
+    for (const control of await reader.locator(".mushaf-control-band button:visible").all()) {
+      expect(
+        await control.evaluate((node) => {
+          const r = node.getBoundingClientRect();
+          return node.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        }),
+      ).toBe(true);
+    }
     for (const control of [opener, bookmark, folio, zoom]) {
       const bounds = (await control.boundingBox())!;
       expect(Number(bounds.height.toFixed(3))).toBeGreaterThanOrEqual(44);

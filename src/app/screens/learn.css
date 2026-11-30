@@ -3,6 +3,76 @@
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
+.learn-section-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.learn-section-context > h2 {
+  flex: 1;
+}
+.learn-section-context > button {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+.learn-source-notes {
+  padding: 1rem 1.25rem;
+  color: var(--foreground);
+  font-family: var(--font-ui-arabic);
+  font-size: max(1rem, 0.9em);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.learn-source-notes h3 {
+  margin-block: 0 0.5rem;
+  font-size: 1em;
+  text-wrap: pretty;
+}
+.learn-source-notes > section + section {
+  margin-block-start: 1.5rem;
+}
+.learn-source-notes figure {
+  margin-block: 1rem;
+  margin-inline: 0;
+}
+.learn-source-notes figcaption {
+  color: var(--muted-foreground);
+}
+.learn-source-notes blockquote {
+  margin-block: 0.5rem;
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--primary);
+  font-size: 1.15em;
+  line-height: 2.1;
+}
+.learn-source-note-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.learn-source-note-links a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.learn-source-note-links bdi {
+  white-space: nowrap;
+}
+.learn-source-note-links a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
 .learn-book-card {
   display: flex;
   flex-direction: column;
@@ -59,23 +129,48 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   background: color-mix(in srgb, var(--on-media-surface) 92%, transparent);
 }
 .learn-reader-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
   max-block-size: 40%;
   overflow-y: auto;
   border-block-end: 1px solid var(--border);
-  padding: var(--chrome-edge-space) var(--spacing-page);
-  background: var(--card);
+  padding: 6px max(16px, var(--app-safe-area-right)) 6px max(16px, var(--app-safe-area-left));
+  background: var(--reading-canvas);
 }
-.learn-reader-header h1 {
-  margin-block-start: 0.5rem;
-}
-.learn-reader-tools,
-.learn-reader-footer {
+.learn-reader-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.125rem 0.75rem;
+  min-inline-size: 0;
+}
+.learn-reader-title h1 {
+  min-inline-size: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.learn-toolbar-action {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  block-size: auto;
+  max-inline-size: 100%;
+  padding: 0.375rem 0.625rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.learn-edition-badge {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 .learn-reading-layout {
   display: flex;
@@ -102,18 +197,85 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   outline-offset: -3px;
 }
 .learn-reading-measure {
-  max-inline-size: 46rem;
+  max-inline-size: 42rem;
   margin-inline: auto;
 }
 .learn-reader-footer {
   flex-shrink: 0;
   border-block-start: 1px solid var(--border);
-  padding: var(--chrome-edge-space) var(--spacing-page) max(var(--chrome-edge-space), var(--chrome-safe-bottom));
-  background: var(--card);
+  padding: 6px max(16px, var(--app-safe-area-right)) max(6px, var(--chrome-safe-bottom))
+    max(16px, var(--app-safe-area-left));
+  background: var(--reading-canvas);
 }
-.learn-reader-notice {
-  padding: 0.5rem 1rem;
-  background: var(--card);
+.learn-section-heading {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-weight: 700;
+  margin-block-end: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.learn-reader-navigation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+.learn-turn {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  block-size: auto;
+  padding: 8px 10px;
+  gap: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.learn-reader-position {
+  min-inline-size: 0;
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.learn-reader-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+  min-inline-size: 0;
+}
+.learn-reader-location > .learn-reader-position {
+  flex: 0 1 auto;
+}
+.learn-reader-header > [data-size="icon"],
+.learn-bookmark-button {
+  inline-size: 44px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+}
+.learn-reader-header > button,
+.learn-reader-footer button {
+  border-radius: 14px;
+}
+.learn-contents-toggle:dir(rtl) .learn-panel-icon {
+  transform: scaleX(-1);
+}
+.learn-contents-toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+.learn-turn svg,
+.learn-toolbar-action svg,
+.learn-reader-header svg,
+.learn-bookmark-button svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.learn-bookmark-button[aria-pressed="true"] {
+  color: var(--primary);
 }
 .learn-sheet-header {
   flex-wrap: wrap;
@@ -130,11 +292,21 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   display: none;
 }
 .learn-contents {
+  container: learning-contents / inline-size;
   display: flex;
   flex: 1;
   flex-direction: column;
   min-block-size: 0;
   overflow: hidden;
+}
+@container learning-contents (max-width: 14rem) {
+  .learn-contents-tabs.choice-pill {
+    border-radius: 16px;
+  }
+  .learn-contents-tabs .choice-pill-option {
+    flex-basis: 100%;
+    border-radius: 12px;
+  }
 }
 .learn-contents > :first-child {
   flex-shrink: 0;
@@ -153,15 +325,24 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   gap: 1rem;
   min-block-size: 44px;
   padding: 0.75rem;
+  border-inline-start: 3px solid transparent;
   border-radius: 0.75rem;
   overflow-wrap: anywhere;
   text-decoration: none;
   color: var(--foreground);
 }
-.learn-contents-list a[aria-current],
 .learn-contents-list a:hover {
   background: var(--muted);
   box-shadow: inset 0 0 0 1px var(--border-control);
+}
+.learn-contents-list a[aria-current] {
+  border-inline-start-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  font-weight: 700;
+}
+.learn-contents-list a[aria-current] .learn-contents-page {
+  color: var(--foreground);
 }
 .learn-contents-list a:focus-visible,
 .learn-source-link:focus-visible {
@@ -233,7 +414,8 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   font-size: 1.1em;
   font-weight: 700;
   line-height: 1.8;
-  margin-block: 1rem;
+  margin-block: 1.75rem 1rem;
+  text-wrap: balance;
 }
 .learn-prose p,
 .learn-prose ul,
@@ -252,6 +434,19 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   border-radius: 1.25rem;
   background: var(--card);
 }
+.learn-prose .learn-panel:not(a) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.learn-prose .learn-panel:not(a) + .learn-panel:not(a) {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1.5rem;
+}
+.learn-prose .learn-panel .learn-panel {
+  margin-block: 0;
+}
 .learn-prose .learn-note {
   border-inline-start: 3px solid var(--primary);
   padding: 0.75rem 1rem;
@@ -266,9 +461,8 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   padding-block-start: 0.5rem;
 }
 .learn-prose .learn-metadata {
-  margin-block-end: 1rem;
-  padding-block-end: 0.75rem;
-  border-block-end: 1px solid var(--border);
+  margin-block-end: 0.75rem;
+  font-size: 0.85em;
 }
 .learn-prose .learn-text {
   margin-block: 0.75rem;
@@ -295,9 +489,11 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 .learn-prose .learn-number {
   display: inline-block;
   margin-inline-end: 0.5rem;
+  min-inline-size: 2em;
+  text-align: center;
   padding-inline: 0.5rem;
   border: 1px solid var(--border-control);
-  border-radius: 0.5rem;
+  border-radius: 100vmax;
   color: var(--primary);
   font-family: var(--font-ui-arabic);
 }
@@ -352,6 +548,22 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
     padding-inline: max(1rem, var(--app-safe-area-left)) max(1rem, var(--app-safe-area-right));
   }
 }
+@container learning-reader (max-width: 18rem) {
+  .learn-reader-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .learn-reader-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .learn-reader-header > button {
+    grid-row: 2;
+    justify-self: center;
+  }
+  .learn-reader-location {
+    flex-direction: column;
+  }
+}
 .learn-prose .learn-quran,
 .learn-diagram {
   margin-block: 1.25rem;
@@ -359,6 +571,17 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   border-radius: 1.25rem;
   padding: clamp(0.5rem, 3vw, 1rem);
   background: var(--card);
+}
+.learn-prose .learn-quran {
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-radius: 0;
+  padding-block-start: 1.25rem;
+  background: transparent;
+}
+.learn-prose .learn-quran .learn-quote {
+  margin-block: 1rem;
 }
 .learn-prose .learn-quran .learn-metadata {
   font-size: 0.85em;
@@ -371,9 +594,9 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   padding-block-start: 0.75rem;
 }
 .learn-draft-notice {
-  border-inline-start: 3px solid var(--primary);
-  padding: 0.5rem 0.75rem;
-  margin-block-end: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  margin-block-end: 0.75rem;
   color: var(--muted-foreground);
 }
 .learn-diagram svg {
@@ -509,6 +732,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 @media (min-width: 75rem) {
   .learn-sidebar {
     display: flex;
+    flex-direction: column;
     flex: 0 0 18rem;
     min-inline-size: 0;
     border-inline-end: 1px solid var(--border);
@@ -549,19 +773,20 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   .learn-reader-header {
     max-block-size: 32%;
   }
-  .learn-reader-header h1 {
+  .learn-reader-title h1 {
     font-size: 1rem;
     line-height: 1.6;
   }
-  .learn-reader-footer,
-  .learn-reader-footer > nav {
-    flex-wrap: nowrap;
+  .learn-turn-previous {
+    inline-size: 44px;
+    padding: 0;
   }
-  .learn-reader-footer > p {
-    flex: 1;
-    min-inline-size: 0;
-  }
-  .learn-reader-footer > nav {
-    flex-shrink: 0;
+  .learn-turn-previous > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

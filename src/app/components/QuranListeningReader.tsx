@@ -5,8 +5,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { AppLanguage, MushafPageTheme, MushafTextScale, TextSizeOption } from "../types";
 import type { PlaybackEntry, ResolvedAudioSegment } from "../audio/audioTypes";
-import { useReviewedQuranTiming } from "../hooks/useReviewedListeningTiming";
+import { useReviewedQuranTimingState } from "../hooks/useReviewedListeningTiming";
+import { ListeningTimingStatus } from "./ListeningTimingStatus";
 import { useQuranPlaybackCue } from "../hooks/useQuranPlaybackCue";
+import { useQuranPlaybackPage } from "../hooks/useQuranPlaybackPage";
 import { useListeningMushafPage } from "../hooks/useListeningMushafPage";
 import { MushafListeningPage } from "./MushafPageViewer";
 import { t } from "../i18n";
@@ -49,6 +51,7 @@ export function PagedQuranListeningReader({
   textSize = "medium",
   recoveryHost,
   preferencesHost,
+  statusHost,
 }: {
   entry: PlaybackEntry;
   segment: ResolvedAudioSegment | null;
@@ -62,27 +65,30 @@ export function PagedQuranListeningReader({
   textSize?: TextSizeOption;
   recoveryHost?: HTMLElement | null;
   preferencesHost?: HTMLElement | null;
+  statusHost?: HTMLElement | null;
 }) {
   const pages = useMemo(() => entry.mushafPages ?? [], [entry.mushafPages]);
   const [manualIndex, setManualIndex] = useState(0);
   const [follow, setFollow] = useState(true);
+  const followIntent = useRef(true);
   const [words, setWords] = useState(true);
   const [retry, setRetry] = useState(0);
-  const timing = useReviewedQuranTiming(segment);
+  const { timing, loading: timingLoading, retry: retryTimings } = useReviewedQuranTimingState(segment);
   const cue = useQuranPlaybackCue(timing, currentTime, playing, readTime);
   const root = useRef<HTMLElement>(null);
   const positionedZoom = useRef("");
   useEffect(() => {
+    followIntent.current = true;
     setFollow(true);
     setManualIndex(0);
   }, [entry.entryId, segment?.variantId]);
-  const ayah = Number(cue.followVerseKey?.split(":")[1]);
+  const resolvedPlayingIndex = useQuranPlaybackPage(pages, cue.followVerseKey, cue.followWord);
   const playingIndex =
-    cue.followVerseKey && Number(cue.followVerseKey.split(":")[0]) === entry.quranRange?.surah
-      ? pages.findIndex((page) => ayah >= page.startAyah && ayah <= page.endAyah)
-      : -1;
+    Number(cue.followVerseKey?.split(":")[0]) === entry.quranRange?.surah ? resolvedPlayingIndex : -1;
   const index = follow && timing && playingIndex >= 0 ? playingIndex : Math.min(manualIndex, pages.length - 1);
   const page = pages[index]!;
+  const visibleIndex = useRef(index);
+  visibleIndex.current = index;
   const { result, error } = useListeningMushafPage(page.page, retry);
   const fallbackPages = useMemo(() => splitMushafPages(entry.arabicText ?? "", pages), [entry.arabicText, pages]);
   const translation = useMemo(
@@ -97,9 +103,11 @@ export function PagedQuranListeningReader({
       return number >= page.startAyah && number <= page.endAyah;
     });
   }, [translation, result, page.startAyah, page.endAyah]);
-  const hasWords = !error && Boolean(timing?.verses.some((verse) => verse.words?.length));
+  const hasWords =
+    !error && Boolean(timing?.wordOccurrences?.length || timing?.verses.some((verse) => verse.words?.length));
   const inCueGap = cue.followVerseKey !== null && (!cue.verseKey || (words && cue.verseHasWords && !cue.word));
   const browse = (next: number) => {
+    followIntent.current = false;
     setFollow(false);
     setManualIndex(next);
   };
@@ -199,21 +207,21 @@ export function PagedQuranListeningReader({
   useEffect(() => {
     const viewport = root.current?.closest<HTMLElement>(".audio-expanded-text") ?? root.current;
     const pauseFollowing = () => {
-      if (follow) {
+      if (followIntent.current) {
+        followIntent.current = false;
         setFollow(false);
-        setManualIndex(index);
+        setManualIndex(visibleIndex.current);
       }
     };
     const handleKey = (event: KeyboardEvent) => {
       if (
-        !follow ||
+        !followIntent.current ||
         event.defaultPrevented ||
-        (event.target instanceof Element && event.target.closest("input, textarea, [role=slider]"))
+        (event.target instanceof Element && event.target.closest("button, input, select, textarea, [role=slider]"))
       )
         return;
       if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(event.key)) {
-        setFollow(false);
-        setManualIndex(index);
+        pauseFollowing();
       }
     };
     viewport?.addEventListener("keydown", handleKey);
@@ -253,14 +261,20 @@ export function PagedQuranListeningReader({
     >
       {controls}
       <p className="text-sm">{t(language, timing ? "quranListening.browseHint" : "quranListening.unavailable")}</p>
+      {!timing && !timingLoading && segment && (
+        <button type="button" className={buttonClass} onClick={retryTimings}>
+          {t(language, "quranListening.retryTimings")}
+        </button>
+      )}
       {timing && (
         <AudioOptionToggle
           label={t(language, "quranListening.follow")}
           checked={follow && !error}
           disabled={error}
           onChange={() => {
-            setManualIndex(index);
-            setFollow((value) => !value);
+            setManualIndex(visibleIndex.current);
+            followIntent.current = !followIntent.current;
+            setFollow(followIntent.current);
           }}
         />
       )}
@@ -281,6 +295,7 @@ export function PagedQuranListeningReader({
       <ListeningResumeButton
         language={language}
         onResume={() => {
+          followIntent.current = true;
           setFollow(true);
           root.current?.closest<HTMLElement>(".audio-expanded-text")?.focus({ preventScroll: true });
         }}
@@ -288,6 +303,11 @@ export function PagedQuranListeningReader({
     ) : null;
   return (
     <section ref={root} className="w-full" aria-label={t(language, "quranListening.reader")}>
+      {statusHost &&
+        createPortal(
+          <ListeningTimingStatus timing={timing} loading={timingLoading} following={follow} language={language} />,
+          statusHost,
+        )}
       {preferencesHost
         ? createPortal(preferences, preferencesHost)
         : preferencesHost === undefined
@@ -350,8 +370,11 @@ export function PagedQuranListeningReader({
             textSize={textSize}
             pageNumber={page.page}
             onManualBrowse={() => {
-              setManualIndex(index);
-              setFollow(false);
+              if (followIntent.current) {
+                followIntent.current = false;
+                setManualIndex(visibleIndex.current);
+                setFollow(false);
+              }
             }}
           />
         )}

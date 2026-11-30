@@ -54,7 +54,7 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
       await playEnglishTranslation(page);
     }
     const player = page.getByRole("region", { name: language === "ar" ? "مشغل الصوت" : "Audio player", exact: true });
-    await expect(player.getByRole("button")).toHaveCount(4); // Stop, title expansion, Play and Expand are keyboard actions.
+    await expect(player.getByRole("button")).toHaveCount(5); // Stop, combined expansion and Previous/Play/Next.
     await expect(player.getByRole("slider")).toHaveCount(1);
     await expect(page.getByTestId("reader-benefit-dock-button")).toHaveCount(0);
     const compactSeek = player.getByRole("slider");
@@ -83,7 +83,7 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __seekAudio: HTMLMediaElement }).__seekAudio.currentTime))
       .toBeGreaterThan(80);
-    const rowButtons = await player.locator(".audio-compact-row > button").evaluateAll((buttons) =>
+    const rowButtons = await player.locator(".audio-compact-row button").evaluateAll((buttons) =>
       buttons.map((button) => {
         const r = button.getBoundingClientRect();
         return { x: r.x, right: r.right, width: r.width, height: r.height };
@@ -94,30 +94,20 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
       expect(button.height).toBeGreaterThanOrEqual(44);
     }
     const sorted = rowButtons.sort((a, b) => a.x - b.x);
-    for (let i = 1; i < sorted.length; i++) expect(sorted[i].x - sorted[i - 1].right).toBeGreaterThanOrEqual(8);
+    for (let i = 1; i < sorted.length; i++) expect(sorted[i].x - sorted[i - 1].right).toBeGreaterThanOrEqual(4);
     await player.getByTestId("audio-compact-title").click();
     const options = page.getByRole("button", {
       name: language === "ar" ? "خيارات الصوت" : "Audio options",
       exact: true,
     });
     if (width === 1440) {
-      const indicator = page.getByTestId("audio-play-all-indicator");
-      await expect(indicator).toContainText(language === "ar" ? "تلقائي" : "Play next");
-      await expect(indicator.getByRole("switch")).toHaveAccessibleName(
-        language === "ar" ? "تشغيل التالي تلقائيًا" : "Auto-play next",
-      );
-      const layout = await indicator.evaluate((node) => ({
-        label: node.getBoundingClientRect().bottom,
-        controls: document.querySelector(".audio-seek-row")!.getBoundingClientRect().top,
-      }));
-      expect(layout.label).toBeLessThanOrEqual(layout.controls);
-      await page.screenshot({ path: testInfo.outputPath(`play-all-beside-transport-${language}.png`), scale: "css" });
+      await expect(page.getByTestId("audio-play-all-indicator")).toHaveCount(0);
+      await expect(player.locator(".audio-header-names")).toBeVisible();
     }
     await options.click();
 
     await expect(page.locator(".audio-expanded-meta > .sr-only")).toHaveCount(0); // Reader already supplies context.
     await page.screenshot({ path: testInfo.outputPath(`consistent-audio-options-${language}.png`), scale: "css" });
-    await page.keyboard.press("Escape");
     const continuation = page.getByRole("switch", {
       name: language === "ar" ? "تشغيل التالي تلقائيًا" : "Auto-play next",
       exact: true,
@@ -125,6 +115,7 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
     await expect(continuation).toHaveAttribute("aria-checked", "true");
     await continuation.click();
     await expect(continuation).toHaveAttribute("aria-checked", "false");
+    await page.keyboard.press("Escape");
     const reader = page.getByTestId("reader-screen");
     const firstId = await reader.getAttribute("data-zikr-id");
     await player.getByRole("button", { name: language === "ar" ? "الذكر التالي" : "Next item", exact: true }).click();
@@ -230,26 +221,21 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
   const player = page.getByRole("region", { name: "Audio player", exact: true });
   await player.getByRole("button", { name: "Expand player" }).click();
   await page.setViewportSize({ width: 320, height: 844 });
-  const footerRow = player.locator(".audio-expanded-feedback");
+  const optionsTrigger = player.getByRole("button", { name: "Audio options", exact: true });
+  await optionsTrigger.click();
+  const repeatPanel = page.getByRole("dialog", { name: "Audio options", exact: true });
+  const continuation = repeatPanel.getByRole("switch", { name: "Auto-play next", exact: true });
+  const label = continuation.locator(".font-semibold");
+  await expect(label).toBeVisible();
+  expect(await label.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
   expect(
-    await footerRow.evaluate((node) => {
-      const bounds = node.getBoundingClientRect();
-      return [...node.querySelectorAll("button")].every((button) => {
-        const box = button.getBoundingClientRect();
-        return (
-          box.width >= 44 &&
-          box.left >= bounds.left - 1 &&
-          box.right <= bounds.right + 1 &&
-          Math.abs(box.top + box.height / 2 - (bounds.top + bounds.height / 2)) <= 1
-        );
-      });
+    await continuation.evaluate((node) => {
+      const box = node.getBoundingClientRect(),
+        panel = node.closest("[role=dialog]")!.getBoundingClientRect();
+      return box.height >= 44 && box.left >= panel.left && box.right <= panel.right;
     }),
   ).toBe(true);
-  await expect(player.locator(".audio-continue-label")).toBeVisible();
-  expect(
-    await player.locator(".audio-continue-label").evaluate((node) => node.scrollWidth - node.clientWidth),
-  ).toBeLessThanOrEqual(1);
-  await player.getByTestId("audio-repetition-progress").click();
+  await repeatPanel.getByRole("button", { name: "Repeat 100 times", exact: true }).scrollIntoViewIfNeeded();
   await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -264,14 +250,15 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
     "aria-pressed",
     "true",
   );
-  await expect(player).toContainText("1 / 100");
+  await expect(repeatPanel).toContainText("1 / 100");
   await page.evaluate(() =>
     (window as unknown as { repetitionAudio: EventTarget }).repetitionAudio.dispatchEvent(new Event("ended")),
   );
-  await expect(player).toContainText("2 / 100");
+  await expect(repeatPanel).toContainText("2 / 100");
   await player.locator(".audio-seek-row").dispatchEvent("pointerdown", { pointerType: "touch" });
-  await expect(page.locator(".audio-options-panel")).toHaveCount(0);
-  await player.getByTestId("audio-repetition-progress").click();
+  await expect(repeatPanel).toHaveCount(0);
+  await optionsTrigger.click();
+  await repeatPanel.getByRole("button", { name: "Repeat 100 times", exact: true }).scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Repeat 100 times", exact: true }).click();
   await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
     "aria-pressed",

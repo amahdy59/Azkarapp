@@ -472,7 +472,7 @@ describe("KhatmahReaderScreen quick menu", () => {
     await screen.findByRole("article", { name: "Page 42" });
 
     const topPill = screen.getByTestId("mushaf-top-center-index");
-    expect(topPill).toHaveTextContent("•");
+    expect(topPill).toHaveTextContent("·");
     expect(topPill).toHaveTextContent(/Juz 3/i);
 
     await user.click(topPill);

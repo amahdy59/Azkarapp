@@ -2,6 +2,8 @@ import { createElement, type ReactNode } from "react";
 import type { LearningNode } from "../learning/types";
 import { UmrahStageArtwork } from "./UmrahStageArtwork";
 import { LearningDiagram } from "./LearningDiagram";
+import reviewStyles from "./umrah-learning.css?inline";
+declare const __LEARNING_REVIEW__: boolean;
 
 /** Renders validated publication data as native, selectable HTML. */
 export function LearningContent({
@@ -63,10 +65,18 @@ export function LearningContent({
         className,
         lang: node.lang,
         dir: node.dir,
+        scope: node.scope,
         ...(node.tag === "ol" && node.className === "steps" ? { role: "list" } : {}),
       },
       node.tag === "br" ? undefined : children,
     );
   };
-  return <>{nodes.map(render)}</>;
+  return (
+    <>
+      {(import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)) && (
+        <style>{reviewStyles}</style>
+      )}
+      {nodes.map(render)}
+    </>
+  );
 }

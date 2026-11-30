@@ -1,5 +1,11 @@
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { MushafDesktopHeader, MushafDesktopFooter, MushafFocusButton } from "../components/MushafReadingChrome";
+import {
+  MushafChromeButton,
+  MushafDesktopHeader,
+  MushafDesktopFooter,
+  MushafFocusButton,
+  MushafLocationLabel,
+} from "../components/MushafReadingChrome";
 import { MushafThemeNotice } from "../components/MushafThemeNotice";
 import { trimMushafPrefetch } from "../content/mushafScheduler";
 import { progressFillStyle } from "../components/progressFillStyle";
@@ -838,8 +844,8 @@ export function KhatmahReaderScreen({
   const inlineIndex = isPhone && readingMode === "mushaf" && !compactTranslation;
   const mobileBack =
     (!useRail || compactTranslation) && !isFocusMode ? (
-      <button
-        type="button"
+      <MushafChromeButton
+        appearance="icon"
         onClick={() => {
           if (inlineIndex && (isIndexOpen || isQuickMenuOpen || isOptionsMenuOpen)) {
             closeIndex();
@@ -849,49 +855,23 @@ export function KhatmahReaderScreen({
         }}
         data-testid="mushaf-top-left-back"
         aria-label={t(language, "common.back")}
-        className={
-          compactTranslation
-            ? "flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full focus-visible:ring-[3px] focus-visible:ring-ring"
-            : "group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-        }
       >
-        <span
-          className={
-            compactTranslation
-              ? "inline-flex items-center justify-center text-foreground"
-              : "inline-flex h-8 min-w-[2.75rem] items-center justify-center gap-1 rounded-full border border-border/80 bg-card/90 px-3 text-foreground shadow-xs backdrop-blur-md transition-colors group-hover:bg-muted group-active:bg-muted"
-          }
-        >
-          <MobileBackIcon size={16} aria-hidden="true" />
-        </span>
-      </button>
+        <MobileBackIcon size={20} aria-hidden="true" />
+      </MushafChromeButton>
     ) : undefined;
 
   const mobileMore =
     (!useRail || compactTranslation) && !isFocusMode ? (
-      <button
-        type="button"
+      <MushafChromeButton
+        appearance="icon"
         onClick={() => setIsQuickMenuOpen((value) => !value)}
         aria-expanded={isQuickMenuOpen}
         data-testid="mushaf-more-actions"
         aria-label={t(language, "mushaf.moreActions")}
         title={t(language, "mushaf.moreActions")}
-        className={
-          compactTranslation
-            ? "flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full focus-visible:ring-[3px] focus-visible:ring-ring"
-            : "group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-        }
       >
-        <span
-          className={
-            compactTranslation
-              ? "inline-flex items-center justify-center text-foreground"
-              : "inline-flex h-8 min-w-[2.75rem] items-center justify-center gap-1 rounded-full border border-border/80 bg-card/90 px-3 text-foreground shadow-xs backdrop-blur-md transition-colors group-hover:bg-muted group-active:bg-muted"
-          }
-        >
-          <MoreVertical size={16} aria-hidden="true" />
-        </span>
-      </button>
+        <MoreVertical size={20} aria-hidden="true" />
+      </MushafChromeButton>
     ) : undefined;
 
   const indexPanel = (
@@ -930,8 +910,8 @@ export function KhatmahReaderScreen({
 
   const mobileBottomCenter =
     !useRail && !isFocusMode ? (
-      <button
-        type="button"
+      <MushafChromeButton
+        dir={direction}
         onClick={() => {
           setIndexTab("jump");
           setIsIndexOpen(!(inlineIndex && isIndexOpen && indexTab === "jump"));
@@ -939,18 +919,15 @@ export function KhatmahReaderScreen({
         data-testid="mushaf-furniture-page-btn"
         aria-expanded={isIndexOpen && indexTab === "jump"}
         aria-label={t(language, "mushaf.pagePosition", { position: formatNumerals(currentPage, language) })}
-        className="group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <span className="inline-flex h-8 min-w-[2.75rem] items-center justify-center rounded-full border border-border/80 bg-card/90 px-3 text-xs font-bold tabular-nums text-foreground shadow-xs backdrop-blur-md transition-colors group-hover:bg-muted group-active:bg-muted">
-          {formatNumerals(currentPage, language)}
-        </span>
-      </button>
+        <bdi className="tabular-nums">{formatNumerals(currentPage, language)}</bdi>
+        <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
+      </MushafChromeButton>
     ) : undefined;
 
   const mobileTopCenter =
     !useRail && !isFocusMode ? (
-      <button
-        type="button"
+      <MushafChromeButton
         dir={direction}
         onClick={() => {
           setIndexTab("surahs");
@@ -960,54 +937,30 @@ export function KhatmahReaderScreen({
         aria-expanded={isIndexOpen && indexTab === "surahs"}
         aria-label={t(language, "mushaf.indexTitle")}
         title={t(language, "mushaf.indexTitle")}
-        style={{ maxWidth: "calc(100vw - 7.5rem)" }}
-        className="group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <span className="inline-flex h-8 max-w-full items-center justify-center gap-2 rounded-full border border-border/80 bg-card/90 px-3 text-foreground shadow-xs backdrop-blur-md transition-colors group-hover:bg-muted group-active:bg-muted">
-          <span className="arabic-ui truncate text-xs font-bold leading-none">{surahShortName}</span>
-          <span className="text-xs select-none" style={{ opacity: 0.6 }}>
-            •
-          </span>
-          <span className="arabic-ui shrink-0 text-xs font-normal leading-none" style={{ opacity: 0.8 }}>
-            {t(language, "mushaf.juzLabel", { juz: formatNumerals(juzNumber, language) })}
-          </span>
-          <ChevronDown
-            size={13}
-            className="ms-0.5 shrink-0 select-none text-muted-foreground opacity-70"
-            aria-hidden="true"
-          />
-        </span>
-      </button>
+        <MushafLocationLabel language={language} surahName={surahShortName} juzNumber={juzNumber} />
+      </MushafChromeButton>
     ) : undefined;
 
   const mobileBookmark =
     !useRail && !isFocusMode ? (
-      <button
-        type="button"
+      <MushafChromeButton
+        appearance="icon"
         role="switch"
         aria-checked={isPageBookmarked}
         onClick={togglePageBookmark}
         data-testid="mushaf-page-bookmark"
         aria-label={t(language, "mushaf.bookmarkCurrentPage")}
         title={t(language, "mushaf.bookmarkCurrentPage")}
-        className="group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <span
-          className={`inline-flex h-8 min-w-[2.75rem] items-center justify-center gap-1 rounded-full border px-3 shadow-xs backdrop-blur-md transition-colors ${
-            isPageBookmarked
-              ? "border-primary/50 bg-primary text-primary-foreground group-hover:bg-primary/90"
-              : "border-border/80 bg-card/90 text-foreground group-hover:bg-muted group-active:bg-muted"
-          }`}
-        >
-          <Bookmark size={16} className={isPageBookmarked ? "fill-current" : undefined} aria-hidden="true" />
-        </span>
-      </button>
+        <Bookmark size={20} className={isPageBookmarked ? "fill-current" : undefined} aria-hidden="true" />
+      </MushafChromeButton>
     ) : undefined;
 
   const mobileBottomRight =
     !useRail && !isFocusMode ? (
-      <button
-        type="button"
+      <MushafChromeButton
+        dir={direction}
         role="switch"
         aria-checked={showWordMeanings}
         aria-busy={isLoadingWordMeanings}
@@ -1019,18 +972,10 @@ export function KhatmahReaderScreen({
         data-testid="mushaf-difficult-words-switch"
         aria-label={t(language, "mushaf.difficultWordsInvite")}
         title={t(language, "mushaf.difficultWordsInvite")}
-        className="group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:opacity-60"
       >
-        <span
-          className={`inline-flex h-8 min-w-[2.75rem] items-center justify-center gap-1 rounded-full border px-3 shadow-xs backdrop-blur-md transition-colors ${
-            showWordMeanings
-              ? "border-primary/50 bg-primary text-primary-foreground group-hover:bg-primary/90"
-              : "border-border/80 bg-card/90 text-foreground group-hover:bg-muted group-active:bg-muted"
-          }`}
-        >
-          <Translate size={16} aria-hidden="true" />
-        </span>
-      </button>
+        <Translate size={20} aria-hidden="true" />
+        <span className="mushaf-control-label">{t(language, "mushaf.railMeanings")}</span>
+      </MushafChromeButton>
     ) : undefined;
   /**
    * The same actions, stood on end. Where the rail is shown it is the only

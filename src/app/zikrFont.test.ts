@@ -69,7 +69,11 @@ describe("zikr font selection", () => {
     // stylesheet rule. While that inline value read --font-reading-arabic the
     // setting changed the token correctly and the text never moved: the whole
     // feature was inert, and only a computed-style check in a browser showed it.
-    for (const file of ["src/app/screens/ReaderScreen.tsx", "src/styles/theme/surfaces.css"]) {
+    for (const file of [
+      "src/app/screens/ReaderScreen.tsx",
+      "src/styles/theme/surfaces.css",
+      "src/styles/theme/wordPopover.css",
+    ]) {
       expect(readFileSync(file, "utf8"), `${file} still pins the zikr face`).not.toContain(
         "var(--font-reading-arabic)",
       );

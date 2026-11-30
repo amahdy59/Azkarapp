@@ -20,6 +20,7 @@ export function useQuranPlaybackCue(
       setLive((previous) =>
         previous?.timing === timing &&
         previous.cue.followVerseKey === cue.followVerseKey &&
+        previous.cue.followWord?.position === cue.followWord?.position &&
         previous.cue.verseKey === cue.verseKey &&
         previous.cue.word?.position === cue.word?.position
           ? previous
@@ -46,6 +47,7 @@ export function useQuranPlaybackCue(
   const cue = getQuranPlaybackCue(timing, readTime ? readTime() : currentTime);
   return live?.timing === timing &&
     live.cue.followVerseKey === cue.followVerseKey &&
+    live.cue.followWord?.position === cue.followWord?.position &&
     live.cue.verseKey === cue.verseKey &&
     live.cue.word?.position === cue.word?.position
     ? live.cue

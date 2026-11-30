@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import acceptance from "../../../docs/audio/quran-reciter-pilot/activation.json";
 import manifest from "../../../docs/audio/quran-reciter-pilot/manifest.json";
+import haramEvidence from "../../../docs/audio/haram-reciters/evidence.json";
 import { AUDIO_CATALOG, AUDIO_MANIFEST_VERSION } from "./audioManifest";
 import { DEFAULT_AUDIO_PREFERENCES } from "./audioPreferences";
 import { getAudioVoices, getAudioVoiceName, isKnownAudioVoice } from "./audioVoices";
@@ -11,7 +12,7 @@ import { ALL_AZKAR } from "../content/azkar";
 import { estimateAudioDownloadBytes, getAudioDownloadVoices } from "./audioOfflineCache";
 
 describe("accepted optional Al-Mulk reciters", () => {
-  it("binds exactly the three approved complete recordings without changing the existing default or Quran range", () => {
+  it("retains the three approved recordings and appends verified Haram choices without changing the default or range", () => {
     const resolution = resolveAudioAssetById("s-hm-110b")!;
     expect(resolution.asset).toMatchObject({
       defaultVoiceId: "abdullah-muhammad",
@@ -25,7 +26,24 @@ describe("accepted optional Al-Mulk reciters", () => {
     expect(resolution.availableVoiceIds).toEqual([
       "abdullah-muhammad",
       ...acceptance.recordings.map((recording) => recording.voiceId),
+      ...haramEvidence.recordings.filter((recording) => recording.surah === 67).map((recording) => recording.voiceId),
     ]);
+    for (const recording of haramEvidence.recordings.filter((item) => item.surah === 67)) {
+      const variant = resolution.asset.segments[0]!.variants.find((entry) => entry.voiceId === recording.voiceId)!;
+      expect(variant).toMatchObject({
+        sha256: recording.sha256,
+        byteSize: recording.byteSize,
+        durationMs: recording.durationMs,
+        embeddedRepetitions: 1,
+      });
+      expect(isAudioSourceAllowed(variant.sourceId, true)).toBe(true);
+      expect(
+        getPreferredVoiceId(
+          { available: true, ...resolution },
+          { ...DEFAULT_AUDIO_PREFERENCES, quranReciterId: recording.voiceId },
+        ),
+      ).toBe(recording.voiceId);
+    }
     for (const accepted of acceptance.recordings) {
       const original = manifest.recordings.find((recording) => recording.readingId === accepted.readingId)!;
       const variant = resolution.asset.segments[0]!.variants.find((entry) => entry.voiceId === accepted.voiceId)!;

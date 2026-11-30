@@ -1,3 +1,39 @@
+## Android background audio — local 2026-11-30
+
+Verify one native session/clock across in-app playback, Home/another app, screen off and Activity return. Exercise system play/pause/seek/Previous/Next/Stop, stale card intents, finite queue boundaries and current title/reciter/artwork. Test every segment, embedded repetition and ritual round with auto-continue on/off. Sleep, pause, manual track changes, errors and seeks must not become natural completion; delayed completion batches remain additive and retain their configured progress day.
+
+Verify audio focus/calls, headphone/Bluetooth disconnect, sleep expiry, service teardown, cold offline playback, checksum rejection, cancellation, insufficient storage and private-data clearing. The first cache handoff needs foreground preparation and extra storage. Browser/older-host playback retains one HTMLAudioElement; installed native playback creates none. Capture actual system/app images in RTL/LTR and enlarged system text. Keep physical-device/OEM/TalkBack acceptance separate from browser/unit/emulator evidence.
+
+## Compact global audio dock — local 2026-11-29
+
+Verify 44px secondary and 48px primary targets, complete metadata, chevron within 8px of names, truthful queue boundaries/preparation, paused track navigation, a single interactive timeline and elapsed time, RTL transport/keyboard seeking, expansion focus recovery, navigation clearance and temporary Reader counter preservation. Capture phone/tablet/desktop and 320px/200% in both languages. Keep ordinary one-row controls and enlarged reflow distinct; scroll enlarged Reader chrome into view before asserting reachable controls. Automated axe and geometry do not establish real-device/AT acceptance.
+
+## Compact book chrome acceptance — local 2026-11-29
+
+The latest index follow-up additionally requires no visible header Index text, correct expand/collapse accessible names/state, one selected row and prominent edge/weight treatment. Check continuation-page chapter selection, exact search/bookmark selection, duplicate/out-of-order targets and no false current chapter on cover/unknown pages. Reopen a distant selected chapter and verify it is visible inside the index, with unchanged reading position and opener focus. Exercise text/viewport reflow and compact dialog recovery; colours must remain legible in all semantic states.
+
+At 320px/200% in both languages, require full-width stacked index tabs with complete one-line labels rather than fragmented words. Verify tab width/height and inspect rendered labels; ordinary phone/tablet/desktop tabs retain their compact horizontal layout. Search and selected results must remain reachable and opaque.
+
+Verify one Back/title/Index/options header, no extra desktop index heading and no in-content source-page/bookmark row. Ordinary desktop header/footer should be about 56px with 44px controls; enlarged text may reflow. Confirm readable full-width title at 320px/200%, constant page identity and reading/footer geometry through bookmarking, checked icon plus pressed/status feedback, and physical safe-area protection. Test RTL/LTR phone/tablet/desktop, Glass/solid, protected options/contents, named search, sidebar toggling, language independence, saved-record recovery, keyboard focus and all three engines. Audit rendered captures for squeezed title columns even when axe and minimum reading-height checks pass. Citation occurrence coverage and primary-reference acceptance remain separate; never turn page inventory or a successful test into content approval.
+
+## Haram reciter download acceptance — local 2026-11-29
+
+Verify all 342 selected originals against full source hashes, measured durations, complete decoding and canonical verse ranges; verify exact-file estimates without claiming human review. Retain the prior 338 variants/defaults. Exercise selected-reciter download, no fallback, missing/corrupt data, cancel/resume, route continuity, startup retention of multiple reciters and selected removal. Offline readiness requires saved audio and matching timing data. Verify reload recovery, 320px/200% text, RTL/LTR, protected pickers, keyboard and axe. Keep WebKit service workers allowed for persistence tests: the installed Playwright WebKit build demonstrably empties Cache Storage on reload in its serviceWorkers:block mode, even in a minimal isolated probe. Never remove the offline assertions to hide this harness behavior.
+
+## Complete-source Umrah review — local 2026-11-29
+
+Verify all 138 source units, original attribution, exact optional assets, all 100 printed contents targets and unchanged legacy Arabic/English state. Ordinary production withholds the review before fetching or changing records. Local review saves/reopens/removes its files offline independently. Saved-PDF checks cover semantic tags, source-page labels, links, repaired font maps and rendered examples in all three appearances.
+
+Check numbered callout endpoints, native/export geometry parity and physical directions in RTL/LTR. Endpoint/marker labels align to SVG coordinates and seven passage numbers match the text key. Long labels reflow at 320px/200% text. Quran and all 65 reported-recitation blocks share unfilled anatomy while retaining explicit source labels and exact words/citations/continuation. Measure foreground/canvas contrast under Glass/solid and collect actual-app screenshots; axe alone does not prove source fidelity or manual AT acceptance.
+
+## Audio stabilization and seamless Quran canvas — local 2026-11-28
+
+Verify the two-line header is actually painted, a full-width seek track and centered five-button transport, 44px targets, truthful boundaries and same-voice paused track selection. The protected Tracks/Options panel and searchable reciter popup must be opaque, bounded, hit-testable and recover focus under Glass/solid/fallback, RTL/LTR and 320px/200% text. Search stays outside scrolling options. Keep the reading canvas stationary when opening the panel.
+
+Listening Mushaf pages must have transparent fill, no independent texture/frost, border or shadow: the complete player owns the selected semantic reading background. Test an explicit light Mushaf inside a Midnight/Glass application as well as Follow app. Retain exact text/word geometry, strong active-word cues and functional keyboard outlines. Focus must expose Exit/Lock in the real rendered page, preserve the controller/text, and restore header focus on Escape. Confirm manual page selection, translation gestures, Follow toggling, keyboard/wheel pause, subsequent media-clock updates and Return recovery. Native selects in browser automation must use explicit option values where English page labels overlap index values.
+
+New audio suites that mock modules belong in the existing isolation registry; run its inventory test alongside player/hook checks. Preserve provider/owner timing validators, independent listening/device limitations, feature browser assertions, full non-browser gate and Pages budgets. No automated scan establishes complete accessibility compliance.
+
 ## Header zoom and compact reading settings — local 2026-11-27
 
 Verify complete source-word IDs/order exactly once in the continuous region; last-word reachability; native vertical/keyboard scrolling; no horizontal ink overflow; visible passage retained through size/viewport/font changes; and restoration of all fifteen original lines at 100%/Page view/Escape/Back. Confirm one header, no ordinary hidden-header targets, one footer page identity, 44px hit targets, visible focus and no duplicate portion/zoom actions. Test both reader hosts, Arabic/English, phone/tablet/desktop, 320px/200%, Glass/solid, system insets and accessibility fallbacks. Follow app/manual colour selection must persist through reload without changing canonical content or other preferences. Advanced original-page zoom remains accessible and is reset before reading enlargement. Run targeted units, three-engine browser checks, the complete non-browser gate and Pages build. Physical-device/assistive-technology acceptance remains separate.
@@ -395,6 +431,8 @@ The date-first grid must use a zero-minimum track so enlarged disclosure labels 
 
 ## Counter footer/picker acceptance — 2026-10-21
 
+Temporary Reader counter (local 2026-11-29): verify it is absent before listening, present only above the compact Reader audio dock, retained on Pause, absent in expanded/canonical listening and removed on Stop/Reader exit. Preserve the displayed zikr's count through these transitions and reload; audio identity must not drive manual taps. Test pointer/Enter/Space, completion-once, Stop focus, RTL/LTR isolated numerals, non-overlap/hit testing, 320px/200% scroll recovery, phone/tablet/desktop, Glass/solid/high-contrast/transparency and forced-color fallbacks. Use `reader-temporary-counter.spec.ts` alongside Reader/audio/shared-counter units. No permanent preference or new tally storage.
+
 Verify Masbaha and Salawat in both languages and footer-label modes. Icons-only Benefit text must actually be hidden (an absent label-class selector is not proof); four icons retain equal 52px targets, accessible names and count-neutral dialogs. Check longer existing-text previews, saved counts, protected opaque menus, collision/hit testing, direct keyboard scroll access, End/Escape recovery and no horizontal overflow at 390px and 320px/200% text. Full reviewed readings and saved progress must remain unchanged. Browser screenshots and axe do not replace physical-phone/assistive-technology acceptance.
 
 ## Ordinary-page title and spacing regression — 2026-11-01
@@ -515,3 +553,17 @@ FirstUseSetup composes the shared protected ResponsiveSheet, explicit notificati
 ## Bounded modal acceptance — local 2026-11-27
 
 Check collection and ayah image sharing, modal excerpt enlargement, ordinary sheets and confirmations against the shared safe rectangle. Cover 320px/200% text, phone/tablet/desktop, short landscape, RTL/LTR, Light/Dark/Midnight and Glass/solid. Assert a gutter beyond injected physical insets, internal scroll recovery, 44px-or-larger hit-testable targets, protected dropdown bounds, Escape/focus return and complete unchanged word coverage. Short excerpts should leave no viewport-sized empty spacer. Capture actual-app images labelled as simulated Android insets; physical Android status/navigation bars and assistive-technology acceptance remain separate.
+
+## Consistent Mushaf control geometry — local 2026-11-28
+
+Verify 56px ordinary desktop bars and 60px ordinary phone bars, with 44px minimum native targets, stable hit testing, a centered page selector and unchanged fifteen-line pages in both canonical readers. Check enlarged text/320px, tablet framing, RTL/LTR, solid/Glass themes, checked/disabled/focus paint, protected index/settings/meaning surfaces and recovery through Escape/Back. Physical insets can grow bars but must be reserved only once. Supplementary labels may hide only in the documented narrow footer recovery; full accessible names remain. Preserve manual assistive-technology/device acceptance separately from automated evidence.
+
+## Native notifications and counter handoff — local 2026-11-29
+
+Compare delivered reminder titles/captions/quotation bytes with reviewed records and assert source/grade omission only in delivery. Confirm existing in-app source access and dated selection/navigation/suppression remain intact. Native checks cover system-decorated small/expanded content, Arabic/English app direction independent of OS locale, light/dark and enlarged-system-text fallback. Inspect actual notification geometry; browser previews and axe cannot establish SystemUI layout or lock-screen access.
+
+Counter acceptance includes opt-in start, permission/channel denial, local-save failure before handoff, native +1/Undo/End/target/zero boundaries, stale-session actions, previous-day expiry, process-death/cold-launch recovery and persisted-receipt replay prevention. A failed save never acknowledges/deletes the native journal. Preserve other dhikr counts and reject changed-goal/round conflicts. In-app input is inactive while native counting owns the session. Verify awake lock screen separately from screen off, actual background buttons, physical OEM policies and TalkBack. Rebuild/install versionCode 5; label emulator, harness and physical evidence accurately.
+
+# Quran meaning card alignment — local 2026-11-29
+
+Verify the Arabic word and explanation share the right edge in RTL/LTR interfaces, with reference and Close clear of one another. Check identical selected Reading font families throughout the card for humanist, clear and naskh, a 20px root-relative explanation, fully opaque theme-aware paint, 44px Close hit testing, viewport bounds and no horizontal overflow. Cover 320px/200% text, phone/tablet/desktop, light/dark/midnight, solid/Glass and high-contrast/reduced-transparency recovery. Stress a long explanation in a short viewport: only its body scrolls and Close remains stationary/reachable. Verify explicit close/Escape restore word focus, optional All meanings remains operable, and canonical fifteen-line text is unchanged after dismissal. Automated axe results supplement separate physical-device/screen-reader acceptance; generated lettering is never source content.

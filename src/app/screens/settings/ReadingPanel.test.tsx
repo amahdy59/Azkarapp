@@ -19,6 +19,9 @@ describe("ReadingPanel preview", () => {
       onReaderToolLabelsChange: vi.fn(),
     };
     const { rerender } = render(<ReadingPanel {...props} />);
+    expect(screen.getByRole("radiogroup", { name: "Reading font" })).toHaveAccessibleDescription(
+      "For azkar and Quran word meanings.",
+    );
     const sample = screen.getByTestId("reader-footer-preview");
     expect(sample).toHaveAttribute("aria-hidden", "true");
     expect(sample.querySelectorAll("button")).toHaveLength(4);

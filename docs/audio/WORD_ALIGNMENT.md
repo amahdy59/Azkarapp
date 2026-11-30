@@ -1,4 +1,14 @@
+## Three selected Haram reciters — local 2026-11-29
+
+Abdullah Al-Juhani, Bandar Baleela and Ali Jaber add 342 original Hafs/Murattal recordings with matching immutable MP3Quran word estimates. The combined provider registry now covers 680 recordings and 477,189 acoustic events. Existing reviewed/owner annotations retain priority and prior identities. Quran downloads explicitly acquire matching optional estimates for offline use; loading them does not rely on a service worker on Android. These remain estimates without independent listening approval. See [source and offline boundaries](haram-reciters/README.md).
+
 # Arabic and English listening alignment
+
+## Local navigation and timing checkpoint — 2026-11-28
+
+All 338 newer Mushaf recordings now have exact-file provider estimates, validated against unchanged SHA-256/byte identities and canonical coordinates. The manifest retains 236,700 acoustic events, ten missing canonical words and one out-of-file omission; gaps stay unhighlighted. These are automatic estimates with empty independent reviewer fields. See [provider provenance](provider-timings/README.md). The separate remaining Arabic batch is registered as 38 exact displayed-text candidates for 33 recordings; validators also retain the earlier 276/234 and 92/80 packs. Candidate counts are not unique-recording totals across packs and do not establish independent listening accuracy. Six English recordings still lack a matching displayed-transcript candidate.
+
+Normal Mushaf and expanded listening share actual-clock semantic word/page cues, including split verses and seeks. Manual browsing pauses following until explicit recovery. The player keeps estimated-word status in its reading options and quiet accessible status rather than a permanent visible caption. Optional timings stay outside startup/precache and require first online acquisition; the existing verified timing cache permits later offline reuse. No audio bytes, reviewed text, counts or saved identities change. The owner requests local completion and reporting unrelated aggregate-gate blockers; human listening/device acceptance remains separate.
 
 ## Owner-accepted testing release
 

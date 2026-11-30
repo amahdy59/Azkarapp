@@ -19,7 +19,8 @@ import "./mushaf-magnification.css";
 import type { AppLanguage, MushafPageTheme, MushafTextScale, TextSizeOption } from "../types";
 import { getQuranWordMeaningEntry, type QuranWordMeaning } from "../content/quranWordMeanings";
 import { t } from "../i18n";
-import { Bookmark, ChevronLeft, ChevronRight } from "./icons";
+import { Bookmark, ChevronDown, ChevronLeft, ChevronRight } from "./icons";
+import { MushafChromeButton } from "./MushafReadingChrome";
 import { formatNumerals } from "../formatting";
 import { getJuzNumberForPage, getSurahDisplayName, getSurahNumberForPage } from "../content/surahInfo";
 import { QuranWordPopover } from "./QuranWordPopover";
@@ -324,7 +325,7 @@ const MushafTextLine = memo(function MushafTextLine({
                   onAyahAction?.(w.verseKey);
                 }}
                 className={`relative inline shrink-0 cursor-pointer appearance-none rounded-sm border-0 p-0 underline underline-offset-4 transition-colors [font:inherit] hover:bg-primary/10 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
-                  isOpen ? "bg-primary/15 text-foreground ring-2 ring-primary/55" : "text-foreground"
+                  isOpen ? "bg-primary/15 text-foreground" : "text-foreground"
                 }`}
                 style={{
                   lineHeight: "inherit",
@@ -758,18 +759,19 @@ function PageFurnitureFoot({
 
   if (floating) {
     return onPageClick ? (
-      <button
-        type="button"
+      <MushafChromeButton
+        dir={language === "ar" ? "rtl" : "ltr"}
         onClick={(e) => {
           e.stopPropagation();
           onPageClick();
         }}
         data-testid="mushaf-furniture-page-btn"
+        data-page-highlighted={highlighted}
         aria-label={t(language, "mushaf.pagePosition", { position: formatNumerals(pageNumber, language) })}
-        className="group flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-1 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <span className={pillClassName}>{formatNumerals(pageNumber, language)}</span>
-      </button>
+        <bdi className="tabular-nums">{formatNumerals(pageNumber, language)}</bdi>
+        <ChevronDown className="mushaf-control-chevron" size={14} aria-hidden="true" />
+      </MushafChromeButton>
     ) : (
       <span className="flex h-11 min-w-11 items-center justify-center px-1" aria-hidden="true">
         <span className={pillClassName}>{formatNumerals(pageNumber, language)}</span>
@@ -1988,7 +1990,7 @@ export function MushafListeningPage({
         }
         aria-hidden="true"
         data-listening-passage-paper={onlySurah !== undefined || undefined}
-        className={`glass-reading audio-listening-page theme-${theme} relative isolate flex w-full flex-col rounded-lg bg-background text-foreground`}
+        className={`audio-listening-page theme-${theme} relative isolate flex w-full flex-col text-foreground`}
         dir="rtl"
         lang="ar"
       >

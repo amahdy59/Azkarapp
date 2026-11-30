@@ -277,6 +277,36 @@ export async function paginateBookDocument() {
       const children = [...flow.children];
       const overflowing = children.findIndex((child) => child.getBoundingClientRect().bottom > bottom + 0.5);
       if (overflowing < 0) break;
+      // A restored source page may contain several complete reports. Keep
+      // their original paragraphs, splitting an oversized shared panel only
+      // at explicit narrator/section boundaries, never by clipping or type size.
+      const oversized = children[overflowing];
+      if (oversized.matches(".hadith-flow")) {
+        const text = oversized.querySelector(".hadith-text");
+        const paragraphs = text ? [...text.children] : [];
+        const groups = [];
+        for (const paragraph of paragraphs) {
+          const wording = paragraph.textContent
+            .normalize("NFC")
+            .replace(/[\u064b-\u065f\u0670ـ]/g, "")
+            .trim();
+          const boundary =
+            paragraph.matches(".source-passage-start") ||
+            paragraph.matches("h2,h3") ||
+            (paragraph.matches(".narrator-line") && /^(?:عن |وعن |فالوِ?رد|فالأمر)/u.test(wording));
+          if (!groups.length || boundary) groups.push([]);
+          groups.at(-1).push(paragraph);
+        }
+        if (groups.length > 1) {
+          for (const group of groups) {
+            const panel = oversized.cloneNode(true);
+            panel.querySelector(".hadith-text").replaceChildren(...group);
+            oversized.before(panel);
+          }
+          oversized.remove();
+          continue;
+        }
+      }
       let split = overflowing;
       if (split === 0)
         throw new Error(`Unbreakable content exceeds source p${p.dataset.sourcePage}: ${children[0].className}`);
@@ -325,6 +355,21 @@ export async function paginateBookDocument() {
         break;
       }
     }
+  }
+  // Inline source headings can be displaced by continuation balancing.
+  // Keep each heading with its following reading after that final movement.
+  for (let i = 1; i < sheets.length; i++) {
+    const current = sheets[i];
+    const previous = sheets[i - 1];
+    if (current.dataset.sourcePage !== previous.dataset.sourcePage) continue;
+    const before = previous.querySelector(".book-flow");
+    const after = current.querySelector(".book-flow");
+    while (before.lastElementChild?.matches(".source-heading")) after.prepend(before.lastElementChild);
+    if (
+      after.lastElementChild?.getBoundingClientRect().bottom >
+      current.querySelector(".page-footer").getBoundingClientRect().top - 8
+    )
+      throw new Error(`Heading continuation exceeds source p${current.dataset.sourcePage}`);
   }
   for (const p of doc.querySelectorAll(".page")) {
     const links = [...p.querySelectorAll(".book-flow > a.toc-item")];

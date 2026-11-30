@@ -3,7 +3,8 @@ import { AudioOptionToggle } from "./AudioOptionToggle";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { QuranListeningReaderProps } from "./QuranListeningReader";
-import { useReviewedQuranTiming } from "../hooks/useReviewedListeningTiming";
+import { useReviewedQuranTimingState } from "../hooks/useReviewedListeningTiming";
+import { ListeningTimingStatus } from "./ListeningTimingStatus";
 import { useQuranPlaybackCue } from "../hooks/useQuranPlaybackCue";
 import { useListeningMushafPage } from "../hooks/useListeningMushafPage";
 import { splitMushafPages } from "../content/mushafPages";
@@ -181,10 +182,11 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
     readTime,
     preferencesHost,
     recoveryHost,
+    statusHost,
     theme = "light",
     textSize = "medium",
   } = props;
-  const timing = useReviewedQuranTiming(segment);
+  const { timing, loading: timingLoading, retry: retryTimings } = useReviewedQuranTimingState(segment);
   const cue = useQuranPlaybackCue(timing, currentTime, playing, readTime);
   const [follow, setFollowState] = useState(true);
   const followIntent = useRef(true);
@@ -261,6 +263,11 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
       dir={language === "ar" ? "rtl" : "ltr"}
     >
       <p className="text-sm">{t(language, timing ? "quranListening.browseHint" : "quranListening.unavailable")}</p>
+      {!timing && !timingLoading && segment && (
+        <button type="button" className={actionClass} onClick={retryTimings}>
+          {t(language, "quranListening.retryTimings")}
+        </button>
+      )}
       {timing && (
         <AudioOptionToggle
           label={t(language, "quranListening.follow")}
@@ -270,7 +277,7 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
           }}
         />
       )}
-      {timing?.verses.some((verse) => verse.words?.length) && (
+      {Boolean(timing?.wordOccurrences?.length || timing?.verses.some((verse) => verse.words?.length)) && (
         <AudioOptionToggle
           label={t(
             language,
@@ -298,6 +305,11 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
       className={`audio-listening-stream theme-${theme} w-full max-w-3xl rounded-lg bg-background text-foreground`}
       aria-label={t(language, "quranListening.reader")}
     >
+      {statusHost &&
+        createPortal(
+          <ListeningTimingStatus timing={timing} loading={timingLoading} following={follow} language={language} />,
+          statusHost,
+        )}
       {preferencesHost
         ? createPortal(preferences, preferencesHost)
         : preferencesHost === undefined

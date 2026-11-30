@@ -146,20 +146,23 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   padding: 4px 12px;
-  padding-block-start: max(var(--chrome-edge-space), var(--mushaf-safe-top, var(--app-safe-area-top)));
+  padding-block-start: max(
+    var(--mushaf-control-edge-space, var(--chrome-edge-space)),
+    var(--mushaf-safe-top, var(--app-safe-area-top))
+  );
   min-block-size: 56px;
   inline-size: 100%;
   max-inline-size: 46rem;
   margin-inline: auto;
 }
 .app-shell[data-native-android="true"] .quran-zoom-header {
-  padding-block-start: var(--chrome-edge-space);
+  padding-block-start: var(--mushaf-control-edge-space, var(--chrome-edge-space));
 }
 .quran-zoom-header button {
   min-inline-size: 44px;
   min-block-size: 44px;
   block-size: auto;
-  border-radius: 999px;
+  border-radius: var(--mushaf-control-radius, 14px);
 }
 .quran-page-view {
   white-space: normal;

@@ -16,8 +16,9 @@ export const AUDIO_SOURCES: Readonly<Record<string, AudioSourceRecord>> = Object
     name: "MP3Quran",
     nameArabic: "MP3Quran",
     attribution:
-      "Quran recitations by Muhammad Siddiq Al-Minshawi, Mahmoud Khalil Al-Hussary and Yasser Al-Dosari, via MP3Quran.",
-    attributionArabic: "تلاوات القرآن لمحمد صديق المنشاوي ومحمود خليل الحصري وياسر الدوسري، من MP3Quran.",
+      "Quran recitations by Muhammad Siddiq Al-Minshawi, Mahmoud Khalil Al-Hussary, Yasser Al-Dosari, Abdullah Al-Juhani, Bandar Baleela and Ali Jaber, via MP3Quran.",
+    attributionArabic:
+      "تلاوات القرآن لمحمد صديق المنشاوي ومحمود خليل الحصري وياسر الدوسري وعبدالله الجهني وبندر بليلة وعلي جابر، من MP3Quran.",
     licenseName: "MP3Quran developer copying permission",
     licenseEvidence: "https://www.mp3quran.net/eng/privacy",
     notes:

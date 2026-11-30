@@ -211,11 +211,11 @@ describe("the surah view is the Mushaf", () => {
     expect(finish.closest("[data-testid='mushaf-corner-bottom-left']")).not.toBeNull();
     expect(rightControl.closest("[data-testid='mushaf-corner-bottom-right']")).not.toBeNull();
 
-    // Both buttons share the 44px (h-11) touch target height and have an inner 32px (h-8) pill
-    expect(finish).toHaveClass("h-11");
-    expect(rightControl).toHaveClass("h-11");
-    expect(finish.querySelector("span")).toHaveClass("h-8");
-    expect(rightControl.querySelector("span")).toHaveClass("h-8");
+    // Shared native controls own minimum targets; browser geometry verifies actual sizes.
+    expect(finish).toHaveAttribute("data-mushaf-control", "pill");
+    expect(rightControl).toHaveAttribute("data-mushaf-control", "pill");
+    expect(finish.querySelector("span")).toHaveClass("mushaf-furniture-pill");
+    expect(rightControl.querySelector("span")).toHaveClass("mushaf-furniture-pill");
   });
 });
 

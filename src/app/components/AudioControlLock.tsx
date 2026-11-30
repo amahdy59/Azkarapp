@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useId } from "react";
+import { useEffect, useRef, useState, useId, type RefObject } from "react";
 import { Modal } from "./ResponsiveSheet";
 import { Lock } from "./icons";
 import { t } from "../i18n";
@@ -6,7 +6,15 @@ import type { AppLanguage } from "../types";
 import { acquireAudioControlLock } from "../audioControlLock";
 
 /** Accidental-touch protection, not a device or security lock. */
-export function AudioControlLock({ language, onUnlock }: { language: AppLanguage; onUnlock: () => void }) {
+export function AudioControlLock({
+  language,
+  onUnlock,
+  returnFocusRef,
+}: {
+  language: AppLanguage;
+  onUnlock: () => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
+}) {
   const [holding, setHolding] = useState(false);
   const [progress, setProgress] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -56,6 +64,12 @@ export function AudioControlLock({ language, onUnlock }: { language: AppLanguage
     <Modal
       open
       onClose={onUnlock}
+      onCloseAutoFocus={(event) => {
+        if (returnFocusRef?.current?.isConnected) {
+          event.preventDefault();
+          returnFocusRef.current.focus({ preventScroll: true });
+        }
+      }}
       title={t(language, "audioPlayer.controlsLocked")}
       direction={language === "ar" ? "rtl" : "ltr"}
       language={language}

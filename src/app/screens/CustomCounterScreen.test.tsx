@@ -20,6 +20,56 @@ function swipe(canvas: HTMLElement) {
   fireEvent.touchEnd(canvas, { changedTouches: [{ clientX: 100, clientY: 100 }] });
 }
 describe("CustomCounterScreen", () => {
+  it("offers the native handoff in options and never changes reviewed dhikr text", async () => {
+    const user = userEvent.setup();
+    const start = vi.fn().mockResolvedValue(true);
+    render(
+      <CustomCounterScreen
+        isArabic
+        direction="rtl"
+        onBack={vi.fn()}
+        nativeCounter={{
+          available: true,
+          active: false,
+          busy: false,
+          error: false,
+          start,
+          recover: vi.fn(),
+        }}
+      />,
+    );
+    await options(user, true);
+    await user.click(screen.getByTestId("counter-lock-screen-start"));
+    expect(start).toHaveBeenCalledWith(
+      expect.objectContaining({ count: 0, target: 100 }),
+      AUTHENTIC_AZKAR_COLLECTION[0]!.textAr,
+    );
+    await waitFor(() => expect(screen.queryByTestId("masbaha-settings-sheet")).not.toBeInTheDocument());
+  });
+  it("keeps in-app counting inactive while native counting owns the session", async () => {
+    const recover = vi.fn();
+    render(
+      <CustomCounterScreen
+        isArabic={false}
+        direction="ltr"
+        onBack={vi.fn()}
+        nativeCounter={{
+          available: true,
+          active: true,
+          busy: false,
+          error: false,
+          start: vi.fn(),
+          recover,
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("custom-counter-surface"));
+    fireEvent.keyDown(window, { key: " " });
+    expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("0 / 100"));
+    expect(screen.getByTestId("masbaha-settings-trigger")).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Continue counting in app" }));
+    expect(recover).toHaveBeenCalledOnce();
+  });
   beforeEach(() => window.localStorage.clear());
   afterEach(() => vi.unstubAllGlobals());
 

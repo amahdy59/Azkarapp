@@ -22,6 +22,10 @@ public class ReminderRestoreReceiver extends LocalNotificationRestoreReceiver {
             }
         }
         super.onReceive(context, intent);
+        for (String id : storage.getSavedNotificationIds()) {
+            try { ReminderNotifications.decorate(context, Integer.parseInt(id)); }
+            catch (Exception ignored) { /* Original Capacitor notification remains scheduled. */ }
+        }
         WidgetProvider.refreshAll(context);
     }
 }

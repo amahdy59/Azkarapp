@@ -177,7 +177,8 @@ describe("MushafPageViewer", () => {
     expect(word.style.color).toBe("color-mix(in srgb, var(--primary) 60%, var(--foreground))");
     fireEvent.keyDown(word, { key: "Enter" });
     expect(word).toHaveAttribute("aria-pressed", "true");
-    expect(word).toHaveClass("ring-2");
+    expect(word).toHaveClass("bg-primary/15", "focus-visible:ring-[3px]");
+    expect(word).toHaveStyle({ textDecorationStyle: "solid" });
   });
 
   it("keeps difficult words visually clean when meanings are off", () => {
@@ -704,7 +705,7 @@ describe("MushafPageViewer invariant layout and center tap", () => {
     // Center folio button meets 44px (h-11) target with inner 32px (h-8) pill
     const centerBtn = center.querySelector("[data-testid='mushaf-furniture-page-btn']") as HTMLElement;
     expect(centerBtn).toBeInTheDocument();
-    expect(centerBtn.className).toContain("h-11");
+    expect(centerBtn).toHaveAttribute("data-mushaf-control", "pill");
     expect(centerBtn.querySelector("span")).toHaveClass("mushaf-furniture-pill");
   });
 });

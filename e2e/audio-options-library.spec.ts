@@ -55,6 +55,8 @@ for (const language of ["ar", "en"] as const)
         .getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true })
         .or(player.getByTestId("audio-options-sidebar"));
       const reading = panel.locator(".audio-reading-options");
+      await expect(reading).toHaveAttribute("open", "");
+      await reading.locator("summary").click();
       await expect(reading).not.toHaveAttribute("open");
       await expect(panel.locator(".audio-speed-select")).toContainText("×");
       const reciter = panel.getByTestId("audio-reciter-select");
@@ -65,7 +67,7 @@ for (const language of ["ar", "en"] as const)
         .poll(() =>
           menu.evaluate((element) => {
             const box = element.getBoundingClientRect(),
-              css = getComputedStyle(element);
+              css = getComputedStyle(element.closest("[data-dropdown-surface]")!);
             return {
               opaque: /^(?:rgb|color)\([^/]+\)$/.test(css.backgroundColor) && Number(css.opacity) === 1,
               inside: box.left >= 0 && box.right <= innerWidth + 1 && box.top >= 0 && box.bottom <= innerHeight + 1,

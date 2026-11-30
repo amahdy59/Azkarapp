@@ -1,4 +1,4 @@
-import { MUSHAF_AUDIO_PACK } from "./mushafAudioPack";
+import { MUSHAF_AUDIO_PACK, MUSHAF_AUDIO_PACK_SHA } from "./mushafAudioPack";
 import { SURAHS } from "../content/surahInfo";
 import { loadMushafPage } from "../content/qcfMushaf";
 import { AUDIO_CATALOG } from "./audioManifest";
@@ -7,14 +7,30 @@ import { verifyMushafSurahText, type MushafAudioRecord } from "./mushafAudioInte
 import type { AudioAsset, AudioCatalog, AudioPreferences } from "./audioTypes";
 import type { Zikr } from "../types";
 import { expandLibraryVariant } from "./libraryVerification";
+import { readOptionalAudioResource } from "./optionalAudioResource";
 
 let recordsPromise: Promise<MushafAudioRecord[]> | undefined;
 export function loadMushafAudioRecords() {
   return (recordsPromise ??= (async () => {
-    const bytes = Uint8Array.from(atob(MUSHAF_AUDIO_PACK), (character) => character.charCodeAt(0));
-    const stream = new Response(bytes).body!.pipeThrough(new DecompressionStream("gzip"));
-    const data = (await new Response(stream).json()) as MushafAudioRecord[];
-    return data.map((record) => ({ ...record, variants: record.variants.map(expandLibraryVariant) }));
+    const originalBytes = Uint8Array.from(atob(MUSHAF_AUDIO_PACK), (character) => character.charCodeAt(0));
+    const original = (await new Response(
+      new Response(originalBytes).body!.pipeThrough(new DecompressionStream("gzip")),
+    ).json()) as MushafAudioRecord[];
+    const optional = await readOptionalAudioResource(MUSHAF_AUDIO_PACK_SHA).catch(() => null);
+    if (!optional) recordsPromise = undefined; // A later explicit request can recover after reconnecting.
+    const data = optional ?? original;
+    if (
+      !Array.isArray(data) ||
+      data.length !== 114 ||
+      data.some(
+        (record, index) => record.surah !== index + 1 || !Array.isArray(record.variants) || !record.variants.length,
+      )
+    )
+      throw new Error("Surah recording catalogue unavailable");
+    return (data as MushafAudioRecord[]).map((record) => ({
+      ...record,
+      variants: record.variants.map(expandLibraryVariant),
+    }));
   })().catch((error) => {
     recordsPromise = undefined;
     throw error;

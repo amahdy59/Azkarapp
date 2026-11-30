@@ -24,6 +24,9 @@ public class MainActivity extends BridgeActivity {
         supportRequestWindowFeature(Window.FEATURE_NO_TITLE);
         resetLiveUpdateBundleOnNativeUpgrade();
         registerPlugin(AzkarWidgetsPlugin.class);
+        registerPlugin(AzkarNotificationsPlugin.class);
+        registerPlugin(AzkarCounterPlugin.class);
+        registerPlugin(AzkarAudioPlugin.class);
         registerPlugin(AzkarFilesPlugin.class);
         registerPlugin(NativeSharingPlugin.class);
         registerPlugin(AzkarHapticsPlugin.class);

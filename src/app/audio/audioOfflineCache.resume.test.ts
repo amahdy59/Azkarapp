@@ -10,6 +10,8 @@ import {
   removeAudioForZikrs,
   getSavedAudioFiles,
   prepareSavedAudioFile,
+  downloadVerifiedAudio,
+  cleanupStaleAudioDownloads,
 } from "./audioOfflineCache";
 
 const fixtures = vi.hoisted(() => ({
@@ -71,6 +73,7 @@ beforeEach(() => {
     },
   });
   vi.stubGlobal("caches", {
+    keys: vi.fn(async () => []),
     open: vi.fn(async () => ({
       match: async (url: string) => files.get(url)?.clone(),
       put: async (url: string, value: Response) => {
@@ -84,6 +87,39 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+it("preserves both reciters' exact Mushaf downloads through startup maintenance", async () => {
+  const variant = (id: string) => ({
+    id,
+    voiceId: id,
+    reviewStatus: "approved" as const,
+    byteSize: 3,
+    mimeType: "audio/mpeg" as const,
+    voiceName: id,
+    sha256: fixtures.hash,
+    relativePath: `${id}.mp3`,
+    durationMs: 1000,
+    sourceId: "mp3quran",
+  });
+  const variants = [variant("juhani"), variant("jaber")];
+  const item = (index: number) => ({
+    assetId: "mushaf-surah-1",
+    assetVersion: 1,
+    variant: variants[index]!,
+    assetVariants: variants,
+    url: fixtures.urls[index]!,
+  });
+  await downloadVerifiedAudio([item(0)]);
+  await downloadVerifiedAudio([item(1)]);
+  expect(JSON.parse(localStorage.getItem("azkar.audio-downloads.v1")!)["mushaf-surah-1"].variantIds.sort()).toEqual([
+    "jaber",
+    "juhani",
+  ]);
+  vi.mocked(caches.keys).mockResolvedValue([]);
+  await cleanupStaleAudioDownloads();
+  expect(files.size).toBe(2);
+  expect(JSON.parse(localStorage.getItem("azkar.audio-downloads.v1")!)).toHaveProperty("mushaf-surah-1");
 });
 
 describe("complete audio archives", () => {

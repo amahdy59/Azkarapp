@@ -3,54 +3,73 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { installStableLayoutAudio } from "./helpers/stable-layout-audio";
 
-for (const scenario of [
+const scenarios = [
   { language: "ar", width: 390, height: 844, theme: "light", material: "solid", enlarged: false },
   { language: "en", width: 320, height: 800, theme: "midnight", material: "glass", enlarged: true },
   { language: "ar", width: 1440, height: 900, theme: "dark", material: "glass", enlarged: false },
   { language: "en", width: 768, height: 1024, theme: "light", material: "glass", enlarged: false, fallback: true },
-] as const) {
-  test(`listening controls, queue and saved position ${scenario.language}-${scenario.width} @cross-browser`, async ({
+] as const;
+async function openListening(page: import("@playwright/test").Page, scenario: (typeof scenarios)[number]) {
+  await page.setViewportSize(scenario);
+  await installStableLayoutAudio(page);
+  await page.addInitScript((scenario) => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    if (!localStorage.getItem("azkarapp.state.v1"))
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: {
+            language: scenario.language,
+            themeMode: scenario.theme,
+            appMaterial: scenario.material,
+            reduceMotion: true,
+            reduceTransparency: "fallback" in scenario && scenario.fallback,
+          },
+          profile: { isGuest: true },
+        }),
+      );
+  }, scenario);
+  await page.goto("/#/azkar/evening/1");
+  await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${scenario.theme}`));
+  await page.getByTestId("reader-audio-dock-button").click();
+  const ar = scenario.language === "ar";
+  await page.getByRole("button", { name: ar ? "توسيع المشغل" : "Expand player", exact: true }).click();
+  if (scenario.enlarged)
+    await page.locator("html").evaluate((el) => {
+      el.style.fontSize = "32px";
+    });
+  const queueTrigger = page.getByRole("button", { name: t(scenario.language, "audioPlayer.options"), exact: true });
+  return { ar, queueTrigger };
+}
+for (const scenario of scenarios) {
+  test(`listening controls and queue ${scenario.language}-${scenario.width} @cross-browser`, async ({
     page,
   }, testInfo) => {
-    await page.setViewportSize(scenario);
-    await installStableLayoutAudio(page);
-    await page.addInitScript((scenario) => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      if (!localStorage.getItem("azkarapp.state.v1"))
-        localStorage.setItem(
-          "azkarapp.state.v1",
-          JSON.stringify({
-            settings: {
-              language: scenario.language,
-              themeMode: scenario.theme,
-              appMaterial: scenario.material,
-              reduceMotion: true,
-              reduceTransparency: "fallback" in scenario && scenario.fallback,
-            },
-            profile: { isGuest: true },
-          }),
-        );
-    }, scenario);
-    await page.goto("/#/azkar/evening/1");
-    await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${scenario.theme}`));
-    await page.getByTestId("reader-audio-dock-button").click();
-    const ar = scenario.language === "ar";
-    await page.getByRole("button", { name: ar ? "توسيع المشغل" : "Expand player", exact: true }).click();
-    if (scenario.enlarged)
-      await page.locator("html").evaluate((el) => {
-        el.style.fontSize = "32px";
-      });
+    const { ar, queueTrigger } = await openListening(page, scenario);
+    const paint = await page.locator(".audio-player-surface").evaluate((surface) => {
+      const style = getComputedStyle(surface);
+      return { image: style.backgroundImage, blur: style.backdropFilter, color: style.backgroundColor };
+    });
+    expect(paint.image).toBe("none");
+    expect(paint.blur).toBe("none");
+    expect(paint.color).not.toBe("rgba(0, 0, 0, 0)");
+    expect(paint.color).not.toMatch(/rgba\([^)]*,\s*0\.\d+\)/);
+    await page.screenshot({ path: testInfo.outputPath("plain-expanded-player.png") });
+    await page.getByRole("button", { name: t(scenario.language, "audioPlayer.pause"), exact: true }).click();
+    await expect(
+      page.getByRole("button", { name: t(scenario.language, "audioPlayer.play"), exact: true }),
+    ).toBeVisible();
+    await queueTrigger.click();
     const toggle = page.getByRole("switch", { name: ar ? "تشغيل التالي تلقائيًا" : "Auto-play next", exact: true });
     await expect(toggle).toHaveAttribute("aria-checked", "true");
-    await expect(toggle.locator(".audio-continue-label")).toBeVisible();
-    expect(
-      await toggle.locator(".audio-continue-label").evaluate((node) => node.scrollWidth - node.clientWidth),
-    ).toBeLessThanOrEqual(1);
+    const continueLabel = toggle.locator(".font-semibold");
+    await expect(continueLabel).toBeVisible();
+    expect(await continueLabel.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
 
     const expectContainedThumb = async () => {
-      const geometry = await toggle.locator(".settings-toggle-track").evaluate((track) => {
+      const geometry = await toggle.evaluate((track) => {
         const outer = track.getBoundingClientRect(),
-          thumb = track.querySelector(".settings-toggle-thumb")!.getBoundingClientRect();
+          thumb = track.querySelector(".audio-option-check")!.getBoundingClientRect();
         return {
           fits:
             thumb.left >= outer.left &&
@@ -72,13 +91,10 @@ for (const scenario of [
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-checked", "false");
     await expectContainedThumb();
-    const paused = page.getByRole("button", { name: t(scenario.language, "audioPlayer.pause"), exact: true });
-    await paused.click();
-    await expect(
-      page.getByRole("button", { name: t(scenario.language, "audioPlayer.play"), exact: true }),
-    ).toBeVisible();
+    const lockControl = page.getByTestId("audio-lock-controls");
+    await lockControl.scrollIntoViewIfNeeded();
     const bounds = await toggle.boundingBox();
-    const lock = await page.locator(".audio-focus-actions").boundingBox();
+    const lock = await lockControl.boundingBox();
     expect(bounds!.height).toBeGreaterThanOrEqual(44);
     expect(
       bounds!.x + bounds!.width <= lock!.x + 1 ||
@@ -87,30 +103,59 @@ for (const scenario of [
         lock!.y + lock!.height <= bounds!.y + 1,
       JSON.stringify({ toggle: bounds, lock }),
     ).toBe(true);
-    const queueTrigger = page.getByRole("button", { name: new RegExp(ar ? "قائمة الاستماع" : "Listening queue") });
-    await queueTrigger.click();
+    await page.getByRole("tab", { name: t(scenario.language, "listening.queueShort"), exact: true }).click();
     const queue = page.getByTestId("audio-queue-sheet");
-    await expect(queue).toHaveCSS("background-color", /^rgb\(/);
-    await expect(queue).toHaveAttribute("data-dropdown-surface", "");
-    const anchor = (await queueTrigger.boundingBox())!;
-    const popup = (await queue.boundingBox())!;
+    const panel = page.getByRole("dialog", { name: t(scenario.language, "audioPlayer.options"), exact: true });
+    await expect(panel).toHaveCSS("background-color", /^rgb\(/);
+    await expect(panel).toHaveAttribute("data-dropdown-surface", "");
+    const anchor = (await queueTrigger.locator("[data-audio-menu-anchor]").boundingBox())!;
+    const popup = (await panel.boundingBox())!;
     expect(popup.x).toBeGreaterThanOrEqual(7);
     expect(popup.x + popup.width).toBeLessThanOrEqual(scenario.width - 7);
     expect(popup.y).toBeGreaterThanOrEqual(7);
     expect(popup.y + popup.height).toBeLessThanOrEqual(scenario.height - 7);
-    const side = await queue.getAttribute("data-side");
+    const side = await panel.getAttribute("data-side");
     expect(["top", "bottom"]).toContain(side);
     const gap = side === "top" ? anchor.y - popup.y - popup.height : popup.y - anchor.y - anchor.height;
     expect(gap).toBeGreaterThanOrEqual(7);
     expect(gap).toBeLessThanOrEqual(9);
     await page.screenshot({ path: testInfo.outputPath("queue-anchored.png"), scale: "css" });
-    await expect(queue.locator('[aria-current="true"]')).toBeInViewport({ ratio: 1 });
+    const current = queue.locator('[aria-current="true"]');
+    const currentSize = (await current.boundingBox())!;
+    const listSize = (await queue.boundingBox())!;
+    expect(listSize.height).toBeGreaterThanOrEqual(44);
+    if (currentSize.height <= listSize.height) await expect(current).toBeInViewport({ ratio: 1 });
+    else {
+      // A fully reflowed title may exceed the scrollport at 200% text.
+      // Prove both its beginning and final current-track label are reachable.
+      const titleStart = current.locator("span").nth(1);
+      await titleStart.evaluate((node) => {
+        const range = document.createRange();
+        range.setStart(node.firstChild!, 0);
+        range.setEnd(node.firstChild!, 1);
+        const list = node.closest("ol")!;
+        list.scrollTop += range.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      });
+      expect(
+        await titleStart.evaluate((node) => {
+          const range = document.createRange();
+          range.setStart(node.firstChild!, 0);
+          range.setEnd(node.firstChild!, 1);
+          const ink = range.getBoundingClientRect(),
+            list = node.closest("ol")!.getBoundingClientRect();
+          return ink.top >= list.top - 1 && ink.bottom <= list.bottom + 1;
+        }),
+      ).toBe(true);
+      const marker = current.locator(".text-xs");
+      await marker.scrollIntoViewIfNeeded();
+      await expect(marker).toBeInViewport({ ratio: 1 });
+    }
     const scan = await new AxeBuilder({ page })
       .include('[data-testid="audio-queue-sheet"]')
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(scan.violations).toEqual([]);
-    await page.screenshot({ path: testInfo.outputPath("queue.png") });
+    await page.screenshot({ path: testInfo.outputPath("queue.png"), scale: "css" });
     await queue
       .getByRole("button")
       .filter({ hasText: ar ? /٢/ : /^2/ })
@@ -126,13 +171,20 @@ for (const scenario of [
     await page.keyboard.press("Escape");
     await expect(queue).toBeHidden();
     await expect(queueTrigger).toBeFocused();
+  });
+  test(`sleep timer and saved listening position ${scenario.language}-${scenario.width} @cross-browser`, async ({
+    page,
+  }, testInfo) => {
+    const { ar } = await openListening(page, scenario);
+    await page.getByRole("button", { name: t(scenario.language, "audioPlayer.pause"), exact: true }).click();
     await page.getByRole("button", { name: ar ? "خيارات الصوت" : "Audio options", exact: true }).click();
+    await page.getByRole("tab", { name: t(scenario.language, "audioPlayer.options"), exact: true }).click();
     const sleep = page.getByRole("combobox", { name: ar ? "مؤقت النوم" : "Sleep timer", exact: true });
     await sleep.click();
     await page.getByRole("option", { name: ar ? "بعد ١٥ دقيقة" : "After 15 minutes", exact: true }).click();
     await expect(sleep).toContainText(ar ? "يتوقف مؤقتًا عند" : "Pauses at");
     await page.keyboard.press("Escape");
-    await page.screenshot({ path: testInfo.outputPath("footer.png") });
+    await page.screenshot({ path: testInfo.outputPath("footer.png"), scale: "css" });
     // A real controller checkpoint, from a manually moved media clock.
     const seek = page.getByRole("slider", { name: ar ? "تقديم أو تأخير الصوت" : "Seek audio" });
     await seek.focus();

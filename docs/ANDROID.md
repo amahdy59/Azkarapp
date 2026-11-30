@@ -4,6 +4,14 @@ The app downloads and validates a candidate ZIP in the background. It records th
 
 # Android host and release verification
 
+## Native notification and counter refinement — local 2026-11-29
+
+VersionCode 5 adds system-decorated reminder content with theme-aware native colours and Read/Dismiss actions. It updates the existing Capacitor alarm's PendingIntent payload; queue scheduling, cancellation, exact/approximate alarm policy and reboot restoration remain owned by the pinned plugin. Reviewed titles, captions and quotation text are unchanged; only source/grade lines are omitted from delivery. Existing in-app preview/source detail retains references. Enlarged OS fonts use Android's standard expandable-text template rather than fixed custom content.
+
+Masbaha → Options → More options → Count from lock screen starts one explicit device-only session. The notification exposes the selected reviewed dhikr, tally/ring and +1/Undo/End; each action commits a private native journal before rendering. Returning to the app or choosing Continue counting in app stops native input and restores through normalized application persistence. The local session receipt is saved before native acknowledgment to prevent replay after interruption. Pending native results survive process death and failed browser saves. Previous-day results do not become today's progress; reaching the goal stops additions while allowing Undo. The session expires at the existing next progress-day boundary.
+
+No foreground service, polling, network, full-screen intent, additional dependency or permission is introduced. The screen must be awake and lock-screen notifications/actions permitted by the device. This is separate from the pre-existing read-only home-screen widget. Native code/resources require installing a rebuilt APK; OTA alone cannot add these bridges. Physical OEM lock-screen, TalkBack, notification-rate-limit and battery-policy acceptance remain distinct from compilation, unit and emulator evidence.
+
 ## Android 16 safe areas — local 2026-11-27
 
 The Vivo Y500 report establishes top/bottom system-bar overlap in an installed APK on reported Android 16; the installed binary/WebView and exact failure trigger remain unknown. The local correction initializes `EdgeToEdge.enable` once after bridge creation. Focus/configuration/resume request current insets without reapplying legacy window-layout flags; appearance remains independent. Bundled Capacitor SystemBars explicitly owns CSS inset delivery with `insetsHandling: css` and an initial `cover` viewport hint. Older WebViews may receive native container padding and intentional zero CSS insets; these zeros must remain authoritative to avoid double spacing.
@@ -23,6 +31,16 @@ Rebuild and install the native APK to receive this Java bridge; web OTA alone ca
 Start with the [Android developer handoff](ANDROID_DEVELOPER_HANDOFF.md) for the shared-code map, existing native services, missing persistent native-file download backend and implementation/acceptance sequence. Current offline audio uses device-local WebView Cache Storage; native document export does not make it an app-private file repository.
 
 The owner approved Capacitor 8 on 2026-10-15, retaining the React/PWA application. The host uses Android API 36, minimum API 24, Java 21, a checksum-pinned Gradle wrapper and the package version for `versionName`. `versionCode` begins at 1 and must increase for each Play upload. The application ID is `m.azkar.com`, matching the existing Google Play listing.
+
+## Background audio player — local 2026-11-30
+
+The AzkarAudio bridge and AzkarAudioService provide a native media card, title/reciter and small app icon, transport and seeking while another app is active or the screen is off. One platform MediaPlayer/MediaSession owns playback and the queue; the app observes the same session on return. Native audio focus, interrupted-device handling, prescribed segment/round ordering and the sleep deadline do not rely on WebView timers. Media playback declares FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK and WAKE_LOCK; the MediaPlayer wake lock is held during playback, not as an ambient application loop. The existing reminder/counter contracts remain separate.
+
+Only hosts containing the plugin use this engine; older installed binaries retain their current WebView playback. Install a rebuilt APK/AAB to gain it. A web/OTA update cannot add a native plugin or permission. Android controls notification/lock-screen layout, presentation and available actions. Force-stop does not continue playback.
+
+Existing Cache Storage downloads remain valid. Explicit playback prepares exact SHA-verified derived app-private cache files using bounded transfers; this can need extra storage/time on first use, especially a downloaded Quran reciter queue. Keep the app open until preparation finishes. Copies are evictable derived data and do not establish a durable native download backend. No broad storage access, original-file deletion, synchronization field or runtime dependency is added.
+
+Native instrumentation uses an isolated emulator and labelled generated test tones. The separate packaged-app integration test reuses the unchanged owner-accepted OpenDua sample from the existing authoring directory; those test-only assets never enter the production APK. Physical Vivo/Android 16, Bluetooth/headset/call interruption, TalkBack and OEM battery-policy acceptance remain device checks; compilation and emulator evidence do not establish them.
 
 ## Build
 

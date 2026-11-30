@@ -6,6 +6,8 @@ This file maps the supplied July 2026 design specification to implementation evi
 
 ## Implemented
 
+- Compact book chrome and current index (2026-11-29, local): one compact header, named icon-only contents expand/collapse, persistent source-page/bookmark footer and no duplicated index/search furniture. Current chapter/unit receives a structural edge, semantic tint and stronger type; reopening/navigation/reflow reveals it within the index while preserving reading and focus. Three-engine interaction/contrast/reflow evidence, accessibility fallbacks and actual images belong to [the local report](agent/reports/BOOK_CHROME_LOCAL_2026_11_29_REPORT.md). Religious-source and physical AT acceptance remain separate; no publication.
+
 - Home material color pairing (2026-11-27, local): sharing/More follow Home's material independently of App; Glass books controls pair on-media ink/ground and visible accent while QR bytes retain their white ground. Exact palette/contrast, hover/focus, independent materials, solid/fallback and screenshot evidence belong to agent/reports/HOME_MATERIAL_COLOR_LOCAL_2026_11_27_REPORT.md. Local only; human/device acceptance remains separate.
 
 - Canonical header zoom and reading settings (2026-11-27, local): one size/return header, complete vertically scrolling source words, original Mushaf at 100%, one footer page identity, labelled colour previews and explicit Follow app. Existing original-page zoom is disclosed under Advanced and resets before reading enlargement. See agent/phases/HEADER_ZOOM_LOCAL_2026_11_27.md; physical-device/assistive-technology acceptance remains separate.

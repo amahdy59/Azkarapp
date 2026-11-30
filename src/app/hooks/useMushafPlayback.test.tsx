@@ -51,7 +51,7 @@ describe("Mushaf playback following", () => {
     onPage.mockClear();
     rerender({ audio: controller(1.5), page: 4 });
     expect(result.current.cue.verseKey).toBeNull();
-    expect(onPage).not.toHaveBeenCalled();
+    expect(onPage).toHaveBeenLastCalledWith(3);
   });
 
   it("does not change pages or highlight mismatched recordings and clears the old cue", () => {

@@ -50,6 +50,9 @@ export async function showBrowserNotification(
   try {
     if (!isCurrent() || readNotificationPermission() !== "granted") return false;
     if (isNativeAndroid()) {
+      const { showNativeReminder } = await import("./native/notificationPresentation");
+      const language = document.documentElement.lang.startsWith("ar") ? "ar" : "en";
+      if (await showNativeReminder(title, options.body ?? "", language)) return true;
       const { LocalNotifications } = await import("@capacitor/local-notifications");
       if (!isCurrent()) return false;
       await LocalNotifications.schedule({

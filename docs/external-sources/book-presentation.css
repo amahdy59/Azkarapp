@@ -575,6 +575,19 @@ body {
   color: inherit;
   margin: 0;
 }
+.cover-page .source-cover {
+  flex: 1;
+  justify-content: center;
+  gap: 2mm;
+  margin-block: 0 5mm;
+}
+.source-closing-page .book-flow {
+  justify-content: center !important;
+  gap: 5mm !important;
+}
+.source-closing-page .body-text {
+  text-align: center;
+}
 .book-cover [style*="Amiri"] {
   font-weight: 400 !important;
 }

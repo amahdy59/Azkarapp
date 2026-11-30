@@ -1,13 +1,38 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import evidence from "./content/notificationEvidence.json";
-import { notificationCopy } from "./notificationCopy";
+import { notificationCopy, notificationEvidenceDetails } from "./notificationCopy";
 
 const approved =
   readFileSync("docs/NOTIFICATION_HADITH_REVIEW_V2_2026_11_05.md", "utf8") +
   readFileSync("docs/NOTIFICATION_CATALOG_APPROVAL_2026_11_05.md", "utf8");
 
 describe("approved notification evidence", () => {
+  it.each(["ar", "en"] as const)(
+    "keeps exact titles, captions and quotes while omitting only the reference in %s",
+    (language) => {
+      const kinds = [
+        "morning",
+        "evening",
+        "before_sleep",
+        "friday",
+        "fridayDua",
+        "beforeFajrDua",
+        "fridaySalawat",
+        "fastingPreparation",
+      ] as const;
+      for (let day = 1; day <= 28; day++) {
+        for (const kind of kinds) {
+          const copy = notificationCopy(language, { kind }, `2026-11-${String(day).padStart(2, "0")}`);
+          const details = notificationEvidenceDetails(language, copy.evidenceId!);
+          expect(copy.body).toBe([details.context, `«${details.quotation}»`].filter(Boolean).join("\n"));
+          expect(copy.body).not.toContain(details.reference);
+          expect(details.reference).toBeTruthy();
+          expect(details.sourceUrl).toMatch(/^https:\/\/sunnah.com\//);
+        }
+      }
+    },
+  );
   it("preserves each exact approved Arabic quotation and source", () => {
     for (const [id, entry] of Object.entries(evidence)) {
       const row = approved.split("\n").find((line) => new RegExp(`^\\|\\s*${id}\\s*\\|`).test(line));

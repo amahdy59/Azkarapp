@@ -115,24 +115,26 @@ for (const language of ["ar", "en"]) {
       exact: true,
     });
     await trigger.click();
-    await expect(sidebar).toBeVisible();
-    await expect(sidebar).toHaveAttribute("id", (await trigger.getAttribute("aria-controls"))!);
-    await expect(trigger).not.toHaveAttribute("aria-haspopup");
-    const s = (await sidebar.boundingBox())!,
-      r = (await player.locator(".audio-expanded-reading").boundingBox())!;
-    expect(s.x + s.width <= r.x || r.x + r.width <= s.x).toBe(true);
-    await sidebar.getByTestId("audio-reciter-select").click();
-    const popup = page.getByRole("listbox");
-    await expect(popup).toHaveAttribute("data-dropdown-surface", "");
-    await page.keyboard.press("Escape");
-    await expect(sidebar.getByTestId("audio-reciter-select")).toBeFocused();
-    await page.setViewportSize({ width: 1024, height: 844 });
+    const panel = page.getByRole("dialog", { name: language === "ar" ? "خيارات الصوت" : "Audio options", exact: true });
     await expect(sidebar).toHaveCount(0);
-    await expect(trigger).toBeFocused();
-    await trigger.click();
-    await expect(
-      page.getByRole("dialog", { name: language === "ar" ? "خيارات الصوت" : "Audio options", exact: true }),
-    ).toBeVisible();
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute("id", (await trigger.getAttribute("aria-controls"))!);
+    await expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    const axis = await player.locator(".audio-expanded-reading").boundingBox();
+    const canvasBounds = (await player.boundingBox())!;
+    expect(Math.abs(axis!.x + axis!.width / 2 - (canvasBounds.x + canvasBounds.width / 2))).toBeLessThanOrEqual(1);
+    const reciter = panel.getByTestId("audio-reciter-select");
+    await reciter.click();
+    const popup = page.getByRole("listbox").locator("xpath=ancestor::*[@data-dropdown-surface]").first();
+    await expect(popup).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(reciter).toBeFocused();
+    await page.setViewportSize({ width: 1024, height: 844 });
+    await expect(panel).toBeVisible();
+    await expect(reciter).toBeFocused();
+    const resized = (await panel.boundingBox())!;
+    expect(resized.x).toBeGreaterThanOrEqual(7);
+    expect(resized.x + resized.width).toBeLessThanOrEqual(1017);
     await page.keyboard.press("Escape");
     await expect(trigger).toBeFocused();
     // Changing the Reader's presentation tier remounts its existing compact

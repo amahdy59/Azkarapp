@@ -20,6 +20,16 @@ export function AudioQueueSheet({
   const currentButton = useRef<HTMLButtonElement>(null);
   const safePadding = useSafeAreaCollisionPadding();
   const [body, setBody] = useState<HTMLDivElement | null>(null);
+  const navigation = controller.surahNavigation;
+  const selectedIndex = navigation?.index ?? controller.state.entryIndex;
+  const tracks =
+    navigation?.tracks.map((surah) => ({
+      entryId: `surah-${surah.number}`,
+      titleArabic: surah.nameArabic,
+      titleEnglish: surah.nameEnglish,
+    })) ??
+    controller.state.plan?.entries ??
+    [];
   // Positioning publishes the available height after the portal mounts. Reveal
   // the selected row once that scroll viewport has its actual bounded size.
   useEffect(() => {
@@ -63,22 +73,23 @@ export function AudioQueueSheet({
         <div ref={setBody} className="audio-queue-body">
           <p className="mb-3 text-sm text-muted-foreground">{t(language, "listening.queueHelp")}</p>
           <ol className="m-0 space-y-2 p-0">
-            {controller.state.plan?.entries.map((entry, index) => (
+            {tracks.map((entry, index) => (
               <li key={entry.entryId}>
                 <Button
-                  ref={index === controller.state.entryIndex ? currentButton : undefined}
+                  ref={index === selectedIndex ? currentButton : undefined}
                   variant="outline"
                   className="h-auto w-full justify-start whitespace-normal text-start"
-                  aria-current={index === controller.state.entryIndex ? "true" : undefined}
+                  aria-current={index === selectedIndex ? "true" : undefined}
                   onClick={() => {
-                    controller.selectEntry(index);
+                    if (navigation) navigation.select(index);
+                    else controller.selectEntry(index);
                     onClose();
                   }}
                 >
                   <span className="shrink-0 tabular-nums">{formatNumerals(index + 1, language)}</span>
                   <span className="min-w-0 break-words">
                     {language === "ar" ? entry.titleArabic : entry.titleEnglish}
-                    {index === controller.state.entryIndex && (
+                    {index === selectedIndex && (
                       <span className="block text-xs text-muted-foreground">{t(language, "listening.current")}</span>
                     )}
                   </span>

@@ -9,6 +9,13 @@
   box-shadow: none !important;
 }
 
+/* Enlarged labels can need more space than the header, reading minimum and
+   audio dock have together. Keep every action reachable by native scrolling. */
+[data-reader-audio-docked="true"][data-reader-scroll-recovery="true"] {
+  overflow-y: auto;
+  scroll-padding-block: 8px;
+}
+
 /* Keep the full reading extent visible on light paper without adding a second
    header surface. The fill and numeric labels retain the shared progress API. */
 html.theme-light:not(.high-contrast)[data-app-material-resolved="solid"] [data-testid="reader-session-chrome"] {

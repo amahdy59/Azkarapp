@@ -5,6 +5,7 @@ import type { AppStateSnapshot } from "../types";
 export { locationTime, locationCalendarDate } from "../content/locationTime";
 
 export interface NativeReminder {
+  language?: "ar" | "en";
   id: number;
   title: string;
   body: string;
@@ -40,6 +41,6 @@ export function buildNativeReminderPlan(state: AppStateSnapshot, now = new Date(
       // A 32-day ring is collision-free within the seven-day replacement queue.
       const day = Math.floor(Date.parse(event.dateKey + "T12:00:00Z") / 86_400_000);
       const id = 10_000 + (((day % 32) + 32) % 32) * 16 + EVENT_KINDS.indexOf(kind);
-      return { id, title, body, at: event.at, route: event.route };
+      return { id, title, body, language, at: event.at, route: event.route };
     });
 }

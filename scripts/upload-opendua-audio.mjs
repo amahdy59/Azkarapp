@@ -76,9 +76,9 @@ export function loadAudioUploadConfiguration(file) {
   };
 }
 
-export async function verifyHostedAudio(variant, configuration, timeoutMs = 45_000) {
+export async function verifyHostedAudio(variant, configuration, timeoutMs = 45_000, fetchImpl = fetch) {
   const publicUrl = new URL(variant.relativePath, `${configuration.publicBase}/`);
-  const response = await fetch(publicUrl, {
+  const response = await fetchImpl(publicUrl, {
     headers: { Origin: "https://amahdy59.github.io" },
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -87,7 +87,7 @@ export async function verifyHostedAudio(variant, configuration, timeoutMs = 45_0
   if (!response.headers.get("content-type")?.includes("audio/mpeg")) throw new Error("Incorrect recording MIME");
   if (response.headers.get("access-control-allow-origin") !== "https://amahdy59.github.io")
     throw new Error("Production recording CORS unavailable");
-  const range = await fetch(publicUrl, { headers: { Range: "bytes=0-15" }, signal: AbortSignal.timeout(30_000) });
+  const range = await fetchImpl(publicUrl, { headers: { Range: "bytes=0-15" }, signal: AbortSignal.timeout(30_000) });
   if (range.status !== 206 || (await range.arrayBuffer()).byteLength !== 16)
     throw new Error("Recording byte ranges unavailable");
 }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { AudioController } from "../audio/AudioProvider";
 import { useReviewedQuranTiming } from "./useReviewedListeningTiming";
 import { useQuranPlaybackCue } from "./useQuranPlaybackCue";
+import { useQuranPlaybackPage } from "./useQuranPlaybackPage";
 
 /** Follow the existing media clock without treating listening as completed reading. */
 export function useMushafPlayback(
@@ -20,10 +21,12 @@ export function useMushafPlayback(
   );
   const [follow, setFollow] = useState(true);
   useEffect(() => setFollow(true), [entry?.entryId, segment?.variantId]);
-  const ayah = Number(cue.verseKey?.split(":")[1]);
-  const playingPage = cue.verseKey?.startsWith(`${entry?.quranRange?.surah}:`)
-    ? entry?.mushafPages?.find((page) => ayah >= page.startAyah && ayah <= page.endAyah)?.page
-    : undefined;
+  const pageIndex = useQuranPlaybackPage(entry?.mushafPages, cue.followVerseKey, cue.followWord);
+  const playingPage = cue.followVerseKey?.startsWith(`${entry?.quranRange?.surah}:`)
+    ? entry?.mushafPages?.[pageIndex]?.page
+    : timing
+      ? entry?.mushafPages?.[0]?.page
+      : undefined;
   useEffect(() => {
     if (follow && playingPage && playingPage !== pageNumber) onPage(playingPage);
   }, [follow, playingPage, pageNumber, onPage]);

@@ -96,9 +96,7 @@ export function notificationEvidenceDetails(language: AppLanguage, id: keyof typ
 function evidenceBody(language: AppLanguage, id: keyof typeof evidence) {
   const details = notificationEvidenceDetails(language, id);
   return {
-    body: [details.context, `«${details.quotation}»`, `${details.reference} · ${details.grade}`]
-      .filter(Boolean)
-      .join("\n"),
+    body: [details.context, `«${details.quotation}»`].filter(Boolean).join("\n"),
     evidenceId: id,
     sourceUrl: details.sourceUrl,
   };
