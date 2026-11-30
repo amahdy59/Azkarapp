@@ -139,7 +139,8 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "The Umrah Guide", exact: true }) });
   await expect(english.getByText(/16-page Umrah adaptation/)).toBeVisible();
-  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
+  await expect(english.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(4);
   await english.getByRole("button", { name: "Read book", exact: true }).click();
   await expect(page).toHaveURL(/\/p-4\?lang=en$/);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");

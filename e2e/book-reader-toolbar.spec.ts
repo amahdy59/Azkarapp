@@ -70,9 +70,8 @@ for (const variant of [
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute("data-dropdown-surface", "");
-    await expect(
-      dialog.getByText(ar ? "النسخة الإنجليزية غير متاحة بعد." : "An English edition is not available yet."),
-    ).toBeVisible();
+    await expect(dialog.getByRole("radio", { name: ar ? "العربية" : "Arabic", exact: true })).toBeChecked();
+    await expect(dialog.getByRole("radio", { name: ar ? "الإنجليزية" : "English", exact: true })).toBeVisible();
     await dialog.getByText(ar ? "حالة النسخة ونطاقها" : "Edition status and coverage", { exact: true }).click();
     await expect(dialog.locator("details[open] p")).toBeVisible();
     expect((await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations).toEqual([]);
