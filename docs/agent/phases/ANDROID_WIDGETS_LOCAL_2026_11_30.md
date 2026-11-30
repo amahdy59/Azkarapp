@@ -25,3 +25,7 @@ The owner approved the five-widget family and full-surface Glass. Prayer locatio
 ## Visual reference
 
 The owner supplied evidence/android-widgets-2026-11-30/references/approved-solid-and-full-glass.png while implementation was in progress. Keep its left-aligned metadata, filled next-prayer tile and gold underline as the visual reference. Native Glass uses a contrast-preserving static tint across the whole surface. Portable launcher wallpaper blur remains a platform limitation.
+
+## Typography and graphic refinement
+
+The owner requests closer related text, clearer native type sizes and a refined tasbih graphic. Group title/detail/action content, use 4–6dp related gaps, retain scalable system text with Arabic fallback and 48dp actions, and replace the plain counter ring with a bounded beaded progress graphic. Preserve the approved physical metadata corners, theme/material behavior and devotional source integrity. Verify compact sizes, English/Arabic, 200% text and generated source freshness before collecting updated evidence.

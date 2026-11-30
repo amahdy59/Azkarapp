@@ -84,7 +84,7 @@ public class WidgetIntegrationTest {
                     assertTrue(activity.widget.findViewById(R.id.widget_configure).getContentDescription().length() > 0);
                 });
                 capture("ar-" + names[family] + "-" + theme);
-                scenario.onActivity(activity -> { assertTrue(activity.widget.getHeight() > 0); assertGeometry(activity.widget); });
+                scenario.onActivity(activity -> { assertTrue(activity.widget.getHeight() > 0); assertGeometry(activity.widget); captureSurface(activity, "family-" + activity.family + "-" + WidgetAppearance.mode(activity, activity.widgetId) + "-surface"); });
             }
         }
     }
@@ -203,6 +203,19 @@ public class WidgetIntegrationTest {
         assertTrue(WidgetAppearance.glass(context, -100, plan));
         plan.put("forceSolid", true);
         assertFalse(WidgetAppearance.glass(context, -100, plan));
+    }
+
+    @Test public void counterGraphicPreservesCountAndHasCrispTransparentGeometry() {
+        WidgetAppearance.Palette palette = WidgetAppearance.palette(context, "midnight");
+        Bitmap empty = WidgetCounterRing.draw("٠", "٣٣", palette);
+        Bitmap partial = WidgetCounterRing.draw("١٢", "٣٣", palette);
+        Bitmap complete = WidgetCounterRing.draw("٣٣", "٣٣", palette);
+        assertEquals(384, partial.getWidth());
+        assertEquals(0, android.graphics.Color.alpha(partial.getPixel(192, 192)));
+        assertEquals(0, android.graphics.Color.alpha(partial.getPixel(0, 0)));
+        assertFalse(empty.sameAs(partial));
+        assertFalse(partial.sameAs(complete));
+        empty.recycle(); partial.recycle(); complete.recycle();
     }
 
     @Test public void rejectsMalformedUnknownAndOlderPublicationsWithoutReplacingGoodData() throws Exception {

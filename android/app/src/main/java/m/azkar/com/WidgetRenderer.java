@@ -177,7 +177,7 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_quran_short));
             boolean minimal = enlarged && compact || height < 170 && width < 240;
             views.setTextViewText(R.id.widget_body, minimal ? quran.getString("page") : quran.getString("title"));
-            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : height < 170 ? 20 : width < 240 ? 23 : 28);
+            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : height < 170 ? 20 : width < 240 ? 23 : 26);
             views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz"));
             views.setViewVisibility(R.id.widget_details, minimal ? View.GONE : View.VISIBLE);
             views.setTextViewText(R.id.widget_action, context.getString(R.string.widget_continue));
@@ -190,7 +190,7 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_subtitle, source == null ? context.getString(R.string.widget_saved) : source.getString(language));
             views.setViewVisibility(R.id.widget_subtitle, enlarged && compact ? View.GONE : View.VISIBLE);
             views.setTextViewText(R.id.widget_body, counter.getString("count"));
-            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 24 : compact ? 30 : 40);
+            views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 24 : compact ? 30 : 36);
             views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_of_target, counter.getString("target")));
             views.setTextColor(R.id.widget_target, palette.muted);
             views.setImageViewBitmap(R.id.widget_ring, WidgetCounterRing.draw(counter.getString("count"), counter.getString("target"), palette));
@@ -210,7 +210,7 @@ final class WidgetRenderer {
             JSONObject text = reading.getJSONObject(language);
             views.setTextViewText(R.id.widget_title, context.getString(enlarged ? R.string.widget_hadith_short : R.string.widget_hadith));
             String grade = text.optString("grade");
-            int quoteSize = height >= 300 ? 24 : 20;
+            int quoteSize = height >= 300 ? 22 : 20;
             boolean fits = WidgetPolicy.showQuotation(width, height, scale) && grade.length() < 20 && quotationFits(context, text.getString("text"), width, height, quoteSize);
             views.setTextViewText(R.id.widget_body, fits ? text.getString("text") : "");
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, quoteSize);
@@ -233,7 +233,7 @@ final class WidgetRenderer {
         android.text.TextPaint paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         paint.setTextSize(size * context.getResources().getDisplayMetrics().scaledDensity);
         float density = context.getResources().getDisplayMetrics().density;
-        android.text.StaticLayout layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length(), paint, Math.max(1, Math.round((width - 40) * density))).setIncludePad(true).setLineSpacing(4 * density, 1).build();
+        android.text.StaticLayout layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length(), paint, Math.max(1, Math.round((width - 40) * density))).setIncludePad(true).setLineSpacing(2 * density, 1).build();
         return layout.getHeight() <= (height - 170) * density;
     }
 

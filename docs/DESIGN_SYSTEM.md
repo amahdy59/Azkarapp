@@ -1,5 +1,7 @@
 ## Android home-screen widgets
 
+Related widget text uses 4–6dp gaps. Keep reading titles, saved-position details and their actions in a single group. Native scalable system typography retains platform Arabic fallback and OS text enlargement. Use 14sp headers/actions, 13sp ordinary supporting labels, 20–22sp narration, and 26sp saved-reading titles at normal sizes. Preserve compact-layout recovery and 48dp actions. Tasbih uses a high-resolution beaded progress graphic with a fine arc and position marker, with exact count and target retained as native text.
+
 Use the application Light, Dark and Midnight tokens for native widgets. Glass applies a static translucent tint across the whole surface over the launcher's wallpaper. Text remains opaque. Reduced transparency and high contrast select Solid. Keep the prayer location in the physical top-left corner and its date in the physical bottom-left corner when space permits, in both Arabic and English. At the minimum height, prioritize the prayer and time. Keep completion visible at enlarged text, and keep the hadith and its source together. See the [widget phase](agent/phases/ANDROID_WIDGETS_LOCAL_2026_11_30.md).
 
 ## Plain listening surfaces — local 2026-11-30

@@ -101,7 +101,7 @@ for (const [name, exported] of Object.entries(names)) {
   const svg = renderToStaticMarkup(createElement(Icon));
   const paths = [...svg.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map(
     (match) =>
-      `<path android:pathData="${match[1]}" android:fillColor="@android:color/transparent" android:strokeColor="#6d4800" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"/>`,
+      `<path android:pathData="${match[1]}" android:fillColor="@android:color/transparent" android:strokeColor="#6d4800" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>`,
   );
   if (!paths.length || /<(?:circle|rect|line|ellipse|polyline)\b/.test(svg))
     throw new Error(`Unsupported icon geometry: ${name}`);
@@ -222,7 +222,22 @@ for (const language of ["ar", "en"]) {
       .join("\n")}\n</resources>\n`,
   );
 }
+const beads = Array.from({ length: 33 }, (_, i) => {
+  const angle = ((-90 + (i * 360) / 33) * Math.PI) / 180;
+  const x = 128 + 115 * Math.cos(angle);
+  const y = 128 + 115 * Math.sin(angle);
+  return `<path android:fillColor="${i < 12 ? "#6d4800" : "#c4bcb0"}" android:pathData="M${(x - 3.6).toFixed(2)},${y.toFixed(2)} a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0"/>`;
+});
+const angle = ((-90 + (360 * 12) / 33) * Math.PI) / 180;
+const x = (128 + 102 * Math.cos(angle)).toFixed(2);
+const y = (128 + 102 * Math.sin(angle)).toFixed(2);
 output(
   "android/app/src/main/res/drawable/widget_ring_preview.xml",
-  '<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="100dp" android:viewportWidth="256" android:viewportHeight="256"><path android:pathData="M128,12 A116,116 0,1 1,127.99 12" android:fillColor="@android:color/transparent" android:strokeColor="@color/widget_light_tile" android:strokeWidth="9"/><path android:pathData="M128,12 A116,116 0,0 1,217.4 202.2" android:fillColor="@android:color/transparent" android:strokeColor="@color/widget_light_primary" android:strokeLineCap="round" android:strokeWidth="9"/></vector>\n',
+  `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="100dp" android:viewportWidth="256" android:viewportHeight="256">
+<path android:pathData="M128,26 a102,102 0 1,1 -0.1,0" android:fillColor="@android:color/transparent" android:strokeColor="#c4bcb0" android:strokeWidth="3"/>
+<path android:pathData="M128,26 A102,102 0 0,1 ${x},${y}" android:fillColor="@android:color/transparent" android:strokeColor="#6d4800" android:strokeWidth="3" android:strokeLineCap="round"/>
+${beads.join("\n")}
+</vector>
+`,
 );
