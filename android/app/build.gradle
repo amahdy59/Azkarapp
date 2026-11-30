@@ -7,7 +7,7 @@ android {
         applicationId "m.azkar.com"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5
+        versionCode 6
         versionName new groovy.json.JsonSlurper().parse(file("../../package.json")).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -17,6 +17,15 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Opt-in local review build: never replaces the release package.
+            if (project.hasProperty('widgetPreview')) {
+                applicationIdSuffix '.widgets.preview'
+                versionNameSuffix '-widgets-preview'
+                resValue 'string', 'app_name', 'wa-zaker · Widgets preview'
+                resValue 'string', 'title_activity_main', 'Widgets preview'
+            }
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

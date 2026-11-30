@@ -696,6 +696,7 @@ const en = {
     hint: "Try Arabic, English, or transliteration",
   },
   widgets: {
+    juz: "Juz {juz}",
     prayers: "Prayer times",
     azkar: "Daily azkar",
     azkarBody: "Continue your daily reading",

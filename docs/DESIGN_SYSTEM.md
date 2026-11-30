@@ -1,3 +1,7 @@
+## Android home-screen widgets
+
+Use the application Light, Dark and Midnight tokens for native widgets. Glass applies a static translucent tint across the whole surface over the launcher's wallpaper. Text remains opaque. Reduced transparency and high contrast select Solid. Keep the prayer location in the physical top-left corner and its date in the physical bottom-left corner when space permits, in both Arabic and English. At the minimum height, prioritize the prayer and time. Keep completion visible at enlarged text, and keep the hadith and its source together. See the [widget phase](agent/phases/ANDROID_WIDGETS_LOCAL_2026_11_30.md).
+
 ## Plain listening surfaces — local 2026-11-30
 
 The owner requests a simpler audio player without image backgrounds. Keep the existing one-primary-play/pause hierarchy, complete title/reciter, one timeline and progressive disclosure for options. Android system playback supplies the small app icon and current metadata without large background artwork; the OS owns its card geometry. In-app compact/expanded listening uses a plain opaque theme ground, including Glass, without scenery bleed, backdrop blur or image/texture layers. Canonical Quran retains its selected paper/ink palette. Preserve keyboard/focus, 44px secondary and 48px primary targets, RTL/LTR, enlarged labels, independent reading/option scrolling and protected popups.

@@ -1,6 +1,6 @@
 import { useControlFeedback } from "./hooks/useControlFeedback";
 import { recommendedReminders } from "./contextReminders";
-import { useNativeServices } from "./hooks/useNativeServices";
+import { useNativeServices } from "@azkar/native-services";
 import { useNativeCounter } from "@azkar/native-counter";
 import { useQueuedAudioAction } from "./hooks/useQueuedAudioAction";
 import "../styles/theme/materials.css";

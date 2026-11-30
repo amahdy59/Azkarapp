@@ -1,0 +1,118 @@
+[
+  {
+    "id": "H02",
+    "contexts": ["dhuhr", "asr", "maghrib", "isha", "fajr"]
+  },
+  {
+    "id": "H03",
+    "contexts": ["before_fajr"]
+  },
+  {
+    "id": "H04",
+    "contexts": ["fajr"]
+  },
+  {
+    "id": "H07",
+    "contexts": ["fajr", "asr"]
+  },
+  {
+    "id": "H10",
+    "contexts": ["dhuha", "before_sleep"]
+  },
+  {
+    "id": "H13",
+    "contexts": ["asr"]
+  },
+  {
+    "id": "H14",
+    "contexts": ["asr"]
+  },
+  {
+    "id": "H17",
+    "contexts": ["before_sleep"]
+  },
+  {
+    "id": "H20",
+    "contexts": ["friday"]
+  },
+  {
+    "id": "H22",
+    "contexts": ["monday"]
+  },
+  {
+    "id": "N02",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N03",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N04",
+    "contexts": ["helping_others"]
+  },
+  {
+    "id": "N07",
+    "contexts": ["helping_others"]
+  },
+  {
+    "id": "N08",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N09",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N10",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N11",
+    "contexts": ["helping_others"]
+  },
+  {
+    "id": "N13",
+    "contexts": ["helping_others"]
+  },
+  {
+    "id": "N14",
+    "contexts": ["helping_others"]
+  },
+  {
+    "id": "N15",
+    "contexts": ["helping_others"]
+  },
+  {
+    "id": "N18",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N19",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N20",
+    "contexts": ["fasting_tomorrow"]
+  },
+  {
+    "id": "N22",
+    "contexts": ["fasting_virtue"]
+  },
+  {
+    "id": "N24",
+    "contexts": ["general_dua"]
+  },
+  {
+    "id": "N25",
+    "contexts": ["general_dua"]
+  },
+  {
+    "id": "N28",
+    "contexts": ["character"]
+  },
+  {
+    "id": "N29",
+    "contexts": ["character"]
+  }
+]

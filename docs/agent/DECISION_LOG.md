@@ -1,3 +1,7 @@
+## Android home-screen widgets — 2026-11-30
+
+The owner approved the five [native widget designs](phases/ANDROID_WIDGETS_LOCAL_2026_11_30.md), with physical left corners for location and date and Glass covering the entire surface. Keep Arabic reading order, visible completion at large text, source integrity and solid accessibility fallbacks. Implementation and evidence stay on the isolated widget branch for later merge.
+
 ## Consolidate, push and verify deployment — 2026-11-30
 
 The owner explicitly selects **Preserve separately and report remaining work** for the unfinished prayer/ablution learning prototype in codex/learn-worship. Its dirty files are outside this main release and remain untouched.

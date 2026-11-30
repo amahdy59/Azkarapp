@@ -4,6 +4,10 @@
 
 [Consolidated release and unfinished-work audit](phases/CONSOLIDATED_RELEASE_2026_11_30.md) is the current owner-authorized phase: consolidate the main-checkout batch with already-deployed fixes, push through intact gates, verify exact-commit Quality/Pages/production and report unfinished work. This supersedes the historical local-only publication holds below, without activating review-only content or claiming human/device acceptance. See the [remaining-work ledger](REMAINING_WORK_2026_11_30.md) and [release report](reports/CONSOLIDATED_RELEASE_2026_11_30_REPORT.md). The separate dirty prayer/ablution prototype is preserved and inventoried independently.
 
+## Isolated Android widget work
+
+[Five native home-screen widgets](phases/ANDROID_WIDGETS_LOCAL_2026_11_30.md) records the approved visual, accessibility and preview scope for later merge.
+
 ## Consolidated feature checkpoints
 
 The following phase descriptions retain their original authority and evidence. Their historical “active/current” and “no push” wording does not supersede the release phase above.

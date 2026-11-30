@@ -12,6 +12,26 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "AzkarWidgets")
 public class AzkarWidgetsPlugin extends Plugin {
     @PluginMethod
+    public void capabilities(PluginCall call) {
+        JSObject result = new JSObject();
+        result.put("version", 2);
+        call.resolve(result);
+    }
+
+    @PluginMethod
+    public void publishV2(PluginCall call) {
+        JSObject snapshot = call.getObject("snapshot");
+        // Disk and native rendering stay off the WebView UI thread.
+        bridge.execute(() -> {
+            if (!WidgetPlanStore.publish(getContext(), snapshot)) {
+                call.reject("Invalid widget presentation or unavailable local storage");
+                return;
+            }
+            WidgetProvider.refreshAll(getContext());
+            call.resolve();
+        });
+    }
+    @PluginMethod
     public void publish(PluginCall call) {
         JSObject snapshot = call.getObject("snapshot");
         JSONArray cards = snapshot == null ? null : snapshot.optJSONArray("cards");

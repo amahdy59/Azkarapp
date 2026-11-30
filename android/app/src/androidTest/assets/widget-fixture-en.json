@@ -1,0 +1,398 @@
+{
+  "version": 2,
+  "language": "en",
+  "theme": "midnight",
+  "material": "solid",
+  "forceSolid": false,
+  "updatedAt": 1796027400000,
+  "timeZone": "Africa/Cairo",
+  "deviceTimeZone": "Africa/Cairo",
+  "location": "Cairo, Egypt",
+  "prayerDays": [
+    {
+      "from": 1795989600000,
+      "until": 1796076000000,
+      "date": "Mon, Nov 30",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:01 AM",
+          "at": 1796007660000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:46 AM",
+          "at": 1796031960000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796042160000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796050500000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796055420000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796076000000,
+      "until": 1796162400000,
+      "date": "Tue, Dec 1",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:02 AM",
+          "at": 1796094120000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:46 AM",
+          "at": 1796118360000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796128560000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796136900000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796141820000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796162400000,
+      "until": 1796248800000,
+      "date": "Wed, Dec 2",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:02 AM",
+          "at": 1796180520000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:46 AM",
+          "at": 1796204760000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796214960000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796223300000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796228220000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796248800000,
+      "until": 1796335200000,
+      "date": "Thu, Dec 3",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:03 AM",
+          "at": 1796266980000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:47 AM",
+          "at": 1796291220000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796301360000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796309700000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796314620000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796335200000,
+      "until": 1796421600000,
+      "date": "Fri, Dec 4",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:04 AM",
+          "at": 1796353440000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:47 AM",
+          "at": 1796377620000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796387760000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796396100000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796401020000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796421600000,
+      "until": 1796508000000,
+      "date": "Sat, Dec 5",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:04 AM",
+          "at": 1796439840000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:48 AM",
+          "at": 1796464080000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796474160000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796482500000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796487420000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796508000000,
+      "until": 1796594400000,
+      "date": "Sun, Dec 6",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:05 AM",
+          "at": 1796526300000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:48 AM",
+          "at": 1796550480000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796560560000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796568900000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:17 PM",
+          "at": 1796573820000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    },
+    {
+      "from": 1796594400000,
+      "until": 1796680800000,
+      "date": "Mon, Dec 7",
+      "prayers": [
+        {
+          "id": "fajr",
+          "label": "Fajr",
+          "time": "5:06 AM",
+          "at": 1796612760000,
+          "route": "#/prayer/fajr"
+        },
+        {
+          "id": "dhuhr",
+          "label": "Dhuhr",
+          "time": "11:48 AM",
+          "at": 1796636880000,
+          "route": "#/prayer/dhuhr"
+        },
+        {
+          "id": "asr",
+          "label": "Asr",
+          "time": "2:36 PM",
+          "at": 1796646960000,
+          "route": "#/prayer/asr"
+        },
+        {
+          "id": "maghrib",
+          "label": "Maghrib",
+          "time": "4:55 PM",
+          "at": 1796655300000,
+          "route": "#/prayer/maghrib"
+        },
+        {
+          "id": "isha",
+          "label": "Isha",
+          "time": "6:18 PM",
+          "at": 1796660280000,
+          "route": "#/prayer/isha"
+        }
+      ]
+    }
+  ],
+  "showProgress": true,
+  "routines": [
+    {
+      "id": "morning",
+      "label": "Morning Azkar",
+      "complete": true,
+      "validUntil": 1796076000000,
+      "route": "#/azkar/morning"
+    },
+    {
+      "id": "evening",
+      "label": "Evening Azkar",
+      "complete": false,
+      "validUntil": 1796076000000,
+      "route": "#/azkar/evening"
+    },
+    {
+      "id": "before_sleep",
+      "label": "Sleep Azkar",
+      "complete": false,
+      "validUntil": 1796090400000,
+      "route": "#/azkar/before-sleep"
+    },
+    {
+      "id": "quran",
+      "label": "Quran Wird",
+      "complete": false,
+      "validUntil": 1796076000000,
+      "route": "#/quran/42"
+    }
+  ],
+  "quran": {
+    "title": "Surah Al-Baqarah",
+    "page": "Page 42",
+    "juz": "Juz 3",
+    "route": "#/quran/42"
+  },
+  "counter": {
+    "count": "12",
+    "target": "33",
+    "zikrId": "auth_subhanallah_wabihamdihi"
+  },
+  "readings": [
+    {
+      "from": 1796027400000,
+      "until": 1796594400000,
+      "id": "N02"
+    }
+  ]
+}

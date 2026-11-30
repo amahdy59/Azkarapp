@@ -11,6 +11,7 @@
  * fails until the suite is listed here.
  */
 export const ISOLATED_SUITES = [
+  "src/app/hooks/useNativeServices.widgets.test.tsx",
   "src/app/native/NativeAudioProvider.test.tsx",
   "src/app/native/nativeAudioPlan.test.ts",
   "src/app/hooks/useNativeCounter.test.tsx",
