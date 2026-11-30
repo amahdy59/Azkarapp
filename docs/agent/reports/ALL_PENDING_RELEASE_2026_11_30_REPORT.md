@@ -76,6 +76,8 @@ The exhaustive religious/source-claim audit remains open, including route/grade/
 
 ## Out-of-scope findings and repaired verification problems
 
+The first combined full gate ran 464 unit files: 3,144 tests passed, while the native Mushaf-download suite could not load because its old whole-module Capacitor mock omitted the new store's `registerPlugin` dependency. The fixture now partially mocks the real module, retaining the actual plugin interface while overriding only platform/HTTP behavior. All 36 native-download/store/transfer checks pass after the repair. No existing assertion or timeout was changed; the complete gate is rerun on the committed repair before pushing.
+
 The original main CI failed a 12px narrow seek range in all engines; the actual layout was repaired. Intermediate concurrent browser builds shared `.playwright-dist` and could delete active chunks; output is now port-scoped. Initial full checks hit two Mushaf cache-mock timeouts; the independent store-consumption repair is integrated without changing assertions/timeouts. Arabic PDF extraction moved complete clauses when imported direction marks and unbounded inline runs crossed lines; the exporter now delegates direction to RTL HTML and keeps punctuation-delimited clauses together while preserving every letter/vowel/punctuation character. Every saved clause and source URL still has to pass verification. A transient OneDrive output-file lock was recorded and the build retried; no source file was deleted to bypass it.
 
 ## Recommended next step

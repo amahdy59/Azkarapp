@@ -5,10 +5,14 @@ const native = vi.hoisted(() => ({
   getPlatform: vi.fn(() => "web"),
   get: vi.fn(),
 }));
-vi.mock("@capacitor/core", () => ({
-  Capacitor: { isNativePlatform: native.isNativePlatform, getPlatform: native.getPlatform },
-  CapacitorHttp: { get: native.get },
-}));
+vi.mock("@capacitor/core", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@capacitor/core")>();
+  return {
+    ...actual,
+    Capacitor: { ...actual.Capacitor, isNativePlatform: native.isNativePlatform, getPlatform: native.getPlatform },
+    CapacitorHttp: { ...actual.CapacitorHttp, get: native.get },
+  };
+});
 
 import { fetchMushafResource } from "./nativeMushafDownload";
 import { transferAudio } from "../audio/audioDownloadTransfer";
