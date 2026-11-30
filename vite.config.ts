@@ -455,6 +455,9 @@ export default defineConfig(({ mode, command }) => {
         "@azkar/native-services": path.resolve(
           isBrowserBuild ? "src/app/hooks/useNativeServices.browser.ts" : "src/app/hooks/useNativeServices.ts",
         ),
+        "@azkar/audio-store": path.resolve(
+          isBrowserBuild ? "src/app/native/audioStore.browser.ts" : "src/app/native/audioStore.ts",
+        ),
         "@azkar/native-audio": path.resolve(
           isBrowserBuild ? "src/app/native/nativeAudio.browser.tsx" : "src/app/native/NativeAudioProvider.tsx",
         ),

@@ -10,6 +10,7 @@ import android.os.Looper;
 import org.json.JSONObject;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.io.File;
 
 @CapacitorPlugin(name = "AzkarAudio")
 public class AzkarAudioPlugin extends Plugin {
@@ -52,7 +53,12 @@ public class AzkarAudioPlugin extends Plugin {
         });
     }
     @PluginMethod public void hasFile(PluginCall call) {
-        file(call, () -> new JSObject().put("exists", AudioPlaybackFiles.find(getContext(), call.getString("sha256")) != null));
+        file(call, () -> {
+            String sha = call.getString("sha256");
+            boolean persistent = PersistentAudioFiles.verified(new File(getContext().getFilesDir(), "audio-downloads"), sha);
+            return new JSObject().put("persistent", persistent)
+                .put("exists", persistent || AudioPlaybackFiles.find(getContext(), sha) != null);
+        });
     }
     @PluginMethod public void beginFile(PluginCall call) {
         file(call, () -> new JSObject().put("transfer", playbackFiles.begin(call.getString("sha256"))));

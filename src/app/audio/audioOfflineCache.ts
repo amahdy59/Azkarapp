@@ -5,6 +5,8 @@ import { getPreferredVoiceId, resolveAudioAsset } from "./resolveAudioAsset";
 import { isAudioSourceAllowed } from "./platformAudioPolicy";
 import { AudioDownloadError, transferAudio, type AudioDownloadPhase } from "./audioDownloadTransfer";
 import { isNativeAndroid } from "../native/capacitorPlatform";
+import { audioStoreAvailable, audioStreamingSupported, openAudioStore, persistentAudioUrl } from "@azkar/audio-store";
+import type { AudioStore } from "./audioStore";
 
 export interface AudioDownloadProgress {
   phase: AudioDownloadPhase;
@@ -168,8 +170,8 @@ export async function getSavedAudioFiles(
   zikrs: readonly Zikr[],
   preferences: AudioPreferences,
 ): Promise<SavedAudioFile[]> {
-  if (!("caches" in window)) return [];
-  const cache = await caches.open(AUDIO_CACHE_NAME);
+  if (!audioStoreAvailable()) return [];
+  const cache = await openAudioStore(AUDIO_CACHE_NAME);
   const files: SavedAudioFile[] = [];
   for (const item of getDownloadVariants(zikrs, preferences)) {
     if (!(await isVerifiedCachedAudio(cache, item))) continue;
@@ -201,8 +203,8 @@ export async function prepareSavedAudioFile(
   suggestedFileName?: string,
 ) {
   const item = getDownloadVariants(zikrs, preferences).find((candidate) => candidate.variant.id === id);
-  if (!item || !("caches" in window)) throw new AudioDownloadError("unsupported", id);
-  const cache = await caches.open(AUDIO_CACHE_NAME);
+  if (!item || !audioStoreAvailable()) throw new AudioDownloadError("unsupported", id);
+  const cache = await openAudioStore(AUDIO_CACHE_NAME);
   const response = await cache.match(item.url);
   if (
     !response ||
@@ -215,8 +217,9 @@ export async function prepareSavedAudioFile(
   return new File([buffer], suggestedFileName ?? audioFileName(item.variant), { type: item.variant.mimeType });
 }
 
-async function isVerifiedCachedAudio(cache: Cache, item: VerifiedAudioDownload) {
+async function isVerifiedCachedAudio(cache: AudioStore, item: VerifiedAudioDownload) {
   return withAudioEntry(item.url, async () => {
+    if (cache.verified) return cache.verified(item.url, item.variant);
     const discard = async () => {
       await cache.delete(item.url);
       const registry = loadRegistry();
@@ -261,13 +264,15 @@ async function isVerifiedCachedAudio(cache: Cache, item: VerifiedAudioDownload) 
  * Workbox can continue to serve range requests from the same cache.
  */
 export function canUseNativeCachedAudio() {
-  return typeof window !== "undefined" && isNativeAndroid() && "caches" in window;
+  return typeof window !== "undefined" && isNativeAndroid() && audioStoreAvailable();
 }
 
 export async function getNativeCachedAudioUrl(url: string): Promise<string | null> {
   if (!canUseNativeCachedAudio()) return null;
   try {
-    const cache = await caches.open(AUDIO_CACHE_NAME);
+    const persistent = await persistentAudioUrl(url);
+    if (persistent) return persistent;
+    const cache = await openAudioStore(AUDIO_CACHE_NAME);
     const response = await cache.match(url);
     if (!response?.ok) return null;
     const blob = await response.blob();
@@ -301,8 +306,8 @@ export async function getVerifiedAudioStatuses(
   options: { signal?: AbortSignal } = {},
 ) {
   const verified = new Map<string, boolean>();
-  if ("caches" in window) {
-    const cache = await caches.open(AUDIO_CACHE_NAME);
+  if (audioStoreAvailable()) {
+    const cache = await openAudioStore(AUDIO_CACHE_NAME);
     let yieldedAt = performance.now();
     for (const variants of groups) {
       for (const item of variants) {
@@ -336,8 +341,8 @@ export async function removeAudioForZikrs(zikrs: readonly Zikr[], preferences: A
 }
 
 export async function removeVerifiedAudioDownloads(variants: readonly VerifiedAudioDownload[]) {
-  if (!("caches" in window)) throw new Error("Offline audio is not supported in this browser.");
-  const cache = await caches.open(AUDIO_CACHE_NAME);
+  if (!audioStoreAvailable()) throw new Error("Offline audio is not supported in this browser.");
+  const cache = await openAudioStore(AUDIO_CACHE_NAME);
   const registry = loadRegistry();
   for (const item of variants) {
     await cache.delete(item.url);
@@ -374,9 +379,9 @@ export async function downloadVerifiedAudio(
     onSaved?: (item: VerifiedAudioDownload) => Promise<void>;
   } = {},
 ) {
-  if (!("caches" in window)) throw new AudioDownloadError("unsupported", "");
+  if (!audioStoreAvailable()) throw new AudioDownloadError("unsupported", "");
   const totalBytes = downloads.reduce((total, item) => total + item.variant.byteSize, 0);
-  const cache = await caches.open(AUDIO_CACHE_NAME);
+  const cache = await openAudioStore(AUDIO_CACHE_NAME);
   const records = new Map<string, DownloadedAssetRecord>();
   let completedBytes = 0;
   let completedFiles = 0;
@@ -399,17 +404,28 @@ export async function downloadVerifiedAudio(
       notify("verifying");
       const alreadyCached = await isVerifiedCachedAudio(cache, item);
       if (!alreadyCached) {
+        const sink =
+          audioStreamingSupported && cache.streaming
+            ? (response: Response) => withAudioEntry(item.url, () => cache.put(item.url, response, options.signal))
+            : undefined;
         const { buffer, headers: receivedHeaders } = await transferAudio(item.url, item.variant, {
           signal: options.signal,
           onTransfer: notify,
+          sink,
         });
         notify("verifying", item.variant.byteSize);
-        await verifyDownload(buffer, item.variant);
-        options.signal?.throwIfAborted();
-        const headers = new Headers(receivedHeaders);
-        headers.set("content-length", String(buffer.byteLength));
-        headers.set("content-type", item.variant.mimeType);
-        await withAudioEntry(item.url, () => cache.put(item.url, new Response(buffer, { status: 200, headers })));
+        if (sink) {
+          if (!(await isVerifiedCachedAudio(cache, item))) throw new AudioDownloadError("integrity", item.variant.id);
+        } else {
+          await verifyDownload(buffer, item.variant);
+          options.signal?.throwIfAborted();
+          const headers = new Headers(receivedHeaders);
+          headers.set("content-length", String(buffer.byteLength));
+          headers.set("content-type", item.variant.mimeType);
+          await withAudioEntry(item.url, () =>
+            cache.put(item.url, new Response(buffer, { status: 200, headers }), options.signal),
+          );
+        }
       }
       completedBytes += item.variant.byteSize;
       completedFiles++;
@@ -464,10 +480,11 @@ export async function downloadVerifiedAudio(
 }
 
 export async function removeDownloadedAudio(assetIds?: readonly string[]) {
-  if (!("caches" in window)) return;
+  if (!audioStoreAvailable()) return;
   const registry = loadRegistry();
   const targets = assetIds ?? Object.keys(registry);
-  const cache = await caches.open(AUDIO_CACHE_NAME);
+  const cache = await openAudioStore(AUDIO_CACHE_NAME);
+  if (!assetIds) await cache.clear?.();
   for (const assetId of targets) {
     await Promise.all((registry[assetId]?.urls ?? []).map((url) => cache.delete(url)));
     delete registry[assetId];
