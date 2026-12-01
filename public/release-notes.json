@@ -1,15 +1,15 @@
 {
-  "release": "2026-11-30.5",
+  "release": "2026-12-01",
   "ar": [
-    "تصفح إصدارَي العمرة الكامل والمختصر، واقرأ صفحات الورد المستعادة والأدعية المصححة مع توضيح مصادرها داخل الكتب وملفات التنزيل.",
-    "اقرأ دليل العمرة الإنجليزي بأدعيته الكاملة وعرضه المحسن، وارجع بسهولة إلى تعلّم عند فتح رابط درس بانتظار المراجعة.",
-    "اختر مزيدًا من أصوات القرآن واحفظها للاستماع دون اتصال، واستخدم شريط التنقل الصوتي الأوسع على الشاشة الضيقة ومع النص المكبر.",
-    "تتيح نسخة أندرويد الجديدة أدوات الصلاة والورد والحديث والقرآن والتسبيح للشاشة الرئيسية، وتنزيلات صوتية دائمة وتحكمًا في تشغيل الخلفية؛ ثبّت التطبيق المعاد بناؤه لاستخدامها."
+    "اعرض نتيجة الجلسة التي أكملتها فعلاً، واحتفظ بعدّ أذكار كل صلاة وتابعها بعد تحديث الصفحة.",
+    "اختر إعدادات القراءة وتصفح الأدلة بعناوين واضحة عند تكبير النص، وعد إلى موضعك عند إلغاء تأكيد المسح.",
+    "تصفح الكتب بأغلفة إصداراتها وتنقل في المكتبة بسهولة، وافتح صفحة التعريف بالتطبيق بالعربية أو الإنجليزية.",
+    "اضبط الصوت بجوار أدوات التشغيل على الشاشة الكبيرة، وافتح خياراته من الشريط المصغر وشارك النص بتسمية تطابق لغته."
   ],
   "en": [
-    "Browse separate full and abridged Umrah editions, restored Wird pages and corrected supplications with source explanations in books and downloads.",
-    "Read complete supplications in the improved English Umrah guide, and return to Learn when opening a lesson that awaits review.",
-    "Select more Quran voices, save them for offline listening and use the wider audio timeline on narrow screens and with enlarged text.",
-    "The rebuilt Android app offers prayer, Wird, hadith, Quran and tasbih home-screen widgets, durable audio downloads and background playback controls; install the new app to use them."
+    "See the result of the session you completed, retain per-prayer counts after reload and continue the same prayer’s remembrance.",
+    "Choose reading settings and browse evidence with clear enlarged labels, and return to your place after cancelling erasure.",
+    "Browse books with their edition covers and accessible library scrolling, and open the app introduction in Arabic or English.",
+    "Adjust volume beside desktop playback controls, open options from the compact player and share passages with matching language labels."
   ]
 }

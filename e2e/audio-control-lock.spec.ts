@@ -47,7 +47,7 @@ for (const language of ["ar", "en"] as const) {
       }, language);
       await page.goto("/#/azkar/evening/1");
       await page.getByTestId("reader-audio-dock-button").click();
-      await page.getByTestId("audio-compact-title").click();
+      await page.getByTestId("reader-audio-expand").click();
       await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
       const focus = page.getByTestId("audio-focus-toggle");
       if (focusMode) {

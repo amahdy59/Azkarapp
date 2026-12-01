@@ -2,6 +2,8 @@
 
 ## Active phase
 
+[UX audit follow-up](phases/UX_AUDIT_FOLLOWUP_2026_12_01.md) is the owner-authorized scope in the isolated UX checkout. Confirmed defects, source-derived catalogue covers, bilingual landing and performance evidence are recorded in its phase report. Progress retains statistics-only behavior. Earlier release phases remain historical integration authority.
+
 [All pending work consolidation and release](phases/ALL_PENDING_RELEASE_2026_11_30.md) is the latest owner-approved scope. It supersedes historical local-only push holds for the pending source changes. Preserve content/media acceptance and production review gates; consolidate the stable worktree snapshots, keep every source-supported correction and saved identity, run complete gates and announce before the first push.
 
 [Book-reference audit continuation](phases/BOOK_REFERENCE_AUDIT_CONTINUATION_2026_11_30.md) continues the owner's accuracy audit after the consolidated release. The current checkpoint restores 62 remaining Wird body pages and records 98 sourced findings, 166 exact reader edits, 130 Info-note bindings and 110 scoped primary checks. A new current-reader inventory covers all 371 units across five editions without treating literal matches as religious acceptance. Full reference, translation and narration completion remain explicitly open; preserve the independently active books/lessons checkout.

@@ -100,3 +100,69 @@ for (const language of ["ar", "en"] as const) {
       .toMatch(/3px.*inset|inset.*3px/);
   });
 }
+
+for (const language of ["ar", "en"] as const) {
+  test(`enlarged Reading choices and evidence tabs remain legible in ${language} @cross-browser`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.addInitScript((value) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { language: value, reduceMotion: true } }));
+    }, language);
+    const routes = [
+      ["/settings/reading", '[data-testid^="reading-text-size-"]'],
+      ["/benefits", '[role="tab"]'],
+      ["/quran-wird/benefits", '[role="tab"]'],
+    ];
+    for (const [route, selector] of routes) {
+      await page.goto(`/#${route}`);
+      const controls = page.locator("#main-content").locator(selector);
+      await expect(controls.first()).toBeVisible();
+      await page.locator("html").evaluate((node) => {
+        node.style.fontSize = "200%";
+      });
+      await expect(page.locator("html")).toHaveCSS("font-size", "32px");
+      await page.evaluate(() => document.fonts.ready);
+      for (const control of await controls.all()) {
+        await expectTextInside(control, control);
+        expect((await control.boundingBox())!.height).toBeLessThan(160);
+      }
+      await page.screenshot({ path: info.outputPath(`${route.replaceAll("/", "-")}-${language}.png`) });
+    }
+  });
+}
+
+for (const language of ["ar", "en"] as const) {
+  test(`large-text Qibla, Reading and location headings retain whole words in ${language}`, async ({ page }, info) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.addInitScript((language) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { language, reduceMotion: true } }));
+    }, language);
+    for (const [route, selector] of [
+      ["qibla", "h1"],
+      ["settings/reading", "[data-settings-subheading]"],
+      ["settings/location", '[data-testid="prayer-location-name"]'],
+    ]) {
+      await page.goto(`/#/${route}`);
+      const heading = page.locator(selector).last();
+      await expect(heading).toBeVisible();
+      await page.locator("html").evaluate((node) => (node.style.fontSize = "200%"));
+      await page.evaluate(() => document.fonts.ready);
+      const brokenWords = await heading.evaluate((node) => {
+        const text = node.firstChild!;
+        return Array.from((text.textContent || "").matchAll(/\S+/gu))
+          .filter((match) => {
+            const range = document.createRange();
+            range.setStart(text, match.index!);
+            range.setEnd(text, match.index! + match[0].length);
+            return range.getClientRects().length > 1;
+          })
+          .map((match) => match[0]);
+      });
+      expect(brokenWords).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`${route.replace("/", "-")}-${language}.png`) });
+    }
+  });
+}

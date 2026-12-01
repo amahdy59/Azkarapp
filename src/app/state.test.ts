@@ -973,3 +973,17 @@ it("remembers English main text locally without accepting another device's prefe
   expect(mergeAppStates(DEFAULT_APP_STATE, local).settings.readerMeaningOnly).toBe(false);
   expect(local.settings.readerMeaningOnly).toBe(true);
 });
+
+it("preserves valid per-prayer completion IDs through save, reload and additive merge", () => {
+  const local = normalizeAppState({
+    completed: { after_prayer: ["fajr:ap-ref-1", "ap-ref-2", "unknown:ap-ref-1", "fajr:unknown", "fajr:asr:ap-ref-1"] },
+  });
+  expect(local.completed.after_prayer).toEqual(["ap-ref-2", "fajr:ap-ref-1"]);
+  saveAppState(local);
+  expect(loadAppState().completed.after_prayer).toEqual(local.completed.after_prayer);
+  const remote = normalizeAppState({ completed: { after_prayer: ["asr:ap-ref-1", "fajr:ap-ref-1"] } });
+  const expected = ["ap-ref-2", "asr:ap-ref-1", "fajr:ap-ref-1"];
+  expect(mergeAppStates(local, remote).completed.after_prayer).toEqual(expected);
+  expect(mergeAppStates(remote, local).completed.after_prayer).toEqual(expected);
+  expect(normalizeAppState(local).completed.after_prayer).toEqual(local.completed.after_prayer);
+});

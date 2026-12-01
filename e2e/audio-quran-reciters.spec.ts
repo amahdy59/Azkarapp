@@ -64,7 +64,7 @@ for (const language of ["ar", "en"] as const) {
         ),
       )
       .toContain("azkar/before_sleep/abdullah-muhammad/v1/s-hm-110b.mp3");
-    await page.getByTestId("audio-compact-title").click();
+    await page.getByTestId("reader-audio-expand").click();
     await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
     const reciter = page.getByTestId("audio-reciter-select");
     await expect(reciter).toContainText(language === "ar" ? "عبد الله محمد" : "Abdullah Muhammad");

@@ -1493,6 +1493,7 @@ const en = {
     followingPaused: "Following paused · browse freely",
     followText: "Follow text",
     unavailable: "Following is not available for this recitation yet. You can browse the Mushaf while listening.",
+    browsePage: "Browse page",
     browseHint: "Changing pages pauses following. Turn Follow recitation on to return to the current verse.",
     pageError: "The Mushaf page layout could not be loaded. You can still read the Quran text.",
     loading: "Loading Mushaf page…",
@@ -1500,6 +1501,7 @@ const en = {
     translationUnavailable: "The English meaning for this page is unavailable.",
   },
   audioPlayer: {
+    playbackTab: "Playback",
     unlockProgress: "Hold to unlock progress",
     playbackHelp: "Playback help",
     pinningHelp: "Keep this app on screen",
@@ -2929,6 +2931,7 @@ const en = {
     meaning: "Include reviewed English translation",
     wordMeanings: "معاني الكلمات",
     preset: "Content preset",
+    presetPassageOnly: "Passage only",
     presetarabic: "Arabic only",
     presettranslated: "Arabic + English translation",
     presetfull: "Full detail",

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -49,6 +49,7 @@ export function ConfirmDialog({
   children,
 }: ConfirmDialogProps) {
   const appShell = typeof document === "undefined" ? undefined : document.querySelector<HTMLElement>(".app-shell");
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [isConfirming, setIsConfirming] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -80,6 +81,21 @@ export function ConfirmDialog({
     >
       <AlertDialogContent
         portalContainer={appShell}
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          returnFocusRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          const recoveryTarget =
+            target?.isConnected && !target.closest("[inert], [disabled]")
+              ? target
+              : document.getElementById("main-content");
+          if (!recoveryTarget) return;
+          event.preventDefault();
+          recoveryTarget.focus({ preventScroll: true });
+        }}
         className="rounded-2xl border border-border bg-background p-6 shadow-overlay"
       >
         <AlertDialogHeader>

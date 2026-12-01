@@ -196,14 +196,14 @@ export function PrayerLocationPanel({
       <SubHeader title={t(language, "settings.prayerTimesAndLocation")} onBack={onBack} language={language} />
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-8 pt-3" data-testid="prayer-location-scroll">
         <Card as="section" padding="md" aria-labelledby="prayer-location-title" className="space-y-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
               aria-hidden="true"
             >
               <MapPin size={22} />
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-[1_1_8rem]">
               <h2 id="prayer-location-title" className="text-label text-muted-foreground">
                 {t(language, "prayerLocation.locationUsed")}
               </h2>

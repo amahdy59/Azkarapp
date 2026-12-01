@@ -77,7 +77,7 @@ export function SubHeader({
       ref={headerRef}
       data-testid="shared-screen-header"
       data-scrolled={hasScrolled || undefined}
-      className="shared-screen-header sticky top-0 z-40 flex items-start justify-between gap-2 bg-background px-page pt-2 pb-1 shrink-0 transition-colors duration-standard"
+      className="shared-screen-header @container sticky top-0 z-40 flex flex-wrap items-start justify-between gap-2 bg-background px-page pt-2 pb-1 shrink-0 transition-colors duration-standard"
       style={{ minHeight: 56, paddingInline: "min(var(--spacing-page), 16px)", columnGap: 8 }}
     >
       <IconButton
@@ -91,7 +91,7 @@ export function SubHeader({
         ref={headingRef}
         data-settings-subheading
         tabIndex={-1}
-        className="page-title flex-1 text-start font-sans text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="page-title flex-1 @max-[12rem]:basis-full text-start font-sans text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         {title}
       </h1>

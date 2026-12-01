@@ -97,24 +97,13 @@
   inline-size: 4.5rem;
   max-inline-size: 100%;
   flex: 0 1 4.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
+  block-size: auto;
+  align-self: start;
   aspect-ratio: 2 / 3;
-  border: 1px solid var(--primary);
-  border-radius: 0.375rem 1rem 1rem 0.375rem;
-  color: var(--primary);
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
   background: var(--background);
-  box-shadow: inset 5px 0 0 color-mix(in srgb, var(--primary) 15%, transparent);
-}
-.learn-book-cover span {
-  inline-size: 50%;
-  border-block-start: 1px solid currentColor;
-}
-.learn-book-cover span:last-child {
-  inline-size: 30%;
 }
 .learning-reader {
   container: learning-reader / inline-size;

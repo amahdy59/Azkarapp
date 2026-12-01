@@ -1,3 +1,13 @@
+## Prepare all changes for the owner's push — 2026-12-01
+
+The owner requests closing remaining implementation/recommendation gaps so they can push all changes today. Prepare verified commits on main and fresh bilingual release notes, then leave the push to the owner. Previously consolidated side-worktree snapshots retain their recorded review gates. Source review, measured field performance and physical-device acceptance remain open evidence boundaries.
+
+## UX audit follow-up decisions — 2026-12-01
+
+The owner authorizes applying the remaining recommendations from the 30 November experience audit and chooses wa-zaker / وَذَكِّرْ for the bilingual public landing. The owner agrees to preserve statistics-only Progress while asking about starting a routine there. A future navigation link could open the existing reader and record activity through its existing completion boundaries. This question does not activate routine recording inside Progress.
+
+Continue the isolated UX checkout, preserve source-review gates and record the distinction between reproduced defects, proposed experiments and human acceptance. The audit's source-reference comparison remains subject to the existing source ledger and content review.
+
 ## Push all pending changes with coordinated integration — 2026-11-30
 
 The owner explicitly requests all pending changes be pushed to GitHub, beyond this chat's current audit, and asks to be told when pushing begins. The owner additionally chooses **Yes—coordinate and consolidate all pending work** after the overlapping active books/lessons work is disclosed. Preserve recoverable snapshots and coordinate stable handoff. This supersedes historical source-code commit/push holds; it does not invent independent content/listening acceptance or enable rejected media. Include the approved widgets, persistent native downloads, complete source-English authoring/exports, isolated lessons and current audit, resolving conflicts semantically and verifying the combined result before deployment.

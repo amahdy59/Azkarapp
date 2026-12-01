@@ -1,3 +1,4 @@
+import { openCompletedMorningFixture } from "./helpers/completed-morning";
 import { sharingScope, sharingStep } from "./helpers/sharing";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -105,7 +106,7 @@ for (const language of ["ar", "en"] as const) {
         JSON.stringify({ settings: { language, reduceMotion: true }, profile: { isGuest: true } }),
       );
     }, language);
-    await page.goto("/#/completion");
+    await openCompletedMorningFixture(page);
     const label = t(language, "completion.shareCollection", {
       category: language === "ar" ? "أذكار الصباح" : "Morning Azkar",
     });

@@ -62,7 +62,13 @@ describe("published learning assets", () => {
       for (const unit of pack.units)
         expect(compact(unit.text), `${source.id} page ${unit.sourcePage}`).toBe(expected.get(unit.sourcePage));
       expect(pack.language).toBe("ar");
-      expect(pack.contents.length).toBe(document.querySelectorAll(".contents-list a").length);
+      const contents = [...document.querySelectorAll(".contents-list a")].map((link) => ({
+        title: (link.querySelector(".toc-item-title")?.textContent || link.textContent).replace(/\s+/gu, " ").trim(),
+        unitId: link.hash.slice(1),
+      }));
+      expect(pack.contents, source.id).toEqual(contents);
+      for (const entry of contents)
+        expect(pack.units.find((unit) => unit.id === entry.unitId)?.sourcePage).toBe(Number(entry.unitId.slice(2)));
       expect(new Set(pack.units.map((unit) => unit.id)).size).toBe(pack.units.length);
     }
   });

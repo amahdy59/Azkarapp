@@ -67,7 +67,7 @@ export function WorshipLessonScene({
         )}
       </div>
       <figcaption id={captionId} className="worship-image-caption">
-        <p>{artwork ? artwork.detail[language] : worshipT(language, "textOnly")}</p>
+        {artwork && <p>{artwork.detail[language]}</p>}
         {artwork && (
           <div role="group" aria-label={worshipT(language, "imageView")} className="worship-segmented">
             <Button variant="ghost" aria-pressed={!detail} onClick={() => setDetail(false)}>

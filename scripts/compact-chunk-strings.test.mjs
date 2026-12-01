@@ -17,7 +17,7 @@ describe("emitted string compaction", () => {
   it("preserves exact Arabic, escaping, object keys and local bindings while reducing bytes", () => {
     const value = 'نص عربي كامل مع علامات التشكيل: السَّلامُ عَلَيْكُمْ \\ "';
     const literal = JSON.stringify(value);
-    const code = `"use strict";const _s0="occupied";function read(_s1){return [${literal},${literal},_s1]};result={${literal}:read(_s0),other:${literal}};`;
+    const code = `"use strict";const $0="occupied";function read($1){return [${literal},${literal},$1]};result={${literal}:read($0),other:${literal}};`;
     const compacted = compactChunkStrings(code);
     const originalContext = { result: null };
     const compactContext = { result: null };
@@ -26,8 +26,8 @@ describe("emitted string compaction", () => {
     expect(JSON.stringify(compactContext.result)).toBe(JSON.stringify(originalContext.result));
     expect(Buffer.byteLength(compacted)).toBeLessThan(Buffer.byteLength(code));
     expect(compacted).toMatch(/^"use strict";/);
-    expect(compacted).toContain(`{${literal}:read(_s0)`);
-    expect(compacted).toContain("function _s2()");
+    expect(compacted).toContain(`{${literal}:read($0)`);
+    expect(compacted).toContain("function $2()");
   });
 
   it("retains static and dynamic import URLs, export paths and scoped directives", () => {
@@ -99,9 +99,18 @@ describe("emitted string compaction", () => {
     runInNewContext(code, before);
     runInNewContext(compacted, after);
     expect(JSON.stringify(after.result)).toBe(JSON.stringify(before.result));
-    expect(compacted).toContain("return _s0()");
-    expect(compacted).toContain("result=[_s0(),_s0()");
-    expect(compacted).toContain("_s0()in{");
-    expect(compacted).not.toContain(" _s0() ");
+    expect(compacted).toContain("return $0()");
+    expect(compacted).toContain("result=[$0(),$0()");
+    expect(compacted).toContain("$0()in{");
+    expect(compacted).not.toContain(" $0() ");
   });
+});
+
+it("minifies generated getters while preserving their values", async () => {
+  const code = `result=[${Array(30).fill('"same-label"').join(",")}];`;
+  const result = await compactChunkStringsPlugin().renderChunk.handler(code, {}, {});
+  const context = { result: null };
+  runInNewContext(result.code, context);
+  expect(Array.from(context.result)).toEqual(Array(30).fill("same-label"));
+  expect(Buffer.byteLength(result.code)).toBeLessThan(Buffer.byteLength(code));
 });

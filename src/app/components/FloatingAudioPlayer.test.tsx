@@ -401,13 +401,14 @@ describe("FloatingAudioPlayer", () => {
     render(<FloatingAudioPlayer controller={controller} language="en" />);
     expect(screen.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
       "Stop audio and close player",
-      "Expand player",
+      "Audio options",
       "Pause audio",
+      "Expand player",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Pause audio" }));
     expect(controller.pause).toHaveBeenCalledOnce();
     expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-variant", "compact");
-    fireEvent.click(screen.getByTestId("audio-compact-title"));
+    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
     expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-variant", "expanded");
     expect(screen.getByRole("button", { name: "Minimize player" })).toHaveFocus();
   });

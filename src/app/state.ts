@@ -794,10 +794,17 @@ function normalizeCompletedIds(values: unknown, category: CategoryId) {
               : undefined,
         )
         .flatMap((value) => (typeof value === "string" ? expandLegacyZikrId(value) : []))
-        .filter(
-          (value): value is string =>
-            typeof value === "string" && (acceptsLazyIds ? isLazyZikrId(value) : validIds.has(value)),
-        ),
+        .filter((value): value is string => {
+          if (typeof value !== "string") return false;
+          if (acceptsLazyIds) return isLazyZikrId(value);
+          if (validIds.has(value)) return true;
+          const separator = value.indexOf(":");
+          return (
+            category === "after_prayer" &&
+            PRAYER_TRACKING_NAMES.has(value.slice(0, separator)) &&
+            validIds.has(value.slice(separator + 1))
+          );
+        }),
     ),
   ].sort();
 }

@@ -181,13 +181,23 @@ test("reduced motion reveals the skip link immediately when focused", async ({ p
   await expect.poll(async () => (await skipLink.boundingBox())?.y ?? -1).toBeGreaterThanOrEqual(0);
 });
 
-test("marketing landing page has no automatically detectable WCAG A/AA violations", async ({ page }) => {
-  await page.goto("/?view=landing");
-  await expect(page.getByRole("heading", { name: "Build a lasting azkar habit." })).toBeVisible();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-  await expectNoWcagViolations(page);
-});
+for (const language of ["ar", "en"] as const) {
+  test(`marketing landing page follows ${language} settings and passes the accessibility scan`, async ({ page }) => {
+    await page.addInitScript(
+      (language) => localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { language } })),
+      language,
+    );
+    await page.goto("/?view=landing");
+    await expect(
+      page.getByRole("heading", {
+        name: language === "ar" ? "داوم على أذكارك اليومية." : "Build a lasting azkar habit.",
+      }),
+    ).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await expect(page.locator("html")).toHaveAttribute("dir", language === "ar" ? "rtl" : "ltr");
+    await expectNoWcagViolations(page);
+  });
+}
 
 test("search results expose concise accessible names", async ({ page }) => {
   await enterEnglishGuestMode(page);

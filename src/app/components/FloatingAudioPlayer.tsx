@@ -5,6 +5,7 @@ import { AudioControlLock } from "./AudioControlLock";
 import { Lock } from "./icons";
 import { AudioOptionToggle } from "./AudioOptionToggle";
 import { AudioOptionsSurface } from "./AudioOptionsSurface";
+import { Modal } from "./ResponsiveSheet";
 import "./floating-audio-player.css";
 import { createPortal } from "react-dom";
 import { MushafMagnificationControl } from "./MushafMagnificationControl";
@@ -225,6 +226,7 @@ export function FloatingAudioPlayer({
   const [timingStatusHost, setTimingStatusHost] = useState<HTMLDivElement | null>(null);
   const [quranPreferencesHost, setQuranPreferencesHost] = useState<HTMLDivElement | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [compactOptionsOpen, setCompactOptionsOpen] = useState(false);
   const optionsTrigger = useRef<HTMLButtonElement>(null);
   const optionsContent = useRef<HTMLElement | null>(null);
   const optionsFocus = usePopoverOutsideDismiss(
@@ -345,6 +347,7 @@ export function FloatingAudioPlayer({
   useEffect(() => {
     // Recovery actions must never be hidden behind the compact player.
     if (state.status === "error") {
+      setCompactOptionsOpen(false);
       setIsMinimized(false);
       setFocusMode(false);
     }
@@ -513,6 +516,12 @@ export function FloatingAudioPlayer({
     })),
   ].filter((option) => !option.disabled);
 
+  const desktopVolume = hasRoomBesideReading && (
+    <div className="audio-desktop-volume" data-testid="audio-desktop-volume">
+      <AudioVolumeControl controller={controller} language={language} />
+    </div>
+  );
+
   const liveMessage =
     state.status === "error"
       ? getErrorMessage(state.error?.code, language)
@@ -656,12 +665,17 @@ export function FloatingAudioPlayer({
               </button>
               <button
                 type="button"
-                ref={expandButtonRef}
-                data-testid="reader-audio-expand"
-                onClick={() => setIsMinimized(false)}
-                aria-label={t(language, "audioPlayer.expand")}
+                data-testid="compact-audio-options"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  setMenuTab("options");
+                  setCompactOptionsOpen(true);
+                }}
+                aria-label={t(language, "audioPlayer.options")}
+                title={t(language, "audioPlayer.options")}
                 aria-describedby={compactDescriptionId}
-                aria-expanded={false}
+                aria-haspopup="dialog"
+                aria-expanded={compactOptionsOpen}
                 className={`audio-compact-context flex min-h-11 min-w-11 items-center gap-2 rounded-xl py-1 text-start hover:bg-muted ${ACTION_FOCUS}`}
               >
                 <motion.span
@@ -684,7 +698,7 @@ export function FloatingAudioPlayer({
                     </span>
                   </span>
                 </motion.span>
-                <ChevronUp className="audio-compact-chevron shrink-0" size={16} aria-hidden="true" />
+                <ChevronDown className="audio-compact-chevron shrink-0" size={16} aria-hidden="true" />
               </button>
               <div className="audio-compact-transport" data-tracks={totalTracks > 1 ? "multiple" : "single"}>
                 {totalTracks > 1 && (
@@ -717,6 +731,7 @@ export function FloatingAudioPlayer({
                   </TransportButton>
                 )}
               </div>
+              {desktopVolume}
             </div>
             <span id={compactDescriptionId} className="sr-only">
               {title} · {reciterDisplayName} · {positionChip}
@@ -764,24 +779,23 @@ export function FloatingAudioPlayer({
                 {formatTime(state.duration, language)}
               </span>
             </div>
+            <button
+              type="button"
+              ref={expandButtonRef}
+              data-testid="reader-audio-expand"
+              onClick={() => setIsMinimized(false)}
+              aria-label={t(language, "audioPlayer.expand")}
+              title={t(language, "audioPlayer.expand")}
+              aria-expanded={false}
+              className={`audio-compact-expand ${AUDIO_CHROME_ACTION}`}
+            >
+              <ChevronUp size={21} aria-hidden="true" />
+            </button>
           </div>
         </div>
       )}
     </motion.section>
   );
-
-  if (isMinimized) {
-    return (
-      <>
-        {dockedInReader && dockSlots?.counter && (
-          <div className="reader-temporary-counter" dir={direction} data-testid="reader-temporary-counter">
-            {dockSlots.counter}
-          </div>
-        )}
-        {renderCompact()}
-      </>
-    );
-  }
 
   const canonicalListening = Boolean(
     currentEntry.contentKind === "quran" && currentEntry.quranRange && currentEntry.mushafPages?.length,
@@ -828,6 +842,315 @@ export function FloatingAudioPlayer({
       <Lock size={18} className="control-cue" aria-hidden="true" />
     </button>
   );
+  const closeCompactOptions = () => {
+    setSpeedMenuOpen(false);
+    setCompactOptionsOpen(false);
+  };
+
+  const renderAudioOptionsBody = (compact: boolean) => {
+    const close = compact ? closeCompactOptions : () => setOptionsOpen(false);
+    return (
+      <>
+        <div className="audio-options-heading flex shrink-0 items-center justify-between border-b border-border/60">
+          <div className="flex items-center gap-2">
+            <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <SlidersHorizontal size={15} aria-hidden="true" />
+            </div>
+            <span className="text-sm font-bold text-foreground">{t(language, "audioPlayer.options")}</span>
+          </div>
+          <button
+            type="button"
+            aria-label={t(language, "common.close")}
+            onClick={close}
+            className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+
+        <TabList
+          value={menuTab}
+          onChange={setMenuTab}
+          direction={direction}
+          idPrefix={audioOptionsId}
+          aria-label={t(language, "audioPlayer.options")}
+          className="audio-menu-tabs"
+          itemClassName={(selected) =>
+            `min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold ${selected ? "bg-muted text-foreground" : "text-muted-foreground"}`
+          }
+          tabs={[
+            { value: "tracks", label: t(language, "listening.queueShort") },
+            { value: "options", label: t(language, "audioPlayer.playbackTab") },
+          ]}
+        />
+        <div
+          {...tabPanelProps(audioOptionsId, "tracks")}
+          hidden={menuTab !== "tracks"}
+          className="audio-menu-track-panel"
+        >
+          <ListeningQueueContent controller={controller} language={language} onSelect={close} />
+        </div>
+        <div
+          {...tabPanelProps(audioOptionsId, "options")}
+          hidden={menuTab !== "options"}
+          className="audio-options-scroll"
+        >
+          <AudioOptionToggle
+            label={t(language, "listening.autoContinue")}
+            checked={controller.autoAdvance}
+            onChange={() => controller.setAutoAdvance(!controller.autoAdvance)}
+            switchRole
+          />
+          {(canRepeat || repetitionProgress) && (
+            <div>
+              <AudioOptionToggle
+                label={repeatLabel}
+                checked={repeatEnabled}
+                onChange={() => controller.setPlaybackMode(repeatEnabled ? "play-once" : "repeat-prescribed-count")}
+              />
+              {repetitionProgress && (
+                <p data-testid="audio-repetition-progress" className="text-xs text-muted-foreground">
+                  {repetitionProgress}
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="audio-options-section">
+            <div className={AUDIO_OPTION_GROUP}>
+              <div className="audio-reciter-field audio-option-field">
+                <AccessibleCombobox
+                  id="audio-reciter-select"
+                  className="audio-reciter-picker"
+                  label={t(language, "audioPlayer.voice")}
+                  options={reciterOptions}
+                  value={displayedVoiceId}
+                  onChange={(value) => controller.setVoice(String(value))}
+                  searchPlaceholder={t(language, "audioPlayer.searchReciter")}
+                  direction={direction}
+                  language={language}
+                />
+                {language === "en" && (
+                  <span className="text-micro text-muted-foreground px-1">
+                    {t(
+                      language,
+                      currentVoiceId === "english-george"
+                        ? "audioPlayer.englishRecording"
+                        : "audioPlayer.arabicRecording",
+                    )}
+                  </span>
+                )}
+              </div>
+
+              <div className="audio-options-pair">
+                <div className="audio-options-row audio-expanded-speed flex min-h-11 items-center justify-between gap-2 py-1.5">
+                  <span className="text-sm font-medium text-foreground">{t(language, "audioPlayer.speedShort")}</span>
+                  <Select
+                    open={speedMenuOpen}
+                    onOpenChange={setSpeedMenuOpen}
+                    value={String(state.playbackRate)}
+                    onValueChange={(value) => controller.setPlaybackRate(Number(value))}
+                    dir={direction}
+                  >
+                    <SelectTrigger
+                      size="sm"
+                      aria-label={`${t(language, "audioPlayer.speedShort")}: ${formatNumerals(state.playbackRate, language)}×`}
+                      className={`audio-speed-select w-auto min-h-11 gap-2 rounded-xl border border-border bg-card px-3 text-xs font-bold text-foreground shadow-2xs hover:bg-muted ${ACTION_FOCUS}`}
+                    >
+                      <SelectValue>
+                        <bdi dir="ltr">{formatNumerals(state.playbackRate, language)}×</bdi>
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent
+                      data-audio-options-child=""
+                      className="audio-option-list"
+                      onEscapeKeyDown={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        setSpeedMenuOpen(false);
+                      }}
+                    >
+                      {PLAYBACK_RATES.map((rate) => (
+                        <SelectItem key={rate} value={String(rate)}>
+                          <span dir="ltr">{formatNumerals(rate, language)}×</span>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <AudioVolumeControl controller={controller} language={language} labelled />
+              </div>
+            </div>
+          </div>
+          {controller.setSleepTimer && (
+            <div className="audio-sleep-setting audio-option-field">
+              <label id="audio-sleep-label" className="text-sm font-semibold">
+                <Clock size={16} className="audio-option-icon" aria-hidden="true" />
+                {t(language, "listening.sleep")}
+              </label>
+              <Select
+                value={controller.sleepDeadline ? "active" : "off"}
+                onValueChange={(value) => {
+                  if (value !== "active") controller.setSleepTimer?.(value === "off" ? null : Number(value));
+                }}
+                dir={direction}
+              >
+                <SelectTrigger aria-labelledby="audio-sleep-label" className="w-full min-h-11">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent data-audio-options-child="" className="audio-option-list">
+                  {controller.sleepDeadline && (
+                    <SelectItem value="active">
+                      {t(language, "listening.sleepAt", {
+                        time: new Intl.DateTimeFormat(language, {
+                          hour: "numeric",
+                          minute: "2-digit",
+                        }).format(controller.sleepDeadline),
+                      })}
+                    </SelectItem>
+                  )}
+                  <SelectItem value="off">{t(language, "listening.sleepOff")}</SelectItem>
+                  {[15, 30, 60].map((minutes) => (
+                    <SelectItem key={minutes} value={String(minutes)}>
+                      {t(language, "listening.minutes", { minutes: formatNumerals(minutes, language) })}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {!compact && (currentEntry.contentKind === "quran" || englishFirst || listeningTiming) && (
+            <details className="audio-options-section audio-reading-options">
+              <summary
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl text-sm font-semibold ${ACTION_FOCUS}`}
+              >
+                {t(language, "mushaf.readingSettings")}
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              {currentEntry.quranRange && currentEntry.mushafPages?.length ? (
+                <div ref={setQuranPreferencesHost} className="audio-quran-preferences" />
+              ) : null}
+
+              <div className={AUDIO_OPTION_GROUP}>
+                {currentEntry.contentKind === "quran" && (
+                  <div>
+                    <MushafMagnificationControl
+                      language={language}
+                      value={pageMagnification}
+                      onChange={setPageMagnification}
+                    />
+                  </div>
+                )}
+
+                {englishFirst && (
+                  <button
+                    type="button"
+                    aria-expanded={showArabic}
+                    aria-controls={arabicTextId}
+                    onClick={() => setArabicVisibility(showArabic ? "hide" : "show")}
+                    className={`audio-options-row flex min-h-11 items-center justify-between gap-3 px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted/70 ${ACTION_FOCUS} transition-colors cursor-pointer`}
+                  >
+                    <span>{t(language, showArabic ? "audioPlayer.hideArabic" : "audioPlayer.showArabic")}</span>
+                    {showArabic ? (
+                      <ChevronUp size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                    ) : (
+                      <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                    )}
+                  </button>
+                )}
+
+                {listeningTiming && (
+                  <div data-listening-controls="" className="flex flex-col">
+                    <AudioOptionToggle
+                      label={t(
+                        language,
+                        listeningTiming.reviewStatus === "owner-preview"
+                          ? "quranListening.estimatedWords"
+                          : "quranListening.words",
+                      )}
+                      checked={showListeningWords}
+                      onChange={() => setShowListeningWords((value) => !value)}
+                    />
+                    <AudioOptionToggle
+                      label={t(language, "quranListening.followText")}
+                      checked={followListeningText}
+                      onChange={() => setFollowListeningText((value) => !value)}
+                    />
+                  </div>
+                )}
+              </div>
+            </details>
+          )}
+
+          {!compact && (
+            <div className="audio-menu-secondary-actions">
+              {renderFocusToggle()}
+              {lockToggle}
+            </div>
+          )}
+          <details className="audio-options-help text-sm text-foreground">
+            <summary
+              className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl font-semibold ${ACTION_FOCUS}`}
+            >
+              {t(language, "audioPlayer.playbackHelp")}
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            {controller.setSleepTimer && (
+              <p className="audio-sleep-note text-xs text-muted-foreground">{t(language, "listening.sleepHelp")}</p>
+            )}
+            <h3 className="pt-3 font-semibold">{t(language, "audioPlayer.pinningHelp")}</h3>
+            <p className="text-muted-foreground">{t(language, "audioPlayer.pinningHint")}</p>
+            <a
+              className="flex min-h-11 items-center underline"
+              href="https://support.google.com/android/answer/9455138"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t(language, "audioPlayer.androidPinning")}
+            </a>
+            <a
+              className="flex min-h-11 items-center underline"
+              href="https://support.apple.com/guide/iphone/iph7fad0d10/ios"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t(language, "audioPlayer.guidedAccess")}
+            </a>
+          </details>
+        </div>
+      </>
+    );
+  };
+
+  if (isMinimized) {
+    return (
+      <>
+        {dockedInReader && dockSlots?.counter && (
+          <div className="reader-temporary-counter" dir={direction} data-testid="reader-temporary-counter">
+            {dockSlots.counter}
+          </div>
+        )}
+        {renderCompact()}
+        <Modal
+          open={compactOptionsOpen}
+          onClose={closeCompactOptions}
+          title={t(language, "audioPlayer.options")}
+          direction={direction}
+          language={language}
+          testId="compact-audio-options-modal"
+          maxWidthClassName="max-w-md"
+          className="audio-options-menu audio-compact-options-modal"
+          protectedSurface
+          showCloseButton={false}
+        >
+          {compactOptionsOpen && renderAudioOptionsBody(true)}
+        </Modal>
+      </>
+    );
+  }
+
   const transport = (
     <div className="audio-expanded-transport" data-tracks={totalTracks > 1 ? "multiple" : "single"} dir={direction}>
       <TransportButton
@@ -1225,7 +1548,10 @@ export function FloatingAudioPlayer({
                 </span>
               </div>
 
-              {transport}
+              <div className="audio-expanded-transport-row">
+                {transport}
+                {!focusMode && desktopVolume}
+              </div>
 
               {audioOptionsHost &&
                 createPortal(
@@ -1291,299 +1617,7 @@ export function FloatingAudioPlayer({
                         data-dropdown-surface=""
                         className="audio-options-menu audio-unified-menu z-[110] flex flex-col overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-overlay"
                       >
-                        <div className="audio-options-heading flex shrink-0 items-center justify-between border-b border-border/60">
-                          <div className="flex items-center gap-2">
-                            <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                              <SlidersHorizontal size={15} aria-hidden="true" />
-                            </div>
-                            <span className="text-sm font-bold text-foreground">
-                              {t(language, "audioPlayer.options")}
-                            </span>
-                          </div>
-                          {
-                            <Popover.Close asChild>
-                              <button
-                                type="button"
-                                aria-label={t(language, "common.close")}
-                                className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
-                              >
-                                <X size={16} aria-hidden="true" />
-                              </button>
-                            </Popover.Close>
-                          }
-                        </div>
-
-                        <TabList
-                          value={menuTab}
-                          onChange={setMenuTab}
-                          direction={direction}
-                          idPrefix={audioOptionsId}
-                          aria-label={t(language, "audioPlayer.options")}
-                          className="audio-menu-tabs"
-                          itemClassName={(selected) =>
-                            `min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold ${selected ? "bg-muted text-foreground" : "text-muted-foreground"}`
-                          }
-                          tabs={[
-                            { value: "tracks", label: t(language, "listening.queueShort") },
-                            { value: "options", label: t(language, "audioPlayer.options") },
-                          ]}
-                        />
-                        <div
-                          {...tabPanelProps(audioOptionsId, "tracks")}
-                          hidden={menuTab !== "tracks"}
-                          className="audio-menu-track-panel"
-                        >
-                          <ListeningQueueContent
-                            controller={controller}
-                            language={language}
-                            onSelect={() => setOptionsOpen(false)}
-                          />
-                        </div>
-                        <div
-                          {...tabPanelProps(audioOptionsId, "options")}
-                          hidden={menuTab !== "options"}
-                          className="audio-options-scroll"
-                        >
-                          <AudioOptionToggle
-                            label={t(language, "listening.autoContinue")}
-                            checked={controller.autoAdvance}
-                            onChange={() => controller.setAutoAdvance(!controller.autoAdvance)}
-                            switchRole
-                          />
-                          {(canRepeat || repetitionProgress) && (
-                            <div>
-                              <AudioOptionToggle
-                                label={repeatLabel}
-                                checked={repeatEnabled}
-                                onChange={() =>
-                                  controller.setPlaybackMode(repeatEnabled ? "play-once" : "repeat-prescribed-count")
-                                }
-                              />
-                              {repetitionProgress && (
-                                <p data-testid="audio-repetition-progress" className="text-xs text-muted-foreground">
-                                  {repetitionProgress}
-                                </p>
-                              )}
-                            </div>
-                          )}
-
-                          <div className="audio-options-section">
-                            <div className={AUDIO_OPTION_GROUP}>
-                              <div className="audio-reciter-field audio-option-field">
-                                <AccessibleCombobox
-                                  id="audio-reciter-select"
-                                  className="audio-reciter-picker"
-                                  label={t(language, "audioPlayer.voice")}
-                                  options={reciterOptions}
-                                  value={displayedVoiceId}
-                                  onChange={(value) => controller.setVoice(String(value))}
-                                  searchPlaceholder={t(language, "audioPlayer.searchReciter")}
-                                  direction={direction}
-                                  language={language}
-                                />
-                                {language === "en" && (
-                                  <span className="text-micro text-muted-foreground px-1">
-                                    {t(
-                                      language,
-                                      currentVoiceId === "english-george"
-                                        ? "audioPlayer.englishRecording"
-                                        : "audioPlayer.arabicRecording",
-                                    )}
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="audio-options-pair">
-                                <div className="audio-options-row audio-expanded-speed flex min-h-11 items-center justify-between gap-2 py-1.5">
-                                  <span className="text-sm font-medium text-foreground">
-                                    {t(language, "audioPlayer.speedShort")}
-                                  </span>
-                                  <Select
-                                    open={speedMenuOpen}
-                                    onOpenChange={setSpeedMenuOpen}
-                                    value={String(state.playbackRate)}
-                                    onValueChange={(value) => controller.setPlaybackRate(Number(value))}
-                                    dir={direction}
-                                  >
-                                    <SelectTrigger
-                                      size="sm"
-                                      aria-label={`${t(language, "audioPlayer.speedShort")}: ${formatNumerals(state.playbackRate, language)}×`}
-                                      className={`audio-speed-select w-auto min-h-11 gap-2 rounded-xl border border-border bg-card px-3 text-xs font-bold text-foreground shadow-2xs hover:bg-muted ${ACTION_FOCUS}`}
-                                    >
-                                      <SelectValue>
-                                        <bdi dir="ltr">{formatNumerals(state.playbackRate, language)}×</bdi>
-                                      </SelectValue>
-                                    </SelectTrigger>
-                                    <SelectContent
-                                      data-audio-options-child=""
-                                      className="audio-option-list"
-                                      onEscapeKeyDown={(event) => {
-                                        event.preventDefault();
-                                        event.stopPropagation();
-                                        setSpeedMenuOpen(false);
-                                      }}
-                                    >
-                                      {PLAYBACK_RATES.map((rate) => (
-                                        <SelectItem key={rate} value={String(rate)}>
-                                          <span dir="ltr">{formatNumerals(rate, language)}×</span>
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-
-                                <AudioVolumeControl controller={controller} language={language} labelled />
-                              </div>
-                            </div>
-                          </div>
-                          {(currentEntry.contentKind === "quran" || englishFirst || listeningTiming) && (
-                            <details open className="audio-options-section audio-reading-options">
-                              <summary
-                                className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl text-sm font-semibold ${ACTION_FOCUS}`}
-                              >
-                                {t(language, "mushaf.readingSettings")}
-                                <ChevronDown size={16} aria-hidden="true" />
-                              </summary>
-                              {currentEntry.quranRange && currentEntry.mushafPages?.length ? (
-                                <div ref={setQuranPreferencesHost} className="audio-quran-preferences" />
-                              ) : null}
-
-                              <div className={AUDIO_OPTION_GROUP}>
-                                {currentEntry.contentKind === "quran" && (
-                                  <div>
-                                    <MushafMagnificationControl
-                                      language={language}
-                                      value={pageMagnification}
-                                      onChange={setPageMagnification}
-                                    />
-                                  </div>
-                                )}
-
-                                {englishFirst && (
-                                  <button
-                                    type="button"
-                                    aria-expanded={showArabic}
-                                    aria-controls={arabicTextId}
-                                    onClick={() => setArabicVisibility(showArabic ? "hide" : "show")}
-                                    className={`audio-options-row flex min-h-11 items-center justify-between gap-3 px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted/70 ${ACTION_FOCUS} transition-colors cursor-pointer`}
-                                  >
-                                    <span>
-                                      {t(language, showArabic ? "audioPlayer.hideArabic" : "audioPlayer.showArabic")}
-                                    </span>
-                                    {showArabic ? (
-                                      <ChevronUp
-                                        size={16}
-                                        aria-hidden="true"
-                                        className="shrink-0 text-muted-foreground"
-                                      />
-                                    ) : (
-                                      <ChevronDown
-                                        size={16}
-                                        aria-hidden="true"
-                                        className="shrink-0 text-muted-foreground"
-                                      />
-                                    )}
-                                  </button>
-                                )}
-
-                                {listeningTiming && (
-                                  <div data-listening-controls="" className="flex flex-col">
-                                    <AudioOptionToggle
-                                      label={t(
-                                        language,
-                                        listeningTiming.reviewStatus === "owner-preview"
-                                          ? "quranListening.estimatedWords"
-                                          : "quranListening.words",
-                                      )}
-                                      checked={showListeningWords}
-                                      onChange={() => setShowListeningWords((value) => !value)}
-                                    />
-                                    <AudioOptionToggle
-                                      label={t(language, "quranListening.followText")}
-                                      checked={followListeningText}
-                                      onChange={() => setFollowListeningText((value) => !value)}
-                                    />
-                                  </div>
-                                )}
-                              </div>
-                            </details>
-                          )}
-
-                          {controller.setSleepTimer && (
-                            <div className="audio-sleep-setting audio-option-field">
-                              <label id="audio-sleep-label" className="text-sm font-semibold">
-                                <Clock size={16} className="audio-option-icon" aria-hidden="true" />
-                                {t(language, "listening.sleep")}
-                              </label>
-                              <Select
-                                value={controller.sleepDeadline ? "active" : "off"}
-                                onValueChange={(value) => {
-                                  if (value !== "active")
-                                    controller.setSleepTimer?.(value === "off" ? null : Number(value));
-                                }}
-                                dir={direction}
-                              >
-                                <SelectTrigger aria-labelledby="audio-sleep-label" className="w-full min-h-11">
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent data-audio-options-child="" className="audio-option-list">
-                                  {controller.sleepDeadline && (
-                                    <SelectItem value="active">
-                                      {t(language, "listening.sleepAt", {
-                                        time: new Intl.DateTimeFormat(language, {
-                                          hour: "numeric",
-                                          minute: "2-digit",
-                                        }).format(controller.sleepDeadline),
-                                      })}
-                                    </SelectItem>
-                                  )}
-                                  <SelectItem value="off">{t(language, "listening.sleepOff")}</SelectItem>
-                                  {[15, 30, 60].map((minutes) => (
-                                    <SelectItem key={minutes} value={String(minutes)}>
-                                      {t(language, "listening.minutes", { minutes: formatNumerals(minutes, language) })}
-                                    </SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                            </div>
-                          )}
-
-                          <div className="audio-menu-secondary-actions">
-                            {renderFocusToggle()}
-                            {lockToggle}
-                          </div>
-                          <details className="audio-options-help text-sm text-foreground">
-                            <summary
-                              className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl font-semibold ${ACTION_FOCUS}`}
-                            >
-                              {t(language, "audioPlayer.playbackHelp")}
-                              <ChevronDown size={16} aria-hidden="true" />
-                            </summary>
-                            {controller.setSleepTimer && (
-                              <p className="audio-sleep-note text-xs text-muted-foreground">
-                                {t(language, "listening.sleepHelp")}
-                              </p>
-                            )}
-                            <h3 className="pt-3 font-semibold">{t(language, "audioPlayer.pinningHelp")}</h3>
-                            <p className="text-muted-foreground">{t(language, "audioPlayer.pinningHint")}</p>
-                            <a
-                              className="flex min-h-11 items-center underline"
-                              href="https://support.google.com/android/answer/9455138"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {t(language, "audioPlayer.androidPinning")}
-                            </a>
-                            <a
-                              className="flex min-h-11 items-center underline"
-                              href="https://support.apple.com/guide/iphone/iph7fad0d10/ios"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {t(language, "audioPlayer.guidedAccess")}
-                            </a>
-                          </details>
-                        </div>
+                        {renderAudioOptionsBody(false)}
                       </AudioOptionsSurface>
                     </Popover.Root>
                   </div>,

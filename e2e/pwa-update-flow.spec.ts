@@ -213,7 +213,7 @@ test("one request replaces the running build even when its worker download excee
   await page.evaluate(() => {
     location.hash = "/settings";
   });
-  await page.getByRole("button", { name: "About & Help", exact: true }).click();
+  await page.getByRole("button", { name: "About wa-zaker", exact: true }).click();
   await page.getByRole("button", { name: "Review available update", exact: true }).click();
   await expect(notice(page)).toBeVisible();
   await expect(page.getByText(OLD_RELEASE, { exact: false })).toBeVisible();

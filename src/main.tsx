@@ -34,7 +34,7 @@ const isMarketingLanding =
 const loadStartupState = createAppStateReader();
 const initialSnapshot = loadStartupState();
 const initialAppearance = initialSnapshot.settings;
-applyAppAppearance(isMarketingLanding ? { ...initialAppearance, language: "en", forceRtl: false } : initialAppearance);
+applyAppAppearance(initialAppearance);
 startPerformanceMonitoring();
 // Daily progress cleanup stays synchronous; optional cache maintenance runs after App commits.
 if (!isMarketingLanding) {
@@ -58,8 +58,12 @@ document.querySelector<HTMLAnchorElement>(".skip-link")?.addEventListener("click
 
 createRoot(document.getElementById("root")!).render(
   <AppErrorBoundary>
-    <Suspense fallback={<ScreenFallback language={isMarketingLanding ? "en" : initialAppearance.language} />}>
-      {isMarketingLanding ? <MarketingLanding /> : <App loadStartupState={loadStartupState} />}
+    <Suspense fallback={<ScreenFallback language={initialAppearance.language} />}>
+      {isMarketingLanding ? (
+        <MarketingLanding language={initialAppearance.language} />
+      ) : (
+        <App loadStartupState={loadStartupState} />
+      )}
     </Suspense>
   </AppErrorBoundary>,
 );

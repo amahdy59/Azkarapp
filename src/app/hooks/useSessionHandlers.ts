@@ -1,3 +1,4 @@
+import { saveFinishedReading } from "../finishedReading";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AppLanguage,
@@ -465,6 +466,16 @@ export function useSessionHandlers({
     } else {
       setIsRepeatSession(false);
       setRepeatCompleted(new Set());
+      // Store the finished reading on its own history entry so a reload or Back
+      // restores the same result, including repeats that add no history record.
+      saveFinishedReading({
+        category: activeCat,
+        prayer: isPrayerName(activeSubCategory) ? activeSubCategory : undefined,
+        level: modeFor(activeCat),
+        startedAt: sessionStart,
+        finishedAt: Date.now(),
+        repeat: isRepeatSession,
+      });
       setView("completion");
     }
   };

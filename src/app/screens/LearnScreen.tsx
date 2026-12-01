@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from "react";
-import { ArrowPrevious, BookOpen, Download } from "../components/icons";
+import { BookOpen, Download } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
@@ -10,7 +10,6 @@ import { updateLearningState } from "../learning/learningState";
 import { cancelLearningDownload, startLearningDownload } from "../learning/learningDownloads";
 import { useLearningOffline, useLearningPdf, useLearningState } from "../hooks/useLearningLibrary";
 import { learningT } from "../i18n/learning";
-import { t } from "../i18n";
 import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
@@ -50,16 +49,20 @@ export function LearnScreen({
   const [storageNotice, setStorageNotice] = useState(false);
   const { statuses, job } = useLearningOffline(resources);
   return (
-    <ScreenContainer dir={direction} screenName={learningT(language, "title")}>
+    <ScreenContainer
+      dir={direction}
+      screenName={learningT(language, "title")}
+      aria-label={learningT(language, "title")}
+      role="region"
+      tabIndex={0}
+      className="overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+    >
       <div className="mx-auto w-full max-w-7xl px-page">
-        <Button variant="ghost" onClick={onBack}>
-          <ArrowPrevious aria-hidden="true" />
-          {t(language, "more.title")}
-        </Button>
         <Header
           title={learningT(language, "title")}
           subtitle={learningT(language, "subtitle")}
           language={language}
+          onBack={onBack}
           elevateOnScroll={false}
           style={{ position: "static", paddingInline: 0 }}
         />
@@ -82,11 +85,14 @@ export function LearnScreen({
             {resources.map((resource) => (
               <article key={resource.id} className="learn-book-card" aria-labelledby={`title-${resource.id}`}>
                 <div className="learn-book-summary">
-                  <div className="learn-book-cover" aria-hidden="true">
-                    <BookOpen size={32} />
-                    <span />
-                    <span />
-                  </div>
+                  <img
+                    className="learn-book-cover"
+                    src={`${import.meta.env.BASE_URL}images/learning-covers/${resource.id}-${resource.language}.webp`}
+                    alt=""
+                    width={72}
+                    height={108}
+                    loading="lazy"
+                  />
                   <div className="min-w-0 space-y-2">
                     <p className="text-micro font-semibold text-primary">
                       {learningT(language, resource.language === "ar" ? "arabicContent" : "englishContent")}

@@ -535,6 +535,22 @@ describe("CollectionShareModal", () => {
     expect(screen.queryByRole("checkbox", { name: "معاني الكلمات" })).not.toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Content preset" })).toHaveTextContent("Arabic only");
   });
+  it("labels a localized English passage without claiming it is Arabic", async () => {
+    render(
+      <CollectionShareModal
+        open
+        onClose={vi.fn()}
+        collectionTitle="Reminder"
+        language="en"
+        items={[]}
+        shareItems={[
+          { id: "english-reminder", arabicText: "An English reading.", textDirection: "ltr", benefit: "A benefit." },
+        ]}
+      />,
+    );
+    await screen.findByRole("img");
+    expect(screen.getByRole("combobox", { name: "Content preset" })).toHaveTextContent("Passage only");
+  });
   it("uses matching selected styles and truthful card counts as the scope changes", async () => {
     render(
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,

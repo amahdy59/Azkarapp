@@ -256,7 +256,11 @@ export function SearchScreen({
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              className="mb-1 text-label text-muted-foreground font-semibold font-sans leading-[18px]"
+              className={
+                results.length
+                  ? "mb-1 text-label text-muted-foreground font-semibold font-sans leading-[18px]"
+                  : "sr-only"
+              }
             >
               {results.length > 0 ? resultCountLabel : t(language, "search.emptyTitle")}
             </p>

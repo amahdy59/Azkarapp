@@ -149,7 +149,7 @@ for (const language of ["ar", "en"] as const) {
     expect((await native()).src).toContain(record.variants[0]!.sha256);
     await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
     await expect.poll(async () => (await native()).playing).toBe(false);
-    await page.getByTestId("audio-compact-title").click();
+    await page.getByTestId("reader-audio-expand").click();
     await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
     const reciter = page.getByTestId("audio-reciter-select");
     await reciter.click();

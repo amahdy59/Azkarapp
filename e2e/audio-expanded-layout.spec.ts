@@ -90,15 +90,17 @@ for (const scenario of listeningScenarios) {
         expect(box.height).toBeGreaterThanOrEqual(44);
       }
       const compact = await player.locator(".audio-compact-row").evaluate((row) => {
-        const controls = Array.from(row.querySelectorAll("button:not(.audio-compact-context)")).map((button) =>
-          button.getBoundingClientRect(),
-        );
+        const controls = Array.from(row.querySelectorAll("button:not(.audio-compact-context)"))
+          .filter((button) => button.getClientRects().length)
+          .map((button) => button.getBoundingClientRect());
         const context = row.querySelector(".audio-compact-context")!.getBoundingClientRect();
         const title = row.querySelector('[data-testid="audio-compact-title"]')!.getBoundingClientRect();
         const metadata = row.querySelector(".audio-compact-meta")!.getBoundingClientRect();
-        const transportControls = controls.slice(1);
+        const transportControls = [...row.querySelectorAll(".audio-compact-transport > button")].map((button) =>
+          button.getBoundingClientRect(),
+        );
         return {
-          count: controls.length,
+          count: row.querySelectorAll(".audio-compact-stop, .audio-compact-transport > button").length,
           alignment: Math.max(
             ...transportControls.map((box) =>
               Math.abs(box.y + box.height / 2 - (transportControls[0].y + transportControls[0].height / 2)),

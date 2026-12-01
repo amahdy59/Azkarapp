@@ -303,8 +303,8 @@ export function SettingsRootPanel({
     {
       id: "about",
       icon: <Info size={20} className="text-primary" />,
-      title: t(language, "settings.aboutHelp"),
-      description: t(language, "settings.aboutHelp"),
+      title: t(language, "about.title"),
+      description: t(language, "about.title"),
       keywords: ["about", "version", "developer", "حول", "إصدار", "تطبيق"],
     },
   ];

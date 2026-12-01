@@ -28,8 +28,14 @@
 
   .bottom-nav-items > a {
     height: auto;
-    min-height: 64px;
-    padding-block: 6px;
+    min-height: 44px;
+    padding-block: 3px;
+    gap: 2px;
+  }
+
+  .bottom-nav-items .bottom-nav-label {
+    min-block-size: 0;
+    line-height: 1.35;
   }
 }
 

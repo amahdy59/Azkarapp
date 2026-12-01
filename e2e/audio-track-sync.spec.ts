@@ -305,7 +305,7 @@ for (const scenario of scenarios) {
     const { language, player, optionsTrigger } = await openSurahScenario(page, scenario);
     await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
     await optionsTrigger.click();
-    await page.getByRole("tab", { name: t(language, "audioPlayer.options"), exact: true }).click();
+    await page.getByRole("tab", { name: t(language, "audioPlayer.playbackTab"), exact: true }).click();
     await page.getByTestId("audio-focus-toggle").click();
     const exitFocus = player.getByTestId("audio-focus-toggle");
     await expect(exitFocus).toBeVisible();

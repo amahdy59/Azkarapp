@@ -27,7 +27,7 @@ for (const language of ["ar", "en"] as const) {
       await context.setOffline(true);
       await page.reload();
     }
-    await page.getByRole("button", { name: t(language, "settings.aboutHelp"), exact: true }).click();
+    await page.getByRole("button", { name: t(language, "about.title"), exact: true }).click();
     await page.getByRole("button", { name: t(language, "about.whatsNew"), exact: true }).click();
     await expect(page.getByText(t(language, "about.releaseNotesOffline"))).toBeVisible();
     const latest = page.getByRole("region", {

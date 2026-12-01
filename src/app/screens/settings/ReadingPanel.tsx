@@ -56,7 +56,7 @@ export function ReadingPanel({
             dir={direction}
             value={textSize}
             onValueChange={(value) => onTextSizeChange(value as TextSizeOption)}
-            className="grid grid-cols-3 gap-2"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-2"
             aria-labelledby="reading-text-size-title"
           >
             {(
@@ -92,7 +92,7 @@ export function ReadingPanel({
             dir={direction}
             value={zikrFont}
             onValueChange={(value) => onZikrFontChange(value as ZikrFontOption)}
-            className="grid grid-cols-3 gap-2"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-2"
             aria-labelledby="reading-zikr-font-title"
             aria-describedby="reading-zikr-font-hint"
           >

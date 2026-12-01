@@ -125,7 +125,7 @@ describe("read-only listening controls", () => {
     expect(host).not.toContainElement(next);
     fireEvent.change(next, { target: { value: "1" } });
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
-    expect(screen.getByRole("combobox", { name: "Quran page 563" })).toHaveValue("1");
+    expect(screen.getByRole("combobox", { name: /Browse page/ })).toHaveValue("1");
     unmount();
     expect(host).toBeEmptyDOMElement();
     host.remove();

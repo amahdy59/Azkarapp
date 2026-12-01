@@ -162,7 +162,7 @@ export function WirdBenefitsScreen({
           idPrefix="wird-benefits"
           aria-label={t(language, "wirdBenefits.sectionsLabel")}
           indicatorClassName="bg-primary shadow-sm"
-          className="grid grid-cols-3 gap-2 rounded-3xl border border-border bg-card p-2"
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 rounded-3xl border border-border bg-card p-2"
           itemClassName={(selected) =>
             `min-h-11 rounded-2xl px-2 py-2 text-label font-black transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
               selected ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted"

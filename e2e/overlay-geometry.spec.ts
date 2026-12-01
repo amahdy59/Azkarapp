@@ -54,11 +54,14 @@ test("the destructive-action confirm dialog is centred behind a dimming scrim", 
     await page.getByTestId("nav-settings").click();
   }
   await page.getByRole("button", { name: /Account & data/ }).click();
-  await page.getByRole("button", { name: "Erase local data", exact: true }).click();
+  const eraseButton = page.getByRole("button", { name: "Erase local data", exact: true });
+  await eraseButton.focus();
+  await page.keyboard.press("Enter");
 
   const dialog = page.locator('[data-slot="alert-dialog-content"]');
   const overlay = page.locator('[data-slot="alert-dialog-overlay"]');
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeFocused();
 
   const dialogBox = await dialog.boundingBox();
   const shellBox = await page.locator(".app-shell").boundingBox();
@@ -77,10 +80,15 @@ test("the destructive-action confirm dialog is centred behind a dimming scrim", 
 
   // The scrim must actually dim; a transparent overlay reads as no scrim at all.
   expect(await backgroundAlpha(overlay)).toBeGreaterThan(0.1);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(eraseButton).toBeFocused();
 
-  // Leave without erasing anything.
+  // Verify pointer dismissal also returns to the keyboard position.
+  await eraseButton.click();
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(dialog).toBeHidden();
+  await expect(eraseButton).toBeFocused();
 });
 
 test("menus stay inside a 320px viewport and keep their item geometry", async ({ page }) => {

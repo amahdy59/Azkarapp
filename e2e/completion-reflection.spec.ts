@@ -1,3 +1,4 @@
+import { openCompletedMorningFixture } from "./helpers/completed-morning";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -25,7 +26,7 @@ async function openCompletion(page: Page, settings: Record<string, unknown>, sec
     localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
     localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings, profile: { isGuest: true } }));
   }, settings);
-  await page.goto("/#/completion");
+  await openCompletedMorningFixture(page, (settings.routineModes as { morning?: "core" | "complete" })?.morning);
   await expect(page.getByTestId("completion-reflection-text")).not.toContainText(/Loading|جارٍ التحميل/u);
   await expect(page.getByTestId("completion-actions")).toBeVisible();
 }

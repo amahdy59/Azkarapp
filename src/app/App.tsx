@@ -1,3 +1,4 @@
+import { completionEntry, readFinishedReading } from "./finishedReading";
 import { useControlFeedback } from "./hooks/useControlFeedback";
 import { recommendedReminders } from "./contextReminders";
 import { useNativeServices } from "@azkar/native-services";
@@ -931,7 +932,6 @@ function AppContent({
 
   // Hook modules
   const {
-    sessionStart,
     isRepeatSession,
     repeatCompleted,
     handleResetCategory,
@@ -994,10 +994,14 @@ function AppContent({
     },
   });
 
-  const completionSession =
+  const finishedReading =
     view === "completion"
-      ? sessions.find((session) => session.category === activeCat && Date.parse(session.completedAt) >= sessionStart)
-      : undefined;
+      ? readFinishedReading(completionEntry(), sessions, activeProgressDay, progressDayStartHour)
+      : null;
+
+  useEffect(() => {
+    if (view === "completion" && !finishedReading) replace("home");
+  }, [view, finishedReading, replace]);
 
   const openCategory = useCallback(
     async (categoryId: CategoryId) => {
@@ -2705,31 +2709,45 @@ function AppContent({
                   onSelectPrayer={(prayer) => setActivePrayer(prayer)}
                 />
               )}
-              {view === "completion" && (
+              {view === "completion" && finishedReading && (
                 <CompletionScreen
-                  catId={activeCat}
-                  sessionStart={sessionStart}
-                  completedAt={completionSession ? Date.parse(completionSession.completedAt) : undefined}
+                  catId={finishedReading.category}
+                  sessionStart={finishedReading.startedAt}
+                  completedAt={finishedReading.finishedAt}
                   dailyCompletions={dailyCompletions}
                   growthEvent={lastGrowthEvent}
                   quietProgressEnabled={quietProgressEnabled}
                   progressDayStartHour={progressDayStartHour}
                   onHome={goHome}
                   onOpenBenefits={() => push("benefits")}
-                  prayer={activeCat === "after_prayer" ? (activeSubCategory as PrayerName | undefined) : undefined}
+                  prayer={finishedReading.prayer}
                   themeMode={themeMode}
                   onNewSession={
-                    SITUATIONAL_SESSION_CATEGORY_IDS.includes(activeCat) ? () => startNewSession(activeCat) : undefined
+                    SITUATIONAL_SESSION_CATEGORY_IDS.includes(finishedReading.category)
+                      ? () => startNewSession(finishedReading.category)
+                      : undefined
                   }
                   language={selectedLang}
                   direction={layoutDirection}
-                  completionLevel={completionSession?.completionLevel ?? activeRoutineMode}
+                  completionLevel={finishedReading.level}
                   onContinueComplete={
-                    isRoutineCategory(activeCat)
+                    isRoutineCategory(finishedReading.category)
                       ? () => {
-                          const completeAzkar = getAzkarForMode(activeCat, "complete");
-                          const nextIndex = completeAzkar.findIndex((zikr) => !completed[activeCat].has(zikr.id));
-                          openReader(activeCat, Math.max(0, nextIndex), "complete");
+                          const completeAzkar = finishedReading.prayer
+                            ? getAzkarForPrayer(finishedReading.prayer, "complete")
+                            : getAzkarForMode(finishedReading.category, "complete");
+                          const effectiveCompleted = getEffectiveCompletedForSubcategory(
+                            completed,
+                            finishedReading.category,
+                            finishedReading.prayer,
+                          );
+                          const nextIndex = completeAzkar.findIndex((zikr) => !effectiveCompleted.has(zikr.id));
+                          openReader(
+                            finishedReading.category,
+                            Math.max(0, nextIndex),
+                            "complete",
+                            finishedReading.prayer,
+                          );
                         }
                       : undefined
                   }

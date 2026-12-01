@@ -212,7 +212,11 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       subCategory: activeCat === "after_prayer" ? (activeSubCategory as PrayerName | undefined) : undefined,
     });
     if (!hash) return;
-    const target = `${window.location.pathname}${hash}`;
+    const completionToken =
+      view === "completion" && window.location.hash.startsWith("#/completion?")
+        ? new URLSearchParams(window.location.hash.split("?")[1]).get("entry")
+        : null;
+    const target = `${window.location.pathname}${hash}${completionToken ? `?entry=${encodeURIComponent(completionToken)}` : ""}`;
     if (`${window.location.pathname}${window.location.hash}` !== target) {
       window.history.replaceState({ view }, "", target);
     }

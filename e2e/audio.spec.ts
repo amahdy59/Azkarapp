@@ -54,7 +54,7 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
       await playEnglishTranslation(page);
     }
     const player = page.getByRole("region", { name: language === "ar" ? "مشغل الصوت" : "Audio player", exact: true });
-    await expect(player.getByRole("button")).toHaveCount(5); // Stop, combined expansion and Previous/Play/Next.
+    await expect(player.getByRole("button")).toHaveCount(width === 1440 ? 7 : 6); // Stop, options, expand, transport, and desktop volume.
     await expect(player.getByRole("slider")).toHaveCount(1);
     await expect(page.getByTestId("reader-benefit-dock-button")).toHaveCount(0);
     const compactSeek = player.getByRole("slider");
@@ -84,10 +84,12 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
       .poll(() => page.evaluate(() => (window as unknown as { __seekAudio: HTMLMediaElement }).__seekAudio.currentTime))
       .toBeGreaterThan(80);
     const rowButtons = await player.locator(".audio-compact-row button").evaluateAll((buttons) =>
-      buttons.map((button) => {
-        const r = button.getBoundingClientRect();
-        return { x: r.x, right: r.right, width: r.width, height: r.height };
-      }),
+      buttons
+        .filter((button) => button.getClientRects().length)
+        .map((button) => {
+          const r = button.getBoundingClientRect();
+          return { x: r.x, right: r.right, width: r.width, height: r.height };
+        }),
     );
     for (const button of rowButtons) {
       expect(button.width).toBeGreaterThanOrEqual(44);
@@ -95,7 +97,7 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
     }
     const sorted = rowButtons.sort((a, b) => a.x - b.x);
     for (let i = 1; i < sorted.length; i++) expect(sorted[i].x - sorted[i - 1].right).toBeGreaterThanOrEqual(4);
-    await player.getByTestId("audio-compact-title").click();
+    await player.getByTestId("reader-audio-expand").click();
     const options = page.getByRole("button", {
       name: language === "ar" ? "خيارات الصوت" : "Audio options",
       exact: true,

@@ -47,7 +47,7 @@ for (const language of ["ar", "en"] as const)
       await page.getByRole("button", { name: t(language, "reader.listenToSurah"), exact: true }).click();
       const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
       await expect(player).toBeVisible();
-      await page.getByTestId("audio-compact-title").click();
+      await page.getByTestId("reader-audio-expand").click();
       const trigger = page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
       const docked = await player.getByTestId("audio-options-sidebar").isVisible();
       if (!docked) await trigger.click();
@@ -55,9 +55,11 @@ for (const language of ["ar", "en"] as const)
         .getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true })
         .or(player.getByTestId("audio-options-sidebar"));
       const reading = panel.locator(".audio-reading-options");
-      await expect(reading).toHaveAttribute("open", "");
-      await reading.locator("summary").click();
       await expect(reading).not.toHaveAttribute("open");
+      const tabs = await panel.getByRole("tab").all();
+      const [queue, playback] = await Promise.all(tabs.map((tab) => tab.boundingBox()));
+      expect(Math.abs(queue!.width - playback!.width)).toBeLessThanOrEqual(1);
+      await page.screenshot({ path: info.outputPath(`options-default-${language}-${scenario.width}.png`) });
       await expect(panel.locator(".audio-speed-select")).toContainText("×");
       const reciter = panel.getByTestId("audio-reciter-select");
       await reciter.click();

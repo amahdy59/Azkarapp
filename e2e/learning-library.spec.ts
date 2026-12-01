@@ -623,3 +623,34 @@ test("Learn and publication layouts reflow across themes and reading widths", as
   ).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("books-downloads-narrow-enlarged.png"), fullPage: true });
 });
+
+test("@cross-browser Learn reaches the last book on a short Arabic viewport", async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: 320, height: 500 });
+  await enter(page, "#/learn", "ar");
+  const header = page.getByTestId("shared-screen-header");
+  await expect(header.getByRole("button")).toHaveCount(1);
+  const surface = page.locator(".app-screen-surface");
+  const lastBook = surface.locator(".learn-catalogue article").last();
+  await expect(lastBook).toBeAttached();
+  const covers = surface.locator(".learn-book-cover");
+  const coverUrls = await covers.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));
+  expect(new Set(coverUrls).size).toBe(coverUrls.length);
+
+  await surface.hover({ position: { x: 12, y: 170 } });
+  if (isMobile) {
+    await surface.focus();
+    await page.keyboard.press("End");
+  } else {
+    // Firefox limits the distance of each wheel event to a viewport.
+    await expect
+      .poll(async () => {
+        await page.mouse.wheel(0, 600);
+        return surface.evaluate((node) => node.scrollTop + node.clientHeight >= node.scrollHeight - 2);
+      })
+      .toBe(true);
+  }
+  await expect(lastBook.getByRole("button").last()).toBeInViewport();
+  await expect.poll(() => lastBook.locator("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+
+  await expect.poll(() => surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+});

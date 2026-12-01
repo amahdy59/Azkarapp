@@ -340,7 +340,9 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await expect(paper.getByRole("button")).toHaveCount(0);
       await information.click();
       await revealAudioReadingOptions(page);
-      const next = page.getByTestId("quran-listening-preferences").getByRole("combobox");
+      const next = page
+        .getByTestId("quran-listening-preferences")
+        .getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
       expect(
         await next.evaluate((button) => {
           const bounds = button.getBoundingClientRect();

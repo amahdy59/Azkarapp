@@ -234,14 +234,14 @@ export function PagedQuranListeningReader({
     };
   }, [follow, index]);
   const controls = (
-    <div
+    <label
       data-listening-controls=""
-      className="audio-listening-navigation mx-auto flex w-fit max-w-full items-center justify-center bg-background"
+      className="flex min-w-0 flex-wrap items-center justify-between gap-2"
       dir={language === "ar" ? "rtl" : "ltr"}
     >
+      <span className="text-sm font-medium">{t(language, "quranListening.browsePage")}</span>
       <select
-        aria-label={t(language, "mushaf.pageRegion", { page: formatNumerals(page.page, language) })}
-        className={buttonClass + " bg-background font-bold tabular-nums"}
+        className={buttonClass + " shrink-0 border border-border-control bg-card font-bold tabular-nums"}
         value={index}
         onChange={(event) => browse(Number(event.target.value))}
       >
@@ -251,7 +251,7 @@ export function PagedQuranListeningReader({
           </option>
         ))}
       </select>
-    </div>
+    </label>
   );
   const preferences = (
     <div

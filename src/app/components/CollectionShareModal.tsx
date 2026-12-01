@@ -1214,7 +1214,12 @@ export function CollectionShareModal({
                           <SelectContent className="z-[110]">
                             {[...presetOptions, "custom"].map((value) => (
                               <SelectItem key={value} value={value} disabled={value === "custom"}>
-                                {t(language, `shareStudio.preset${value}`)}
+                                {t(
+                                  language,
+                                  value === "arabic" && exportItems.some((item) => item.textDirection === "ltr")
+                                    ? "shareStudio.presetPassageOnly"
+                                    : `shareStudio.preset${value}`,
+                                )}
                               </SelectItem>
                             ))}
                           </SelectContent>

@@ -54,6 +54,13 @@ for (const language of ["ar", "en"] as const) {
         const rect = (await action.boundingBox())!;
         expect(rect.y + rect.height).toBeLessThanOrEqual(844);
       }
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await expect(
+        page.getByRole("heading", {
+          name: language === "ar" ? "أكملت أذكار المنزل" : "You completed Home",
+          level: 1,
+        }),
+      ).toBeVisible();
       await page.screenshot({ path: info.outputPath(`completion-${language}-offline-restart.png`), scale: "css" });
       await page
         .getByRole("button", { name: language === "ar" ? "بدء جلسة جديدة" : "Start new session", exact: true })
@@ -72,3 +79,16 @@ for (const language of ["ar", "en"] as const) {
     }
   });
 }
+
+test("a fresh completion link returns Home without creating history", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+  });
+  await page.goto("/#/completion");
+  await expect(page).toHaveURL(/#\/home$/u);
+  await expect(page.getByTestId("home-content-grid")).toBeVisible();
+  await expect(page.getByTestId("completion-screen")).toHaveCount(0);
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1") ?? "{}").sessions ?? []),
+  ).toEqual([]);
+});

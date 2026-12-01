@@ -108,7 +108,20 @@ for (const scenario of scenarios) {
     const next = player.getByRole("button", { name: t(language, "audioPlayer.nextSurah"), exact: true });
     await expect(previous).toBeEnabled();
     await expect(next).toBeEnabled();
-    await expect(player.getByRole("button")).toHaveCount(5);
+    const desktopVolume = player.getByTestId("audio-desktop-volume");
+    const desktop = scenario.width >= 1440;
+    if (desktop) {
+      await expect(desktopVolume).toBeVisible();
+      const volume = desktopVolume.getByRole("button", { name: t(language, "audioPlayer.volume"), exact: true });
+      await volume.click();
+      const volumePopover = page.getByTestId("audio-volume-popover");
+      await expect(volumePopover.getByRole("slider")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(volume).toBeFocused();
+    } else {
+      await expect(desktopVolume).toBeHidden();
+      await expect(player.getByRole("button")).toHaveCount(6);
+    }
     await expect(player.getByRole("slider")).toHaveCount(1);
     await expect(player.locator(".audio-compact-meta")).not.toContainText(/\d/);
     const chevronGap = await player.locator(".audio-compact-context").evaluate((node) => {
@@ -124,16 +137,18 @@ for (const scenario of scenarios) {
       const transport = row.querySelector(".audio-compact-transport")!.getBoundingClientRect();
       const progress = node.querySelector(".audio-compact-progress")!.getBoundingClientRect();
       const bounds = node.getBoundingClientRect();
-      const targets = Array.from(node.querySelectorAll("button, input")).map((target) => {
-        const box = target.getBoundingClientRect();
-        const center = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-        return {
-          width: box.width,
-          height: box.height,
-          inside: box.left >= bounds.left - 1 && box.right <= bounds.right + 1,
-          hit: target === center || target.contains(center),
-        };
-      });
+      const targets = Array.from(node.querySelectorAll("button, input"))
+        .filter((target) => target.getClientRects().length)
+        .map((target) => {
+          const box = target.getBoundingClientRect();
+          const center = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+          return {
+            width: box.width,
+            height: box.height,
+            inside: box.left >= bounds.left - 1 && box.right <= bounds.right + 1,
+            hit: target === center || target.contains(center),
+          };
+        });
       return {
         targets,
         identityY: identity.y + identity.height / 2,
@@ -168,6 +183,54 @@ for (const scenario of scenarios) {
     await page.screenshot({ path: info.outputPath(`${scenario.name}.png`), scale: "css" });
     await player.screenshot({ path: info.outputPath(`${scenario.name}-dock.png`), scale: "css" });
 
+    const options = player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
+    await options.focus();
+    await page.keyboard.press("Enter");
+    const compactOptions = page.getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true });
+    await expect(compactOptions).toHaveAttribute("aria-modal", "true");
+    await expect(compactOptions).toHaveAttribute("data-dropdown-surface", "");
+    if (desktop || scenario.scale > 1) {
+      const scan = await new AxeBuilder({ page })
+        .include('[data-testid="compact-audio-options-modal"]')
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(scan.violations).toEqual([]);
+    }
+    for (const tab of await compactOptions.getByRole("tab").all()) {
+      const lines = await tab.locator("span").evaluate((label) => {
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        return range.getClientRects().length;
+      });
+      expect(lines).toBe(1);
+    }
+    const close = compactOptions.getByRole("button", { name: t(language, "common.close"), exact: true });
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(compactOptions.locator(":focus")).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(compactOptions.locator(":focus")).toBeVisible();
+
+    const reciter = compactOptions.getByTestId("audio-reciter-select");
+    await reciter.click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(reciter).toBeFocused();
+    await expect(compactOptions).toBeVisible();
+
+    const compactOptionsBounds = (await compactOptions.boundingBox())!;
+    expect(compactOptionsBounds.x).toBeGreaterThanOrEqual(0);
+    expect(compactOptionsBounds.y).toBeGreaterThanOrEqual(0);
+    expect(compactOptionsBounds.x + compactOptionsBounds.width).toBeLessThanOrEqual(scenario.width);
+    expect(compactOptionsBounds.y + compactOptionsBounds.height).toBeLessThanOrEqual(scenario.height);
+    await page.screenshot({ path: info.outputPath(`${scenario.name}-options.png`), scale: "css" });
+
+    await page.keyboard.press("Escape");
+    await expect(options).toBeFocused();
+    await expect(compactOptions).toHaveCount(0);
+    await expect(player).toHaveAttribute("data-variant", "compact");
+    await expect(player.getByRole("slider")).toHaveValue("138");
+
     await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
     await next.click();
     await expect(player.getByTestId("audio-compact-title")).not.toContainText(language === "ar" ? "الملك" : "Al-Mulk");
@@ -184,6 +247,19 @@ for (const scenario of scenarios) {
     await expand.focus();
     await page.keyboard.press("Enter");
     await expect(player).toHaveAttribute("data-variant", "expanded");
+    if (desktop) {
+      const footer = player.locator(".audio-expanded-controls");
+      await expect(footer.getByRole("combobox")).toHaveCount(0);
+      const row = player.locator(".audio-expanded-transport-row");
+      const play = row.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true });
+      const rowBounds = (await row.boundingBox())!;
+      const playBounds = (await play.boundingBox())!;
+      expect(Math.abs(rowBounds.x + rowBounds.width / 2 - playBounds.x - playBounds.width / 2)).toBeLessThanOrEqual(1);
+      await expect(
+        desktopVolume.getByRole("button", { name: t(language, "audioPlayer.volume"), exact: true }),
+      ).toBeVisible();
+      await page.screenshot({ path: info.outputPath(`${scenario.name}-expanded.png`), scale: "css" });
+    }
     await page.keyboard.press("Escape");
     await expect(expand).toBeFocused();
     await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();

@@ -1095,3 +1095,11 @@ AzkarCounter and its private explicit receiver own one device-only native counti
 ## Quran meaning card refinement — local 2026-11-29
 
 QuranWordPopover retains one body portal, the existing reviewed meaning model, material protection, safe-area collision measurement and dismissal/focus boundary. Its Arabic heading has its own RTL direction in both interface languages, while the outer dialog retains application direction. The close target sits outside the bounded explanation scroller. The existing ResizeObserver measures overflow too; only an overflowing body becomes a named keyboard-focusable region with a visible focus outline. All card text consumes the existing --font-zikr token and follows the Reading font setting, per the latest owner decision. Root-level preference changes reach the body portal without new props, persistence or font resources. No canonical text, storage, network, offline, playback or dependency boundary changes. See [the approved local scope](agent/phases/QURAN_MEANING_CARD_LOCAL_2026_11_29.md).
+
+### Completion route recovery
+
+Completion receives the finished category, prayer, routine mode and frozen start/end times from the reader's completed history entry. Ordinary sessions must also match a complete stored session. Repeat readings can finish without adding another history record. Bare completion links recover to Home. Entries expire at the next configured progress day.
+
+A random URL token can recover the most recent entry from the same tab's session storage when an offline Firefox reload drops history state. Token recovery requires an exact match and uses the same validation. Private-data erasure clears the tab copy. No synchronized schema is added.
+
+Prayer-scoped after-prayer completion IDs pass through the same existing normalization boundary as their unscoped counterparts. A scoped ID must contain one known prayer and one known after-prayer item. Unknown/nested identities are rejected. Save, restore and additive merge retain valid scopes without a persisted schema change. Counts dropped by earlier normalization cannot be reconstructed from absent data.

@@ -169,7 +169,7 @@ export function BenefitsScreen({
           className="w-full shrink-0 px-page pb-3 pt-3 flex flex-wrap sm:flex-nowrap items-center gap-2"
           data-testid="benefits-filter-bar"
         >
-          <div className="flex-1 min-w-0">
+          <div className="flex-[1_1_17rem] min-w-0">
             <TabList
               value={activeSection}
               onChange={setActiveSection}
@@ -178,7 +178,7 @@ export function BenefitsScreen({
               idPrefix="benefits"
               aria-label={t(language, "benefits.sectionsLabel")}
               indicatorClassName="bg-primary/10"
-              className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-card p-1"
+              className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 rounded-2xl border border-border bg-card p-1"
               itemClassName={(selected) =>
                 `min-h-11 rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                   selected ? PEER_TAB_SELECTED : "text-muted-foreground hover:bg-muted"
@@ -193,7 +193,7 @@ export function BenefitsScreen({
               event.currentTarget.focus({ preventScroll: true });
               setSharingAllTab(true);
             }}
-            className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-btn border border-border bg-card px-3 text-label font-bold text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow,transform] hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-btn border border-border bg-card px-3 text-label font-bold text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow,transform] hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
             aria-label={t(language, "benefits.shareTabCollectionAria", {
               tab: t(language, `benefits.${activeSection}Tab`, { count: formatNumerals(total, language) }),
             })}

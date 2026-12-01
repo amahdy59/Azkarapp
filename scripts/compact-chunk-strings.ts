@@ -1,6 +1,6 @@
 import ts from "typescript";
 import { Buffer } from "node:buffer";
-import type { Plugin } from "vite";
+import { transformWithEsbuild, type Plugin } from "vite";
 
 /** Intern repeated emitted literals without changing source data or public URLs. */
 export function compactChunkStrings(code: string): string | undefined {
@@ -50,7 +50,7 @@ export function compactChunkStrings(code: string): string | undefined {
   for (const [literal, nodes] of candidates) {
     if (nodes.length < 2) continue;
     let name: string;
-    do name = `_s${(next++).toString(36)}`;
+    do name = `$${(next++).toString(36)}`;
     while (identifiers.has(name));
     // Count UTF-8 bytes, including the declaration and every replacement.
     if ((nodes.length - 1) * Buffer.byteLength(literal) <= nodes.length * (name.length + 4) + name.length + 24)
@@ -87,7 +87,14 @@ export function compactChunkStringsPlugin(): Plugin {
         // Keep source maps authoritative for diagnostic builds.
         if (options.sourcemap) return;
         const compacted = compactChunkStrings(code);
-        return compacted ? { code: compacted, map: null } : undefined;
+        if (!compacted) return;
+        return transformWithEsbuild(compacted, "chunk.js", {
+          minify: true,
+          charset: "utf8",
+          target: "es2020",
+          legalComments: "inline",
+          sourcemap: false,
+        }).then((result) => ({ code: result.code, map: null }));
       },
     },
   };
