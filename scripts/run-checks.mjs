@@ -26,9 +26,8 @@ import { qualityFingerprint, recordQualityPass, invalidateQualityPass } from "./
  * through its 15-second timeout inside the pre-push gate. Two heavy stages plus
  * a light one is the shape that stays honest on a sixteen-core machine.
  */
-const MAX_CONCURRENT_STAGES = process.argv.includes("--serial")
-  ? 1
-  : Math.max(2, Math.min(3, Math.floor(os.cpus().length / 4)));
+const serial = process.argv.includes("--serial");
+const MAX_CONCURRENT_STAGES = serial ? 1 : Math.max(2, Math.min(3, Math.floor(os.cpus().length / 4)));
 
 const TOOLCHAIN = { name: "toolchain", command: "node scripts/verify-toolchain.mjs" };
 const buildDirectory = `output/check-build-${process.pid}`;
@@ -36,7 +35,10 @@ const buildDirectory = `output/check-build-${process.pid}`;
 const CONCURRENT = [
   // Longest first, so the pool is never left holding only the slow one.
   // Concurrent local checks must not share Vitest's transient coverage files.
-  { name: "unit tests", command: `vitest run --coverage --coverage.reportsDirectory=coverage/check-${process.pid}` },
+  {
+    name: "unit tests",
+    command: `vitest run --coverage ${serial ? "--maxWorkers=1 --no-file-parallelism " : ""}--coverage.reportsDirectory=coverage/check-${process.pid}`,
+  },
   { name: "build", command: `vite build --outDir ${buildDirectory}` },
   { name: "typecheck", command: "tsc --noEmit" },
   { name: "lint", command: "eslint . --max-warnings 0" },

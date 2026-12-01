@@ -105,3 +105,9 @@ The prayer-specific continuation/expiry browser suite passed all four selected c
 Firefox's synthetic completion fixture initially supplied history state without the token recovery metadata used by the application. The final fixture includes the same tab-bound token, while the separate genuine offline session suite already proves recovery through the normal reader entry point. Original failure logs are retained. Final exact-input main quality/Pages results are kept in the release-readiness output logs.
 
 The complete worktree quality check passed in 284.8 seconds after the prayer-count correction, including coverage, types, lint, formatting, timing/content checks, bundle and CSS limits. The last browser-fixture/documentation revisions are included in the final main verification snapshot. Final main logs supersede the earlier worktree logs for push readiness.
+
+## Serial quality runner correction
+
+Main verification first passed 3,166 tests and timed out one existing Mushaf cache test. Its isolated eight-case suite passed. The earlier serial attempt still used four test workers and failed six asynchronous cases under concurrent machine load. The failed logs remain as check-parallel-failed.log and check-serial-stages-failed.log.
+
+The serial runner now uses one worker and disables file parallelism while retaining every quality stage, all test assertions, timeouts and coverage thresholds. Its regression compares the complete stage lists and verifies coverage remains enabled. The five previously failing suites passed all 76 tests in 72.98 seconds with one worker. The runner regression passed separately. Final full serial results are recorded in output/ux-audit-push-ready/check.log and the matching local quality receipt. Exact-commit CI and deployment still follow the owner's push.
