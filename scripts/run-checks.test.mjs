@@ -8,7 +8,7 @@ vi.mock("node:child_process", () => ({
     const child = new EventEmitter();
     child.stdout = new EventEmitter();
     child.stderr = new EventEmitter();
-    queueMicrotask(() => child.emit("close", 0));
+    globalThis.queueMicrotask(() => child.emit("close", 0));
     return child;
   }),
 }));
