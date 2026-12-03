@@ -40,7 +40,11 @@ Full Safa text/order, compiler/report distinction, narrator/grade attribution, d
 
 ## Commands run
 
-Final verification results are recorded below after the fixed artifact snapshot completes. Intermediate failures remain in the local logs; assertions and thresholds are preserved.
+Final local verification is recorded below and in the [evidence gallery](../evidence/book-review-completion-2026-12-03/README.md). Intermediate failures remain in the local logs; assertions and thresholds are preserved.
+
+The complete `pnpm check` gate passed in **223.1 seconds** at local commit `327afad4`, including all 3,257 unit tests, enforced coverage, build/type/lint/format checks, source/content integrity, timings, accessibility-related rules and unchanged bundle budgets. The earlier stale-audit failure remains recorded below. Subsequent changes record verification and the owner's push hold; no application behavior is changed by those documentation updates.
+
+The final book feature browser run passed **49/49 cases in 3.1 minutes**, with zero skips, flakes or unexpected results, using Chromium, Firefox and WebKit sequentially. It verifies 320px/200% text, ordinary phone, tablet, desktop, bilingual source qualifications, complete continuations, source links, cached reading/saved state and exact PDF download bytes/checksums. Sixty current screenshots replace the preceding reader captures. `pnpm build:pages` passed with the unchanged bundle ceilings (Home startup total 534,396 gzip bytes). No push, workflow dispatch, production verification or deployment is performed under the owner's latest hold. The full browser matrix remains a future mandatory CI gate for publication.
 
 | Command                                                                     | Result                                                                                                                                            |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,6 +70,8 @@ Saved-file verification caught three null extraction mappings in Chromium's renu
 
 All selected-book PDF pages were rendered as contact sheets in Light/Dark/Navy, with enlarged spot pages for the corrections. First inspection caught collapsed spaces adjacent to isolated Arabic reference numbers; the print layout was corrected and saved-file verification repeated. Browser screenshots record the actual reader, with source notes and complete text tested separately from appearance.
 
+All 211 pages in each current Arabic Umrah appearance were also inspected in rendered contact sheets after the shared typography/export refresh. All 1,770 regenerated English source-edition pages paint identically to their previously inspected counterparts; exact raster comparison complements the saved-text/link verifiers. The [local validation record](../evidence/book-review-completion-2026-12-03/local-validation.json) binds the current browser screenshots and English PDF comparisons.
+
 No additional ritual illustration is required for these corrections. Existing Umrah route diagrams, semantic headings, contextual artwork and count callouts cover the identified needs. New decorative imagery would not resolve a source or translation question.
 
 ## Documentation updated
@@ -73,6 +79,8 @@ No additional ritual illustration is required for these corrections. Existing Um
 The authoring guide defines exact list-item corrections and preserved-quotation qualifications. The decision log records the owner's p32–33 choice. The dated reading ledger distinguishes complete bilingual editorial reading from source acceptance. Historical review evidence is retained rather than relabelled as fully authenticated.
 
 ## Decisions recorded
+
+The owner subsequently directs **no push yet; the owner will push later**. All prepared commits remain local on `codex/book-review-completion`; no push, workflow dispatch or deployment is performed. Standing main-branch release authority is held for this continuation.
 
 Owner: retain the compiler's recommendation and explicitly distinguish it from the hadith's wording and count. A separate question asks whether the remaining books should use Umrah's accessible-reference criterion or exhaustive per-claim verification; no answer is inferred from elapsed time.
 
@@ -88,4 +96,4 @@ The previous main-branch Quality run failed browser assertions, including an old
 
 ## Recommended next step
 
-Resolve the owner's completion standard, preserve the scoped source disclosures and complete release gates for the verified snapshot. Do not infer whole-book authentication from a passing export, inventory or test.
+Resolve the owner's completion standard, preserve scoped source disclosures and leave the locally verified checkpoint ready for the owner's later integration/push. Future publication still requires the intact exact-commit CI/deployment gates. Do not infer whole-book authentication from a passing export, inventory or test.

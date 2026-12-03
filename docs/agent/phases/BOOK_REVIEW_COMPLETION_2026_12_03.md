@@ -16,6 +16,8 @@ The existing current-reader projection, immutable original packs, primary-source
 
 ## Completion boundary
 
+The owner's latest instruction holds pushing and deployment: “don't push changes yet. I'll push changes later”. Finish local verification and leave this continuation's commits on `codex/book-review-completion`. This overrides the standing release authority below for the current continuation.
+
 ### Owner pagination and type follow-up — 2026-12-03
 
 The owner requests complete duaas in individual cards, without splitting one dua over two pages, and consistent font type across each PDF's pages. Inspect source-bound passage boundaries, join source-page continuations in the derived publication only, preserve every word/order/reference and original anchors, measure the largest resulting cards, then paginate whole cards. Use one Arabic family for narration, compiler text and notes; retain size/weight hierarchy. Add layout/continuation regressions and inspect the rendered saved pages before regenerating/installing the full variants. Do not shrink type, clip text or reinterpret a prayer to meet the page target.

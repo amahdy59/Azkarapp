@@ -1,3 +1,7 @@
+## Owner-controlled book push — 2026-12-03
+
+The owner's latest instruction is: “don't push changes yet. I'll push changes later”. This supersedes standing autonomous push/deployment authority for this continuation. Keep the prepared book-review and integrated release-remediation commits local, finish relevant local verification, and report the exact branch/checkpoint. No remote push, workflow dispatch or deployment is authorized until the owner changes this instruction.
+
 ## Purposeful devotional publication surfaces — 2026-12-03
 
 The owner requests complete duaas without page splits and one consistent font family, then rejects excessive cards and misleading equal visual treatment. In the derived Al-Wird and Al-Mukhtar publications, preserve atomic complete readings for pagination while reserving restrained outlined surfaces for recitations/quotation blocks. Introductory prose, compiler guidance, vocabulary, counts and source explanations use plain text with existing labels, smaller supporting type, spacing and reference rules. Keep the compiler's expressly attributed recommendation visually secondary to the reported narration. Preserve source wording/order, references, archived editions and original-page destinations.
