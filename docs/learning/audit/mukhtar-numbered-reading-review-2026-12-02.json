@@ -9,11 +9,11 @@
   "inputs": [
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
     },
     {
       "file": "src/app/learning/sourceNotes.json",
-      "sha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f"
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
     },
     {
       "file": "docs/learning/source-editions/al-mukhtar-english-draft.json",
@@ -29,7 +29,7 @@
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
-      "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
+      "sha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
     },
     {
       "file": "docs/learning/audit/review-continuation-sources-2026-12-02.json",
@@ -9339,5 +9339,30 @@
         "sha256": "5998cff1b3576006fa0d0ea9fb6255a0a5df1c0610c948dbe6909b0d0fadebaf"
       }
     ]
+  },
+  "continuationRevalidation20261203": {
+    "date": "2026-12-03",
+    "scope": "Retain the historical review and its open authentication boundary. Revalidate unchanged primary witnesses and numbered readings; bind changed bilingual units/notes to the separately authored 2026-12-03 continuation. This refresh does not independently accept any additional religious claim.",
+    "continuationReviews": [
+      "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json",
+      "docs/learning/audit/additional-book-source-comparisons-2026-12-03.json"
+    ],
+    "previousInputs": [
+      {
+        "file": "src/app/learning/readingCorrections.json",
+        "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      },
+      {
+        "file": "src/app/learning/sourceNotes.json",
+        "sha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f"
+      },
+      {
+        "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+        "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
+      }
+    ],
+    "changedTargets": [],
+    "changedNotes": [],
+    "changedPageBindings": []
   }
 }

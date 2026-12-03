@@ -1,5 +1,13 @@
 # Al-Wird and Al-Mukhtar review — 2026-12-02
 
+## Bilingual continuation — 2026-12-03
+
+The [complete bilingual reading record](audit/bilingual-book-reading-review-2026-12-03.json) now binds all 201 Arabic pages and their English counterparts, including lists, non-numbered prose, metadata and continuations. The [additional source comparisons](audit/additional-book-source-comparisons-2026-12-03.json) record commentary and route distinctions separately. This extends the historical reading scope below; it does not replace earlier evidence or confer independent scholarly acceptance.
+
+The English Safa paragraph now preserves the complete remembrance, orientation, raised hands and intervening supplication alongside the three repetitions. Al-Wird p23 identifies Ibn Hibban/al-Diya witnesses while retaining the narrator discrepancy and named assessments. The owner-approved p32–33 clarification distinguishes the compiler's hundredfold recommendation from the cited reports. Page 96 identifies Bukhari's tenfold wording separately from Muslim's differently counted versions. Page 130 attributes al-Hakim and Abu Hatim's assessments without silently identifying their differently named narrators. English p55/p57 inline references agree with the corrected Arabic routes.
+
+Every generic unnamed “others” label and the unaccepted remainder of joint-source labels remain disclosed as reference scope. A complete bilingual editorial pass is recorded separately from exhaustive authentication. Existing source-bound Umrah diagrams, count callouts and semantic chapter structure meet the identified visual needs; no new ritual demonstration is required.
+
 ## Product and structure
 
 This chat concerns Al-Wird and Al-Mukhtar only. The two books contain 201 original source-page identities in each language: 64 Al-Mukhtar and 137 Al-Wird. All 136 contents entries across the four editions retain existing source-page destinations. A structural inspection resolves 127 entries to an exact semantic body heading or an unambiguous same-page chapter sequence. Nine entries deliberately retain source-page-start navigation because their body heading mapping is ambiguous or absent. This is a navigation disposition, not a judgment of religious text.

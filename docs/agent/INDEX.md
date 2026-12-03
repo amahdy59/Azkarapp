@@ -2,6 +2,8 @@
 
 ## Active phase
 
+[Remaining book review](phases/BOOK_REVIEW_COMPLETION_2026_12_03.md) records the controlled bilingual continuation for Al-Mukhtar and Al-Wird, exact source-supported corrections, verified editions and source-acceptance limits. This isolated checkout preserves the independent layout/worship edits in the main checkout.
+
 [Pending work release review](phases/RELEASE_REVIEW_2026_12_03.md) is the owner's latest instruction to check further improvements and push all pending changes. It supersedes historical local-only push holds, preserves content/media review gates and requires fresh integrated checks plus exact-commit deployment verification.
 
 [Umrah mobile guide](phases/UMRAH_MOBILE_GUIDE_2026_12_03.md) is the owner's compactness follow-up: a single-row mobile chapter disclosure, readable enlarged reflow and bounded section-list scrolling. Preserve the completed reader/PDF content, saved identities and release hold.

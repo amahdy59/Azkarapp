@@ -20,6 +20,7 @@ const sha = (data) => createHash("sha256").update(data).digest("hex");
 const inputs = [
   "scripts/build-umrah-final-pdfs.mjs",
   "scripts/build-corrected-arabic-pdfs.mjs",
+  "docs/external-sources/finalize-book-pdf.py",
   "scripts/source-english-editions.mjs",
   "src/app/learning/readingCorrections.json",
   "src/app/learning/sourceNotes.json",

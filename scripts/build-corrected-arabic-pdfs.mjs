@@ -12,6 +12,7 @@ import { extractFullUmrahPack } from "./pack-umrah-source-edition.mjs";
 import { sourceReviewHtml } from "./render-umrah-source-review.mjs";
 import { paginateBookDocument } from "../docs/external-sources/book-presentation.mjs";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+import { composeDevotionalCards } from "./layout-devotional-publication.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 const hash = (b) => createHash("sha256").update(b).digest("hex");
@@ -23,7 +24,10 @@ const textOf = (n) => (typeof n === "string" ? n : n.children.map(textOf).join("
 // Explicit RTL HTML owns direction in exports. Imported bidi controls otherwise
 // split Skia/PDF extraction runs in the middle of a complete Arabic clause.
 export const publicationReadingText = (text) => text.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "");
-export const publicationReadingRuns = (text) => text.match(/[^،.؛:;]*[،.؛:;]+|[^،.؛:;]+$/gu) ?? [text];
+export const publicationReadingRuns = (text) =>
+  (text.match(/[^،.؛:;()]*[،.؛:;()]+|[^،.؛:;()]+$/gu) ?? [text]).flatMap((part) =>
+    part.split(/([0-9٠-٩]+)/gu).filter(Boolean),
+  );
 const storeAsset = async (bytes, mime, extension) => {
   const sha256 = hash(bytes);
   return { path: `${sha256}.${extension}`, sha256, bytes: bytes.length, mime };
@@ -122,15 +126,18 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
     });
   }
   // Resolve every target first; no partial continuation is exported on a stale binding.
-  for (const { source, text } of replacements) {
+  for (const replacement of replacements) {
+    const { source, text } = replacement;
     if (source.nodeType === 3) {
       const span = document.createElement("span");
       span.className = "source-corrected-reading";
       span.textContent = publicationReadingText(text);
       source.replaceWith(span);
+      replacement.element = span;
     } else {
       source.textContent = publicationReadingText(text);
       source.classList.add("source-corrected-reading");
+      replacement.element = source;
     }
   }
   const { planReadingCallouts } = loadTypeScriptModule("src/app/learning/readingCallouts.ts");
@@ -149,9 +156,10 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
     reading.replaceChildren(
       ...parts.map((text) => {
         const run = document.createElement("bdi");
-        run.dir = "rtl";
+        run.dir = /^[0-9٠-٩]+$/u.test(text) ? "ltr" : "rtl";
         run.style.display = "inline-block";
         run.style.maxInlineSize = "100%";
+        if (/[0-9٠-٩]/u.test(reading.textContent)) run.style.whiteSpace = "pre-wrap";
         run.textContent = text;
         return run;
       }),
@@ -171,14 +179,16 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
     "utf8",
   );
   document.head.append(presentationStyle);
+  composeDevotionalCards(document, resource.id);
+  for (const replacement of replacements)
+    replacement.readingCard = replacement.element.closest(".dua-card,.publication-dua-card");
   const notes = editorial.notes.filter((n) =>
     n.bindings.some((b) => b.resourceId === resource.id && b.packSha256 === resource.pack.sha256),
   );
   const cardNumbers = new Map(),
     lastCards = new Map();
-  let currentNumber;
   for (const card of document.querySelectorAll(".dua-card")) {
-    currentNumber = card.dataset.recitationNumber ?? currentNumber;
+    const currentNumber = card.dataset.recitationNumber;
     if (currentNumber) {
       cardNumbers.set(card, currentNumber);
       lastCards.set(currentNumber, card);
@@ -200,10 +210,11 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
     const host =
       resource.id === "dalil-al-mutamir-full"
         ? document.getElementById(unit.id)
-        : [...document.querySelectorAll(".page")]
+        : (document.getElementById(unit.id)?.closest(".book-flow") ??
+          [...document.querySelectorAll(".page")]
             .filter((p) => Number(p.dataset.sourcePage) === unit.sourcePage)
             .at(-1)
-            ?.querySelector(".book-flow");
+            ?.querySelector(".book-flow"));
     if (!host) throw Error("Missing source-note export host");
     for (const n of bound) {
       const boundPages = new Set(
@@ -212,18 +223,26 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
       if (resource.id !== "al-mukhtar" && boundPages.has(unit.sourcePage + 1)) continue;
       const continuationAnchor =
         resource.id !== "al-mukhtar" && boundPages.has(unit.sourcePage - 1) ? host.querySelector("p") : null;
-      const cards = [
+      let cards = [
         ...new Set(
           replacements
             .filter(
               (r) =>
-                (resource.id === "al-mukhtar" || r.unitId === unit.id) &&
+                (["al-mukhtar", "al-wird-an-nabawi"].includes(resource.id) || r.unitId === unit.id) &&
                 editorial.notes[r.noteIndex].id === n.id &&
                 r.readingCard,
             )
-            .map((r) => lastCards.get(cardNumbers.get(r.readingCard))),
+            .map((r) => lastCards.get(cardNumbers.get(r.readingCard)) ?? r.readingCard),
         ),
       ].filter(Boolean);
+      if (resource.id === "al-wird-an-nabawi" && boundPages.size > 1) {
+        const firstPage = Math.min(...boundPages);
+        const lastPage = Math.max(...boundPages);
+        const lastReading = [...document.querySelectorAll(".publication-dua-card")]
+          .filter((card) => +card.dataset.sourceStart <= firstPage && +card.dataset.sourceEnd >= lastPage)
+          .at(-1);
+        if (lastReading) cards = [lastReading];
+      }
       const introductionAnchor =
         resource.id === "al-mukhtar" &&
         firstNumberedCard &&
@@ -279,6 +298,7 @@ export async function buildCorrectedArabicPdfs() {
     for (const resource of arabicPdfResources()) {
       const pdfs = {};
       const coverLegibility = [];
+      const readingHierarchy = [];
       let evidence;
       for (const theme of ["light", "dark", "navy"]) {
         const result = await correctedArabicDocument(resource, theme);
@@ -355,6 +375,33 @@ export async function buildCorrectedArabicPdfs() {
             .map((p) => p.dataset.sourcePage),
         );
         if (geometry.length) throw Error(`PDF reading overlaps footer: ${resource.id} ${geometry}`);
+        if (["al-mukhtar", "al-wird-an-nabawi"].includes(resource.id)) {
+          const hierarchy = await page.evaluate(() => {
+            for (const card of document.querySelectorAll("[data-complete-reading]")) {
+              const sheet = card.closest(".page");
+              const footer = sheet?.querySelector(".page-footer");
+              if (!footer || card.getBoundingClientRect().bottom > footer.getBoundingClientRect().top - 7)
+                throw Error("Complete dua card crosses its printed page");
+            }
+            const fonts = new Set(
+              [...document.querySelectorAll("p,h1,h2,h3,a,li")].map((e) => getComputedStyle(e).fontFamily),
+            );
+            if (fonts.size !== 1 || ![...fonts][0].startsWith("CorrectedArabic"))
+              throw Error("Inconsistent Arabic publication font");
+            const notes = [...document.querySelectorAll(".source-note,.vocab-panel")];
+            if (notes.some((note) => getComputedStyle(note).backgroundColor !== "rgba(0, 0, 0, 0)"))
+              throw Error("Supporting prose has a competing card surface");
+            return {
+              completeReadings: document.querySelectorAll("[data-complete-reading]").length,
+              visibleReadingSurfaces: document.querySelectorAll('[data-reading-surface="true"]').length,
+              plainReadingGroups: document.querySelectorAll('[data-reading-surface="false"]').length,
+              unboxedSupportingNotes: notes.length,
+              fontFamily: [...fonts][0],
+              allReadingsFitPrintedPage: true,
+            };
+          });
+          readingHierarchy.push({ theme, ...hierarchy });
+        }
         await page.pdf({
           path: pdfFile,
           format: "A5",
@@ -390,6 +437,7 @@ export async function buildCorrectedArabicPdfs() {
         corrections: evidence.corrections,
         sourceNotes: evidence.sourceNotes,
         ...(coverLegibility.length ? { coverLegibility } : {}),
+        ...(readingHierarchy.length ? { readingHierarchy } : {}),
         pdfs,
       });
     }
@@ -401,12 +449,15 @@ export async function buildCorrectedArabicPdfs() {
     "src/app/learning/readingCorrections.json",
     "src/app/learning/editorialData.runtime.bin",
     "scripts/build-corrected-arabic-pdfs.mjs",
+    "scripts/layout-devotional-publication.mjs",
+    "docs/learning/source-editions/al-wird-an-nabawi-english-draft.json",
     "src/app/learning/readingCallouts.ts",
     "scripts/pack-learning-books.mjs",
     "scripts/pack-umrah-source-edition.mjs",
     "docs/external-sources/corrected-publication.css",
     "docs/external-sources/fonts_base64.json",
     "docs/external-sources/assets/font-unicode-map.json",
+    "docs/external-sources/finalize-book-pdf.py",
   ])
     inputs[f] = hash(fs.readFileSync(path.join(root, f)));
   const manifest = {

@@ -22,23 +22,23 @@
     },
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f"
+      "sha256": "8fd1aea3e09f46a667095893fda0e2e36148b7861c01511f172775b4e1f872ad"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
-      "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797"
+      "sha256": "51bcd73e899e36bc2ee02896ce954ea9ac7e3688b864813cb70c05199dd3ff96"
     },
     {
       "file": "docs/learning/additional-source-notes-authoring.json",
-      "sha256": "77be325a77c7595c121ab79cbc74a5cc33b0558c4145a2d5af266f41c0794030"
+      "sha256": "860523a7b6058e49c6685c93062908523b0bb9be65d551f36b7811c56b4ac653"
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
-      "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
+      "sha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
     },
     {
       "file": "docs/learning/audit/original-source-excerpts-2026-11-30.json",
@@ -2381,7 +2381,12 @@
       "primarySourceId": "abudawud:5073",
       "primaryArabicSha256": "9f320c77d76450b842e92347cb2e0c3e5953e2059e0573ef060ce25f307d3fdf",
       "preferredReadingSha256": "762425f19c3fc52eba56b3eb242ee0541a0a128119ce172c3131253447055228",
-      "referenceUrls": ["https://sunnah.com/abudawud:5073", "https://dorar.net/h/Cacuci2m/osoul"]
+      "referenceUrls": [
+        "https://sunnah.com/abudawud:5073",
+        "https://dorar.net/h/Cacuci2m/osoul",
+        "https://dorar.net/h/qSuxXa3z/osoul",
+        "https://dorar.net/h/qSuxXa3z/osoul"
+      ]
     },
     {
       "id": "wird-repentance-quotation-close",
@@ -2692,6 +2697,62 @@
       "primaryArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26",
       "preferredReadingSha256": null,
       "referenceUrls": ["https://sunnah.com/muslim:1218a"]
+    },
+    {
+      "id": "wird-forgiveness-compiler-recommendation",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-32",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-33",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:2702a",
+      "primaryArabicSha256": "0de4f2fd178dbe24f0e00aced27bd979814d42ab7e4ae0e95765003a470f4818",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:2702a", "https://sunnah.com/muslim:2702b"]
+    },
+    {
+      "id": "wird-funeral-servant-critical-assessments",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-130",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "hakim:1328",
+      "primaryArabicSha256": "ed4eb258134d7f53b411f8f97453868c69efdcbd793097e9613a7a3e12fb3deb",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://dorar.net/h/44K7NtzH?osoul=1", "https://khzanah.com/books/1350/text/ar/85"]
+    },
+    {
+      "id": "wird-tenfold-bukhari-wording",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-96",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "bukhari:6329",
+      "primaryArabicSha256": "660d8887a47755a2227ec336fd476e63b348c80a5502dbc8002a5d4e46545263",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/bukhari:6329"]
     }
   ]
 }

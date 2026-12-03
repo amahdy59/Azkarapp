@@ -7,27 +7,27 @@
   "inputs": [
     {
       "file": "docs/learning/audit/current-reading-audit-2026-11-30.json",
-      "sha256": "3677d2bdbab7bd00962f506f27aa26873f5adf1f5c9ddcc02d0d585d054c8c55"
+      "sha256": "dd40b0d2fe66e8525673da719ae2e540505e3a031dcf160561fa5965249d8201"
     },
     {
       "file": "src/app/learning/sourceNotes.json",
-      "sha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f"
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
     },
     {
       "file": "docs/learning/source-editions/english-reading-corrections.json",
-      "sha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24"
+      "sha256": "b2879e5c88321943990936c7a1f51ae591cf6678ed9a311dd1c42f90a5e77e3a"
     },
     {
       "file": "docs/learning/corrected-arabic-pdf-manifest.json",
-      "sha256": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd"
+      "sha256": "9b5a5606407d4985d0e4fd69d1ed212a8396c74cfc186959dc32b33f0558e1c4"
     },
     {
       "file": "docs/learning/source-editions/english-source-export-manifest.json",
-      "sha256": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f"
+      "sha256": "0e63069661ebf44349a6b354e9c62f62c91942e88b3438492a525d2193f30c44"
     },
     {
       "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
-      "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
+      "sha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
     },
     {
       "file": "docs/learning/audit/review-continuation-sources-2026-12-02.json",
@@ -472,7 +472,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-17",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "eeeec2782a3ae5bc005dcff6bdf75cae13b2ab93bfdc2ae617305a67dd55172c"
         }
       ],
@@ -528,14 +528,14 @@
           "resourceId": "al-wird-an-nabawi",
           "language": "en",
           "unitId": "p-113",
-          "packSha256": "019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6",
+          "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
           "currentUnitTextSha256": "216618047945c730f01e8249dc0591a890e9cab6d73a8edd4f0fa0a1b8fac22d"
         },
         {
           "resourceId": "al-wird-an-nabawi",
           "language": "en",
           "unitId": "p-114",
-          "packSha256": "019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6",
+          "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
           "currentUnitTextSha256": "3763ea60248f75c346a7da5d0f6f7f422af5d3b0e94617775e5b5ece2fee3951"
         }
       ],
@@ -1017,14 +1017,14 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-45",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
         },
         {
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-52",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "1692605510a47e0b8783539bf77f25f1a9174e0da25c10d42be826eef69a041d"
         }
       ],
@@ -1099,7 +1099,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-51",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "aee0a4243eaaf01173a4f26b33ba964b2d2236fe770195929938d32973efeced"
         }
       ],
@@ -1170,7 +1170,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-54",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "a20211a3ffb909f0c0fe668eed8848e926e9144738fba4bac2d5f259de9084d2"
         }
       ],
@@ -1674,7 +1674,7 @@
           "language": "ar",
           "unitId": "p-96",
           "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
-          "currentUnitTextSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231"
+          "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6"
         }
       ],
       "disposition": "selected-current-reading-or-attribution-confirmed",
@@ -1720,7 +1720,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-30",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "88de7eabacaba8724f73256c9511e1be4dde18b05f26dab6639452c16e33b02e"
         }
       ],
@@ -1798,7 +1798,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-45",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
         }
       ],
@@ -1876,7 +1876,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-35",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "54a1703b5c93b0421c33370ecf39ed420c92090362b8cda8f3063c03131fa281"
         }
       ],
@@ -1954,7 +1954,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-10",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "8fd2b31887e6073efe47f552d86f3853ad3f222cd35d6de0f6ce393edb1e124c"
         }
       ],
@@ -2037,7 +2037,7 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-14",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "0e13b6b6bdb38905e6023c2f91d2ac71391acadd8a69c21e2bb7cc537db3a8de"
         }
       ],
@@ -2306,14 +2306,14 @@
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-11",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "9cbdd7d1e2d3c7fc8ed475e5fc60d62330e20664914297c3254e83c91526c143"
         },
         {
           "resourceId": "al-mukhtar",
           "language": "en",
           "unitId": "p-53",
-          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
           "currentUnitTextSha256": "ee685e488cc6898edaa3f235eccf9324968ae6eccbb222f67f3e28ea148545ac"
         }
       ],
@@ -2681,5 +2681,257 @@
       }
     ],
     "allPrimaryEvidenceSignaturesPreserved": true
+  },
+  "continuationRevalidation20261203": {
+    "date": "2026-12-03",
+    "scope": "Retain the historical review and its open authentication boundary. Revalidate unchanged primary witnesses and numbered readings; bind changed bilingual units/notes to the separately authored 2026-12-03 continuation. This refresh does not independently accept any additional religious claim.",
+    "continuationReviews": [
+      "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json",
+      "docs/learning/audit/additional-book-source-comparisons-2026-12-03.json"
+    ],
+    "previousInputs": [
+      {
+        "file": "docs/learning/audit/current-reading-audit-2026-11-30.json",
+        "sha256": "3677d2bdbab7bd00962f506f27aa26873f5adf1f5c9ddcc02d0d585d054c8c55"
+      },
+      {
+        "file": "src/app/learning/sourceNotes.json",
+        "sha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f"
+      },
+      {
+        "file": "src/app/learning/readingCorrections.json",
+        "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      },
+      {
+        "file": "docs/learning/source-editions/english-reading-corrections.json",
+        "sha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24"
+      },
+      {
+        "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+        "sha256": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd"
+      },
+      {
+        "file": "docs/learning/source-editions/english-source-export-manifest.json",
+        "sha256": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f"
+      },
+      {
+        "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+        "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
+      }
+    ],
+    "changedTargets": [
+      {
+        "check": "mukhtar-english-guidance-alternatives",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-17",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "eeeec2782a3ae5bc005dcff6bdf75cae13b2ab93bfdc2ae617305a67dd55172c"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "eeeec2782a3ae5bc005dcff6bdf75cae13b2ab93bfdc2ae617305a67dd55172c"
+        }
+      },
+      {
+        "check": "wird-english-distress-preferred-reading",
+        "previous": {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "en",
+          "unitId": "p-113",
+          "packSha256": "019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6",
+          "currentUnitTextSha256": "216618047945c730f01e8249dc0591a890e9cab6d73a8edd4f0fa0a1b8fac22d"
+        },
+        "current": {
+          "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
+          "currentUnitTextSha256": "216618047945c730f01e8249dc0591a890e9cab6d73a8edd4f0fa0a1b8fac22d"
+        }
+      },
+      {
+        "check": "wird-english-distress-preferred-reading",
+        "previous": {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "en",
+          "unitId": "p-114",
+          "packSha256": "019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6",
+          "currentUnitTextSha256": "3763ea60248f75c346a7da5d0f6f7f422af5d3b0e94617775e5b5ece2fee3951"
+        },
+        "current": {
+          "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
+          "currentUnitTextSha256": "3763ea60248f75c346a7da5d0f6f7f422af5d3b0e94617775e5b5ece2fee3951"
+        }
+      },
+      {
+        "check": "night-waking-sequence-context",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-45",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        }
+      },
+      {
+        "check": "night-waking-sequence-context",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-52",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "1692605510a47e0b8783539bf77f25f1a9174e0da25c10d42be826eef69a041d"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "1692605510a47e0b8783539bf77f25f1a9174e0da25c10d42be826eef69a041d"
+        }
+      },
+      {
+        "check": "night-opening-exact-abu-dawud-reference",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-51",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "aee0a4243eaaf01173a4f26b33ba964b2d2236fe770195929938d32973efeced"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "aee0a4243eaaf01173a4f26b33ba964b2d2236fe770195929938d32973efeced"
+        }
+      },
+      {
+        "check": "rising-praise-exact-abu-dawud-reference",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-54",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "a20211a3ffb909f0c0fe668eed8848e926e9144738fba4bac2d5f259de9084d2"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "a20211a3ffb909f0c0fe668eed8848e926e9144738fba4bac2d5f259de9084d2"
+        }
+      },
+      {
+        "check": "wird-post-prayer-distinct-counts",
+        "previous": {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-96",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231"
+        },
+        "current": {
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6"
+        }
+      },
+      {
+        "check": "fear-ruler-ibn-abbas-attribution-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-30",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "88de7eabacaba8724f73256c9511e1be4dde18b05f26dab6639452c16e33b02e"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "88de7eabacaba8724f73256c9511e1be4dde18b05f26dab6639452c16e33b02e"
+        }
+      },
+      {
+        "check": "poverty-exact-abu-dawud-reference-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-45",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        }
+      },
+      {
+        "check": "mukhtar-guidance-connecting-vowel-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-35",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "54a1703b5c93b0421c33370ecf39ed420c92090362b8cda8f3063c03131fa281"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "54a1703b5c93b0421c33370ecf39ed420c92090362b8cda8f3063c03131fa281"
+        }
+      },
+      {
+        "check": "mukhtar-greatest-name-exact-tirmidhi-reference-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-10",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "8fd2b31887e6073efe47f552d86f3853ad3f222cd35d6de0f6ce393edb1e124c"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "8fd2b31887e6073efe47f552d86f3853ad3f222cd35d6de0f6ce393edb1e124c"
+        }
+      },
+      {
+        "check": "mukhtar-repentance-ghafur-exact-tirmidhi-reference-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-14",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "0e13b6b6bdb38905e6023c2f91d2ac71391acadd8a69c21e2bb7cc537db3a8de"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "0e13b6b6bdb38905e6023c2f91d2ac71391acadd8a69c21e2bb7cc537db3a8de"
+        }
+      },
+      {
+        "check": "majesty-873-narrator-correction",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-11",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "9cbdd7d1e2d3c7fc8ed475e5fc60d62330e20664914297c3254e83c91526c143"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "9cbdd7d1e2d3c7fc8ed475e5fc60d62330e20664914297c3254e83c91526c143"
+        }
+      },
+      {
+        "check": "majesty-873-narrator-correction",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-53",
+          "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+          "currentUnitTextSha256": "ee685e488cc6898edaa3f235eccf9324968ae6eccbb222f67f3e28ea148545ac"
+        },
+        "current": {
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "ee685e488cc6898edaa3f235eccf9324968ae6eccbb222f67f3e28ea148545ac"
+        }
+      }
+    ],
+    "changedNotes": [],
+    "changedPageBindings": []
   }
 }

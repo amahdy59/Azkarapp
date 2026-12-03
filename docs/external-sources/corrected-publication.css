@@ -1,4 +1,63 @@
 /* Derived editions only: preserve the source text and its reading order. */
+.pdf-corrected-edition,
+body.pdf-corrected-edition * {
+  font-family: CorrectedArabic, serif !important;
+}
+.pdf-corrected-edition .publication-dua-card {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  font-size: 12pt;
+  line-height: 1.85;
+}
+.pdf-corrected-edition [data-reading-surface="true"] {
+  background: var(--book-card);
+  border: 1px solid var(--book-line);
+  border-radius: 2mm;
+  padding: 4mm 4.5mm !important;
+}
+/* Supporting prose has no competing card or category-colour treatment. */
+.pdf-corrected-edition[data-devotional-publication] [data-reading-surface="false"],
+.pdf-corrected-edition[data-devotional-publication] .section-box,
+.pdf-corrected-edition[data-devotional-publication] .intro-card-luxury,
+.pdf-corrected-edition[data-devotional-publication] .intro-signature-box,
+.pdf-corrected-edition[data-devotional-publication] .vocab-panel,
+.pdf-corrected-edition[data-devotional-publication] .source-note {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.pdf-corrected-edition[data-devotional-publication] .source-note,
+.pdf-corrected-edition[data-devotional-publication] .vocab-item {
+  color: var(--book-muted);
+  font-size: 9pt;
+  line-height: 1.8;
+}
+.pdf-corrected-edition[data-devotional-publication] .source-note-title,
+.pdf-corrected-edition[data-devotional-publication] .vocab-title {
+  color: var(--book-muted);
+  font-weight: 600;
+}
+.pdf-corrected-edition[data-devotional-publication] .corrected-source-references {
+  border-block-start: 1px solid var(--book-line) !important;
+  padding-block-start: 2mm !important;
+}
+.pdf-corrected-edition [data-complete-reading] {
+  break-inside: avoid;
+}
+.pdf-corrected-edition [data-original-source-page] {
+  display: block;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
 .pdf-corrected-edition .page {
   padding-inline: 11mm;
   gap: 3.5mm;

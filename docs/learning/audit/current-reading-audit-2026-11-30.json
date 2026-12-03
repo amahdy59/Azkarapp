@@ -6,19 +6,19 @@
   "inputs": [
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f"
+      "sha256": "8fd1aea3e09f46a667095893fda0e2e36148b7861c01511f172775b4e1f872ad"
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
     },
     {
       "file": "src/app/learning/sourceNotes.json",
-      "sha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f"
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
-      "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797"
+      "sha256": "51bcd73e899e36bc2ee02896ce954ea9ac7e3688b864813cb70c05199dd3ff96"
     },
     {
       "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
@@ -26,7 +26,7 @@
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
-      "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
+      "sha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
     },
     {
       "file": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
@@ -34,15 +34,15 @@
     },
     {
       "file": "docs/learning/source-editions/english-source-runtime.json",
-      "sha256": "dd90e8d73023ef2647d1e7904c77dbbf4b2c25b334f88b1958a59f4b5b20bc8d"
+      "sha256": "d5f07dd3bfbf3b690e6868c829c01027168a64a8b854cb30e72b3d2b41cd87a8"
     }
   ],
   "summary": {
     "editions": 8,
     "units": 710,
-    "paragraphs": 5343,
-    "appliedCorrections": 249,
-    "primaryDisplays": 557,
+    "paragraphs": 5353,
+    "appliedCorrections": 252,
+    "primaryDisplays": 561,
     "fullyVerifiedBooks": 0
   },
   "books": [
@@ -7904,7 +7904,7 @@
         {
           "unitId": "p-23",
           "sourcePage": 23,
-          "textSha256": "0f4fe6480f78929f569b024217577dac81827101b1bf9ee74fa59e633633b8d9",
+          "textSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
           "paragraphs": [
             {
               "nodePath": [4, 1, 1, 1, 1],
@@ -7925,8 +7925,8 @@
             {
               "nodePath": [4, 1, 1, 1, 3],
               "originalTextSha256": "1deb3095116140e272391273c9b341c28226a150f9bc8394a69be8d776cd9c92",
-              "text": "أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وينسب المصنف تصحيحه إلى ابن حبان والضياء من طريق ابن عنبسة عن ابن عباس؛ ويظل تحقيق هذا العزو منفصلًا.",
-              "textSha256": "08737b5677f77a52f7a5c3d2f6a16b7763513a3f5d8121d2ad353629f521acc8",
+              "text": "أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وأورده ابن حبان في صحيحه ٨٦١ والضياء في المختارة ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس، مقابل ابن غنام في طريق أبي داود؛ ولا يدل الإدراج على اتفاق النقاد أو زوال اختلاف اسم الراوي.",
+              "textSha256": "25a7bd823ac33b1ce7ad479c7ddf6e1a620717e9215dcf7bef339e070b780171",
               "unitSourceNoteIds": ["wird-thanksgiving-intact-route"],
               "appliedCorrectionIds": ["wird-thanksgiving-intact-route/citation"],
               "completePrimaryMatches": [],
@@ -8696,14 +8696,14 @@
         {
           "unitId": "p-32",
           "sourcePage": 32,
-          "textSha256": "8bd3258e313ce2c15e00dcb555dd3aa300a650ed6f46b1c383737c8755ca8b12",
+          "textSha256": "8ffafcceee501f2f736461959bbf02d3306dc763c2e1dbc4fb1528a3d8a54a18",
           "paragraphs": [
             {
               "nodePath": [4, 1, 1, 1, 1],
               "originalTextSha256": "92d2c45b48c632cb91414c161c1873ff0c0b5f856a6538402d419e53654042e7",
               "text": "عَنْ أَبِي بُرْدَةَ قَالَ: سَمِعْتُ الْأَغَرَّ الْمُزَنِيَّ، وَكَانَ مِنْ أَصْحَابِ النَّبِيِّ ﷺ يُحَدِّثُ ابْنَ عُمَرَ رضي الله عنهما قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ:",
               "textSha256": "e90a7de1fad5746815e844e49273d31915983342461983aea7c88c4f1379feb6",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -8714,7 +8714,7 @@
               "originalTextSha256": "f814a060bd62ee70b2805a4e85cf6a1dc6b49b0017810500efa16f370abba8be",
               "text": "«يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ».",
               "textSha256": "5b2f7fe1a1c4d948047261822f100de2a877c48d41813639f11751e8df0e0eb8",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": ["muslim:2702b"],
               "quotations": [
@@ -8730,7 +8730,7 @@
               "originalTextSha256": "c72e1257e4f2ba98f950a573c96e2a8e987ceb29d2ac02d483455ae35c8c1065",
               "text": "أخرجه مسلم. وفي رواية له:",
               "textSha256": "c72e1257e4f2ba98f950a573c96e2a8e987ceb29d2ac02d483455ae35c8c1065",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -8741,7 +8741,7 @@
               "originalTextSha256": "e1a84565cd112e1c466deb5770125a93623b54795dcbd3e0013fcddf1b757651",
               "text": "«إِنَّهُ لَيُغَانُ عَلَى قَلْبِي، وَإِنِّي لَأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ».",
               "textSha256": "dce03061ea9ed87b4dc0e92afeedf506de3879980eb037137117d7b293aa705a",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": ["muslim:2702a"],
               "quotations": [
@@ -8757,7 +8757,7 @@
               "originalTextSha256": "e5b50c2ae0ca5f9d0545603bb2d73714edcfa9ce01c39213364a8e32998a78be",
               "text": "لَيُغَانُ: غِينَ عَلَى قَلْبِهِ غُطِّيَ عَلَيْهِ وَأُلْبِسَ وَسُتِرَ.",
               "textSha256": "e5b50c2ae0ca5f9d0545603bb2d73714edcfa9ce01c39213364a8e32998a78be",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -8766,10 +8766,10 @@
             {
               "nodePath": [4, 1, 1, 1, 11],
               "originalTextSha256": "fbd0b670a0ebe20d3043c9f2f945a210d3050214195ea3724c7849171ac9d2f1",
-              "text": "فَالْوِرْدُ النَّبَوِيُّ: أَنْ يُقَالَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ:",
-              "textSha256": "c7bc04f10293e9ed3244d3a697783c4b578a74ec021011633c15671ce670b36d",
-              "unitSourceNoteIds": [],
-              "appliedCorrectionIds": [],
+              "text": "ويقترح المصنف للاستغفار اليومي اختيار إحدى الصيغ الآتية وقولها مائة مرة؛ وهذا تطبيقه العملي، لا سرد جميع هذه الصيغ في لفظ روايتي مسلم:",
+              "textSha256": "720aeef4835f373d16c05e9a8ccaa416e0e947a3fb736c2d86c99977b30719fc",
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
+              "appliedCorrectionIds": ["wird-forgiveness-compiler-recommendation/citation"],
               "completePrimaryMatches": [],
               "quotations": [],
               "referenceAcceptance": "not-inferred-from-wording-match"
@@ -8779,7 +8779,7 @@
               "originalTextSha256": "6b1435e70e17fbe136dd2993a1f007581a6935e1067307e7a570bacf02eee694",
               "text": "«أَسْتَغْفِرُ اللَّهَ» أَوْ «أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ» أَوْ «أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ» أَوْ «اللَّهُمَّ اغْفِرْ لَنَا وَارْحَمْنَا، وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ» أَوْ «رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ» أَوْ «رَبِّ",
               "textSha256": "3d473cfadadf7aacfe77825ae6523a5425537bf9adfb536216a6e13d28121ef0",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [
@@ -8812,7 +8812,7 @@
               "originalTextSha256": "a0623ccd084418d6015b78b7724d098ae145ee3c5a6d5fa67e2c4614180d2fc8",
               "text": "﴿ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ﴾»",
               "textSha256": "c1113e0c89cc25dad7ca2dcd7bf6ac416f0a3e72c08e9bb35c542d5f77c64cc7",
-              "unitSourceNoteIds": ["wird-repentance-quotation-close"],
+              "unitSourceNoteIds": ["wird-repentance-quotation-close", "wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": ["wird-repentance-quotation-close/citation"],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -8823,7 +8823,7 @@
               "originalTextSha256": "7fe35a595d78c2447621d4ef5f8643a04ef503fddbd2962b6c1db95fa3ae2c06",
               "text": "أَوْ غَيْرِهَا مِنْ صِيَغِ الاسْتِغْفَارِ.",
               "textSha256": "7fe35a595d78c2447621d4ef5f8643a04ef503fddbd2962b6c1db95fa3ae2c06",
-              "unitSourceNoteIds": ["wird-repentance-quotation-close"],
+              "unitSourceNoteIds": ["wird-repentance-quotation-close", "wird-forgiveness-compiler-recommendation"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -12734,14 +12734,14 @@
         {
           "unitId": "p-96",
           "sourcePage": 96,
-          "textSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+          "textSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
           "paragraphs": [
             {
               "nodePath": [4, 1, 1, 1, 1],
               "originalTextSha256": "e7e742006be95a6c534438b35b8347a81519f199f757480990f394ce9974067d",
               "text": "وَلَهُ الْجَمْعُ بَيْنَ التَّسْبِيحِ وَالتَّحْمِيدِ وَالتَّكْبِيرِ وَلَهُ الْإِفْرَادُ.",
               "textSha256": "2d6ad5093944b9e336868af9d34578cc2f68590271607f5c9ef838dd084ec181",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -12752,7 +12752,7 @@
               "originalTextSha256": "a8d3589beae3ad6af4a1ede7603490cc3281536972d80bfee2bb02b3e44eb023",
               "text": "«سُبْحَانَ اللهِ ثَلَاثًا وَثَلَاثِينَ مَرَّةً، وَالْحَمْدُ لِلَّهِ ثَلَاثًا وَثَلَاثِينَ مَرَّةً، وَاللهُ أَكْبَرُ أَرْبَعًا وَثَلَاثِينَ مَرَّةً».",
               "textSha256": "7279f5cef85aa70ee62bf4b8066949181e9f8f4ff70254440514b125ff326ac3",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [
@@ -12768,7 +12768,7 @@
               "originalTextSha256": "13f4435cd3f9a5017926cd5cfb602e71f962a92b74b5d99cffc1acb11b864b58",
               "text": "أخرجه مسلم.",
               "textSha256": "13f4435cd3f9a5017926cd5cfb602e71f962a92b74b5d99cffc1acb11b864b58",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -12779,7 +12779,7 @@
               "originalTextSha256": "c8f2f45a62899d88d807f9956d23973581a2d0826cc703c1690b44533e76a679",
               "text": "«سُبْحَانَ اللهِ خَمْسًا وَعِشْرِينَ مَرَّةً، وَالْحَمْدُ لِلَّهِ خَمْسًا وَعِشْرِينَ مَرَّةً، وَاللهُ أَكْبَرُ خَمْسًا وَعِشْرِينَ مَرَّةً، وَلَا إِلَهَ إِلَّا اللهُ خَمْسًا وَعِشْرِينَ مَرَّةً».",
               "textSha256": "6ed2a6080082042062dfe1c719d4e0b0c91a762de827df0fef25fb63105bbe18",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [
@@ -12795,7 +12795,7 @@
               "originalTextSha256": "5a76dd78fce0679c3597b526088c3ca20ff661f83be26bb8813eadc147301497",
               "text": "أخرجه أحمد والنسائي والترمذي.",
               "textSha256": "5a76dd78fce0679c3597b526088c3ca20ff661f83be26bb8813eadc147301497",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -12806,7 +12806,7 @@
               "originalTextSha256": "4c8d0633789c08e3527c2da04ddba62913e109e4a39b860fe7da783fc104382f",
               "text": "«سُبْحَانَ اللهِ عَشْرَ مَرَّاتٍ، وَالْحَمْدُ لِلَّهِ عَشْرَ مَرَّاتٍ، وَاللهُ أَكْبَرُ عَشْرَ مَرَّاتٍ».",
               "textSha256": "909deb949c683c504adeeda69ff63f379b424bc0d6a3e663a225201c5cffe382",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [
@@ -12820,10 +12820,10 @@
             {
               "nodePath": [4, 1, 1, 1, 13],
               "originalTextSha256": "fa94b8bd02dfdc70887aae182716e321a10fd2b008ced31bf354661f7aa89a01",
-              "text": "متفق عليه.",
-              "textSha256": "fa94b8bd02dfdc70887aae182716e321a10fd2b008ced31bf354661f7aa89a01",
-              "unitSourceNoteIds": [],
-              "appliedCorrectionIds": [],
+              "text": "أخرجه البخاري ٦٣٢٩ بهذا العدد؛ ولمسلم في الحديث ٥٩٥ روايتان بأعداد مختلفة.",
+              "textSha256": "cb7ce611d3a3b1faeabf76c3a713de87f04f8e1d114a29211b37b53419a33e7a",
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
+              "appliedCorrectionIds": ["wird-tenfold-bukhari-wording/citation"],
               "completePrimaryMatches": [],
               "quotations": [],
               "referenceAcceptance": "not-inferred-from-wording-match"
@@ -12833,7 +12833,7 @@
               "originalTextSha256": "5c38eb5d65e3b19242dd78dc7b4a295ee60a840890b30723a3b55b163ac0c9d5",
               "text": "﴿قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا﴾",
               "textSha256": "8291a064f9ff58fcba84ac457d89d4708f84c3fa1fd2952bf7f986b98489448f",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-tenfold-bukhari-wording"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -14690,14 +14690,14 @@
         {
           "unitId": "p-130",
           "sourcePage": 130,
-          "textSha256": "946c890dd6be4b841f35790f839ba1cbafdabc582ace82c575483ef21f1454a7",
+          "textSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70",
           "paragraphs": [
             {
               "nodePath": [4, 1, 1, 1, 1],
               "originalTextSha256": "6357583b20cd53f95a8a49e62477c020699dd52655fce42075ef6e1028e0c547",
               "text": "فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، اللَّهُمَّ فَاغْفِرْ لَهُ وَارْحَمْهُ إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ». أخرجه أحمد وأبو داود وابن ماجه.",
               "textSha256": "f6b1c932513464e039768270d8d7dccd2ee25886d0ef08124a811448080bac89",
-              "unitSourceNoteIds": [],
+              "unitSourceNoteIds": ["wird-funeral-servant-critical-assessments"],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
               "quotations": [],
@@ -14706,15 +14706,15 @@
             {
               "nodePath": [4, 1, 1, 1, 3],
               "originalTextSha256": "17821c0f106d0be9a55cca6f1f7a494610ab078608437b36824db8a56b839d59",
-              "text": "عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ، عَنْ يَزِيدَ بْنِ عَبْدِ اللَّهِ بْنِ رُكَانَةَ بْنِ الْمُطَّلِبِ، قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَامَ لِلْجِنَازَةِ لِيُصَلِّيَ عَلَيْهَا قَالَ: «اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ». أخرجه الحاكم.",
-              "textSha256": "f5273e91d5db9ec1633d967d4b15edcb93eb7866929aeee0cdbf091194cc6a82",
-              "unitSourceNoteIds": [],
-              "appliedCorrectionIds": [],
+              "text": "عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ، عَنْ يَزِيدَ بْنِ عَبْدِ اللَّهِ بْنِ رُكَانَةَ بْنِ الْمُطَّلِبِ، قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَامَ لِلْجِنَازَةِ لِيُصَلِّيَ عَلَيْهَا قَالَ: «اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ». أخرجه الحاكم في المستدرك ١٣٢٨ وصحح إسناده. وفي العلل لابن أبي حاتم ٤٧٢ نقد أبي حاتم لطريق الحسين بن زيد عن جعفر عن أبيه عن يزيد بن ركانة؛ وسياق الحاكم يسميه يزيد بن عبد الله بن ركانة. يذكر الحكم منسوبًا إلى صاحبه، مع حفظ اختلاف اسم الراوي.",
+              "textSha256": "010cd34c3e4b6cecaa2b3193e5966c88ffd3eea7aec4e66ee92b937196d6a3e7",
+              "unitSourceNoteIds": ["wird-funeral-servant-critical-assessments"],
+              "appliedCorrectionIds": ["wird-funeral-servant-critical-assessments/citation"],
               "completePrimaryMatches": [],
               "quotations": [
                 {
                   "text": "اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ",
-                  "completePrimaryMatches": []
+                  "completePrimaryMatches": ["hakim:1328"]
                 }
               ],
               "referenceAcceptance": "not-inferred-from-wording-match"
@@ -34443,7 +34443,7 @@
     {
       "id": "al-mukhtar",
       "language": "en",
-      "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd",
+      "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
       "units": [
         {
           "unitId": "p-1",
@@ -43785,7 +43785,7 @@
         {
           "unitId": "p-62",
           "sourcePage": 62,
-          "textSha256": "c1bddc0dd5e37d6c8f957aab386d7a96ff2bd348a4f25886735fce7df4343c3c",
+          "textSha256": "f9f3b0426a129a49d4a5228847ae0b40ca840ec289a43821eff299c70e4a14d6",
           "paragraphs": [
             {
               "nodePath": [0, 0],
@@ -43833,9 +43833,9 @@
             },
             {
               "nodePath": [4, 0],
-              "originalTextSha256": "48817747fa5772d05336f61da87ad6766f28a0c11a252f66eff716b4ed58e8ae",
-              "text": "Repeat this remembrance three times, making supplication between the repetitions, as described in Jabir’s report. [Sahih Muslim 1218a].",
-              "textSha256": "48817747fa5772d05336f61da87ad6766f28a0c11a252f66eff716b4ed58e8ae",
+              "originalTextSha256": "1e96012fcd542d213f39e978e14f5975122c923798257d42365119472f2a0b65",
+              "text": "It is recommended to face the Qibla on Safa and say: “There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. There is no deity except Allah alone. He fulfilled His promise, supported His servant and defeated the confederates alone.” Then supplicate as you wish, raising your hands. Repeat this remembrance three times, making supplication between the repetitions, as described in Jabir’s report. [Sahih Muslim 1218a].",
+              "textSha256": "1e96012fcd542d213f39e978e14f5975122c923798257d42365119472f2a0b65",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -43962,7 +43962,7 @@
     {
       "id": "al-wird-an-nabawi",
       "language": "en",
-      "packSha256": "019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6",
+      "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
       "units": [
         {
           "unitId": "p-1",
@@ -45495,13 +45495,13 @@
         {
           "unitId": "p-23",
           "sourcePage": 23,
-          "textSha256": "c16311a69d0522d3f8f59c714bfa2cd89d0c39035120acedd5706535e2161dcf",
+          "textSha256": "0c63267da5c0efe7943ec90f0b642d4ca2d48bc5d7cc76c641ddd1b80f80aab3",
           "paragraphs": [
             {
               "nodePath": [0, 0],
-              "originalTextSha256": "8cace5e2c6d86b15799939c41d20e27de9cf45fc66acd1e375cc5b3dc038de07",
-              "text": "said: “Whoever says in the morning: O Allah, whatever favour has come to me this morning is from You alone, without partner. To You belongs all praise and to You belongs all thanks—has discharged the thanks of his day. Whoever says the same in the evening has discharged the thanks of that night.” Narrated by Abu Dawud 5073 in this wording; Al-Albani grades its chain weak. Nasai al-Kubra 9835 has a morning wording including favours received by the speaker or any of Allah’s creation, without the evening clause. The compiler attributes authentication through Ibn Anbasah from Ibn Abbas to Ibn Hibban and al-Diya; verification of that attribution remains separate.",
-              "textSha256": "8cace5e2c6d86b15799939c41d20e27de9cf45fc66acd1e375cc5b3dc038de07",
+              "originalTextSha256": "91eb9406df6696c6a1163e90c1b87ccbb640751e91ffb481c3cc680b12fd0ece",
+              "text": "said: “Whoever says in the morning: O Allah, whatever favour has come to me this morning is from You alone, without partner. To You belongs all praise and to You belongs all thanks—has discharged the thanks of his day. Whoever says the same in the evening has discharged the thanks of that night.” Narrated by Abu Dawud 5073 in this wording; Al-Albani grades its chain weak. Nasai al-Kubra 9835 has a morning wording including favours received by the speaker or any of Allah’s creation, without the evening clause. Ibn Hibban includes the report in his Sahih, no. 861, and al-Diya in Al-Mukhtarah, no. 128 (continuous numbering 4001), through Ibn Anbasah from Ibn Abbas, whereas Abu Dawud’s route names Ibn Ghannam. Inclusion does not establish agreement among critics or remove the narrator-name difference.",
+              "textSha256": "91eb9406df6696c6a1163e90c1b87ccbb640751e91ffb481c3cc680b12fd0ece",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -45510,9 +45510,9 @@
             },
             {
               "nodePath": [0, 1, 0],
-              "originalTextSha256": "a459c9812652a75faf8177bf8c781aeb18aaf9764f8589a272a91f79406f9206",
-              "text": "Selects one intact quoted route, preserves the compiler’s named attribution and makes the differing wording and grading explicit.",
-              "textSha256": "a459c9812652a75faf8177bf8c781aeb18aaf9764f8589a272a91f79406f9206",
+              "originalTextSha256": "cc4f3ab14d31cb7e4e18c6766f13fd7ee8ff469a33c028435c305c7c6e50f871",
+              "text": "Uses Abu Dawud 5073 without merging Nasai’s morning wording with the evening clause, and attributes the weak-chain assessment to Al-Albani. The Ibn Abbas route occurs in Ibn Hibban 861 and al-Diya’s Al-Mukhtarah 128 (continuous numbering 4001), while Abu Dawud’s route names Ibn Ghannam. Inclusion in those compilations does not establish agreement among critics or remove the narrator-name difference.",
+              "textSha256": "cc4f3ab14d31cb7e4e18c6766f13fd7ee8ff469a33c028435c305c7c6e50f871",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -45535,6 +45535,28 @@
               "originalTextSha256": "fc7ad160f604f1638def7dc75045e776ec1c24809187a00f260bb24f672a8fb0",
               "text": "Al-Sunan al-Kubra (an-Nasai) 9835",
               "textSha256": "fc7ad160f604f1638def7dc75045e776ec1c24809187a00f260bb24f672a8fb0",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [0, 1, 3],
+              "originalTextSha256": "b93db6d7b675b9b933b90c3dc9d1176a63ac02dd97f7f34a05b063a57b1a9415",
+              "text": "Sahih Ibn Hibban 861",
+              "textSha256": "b93db6d7b675b9b933b90c3dc9d1176a63ac02dd97f7f34a05b063a57b1a9415",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [0, 1, 4],
+              "originalTextSha256": "b93db6d7b675b9b933b90c3dc9d1176a63ac02dd97f7f34a05b063a57b1a9415",
+              "text": "Sahih Ibn Hibban 861",
+              "textSha256": "b93db6d7b675b9b933b90c3dc9d1176a63ac02dd97f7f34a05b063a57b1a9415",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -46042,7 +46064,7 @@
         {
           "unitId": "p-32",
           "sourcePage": 32,
-          "textSha256": "c93c0042122c41b37b8a9a62862346421ad4e51e1ddd9e7f63dd5b243daf89fd",
+          "textSha256": "4a8c7918cb93e0d0525e6db6ba892ce34909878fb14d2b97a12ab13281f81365",
           "paragraphs": [
             {
               "nodePath": [0, 0],
@@ -46068,9 +46090,9 @@
             },
             {
               "nodePath": [2, 0],
-              "originalTextSha256": "5ce8bc8482ec7a8295c7e78895e4d3f26d975263b3f498f9164bed283d62c675",
-              "text": "The prophetic daily devotion, then, is to say a hundred times a day: “I seek Allah’s forgiveness”; or “I seek Allah’s forgiveness and repent to Him”; or “I seek forgiveness from Allah, besides whom there is no deity, the Ever-Living, the Sustainer, and repent to Him”; or “O Allah, forgive us, have mercy on us and accept our repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord, forgive me and accept my repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord,",
-              "textSha256": "5ce8bc8482ec7a8295c7e78895e4d3f26d975263b3f498f9164bed283d62c675",
+              "originalTextSha256": "8433502fd49e9bbdf4ed6524db65b4b9c5577b4bf654817b840ce2baf199f168",
+              "text": "For daily seeking of forgiveness, the compiler recommends choosing one of the following formulas and saying it a hundred times. This is his practical recommendation; the two Muslim reports do not enumerate all these formulas: “I seek Allah’s forgiveness”; or “I seek Allah’s forgiveness and repent to Him”; or “I seek forgiveness from Allah, besides whom there is no deity, the Ever-Living, the Sustainer, and repent to Him”; or “O Allah, forgive us, have mercy on us and accept our repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord, forgive me and accept my repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord,",
+              "textSha256": "8433502fd49e9bbdf4ed6524db65b4b9c5577b4bf654817b840ce2baf199f168",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -46082,13 +46104,46 @@
         {
           "unitId": "p-33",
           "sourcePage": 33,
-          "textSha256": "20c90e8f784f93ba565d63469acc038d6349e07e91deff0dafcdbd06d51375a3",
+          "textSha256": "7b1b9fff0b3cfe5cb7bfecb4bebe026b918fbaca5496734cd5302e63446e9050",
           "paragraphs": [
             {
               "nodePath": [0, 0],
               "originalTextSha256": "20c90e8f784f93ba565d63469acc038d6349e07e91deff0dafcdbd06d51375a3",
               "text": "forgive and have mercy, and You are the best of the merciful”; or other formulas for seeking forgiveness.",
               "textSha256": "20c90e8f784f93ba565d63469acc038d6349e07e91deff0dafcdbd06d51375a3",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [0, 1, 0],
+              "originalTextSha256": "92752cc1eed220edbe6af105b6bb50705782b85dbfd8e4240f063c1304d283e8",
+              "text": "Muslim 2702a–b establishes seeking forgiveness and repentance a hundred times daily. The following choice of formulas is the compiler’s practical recommendation; these two reports do not list each formula with that count or make the alternatives one narration. The formulas, count and order are preserved.",
+              "textSha256": "92752cc1eed220edbe6af105b6bb50705782b85dbfd8e4240f063c1304d283e8",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [0, 1, 1],
+              "originalTextSha256": "0a002415b5a0d9610d8a25729715c0624503ec8ab2ce2020cfdbbea0c73bf9b6",
+              "text": "Sahih Muslim 2702a",
+              "textSha256": "0a002415b5a0d9610d8a25729715c0624503ec8ab2ce2020cfdbbea0c73bf9b6",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [0, 1, 2],
+              "originalTextSha256": "cf0e059c5bbfd08b43601c08a91591f4326d968a623da08aae20d5869a133c4e",
+              "text": "Sahih Muslim 2702b",
+              "textSha256": "cf0e059c5bbfd08b43601c08a91591f4326d968a623da08aae20d5869a133c4e",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -47127,7 +47182,7 @@
         {
           "unitId": "p-55",
           "sourcePage": 55,
-          "textSha256": "17f389e56e9fd1fa6714972cc2663782edbbd95e12085ce3e2ca580c6630ae42",
+          "textSha256": "9828970185b52f965e8390bfab27efcd17e162cfa3ef6e6da614cce56bfecc9b",
           "paragraphs": [
             {
               "nodePath": [0, 0],
@@ -47142,9 +47197,9 @@
             },
             {
               "nodePath": [1, 0],
-              "originalTextSha256": "cd632fc7e2406727bd3d7704058d3fd3265140ad6c3ab736c5d946b1c1992cbe",
-              "text": "Ishaq ibn Abd Allah ibn Abi Talhah narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When a man leaves his house and says: In Allah’s Name; I place my trust in Allah; there is no power or strength except through Allah—he is then told: You have been guided, sufficed and protected. The devils move away from him, and another devil says: How can you approach a man who has been guided, sufficed and protected?” Narrated by Abu Dawud and at-Tirmidhi.",
-              "textSha256": "cd632fc7e2406727bd3d7704058d3fd3265140ad6c3ab736c5d946b1c1992cbe",
+              "originalTextSha256": "7909c52d275987d42e1f3b50262e0e4a3e4f0b069b2f733b1fe7950ac5e16e5a",
+              "text": "Ishaq ibn Abd Allah ibn Abi Talhah narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When a man leaves his house and says: In Allah’s Name; I place my trust in Allah; there is no power or strength except through Allah—he is then told: You have been guided, sufficed and protected. The devils move away from him, and another devil says: How can you approach a man who has been guided, sufficed and protected?” [Sunan Abi Dawud 5095; sahih according to Al-Albani.]",
+              "textSha256": "7909c52d275987d42e1f3b50262e0e4a3e4f0b069b2f733b1fe7950ac5e16e5a",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -47218,7 +47273,7 @@
         {
           "unitId": "p-57",
           "sourcePage": 57,
-          "textSha256": "947d9a206b2f720caec91c3e731e79ae422685e6eed6387bf145b68b373b6525",
+          "textSha256": "7599dbb96d32b40430bcfae80b8fcafacbb4bc3c00761638b732d1238b279e89",
           "paragraphs": [
             {
               "nodePath": [0, 0],
@@ -47233,9 +47288,9 @@
             },
             {
               "nodePath": [1, 0],
-              "originalTextSha256": "f8846f8e346df5cab3c704d08967a245f889e76244eea701cc932e5b8d2b3672",
-              "text": "Abu Nadrah narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, obtained a new garment, he named it—a shirt or a turban—and then said: “O Allah, to You belongs all praise. You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi.",
-              "textSha256": "f8846f8e346df5cab3c704d08967a245f889e76244eea701cc932e5b8d2b3672",
+              "originalTextSha256": "8b3ccf8d52547c65dbe33cd20a56b771672ed1fd4d04cd19b51e79af28851817",
+              "text": "Abu Nadrah narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, obtained a new garment, he named it—a shirt or a turban—and then said: “O Allah, to You belongs all praise. You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.” [Sunan Abi Dawud 4020; sahih according to Al-Albani.]",
+              "textSha256": "8b3ccf8d52547c65dbe33cd20a56b771672ed1fd4d04cd19b51e79af28851817",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -49075,7 +49130,7 @@
         {
           "unitId": "p-96",
           "sourcePage": 96,
-          "textSha256": "0c385bfb360a9db68aafb49d7ad65887a30b46e3e2a7339aeada4d434cc89bfe",
+          "textSha256": "38e240d8409fbed4bfca82d1965868cd238c5aa94e2661d50a9b66c1a352ecfc",
           "paragraphs": [
             {
               "nodePath": [0, 0],
@@ -49112,9 +49167,31 @@
             },
             {
               "nodePath": [1, 0, 2],
-              "originalTextSha256": "d18f595e8bef721bb2433107bbe9951d27218a4d4e897e67ca04ce8842a20b9e",
-              "text": "“Glory be to Allah” ten times, “All praise is due to Allah” ten times and “Allah is greatest” ten times. Narrated by al-Bukhari and Muslim.",
-              "textSha256": "d18f595e8bef721bb2433107bbe9951d27218a4d4e897e67ca04ce8842a20b9e",
+              "originalTextSha256": "2cd35bcf8841012dcb909525c55d7b327693aaf184ea44097edfa1b030410bbb",
+              "text": "“Glory be to Allah” ten times, “All praise is due to Allah” ten times and “Allah is greatest” ten times. [Sahih al-Bukhari 6329; this tenfold wording. Muslim 595a–b has different counts.]",
+              "textSha256": "2cd35bcf8841012dcb909525c55d7b327693aaf184ea44097edfa1b030410bbb",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [1, 1, 0],
+              "originalTextSha256": "58a19882d3dfea72f064d1ea233e7a4955f5eac32618858188cc090a3fc3e62d",
+              "text": "Bukhari 6329 explicitly gives ten glorifications, ten praises and ten proclamations of greatness after prayer. Muslim 595a–b is a related report with thirty-three and Suhayl’s explanation of eleven for each; it is not the same tenfold wording. The valid alternatives remain separate; no remembrance or repetition count is changed.",
+              "textSha256": "58a19882d3dfea72f064d1ea233e7a4955f5eac32618858188cc090a3fc3e62d",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [1, 1, 1],
+              "originalTextSha256": "913c7138d959ad27ecc6d0f157ad7b65da0ac083b994192279fd2747344be6dd",
+              "text": "Sahih al-Bukhari 6329",
+              "textSha256": "913c7138d959ad27ecc6d0f157ad7b65da0ac083b994192279fd2747344be6dd",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],
@@ -50864,7 +50941,7 @@
         {
           "unitId": "p-130",
           "sourcePage": 130,
-          "textSha256": "17ce7b0a4f174e3e36d4608abe6b045f8ce16a548accb99a36f32725d6523df4",
+          "textSha256": "be83ec91785343e75e7796ba7fc1d2124360b1f9144f113bef822339b1ae7021",
           "paragraphs": [
             {
               "nodePath": [0, 0],
@@ -50879,9 +50956,42 @@
             },
             {
               "nodePath": [1, 0],
-              "originalTextSha256": "7e00eaf11a0aa700ab100552d983b3b1bd7f402d72036822a9e4e18d213c07f3",
-              "text": "Ja’far ibn Muhammad narrated from his father, from Yazid ibn Abd Allah ibn Rukanah ibn al-Muttalib, who said: When the Messenger of Allah, peace and blessings be upon him, stood to pray over a deceased person, he said: “O Allah, Your servant and the son of Your female servant is in need of Your mercy, while You have no need to punish him. If he did good, increase his goodness; if he did wrong, pardon him.” Narrated by al-Hakim.",
-              "textSha256": "7e00eaf11a0aa700ab100552d983b3b1bd7f402d72036822a9e4e18d213c07f3",
+              "originalTextSha256": "46a947e40c44b5ca4ee4c13fd5b27f9c91543548ca8a9ac0990783ab40bf3c26",
+              "text": "Ja’far ibn Muhammad narrated from his father, from Yazid ibn Abd Allah ibn Rukanah ibn al-Muttalib, who said: When the Messenger of Allah, peace and blessings be upon him, stood to pray over a deceased person, he said: “O Allah, Your servant and the son of Your female servant is in need of Your mercy, while You have no need to punish him. If he did good, increase his goodness; if he did wrong, pardon him.” Narrated by al-Hakim in Al-Mustadrak 1328, who calls its chain authentic. Al-Ilal, question 472, records Abu Hatim’s criticism of the al-Husayn ibn Zayd–Jafar–his father–Yazid ibn Rukanah route; al-Hakim’s display names Yazid ibn Abd Allah ibn Rukanah. Each assessment is attributed to its author, and the narrator-name difference is preserved.",
+              "textSha256": "46a947e40c44b5ca4ee4c13fd5b27f9c91543548ca8a9ac0990783ab40bf3c26",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [1, 1, 0],
+              "originalTextSha256": "c248e78ab9d8344daa224df79f411eb64ae35fd36e0fb0293079ae0546624fb0",
+              "text": "Al-Hakim includes the prayer in Al-Mustadrak 1328 and calls its chain authentic. In Al-Ilal, question 472, Ibn Abi Hatim reports his father’s rejection of the al-Husayn ibn Zayd–Jafar–his father–Yazid ibn Rukanah route. Al-Hakim’s display names Yazid ibn Abd Allah ibn Rukanah. The narrator-name difference remains explicit; no agreement among critics is claimed.",
+              "textSha256": "c248e78ab9d8344daa224df79f411eb64ae35fd36e0fb0293079ae0546624fb0",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [1, 1, 1],
+              "originalTextSha256": "a4a6284b1abacbffb8713890afb733aaa6104b85cfde8e89e7462a1773e64319",
+              "text": "Al-Mustadrak (al-Hakim) 1328",
+              "textSha256": "a4a6284b1abacbffb8713890afb733aaa6104b85cfde8e89e7462a1773e64319",
+              "unitSourceNoteIds": [],
+              "appliedCorrectionIds": [],
+              "completePrimaryMatches": [],
+              "quotations": [],
+              "referenceAcceptance": "not-inferred-from-wording-match"
+            },
+            {
+              "nodePath": [1, 1, 2],
+              "originalTextSha256": "b9aa31235038bbde6887852284c20b220120e0614fc03cd00fbc5b764d01958c",
+              "text": "Al-Ilal (Ibn Abi Hatim) 472",
+              "textSha256": "b9aa31235038bbde6887852284c20b220120e0614fc03cd00fbc5b764d01958c",
               "unitSourceNoteIds": [],
               "appliedCorrectionIds": [],
               "completePrimaryMatches": [],

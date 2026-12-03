@@ -24,6 +24,16 @@ describe("Arabic PDF and digital-reader correction parity", () => {
     const clean = publicationReadingText(text);
     expect(publicationReadingRuns(clean).join("")).toBe(clean);
     expect(publicationReadingRuns(clean)).toEqual(["وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ.", " الْحَمْدُ لِلَّهِ،"]);
+    const numbered = "أورده الضياء ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس،";
+    expect(publicationReadingRuns(numbered)).toEqual([
+      "أورده الضياء ",
+      "١٢٨",
+      " (",
+      "٤٠٠١",
+      " بالترقيم المتصل)",
+      " من طريق ابن عنبسة عن ابن عباس،",
+    ]);
+    expect(publicationReadingRuns(numbered).join("")).toBe(numbered);
   });
   it("publishes the verified PDF set without changing its reading-pack identity", () => {
     const manifest = JSON.parse(fs.readFileSync(correctedPdfManifestPath));
@@ -44,11 +54,25 @@ describe("Arabic PDF and digital-reader correction parity", () => {
         expect(entry.minimumContrast).toBeGreaterThanOrEqual(4.5);
         expect(entry.minimumFontSizePx).toBeGreaterThanOrEqual(13.3);
       }
+      const hierarchy = manifest.resources.find((resource) => resource.resourceId === id).readingHierarchy;
+      expect(hierarchy.map((entry) => entry.theme)).toEqual(["light", "dark", "navy"]);
+      for (const entry of hierarchy) {
+        expect(entry.allReadingsFitPrintedPage).toBe(true);
+        expect(entry.fontFamily).toBe("CorrectedArabic, serif");
+        expect(entry.unboxedSupportingNotes).toBeGreaterThan(0);
+        expect(entry.plainReadingGroups).toBeGreaterThan(0);
+        expect(entry.completeReadings).toBe(entry.visibleReadingSurfaces + entry.plainReadingGroups);
+      }
     }
   });
   it.each(arabicPdfResources())("includes the complete atomic readings and references for $id", async (resource) => {
     const result = await correctedArabicDocument(resource);
     const document = new JSDOM(result.html).window.document;
+    // Inline-block edges otherwise discard the original spaces around isolated
+    // reference numbers, joining Arabic words visually despite intact DOM text.
+    for (const reading of document.querySelectorAll(".source-corrected-reading"))
+      for (const run of reading.querySelectorAll(":scope > bdi"))
+        expect(run.style.whiteSpace).toBe(/[0-9٠-٩]/u.test(reading.textContent) ? "pre-wrap" : "");
     const original = JSON.parse(gunzipSync(fs.readFileSync(`docs/learning/assets/${resource.pack.path}`)));
     const snapshot = JSON.stringify(original);
     const { applyLearningReadingCorrections } = loadTypeScriptModule("src/app/learning/readingCorrections.ts");
@@ -92,37 +116,65 @@ describe("Arabic PDF and digital-reader correction parity", () => {
   it("keeps Wird callouts beside their own reading instead of splitting later supplications", async () => {
     const resource = arabicPdfResources().find((resource) => resource.id === "al-wird-an-nabawi");
     const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
-    const reward = document.querySelector('.page[data-source-page="37"] aside.source-note-virtue');
-    expect(reward.previousElementSibling.textContent).toContain("فَحَدَّثَنِيهِ");
+    const reward = [...document.querySelectorAll("aside.source-note-virtue")].find((note) =>
+      note.textContent.includes("كَفَتَاهُ"),
+    );
+    const flow = [...document.querySelectorAll(".book-flow > *")];
+    expect(flow[flow.indexOf(reward) - 1].textContent).toContain("فَحَدَّثَنِيهِ");
     expect(reward.nextElementSibling.textContent).toContain("إِصْرًا");
     const travel = document.querySelector('.page[data-source-page="125"] aside.source-note-repeat');
     expect(travel.nextElementSibling.textContent).toContain("قَالَ ابْنُ جُرَيْجٍ");
-    const repentance = document.querySelector('.page[data-source-page="32"] aside.source-note-repeat');
-    expect(repentance.nextElementSibling.textContent).toContain("فَالْوِرْدُ النَّبَوِيُّ");
-    expect(repentance.parentElement.lastElementChild.textContent).toContain("رَبِّ");
+    const repentance = [...document.querySelectorAll("aside.source-note-repeat")].find((note) =>
+      note.textContent.includes("مِائَةَ مَرَّةٍ"),
+    );
+    expect(repentance.previousElementSibling.textContent).toContain("لَيُغَانُ");
+    const recommendation = [...document.querySelectorAll(".publication-dua-card")].find((card) =>
+      card.textContent.includes("ويقترح المصنف"),
+    );
+    expect(recommendation.textContent).toContain("وهذا تطبيقه العملي");
+    expect(recommendation.textContent).toContain("أَوْ غَيْرِهَا مِنْ صِيَغِ الاسْتِغْفَارِ");
+    expect(recommendation.dataset.readingSurface).toBe("false");
+    const repentanceReading = [...document.querySelectorAll(".publication-dua-card")].find((card) =>
+      card.textContent.includes("لَيُغَانُ"),
+    );
+    expect(repentanceReading.textContent).toContain("تُوبُوا إِلَى اللَّهِ");
+  });
+
+  it.each(["al-mukhtar", "al-wird-an-nabawi"])("reserves visible surfaces for authored readings in %s", async (id) => {
+    const resource = arabicPdfResources().find((resource) => resource.id === id);
+    const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
+    expect(document.body.dataset.devotionalPublication).toBe("true");
+    expect(document.querySelectorAll('[data-reading-surface="false"]').length).toBeGreaterThan(0);
+    for (const card of document.querySelectorAll('[data-reading-surface="true"]')) {
+      expect(
+        Boolean(card.dataset.recitationNumber || card.querySelector(".quran-quote") || card.textContent.includes("«")),
+      ).toBe(true);
+      expect(card.dataset.completeReading).toBe("true");
+      expect(card.querySelector(".corrected-source-references")).toBeNull();
+    }
   });
 
   it("places Mukhtar editorial notes after the completed numbered reading", async () => {
     const resource = arabicPdfResources().find((resource) => resource.id === "al-mukhtar");
     const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
     const opening = document.querySelector('.page[data-source-page="47"] .dua-card[data-recitation-number="165"]');
-    expect(opening.nextElementSibling).toBeNull();
-    const completed = document.querySelector('.page[data-source-page="48"] .dua-card');
+    const completed = opening;
     expect(completed.textContent.normalize("NFC")).toContain("ثُمَّ أَرْضِنِي بِهِ".normalize("NFC"));
     expect(completed.nextElementSibling.dataset.sourceNote).toBe("istikhara-restore-complete-bukhari");
     expect(document.querySelectorAll('[data-source-note="istikhara-restore-complete-bukhari"]')).toHaveLength(1);
     const groups = new Map(),
       lastCards = new Map();
-    let number;
     for (const card of document.querySelectorAll(".dua-card")) {
-      number = card.dataset.recitationNumber ?? number;
+      const number = card.dataset.recitationNumber;
+      if (!number) continue;
       groups.set(card, number);
       lastCards.set(number, card);
     }
     for (const note of document.querySelectorAll("[data-source-note]")) {
       let preceding = note.previousElementSibling;
       while (preceding && !preceding.matches(".dua-card")) preceding = preceding.previousElementSibling;
-      if (preceding) expect(note.compareDocumentPosition(lastCards.get(groups.get(preceding))) & 4).toBe(0);
+      if (preceding?.dataset.recitationNumber)
+        expect(note.compareDocumentPosition(lastCards.get(groups.get(preceding))) & 4).toBe(0);
     }
   });
 
@@ -135,10 +187,30 @@ describe("Arabic PDF and digital-reader correction parity", () => {
       ["wird-leaving-home-identified-routes", 55, 56],
       ["wird-mosque-narrator-alternative", 61, 62],
     ]) {
-      expect(document.querySelector(`.page[data-source-page="${start}"] [data-source-note="${id}"]`)).toBeNull();
-      expect(
-        document.querySelector(`.page[data-source-page="${end}"] .book-flow p`).nextElementSibling.dataset.sourceNote,
-      ).toBe(id);
+      const note = document.querySelector(`[data-source-note="${id}"]`);
+      let card = note.previousElementSibling;
+      while (card && !card.matches(".publication-dua-card")) card = card.previousElementSibling;
+      expect(card).toBeTruthy();
+      expect(Number(card.dataset.sourceStart)).toBeLessThanOrEqual(start);
+      expect(Number(card.dataset.sourceEnd)).toBeGreaterThanOrEqual(end);
+      expect(card.contains(note)).toBe(false);
+    }
+  });
+
+  it("keeps the funeral prayer and Quran continuations inside their complete reading groups", async () => {
+    const resource = arabicPdfResources().find((resource) => resource.id === "al-wird-an-nabawi");
+    const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
+    for (const [start, end] of [
+      [36, 37],
+      [96, 97],
+      [129, 130],
+    ]) {
+      const reading = document.querySelector(`[data-source-start="${start}"][data-source-end="${end}"]`);
+      expect(reading).toBeTruthy();
+      expect(reading.dataset.completeReading).toBe("true");
+      expect(reading.querySelector(`[data-original-source-page="${end}"]`)).toBeTruthy();
+      expect(reading.querySelector(".source-note,.corrected-source-references")).toBeNull();
+      if (start !== 129) expect(reading.querySelectorAll(".quran-quote").length).toBeGreaterThanOrEqual(2);
     }
   });
 

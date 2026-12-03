@@ -2591,9 +2591,9 @@
       "nodePath": [4, 1, 1, 1, 3, 0],
       "before": " أخرجه أبو داود. وأخرجه النسائي دون قوله «حين يمسي..» وصححه ابن حبان والضياء من حديث ابن عنبسة عن ابن عباس. ",
       "beforeSha256": "1deb3095116140e272391273c9b341c28226a150f9bc8394a69be8d776cd9c92",
-      "after": " أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وينسب المصنف تصحيحه إلى ابن حبان والضياء من طريق ابن عنبسة عن ابن عباس؛ ويظل تحقيق هذا العزو منفصلًا. ",
+      "after": " أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وأورده ابن حبان في صحيحه ٨٦١ والضياء في المختارة ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس، مقابل ابن غنام في طريق أبي داود؛ ولا يدل الإدراج على اتفاق النقاد أو زوال اختلاف اسم الراوي. ",
       "sourceNoteId": "wird-thanksgiving-intact-route",
-      "sourceIds": ["abudawud:5073", "nasai-kubra:9835"],
+      "sourceIds": ["abudawud:5073", "nasai-kubra:9835", "ibnhibban:861", "diya:128"],
       "editorialQualification": {
         "sourceEvidence": [
           {
@@ -2603,6 +2603,14 @@
           {
             "sourceId": "nasai-kubra:9835",
             "sourceArabicSha256": "390cd0f74c571c97f9f57289d19cd82612635503003d4a1c99008dd85f6ddd96"
+          },
+          {
+            "sourceId": "ibnhibban:861",
+            "sourceArabicSha256": "61891110065630f8ab34141de869ec103bfcbaa555dc91aef2a6f21078c01086"
+          },
+          {
+            "sourceId": "diya:128",
+            "sourceArabicSha256": "c4d0ddb27c6dfe6ddcd9cf9fa990450a764b01da77b99b1b7a999b2e1a8d328f"
           }
         ],
         "quotationReadings": []
@@ -3633,6 +3641,84 @@
           {
             "sourceId": "muslim:1218a",
             "sourceArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "wird-forgiveness-compiler-recommendation/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-32",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 11, 0],
+      "before": " فَالْوِرْدُ النَّبَوِيُّ: أَنْ يُقَالَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ: ",
+      "beforeSha256": "fbd0b670a0ebe20d3043c9f2f945a210d3050214195ea3724c7849171ac9d2f1",
+      "after": " ويقترح المصنف للاستغفار اليومي اختيار إحدى الصيغ الآتية وقولها مائة مرة؛ وهذا تطبيقه العملي، لا سرد جميع هذه الصيغ في لفظ روايتي مسلم: ",
+      "sourceNoteId": "wird-forgiveness-compiler-recommendation",
+      "sourceIds": ["muslim:2702a", "muslim:2702b"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "muslim:2702a",
+            "sourceArabicSha256": "0de4f2fd178dbe24f0e00aced27bd979814d42ab7e4ae0e95765003a470f4818"
+          },
+          {
+            "sourceId": "muslim:2702b",
+            "sourceArabicSha256": "bfbfb58012e0260f090216640f4135bd8f4d8ac64398507784e544802df8773a"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "wird-funeral-servant-critical-assessments/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-130",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 3, 0],
+      "before": " عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ، عَنْ يَزِيدَ بْنِ عَبْدِ اللَّهِ بْنِ رُكَانَةَ بْنِ الْمُطَّلِبِ، قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَامَ لِلْجِنَازَةِ لِيُصَلِّيَ عَلَيْهَا قَالَ: «اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ». أخرجه الحاكم. ",
+      "beforeSha256": "17821c0f106d0be9a55cca6f1f7a494610ab078608437b36824db8a56b839d59",
+      "after": " عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ، عَنْ يَزِيدَ بْنِ عَبْدِ اللَّهِ بْنِ رُكَانَةَ بْنِ الْمُطَّلِبِ، قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَامَ لِلْجِنَازَةِ لِيُصَلِّيَ عَلَيْهَا قَالَ: «اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ». أخرجه الحاكم في المستدرك ١٣٢٨ وصحح إسناده. وفي العلل لابن أبي حاتم ٤٧٢ نقد أبي حاتم لطريق الحسين بن زيد عن جعفر عن أبيه عن يزيد بن ركانة؛ وسياق الحاكم يسميه يزيد بن عبد الله بن ركانة. يذكر الحكم منسوبًا إلى صاحبه، مع حفظ اختلاف اسم الراوي. ",
+      "sourceNoteId": "wird-funeral-servant-critical-assessments",
+      "sourceIds": ["hakim:1328", "ilal:472"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "hakim:1328",
+            "sourceArabicSha256": "ed4eb258134d7f53b411f8f97453868c69efdcbd793097e9613a7a3e12fb3deb"
+          },
+          {
+            "sourceId": "ilal:472",
+            "sourceArabicSha256": "c26e6a4974e5fc15ffce4b27947f513f9108004257025d8dde18a00477e817ae"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "hakim:1328",
+            "text": "اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ",
+            "preservedTextSha256": "d6e12b894cdd35ea77d470c24b13b80ad56278a45fe12ccff62e9666d1f5769a",
+            "sourceExcerpt": "اللهم عبدك، وابن أمتك احتاج إلى رحمتك، وأنت غني عن عذابه إن كان محسنا ‌فزد ‌في ‌إحسانه، وإن كان مسيئا فتجاوز عنه"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wird-tenfold-bukhari-wording/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-96",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 13, 0],
+      "before": "متفق عليه.",
+      "beforeSha256": "fa94b8bd02dfdc70887aae182716e321a10fd2b008ced31bf354661f7aa89a01",
+      "after": "أخرجه البخاري ٦٣٢٩ بهذا العدد؛ ولمسلم في الحديث ٥٩٥ روايتان بأعداد مختلفة.",
+      "sourceNoteId": "wird-tenfold-bukhari-wording",
+      "sourceIds": ["bukhari:6329"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:6329",
+            "sourceArabicSha256": "660d8887a47755a2227ec336fd476e63b348c80a5502dbc8002a5d4e46545263"
           }
         ],
         "quotationReadings": []

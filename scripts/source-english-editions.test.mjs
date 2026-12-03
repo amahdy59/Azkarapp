@@ -105,6 +105,26 @@ describe("complete source English reading editions", () => {
       expect(() => correctedEnglishDraft(draft, copy)).toThrow();
     }
   });
+  it("corrects one exactly bound list item while retaining all neighbouring formulas and original authoring", () => {
+    const draft = JSON.parse(fs.readFileSync("docs/learning/source-editions/al-wird-an-nabawi-english-draft.json"));
+    const before = JSON.stringify(draft);
+    const change = JSON.parse(fs.readFileSync(englishReadingCorrectionsPath)).changes.find(
+      (item) => item.id === "english-wird-tenfold-bukhari-wording",
+    );
+    const original = draft.pages.find((page) => page.sourcePage === 96).blocks[1].items;
+    const corrected = correctedEnglishDraft(draft, [change]);
+    const items = corrected.pages.find((page) => page.sourcePage === 96).blocks[1].items;
+    expect(items).toEqual(original.map((item, index) => (index === 2 ? change.after : item)));
+    expect(items[2]).toContain("Bukhari 6329");
+    expect(items[2]).toContain("different counts");
+    expect(JSON.stringify(draft)).toBe(before);
+    for (const item of [-1, 0, 100, 2.5, "2", undefined]) {
+      expect(() => correctedEnglishDraft(draft, [{ ...change, item }])).toThrow();
+    }
+    expect(() => correctedEnglishDraft(draft, [{ ...change, block: 0 }])).toThrow();
+    expect(() => correctedEnglishDraft(draft, [{ ...change, beforeSha256: "changed" }])).toThrow();
+    expect(() => correctedEnglishDraft(draft, [change, change])).toThrow();
+  });
   it("carries complete corrected prayer wording and separate routes into English without unsupported counts", () => {
     const mukhtar = compileSourceEnglishEdition(sourceEnglishDefinitions[0]);
     const item = (number) =>
@@ -141,7 +161,7 @@ describe("complete source English reading editions", () => {
     expect(witnessing).toContain("without specifying the half and three-quarter rewards");
     const thanksgiving = wird.readingDraft.pages.find((page) => page.sourcePage === 23).blocks[0].text;
     expect(thanksgiving).not.toContain("or to any of Your creation this morning");
-    expect(thanksgiving).toContain("Ibn Hibban and al-Diya; verification of that attribution remains separate");
+    expect(thanksgiving).toContain("continuous numbering 4001");
     expect(wird.readingDraft.pages.find((page) => page.sourcePage === 118).blocks[3].text).toBe(
       "” Narrated by Muslim.",
     );
