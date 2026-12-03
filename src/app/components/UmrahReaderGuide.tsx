@@ -1,3 +1,4 @@
+import { ChevronDown } from "./icons";
 import { learningT } from "../i18n/learning";
 import { umrahSections, umrahOriginalPageUrl, umrahPageReferences } from "../learning/umrahReader";
 import type { LearningLanguage } from "../learning/types";
@@ -30,9 +31,7 @@ export function UmrahReaderGuide({
             <small>{learningT(language, "umrahCurrentSection")}</small>
             <b>{learningT(language, section.label)}</b>
           </span>
-          <span className="learn-guide-disclosure" aria-hidden="true">
-            +
-          </span>
+          <ChevronDown className="learn-guide-disclosure" aria-hidden="true" />
         </summary>
         <nav aria-label={learningT(language, "umrahBookGuide")}>
           <ol>
