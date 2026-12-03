@@ -40,7 +40,92 @@ const node = (tag, children, extra = {}) => ({
 const textOf = (value) => (typeof value === "string" ? value : value.children.map(textOf).join(" "));
 const clean = (value) => value.replace(/\s+/gu, " ").trim();
 export const sourceEnglishNotice =
-  "Complete English translation of the original source. The compiler’s wording, selected rulings and named assessments are preserved. Source differences are annotated. This comparison edition is distinct from the corrected Arabic reading; independent language and religious review remain pending.";
+  "English reading based on the complete original source, with explicitly identified source-supported corrections. The original-source translation is preserved separately. Compiler rulings and named assessments remain attributed; independent language and religious review remain pending.";
+
+export const englishReadingCorrectionsPath = "docs/learning/source-editions/english-reading-corrections.json";
+
+function correctionReferences(change) {
+  const registry = new Map(Object.entries(read("docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json")));
+  for (const file of [
+    "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+    "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+    "docs/learning/audit/original-source-excerpts-2026-11-30.json",
+  ])
+    for (const source of read(file).records) registry.set(source.id, source);
+  const notes = read("src/app/learning/sourceNotes.json");
+  return change.sourceIds.map((id) => {
+    const source = registry.get(id);
+    const reference = notes.flatMap((note) => note.references).find((item) => item.url === source?.url);
+    if (!source || !reference) throw Error(`Missing English correction reference: ${change.id}`);
+    return { id, ...reference };
+  });
+}
+
+/** Correct a derived reading only after exact original-English and Arabic-source bindings agree. */
+export function correctedEnglishDraft(original, changes = read(englishReadingCorrectionsPath).changes) {
+  const draft = globalThis.structuredClone(original);
+  const arabic = read("src/app/learning/readingCorrections.json").changes;
+  const targets = new Set();
+  for (const change of changes.filter((change) => change.resourceId === original.resourceId)) {
+    const key = `${change.sourcePage}:${change.block}`;
+    const block = draft.pages.find((page) => page.sourcePage === change.sourcePage)?.blocks[change.block];
+    if (
+      targets.has(key) ||
+      !block ||
+      block.type !== "paragraph" ||
+      block.text !== change.before ||
+      sourceEnglishHash(block.text) !== change.beforeSha256 ||
+      !change.after?.trim()
+    )
+      throw Error(`Stale or duplicate English reading correction: ${change.id}`);
+    if (!change.arabicCorrectionIds?.length || !change.sourceIds?.length)
+      throw Error(`Missing matching Arabic correction: ${change.id}`);
+    const sources = new Set();
+    for (const id of change.arabicCorrectionIds) {
+      const edits = arabic.filter(
+        (edit) => edit.resourceId === change.resourceId && (edit.id === id || edit.sourceNoteId === id),
+      );
+      if (
+        !edits.length ||
+        !edits.every(
+          (edit) =>
+            edit.resourceId === change.resourceId && change.sourceIds.some((source) => edit.sourceIds.includes(source)),
+        )
+      )
+        throw Error(`Missing matching Arabic correction: ${change.id}`);
+      for (const edit of edits) for (const source of edit.sourceIds) sources.add(source);
+    }
+    if (!change.sourceIds.every((id) => sources.has(id)))
+      throw Error(`Mismatched English correction source: ${change.id}`);
+    correctionReferences(change);
+    if (change.annotationAfter) {
+      const target = original.pages.find((page) => page.sourcePage === change.annotationAfter.sourcePage)?.blocks[
+        change.annotationAfter.block
+      ];
+      if (
+        !target ||
+        target.type !== "paragraph" ||
+        target.text !== change.annotationAfter.before ||
+        sourceEnglishHash(target.text) !== change.annotationAfter.beforeSha256 ||
+        change.annotationAfter.sourcePage < change.sourcePage ||
+        (change.annotationAfter.sourcePage === change.sourcePage && change.annotationAfter.block < change.block)
+      )
+        throw Error(`Stale English annotation continuation: ${change.id}`);
+    }
+    targets.add(key);
+    block.text = change.after;
+    if (change.translationNote) {
+      if (
+        block.translationNote !== change.translationNote.before ||
+        sourceEnglishHash(block.translationNote) !== change.translationNote.beforeSha256 ||
+        !change.translationNote.after?.trim()
+      )
+        throw Error(`Stale English translation note: ${change.id}`);
+      block.translationNote = change.translationNote.after;
+    }
+  }
+  return draft;
+}
 
 /** Convert only validated authoring into the existing safe, offline reader schema. */
 export function compileSourceEnglishEdition(definition) {
@@ -52,6 +137,10 @@ export function compileSourceEnglishEdition(definition) {
       ? validateFullUmrahEnglish(draft, read(fullArabicSourcePath))
       : validateOriginalEnglishDraft(draft);
   if (report.missingPages.length || draft.pages.length !== definition.pages) throw Error("Incomplete English edition");
+  const readingDraft = correctedEnglishDraft(draft);
+  const readingChanges = read(englishReadingCorrectionsPath).changes.filter(
+    (change) => change.resourceId === definition.id,
+  );
   const fullRuntime = read("docs/learning/source-editions/umrah-full-runtime.json");
   const sourcePack =
     definition.id === "dalil-al-mutamir-full"
@@ -61,7 +150,50 @@ export function compileSourceEnglishEdition(definition) {
     typeof item === "string" ? [] : [...(item.tag === "img" ? [item] : []), ...item.children.flatMap(findImages)];
   const images = [];
   const contents = [];
-  const units = draft.pages.map((page) => {
+  const numberedEnds = new Map();
+  for (const page of readingDraft.pages)
+    for (const [block, value] of page.blocks.entries())
+      if (value.number) numberedEnds.set(value.number, { sourcePage: page.sourcePage, block });
+  const annotations = new Map();
+  const annotationPlacements = [];
+  for (const page of readingDraft.pages) {
+    for (const [index, block] of page.blocks.entries()) {
+      const correction = readingChanges.find(
+        (change) => change.sourcePage === page.sourcePage && change.block === index,
+      );
+      const target = correction?.annotationAfter ??
+        numberedEnds.get(block.number) ?? { sourcePage: page.sourcePage, block: index };
+      const key = `${target.sourcePage}:${target.block}`;
+      const notes = annotations.get(key) ?? [];
+      if (block.translationNote) notes.push(node("aside", block.translationNote, { className: "note" }));
+      if (correction)
+        notes.push(
+          node(
+            "aside",
+            [
+              node("p", correction.explanation),
+              ...correctionReferences(correction).map((reference) =>
+                node("p", node("a", `${reference.collection.en} ${reference.number}`, { href: reference.url })),
+              ),
+            ],
+            { className: "note" },
+          ),
+        );
+      if (block.translationNote || correction) {
+        annotationPlacements.push({
+          sourcePage: page.sourcePage,
+          block: index,
+          afterSourcePage: target.sourcePage,
+          afterBlock: target.block,
+        });
+        // Several exact edits can repair one numbered reading across source
+        // pages. Keep one copy of an identical explanation at its common end;
+        // notes at another reading/destination remain independent.
+        annotations.set(key, [...new Map(notes.map((note) => [JSON.stringify(note), note])).values()]);
+      }
+    }
+  }
+  const units = readingDraft.pages.map((page) => {
     const pageTitle = page.blocks.find((block) => block.type === "heading")?.text ?? `Original page ${page.sourcePage}`;
     const nodes = [];
     if (page.sourcePage === 1) nodes.push(node("aside", sourceEnglishNotice, { className: "note" }));
@@ -151,7 +283,7 @@ export function compileSourceEnglishEdition(definition) {
             { className: "quran" },
           ),
         );
-      if (block.translationNote) parts.push(node("aside", block.translationNote, { className: "note" }));
+      parts.push(...(annotations.get(`${page.sourcePage}:${index}`) ?? []));
       nodes.push(node("section", parts));
     }
     const originals =
@@ -181,7 +313,7 @@ export function compileSourceEnglishEdition(definition) {
   // RFC 1952 OS=255 (unknown): zlib otherwise emits the host OS here, making
   // identical publication text acquire different addressed hashes in CI.
   bytes[9] = 255;
-  return { definition, file, draft, report, pack, images, bytes };
+  return { definition, file, draft, readingDraft, readingChanges, annotationPlacements, report, pack, images, bytes };
 }
 
 const escape = (value) =>
@@ -204,6 +336,7 @@ export function sourceEnglishHtml(edition, appearance = "light") {
       item.dir ? `dir="${item.dir}"` : "",
       item.className ? `class="${item.className}"` : "",
       item.target ? `href="#${escape(item.target)}"` : "",
+      item.href ? `href="${escape(item.href)}"` : "",
     ]
       .filter(Boolean)
       .join(" ");

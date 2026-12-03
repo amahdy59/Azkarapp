@@ -22,8 +22,10 @@ import type { AppLanguage } from "../types";
 import "../components/worship.css";
 import { artworkForStage, worshipArtworkUrl } from "../learning/worshipArtwork";
 import { WorshipUnavailableScreen } from "./WorshipUnavailableScreen";
+import { isCurriculumStage } from "../learning/worshipCurriculumIdentity";
+import { WorshipCurriculumScreen } from "./WorshipCurriculumScreen";
 
-interface Props {
+export interface WorshipGuideProps {
   guide: WorshipGuideId;
   stageId?: string;
   language: AppLanguage;
@@ -34,8 +36,9 @@ interface Props {
   audioController?: AudioController | null;
   requestAudioModule?: () => void;
 }
-export function WorshipGuideScreen(props: Props) {
+export function WorshipGuideScreen(props: WorshipGuideProps) {
   if (!worshipReviewAvailable()) return <WorshipUnavailableScreen {...props} />;
+  if (isCurriculumStage(props.guide, props.stageId)) return <WorshipCurriculumScreen {...props} />;
   return <WorshipGuide {...props} />;
 }
 function WorshipGuide({
@@ -48,7 +51,7 @@ function WorshipGuide({
   onBack,
   audioController,
   requestAudioModule,
-}: Props) {
+}: WorshipGuideProps) {
   const stages = worshipStages(guide);
   const initial = useRef(stageId ?? readLearningState()[guideStateId(guide)]?.position?.unitId);
   const stage = stages.find((item) => item.id === (stageId ?? initial.current)) ?? stages[0]!;

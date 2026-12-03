@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "method": "Official named-author pages directly opened and read. A fingerprint identifies the retrieved display; lesson text paraphrases the supported practical choice with explicit attribution. No consensus or independent scholarly acceptance is inferred.",
+  "records": [
+    {
+      "id": "ibnbaz:wudu-guide",
+      "url": "https://binbaz.org.sa/fatwas/4022/بيان-كيفية-الوضوء-والصلاة",
+      "title": "بيان كيفية الوضوء والصلاة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "74aa0cc986ebfd6e370139b92bef32e3087fb8ca2257f0cc6793af365bd955b2"
+    },
+    {
+      "id": "ibnbaz:tayammum",
+      "url": "https://binbaz.org.sa/fatwas/15967/كيفية-التيمم",
+      "title": "كيفية التيمم",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "ac8e998cf02affef4e5957551e3b972c45872e53e8d9e5880bcc457a912d2428"
+    },
+    {
+      "id": "ibnbaz:ghusl",
+      "url": "https://binbaz.org.sa/fatwas/30962/ما-صفة-الغسل-من-الجنابة-والحيض-والنفاس",
+      "title": "ما صفة الغسل من الجنابة والحيض والنفاس؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "e3ec2775cf84123581c153eed9012c802857e9b8937a407f0795d2dacfec1889"
+    },
+    {
+      "id": "ibnbaz:nullifiers",
+      "url": "https://binbaz.org.sa/audios/326/ابواب-نواقض-الوضوء",
+      "title": "أبواب نواقض الوضوء",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "cca6e3714f55b49a7c58cf77ffafce87abdf8b1ebb489d40ce5c42d45091ef56"
+    },
+    {
+      "id": "ibnbaz:khuff-start",
+      "url": "https://binbaz.org.sa/fatwas/12763/وقت-بدء-المسح-على-الخفين",
+      "title": "وقت بدء المسح على الخفين",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "8d546b6e863942d1cfd2e59bbac28893ce3d1ab286b13559cc42656edbd2d90e"
+    },
+    {
+      "id": "ibnbaz:dressing",
+      "url": "https://binbaz.org.sa/fatwas/22605/هل-يجزى-المسح-على-الجبيرة-دون-تيمم",
+      "title": "هل يجزئ المسح على الجبيرة دون تيمّم؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "d2b485e07c562f22bff50eec83ef61d28726c6d3aa88536c887ac64712ec67ea"
+    },
+    {
+      "id": "ibnbaz:chronic",
+      "url": "https://binbaz.org.sa/fatwas/9019/كيف-يصلي-من-به-سلس-البول",
+      "title": "كيف يصلي من به سلس البول؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "66e5a68bd341ab114f5ab324e0dd26420dede48546e20773c717300fcd5e0dc1"
+    },
+    {
+      "id": "ibnbaz:pillars",
+      "url": "https://binbaz.org.sa/audios/3006/كتاب-شروط-الصلاة-وواجباتها-واركانها-تعليق-الشيخ-عبدالعزيز-بن-باز-رحمه-الله",
+      "title": "كتاب شروط الصلاة وواجباتها وأركانها تعليق الشيخ عبدالعزيز بن باز رحمه الله",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "36c1bb5d7acbff7b5159913fa7363958524b319f2360784493d2186eec500970"
+    },
+    {
+      "id": "ibnbaz:late",
+      "url": "https://binbaz.org.sa/fatwas/4185/ما-يشرع-للمسبوق-ان-يفعله-اذا-ادرك-الامام-راكعا",
+      "title": "ما يشرع للمسبوق أن يفعله إذا أدرك الإمام راكعًا",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "6197babd31125707b5365776444281f614ad34b4da11890cec2636a4d5215da6"
+    },
+    {
+      "id": "ibnbaz:travel",
+      "url": "https://binbaz.org.sa/fatwas/15019/مشروعية-الجمع-والقصر-للمسافر-وحد-مسافة-السفر",
+      "title": "مشروعية الجمع والقصر للمسافر وحد مسافة السفر",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "0d5f3ad65f189641d3bb4d6f91972af8c366503760359ad8f0adfa4f0e09d480"
+    },
+    {
+      "id": "ibnbaz:ill-cleanliness",
+      "url": "https://binbaz.org.sa/fatwas/9367/حكم-صلاة-المريض-في-ملابس-غير-طاهرة",
+      "title": "حكم صلاة المريض في ملابس غير طاهرة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "18c2b3eb43b737d6879732ed0326e54f393507567f4dde58ff262eee1f315354"
+    },
+    {
+      "id": "ibnbaz:sahw",
+      "url": "https://binbaz.org.sa/fatwas/14660/احوال-سجود-السهو",
+      "title": "أحوال سجود السهو",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "2cdd46f6a3c7f398dac4aea28407c643e4f7c506e6a48e4a691d6982d3b35eb8"
+    },
+    {
+      "id": "ibnbaz:funeral",
+      "url": "https://binbaz.org.sa/fatwas/8406/ما-كيفية-الصلاة-على-الميت-وهل-تشترط-لها-الطهارة",
+      "title": "ما كيفية الصلاة على الميت؟ وهل تشترط لها الطهارة؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "ca6442219a5ebbdfc02c706e96ec46abb03b48f107c8fdf73e5fd1e4953ab760"
+    },
+    {
+      "id": "ibnbaz:friday",
+      "url": "https://binbaz.org.sa/fatwas/5101/لم-يدرك-من-الجمعة-الا-السجود",
+      "title": "لم يدرك من الجمعة إلا السجود",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "4e33ea93441ff2bf62a8e70f8ee4380ecab133162c516a3a33c579e073ad8a5c"
+    },
+    {
+      "id": "ibnbaz:eclipse",
+      "url": "https://binbaz.org.sa/fatwas/31286/هل-ورد-التنويع-في-صفة-صلاة-الكسوف",
+      "title": "هل ورد التنويع في صفة صلاة الكسوف؟ - موقع الشيخ ابن باز",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "ef53acf7208d6f82fe428bdf45eb2f41b932fb45ce6517b068aea81e1a95c974"
+    },
+    {
+      "id": "ibnbaz:aircraft",
+      "url": "https://binbaz.org.sa/fatwas/4040/كيف-يودي-المسلم-الصلاة-في-الطاىرة",
+      "title": "كيف يؤدي المسلم الصلاة في الطائرة؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "4d1f49dd325284071c601cccc30fb1126a7b30b9e74f79230eea802dd0b051ed"
+    },
+    {
+      "id": "ibnbaz:traveller-imam",
+      "url": "https://binbaz.org.sa/fatwas/5017/جواز-صلاة-المسافر-خلف-المقيم-والعكس",
+      "title": "جواز صلاة المسافر خلف المقيم والعكس",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "b8a8c52de2ab5f02f85838b2c49bb4cc579ea346312b3951de52d5dac9f5efb3"
+    },
+    {
+      "id": "ibnbaz:rain-prayer",
+      "url": "https://binbaz.org.sa/fatwas/16441/صفة-صلاة-الاستسقاء",
+      "title": "صفة صلاة الاستسقاء",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "fd5b25c77318c3dca5b89a3e3bf86f80918000fb2614edfeb36b9562952e1aa4"
+    },
+    {
+      "id": "ibnbaz:follower-fatihah",
+      "url": "https://binbaz.org.sa/fatwas/13109/حكم-قراءة-الفاتحة-للماموم-في-الصلاة-الجهرية",
+      "title": "حكم قراءة الفاتحة للمأموم في الصلاة الجهرية",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "536140e56c53b821be86128e4dcdf4ba4fe48897bb8c5ed19caa678ea575a448"
+    },
+    {
+      "id": "ibnbaz:water",
+      "url": "https://binbaz.org.sa/fatwas/9445/حكم-الوضوء-بماء-تغيرت-احد-اوصافه",
+      "title": "حكم الوضوء بماء تغيرت أحد أوصافه",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "8855ec31a30a7ab133875d640e8734a0bdbd369710fd847ee43d018ac2956466"
+    },
+    {
+      "id": "ibnbaz:ill-gestures",
+      "url": "https://binbaz.org.sa/fatwas/8961/صفة-صلاة-المريض-الذي-لا-يستطيع-السجود",
+      "title": "صفة صلاة المريض الذي لا يستطيع السجود",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "c37197a9e0cd44493acb841570cce7076e5595df3341b33a19c8df048b882f64"
+    },
+    {
+      "id": "ibnbaz:menstruation-makeup",
+      "url": "https://binbaz.org.sa/fatwas/9732/حكم-قضاء-الحاىض-والنفساء-للصوم-والصلاة",
+      "title": "حكم قضاء الحائض والنفساء للصوم والصلاة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "1616b9695517624affb81c90b46626946c2d0ee2210907c122fe6d03961becc5"
+    },
+    {
+      "id": "ibnbaz:postnatal",
+      "url": "https://binbaz.org.sa/fatwas/3846/حكم-نفساء-لا-تصلي-ولا-تصوم-الا-بعد-الاربعين-وقد-طهرت",
+      "title": "حكم نفساء لا تصلي ولا تصوم إلا بعد الأربعين وقد طهرت",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "8945e5f33c5e4a81ac8f3958351da3004ea3607fe55c9a9198997a07dae38e43"
+    },
+    {
+      "id": "ibnbaz:khuff-conditions",
+      "url": "https://binbaz.org.sa/fatwas/12430/شروط-المسح-على-الخفين-او-الجوربين",
+      "title": "شروط المسح على الخفين أو الجوربين",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "a63f6267894a5c04d7ee7858f834ae2a5c9288434f4c295a265fde06bee73dc6"
+    },
+    {
+      "id": "ibnbaz:wound-method",
+      "url": "https://binbaz.org.sa/fatwas/8441/كيفية-وضوء-الممنوع-من-استعمال-الماء-وصاحب-الجبيرة",
+      "title": "كيفية وضوء الممنوع من استعمال الماء وصاحب الجبيرة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "8332fc3c70eb6b5e65b673e7c19066a2fd756c9c763320768bc15c5e8652f3d0"
+    },
+    {
+      "id": "ibnbaz:covering",
+      "url": "https://binbaz.org.sa/fatwas/4002/حكم-الصلاة-في-الثياب-الخفيفة-التي-لا-تستر-العورة",
+      "title": "حكم الصلاة في الثياب الخفيفة التي لا تستر العورة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "a07017e5d139a5a37950ff7213e6472f428e87425c168e50c366cad049fe5d00"
+    },
+    {
+      "id": "ibnbaz:seated-imam",
+      "url": "https://binbaz.org.sa/fatwas/23729/حكم-المامومين-اذا-صلى-الامام-جالسا",
+      "title": "حكم المأمومين إذا صلى الإمام جالسًا",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "884baa492a2c0c428955d292769f25fe0e8df833e8ac6de3c759e21ce9ac65bc"
+    },
+    {
+      "id": "ibnbaz:late-order",
+      "url": "https://binbaz.org.sa/fatwas/4171/ما-ادركه-المسبوق-من-الصلاة-يعتبر-اول-صلاته",
+      "title": "ما أدركه المسبوق من الصلاة يعتبر أول صلاته",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "046c986790f956fda635d22e067c81314e5b139bddc131b337de402f6bd31143"
+    },
+    {
+      "id": "ibnbaz:combining",
+      "url": "https://binbaz.org.sa/fatwas/9192/احكام-الجمع-والقصر-في-السفر",
+      "title": "أحكام الجمع والقصر في السفر",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "84544b0807afcfec05f191c8a2fa2283d329432c7314cb983bf14590f9f113ec"
+    },
+    {
+      "id": "ibnbaz:missed",
+      "url": "https://binbaz.org.sa/fatwas/3906/هل-يجب-قضاء-الصلوات-الفاىتة",
+      "title": "هل يجب قضاء الصلوات الفائتة؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "99cd772435d5fec141f782f87582de7a2f061b2dbcf6c55d478eb48bb2d1c7d0"
+    },
+    {
+      "id": "ibnbaz:witr-time",
+      "url": "https://binbaz.org.sa/fatwas/3010/هل-صلاة-الوتر-تختلف-عن-صلاة-الليل",
+      "title": "هل صلاة الوتر تختلف عن صلاة الليل؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "4a85c2c74461aa474102704ce842dfcbe5718d5ae283c7a7bae618b48dfdbd3f"
+    },
+    {
+      "id": "ibnbaz:witr-forms",
+      "url": "https://binbaz.org.sa/fatwas/14936/كيف-نصلي-صلاة-الوتر",
+      "title": "كيف نصلي صلاة الوتر؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "48885ca9e52cfa41b06b06bed2fd18c4731b21c2beb06ec1c434d0c8541d0e94"
+    },
+    {
+      "id": "ibnbaz:qibla",
+      "url": "https://binbaz.org.sa/fatwas/11388/حكم-من-صلى-الى-غير-القبلة-بعد-تحريها",
+      "title": "حكم من صلى إلى غير القبلة بعد تحريها",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "e587e441d6d0c6ffdc089d3784d84230c4c6fc449c0ce85224032ac42fd81dd9"
+    },
+    {
+      "id": "ibnbaz:tilawah-time",
+      "url": "https://binbaz.org.sa/fatwas/10234/سجود-التلاوة-وقت-النهي",
+      "title": "سجود التلاوة وقت النهي",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "f2f28bd8e45c0cda80bba67a506ac8142b3adcc279e31867f7008962e4b2c464"
+    },
+    {
+      "id": "ibnbaz:friday-obligation",
+      "url": "https://binbaz.org.sa/fatwas/5106/الجمعة-ليست-واجبة-على-المراة",
+      "title": "الجمعة ليست واجبة على المرأة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "46fb26dc9bf29f1c9cdcb73fc5dee18084f03eed6d51af0bd79d68be3b72a886"
+    },
+    {
+      "id": "ibnbaz:istijmar",
+      "url": "https://binbaz.org.sa/audios/1312/سنة-الاستنجاء-وكيفيته",
+      "title": "سنة الاستنجاء وكيفيته",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "8ffc043678f0e56e69a89f893595313aa5420b8eebad43179065a502b87f4821"
+    },
+    {
+      "id": "ibnbaz:movement",
+      "url": "https://binbaz.org.sa/fatwas/17580/ما-هي-مكروهات-ومبطلات-الصلاة",
+      "title": "ما هي مكروهات ومبطلات الصلاة؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "ef0e4080f8dbf2a12a188865c77ef2176f86423d76a3c161047eb1c26ba4fbbb"
+    },
+    {
+      "id": "ibnbaz:tilawah",
+      "url": "https://binbaz.org.sa/fatwas/21122/هل-يشرع-التسليم-من-سجود-التلاوة",
+      "title": "هل يُشرع التسليم من سجود التِّلاوة؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "bbae1c7e430af3dcc76d5db8e6dd34b14023e32cc11902b5b22e1d56dbdeaf45"
+    },
+    {
+      "id": "ibnbaz:khuff-start-detail",
+      "url": "https://binbaz.org.sa/fatwas/3665/كيفية-المسح-على-الجوارب-وشروطه",
+      "title": "كيفية المسح على الجوارب وشروطه",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "b5a4dc43c5558a98a955e393b7305aaba5c1df6f017b9e1910c3016490cd8df5"
+    },
+    {
+      "id": "ibnbaz:departure",
+      "url": "https://binbaz.org.sa/fatwas/9947/حكم-الجمع-والقصر-لمن-اراد-السفر-ولا-يزال-في-بلده",
+      "title": "حكم الجمع والقصر لمن أراد السفر ولا يزال في بلده",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "9f96526d141499d40def450da4e7603bb754c46d5a46be42887116caddb2fb8f"
+    },
+    {
+      "id": "ibnbaz:invalidators",
+      "url": "https://binbaz.org.sa/fatwas/15013/هل-تبطل-الصلاة-بعمل-بعض-المحرمات",
+      "title": "هل تبطل الصلاة بعمل بعض المحرمات؟",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "c39680fce0d29b055fd04dee8b873eac5bea686d13f11721bd5c788739ab88bb"
+    },
+    {
+      "id": "fiqh-rakahs",
+      "url": "https://binbaz.org.sa/audios/1233/السنة-ومكانتها-في-التشريع-الاسلامي",
+      "title": "السنة ومكانتها في التشريع الإسلامي",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "2b9bc3d6c847af932a80a083cda294cb908441b2e36489689d4a1886e10f7bb6"
+    },
+    {
+      "id": "ibnbaz:ill-combining",
+      "url": "https://binbaz.org.sa/fatwas/13905/حكم-الجمع-بين-الصلاتين-للمريض",
+      "title": "حكم الجمع بين الصلاتين للمريض",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "d9af8cdc93b64f73f8585f8d361a2cbc43b2789c28bc43bbb9c09481cdac4ba4"
+    },
+    {
+      "id": "ibnbaz:eid",
+      "url": "https://binbaz.org.sa/audios/3254/من-حديث-ان-رسول-الله-كان-يصلي-في-الاضحى-والفطر-ثم-يخطب-بعد-الصلاة",
+      "title": "من حديث أن رسول الله كان يصلي في الأضحى والفطر، ثم يخطب بعد الصلاة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "e57604afd846ff3fd7fb82a3b674ac95c18c77d6823a15a2691521d85dafc61a"
+    },
+    {
+      "id": "ibnbaz:wiping-method",
+      "url": "https://binbaz.org.sa/fatwas/3664/كيفية-المسح-على-الجوربين",
+      "title": "كيفية المسح على الجوربين",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-02",
+      "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
+      "openedDisplaySha256": "bc631e73d28b7f99d3d1d8bb8893d7a433902da789c60339e3bb651682e024b8"
+    }
+  ]
+}

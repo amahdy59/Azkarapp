@@ -1,0 +1,101 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { LearningContent } from "./LearningContent";
+vi.mock("./umrah-learning.css?inline", () => ({ default: ".source-recitation{display:block}" }));
+
+describe("book chapter presentation", () => {
+  it("retains Umrah source geometry and reading styles in an ordinary production build", () => {
+    vi.stubEnv("DEV", false);
+    vi.stubGlobal("__LEARNING_REVIEW__", false);
+    try {
+      const { container } = render(
+        <LearningContent
+          nodes={[
+            {
+              tag: "diagram",
+              diagram: "tawaf-landmarks",
+              label: "Tawaf landmarks",
+              alt: "Source diagram of tawaf landmarks",
+              lang: "en",
+              children: [],
+            },
+          ]}
+          images={{}}
+          linkFor={(id) => id}
+          onNavigate={vi.fn()}
+        />,
+      );
+      expect(container.querySelector('[data-diagram="tawaf-landmarks"]')).not.toBeNull();
+      expect(container.querySelector('[data-diagram="sai"]')).toBeNull();
+      expect(container.querySelector("style")?.textContent).toContain("source-recitation");
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
+  it("renders a reward once beside its complete reading, ahead of the following unfinished prayer", () => {
+    const { container } = render(
+      <LearningContent
+        nodes={[
+          {
+            tag: "div",
+            className: "panel",
+            children: [
+              {
+                tag: "div",
+                className: "text",
+                children: [
+                  { tag: "p", children: ["«مَنْ قَرَأَهُمَا فِي لَيْلَةٍ كَفَتَاهُ»."] },
+                  { tag: "p", children: ["«بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي، وَإِنْ"] },
+                ],
+              },
+              {
+                tag: "aside",
+                className: "note",
+                children: [
+                  { tag: "div", className: "title", children: ["الفضل كما ورد في النص"] },
+                  "مَنْ قَرَأَهُمَا فِي لَيْلَةٍ كَفَتَاهُ",
+                ],
+              },
+            ],
+          },
+        ]}
+        images={{}}
+        linkFor={(id) => id}
+        onNavigate={vi.fn()}
+      />,
+    );
+    const paragraphs = container.querySelectorAll("p");
+    const callout = container.querySelector("aside");
+    expect(container.querySelectorAll("aside")).toHaveLength(1);
+    expect(paragraphs[0].nextElementSibling).toBe(callout);
+    expect(callout?.nextElementSibling).toBe(paragraphs[1]);
+  });
+  it("keeps the exact heading, direction, reading order and source navigation beside decorative geometry", () => {
+    const navigate = vi.fn();
+    const { container } = render(
+      <LearningContent
+        nodes={[
+          { tag: "h2", lang: "ar", dir: "rtl", children: ["باب الدعاء"] },
+          { tag: "p", children: ["Exact reading remains selectable."] },
+          { tag: "h3", children: ["Reference"] },
+          { tag: "a", target: "p-4", children: ["Source page"] },
+        ]}
+        images={{}}
+        linkFor={(id) => `#/learn/al-mukhtar/${id}`}
+        onNavigate={navigate}
+      />,
+    );
+    const heading = screen.getByRole("heading", { name: "باب الدعاء", level: 2 });
+    expect(heading).toHaveAttribute("dir", "rtl");
+    expect(heading.textContent).toBe("باب الدعاء");
+    expect(container.querySelectorAll("svg")).toHaveLength(1);
+    expect(heading.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(heading.querySelector("svg")).toHaveAttribute("focusable", "false");
+    expect(screen.getByText("Exact reading remains selectable.").previousElementSibling).toBe(heading);
+    const source = screen.getByRole("link", { name: "Source page" });
+    expect(source).toHaveAttribute("href", "#/learn/al-mukhtar/p-4");
+    source.click();
+    expect(navigate).toHaveBeenCalledWith("p-4");
+  });
+});

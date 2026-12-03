@@ -1,5 +1,9 @@
 # Book visuals
 
+## Chapter ornaments and publisher proof — 2026-12-01
+
+`BookSectionOrnament` adds a small geometric vector mark before native h2 chapter wording across book editions. It uses the semantic accent, scales with text, has no accessible name or focus stop, and disappears in forced colors. It does not contain scripture, a ritual diagram or an inferred source claim. The ornament itself changes only the native reader. The separate source-correction continuation rebuilt and verified the derived Arabic and full-source English PDFs; archival originals are preserved. The [publication review](../PUBLICATION_REVIEW_2026_12_01.md) records the separate print-design brief, source checks and comprehensive teaching-artwork gaps. `node scripts/prepare-publication-review.mjs` builds a local publisher proof and checksum-bound review packet without rewriting original evidence.
+
 The owner requests source-relevant photorealistic graphics and accessible instructional figures across all three books, locally, with rendered phone/desktop evidence. `book-visuals.json` supplies shared authoring metadata. Generated context images are identified as such; they do not document a holy site, depict religious figures, add a ritual pose or prescribe an object/place for worship.
 
 `quiet-prayer-space.webp` and `bedtime-context.webp` were generated with the built-in image_gen tool on 2026-11-27. Lossless source PNGs and complete generation prompts remain under `output/books-audio-review-20261127/graphics/`; the compressed WebP derivatives are project assets. No crop or content alteration is applied. Their subjects are an empty simple prayer space and an empty bedroom at evening. They accompany a chapter transition, outside devotional quotations. All essential learning content remains in selectable text.

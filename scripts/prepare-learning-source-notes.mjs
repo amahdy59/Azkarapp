@@ -40,6 +40,7 @@ const names = {
   diya: { ar: "الأحاديث المختارة للضياء", en: "Al-Ahadith al-Mukhtarah (ad-Diya)" },
   ibnsunni: { ar: "عمل اليوم والليلة لابن السني", en: "Amal al-Yawm wa-l-Laylah (Ibn al-Sunni)" },
   "ahmad-islamweb": { ar: "مسند أحمد، طبعة إسلام ويب", en: "Musnad Ahmad, Islamweb edition" },
+  tuhfa: { ar: "حاشية ابن قاسم على تحفة المحتاج", en: "Ibn Qasim’s commentary on Tuhfat al-Muhtaj" },
 };
 
 /** Return the actual primary Arabic slice, retaining its spelling and vocalization. */
@@ -63,6 +64,11 @@ export function verifyPrimaryReadingReplacement(source, reading, edit) {
   const replacement = span?.replacement ?? correctionReading(edit);
   if (!reading || primaryArabicExcerpt(source, replacement) !== replacement || !reading.includes(replacement))
     throw new Error("Correction must use the exact identified primary reading");
+  if (span) verifyReplacementSpan(edit, replacement);
+}
+
+function verifyReplacementSpan(edit, replacement) {
+  const span = edit.sourceSpan;
   if (span) {
     if (
       !Number.isInteger(span.start) ||
@@ -70,11 +76,78 @@ export function verifyPrimaryReadingReplacement(source, reading, edit) {
       span.start < 0 ||
       span.end <= span.start ||
       span.end > edit.before.length ||
-      edit.before.slice(span.start, span.end) !== span.before ||
-      edit.after !== edit.before.slice(0, span.start) + replacement + edit.before.slice(span.end)
+      edit.before.slice(span.start, span.end) !== span.before
     )
       throw new Error("Changed quotation span or surrounding commentary");
+    const expected = edit.before.slice(0, span.start) + replacement + edit.before.slice(span.end);
+    if (edit.editorialPunctuation) verifyEditorialPunctuation(expected, edit.after);
+    else if (edit.after !== expected) throw new Error("Changed quotation span or surrounding commentary");
   }
+}
+
+/** Bound typographic repairs may not change words, their marks, symbols or numbers. */
+export function verifyEditorialPunctuation(before, after) {
+  const stable = (value) => value.replace(/[«»؛،:;,.()[\]—\-?!؟"“”'‘’\s]/gu, "");
+  const words = (value) => value.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  if (stable(before) !== stable(after) || JSON.stringify(words(before)) !== JSON.stringify(words(after)))
+    throw new Error("Punctuation correction changed words, vocalization or numbers");
+}
+
+/** An authored attribution repair must bind its evidence and every retained/new quoted narration. */
+export function verifyEditorialQualification(primary, allowedIds, edit) {
+  const qualification = edit.editorialQualification;
+  if (
+    !edit.id.endsWith("/citation") ||
+    !qualification?.sourceEvidence?.length ||
+    !Array.isArray(qualification.quotationReadings)
+  )
+    throw new Error("Missing editorial qualification evidence");
+  const bound = new Set();
+  for (const evidence of qualification.sourceEvidence) {
+    const source = primary.get(evidence.sourceId);
+    if (
+      !source ||
+      !allowedIds.includes(evidence.sourceId) ||
+      !edit.sourceIds.includes(evidence.sourceId) ||
+      hash(source.arabicWithChain) !== evidence.sourceArabicSha256
+    )
+      throw new Error("Changed editorial qualification source");
+    bound.add(evidence.sourceId);
+  }
+  if (edit.sourceIds.some((id) => !bound.has(id))) throw new Error("Unbound editorial qualification source");
+  const quotations = [...edit.after.matchAll(/«([^»]+)»/gu)].map((match) => match[1]);
+  if (quotations.length !== qualification.quotationReadings.length)
+    throw new Error("Unbound editorial qualification quotation");
+  for (const [index, reading] of qualification.quotationReadings.entries()) {
+    const source = primary.get(reading.sourceId);
+    if (
+      !bound.has(reading.sourceId) ||
+      reading.text !== quotations[index] ||
+      primaryArabicExcerpt(source.arabicWithChain, reading.text) !== reading.text
+    )
+      throw new Error("Editorial qualification changed its primary quotation");
+  }
+}
+
+/** Keep independently sourced alternatives separate without changing adjacent compiler text. */
+export function verifyPrimaryAlternatives(primary, allowedIds, edit) {
+  if (!Array.isArray(edit.sourceAlternatives) || edit.sourceAlternatives.length < 2 || !edit.sourceSpan)
+    throw new Error("Missing separately sourced alternatives");
+  const readings = edit.sourceAlternatives.map((alternative) => {
+    const source = primary.get(alternative.sourceId);
+    if (
+      !allowedIds.includes(alternative.sourceId) ||
+      !edit.sourceIds.includes(alternative.sourceId) ||
+      !source ||
+      hash(source.arabicWithChain) !== alternative.sourceArabicSha256 ||
+      primaryArabicExcerpt(source.arabicWithChain, alternative.text) !== alternative.text
+    )
+      throw new Error("Changed primary alternative");
+    return `«${alternative.text}»`;
+  });
+  const replacement = readings.join("؛ أو: ");
+  if (edit.sourceSpan.replacement !== replacement) throw new Error("Combined or reordered primary alternatives");
+  verifyReplacementSpan(edit, replacement);
 }
 
 /** Preserve exact existing explanatory furniture around one primary reading.
@@ -206,7 +279,10 @@ export function buildLearningSourceNotes() {
       if (nodeText(node) !== edit.before || hash(edit.before) !== edit.beforeSha256)
         throw new Error("Changed original correction target");
       if (!edit.sourceIds.every((id) => copy.sourceIds.includes(id))) throw new Error("Missing correction source");
-      if (edit.sourceSpan || !edit.id.endsWith("/citation"))
+      if (edit.editorialQualification) verifyEditorialQualification(primary, copy.sourceIds, edit);
+      else if (edit.editorialPunctuation && !edit.sourceSpan) verifyEditorialPunctuation(edit.before, edit.after);
+      else if (edit.sourceAlternatives) verifyPrimaryAlternatives(primary, copy.sourceIds, edit);
+      else if (edit.sourceSpan || !edit.id.endsWith("/citation"))
         verifyPrimaryReadingReplacement(source.arabicWithChain, reading, edit);
     }
     const bindings = [

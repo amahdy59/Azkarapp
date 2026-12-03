@@ -78,4 +78,42 @@ describe("native widget v2 projection", () => {
       buildWidgetPlan(structuredClone(DEFAULT_APP_STATE), new Date(), controller.signal),
     ).rejects.toMatchObject({ name: "AbortError" });
   });
+
+  it("projects location-based Hijri dates with the app adjustment without moving prayer instants", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.location = {
+      latitude: 40.7128,
+      longitude: -74.006,
+      cityName: "New York",
+      timeZone: "America/New_York",
+      calculationMethod: 2,
+      autoDetect: false,
+    };
+    const now = new Date("2026-03-08T02:30:00Z"); // March 7 in the selected location.
+    for (const language of ["ar", "en"] as const) {
+      state.settings.language = language;
+      state.settings.hijriDateOffset = 0;
+      const normal = await buildWidgetPlan(state, now);
+      for (const offset of [-1, 1]) {
+        state.settings.hijriDateOffset = offset;
+        const adjusted = await buildWidgetPlan(state, now);
+        for (const [index, day] of adjusted.prayerDays.entries()) {
+          expect(day.prayers).toEqual(normal.prayerDays[index]!.prayers);
+          expect(day.date).toBe(normal.prayerDays[index]!.date);
+          expect(day.from).toBe(normal.prayerDays[index]!.from);
+          expect(day.until).toBe(normal.prayerDays[index]!.until);
+          expect(day.hijriDate).toBe(
+            new Intl.DateTimeFormat(language, {
+              calendar: "islamic-umalqura",
+              timeZone: "America/New_York",
+              weekday: "short",
+              day: "numeric",
+              month: "short",
+            }).format(new Date(day.from + 12 * 3_600_000 + offset * 86_400_000)),
+          );
+          expect(day.hijriDate).not.toBe(normal.prayerDays[index]!.hijriDate);
+        }
+      }
+    }
+  });
 });

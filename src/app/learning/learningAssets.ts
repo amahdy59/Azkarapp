@@ -86,8 +86,9 @@ const classes = new Set([
 ]);
 let generation = 0;
 
-export function learningAssetUrl(asset: LearningAsset): string {
-  const base = typeof __LEARNING_ASSET_BASE__ === "string" ? __LEARNING_ASSET_BASE__ : "/__learning-assets__/";
+export function learningAssetUrl(asset: LearningAsset, assetBase?: string): string {
+  const base =
+    assetBase ?? (typeof __LEARNING_ASSET_BASE__ === "string" ? __LEARNING_ASSET_BASE__ : "/__learning-assets__/");
   return new URL(base + asset.path, window.location.origin).href;
 }
 
@@ -114,10 +115,11 @@ export async function fetchLearningAsset(
   signal?: AbortSignal,
   save = true,
   resourceId?: LearningEditionId,
+  assetBase?: string,
 ): Promise<ArrayBuffer> {
   signal?.throwIfAborted();
   const epoch = generation;
-  const url = learningAssetUrl(asset);
+  const url = learningAssetUrl(asset, assetBase);
   const cache = save ? await openCache() : undefined;
   const cached = await cache?.match(url).catch(() => undefined);
   if (cached) {
@@ -280,7 +282,9 @@ export async function removeLearningDownload(resource: LearningResource) {
   generation++;
   const cache = await openCache();
   if (!cache) throw new Error("Learning storage unavailable");
-  const current = new Set([resource.pack, ...(resource.previousPacks ?? []), ...resource.images].map(learningAssetUrl));
+  const current = new Set(
+    [resource.pack, ...(resource.previousPacks ?? []), ...resource.images].map((asset) => learningAssetUrl(asset)),
+  );
   const identity = learningEditionId(resource);
   const shared = new Set<string>();
   for (const other of allLearningEditions("ar")) {

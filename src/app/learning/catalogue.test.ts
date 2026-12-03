@@ -8,6 +8,7 @@ import {
 } from "./catalogue";
 import { learningEditionId } from "./types";
 import fullExport from "../../../docs/learning/source-editions/umrah-full-export-manifest.json";
+import currentPdfs from "../../../docs/learning/source-editions/umrah-current-pdfs.json";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -18,14 +19,15 @@ describe("language-specific Learn editions", () => {
     vi.stubEnv("DEV", true);
     const arabic = learningCatalogue("en");
     expect(arabic).toHaveLength(4);
-    expect(arabic.filter((item) => item.status).map((item) => item.id)).toEqual([
-      "al-mukhtar",
-      "dalil-al-mutamir-full",
-      "al-wird-an-nabawi",
-    ]);
+    expect(arabic.filter((item) => item.status).map((item) => item.id)).toEqual(["al-mukhtar", "al-wird-an-nabawi"]);
     expect(arabic[1]).toMatchObject({ id: "dalil-al-mutamir-full", language: "ar" });
     expect(arabic[1]?.reviewOnly).toBeUndefined();
-    expect(arabic[1]).toMatchObject(fullExport.resource);
+    const { status: originalReviewStatus, pdfs: originalPdfs, ...fullSourceMetadata } = fullExport.resource;
+    expect(originalReviewStatus).toBe("draft-for-review");
+    expect(arabic[1]).toMatchObject(fullSourceMetadata);
+    expect(arabic[1]?.pdfs.light.sha256).toBe(currentPdfs.ar.light[0]);
+    expect(arabic[1]?.pdfs.light.sha256).not.toBe(originalPdfs.light.sha256);
+    expect(arabic[1]?.status).toBeUndefined();
     expect(learningEditionNotice("en", arabic[1]!, true)).toContain("138");
     expect(learningEditionNotice("en", arabic[1]!, true)).toContain("compiler’s selected positions");
     expect(learningEditionNotice("ar", arabic[1]!, true)).toContain("اختيارات جامع الكتاب");
@@ -42,15 +44,16 @@ describe("language-specific Learn editions", () => {
       "al-wird-an-nabawi:en",
       "dalil-al-mutamir-full:en",
     ]);
-    expect(english.slice(1).every((resource) => resource.reviewOnly && resource.status === "draft-for-review")).toBe(
+    expect(english.slice(1, 3).every((resource) => resource.reviewOnly && resource.status === "draft-for-review")).toBe(
       true,
     );
+    expect(english.at(-1)?.reviewOnly).toBeUndefined();
     expect(english.find((resource) => resource.id === "dalil-al-mutamir-full")?.images).toEqual(arabic[1]?.images);
   });
   it("publishes owner-authorized editions with honest review status and separate identities", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
-    expect(learningCatalogue("en", "en")).toHaveLength(1);
+    expect(learningCatalogue("en", "en")).toHaveLength(2);
     const production = learningEditions("en");
     expect(production.map((item) => [item.id, item.language])).toEqual([
       ["al-mukhtar", "ar"],
@@ -58,6 +61,7 @@ describe("language-specific Learn editions", () => {
       ["dalil-al-mutamir", "ar"],
       ["al-wird-an-nabawi", "ar"],
       ["dalil-al-mutamir", "en"],
+      ["dalil-al-mutamir-full", "en"],
     ]);
     expect(allLearningEditions("en")).toHaveLength(8);
     expect(resolveLearningResource("en", "dalil-al-mutamir-full", "ar")).toEqual(production[1]);

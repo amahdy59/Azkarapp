@@ -35,7 +35,7 @@ export interface WidgetPlan {
   timeZone: string;
   deviceTimeZone: string;
   location: string;
-  prayerDays: { from: number; until: number; date: string; prayers: WidgetPrayer[] }[];
+  prayerDays: { from: number; until: number; date: string; hijriDate?: string; prayers: WidgetPrayer[] }[];
   routines: WidgetRoutine[];
   showProgress: boolean;
   quran: { title: string; page: string; juz: string; route: string };
@@ -139,6 +139,13 @@ export async function buildWidgetPlan(
         day: "numeric",
         month: "short",
       }).format(new Date(from + 12 * 60 * 60_000)),
+      hijriDate: new Intl.DateTimeFormat(language, {
+        calendar: "islamic-umalqura",
+        timeZone: zone,
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      }).format(new Date(from + 12 * 60 * 60_000 + (state.settings.hijriDateOffset ?? 0) * 86_400_000)),
       prayers: PRAYER_NAMES.map((id) => ({
         id,
         label: t(language, `notifications.${id}`),

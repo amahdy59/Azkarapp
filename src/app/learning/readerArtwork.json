@@ -1,0 +1,940 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "images": {
+    "hands": {
+      "path": "20f4bea6f98b7f86c5ffef8173a175123bedca888c7514463a49f9749804ad04.webp",
+      "sha256": "20f4bea6f98b7f86c5ffef8173a175123bedca888c7514463a49f9749804ad04",
+      "bytes": 66794,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "غسل الكفين والأصابع.",
+        "en": "Washing the hands and fingers."
+      },
+      "detail": {
+        "ar": "غسل الكفين والأصابع.",
+        "en": "Washing the hands and fingers."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "hands-detail": {
+      "path": "f81a2f7effc4bbe8f79abcebf9356cdd5e330b6be5ede1b855b8793181bea19a.webp",
+      "sha256": "f81a2f7effc4bbe8f79abcebf9356cdd5e330b6be5ede1b855b8793181bea19a",
+      "bytes": 71308,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل غسل الأصابع والرسغ.",
+        "en": "A closer view of washing around the fingers and wrist."
+      },
+      "detail": {
+        "ar": "تفصيل غسل الأصابع والرسغ.",
+        "en": "A closer view of washing around the fingers and wrist."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "mouth": {
+      "path": "f2d99f7b92406ef56aada2ad3876fcfd769daa4740ea037e38642fd127b332bb.webp",
+      "sha256": "f2d99f7b92406ef56aada2ad3876fcfd769daa4740ea037e38642fd127b332bb",
+      "bytes": 39140,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تقريب قليل من الماء إلى الفم للمضمضة.",
+        "en": "Bringing a small handful of water to the mouth."
+      },
+      "detail": {
+        "ar": "تقريب قليل من الماء إلى الفم للمضمضة.",
+        "en": "Bringing a small handful of water to the mouth."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "mouth-side": {
+      "path": "ab882cd04f5502fe6e9e67f7ee4b019cebb82604406c3a81047756f08932828c.webp",
+      "sha256": "ab882cd04f5502fe6e9e67f7ee4b019cebb82604406c3a81047756f08932828c",
+      "bytes": 61978,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "المضمضة من زاوية جانبية.",
+        "en": "Side view of bringing water to the mouth."
+      },
+      "detail": {
+        "ar": "المضمضة من زاوية جانبية.",
+        "en": "Side view of bringing water to the mouth."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "nose-intake": {
+      "path": "bcd4940851b9b4f1a72f7fbe28c7012deb53bb6947bc95351ab52bfcb7b28666.webp",
+      "sha256": "bcd4940851b9b4f1a72f7fbe28c7012deb53bb6947bc95351ab52bfcb7b28666",
+      "bytes": 67766,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تقريب الماء برفق إلى الأنف.",
+        "en": "Bringing water gently toward the nostrils."
+      },
+      "detail": {
+        "ar": "تقريب الماء برفق إلى الأنف.",
+        "en": "Bringing water gently toward the nostrils."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "nose-expel": {
+      "path": "3acd6d1a7c9d3d37690c3d2231920d344240121ccae9de8ff8cd03949d357fb0.webp",
+      "sha256": "3acd6d1a7c9d3d37690c3d2231920d344240121ccae9de8ff8cd03949d357fb0",
+      "bytes": 55926,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "صورة مستقلة للاستنثار.",
+        "en": "A separate view of expelling nose water."
+      },
+      "detail": {
+        "ar": "صورة مستقلة للاستنثار.",
+        "en": "A separate view of expelling nose water."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "face": {
+      "path": "ff8b33ab98463e8127d41812fae5ec71c842380ca4d48f5f5a288c7b34f1cf7e.webp",
+      "sha256": "ff8b33ab98463e8127d41812fae5ec71c842380ca4d48f5f5a288c7b34f1cf7e",
+      "bytes": 64932,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "غسل الوجه بالكفين؛ راجع الشرح لكامل حدود الغسل.",
+        "en": "Washing the face with both hands; read the complete coverage instruction."
+      },
+      "detail": {
+        "ar": "غسل الوجه بالكفين؛ راجع الشرح لكامل حدود الغسل.",
+        "en": "Washing the face with both hands; read the complete coverage instruction."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "face-detail": {
+      "path": "d8cb6f8bc1d2beed99ea8cf3e2a4898ce8094268e20ef81aca3cc87053d8a772.webp",
+      "sha256": "d8cb6f8bc1d2beed99ea8cf3e2a4898ce8094268e20ef81aca3cc87053d8a772",
+      "bytes": 58866,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل غسل الوجه بالكفين.",
+        "en": "A closer view of both hands washing the face."
+      },
+      "detail": {
+        "ar": "تفصيل غسل الوجه بالكفين.",
+        "en": "A closer view of both hands washing the face."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "right-arm": {
+      "path": "acd786b68572a9cf7a04a204743d4dc92197dea0c0a9b9411ff3a643f7bb9a1b.webp",
+      "sha256": "acd786b68572a9cf7a04a204743d4dc92197dea0c0a9b9411ff3a643f7bb9a1b",
+      "bytes": 71410,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "غسل اليد مع المرفق؛ يشمل الغسل الكف كاملة أيضًا.",
+        "en": "Washing the arm including the elbow; the whole hand must also be washed."
+      },
+      "detail": {
+        "ar": "غسل اليد مع المرفق؛ يشمل الغسل الكف كاملة أيضًا.",
+        "en": "Washing the arm including the elbow; the whole hand must also be washed."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "left-arm": {
+      "path": "da184a1141c374e0be2044ed28e804f36070f1b3fdb34f920f9fcc2b0d585745.webp",
+      "sha256": "da184a1141c374e0be2044ed28e804f36070f1b3fdb34f920f9fcc2b0d585745",
+      "bytes": 88546,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "غسل اليد الأخرى مع المرفق.",
+        "en": "The other arm is washed including the elbow."
+      },
+      "detail": {
+        "ar": "غسل اليد الأخرى مع المرفق.",
+        "en": "The other arm is washed including the elbow."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "head-start": {
+      "path": "cc677aabaca10b8d18ef42c56b8249ee8cba9e1abb5f59f75f3c482d1efca576.webp",
+      "sha256": "cc677aabaca10b8d18ef42c56b8249ee8cba9e1abb5f59f75f3c482d1efca576",
+      "bytes": 55624,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "اليدان المبللتان في مقدمة الرأس؛ هذه صورة من المسح.",
+        "en": "Wet hands at the front of the head. This is one frame of the wipe."
+      },
+      "detail": {
+        "ar": "اليدان المبللتان في مقدمة الرأس؛ هذه صورة من المسح.",
+        "en": "Wet hands at the front of the head. This is one frame of the wipe."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "head-front-detail": {
+      "path": "b07a1e1d4e20ce18a4c0f464f2cf6c315caf19e3f21b1c668654a5582ea2600e.webp",
+      "sha256": "b07a1e1d4e20ce18a4c0f464f2cf6c315caf19e3f21b1c668654a5582ea2600e",
+      "bytes": 76664,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل اليدين المبللتين في مقدمة الرأس.",
+        "en": "Closer view of wet hands at the front of the head."
+      },
+      "detail": {
+        "ar": "تفصيل اليدين المبللتين في مقدمة الرأس.",
+        "en": "Closer view of wet hands at the front of the head."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "head-back": {
+      "path": "a24a50b6a1024f7155afd7dffb723fa52ac3653dffdfe9e80bd76ecd2bae10e0.webp",
+      "sha256": "a24a50b6a1024f7155afd7dffb723fa52ac3653dffdfe9e80bd76ecd2bae10e0",
+      "bytes": 85122,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "بلوغ مؤخر الرأس؛ يوضح النص الرجوع أيضًا.",
+        "en": "Hands reaching the back of the head; the written instruction also explains returning."
+      },
+      "detail": {
+        "ar": "بلوغ مؤخر الرأس؛ يوضح النص الرجوع أيضًا.",
+        "en": "Hands reaching the back of the head; the written instruction also explains returning."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "ears": {
+      "path": "fbb25c617961a82abc1f57044484d8e132ec1e7be80675da6dde8dc93b80a37f.webp",
+      "sha256": "fbb25c617961a82abc1f57044484d8e132ec1e7be80675da6dde8dc93b80a37f",
+      "bytes": 51762,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مسح الأذنين من الخلف؛ يوضح النص مواضع الأصابع.",
+        "en": "Rear view of wiping the ears; read the instruction for finger placement."
+      },
+      "detail": {
+        "ar": "مسح الأذنين من الخلف؛ يوضح النص مواضع الأصابع.",
+        "en": "Rear view of wiping the ears; read the instruction for finger placement."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "ears-detail": {
+      "path": "6a8db86f07ad9a8525feaded7dc4b4ad88af17496f5481c97abe22cfc2fc1be2.webp",
+      "sha256": "6a8db86f07ad9a8525feaded7dc4b4ad88af17496f5481c97abe22cfc2fc1be2",
+      "bytes": 61340,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل الأصابع عند الأذنين من الخلف.",
+        "en": "Closer rear view of the fingers at the ears."
+      },
+      "detail": {
+        "ar": "تفصيل الأصابع عند الأذنين من الخلف.",
+        "en": "Closer rear view of the fingers at the ears."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "right-foot": {
+      "path": "88d1f214725aaca22bfae9e6e88ba323497a3ce769f73525b35ec5b2bb1a97d8.webp",
+      "sha256": "88d1f214725aaca22bfae9e6e88ba323497a3ce769f73525b35ec5b2bb1a97d8",
+      "bytes": 138976,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "غسل القدم جلوسًا مع ظهور الأصابع والكعب.",
+        "en": "Seated foot washing, with the toes and ankle visible."
+      },
+      "detail": {
+        "ar": "غسل القدم جلوسًا مع ظهور الأصابع والكعب.",
+        "en": "Seated foot washing, with the toes and ankle visible."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "left-foot": {
+      "path": "505b2be3a11aeea40ebc00a938b68827f741308dc83410d2aebeb1adb136c6a2.webp",
+      "sha256": "505b2be3a11aeea40ebc00a938b68827f741308dc83410d2aebeb1adb136c6a2",
+      "bytes": 102260,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "غسل القدم الأخرى من جلوس مستقر.",
+        "en": "Washing the other foot from a stable seated position."
+      },
+      "detail": {
+        "ar": "غسل القدم الأخرى من جلوس مستقر.",
+        "en": "Washing the other foot from a stable seated position."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "foot-detail": {
+      "path": "9caccae7a1b6464187ee89a3fe58804d0217dbf3b4661cf67ff282f5bb21b770.webp",
+      "sha256": "9caccae7a1b6464187ee89a3fe58804d0217dbf3b4661cf67ff282f5bb21b770",
+      "bytes": 77418,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل غسل القدم؛ أوصل الماء إلى العقب والكعب كما في الشرح.",
+        "en": "Closer view of foot washing; reach the heel and ankle as the text explains."
+      },
+      "detail": {
+        "ar": "تفصيل غسل القدم؛ أوصل الماء إلى العقب والكعب كما في الشرح.",
+        "en": "Closer view of foot washing; reach the heel and ankle as the text explains."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "toes": {
+      "path": "fd98f8720e23b59547ac8866619b6490d2f27f532a7d9f8068f5138587d20edc.webp",
+      "sha256": "fd98f8720e23b59547ac8866619b6490d2f27f532a7d9f8068f5138587d20edc",
+      "bytes": 53844,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تخليل أصابع القدم برفق أثناء الغسل.",
+        "en": "Gentle access between the toes while washing."
+      },
+      "detail": {
+        "ar": "تخليل أصابع القدم برفق أثناء الغسل.",
+        "en": "Gentle access between the toes while washing."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "standing-upright": {
+      "path": "de58883c816b898d5921e3247559476edd4bb63d1585c2108a5b11e3ef4b5293.webp",
+      "sha256": "de58883c816b898d5921e3247559476edd4bb63d1585c2108a5b11e3ef4b5293",
+      "bytes": 52754,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "الاعتدال قائمًا بعد الركوع؛ لا توضح الصورة مدة الطمأنينة.",
+        "en": "Fully upright standing after bowing. A still does not show duration."
+      },
+      "detail": {
+        "ar": "الاعتدال قائمًا بعد الركوع؛ لا توضح الصورة مدة الطمأنينة.",
+        "en": "Fully upright standing after bowing. A still does not show duration."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "standing-hands": {
+      "path": "2e3186d10b2d7a24614010d30bab68026cf9a01be4981af613da96b8eb80fbe2.webp",
+      "sha256": "2e3186d10b2d7a24614010d30bab68026cf9a01be4981af613da96b8eb80fbe2",
+      "bytes": 40452,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل وضع اليدين أثناء القيام.",
+        "en": "Close view of overlapping hands while standing."
+      },
+      "detail": {
+        "ar": "تفصيل وضع اليدين أثناء القيام.",
+        "en": "Close view of overlapping hands while standing."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "standing-hands-alt": {
+      "path": "b1c3a57de6522338c7e423dfb2ccc70dbd9f2581b8359f94ebbd2a542fc1aaa5.webp",
+      "sha256": "b1c3a57de6522338c7e423dfb2ccc70dbd9f2581b8359f94ebbd2a542fc1aaa5",
+      "bytes": 49586,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "زاوية أخرى لوضع اليدين أثناء القيام.",
+        "en": "Another close view of overlapping hands while standing."
+      },
+      "detail": {
+        "ar": "زاوية أخرى لوضع اليدين أثناء القيام.",
+        "en": "Another close view of overlapping hands while standing."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "bowing": {
+      "path": "fa777e2c17791ecc98794b707b4d31988a16cf13d2bd3bd50957da2e25fbc13b.webp",
+      "sha256": "fa777e2c17791ecc98794b707b4d31988a16cf13d2bd3bd50957da2e25fbc13b",
+      "bytes": 117156,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "نظرة عامة إلى الركوع واليدين على الركبتين.",
+        "en": "Bowing overview with hands on the knees."
+      },
+      "detail": {
+        "ar": "نظرة عامة إلى الركوع واليدين على الركبتين.",
+        "en": "Bowing overview with hands on the knees."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "prostration-side": {
+      "path": "1ff28cf586bde19e84561adfc2dec2cf52dca1440269c0e0540daf5e2a1876e2.webp",
+      "sha256": "1ff28cf586bde19e84561adfc2dec2cf52dca1440269c0e0540daf5e2a1876e2",
+      "bytes": 60710,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "السجود من الجانب؛ يوضح النص مواضع الارتكاز المحجوبة.",
+        "en": "Side prostration view. Hidden contacts are explained in the full instruction."
+      },
+      "detail": {
+        "ar": "السجود من الجانب؛ يوضح النص مواضع الارتكاز المحجوبة.",
+        "en": "Side prostration view. Hidden contacts are explained in the full instruction."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "prostration-rear": {
+      "path": "cb5bf340baa1e56cb6cc0fc8cd4a046563d5adc5b56d0d1608069f13c7319d23.webp",
+      "sha256": "cb5bf340baa1e56cb6cc0fc8cd4a046563d5adc5b56d0d1608069f13c7319d23",
+      "bytes": 61082,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "زاوية خلفية جانبية مكملة للسجود.",
+        "en": "Complementary rear-side prostration view."
+      },
+      "detail": {
+        "ar": "زاوية خلفية جانبية مكملة للسجود.",
+        "en": "Complementary rear-side prostration view."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "between-prostrations": {
+      "path": "616a3bbc6306b98803e926dd9d5f220ab80efa78403e5d7b6d8cf82092ee49a0.webp",
+      "sha256": "616a3bbc6306b98803e926dd9d5f220ab80efa78403e5d7b6d8cf82092ee49a0",
+      "bytes": 88574,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "الجلوس معتدلًا بين السجدتين؛ بعض تفاصيل القدمين محجوبة.",
+        "en": "Upright sitting between prostrations; some foot detail is hidden."
+      },
+      "detail": {
+        "ar": "الجلوس معتدلًا بين السجدتين؛ بعض تفاصيل القدمين محجوبة.",
+        "en": "Upright sitting between prostrations; some foot detail is hidden."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "salam-right": {
+      "path": "3d178ad70c5c659a64725fb1459e44ebff437b4cfe0145222b29b843a09fa394.webp",
+      "sha256": "3d178ad70c5c659a64725fb1459e44ebff437b4cfe0145222b29b843a09fa394",
+      "bytes": 65924,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "الالتفات بالرأس عند التسليم مع البقاء جالسًا.",
+        "en": "Turning the head during salam while remaining seated."
+      },
+      "detail": {
+        "ar": "الالتفات بالرأس عند التسليم مع البقاء جالسًا.",
+        "en": "Turning the head during salam while remaining seated."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "salam-left": {
+      "path": "c18d8534491ce61c655d94f9659f7c9c8719fc96d060e24a1fc546607dea80fc.webp",
+      "sha256": "c18d8534491ce61c655d94f9659f7c9c8719fc96d060e24a1fc546607dea80fc",
+      "bytes": 67590,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "الالتفات المقابل بالرأس عند التسليم.",
+        "en": "The complementary head turn during salam."
+      },
+      "detail": {
+        "ar": "الالتفات المقابل بالرأس عند التسليم.",
+        "en": "The complementary head turn during salam."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "earth": {
+      "path": "481a089801e2a3893c37acef983ab4680b32ad688326a365a400c691e3b91e3b.webp",
+      "sha256": "481a089801e2a3893c37acef983ab4680b32ad688326a365a400c691e3b91e3b",
+      "bytes": 126550,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "ملامسة التراب الطاهر براحة الكفين.",
+        "en": "Both palms lightly contacting clean dry earth."
+      },
+      "detail": {
+        "ar": "ملامسة التراب الطاهر براحة الكفين.",
+        "en": "Both palms lightly contacting clean dry earth."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "tayammum-face": {
+      "path": "9904bd68b442ee5bcbf033eb7a215cd0c5e0be82c0e99803dc0eb790a501c09d.webp",
+      "sha256": "9904bd68b442ee5bcbf033eb7a215cd0c5e0be82c0e99803dc0eb790a501c09d",
+      "bytes": 54078,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مسح الوجه في توضيح التيمم.",
+        "en": "Wiping the face in the tayammum demonstration."
+      },
+      "detail": {
+        "ar": "مسح الوجه في توضيح التيمم.",
+        "en": "Wiping the face in the tayammum demonstration."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "tayammum-hands": {
+      "path": "c41ad600eb29ca936365ca58dd776a3d3d09eaf80cc790993b73ec77d286fe41.webp",
+      "sha256": "c41ad600eb29ca936365ca58dd776a3d3d09eaf80cc790993b73ec77d286fe41",
+      "bytes": 58956,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مسح ظاهر إحدى اليدين بالأخرى.",
+        "en": "Wiping the back of one hand with the other."
+      },
+      "detail": {
+        "ar": "مسح ظاهر إحدى اليدين بالأخرى.",
+        "en": "Wiping the back of one hand with the other."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "tayammum-hands-detail": {
+      "path": "dff8be18f1b3d2fe082b0dc974a38673d2e4b5bb7f4d19ade7511d51c7ab69bf.webp",
+      "sha256": "dff8be18f1b3d2fe082b0dc974a38673d2e4b5bb7f4d19ade7511d51c7ab69bf",
+      "bytes": 43188,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل مسح ظاهر اليد.",
+        "en": "Closer view of wiping the back of the hand."
+      },
+      "detail": {
+        "ar": "تفصيل مسح ظاهر اليد.",
+        "en": "Closer view of wiping the back of the hand."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "khuff-right": {
+      "path": "64c5dcc1856296f28fd2ac803237a2078548ac7c7fcb86ef7d55c1c61e6ee84f.webp",
+      "sha256": "64c5dcc1856296f28fd2ac803237a2078548ac7c7fcb86ef7d55c1c61e6ee84f",
+      "bytes": 82342,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "اليد المبللة على ظاهر الخف؛ لا يُمسح باطنه.",
+        "en": "Wet hand on the upper surface of a khuff; no sole wiping."
+      },
+      "detail": {
+        "ar": "اليد المبللة على ظاهر الخف؛ لا يُمسح باطنه.",
+        "en": "Wet hand on the upper surface of a khuff; no sole wiping."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "khuff-left": {
+      "path": "0a8a0cb849fa623c0fc6de79ac878ea10b49341c817531fae6e1130bd58d2487.webp",
+      "sha256": "0a8a0cb849fa623c0fc6de79ac878ea10b49341c817531fae6e1130bd58d2487",
+      "bytes": 65448,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مسح ظاهر الخف الآخر.",
+        "en": "Wiping the upper surface of the other khuff."
+      },
+      "detail": {
+        "ar": "مسح ظاهر الخف الآخر.",
+        "en": "Wiping the upper surface of the other khuff."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "dressing": {
+      "path": "d272af9924fa6356fdd4cd9942450eb96f0034a3555ab0acffac210bbf1f3443.webp",
+      "sha256": "d272af9924fa6356fdd4cd9942450eb96f0034a3555ab0acffac210bbf1f3443",
+      "bytes": 70798,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مسح ضماد قائم برفق عند الاستطاعة؛ تُراعى شروط الدرس.",
+        "en": "Gently wiping an intact dressing where feasible; keep the lesson conditions."
+      },
+      "detail": {
+        "ar": "مسح ضماد قائم برفق عند الاستطاعة؛ تُراعى شروط الدرس.",
+        "en": "Gently wiping an intact dressing where feasible; keep the lesson conditions."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "dressing-detail": {
+      "path": "172651b6647234a8a5bcfc359db51e532b029734ebeef8cc1c2109cc9b06c69a.webp",
+      "sha256": "172651b6647234a8a5bcfc359db51e532b029734ebeef8cc1c2109cc9b06c69a",
+      "bytes": 57446,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل اليد على ضماد قائم.",
+        "en": "Closer view of a hand on an intact dressing."
+      },
+      "detail": {
+        "ar": "تفصيل اليد على ضماد قائم.",
+        "en": "Closer view of a hand on an intact dressing."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "chair-upright": {
+      "path": "9ce864bdf5f9b950875d51caad45d449ad1126de0af58b00142b03f479b687ca.webp",
+      "sha256": "9ce864bdf5f9b950875d51caad45d449ad1126de0af58b00142b03f479b687ca",
+      "bytes": 73622,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مثال للصلاة جالسًا عند العجز عن القيام.",
+        "en": "Upright seated prayer example for inability to stand."
+      },
+      "detail": {
+        "ar": "مثال للصلاة جالسًا عند العجز عن القيام.",
+        "en": "Upright seated prayer example for inability to stand."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "chair-bowing": {
+      "path": "50704cae2907430fd79e73ef87274a1c14a3905197f0465cd570e372e292a9bc.webp",
+      "sha256": "50704cae2907430fd79e73ef87274a1c14a3905197f0465cd570e372e292a9bc",
+      "bytes": 56424,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "إيماء مستطاع للركوع جلوسًا بالشخص والكرسي نفسيهما.",
+        "en": "A feasible seated bowing gesture, with the same chair and person."
+      },
+      "detail": {
+        "ar": "إيماء مستطاع للركوع جلوسًا بالشخص والكرسي نفسيهما.",
+        "en": "A feasible seated bowing gesture, with the same chair and person."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "chair-prostration": {
+      "path": "d67633b6985ff0badf41e27d37abfc2c7c212c8469512b20bf613b09a732b2b8.webp",
+      "sha256": "d67633b6985ff0badf41e27d37abfc2c7c212c8469512b20bf613b09a732b2b8",
+      "bytes": 94226,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "إيماء للسجود أخفض من إيماء الركوع عند تعذر السجود على الأرض.",
+        "en": "A seated prostration gesture lower than the bowing gesture, when ground prostration is unavailable."
+      },
+      "detail": {
+        "ar": "إيماء للسجود أخفض من إيماء الركوع عند تعذر السجود على الأرض.",
+        "en": "A seated prostration gesture lower than the bowing gesture, when ground prostration is unavailable."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "covering": {
+      "path": "01c45d3ea686284e1d7c8ee9dbe7f9721bbd213aa17591ff0729344abc1c3b91.webp",
+      "sha256": "01c45d3ea686284e1d7c8ee9dbe7f9721bbd213aa17591ff0729344abc1c3b91",
+      "bytes": 84178,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مثال للباس صلاة واسع غير شفاف؛ اللون والتصميم اختياريان.",
+        "en": "An example of a loose opaque prayer garment. Its colour and design are optional."
+      },
+      "detail": {
+        "ar": "مثال للباس صلاة واسع غير شفاف؛ اللون والتصميم اختياريان.",
+        "en": "An example of a loose opaque prayer garment. Its colour and design are optional."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "mukhtar-cover": {
+      "path": "0d4208802ea4cc8885f883918f820ed3ad73a9480461bcc4cce0d4e42bfc2a4a.webp",
+      "sha256": "0d4208802ea4cc8885f883918f820ed3ad73a9480461bcc4cce0d4e42bfc2a4a",
+      "bytes": 129364,
+      "mime": "image/webp",
+      "width": 896,
+      "height": 1200,
+      "alt": {
+        "ar": "خلفية هندسية زخرفية.",
+        "en": "Decorative geometric background."
+      },
+      "detail": {
+        "ar": "خلفية هندسية زخرفية.",
+        "en": "Decorative geometric background."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "wird-cover": {
+      "path": "3be398e2e3e8d551f1ce1dbbc7b7a6cb8a052287bc8a42d584ba537d76bf478c.webp",
+      "sha256": "3be398e2e3e8d551f1ce1dbbc7b7a6cb8a052287bc8a42d584ba537d76bf478c",
+      "bytes": 200612,
+      "mime": "image/webp",
+      "width": 896,
+      "height": 1200,
+      "alt": {
+        "ar": "خلفية زخرفية من الفجر إلى المساء.",
+        "en": "Decorative dawn-to-evening background."
+      },
+      "detail": {
+        "ar": "خلفية زخرفية من الفجر إلى المساء.",
+        "en": "Decorative dawn-to-evening background."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    }
+  },
+  "stages": {
+    "w02": ["hands", "hands-detail"],
+    "w03": ["mouth", "mouth-side"],
+    "w04": ["nose-intake", "nose-expel"],
+    "w05": ["face", "face-detail"],
+    "w06": ["right-arm"],
+    "w07": ["left-arm"],
+    "w08": ["head-start", "head-front-detail", "head-back"],
+    "w09": ["ears", "ears-detail"],
+    "w10": ["right-foot", "foot-detail", "toes"],
+    "w11": ["left-foot"],
+    "p02": ["owner-standing", "standing-hands", "standing-hands-alt"],
+    "p03": ["owner-standing", "standing-hands"],
+    "p04": ["owner-standing"],
+    "p05": ["bowing"],
+    "p06": ["standing-upright"],
+    "p07": ["prostration-side", "prostration-rear"],
+    "p08": ["between-prostrations"],
+    "p09": ["prostration-side", "prostration-rear"],
+    "p10": ["owner-standing"],
+    "p14": ["salam-right", "salam-left"],
+    "p16": ["owner-standing"]
+  },
+  "lessons": {
+    "W-00": [
+      ["hands", "hands-detail"],
+      ["mouth", "nose-intake", "nose-expel", "face", "right-arm", "left-arm"],
+      ["head-start", "head-front-detail", "head-back", "ears", "ears-detail"],
+      ["right-foot", "left-foot", "foot-detail", "toes"],
+      []
+    ],
+    "W-E": [[], ["earth", "tayammum-face", "tayammum-hands", "tayammum-hands-detail"], [], []],
+    "W-F": [[], ["khuff-right", "khuff-left"], [], []],
+    "W-G": [[], ["dressing", "dressing-detail"], []],
+    "P-00": [
+      ["owner-raised-hands"],
+      ["owner-standing", "standing-hands", "standing-hands-alt"],
+      ["bowing", "standing-upright"],
+      ["prostration-side", "prostration-rear"],
+      ["between-prostrations", "prostration-side"],
+      ["owner-standing"],
+      [],
+      ["salam-right", "salam-left"]
+    ],
+    "P-A": [["covering"], [], [], []],
+    "A-08": [["covering"], [], []],
+    "P-F": [[], ["chair-upright"], ["chair-bowing", "chair-prostration"], []]
+  },
+  "covers": {
+    "al-mukhtar": "mukhtar-cover",
+    "al-wird-an-nabawi": "wird-cover"
+  }
+}

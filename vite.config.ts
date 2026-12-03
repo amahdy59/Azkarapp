@@ -12,6 +12,8 @@ import { compactLearningCatalogue } from "./scripts/compact-learning-catalogue";
 import reminderManifest from "./src/app/content/homeReminderManifest.json";
 import { learningAssetsPlugin } from "./scripts/learning-assets-plugin";
 import { compactChunkStringsPlugin } from "./scripts/compact-chunk-strings";
+import { compactUmrahReferences } from "./scripts/compact-umrah-references";
+import { compactRecordingMetadata } from "./scripts/compact-recording-metadata";
 
 /**
  * The release this build is, stamped in at build time.
@@ -278,6 +280,11 @@ export default defineConfig(({ mode, command }) => {
           ? "/__learning-assets__/"
           : "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/",
       ),
+      __READER_ARTWORK_BASE__: JSON.stringify(
+        command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
+          ? "/__learning-assets__/"
+          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/",
+      ),
       __TIMING_ASSET_BASE__: JSON.stringify(
         command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
           ? "/__timing-assets__/"
@@ -297,6 +304,8 @@ export default defineConfig(({ mode, command }) => {
       flattenAndroidCascadeLayers(mode === "android"),
       compactAudioLiterals(),
       compactLearningCatalogue(),
+      compactUmrahReferences(),
+      compactRecordingMetadata(),
       compactBuildManifest(),
       contentSecurityPolicy(audioBaseUrl, cloudflareApiUrl, liveUpdateManifestUrl),
       VitePWA({
@@ -513,13 +522,17 @@ export default defineConfig(({ mode, command }) => {
         // — a deliberately deferred, on-demand load (see src/app/audio/lazyAudio.ts).
         // Left alone, the browser fetches its ~480KB before a reader has
         // asked for audio at all, defeating the point of deferring it.
-        resolveDependencies: (filename, deps) =>
+        resolveDependencies: (filename, deps, context) =>
           // The explicitly requested audio owner can discover its JavaScript
           // imports through the module loader. Avoid duplicating that large
           // optional dependency graph in every caller's preload table; keep
           // stylesheet preloads so the first player paint remains styled.
-          /\/audio-[^/]+\.js$/.test(filename)
-            ? deps.filter((dep) => dep.endsWith(".css"))
+          // Lazy modules discover their static JavaScript imports through the
+          // native module loader. Preserve CSS preloads and HTML entry hints;
+          // duplicating JS URL graphs in every lazy caller costs installation
+          // bytes without changing which modules the browser executes.
+          context.hostType === "js" || /\/audio-[^/]+\.js$/.test(filename)
+            ? deps.filter((dep) => dep.endsWith(".css") && !/\/index-[^/]+\.css$/.test(dep))
             : deps.filter((dep) => !dep.includes("/audio-")),
       },
       rollupOptions: {

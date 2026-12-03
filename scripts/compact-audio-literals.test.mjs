@@ -3,7 +3,7 @@ import { Buffer } from "node:buffer";
 import { expect, test } from "vitest";
 import ts from "typescript";
 import { transformWithEsbuild } from "vite";
-import { compactAudioLiterals } from "./compact-audio-literals.ts";
+import { compactAudioLiterals, compactAzkarRows } from "./compact-audio-literals.ts";
 import { BAQARAH_SURAH } from "../src/app/content/baqarahSurah";
 
 function evaluate(code, require = () => ({ BAQARAH_SURAH })) {
@@ -14,6 +14,51 @@ function evaluate(code, require = () => ({ BAQARAH_SURAH })) {
   new Function("exports", "require", compiled)(exports, require);
   return exports;
 }
+
+test("draft row packing preserves values, own keys, order and mutable independent objects while rejecting executable shapes", async () => {
+  const id = "/repo/src/app/content/azkarCore.ts";
+  const original = readFileSync("src/app/content/azkarCore.ts", "utf8");
+  const packed = compactAzkarRows(original, id);
+  const dependencies = {
+    "./fastingRamadan": { FASTING_RAMADAN_AZKAR: [] },
+    "./inPrayerSupplications": { IN_PRAYER_AZKAR: [] },
+    "./contentReview": { applyContentReview: (rows) => rows },
+  };
+  const before = evaluate(original, (name) => dependencies[name]),
+    after = evaluate(packed, (name) => dependencies[name]);
+  expect(after.ALL_AZKAR).toEqual(before.ALL_AZKAR);
+  after.ALL_AZKAR.forEach((row, i) => expect(Object.keys(row)).toEqual(Object.keys(before.ALL_AZKAR[i])));
+  const [a, b] = await Promise.all([
+    transformWithEsbuild(original, "core.ts", { minify: true }),
+    transformWithEsbuild(packed, "core.ts", { minify: true }),
+  ]);
+  expect(Buffer.byteLength(b.code)).toBeLessThan(Buffer.byteLength(a.code) - 20000);
+  for (const item of [
+    "{get value(){return 1}}",
+    "{...other}",
+    "{[compute()]:1}",
+    "{__proto__:null}",
+    "{a:1,a:2}",
+    "{value:run()}",
+  ]) {
+    const code = `const TEST_AZKAR=[${item},${item}];`;
+    expect(compactAzkarRows(code, id)).toBe(code);
+  }
+  expect(compactAzkarRows(original, "/other.ts")).toBe(original);
+  const nested = `const VALUE="constant";function scoped(VALUE){const TEST_AZKAR=[${Array.from({ length: 20 }, () => "{longRepeatedProperty:VALUE}").join(",")}];return TEST_AZKAR;}`;
+  expect(compactAzkarRows(nested, id)).toBe(nested);
+});
+
+test.each(["fastingRamadan", "comprehensiveDuas", "inPrayerSupplications"])(
+  "additional %s rows preserve exact content and exported order",
+  (name) => {
+    const source = readFileSync(`src/app/content/${name}.ts`, "utf8");
+    const packed = compactAudioLiterals().transform(source, `/repo/src/app/content/${name}.ts`);
+    expect(packed).toBeDefined();
+    const dependency = () => ({ applyContentReview: (items) => items });
+    expect(evaluate(packed.code, dependency)).toEqual(evaluate(source, dependency));
+  },
+);
 
 test.each(["Core", "Duas"])(
   "emitted %s audio assets retain every exact reviewed value and frozen catalogue",

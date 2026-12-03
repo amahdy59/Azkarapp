@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "status": "owner-linked-reference-criterion-accepted",
+  "ownerCriterion": "A clearly identified reference that is easy to open is sufficient for owner content acceptance. No independent scholarly certification is claimed.",
+  "scope": "Full 138-page Arabic/English Umrah reader. Every page links the owner-approved original. Primary/Quran links are supplementary locators; consonantal matching is not a newly exhaustive hadith authentication.",
+  "pages": 138,
+  "pagesWithOriginalReference": 138,
+  "pagesWithAdditionalLinks": 59,
+  "uniqueAdditionalReferences": 171,
+  "inputs": [
+    {
+      "file": "scripts/prepare-umrah-reader-references.mjs",
+      "sha256": "069eca3d60f4a3e8523a9fa1146ff84172826c91a4c5323a6b3d5cda9af5429c"
+    },
+    {
+      "file": "docs/learning/source-editions/umrah-full-runtime.json",
+      "sha256": "6efa3cb6ae1bbcd1d2da7dbdbe95defc40d38d561970f51f0013b9135ae4319b"
+    },
+    {
+      "file": "docs/learning/assets/025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2.bin",
+      "sha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+    },
+    {
+      "file": "src/app/learning/readingCorrections.json",
+      "sha256": "11f6ab5ed491f14bcc5d1d5f8d002102e8c927bb9938475a7efa5fb6084aee7b"
+    },
+    {
+      "file": "docs/learning/source-editions/umrah-full-source.ar.json",
+      "sha256": "a67ba86a27770fd6d8cb083b25373e5e4b312f649faa72bada7af11785ebffaa"
+    },
+    {
+      "file": "docs/learning/source-editions/originals.json",
+      "sha256": "1aadf7cb1874ac18de90c7774c6545dd6c6bb62193131f6e048798ee9500a476"
+    },
+    {
+      "file": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
+      "sha256": "56a42b81533df51193a6a325d8129dc8d1d7701d6a824dcb00d03c3f3e5fdf09"
+    },
+    {
+      "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+      "sha256": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34"
+    },
+    {
+      "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+      "sha256": "2fa9b6097b20de5411ce237a2fea13b66333f6de41e0aa3c9540b062705071f0"
+    },
+    {
+      "file": "src/app/learning/umrahReaderReferences.json",
+      "sha256": "782205deda5329dfe32846d7db286b7b6d88b694aa6347ef22e46d9e9fc2c4b1"
+    }
+  ]
+}

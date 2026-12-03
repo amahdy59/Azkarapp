@@ -14,7 +14,7 @@
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
-      "sha256": "875d0a42df5ade62ad76da5a11cdc51274e5d9d97093a5c40101009c768fe09c"
+      "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797"
     },
     {
       "file": "docs/external-sources/book-source-corrections.json",
@@ -38,7 +38,7 @@
     },
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "213a7af293b75178865f9e9e71d53af452060ea3725278d0fd4876b22d9f8ffe"
+      "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f"
     }
   ],
   "primaryReferenceSubset": {

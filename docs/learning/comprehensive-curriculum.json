@@ -1,0 +1,548 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "status": "editorial-draft-not-runtime-content",
+  "sourceAuthority": "Owner decision, 2026-12-01: verified Sahih al-Bukhari and Sahih Muslim narrations are authoritative for source/text conflicts. Follow exact Arabic report wording, attribution, conditions and counts. Preserve distinct authenticated variants and contexts instead of merging them; trace digital and derived-PDF corrections without rewriting archival originals.",
+  "scope": "Comprehensive purification and salat, including illness, travel, congregation and special cases. Existing Arabic scripts are preserved; additions require their own source, fiqh and teaching dispositions before integration.",
+  "sources": [
+    {
+      "id": "q5-6",
+      "url": "https://quran.com/5/6",
+      "checked": true,
+      "supports": "Purification, ghusl and tayammum; practical application still needs attributed fiqh."
+    },
+    {
+      "id": "b135",
+      "url": "https://sunnah.com/bukhari:135",
+      "checked": true,
+      "supports": "Renewing purification after hadath; not an exhaustive nullifier taxonomy."
+    },
+    {
+      "id": "b137",
+      "url": "https://sunnah.com/bukhari:137",
+      "checked": true,
+      "supports": "Do not abandon prayer on imagined loss of purification; sound/smell are signs of certainty, not the only ways hadath is established."
+    },
+    {
+      "id": "b152",
+      "url": "https://sunnah.com/bukhari:152",
+      "checked": true,
+      "supports": "Use of water for cleansing after relieving oneself; not every condition of istijmar."
+    },
+    {
+      "id": "b248",
+      "url": "https://sunnah.com/bukhari:248",
+      "checked": true,
+      "supports": "A reported complete ghusl sequence and reaching hair roots/body; not every cause of ghusl or school-specific minimum."
+    },
+    {
+      "id": "b338",
+      "url": "https://sunnah.com/bukhari:338",
+      "checked": true,
+      "supports": "Ammar's tayammum report, face and hands; eligibility and available surfaces need attributed treatment."
+    },
+    {
+      "id": "b206",
+      "url": "https://sunnah.com/bukhari:206",
+      "checked": true,
+      "supports": "Khuffs put on after purification and wiped; does not settle all modern sock materials."
+    },
+    {
+      "id": "m276a",
+      "url": "https://sunnah.com/muslim:276a",
+      "checked": true,
+      "supports": "Resident/traveller wiping durations; commencement and termination questions need attributed fiqh."
+    },
+    {
+      "id": "b306",
+      "url": "https://sunnah.com/bukhari:306",
+      "checked": true,
+      "supports": "Distinguishes menstruation and non-menstrual bleeding; not a diagnosis or a universal incontinence timetable."
+    },
+    {
+      "id": "b320",
+      "url": "https://sunnah.com/bukhari:320",
+      "checked": true,
+      "supports": "Distinguishes non-menstrual bleeding from menstruation; describes stopping prayer during menses and resuming with ghusl after it ends. This route does not supply prayer make-up or postnatal rules."
+    },
+    {
+      "id": "b1117",
+      "url": "https://sunnah.com/bukhari:1117",
+      "checked": true,
+      "supports": "Standing, then sitting, then on one's side according to ability; does not determine every chair or gesture detail."
+    },
+    {
+      "id": "b722",
+      "url": "https://sunnah.com/bukhari:722",
+      "checked": true,
+      "supports": "Following the imam and straight rows. Sitting-imam cases need reconciliation with other reports."
+    },
+    {
+      "id": "b635",
+      "url": "https://sunnah.com/bukhari:635",
+      "checked": true,
+      "supports": "Join calmly and complete what was missed; not an exhaustive masbuq rulebook."
+    },
+    {
+      "id": "b1102",
+      "url": "https://sunnah.com/bukhari:1102",
+      "checked": true,
+      "supports": "Reported shortening on journeys; boundaries, stay duration and resident-imam cases require attributed fiqh."
+    },
+    {
+      "id": "b1111",
+      "url": "https://sunnah.com/bukhari:1111",
+      "checked": true,
+      "supports": "A travel Zuhr/Asr combining example; not permission to combine any pair or every journey."
+    },
+    {
+      "id": "m571a",
+      "url": "https://sunnah.com/muslim:571a",
+      "checked": true,
+      "supports": "A specific doubt case: build on certainty and two prostrations before salam. Other mistake cases differ."
+    },
+    {
+      "id": "b597",
+      "url": "https://sunnah.com/bukhari:597",
+      "checked": true,
+      "supports": "Forgotten prayer on remembering; deliberate abandonment and ordering multiple missed prayers need separate treatment."
+    },
+    {
+      "id": "b904",
+      "url": "https://sunnah.com/bukhari:904",
+      "checked": true,
+      "supports": "A Friday timing report only; does not establish attendance exemptions or all khutbah requirements."
+    },
+    {
+      "id": "b990",
+      "url": "https://sunnah.com/bukhari:990",
+      "checked": true,
+      "supports": "One reported night-prayer/witr pattern; do not invalidate other sourced witr patterns."
+    },
+    {
+      "id": "b956",
+      "url": "https://sunnah.com/bukhari:956",
+      "checked": true,
+      "supports": "Eid prayer precedes its sermon; does not settle additional takbir counts."
+    },
+    {
+      "id": "b1044",
+      "url": "https://sunnah.com/bukhari:1044",
+      "checked": true,
+      "supports": "Eclipse prayer has repeated standing/bowing within a rakah; retain its distinct sequence."
+    },
+    {
+      "id": "b1245",
+      "url": "https://sunnah.com/bukhari:1245",
+      "checked": true,
+      "supports": "The Najashi funeral: the Prophet announced his death, went to the prayer place, arranged rows and made four takbirs. This route alone does not supply the full funeral-prayer script or settle every absent-funeral ruling.",
+      "checkedDate": "2026-12-02",
+      "primarySourceId": "bukhari:1245",
+      "primaryArabicSha256": "76ff1d7a7bcb116fcc144cdd91537b243f0039d7cba8472516d35c758e83988e"
+    },
+    {
+      "id": "b1169",
+      "url": "https://sunnah.com/bukhari:1169",
+      "checked": true,
+      "supports": "Ibn Umar reports two before Zuhr, two after Zuhr, two after Friday prayer, two after Maghrib and two after Isha. This route is not an exhaustive list of regular voluntary prayers and does not exclude other authentic counts.",
+      "checkedDate": "2026-12-02",
+      "primarySourceId": "bukhari:1169",
+      "primaryArabicSha256": "33580fbeda0692622e26119ba26b76ff48506eb7979774957a42f74a3b9f9c0f"
+    }
+  ],
+  "existing": [
+    {
+      "id": "E-W1",
+      "title": "Preparation and naming Allah",
+      "stageIds": ["w00", "w01"],
+      "limits": "Detailed conditions, differences in classification and purification prerequisites need additional teaching."
+    },
+    {
+      "id": "E-W2",
+      "title": "Ordinary ablution sequence",
+      "stageIds": ["w02", "w03", "w04", "w05", "w06", "w07", "w08", "w09", "w10", "w11"],
+      "limits": "No accepted ablution demonstration set; fasting qualification is present in w04."
+    },
+    {
+      "id": "E-W3",
+      "title": "After-wudu remembrance and wash alternatives",
+      "stageIds": ["w12", "w13"],
+      "limits": "Selected after-wudu wording and one/two/three washing alternatives already exist; do not report them as missing."
+    },
+    {
+      "id": "E-P1",
+      "title": "Preparation and opening",
+      "stageIds": ["p00", "p01", "p02", "p03", "p04"],
+      "limits": "Preparation is brief; it does not teach every prerequisite, new-learner recitation path or congregation rule."
+    },
+    {
+      "id": "E-P2",
+      "title": "Movement sequence",
+      "stageIds": ["p05", "p06", "p07", "p08", "p09", "p10"],
+      "limits": "Most movement/detail views remain unavailable or unsuitable; stillness is taught in text."
+    },
+    {
+      "id": "E-P3",
+      "title": "Sitting and closing",
+      "stageIds": ["p11", "p12", "p13", "p14"],
+      "limits": "Complete selected recitations are present; both anatomical salam directions are not demonstrated."
+    },
+    {
+      "id": "E-P4",
+      "title": "Longer prayers and tranquillity",
+      "stageIds": ["p15", "p16", "p17", "p18"],
+      "limits": "Resident counts and continuation are present; these do not cover travel, congregation or mistakes."
+    }
+  ],
+  "additions": [
+    {
+      "id": "W-A",
+      "module": "wudu",
+      "titleAr": "قبل الطهارة: الماء والنظافة والحواجز",
+      "titleEn": "Before purification: water, cleanliness and barriers",
+      "sourceIds": ["q5-6"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "نميّز بين إزالة النجاسة والوضوء، وبين الوضوء والغسل. ونتعلّم كيف نتحقّق من وصول الماء إلى المواضع المطلوبة، من غير تكرار مرهق أو وسوسة.",
+      "draftEn": "Distinguish cleaning impurity, wudu and ghusl. Learn to check that water reaches the required areas without exhausting repetition or obsessive checking.",
+      "review": "Add attributed water categories, barriers such as impermeable coatings, order/continuity and obligatory/recommended distinctions; do not derive every detail from the verse alone.",
+      "visual": "Three labelled text cards: cleansing / wudu / ghusl. No exposed private anatomy.",
+      "practice": "Sort three preparation scenarios by what must be checked; explain why washing hands alone is not the whole wudu lesson."
+    },
+    {
+      "id": "W-B",
+      "module": "wudu",
+      "titleAr": "نواقض الوضوء واليقين والشك",
+      "titleEn": "Loss of wudu, certainty and doubt",
+      "sourceIds": ["b135", "b137"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "إذا تيقّنّا من الحدث جدّدنا الوضوء للصلاة. أمّا مجرّد الشك فلا يجعلنا نعيد الوضوء مرارًا؛ وفي الحديث توجيه إلى ترك الشك حتى يثبت ما يوجب الخروج من الصلاة.",
+      "draftEn": "Renew wudu after established hadath. A mere suspicion does not require repeated washing; the cited report teaches certainty rather than acting on an imagined event.",
+      "review": "Complete the attributed nullifier list, sleep categories, touching and bleeding disagreements. Sound or smell must not be described as the only possible evidence.",
+      "visual": "A calm two-branch certainty/suspicion card with explicit text, not red/green alone.",
+      "practice": "Compare established wind with an unsupported suspicion; provide explanatory retry feedback."
+    },
+    {
+      "id": "W-C",
+      "module": "wudu",
+      "titleAr": "الاستنجاء وآداب قضاء الحاجة",
+      "titleEn": "Cleansing after using the toilet",
+      "sourceIds": ["b152"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "إزالة أثر النجاسة بعد قضاء الحاجة باب نتعلّمه قبل خطوات الوضوء. وقد ورد استعمال الماء في الاستنجاء؛ ونفصل بين تنظيف الموضع وبين غسل أعضاء الوضوء.",
+      "draftEn": "Learn cleansing after relieving oneself before learning the wudu sequence. The report describes using water; distinguish that cleansing from washing the wudu limbs.",
+      "review": "Source privacy, hand use and istijmar conditions separately. Do not imply everyone must cleanse private parts before every wudu.",
+      "visual": "Privacy-respecting water/container diagram and text sequence; no intimate-body photography.",
+      "practice": "Explain why this topic is separate from ordinary handwashing and not a new repeated wudu step."
+    },
+    {
+      "id": "W-D",
+      "module": "wudu",
+      "titleAr": "الغسل ومتى نحتاج إليه",
+      "titleEn": "Ghusl and when it is needed",
+      "sourceIds": ["q5-6", "b248", "b306"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "الغسل طهارة تشمل البدن كله، وليس اسمًا آخر للوضوء. يصف حديث عائشة غسل اليدين والوضوء والعناية بأصول الشعر ثم إفاضة الماء على البدن؛ ونتعلّم أسبابه وصفته في درس مستقل يحفظ الخصوصية.",
+      "draftEn": "Ghusl concerns the whole body and is distinct from wudu. Aishah's report describes hands, wudu, hair roots and water over the body. Teach its causes and method privately in a separate lesson.",
+      "review": "Review all causes, minimum versus complete form, intention/mouth/nose and hair/braids differences. Prepare an adult/guardian route rather than exposing intimate detail in child mode.",
+      "visual": "Non-anatomical ordered checklist and water-reach labels; written equivalent is primary.",
+      "practice": "Distinguish a case needing ghusl from an ordinary wudu case after the causes are approved."
+    },
+    {
+      "id": "W-E",
+      "module": "wudu",
+      "titleAr": "التيمم عند تعذّر استعمال الماء",
+      "titleEn": "Tayammum when water cannot be used",
+      "sourceIds": ["q5-6", "b338"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "للتيمم أسباب وشروط، فلا نختاره لمجرّد استعجالنا. وفي خبر عمّار تعليم لمسح الوجه والكفّين؛ نقرأ حكم الحالة أولًا ثم نتعلّم الصفة، ولا نخلط التيمم بغسل الأعضاء بالماء.",
+      "draftEn": "Tayammum has eligibility conditions and is not simply a shortcut when rushed. Ammar's report teaches wiping the face and hands; establish the situation before demonstrating the method.",
+      "review": "Approve eligible surfaces, inability/harm, water search, available water, return of water and school-specific sequence. Do not recommend unsafe water use or diagnose harm.",
+      "visual": "Separate eligibility card from an approved face/hands sequence; never reuse wudu imagery as proof.",
+      "practice": "Choose which information is missing in a no-water scenario before selecting a method."
+    },
+    {
+      "id": "W-F",
+      "module": "wudu",
+      "titleAr": "المسح على الخفين والجوربين",
+      "titleEn": "Wiping over footwear",
+      "sourceIds": ["b206", "m276a"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "ورد المسح على الخفّين اللذين لُبسا على طهارة. وتختلف مدّة المسح للمقيم والمسافر في الحديث؛ ونتعلّم شروط اللباس وبدء المدّة وانتهائها قبل تطبيق هذه الرخصة على جورب بعينه.",
+      "draftEn": "The reports describe wiping khuffs put on after purification and different resident/traveller time limits. Learn garment conditions and how the period begins and ends before applying this to a particular sock.",
+      "review": "Attribute material/coverage conditions, first-wipe clock, removal and major impurity. The English word socks must not erase the khuff/jawrab distinction.",
+      "visual": "Labelled footwear diagram and resident/traveller timeline, with no live religious deadline calculator until approved.",
+      "practice": "Identify the missing condition in a footwear example rather than memorising a duration alone."
+    },
+    {
+      "id": "W-G",
+      "module": "wudu",
+      "titleAr": "الجروح والجبائر والعجز عن استعمال الماء",
+      "titleEn": "Wounds, dressings and difficulty using water",
+      "sourceIds": ["q5-6"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "قد تختلف طريقة الطهارة مع الجرح أو الجبيرة أو الضرر من الماء. نبيّن الحالة لمن يفتي فيها، ونتّبع إرشاد المختص في سلامة الجرح؛ ولا ننزع الضماد أو نغسل موضعًا مؤذيًا اعتمادًا على رسم تعليمي.",
+      "draftEn": "Purification may differ with wounds, dressings or harmful water exposure. Describe the case for qualified guidance and follow clinical wound instructions. A teaching diagram is not a reason to remove a dressing or wet a wound.",
+      "review": "Obtain named fiqh treatment for washing available areas, wiping dressings, tayammum and combinations. The verse alone does not decide dressing technique.",
+      "visual": "Non-prescriptive case cards; withhold procedural wound imagery until both clinical safety and fiqh treatment are reviewed.",
+      "practice": "Recognise when a general wudu demonstration cannot answer an individual wound case."
+    },
+    {
+      "id": "W-H",
+      "module": "wudu",
+      "titleAr": "السلس والحدث المستمر",
+      "titleEn": "Ongoing discharge and chronic purification needs",
+      "sourceIds": ["b306"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "استمرار خروج شيء يحتاج إلى بيان خاص، ولا نساويه تلقائيًا بالحدث العارض. نفرّق بين الحالات، ونسأل عن الطهارة والوقت والتنظيف بحسب الحكم الموثّق لكل حالة، من غير لوم أو تكرار مرهق.",
+      "draftEn": "Ongoing discharge needs case-specific guidance and must not automatically be treated like an isolated event. Distinguish conditions and obtain documented guidance on cleansing, purification and timing without blame or exhausting repetition.",
+      "review": "Istihadah evidence is not a complete incontinence ruling. Source thresholds, intervals, renewing wudu and combining conditions by an attributed position; avoid a universal every-prayer rule.",
+      "visual": "Private text-led scenarios with no symptom tracking or medical data collection.",
+      "practice": "Identify the facts a learner should explain to a qualified teacher; do not diagnose from an app answer."
+    },
+    {
+      "id": "W-I",
+      "module": "wudu",
+      "titleAr": "الحيض والنفاس والاستحاضة",
+      "titleEn": "Menstruation, postnatal bleeding and istihadah",
+      "sourceIds": ["b306", "b320"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "الحيض والاستحاضة ليسا حكمًا واحدًا في الصلاة. نقرأ الفرق في درس يحفظ الخصوصية، ونتعلّم متى نرجع إلى أهل العلم في مدّة الدم وعلامات الطهر؛ وللنفاس تفصيل يُضاف بمراجعة مستقلة.",
+      "draftEn": "Menstruation and istihadah do not have the same prayer treatment. Provide a private lesson and explain when qualified advice is needed on duration and signs of purity. Postnatal rules need their own reviewed evidence.",
+      "review": "Complete postnatal sources, signs/lengths, return to prayer, ghusl and make-up distinctions. Do not copy fasting make-up rules into prayer or offer diagnostic thresholds without attribution.",
+      "visual": "Private accessible text, neutral category diagram and optional guardian guidance; no personal calendar required.",
+      "practice": "Distinguish the categories and know when the lesson cannot determine the individual case."
+    },
+    {
+      "id": "P-A",
+      "module": "prayer",
+      "titleAr": "شروط الصلاة وأوقاتها",
+      "titleEn": "Prayer prerequisites and times",
+      "sourceIds": ["q4-103", "b6251", "q5-6"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "قبل تكبيرة الإحرام نراجع الوقت والطهارة والستر والقبلة والنيّة. لكل شرط شرح وحالات عجز؛ فلا نجعل قائمة الاستعداد المختصرة بديلًا عن تعلّم التفاصيل.",
+      "draftEn": "Before the opening takbir, review time, purification, covering, direction and intention. Each prerequisite has detail and inability cases; the short preparation list cannot replace those lessons.",
+      "review": "Source exact time windows, clothing/awrah differences, impurity removal, inability and uncertain qibla. App calculation methods do not decide every juristic time boundary.",
+      "visual": "Selectable prerequisite checklist and labelled daylight diagram after approval; avoid fixed universal clock times.",
+      "practice": "Find an unchecked prerequisite in a scenario; explain the recovery without grading real worship."
+    },
+    {
+      "id": "P-B",
+      "module": "prayer",
+      "titleAr": "الأركان والواجبات والسنن",
+      "titleEn": "Pillars, duties and recommended acts",
+      "sourceIds": ["m397", "m498", "guide"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "ليست جميع تفاصيل الصلاة في مرتبة واحدة. نتعلّم الفرق بين الركن والواجب والسنّة وفق البيان الفقهي المسمّى في الدرس، ثم نربط الخطأ بطريقة تداركه.",
+      "draftEn": "Prayer details do not all have the same classification. Learn pillars, duties and recommendations under the lesson's named juristic treatment, then connect an omission with its appropriate recovery.",
+      "review": "Choose and name the baseline classification, record accepted alternatives and do not represent school-specific wajib categories as universal. Cross-reference P-G, not a guessed invalidity rule.",
+      "visual": "Three labelled columns with text distinctions; avoid red invalidity badges.",
+      "practice": "Classify approved examples and explain why their recovery differs."
+    },
+    {
+      "id": "P-C",
+      "module": "prayer",
+      "titleAr": "مسار الركعتين والثلاث والأربع",
+      "titleEn": "Two-, three- and four-rakah routes",
+      "sourceIds": ["m498", "b776", "fiqh-rakahs"],
+      "sourceStatus": "existing-source-extension-needs-teaching-review",
+      "draftAr": "نختار الصلاة التي نتعلّمها، ثم نتبع ركعاتها كاملة. نميّز الجلوس بعد الركعة الثانية عن الجلوس الأخير، ونعرف متى نقوم للإكمال ومتى نختم بالتسليم.",
+      "draftEn": "Choose the prayer being learned and follow its complete rakah route. Distinguish sitting after the second rakah from final sitting, and identify when to continue or close with salam.",
+      "review": "Current p15-p17 contain the basics; replace neither their count nor text. Review branch placement and first/final tashahhud details before turning this into guided runtime sequences.",
+      "visual": "Separate 2/3/4 ordered routes with full word labels; display sequence vertically on narrow screens.",
+      "practice": "Choose the next action after the second rakah in Fajr, Maghrib and Isha with explanatory feedback."
+    },
+    {
+      "id": "P-D",
+      "module": "prayer",
+      "titleAr": "صلاة الجماعة والاقتداء بالإمام",
+      "titleEn": "Congregation and following the imam",
+      "sourceIds": ["b722"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "في الجماعة نتعلّم متابعة الإمام ولا نسابقه في الانتقال. ونعتني بالصف، ونتعلّم ما نقوله ونقرؤه في موضعه، مع فصل صفة الإمام عن صفة المأموم والمنفرد.",
+      "draftEn": "Learn to follow the imam rather than move ahead, and attend to the row. Distinguish the imam, follower and individual prayer roles when teaching recitation and responses.",
+      "review": "Source follower Fatihah, loud/silent recitation, position of one follower, women/children, imam sitting and late arrival separately. Do not flatten genuine alternatives.",
+      "visual": "Labelled imam/follower positions after source review; diagrams must not mirror anatomical right into wrong placement.",
+      "practice": "Choose whether to move before, with or after the imam under the approved example."
+    },
+    {
+      "id": "P-E",
+      "module": "prayer",
+      "titleAr": "المسبوق وإكمال ما فات",
+      "titleEn": "Joining late and completing missed rakahs",
+      "sourceIds": ["b635"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "نأتي الصلاة بسكينة، ونصلّي ما أدركنا مع الجماعة، ثم نتمّ ما فاتنا. ونتدرّب على أمثلة توضّح ما أدركناه وما بقي، من غير استعجال أو تخمين.",
+      "draftEn": "Arrive calmly, join what remains of the congregation and complete what was missed. Work through examples showing the joined portion and the portion still to complete.",
+      "review": "Specify when a rakah is caught, entry takbir, finding the imam in prostration, order of completed rakahs and resident/traveller combinations with attributed evidence.",
+      "visual": "Two-part joined/remaining timeline with explicit counts; no runtime personal worship record.",
+      "practice": "Work through an approved late-arrival example; counting arithmetic alone must not imply rakah validity."
+    },
+    {
+      "id": "P-F",
+      "module": "prayer",
+      "titleAr": "الصلاة مع المرض والعجز",
+      "titleEn": "Prayer with illness or disability",
+      "sourceIds": ["b1117"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "نصلّي بحسب الاستطاعة: قائمين، فإن لم نستطع فقاعدين، فإن لم نستطع فعلى جنب، كما في الحديث. وتفاصيل الكرسي والإيماء والانتقال بين الأوضاع تحتاج إلى بيان مناسب للحالة.",
+      "draftEn": "The report teaches standing when able, then sitting, then lying on one's side when necessary. Chair use, gestures and moving between positions need case-appropriate explanation.",
+      "review": "Review partial standing ability, bowing/prostration gestures, bed direction and assisted purification. No app exercise should direct painful or medically unsafe movement.",
+      "visual": "Separate reviewed standing/seated/side-lying views; preserve accessible text and learner control.",
+      "practice": "Identify the ability information needed before applying an approved example; do not assess disability from a photograph."
+    },
+    {
+      "id": "P-G",
+      "module": "prayer",
+      "titleAr": "السهو والشك وتدارك الخطأ",
+      "titleEn": "Mistakes, uncertainty and recovery",
+      "sourceIds": ["m571a", "m397"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "نعالج الخطأ بحسب نوعه، ولا نجعل سجود السهو جوابًا واحدًا لكل نقص. وفي حالة الشك المذكورة في الحديث يُبنى على اليقين وتكون سجدتان قبل السلام؛ وتُشرح الحالات الأخرى بأدلّتها.",
+      "draftEn": "Recovery depends on the type of mistake; forgetfulness prostrations are not one answer to every omission. The cited doubt case builds on certainty with two prostrations before salam; other cases need their own evidence.",
+      "review": "Complete addition/omission, missing a pillar/duty, likely versus unresolved doubt, before/after salam and imam/follower cases. Source every decision branch and do not make a fatwa engine.",
+      "visual": "Separate named worked examples rather than an unreviewed universal decision tree.",
+      "practice": "Explain why forgetting a recommended phrase and missing a pillar need different reviewed recoveries."
+    },
+    {
+      "id": "P-H",
+      "module": "prayer",
+      "titleAr": "قصر الصلاة في السفر",
+      "titleEn": "Shortening prayer when travelling",
+      "sourceIds": ["b1102"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "للمسافر أحكام في الصلاة، ومنها القصر في مواضعه. نبدأ بتعلّم متى ينطبق وصف السفر وما الصلاة التي تُقصر، ولا نعمّم المثال على كل صلاة أو كل انتقال.",
+      "draftEn": "Travel has specific prayer concessions, including shortening in its proper cases. First establish what qualifies as travel and which prayers are shortened; do not generalise a report to every prayer or journey.",
+      "review": "Name the position for travel distance/custom, departure boundary, intended stay, four-rakah prayers, returning home and praying behind a resident. Avoid presenting 4:101's fear wording without its relevant explanatory reports.",
+      "visual": "Resident/traveller comparison with explicit scope after fiqh review; no GPS-based automatic eligibility.",
+      "practice": "Explain why learner distance alone is insufficient until the lesson's adopted travel conditions are known."
+    },
+    {
+      "id": "P-I",
+      "module": "prayer",
+      "titleAr": "الجمع بين الصلاتين",
+      "titleEn": "Combining prayers",
+      "sourceIds": ["b1111"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "الجمع غير القصر: أحدهما يتعلق بوقت الصلاتين، والآخر بعدد الركعات في الصلاة التي تُقصر. ورد في الحديث مثال للجمع في السفر؛ ونشرح شروط كل حالة والأزواج التي يشملها الحكم قبل التطبيق.",
+      "draftEn": "Combining concerns the times of two prayers; shortening concerns rakah count in eligible prayers. The report gives a travel example. Teach the eligible pairs and case conditions before applying it.",
+      "review": "Review advance/delayed combinations, order/continuity, intention, Maghrib/Isha, illness/rain and differences. This report alone must not be used to license all combinations.",
+      "visual": "Two labelled timing bands contrasting combination with shortening; no current prayer-time setting changes.",
+      "practice": "Distinguish a count change from a time arrangement and identify an ineligible proposed pair after approval."
+    },
+    {
+      "id": "P-J",
+      "module": "prayer",
+      "titleAr": "الصلاة الفائتة والنوم والنسيان",
+      "titleEn": "Missed prayer, sleep and forgetfulness",
+      "sourceIds": ["b597"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "من نسي صلاة يصليها حين يذكرها، كما ورد في الحديث. ولا نعمّم هذا المثال وحده على كل سبب للفوات؛ فالنوم والترتيب وتعدد الفوائت والتعمد تحتاج إلى تفصيل موثّق.",
+      "draftEn": "The report directs a forgotten prayer to be offered on remembering. Sleep, multiple missed prayers, ordering and deliberate omission need separate documented treatment rather than an assumption from this one case.",
+      "review": "Acquire sleep evidence and attributed treatment for intentional omission, competing current time and multiple prayers. Preserve compassionate language and do not infer missed worship from absent app records.",
+      "visual": "Private worked examples, not a debt score or punitive streak.",
+      "practice": "Identify which stated case the cited report answers and which needs additional evidence."
+    },
+    {
+      "id": "P-K",
+      "module": "prayer",
+      "titleAr": "صلاة الجمعة والخطبة",
+      "titleEn": "Friday prayer and the sermon",
+      "sourceIds": ["b904"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "صلاة الجمعة لها درس مستقل في الحضور والخطبة والصلاة. لا يكفي أن نغيّر اسم الظهر في مسار الأربع ركعات؛ بل نتعلّم صفتها وشروطها وما يفعله من لا تجب عليه أو لم يدركها.",
+      "draftEn": "Friday prayer needs its own attendance, sermon and prayer lesson. Renaming the four-rakah Zuhr route cannot teach it; explain its form, conditions and the cases of exemption or missing it.",
+      "review": "The inspected route concerns timing only. Obtain sources for two rakahs, khutbah/listening, attendance, exemptions, late arrival and replacement with Zuhr before writing procedural scripts.",
+      "visual": "Sermon/prayer sequence after source closure; no gender or attendance conclusion inferred from an illustration.",
+      "practice": "Identify why the ordinary Zuhr lesson cannot simply be reused under a Friday title."
+    },
+    {
+      "id": "P-L",
+      "module": "prayer",
+      "titleAr": "تعلّم القراءة والأذكار ومواضعها",
+      "titleEn": "Learning recitations and where they belong",
+      "sourceIds": ["b831", "b6357", "m588", "b776"],
+      "sourceStatus": "existing-source-extension-needs-teaching-review",
+      "draftAr": "نتعلّم ما نقوله في موضعه، ونفصل الشرح عن التلاوة والذكر. نستمع إلى الألفاظ الموثّقة ونكرّرها على مهل؛ ومن لم يحفظ بعد يحتاج إلى إرشاد خاص لا إلى نص بديل نؤلّفه من عندنا.",
+      "draftEn": "Learn each recitation in its place, keeping explanation distinct from Quran and remembrance. Repeat the identified text at your own pace. A learner who has not memorised it needs reviewed guidance, not invented substitute wording.",
+      "review": "Preserve all existing exact Arabic clips; source non-Arabic/new-Muslim accommodations, audible/silent roles, pronunciation support and accepted alternatives. Transliteration does not replace Quran.",
+      "visual": "Place/words cards and optional phrase highlighting only when timing is verified; no invented audio or speech grading.",
+      "practice": "Match an existing exact recitation to its stage; show sources and allow retry without a worship score."
+    },
+    {
+      "id": "S-A",
+      "module": "prayer",
+      "titleAr": "السنن الرواتب والوتر وصلاة الليل",
+      "titleEn": "Regular voluntary prayers, witr and night prayer",
+      "sourceIds": ["b990", "b1169"],
+      "sourceStatus": "checked-primary-evidence-needs-teaching-review",
+      "draftAr": "نميّز الفرائض عن النوافل. يذكر ابن عمر في البخاري ١١٦٩ ركعتين قبل الظهر وركعتين بعده، وركعتين بعد الجمعة، وركعتين بعد المغرب وركعتين بعد العشاء. هذه رواية محددة، وليست حصرًا لجميع الرواتب ولا نفيًا لأعداد ثابتة في روايات أخرى. وفي صلاة الليل يرد المثال مثنى مثنى مع وتر قبل الفجر؛ وتُشرح صور الوتر في مسار مستقل.",
+      "draftEn": "Distinguish obligatory from voluntary prayers. In Bukhari 1169 Ibn Umar reports two before Zuhr and two after it, two after Friday prayer, two after Maghrib and two after Isha. This particular route is not an exhaustive list of regular voluntary prayers and does not exclude other established counts. The night-prayer report gives pairs followed by witr before dawn; teach witr forms in a separate route.",
+      "review": "The numbered primary display is now retrieved and archived. Still complete the comparative counts/timing, witr forms and classification, qunut and prohibited-time exceptions with attributed treatment.",
+      "visual": "Labelled optional learning routes; avoid adding unverified prayer targets to Progress.",
+      "practice": "Identify the distinction between the obligatory daily count and an optional learning route."
+    },
+    {
+      "id": "S-B",
+      "module": "prayer",
+      "titleAr": "صلاة العيد",
+      "titleEn": "Eid prayer",
+      "sourceIds": ["b956"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "نقرأ صفة صلاة العيد في درس مستقل، ونلاحظ أن الصلاة في الخبر المذكور تسبق الخطبة. أمّا التكبيرات وتفاصيل الاقتداء والفوات فتحتاج إلى بيان موثّق قبل التدريب.",
+      "draftEn": "Teach Eid prayer separately and note that prayer precedes the sermon in the cited report. Additional takbirs, following the imam and missing the prayer need documented treatment before practice.",
+      "review": "Verify counts, placement, attendance, location and missed-prayer alternatives; do not transpose Friday's sermon ordering.",
+      "visual": "Prayer-then-sermon two-step diagram; takbir markers wait for the attributed variant.",
+      "practice": "Distinguish the sermon ordering from the Friday sequence once both lessons are approved."
+    },
+    {
+      "id": "S-C",
+      "module": "prayer",
+      "titleAr": "صلاة الجنازة",
+      "titleEn": "Funeral prayer",
+      "sourceIds": ["b1245"],
+      "sourceStatus": "checked-primary-evidence-needs-teaching-review",
+      "draftAr": "في خبر النجاشي في البخاري ١٢٤٥ خرج النبي ﷺ إلى المصلّى، فصفّ بالصحابة وكبّر أربعًا. يقدّم هذا الخبر دليلًا على هذه الواقعة وعدد تكبيراتها، ولا يكفي وحده لتأليف جميع خطوات صلاة الجنازة أو تعميم حكم صلاة الغائب. تُستكمل القراءة والدعاء والتسليم من أدلتها المحددة في درس مستقل.",
+      "draftEn": "In the Najashi report, Bukhari 1245, the Prophet went to the prayer place, arranged the companions in rows and made four takbirs. This establishes that event and its count; it does not alone supply every step of funeral prayer or a universal rule for prayer in absence. Complete recitation, supplication and closing from their specific evidence in a separate lesson.",
+      "review": "The numbered primary display is now retrieved and archived. A full procedural manuscript still needs recitation/closing sources, count variants, imam position, attributed absent-funeral treatment and a complete source-selected supplication.",
+      "visual": "Reserved non-anatomical sequence brief, not a finished instructional figure or a claimed accepted lesson.",
+      "practice": "Editorial task: verify every step and spoken text before writing a learner assessment."
+    },
+    {
+      "id": "S-D",
+      "module": "prayer",
+      "titleAr": "صلاة الكسوف",
+      "titleEn": "Eclipse prayer",
+      "sourceIds": ["b1044"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "لصلاة الكسوف صفة متميّزة؛ يصف الحديث قيامًا وركوعًا متكررين قبل السجود. نعرض ترتيبها في درس مستقل، ولا نختصرها تلقائيًا إلى مسار الركعتين اليومي.",
+      "draftEn": "Eclipse prayer has a distinct sequence: the report describes repeated standing and bowing before prostration. It needs its own lesson rather than the ordinary two-rakah route.",
+      "review": "Complete the exact full sequence, cause/time, congregation, recitations and reported alternatives. Do not use an astronomical notification as an automatic religious eligibility ruling.",
+      "visual": "Distinct repeated-standing/bowing timeline after full source reconciliation.",
+      "practice": "Identify the structural difference from the ordinary two-rakah lesson without guessing unshown steps."
+    },
+    {
+      "id": "S-E",
+      "module": "prayer",
+      "titleAr": "حالات خاصة وأسئلة تحتاج إلى معلّم",
+      "titleEn": "Special cases and knowing when to ask",
+      "sourceIds": ["q5-6", "b1117", "b635"],
+      "sourceStatus": "partial-requires-attributed-fiqh",
+      "draftAr": "قد تجتمع في الحالة الواحدة أحكام سفر ومرض وطهارة واقتداء. نتعلّم وصف الحالة بدقّة والرجوع إلى البيان الموثّق، ولا نركّب حكمًا جديدًا بجمع أمثلة متفرقة.",
+      "draftEn": "Travel, illness, purification and congregation rules can intersect. Learn to describe the case and seek documented guidance instead of assembling a new ruling from unrelated examples.",
+      "review": "Obtain separate evidence before teaching vehicles/aircraft, inability to determine direction, fear/emergency, rain prayer, prostration of recitation, women-specific and child/new-Muslim cases. These are explicit remaining annexes, not silently completed by this overview.",
+      "visual": "An accessible ask-a-teacher checklist with no diagnostic branching or collection of private circumstances.",
+      "practice": "Explain what facts are missing in a combined travel/illness/congregation scenario."
+    }
+  ],
+  "publicationRequirements": [
+    "Close every new lesson's exact claim/source/fiqh disposition; a checked URL is not final teaching approval.",
+    "Write and review complete procedural scripts for partial topics and the explicitly remaining special-case annexes.",
+    "Keep the current approved narration separate; give new Arabic/English teaching its own version and exact source identities.",
+    "Review privacy and learner-appropriate paths for adult, child and guardian use; the existing child hint is not an age-specific curriculum.",
+    "Complete scenario-based practice, accessible text equivalents, keyboard/reflow/offline behavior and learning-progress isolation.",
+    "Use only suitable rights-cleared demonstrations. Existing image permission is recorded, but no accepted ablution set or complete prayer movement set exists.",
+    "Unavailable audio may be omitted; never fabricate recordings or claim listening/pronunciation acceptance.",
+    "Keep comprehensive additions outside runtime until actual integration and release requirements are met; do not label the current 33-stage guide comprehensive.",
+    "Review complete books against original and primary references separately from curriculum; preserve source editions and all saved/offline identities."
+  ]
+}

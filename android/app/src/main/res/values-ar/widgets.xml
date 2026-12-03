@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_prayer_rail">مواقيت الصلاة · شريط مختصر</string>
+    <string name="widget_expanded">موسّع</string>
+    <string name="widget_collapsed">مطوي</string>
+    <string name="widget_date_display">عرض التاريخ</string>
+    <string name="widget_gregorian">ميلادي</string>
+    <string name="widget_hijri">هجري</string>
+    <string name="widget_theme">السمة</string>
+    <string name="widget_hijri_hint">يعتمد التاريخ الهجري على تقويم أم القرى وتعديل التاريخ في التطبيق. يُخفى التاريخ في الأحجام الصغيرة.</string>
     <string name="widget_follow_app">حسب التطبيق</string>
     <string name="widget_midnight">كحلي</string>
     <string name="widget_of_target">من %1$s</string>
@@ -10,7 +18,7 @@
     <string name="widget_sleep">النوم</string>
     <string name="widget_quran_short">القرآن</string>
     <string name="widget_hadith">حديث يذكّرك</string>
-    <string name="widget_configure">مظهر الويدجت</string>
+    <string name="widget_configure">إعدادات الويدجت</string>
     <string name="widget_light">فاتح</string>
     <string name="widget_dark">داكن</string>
     <string name="widget_system">حسب الجهاز</string>
@@ -28,7 +36,7 @@
     <string name="widget_close">إغلاق</string>
     <string name="widget_refresh">افتح التطبيق للتحديث</string>
     <string name="widget_prayer_refresh">افتح التطبيق لتحديث المواقيت</string>
-    <string name="widget_configure_hint">يُطبّق المظهر على هذا الويدجت فقط.</string>
+    <string name="widget_configure_hint">تُطبّق التغييرات على هذا الويدجت فقط.</string>
     <string name="widget_open">افتح التطبيق لإعداد الأدوات</string>
     <string name="widget_prayers">مواقيت الصلاة</string>
     <string name="widget_azkar">أورادي الأربعة</string>

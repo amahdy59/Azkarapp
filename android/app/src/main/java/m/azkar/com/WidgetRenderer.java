@@ -17,6 +17,9 @@ import org.json.JSONObject;
 final class WidgetRenderer {
     private WidgetRenderer() {}
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
+        android.appwidget.AppWidgetProviderInfo provider = AppWidgetManager.getInstance(original).getAppWidgetInfo(id);
+        boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
+        if (family == 5) family = 0;
         JSONObject plan = WidgetPlanStore.read(original);
         String language = plan.optString("language", original.getResources().getConfiguration().getLocales().get(0).getLanguage());
         Context context = WidgetAppearance.localized(original, language);
@@ -27,15 +30,22 @@ final class WidgetRenderer {
         int[] layouts = {R.layout.widget_prayer, R.layout.widget_routines, R.layout.widget_reading, R.layout.widget_tasbih, R.layout.widget_hadith};
         int layout = family == 2 && height < 170 ? R.layout.widget_quran_compact
                 : family == 3 && width >= 300 && height >= 210 && height < 300 && scale <= 1.3f ? R.layout.widget_tasbih_wide : layouts[family];
+        if (rail) layout = R.layout.widget_prayer_rail;
         boolean dense = !"fill".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("density-" + id, "compact"));
-        if (family == 0 && height < 140 * scale) dense = false;
+        if (family == 0 && height < 140 * scale && !rail) dense = false;
         if (dense) {
-            if (layout == R.layout.widget_quran_compact) layout = R.layout.widget_quran_compact_dense;
+            if (rail) layout = R.layout.widget_prayer_rail_dense;
+            else if (layout == R.layout.widget_quran_compact) layout = R.layout.widget_quran_compact_dense;
             else if (layout == R.layout.widget_tasbih_wide) layout = R.layout.widget_tasbih_wide_dense;
             else layout = new int[]{R.layout.widget_prayer_dense, R.layout.widget_routines_dense, R.layout.widget_reading_dense, R.layout.widget_tasbih_dense, R.layout.widget_hadith_dense}[family];
         }
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
         views.setInt(dense ? R.id.widget_content : R.id.widget_root, "setBackgroundResource", palette.paperDrawable);
+        if (rail && !WidgetAppearance.glass(context, id, plan)) {
+            String mode = WidgetAppearance.mode(context, id);
+            views.setInt(dense ? R.id.widget_content : R.id.widget_root, "setBackgroundResource",
+                    mode.equals("light") ? R.drawable.widget_rail_action_light : mode.equals("dark") ? R.drawable.widget_rail_action_dark : R.drawable.widget_rail_action_midnight);
+        }
         views.setInt(R.id.widget_root, "setLayoutDirection", language.equals("ar") ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         int pad = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
         int verticalPad = WidgetActivityLayout.dp(context, 8);
@@ -55,7 +65,7 @@ final class WidgetRenderer {
         }
         try {
             if (plan.optInt("version") != 2 || now < plan.optLong("updatedAt") - 300000) throw new IllegalStateException();
-            if (family == 0) prayer(context, views, plan, id, now, palette, width, height, scale);
+            if (family == 0) prayer(context, views, plan, id, now, palette, width, height, scale, rail);
             else if (family == 1) routines(context, views, plan, id, now, palette, height, scale);
             else reading(context, views, plan, family, id, now, palette, width, height, scale);
         } catch (Exception ignored) {
@@ -77,6 +87,7 @@ final class WidgetRenderer {
                 views.setViewVisibility(R.id.widget_subtitle, View.GONE);
                 views.setViewVisibility(R.id.widget_details, View.GONE);
                 if (family == 0) views.setViewVisibility(R.id.widget_prayer_row, View.GONE);
+                if (rail) { views.setViewVisibility(R.id.widget_header, View.VISIBLE); views.setViewVisibility(R.id.widget_prayer_main, View.VISIBLE); }
                 else {
                     views.setViewVisibility(R.id.widget_source, View.GONE);
                     views.setViewVisibility(R.id.widget_action, View.GONE);
@@ -88,7 +99,7 @@ final class WidgetRenderer {
         return views;
     }
 
-    private static void prayer(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int width, int height, float scale) throws Exception {
+    private static void prayer(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int width, int height, float scale, boolean rail) throws Exception {
         JSONObject today = null, next = null;
         JSONArray days = plan.getJSONArray("prayerDays");
         for (int d = 0; d < days.length(); d++) {
@@ -102,7 +113,21 @@ final class WidgetRenderer {
         }
         if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
         boolean tiny = height < 140 * scale;
-        boolean full = height >= 200 * scale && width / scale >= 300;
+        JSONArray prayers = today.getJSONArray("prayers");
+        int outerInset = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
+        int cellInset = WidgetActivityLayout.dp(context, 2);
+        // Match Android's separately rounded margins/padding and use the
+        // smallest weighted cell's actual pixel allowance.
+        int cellPixels = (WidgetActivityLayout.dp(context, width) - 2 * outerInset - 10 * cellInset) / 5 - 2 * cellInset;
+        float cellWidth = cellPixels / context.getResources().getDisplayMetrics().density;
+        float labelSize = prayerTextSize(context, prayers, false, rail, rail ? 13 : 14, cellWidth, false);
+        float timeSize = prayerTextSize(context, prayers, true, true, rail ? 14 : 16, cellWidth, rail);
+        boolean full = height >= (rail ? 96 : 200 * scale) && width / scale >= 300 && labelSize >= 12 && timeSize >= 12;
+        // RemoteViews can reapply the same layout after a font/size change.
+        views.setViewVisibility(R.id.widget_header, View.VISIBLE);
+        views.setViewPadding(R.id.widget_body, 0, 0, 0, 0);
+        views.setContentDescription(R.id.widget_body, null);
+        views.setInt(R.id.widget_prayer_main, "setGravity", android.view.Gravity.BOTTOM);
         views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_next));
         String nextName = next.getString("label");
         if (next.getLong("at") >= today.getLong("until")) nextName = context.getString(R.string.widget_tomorrow, nextName);
@@ -115,6 +140,20 @@ final class WidgetRenderer {
             views.setContentDescription(R.id.widget_title, context.getString(R.string.widget_next) + ", " + nextName);
             views.setTextViewText(R.id.widget_body, next.getString("time"));
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, scale > 1.3f ? 16 : 28);
+            if (scale > 1.3f) {
+                // One native text layout avoids stacking two independent
+                // Arabic line boxes into the minimum-height launcher slot.
+                // Keep the time enlarged and reserve the physical-right
+                // configuration target instead of painting beneath it.
+                android.text.SpannableString headline = new android.text.SpannableString(nextName + "\n" + next.getString("time"));
+                headline.setSpan(new android.text.style.RelativeSizeSpan(0.65f), 0, nextName.length() + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                headline.setSpan(new android.text.style.ForegroundColorSpan(palette.primary), 0, nextName.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                views.setViewVisibility(R.id.widget_header, View.GONE);
+                views.setTextViewText(R.id.widget_body, headline);
+                views.setContentDescription(R.id.widget_body, context.getString(R.string.widget_next) + ", " + nextName + ", " + next.getString("time"));
+                views.setViewPadding(R.id.widget_body, 0, 0, WidgetActivityLayout.dp(context, 52), 0);
+                views.setInt(R.id.widget_prayer_main, "setGravity", android.view.Gravity.CENTER_VERTICAL);
+            }
         }
         views.setTextViewText(R.id.widget_subtitle, plan.getString("location"));
         views.setViewVisibility(R.id.widget_subtitle, tiny ? View.GONE : View.VISIBLE);
@@ -122,22 +161,86 @@ final class WidgetRenderer {
         views.setInt(R.id.widget_location_icon, "setColorFilter", palette.primary);
         views.setViewVisibility(R.id.widget_prayer_row, full ? View.VISIBLE : View.GONE);
         views.setViewVisibility(R.id.widget_details, height >= 210 * scale ? View.VISIBLE : View.GONE);
-        views.setTextViewText(R.id.widget_details, today.getString("date"));
-        JSONArray prayers = today.getJSONArray("prayers");
+        if (rail) {
+            views.setViewVisibility(R.id.widget_header, full || tiny && scale > 1.3f ? View.GONE : View.VISIBLE);
+            views.setViewVisibility(R.id.widget_subtitle, View.GONE);
+            views.setViewVisibility(R.id.widget_location_icon, View.GONE);
+            views.setViewVisibility(R.id.widget_prayer_main, full ? View.GONE : View.VISIBLE);
+            boolean footer = height >= 160 * scale;
+            views.setViewVisibility(R.id.widget_rail_footer, footer ? View.VISIBLE : View.GONE);
+            views.setViewVisibility(R.id.widget_details, footer ? View.VISIBLE : View.GONE);
+            views.setViewVisibility(R.id.widget_configure, footer ? View.VISIBLE : View.GONE);
+        }
+        boolean hijri = "hijri".equals(context.getSharedPreferences("azkar_widget_instances", 0).getString("calendar-" + id, "gregorian"));
+        views.setTextViewText(R.id.widget_details, hijri ? today.optString("hijriDate", context.getString(R.string.widget_refresh)) : today.getString("date"));
         for (int p = 0; p < 5; p++) {
             JSONObject prayer = prayers.getJSONObject(p);
             boolean selected = next.getLong("at") == prayer.getLong("at");
             views.setTextViewText(PRAYER_LABELS[p], prayer.getString("label"));
-            views.setTextViewText(PRAYER_TIMES[p], prayer.getString("time").replaceFirst("\\s*(AM|PM|ص|م)$", "").trim());
+            views.setTextViewText(PRAYER_TIMES[p], prayerTimeLabel(prayer.getString("time"), rail));
+            views.setTextViewTextSize(PRAYER_LABELS[p], TypedValue.COMPLEX_UNIT_SP, labelSize);
+            views.setTextViewTextSize(PRAYER_TIMES[p], TypedValue.COMPLEX_UNIT_SP, timeSize);
             views.setTextColor(PRAYER_LABELS[p], selected ? palette.primary : palette.muted);
-            views.setTextColor(PRAYER_TIMES[p], palette.foreground);
-            views.setInt(PRAYER_CELLS[p], "setBackgroundResource", selected ? palette.tileDrawable : android.R.color.transparent);
-            views.setViewVisibility(PRAYER_MARKERS[p], selected ? View.VISIBLE : View.GONE);
-            views.setInt(PRAYER_MARKERS[p], "setBackgroundColor", palette.primary);
+            views.setTextColor(PRAYER_TIMES[p], rail && selected ? palette.primary : palette.foreground);
+            views.setInt(PRAYER_CELLS[p], "setBackgroundResource", selected ? (rail ? palette.selectedDrawable : palette.tileDrawable) : android.R.color.transparent);
+            views.setViewVisibility(PRAYER_MARKERS[p], selected && !rail ? View.VISIBLE : View.GONE);
+            views.setImageViewResource(PRAYER_MARKERS[p], R.drawable.widget_prayer_indicator);
+            views.setInt(PRAYER_MARKERS[p], "setBackgroundColor", android.graphics.Color.TRANSPARENT);
+            views.setInt(PRAYER_MARKERS[p], "setColorFilter", palette.primary);
+            if (rail) {
+                views.setInt(PRAYER_ICONS[p], "setColorFilter", selected ? palette.primary : palette.muted);
+                views.setViewVisibility(PRAYER_NEXT[p], selected ? View.VISIBLE : View.GONE);
+                views.setImageViewResource(PRAYER_NEXT[p], plan.getString("language").equals("ar") ? R.drawable.widget_icon_previous : R.drawable.widget_icon_next);
+                views.setInt(PRAYER_NEXT[p], "setColorFilter", palette.primary);
+                views.setInt(PRAYER_NEXT[p], "setBackgroundResource", palette.selectedDrawable);
+            }
             views.setContentDescription(PRAYER_CELLS[p], prayer.getString("label") + ", " + prayer.getString("time") + (selected ? ", " + context.getString(R.string.widget_next) : ""));
             open(context, views, PRAYER_CELLS[p], id, prayer.getString("route"));
         }
         open(context, views, R.id.widget_root, id, next.getString("route"));
+    }
+
+    private static CharSequence prayerTimeLabel(String value, boolean period) {
+        java.util.regex.Matcher parts = java.util.regex.Pattern.compile("^(.*?)\\s*(AM|PM|ص|م)$").matcher(value);
+        if (!parts.matches()) return value;
+        String number = parts.group(1).trim();
+        if (!period) return number;
+        android.text.SpannableString text = new android.text.SpannableString(number + "\u2009" + parts.group(2));
+        text.setSpan(new android.text.style.RelativeSizeSpan(0.65f), number.length() + 1, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return text;
+    }
+
+    private static float prayerTextSize(Context context, JSONArray prayers, boolean time, boolean bold, float maximum, float widthDp, boolean period) throws Exception {
+        android.text.TextPaint paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setTypeface(android.graphics.Typeface.create("sans-serif", bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+        float pixels = Math.max(1, widthDp * context.getResources().getDisplayMetrics().density);
+        paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, maximum, context.getResources().getDisplayMetrics()));
+        if (prayerTextWidth(paint, prayers, time, period) <= pixels) return maximum;
+        // Measure each candidate: hinted glyph advances do not scale linearly.
+        float lower = 0, upper = maximum;
+        for (int attempt = 0; attempt < 12; attempt++) {
+            float size = (lower + upper) / 2;
+            paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, context.getResources().getDisplayMetrics()));
+            if (prayerTextWidth(paint, prayers, time, period) <= pixels) lower = size;
+            else upper = size;
+        }
+        return (float) Math.floor(lower * 20) / 20f;
+    }
+
+    private static float prayerTextWidth(android.text.TextPaint paint, JSONArray prayers, boolean time, boolean period) throws Exception {
+        float widest = 1;
+        for (int i = 0; i < prayers.length(); i++) {
+            String text = prayers.getJSONObject(i).getString(time ? "time" : "label");
+            if (time) {
+                java.util.regex.Matcher parts = java.util.regex.Pattern.compile("^(.*?)\\s*(AM|PM|ص|م)$").matcher(text);
+                if (parts.matches()) {
+                    widest = Math.max(widest, paint.measureText(parts.group(1).trim()) + (period ? paint.measureText("\u2009") + paint.measureText(parts.group(2)) * 0.65f : 0));
+                    continue;
+                }
+            }
+            widest = Math.max(widest, paint.measureText(text));
+        }
+        return widest;
     }
 
     private static void routines(Context context, RemoteViews views, JSONObject plan, int id, long now, WidgetAppearance.Palette palette, int height, float scale) throws Exception {
@@ -195,6 +298,7 @@ final class WidgetRenderer {
         } else if (family == 3) {
             JSONObject counter = plan.getJSONObject("counter");
             JSONObject source = WidgetContent.find(context, "counters", counter.getString("zikrId"));
+            views.setTextColor(R.id.widget_subtitle, palette.foreground);
             views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_tasbih));
             views.setTextViewText(R.id.widget_subtitle, source == null ? context.getString(R.string.widget_saved) : source.getString(language));
             views.setViewVisibility(R.id.widget_subtitle, enlarged && compact ? View.GONE : View.VISIBLE);
@@ -256,6 +360,8 @@ final class WidgetRenderer {
     private static final int[] ROUTINE_STATUSES = {R.id.routine_status_0, R.id.routine_status_1, R.id.routine_status_2, R.id.routine_status_3};
     private static final int[] ROUTINE_ICONS = {R.id.routine_icon_0, R.id.routine_icon_1, R.id.routine_icon_2, R.id.routine_icon_3};
     private static final int[] PRAYER_MARKERS = {R.id.prayer_marker_0, R.id.prayer_marker_1, R.id.prayer_marker_2, R.id.prayer_marker_3, R.id.prayer_marker_4};
+    private static final int[] PRAYER_ICONS = {R.id.prayer_icon_0, R.id.prayer_icon_1, R.id.prayer_icon_2, R.id.prayer_icon_3, R.id.prayer_icon_4};
+    private static final int[] PRAYER_NEXT = {R.id.prayer_next_0, R.id.prayer_next_1, R.id.prayer_next_2, R.id.prayer_next_3, R.id.prayer_next_4};
     private static final int[] PRAYER_CELLS = {R.id.prayer_cell_0, R.id.prayer_cell_1, R.id.prayer_cell_2, R.id.prayer_cell_3, R.id.prayer_cell_4};
     private static final int[] PRAYER_LABELS = {R.id.prayer_label_0, R.id.prayer_label_1, R.id.prayer_label_2, R.id.prayer_label_3, R.id.prayer_label_4};
     private static final int[] PRAYER_TIMES = {R.id.prayer_time_0, R.id.prayer_time_1, R.id.prayer_time_2, R.id.prayer_time_3, R.id.prayer_time_4};

@@ -13,6 +13,7 @@
       "from": 1795989600000,
       "until": 1796076000000,
       "date": "Mon, Nov 30",
+      "hijriDate": "Mon, Jum. II 20",
       "prayers": [
         {
           "id": "fajr",
@@ -55,6 +56,7 @@
       "from": 1796076000000,
       "until": 1796162400000,
       "date": "Tue, Dec 1",
+      "hijriDate": "Tue, Jum. II 21",
       "prayers": [
         {
           "id": "fajr",
@@ -97,6 +99,7 @@
       "from": 1796162400000,
       "until": 1796248800000,
       "date": "Wed, Dec 2",
+      "hijriDate": "Wed, Jum. II 22",
       "prayers": [
         {
           "id": "fajr",
@@ -139,6 +142,7 @@
       "from": 1796248800000,
       "until": 1796335200000,
       "date": "Thu, Dec 3",
+      "hijriDate": "Thu, Jum. II 23",
       "prayers": [
         {
           "id": "fajr",
@@ -181,6 +185,7 @@
       "from": 1796335200000,
       "until": 1796421600000,
       "date": "Fri, Dec 4",
+      "hijriDate": "Fri, Jum. II 24",
       "prayers": [
         {
           "id": "fajr",
@@ -223,6 +228,7 @@
       "from": 1796421600000,
       "until": 1796508000000,
       "date": "Sat, Dec 5",
+      "hijriDate": "Sat, Jum. II 25",
       "prayers": [
         {
           "id": "fajr",
@@ -265,6 +271,7 @@
       "from": 1796508000000,
       "until": 1796594400000,
       "date": "Sun, Dec 6",
+      "hijriDate": "Sun, Jum. II 26",
       "prayers": [
         {
           "id": "fajr",
@@ -307,6 +314,7 @@
       "from": 1796594400000,
       "until": 1796680800000,
       "date": "Mon, Dec 7",
+      "hijriDate": "Mon, Jum. II 27",
       "prayers": [
         {
           "id": "fajr",

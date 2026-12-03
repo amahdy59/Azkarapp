@@ -89,6 +89,13 @@
   margin-block: 2mm 1mm;
   color: var(--book-muted);
 }
+/* Covers have their own dark ground in every appearance. Page-muted ink is
+   resolved against the reading page and is too dim on the Light cover. */
+.pdf-corrected-edition .book-cover .source-cover .source-note-meta {
+  color: inherit;
+  font-size: 10pt !important;
+  line-height: 1.7 !important;
+}
 @media screen and (max-width: 600px) {
   .pdf-corrected-edition .page {
     padding-inline: 16px;

@@ -3,12 +3,13 @@
   "status": "owner-authorized-corrected-digital-editions-independent-review-pending",
   "originalsUnchanged": true,
   "inputs": {
-    "src/app/learning/readingCorrections.json": "b1471d5e662f139d3776cb0025226a34deb33a3b9befb2e5c8e8efa3a8521378",
-    "src/app/learning/editorialData.runtime.bin": "193e350606dabe47b407537c6321c58858b14ee4627488724688d1a153662d50",
-    "scripts/build-corrected-arabic-pdfs.mjs": "a504b458cffdd77bf8c19928a2f0db464d92c456f5a0c4c934fc313e597066db",
+    "src/app/learning/readingCorrections.json": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+    "src/app/learning/editorialData.runtime.bin": "fb1a17b5c9493f02f323f16ce25d1abb515d1c50c788646d3bc74f8e35dd753e",
+    "scripts/build-corrected-arabic-pdfs.mjs": "014d7663165818c5869609cfbbd707db3115f39eeabb8b75d1cae672d80da9b4",
+    "src/app/learning/readingCallouts.ts": "6dac0b426c809a9e5b3904365e3d561a93b783a7bb11489195f50ba0a188d3d4",
     "scripts/pack-learning-books.mjs": "65d0c74214df86e14d74876b342e4cdd5e642cc10763f67c932ecccc07f355e0",
     "scripts/pack-umrah-source-edition.mjs": "1ea60c3260ee96712bd7214a7f3f7392f76a378ee95fe721e4aaefde67fab8e1",
-    "docs/external-sources/corrected-publication.css": "4f00945663ce58f85b1a9be0d373d4292b8283067178d3a5f94e579d56b403d7",
+    "docs/external-sources/corrected-publication.css": "7f2894258e8865cdc3982c27e3d458c1315a522607fce7fa1ad8dee3857220c2",
     "docs/external-sources/fonts_base64.json": "26d6b52e0bb3c622263539bd9cbe00c4557825596c9d2e67115b7a2d20816fb3",
     "docs/external-sources/assets/font-unicode-map.json": "45a298a2ee79d18028bf328f820ba058db11a6942b6588157611bae9f7bce4b8"
   },
@@ -164,7 +165,33 @@
         { "unitId": "p-57", "nodePath": [11, 3, 5], "sourceNoteId": "muadh-dhikr-exact-abu-dawud-reference" },
         { "unitId": "p-46", "nodePath": [4, 1, 5], "sourceNoteId": "increase-prayer-relative-chain-assessment" },
         { "unitId": "p-53", "nodePath": [11, 3, 5], "sourceNoteId": "rifaa-approved-praise-bukhari-reference" },
-        { "unitId": "p-37", "nodePath": [4, 1, 3, 0], "sourceNoteId": "complete-umrah-comprehensive-dua-ibnmajah-3846" }
+        {
+          "unitId": "p-37",
+          "nodePath": [4, 1, 3, 0],
+          "sourceNoteId": "complete-umrah-comprehensive-dua-ibnmajah-3846"
+        },
+        { "unitId": "p-17", "nodePath": [4, 3, 3], "sourceNoteId": "mukhtar-tawakkul-muslim-vocalization" },
+        { "unitId": "p-16", "nodePath": [4, 5, 3], "sourceNoteId": "mukhtar-primary-vocalization-p16" },
+        { "unitId": "p-19", "nodePath": [4, 1, 1], "sourceNoteId": "mukhtar-primary-vocalization-p19" },
+        { "unitId": "p-28", "nodePath": [4, 5, 3], "sourceNoteId": "mukhtar-primary-vocalization-p28" },
+        { "unitId": "p-41", "nodePath": [4, 3, 3], "sourceNoteId": "mukhtar-primary-vocalization-p41" },
+        { "unitId": "p-48", "nodePath": [4, 5, 3], "sourceNoteId": "mukhtar-primary-vocalization-p48" },
+        { "unitId": "p-49", "nodePath": [4, 5, 3], "sourceNoteId": "mukhtar-primary-vocalization-p49" },
+        { "unitId": "p-51", "nodePath": [11, 3, 5], "sourceNoteId": "night-opening-exact-abu-dawud-reference" },
+        { "unitId": "p-54", "nodePath": [4, 5, 5], "sourceNoteId": "rising-praise-exact-abu-dawud-reference" },
+        { "unitId": "p-29", "nodePath": [4, 7, 3], "sourceNoteId": "fear-ruler-ibn-abbas-attribution" },
+        { "unitId": "p-45", "nodePath": [4, 5, 3], "sourceNoteId": "poverty-exact-abu-dawud-reference" },
+        { "unitId": "p-35", "nodePath": [11, 3, 3], "sourceNoteId": "mukhtar-guidance-connecting-vowel" },
+        { "unitId": "p-10", "nodePath": [11, 1, 5], "sourceNoteId": "mukhtar-greatest-name-exact-tirmidhi-reference" },
+        {
+          "unitId": "p-14",
+          "nodePath": [11, 3, 5],
+          "sourceNoteId": "mukhtar-repentance-ghafur-exact-tirmidhi-reference"
+        },
+        { "unitId": "p-30", "nodePath": [4, 1, 1], "sourceNoteId": "fear-ruler-ibn-abbas-attribution" },
+        { "unitId": "p-52", "nodePath": [4, 1, 1], "sourceNoteId": "night-waking-sequence-context" },
+        { "unitId": "p-6", "nodePath": [4, 3, 9, 0], "sourceNoteId": "mukhtar-introduction-honoured-dua-narrator" },
+        { "unitId": "p-62", "nodePath": [4, 1, 9, 0], "sourceNoteId": "mukhtar-safa-three-remembrances" }
       ],
       "sourceNotes": [
         "guidance-label-alternatives",
@@ -249,25 +276,44 @@
         "muadh-dhikr-exact-abu-dawud-reference",
         "increase-prayer-relative-chain-assessment",
         "rifaa-approved-praise-bukhari-reference",
-        "complete-umrah-comprehensive-dua-ibnmajah-3846"
+        "complete-umrah-comprehensive-dua-ibnmajah-3846",
+        "mukhtar-tawakkul-muslim-vocalization",
+        "mukhtar-primary-vocalization-p16",
+        "mukhtar-primary-vocalization-p19",
+        "mukhtar-primary-vocalization-p28",
+        "mukhtar-primary-vocalization-p41",
+        "mukhtar-primary-vocalization-p48",
+        "mukhtar-primary-vocalization-p49",
+        "night-opening-exact-abu-dawud-reference",
+        "rising-praise-exact-abu-dawud-reference",
+        "mukhtar-guidance-connecting-vowel",
+        "mukhtar-greatest-name-exact-tirmidhi-reference",
+        "mukhtar-repentance-ghafur-exact-tirmidhi-reference",
+        "mukhtar-introduction-honoured-dua-narrator",
+        "mukhtar-safa-three-remembrances"
+      ],
+      "coverLegibility": [
+        { "theme": "light", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
+        { "theme": "dark", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
+        { "theme": "navy", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 }
       ],
       "pdfs": {
         "light": {
-          "path": "24c5c3cd887c5d98446308d51c8fe86276373a5a74c89925ec607ceed40ad44c.pdf",
-          "sha256": "24c5c3cd887c5d98446308d51c8fe86276373a5a74c89925ec607ceed40ad44c",
-          "bytes": 4538663,
+          "path": "1cb7787ff301e80ebc503126477c45377a418c141fe8d0d43eda3dc93065b917.pdf",
+          "sha256": "1cb7787ff301e80ebc503126477c45377a418c141fe8d0d43eda3dc93065b917",
+          "bytes": 4678280,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "51e5df38eca7358f7aff8417a7fcb244d357211788b09321c36514dd10e583a3.pdf",
-          "sha256": "51e5df38eca7358f7aff8417a7fcb244d357211788b09321c36514dd10e583a3",
-          "bytes": 4539235,
+          "path": "71789cd38a9014fa46add807283bd4e2cb385b382c92ed6a6b79d187f2b12ba0.pdf",
+          "sha256": "71789cd38a9014fa46add807283bd4e2cb385b382c92ed6a6b79d187f2b12ba0",
+          "bytes": 4679282,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "9a861def4477d3ab511be8c56188b1ecb28afe7415f2430a27dff2d0cc74bd9b.pdf",
-          "sha256": "9a861def4477d3ab511be8c56188b1ecb28afe7415f2430a27dff2d0cc74bd9b",
-          "bytes": 4539102,
+          "path": "d1ad75895556a68d7ba0f2011a948bfd46e435acffc11bb319e78bb6ea6de359.pdf",
+          "sha256": "d1ad75895556a68d7ba0f2011a948bfd46e435acffc11bb319e78bb6ea6de359",
+          "bytes": 4679083,
           "mime": "application/pdf"
         }
       }
@@ -293,20 +339,20 @@
       ],
       "pdfs": {
         "light": {
-          "path": "aa685357ab916c7fbbdad6f3045a770c8ec975e377d14a8d977351682dcbdd4b.pdf",
-          "sha256": "aa685357ab916c7fbbdad6f3045a770c8ec975e377d14a8d977351682dcbdd4b",
+          "path": "f3bc84fde4e9bfc01b444fb43df09f9cad0d4a6bfc17957c429bf8b4a3e69351.pdf",
+          "sha256": "f3bc84fde4e9bfc01b444fb43df09f9cad0d4a6bfc17957c429bf8b4a3e69351",
           "bytes": 1538384,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "6b2d124a119311af4516cdcc7a333c23de12bb05b11db1c4af916f32c7584699.pdf",
-          "sha256": "6b2d124a119311af4516cdcc7a333c23de12bb05b11db1c4af916f32c7584699",
+          "path": "470db56c0eb26c13c84bc726c3912801e7d75b9a3d04a0a3391bbabec8c168b1.pdf",
+          "sha256": "470db56c0eb26c13c84bc726c3912801e7d75b9a3d04a0a3391bbabec8c168b1",
           "bytes": 1538572,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "83b26f7f26b4dee01fcedd97ae4ecf467d194fc9c51dd715c44f7896c5eebe46.pdf",
-          "sha256": "83b26f7f26b4dee01fcedd97ae4ecf467d194fc9c51dd715c44f7896c5eebe46",
+          "path": "230d4b5cf65cf70f38cc634d13faf8d3abcca4916685119e75713d5aa5051095.pdf",
+          "sha256": "230d4b5cf65cf70f38cc634d13faf8d3abcca4916685119e75713d5aa5051095",
           "bytes": 1538512,
           "mime": "application/pdf"
         }
@@ -331,7 +377,14 @@
         { "unitId": "p-129", "nodePath": [4, 1, 1, 1, 5], "sourceNoteId": "wird-funeral-faith-islam-route" },
         { "unitId": "p-137", "nodePath": [2, 7, 0], "sourceNoteId": "wird-back-cover-raising-station" },
         { "unitId": "p-137", "nodePath": [2, 9, 0], "sourceNoteId": "wird-back-cover-turning-to-allah" },
-        { "unitId": "p-137", "nodePath": [2, 15, 0], "sourceNoteId": "wird-back-cover-contentment" }
+        { "unitId": "p-137", "nodePath": [2, 15, 0], "sourceNoteId": "wird-back-cover-contentment" },
+        { "unitId": "p-22", "nodePath": [4, 1, 1, 1, 7, 0], "sourceNoteId": "wird-witness-route-reward" },
+        { "unitId": "p-22", "nodePath": [4, 1, 1, 1, 9, 0], "sourceNoteId": "wird-witness-route-reward" },
+        { "unitId": "p-23", "nodePath": [4, 1, 1, 1, 1, 0], "sourceNoteId": "wird-thanksgiving-intact-route" },
+        { "unitId": "p-23", "nodePath": [4, 1, 1, 1, 3, 0], "sourceNoteId": "wird-thanksgiving-intact-route" },
+        { "unitId": "p-33", "nodePath": [4, 1, 1, 1, 1, 0], "sourceNoteId": "wird-repentance-quotation-close" },
+        { "unitId": "p-115", "nodePath": [4, 3, 1, 1, 1, 0], "sourceNoteId": "wird-ruqyah-aishah-attribution" },
+        { "unitId": "p-118", "nodePath": [4, 3, 1, 1, 5, 0], "sourceNoteId": "wird-wind-quotation-close" }
       ],
       "sourceNotes": [
         "wird-distress-greatness",
@@ -347,25 +400,35 @@
         "wird-funeral-faith-islam-route",
         "wird-back-cover-raising-station",
         "wird-back-cover-turning-to-allah",
-        "wird-back-cover-contentment"
+        "wird-back-cover-contentment",
+        "wird-witness-route-reward",
+        "wird-thanksgiving-intact-route",
+        "wird-repentance-quotation-close",
+        "wird-ruqyah-aishah-attribution",
+        "wird-wind-quotation-close"
+      ],
+      "coverLegibility": [
+        { "theme": "light", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
+        { "theme": "dark", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
+        { "theme": "navy", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 }
       ],
       "pdfs": {
         "light": {
-          "path": "85c64e8decd7c9a7a716b0cb40e2f7a5da9e53977900d0f973a3c18cdcf07d24.pdf",
-          "sha256": "85c64e8decd7c9a7a716b0cb40e2f7a5da9e53977900d0f973a3c18cdcf07d24",
-          "bytes": 3672526,
+          "path": "1cd599acda52bfda8da338fd80216116f8a964db2d9449536fed143022902efc.pdf",
+          "sha256": "1cd599acda52bfda8da338fd80216116f8a964db2d9449536fed143022902efc",
+          "bytes": 3691549,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "e280da1f2efc3f31dddef8e599f3d02e47f6d027d6e67e6711302ad738ba3925.pdf",
-          "sha256": "e280da1f2efc3f31dddef8e599f3d02e47f6d027d6e67e6711302ad738ba3925",
-          "bytes": 3673235,
+          "path": "ca1dd535a8c37de8e55a4cf36fc756d6b93cc6bee1d4a4c5fad9802dfb5cdee3.pdf",
+          "sha256": "ca1dd535a8c37de8e55a4cf36fc756d6b93cc6bee1d4a4c5fad9802dfb5cdee3",
+          "bytes": 3692268,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "44884f01e54f4237df7e4bc08ae1de96d5808f121b63ef4289b633adcd179854.pdf",
-          "sha256": "44884f01e54f4237df7e4bc08ae1de96d5808f121b63ef4289b633adcd179854",
-          "bytes": 3673272,
+          "path": "e83363b9cb5e0568505c6a3d9b4e30bb788938bb533993bb646f349d30ad53ca.pdf",
+          "sha256": "e83363b9cb5e0568505c6a3d9b4e30bb788938bb533993bb646f349d30ad53ca",
+          "bytes": 3692297,
           "mime": "application/pdf"
         }
       }
@@ -381,35 +444,112 @@
         { "unitId": "p-13", "nodePath": [9, 0], "sourceNoteId": "umrah-good-earnings-muslim-wording" },
         { "unitId": "p-14", "nodePath": [7, 0], "sourceNoteId": "umrah-sincerity-intact-qudsi" },
         { "unitId": "p-15", "nodePath": [4, 0], "sourceNoteId": "complete-umrah-travel-muslim-1342" },
-        { "unitId": "p-99", "nodePath": [1, 0], "sourceNoteId": "umrah-safa-begin-muslim-1218a" }
+        { "unitId": "p-99", "nodePath": [1, 0], "sourceNoteId": "umrah-safa-begin-muslim-1218a" },
+        { "unitId": "p-107", "nodePath": [1, 1], "sourceNoteId": "umrah-guidance-distinct-muslim-forms" },
+        { "unitId": "p-123", "nodePath": [1, 0], "sourceNoteId": "umrah-beard-consensus-attribution" },
+        { "unitId": "p-123", "nodePath": [4, 0], "sourceNoteId": "umrah-music-excerpt-and-consensus" },
+        { "unitId": "p-10", "nodePath": [5, 0], "sourceNoteId": "umrah-delegation-intact-route" },
+        { "unitId": "p-15", "nodePath": [2, 0], "sourceNoteId": "complete-umrah-travel-muslim-1342" },
+        { "unitId": "p-116", "nodePath": [2, 2, 0], "sourceNoteId": "umrah-pardon-ibnmajah-reference" },
+        { "unitId": "p-117", "nodePath": [1, 1, 0], "sourceNoteId": "umrah-sayyid-istighfar-restore-laka" },
+        { "unitId": "p-117", "nodePath": [1, 2, 0], "sourceNoteId": "umrah-sayyid-istighfar-restore-laka" },
+        { "unitId": "p-108", "nodePath": [6, 2, 0], "sourceNoteId": "umrah-trials-preserve-bukhari-6368" },
+        { "unitId": "p-106", "nodePath": [8, 1, 0], "sourceNoteId": "tahlil-identified-tirmidhi-route" },
+        { "unitId": "p-106", "nodePath": [8, 2, 0], "sourceNoteId": "tahlil-identified-tirmidhi-route" },
+        { "unitId": "p-106", "nodePath": [10, 1, 0], "sourceNoteId": "qunut-intact-witr-route" },
+        { "unitId": "p-106", "nodePath": [10, 2, 0], "sourceNoteId": "qunut-intact-witr-route" },
+        { "unitId": "p-107", "nodePath": [4, 1, 0], "sourceNoteId": "sorrow-intact-ahmad-primary" },
+        { "unitId": "p-107", "nodePath": [4, 2, 0], "sourceNoteId": "sorrow-intact-ahmad-primary" },
+        { "unitId": "p-107", "nodePath": [6, 1, 0], "sourceNoteId": "blameworthy-traits-intact-hakim" },
+        { "unitId": "p-107", "nodePath": [6, 2, 0], "sourceNoteId": "blameworthy-traits-intact-hakim" },
+        { "unitId": "p-110", "nodePath": [4, 1, 0], "sourceNoteId": "good-deeds-intact-tirmidhi-wording" },
+        { "unitId": "p-110", "nodePath": [4, 2, 0], "sourceNoteId": "good-deeds-intact-tirmidhi-wording" },
+        { "unitId": "p-110", "nodePath": [5, 1, 0], "sourceNoteId": "islam-protection-intact-hakim" },
+        { "unitId": "p-110", "nodePath": [5, 2, 0], "sourceNoteId": "islam-protection-intact-hakim" },
+        { "unitId": "p-112", "nodePath": [1, 1, 0], "sourceNoteId": "refuge-preserve-muslim-wording" },
+        { "unitId": "p-112", "nodePath": [1, 2, 0], "sourceNoteId": "refuge-preserve-muslim-wording" },
+        { "unitId": "p-113", "nodePath": [3, 1, 0], "sourceNoteId": "wellbeing-intact-ibn-majah-route" },
+        { "unitId": "p-113", "nodePath": [3, 2, 0], "sourceNoteId": "wellbeing-intact-ibn-majah-route" },
+        { "unitId": "p-114", "nodePath": [2, 1, 0], "sourceNoteId": "umrah-khayr-masalah-restore-li" },
+        { "unitId": "p-114", "nodePath": [2, 2, 0], "sourceNoteId": "umrah-khayr-masalah-restore-li" },
+        { "unitId": "p-114", "nodePath": [1, 1, 0], "sourceNoteId": "umrah-alim-ghayb-restore-min" },
+        { "unitId": "p-114", "nodePath": [1, 2, 0], "sourceNoteId": "umrah-alim-ghayb-restore-min" },
+        { "unitId": "p-112", "nodePath": [6, 1, 0], "sourceNoteId": "umrah-united-hearts-intact-abudawud" },
+        { "unitId": "p-112", "nodePath": [6, 2, 0], "sourceNoteId": "umrah-united-hearts-intact-abudawud" },
+        { "unitId": "p-111", "nodePath": [2, 1, 0], "sourceNoteId": "umrah-iqsim-intact-tirmidhi" },
+        { "unitId": "p-111", "nodePath": [2, 2, 0], "sourceNoteId": "umrah-iqsim-intact-tirmidhi" },
+        { "unitId": "p-103", "nodePath": [6, 2, 0], "sourceNoteId": "umrah-short-tahlil-bukhari" },
+        { "unitId": "p-103", "nodePath": [7, 1, 0], "sourceNoteId": "praise-requests-separate-dialogue" },
+        { "unitId": "p-103", "nodePath": [7, 2, 0], "sourceNoteId": "praise-requests-separate-dialogue" },
+        { "unitId": "p-104", "nodePath": [1, 2, 0], "sourceNoteId": "mukhtar-greatest-name-exact-tirmidhi-reference" },
+        { "unitId": "p-107", "nodePath": [3, 1, 0], "sourceNoteId": "greatest-name-intact-abu-dawud" },
+        { "unitId": "p-107", "nodePath": [3, 2, 0], "sourceNoteId": "greatest-name-intact-abu-dawud" },
+        { "unitId": "p-111", "nodePath": [3, 1, 0], "sourceNoteId": "umrah-love-prayer-named-assessments" },
+        { "unitId": "p-111", "nodePath": [3, 2, 0], "sourceNoteId": "umrah-love-prayer-named-assessments" },
+        { "unitId": "p-112", "nodePath": [2, 1, 0], "sourceNoteId": "hardship-refuge-narrator-caution" },
+        { "unitId": "p-112", "nodePath": [2, 2, 0], "sourceNoteId": "hardship-refuge-narrator-caution" },
+        { "unitId": "p-112", "nodePath": [4, 2, 0], "sourceNoteId": "umrah-rushd-named-assessments" },
+        { "unitId": "p-112", "nodePath": [5, 2, 0], "sourceNoteId": "umrah-knowledge-excerpt-named-assessments" },
+        { "unitId": "p-117", "nodePath": [4, 2, 0], "sourceNoteId": "umrah-istighfar-named-assessments" },
+        { "unitId": "p-115", "nodePath": [5, 1, 0], "sourceNoteId": "ibn-masud-approved-personal-prayer" },
+        { "unitId": "p-115", "nodePath": [5, 2, 0], "sourceNoteId": "ibn-masud-approved-personal-prayer" }
       ],
       "sourceNotes": [
         "safa-intact-muslim-route",
         "muadh-preserve-singular-route",
+        "refuge-preserve-muslim-wording",
+        "tahlil-identified-tirmidhi-route",
+        "qunut-intact-witr-route",
+        "ibn-masud-approved-personal-prayer",
+        "blameworthy-traits-intact-hakim",
+        "good-deeds-intact-tirmidhi-wording",
+        "wellbeing-intact-ibn-majah-route",
+        "greatest-name-intact-abu-dawud",
+        "islam-protection-intact-hakim",
+        "praise-requests-separate-dialogue",
+        "hardship-refuge-narrator-caution",
+        "sorrow-intact-ahmad-primary",
         "umrah-hajj-young-restore-nasai",
         "umrah-rights-intact-bukhari",
         "umrah-good-earnings-muslim-wording",
         "umrah-sincerity-intact-qudsi",
         "complete-umrah-travel-muslim-1342",
-        "umrah-safa-begin-muslim-1218a"
+        "umrah-safa-begin-muslim-1218a",
+        "umrah-guidance-distinct-muslim-forms",
+        "mukhtar-greatest-name-exact-tirmidhi-reference",
+        "umrah-beard-consensus-attribution",
+        "umrah-music-excerpt-and-consensus",
+        "umrah-delegation-intact-route",
+        "umrah-pardon-ibnmajah-reference",
+        "umrah-sayyid-istighfar-restore-laka",
+        "umrah-trials-preserve-bukhari-6368",
+        "umrah-khayr-masalah-restore-li",
+        "umrah-alim-ghayb-restore-min",
+        "umrah-united-hearts-intact-abudawud",
+        "umrah-iqsim-intact-tirmidhi",
+        "umrah-short-tahlil-bukhari",
+        "umrah-love-prayer-named-assessments",
+        "umrah-rushd-named-assessments",
+        "umrah-knowledge-excerpt-named-assessments",
+        "umrah-istighfar-named-assessments"
       ],
       "pdfs": {
         "light": {
-          "path": "57ef92af5b5040629496cc2c853e9cb4742245b47661d885437415c4dab59fd8.pdf",
-          "sha256": "57ef92af5b5040629496cc2c853e9cb4742245b47661d885437415c4dab59fd8",
-          "bytes": 9513304,
+          "path": "9103601fcc85ca2b173271f9488dd5543c75a26344da01d4256f721e38ecfbf4.pdf",
+          "sha256": "9103601fcc85ca2b173271f9488dd5543c75a26344da01d4256f721e38ecfbf4",
+          "bytes": 9702398,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "7ee5a4a7e4e6ab24329a13088a98c4e4798735f808b749131482c9c49385024d.pdf",
-          "sha256": "7ee5a4a7e4e6ab24329a13088a98c4e4798735f808b749131482c9c49385024d",
-          "bytes": 9515198,
+          "path": "223895aa69d6c381dd3338b89246418717264bfa0497e5be3238a01039b4bcc9.pdf",
+          "sha256": "223895aa69d6c381dd3338b89246418717264bfa0497e5be3238a01039b4bcc9",
+          "bytes": 9704346,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "bf0b8f94a2258a67a28e6415c15936620d32a50dc42af01ee7067191706210bb.pdf",
-          "sha256": "bf0b8f94a2258a67a28e6415c15936620d32a50dc42af01ee7067191706210bb",
-          "bytes": 9514879,
+          "path": "9309887643bdf13c2b846b055576a43a5efd8520ced96f68a22bc680043e24ee.pdf",
+          "sha256": "9309887643bdf13c2b846b055576a43a5efd8520ced96f68a22bc680043e24ee",
+          "bytes": 9704037,
           "mime": "application/pdf"
         }
       }

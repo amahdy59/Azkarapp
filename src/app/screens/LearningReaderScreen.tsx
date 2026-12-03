@@ -7,6 +7,7 @@ import { Modal, SheetHeader } from "../components/ResponsiveSheet";
 import { LearningReaderHeader } from "../components/LearningReaderHeader";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { LearningContent } from "../components/LearningContent";
+import { UmrahReaderGuide, UmrahReaderDiagram, UmrahReaderReferences } from "../components/UmrahReaderGuide";
 import { LearningSourceNotes } from "../components/LearningSourceNotes";
 import { learningSourceNotes } from "../learning/sourceNotes";
 import { applyLearningReadingCorrections } from "../learning/readingCorrections";
@@ -22,6 +23,7 @@ import { readLearningState, updateLearningState } from "../learning/learningStat
 import { useLearningOffline, useLearningPdf, useLearningPosition, useLearningState } from "../hooks/useLearningLibrary";
 import { learningT } from "../i18n/learning";
 import { formatNumerals } from "../formatting";
+import { findLearningReadingTarget, type LearningReadingTarget } from "../learning/readingNavigation";
 import { routeToHash } from "../routing";
 import type { AppLanguage, TextSizeOption } from "../types";
 import type { LearningNode, LearningPack, LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
@@ -96,6 +98,8 @@ function AvailableLearningReader({
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [panel, setPanel] = useState<"contents" | "options" | null>(null);
+  // Retain the outgoing sheet's contents throughout its closing animation.
+  const [panelContent, setPanelContent] = useState<"contents" | "options">("contents");
   const wide = useMediaQuery("(min-width: 75rem)");
   const [showContents, setShowContents] = useState(true);
   const contentsOpener = useRef<HTMLButtonElement>(null);
@@ -107,6 +111,11 @@ function AvailableLearningReader({
   const [imageAttempt, setImageAttempt] = useState(0);
   const scroll = useRef<HTMLElement>(null);
   const focusReading = useRef(false);
+  const [readingTarget, setReadingTarget] = useState<{
+    identity: string;
+    unitId: string;
+    target: LearningReadingTarget;
+  } | null>(null);
   const unit = pack?.units.find((item) => item.id === unitId);
   const index = unit && pack ? pack.units.indexOf(unit) : 0;
   const bookmarks = state[identity]?.bookmarks || emptyBookmarks;
@@ -183,8 +192,40 @@ function AvailableLearningReader({
     };
   }, [unit, resource, identity, imageAttempt]);
 
-  const go = (id: string) => {
+  useEffect(() => {
+    const region = scroll.current;
+    if (!region || !unit || readingTarget?.unitId !== unit.id || readingTarget.identity !== identity) return;
+    let cancelled = false;
+    let frame: number | undefined;
+    let marked: HTMLElement | undefined;
+    void Promise.resolve(document.fonts?.ready).then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        if (readingTarget.target.kind === "page") {
+          region.scrollTop = 0;
+          return;
+        }
+        const article = region.querySelector<HTMLElement>(".learn-prose");
+        if (!article) return;
+        marked = findLearningReadingTarget(article, readingTarget.target);
+        if (!marked) {
+          region.scrollTop = 0;
+          return;
+        }
+        marked.setAttribute("data-reading-target", "");
+        region.scrollTop += marked.getBoundingClientRect().top - region.getBoundingClientRect().top - 16;
+      });
+    });
+    return () => {
+      cancelled = true;
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      marked?.removeAttribute("data-reading-target");
+    };
+  }, [unit, readingTarget, identity]);
+
+  const go = (id: string, target?: LearningReadingTarget) => {
     setNotice(null);
+    setReadingTarget(target ? { identity, unitId: id, target } : null);
     const closingPanel = panel !== null;
     focusReading.current = closingPanel;
     onUnitChange(id);
@@ -203,6 +244,7 @@ function AvailableLearningReader({
   const openPanel = (name: "contents" | "options", opener: HTMLButtonElement) => {
     // Safari does not focus pointer-activated buttons; establish the real return target.
     opener.focus({ preventScroll: true });
+    setPanelContent(name);
     setPanel(name);
   };
   const bookmark = () => {
@@ -215,13 +257,17 @@ function AvailableLearningReader({
   };
 
   const bookmarkFeedback = notice === "bookmarked" || notice === "bookmarkRemoved";
-  const panelTitle = learningT(language, panel === "contents" ? "contents" : "options");
+  const panelTitle = learningT(language, panelContent === "contents" ? "contents" : "options");
   const changeLanguage = (nextLanguage: LearningLanguage) => {
     const next = editions.find((edition) => edition.language === nextLanguage)!;
     const saved = updateLearningState(resourceId, (previous) => ({ ...previous, contentLanguage: nextLanguage }));
     if (!saved) setNotice("sessionOnly");
     onLanguageChange(nextLanguage, state[learningEditionId(next)]?.position?.unitId || unit?.id);
   };
+  const selectedHeading =
+    readingTarget?.identity === identity && readingTarget.unitId === unitId && readingTarget.target.kind === "heading"
+      ? readingTarget.target.text
+      : undefined;
 
   return (
     <ScreenContainer dir={direction} className="learning-reader" screenName={resource.title}>
@@ -229,7 +275,7 @@ function AvailableLearningReader({
         language={language}
         bookLanguage={resource.language}
         title={resource.title}
-        hasReview={Boolean(learningEditionNotice(language, resource))}
+        hasReview={resource.id !== "dalil-al-mutamir-full" && Boolean(learningEditionNotice(language, resource))}
         ready={Boolean(pack)}
         wide={wide}
         contentsExpanded={showContents}
@@ -251,6 +297,7 @@ function AvailableLearningReader({
               direction={direction}
               pack={pack}
               unitId={unitId}
+              selectedHeading={selectedHeading}
               bookmarks={bookmarks}
               linkFor={linkFor}
               onNavigate={go}
@@ -313,16 +360,46 @@ function AvailableLearningReader({
                     </Button>
                   </div>
                 )}
+                {resource.id === "dalil-al-mutamir-full" && (
+                  <UmrahReaderGuide
+                    key={unit.id}
+                    page={unit.sourcePage}
+                    language={resource.language}
+                    linkFor={linkFor}
+                    onNavigate={go}
+                  />
+                )}
                 <article
                   className="learn-prose"
                   data-book={resource.id}
+                  data-book-page={
+                    (resourceId === "al-mukhtar" || resourceId === "al-wird-an-nabawi") && unit.sourcePage === 1
+                      ? "cover"
+                      : undefined
+                  }
                   data-text-size={textSize}
                   lang={resource.language}
                   dir={resource.language === "ar" ? "rtl" : "ltr"}
                   data-testid="learning-content"
                 >
-                  <LearningContent nodes={unit.nodes} images={images} linkFor={linkFor} onNavigate={go} />
+                  <LearningContent
+                    nodes={unit.nodes}
+                    images={images}
+                    linkFor={linkFor}
+                    onNavigate={go}
+                    coverBookId={unit.sourcePage === 1 ? resource.id : undefined}
+                  />
+                  {resource.id === "dalil-al-mutamir-full" && (
+                    <UmrahReaderDiagram page={unit.sourcePage} language={resource.language} />
+                  )}
                 </article>
+                {resource.id === "dalil-al-mutamir-full" && (
+                  <UmrahReaderReferences
+                    key={`references-${unit.id}`}
+                    page={unit.sourcePage}
+                    language={resource.language}
+                  />
+                )}
                 {pack && index === pack.units.length - 1 && (
                   <p className="mt-6 text-sm text-muted-foreground">{learningT(language, "end")}</p>
                 )}
@@ -333,7 +410,6 @@ function AvailableLearningReader({
             <footer className="learn-reader-footer">
               <nav aria-label={learningT(language, "title")} className="learn-reader-navigation">
                 <Button
-                  variant="outline"
                   className="learn-turn learn-turn-previous"
                   aria-label={learningT(language, "previous")}
                   disabled={index === 0}
@@ -408,18 +484,19 @@ function AvailableLearningReader({
           direction={direction}
           onClose={() => setPanel(null)}
         />
-        {panel === "contents" && pack && (
+        {panelContent === "contents" && pack && (
           <LearningContents
             language={language}
             direction={direction}
             pack={pack}
             unitId={unitId}
+            selectedHeading={selectedHeading}
             bookmarks={bookmarks}
             linkFor={linkFor}
             onNavigate={go}
           />
         )}
-        {panel === "options" && (
+        {panelContent === "options" && (
           <div className="space-y-6 overflow-y-auto p-4">
             <LearningLanguageChoices
               language={language}

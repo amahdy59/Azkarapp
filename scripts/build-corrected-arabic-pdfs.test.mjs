@@ -35,6 +35,17 @@ describe("Arabic PDF and digital-reader correction parity", () => {
       expect(resource.pdfs).toEqual(item.pdfs);
     }
   });
+  it("retains measured cover attribution contrast and readable size in every devotional-book appearance", () => {
+    const manifest = JSON.parse(fs.readFileSync(correctedPdfManifestPath));
+    for (const id of ["al-mukhtar", "al-wird-an-nabawi"]) {
+      const measurements = manifest.resources.find((resource) => resource.resourceId === id).coverLegibility;
+      expect(measurements.map((entry) => entry.theme)).toEqual(["light", "dark", "navy"]);
+      for (const entry of measurements) {
+        expect(entry.minimumContrast).toBeGreaterThanOrEqual(4.5);
+        expect(entry.minimumFontSizePx).toBeGreaterThanOrEqual(13.3);
+      }
+    }
+  });
   it.each(arabicPdfResources())("includes the complete atomic readings and references for $id", async (resource) => {
     const result = await correctedArabicDocument(resource);
     const document = new JSDOM(result.html).window.document;
@@ -76,6 +87,59 @@ describe("Arabic PDF and digital-reader correction parity", () => {
     await expect(correctedArabicDocument(resource, "light", { editorial: stale })).rejects.toThrow(
       /correction set rejected/,
     );
+  });
+
+  it("keeps Wird callouts beside their own reading instead of splitting later supplications", async () => {
+    const resource = arabicPdfResources().find((resource) => resource.id === "al-wird-an-nabawi");
+    const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
+    const reward = document.querySelector('.page[data-source-page="37"] aside.source-note-virtue');
+    expect(reward.previousElementSibling.textContent).toContain("فَحَدَّثَنِيهِ");
+    expect(reward.nextElementSibling.textContent).toContain("إِصْرًا");
+    const travel = document.querySelector('.page[data-source-page="125"] aside.source-note-repeat');
+    expect(travel.nextElementSibling.textContent).toContain("قَالَ ابْنُ جُرَيْجٍ");
+    const repentance = document.querySelector('.page[data-source-page="32"] aside.source-note-repeat');
+    expect(repentance.nextElementSibling.textContent).toContain("فَالْوِرْدُ النَّبَوِيُّ");
+    expect(repentance.parentElement.lastElementChild.textContent).toContain("رَبِّ");
+  });
+
+  it("places Mukhtar editorial notes after the completed numbered reading", async () => {
+    const resource = arabicPdfResources().find((resource) => resource.id === "al-mukhtar");
+    const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
+    const opening = document.querySelector('.page[data-source-page="47"] .dua-card[data-recitation-number="165"]');
+    expect(opening.nextElementSibling).toBeNull();
+    const completed = document.querySelector('.page[data-source-page="48"] .dua-card');
+    expect(completed.textContent.normalize("NFC")).toContain("ثُمَّ أَرْضِنِي بِهِ".normalize("NFC"));
+    expect(completed.nextElementSibling.dataset.sourceNote).toBe("istikhara-restore-complete-bukhari");
+    expect(document.querySelectorAll('[data-source-note="istikhara-restore-complete-bukhari"]')).toHaveLength(1);
+    const groups = new Map(),
+      lastCards = new Map();
+    let number;
+    for (const card of document.querySelectorAll(".dua-card")) {
+      number = card.dataset.recitationNumber ?? number;
+      groups.set(card, number);
+      lastCards.set(number, card);
+    }
+    for (const note of document.querySelectorAll("[data-source-note]")) {
+      let preceding = note.previousElementSibling;
+      while (preceding && !preceding.matches(".dua-card")) preceding = preceding.previousElementSibling;
+      if (preceding) expect(note.compareDocumentPosition(lastCards.get(groups.get(preceding))) & 4).toBe(0);
+    }
+  });
+
+  it("keeps shared Wird continuation notes after the completed source paragraph", async () => {
+    const resource = arabicPdfResources().find((resource) => resource.id === "al-wird-an-nabawi");
+    const document = new JSDOM((await correctedArabicDocument(resource)).html).window.document;
+    for (const [id, start, end] of [
+      ["wird-distress-greatness", 113, 114],
+      ["istikhara-restore-complete-bukhari", 123, 124],
+      ["wird-leaving-home-identified-routes", 55, 56],
+      ["wird-mosque-narrator-alternative", 61, 62],
+    ]) {
+      expect(document.querySelector(`.page[data-source-page="${start}"] [data-source-note="${id}"]`)).toBeNull();
+      expect(
+        document.querySelector(`.page[data-source-page="${end}"] .book-flow p`).nextElementSibling.dataset.sourceNote,
+      ).toBe(id);
+    }
   });
 
   it("uses the identical canonical corrected text in light, dark and navy Umrah PDFs", async () => {

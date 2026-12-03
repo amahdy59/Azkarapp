@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-12-02",
+  "status": "audit-only-evidence-not-runtime-content",
+  "records": [
+    {
+      "id": "albani-sahihah:3137",
+      "kind": "grading-author-original-work",
+      "url": "https://turath.io/book/9442?page=5186",
+      "reference": "Al-Albani, Silsilat al-Ahadith al-Sahihah 3137, 7/377; quotes al-Tabarani, al-Dua 1339, 3/1425",
+      "arabicWithChain": "اللهمَّ إني أعوذُ بكَ من جارِ السُّوءِ، ومن زوجٍ تشيِّبني قبلَ المشيب، ومن ولد يكونُ عليّ رَبًّا، ومن مال يكونُ عليّ عذابًا، ومن خليلٍ ماكر عينَه تراني، وقلبُه يرعاني؛ إن رأى حسنة دفنها، وإذا رأى سيّئةً أذاعها",
+      "grade": "Al-Albani: وهذا إسناد جيد. He expressly distinguishes this from calling the chain sahih because of the known discussion of Ibn Ajlan.",
+      "provenance": "Read the numbered entry and its immediately following source/assessment. This is the grading author's quotation of the report, not a newly retrieved independent al-Tabarani manuscript or an assertion that every digital vocalization is correct. It corroborates يرعاني against the archived Dorar transcription ترعاني. The source's eye-word vocalization is not adopted."
+    },
+    {
+      "id": "albani-jami:1299",
+      "kind": "named-grading-display",
+      "url": "https://dorar.net/h/Ikwr4Sd5",
+      "reference": "Dorar displays al-Albani, Sahih al-Jami 1299; al-Tabarani 810 (17/294), wording attributed to al-Tabarani",
+      "arabicWithChain": "اللهمَّ إنِّي أعوذُ بك من يومِ السوءِ، و من ليلةِ السُّوءِ، و من ساعةِ السُّوءِ، و من صاحبِ السُّوءِ، و من جارِ السُّوءِ في دارِ المُقامةِ",
+      "grade": "Al-Albani: Hasan, Sahih al-Jami 1299; narrator Uqbah ibn Amir.",
+      "provenance": "Read the named assessment and its exact source/number beside the report. This is a secondary display of the grading author's assessment, distinct from the separately archived primary al-Tabarani 810 report and not a newly opened page of Sahih al-Jami itself."
+    },
+    {
+      "id": "abudawud:873",
+      "url": "https://sunnah.com/abudawud:873",
+      "arabicWithChain": "حَدَّثَنَا أَحْمَدُ بْنُ صَالِحٍ ، حَدَّثَنَا ابْنُ وَهْبٍ ، حَدَّثَنَا مُعَاوِيَةُ بْنُ صَالِحٍ ، عَنْ عَمْرِو بْنِ قَيْسٍ ، عَنْ عَاصِمِ بْنِ حُمَيْدٍ ، عَنْ عَوْفِ بْنِ مَالِكٍ الأَشْجَعِيِّ ، قَالَ قُمْتُ مَعَ رَسُولِ اللَّهِ صلى الله عليه وسلم لَيْلَةً فَقَامَ فَقَرَأَ سُورَةَ الْبَقَرَةِ لاَ يَمُرُّ بِآيَةِ رَحْمَةٍ إِلاَّ وَقَفَ فَسَأَلَ وَلاَ يَمُرُّ بِآيَةِ عَذَابٍ إِلاَّ وَقَفَ فَتَعَوَّذَ - قَالَ - ثُمَّ رَكَعَ بِقَدْرِ قِيَامِهِ يَقُولُ فِي رُكُوعِهِ ‏\"‏ سُبْحَانَ ذِي الْجَبَرُوتِ وَالْمَلَكُوتِ وَالْكِبْرِيَاءِ وَالْعَظَمَةِ ‏\"‏ ‏.‏ ثُمَّ سَجَدَ بِقَدْرِ قِيَامِهِ ثُمَّ قَالَ فِي سُجُودِهِ مِثْلَ ذَلِكَ - ثُمَّ قَامَ فَقَرَأَ بِآلِ عِمْرَانَ ثُمَّ قَرَأَ سُورَةً سُورَةً ‏.‏",
+      "grade": "Grade:  |  Sahih (Al-Albani)  |   صحيح   (الألباني)  | حكم   :",
+      "kind": "primary-collection-display",
+      "arabicSha256": "f97f5570cf84647820b01d848c2dfccffb4075b3012152fe7e4ba84d883ab8d0",
+      "checkedDate": "2026-12-02",
+      "provenance": "Earlier archived primary Arabic reopened at Sunnah.com/abudawud:873 on 2026-12-02 and read against the numbered display. Awf ibn Malik is explicit; adjacent Abu Dawud 874 is Hudhayfah."
+    }
+  ]
+}

@@ -54,10 +54,21 @@ export function UmrahSourceDiagram({
             </marker>
           </defs>
           {drawing.shapes.map((shape, index) => {
-            const { class: className, "data-arrow": arrow, ...attributes } = shape.attributes;
+            const {
+              class: className,
+              "data-arrow": arrow,
+              "text-anchor": textAnchor,
+              ...attributes
+            } = shape.attributes;
             return createElement(
               shape.tag,
-              { key: index, ...attributes, className, ...(arrow ? { markerEnd: `url(#${marker})` } : {}) },
+              {
+                key: index,
+                ...attributes,
+                className,
+                ...(textAnchor ? { textAnchor } : {}),
+                ...(arrow ? { markerEnd: `url(#${marker})` } : {}),
+              },
               shape.text && language === "ar"
                 ? shape.text.replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]!)
                 : shape.text,

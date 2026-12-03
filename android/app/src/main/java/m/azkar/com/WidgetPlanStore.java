@@ -28,6 +28,8 @@ final class WidgetPlanStore {
             long previous = 0;
             for (int i = 0; i < days.length(); i++) {
                 JSONObject day = days.getJSONObject(i);
+                if (day.has("hijriDate") && (!(day.get("hijriDate") instanceof String)
+                        || day.getString("hijriDate").trim().isEmpty() || day.getString("hijriDate").length() > 150)) return false;
                 long from = day.getLong("from"), until = day.getLong("until");
                 if (until <= from || until - from > 26 * 3600000L || (i > 0 && from != previous)) return false;
                 if (i == 0 && !WidgetPolicy.active(from, until, plan.getLong("updatedAt"))) return false;

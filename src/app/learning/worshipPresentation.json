@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Move methodological comparisons into Sources; keep complete originals and every practical condition available.",
+  "edits": [
+    {
+      "lessonId": "W-B",
+      "instruction": 1,
+      "before": {
+        "ar": "في المسار المختار أتوضأ بعد أكل لحم الإبل، وبعد مس الفرج مباشرة بلا حائل وفق اختيار الدليل المذكور. هذه مسائل لها خلاف فقهي؛ لا أنسب الحكم نفسه إلى كل المذاهب.",
+        "en": "In the selected teaching path, renew wudu after eating camel meat and after directly touching the private parts without a barrier, following the cited selections. These have juristic disagreement; do not attribute one ruling to every school."
+      },
+      "after": {
+        "ar": "في المسار المختار أتوضأ بعد أكل لحم الإبل، وبعد مس الفرج مباشرة بلا حائل وفق اختيار الدليل المذكور.",
+        "en": "In the selected teaching path, renew wudu after eating camel meat and after directly touching the private parts without a barrier, following the cited selections."
+      },
+      "movedToSources": {
+        "ar": " هذه مسائل لها خلاف فقهي؛ لا أنسب الحكم نفسه إلى كل المذاهب.",
+        "en": " These have juristic disagreement; do not attribute one ruling to every school."
+      }
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 3,
+      "before": {
+        "ar": "أختار أرضًا طيبة لها ما يعلق باليد في هذا التدريب. اختلاف الفقهاء في الأسطح لا يجعل أي بلاستيك أو دهان بديلًا تلقائيًا. في المستشفى أطلب وسيلة مناسبة ومساعدة عند الحاجة.",
+        "en": "Use clean earth suitable for this demonstration. Juristic differences about surfaces do not make any plastic or paint an automatic substitute. In hospital, arrange a suitable means and assistance."
+      },
+      "after": {
+        "ar": "أختار أرضًا طيبة لها ما يعلق باليد في هذا التدريب. في المستشفى أطلب وسيلة مناسبة ومساعدة عند الحاجة.",
+        "en": "Use clean earth suitable for this demonstration. In hospital, arrange a suitable means and assistance."
+      },
+      "movedToSources": {
+        "ar": "اختلاف الفقهاء في الأسطح لا يجعل أي بلاستيك أو دهان بديلًا تلقائيًا. ",
+        "en": "Juristic differences about surfaces do not make any plastic or paint an automatic substitute. "
+      }
+    },
+    {
+      "lessonId": "P-H",
+      "instruction": 1,
+      "before": {
+        "ar": "في اختيار ابن باز يقدر السفر بنحو ثمانين كيلومترًا، وتراعى مفارقة البلد، والإقامة المعزوم عليها: أكثر من أربعة أيام له حكم الإتمام في اختياره. لا أعرض هذين الرقمين على أنهما محل اتفاق.",
+        "en": "Ibn Baz’s selection uses approximately 80km and considers leaving the settlement and intended stay; a planned stay over four days calls for completion in that selection. These two numbers are not presented as unanimous."
+      },
+      "after": {
+        "ar": "في اختيار ابن باز يقدر السفر بنحو ثمانين كيلومترًا، وتراعى مفارقة البلد، والإقامة المعزوم عليها: أكثر من أربعة أيام له حكم الإتمام في اختياره.",
+        "en": "Ibn Baz’s selection uses approximately 80km and considers leaving the settlement and intended stay; a planned stay over four days calls for completion in that selection."
+      },
+      "movedToSources": {
+        "ar": " لا أعرض هذين الرقمين على أنهما محل اتفاق.",
+        "en": " These two numbers are not presented as unanimous."
+      }
+    },
+    {
+      "lessonId": "A-08",
+      "instruction": 0,
+      "before": {
+        "ar": "أتأكد أن الملابس غير شفافة وتبقى ساترة عند الحركة. في اختيار المصدر تغطى المرأة للصلاة بدنها وشعرها وقدماها، مع تفصيل الوجه والكفين ووجود غير المحارم؛ ولا أُعمم مسألة القدمين والكفين على كل المذاهب.",
+        "en": "Ensure clothing is opaque and remains covering with movement. The cited selection covers body, hair and feet, with details concerning face, hands and non-mahram presence; feet and hands are not presented as identical rulings across schools."
+      },
+      "after": {
+        "ar": "أتأكد أن الملابس غير شفافة وتبقى ساترة عند الحركة. في اختيار المصدر تغطى المرأة للصلاة بدنها وشعرها وقدماها، مع تفصيل الوجه والكفين ووجود غير المحارم.",
+        "en": "Ensure clothing is opaque and remains covering with movement. The cited selection covers body, hair and feet, with details concerning face, hands and non-mahram presence."
+      },
+      "movedToSources": {
+        "ar": "؛ ولا أُعمم مسألة القدمين والكفين على كل المذاهب",
+        "en": "; feet and hands are not presented as identical rulings across schools"
+      }
+    }
+  ],
+  "clarifications": [
+    {
+      "lessonId": "W-B",
+      "instruction": 2,
+      "before": {
+        "ar": "مجرد لمس الزوجة، والدم من جرح، والقيء ليست عناوين أُصدر بها حكمًا واحدًا على الجميع. أفرق بينها وبين الخارج من السبيلين، وألتزم توجيه المعلّم المنسوب في المسألة.",
+        "en": "Touching a spouse, bleeding from a wound and vomiting are not headings under which everyone is given the same ruling. Distinguish them from discharge from the two passages and follow an attributed teaching position."
+      },
+      "after": {
+        "ar": "مجرد لمس الزوجة لا ينقض الوضوء ما لم يخرج ناقض. والدم من جرح والقيء لا ينقضان الوضوء في هذا المسار؛ وتجديده احتياطًا عند كثرتهما مستحب في الشرح المذكور، وليس شرطًا لصحة كل صلاة.",
+        "en": "Touching a spouse alone does not break wudu unless a nullifying discharge occurs. Wound bleeding and vomiting do not break wudu in this teaching path; the cited explanation recommends renewal as a precaution when they are substantial, rather than making it a condition for every prayer."
+      },
+      "sourceIds": ["ibnbaz:nullifiers"],
+      "sourceUrl": "https://binbaz.org.sa/audios/326/ابواب-نواقض-الوضوء",
+      "checkedAt": "2026-12-02",
+      "scope": "Named Ibn Baz selection; checked direct discussion of blood/vomit and touching a spouse. Not consensus."
+    }
+  ]
+}

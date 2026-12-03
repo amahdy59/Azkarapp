@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-02",
+  "scope": "Six affected book specs, including selected cross-engine cases and production/offline/state checks. Not the full repository browser matrix.",
+  "stats": {
+    "startTime": "2026-12-02T04:05:28.047Z",
+    "duration": 713808.5510000001,
+    "expected": 94,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "inputs": [
+    {
+      "file": "src/app/learning/catalogue.json",
+      "sha256": "39fe9c47ec4cde4a99d614853368e5599fee6bf322e04a466d2b6c28745b2617"
+    },
+    {
+      "file": "src/app/learning/editorialData.runtime.bin",
+      "sha256": "8737d912206a5b46887a91470a734c36ec201d1b04f8a24486b997b1fc9701aa"
+    },
+    {
+      "file": "docs/learning/source-editions/english-source-runtime.json",
+      "sha256": "11f3ae9cbb9149832dfc930701639bf04f6a00086915f4f09a09116cafaaa7a2"
+    },
+    {
+      "file": "src/app/components/LearningContent.tsx",
+      "sha256": "f50077ee0a7d000f6b9aa110dd113e17ded311185798f07f87a600fc9fd1fb67"
+    },
+    {
+      "file": "src/app/screens/learn.css",
+      "sha256": "80376fca568edabe8e75c950eaf9167127d3ea3fce5b72cdd05161dc7b986231"
+    }
+  ],
+  "cases": [
+    {
+      "title": "@cross-browser calm book reading light 320",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 4258
+    },
+    {
+      "title": "@cross-browser calm book reading dark 390",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 4292
+    },
+    {
+      "title": "@cross-browser calm book reading light 768",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 4621
+    },
+    {
+      "title": "@cross-browser calm book reading navy 1280",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 4900
+    },
+    {
+      "title": "@cross-browser calm book reading light 320",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 13610
+    },
+    {
+      "title": "@cross-browser calm book reading dark 390",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 7435
+    },
+    {
+      "title": "@cross-browser calm book reading light 768",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 7856
+    },
+    {
+      "title": "@cross-browser calm book reading navy 1280",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 12910
+    },
+    {
+      "title": "@cross-browser calm book reading light 320",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 24139
+    },
+    {
+      "title": "@cross-browser calm book reading dark 390",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 33878
+    },
+    {
+      "title": "@cross-browser calm book reading light 768",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 22422
+    },
+    {
+      "title": "@cross-browser calm book reading navy 1280",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 23753
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in light",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2495
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in dark",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2703
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in navy",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2674
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in light",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 7113
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in dark",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 4841
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in navy",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 4198
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in light",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 4566
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in dark",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 5565
+    },
+    {
+      "title": "@cross-browser original reference repairs reflow in navy",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 12074
+    },
+    {
+      "title": "@cross-browser corrected English guidance keeps distinct routes and readable reference links",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1786
+    },
+    {
+      "title": "@cross-browser corrected Umrah advice distinguishes source text from consensus claims",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1804
+    },
+    {
+      "title": "@cross-browser editorial notes follow the complete English istikhara continuation",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 981
+    },
+    {
+      "title": "Wird original back-cover corrections reach digital reading with facsimile evidence",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 909
+    },
+    {
+      "title": "@cross-browser complete source English edition al-mukhtar preserves saved Arabic and exports",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 25910
+    },
+    {
+      "title": "@cross-browser complete source English edition al-wird-an-nabawi preserves saved Arabic and exports",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 24768
+    },
+    {
+      "title": "@cross-browser complete source English edition dalil-al-mutamir-full preserves saved Arabic and exports",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 3750
+    },
+    {
+      "title": "@cross-browser owner-published Umrah editions and complete dua remain distinct ar",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1604
+    },
+    {
+      "title": "@cross-browser owner-published Umrah editions and complete dua remain distinct en",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1739
+    },
+    {
+      "title": "@cross-browser corrected English guidance keeps distinct routes and readable reference links",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 4746
+    },
+    {
+      "title": "@cross-browser corrected Umrah advice distinguishes source text from consensus claims",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 4698
+    },
+    {
+      "title": "@cross-browser editorial notes follow the complete English istikhara continuation",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 3803
+    },
+    {
+      "title": "@cross-browser complete source English edition al-mukhtar preserves saved Arabic and exports",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 9211
+    },
+    {
+      "title": "@cross-browser complete source English edition al-wird-an-nabawi preserves saved Arabic and exports",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 6879
+    },
+    {
+      "title": "@cross-browser complete source English edition dalil-al-mutamir-full preserves saved Arabic and exports",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 11760
+    },
+    {
+      "title": "@cross-browser owner-published Umrah editions and complete dua remain distinct ar",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 17148
+    },
+    {
+      "title": "@cross-browser owner-published Umrah editions and complete dua remain distinct en",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 4392
+    },
+    {
+      "title": "@cross-browser corrected English guidance keeps distinct routes and readable reference links",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 2873
+    },
+    {
+      "title": "@cross-browser corrected Umrah advice distinguishes source text from consensus claims",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 2956
+    },
+    {
+      "title": "@cross-browser editorial notes follow the complete English istikhara continuation",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 1466
+    },
+    {
+      "title": "@cross-browser complete source English edition al-mukhtar preserves saved Arabic and exports",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 8800
+    },
+    {
+      "title": "@cross-browser complete source English edition al-wird-an-nabawi preserves saved Arabic and exports",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 12928
+    },
+    {
+      "title": "@cross-browser complete source English edition dalil-al-mutamir-full preserves saved Arabic and exports",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 13807
+    },
+    {
+      "title": "@cross-browser owner-published Umrah editions and complete dua remain distinct ar",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 7340
+    },
+    {
+      "title": "@cross-browser owner-published Umrah editions and complete dua remain distinct en",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 4817
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 1–12",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 14628
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 13–24",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 14086
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 25–36",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 16940
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 37–48",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 14907
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 49–60",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 15154
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 61–72",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 15764
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 73–74",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2722
+    },
+    {
+      "title": "@cross-browser sourced corrections preserve attribution and omit unsupported counts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1161
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 390-ar",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 4775
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 320-ar",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 4469
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 768-ar",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 5008
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 1280-en",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 5000
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 1–12",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 19778
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 13–24",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 19010
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 25–36",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 16939
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 37–48",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 16681
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 49–60",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 14662
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 61–72",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 15225
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 73–74",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 6600
+    },
+    {
+      "title": "@cross-browser sourced corrections preserve attribution and omit unsupported counts",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 6370
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 390-ar",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 13216
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 320-ar",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 15882
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 768-ar",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 14144
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 1280-en",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 12374
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 1–12",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 27068
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 13–24",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 25655
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 25–36",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 24918
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 37–48",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 23628
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 49–60",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 21420
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 61–72",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 21494
+    },
+    {
+      "title": "@cross-browser all sourced corrections on exact source pages 73–74",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 4214
+    },
+    {
+      "title": "@cross-browser sourced corrections preserve attribution and omit unsupported counts",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 1494
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 390-ar",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 6958
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 320-ar",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 5388
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 768-ar",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 10052
+    },
+    {
+      "title": "@cross-browser cited source reading, reflow and offline 1280-en",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 12289
+    },
+    {
+      "title": "@cross-browser source corrections keep words, salutations and continuations in reading order",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1416
+    },
+    {
+      "title": "@cross-browser source corrections keep words, salutations and continuations in reading order",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "duration": 5665
+    },
+    {
+      "title": "@cross-browser source corrections keep words, salutations and continuations in reading order",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "duration": 4233
+    },
+    {
+      "title": "ordinary production withholds unreviewed worship guides and preserves local continuation",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 872
+    },
+    {
+      "title": "ordinary production opens the full Arabic source without changing abridgement records",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1223
+    },
+    {
+      "title": "ordinary production exposes four Arabic editions and the distinct English adaptation",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2987
+    },
+    {
+      "title": "Home continues the latest book while preserving the separate English adaptation records",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2007
+    },
+    {
+      "title": "all Arabic direct links load their publication and preserve bookmarks",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 3876
+    },
+    {
+      "title": "an unsupported English route recovers safely without touching valid saved editions",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 2482
+    },
+    {
+      "title": "a previously saved Arabic edition remains offline-capable and removable without losing records",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 6602
+    },
+    {
+      "title": "the production English adaptation retains complete source readings and separate Arabic progress",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 1305
+    },
+    {
+      "title": "all four Arabic cards download their exact PDF bytes and reflow at enlarged phone size",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "duration": 40035
+    }
+  ],
+  "images": [
+    {
+      "image": "native-istikhara-chromium.png",
+      "sha256": "67821d4e031f82df75457be11e5bbde8384ab7f0b2301db75d688259fe7cee8b",
+      "engine": "chromium"
+    },
+    {
+      "image": "native-istikhara-firefox.png",
+      "sha256": "7324851b8c5cc3ae078ced2279d0636c44dee0abb2020848898d2410f63c87a9",
+      "engine": "firefox"
+    },
+    {
+      "image": "native-istikhara-webkit.png",
+      "sha256": "ed59843f30dedf55671ae52e7505d80e2b3e808a5dde5fcbca4b9aae89a0a396",
+      "engine": "webkit"
+    },
+    {
+      "image": "native-umrah-advice-chromium.png",
+      "sha256": "0ff2c8372244df2c2030172d0fddd54790d928d08d544a144935fe6e7d86edb2",
+      "engine": "chromium"
+    },
+    {
+      "image": "native-umrah-advice-firefox.png",
+      "sha256": "5f081d029dc75237bcd4614b08a1b923787f130946241f54783c2da1180285f2",
+      "engine": "firefox"
+    },
+    {
+      "image": "native-umrah-advice-webkit.png",
+      "sha256": "be090627bf27637d46cb803c104173c5f14fd8cf20495117ca906f2704d1b3ef",
+      "engine": "webkit"
+    }
+  ]
+}

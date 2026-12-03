@@ -11,6 +11,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.RadioButton;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -89,6 +90,57 @@ public class WidgetIntegrationTest {
         }
     }
 
+    @Test public void prayerUnderlineIsRoundedInsetAndOnlyMarksTheNextPrayer() throws Exception {
+        int[] markers = {R.id.prayer_marker_0, R.id.prayer_marker_1, R.id.prayer_marker_2, R.id.prayer_marker_3, R.id.prayer_marker_4};
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            for (String theme : new String[]{"light", "dark", "midnight"}) for (String material : new String[]{"solid", "glass"}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, theme, 340, 240)
+                        .putExtra("material", material).putExtra("wallpaper", material.equals("glass")))) {
+                    host.onActivity(activity -> {
+                        android.widget.ImageView oldMarker = activity.widget.findViewById(R.id.prayer_marker_1);
+                        oldMarker.setBackgroundColor(android.graphics.Color.RED);
+                        oldMarker.setImageDrawable(null);
+                        android.os.Bundle options = android.appwidget.AppWidgetManager.getInstance(activity).getAppWidgetOptions(activity.widgetId);
+                        WidgetRenderer.render(activity, 0, activity.widgetId, options, WidgetPlanStore.read(activity).optLong("updatedAt"))
+                                .reapply(activity, activity.widget.findViewById(R.id.widget_root));
+                    });
+                    capture(language + "-prayer-underline-" + theme + "-" + material);
+                    host.onActivity(activity -> {
+                        int visible = 0;
+                        for (int markerId : markers) {
+                            android.widget.ImageView marker = activity.widget.findViewById(markerId);
+                            if (marker.getVisibility() != View.VISIBLE) continue;
+                            visible++;
+                            assertEquals("Existing marker slot width stays stable", WidgetActivityLayout.dp(activity, 20), marker.getWidth());
+                            assertEquals("Existing marker slot height stays stable", WidgetActivityLayout.dp(activity, 3), marker.getHeight());
+                            android.graphics.drawable.Drawable line = marker.getDrawable();
+                            assertNotNull(line);
+                            android.graphics.Rect bounds = new android.graphics.Rect(line.getBounds());
+                            line.setBounds(0, 0, 200, 30);
+                            Bitmap bitmap = Bitmap.createBitmap(200, 30, Bitmap.Config.ARGB_8888);
+                            line.draw(new android.graphics.Canvas(bitmap));
+                            assertEquals("Underline uses the active primary ink", WidgetAppearance.palette(activity, theme, material.equals("glass")).primary, bitmap.getPixel(100, 15));
+                            assertEquals("Shorter underline keeps transparent outer space", 0, android.graphics.Color.alpha(bitmap.getPixel(0, 15)));
+                            assertEquals("Left end is rounded", 0, android.graphics.Color.alpha(bitmap.getPixel(21, 6)));
+                            assertEquals("Right end is rounded", 0, android.graphics.Color.alpha(bitmap.getPixel(178, 6)));
+                            line.setBounds(bounds);
+                            bitmap.recycle();
+                            Bitmap nativeSlot = Bitmap.createBitmap(marker.getWidth(), marker.getHeight(), Bitmap.Config.ARGB_8888);
+                            marker.draw(new android.graphics.Canvas(nativeSlot));
+                            assertEquals("Reapplication clears the old rectangular background", 0, android.graphics.Color.alpha(nativeSlot.getPixel(0, nativeSlot.getHeight()/2)));
+                            nativeSlot.recycle();
+                        }
+                        assertEquals("Only the next prayer is underlined", 1, visible);
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_marker_1).getVisibility());
+                        assertGeometry(activity.widget);
+                        captureSurface(activity, language + "-prayer-underline-" + theme + "-" + material + "-surface");
+                    });
+                }
+            }
+        }
+    }
+
     @Test public void enlargedEnglishAndCompactPrayerRecoverWithoutClipping() throws Exception {
         publish("en");
         try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(0, "light", 320, 100))) {
@@ -107,7 +159,10 @@ public class WidgetIntegrationTest {
                     InstrumentationRegistry.getInstrumentation().waitForIdleSync();
                     scenario.onActivity(activity -> assertGeometry(activity.widget));
                     capture("en-family-" + family + "-200-percent");
-                    scenario.onActivity(activity -> { assertTrue(activity.widget.getHeight() > 0); assertGeometry(activity.widget); });
+                scenario.onActivity(activity -> {
+                    assertTrue(activity.widget.getHeight() > 0); assertGeometry(activity.widget);
+                    if (activity.family == 0) assertCompactPrayerClearance(activity);
+                });
                 }
             }
             try (ActivityScenario<WidgetEvidenceActivity> scenario = ActivityScenario.launch(review(4, "dark", 320, 360))) {
@@ -203,6 +258,102 @@ public class WidgetIntegrationTest {
         assertTrue(WidgetAppearance.glass(context, -100, plan));
         plan.put("forceSolid", true);
         assertFalse(WidgetAppearance.glass(context, -100, plan));
+    }
+
+    @Test public void refinedActionsKeepVisibleSurfacesAlignedContentAndNativeTargets() throws Exception {
+        String[] names = {"prayer", "four-wirds", "quran", "tasbih", "hadith"};
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            String saved = WidgetPlanStore.read(context).toString();
+            for (String theme : new String[]{"light", "dark", "midnight"}) for (String material : new String[]{"solid", "glass"}) {
+                for (int family : new int[]{2, 3, 4}) {
+                    try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(family, theme, 340, family == 4 ? 300 : 240)
+                            .putExtra("material", material).putExtra("wallpaper", material.equals("glass")))) {
+                        capture(language + "-" + names[family] + "-" + theme + "-" + material);
+                        host.onActivity(activity -> {
+                            TextView action = activity.widget.findViewById(R.id.widget_action);
+                            assertEquals(View.VISIBLE, action.getVisibility());
+                            int minimum = WidgetActivityLayout.dp(activity, 48);
+                            assertTrue("Action retains a native 48dp target", action.getWidth() >= minimum && action.getHeight() >= minimum);
+                            android.graphics.drawable.Drawable background = action.getBackground();
+                            assertNotNull(background);
+                            Bitmap resting = Bitmap.createBitmap(action.getWidth(), action.getHeight(), Bitmap.Config.ARGB_8888);
+                            background.draw(new android.graphics.Canvas(resting));
+                            assertTrue("Action surface is visible before focus or press", android.graphics.Color.alpha(resting.getPixel(resting.getWidth()/2, resting.getHeight()/2)) >= 85);
+                            background.setState(new int[]{android.R.attr.state_pressed});
+                            Bitmap pressed = Bitmap.createBitmap(action.getWidth(), action.getHeight(), Bitmap.Config.ARGB_8888);
+                            background.draw(new android.graphics.Canvas(pressed));
+                            assertFalse("Press adds a visible state cue without changing geometry", resting.sameAs(pressed));
+                            background.setState(new int[0]);
+                            resting.recycle(); pressed.recycle();
+                            if (activity.family == 2) {
+                                View title = activity.widget.findViewById(R.id.widget_body);
+                                int[] actionXY = new int[2], titleXY = new int[2];
+                                action.getLocationOnScreen(actionXY); title.getLocationOnScreen(titleXY);
+                                if (language.equals("ar")) assertEquals("Quran action shares the RTL reading edge", titleXY[0] + title.getWidth(), actionXY[0] + action.getWidth());
+                                else assertEquals("Quran action shares the LTR reading edge", titleXY[0], actionXY[0]);
+                            }
+                            if (activity.family == 3) {
+                                TextView dhikr = activity.widget.findViewById(R.id.widget_subtitle);
+                                assertEquals("Dhikr uses primary reading ink", WidgetAppearance.palette(activity, theme, material.equals("glass")).foreground, dhikr.getCurrentTextColor());
+                            }
+                            assertGeometry(activity.widget);
+                            captureSurface(activity, language + "-" + names[activity.family] + "-" + theme + "-" + material + "-surface");
+                        });
+                    }
+                }
+            }
+            assertEquals("Presentation never changes saved projection", saved, WidgetPlanStore.read(context).toString());
+        }
+    }
+
+    @Test public void arabicEnlargedTextRetainsCompactRecoveryAndCompleteReadingAction() throws Exception {
+        publish("ar");
+        shell("settings put system font_scale 2.0");
+        try {
+            SystemClock.sleep(500);
+            int[][] minimums = {{320, 100}, {320, 215}, {180, 180}, {180, 180}, {320, 360}};
+            long afterIsha = fixture("ar").getJSONArray("prayerDays").getJSONObject(0).getJSONArray("prayers").getJSONObject(4).getLong("at") + 1;
+            for (int family = 0; family < 5; family++) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(family, "midnight", minimums[family][0], minimums[family][1]))) {
+                    capture("ar-family-" + family + "-200-percent");
+                    host.onActivity(activity -> {
+                        assertGeometry(activity.widget);
+                        if (activity.family == 0) assertCompactPrayerClearance(activity);
+                        if (activity.family == 4) assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_action).getVisibility());
+                    });
+                    if (family == 0) {
+                        host.onActivity(activity -> activity.rerender(afterIsha));
+                        capture("ar-prayer-tomorrow-200-percent");
+                        host.onActivity(activity -> { assertGeometry(activity.widget); assertCompactPrayerClearance(activity); });
+                    }
+                }
+            }
+        } finally { shell("settings put system font_scale 1.0"); }
+    }
+
+    @Test public void compactPrayerReapplyRestoresOrdinaryHeaderAndConfigurationClearance() throws Exception {
+        publish("ar");
+        android.content.res.Configuration normalConfiguration = new android.content.res.Configuration(context.getResources().getConfiguration());
+        normalConfiguration.fontScale = 1f;
+        Context normal = context.createConfigurationContext(normalConfiguration);
+        android.content.res.Configuration enlargedConfiguration = new android.content.res.Configuration(normalConfiguration);
+        enlargedConfiguration.fontScale = 2f;
+        Context enlarged = context.createConfigurationContext(enlargedConfiguration);
+        android.os.Bundle options = new android.os.Bundle();
+        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320);
+        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 100);
+        long now = WidgetPlanStore.read(context).optLong("updatedAt");
+        View root = WidgetRenderer.render(enlarged, 0, -300, options, now).apply(normal, new android.widget.FrameLayout(normal));
+        TextView headline = root.findViewById(R.id.widget_body);
+        assertEquals(View.GONE, root.findViewById(R.id.widget_header).getVisibility());
+        assertTrue(headline.getPaddingRight() > 0);
+        assertNotNull(headline.getContentDescription());
+        WidgetRenderer.render(normal, 0, -300, options, now).reapply(normal, root);
+        assertEquals("Reusing RemoteViews restores ordinary header", View.VISIBLE, root.findViewById(R.id.widget_header).getVisibility());
+        assertEquals(0, headline.getPaddingRight());
+        assertNull("Stale enlarged announcement is cleared", headline.getContentDescription());
+        assertEquals(android.view.Gravity.BOTTOM, ((android.widget.LinearLayout) root.findViewById(R.id.widget_prayer_main)).getGravity() & android.view.Gravity.VERTICAL_GRAVITY_MASK);
     }
 
     @Test public void compactSurfaceFitsContentAndExpandedOptionFillsSlot() throws Exception {
@@ -304,6 +455,301 @@ public class WidgetIntegrationTest {
         } finally { context.getSharedPreferences("azkar_widget_instances", 0).edit().remove("theme--200").commit(); }
     }
 
+    @Test public void prayerCalendarChoiceSavesCancelsAndStaysPerInstance() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            String original = WidgetPlanStore.read(context).toString();
+            Context localized = WidgetAppearance.localized(context, language);
+            android.content.SharedPreferences prefs = context.getSharedPreferences("azkar_widget_instances", 0);
+            prefs.edit().putString("calendar--400", "gregorian").commit();
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, "light", 340, 260))) {
+                final int[] id = {0};
+                host.onActivity(activity -> {
+                    id[0] = activity.widgetId;
+                    assertEquals(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0).optString("date"),
+                            ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
+                });
+                Intent settingsIntent = new Intent(context, WidgetConfigurationActivity.class)
+                        // ActivityScenario clears its launch task. Isolate the
+                        // settings task so the real widget host stays alive.
+                        .addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+                        .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
+                try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
+                    settings.onActivity(activity -> {
+                        android.widget.RadioButton choice = (android.widget.RadioButton) exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_hijri));
+                        assertNotNull(choice);
+                        choice.performClick();
+                        exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_cancel)).performClick();
+                    });
+                }
+                assertEquals("Cancel discards the calendar draft", "gregorian", prefs.getString("calendar-" + id[0], "gregorian"));
+                for (String calendar : new String[]{"hijri", "gregorian"}) {
+                    try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(settingsIntent)) {
+                        settings.onActivity(activity -> {
+                            String prior = prefs.getString("calendar-" + id[0], "gregorian");
+                            android.widget.RadioButton saved = (android.widget.RadioButton) exactText(activity.getWindow().getDecorView(),
+                                    localized.getString(prior.equals("hijri") ? R.string.widget_hijri : R.string.widget_gregorian));
+                            assertTrue("Reopening restores the saved date selection", saved.isChecked());
+                            View choice = exactText(activity.getWindow().getDecorView(), localized.getString(calendar.equals("hijri") ? R.string.widget_hijri : R.string.widget_gregorian));
+                            choice.performClick();
+                        });
+                        capture(language + "-prayer-settings-" + calendar);
+                        settings.onActivity(activity -> exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_apply)).performClick());
+                    }
+                    assertEquals(calendar, prefs.getString("calendar-" + id[0], "gregorian"));
+                    assertEquals("Other widget keeps its choice", "gregorian", prefs.getString("calendar--400", ""));
+                    host.onActivity(activity -> activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt")));
+                    capture(language + "-prayer-date-" + calendar);
+                    host.onActivity(activity -> {
+                        JSONObject day = WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0);
+                        assertEquals(day.optString(calendar.equals("hijri") ? "hijriDate" : "date"),
+                                ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
+                        assertGeometry(activity.widget);
+                        captureSurface(activity, language + "-prayer-date-" + calendar + "-surface");
+                    });
+                    assertEquals("Calendar choice never writes app state or prayer instants", original, WidgetPlanStore.read(context).toString());
+                }
+                new PrayerWidget().onDeleted(context, new int[]{id[0]});
+                assertFalse("Removing the widget removes its calendar preference", prefs.contains("calendar-" + id[0]));
+                assertEquals("Another widget survives cleanup", "gregorian", prefs.getString("calendar--400", ""));
+            } finally { prefs.edit().remove("calendar--400").commit(); }
+        }
+    }
+
+    @Test public void prayerCalendarHandlesOldSnapshotsAndRolloverWithoutMislabeling() throws Exception {
+        publish("en");
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, "midnight", 340, 260))) {
+            host.onActivity(activity -> {
+                activity.getSharedPreferences("azkar_widget_instances", 0).edit().putString("calendar-" + activity.widgetId, "hijri").commit();
+                JSONObject day = WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(1);
+                activity.rerender(day.optLong("from") + 1);
+            });
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            host.onActivity(activity -> assertEquals(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(1).optString("hijriDate"),
+                    ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString()));
+            JSONObject older = fixture("en");
+            for (int i = 0; i < older.getJSONArray("prayerDays").length(); i++) older.getJSONArray("prayerDays").getJSONObject(i).remove("hijriDate");
+            assertTrue("Optional date keeps older v2 snapshots valid", WidgetPlanStore.publish(context, older));
+            host.onActivity(activity -> activity.rerender(older.optLong("updatedAt")));
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            host.onActivity(activity -> {
+                assertEquals("Missing Hijri date asks for fresh app projection", activity.getString(R.string.widget_refresh),
+                        ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
+                assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                assertGeometry(activity.widget);
+            });
+            capture("en-prayer-old-snapshot-refresh");
+        }
+        JSONObject invalid = fixture("en");
+        invalid.getJSONArray("prayerDays").getJSONObject(0).put("hijriDate", 123);
+        assertFalse(WidgetPlanStore.valid(context, invalid));
+        invalid.getJSONArray("prayerDays").getJSONObject(0).put("hijriDate", "");
+        assertFalse(WidgetPlanStore.valid(context, invalid));
+        invalid.getJSONArray("prayerDays").getJSONObject(0).put("hijriDate", new String(new char[151]).replace('\0', 'x'));
+        assertFalse(WidgetPlanStore.valid(context, invalid));
+    }
+
+    @Test public void enlargedPrayerCalendarSettingsAndDateRemainReachable() throws Exception {
+        shell("settings put system font_scale 2.0");
+        try {
+            SystemClock.sleep(500);
+            for (String language : new String[]{"ar", "en"}) {
+                publish(language);
+                Context localized = WidgetAppearance.localized(context, language);
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(0, "midnight", 340, 480))) {
+                    final int[] id = {0};
+                    host.onActivity(activity -> id[0] = activity.widgetId);
+                    Intent intent = new Intent(context, WidgetConfigurationActivity.class).addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+                            .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
+                    try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
+                        settings.onActivity(activity -> {
+                            View choice = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_hijri));
+                            assertTrue(choice.getHeight() >= WidgetActivityLayout.dp(activity, 48));
+                            choice.performClick();
+                            assertGeometry(choice);
+                            android.content.res.ColorStateList tint = ((android.widget.RadioButton) choice).getButtonTintList();
+                            WidgetAppearance.Palette palette = WidgetAppearance.palette(activity, id[0]);
+                            assertEquals(palette.primary, tint.getColorForState(new int[]{android.R.attr.state_checked}, 0));
+                            assertEquals(palette.muted, tint.getDefaultColor());
+                        });
+                        capture(language + "-prayer-settings-200-percent");
+                        settings.onActivity(activity -> {
+                            View apply = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_apply));
+                            android.graphics.Rect visible = new android.graphics.Rect();
+                            assertTrue("Apply is visible without scrolling through settings", apply.getGlobalVisibleRect(visible));
+                            assertEquals("Fixed actions show the whole button", apply.getHeight(), visible.height());
+                        });
+                        capture(language + "-prayer-settings-apply-200-percent");
+                        settings.onActivity(activity -> {
+                            View apply = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_apply));
+                            android.graphics.Rect visible = new android.graphics.Rect();
+                            assertTrue("Apply remains reachable through native scrolling", apply.getGlobalVisibleRect(visible));
+                            assertTrue("Visible Apply retains 48dp target: " + visible.height(), visible.height() >= WidgetActivityLayout.dp(activity, 48));
+                            apply.performClick();
+                        });
+                    }
+                    host.onActivity(activity -> activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt")));
+                    capture(language + "-prayer-date-hijri-200-percent");
+                    host.onActivity(activity -> {
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_details).getVisibility());
+                        assertGeometry(activity.widget);
+                        captureSurface(activity, language + "-prayer-date-hijri-200-percent-surface");
+                    });
+                }
+            }
+        } finally { shell("settings put system font_scale 1.0"); }
+    }
+
+    @Test public void otherWidgetSettingsDoNotOfferPrayerDateChoices() throws Exception {
+        publish("en");
+        try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(2, "light", 340, 240))) {
+            final int[] id = {0};
+            host.onActivity(activity -> id[0] = activity.widgetId);
+            try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(new Intent(context, WidgetConfigurationActivity.class)
+                    .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]))) {
+                settings.onActivity(activity -> assertNull(activity.getWindow().getDecorView().findViewWithTag("section-calendar")));
+            }
+        }
+    }
+
+    @Test public void prayerNamesAndTimesStayOnOneLineInBothProviderStyles() throws Exception {
+        int[] labels = {R.id.prayer_label_0, R.id.prayer_label_1, R.id.prayer_label_2, R.id.prayer_label_3, R.id.prayer_label_4};
+        int[] times = {R.id.prayer_time_0, R.id.prayer_time_1, R.id.prayer_time_2, R.id.prayer_time_3, R.id.prayer_time_4};
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            for (int family : new int[]{0, 5}) for (int width : new int[]{300, 320, 340, 400}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(family, "midnight", width, family == 0 ? 260 : 112))) {
+                    capture(language + "-prayer-style-" + family + "-width-" + width);
+                    host.onActivity(activity -> {
+                        assertEquals("All five prayers remain visible at ordinary width " + width, View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                        for (int i = 0; i < 5; i++) for (int textId : new int[]{labels[i], times[i]}) {
+                            TextView text = activity.widget.findViewById(textId);
+                            assertEquals("One line for " + text.getText(), 1, text.getLineCount());
+                            float available = text.getWidth() - text.getCompoundPaddingLeft() - text.getCompoundPaddingRight();
+                            assertEquals("No truncated " + text.getText() + " width=" + available + " paint=" + text.getPaint().measureText(text.getText().toString()) + " size=" + text.getTextSize(),
+                                    0, text.getLayout().getEllipsisCount(0));
+                            assertTrue("Complete label fits: " + text.getText() + " ink=" + text.getLayout().getLineWidth(0) + " available=" + available,
+                                    text.getLayout().getLineWidth(0) <= available + 0.5f);
+                        }
+                        assertGeometry(activity.widget);
+                        captureSurface(activity, language + "-prayer-style-" + family + "-width-" + width + "-surface");
+                    });
+                }
+            }
+        }
+    }
+
+    @Test public void additionalPrayerRailHasIndependentProviderThemesAndSafeRecovery() throws Exception {
+        assertEquals(PrayerWidget.class, WidgetProvider.PROVIDERS[0]);
+        assertEquals(PrayerRailWidget.class, WidgetProvider.PROVIDERS[5]);
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            String saved = WidgetPlanStore.read(context).toString();
+            for (String theme : new String[]{"light", "dark", "midnight"}) for (String material : new String[]{"solid", "glass"}) {
+                try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, theme, 340, 112)
+                        .putExtra("material", material).putExtra("wallpaper", material.equals("glass")))) {
+                    capture(language + "-prayer-rail-" + theme + "-" + material);
+                    host.onActivity(activity -> {
+                        assertNotNull(android.appwidget.AppWidgetManager.getInstance(activity).getAppWidgetInfo(activity.widgetId));
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                        assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.prayer_next_1).getVisibility());
+                        assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_main).getVisibility());
+                        assertFocusPaint(activity.widget.findViewById(R.id.widget_content).getBackground());
+                        assertGeometry(activity.widget);
+                        captureSurface(activity, language + "-prayer-rail-" + theme + "-" + material + "-surface");
+                    });
+                }
+            }
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, "midnight", 340, 180))) {
+                host.onActivity(activity -> {
+                    activity.getSharedPreferences("azkar_widget_instances", 0).edit().putString("calendar-" + activity.widgetId, "hijri").commit();
+                    activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt"));
+                });
+                capture(language + "-prayer-rail-hijri-expanded");
+                host.onActivity(activity -> { assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_details).getVisibility()); assertGeometry(activity.widget); });
+            }
+            assertEquals(saved, WidgetPlanStore.read(context).toString());
+        }
+        shell("settings put system font_scale 2.0");
+        try {
+            SystemClock.sleep(500);
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, "midnight", 340, 180))) {
+                capture("en-prayer-rail-200-percent");
+                host.onActivity(activity -> {
+                    assertEquals(View.GONE, activity.widget.findViewById(R.id.widget_prayer_row).getVisibility());
+                    assertEquals(View.VISIBLE, activity.widget.findViewById(R.id.widget_body).getVisibility());
+                    assertGeometry(activity.widget);
+                });
+            }
+        } finally { shell("settings put system font_scale 1.0"); }
+    }
+
+    @Test public void widgetSettingsGroupChoicesKeepActionsVisibleAndRestoreDrafts() throws Exception {
+        for (String language : new String[]{"ar", "en"}) {
+            publish(language);
+            try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(review(5, "midnight", 340, 112))) {
+                final int[] id = {0}; host.onActivity(activity -> id[0] = activity.widgetId);
+                android.content.SharedPreferences prefs = context.getSharedPreferences("azkar_widget_instances", 0);
+                String prior = prefs.getString("theme-" + id[0], "app");
+                Intent intent = new Intent(context, WidgetConfigurationActivity.class).addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+                        .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id[0]);
+                try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
+                    settings.onActivity(activity -> {
+                        View decor = activity.getWindow().getDecorView();
+                        assertEquals(View.VISIBLE, ((View) decor.findViewWithTag("calendar").getParent()).getVisibility());
+                        decor.findViewWithTag("section-theme").performClick();
+                        assertEquals(View.GONE, ((View) decor.findViewWithTag("calendar").getParent()).getVisibility());
+                        RadioButton option = (RadioButton) exactText(decor, WidgetAppearance.localized(activity, language).getString(R.string.widget_dark));
+                        assertTrue(option.isShown()); option.performClick();
+                        assertTrue(((TextView) decor.findViewWithTag("section-theme")).getText().toString().contains(option.getText()));
+                        View footer = decor.findViewWithTag("widget-settings-actions");
+                        android.graphics.Rect visible = new android.graphics.Rect();
+                        assertTrue(footer.getGlobalVisibleRect(visible)); assertEquals(footer.getHeight(), visible.height());
+                    });
+                    capture(language + "-widget-settings-theme-expanded");
+                    settings.recreate();
+                    settings.onActivity(activity -> {
+                        RadioButton option = (RadioButton) exactText(activity.getWindow().getDecorView(), WidgetAppearance.localized(activity, language).getString(R.string.widget_dark));
+                        assertTrue("Unsaved selection survives recreation", option.isChecked());
+                        assertTrue("Open group survives recreation", option.isShown());
+                        assertEquals("Draft never writes before Apply", prior, prefs.getString("theme-" + id[0], "app"));
+                        activity.getWindow().getDecorView().findViewWithTag("section-theme").performClick();
+                    });
+                    capture(language + "-widget-settings-overview");
+                    settings.onActivity(activity -> exactText(activity.getWindow().getDecorView(), WidgetAppearance.localized(activity, language).getString(R.string.widget_cancel)).performClick());
+                }
+                assertEquals(prior, prefs.getString("theme-" + id[0], "app"));
+            }
+        }
+    }
+
+    static void assertFocusPaint(android.graphics.drawable.Drawable surface) {
+        android.graphics.Rect bounds = new android.graphics.Rect(surface.getBounds());
+        int[] state = surface.getState().clone();
+        surface.setBounds(0, 0, 128, 64);
+        surface.setState(new int[0]);
+        Bitmap normal = Bitmap.createBitmap(128, 64, Bitmap.Config.ARGB_8888);
+        surface.draw(new android.graphics.Canvas(normal));
+        surface.setState(new int[]{android.R.attr.state_focused});
+        Bitmap focused = Bitmap.createBitmap(128, 64, Bitmap.Config.ARGB_8888);
+        surface.draw(new android.graphics.Canvas(focused));
+        assertFalse("Keyboard focus has a visible surface cue", normal.sameAs(focused));
+        surface.setBounds(bounds); surface.setState(state);
+        normal.recycle(); focused.recycle();
+    }
+
+    static void assertCompactPrayerClearance(WidgetEvidenceActivity activity) {
+        TextView headline = activity.widget.findViewById(R.id.widget_body);
+        View configure = activity.widget.findViewById(R.id.widget_configure);
+        int[] headlineXY = new int[2], configureXY = new int[2];
+        headline.getLocationOnScreen(headlineXY); configure.getLocationOnScreen(configureXY);
+        for (int line = 0; line < headline.getLineCount(); line++) {
+            float right = headlineXY[0] + headline.getCompoundPaddingLeft() + headline.getLayout().getLineRight(line);
+            assertTrue("Enlarged prayer text clears the physical configuration target", right <= configureXY[0]);
+        }
+        assertTrue("Next prayer and time remain visible together", headline.getText().toString().contains("\n"));
+    }
+
     void captureSurface(WidgetEvidenceActivity activity, String name) {
         View decor = activity.getWindow().getDecorView();
         View card = activity.widget.findViewById(R.id.widget_content);
@@ -339,7 +785,7 @@ public class WidgetIntegrationTest {
             TextView text = (TextView) view;
             if (text.length() > 0 && text.getLayout() != null) {
                 assertTrue("Text clips: " + text.getText() + " layout=" + text.getLayout().getHeight() + " height=" + text.getHeight(), text.getLayout().getHeight() <= text.getHeight() - text.getCompoundPaddingTop() - text.getCompoundPaddingBottom());
-                for (int line = 0; line < text.getLineCount(); line++) assertEquals("No clipped quotation/label", 0, text.getLayout().getEllipsisCount(line));
+                for (int line = 0; line < text.getLineCount(); line++) assertEquals("No clipped quotation/label: " + text.getText(), 0, text.getLayout().getEllipsisCount(line));
             }
         }
         if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {

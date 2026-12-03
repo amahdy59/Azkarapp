@@ -33,10 +33,19 @@ for resource in expected:
             assert normalize(phrase) in normalized, (resource["id"], appearance, "Missing English phrase", phrase[:180])
         for page in range(1, resource["originalPages"] + 1):
             assert normalize(f"Original PDF page {page} of {resource['originalPages']}") in normalized
+        uris = set()
+        for page in reader.pages:
+            for ref in page.get("/Annots", []):
+                action = ref.get_object().get("/A", {})
+                if action.get("/URI"):
+                    uris.add(str(action["/URI"]))
+        assert set(resource["references"]).issubset(uris), (
+            resource["id"], appearance, "Missing primary-reference link", set(resource["references"]) - uris
+        )
         for page in reader.pages:
             assert abs(float(page.mediabox.width) - 419.53) < 2
             assert abs(float(page.mediabox.height) - 595.28) < 2
-        report = {"id": resource["id"], "appearance": appearance, "pages": len(reader.pages), "originalPages": resource["originalPages"], "englishPhrases": len(resource["englishPhrases"]), "sha256": asset["sha256"]}
+        report = {"id": resource["id"], "appearance": appearance, "pages": len(reader.pages), "originalPages": resource["originalPages"], "englishPhrases": len(resource["englishPhrases"]), "sourceUrls": len(resource["references"]), "sha256": asset["sha256"]}
         reports.append(report)
         print(json.dumps(report), flush=True)
 output = ROOT / "output/books-lessons-audit-2026-11-30/source-english-pdf-verification.json"

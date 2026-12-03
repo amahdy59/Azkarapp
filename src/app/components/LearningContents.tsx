@@ -1,5 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search } from "./icons";
+import { LearningPageJump } from "./LearningPageJump";
+import { learningHeadingTarget, type LearningReadingTarget } from "../learning/readingNavigation";
 import { TabList, tabPanelProps } from "./Tabs";
 import { learningT } from "../i18n/learning";
 import { getSearchSnippet, normalizeSearchText } from "../content/searchNormalization";
@@ -12,6 +14,7 @@ export function LearningContents({
   direction,
   pack,
   unitId,
+  selectedHeading,
   bookmarks,
   linkFor,
   onNavigate,
@@ -20,9 +23,10 @@ export function LearningContents({
   direction: "ltr" | "rtl";
   pack: LearningPack;
   unitId?: string;
+  selectedHeading?: string;
   bookmarks: string[];
   linkFor: (id: string) => string;
-  onNavigate: (id: string) => void;
+  onNavigate: (id: string, target?: LearningReadingTarget) => void;
 }) {
   const id = useId();
   const [query, setQuery] = useState("");
@@ -42,8 +46,12 @@ export function LearningContents({
         selected = entry;
       }
     }
-    return selected;
-  }, [pack, unitId]);
+    return (
+      pack.contents.find(
+        (entry) => entry.unitId === unitId && selectedHeading && learningHeadingTarget(pack, entry) === selectedHeading,
+      ) || selected
+    );
+  }, [pack, unitId, selectedHeading]);
   const entries = useMemo(
     () =>
       normalized
@@ -130,6 +138,7 @@ export function LearningContents({
             {learningT(language, "results", { count: formatNumerals(entries.length, language) })}
           </p>
         )}
+        <LearningPageJump language={language} pack={pack} onNavigate={onNavigate} />
       </div>
       <div ref={list} {...tabPanelProps(id, mode)} role="tabpanel" className="learn-contents-list">
         {!entries.length && (
@@ -152,7 +161,14 @@ export function LearningContents({
                 onClick={(event) => {
                   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                   event.preventDefault();
-                  onNavigate(entry.unitId);
+                  onNavigate(
+                    entry.unitId,
+                    normalized
+                      ? { kind: "search", text: query }
+                      : mode === "contents"
+                        ? { kind: "heading", text: learningHeadingTarget(pack, entry) || entry.title }
+                        : undefined,
+                  );
                 }}
               >
                 <span className="learn-contents-label">
@@ -160,7 +176,7 @@ export function LearningContents({
                   {"excerpt" in entry && <span className="learn-search-excerpt">{String(entry.excerpt)}</span>}
                 </span>
                 <bdi className="learn-contents-page text-sm text-muted-foreground">
-                  {formatNumerals(Number(entry.unitId.slice(2)), language)}
+                  {formatNumerals(pack.units.find((unit) => unit.id === entry.unitId)!.sourcePage, language)}
                 </bdi>
               </a>
             </li>

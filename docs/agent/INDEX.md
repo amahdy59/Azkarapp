@@ -2,6 +2,20 @@
 
 ## Active phase
 
+[Pending work release review](phases/RELEASE_REVIEW_2026_12_03.md) is the owner's latest instruction to check further improvements and push all pending changes. It supersedes historical local-only push holds, preserves content/media review gates and requires fresh integrated checks plus exact-commit deployment verification.
+
+[Umrah mobile guide](phases/UMRAH_MOBILE_GUIDE_2026_12_03.md) is the owner's compactness follow-up: a single-row mobile chapter disclosure, readable enlarged reflow and bounded section-list scrolling. Preserve the completed reader/PDF content, saved identities and release hold.
+
+[Umrah reader and PDF completion](reports/UMRAH_COMPLETION_2026_12_02_REPORT.md) is this chat's reader-first, single-module checkpoint. Both 138-page reader languages have source access and verified navigation/offline behavior. Six source-linked PDF variants use the current supported corrections and additional instructional diagrams; their exact saved identities are bound in `umrah-current-pdfs.json`. The owner's linked-reference acceptance applies to Umrah. Other modules and publication/deployment remain separately scoped.
+
+[Owner-supplied reader artwork](phases/READER_ARTWORK_2026_12_02.md) covers this chat's two-folder selection, R2 publication, explicit image views and native cover decoration. Preserve independent content/widget work and review-only teaching boundaries.
+
+[Al-Wird and Al-Mukhtar completion](phases/WIRD_MUKHTAR_COMPLETION_2026_12_02.md) is the scope of the duaas/books chat after the owner clarifies Al-Wird. It preserves the independently active Umrah and worship-curriculum work. Source-page entry, precise chapter/search arrival, native hierarchy and saved-PDF verification follow the existing reader/state boundaries. See the [review and artwork decision](../learning/WIRD_MUKHTAR_REVIEW_2026_12_02.md); exhaustive reference/translation acceptance remains distinct from engineering and export checks.
+
+[Salat and ablution non-media completion](phases/WORSHIP_NON_MEDIA_COMPLETION_2026_12_02.md) is the current worship scope in this chat. The owner supplies the images while implementation proceeds on bilingual content, native lesson structure, source access, simple valid-alternative tips, practice, continuation and offline verification. Preserve the independent Umrah/widget work and the worship review-only publication boundary.
+
+[Books and comprehensive worship curriculum](phases/BOOKS_CURRICULUM_PUBLICATION_2026_12_01.md) is this chat's publication-preparation follow-up: review current book/source evidence, add restrained native chapter graphics, and prepare the owner's selected comprehensive ablution/salat expansion. The [publication review](../learning/PUBLICATION_REVIEW_2026_12_01.md) distinguishes the 26 new editorial topics from the 33 existing stages and records the source, fiqh, media and procedural work still needed before a comprehensive-course release. Preserve historical release evidence and all existing content/state identities.
+
 [UX audit follow-up](phases/UX_AUDIT_FOLLOWUP_2026_12_01.md) is the owner-authorized scope in the isolated UX checkout. Confirmed defects, source-derived catalogue covers, bilingual landing and performance evidence are recorded in its phase report. Progress retains statistics-only behavior. Earlier release phases remain historical integration authority.
 
 [All pending work consolidation and release](phases/ALL_PENDING_RELEASE_2026_11_30.md) is the latest owner-approved scope. It supersedes historical local-only push holds for the pending source changes. Preserve content/media acceptance and production review gates; consolidate the stable worktree snapshots, keep every source-supported correction and saved identity, run complete gates and announce before the first push.
@@ -13,6 +27,10 @@
 [Books, translations and worship lessons](phases/BOOKS_LESSONS_AUDIT_2026_11_30.md) is the owner's priority in this isolated checkout. Complete source comparison, source-bound corrections and missing translations; preserve the separate prayer/ablution prototype. The owner accepts full-source Umrah as the eventual main edition, a separately labelled abridgement, attributed fiqh and complete verified supplications, and chooses personal review after publication. Actual source/quality checks remain mandatory; independent acceptance is never inferred. The preceding [release and unfinished-work audit](phases/CONSOLIDATED_RELEASE_2026_11_30.md) remains historical release evidence, not this checkout's task.
 
 ## Isolated Android widget work
+
+[Prayer widgets, calendars and grouped settings](phases/PRAYER_WIDGET_CALENDAR_2026_12_02.md) adds a per-instance Hijri/Gregorian setting, complete single-line prayer rows, grouped native settings with fixed actions and a separate icon-rail prayer provider alongside the original. Preserve the app's Hijri adjustment, selected-location context, existing calculation/state contracts and local screenshot-review boundary.
+
+[Widget visual refinement and screenshot evidence](phases/WIDGET_VISUAL_BOOST_2026_12_02.md) is the owner-approved follow-up on the integrated native widgets: visible quiet actions, clearer Tasbih hierarchy, aligned reading actions and thinner completion outlines, with fresh native before/after evidence. Preserve the independent books/content batch and recorded owner-controlled push boundary.
 
 [Five native home-screen widgets](phases/ANDROID_WIDGETS_LOCAL_2026_11_30.md) records the approved visual, accessibility and preview scope for later merge.
 

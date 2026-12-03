@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 
 const artwork = JSON.parse(readFileSync("src/app/learning/worshipArtwork.json", "utf8"));
+const readerArtwork = JSON.parse(readFileSync("src/app/learning/readerArtwork.json", "utf8"));
 const imageStages = { prayer: { p02: "owner-standing", p01: "owner-raised-hands" } };
 
 async function enter(page: Page, hash = "#/learn", language = "en") {
@@ -22,7 +23,7 @@ test("@cross-browser guide continuation, practice recovery and Back preserve boo
   page,
 }) => {
   await enter(page);
-  await page.getByRole("button", { name: "Explore the guide · Prayer" }).click();
+  await page.getByRole("button", { name: "Basic Arabic step-by-step guide · Prayer" }).click();
   await expect(page).toHaveURL(/learn\/guides\/prayer\/p00/);
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await expect(page.getByRole("heading", { name: "تكبيرة الإحرام", exact: true })).toBeVisible();
@@ -39,7 +40,7 @@ test("@cross-browser guide continuation, practice recovery and Back preserve boo
   expect(learned["guide-prayer"].completed).toBeUndefined();
   await page.getByRole("button", { name: "Learn", exact: true }).click();
   await expect(page).toHaveURL(/#\/learn$/);
-  await expect(page.getByRole("button", { name: "Continue learning · Prayer" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Basic Arabic step-by-step guide · Prayer" })).toBeVisible();
 });
 
 test("@cross-browser 320px enlarged Arabic, sources focus recovery and images remain accessible", async ({ page }) => {
@@ -58,8 +59,10 @@ test("@cross-browser 320px enlarged Arabic, sources focus recovery and images re
       return components && (components.length === 3 || Number(components[3]) === 1);
     }),
   ).toBe(true);
-  await expect(page.getByTestId("worship-artwork")).toHaveCount(0);
-  await expect(page.locator(".worship-image-recovery").getByRole("status")).toContainText("لا تتوفر صورة مناسبة");
+  await expect
+    .poll(() => page.getByTestId("worship-artwork").evaluate((node: HTMLImageElement) => node.naturalWidth))
+    .toBe(1376);
+  await expect(page.getByTestId("worship-artwork")).toHaveAttribute("alt", readerArtwork.images["right-arm"].alt.ar);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(
     await page.locator(".worship-page").evaluate((node) => {
@@ -160,7 +163,7 @@ test("both authorized overviews decode at their declared dimensions and retain t
 
 test("all unsupported stages retain complete text without rejected or substituted images", async ({ page }) => {
   await enter(page, "#/learn/guides/wudu/w00");
-  const supported = new Set(["p01", "p02", "p03", "p04", "p10", "p16"]);
+  const supported = new Set([...Object.keys(readerArtwork.stages), "p01", "p02", "p03", "p04", "p10", "p16"]);
   for (const [guide, prefix, count] of [
     ["wudu", "w", 14],
     ["prayer", "p", 19],

@@ -13,7 +13,7 @@ import org.json.JSONObject;
 
 /** Read-only projections. Counting remains in the app's normalized durable state. */
 public abstract class WidgetProvider extends AppWidgetProvider {
-    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class};
+    static final Class<?>[] PROVIDERS = {PrayerWidget.class, AzkarWidget.class, QuranWidget.class, TasbihWidget.class, HadithWidget.class, PrayerRailWidget.class};
     protected abstract int cardIndex();
 
     static boolean validRoute(String route) {
@@ -32,7 +32,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
     }
 
     private void render(Context context, AppWidgetManager manager, int id) {
-        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() == 4
+        if (WidgetPlanStore.read(context).optInt("version") == 2 || cardIndex() == 4 || this instanceof PrayerRailWidget
                 || !context.getSharedPreferences(WidgetPlanStore.PREFERENCES, 0).contains("snapshot")) {
             manager.updateAppWidget(id, WidgetRenderer.render(context, cardIndex(), id, manager.getAppWidgetOptions(id), System.currentTimeMillis()));
             return;
@@ -75,7 +75,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     @Override public void onDeleted(Context context, int[] ids) {
         android.content.SharedPreferences.Editor edit = context.getSharedPreferences("azkar_widget_instances", 0).edit();
-        for (int id : ids) edit.remove("theme-" + id).remove("material-" + id).remove("density-" + id);
+        for (int id : ids) edit.remove("theme-" + id).remove("material-" + id).remove("density-" + id).remove("calendar-" + id);
         edit.apply();
         WidgetRefreshReceiver.schedule(context);
     }
@@ -84,7 +84,7 @@ public abstract class WidgetProvider extends AppWidgetProvider {
 
     static void refreshAll(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget()};
+        WidgetProvider[] providers = {new PrayerWidget(), new AzkarWidget(), new QuranWidget(), new TasbihWidget(), new HadithWidget(), new PrayerRailWidget()};
         for (WidgetProvider provider : providers) provider.onUpdate(context, manager,
                 manager.getAppWidgetIds(new ComponentName(context, provider.getClass())));
     }

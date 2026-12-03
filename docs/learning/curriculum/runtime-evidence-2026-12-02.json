@@ -1,0 +1,1150 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "status": "existing-editorial-review-projected-independent-acceptance-pending",
+  "sourceReview": {
+    "status": "editorial-source-comparison-complete-independent-acceptance-pending",
+    "reviewer": "Coding-agent editorial review; no independent scholar or learner acceptance is claimed.",
+    "date": "2026-12-02",
+    "scope": "All 37 lesson sequences read in Arabic and English against the cited evidence, with practical selections explicitly attributed. Recitation cards retain exact approved bytes, except the separately source-extracted funeral card. Comprehensive teaching scope is not an exhaustive multi-school fiqh encyclopaedia.",
+    "findings": [
+      "Canonical Muslim 588a and 957 identities corrected.",
+      "Seated-imam instruction aligned with the actual Ibn Baz answer, without deleting Bukhari 722.",
+      "Maghrib late-entry example completed in the attributed start-of-prayer path.",
+      "Upper-foot wiping separately supported by Abu Dawud 162; janabah exception supported by Nasai 127.",
+      "Friday exemptions, illness combining, recitation prostration and invalidating actions separately sourced.",
+      "Separate four/five funeral-takbir reports retained; no synthetic combined narration."
+    ],
+    "independentAcceptance": false
+  },
+  "consensusClaimsAdded": 0,
+  "inputs": [
+    {
+      "file": "docs/learning/curriculum/manuscript-2026-12-02.json",
+      "sha256": "44f54c8670c2669ec273155d89503ea473dcf03ac3f1b6e39a6c72d24e9f2a1e"
+    },
+    {
+      "file": "docs/learning/curriculum/graphics/teaching-diagrams.json",
+      "sha256": "68bf52710e50d1b58c967b8e3157da176da2d70ad7676c1fccfae6fccff4d05a"
+    },
+    {
+      "file": "src/app/learning/worshipPresentation.json",
+      "sha256": "ba665d78df3936f0b1126923754c4f006b91c560d97bc3ea18e573eebb95b302"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "W-00:1",
+      "lessonId": "W-00",
+      "textSha256": "3178d4dfe74289e8b89bed6ba5bb24124a6369627b55dbb5d065486ca6d03d5b",
+      "sourceIds": ["bukhari:159", "ibnbaz:wudu-guide"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-00:2",
+      "lessonId": "W-00",
+      "textSha256": "1ec79443680a9a3ee2080a9f9d1ddb540c7346d7f960fe75d5f20d96817aca18",
+      "sourceIds": ["bukhari:159"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-00:3",
+      "lessonId": "W-00",
+      "textSha256": "f4fcc5bb627cce468c48e824610c2216dbc520253997af3d48e16438bff42b9e",
+      "sourceIds": ["bukhari:185", "ibnbaz:wudu-guide"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-00:4",
+      "lessonId": "W-00",
+      "textSha256": "db2b6b63a5c16d55ce5e47bbe7b1521576bdf50c7bc902054bfc18f9e918f7a8",
+      "sourceIds": ["bukhari:159", "ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-00:5",
+      "lessonId": "W-00",
+      "textSha256": "a458c206111060dba38707b9d6b363d96def26b3fad17ad12420599166a5d139",
+      "sourceIds": ["bukhari:157", "bukhari:158", "muslim:234b"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-A:1",
+      "lessonId": "W-A",
+      "textSha256": "75fd79911daddd5dd525a2bd865639b0a790cd6af7dc0934a3019baab4a03bce",
+      "sourceIds": ["ibnbaz:water"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-A:2",
+      "lessonId": "W-A",
+      "textSha256": "98c637d810364d6016248bb5bc314d5dc1028f89664fa2bac2e21143535670a8",
+      "sourceIds": ["bukhari:135", "ibnbaz:ill-cleanliness", "ibnbaz:wudu-guide"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-A:3",
+      "lessonId": "W-A",
+      "textSha256": "296a9e17cb5b1a45919496a3ff21873795fe342c98816795353ff4848b6f16f5",
+      "sourceIds": ["q5-6", "ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-B:1",
+      "lessonId": "W-B",
+      "textSha256": "bd6bca963d5c1089e40818f40e61472bb643db0a4ba6f698f4104226866a4e81",
+      "sourceIds": ["bukhari:135", "bukhari:269", "muslim:376a", "ibnbaz:nullifiers"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-B:2",
+      "lessonId": "W-B",
+      "textSha256": "7c2a32e94fafb1cecc1e7c3308338a5e5febc04f6337fff27889e6bed56ee484",
+      "sourceIds": ["muslim:360a", "abudawud:181"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-B:3",
+      "lessonId": "W-B",
+      "textSha256": "911fa0f42fe859a0049b833b2ac2f68b6efbf0e262cae61b16650848d3cb5ea3",
+      "sourceIds": ["ibnbaz:nullifiers"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-B:4",
+      "lessonId": "W-B",
+      "textSha256": "4bd13c89a0afaacae7ebf3bbf064a9db866b99e8acdef57bec32dd1f47051970",
+      "sourceIds": ["bukhari:137"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-C:1",
+      "lessonId": "W-C",
+      "textSha256": "56c31464ae18ab351df8c34c86606b38d1fd890c5bc5a41515ccc7f88569ac65",
+      "sourceIds": ["bukhari:152", "muslim:292a", "muslim:262a"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-C:2",
+      "lessonId": "W-C",
+      "textSha256": "cd8ae3c704444f0b80a7027ce32af918e312e80f05fa6fdfafe5e058477cd459",
+      "sourceIds": ["muslim:262a", "ibnbaz:istijmar"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-C:3",
+      "lessonId": "W-C",
+      "textSha256": "76be8b8e0a3fa3ac242d80d052899320e8ed81aaeae00753e50f04e8044a1003",
+      "sourceIds": ["ibnbaz:wudu-guide", "bukhari:137"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-D:1",
+      "lessonId": "W-D",
+      "textSha256": "4a2cce07974ce26a4b348feb0ab8e7f0cf73e4aa37642adce3e0198e71d7a44b",
+      "sourceIds": ["muslim:349", "bukhari:282", "bukhari:320", "ibnbaz:ghusl"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-D:2",
+      "lessonId": "W-D",
+      "textSha256": "984222f2b411658b8fd873c3e40fb0fa8daf6f14524bccbe8f4167e72bca9949",
+      "sourceIds": ["bukhari:248", "ibnbaz:ghusl", "ibnbaz:wudu-guide"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-D:3",
+      "lessonId": "W-D",
+      "textSha256": "8acc9cfc2b875a7c68b294179bc786200287f81be06e6614727d7326e92c540e",
+      "sourceIds": ["ibnbaz:ghusl"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-D:4",
+      "lessonId": "W-D",
+      "textSha256": "7bb67522f4a5c9bb0f3f8878660254adb4561c127e001e4e668cc7017f0eb2ed",
+      "sourceIds": ["muslim:330a", "q5-6"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-E:1",
+      "lessonId": "W-E",
+      "textSha256": "823705b9b05c64e11aa35ffe6403ba1f4184aaad3d10d0176db42cec412a69a6",
+      "sourceIds": ["q5-6", "ibnbaz:tayammum", "ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-E:2",
+      "lessonId": "W-E",
+      "textSha256": "0a2dc28d1fa5a995349c2de94b7103cb65510c91030fea027be13a478f5ae479",
+      "sourceIds": ["bukhari:338", "ibnbaz:tayammum"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-E:3",
+      "lessonId": "W-E",
+      "textSha256": "ed3a91d76617f005b3ff07636dc884ef97948f6f2a53142cf7315c60002b6433",
+      "sourceIds": ["q5-6", "ibnbaz:tayammum"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-E:4",
+      "lessonId": "W-E",
+      "textSha256": "9fac879b7d84ff5ba87d2a64bb43745923ce3695bf339fdb2919c1e3a8101981",
+      "sourceIds": ["ibnbaz:tayammum"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-F:1",
+      "lessonId": "W-F",
+      "textSha256": "077d5fddad85f8de8a0b3766c1d0d9f389ea08a9ee4859451c8fdb964e08215c",
+      "sourceIds": ["bukhari:206", "ibnbaz:khuff-conditions"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-F:2",
+      "lessonId": "W-F",
+      "textSha256": "924b96b7cb542c1c79734c0196d68188817f9a0610103d7f38de519416499150",
+      "sourceIds": ["abudawud:162", "ibnbaz:wiping-method"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-F:3",
+      "lessonId": "W-F",
+      "textSha256": "8dfe2709812833369ca9696cf9d054246d85640d3e3386794d2fd81a45f624fd",
+      "sourceIds": ["muslim:276a", "ibnbaz:khuff-start"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-F:4",
+      "lessonId": "W-F",
+      "textSha256": "cc6d35e1d7e35b7d59b7e19659ede4ce727abd37039b7d24de6902b83971e920",
+      "sourceIds": ["ibnbaz:khuff-conditions", "nasai:127"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-G:1",
+      "lessonId": "W-G",
+      "textSha256": "a7045c8d9b8e2d2dad6ce4e0a337a2e07839f4509518a56c664af8fcacede953",
+      "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-G:2",
+      "lessonId": "W-G",
+      "textSha256": "daf9cd8841a50a44aa94349b2bfa3fefd2f708050872b76a029920c5f5ba016c",
+      "sourceIds": ["ibnbaz:dressing", "ibnbaz:wound-method"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-G:3",
+      "lessonId": "W-G",
+      "textSha256": "d5d9148339234d1d9c7ae7ccedbb9aa0484c7ddb64f1e3babc17eab3fac5017d",
+      "sourceIds": ["ibnbaz:dressing", "ibnbaz:wound-method"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-H:1",
+      "lessonId": "W-H",
+      "textSha256": "a2e047352ed2f95a8540c2eeacacfbc935eb85f08a0df653c0171213d0a48412",
+      "sourceIds": ["bukhari:306", "ibnbaz:chronic"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-H:2",
+      "lessonId": "W-H",
+      "textSha256": "04419284cadb429b36766cdcb18897d0811ca9723a04d592ff9df7b84fea8b00",
+      "sourceIds": ["ibnbaz:chronic"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-H:3",
+      "lessonId": "W-H",
+      "textSha256": "041aac797f09438f371fc085a6ede964a4015cc2b689cd18482400172ae003dd",
+      "sourceIds": ["ibnbaz:chronic"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-I:1",
+      "lessonId": "W-I",
+      "textSha256": "dee5c022cb81df53f1eb6f4bf17220830d390f6a544ee0257bdb93734054eed9",
+      "sourceIds": ["bukhari:306", "bukhari:320", "ibnbaz:postnatal"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-I:2",
+      "lessonId": "W-I",
+      "textSha256": "48820f5915160114ee198869f790a0f90075efe174be23045b145c74f565aec2",
+      "sourceIds": ["ibnbaz:postnatal", "ibnbaz:ghusl"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-I:3",
+      "lessonId": "W-I",
+      "textSha256": "b9ec7dc4778586c1b034a65f8ba8fbe5df7c8cb65997675272ea939c59bc85c8",
+      "sourceIds": ["muslim:335a", "ibnbaz:menstruation-makeup"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "W-I:4",
+      "lessonId": "W-I",
+      "textSha256": "fb27bccbac5e265876993fc9e84b88db765e9d76f9a6e41d307c48b4ecd1c8a8",
+      "sourceIds": ["bukhari:306", "ibnbaz:chronic"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:1",
+      "lessonId": "P-00",
+      "textSha256": "e3976ba96b1d2cf5d3c38e560751e46fac6dbfe7cd3d886acfa611035b2e6eb5",
+      "sourceIds": ["bukhari:6251", "bukhari:1117", "ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:2",
+      "lessonId": "P-00",
+      "textSha256": "abdad5468253bbb3e7b515fee6ba6413d956743dfe970388b51cdc6b86e04ef1",
+      "sourceIds": ["bukhari:740", "bukhari:744", "bukhari:776", "ibnbaz:wudu-guide"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:3",
+      "lessonId": "P-00",
+      "textSha256": "699ec389b998c201adfb9ca94bdd2efd2f669f96f4f49af9a68a3a5603eeb2eb",
+      "sourceIds": ["bukhari:795", "muslim:498", "muslim:772"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:4",
+      "lessonId": "P-00",
+      "textSha256": "9327da9abaccb8be65c60b320c95278f41ad7ca406678674f7b86de509a70ca8",
+      "sourceIds": ["bukhari:812", "muslim:479a", "muslim:772"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:5",
+      "lessonId": "P-00",
+      "textSha256": "8ce00bcb8c6076c6e20771f6727d28e810c37e1c97e3fb4280ea0c2c8534a8ce",
+      "sourceIds": ["muslim:498", "abudawud:874"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:6",
+      "lessonId": "P-00",
+      "textSha256": "ff3a51635e76ee421194dfed0fb74db3151c3dec4fb57d8dc06da530ba6f2046",
+      "sourceIds": ["bukhari:776", "bukhari:795"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:7",
+      "lessonId": "P-00",
+      "textSha256": "8430dc37592e9e789d62e386840a437a61b9eb9789de46fbc0e46b420ac7b0f8",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "muslim:588a"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-00:8",
+      "lessonId": "P-00",
+      "textSha256": "730544ea3ef09559cfe62eb6b5d3ac0f55d4dc487b004114879aa381d958d8e8",
+      "sourceIds": ["muslim:582", "muslim:498"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-A:1",
+      "lessonId": "P-A",
+      "textSha256": "69b3bd6062255a9263eb334756bfddfae24fba535bfe542bb97d285deafec65a",
+      "sourceIds": ["q5-6", "ibnbaz:covering", "ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-A:2",
+      "lessonId": "P-A",
+      "textSha256": "de803371aa7b48834f6f50f70a99946541e7f19cc94ef66e9368dfe568b6e496",
+      "sourceIds": ["muslim:612d"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-A:3",
+      "lessonId": "P-A",
+      "textSha256": "bc8447f11029a2e9bfdb11d5df5175ed3edd2939cafaf969bc63720f6be4302a",
+      "sourceIds": ["bukhari:6251", "ibnbaz:wudu-guide"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-A:4",
+      "lessonId": "P-A",
+      "textSha256": "c7fee25d94a6f127f098db0a62b5e9eb8ebd951d82a53a0cbde48317ae2d6aed",
+      "sourceIds": ["muslim:612d"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-B:1",
+      "lessonId": "P-B",
+      "textSha256": "53b96b406bc0f62288f511a75a2972c15c48a2ca8ce2c91ae4f4429c4662ff93",
+      "sourceIds": ["ibnbaz:pillars", "bukhari:6251"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-B:2",
+      "lessonId": "P-B",
+      "textSha256": "ae557f2d6284a6dba9f0281d7c62ede064986606bfbce066ebd5a3d7543d3496",
+      "sourceIds": ["ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-B:3",
+      "lessonId": "P-B",
+      "textSha256": "29ed72bc47a3f5ada64bb2f3ef25078032ced5693677f423b66e7e4a00813a4c",
+      "sourceIds": ["ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-B:4",
+      "lessonId": "P-B",
+      "textSha256": "09e03e74dd9ff957d74e21905ee7267b3a9f185205f4f7b0ca0fb6b132915fa3",
+      "sourceIds": ["ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-C:1",
+      "lessonId": "P-C",
+      "textSha256": "00fa8e858fd6a03ebc7e72968be734d78d3b921e0694d78e7e2296d367f32604",
+      "sourceIds": ["fiqh-rakahs"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-C:2",
+      "lessonId": "P-C",
+      "textSha256": "db05373bf7dd65f1f72d90d0b83e758e1156f0c3187b745bfb00d0cad911eb68",
+      "sourceIds": ["muslim:498", "bukhari:1224"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-C:3",
+      "lessonId": "P-C",
+      "textSha256": "05768e012b694c59f59e59e371148450132e6383748b892025effbcbeb82cdb1",
+      "sourceIds": ["bukhari:776", "muslim:498"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-C:4",
+      "lessonId": "P-C",
+      "textSha256": "cd090c8cc561e857f81c9bece35ed34738bfba913403cf178ac7a032efa736fb",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "ibnbaz:travel"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-D:1",
+      "lessonId": "P-D",
+      "textSha256": "907afe5862b461da983c79a56ffafec2a51af51cc50ae4209f424c99f0d41cdd",
+      "sourceIds": ["bukhari:635", "ibnbaz:late", "bukhari:699"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-D:2",
+      "lessonId": "P-D",
+      "textSha256": "18beb1e43032401465a5b798e4107d0af72a1d573fbfd900687f4d6c4bb18bb2",
+      "sourceIds": ["bukhari:722", "bukhari:690"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-D:3",
+      "lessonId": "P-D",
+      "textSha256": "516c58e959754c7317d7b1ef22af83188ddcd074658b27f454570c2770c18821",
+      "sourceIds": ["ibnbaz:follower-fatihah", "ibnbaz:late"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-D:4",
+      "lessonId": "P-D",
+      "textSha256": "1317884f1398f2027efff275ce3021444b0e7c325bf4c5f9f499f8c7e4bfab30",
+      "sourceIds": ["bukhari:722", "ibnbaz:seated-imam"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-E:1",
+      "lessonId": "P-E",
+      "textSha256": "0ef93ebd50fe4bb1a3ded2d4125f0686d8ac6ce3c1bcf6fe62c0cb862a1486a3",
+      "sourceIds": ["bukhari:635", "ibnbaz:late"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-E:2",
+      "lessonId": "P-E",
+      "textSha256": "8283eb31322dec81c6d406693f5bddd5fed3fcbaa04a54d7d77adefd6ca2da8d",
+      "sourceIds": ["ibnbaz:late", "ibnbaz:late"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-E:3",
+      "lessonId": "P-E",
+      "textSha256": "88190bef7720b62d135da8e4ea1db029fffcd091ea3fccd8630acfe77e8e31b7",
+      "sourceIds": ["bukhari:635", "ibnbaz:late-order"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-E:4",
+      "lessonId": "P-E",
+      "textSha256": "c57abd19a9880283f397810f93bfd215a6df6bbd72948c90074484145c6831fd",
+      "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-F:1",
+      "lessonId": "P-F",
+      "textSha256": "2e964a1349d07f35887cb1030ce69c00d6aeac36eeae0331159c7ec61abf8fe1",
+      "sourceIds": ["bukhari:1117", "ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-F:2",
+      "lessonId": "P-F",
+      "textSha256": "2797de762d546bda9df05f8493aaa205307d2a084fa5effe6fbe85188cf199cf",
+      "sourceIds": ["bukhari:1117"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-F:3",
+      "lessonId": "P-F",
+      "textSha256": "d17dc2a5638cdaeb8606cffe671a07abdf7858f03a657f80988cb9d479d1d04e",
+      "sourceIds": ["ibnbaz:ill-gestures"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-F:4",
+      "lessonId": "P-F",
+      "textSha256": "6f08ad1b206465f4f3d7e003c750c88baa335859c169cb17b2fa7b3867b8f6a2",
+      "sourceIds": ["ibnbaz:aircraft", "ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-G:1",
+      "lessonId": "P-G",
+      "textSha256": "75bbff269be283f6f7e091a5bfc59ddecfc49e8ff844c09b02bdc9a81bcef2f0",
+      "sourceIds": ["bukhari:135", "bukhari:6251", "ibnbaz:pillars"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-G:2",
+      "lessonId": "P-G",
+      "textSha256": "a5b6aee32dc4acb2570745f0935309fc59216a9a56d8e0c132b4bf7c2c8dc62d",
+      "sourceIds": ["bukhari:1224", "ibnbaz:sahw"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-G:3",
+      "lessonId": "P-G",
+      "textSha256": "28a4ad9a3615b9ad87f5ebb0c33135aba37be3966bc68d9934ebc1c7f3a59d19",
+      "sourceIds": ["muslim:571a", "bukhari:401"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-G:4",
+      "lessonId": "P-G",
+      "textSha256": "583cfd63b5da5a37a9ec910daa9586cb548ebebf43d20c5e37d9c8fa505e2dce",
+      "sourceIds": ["ibnbaz:sahw", "ibnbaz:pillars", "bukhari:137"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-H:1",
+      "lessonId": "P-H",
+      "textSha256": "00c48b7a0557f25dc840811243bc2d9ddd14570ef5d2e428bb1e60774c38372d",
+      "sourceIds": ["bukhari:1102", "ibnbaz:travel"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-H:2",
+      "lessonId": "P-H",
+      "textSha256": "e91edf39f940fd99c3cc0d72bb3151f0edbf0828ab30a3e64a35472be002f28c",
+      "sourceIds": ["ibnbaz:travel", "ibnbaz:departure"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-H:3",
+      "lessonId": "P-H",
+      "textSha256": "151784d4bcd6a052c595b7b6e018cd18c3be980a1af2fd82c8427f88fc14b671",
+      "sourceIds": ["ibnbaz:traveller-imam"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-H:4",
+      "lessonId": "P-H",
+      "textSha256": "f331de932a30ee218c01a0cfda0fd931e937e3edf325e816884803e49ce8c3e2",
+      "sourceIds": ["muslim:686a", "ibnbaz:travel"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-I:1",
+      "lessonId": "P-I",
+      "textSha256": "076c2b801e31b9847fab5121061bcc152a593c3d1701b0c79f2e87304fffe9fc",
+      "sourceIds": ["bukhari:1111", "muslim:705a", "ibnbaz:travel", "ibnbaz:ill-combining"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-I:2",
+      "lessonId": "P-I",
+      "textSha256": "d995a8b69a037b51f582837e1a11378458cd65c95e501c544ef67abd6d8c38ef",
+      "sourceIds": ["ibnbaz:combining"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-I:3",
+      "lessonId": "P-I",
+      "textSha256": "e39b48a39a4dfdf8486365f93958206b60ef6dd8c6a334c517db368a5a2f0683",
+      "sourceIds": ["muslim:705a", "ibnbaz:combining"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-I:4",
+      "lessonId": "P-I",
+      "textSha256": "c7ffd6caaaa69cb6e181f7f1746bf3661aa1574d1d470b62c2bff80c53de4cbd",
+      "sourceIds": ["ibnbaz:combining"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-J:1",
+      "lessonId": "P-J",
+      "textSha256": "876a754f71380b24f35d0f71275da6129c8b2595fac33f791c00bd93a90e4e80",
+      "sourceIds": ["bukhari:597", "muslim:684c"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-J:2",
+      "lessonId": "P-J",
+      "textSha256": "b0eca9afc522655cfe138b53715688dc665b557fccb15402d142cfeb8181c35c",
+      "sourceIds": ["bukhari:597", "ibnbaz:missed"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-J:3",
+      "lessonId": "P-J",
+      "textSha256": "c5978d2cc21fb16a2efd3d3cb439ad24d18e25d4d9869df29fece220afadda64",
+      "sourceIds": ["ibnbaz:missed"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-K:1",
+      "lessonId": "P-K",
+      "textSha256": "b53ba43c137fb9eb462a25e8beb35868f629282160373692bec3756e53666b8d",
+      "sourceIds": ["ibnbaz:friday-obligation"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-K:2",
+      "lessonId": "P-K",
+      "textSha256": "90e8d34c1115a8e665ec5b26d1a05b464765b276260919c89da9ec9cef298a10",
+      "sourceIds": ["bukhari:934"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-K:3",
+      "lessonId": "P-K",
+      "textSha256": "079aa12a5afae4ab6d0954f828e4560a8d3fab22cb3cd6a91ba79a16ef1ec5ef",
+      "sourceIds": ["ibnbaz:friday"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-K:4",
+      "lessonId": "P-K",
+      "textSha256": "0109f74ecd1bd28da833362af5b045e2347a12a62d61bcaa8bad546ca33d1f24",
+      "sourceIds": ["bukhari:937", "muslim:881a", "ibnbaz:friday-obligation"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-L:1",
+      "lessonId": "P-L",
+      "textSha256": "2cbeb75581682bd340caba787e37246a22424c97c78c27d605952a233cfd35e6",
+      "sourceIds": ["q1", "bukhari:776"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-L:2",
+      "lessonId": "P-L",
+      "textSha256": "8ef3aa25e744e184533400c253f7cd887c5023ffe417bd71d559184071ec9920",
+      "sourceIds": ["muslim:772", "abudawud:874"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-L:3",
+      "lessonId": "P-L",
+      "textSha256": "7e3f9e4d4292c2d5e6ea5ac99cc655a32d705eb46fabf5d9ec78e72673200f17",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "muslim:588a"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "P-L:4",
+      "lessonId": "P-L",
+      "textSha256": "35faf4ab2c6efe46f62c82ac637a713427817ebe18a0d4dacd3d1f622b4ee3cb",
+      "sourceIds": ["abudawud:832"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-A:1",
+      "lessonId": "S-A",
+      "textSha256": "1bf6168c50f2e1d27d8ce6c6b89cd5f5de1e8b327f2722187e8e9911243b86aa",
+      "sourceIds": ["muslim:728a", "tirmidhi:415"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-A:2",
+      "lessonId": "S-A",
+      "textSha256": "5a4e3bef8b54fac10dcd25352a31b590fcabe863e72bfdb8cdc2854f9e65ba17",
+      "sourceIds": ["bukhari:990", "ibnbaz:witr-time"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-A:3",
+      "lessonId": "S-A",
+      "textSha256": "7ca660d00ba9cb977bc02eb51123f30bca5f5ab0a43ed684052b0edfdf918e82",
+      "sourceIds": ["ibnbaz:witr-forms"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-A:4",
+      "lessonId": "S-A",
+      "textSha256": "cf39ffb5c6cd5bced199d7075e15b8cad1b065bebf8393bbdf2fb60e68ce7360",
+      "sourceIds": ["bukhari:586", "bukhari:597"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-B:1",
+      "lessonId": "S-B",
+      "textSha256": "de99fa400419414683ff88724244a1594fbedcaeffa285ff362c49a6db5d2e4c",
+      "sourceIds": ["bukhari:956", "ibnbaz:eid"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-B:2",
+      "lessonId": "S-B",
+      "textSha256": "13ef9761cfeb4f62ef73af0e4189bf61a8ec9a1089030f5105ea67611ae2abd9",
+      "sourceIds": ["abudawud:1149", "ibnbaz:rain-prayer"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-B:3",
+      "lessonId": "S-B",
+      "textSha256": "be7f12272929ffe8c7266a5a664a2308eb81e5c2680e99de913d643e5a05432a",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-B:4",
+      "lessonId": "S-B",
+      "textSha256": "b3ffafbd9ac53c0ca616f390d868d8d4c7e30ad4d8a241b8c52d2e22482b3ee4",
+      "sourceIds": ["ibnbaz:eid"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-C:1",
+      "lessonId": "S-C",
+      "textSha256": "f9f720008c343b8764ce9acebe80bd49247c7b628b2f3e954dc5675f64f64b96",
+      "sourceIds": ["bukhari:1245", "ibnbaz:funeral"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-C:2",
+      "lessonId": "S-C",
+      "textSha256": "9becf07cab42901ff9c4e52704fe5d60590f332f2c61316418bdba70bc62b0fc",
+      "sourceIds": ["bukhari:1335", "bukhari:6357", "ibnbaz:funeral"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-C:3",
+      "lessonId": "S-C",
+      "textSha256": "7d5183043eea3d4e268feffbf218a81787514e139a41d4c2ad5bbdcd6825b75e",
+      "sourceIds": ["muslim:963a", "ibnbaz:funeral"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-C:4",
+      "lessonId": "S-C",
+      "textSha256": "9fbfa5febcdc38bd6910e9e9031d2d50df724fbc26d9ee35a803b79b15ecfc83",
+      "sourceIds": ["ibnbaz:funeral", "muslim:957"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-C:5",
+      "lessonId": "S-C",
+      "textSha256": "1aee67bd6c85cbc6bae39b06af4712c24c5df2a77069cf54ea8623f9308e6a02",
+      "sourceIds": ["bukhari:1245"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-D:1",
+      "lessonId": "S-D",
+      "textSha256": "fc10ef0db5c7f900082f764a3867397bef8e3c78bcb22a076715ea1913c7e970",
+      "sourceIds": ["bukhari:1044", "bukhari:1063"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-D:2",
+      "lessonId": "S-D",
+      "textSha256": "d3d5222826b2b21898e42991cb942982c81e2ccaea5a939cc855f3515a5ff13a",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-D:3",
+      "lessonId": "S-D",
+      "textSha256": "9552a3b8b5db5050adcda1e5479290787e2c152a41e543a7ca517373927d6acc",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-D:4",
+      "lessonId": "S-D",
+      "textSha256": "c2714b83e0bf79410f8b162e3674d5bcbc0670676f9ed7e7a3af78b690814b09",
+      "sourceIds": ["bukhari:1063"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-E:1",
+      "lessonId": "S-E",
+      "textSha256": "3494a578dead19546562b8c749e08ffc30d33a436665c8c6f53fa4cbd4fa8f00",
+      "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-E:2",
+      "lessonId": "S-E",
+      "textSha256": "9e2e422ebe071a5746c7508adfafee5d8626c8d4ad69d51533d0800d6fc93d08",
+      "sourceIds": ["q4-103", "bukhari:943"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "S-E:3",
+      "lessonId": "S-E",
+      "textSha256": "7905a3b2121d06cfb4f5897adf113831c54947084d9bb467b42fc21960b968c8",
+      "sourceIds": ["ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-01:1",
+      "lessonId": "A-01",
+      "textSha256": "9478194608cc44bbd506044e14a96538a96d44eb7dbdf7713503d00ef3e90c33",
+      "sourceIds": ["ibnbaz:aircraft", "q4-103"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-01:2",
+      "lessonId": "A-01",
+      "textSha256": "7d1e6772271b8bbe64b897cba6c2ff9e6f432fb067dd30322777e59845521b0a",
+      "sourceIds": ["ibnbaz:aircraft"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-01:3",
+      "lessonId": "A-01",
+      "textSha256": "c48743b5d94e825b9355b039a50476710af2bf0db59f9a6f35c282c05a165741",
+      "sourceIds": ["bukhari:999", "ibnbaz:combining"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-02:1",
+      "lessonId": "A-02",
+      "textSha256": "743cd464489cc548768410a6726bbabc7eb1f9d7fda64d3542230bf4a8de3105",
+      "sourceIds": ["bukhari:6251", "ibnbaz:qibla"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-02:2",
+      "lessonId": "A-02",
+      "textSha256": "1eea58b48962c566521bb2811b0c85218f2ecef367cec29374d8601c72599d9e",
+      "sourceIds": ["ibnbaz:qibla"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-02:3",
+      "lessonId": "A-02",
+      "textSha256": "23753561e7a4177108b14a46909b32523f007006edb9abf79c08391a72929c72",
+      "sourceIds": ["ibnbaz:aircraft", "bukhari:943"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-03:1",
+      "lessonId": "A-03",
+      "textSha256": "c05cbd7452f1ab8abdb5ed8ea7f9599553ecfb6730aa6b34b6f94be9d0aff2a1",
+      "sourceIds": ["q2-239", "bukhari:943"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-03:2",
+      "lessonId": "A-03",
+      "textSha256": "111d22f7d60d7175c62e62eeec13f8b5e0310efd63bb6386a59d046ada54729e",
+      "sourceIds": ["q2-239", "bukhari:943"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-03:3",
+      "lessonId": "A-03",
+      "textSha256": "c949c9846ec22a968ecdc1dfda7645934d709996ade1e9ed3b155a666f5138ca",
+      "sourceIds": ["ibnbaz:combining", "ibnbaz:ill-cleanliness"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-04:1",
+      "lessonId": "A-04",
+      "textSha256": "bee6383f80869a0792be5514e5738f562c16722b20af0175ba57b7d65de2b8d6",
+      "sourceIds": ["bukhari:1030", "ibnbaz:rain-prayer"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-04:2",
+      "lessonId": "A-04",
+      "textSha256": "9d8fde258c8b799e3a598427466e874e85b90ab5823aec2c8ac47974fe23ebb7",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-04:3",
+      "lessonId": "A-04",
+      "textSha256": "32b0956ee857c08b6871dc8516fa10309344b734a8c3887f86a892cc00020bb6",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-05:1",
+      "lessonId": "A-05",
+      "textSha256": "c821c5ef439e7270fcaf96da75f9a1c6721b338107ef175823bfb2f464e8ae67",
+      "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-05:2",
+      "lessonId": "A-05",
+      "textSha256": "49c3732583b359401c569c376ce3d53bd80dee5591841e008387dfb8c72e6688",
+      "sourceIds": ["bukhari:722", "ibnbaz:tilawah"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-05:3",
+      "lessonId": "A-05",
+      "textSha256": "a515276d205c43c78e5b713dba8577c1dda115896fa56340a21f639e78b7de3d",
+      "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-06:1",
+      "lessonId": "A-06",
+      "textSha256": "29bcba4c74db7ef64e2529d6497ba0211497422438983e8af6ff3489226c2f96",
+      "sourceIds": ["abudawud:495"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-06:2",
+      "lessonId": "A-06",
+      "textSha256": "371a4ce8e311a38a8e7ee3f914bdd0a39543ba29ef5da18fcf959af5d164b212",
+      "sourceIds": ["bukhari:6251", "bukhari:1117"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-06:3",
+      "lessonId": "A-06",
+      "textSha256": "717f3dc09d7bb596a0b16db8addc3fb20527a9687d5791ccb6f966fd3e7fde43",
+      "sourceIds": ["bukhari:282", "abudawud:495"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-07:1",
+      "lessonId": "A-07",
+      "textSha256": "13987b72946a73f7ab93b4e86b2e1107f85311a9f91bd1add6649d3307912fce",
+      "sourceIds": ["q1", "bukhari:6251"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-07:2",
+      "lessonId": "A-07",
+      "textSha256": "ef3e3b74388f565155273772c9a50443588c7a02d4090e836a1ab7d87bb52477",
+      "sourceIds": ["abudawud:832"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-07:3",
+      "lessonId": "A-07",
+      "textSha256": "188bb5bcc66b52afcb120af18a44e67cf93d74e96484a32396e61c1bbec62470",
+      "sourceIds": ["bukhari:6251", "abudawud:832"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-08:1",
+      "lessonId": "A-08",
+      "textSha256": "17bf02d53061cd3c917f9145285bf8a42d18bc584443851a6890b9cbdddb6fe3",
+      "sourceIds": ["ibnbaz:covering"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-08:2",
+      "lessonId": "A-08",
+      "textSha256": "fffdc817c532ffaa5af753167593d3a910bc777aec64e55aa5a39a2231035a7c",
+      "sourceIds": ["muslim:498", "ibnbaz:covering"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-08:3",
+      "lessonId": "A-08",
+      "textSha256": "d4909a3b67c33c565f17e97459c7768c5a2decfe942d48a46a3d41829e64b78a",
+      "sourceIds": ["bukhari:306", "ibnbaz:postnatal"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-09:1",
+      "lessonId": "A-09",
+      "textSha256": "c22b1459e2862a012a0d7cc08f8281b4e942a55711f62a5475fc89f178fe1fa7",
+      "sourceIds": ["ibnbaz:invalidators"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-09:2",
+      "lessonId": "A-09",
+      "textSha256": "b259f854844ef60330f97b65f712680b4680921b5e1005deb82d65e45365d7e0",
+      "sourceIds": ["ibnbaz:invalidators"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    },
+    {
+      "id": "A-09:3",
+      "lessonId": "A-09",
+      "textSha256": "9610327ec3b26d0ccef7d05ddd4592045a1964a1861ff9d70fe60c0b0521ddee",
+      "sourceIds": ["bukhari:135", "ibnbaz:invalidators", "ibnbaz:sahw"],
+      "disposition": "retains-existing-editorial-comparison",
+      "independentAcceptance": false
+    }
+  ],
+  "runtimeSha256": "d835af93a3f997c104237063a8df78c6b4b8fa946844157497436b71743f491e"
+}

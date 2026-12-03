@@ -1,0 +1,130 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { WorshipCurriculumScreen } from "./WorshipCurriculumScreen";
+import { curriculum, curriculumLessons, instructionText } from "../learning/worshipCurriculum";
+import { LEARNING_STATE_KEY, readLearningState } from "../learning/learningState";
+import type { WorshipGuideProps } from "./WorshipGuideScreen";
+
+const props: WorshipGuideProps = {
+  guide: "wudu",
+  stageId: "lesson-W-00",
+  language: "en",
+  direction: "ltr",
+  reduceMotion: true,
+  onStageChange: vi.fn(),
+  onBack: vi.fn(),
+};
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
+});
+
+describe("native comprehensive worship lessons", () => {
+  it("announces denied storage without blocking instruction or creating a false saved notice", () => {
+    const save = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("denied", "SecurityError");
+    });
+    try {
+      render(<WorshipCurriculumScreen {...props} />);
+      fireEvent.click(screen.getByRole("button", { name: "Save this lesson" }));
+      expect(
+        screen.getByText("Your position is saved for this session only. Device storage is unavailable."),
+      ).toBeVisible();
+      expect(screen.queryByText("Lesson saved on this device.")).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Next instruction", exact: true }));
+      expect(screen.getByRole("heading", { name: "Instruction 2 of 5" })).toBeVisible();
+    } finally {
+      save.mockRestore();
+    }
+  });
+  it("reads in English, resumes the exact instruction, saves independently and resets practice for the next lesson", () => {
+    localStorage.setItem(
+      LEARNING_STATE_KEY,
+      JSON.stringify({
+        "al-mukhtar": { position: { unitId: "p-9", offset: 0.3 }, bookmarks: ["p-3"] },
+        "guide-prayer": { position: { unitId: "p05", offset: 0 }, bookmarks: [] },
+      }),
+    );
+    const view = render(<WorshipCurriculumScreen {...props} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Wudu, step by step");
+    expect(screen.getByText(curriculum.lessons[0]!.steps[0]!.text.en)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Next instruction", exact: true }));
+    expect(screen.getByRole("heading", { name: "Instruction 2 of 5" })).toHaveFocus();
+    expect(readLearningState()["guide-wudu"]?.position).toEqual({ unitId: "lesson-W-00", offset: 0.25 });
+    expect(readLearningState()["guide-prayer"]?.position?.unitId).toBe("p05");
+    expect(readLearningState()["al-mukhtar"]?.bookmarks).toEqual(["p-3"]);
+    fireEvent.click(screen.getByRole("button", { name: "Save this lesson" }));
+    expect(readLearningState()["guide-wudu"]?.bookmarks).toEqual(["lesson-W-00"]);
+    fireEvent.click(screen.getByRole("button", { name: "Show the explanation" }));
+    expect(screen.getByText(curriculum.lessons[0]!.practice.answer.en)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Try the question again" }));
+    expect(screen.getByText(curriculum.lessons[0]!.practice.answer.en)).not.toBeVisible();
+    view.rerender(<WorshipCurriculumScreen {...props} stageId="lessons" />);
+    view.rerender(<WorshipCurriculumScreen {...props} />);
+    expect(screen.getByRole("heading", { name: "Instruction 2 of 5" })).toBeVisible();
+    view.rerender(<WorshipCurriculumScreen {...props} stageId="lesson-W-A" />);
+    expect(screen.getByRole("button", { name: "Show the explanation" })).toHaveAttribute("aria-expanded", "false");
+    view.rerender(<WorshipCurriculumScreen {...props} />);
+    expect(screen.getByRole("heading", { name: "Instruction 1 of 5" })).toBeVisible();
+    expect(readLearningState()["guide-wudu"]).not.toHaveProperty("completed");
+  });
+  it("offers a searchable grouped index with saved-only recovery and correct cross-module lesson boundaries", () => {
+    localStorage.setItem(LEARNING_STATE_KEY, JSON.stringify({ "guide-wudu": { bookmarks: ["lesson-W-E"] } }));
+    render(<WorshipCurriculumScreen {...props} stageId="lessons" />);
+    expect(screen.getByRole("heading", { name: "Start here" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Other prayers" })).toBeNull();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "tayammum" } });
+    const lesson = curriculumLessons("wudu").find((l) => l.id === "W-E")!;
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(lesson.title.en) }));
+    expect(props.onStageChange).toHaveBeenCalledWith("lesson-W-E");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Saved lessons" }));
+    expect(screen.queryByRole("button", { name: /Wudu, step by step/ })).toBeNull();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "no match" } });
+    expect(screen.getByRole("status")).toHaveTextContent("No matching lessons");
+  });
+  it("preserves complete Arabic recitations with English meanings and omits nonexistent funeral recordings", () => {
+    render(<WorshipCurriculumScreen {...props} guide="prayer" stageId="lesson-S-C" />);
+    fireEvent.click(screen.getByRole("button", { name: "Next instruction", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Next instruction", exact: true }));
+    const card = document.querySelector('[data-recitation="funeral-muslim-963a"]') as HTMLElement;
+    const original = curriculum.cards.find((c) => c.id === "funeral-muslim-963a")!;
+    expect(within(card).getByText(original.arabic)).toHaveAttribute("lang", "ar");
+    expect(within(card).getByText(original.meaningEn, { exact: false })).toBeVisible();
+    expect(within(card).queryByRole("button", { name: /^Listen/ })).toBeNull();
+  });
+  it("keeps every bilingual instruction and practice answer reachable without image or audio dependencies", () => {
+    const view = render(<WorshipCurriculumScreen {...props} />);
+    for (const language of ["ar", "en"] as const)
+      for (const lesson of curriculum.lessons) {
+        localStorage.removeItem(LEARNING_STATE_KEY);
+        view.rerender(
+          <WorshipCurriculumScreen
+            {...props}
+            guide={lesson.guide as "wudu" | "prayer"}
+            stageId={`lesson-${lesson.id}`}
+            language={language}
+            direction={language === "ar" ? "rtl" : "ltr"}
+          />,
+        );
+        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(lesson.title[language]);
+        for (let i = 0; i < lesson.steps.length; i++) {
+          expect(document.querySelector(".curriculum-instruction-text")).toHaveTextContent(
+            instructionText(lesson, i, language),
+          );
+          if (i < lesson.steps.length - 1)
+            fireEvent.click(
+              screen.getByRole("button", {
+                name: language === "ar" ? "الخطوة التالية" : "Next instruction",
+                exact: true,
+              }),
+            );
+        }
+        expect(screen.getByText(lesson.practice.answer[language])).not.toBeVisible();
+        fireEvent.click(
+          screen.getByRole("button", { name: language === "ar" ? "اعرض الشرح" : "Show the explanation" }),
+        );
+        expect(screen.getByText(lesson.practice.answer[language])).toBeVisible();
+      }
+  });
+});

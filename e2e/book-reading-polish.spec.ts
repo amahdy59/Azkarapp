@@ -25,6 +25,17 @@ for (const variant of [
       await expect(content).toHaveAttribute("lang", "ar");
       if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
       await page.evaluate(() => document.fonts.ready);
+      const chapter = content.locator("h2").first();
+      const ornament = chapter.locator(".book-section-ornament");
+      await expect(ornament).toHaveAttribute("aria-hidden", "true");
+      await expect(ornament).toHaveAttribute("focusable", "false");
+      expect(
+        await ornament.evaluate((node) => {
+          const graphic = node.getBoundingClientRect();
+          const heading = node.parentElement!.getBoundingClientRect();
+          return graphic.left >= heading.left - 1 && graphic.right <= heading.right + 1;
+        }),
+      ).toBe(true);
       expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
       const geometry = await page.locator(".learn-reading-scroll").boundingBox();
       expect(geometry!.height).toBeGreaterThan(variant.height * 0.35);

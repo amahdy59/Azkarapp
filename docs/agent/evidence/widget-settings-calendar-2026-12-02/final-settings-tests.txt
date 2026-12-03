@@ -1,0 +1,8 @@
+
+m.azkar.com.WidgetIntegrationTest:...
+
+Time: 111.819
+
+OK (3 tests)
+
+

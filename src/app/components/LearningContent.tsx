@@ -2,24 +2,29 @@ import { createElement, type ReactNode } from "react";
 import type { LearningNode } from "../learning/types";
 import { UmrahStageArtwork } from "./UmrahStageArtwork";
 import { LearningDiagram } from "./LearningDiagram";
+import { BookSectionOrnament } from "./BookSectionOrnament";
+import { BookCoverBackground } from "./BookCoverBackground";
+import { planReadingCallouts } from "../learning/readingCallouts";
 import reviewStyles from "./umrah-learning.css?inline";
-declare const __LEARNING_REVIEW__: boolean;
-
 /** Renders validated publication data as native, selectable HTML. */
 export function LearningContent({
   nodes,
   images,
   linkFor,
   onNavigate,
+  coverBookId,
 }: {
   nodes: LearningNode[];
   images: Record<string, string>;
   linkFor: (unitId: string) => string;
   onNavigate: (unitId: string) => void;
+  coverBookId?: string;
 }) {
-  const render = (node: LearningNode, key: number): ReactNode => {
+  const callouts = planReadingCallouts(nodes);
+  const moved = new Set(callouts.map(({ note }) => note));
+  const render = (node: LearningNode, key: number | string): ReactNode => {
     if (typeof node === "string") return node;
-    const children = node.children.map(render);
+    const children = renderGroup(node.children);
     const className = node.className ? `learn-${node.className}` : undefined;
     if (node.tag === "diagram")
       return (
@@ -58,7 +63,7 @@ export function LearningContent({
       ) : (
         <span key={key}>{children}</span>
       );
-    return createElement(
+    const element = createElement(
       node.tag,
       {
         key,
@@ -68,15 +73,35 @@ export function LearningContent({
         scope: node.scope,
         ...(node.tag === "ol" && node.className === "steps" ? { role: "list" } : {}),
       },
-      node.tag === "br" ? undefined : children,
+      node.tag === "br" ? undefined : node.tag === "h2" ? (
+        <>
+          <BookSectionOrnament />
+          {children}
+        </>
+      ) : (
+        children
+      ),
     );
+    return element;
   };
+  const renderGroup = (group: LearningNode[]): ReactNode[] =>
+    group.flatMap((node, key) => {
+      if (typeof node !== "string" && moved.has(node)) return [];
+      const adjacent = callouts.filter(({ anchor }) => anchor === node);
+      return [
+        ...adjacent.filter(({ before }) => before).map(({ note }, index) => render(note, `before-${key}-${index}`)),
+        render(node, key),
+        ...adjacent.filter(({ before }) => !before).map(({ note }, index) => render(note, `after-${key}-${index}`)),
+      ];
+    });
   return (
     <>
-      {(import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)) && (
-        <style>{reviewStyles}</style>
+      <style>{reviewStyles}</style>
+      {coverBookId ? (
+        <BookCoverBackground bookId={coverBookId}>{renderGroup(nodes)}</BookCoverBackground>
+      ) : (
+        renderGroup(nodes)
       )}
-      {nodes.map(render)}
     </>
   );
 }

@@ -1,3 +1,33 @@
+## Release all pending changes — 2026-12-03
+
+The owner requests checking further improvements and pushing all changes, with material missing implementation reported before pushing. This authorizes the intact main-branch release cycle and supersedes earlier local-only push holds. Preserve unfinished curriculum/media review gates and independent device acceptance. Referenced publication/audit assets ship; unreferenced intermediate exports remain locally archived under ignored output. The integrated quality and deployment results must be fresh and recorded.
+
+## Simple sourced worship teaching and complete image list — 2026-12-02
+
+The owner requests the complete externally generated image list and directs the salat/ablution content to check إجماع or select the most authentic resources, while mentioning other opinions briefly without confusing the learner with school comparisons. Present one clear, well-supported practical path. Claim consensus only with a verified identifiable scholarly source and the exact scope; a majority, one named fatwa or a source link alone does not establish إجماع. Preserve exact authentic variants and use reliable scholarly interpretation rather than treating hadith authenticity as an automatic resolution of every fiqh question. Put recognized relevant alternatives in a brief optional «يجوز أيضًا / Also valid» tip; keep fuller attribution under Sources. Essential conditions affecting application, safety or validity stay beside the instruction. No school picker is requested. This presentation decision does not itself rewrite approved religious text or establish new consensus findings.
+
+The [complete 40-slot image checklist](../learning/worship-artwork/COMPLETE_IMAGE_CHECKLIST_2026_12_02.md) covers foundational ablution/salat and supporting practical views; two existing authorized overviews may be reused, leaving 38 new outputs. Keep generated images subject to exact pose/source review and preserve existing media permissions. No generation or activation is authorized by this documentation update.
+
+## Prayer widget date calendar — 2026-12-02
+
+The owner subsequently requests one-line prayer names and timings after showing the Maghrib wrap, and asks for improved widget-settings UX/arrangement. Use measured native text, complete single-line labels and grouped settings with visible selected values and fixed Apply/Cancel. The owner then supplies a compact icon-rail reference and explicitly requests a second prayer widget without removing the current one. Add a separate provider/launcher choice with the shared local projection and appearance/calendar settings; preserve all current provider identities. Reference attendance circles do not authorize inventing tracked records.
+
+The owner requests settings on the prayer widget to display either Hijri or Gregorian dates. Add a per-instance choice in existing native appearance settings, retaining Gregorian by default and the app's existing Hijri adjustment/calendar convention. Preserve prayer calculations, records, routes, selected place, compact-date visibility and all independent work. Continue local native screenshot evidence and the recorded owner-controlled push boundary.
+
+## Widget visual refinements and screenshot evidence — 2026-12-02
+
+The owner subsequently requests refinement of the underline beneath the next prayer time. Use a shorter, thinner rounded capsule while preserving its layout slot, theme-derived gold, selected tile and semantic next-prayer status. Provide fresh native screenshot evidence.
+
+The owner requests applying the widget visual-review recommendations with screenshot evidence so the implemented result can be compared directly. Use quiet visible action surfaces, stronger Tasbih dhikr ink, logical-start reading actions and a thinner completed-wird outline. Preserve prayer composition, native accessible typography, compact spacing, read-only projections and reviewed content. Produce actual native before/after captures, not generated concepts. This follow-up preserves the existing owner-controlled push boundary and independent physical-device acceptance.
+
+## Owner source-conflict authority — 2026-12-01
+
+The owner explicitly instructs: “remember that muslim and bukhari are authoritative and can be relied on for any conflicts in sources or text”. For this book and comprehensive ablution/salat review, verified narrations in Sahih al-Bukhari and Sahih Muslim take precedence when resolving a conflicting source attribution or narration wording in a supplied book, adaptation or secondary compilation. This supersedes treating the supplied original's conflicting reading as the preferred devotional text. Bind every correction to the exact identified report and its Arabic wording; keep attribution, conditions and count within that report's support. Where the two collections contain different authenticated forms, retain separately cited alternatives and their contexts rather than merge them or infer that one valid form invalidates the other. Preserve original archived files and trace any digital/derived-PDF change through the existing correction and verification boundaries. An automated normalized wording match still does not verify diacritics or resolve unrelated fiqh. Record unresolved cases explicitly when neither identified report settles the particular claim. This is the owner's source-priority decision, not a claim of a new independent reviewer acceptance.
+
+## Al-Wird and Al-Mukhtar completion — 2026-12-02
+
+The owner requests completing the visual design, arrangement, structure and comprehensive review of the duaas and Al-Mukhtar book modules, and explicitly clarifies that duaas means the Al-Wird book. This chat follows that two-book scope while preserving the separately active Umrah and worship-curriculum work. The owner offers to generate images elsewhere; this is not an instruction to require new art or generate it in this chat. After the stale shared English export input is disclosed, the owner explicitly chooses “Rebuild and verify both books.” Use the existing verified export/install boundaries, preserve source authoring, immutable originals, reading identities and availability decisions, and keep unresolved reference/translation claims explicit. The existing owner-controlled push boundary remains in place.
+
 ## Prepare all changes for the owner's push — 2026-12-01
 
 The owner requests closing remaining implementation/recommendation gaps so they can push all changes today. Prepare verified commits on main and fresh bilingual release notes, then leave the push to the owner. Previously consolidated side-worktree snapshots retain their recorded review gates. Source review, measured field performance and physical-device acceptance remain open evidence boundaries.
@@ -5864,3 +5894,9 @@ The owner approves the current draft and asks to mark it complete unless a major
 ## Complete all remaining book translations — 2026-11-30
 
 The owner instructs completing all125 remaining Wird pages and all books/translations, then reiterates continuation. All339 original-page English translations are now authored. Continue local source-English reader/PDF integration and closure of source findings through the existing correction layer, retaining edition-specific saved records and immutable originals. The earlier owner approval stays bound to its reviewed snapshot. Complete translation coverage does not invent independent scholarly review or close the855-occurrence reference audit. No push requested.
+
+## Umrah reader first and linked-reference acceptance — 2026-12-02
+
+The owner directs completion of the Umrah document/native reader before PDF work and before other books or curriculum modules. A clear reference that is easy to open satisfies the owner's content-review acceptance criterion; further exhaustive narration comparison is not a prerequisite. Preserve already supported corrections and named qualifications. This supersedes the earlier exhaustive-per-claim completion requirement for this module; it does not claim independent scholarly review. Complete reference access, visual design, navigation, source-page continuity, bilingual text, saved state and offline functionality, then handle Umrah PDFs. Do not broaden the work to other modules.
+
+The owner-linked-reference acceptance also closes the Umrah reading-content gate for both languages. Make the full English reader available with the existing full Arabic reader, preserving other books' review gates and the separate PDF refresh. This changes local availability; it does not authorize this chat to push or deploy ahead of the owner's existing hold.

@@ -16,8 +16,9 @@ def normalize(text):
     # combining hamza. Preserve the hamza identity before removing vowels.
     text = re.sub("\u0649[\u064b-\u0652]*[\u0654\u0655]", "\u0626", text)
     text = "".join(character for character in text if not unicodedata.category(character).startswith("P"))
-    # Direction is encoded by the PDF/RTL layout, not a devotional character.
-    return re.sub(r"[\s\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", text)
+    # Direction and zero-width joining controls affect glyph shaping, not the
+    # quotation's letters. PDF extraction may omit these source controls.
+    return re.sub(r"[\s\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed\u200c-\u200f\u202a-\u202e\u2066-\u2069]", "", text)
 
 
 expected = json.loads(sys.stdin.buffer.read().decode("utf8"))

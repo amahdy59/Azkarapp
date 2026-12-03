@@ -28,7 +28,11 @@ export function packLearningEditorialData(data) {
       records[note][1].push([resource, index, unit, path, before, after]);
     }),
   );
-  const json = JSON.stringify([resources, records]);
+  // Keep repeated metadata together while each primary reading remains beside its edits.
+  // This changes storage order only; decoding restores the exact authored note/edit order.
+  const columns = [0, 1, 2, 3, 4, 6, 7].map((field) => records.map(([note]) => note[field]));
+  const readings = records.map(([note, edits]) => [note[5], edits]);
+  const json = JSON.stringify([resources, columns, readings]);
   const alphabet = [...new Set([...json])];
   if (alphabet.length > 256) throw new Error("Editorial alphabet exceeds one-byte packing");
   const indices = new Map(alphabet.map((character, index) => [character, index]));
@@ -36,10 +40,12 @@ export function packLearningEditorialData(data) {
   if (header.length > 65535) throw new Error("Editorial alphabet header too large");
   return gzipSync(
     Buffer.concat([
-      Buffer.from([65, 90, 69, 1, header.length >> 8, header.length & 255]),
+      Buffer.from([65, 90, 69, 2, header.length >> 8, header.length & 255]),
       header,
       Buffer.from([...json].map((character) => indices.get(character))),
     ]),
-    { level: 9 },
+    // A smaller hash table compresses this bounded-alphabet stream more tightly;
+    // the gzip format and every decoded authoring field remain identical.
+    { level: 9, memLevel: 5 },
   );
 }

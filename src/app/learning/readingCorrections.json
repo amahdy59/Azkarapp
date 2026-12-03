@@ -1461,9 +1461,9 @@
       "nodePath": [4, 3, 5],
       "before": "[النسائي وغيره، بإسناد حسن]",
       "beforeSha256": "fb8abc846b58afe23a90c9e4191d10cea5110c30408f8b180bf5f14764c3e4a7",
-      "after": "[أبو داود ٥٠٨٥؛ مقتطف من أذكار الاستيقاظ ليلًا]",
+      "after": "[النسائي ١٦١٧؛ حسن عند دار السلام؛ مقتطف من دعاء قيام الليل]",
       "sourceNoteId": "night-waking-sequence-context",
-      "sourceIds": ["abudawud:5085"]
+      "sourceIds": ["nasai:1617", "nasai:5535", "abudawud:5085"]
     },
     {
       "id": "night-waking-sequence-second/citation",
@@ -1473,9 +1473,9 @@
       "nodePath": [4, 1, 3],
       "before": "[أبو داود]",
       "beforeSha256": "76abaa7341089246cde879cda2766fe6bdc64434adbdb9a8221f5c89ee7c4426",
-      "after": "[أبو داود ٥٠٨٥؛ أذكار الاستيقاظ ليلًا قبل الصلاة]",
+      "after": "[النسائي ١٦١٧، ٥٥٣٥؛ واللفظ البديل من أبي داود ٥٠٨٥، وهو طريق مستقل]",
       "sourceNoteId": "night-waking-sequence-context",
-      "sourceIds": ["abudawud:5085"]
+      "sourceIds": ["nasai:1617", "nasai:5535", "abudawud:5085"]
     },
     {
       "id": "poverty-exact-abu-dawud-reference/citation",
@@ -1581,7 +1581,7 @@
       "nodePath": [11, 1, 5],
       "before": "[النسائي وأبو داود، بإسناد صحيح]",
       "beforeSha256": "bd03989ed695b3b0457692527546e2952af9f138d5c6d091631e4ab91a58db63",
-      "after": "[أبو داود ٨٧٣؛ رواية حذيفة]",
+      "after": "[أبو داود ٨٧٣؛ رواية عوف بن مالك]",
       "sourceNoteId": "majesty-bowing-abu-dawud-identity",
       "sourceIds": ["abudawud:873"]
     },
@@ -1593,7 +1593,7 @@
       "nodePath": [4, 3, 5],
       "before": "[أحمد وأبو داود والنسائي]",
       "beforeSha256": "3ca90449ceb2f104ee5590adc9d448f7c3c2597334e41d80281e8a4139590bb6",
-      "after": "[أبو داود ٨٧٣؛ رواية حذيفة]",
+      "after": "[أبو داود ٨٧٣؛ رواية عوف بن مالك]",
       "sourceNoteId": "majesty-bowing-abu-dawud-identity",
       "sourceIds": ["abudawud:873"]
     },
@@ -2172,6 +2172,1470 @@
       "preserveContext": {
         "prefix": "",
         "suffix": ".."
+      }
+    },
+    {
+      "id": "mukhtar-tawakkul-muslim-vocalization",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-17",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 3, 3],
+      "before": " اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتَُّ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، اللَّهُم إِنِّي أَعُوذُ بِعِزَّتِكَ -لَا إِلَهَ إِلَّا أَنْتَ- أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ، وَالْجِنُّ وَالْإِنْسُ يَمُوتُونَ ",
+      "beforeSha256": "15f30ea87547b8dbfdfb1e8e748dd9164193d2ac783ea8d5fddc66090242b3b1",
+      "after": " اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، اللَّهُم إِنِّي أَعُوذُ بِعِزَّتِكَ -لَا إِلَهَ إِلَّا أَنْتَ- أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ، وَالْجِنُّ وَالْإِنْسُ يَمُوتُونَ ",
+      "sourceNoteId": "mukhtar-tawakkul-muslim-vocalization",
+      "sourceIds": ["muslim:2717"],
+      "sourceSpan": {
+        "start": 45,
+        "end": 90,
+        "before": "وَعَلَيْكَ تَوَكَّلْتَُّ، وَإِلَيْكَ أَنَبْتُ",
+        "replacement": "وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ"
+      }
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p16",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-16",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 5, 3],
+      "before": " اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَُّ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَد ",
+      "beforeSha256": "b4e6e6f98e175ccc93a9462afda30cf99f78635ce88ba10398db82ee50bb5d76",
+      "after": " اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَد ",
+      "sourceNoteId": "mukhtar-primary-vocalization-p16",
+      "sourceIds": ["bukhari:844"],
+      "sourceSpan": {
+        "start": 57,
+        "end": 89,
+        "before": "لِمَا مَنَعْتَُّ، وَلَا يَنْفَعُ",
+        "replacement": "لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ"
+      }
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p19",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-19",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 1, 1],
+      "before": "رَاحَةًٍّ لِي مِنْ كُلِّ شَر",
+      "beforeSha256": "fd8ab75f7ea708e4fb1910138eb96f696000a1a54c312820cac75e2ac32f1dde",
+      "after": "رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
+      "sourceNoteId": "mukhtar-primary-vocalization-p19",
+      "sourceIds": ["muslim:2720"],
+      "sourceSpan": {
+        "start": 0,
+        "end": 28,
+        "before": "رَاحَةًٍّ لِي مِنْ كُلِّ شَر",
+        "replacement": "رَاحَةً لِي مِنْ كُلِّ شَرٍّ"
+      }
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p28",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-28",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 5, 3],
+      "before": " اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي، وَمِنِّْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَر قَلْبِي، وَمِنْ شَرِّ مَنِيِّي ",
+      "beforeSha256": "ae9ddb0db6f946713a3086a76f86a043af30ab4ecb2bf19724d6b83ec9f8e3fa",
+      "after": " اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَمِنْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَر قَلْبِي، وَمِنْ شَرِّ مَنِيِّي ",
+      "sourceNoteId": "mukhtar-primary-vocalization-p28",
+      "sourceIds": ["abudawud:1551"],
+      "sourceSpan": {
+        "start": 43,
+        "end": 74,
+        "before": "سَمْعِي، وَمِنِّْ شَرِّ بَصَرِي",
+        "replacement": "سَمْعِي وَمِنْ شَرِّ بَصَرِي"
+      }
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p41",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-41",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 3, 3],
+      "before": " اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَالْجُبْنَِّ وَالْبُخْلِ، وَالْهَرَمِ، وَعَذَابِ الْقَبْرِ، اللَّهُم آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا ",
+      "beforeSha256": "e2bcb60df0edd7345eb98c08d4dec8d56f39350d103f72c9abb3e4c323c1eb81",
+      "after": " اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ، وَالْهَرَمِ، وَعَذَابِ الْقَبْرِ، اللَّهُم آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا ",
+      "sourceNoteId": "mukhtar-primary-vocalization-p41",
+      "sourceIds": ["muslim:2722"],
+      "sourceSpan": {
+        "start": 47,
+        "end": 85,
+        "before": "وَالْكَسَلِ، وَالْجُبْنَِّ وَالْبُخْلِ",
+        "replacement": "وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ"
+      }
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p48",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-48",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 5, 3],
+      "before": " اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتََّ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُم نَقِّنِي مِنْ خَطَايَايَ، كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالثَّلْجِ وَالْمَاءِ وَالْبَرَدِ ",
+      "beforeSha256": "34d4635c3a77cac38f1fd00aea07efcf0c81ae830de02b8295ff24a5fc18f63d",
+      "after": " اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ، كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُم نَقِّنِي مِنْ خَطَايَايَ، كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالثَّلْجِ وَالْمَاءِ وَالْبَرَدِ ",
+      "sourceNoteId": "mukhtar-primary-vocalization-p48",
+      "sourceIds": ["muslim:598a-b"],
+      "sourceSpan": {
+        "start": 49,
+        "end": 85,
+        "before": "كَمَا بَاعَدْتََّ بَيْنَ الْمَشْرِقِ",
+        "replacement": "كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ"
+      }
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p49",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-49",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 5, 3],
+      "before": " وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا، وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لَا شَرِيكَ لَهُ، وَبِذَلِكَ أُمِرْتُ، وَأَنَا مِنَ الْمُسْلِمِينَ، اللَّهُمَّ أَنْتَ الْمَلِكُ ،لَا إِلَهَ إِلَّا أَنْتَ، أَنْتَ رَبِّي، وَأَنَا عَبْدُكَ، ظَلَمْتُ نَفْسِي، وَاعْتَرَفْتُ بِذَنْبِي، فَاغْفِرْ لِي ذُنُوبِي جَمِيعًا، إِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، وَاهْدِنِي لأَِحْسَنِ الْأَخْلَاقِ، لَا يَهْدِي لأَِحْسَنِهَا إِلَّا أَنْتَ، وَاصْرِفْ عَنِّي ",
+      "beforeSha256": "996a3fed05a999f4551b33a44b24927265df7478d871a230595054e68307b22c",
+      "after": " وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا، وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لَا شَرِيكَ لَهُ، وَبِذَلِكَ أُمِرْتُ، وَأَنَا مِنَ الْمُسْلِمِينَ، اللَّهُمَّ أَنْتَ الْمَلِكُ ،لَا إِلَهَ إِلَّا أَنْتَ، أَنْتَ رَبِّي، وَأَنَا عَبْدُكَ، ظَلَمْتُ نَفْسِي، وَاعْتَرَفْتُ بِذَنْبِي، فَاغْفِرْ لِي ذُنُوبِي جَمِيعًا، إِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، وَاهْدِنِي لأَحْسَنِ الأَخْلاَقِ لاَ يَهْدِي لأَحْسَنِهَا إِلاَّ أَنْتَ، وَاصْرِفْ عَنِّي ",
+      "sourceNoteId": "mukhtar-primary-vocalization-p49",
+      "sourceIds": ["muslim:771"],
+      "sourceSpan": {
+        "start": 461,
+        "end": 536,
+        "before": "وَاهْدِنِي لأَِحْسَنِ الْأَخْلَاقِ، لَا يَهْدِي لأَِحْسَنِهَا إِلَّا أَنْتَ",
+        "replacement": "وَاهْدِنِي لأَحْسَنِ الأَخْلاَقِ لاَ يَهْدِي لأَحْسَنِهَا إِلاَّ أَنْتَ"
+      }
+    },
+    {
+      "id": "night-opening-exact-abu-dawud-reference/citation",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-51",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [11, 3, 5],
+      "before": "[أحمد وأبو داود والنسائي]",
+      "beforeSha256": "3ca90449ceb2f104ee5590adc9d448f7c3c2597334e41d80281e8a4139590bb6",
+      "after": "[أبو داود ٨٧٤؛ صحيح عند الألباني؛ في قيام الليل]",
+      "sourceNoteId": "night-opening-exact-abu-dawud-reference",
+      "sourceIds": ["abudawud:874"]
+    },
+    {
+      "id": "rising-praise-exact-abu-dawud-reference/citation",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-54",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 5, 5],
+      "before": "[أحمد وأبو داود والنسائي]",
+      "beforeSha256": "3ca90449ceb2f104ee5590adc9d448f7c3c2597334e41d80281e8a4139590bb6",
+      "after": "[أبو داود ٨٧٤؛ صحيح عند الألباني؛ في قيام الليل]",
+      "sourceNoteId": "rising-praise-exact-abu-dawud-reference",
+      "sourceIds": ["abudawud:874"]
+    },
+    {
+      "id": "umrah-guidance-distinct-muslim-forms",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 1],
+      "before": "«اللهم اهدني، وسددني، اللهم إني أسألك الهدى والسداد».",
+      "beforeSha256": "81470e2df5a21b440bb8641cf96c1daf2ef2a54f6e0e85d470295a7cbb89fad2",
+      "after": "«اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي»؛ أو: «اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ».",
+      "sourceNoteId": "umrah-guidance-distinct-muslim-forms",
+      "sourceIds": ["muslim:2725a", "muslim:2725b"],
+      "sourceAlternatives": [
+        {
+          "sourceId": "muslim:2725a",
+          "text": "اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",
+          "sourceArabicSha256": "35288e6cbc129db3067f11443b0788f034c78a4eb2fe5c803721809a7b45c3ac"
+        },
+        {
+          "sourceId": "muslim:2725b",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ",
+          "sourceArabicSha256": "b52bbea813a305bd22454bd3811a7b8d2fcd342fa7e6abd2617aa676c7e96ade"
+        }
+      ],
+      "sourceSpan": {
+        "start": 0,
+        "end": 52,
+        "before": "«اللهم اهدني، وسددني، اللهم إني أسألك الهدى والسداد»",
+        "replacement": "«اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي»؛ أو: «اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ»"
+      }
+    },
+    {
+      "id": "mukhtar-seven-heavens-vocalization",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-29",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 7, 3],
+      "before": " اللّهُ أَكْبَرُ، اللّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعًا، اللّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، وَأَعُوذُ بِاللّهِ الَّذِي لَا إِلَهَ إِلَّا هُوَ، الْمُمْسِكُ السَّمَاوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلَّا بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلَانٍ (١)، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ مِنَ الْجِنِّ وَالْإِنْسِ، اللَّهُمَّ كُنْ لِي جَارًا مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ، ",
+      "beforeSha256": "60ab8195ac62bd938a5b52a0b7d27ccce1b8678aa92df72081ec1b7ddb0feb04",
+      "after": " اللّهُ أَكْبَرُ، اللّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعًا، اللّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، وَأَعُوذُ بِاللّهِ الَّذِي لَا إِلَهَ إِلَّا هُوَ، الْمُمْسِكُ السَّمَاوَاتِ السَّبْعَ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلَّا بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلَانٍ (١)، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ مِنَ الْجِنِّ وَالْإِنْسِ، اللَّهُمَّ كُنْ لِي جَارًا مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ، ",
+      "sourceNoteId": "fear-ruler-ibn-abbas-attribution",
+      "sourceIds": ["adab:708"],
+      "sourceSpan": {
+        "start": 150,
+        "end": 185,
+        "before": "الْمُمْسِكُ السَّمَاوَاتِ السَّبْعِ",
+        "replacement": "الْمُمْسِكُ السَّمَاوَاتِ السَّبْعَ"
+      }
+    },
+    {
+      "id": "mukhtar-poverty-inni-vocalization",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-45",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 5, 3],
+      "before": " اللَّهُمَّ إِنَّي أَعُوذُ بِكَ مِنَ الْفَقْرِ، وَالْقِلَّةِ، وَالذِّلَّةِ، وَأَعُوذُ بِكَ مِنْ أَنْ أَظْلِمَ أَوْ أُظْلَمَ ",
+      "beforeSha256": "d89c3ad991a06e35696e2e0d91a658169da1e531ab6135b1315dfdc599acbe98",
+      "after": " اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْفَقْرِ، وَالْقِلَّةِ، وَالذِّلَّةِ، وَأَعُوذُ بِكَ مِنْ أَنْ أَظْلِمَ أَوْ أُظْلَمَ ",
+      "sourceNoteId": "poverty-exact-abu-dawud-reference",
+      "sourceIds": ["abudawud:1544"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 31,
+        "before": "اللَّهُمَّ إِنَّي أَعُوذُ بِكَ",
+        "replacement": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ"
+      }
+    },
+    {
+      "id": "mukhtar-guidance-connecting-vowel",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-35",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [11, 3, 3],
+      "before": " رَبِّ أَعِنِّي، وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي، وَلَا تَنْصُرْ عَلَيَّ، وَامْكُرْ لِي، وَلَا تَمْكُرْ عَلَيَّ، وَاهْدِنِي، وَيَسِّرْ الْهُدَى لِي، وَانْصُرْنِي عَلَى مَنْ بَغَى عَلَيَّ، رَبِّ اجْعَلْنِي لَكَ شَكَّارًا، لَكَ ذَكَّارًا، لَكَ رَهَّابًا، لَكَ مِطْوَاعًا، لَكَ مُخْبِتًا، إِلَيْكَ أَوَّاهًا مُنِيبًا، رَبِّ تَقَبَّلْ تَوْبَتِي، وَاغْسِلْ حَوْبَتِي، وَأَجِبْ دَعْوَتِي، وَثَبِّتْ حُجَّتِي، وَسَدِّدْ لِسَانِي، وَاهْدِ قَلْبِي، وَاسْلُلْ سَخِيمَةَ صَدْرِي ",
+      "beforeSha256": "016db16e6c146a356e62d0027fb98fdf4c711da7098a2510d0c47a215d754715",
+      "after": " رَبِّ أَعِنِّي، وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي، وَلَا تَنْصُرْ عَلَيَّ، وَامْكُرْ لِي، وَلَا تَمْكُرْ عَلَيَّ، وَاهْدِنِي، وَيَسِّرِ الْهُدَى لِي، وَانْصُرْنِي عَلَى مَنْ بَغَى عَلَيَّ، رَبِّ اجْعَلْنِي لَكَ شَكَّارًا، لَكَ ذَكَّارًا، لَكَ رَهَّابًا، لَكَ مِطْوَاعًا، لَكَ مُخْبِتًا، إِلَيْكَ أَوَّاهًا مُنِيبًا، رَبِّ تَقَبَّلْ تَوْبَتِي، وَاغْسِلْ حَوْبَتِي، وَأَجِبْ دَعْوَتِي، وَثَبِّتْ حُجَّتِي، وَسَدِّدْ لِسَانِي، وَاهْدِ قَلْبِي، وَاسْلُلْ سَخِيمَةَ صَدْرِي ",
+      "sourceNoteId": "mukhtar-guidance-connecting-vowel",
+      "sourceIds": ["tirmidhi:3551"],
+      "sourceSpan": {
+        "start": 128,
+        "end": 150,
+        "before": "وَيَسِّرْ الْهُدَى لِي",
+        "replacement": "وَيَسِّرِ الْهُدَى لِي"
+      }
+    },
+    {
+      "id": "mukhtar-greatest-name-exact-tirmidhi-reference/citation",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-10",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [11, 1, 5],
+      "before": "[أبو داود، بإسناد حسن]",
+      "beforeSha256": "36e443066c278b20a428e7449fa0bd5d9d7e5fd9c1e47db99be1520f6001867f",
+      "after": "[الترمذي ٣٤٧٥؛ حسن غريب عند الترمذي؛ لفظ «بأني أشهد»]",
+      "sourceNoteId": "mukhtar-greatest-name-exact-tirmidhi-reference",
+      "sourceIds": ["tirmidhi:3475", "abudawud:1493"]
+    },
+    {
+      "id": "mukhtar-repentance-ghafur-exact-tirmidhi-reference/citation",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-14",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [11, 3, 5],
+      "before": "[أبو داود وغيره، بإسناد صحيح ]",
+      "beforeSha256": "5ae54c53e7baa096a61417b902da7267c821db87ed1cc5c04e6a89728e0aef20",
+      "after": "[الترمذي ٣٤٣٤؛ حسن صحيح غريب عند الترمذي؛ لفظ «التواب الغفور»]",
+      "sourceNoteId": "mukhtar-repentance-ghafur-exact-tirmidhi-reference",
+      "sourceIds": ["tirmidhi:3434", "abudawud:1516"]
+    },
+    {
+      "id": "ibn-abbas-stray-quotation-mark",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-30",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 1, 1],
+      "before": "،» وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلَا إِلَهَ غَيْرُكَ . ثَلَاثَ مَرَّاتٍ",
+      "beforeSha256": "db4e192e228267f0a3db163c2f71cf32ae3a34f398f1216d6b1e959e4502166c",
+      "after": "وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلَا إِلَهَ غَيْرُكَ . ثَلَاثَ مَرَّاتٍ",
+      "sourceNoteId": "fear-ruler-ibn-abbas-attribution",
+      "sourceIds": ["adab:708"],
+      "editorialPunctuation": true
+    },
+    {
+      "id": "night-waking-quotation-boundaries",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-52",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 1, 1],
+      "before": " وَاسْتَغْفَرَ عَشْرًا، وَقَالَ: «اللَّهُمَّ اغْفِرْ لِي، وَاهْدِنِي، وَارْزُقْنِي، وَعَافِنِي - وَيَتَعَوَّذُ مِنْ: ضِيقِ الْمُقَامِ يَوْمَ الْقِيَامَةِ - وَفِي رِوَايَةٍ: «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ ضِيْقِ الدُّنْيَا، وَضِيقِ يَوْمِ الْقِيَامَةِ ",
+      "beforeSha256": "239351b36b6c78b5b416888ec819e8e82f6402aad14628fdc53de0d216ead6e3",
+      "after": " وَاسْتَغْفَرَ عَشْرًا، وَقَالَ: «اللَّهُمَّ اغْفِرْ لِي، وَاهْدِنِي، وَارْزُقْنِي، وَعَافِنِي»؛ وَيَتَعَوَّذُ مِنْ ضِيقِ الْمُقَامِ يَوْمَ الْقِيَامَةِ. وَفِي رِوَايَةٍ: «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ ضِيْقِ الدُّنْيَا، وَضِيقِ يَوْمِ الْقِيَامَةِ». ",
+      "sourceNoteId": "night-waking-sequence-context",
+      "sourceIds": ["nasai:1617", "nasai:5535", "abudawud:5085"],
+      "editorialPunctuation": true
+    },
+    {
+      "id": "umrah-beard-consensus-attribution/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-123",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 0],
+      "before": "فحلق اللحية: أمر محرم بإجماع المذاهب الأربعة، ومخالف لهدي المرسلين، وتشبه بغير المسلمين، وفي الحديث الصحيح: «من تشبه بقوم فهو منهم». [أحمد، وأبو داود، وصححه الألباني]، ولم يكن أحد من المسلمين في القرون السالفة يفعله.",
+      "beforeSha256": "9d8edbd1d53117406af3c1e98e290aef6cdf7449891e8710f2bcd70686689bed",
+      "after": "في حكم حلق اللحية يختار المصنف التحريم. والأمر بإعفاء اللحية ثابت في البخاري ٥٨٩٢. أما دعوى اتفاق المذاهب الأربعة فلا تُجزم بها هذه الطبعة؛ إذ تنقل حاشية ابن قاسم على تحفة المحتاج (٩/٣٧٦–٣٧٧) الكراهة عن الشيخين، ثم اعتراض ابن الرفعة ونقولًا بالتحريم. ويورد المصنف حديث «مَنْ تَشَبَّهَ بِقَوْمٍ فَهُوَ مِنْهُمْ» [أبو داود ٤٠٣١؛ حسن صحيح عند الألباني]. والقول بأن أحدًا من المسلمين في القرون السالفة لم يفعله دعوى تاريخية غير موثقة في الأصل.",
+      "sourceNoteId": "umrah-beard-consensus-attribution",
+      "sourceIds": ["bukhari:5892", "tuhfa:9-376", "abudawud:4031"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:5892",
+            "sourceArabicSha256": "f5d5b98c7529dd232cd7cc24763eca8e69d17e6fe0a467df294b6758ff2cdb3b"
+          },
+          {
+            "sourceId": "tuhfa:9-376",
+            "sourceArabicSha256": "093bc94610f191a2939687fa78384707a36e2d8d1f1757d8813b694027afb813"
+          },
+          {
+            "sourceId": "abudawud:4031",
+            "sourceArabicSha256": "4de575aa2a3647c54d57779b3381d072e82b39e9028e5fec65d451965ca9a42c"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "abudawud:4031",
+            "text": "مَنْ تَشَبَّهَ بِقَوْمٍ فَهُوَ مِنْهُمْ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "umrah-music-excerpt-and-consensus/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-123",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 0],
+      "before": "ولتحذر — أخي الكريم — من سماع الغناء والموسيقى: وهما أمران محرمان؛ لورود الأحاديث الصحيحة في ذلك، كقوله ﷺ: «ليكونن من أمتي أقوام يستحلون الحر والحرير والمعازف». [البخاري]. والمعازف: يدخل فيها الغناء وآلات الطرب. وقد أجمع الصحابة على تحريم الغناء، وما سمع أحد الغناء إلا قسا قلبه، وثقلت عليه الطاعة.",
+      "beforeSha256": "68f386b6fa165d0577b3a2bca40950ebc8ce9edd068ebea02ae49e920b4cfe90",
+      "after": "يختار المصنف تحريم الغناء والمعازف، ويستدل بقوله ﷺ: «لَيَكُونَنَّ مِنْ أُمَّتِي أَقْوَامٌ يَسْتَحِلُّونَ الْحِرَ وَالْحَرِيرَ وَالْخَمْرَ وَالْمَعَازِفَ» [البخاري ٥٥٩٠؛ مقتطف من الحديث]. ولا تُعمّم دعوى الإجماع على جميع صور الغناء: ففي البخاري ٩٥٢ أقرّ النبي ﷺ غناء الجاريتين في يوم العيد، وذكرت عائشة أنهما ليستا بمغنيتين. تُقرأ هذه النصوص في سياقاتها، وتُنسب الأحكام الفقهية لأصحابها. أما تعميم أثر قسوة القلب على كل سامع فليس لفظًا في الحديثين المذكورين.",
+      "sourceNoteId": "umrah-music-excerpt-and-consensus",
+      "sourceIds": ["bukhari:5590", "bukhari:952"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:5590",
+            "sourceArabicSha256": "50f900ccded525dc187f86c2836756a3e641cffdcb4b5b7c3bb7d874287022de"
+          },
+          {
+            "sourceId": "bukhari:952",
+            "sourceArabicSha256": "2192169e42cd23eb4c651f2d2c9f6c74ff48758672678a241b2869bcb6883565"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "bukhari:5590",
+            "text": "لَيَكُونَنَّ مِنْ أُمَّتِي أَقْوَامٌ يَسْتَحِلُّونَ الْحِرَ وَالْحَرِيرَ وَالْخَمْرَ وَالْمَعَازِفَ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wird-witness-route-reward",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-22",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 7, 0],
+      "before": " «من قال حين يصبح أو يمسي: اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وأن محمدا عبدك ورسولك أعتق الله ربعه من النار، فمن قالها مرتين أعتق الله نصفه، ومن قالها ثلاثا أعتق ثلاثة أرباعه، فإن قالها أربعا أعتقه الله من النار». ",
+      "beforeSha256": "f8d9886b8f92616600bed0c917d9a2d32b109ae85ecfc0d5667bc9c63ddfbf48",
+      "after": " «مَنْ قَالَ حِينَ يُصْبِحُ أَوْ يُمْسِي اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلاَئِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ أَعْتَقَ اللَّهُ رُبْعَهُ مِنَ النَّارِ فَمَنْ قَالَهَا مَرَّتَيْنِ أَعْتَقَ اللَّهُ نِصْفَهُ وَمَنْ قَالَهَا ثَلاَثًا أَعْتَقَ اللَّهُ ثَلاَثَةَ أَرْبَاعِهِ فَإِنْ قَالَهَا أَرْبَعًا أَعْتَقَهُ اللَّهُ مِنَ النَّارِ». ",
+      "sourceNoteId": "wird-witness-route-reward",
+      "sourceIds": ["abudawud:5069", "nasai-kubra:9753"],
+      "sourceSpan": {
+        "start": 2,
+        "end": 262,
+        "before": "من قال حين يصبح أو يمسي: اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وأن محمدا عبدك ورسولك أعتق الله ربعه من النار، فمن قالها مرتين أعتق الله نصفه، ومن قالها ثلاثا أعتق ثلاثة أرباعه، فإن قالها أربعا أعتقه الله من النار",
+        "replacement": "مَنْ قَالَ حِينَ يُصْبِحُ أَوْ يُمْسِي اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلاَئِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ أَعْتَقَ اللَّهُ رُبْعَهُ مِنَ النَّارِ فَمَنْ قَالَهَا مَرَّتَيْنِ أَعْتَقَ اللَّهُ نِصْفَهُ وَمَنْ قَالَهَا ثَلاَثًا أَعْتَقَ اللَّهُ ثَلاَثَةَ أَرْبَاعِهِ فَإِنْ قَالَهَا أَرْبَعًا أَعْتَقَهُ اللَّهُ مِنَ النَّارِ"
+      }
+    },
+    {
+      "id": "wird-witness-route-reward/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-22",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 9, 0],
+      "before": "أخرجه أبو داود والنسائي.",
+      "beforeSha256": "e2d86e0e3d075368c5f099e19492a7d22a794aa6f1c28a1d1dbfe09cfff16049",
+      "after": "أخرجه أبو داود ٥٠٦٩ بهذا السياق، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٧٥٣ رواية في الصباح تختلف في اللفظ وتذكر الربع والأربع مرات، دون تفصيل النصف وثلاثة الأرباع.",
+      "sourceNoteId": "wird-witness-route-reward",
+      "sourceIds": ["abudawud:5069", "nasai-kubra:9753"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "abudawud:5069",
+            "sourceArabicSha256": "0afb4da3d7016427257b248c2bf681777576d587dec11f3c3679663c17133fb6"
+          },
+          {
+            "sourceId": "nasai-kubra:9753",
+            "sourceArabicSha256": "988861ef9bf5f0d1528341f90025193a72bbf273169a1427703421520aff33a2"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "wird-thanksgiving-intact-route",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-23",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 1, 0],
+      "before": " قال: «من قال حين يصبح: اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر إلا أدى شكر ذلك اليوم. ومن قال مثل ذلك حين يمسي فقد أدى شكر ليلته». ",
+      "beforeSha256": "4caf6a05e985e4fbcc91c70b69da3b4b420192c85c44bc263f9e787d2c06b81c",
+      "after": " قال: «مَنْ قَالَ حِينَ يُصْبِحُ اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ ‏.‏ فَقَدْ أَدَّى شُكْرَ يَوْمِهِ وَمَنْ قَالَ مِثْلَ ذَلِكَ حِينَ يُمْسِي فَقَدْ أَدَّى شُكْرَ لَيْلَتِهِ». ",
+      "sourceNoteId": "wird-thanksgiving-intact-route",
+      "sourceIds": ["abudawud:5073", "nasai-kubra:9835"],
+      "sourceSpan": {
+        "start": 7,
+        "end": 172,
+        "before": "من قال حين يصبح: اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر إلا أدى شكر ذلك اليوم. ومن قال مثل ذلك حين يمسي فقد أدى شكر ليلته",
+        "replacement": "مَنْ قَالَ حِينَ يُصْبِحُ اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ ‏.‏ فَقَدْ أَدَّى شُكْرَ يَوْمِهِ وَمَنْ قَالَ مِثْلَ ذَلِكَ حِينَ يُمْسِي فَقَدْ أَدَّى شُكْرَ لَيْلَتِهِ"
+      }
+    },
+    {
+      "id": "wird-thanksgiving-intact-route/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-23",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 3, 0],
+      "before": " أخرجه أبو داود. وأخرجه النسائي دون قوله «حين يمسي..» وصححه ابن حبان والضياء من حديث ابن عنبسة عن ابن عباس. ",
+      "beforeSha256": "1deb3095116140e272391273c9b341c28226a150f9bc8394a69be8d776cd9c92",
+      "after": " أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وينسب المصنف تصحيحه إلى ابن حبان والضياء من طريق ابن عنبسة عن ابن عباس؛ ويظل تحقيق هذا العزو منفصلًا. ",
+      "sourceNoteId": "wird-thanksgiving-intact-route",
+      "sourceIds": ["abudawud:5073", "nasai-kubra:9835"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "abudawud:5073",
+            "sourceArabicSha256": "9f320c77d76450b842e92347cb2e0c3e5953e2059e0573ef060ce25f307d3fdf"
+          },
+          {
+            "sourceId": "nasai-kubra:9835",
+            "sourceArabicSha256": "390cd0f74c571c97f9f57289d19cd82612635503003d4a1c99008dd85f6ddd96"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "wird-repentance-quotation-close/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-33",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 1, 1, 1, 1, 0],
+      "before": "﴿ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ﴾",
+      "beforeSha256": "a0623ccd084418d6015b78b7724d098ae145ee3c5a6d5fa67e2c4614180d2fc8",
+      "after": "﴿ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ﴾»",
+      "sourceNoteId": "wird-repentance-quotation-close",
+      "sourceIds": ["muslim:2702a", "muslim:2702b"],
+      "editorialPunctuation": true
+    },
+    {
+      "id": "wird-ruqyah-aishah-attribution/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-115",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 3, 1, 1, 1, 0],
+      "before": " عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا: أَنَّ رَسُولَ اللَّهِ ﷺ كَانَ إِذَا أَتَى مَرِيضًا أَوْ أُتِيَ بِهِ قَالَ: «أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي، لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا» . متفق عليه. وَفِي حَدِيْثِ عُرْوَةَ عَنْهَا ﷺ: «امْسَحِ الْبَاسَ رَبَّ النَّاسِ، بِيَدِكَ الشِّفَاءُ، لاَ كَاشِفَ لَهُ إِلاَّ أَنْتَ». ",
+      "beforeSha256": "0b1935ab0f169915dd1d52e9c1465f86fe0af51dc40a3e4ffd11f2a1ce3fe304",
+      "after": " عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا: أَنَّ رَسُولَ اللَّهِ ﷺ كَانَ إِذَا أَتَى مَرِيضًا أَوْ أُتِيَ بِهِ قَالَ: «أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا» . متفق عليه. وَفِي حَدِيْثِ عُرْوَةَ عَنْهَا رَضِيَ اللَّهُ عَنْهَا: «امْسَحِ الْبَاسَ رَبَّ النَّاسِ، بِيَدِكَ الشِّفَاءُ، لاَ كَاشِفَ لَهُ إِلاَّ أَنْتَ». ",
+      "sourceNoteId": "wird-ruqyah-aishah-attribution",
+      "sourceIds": ["bukhari:5675", "bukhari:5744", "muslim:2191a"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:5675",
+            "sourceArabicSha256": "68507e7d9547eaec79a6935bea22f5474ed506e5f67dd8e83e901f469622f988"
+          },
+          {
+            "sourceId": "bukhari:5744",
+            "sourceArabicSha256": "b9c615b424817031813cbde48398ff4cfa3c0ef77f0ed87a60c7e30fda3a97ff"
+          },
+          {
+            "sourceId": "muslim:2191a",
+            "sourceArabicSha256": "546d2a50c6e91d02fa3ec362c2d7a50824affbfb40caf19fe8d32549d08ef497"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "bukhari:5675",
+            "text": "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا"
+          },
+          {
+            "sourceId": "bukhari:5744",
+            "text": "امْسَحِ الْبَاسَ رَبَّ النَّاسِ، بِيَدِكَ الشِّفَاءُ، لاَ كَاشِفَ لَهُ إِلاَّ أَنْتَ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wird-wind-quotation-close/citation",
+      "resourceId": "al-wird-an-nabawi",
+      "unitId": "p-118",
+      "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+      "nodePath": [4, 3, 1, 1, 5, 0],
+      "before": "أخرجه مسلم.",
+      "beforeSha256": "13f4435cd3f9a5017926cd5cfb602e71f962a92b74b5d99cffc1acb11b864b58",
+      "after": "» أخرجه مسلم.",
+      "sourceNoteId": "wird-wind-quotation-close",
+      "sourceIds": ["muslim:899b"],
+      "editorialPunctuation": true
+    },
+    {
+      "id": "umrah-delegation-intact-route/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-10",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [5, 0],
+      "before": "وعن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «الحجاج والعمار وفد الله، إن دعوه؛ أجابهم، وإن استغفروه؛ غفر لهم». [النسائي وغيره، وهو صحيح].",
+      "beforeSha256": "a2d2cb06924008d55c951fe40c4dbd1b627d788de4d9097f637a7a4b2bac8a2b",
+      "after": "وعن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «الْحُجَّاجُ وَالْعُمَّارُ وَفْدُ اللَّهِ إِنْ دَعَوْهُ أَجَابَهُمْ وَإِنِ اسْتَغْفَرُوهُ غَفَرَ لَهُمْ». [ابن ماجه ٢٨٩٢؛ حسّنه حكم دار السلام، وضعّفه الألباني في ضعيف ابن ماجه ٥٧٤. أما النسائي ٢٦٢٥ فله رواية مستقلة تذكر الغازي والحاج والمعتمر، ولا تتضمن جملتي الدعاء والاستغفار.]",
+      "sourceNoteId": "umrah-delegation-intact-route",
+      "sourceIds": ["ibnmajah:2892", "nasai:2625"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "ibnmajah:2892",
+            "sourceArabicSha256": "62b3054cdb2c755692e082d1e455d6259e617de5704f5513953df43a95e30168"
+          },
+          {
+            "sourceId": "nasai:2625",
+            "sourceArabicSha256": "dd730f47b30ff3b8d9ecba097838f9575e51c984ebeb83985c5f5003766491b2"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "ibnmajah:2892",
+            "text": "الْحُجَّاجُ وَالْعُمَّارُ وَفْدُ اللَّهِ إِنْ دَعَوْهُ أَجَابَهُمْ وَإِنِ اسْتَغْفَرُوهُ غَفَرَ لَهُمْ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "umrah-travel-quotation-open/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-15",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 0],
+      "before": "فإذا ركب دابته أو سيارته أو طائرته أو غيرها من المركوبات؛ استحب له أن يسمي الله سبحانه، ويحمده، ثم يكبر ثلاثًا، ويقول:",
+      "beforeSha256": "fa5fe72095bb1f1f53572a7cfca8adf05b0d06b4aa1c0dbc80450bc7481d81f2",
+      "after": "فإذا ركب دابته أو سيارته أو طائرته أو غيرها من المركوبات؛ استحب له أن يسمي الله سبحانه، ويحمده، ثم يكبر ثلاثًا، ويقول: «",
+      "sourceNoteId": "complete-umrah-travel-muslim-1342",
+      "sourceIds": ["muslim:1342"],
+      "editorialPunctuation": true
+    },
+    {
+      "id": "umrah-pardon-ibnmajah-reference/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-116",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 2, 0],
+      "before": "[أبو داود وغيره، بسند صحيح].",
+      "beforeSha256": "985f0c78962ee01c1adca3b97c4dbfdad1290a6e1379001e5fcb4217f1923655",
+      "after": "[ابن ماجه ٣٨٥٠؛ صححه حكم دار السلام].",
+      "sourceNoteId": "umrah-pardon-ibnmajah-reference",
+      "sourceIds": ["ibnmajah:3850"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "ibnmajah:3850",
+            "sourceArabicSha256": "a3c7f754ee0f7b5730c365c8dd5c3ee42d8f1dc99c9372860633ce6c5a4b7894"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-sayyid-istighfar-restore-laka/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-117",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 1, 0],
+      "before": "«اللهم أنت ربي، لا إله إلا أنت، خلقتني، وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت».",
+      "beforeSha256": "edb8191c18c2ca5625670ed3f72af63a0e1a57bf410ca3f755b6b9e24f14b328",
+      "after": "«اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ».",
+      "sourceNoteId": "umrah-sayyid-istighfar-restore-laka",
+      "sourceIds": ["bukhari:6306"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 175,
+        "before": "اللهم أنت ربي، لا إله إلا أنت، خلقتني، وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",
+        "replacement": "اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ"
+      }
+    },
+    {
+      "id": "umrah-sayyid-istighfar-restore-laka/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-117",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 2, 0],
+      "before": "[البخاري].",
+      "beforeSha256": "71581fbb052e4edf5a765e27bc9edb061e69780f16b8bcbe0e7ef75a36848fee",
+      "after": "[البخاري ٦٣٠٦].",
+      "sourceNoteId": "umrah-sayyid-istighfar-restore-laka",
+      "sourceIds": ["bukhari:6306"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:6306",
+            "sourceArabicSha256": "ceb0f883def712de03afb8565ea0911ac87fce9bd13f46fe626f869fd7ea5f7f"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-trials-preserve-bukhari-6368/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-108",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [6, 2, 0],
+      "before": "[البخاري ومسلم].",
+      "beforeSha256": "cf0531279746c625c094d3fd4ec94f3498611750fd1f38f6824ce61586904868",
+      "after": "[اللفظ للبخاري ٦٣٦٨؛ لمسلم ٥٨٩ب رواية بترتيب مستقل].",
+      "sourceNoteId": "umrah-trials-preserve-bukhari-6368",
+      "sourceIds": ["bukhari:6368"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:6368",
+            "sourceArabicSha256": "7314e12791033ac8724f63e5c60ee68f8fa4e38face1ae5c08df60af7a3bb5c5"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-tahlil-identified-tirmidhi-route/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-106",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [8, 1, 0],
+      "before": "«لا إله إلا الله، وحده لا شريك له، له الملك، وله الحمد، يحيي ويميت، بيده الخير، وهو على كل شيء قدير».",
+      "beforeSha256": "fac2a782bcf2523f53c1e7c618891885efaee5de9de4a9faa0b13e5bdaffd072",
+      "after": "«لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ».",
+      "sourceNoteId": "tahlil-identified-tirmidhi-route",
+      "sourceIds": ["tirmidhi:3474"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 99,
+        "before": "لا إله إلا الله، وحده لا شريك له، له الملك، وله الحمد، يحيي ويميت، بيده الخير، وهو على كل شيء قدير",
+        "replacement": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+      }
+    },
+    {
+      "id": "umrah-appendix-tahlil-identified-tirmidhi-route/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-106",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [8, 2, 0],
+      "before": "[أحمد وغيره].",
+      "beforeSha256": "059c665c213a6f0e3d3415facba63b14b94c2f34f689f66c8f9860ac9d5827c2",
+      "after": "[اللفظ المختار: الترمذي ٣٤٧٤؛ قال الترمذي: حسن غريب صحيح].",
+      "sourceNoteId": "tahlil-identified-tirmidhi-route",
+      "sourceIds": ["tirmidhi:3474"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3474",
+            "sourceArabicSha256": "3708f5b03603028dd9a63df6be4dd14f268672dc4c950675f4c250cf2e5faa25"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-qunut-intact-witr-route/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-106",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [10, 1, 0],
+      "before": "«اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت، وقني شر ما قضيت، إنه لا يذل من واليت، تباركت ربنا وتعاليت».",
+      "beforeSha256": "3799353a170c4045deb8dd7309325af1be658c311c84c2407fbcfc2bf1625ad7",
+      "after": "«اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ».",
+      "sourceNoteId": "qunut-intact-witr-route",
+      "sourceIds": ["abudawud:1425"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 140,
+        "before": "اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت، وقني شر ما قضيت، إنه لا يذل من واليت، تباركت ربنا وتعاليت",
+        "replacement": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ"
+      }
+    },
+    {
+      "id": "umrah-appendix-qunut-intact-witr-route/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-106",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [10, 2, 0],
+      "before": "[أحمد، بإسناد صحيح].",
+      "beforeSha256": "6f70aeff1bdaea1278e3373919b193a5f348fb105c6860ae17081e749e6e2453",
+      "after": "[أبو داود ١٤٢٥؛ صححه الألباني].",
+      "sourceNoteId": "qunut-intact-witr-route",
+      "sourceIds": ["abudawud:1425"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "abudawud:1425",
+            "sourceArabicSha256": "bc57975a3089f3d817c4c9434970ee0782c3a1ef131168a360180c3027e00a32"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-sorrow-intact-ahmad-primary/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 1, 0],
+      "before": "«اللهم إني عبدك، ابن عبدك، ابن أمتك، ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك، سميت به نفسك، أو أنزلته في كتابك، أو علمته أحدًا من خلقك، أو استأثرت به في علم الغيب عندك أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي».",
+      "beforeSha256": "16bce14cbcdb3ce88b862b840278e72c9e73809638476c42d987ab119adc8357",
+      "after": "«اللهم إني عبدك، ابن عبدك، ابن أمتك ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك سميت به نفسك، أو علمته أحدا من خلقك، أو أنزلته في كتابك، أو استأثرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي».",
+      "sourceNoteId": "sorrow-intact-ahmad-primary",
+      "sourceIds": ["ahmad:3712"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 246,
+        "before": "اللهم إني عبدك، ابن عبدك، ابن أمتك، ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك، سميت به نفسك، أو أنزلته في كتابك، أو علمته أحدًا من خلقك، أو استأثرت به في علم الغيب عندك أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي",
+        "replacement": "اللهم إني عبدك، ابن عبدك، ابن أمتك ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك سميت به نفسك، أو علمته أحدا من خلقك، أو أنزلته في كتابك، أو استأثرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي"
+      }
+    },
+    {
+      "id": "umrah-appendix-sorrow-intact-ahmad-primary/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 2, 0],
+      "before": "[أحمد وغيره، بإسناد حسن].",
+      "beforeSha256": "2e4d602e888e09185d7ee3e6a23393276c833f3fe7e8e75e3157f2ad4721b6eb",
+      "after": "[أحمد ٣٧١٢؛ هذه الرواية مختارة بترتيبها دون جمع الطرق].",
+      "sourceNoteId": "sorrow-intact-ahmad-primary",
+      "sourceIds": ["ahmad:3712"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "ahmad:3712",
+            "sourceArabicSha256": "b4f48013db0fbb9abd86a005bc497e4433b66abead41d7611384b7b3084fa323"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-blameworthy-traits-intact-hakim/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [6, 1, 0],
+      "before": "«اللهم جنبني منكرات الأخلاق، والأعمال، والأهواء، والأدواء».",
+      "beforeSha256": "ac3dd9579fdd39db91329e6ff4a15cb5d98cb90e6fbdf14aa0e2504b1f587d78",
+      "after": "«اللهم جنبني منكرات الأخلاق، والأهواء، والأعمال والأدواء».",
+      "sourceNoteId": "blameworthy-traits-intact-hakim",
+      "sourceIds": ["hakim:1949"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 57,
+        "before": "اللهم جنبني منكرات الأخلاق، والأعمال، والأهواء، والأدواء",
+        "replacement": "اللهم جنبني منكرات الأخلاق، والأهواء، والأعمال والأدواء"
+      }
+    },
+    {
+      "id": "umrah-appendix-blameworthy-traits-intact-hakim/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [6, 2, 0],
+      "before": "[الحاكم وغيره، بإسناد صحيح].",
+      "beforeSha256": "d18d599559a414b4df9e35d48922109d9044dd15dbf6114b8d76f6e8933d1917",
+      "after": "[المستدرك ١٩٤٩؛ تصحيح الإسناد هنا حكم الحاكم].",
+      "sourceNoteId": "blameworthy-traits-intact-hakim",
+      "sourceIds": ["hakim:1949"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "hakim:1949",
+            "sourceArabicSha256": "d66e51e0f751e12abca0a75f6876b69498f56ce096321c420239ee8fbf53ecf7"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-good-deeds-intact-tirmidhi-wording/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-110",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 1, 0],
+      "before": "«اللهم إني أسألك فعل الخيرات، وترك المنكرات، وحب المساكين، وأن تغفر لي، وترحمني، وإذا أردت فتنة قوم فتوفني غير مفتون، وأسألك حبك، وحب من يحبك، وحب عمل يقربني إلى حبك».",
+      "beforeSha256": "06dee3f97bb3f2ea139402b2a3b2ea6d98ccf6fb30e673ba257d73d9fae4f381",
+      "after": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ وَتَرْكَ الْمُنْكَرَاتِ وَحُبَّ الْمَسَاكِينِ وَأَنْ تَغْفِرَ لِي وَتَرْحَمَنِي وَإِذَا أَرَدْتَ فِتْنَةَ قَوْمٍ فَتَوَفَّنِي غَيْرَ مَفْتُونٍ أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ وَحُبَّ عَمَلٍ يُقَرِّبُ إِلَى حُبِّكَ».",
+      "sourceNoteId": "good-deeds-intact-tirmidhi-wording",
+      "sourceIds": ["tirmidhi:3235"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 165,
+        "before": "اللهم إني أسألك فعل الخيرات، وترك المنكرات، وحب المساكين، وأن تغفر لي، وترحمني، وإذا أردت فتنة قوم فتوفني غير مفتون، وأسألك حبك، وحب من يحبك، وحب عمل يقربني إلى حبك",
+        "replacement": "اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ وَتَرْكَ الْمُنْكَرَاتِ وَحُبَّ الْمَسَاكِينِ وَأَنْ تَغْفِرَ لِي وَتَرْحَمَنِي وَإِذَا أَرَدْتَ فِتْنَةَ قَوْمٍ فَتَوَفَّنِي غَيْرَ مَفْتُونٍ أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ وَحُبَّ عَمَلٍ يُقَرِّبُ إِلَى حُبِّكَ"
+      }
+    },
+    {
+      "id": "umrah-appendix-good-deeds-intact-tirmidhi-wording/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-110",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 2, 0],
+      "before": "[أحمد وغيره، بإسناد صحيح].",
+      "beforeSha256": "293e3a06b4b016b35f0ceb4d93135d3a9a00477307d8196d3996b578d2938089",
+      "after": "[الترمذي ٣٢٣٥؛ قال الترمذي: حسن صحيح].",
+      "sourceNoteId": "good-deeds-intact-tirmidhi-wording",
+      "sourceIds": ["tirmidhi:3235"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3235",
+            "sourceArabicSha256": "dbed09722567c566b55d47f3455329dfb82c5628ff8063a74feb0f90bab865aa"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-islam-protection-intact-hakim/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-110",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [5, 1, 0],
+      "before": "«اللهم احفظني بالإسلام قائمًا، واحفظني بالإسلام قاعدًا، واحفظني بالإسلام راقدًا، ولا تشمت بي عدوًّا ولا حاسدًا. اللهم إني أسألك من كل خير خزائنه بيدك، وأعوذ بك من كل شر خزائنه بيدك».",
+      "beforeSha256": "9e9400787e55cb071607be65f74e8e99d12fe0f0f7ae11038070d6ee24fe85ff",
+      "after": "«اللهم احفظني بالإسلام قائما، واحفظني بالإسلام قاعدا، واحفظني بالإسلام راقدا، ولا تشمت بي عدوا حاسدا، واللهم إني أسألك من كل خير خزائنه بيدك، وأعوذ بك من كل شر خزائنه بيدك».",
+      "sourceNoteId": "islam-protection-intact-hakim",
+      "sourceIds": ["hakim:1924"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 180,
+        "before": "اللهم احفظني بالإسلام قائمًا، واحفظني بالإسلام قاعدًا، واحفظني بالإسلام راقدًا، ولا تشمت بي عدوًّا ولا حاسدًا. اللهم إني أسألك من كل خير خزائنه بيدك، وأعوذ بك من كل شر خزائنه بيدك",
+        "replacement": "اللهم احفظني بالإسلام قائما، واحفظني بالإسلام قاعدا، واحفظني بالإسلام راقدا، ولا تشمت بي عدوا حاسدا، واللهم إني أسألك من كل خير خزائنه بيدك، وأعوذ بك من كل شر خزائنه بيدك"
+      }
+    },
+    {
+      "id": "umrah-appendix-islam-protection-intact-hakim/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-110",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [5, 2, 0],
+      "before": "[الحاكم، بإسناد حسن].",
+      "beforeSha256": "ebeef5e2d45bc650fa4e4a39b4b3b07ad2430b9dea96da3a9449552077147583",
+      "after": "[المستدرك ١٩٢٤؛ تصحيح الإسناد هنا حكم الحاكم].",
+      "sourceNoteId": "islam-protection-intact-hakim",
+      "sourceIds": ["hakim:1924"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "hakim:1924",
+            "sourceArabicSha256": "39a44615bcea825a261d38e093bbc018a7121679d8f7ac71b564f0356c9e29ec"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-refuge-preserve-muslim-wording/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 1, 0],
+      "before": "«اللهم إني أعوذ برضاك من سخطك، وبمعافاتك من عقوبتك، وأعوذ بك منك، لا أحصي ثناء عليك، أنت كما أثنيت على نفسك».",
+      "beforeSha256": "8036958fc57a90f3167292d0cea26dd52a363ef488c40b5fccab7b61feaf09f6",
+      "after": "«اللَّهُمَّ أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ وَأَعُوذُ بِكَ مِنْكَ لاَ أُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ».",
+      "sourceNoteId": "refuge-preserve-muslim-wording",
+      "sourceIds": ["muslim:486"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 107,
+        "before": "اللهم إني أعوذ برضاك من سخطك، وبمعافاتك من عقوبتك، وأعوذ بك منك، لا أحصي ثناء عليك، أنت كما أثنيت على نفسك",
+        "replacement": "اللَّهُمَّ أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ وَأَعُوذُ بِكَ مِنْكَ لاَ أُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ"
+      }
+    },
+    {
+      "id": "umrah-appendix-refuge-preserve-muslim-wording/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 2, 0],
+      "before": "[مسلم].",
+      "beforeSha256": "3f011e98ec1f123bdc0e03a83342619e7b7f1d89f0ad0fb25e1c5d15d061a5fc",
+      "after": "[مسلم ٤٨٦].",
+      "sourceNoteId": "refuge-preserve-muslim-wording",
+      "sourceIds": ["muslim:486"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "muslim:486",
+            "sourceArabicSha256": "3da2d39a6cc0d7a661d3cf8fbb2e30d6b67c0ff028dfdb7182ff024fa7df7e98"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-wellbeing-intact-ibn-majah-route/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-113",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [3, 1, 0],
+      "before": "«اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، واحفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي».",
+      "beforeSha256": "56a029abbd8960c8d119768c08cb1e3ce747fb147732ba6f496834c5b27a4329",
+      "after": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَاىَ وَأَهْلِي وَمَالِي اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي وَاحْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي وَأَعُوذُ بِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي».",
+      "sourceNoteId": "wellbeing-intact-ibn-majah-route",
+      "sourceIds": ["ibnmajah:3871"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 233,
+        "before": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، واحفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي",
+        "replacement": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَاىَ وَأَهْلِي وَمَالِي اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي وَاحْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي وَأَعُوذُ بِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي"
+      }
+    },
+    {
+      "id": "umrah-appendix-wellbeing-intact-ibn-majah-route/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-113",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [3, 2, 0],
+      "before": "[أبو داود وغيره بإسناد صحيح].",
+      "beforeSha256": "c301c767495fad90ae2bdcfdb271bb5ef8a9133c16155186817a3262fb1ef604",
+      "after": "[اللفظ لابن ماجه ٣٨٧١؛ صححه حكم دار السلام].",
+      "sourceNoteId": "wellbeing-intact-ibn-majah-route",
+      "sourceIds": ["ibnmajah:3871"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "ibnmajah:3871",
+            "sourceArabicSha256": "08bb0fac1bee682fd258d6a5182e42a6e01845c4c98d789e3a5d733efa07de85"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-khayr-masalah-restore-li/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-114",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 1, 0],
+      "before": "«اللهم إني أسألك خير المسألة، وخير الدعاء، وخير النجاح، وخير العمل، وخير الثواب، وخير الحياة، وخير الممات، وثبتني، وثقل موازيني، وحقق إيماني، وارفع درجاتي، وتقبل صلاتي، واغفر خطيئتي، وأسألك الدرجات العلا من الجنة.\nاللهم إني أسألك فواتح الخير، وخواتمه، وجوامعه، وأوله، وظاهره، وباطنه، والدرجات العلا من الجنة. آمين.\nاللهم إني أسألك خير ما آتي، وخير ما أفعل، وخير ما أعمل، وخير ما بطن، وخير ما ظهر، والدرجات العلا من الجنة. آمين.\nاللهم إني أسألك أن ترفع ذكري، وتضع وزري، وتصلح أمري، وتطهر قلبي، وتحصن فرجي، وتنور قلبي، وتغفر لي ذنبي، وأسألك الدرجات العلا من الجنة. آمين.\nاللهم إني أسألك أن تبارك في نفسي، وفي سمعي، وفي بصري، وفي روحي، وفي خَلْقي، وفي خُلُقي، وفي أهلي، وفي محياي، وفي مماتي، وفي عملي، فتقبل حسناتي، وأسألك الدرجات العلا من الجنة. آمين».",
+      "beforeSha256": "9fdaf315399ee0b3a7638c2760b3bb7ed20649b1bffc70ccb676c150f36f94c9",
+      "after": "«اللهم إني أسألك ‌خير ‌المسألة، وخير الدعاء، وخير النجاح، وخير العمل، وخير الثواب، وخير الحياة، وخير الممات، وثبتني وثقل موازيني، وحقق إيماني، وارفع درجاتي، وتقبل صلاتي، واغفر خطيئتي، وأسألك الدرجات العلى من الجنة، اللهم إني أسألك فواتح الخير وخواتمه، وجوامعه، وأوله، وظاهره وباطنه، والدرجات العلى من الجنة آمين، اللهم إني أسألك خير ما آتي، وخير ما أفعل، وخير ما أعمل، وخير ما بطن، وخير ما ظهر، والدرجات العلى من الجنة آمين، اللهم إني أسألك أن ترفع ذكري، وتضع وزري، وتصلح أمري، وتطهر قلبي، وتحصن فرجي، وتنور لي قلبي، وتغفر لي ذنبي، وأسألك الدرجات العلى من الجنة آمين، اللهم إني أسألك أن تبارك لي في نفسي، وفي سمعي، وفي بصري، وفي روحي، وفي خلقي، وفي خلقي، وفي أهلي، وفي محياي، وفي مماتي، وفي عملي، فتقبل حسناتي، وأسألك الدرجات العلى من الجنة آمين».",
+      "sourceNoteId": "umrah-khayr-masalah-restore-li",
+      "sourceIds": ["hakim:1911"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 748,
+        "before": "اللهم إني أسألك خير المسألة، وخير الدعاء، وخير النجاح، وخير العمل، وخير الثواب، وخير الحياة، وخير الممات، وثبتني، وثقل موازيني، وحقق إيماني، وارفع درجاتي، وتقبل صلاتي، واغفر خطيئتي، وأسألك الدرجات العلا من الجنة.\nاللهم إني أسألك فواتح الخير، وخواتمه، وجوامعه، وأوله، وظاهره، وباطنه، والدرجات العلا من الجنة. آمين.\nاللهم إني أسألك خير ما آتي، وخير ما أفعل، وخير ما أعمل، وخير ما بطن، وخير ما ظهر، والدرجات العلا من الجنة. آمين.\nاللهم إني أسألك أن ترفع ذكري، وتضع وزري، وتصلح أمري، وتطهر قلبي، وتحصن فرجي، وتنور قلبي، وتغفر لي ذنبي، وأسألك الدرجات العلا من الجنة. آمين.\nاللهم إني أسألك أن تبارك في نفسي، وفي سمعي، وفي بصري، وفي روحي، وفي خَلْقي، وفي خُلُقي، وفي أهلي، وفي محياي، وفي مماتي، وفي عملي، فتقبل حسناتي، وأسألك الدرجات العلا من الجنة. آمين",
+        "replacement": "اللهم إني أسألك ‌خير ‌المسألة، وخير الدعاء، وخير النجاح، وخير العمل، وخير الثواب، وخير الحياة، وخير الممات، وثبتني وثقل موازيني، وحقق إيماني، وارفع درجاتي، وتقبل صلاتي، واغفر خطيئتي، وأسألك الدرجات العلى من الجنة، اللهم إني أسألك فواتح الخير وخواتمه، وجوامعه، وأوله، وظاهره وباطنه، والدرجات العلى من الجنة آمين، اللهم إني أسألك خير ما آتي، وخير ما أفعل، وخير ما أعمل، وخير ما بطن، وخير ما ظهر، والدرجات العلى من الجنة آمين، اللهم إني أسألك أن ترفع ذكري، وتضع وزري، وتصلح أمري، وتطهر قلبي، وتحصن فرجي، وتنور لي قلبي، وتغفر لي ذنبي، وأسألك الدرجات العلى من الجنة آمين، اللهم إني أسألك أن تبارك لي في نفسي، وفي سمعي، وفي بصري، وفي روحي، وفي خلقي، وفي خلقي، وفي أهلي، وفي محياي، وفي مماتي، وفي عملي، فتقبل حسناتي، وأسألك الدرجات العلى من الجنة آمين"
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-khayr-masalah-restore-li/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-114",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 2, 0],
+      "before": "[الحاكم، بإسناد صحيح].",
+      "beforeSha256": "333fe35d20c314bf0d1c874b1a484f95a34a01b8503e0391a5d15a8186c5feeb",
+      "after": "[المستدرك ١٩١١؛ تصحيح الإسناد هنا حكم الحاكم].",
+      "sourceNoteId": "umrah-khayr-masalah-restore-li",
+      "sourceIds": ["hakim:1911"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "hakim:1911",
+            "sourceArabicSha256": "d7daa2da8f61d4f3c65847e93924113ec23530298626b09adb5e6500dc47d304"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-alim-ghayb-restore-min/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-114",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 1, 0],
+      "before": "«اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي وشر الشيطان وشركه».",
+      "beforeSha256": "f2ff332740c251e5c4690c81d59746a26393bdca926c599178d0324897886fd9",
+      "after": "«اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ».",
+      "sourceNoteId": "umrah-alim-ghayb-restore-min",
+      "sourceIds": ["tirmidhi:3392"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 128,
+        "before": "اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي وشر الشيطان وشركه",
+        "replacement": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ"
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-alim-ghayb-restore-min/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-114",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 2, 0],
+      "before": "[الترمذي وغيره، بإسناد صحيح].",
+      "beforeSha256": "2d66c0f41db04c5bc14de69490440ce08777f632c298caae6b8acc30c302b4f0",
+      "after": "[الترمذي ٣٣٩٢؛ قال الترمذي: حسن صحيح].",
+      "sourceNoteId": "umrah-alim-ghayb-restore-min",
+      "sourceIds": ["tirmidhi:3392"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3392",
+            "sourceArabicSha256": "f33b317a254db1fda4d69dab8c4b0b585a4c2e1e6139ae0d3638f2b181098a11"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-united-hearts-intact-abudawud/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [6, 1, 0],
+      "before": "«اللهم ألف بين قلوبنا، وأصلح ذات بيننا، واهدنا سبل السلام، ونجنا من الظلمات إلى النور، وجنبنا الفواحش ما ظهر منها وما بطن، وبارك لنا في أسماعنا، وأبصارنا، وقلوبنا، وأزواجنا، وذرياتنا، وتب علينا، إنك أنت التواب الرحيم، واجعلنا شاكرين لنعمك، مثنين بها عليك، قابلين لها، وأتممها علينا».",
+      "beforeSha256": "4cc1034deb563ac07581424a8285939f44cb31580e9b918c626df342b6a2e2f5",
+      "after": "«اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا وَاهْدِنَا سُبُلَ السَّلاَمِ وَنَجِّنَا مِنَ الظُّلُمَاتِ إِلَى النُّورِ وَجَنِّبْنَا الْفَوَاحِشَ مَا ظَهَرَ مِنْهَا وَمَا بَطَنَ وَبَارِكْ لَنَا فِي أَسْمَاعِنَا وَأَبْصَارِنَا وَقُلُوبِنَا وَأَزْوَاجِنَا وَذُرِّيَّاتِنَا وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ وَاجْعَلْنَا شَاكِرِينَ لِنِعْمَتِكَ مُثْنِينَ بِهَا قَابِلِيهَا وَأَتِمَّهَا عَلَيْنَا».",
+      "sourceNoteId": "umrah-united-hearts-intact-abudawud",
+      "sourceIds": ["abudawud:969"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 281,
+        "before": "اللهم ألف بين قلوبنا، وأصلح ذات بيننا، واهدنا سبل السلام، ونجنا من الظلمات إلى النور، وجنبنا الفواحش ما ظهر منها وما بطن، وبارك لنا في أسماعنا، وأبصارنا، وقلوبنا، وأزواجنا، وذرياتنا، وتب علينا، إنك أنت التواب الرحيم، واجعلنا شاكرين لنعمك، مثنين بها عليك، قابلين لها، وأتممها علينا",
+        "replacement": "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا وَاهْدِنَا سُبُلَ السَّلاَمِ وَنَجِّنَا مِنَ الظُّلُمَاتِ إِلَى النُّورِ وَجَنِّبْنَا الْفَوَاحِشَ مَا ظَهَرَ مِنْهَا وَمَا بَطَنَ وَبَارِكْ لَنَا فِي أَسْمَاعِنَا وَأَبْصَارِنَا وَقُلُوبِنَا وَأَزْوَاجِنَا وَذُرِّيَّاتِنَا وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ وَاجْعَلْنَا شَاكِرِينَ لِنِعْمَتِكَ مُثْنِينَ بِهَا قَابِلِيهَا وَأَتِمَّهَا عَلَيْنَا"
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-united-hearts-intact-abudawud/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [6, 2, 0],
+      "before": "[أبو داود وغيره، بإسناد صحيح].",
+      "beforeSha256": "45a7e95527fd3b912e3a25818e8d53546a055ecd6fc6c269d639645df57752fc",
+      "after": "[أبو داود ٩٦٩؛ صححه الألباني].",
+      "sourceNoteId": "umrah-united-hearts-intact-abudawud",
+      "sourceIds": ["abudawud:969"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "abudawud:969",
+            "sourceArabicSha256": "aa7a21895cbd61261b614bf21331a7ecdf31eb5b29acdd164d14d4ddbd9efe38"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-iqsim-intact-tirmidhi/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-111",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 1, 0],
+      "before": "«اللهم اقسم لنا من خشيتك ما تحول به بيننا وبين معاصيك، ومن طاعتك ما تبلغنا به جنتك، ومن اليقين ما تهون به علينا مصائب الدنيا، اللهم متعنا بأسماعنا وأبصارنا وقواتنا ما أحييتنا، واجعله الوارث منا، واجعل ثأرنا على من ظلمنا، وانصرنا على من عادانا، ولا تجعل مصيبتنا في ديننا، ولا تجعل الدنيا أكبر همنا، ولا مبلغ علمنا، ولا تسلط علينا من لا يرحمنا».",
+      "beforeSha256": "585a360ae94dfb6772649b1621150fa4479b281423daee1daf6aba662ab8e73f",
+      "after": "«اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا يَحُولُ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ وَمِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مُصِيبَاتِ الدُّنْيَا وَمَتِّعْنَا بِأَسْمَاعِنَا وَأَبْصَارِنَا وَقُوَّتِنَا مَا أَحْيَيْتَنَا وَاجْعَلْهُ الْوَارِثَ مِنَّا وَاجْعَلْ ثَأْرَنَا عَلَى مَنْ ظَلَمَنَا وَانْصُرْنَا عَلَى مَنْ عَادَانَا وَلاَ تَجْعَلْ مُصِيبَتَنَا فِي دِينِنَا وَلاَ تَجْعَلِ الدُّنْيَا أَكْبَرَ هَمِّنَا وَلاَ مَبْلَغَ عِلْمِنَا وَلاَ تُسَلِّطْ عَلَيْنَا مَنْ لاَ يَرْحَمُنَا».",
+      "sourceNoteId": "umrah-iqsim-intact-tirmidhi",
+      "sourceIds": ["tirmidhi:3502"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 341,
+        "before": "اللهم اقسم لنا من خشيتك ما تحول به بيننا وبين معاصيك، ومن طاعتك ما تبلغنا به جنتك، ومن اليقين ما تهون به علينا مصائب الدنيا، اللهم متعنا بأسماعنا وأبصارنا وقواتنا ما أحييتنا، واجعله الوارث منا، واجعل ثأرنا على من ظلمنا، وانصرنا على من عادانا، ولا تجعل مصيبتنا في ديننا، ولا تجعل الدنيا أكبر همنا، ولا مبلغ علمنا، ولا تسلط علينا من لا يرحمنا",
+        "replacement": "اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا يَحُولُ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ وَمِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مُصِيبَاتِ الدُّنْيَا وَمَتِّعْنَا بِأَسْمَاعِنَا وَأَبْصَارِنَا وَقُوَّتِنَا مَا أَحْيَيْتَنَا وَاجْعَلْهُ الْوَارِثَ مِنَّا وَاجْعَلْ ثَأْرَنَا عَلَى مَنْ ظَلَمَنَا وَانْصُرْنَا عَلَى مَنْ عَادَانَا وَلاَ تَجْعَلْ مُصِيبَتَنَا فِي دِينِنَا وَلاَ تَجْعَلِ الدُّنْيَا أَكْبَرَ هَمِّنَا وَلاَ مَبْلَغَ عِلْمِنَا وَلاَ تُسَلِّطْ عَلَيْنَا مَنْ لاَ يَرْحَمُنَا"
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-iqsim-intact-tirmidhi/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-111",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 2, 0],
+      "before": "[الترمذي وغيره، بإسناد حسن].",
+      "beforeSha256": "d7d95565ec91e9de42fe226605f5bc02f6bc652eee44e56a33ac3c9b1cb3d96f",
+      "after": "[الترمذي ٣٥٠٢؛ قال الترمذي: حسن غريب، وحكم دار السلام: صحيح].",
+      "sourceNoteId": "umrah-iqsim-intact-tirmidhi",
+      "sourceIds": ["tirmidhi:3502"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3502",
+            "sourceArabicSha256": "7de5a84babf44a7de37dfd954c97682dd7fda143b2c5ad2816ba0bb8041bb474"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-short-tahlil-bukhari/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-103",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [6, 2, 0],
+      "before": "[الترمذي، وهو حسن لغيره].",
+      "beforeSha256": "86fad29016860823a5ce85191c4dae4558d379c2b34579b4382b3eade445b295",
+      "after": "[البخاري ٣٢٩٣].",
+      "sourceNoteId": "umrah-short-tahlil-bukhari",
+      "sourceIds": ["bukhari:3293"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:3293",
+            "sourceArabicSha256": "d63396e80a760eb78fe8e23411b36601d60fef7ac6ec5f88dc9c59735f42d358"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-praise-requests-separate-dialogue/wording/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-103",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [7, 1, 0],
+      "before": "«لا إله إلا الله، وحده لا شريك له، الله أكبر كبيرًا، والحمد لله كثيرًا، وسبحان الله رب العالمين، لا حول ولا قوة إلا بالله العزيز الحكيم، اللهم اغفر لي، وارحمني، واهدني، وارزقني».",
+      "beforeSha256": "50f6963ef6bd364230edb920c699130f4dcf581e1a7114e676da95b8702dc347",
+      "after": "علّم النبي ﷺ الأعرابي ذكر الثناء: «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا سُبْحَانَ اللَّهِ رَبِّ الْعَالَمِينَ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ». ثم سأله الأعرابي عما يدعو به لنفسه، فقال: «اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي».",
+      "sourceNoteId": "praise-requests-separate-dialogue",
+      "sourceIds": ["muslim:2696"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "muslim:2696",
+            "sourceArabicSha256": "f434dcaa1bb8ee36647eb4c55d3cadde03ccb7ce076c93ed684d0c2fda4d9a99"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "muslim:2696",
+            "text": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا سُبْحَانَ اللَّهِ رَبِّ الْعَالَمِينَ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ"
+          },
+          {
+            "sourceId": "muslim:2696",
+            "text": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي"
+          }
+        ]
+      }
+    },
+    {
+      "id": "umrah-appendix-praise-requests-separate-dialogue/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-103",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [7, 2, 0],
+      "before": "[مسلم].",
+      "beforeSha256": "3f011e98ec1f123bdc0e03a83342619e7b7f1d89f0ad0fb25e1c5d15d061a5fc",
+      "after": "[مسلم ٢٦٩٦؛ جوابان يفصل بينهما سؤال الأعرابي].",
+      "sourceNoteId": "praise-requests-separate-dialogue",
+      "sourceIds": ["muslim:2696"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "muslim:2696",
+            "sourceArabicSha256": "f434dcaa1bb8ee36647eb4c55d3cadde03ccb7ce076c93ed684d0c2fda4d9a99"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-mukhtar-greatest-name-exact-tirmidhi-reference/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-104",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [1, 2, 0],
+      "before": "[أبو داود وغيره بسند حسن].",
+      "beforeSha256": "2a8f88c633451d58436e354be298405e998c92d6bc422e91fe9861bac11bd48e",
+      "after": "[اللفظ للترمذي ٣٤٧٥؛ قال: حسن غريب، وحكم دار السلام: صحيح. طريق أبي داود ١٤٩٣ مستقل دون الباء قبل أني أشهد].",
+      "sourceNoteId": "mukhtar-greatest-name-exact-tirmidhi-reference",
+      "sourceIds": ["tirmidhi:3475", "abudawud:1493"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3475",
+            "sourceArabicSha256": "c1b19d1782c1e674e2f36327b66b4b0b52aab7af5b7cf11bfa258756321c792e"
+          },
+          {
+            "sourceId": "abudawud:1493",
+            "sourceArabicSha256": "0c87d0260a3e2de6fe898339a0902edeedfffaf250bd428994d0f4ed16f4014f"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-greatest-name-intact-abu-dawud/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [3, 1, 0],
+      "before": "«اللهم إني أسألك بأن لك الحمد، لا إله إلا أنت، وحدك لا شريك لك، المنان، يا بديع السماوات والأرض، يا ذا الجلال والإكرام، يا حي يا قيوم، إني أسألك الجنة، وأعوذ بك من النار».",
+      "beforeSha256": "72b35e19375f3fb7b55909dd7b2693c8088aa3df559c61e66b686688b5c66099",
+      "after": "«اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لاَ إِلَهَ إِلاَّ أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَوَاتِ وَالأَرْضِ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ يَا حَىُّ يَا قَيُّومُ».",
+      "sourceNoteId": "greatest-name-intact-abu-dawud",
+      "sourceIds": ["abudawud:1495"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 169,
+        "before": "اللهم إني أسألك بأن لك الحمد، لا إله إلا أنت، وحدك لا شريك لك، المنان، يا بديع السماوات والأرض، يا ذا الجلال والإكرام، يا حي يا قيوم، إني أسألك الجنة، وأعوذ بك من النار",
+        "replacement": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لاَ إِلَهَ إِلاَّ أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَوَاتِ وَالأَرْضِ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ يَا حَىُّ يَا قَيُّومُ"
+      }
+    },
+    {
+      "id": "umrah-appendix-greatest-name-intact-abu-dawud/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-107",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [3, 2, 0],
+      "before": "[أحمد وغيره بسند صحيح].",
+      "beforeSha256": "97324667532683b241a54967d69a51d46bdf5857c159513f07dd643aaaaa6dcf",
+      "after": "[اللفظ المختار: أبو داود ١٤٩٥؛ صححه الألباني. لا تجمع زيادات الطرق على أنها نص واحد لهذا الطريق].",
+      "sourceNoteId": "greatest-name-intact-abu-dawud",
+      "sourceIds": ["abudawud:1495"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "abudawud:1495",
+            "sourceArabicSha256": "ee61bf3b7895b4240ee4e08d0248a2c2a98194b79a767a60887fb20d1b58013a"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-love-prayer-named-assessments/reading",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-111",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [3, 1, 0],
+      "before": "«اللهم ارزقني حبك، وحب من ينفعني حبه عندك، اللهم ما رزقتني مما أحب، فاجعله قوة لي فيما تحب، اللهم ما زويت عني مما أحب، فاجعله فراغًا لي فيما تحب».",
+      "beforeSha256": "05edba07784c9aceefcf32384bdb24f82392905f6553cb2f5b43091a63cfec76",
+      "after": "«اللَّهُمَّ ارْزُقْنِي حُبَّكَ وَحُبَّ مَنْ يَنْفَعُنِي حُبُّهُ عِنْدَكَ اللَّهُمَّ مَا رَزَقْتَنِي مِمَّا أُحِبُّ فَاجْعَلْهُ قُوَّةً لِي فِيمَا تُحِبُّ اللَّهُمَّ وَمَا زَوَيْتَ عَنِّي مِمَّا أُحِبُّ فَاجْعَلْهُ لِي فَرَاغًا فِيمَا تُحِبُّ».",
+      "sourceNoteId": "umrah-love-prayer-named-assessments",
+      "sourceIds": ["tirmidhi:3491"],
+      "sourceSpan": {
+        "start": 1,
+        "end": 144,
+        "before": "اللهم ارزقني حبك، وحب من ينفعني حبه عندك، اللهم ما رزقتني مما أحب، فاجعله قوة لي فيما تحب، اللهم ما زويت عني مما أحب، فاجعله فراغًا لي فيما تحب",
+        "replacement": "اللَّهُمَّ ارْزُقْنِي حُبَّكَ وَحُبَّ مَنْ يَنْفَعُنِي حُبُّهُ عِنْدَكَ اللَّهُمَّ مَا رَزَقْتَنِي مِمَّا أُحِبُّ فَاجْعَلْهُ قُوَّةً لِي فِيمَا تُحِبُّ اللَّهُمَّ وَمَا زَوَيْتَ عَنِّي مِمَّا أُحِبُّ فَاجْعَلْهُ لِي فَرَاغًا فِيمَا تُحِبُّ"
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-love-prayer-named-assessments/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-111",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [3, 2, 0],
+      "before": "[الترمذي، بإسناد حسن].",
+      "beforeSha256": "fcf346889cb2d3ed655bea7630f60eb90049296e196dbcad9c99e819120a9420",
+      "after": "[الترمذي ٣٤٩١؛ قال: حسن غريب، وحكم دار السلام المعروض: ضعيف].",
+      "sourceNoteId": "umrah-love-prayer-named-assessments",
+      "sourceIds": ["tirmidhi:3491"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3491",
+            "sourceArabicSha256": "7dc3dac50f07c077aecc658e694185215e3907222e61e4f545e79bde40cc5d78"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-hardship-refuge-narrator-caution/wording/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 1, 0],
+      "before": "«اللهم إني أعوذ بك من جهد البلاء، ودرك الشقاء، وسوء القضاء، وشماتة الأعداء».",
+      "beforeSha256": "ab75f38f561b78e3f1462db7c156c68727b4d3d6fe64603db61436cf5175fc3d",
+      "after": "دعاء بمعنى خبر التعوذ: اللهم إني أعوذ بك من جهد البلاء، ودرك الشقاء، وسوء القضاء، وشماتة الأعداء.",
+      "sourceNoteId": "hardship-refuge-narrator-caution",
+      "sourceIds": ["bukhari:6347"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:6347",
+            "sourceArabicSha256": "11a2b7f2bc1644901b644c6ad0d98d6bd3d3c7dfadb23f363822c992a9936b82"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-hardship-refuge-narrator-caution/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [2, 2, 0],
+      "before": "[البخاري ومسلم].",
+      "beforeSha256": "cf0531279746c625c094d3fd4ec94f3498611750fd1f38f6824ce61586904868",
+      "after": "[بمعنى خبر البخاري ٦٣٤٧، لا نقلًا حرفيًا. تحفظ ملاحظة سفيان عن زيادة إحدى الخصال الأربع].",
+      "sourceNoteId": "hardship-refuge-narrator-caution",
+      "sourceIds": ["bukhari:6347"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "bukhari:6347",
+            "sourceArabicSha256": "11a2b7f2bc1644901b644c6ad0d98d6bd3d3c7dfadb23f363822c992a9936b82"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-rushd-named-assessments/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 2, 0],
+      "before": "[أحمد وغيره، بإسناد صحيح].",
+      "beforeSha256": "293e3a06b4b016b35f0ceb4d93135d3a9a00477307d8196d3996b578d2938089",
+      "after": "[الترمذي ٣٤٨٣؛ قال: حسن غريب، وحكم دار السلام المعروض: ضعيف].",
+      "sourceNoteId": "umrah-rushd-named-assessments",
+      "sourceIds": ["tirmidhi:3483"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3483",
+            "sourceArabicSha256": "7ed30366d38e5d5582adc6f81b032648510e0ca67cd88c7134f378bdc434806e"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-knowledge-excerpt-named-assessments/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-112",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [5, 2, 0],
+      "before": "[الترمذي وغيره بسند صحيح].",
+      "beforeSha256": "5032e48ad20ae3c4c830bdd7f5f5d2883b5f9176ad4b878b4c3a304e3c62cc16",
+      "after": "[مقتطف من الترمذي ٣٥٩٩؛ قال: حسن غريب، وحكم دار السلام المعروض: ضعيف].",
+      "sourceNoteId": "umrah-knowledge-excerpt-named-assessments",
+      "sourceIds": ["tirmidhi:3599"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3599",
+            "sourceArabicSha256": "9c07243c2ec17ba8491f5322c3522edc7a58a24a24263c2708d02904f6924469"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-umrah-istighfar-named-assessments/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-117",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [4, 2, 0],
+      "before": "[الترمذي، بإسناد صحيح].",
+      "beforeSha256": "b7430427301199ecfc7f14a5c8f7f990ff74342e16c5f634edc2133d5ca64c3b",
+      "after": "[الترمذي ٣٥٧٧؛ وصفه الترمذي بالغريب، وحكم دار السلام المعروض: حسن].",
+      "sourceNoteId": "umrah-istighfar-named-assessments",
+      "sourceIds": ["tirmidhi:3577"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3577",
+            "sourceArabicSha256": "b49cc402f9f8c98222f2046567581ddbce5e7c3b7be2e8c6b5034445902144b0"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "umrah-appendix-ibn-masud-approved-personal-prayer/wording/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-115",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [5, 1, 0],
+      "before": "«اللهم إني أسألك إيمانًا لا يرتد، ونعيمًا لا ينفد، ومرافقة محمد ﷺ في أعلى جنة الخلد».",
+      "beforeSha256": "5683665d8e2f3e646228a2e3ce6f7ea53d267c70a39ffc45a8325a3774454260",
+      "after": "ومن دعاء عبد الله بن مسعود في الخبر: «اللهم إني أسألك إيمانا لا يرتد، ونعيما لا ينفد، ومرافقة نبينا محمد في أعلى جنة الخلد».",
+      "sourceNoteId": "ibn-masud-approved-personal-prayer",
+      "sourceIds": ["ibnhibban:7067"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "ibnhibban:7067",
+            "sourceArabicSha256": "433288649b10c0617a8b2956ad82ed1e481eddb859dfa76580025baf6afa9d41"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "ibnhibban:7067",
+            "text": "اللهم إني أسألك إيمانا لا يرتد، ونعيما لا ينفد، ومرافقة نبينا محمد في أعلى جنة الخلد"
+          }
+        ]
+      }
+    },
+    {
+      "id": "umrah-appendix-ibn-masud-approved-personal-prayer/citation",
+      "resourceId": "dalil-al-mutamir-full",
+      "unitId": "p-115",
+      "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+      "nodePath": [5, 2, 0],
+      "before": "[أحمد وغيره، بإسناد حسن].",
+      "beforeSha256": "2e4d602e888e09185d7ee3e6a23393276c833f3fe7e8e75e3157f2ad4721b6eb",
+      "after": "[ابن حبان ٧٠٦٧؛ دعاء لابن مسعود في سياق إقرار النبي ﷺ، لا دعاء قاله النبي نفسه].",
+      "sourceNoteId": "ibn-masud-approved-personal-prayer",
+      "sourceIds": ["ibnhibban:7067"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "ibnhibban:7067",
+            "sourceArabicSha256": "433288649b10c0617a8b2956ad82ed1e481eddb859dfa76580025baf6afa9d41"
+          }
+        ],
+        "quotationReadings": []
+      }
+    },
+    {
+      "id": "mukhtar-introduction-honoured-dua-narrator/citation",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-6",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 3, 9, 0],
+      "before": " وَعَنْهُ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ ﷺ: «لَيْسَ شَيْءٌ أَكْرَمَ عَلَى اللهِ تَعَالَى مِنَ الدُّعَاءِ». [حسن: الترمذي]. ",
+      "beforeSha256": "0d1b1bfb366bcc77b49d0f9821837c52257bac142df8a49a87bff50f0b48c98b",
+      "after": " وَعَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ ﷺ: «لَيْسَ شَيْءٌ أَكْرَمَ عَلَى اللَّهِ تَعَالَى مِنَ الدُّعَاءِ». [الترمذي ٣٣٧٠؛ قال: حسن غريب، وحكم دار السلام المعروض: ضعيف]. ",
+      "sourceNoteId": "mukhtar-introduction-honoured-dua-narrator",
+      "sourceIds": ["tirmidhi:3370"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "tirmidhi:3370",
+            "sourceArabicSha256": "22260e1d94bd8a7004e94838bf5ecf1a7c8280b1abc36f394ba3f9639da2380b"
+          }
+        ],
+        "quotationReadings": [
+          {
+            "sourceId": "tirmidhi:3370",
+            "text": "لَيْسَ شَيْءٌ أَكْرَمَ عَلَى اللَّهِ تَعَالَى مِنَ الدُّعَاءِ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mukhtar-safa-three-remembrances/citation",
+      "resourceId": "al-mukhtar",
+      "unitId": "p-62",
+      "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+      "nodePath": [4, 1, 9, 0],
+      "before": "ثُمَّ يَأْتِي بِالذِّكْرِ الْمُتَقَدِّمِ؛ مِنْ غَيْرِ دُعَاءٍ.",
+      "beforeSha256": "614018b2e24aac4d8a1ab0429026952c1b8230bbbe0d10eb7bfc7fb82ff39f63",
+      "after": "يُكَرَّرُ الذِّكْرُ الْمُتَقَدِّمُ ثَلَاثَ مَرَّاتٍ، وَيَكُونُ الدُّعَاءُ بَيْنَ ذَلِكَ، كَمَا فِي حَدِيثِ جَابِرٍ. [صحيح مسلم ١٢١٨أ].",
+      "sourceNoteId": "mukhtar-safa-three-remembrances",
+      "sourceIds": ["muslim:1218a"],
+      "editorialQualification": {
+        "sourceEvidence": [
+          {
+            "sourceId": "muslim:1218a",
+            "sourceArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26"
+          }
+        ],
+        "quotationReadings": []
       }
     }
   ]

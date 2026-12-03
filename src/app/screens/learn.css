@@ -3,6 +3,151 @@
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
+.learn-umrah-guide {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  margin-block: 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  color: var(--foreground);
+}
+.learn-umrah-guide summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  min-block-size: 44px;
+  list-style: none;
+}
+.learn-umrah-guide summary::-webkit-details-marker {
+  display: none;
+}
+.learn-umrah-guide .learn-stage-art {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex: none;
+  margin: 0;
+  color: var(--primary);
+}
+.learn-umrah-guide summary > span:first-of-type {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-inline-size: 0;
+}
+.learn-umrah-guide small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.learn-umrah-guide b {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.learn-guide-disclosure {
+  font-size: 1.5rem;
+}
+.learn-umrah-guide details[open] .learn-guide-disclosure {
+  transform: rotate(45deg);
+}
+.learn-umrah-guide nav {
+  border-block-start: 1px solid var(--border);
+  padding: 0.5rem;
+}
+.learn-umrah-guide ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.25rem;
+}
+.learn-umrah-guide a {
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+.learn-umrah-guide a > span {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.learn-umrah-guide a[aria-current] {
+  border-color: var(--primary);
+  background: var(--muted);
+  font-weight: 700;
+}
+.learn-umrah-guide a .learn-stage-art {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.learn-umrah-guide a:focus-visible,
+.learn-umrah-guide summary:focus-visible,
+.learn-umrah-references a:focus-visible,
+.learn-umrah-references summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.learn-umrah-references {
+  margin-block: 2rem 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+  font-family: var(--font-ui-arabic);
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.learn-umrah-references h3 {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0;
+}
+.learn-umrah-references a,
+.learn-umrah-references summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: 0.4rem;
+  color: var(--primary);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.learn-umrah-references a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.learn-umrah-references summary {
+  cursor: pointer;
+}
+.learn-umrah-references ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.learn-prose[data-book="dalil-al-mutamir-full"] .learn-recitation {
+  border-inline-start: 3px solid var(--border);
+  padding-inline-start: 1rem;
+}
+.learn-prose[data-book="dalil-al-mutamir-full"] .learn-recitation-label {
+  color: var(--muted-foreground);
+  font-size: 0.8em;
+}
+.learn-prose[data-book="dalil-al-mutamir-full"] .learn-recitation-reference {
+  font-size: 0.8em;
+  margin-block-start: 0.7rem;
+  color: var(--muted-foreground);
+}
 .learn-section-context {
   display: flex;
   align-items: center;
@@ -205,12 +350,14 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 }
 .learn-reader-navigation {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
   inline-size: 100%;
 }
 .learn-turn {
+  inline-size: min(100%, 7rem);
+  align-self: stretch;
   min-inline-size: 44px;
   min-block-size: 44px;
   block-size: auto;
@@ -219,6 +366,12 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 1.5;
+}
+.learn-turn-previous {
+  justify-self: start;
+}
+.learn-turn-next {
+  justify-self: end;
 }
 .learn-reader-position {
   min-inline-size: 0;
@@ -350,12 +503,65 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   text-align: end;
 }
 .learn-search-excerpt {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin-block-start: 0.5rem;
   font-weight: 400;
   font-size: 0.875em;
   line-height: 1.8;
   color: var(--muted-foreground);
+}
+.learn-page-jump {
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+.learn-page-jump summary {
+  min-block-size: 44px;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.learn-page-jump form {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-end: 0.5rem;
+}
+.learn-page-jump-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.learn-page-jump input {
+  flex: 1 1 4rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+.learn-page-jump p {
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+.learn-page-jump [role="alert"] {
+  color: var(--foreground);
+}
+.learn-page-jump :is(input, summary):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+.learn-prose [data-reading-target] {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--primary) 8%, var(--reading-canvas));
 }
 .learn-radio {
   min-inline-size: 0;
@@ -410,6 +616,30 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 .learn-prose ul,
 .learn-prose ol {
   margin-block: 0.75rem;
+}
+.book-section-ornament {
+  display: block;
+  inline-size: 6rem;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-block-end: 0.5rem;
+  color: var(--primary);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.learn-prose[data-book="dalil-al-mutamir-full"] > style + h2 > .book-section-ornament,
+.learn-prose[data-book="dalil-al-mutamir-full"] > style + div > h2:first-child > .book-section-ornament {
+  display: none;
+}
+.learn-prose .learn-cover .book-section-ornament {
+  margin-inline: auto;
+}
+@media (forced-colors: active) {
+  .book-section-ornament {
+    display: none;
+  }
 }
 .learn-prose ul,
 .learn-prose ol {
@@ -489,8 +719,67 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 .learn-prose .learn-cover {
   text-align: center;
 }
+.learn-cover-artwork {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-block-size: 24rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+.learn-prose .learn-cover-artwork > img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.learn-cover-copy {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+html[data-app-material-resolved="glass"] .learn-cover-copy {
+  inline-size: 100%;
+  background: var(--on-media-surface);
+  color: var(--on-media);
+}
+@media (forced-colors: active) {
+  .learn-cover-artwork > img {
+    display: none;
+  }
+}
 .learn-prose .learn-title {
   font-weight: 700;
+}
+.learn-prose:is([data-book="al-mukhtar"], [data-book="al-wird-an-nabawi"])[data-book-page="cover"] {
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border-block: 1px solid var(--border-control);
+  text-align: center;
+}
+.learn-prose[data-book-page="cover"] .book-section-ornament {
+  margin-inline: auto;
+}
+.learn-prose[data-book-page="cover"] h2 {
+  font-size: 1.5em;
+  margin-block: 1.5rem;
+}
+.learn-prose[data-book-page="cover"] .learn-note {
+  text-align: start;
+  font-size: 0.85em;
+}
+.learn-prose:is([data-book="al-mukhtar"], [data-book="al-wird-an-nabawi"]) h2:not(.learn-title) {
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
 }
 .learn-prose[lang="en"] {
   font-family: var(--font-ui-arabic);
@@ -527,6 +816,49 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   }
 }
 @container learning-reader (max-width: 30rem) {
+  .learn-umrah-guide {
+    margin-block-end: 0.75rem;
+  }
+  .learn-umrah-guide summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 6px 12px;
+  }
+  .learn-umrah-guide summary > .learn-stage-art {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+  .learn-umrah-guide summary > span:first-of-type {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .learn-umrah-guide summary small {
+    display: none;
+  }
+  .learn-umrah-guide summary b {
+    line-height: 1.5;
+  }
+  .learn-umrah-guide .learn-guide-disclosure {
+    line-height: 1;
+  }
+  .learn-umrah-guide nav {
+    max-block-size: min(40dvh, 20rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .learn-prose[data-book][data-book-page="cover"] {
+    padding: min(0.5rem, 2vw);
+  }
+  .learn-cover-artwork,
+  .learn-cover-copy {
+    padding: 0;
+  }
+  .learn-cover-artwork {
+    min-block-size: 0;
+  }
+  .learn-prose[data-book-page="cover"] .learn-note {
+    padding-inline: min(1rem, 4vw);
+  }
   .learn-prose .learn-panel {
     padding: 0;
     border: 0;
@@ -538,6 +870,29 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   }
 }
 @container learning-reader (max-width: 18rem) {
+  .learn-umrah-guide summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .learn-umrah-guide summary > .learn-stage-art {
+    display: none;
+  }
+  .learn-reader-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learn-reader-location {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .learn-turn {
+    grid-row: 2;
+    flex-wrap: wrap;
+    align-self: stretch;
+    padding-inline: 4px;
+  }
+  .learn-turn > span {
+    flex-basis: 100%;
+    order: 1;
+  }
   .learn-reader-header {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
@@ -765,17 +1120,5 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   .learn-reader-title h1 {
     font-size: 1rem;
     line-height: 1.6;
-  }
-  .learn-turn-previous {
-    inline-size: 44px;
-    padding: 0;
-  }
-  .learn-turn-previous > span {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }

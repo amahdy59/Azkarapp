@@ -1,4 +1,5 @@
 import { gunzipSync } from "node:zlib";
+import { TextDecoder } from "node:util";
 import { expect, it } from "vitest";
 import { packLearningEditorialData } from "./pack-learning-editorial-data.mjs";
 import { decodeLearningEditorialData } from "../src/app/learning/editorialCodec.ts";
@@ -52,7 +53,7 @@ it("rejects missing resource/note bindings instead of silently dropping evidence
 it("rejects truncated, invalid or unknown binary alphabets before parsing corrections", () => {
   const bytes = new Uint8Array(gunzipSync(packLearningEditorialData(fixture())));
   const invalidHeader = bytes.slice();
-  invalidHeader[3] = 2;
+  invalidHeader[3] = 3;
   expect(() => decodeLearningEditorialData(invalidHeader)).toThrow("Invalid editorial asset");
   expect(() => decodeLearningEditorialData(bytes.subarray(0, 5))).toThrow("Invalid editorial asset");
   const truncated = bytes.slice();
@@ -62,7 +63,22 @@ it("rejects truncated, invalid or unknown binary alphabets before parsing correc
   const invalidCharacter = bytes.slice();
   invalidCharacter[invalidCharacter.length - 1] = 255;
   expect(() => decodeLearningEditorialData(invalidCharacter)).toThrow("Invalid editorial character");
-  expect(() => decodeLearningEditorialData(new Uint8Array([65, 90, 69, 1, 0, 2, 97, 97, 0]))).toThrow(
+  expect(() => decodeLearningEditorialData(new Uint8Array([65, 90, 69, 2, 0, 2, 97, 97, 0]))).toThrow(
     "Invalid editorial alphabet",
   );
+});
+
+it("rejects a missing note value in any metadata column", () => {
+  const bytes = new Uint8Array(gunzipSync(packLearningEditorialData(fixture())));
+  const end = 6 + new DataView(bytes.buffer).getUint16(4);
+  const alphabet = [...new TextDecoder().decode(bytes.subarray(6, end))];
+  const json = Array.from(bytes.subarray(end), (index) => alphabet[index]).join("");
+  for (let column = 0; column < 7; column++) {
+    const data = JSON.parse(json);
+    data[1][column] = [];
+    const body = [...JSON.stringify(data)].map((character) => alphabet.indexOf(character));
+    expect(body.every((index) => index >= 0)).toBe(true);
+    const invalid = new Uint8Array([...bytes.subarray(0, end), ...body]);
+    expect(() => decodeLearningEditorialData(invalid)).toThrow("Invalid editorial asset");
+  }
 });

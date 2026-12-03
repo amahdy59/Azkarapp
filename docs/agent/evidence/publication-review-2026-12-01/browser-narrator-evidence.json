@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "scope": "Final narrator correction: both repeated readings, Arabic/English, source-note dialog, 320px enlarged layout and axe. Earlier 94-case run is a separately bound preceding snapshot.",
+  "stats": {
+    "startTime": "2026-12-02T04:44:36.571Z",
+    "duration": 28518.911,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "inputs": [
+    {
+      "file": "src/app/learning/catalogue.json",
+      "sha256": "294d17b109ac3763e5e6599d8d7c5301555d53cc12ace95000bc149d35292f87"
+    },
+    {
+      "file": "src/app/learning/editorialData.runtime.bin",
+      "sha256": "e0d2a91ea73f23e654313d3bccf13e6894463786c32a726b7a85ee8e59b7951c"
+    },
+    {
+      "file": "src/app/learning/editorialCodec.ts",
+      "sha256": "d4e715f28d11066f6627889a0bd073081cd64286799a6e83c65099aaa1902ea0"
+    },
+    {
+      "file": "docs/learning/source-editions/english-source-runtime.json",
+      "sha256": "9f4e0b17442affb92bc8614893728f1af82ecfc66db853a9fe32c07bef03c961"
+    },
+    {
+      "file": "e2e/book-review-release.spec.ts",
+      "sha256": "d8898e94c2919b429d2e656e80283cf2b6d4a05811705e9760e07b1068c6a364"
+    }
+  ],
+  "cases": [
+    {
+      "title": "@cross-browser Abu Dawud 873 narrator stays correct in both repeated readings and languages",
+      "project": "desktop-chromium",
+      "status": "passed"
+    },
+    {
+      "title": "@cross-browser Abu Dawud 873 narrator stays correct in both repeated readings and languages",
+      "project": "desktop-firefox-smoke",
+      "status": "passed"
+    },
+    {
+      "title": "@cross-browser Abu Dawud 873 narrator stays correct in both repeated readings and languages",
+      "project": "mobile-webkit-smoke",
+      "status": "passed"
+    }
+  ],
+  "images": [
+    {
+      "file": "native-narrator-english-chromium.png",
+      "sha256": "3886062b58ac1c40b2628a6eac7ee7f69fcf9b467005f1bb98b1563ddc504553"
+    },
+    {
+      "file": "native-narrator-source-note-chromium.png",
+      "sha256": "fa7b7263be482eb5cd7656d1fd57bcae56f0de8c291a42e86795b5116621c0b2"
+    },
+    {
+      "file": "native-narrator-english-firefox.png",
+      "sha256": "5368771441abe3f34c2db459c60fe6444d6cd653c1b7ac1ce0755ad25e1b3a99"
+    },
+    {
+      "file": "native-narrator-source-note-firefox.png",
+      "sha256": "2124a26b90745f46c2e0574dae341b5fc92bdcc267a3d276f64face4bdf8b905"
+    },
+    {
+      "file": "native-narrator-english-webkit.png",
+      "sha256": "28d04d24c7cc123421943821913e3c97850439ed69a6beb399af8fab7b6af575"
+    },
+    {
+      "file": "native-narrator-source-note-webkit.png",
+      "sha256": "fa3cdd4ac9d1a2201dd385932724d945dcff45c1ee69dca4f569f26ed22e600e"
+    }
+  ]
+}

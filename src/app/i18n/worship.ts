@@ -5,6 +5,8 @@ import { worshipAvailabilityAr, worshipAvailabilityEn } from "./worshipAvailabil
 const en = {
   ...worshipAvailabilityEn,
   imageView: "Illustration view",
+  otherViews: "Views for this instruction",
+  imageNumber: "View {current} of {total}",
   textOnly: "Follow the complete written step below. A suitable illustration is not available yet.",
   fullImage: "Full image",
   detailImage: "Look at the detail",
@@ -68,6 +70,8 @@ const en = {
 const ar: Record<keyof typeof en, string> = {
   ...worshipAvailabilityAr,
   imageView: "عرض الصورة",
+  otherViews: "صور هذه الخطوة",
+  imageNumber: "الصورة {current} من {total}",
   fullImage: "الصورة كاملة",
   detailImage: "شاهد التفصيل",
   imageLoading: "جارٍ تجهيز الصورة…",

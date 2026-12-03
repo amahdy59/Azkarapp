@@ -1,6 +1,11 @@
 import data from "./catalogue.json";
-import fullUmrah from "../../../docs/learning/source-editions/umrah-full-runtime.json";
+import {
+  pack as fullUmrahPack,
+  images as fullUmrahImages,
+} from "../../../docs/learning/source-editions/umrah-full-runtime.json";
 import sourceEnglish from "../../../docs/learning/source-editions/english-source-runtime.json";
+import { pack as umrahCurrentReaderPack } from "../../../docs/learning/source-editions/umrah-current-reader.json";
+import umrahCurrentPdfs from "../../../docs/learning/source-editions/umrah-current-pdfs.json";
 import { learningT } from "../i18n/learning";
 import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId, LearningLanguage, LearningAsset } from "./types";
@@ -20,13 +25,12 @@ const fullResource = {
   id: "dalil-al-mutamir-full",
   kind: "book",
   language: "ar",
-  status: "draft-for-review",
-  pack: fullSourceAsset(fullUmrah.pack),
-  images: fullUmrah.images.map(fullSourceAsset),
+  pack: fullSourceAsset(fullUmrahPack),
+  images: fullUmrahImages.map(fullSourceAsset),
   pdfs: {
-    light: fullSourceAsset(fullUmrah.pdfs.light),
-    dark: fullSourceAsset(fullUmrah.pdfs.dark),
-    navy: fullSourceAsset(fullUmrah.pdfs.navy),
+    light: fullSourceAsset(umrahCurrentPdfs.ar.light),
+    dark: fullSourceAsset(umrahCurrentPdfs.ar.dark),
+    navy: fullSourceAsset(umrahCurrentPdfs.ar.navy),
   },
 } as const;
 
@@ -52,14 +56,18 @@ export function allLearningEditions(language: AppLanguage): LearningResource[] {
     title: item.title,
     author: item.author,
     language: "en",
-    status: "draft-for-review",
-    reviewOnly: true,
-    pack: fullSourceAsset(item.pack),
-    images: (item.id === "dalil-al-mutamir-full" ? fullUmrah.images : item.images).map(fullSourceAsset),
+    status: item.id === "dalil-al-mutamir-full" ? undefined : "draft-for-review",
+    reviewOnly: item.id === "dalil-al-mutamir-full" ? undefined : true,
+    pack: fullSourceAsset(item.id === "dalil-al-mutamir-full" ? umrahCurrentReaderPack : item.pack),
+    previousPacks:
+      item.id === "dalil-al-mutamir-full" && item.pack[0] !== umrahCurrentReaderPack[0]
+        ? [fullSourceAsset(item.pack)]
+        : undefined,
+    images: (item.id === "dalil-al-mutamir-full" ? fullUmrahImages : item.images).map(fullSourceAsset),
     pdfs: {
-      light: fullSourceAsset(item.pdfs.light),
-      dark: fullSourceAsset(item.pdfs.dark),
-      navy: fullSourceAsset(item.pdfs.navy),
+      light: fullSourceAsset(item.id === "dalil-al-mutamir-full" ? umrahCurrentPdfs.en.light : item.pdfs.light),
+      dark: fullSourceAsset(item.id === "dalil-al-mutamir-full" ? umrahCurrentPdfs.en.dark : item.pdfs.dark),
+      navy: fullSourceAsset(item.id === "dalil-al-mutamir-full" ? umrahCurrentPdfs.en.navy : item.pdfs.navy),
     },
   }));
   return [data[0]!, fullResource, ...data.slice(1), ...english].map((item) => ({
@@ -67,7 +75,7 @@ export function allLearningEditions(language: AppLanguage): LearningResource[] {
     id: item.id as LearningResourceId,
     kind: "book" as const,
     language: item.language as LearningLanguage,
-    status: "status" in item ? ("draft-for-review" as const) : undefined,
+    status: "status" in item && item.status ? ("draft-for-review" as const) : undefined,
     reviewOnly: "reviewOnly" in item && item.reviewOnly ? (true as const) : undefined,
     title: "title" in item ? String(item.title) : learningT(language, `${labels[item.id as LearningResourceId]}Title`),
     author:
@@ -115,10 +123,10 @@ export function resolveLearningResource(
 
 export function learningEditionNotice(language: AppLanguage, resource: LearningResource, detail = false) {
   const key =
-    resource.language === "en" && resource.id !== "dalil-al-mutamir"
-      ? "sourceEnglish"
-      : resource.id === "dalil-al-mutamir-full"
-        ? "fullUmrahReview"
+    resource.id === "dalil-al-mutamir-full"
+      ? "fullUmrahReview"
+      : resource.language === "en" && resource.id !== "dalil-al-mutamir"
+        ? "sourceEnglish"
         : resource.status === "draft-for-review"
           ? resource.language === "en" && resource.id === "dalil-al-mutamir"
             ? "englishDraft"

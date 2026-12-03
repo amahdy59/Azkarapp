@@ -1,4 +1,4 @@
-/* global document */
+/* global document, getComputedStyle */
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -111,7 +111,15 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
       source = candidates[index];
     }
     if (!source) throw Error(`Missing exact DOM target ${unitId}/${nodePath}`);
-    replacements.push({ source, text: textOf(next), unitId, noteIndex, nodePath });
+    const element = source.nodeType === 3 ? source.parentElement : source;
+    replacements.push({
+      source,
+      text: textOf(next),
+      unitId,
+      noteIndex,
+      nodePath,
+      readingCard: element.closest(".dua-card"),
+    });
   }
   // Resolve every target first; no partial continuation is exported on a stale binding.
   for (const { source, text } of replacements) {
@@ -123,6 +131,16 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
     } else {
       source.textContent = publicationReadingText(text);
       source.classList.add("source-corrected-reading");
+    }
+  }
+  const { planReadingCallouts } = loadTypeScriptModule("src/app/learning/readingCallouts.ts");
+  for (const unit of extracted.units) {
+    for (const { note, anchor, before } of planReadingCallouts(unit.nodes)) {
+      const noteElement = objectSources.get(note);
+      const anchorElement = objectSources.get(anchor);
+      if (!noteElement || !anchorElement) throw Error("Missing publication callout anchor");
+      if (before) anchorElement.before(noteElement);
+      else anchorElement.after(noteElement);
     }
   }
   for (const reading of document.querySelectorAll(".source-corrected-reading")) {
@@ -156,6 +174,22 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
   const notes = editorial.notes.filter((n) =>
     n.bindings.some((b) => b.resourceId === resource.id && b.packSha256 === resource.pack.sha256),
   );
+  const cardNumbers = new Map(),
+    lastCards = new Map();
+  let currentNumber;
+  for (const card of document.querySelectorAll(".dua-card")) {
+    currentNumber = card.dataset.recitationNumber ?? currentNumber;
+    if (currentNumber) {
+      cardNumbers.set(card, currentNumber);
+      lastCards.set(currentNumber, card);
+    }
+  }
+  const placedCards = new Map(),
+    insertionTails = new Map();
+  const firstNumberedCard = document.querySelector(".dua-card[data-recitation-number]");
+  const introductionCards = [...document.querySelectorAll(".dua-card")].filter(
+    (card) => firstNumberedCard && card.compareDocumentPosition(firstNumberedCard) & 4,
+  );
   for (const unit of extracted.units) {
     const bound = notes.filter((n) =>
       n.bindings.some(
@@ -172,12 +206,54 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
             ?.querySelector(".book-flow");
     if (!host) throw Error("Missing source-note export host");
     for (const n of bound) {
-      const aside = document.createElement("aside");
-      aside.className = "source-note corrected-source-references";
-      aside.setAttribute("data-corrected-unit", unit.id);
-      aside.setAttribute("data-source-note", n.id);
-      aside.innerHTML = `<h3>${escape(n.title.ar)} · توثيق الطبعة الرقمية</h3><p>${escape(n.explanation.ar)}</p><p>${n.references.map((r) => `<a href="${escape(r.url)}">${escape(r.collection.ar)} <bdi dir="ltr">${escape(r.number)}</bdi></a>`).join("؛ ")}</p>`;
-      host.append(aside);
+      const boundPages = new Set(
+        n.bindings.filter((b) => b.resourceId === resource.id).map((b) => Number(b.unitId.slice(2))),
+      );
+      if (resource.id !== "al-mukhtar" && boundPages.has(unit.sourcePage + 1)) continue;
+      const continuationAnchor =
+        resource.id !== "al-mukhtar" && boundPages.has(unit.sourcePage - 1) ? host.querySelector("p") : null;
+      const cards = [
+        ...new Set(
+          replacements
+            .filter(
+              (r) =>
+                (resource.id === "al-mukhtar" || r.unitId === unit.id) &&
+                editorial.notes[r.noteIndex].id === n.id &&
+                r.readingCard,
+            )
+            .map((r) => lastCards.get(cardNumbers.get(r.readingCard))),
+        ),
+      ].filter(Boolean);
+      const introductionAnchor =
+        resource.id === "al-mukhtar" &&
+        firstNumberedCard &&
+        unit.sourcePage < Number(firstNumberedCard.closest(".page").dataset.sourcePage)
+          ? introductionCards.at(-1)
+          : null;
+      const targets = cards.length ? cards : [introductionAnchor ?? host];
+      for (const target of targets) {
+        if (cards.length && placedCards.get(target)?.has(n.id)) continue;
+        const aside = document.createElement("aside");
+        aside.className = "source-note corrected-source-references";
+        aside.setAttribute("data-corrected-unit", unit.id);
+        aside.setAttribute("data-source-note", n.id);
+        aside.innerHTML = `<h3>${escape(n.title.ar)} · توثيق الطبعة الرقمية</h3><p>${escape(n.explanation.ar)}</p><p>${n.references.map((r) => `<a href="${escape(r.url)}">${escape(r.collection.ar)} <bdi dir="ltr">${escape(r.number)}</bdi></a>`).join("؛ ")}</p>`;
+        if (cards.length) {
+          const tail = insertionTails.get(target) ?? target;
+          tail.after(aside);
+          insertionTails.set(target, aside);
+          if (!placedCards.has(target)) placedCards.set(target, new Set());
+          placedCards.get(target).add(n.id);
+        } else if (introductionAnchor) {
+          const tail = insertionTails.get(target) ?? target;
+          tail.after(aside);
+          insertionTails.set(target, aside);
+        } else if (continuationAnchor) {
+          const tail = insertionTails.get(continuationAnchor) ?? continuationAnchor;
+          tail.after(aside);
+          insertionTails.set(continuationAnchor, aside);
+        } else host.append(aside);
+      }
     }
   }
   for (const script of document.querySelectorAll("script")) script.remove();
@@ -202,6 +278,7 @@ export async function buildCorrectedArabicPdfs() {
   try {
     for (const resource of arabicPdfResources()) {
       const pdfs = {};
+      const coverLegibility = [];
       let evidence;
       for (const theme of ["light", "dark", "navy"]) {
         const result = await correctedArabicDocument(resource, theme);
@@ -213,6 +290,39 @@ export async function buildCorrectedArabicPdfs() {
         await page.emulateMedia({ media: "print" });
         await page.goto(pathToFileURL(htmlFile).href);
         await page.evaluate(() => globalThis.document.fonts.ready);
+        if (resource.id === "al-mukhtar" || resource.id === "al-wird-an-nabawi") {
+          const cover = await page.evaluate(() => {
+            const surface = document.querySelector(".book-cover");
+            if (!surface) throw Error("Missing book cover");
+            const luminance = (color) => {
+              const channels = color
+                .match(/[\d.]+/g)
+                .slice(0, 3)
+                .map(Number)
+                .map((value) => {
+                  const channel = value / 255;
+                  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+                });
+              return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+            };
+            const background = luminance(getComputedStyle(surface).backgroundColor);
+            const labels = [...surface.querySelectorAll(".source-note-meta")].map((label) => {
+              const style = getComputedStyle(label);
+              const foreground = luminance(style.color);
+              return {
+                contrast: (Math.max(background, foreground) + 0.05) / (Math.min(background, foreground) + 0.05),
+                fontSizePx: parseFloat(style.fontSize),
+              };
+            });
+            if (!labels.length || labels.some((label) => label.contrast < 4.5 || label.fontSizePx < 13.3))
+              throw Error("Book cover attribution is not legible");
+            return {
+              minimumContrast: Math.min(...labels.map((label) => label.contrast)),
+              minimumFontSizePx: Math.min(...labels.map((label) => label.fontSizePx)),
+            };
+          });
+          coverLegibility.push({ theme, ...cover });
+        }
         if (resource.id !== "dalil-al-mutamir-full") {
           // Recombine existing continuations before pagination so longer corrected readings flow naturally.
           await page.evaluate(() => {
@@ -279,6 +389,7 @@ export async function buildCorrectedArabicPdfs() {
         packSha256: evidence.packSha256,
         corrections: evidence.corrections,
         sourceNotes: evidence.sourceNotes,
+        ...(coverLegibility.length ? { coverLegibility } : {}),
         pdfs,
       });
     }
@@ -290,6 +401,7 @@ export async function buildCorrectedArabicPdfs() {
     "src/app/learning/readingCorrections.json",
     "src/app/learning/editorialData.runtime.bin",
     "scripts/build-corrected-arabic-pdfs.mjs",
+    "src/app/learning/readingCallouts.ts",
     "scripts/pack-learning-books.mjs",
     "scripts/pack-umrah-source-edition.mjs",
     "docs/external-sources/corrected-publication.css",

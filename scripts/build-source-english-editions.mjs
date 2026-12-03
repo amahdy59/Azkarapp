@@ -86,6 +86,13 @@ export async function buildSourceEnglishEditions() {
   }
   const inputPaths = [
     "scripts/source-english-editions.mjs",
+    "docs/learning/source-editions/english-reading-corrections.json",
+    "src/app/learning/readingCorrections.json",
+    "src/app/learning/sourceNotes.json",
+    "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
+    "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+    "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+    "docs/learning/audit/original-source-excerpts-2026-11-30.json",
     "scripts/build-source-english-editions.mjs",
     "scripts/validate-original-english-drafts.mjs",
     "scripts/validate-full-umrah-english.mjs",

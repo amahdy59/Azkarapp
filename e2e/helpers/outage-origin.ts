@@ -4,13 +4,14 @@ import type { AddressInfo } from "node:net";
 /** Stop a test-owned origin to prove cache fallback without disturbing parallel tests.
  * The contextual-reminder spec uses this pattern too: microsoft/playwright#42775.
  */
-export async function startOutageOrigin(upstream: string) {
+export async function startOutageOrigin(upstream: string, options: { localScriptsOnly?: boolean } = {}) {
   const server = createServer(async (request, response) => {
     try {
       const result = await fetch(new URL(request.url ?? "/", upstream));
       response.writeHead(result.status, {
         "Content-Type": result.headers.get("content-type") ?? "application/octet-stream",
         "Cache-Control": "no-store",
+        ...(options.localScriptsOnly ? { "Content-Security-Policy": "script-src 'self' 'unsafe-inline'" } : {}),
       });
       response.end(Buffer.from(await result.arrayBuffer()));
     } catch {

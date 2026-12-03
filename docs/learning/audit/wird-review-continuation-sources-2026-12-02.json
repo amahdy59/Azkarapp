@@ -1,0 +1,629 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "status": "audit-only-source-acquisition-not-runtime-acceptance",
+  "method": "Directly opened primary report displays; retain complete Arabic chain, route identity and named assessment separately. A matching report does not validate every printed joint attribution, commentary or teaching claim. No new source is installed in runtime content by this register.",
+  "records": [
+    {
+      "id": "nasai-kubra:10406",
+      "url": "https://dorar.net/h/my2xm5Uu/osoul",
+      "reference": "Sunan al-Nasai al-Kubra 10406, displayed 6/147",
+      "arabicWithChain": "10406- أخبرنا معاوية بن صالح حدثنا منصور وهو بن أبي مزاحم حدثنا أبو المحياة يحيى بن يعلى عن منصور عن مالك بن الحارث عن أبي زرعة بن عمرو بن جرير البجلي عن أبي هريرة قال قال رسول الله صلى الله عليه و سلم: إذا أصبح أحدكم فليقل أصبحت أثني عليك حمدا وأشهد أن لا إله إلا الله ثلاثا وإذا أمسى فليقل مثل ذلك.",
+      "assessment": "Dorar separately displays al-Wadii, al-Sahih al-Musnad 1304: Hasan.",
+      "provenance": "Exact numbered primary-root report; named grade is a separate secondary display.",
+      "arabicSha256": "59f576d4f1483d06da6f269c289729f6aa5270338b21729497259b47b93a1b8e"
+    },
+    {
+      "id": "bazzar:1911",
+      "url": "https://islamweb.org/ar/library/content/72/1738/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A8%D9%86-%D9%8A%D8%B2%D9%8A%D8%AF-%D8%B9%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87",
+      "reference": "Al-Bahr al-Zakhkhar / Musnad al-Bazzar 1911, 5/292",
+      "arabicWithChain": "1911 - حَدَّثَنَا بِشْرُ بْنُ آدَمَ ، قَالَ: نا الْحُسَيْنُ بْنُ عَلِيٍّ الْجُعْفِيُّ ، قَالَ: نا زَائِدَةُ ، عَنِ الْحَسَنِ بْنِ عُبَيْدِ اللَّهِ ، عَنْ إِبْرَاهِيمَ ، عَنْ عَبْدِ الرَّحْمَنِ بْنِ يَزِيدَ ، عَنْ عَبْدِ اللَّهِ قَالَ : كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَصْبَحَ قَالَ: \" أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَكَلِمَةِ الْإِخْلَاصِ، وَمِلَّةِ أَبِينَا إِبْرَاهِيمَ مُخْلِصِينَ لَهُ الدِّينَ \" ، وَإِذَا أَمْسَى قَالَ مِثْلَ ذَلِكَ . وَقَالَ الْحَسَنُ بْنُ عُبَيْدِ اللَّهِ : وَحَدَّثَنِي زُبَيْدٌ ، عَنْ مُحَمَّدِ بْنِ عَبْدِ الرَّحْمَنِ بْنِ يَزِيدَ ، عَنْ أَبِيهِ ، عَنْ عَبْدِ اللَّهِ ، عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",
+      "assessment": null,
+      "provenance": "Read numbered primary text; duplicate unvocalized webpage paragraph omitted; injected navigation links and page marker removed. The second chain is retained.",
+      "arabicSha256": "24a56588deeb6e85d80baa52af65a7140a1c2a0efb18d841eeecc3dfdf7e7c40"
+    },
+    {
+      "id": "ahmad:15363",
+      "url": "https://ablibrary.net/book_content/b/13305/79?lang=ar",
+      "reference": "Musnad Ahmad, al-Risalah edition, 15363, 24/79",
+      "arabicWithChain": "15363 - حَدَّثَنَا وَكِيعٌ ، عَنْ سُفْيَانَ ، عَنْ سَلَمَةَ ، عَنْ عَبْدِ اللَّهِ بْنِ عَبْدِ الرَّحْمَنِ بْنِ أَبْزَى ، عَنْ أَبِيهِ : أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ يَقُولُ إِذَا أَصْبَحَ ، وَإِذَا أَمْسَى : \" أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا ، وَمَا كَانَ مِنَ الْمُشْرِكِينَ \" .",
+      "assessment": "Edition editors: report sahih, this chain hasan. The following page 24/80 calls Waki’s evening addition an accepted trustworthy-narrator addition.",
+      "provenance": "Read the numbered primary report and its own editorial footnotes in the successful direct display; footnote markers 2/3 removed from the narration line. Distinct from 15360 and 15364. A later repeat request returned HTTP 500, which does not invalidate the earlier retrieved display or prove absence.",
+      "arabicSha256": "8a5b6a8b07676a6c106da8a24c997e35c21c9178573128b78fdedff86ab74a56"
+    },
+    {
+      "id": "bukhari:7044",
+      "url": "https://sunnah.com/bukhari:7044",
+      "reference": "Reference  |  : Sahih al-Bukhari 7044",
+      "arabicWithChain": "حَدَّثَنَا سَعِيدُ بْنُ الرَّبِيعِ، حَدَّثَنَا شُعْبَةُ، عَنْ عَبْدِ رَبِّهِ بْنِ سَعِيدٍ، قَالَ سَمِعْتُ أَبَا سَلَمَةَ، يَقُولُ لَقَدْ كُنْتُ أَرَى الرُّؤْيَا فَتُمْرِضُنِي حَتَّى سَمِعْتُ أَبَا قَتَادَةَ يَقُولُ وَأَنَا كُنْتُ لأَرَى الرُّؤْيَا تُمْرِضُنِي، حَتَّى سَمِعْتُ النَّبِيَّ صلى الله عليه وسلم يَقُولُ ‏\"‏ الرُّؤْيَا الْحَسَنَةُ مِنَ اللَّهِ، فَإِذَا رَأَى أَحَدُكُمْ مَا يُحِبُّ فَلاَ يُحَدِّثْ بِهِ إِلاَّ مَنْ يُحِبُّ، وَإِذَا رَأَى مَا يَكْرَهُ فَلْيَتَعَوَّذْ بِاللَّهِ مِنْ شَرِّهَا، وَمِنْ شَرِّ الشَّيْطَانِ وَلْيَتْفِلْ ثَلاَثًا وَلاَ يُحَدِّثْ بِهَا أَحَدًا فَإِنَّهَا لَنْ تَضُرَّهُ ‏\"‏‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "9030684b29a04aa6312b2f9d0ed44cfc12ad6bfdd7e7aa91b4a23af51d56cfb7"
+    },
+    {
+      "id": "muslim:2261f",
+      "url": "https://sunnah.com/muslim:2261f",
+      "reference": "Reference  |  : Sahih Muslim 2261f",
+      "arabicWithChain": "وَحَدَّثَنِي أَبُو الطَّاهِرِ، أَخْبَرَنَا عَبْدُ اللَّهِ بْنُ وَهْبٍ، أَخْبَرَنِي عَمْرُو بْنُ الْحَارِثِ، عَنْ عَبْدِ رَبِّهِ بْنِ سَعِيدٍ، عَنْ أَبِي سَلَمَةَ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِي قَتَادَةَ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم أَنَّهُ قَالَ ‏\"‏ الرُّؤْيَا الصَّالِحَةُ مِنَ اللَّهِ وَالرُّؤْيَا السَّوْءُ مِنَ الشَّيْطَانِ فَمَنْ رَأَى رُؤْيَا فَكَرِهَ مِنْهَا شَيْئًا فَلْيَنْفِثْ عَنْ يَسَارِهِ وَلْيَتَعَوَّذْ بِاللَّهِ مِنَ الشَّيْطَانِ لاَ تَضُرُّهُ وَلاَ يُخْبِرْ بِهَا أَحَدًا فَإِنْ رَأَى رُؤْيَا حَسَنَةً فَلْيُبْشِرْ وَلاَ يُخْبِرْ إِلاَّ مَنْ يُحِبُّ ‏\"‏ ‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "e0b99ab9af09ff1b0d69782d7afb3e13e8fe8993f31b9db7215534c6b21b2b99"
+    },
+    {
+      "id": "bukhari:6985",
+      "url": "https://sunnah.com/bukhari:6985",
+      "reference": "Reference  |  : Sahih al-Bukhari 6985",
+      "arabicWithChain": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، حَدَّثَنَا اللَّيْثُ، حَدَّثَنِي ابْنُ الْهَادِ، عَنْ عَبْدِ اللَّهِ بْنِ خَبَّابٍ، عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ، أَنَّهُ سَمِعَ النَّبِيَّ صلى الله عليه وسلم يَقُولُ ‏\"‏ إِذَا رَأَى أَحَدُكُمْ رُؤْيَا يُحِبُّهَا فَإِنَّمَا هِيَ مِنَ اللَّهِ، فَلْيَحْمَدِ اللَّهَ عَلَيْهَا، وَلْيُحَدِّثْ بِهَا، وَإِذَا رَأَى غَيْرَ ذَلِكَ مِمَّا يَكْرَهُ، فَإِنَّمَا هِيَ مِنَ الشَّيْطَانِ، فَلْيَسْتَعِذْ مِنْ شَرِّهَا، وَلاَ يَذْكُرْهَا لأَحَدٍ، فَإِنَّهَا لاَ تَضُرُّهُ ‏\"‏‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "72cb012e8932486157008f8cb69380ee1c8edaa512775bb47c7c23638a667f91"
+    },
+    {
+      "id": "tirmidhi:3401",
+      "url": "https://sunnah.com/tirmidhi:3401",
+      "reference": "Reference  |  : Jami` at-Tirmidhi 3401",
+      "arabicWithChain": "حَدَّثَنَا ابْنُ أَبِي عُمَرَ الْمَكِّيُّ، حَدَّثَنَا سُفْيَانُ، عَنِ ابْنِ عَجْلاَنَ، عَنْ سَعِيدٍ الْمَقْبُرِيِّ، عَنْ أَبِي هُرَيْرَةَ، رضى اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا قَامَ أَحَدُكُمْ عَنْ فِرَاشِهِ ثُمَّ رَجَعَ إِلَيْهِ فَلْيَنْفُضْهُ بِصَنِفَةِ إِزَارِهِ ثَلاَثَ مَرَّاتٍ فَإِنَّهُ لاَ يَدْرِي مَا خَلَفَهُ عَلَيْهِ بَعْدَهُ فَإِذَا اضْطَجَعَ فَلْيَقُلْ بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ ‏.‏ فَإِذَا اسْتَيْقَظَ فَلْيَقُلِ الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي وَرَدَّ عَلَىَّ رُوحِي وَأَذِنَ لِي بِذِكْرِهِ ‏\" ‏ ‏.‏ قَالَ وَفِي الْبَابِ عَنْ جَابِرٍ وَعَائِشَةَ ‏.‏ قَالَ حَدِيثُ أَبِي هُرَيْرَةَ حَدِيثٌ حَسَنٌ ‏.‏ وَرَوَى بَعْضُهُمْ هَذَا الْحَدِيثَ وَقَالَ فَلْيَنْفُضْهُ بِدَاخِلَةِ إِزَارِهِ ‏.‏",
+      "grade": "Grade:  |  Sahih (Darussalam)  |  |",
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "83fccd1195bb376b6135352d54722fc9b1847906012ddffaef8da878236453eb"
+    },
+    {
+      "id": "muslim:2262",
+      "url": "https://sunnah.com/muslim:2262",
+      "reference": "Reference  |  : Sahih Muslim 2262",
+      "arabicWithChain": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا لَيْثٌ، ح وَحَدَّثَنَا ابْنُ رُمْحٍ، أَخْبَرَنَا اللَّيْثُ، عَنْ أَبِي، الزُّبَيْرِ عَنْ جَابِرٍ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم أَنَّهُ قَالَ ‏\"‏ إِذَا رَأَى أَحَدُكُمُ الرُّؤْيَا يَكْرَهُهَا فَلْيَبْصُقْ عَنْ يَسَارِهِ ثَلاَثًا وَلْيَسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ ثَلاَثًا وَلْيَتَحَوَّلْ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ ‏\"‏ ‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "32e0df4ad98148ec820606a3dff58405f17aa924c0c9e891307e6f44e093b73d"
+    },
+    {
+      "id": "bukhari:6986",
+      "url": "https://sunnah.com/bukhari:6986",
+      "reference": "Reference  |  : Sahih al-Bukhari 6986",
+      "arabicWithChain": "حَدَّثَنَا مُسَدَّدٌ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يَحْيَى بْنِ أَبِي كَثِيرٍ ـ وَأَثْنَى عَلَيْهِ خَيْرًا لَقِيتُهُ بِالْيَمَامَةِ ـ عَنْ أَبِيهِ، حَدَّثَنَا أَبُو سَلَمَةَ، عَنْ أَبِي قَتَادَةَ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏ الرُّؤْيَا الصَّالِحَةُ مِنَ اللَّهِ، وَالْحُلْمُ مِنَ الشَّيْطَانِ، فَإِذَا حَلَمَ فَلْيَتَعَوَّذْ مِنْهُ وَلْيَبْصُقْ عَنْ شِمَالِهِ، فَإِنَّهَا لاَ تَضُرُّهُ ‏\" ‏‏.‏ وَعَنْ أَبِيهِ حَدَّثَنَا عَبْدُ اللَّهِ بْنُ أَبِي قَتَادَةَ عَنْ أَبِيهِ عَنِ النَّبِيِّ صلى الله عليه وسلم مِثْلَهُ‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "b4cbfae15203941a988503d377e70929853a39b17c1539da8974f8a332c7bb0a"
+    },
+    {
+      "id": "bukhari:6311",
+      "url": "https://sunnah.com/bukhari:6311",
+      "reference": "Reference  |  : Sahih al-Bukhari 6311",
+      "arabicWithChain": "حَدَّثَنَا مُسَدَّدٌ، حَدَّثَنَا مُعْتَمِرٌ، قَالَ سَمِعْتُ مَنْصُورًا، عَنْ سَعْدِ بْنِ عُبَيْدَةَ، قَالَ حَدَّثَنِي الْبَرَاءُ بْنُ عَازِبٍ ـ رضى الله عنهما ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وَضُوءَكَ لِلصَّلاَةِ، ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الأَيْمَنِ، وَقُلِ اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ‏.‏ فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ، فَاجْعَلْهُنَّ آخِرَ مَا تَقُولُ ‏\" ‏‏.‏ فَقُلْتُ أَسْتَذْكِرُهُنَّ وَبِرَسُولِكَ الَّذِي أَرْسَلْتَ‏.‏ قَالَ ‏\"‏ لاَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ ‏\"‏‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "af5da90b7b1e6d0cdd213419cb2174ed28813590e0904136d425d61b55438cc5"
+    },
+    {
+      "id": "muslim:375a",
+      "url": "https://sunnah.com/muslim:375a",
+      "reference": "Reference  |  : Sahih Muslim 375a",
+      "arabicWithChain": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا حَمَّادُ بْنُ زَيْدٍ، وَقَالَ، يَحْيَى أَيْضًا أَخْبَرَنَا هُشَيْمٌ، كِلاَهُمَا عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ، عَنْ أَنَسٍ، - فِي حَدِيثِ حَمَّادٍ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا دَخَلَ الْخَلاَءَ وَفِي حَدِيثِ هُشَيْمٍ - أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا دَخَلَ الْكَنِيفَ قَالَ ‏\"‏ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبَائِثِ ‏\" ‏ ‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "9e397fa765886dff183c6e9b5a414ab9edf5b351ad580a23162c357db1b08d2f"
+    },
+    {
+      "id": "bukhari:5823",
+      "url": "https://sunnah.com/bukhari:5823",
+      "reference": "Reference  |  : Sahih al-Bukhari 5823",
+      "arabicWithChain": "حَدَّثَنَا أَبُو نُعَيْمٍ، حَدَّثَنَا إِسْحَاقُ بْنُ سَعِيدٍ، عَنْ أَبِيهِ، سَعِيدِ بْنِ فُلاَنٍ ـ هُوَ عَمْرُو بْنُ سَعِيدِ بْنِ الْعَاصِ ـ عَنْ أُمِّ خَالِدٍ بِنْتِ خَالِدٍ، أُتِيَ النَّبِيُّ صلى الله عليه وسلم بِثِيَابٍ فِيهَا خَمِيصَةٌ سَوْدَاءُ صَغِيرَةٌ فَقَالَ ‏\"‏ مَنْ تَرَوْنَ نَكْسُو هَذِهِ ‏\"‏‏.‏ فَسَكَتَ الْقَوْمُ قَالَ ‏\"‏ ائْتُونِي بِأُمِّ خَالِدٍ ‏\"‏‏.‏ فَأُتِيَ بِهَا تُحْمَلُ فَأَخَذَ الْخَمِيصَةَ بِيَدِهِ فَأَلْبَسَهَا وَقَالَ ‏\"‏ أَبْلِي وَأَخْلِقِي ‏\"‏‏.‏ وَكَانَ فِيهَا عَلَمٌ أَخْضَرُ أَوْ أَصْفَرُ فَقَالَ ‏\"‏ يَا أُمَّ خَالِدٍ هَذَا سَنَاهْ ‏\"‏‏.‏ وَسَنَاهْ بِالْحَبَشِيَّةِ حَسَنٌ‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "52d900bb00df40676d5c7aa7171d704ce0ff4fe1af635609a2e02c94b066a730"
+    },
+    {
+      "id": "bukhari:247",
+      "url": "https://sunnah.com/bukhari:247",
+      "reference": "Reference  |  : Sahih al-Bukhari 247",
+      "arabicWithChain": "حَدَّثَنَا مُحَمَّدُ بْنُ مُقَاتِلٍ، قَالَ أَخْبَرَنَا عَبْدُ اللَّهِ، قَالَ أَخْبَرَنَا سُفْيَانُ، عَنْ مَنْصُورٍ، عَنْ سَعْدِ بْنِ عُبَيْدَةَ، عَنِ الْبَرَاءِ بْنِ عَازِبٍ، قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏ إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وُضُوءَكَ لِلصَّلاَةِ، ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الأَيْمَنِ، ثُمَّ قُلِ اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، اللَّهُمَّ آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ‏.‏ فَإِنْ مُتَّ مِنْ لَيْلَتِكَ فَأَنْتَ عَلَى الْفِطْرَةِ، وَاجْعَلْهُنَّ آخِرَ مَا تَتَكَلَّمُ بِهِ ‏\" ‏‏.‏ قَالَ فَرَدَّدْتُهَا عَلَى النَّبِيِّ صلى الله عليه وسلم فَلَمَّا بَلَغْتُ ‏\"‏ اللَّهُمَّ آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ ‏\"‏‏.‏ قُلْتُ وَرَسُولِكَ‏.‏ قَالَ ‏\"‏ لاَ، وَنَبِيِّكَ الَّذِي أَرْسَلْتَ ‏\"‏‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "bc3c7c2f3706136bd95e5d9fc5ba7b19ada1e8e7d965d522a49e056da1c693bb"
+    },
+    {
+      "id": "bukhari:6324",
+      "url": "https://sunnah.com/bukhari:6324",
+      "reference": "Reference  |  : Sahih al-Bukhari 6324",
+      "arabicWithChain": "حَدَّثَنَا أَبُو نُعَيْمٍ، حَدَّثَنَا سُفْيَانُ، عَنْ عَبْدِ الْمَلِكِ بْنِ عُمَيْرٍ، عَنْ رِبْعِيِّ بْنِ حِرَاشٍ، عَنْ حُذَيْفَةَ، قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَرَادَ أَنْ يَنَامَ قَالَ ‏\"‏ بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا ‏\"‏‏.‏ وَإِذَا اسْتَيْقَظَ مِنْ مَنَامِهِ قَالَ ‏\"‏ الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ ‏\"‏‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "fbd1766125cdae3228c7e63061037583c1fb424331e08959cef79cf63c671dbb"
+    },
+    {
+      "id": "bukhari:6325",
+      "url": "https://sunnah.com/bukhari:6325",
+      "reference": "Reference  |  : Sahih al-Bukhari 6325",
+      "arabicWithChain": "حَدَّثَنَا عَبْدَانُ، عَنْ أَبِي حَمْزَةَ، عَنْ مَنْصُورٍ، عَنْ رِبْعِيِّ بْنِ حِرَاشٍ، عَنْ خَرَشَةَ بْنِ الْحُرِّ، عَنْ أَبِي ذَرٍّ ـ رضى الله عنه ـ قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا أَخَذَ مَضْجَعَهُ مِنَ اللَّيْلِ قَالَ ‏\"‏ اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا ‏\"‏‏.‏ فَإِذَا اسْتَيْقَظَ قَالَ ‏\"‏ الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ ‏\"‏‏.‏",
+      "grade": null,
+      "checkedDate": "2026-12-02",
+      "provenance": "Read directly opened numbered primary display; Arabic chain and compiler remarks retained, website narrator links removed. Named website grading stays separately attributed; no book passage is accepted by acquisition alone.",
+      "arabicSha256": "daf657d3d996716c505318a7bc81b4a1575fcee6bf9325e76b781bcb8d111095"
+    },
+    {
+      "id": "bukhari:3071",
+      "url": "https://sunnah.com/bukhari:3071",
+      "reference": "Reference  |  : Sahih al-Bukhari 3071",
+      "arabicWithChain": "حَدَّثَنَا حِبَّانُ بْنُ مُوسَى، أَخْبَرَنَا عَبْدُ اللَّهِ، عَنْ خَالِدِ بْنِ سَعِيدٍ، عَنْ أَبِيهِ، عَنْ أُمِّ خَالِدٍ بِنْتِ خَالِدِ بْنِ سَعِيدٍ، قَالَتْ أَتَيْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم مَعَ أَبِي وَعَلَىَّ قَمِيصٌ أَصْفَرُ، قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ سَنَهْ سَنَهْ ‏\"‏‏.‏ قَالَ عَبْدُ اللَّهِ وَهْىَ بِالْحَبَشِيَّةِ حَسَنَةٌ‏.‏ قَالَتْ فَذَهَبْتُ أَلْعَبُ بِخَاتَمِ النُّبُوَّةِ، فَزَبَرَنِي أَبِي قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ دَعْهَا ‏\"‏‏.‏ ثُمَّ قَالَ رَسُولُ اللَّهِ ‏\"‏ أَبْلِي وَأَخْلِفِي، ثُمَّ أَبْلِي وَأَخْلِفِي، ثُمَّ أَبْلِي وَأَخْلِفِي ‏\"‏‏.‏ قَالَ عَبْدُ اللَّهِ فَبَقِيَتْ حَتَّى ذَكَرَ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "30a8ba607d0d494bbf9c1f7350036cc4b2ad6260b23d5524908f898550672515"
+    },
+    {
+      "id": "bukhari:5993",
+      "url": "https://sunnah.com/bukhari:5993",
+      "reference": "Reference  |  : Sahih al-Bukhari 5993",
+      "arabicWithChain": "حَدَّثَنَا حِبَّانُ، أَخْبَرَنَا عَبْدُ اللَّهِ، عَنْ خَالِدِ بْنِ سَعِيدٍ، عَنْ أَبِيهِ، عَنْ أُمِّ خَالِدٍ بِنْتِ خَالِدِ بْنِ سَعِيدٍ، قَالَتْ أَتَيْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم مَعَ أَبِي وَعَلَىَّ قَمِيصٌ أَصْفَرُ، قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ سَنَهْ سَنَهْ ‏\"‏‏.‏ قَالَ عَبْدُ اللَّهِ وَهْىَ بِالْحَبَشِيَّةِ حَسَنَةٌ‏.‏ قَالَتْ فَذَهَبْتُ أَلْعَبُ بِخَاتَمِ النُّبُوَّةِ، فَزَجَرَنِي أَبِي‏.‏ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ دَعْهَا ‏\"‏‏.‏ ثُمَّ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ أَبْلِي وَأَخْلِقِي، ثُمَّ أَبْلِي وَأَخْلِقِي، ثُمَّ أَبْلِي وَأَخْلِقِي ‏\"‏‏.‏ قَالَ عَبْدُ اللَّهِ فَبَقِيَتْ حَتَّى ذَكَرَ‏.‏ يَعْنِي مِنْ بَقَائِهَا‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "b059090c4bfe04766765ec88e73b36de56f20db79952c47f6c4a4d17168c486f"
+    },
+    {
+      "id": "muslim:2261b",
+      "url": "https://sunnah.com/muslim:2261b",
+      "reference": "Reference  |  : Sahih Muslim 2261b",
+      "arabicWithChain": "وَحَدَّثَنَا ابْنُ أَبِي عُمَرَ، حَدَّثَنَا سُفْيَانُ، عَنْ مُحَمَّدِ بْنِ عَبْدِ الرَّحْمَنِ، مَوْلَى آلِ طَلْحَةَ وَعَبْدِ رَبِّهِ وَيَحْيَى ابْنَىْ سَعِيدٍ وَمُحَمَّدِ بْنِ عَمْرِو بْنِ عَلْقَمَةَ عَنْ أَبِي سَلَمَةَ عَنْ أَبِي قَتَادَةَ عَنِ النَّبِيِّ صلى الله عليه وسلم ‏.‏ مِثْلَهُ وَلَمْ يَذْكُرْ فِي حَدِيثِهِمْ قَوْلَ أَبِي سَلَمَةَ كُنْتُ أَرَى الرُّؤْيَا أُعْرَى مِنْهَا غَيْرَ أَنِّي لاَ أُزَمَّلُ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "ba9e6bee5d4dad3e129af915cd2802813c880abf9cee6f83d1d162ef8c1946a0"
+    },
+    {
+      "id": "muslim:596a",
+      "url": "https://sunnah.com/muslim:596a",
+      "reference": "Reference  |  : Sahih Muslim 596a",
+      "arabicWithChain": "وَحَدَّثَنَا الْحَسَنُ بْنُ عِيسَى، أَخْبَرَنَا ابْنُ الْمُبَارَكِ، أَخْبَرَنَا مَالِكُ بْنُ مِغْوَلٍ، قَالَ سَمِعْتُ الْحَكَمَ بْنَ عُتَيْبَةَ، يُحَدِّثُ عَنْ عَبْدِ الرَّحْمَنِ بْنِ أَبِي لَيْلَى، عَنْ كَعْبِ بْنِ عُجْرَةَ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ مُعَقِّبَاتٌ لاَ يَخِيبُ قَائِلُهُنَّ - أَوْ فَاعِلُهُنَّ - دُبُرَ كُلِّ صَلاَةٍ مَكْتُوبَةٍ ثَلاَثٌ وَثَلاَثُونَ تَسْبِيحَةً وَثَلاَثٌ وَثَلاَثُونَ تَحْمِيدَةً وَأَرْبَعٌ وَثَلاَثُونَ تَكْبِيرَةً ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "154d9ea4c0c6108acbd9e833067141157239a4d6e35c6fe5017dc838387e9af8",
+      "requestedId": "muslim:596"
+    },
+    {
+      "id": "muslim:2261c",
+      "url": "https://sunnah.com/muslim:2261c",
+      "reference": "Reference  |  : Sahih Muslim 2261c",
+      "arabicWithChain": "وَحَدَّثَنِي حَرْمَلَةُ بْنُ يَحْيَى، أَخْبَرَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي يُونُسُ، ح وَحَدَّثَنَا إِسْحَاقُ، بْنُ إِبْرَاهِيمَ وَعَبْدُ بْنُ حُمَيْدٍ قَالاَ أَخْبَرَنَا عَبْدُ الرَّزَّاقِ، أَخْبَرَنَا مَعْمَرٌ، كِلاَهُمَا عَنِ الزُّهْرِيِّ، بِهَذَا الإِسْنَادِ ‏.‏ وَلَيْسَ فِي حَدِيثِهِمَا أُعْرَى مِنْهَا ‏.‏ وَزَادَ فِي حَدِيثِ يُونُسَ ‏\"‏ فَلْيَبْصُقْ عَلَى يَسَارِهِ حِينَ يَهُبُّ مِنْ نَوْمِهِ ثَلاَثَ مَرَّاتٍ ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "9cf13be4e4645d67784b634f1ee47a4770ca5ad88fa7ae50bacb6821ce85c092"
+    },
+    {
+      "id": "muslim:2261d",
+      "url": "https://sunnah.com/muslim:2261d",
+      "reference": "Reference  |  : Sahih Muslim 2261d",
+      "arabicWithChain": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مَسْلَمَةَ بْنِ قَعْنَبٍ، حَدَّثَنَا سُلَيْمَانُ، - يَعْنِي ابْنَ بِلاَلٍ - عَنْ يَحْيَى بْنِ سَعِيدٍ، قَالَ سَمِعْتُ أَبَا سَلَمَةَ بْنَ عَبْدِ الرَّحْمَنِ، يَقُولُ سَمِعْتُ أَبَا قَتَادَةَ، يَقُولُ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏\"‏ الرُّؤْيَا مِنَ اللَّهِ وَالْحُلْمُ مِنَ الشَّيْطَانِ فَإِذَا رَأَى أَحَدُكُمْ شَيْئًا يَكْرَهُهُ فَلْيَنْفِثْ عَنْ يَسَارِهِ ثَلاَثَ مَرَّاتٍ وَلْيَتَعَوَّذْ بِاللَّهِ مِنْ شَرِّهَا فَإِنَّهَا لَنْ تَضُرَّهُ ‏\" ‏ ‏.‏ فَقَالَ إِنْ كُنْتُ لأَرَى الرُّؤْيَا أَثْقَلَ عَلَىَّ مِنْ جَبَلٍ فَمَا هُوَ إِلاَّ أَنْ سَمِعْتُ بِهَذَا الْحَدِيثِ فَمَا أُبَالِيهَا ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "d34238be8cd268f72d5492f350faaa9ebcf7747b93822b67d939a473641aa9f0"
+    },
+    {
+      "id": "bukhari:5675",
+      "url": "https://sunnah.com/bukhari:5675",
+      "reference": "Reference  |  : Sahih al-Bukhari 5675",
+      "arabicWithChain": "حَدَّثَنَا مُوسَى بْنُ إِسْمَاعِيلَ، حَدَّثَنَا أَبُو عَوَانَةَ، عَنْ مَنْصُورٍ، عَنْ إِبْرَاهِيمَ، عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ ـ رضى الله عنها أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا أَتَى مَرِيضًا ـ أَوْ أُتِيَ بِهِ ـ قَالَ ‏\"‏ أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا ‏\" ‏‏.‏ قَالَ عَمْرُو بْنُ أَبِي قَيْسٍ وَإِبْرَاهِيمُ بْنُ طَهْمَانَ عَنْ مَنْصُورٍ عَنْ إِبْرَاهِيمَ وَأَبِي الضُّحَى إِذَا أُتِيَ بِالْمَرِيضِ، وَقَالَ جَرِيرٌ عَنْ مَنْصُورٍ عَنْ أَبِي الضُّحَى وَحْدَهُ، وَقَالَ إِذَا أَتَى مَرِيضًا‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "68507e7d9547eaec79a6935bea22f5474ed506e5f67dd8e83e901f469622f988"
+    },
+    {
+      "id": "muslim:2191a",
+      "url": "https://sunnah.com/muslim:2191a",
+      "reference": "Reference  |  : Sahih Muslim 2191a",
+      "arabicWithChain": "حَدَّثَنَا زُهَيْرُ بْنُ حَرْبٍ، وَإِسْحَاقُ بْنُ إِبْرَاهِيمَ، قَالَ إِسْحَاقُ أَخْبَرَنَا وَقَالَ، زُهَيْرٌ - وَاللَّفْظُ لَهُ - حَدَّثَنَا جَرِيرٌ، عَنِ الأَعْمَشِ، عَنْ أَبِي الضُّحَى، عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ، قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا اشْتَكَى مِنَّا إِنْسَانٌ مَسَحَهُ بِيَمِينِهِ ثُمَّ قَالَ ‏\"‏ أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ وَاشْفِ أَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ شِفَاءً لاَ يُغَادِرُ سَقَمًا ‏\"‏ ‏.‏ فَلَمَّا مَرِضَ رَسُولُ اللَّهِ صلى الله عليه وسلم وَثَقُلَ أَخَذْتُ بِيَدِهِ لأَصْنَعَ بِهِ نَحْوَ مَا كَانَ يَصْنَعُ فَانْتَزَعَ يَدَهُ مِنْ يَدِي ثُمَّ قَالَ ‏\"‏ اللَّهُمَّ اغْفِرْ لِي وَاجْعَلْنِي مَعَ الرَّفِيقِ الأَعْلَى ‏\"‏ ‏.‏ قَالَتْ فَذَهَبْتُ أَنْظُرُ فَإِذَا هُوَ قَدْ قَضَى ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "546d2a50c6e91d02fa3ec362c2d7a50824affbfb40caf19fe8d32549d08ef497"
+    },
+    {
+      "id": "tirmidhi:3462",
+      "url": "https://sunnah.com/tirmidhi:3462",
+      "reference": "Reference  |  : Jami` at-Tirmidhi 3462",
+      "arabicWithChain": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ أَبِي زِيَادٍ، حَدَّثَنَا سَيَّارٌ، حَدَّثَنَا عَبْدُ الْوَاحِدِ بْنُ زِيَادٍ، عَنْ عَبْدِ الرَّحْمَنِ بْنِ إِسْحَاقَ، عَنِ الْقَاسِمِ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِيهِ، عَنِ ابْنِ مَسْعُودٍ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لَقِيتُ إِبْرَاهِيمَ لَيْلَةَ أُسْرِيَ بِي فَقَالَ يَا مُحَمَّدُ أَقْرِئْ أُمَّتَكَ مِنِّي السَّلاَمَ وَأَخْبِرْهُمْ أَنَّ الْجَنَّةَ طَيِّبَةُ التُّرْبَةِ عَذْبَةُ الْمَاءِ وَأَنَّهَا قِيعَانٌ وَأَنَّ غِرَاسَهَا سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلاَ إِلَهَ إِلاَّ اللَّهُ وَاللَّهُ أَكْبَرُ ‏\" ‏ ‏.‏ قَالَ وَفِي الْبَابِ عَنْ أَبِي أَيُّوبَ ‏.‏ قَالَ هَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ مِنْ هَذَا الْوَجْهِ مِنْ حَدِيثِ ابْنِ مَسْعُودٍ ‏.‏",
+      "assessment": "Grade:  |  Da’if (Darussalam)  |  |",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "0d92cf708ff3032c73aa8099f1b0a21527d590f6500f50990c0164e8e604ace8"
+    },
+    {
+      "id": "muslim:2676",
+      "url": "https://sunnah.com/muslim:2676",
+      "reference": "Reference  |  : Sahih Muslim 2676",
+      "arabicWithChain": "حَدَّثَنَا أُمَيَّةُ بْنُ بِسْطَامَ الْعَيْشِيُّ، حَدَّثَنَا يَزِيدُ، - يَعْنِي ابْنَ زُرَيْعٍ - حَدَّثَنَا رَوْحُ، بْنُ الْقَاسِمِ عَنِ الْعَلاَءِ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَسِيرُ فِي طَرِيقِ مَكَّةَ فَمَرَّ عَلَى جَبَلٍ يُقَالُ لَهُ جُمْدَانُ فَقَالَ ‏\"‏ سِيرُوا هَذَا جُمْدَانُ سَبَقَ الْمُفَرِّدُونَ ‏\"‏ ‏.‏ قَالُوا وَمَا الْمُفَرِّدُونَ يَا رَسُولَ اللَّهِ قَالَ ‏\"‏ الذَّاكِرُونَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتُ ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "44bedb93dbccba90c073c4aa5587c57d64602981ed268bbd81b7104a08987596"
+    },
+    {
+      "id": "tirmidhi:3377",
+      "url": "https://sunnah.com/tirmidhi:3377",
+      "reference": "Reference  |  : Jami` at-Tirmidhi 3377",
+      "arabicWithChain": "حَدَّثَنَا الْحُسَيْنُ بْنُ حُرَيْثٍ، حَدَّثَنَا الْفَضْلُ بْنُ مُوسَى، عَنْ عَبْدِ اللَّهِ بْنِ سَعِيدٍ، هُوَ ابْنُ أَبِي هِنْدٍ عَنْ زِيَادٍ، مَوْلَى ابْنِ عَيَّاشٍ عَنْ أَبِي بَحْرِيَّةَ، عَنْ أَبِي الدَّرْدَاءِ، رَضِيَ اللَّهُ عَنْهُ قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏ \"‏ أَلاَ أُنَبِّئُكُمْ بِخَيْرِ أَعْمَالِكُمْ وَأَزْكَاهَا عِنْدَ مَلِيكِكُمْ وَأَرْفَعِهَا فِي دَرَجَاتِكُمْ وَخَيْرٌ لَكُمْ مِنْ إِنْفَاقِ الذَّهَبِ وَالْوَرِقِ وَخَيْرٌ لَكُمْ مِنْ أَنْ تَلْقَوْا عَدُوَّكُمْ فَتَضْرِبُوا أَعْنَاقَهُمْ وَيَضْرِبُوا أَعْنَاقَكُمْ ‏\"‏ ‏.‏ قَالُوا بَلَى ‏.‏ قَالَ ‏\"‏ ذِكْرُ اللَّهِ تَعَالَى ‏\" ‏ ‏.‏ فَقَالَ مُعَاذُ بْنُ جَبَلٍ رضى الله عنه مَا شَيْءٌ أَنْجَى مِنْ عَذَابِ اللَّهِ مِنْ ذِكْرِ اللَّهِ ‏.‏ قَالَ أَبُو عِيسَى وَقَدْ رَوَى بَعْضُهُمْ هَذَا الْحَدِيثَ عَنْ عَبْدِ اللَّهِ بْنِ سَعِيدٍ مِثْلَ هَذَا بِهَذَا الإِسْنَادِ وَرَوَى بَعْضُهُمْ عَنْهُ فَأَرْسَلَهُ ‏.‏",
+      "assessment": "Grade:  |  Hasan (Darussalam)  |  |",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "81ca08581b51b96ac62f06691e46e24eb34a54c1095826d0042d28d796cb3abd"
+    },
+    {
+      "id": "abudawud:5069",
+      "url": "https://sunnah.com/abudawud:5069",
+      "reference": "Reference  |  : Sunan Abi Dawud 5069",
+      "arabicWithChain": "حَدَّثَنَا أَحْمَدُ بْنُ صَالِحٍ، حَدَّثَنَا مُحَمَّدُ بْنُ أَبِي فُدَيْكٍ، قَالَ أَخْبَرَنِي عَبْدُ الرَّحْمَنِ بْنُ عَبْدِ الْمَجِيدِ، عَنْ هِشَامِ بْنِ الْغَازِ بْنِ رَبِيعَةَ، عَنْ مَكْحُولٍ الدِّمَشْقِيِّ، عَنْ أَنَسِ بْنِ مَالِكٍ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ مَنْ قَالَ حِينَ يُصْبِحُ أَوْ يُمْسِي اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلاَئِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ أَعْتَقَ اللَّهُ رُبْعَهُ مِنَ النَّارِ فَمَنْ قَالَهَا مَرَّتَيْنِ أَعْتَقَ اللَّهُ نِصْفَهُ وَمَنْ قَالَهَا ثَلاَثًا أَعْتَقَ اللَّهُ ثَلاَثَةَ أَرْبَاعِهِ فَإِنْ قَالَهَا أَرْبَعًا أَعْتَقَهُ اللَّهُ مِنَ النَّارِ ‏\"‏ ‏.‏",
+      "assessment": "Grade:  |  Da'if (Al-Albani)  |   ضعيف   (الألباني)  | حكم   :",
+      "acquisition": "Directly opened 2026-12-02; Arabic chain/report and canonical reference read; interface links stripped.",
+      "arabicSha256": "0afb4da3d7016427257b248c2bf681777576d587dec11f3c3679663c17133fb6"
+    },
+    {
+      "id": "muslim:2192a",
+      "url": "https://sunnah.com/muslim:2192a",
+      "requestedId": "muslim:2192",
+      "reference": "Reference  |  : Sahih Muslim 2192a",
+      "arabicWithChain": "حَدَّثَنِي سُرَيْجُ بْنُ يُونُسَ، وَيَحْيَى بْنُ أَيُّوبَ، قَالاَ حَدَّثَنَا عَبَّادُ بْنُ عَبَّادٍ، عَنْ هِشَامِ، بْنِ عُرْوَةَ عَنْ أَبِيهِ، عَنْ عَائِشَةَ، قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا مَرِضَ أَحَدٌ مِنْ أَهْلِهِ نَفَثَ عَلَيْهِ بِالْمُعَوِّذَاتِ فَلَمَّا مَرِضَ مَرَضَهُ الَّذِي مَاتَ فِيهِ جَعَلْتُ أَنْفُثُ عَلَيْهِ وَأَمْسَحُهُ بِيَدِ نَفْسِهِ لأَنَّهَا كَانَتْ أَعْظَمَ بَرَكَةً مِنْ يَدِي ‏.‏ وَفِي رِوَايَةِ يَحْيَى بْنِ أَيُّوبَ بِمُعَوِّذَاتٍ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "de2c5179d41e41f5f13621f191a928571c68aa76f26d616767f9ae2efbb1ae7b"
+    },
+    {
+      "id": "muslim:2186",
+      "url": "https://sunnah.com/muslim:2186",
+      "requestedId": "muslim:2186",
+      "reference": "Reference  |  : Sahih Muslim 2186",
+      "arabicWithChain": "حَدَّثَنَا بِشْرُ بْنُ هِلاَلٍ الصَّوَّافُ، حَدَّثَنَا عَبْدُ الْوَارِثِ، حَدَّثَنَا عَبْدُ الْعَزِيزِ بْنُ صُهَيْبٍ، عَنْ أَبِي نَضْرَةَ، عَنْ أَبِي سَعِيدٍ، أَنَّ جِبْرِيلَ، أَتَى النَّبِيَّ صلى الله عليه وسلم فَقَالَ يَا مُحَمَّدُ اشْتَكَيْتَ فَقَالَ ‏\"‏ نَعَمْ ‏\"‏ ‏.‏ قَالَ بِاسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَىْءٍ يُؤْذِيكَ مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ اللَّهُ يَشْفِيكَ بِاسْمِ اللَّهِ أَرْقِيكَ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "bc510a293bf6fd2d47414774af3ae1bad019ab57e5387d5a06fb4415ca0e6fa5"
+    },
+    {
+      "id": "bukhari:3371",
+      "url": "https://sunnah.com/bukhari:3371",
+      "requestedId": "bukhari:3371",
+      "reference": "Reference  |  : Sahih al-Bukhari 3371",
+      "arabicWithChain": "حَدَّثَنَا عُثْمَانُ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنِ الْمِنْهَالِ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم يُعَوِّذُ الْحَسَنَ وَالْحُسَيْنَ وَيَقُولُ ‏\"‏ إِنَّ أَبَاكُمَا كَانَ يُعَوِّذُ بِهَا إِسْمَاعِيلَ وَإِسْحَاقَ، أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ ‏\"‏‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "8275779e4915734720dd3964790a5fb5d59da2966bff1227cebee1e7155b7f25"
+    },
+    {
+      "id": "bukhari:5745",
+      "url": "https://sunnah.com/bukhari:5745",
+      "requestedId": "bukhari:5745",
+      "reference": "Reference  |  : Sahih al-Bukhari 5745",
+      "arabicWithChain": "حَدَّثَنَا عَلِيُّ بْنُ عَبْدِ اللَّهِ، حَدَّثَنَا سُفْيَانُ، قَالَ حَدَّثَنِي عَبْدُ رَبِّهِ بْنُ سَعِيدٍ، عَنْ عَمْرَةَ، عَنْ عَائِشَةَ ـ رضى الله عنها ـ أَنَّ النَّبِيَّ صلى الله عليه وسلم كَانَ يَقُولُ لِلْمَرِيضِ ‏\"‏ بِسْمِ اللَّهِ، تُرْبَةُ أَرْضِنَا‏.‏ بِرِيقَةِ بَعْضِنَا، يُشْفَى سَقِيمُنَا بِإِذْنِ رَبِّنَا ‏\"‏‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "b63d8ca489b1489972608a24381e52842f2b94dff4e4e66c0aadc7e4015f439c"
+    },
+    {
+      "id": "muslim:5744",
+      "url": "https://sunnah.com/muslim:5744",
+      "requestedId": "muslim:2194a",
+      "reference": "Reference  |  : Sahih al-Bukhari 5744",
+      "arabicWithChain": "حَدَّثَنِي أَحْمَدُ بْنُ أَبِي رَجَاءٍ، حَدَّثَنَا النَّضْرُ، عَنْ هِشَامِ بْنِ عُرْوَةَ، قَالَ أَخْبَرَنِي أَبِي، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ يَرْقِي يَقُولُ ‏\"‏ امْسَحِ الْبَاسَ رَبَّ النَّاسِ، بِيَدِكَ الشِّفَاءُ، لاَ كَاشِفَ لَهُ إِلاَّ أَنْتَ ‏\"‏‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "b9c615b424817031813cbde48398ff4cfa3c0ef77f0ed87a60c7e30fda3a97ff"
+    },
+    {
+      "id": "muslim:771b",
+      "url": "https://sunnah.com/muslim:771b",
+      "requestedId": "muslim:771b",
+      "reference": "Reference  |  : Sahih Muslim 771b",
+      "arabicWithChain": "وَحَدَّثَنَاهُ زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، ح وَحَدَّثَنَا إِسْحَاقُ بْنُ، إِبْرَاهِيمَ أَخْبَرَنَا أَبُو النَّضْرِ، قَالَ حَدَّثَنَا عَبْدُ الْعَزِيزِ بْنُ عَبْدِ اللَّهِ بْنِ أَبِي سَلَمَةَ، عَنْ عَمِّهِ، الْمَاجِشُونِ بْنِ أَبِي سَلَمَةَ عَنِ الأَعْرَجِ، بِهَذَا الإِسْنَادِ وَقَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا اسْتَفْتَحَ الصَّلاَةَ كَبَّرَ ثُمَّ قَالَ ‏\"‏ وَجَّهْتُ وَجْهِي ‏\"‏ ‏.‏ وَقَالَ ‏\"‏ وَأَنَا أَوَّلُ الْمُسْلِمِينَ ‏\"‏ ‏.‏ وَقَالَ وَإِذَا رَفَعَ رَأْسَهُ مِنَ الرُّكُوعِ قَالَ ‏\"‏ سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ رَبَّنَا وَلَكَ الْحَمْدُ ‏\"‏ ‏.‏ وَقَالَ ‏\"‏ وَصَوَّرَهُ فَأَحْسَنَ صُوَرَهُ ‏\"‏ ‏.‏ وَقَالَ وَإِذَا سَلَّمَ قَالَ ‏\"‏ اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ ‏\"‏ .‏ إِلَى آخِرِ الْحَدِيثِ وَلَمْ يَقُلْ بَيْنَ التَّشَهُّدِ وَالتَّسْلِيمِ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "181d8dc8303a79bbe3c655d240ba829973aa5286ced2bc23b99a649cb3289051"
+    },
+    {
+      "id": "abudawud:5073",
+      "url": "https://sunnah.com/abudawud:5073",
+      "requestedId": "abudawud:5073",
+      "reference": "Reference  |  : Sunan Abi Dawud 5073",
+      "arabicWithChain": "حَدَّثَنَا أَحْمَدُ بْنُ صَالِحٍ، حَدَّثَنَا يَحْيَى بْنُ حَسَّانَ، وَإِسْمَاعِيلُ، قَالاَ حَدَّثَنَا سُلَيْمَانُ بْنُ بِلاَلٍ، عَنْ رَبِيعَةَ بْنِ أَبِي عَبْدِ الرَّحْمَنِ، عَنْ عَبْدِ اللَّهِ بْنِ عَنْبَسَةَ، عَنْ عَبْدِ اللَّهِ بْنِ غَنَّامٍ الْبَيَاضِيِّ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ مَنْ قَالَ حِينَ يُصْبِحُ اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ ‏.‏ فَقَدْ أَدَّى شُكْرَ يَوْمِهِ وَمَنْ قَالَ مِثْلَ ذَلِكَ حِينَ يُمْسِي فَقَدْ أَدَّى شُكْرَ لَيْلَتِهِ ‏\"‏ ‏.‏",
+      "assessment": "Grade:  |  Da'if (Al-Albani)  |   ضعيف   (الألباني)  | حكم   :",
+      "acquisition": "Directly opened 2026-12-02; chain/report and reference read; interface links stripped.",
+      "arabicSha256": "9f320c77d76450b842e92347cb2e0c3e5953e2059e0573ef060ce25f307d3fdf"
+    },
+    {
+      "id": "nasai-kubra:9753",
+      "url": "https://dorar.net/h/TFo1eWEj/osoul",
+      "reference": "Sunan al-Nasai al-Kubra, al-Risalah 9/9 no.9753",
+      "arabicWithChain": ": 9753 - أخبرنا إسحاق بن إبراهيم قال: أخبرنا بقية بن الوليد قال: حدثني مسلم بن زياد، مولى ميمونة زوج النبي صلى الله عليه وسلم قال: سمعت ‌أنس بن مالك يقول: قال رسول الله صلى الله عليه وسلم: \" من قال حين يصبح: اللهم إني ‌أشهدك، ‌وأشهد ‌حملة ‌عرشك، وملائكتك، وجميع خلقك إنك أنت الله لا إله إلا أنت، وحدك لا شريك لك، وأن محمدا عبدك ورسولك، أعتق الله ربعه ذلك اليوم من النار، فإن قالها أربع مرات أعتقه الله ذلك اليوم من النار \" خالفه عمرو بن عثمان، وكثير بن عبيد في لفظ الحديث",
+      "assessment": "Exact primary-root display; assessment of another chain is not transferred to this route.",
+      "acquisition": "Directly opened/read 2026-12-02. Preserve digital duplication أو أو in 9835 as displayed; do not install that duplication in devotional text.",
+      "arabicSha256": "988861ef9bf5f0d1528341f90025193a72bbf273169a1427703421520aff33a2"
+    },
+    {
+      "id": "nasai-kubra:9835",
+      "url": "https://dorar.net/h/Cacuci2m/osoul",
+      "reference": "Sunan al-Nasai al-Kubra displayed 6/5 no.9835",
+      "arabicWithChain": "9835- أخبرنا عمرو بن منصور قال حدثنا عبد الله بن مسلمة قال حدثنا سليمان عن ربيعة عن عبد الله بن عنبسة عن بن غنام عن رسول الله صلى الله عليه و سلم انه قال من قال حين يصبح اللهم ما أصبح بي من نعمة أو أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد ولك الشكر إلا أدى شكر ذلك اليوم نوع آخر",
+      "assessment": "Exact primary-root display; assessment of another chain is not transferred to this route.",
+      "acquisition": "Directly opened/read 2026-12-02. Preserve digital duplication أو أو in 9835 as displayed; do not install that duplication in devotional text.",
+      "arabicSha256": "390cd0f74c571c97f9f57289d19cd82612635503003d4a1c99008dd85f6ddd96"
+    },
+    {
+      "id": "bayhaqi-shuab:4368",
+      "url": "https://dorar.net/h/Cacuci2m/osoul",
+      "reference": "Shuab al-Iman displayed 4/89 no.4368",
+      "arabicWithChain": "4368- حدثنا أبو عبد الرحمن محمد بن الحسين السلمي أنا محمد بن أحمد بن سعيد الرازي نا أبو حاتم محمد بن إدريس الرازي نا القعنبي نا سليمان بن بلال عن ربيعة عن عبد الله بن عنبسة يعني عن ابن غنام قال قال رسول الله صلى الله عليه و سلم: من قال حين يصبح و حين يمسي اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد و لك الشكر إلا أدى شكر ذلك اليوم",
+      "assessment": "Exact primary-root display; assessment of another chain is not transferred to this route.",
+      "acquisition": "Directly opened/read 2026-12-02. Preserve digital duplication أو أو in 9835 as displayed; do not install that duplication in devotional text.",
+      "arabicSha256": "29252b926fe0daa158404747c145c3a6ec4f40dfa319756356eb3f15d1812eae"
+    },
+    {
+      "id": "muslim:477",
+      "url": "https://sunnah.com/muslim:477",
+      "requestedId": "muslim:477",
+      "reference": "Reference  |  : Sahih Muslim 477",
+      "arabicWithChain": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ عَبْدِ الرَّحْمَنِ الدَّارِمِيُّ، أَخْبَرَنَا مَرْوَانُ بْنُ مُحَمَّدٍ الدِّمَشْقِيُّ، حَدَّثَنَا سَعِيدُ بْنُ عَبْدِ الْعَزِيزِ، عَنْ عَطِيَّةَ بْنِ قَيْسٍ، عَنْ قَزْعَةَ، عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا رَفَعَ رَأْسَهُ مِنَ الرُّكُوعِ قَالَ ‏\"‏ رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَوَاتِ وَالأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَىْءٍ بَعْدُ أَهْلَ الثَّنَاءِ وَالْمَجْدِ أَحَقُّ مَا قَالَ الْعَبْدُ وَكُلُّنَا لَكَ عَبْدٌ اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ وَلاَ مُعْطِيَ لِمَا مَنَعْتَ وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "5f98e71f72721689352386a1291d77303dc54f595ff38cfd5a419b107844ec24"
+    },
+    {
+      "id": "bukhari:6317",
+      "url": "https://sunnah.com/bukhari:6317",
+      "requestedId": "bukhari:6317",
+      "reference": "Reference  |  : Sahih al-Bukhari 6317",
+      "arabicWithChain": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ، حَدَّثَنَا سُفْيَانُ، سَمِعْتُ سُلَيْمَانَ بْنَ أَبِي مُسْلِمٍ، عَنْ طَاوُسٍ، عَنِ ابْنِ عَبَّاسٍ، كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا قَامَ مِنَ اللَّيْلِ يَتَهَجَّدُ قَالَ ‏\"‏ اللَّهُمَّ لَكَ الْحَمْدُ، أَنْتَ نُورُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَالأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ، أَنْتَ الْحَقُّ وَوَعْدُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَلِقَاؤُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالسَّاعَةُ حَقٌّ، وَالنَّبِيُّونَ حَقٌّ، وَمُحَمَّدٌ حَقٌّ، اللَّهُمَّ لَكَ أَسْلَمْتُ وَعَلَيْكَ تَوَكَّلْتُ وَبِكَ آمَنْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ، وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ لاَ إِلَهَ إِلاَّ أَنْتَ ـ أَوْ ـ لاَ إِلَهَ غَيْرُكَ ‏\"‏‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "83e923325d8d98972d97cb017c98b16a509c3ec84dbccab366748dae6488871a"
+    },
+    {
+      "id": "bukhari:6358",
+      "url": "https://sunnah.com/bukhari:6358",
+      "requestedId": "bukhari:6358",
+      "reference": "Reference  |  : Sahih al-Bukhari 6358",
+      "arabicWithChain": "حَدَّثَنَا إِبْرَاهِيمُ بْنُ حَمْزَةَ، حَدَّثَنَا ابْنُ أَبِي حَازِمٍ، وَالدَّرَاوَرْدِيُّ، عَنْ يَزِيدَ، عَنْ عَبْدِ اللَّهِ بْنِ خَبَّابٍ، عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ، قَالَ قُلْنَا يَا رَسُولَ اللَّهِ هَذَا السَّلاَمُ عَلَيْكَ، فَكَيْفَ نُصَلِّي قَالَ ‏\"‏ قُولُوا اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ عَبْدِكَ وَرَسُولِكَ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَآلِ إِبْرَاهِيمَ ‏\"‏‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "d235c8986e50cbee9922d072ef775eab6f45263d7fddaa091acc5aaa07eb24e6"
+    },
+    {
+      "id": "bukhari:6359",
+      "url": "https://sunnah.com/bukhari:6359",
+      "requestedId": "bukhari:6359",
+      "reference": "Reference  |  : Sahih al-Bukhari 6359",
+      "arabicWithChain": "حَدَّثَنَا سُلَيْمَانُ بْنُ حَرْبٍ، حَدَّثَنَا شُعْبَةُ، عَنْ عَمْرِو بْنِ مُرَّةَ، عَنِ ابْنِ أَبِي أَوْفَى، قَالَ كَانَ إِذَا أَتَى رَجُلٌ النَّبِيَّ صلى الله عليه وسلم بِصَدَقَتِهِ قَالَ ‏\"‏ اللَّهُمَّ صَلِّ عَلَيْهِ‏\"‏ فَأَتَاهُ أَبِي بِصَدَقَتِهِ فَقَالَ ‏\"‏ اللَّهُمَّ صَلِّ عَلَى آلِ أَبِي أَوْفَى‏\"‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "91cdb1f2a62ec056b02b104af30c22e96ee0fc5255195fb788c603fbc73cedef"
+    },
+    {
+      "id": "bukhari:4798",
+      "url": "https://sunnah.com/bukhari:4798",
+      "requestedId": "bukhari:4798",
+      "reference": "Reference  |  : Sahih al-Bukhari 4798",
+      "arabicWithChain": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، حَدَّثَنَا اللَّيْثُ، قَالَ حَدَّثَنِي ابْنُ الْهَادِ، عَنْ عَبْدِ اللَّهِ بْنِ خَبَّابٍ، عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ، قَالَ قُلْنَا يَا رَسُولَ اللَّهِ هَذَا التَّسْلِيمُ فَكَيْفَ نُصَلِّي عَلَيْكَ قَالَ ‏\"‏ قُولُوا اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ عَبْدِكَ وَرَسُولِكَ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ ‏\" ‏‏.‏ قَالَ أَبُو صَالِحٍ عَنِ اللَّيْثِ ‏\"‏ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ ‏\"‏‏.‏\nحَدَّثَنَا إِبْرَاهِيمُ بْنُ حَمْزَةَ، حَدَّثَنَا ابْنُ أَبِي حَازِمٍ، وَالدَّرَاوَرْدِيُّ، عَنْ يَزِيدَ، وَقَالَ، ‏\"‏ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَآلِ إِبْرَاهِيمَ ‏\"‏‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "4325cabb48fbfb2c7c3adfc8b28c0e2111e1aa35902673bbe74962b79c15c8d5"
+    },
+    {
+      "id": "bukhari:5747",
+      "url": "https://sunnah.com/bukhari:5747",
+      "requestedId": "bukhari:5747",
+      "reference": "Reference  |  : Sahih al-Bukhari 5747",
+      "arabicWithChain": "حَدَّثَنَا خَالِدُ بْنُ مَخْلَدٍ، حَدَّثَنَا سُلَيْمَانُ، عَنْ يَحْيَى بْنِ سَعِيدٍ، قَالَ سَمِعْتُ أَبَا سَلَمَةَ، قَالَ سَمِعْتُ أَبَا قَتَادَةَ، يَقُولُ سَمِعْتُ النَّبِيَّ صلى الله عليه وسلم يَقُولُ ‏\"‏ الرُّؤْيَا مِنَ اللَّهِ، وَالْحُلْمُ مِنَ الشَّيْطَانِ، فَإِذَا رَأَى أَحَدُكُمْ شَيْئًا يَكْرَهُهُ فَلْيَنْفِثْ حِينَ يَسْتَيْقِظُ ثَلاَثَ مَرَّاتٍ وَيَتَعَوَّذْ مِنْ شَرِّهَا، فَإِنَّهَا لاَ تَضُرُّهُ ‏\" ‏‏.‏ وَقَالَ أَبُو سَلَمَةَ وَإِنْ كُنْتُ لأَرَى الرُّؤْيَا أَثْقَلَ عَلَىَّ مِنَ الْجَبَلِ، فَمَا هُوَ إِلاَّ أَنْ سَمِعْتُ هَذَا الْحَدِيثَ فَمَا أُبَالِيهَا‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "858cd15f71445785d15174fd234de3a2d59949f7db0f34680aeac24fb03ab370"
+    },
+    {
+      "id": "muslim:2261e",
+      "url": "https://sunnah.com/muslim:2261e",
+      "requestedId": "muslim:2261e",
+      "reference": "Reference  |  : Sahih Muslim 2261e",
+      "arabicWithChain": "وَحَدَّثَنَاهُ قُتَيْبَةُ، وَمُحَمَّدُ بْنُ رُمْحٍ، عَنِ اللَّيْثِ بْنِ سَعْدٍ، ح وَحَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، حَدَّثَنَا عَبْدُ الْوَهَّابِ يَعْنِي الثَّقَفِيَّ، ح وَحَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ نُمَيْرٍ، كُلُّهُمْ عَنْ يَحْيَى بْنِ سَعِيدٍ، بِهَذَا الإِسْنَادِ وَفِي حَدِيثِ الثَّقَفِيِّ قَالَ أَبُو سَلَمَةَ فَإِنْ كُنْتُ لأَرَى الرُّؤْيَا ‏.‏ وَلَيْسَ فِي حَدِيثِ اللَّيْثِ وَابْنِ نُمَيْرٍ قَوْلُ أَبِي سَلَمَةَ إِلَى آخِرِ الْحَدِيثِ ‏.‏ وَزَادَ ابْنُ رُمْحٍ فِي رِوَايَةِ هَذَا الْحَدِيثِ ‏\"‏ وَلْيَتَحَوَّلْ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; complete displayed Arabic chain and variant statements retained.",
+      "arabicSha256": "4f6d9bb5f4808e20409c2b2c0d34f792da7a0001e74ac83bc27937585f18541a"
+    },
+    {
+      "id": "ahmad:15729",
+      "url": "https://dorar.net/h/weoQFnmC/osoul",
+      "reference": "Musnad Ahmad al-Risalah 24/504 no.15729",
+      "arabicWithChain": ": 15729 - حدثنا يونس، حدثنا ليث، عن يزيد - يعني ابن الهاد -، عن إسماعيل بن عبد الله بن جعفر، قال: بلغني أن رسول الله صلى الله عليه وسلم قال: \" ما من إنسان يكون في مجلس، فيقول حين يريد أن يقوم: سبحانك اللهم وبحمدك، لا إله إلا أنت، أستغفرك وأتوب إليك، إلا غفر له ما كان في ذلك المجلس \" فحدثت هذا الحديث يزيد بن خصيفة، قال: هكذا حدثني السائب بن يزيد عن رسول الله صلى الله عليه وسلم",
+      "assessment": "Dorar separately attributes an isnad-sahih assessment to Shuayb al-Arnaut.",
+      "acquisition": "Directly opened/read primary-root display 2026-12-02; numbering/edition kept distinct.",
+      "arabicSha256": "756a5d3511df7717971b440ab5ce0537a5d08ee366ebbb8584f9e506007f4dae"
+    },
+    {
+      "id": "ahmad:23184",
+      "url": "https://dorar.net/h/aoMt3VlK/osoul",
+      "reference": "Musnad Ahmad 38/242 no.23184",
+      "arabicWithChain": "23184- حدثنا أبو عبد الرحمن، حدثنا سعيد يعني ابن أبي أيوب، حدثني بكر بن عمرو، عن عبد الله بن هبيرة، عن عبد الرحمن بن جبير، أنه حدثه رجل خدم رسول الله صلى الله عليه وسلم ثمان سنين، أو تسع سنين، أنه سمع النبي صلى الله عليه وسلم إذا قرب له طعام يقول: (( بسم الله))، فإذا فرغ من طعامه قال: (( اللهم أطعمت وأسقيت، وأغنيت وأقنيت، وهديت واجتبيت، فلك الحمد على ما أعطيت))",
+      "assessment": "Dorar separately attributes an isnad-sahih assessment to Shuayb al-Arnaut.",
+      "acquisition": "Directly opened/read primary-root display 2026-12-02; numbering/edition kept distinct.",
+      "arabicSha256": "09fd480d8f923f0858dedf0059d673b645415d8ff0fc5a81b1b0549a8f988797"
+    },
+    {
+      "id": "nasai-kubra:6898",
+      "url": "https://dorar.net/h/aoMt3VlK/osoul",
+      "reference": "Sunan al-Nasai al-Kubra displayed 4/202 no.6898",
+      "arabicWithChain": "6898- أخبرنا يونس بن عبد الأعلى، قال: أخبرنا ابن وهب، قال: أخبرني سعيد، عن بكر بن عمر، عن ابن هبيرة، عن عبد الرحمن بن جبير، عمن خدم النبي صلى الله عليه وسلم ثمان سنين، أنه سمع رسول الله صلى الله عليه وسلم يقول: (( إذا قرب إليه طعاما قال: ((بسم الله))، فإذا فرغ من طعامه قال: ((اللهم أطعمت، وأسقيت، ‌وأغنيت، ‌وأقنيت، ‌وهديت، واجتبيت، فلك الحمد على ما أعطيت))",
+      "assessment": "Dorar separately attributes sahih ala shart Muslim to Shuayb al-Arnaut; this is not a report in Sahih Muslim with every additional clause.",
+      "acquisition": "Directly opened/read primary-root display 2026-12-02; numbering/edition kept distinct.",
+      "arabicSha256": "01c1df22754ddc9b1b0f7a41a2f0f6e49975b9bb9292fa16bdec242a70eb4fa3"
+    },
+    {
+      "id": "hakim:1328",
+      "url": "https://dorar.net/h/44K7NtzH?osoul=1",
+      "reference": "Al-Mustadrak displayed 1/511 no.1328; separate summary labels1346",
+      "arabicWithChain": ": 1328 - حدثنا أبو محمد عبد العزيز بن عبد الرحمن الخلال، بمكة، ثنا عبد الرحمن بن إسحاق الكاتب، ثنا إبراهيم بن المنذر الحزامي، ثنا الحسين بن زيد بن علي بن الحسين بن علي، عن جعفر بن محمد، عن أبيه، عن يزيد بن عبد الله بن ركانة بن المطلب، قال: كان رسول الله صلى الله عليه وسلم إذا قام للجنازة ليصلي عليها قال: اللهم عبدك، وابن أمتك احتاج إلى رحمتك، وأنت غني عن عذابه إن كان محسنا ‌فزد ‌في ‌إحسانه، وإن كان مسيئا فتجاوز عنه هذا إسناد صحيح ويزيد بن ركانة وأبوه ركانة بن عبد يزيد صحابيان من بني المطلب بن عبد مناف، ولم يخرجاه",
+      "assessment": "Al-Hakim's own grading/companion identification is retained as his statement; no consensus or independent chain acceptance is inferred.",
+      "acquisition": "Directly opened/read primary-root display 2026-12-02; numbering/edition kept distinct.",
+      "arabicSha256": "ed4eb258134d7f53b411f8f97453868c69efdcbd793097e9613a7a3e12fb3deb"
+    },
+    {
+      "id": "ahmad:23039",
+      "url": "https://dorar.net/h/L2WKrFjF?osoul=1",
+      "reference": "Musnad Ahmad al-Risalah no.23039",
+      "arabicWithChain": ": 23039 - حدثنا محمد بن حميد أبو سفيان، عن سفيان، عن علقمة بن مرثد، عن سليمان بن بريدة، عن أبيه، قال: كان رسول الله صلى الله عليه وسلم يعلمهم إذا خرجوا إلى المقابر، يقول: \" السلام عليكم أهل الديار من المؤمنين والمسلمين، وإنا إن شاء الله بكم للاحقون، أنتم لنا فرط ونحن لكم تبع، فنسأل الله لنا ولكم العافية \"",
+      "assessment": "Dorar separately attributes sahih ala shart Muslim to Shuayb al-Arnaut; this is not a report in Sahih Muslim with every additional clause.",
+      "acquisition": "Directly opened/read primary-root display 2026-12-02; numbering/edition kept distinct.",
+      "arabicSha256": "88fe518d11827b7f3fca13e8877085cbae0c93d6c509d96742398ed44d1d9c39"
+    },
+    {
+      "id": "muslim:974a",
+      "url": "https://sunnah.com/muslim:974a",
+      "requestedId": "muslim:975a",
+      "reference": "Reference  |  : Sahih Muslim 974a",
+      "arabicWithChain": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، وَيَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ بْنُ سَعِيدٍ، قَالَ يَحْيَى بْنُ يَحْيَى أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا إِسْمَاعِيلُ بْنُ جَعْفَرٍ، عَنْ شَرِيكٍ، - وَهُوَ ابْنُ أَبِي نَمِرٍ - عَنْ عَطَاءِ بْنِ يَسَارٍ، عَنْ عَائِشَةَ، أَنَّهَا قَالَتْ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم - كُلَّمَا كَانَ لَيْلَتُهَا مِنْ رَسُولِ اللَّهِ صلى الله عليه وسلم - يَخْرُجُ مِنْ آخِرِ اللَّيْلِ إِلَى الْبَقِيعِ فَيَقُولُ ‏\"‏ السَّلاَمُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ وَأَتَاكُمْ مَا تُوعَدُونَ غَدًا مُؤَجَّلُونَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ اللَّهُمَّ اغْفِرْ لأَهْلِ بَقِيعِ الْغَرْقَدِ ‏\" ‏ ‏.‏ وَلَمْ يُقِمْ قُتَيْبَةُ قَوْلَهُ ‏\"‏ وَأَتَاكُمْ ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "75939b21364611d34a2208aed9cbd9fad4168b20e2934718dbf4b23a3438de03"
+    },
+    {
+      "id": "muslim:974b",
+      "url": "https://sunnah.com/muslim:974b",
+      "requestedId": "muslim:974b",
+      "reference": "Reference  |  : Sahih Muslim 974b",
+      "arabicWithChain": "وَحَدَّثَنِي هَارُونُ بْنُ سَعِيدٍ الأَيْلِيُّ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ وَهْبٍ، أَخْبَرَنَا ابْنُ جُرَيْجٍ، عَنْ عَبْدِ اللَّهِ بْنِ كَثِيرِ بْنِ الْمُطَّلِبِ، أَنَّهُ سَمِعَ مُحَمَّدَ بْنَ قَيْسٍ، يَقُولُ سَمِعْتُ عَائِشَةَ، تُحَدِّثُ فَقَالَتْ أَلاَ أُحَدِّثُكُمْ عَنِ النَّبِيِّ صلى الله عليه وسلم وَعَنِّي ‏.‏ قُلْنَا بَلَى ح.\nوَحَدَّثَنِي مَنْ، سَمِعَ حَجَّاجًا الأَعْوَرَ، - وَاللَّفْظُ لَهُ - قَالَ حَدَّثَنَا حَجَّاجُ بْنُ مُحَمَّدٍ، حَدَّثَنَا ابْنُ جُرَيْجٍ، أَخْبَرَنِي عَبْدُ اللَّهِ، - رَجُلٌ مِنْ قُرَيْشٍ - عَنْ مُحَمَّدِ بْنِ قَيْسِ بْنِ مَخْرَمَةَ، بْنِ الْمُطَّلِبِ أَنَّهُ قَالَ يَوْمًا أَلاَ أُحَدِّثُكُمْ عَنِّي وَعَنْ أُمِّي قَالَ فَظَنَنَّا أَنَّهُ يُرِيدُ أُمَّهُ الَّتِي وَلَدَتْهُ ‏.‏ قَالَ قَالَتْ عَائِشَةُ أَلاَ أُحَدِّثُكُمْ عَنِّي وَعَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏ قُلْنَا بَلَى ‏.‏ قَالَ قَالَتْ لَمَّا كَانَتْ لَيْلَتِيَ الَّتِي كَانَ النَّبِيُّ صلى الله عليه وسلم فِيهَا عِنْدِي انْقَلَبَ فَوَضَعَ رِدَاءَهُ وَخَلَعَ نَعْلَيْهِ فَوَضَعَهُمَا عِنْدَ رِجْلَيْهِ وَبَسَطَ طَرَفَ إِزَارِهِ عَلَى فِرَاشِهِ فَاضْطَجَعَ فَلَمْ يَلْبَثْ إِلاَّ رَيْثَمَا ظَنَّ أَنْ قَدْ رَقَدْتُ فَأَخَذَ رِدَاءَهُ رُوَيْدًا وَانْتَعَلَ رُوَيْدًا وَفَتَحَ الْبَابَ فَخَرَجَ ثُمَّ أَجَافَهُ رُوَيْدًا فَجَعَلْتُ دِرْعِي فِي رَأْسِي وَاخْتَمَرْتُ وَتَقَنَّعْتُ إِزَارِي ثُمَّ انْطَلَقْتُ عَلَى إِثْرِهِ حَتَّى جَاءَ الْبَقِيعَ فَقَامَ فَأَطَالَ الْقِيَامَ ثُمَّ رَفَعَ يَدَيْهِ ثَلاَثَ مَرَّاتٍ ثُمَّ انْحَرَفَ فَانْحَرَفْتُ فَأَسْرَعَ فَأَسْرَعْتُ فَهَرْوَلَ فَهَرْوَلْتُ فَأَحْضَرَ فَأَحْضَرْتُ فَسَبَقْتُهُ فَدَخَلْتُ فَلَيْسَ إِلاَّ أَنِ اضْطَجَعْتُ فَدَخَلَ فَقَالَ ‏\"‏ مَا لَكِ يَا عَائِشُ حَشْيَا رَابِيَةً ‏\"‏ ‏.‏ قَالَتْ قُلْتُ لاَ شَىْءَ ‏.‏ قَالَ ‏\"‏ لَتُخْبِرِينِي أَوْ لَيُخْبِرَنِّي اللَّطِيفُ الْخَبِيرُ ‏\"‏ ‏.‏ قَالَتْ قُلْتُ يَا رَسُولَ اللَّهِ بِأَبِي أَنْتَ وَأُمِّي ‏.‏ فَأَخْبَرْتُهُ قَالَ ‏\"‏ فَأَنْتِ السَّوَادُ الَّذِي رَأَيْتُ أَمَامِي ‏\"‏ ‏.‏ قُلْتُ نَعَمْ ‏.‏ فَلَهَدَنِي فِي صَدْرِي لَهْدَةً أَوْجَعَتْنِي ثُمَّ قَالَ ‏\"‏ أَظَنَنْتِ أَنْ يَحِيفَ اللَّهُ عَلَيْكِ وَرَسُولُهُ ‏\"‏ ‏.‏ قَالَتْ مَهْمَا يَكْتُمِ النَّاسُ يَعْلَمْهُ اللَّهُ نَعَمْ ‏.‏ قَالَ ‏\"‏ فَإِنَّ جِبْرِيلَ أَتَانِي حِينَ رَأَيْتِ فَنَادَانِي فَأَخْفَاهُ مِنْكِ فَأَجَبْتُهُ فَأَخْفَيْتُهُ مِنْكِ وَلَمْ يَكُنْ يَدْخُلُ عَلَيْكِ وَقَدْ وَضَعْتِ ثِيَابَكِ وَظَنَنْتُ أَنْ قَدْ رَقَدْتِ فَكَرِهْتُ أَنْ أُوقِظَكِ وَخَشِيتُ أَنْ تَسْتَوْحِشِي فَقَالَ إِنَّ رَبَّكَ يَأْمُرُكَ أَنْ تَأْتِيَ أَهْلَ الْبَقِيعِ فَتَسْتَغْفِرَ لَهُمْ ‏\"‏ ‏.‏ قَالَتْ قُلْتُ كَيْفَ أَقُولُ لَهُمْ يَا رَسُولَ اللَّهِ قَالَ ‏\"‏ قُولِي السَّلاَمُ عَلَى أَهْلِ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَيَرْحَمُ اللَّهُ الْمُسْتَقْدِمِينَ مِنَّا وَالْمُسْتَأْخِرِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلاَحِقُونَ ‏\"‏ ‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "1ff5225c79dd24feff2d5d17a1afd677acb9d7a8f9ca20e13a0fb8c0ee9a0b23"
+    },
+    {
+      "id": "muslim:975",
+      "url": "https://sunnah.com/muslim:975",
+      "requestedId": "muslim:975",
+      "reference": "Reference  |  : Sahih Muslim 975",
+      "arabicWithChain": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَزُهَيْرُ بْنُ حَرْبٍ، قَالاَ حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ، الأَسَدِيُّ عَنْ سُفْيَانَ، عَنْ عَلْقَمَةَ بْنِ مَرْثَدٍ، عَنْ سُلَيْمَانَ بْنِ بُرَيْدَةَ، عَنْ أَبِيهِ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُعَلِّمُهُمْ إِذَا خَرَجُوا إِلَى الْمَقَابِرِ فَكَانَ قَائِلُهُمْ يَقُولُ - فِي رِوَايَةِ أَبِي بَكْرٍ - السَّلاَمُ عَلَى أَهْلِ الدِّيَارِ - وَفِي رِوَايَةِ زُهَيْرٍ - السَّلاَمُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ لَلَاحِقُونَ أَسْأَلُ اللَّهَ لَنَا وَلَكُمْ الْعَافِيَةَ.",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "0502847d4f3800c10edd832dfb7c45f11b206f61a52e37fb772f2b4422632d6d"
+    },
+    {
+      "id": "nasai:2040",
+      "url": "https://sunnah.com/nasai:2040",
+      "requestedId": "nasai:2040",
+      "reference": "Reference  |  : Sunan an-Nasa'i 2040",
+      "arabicWithChain": "أَخْبَرَنَا عُبَيْدُ اللَّهِ بْنُ سَعِيدٍ، قَالَ حَدَّثَنَا حَرَمِيُّ بْنُ عُمَارَةَ، قَالَ حَدَّثَنَا شُعْبَةُ، عَنْ عَلْقَمَةَ بْنِ مَرْثَدٍ، عَنْ سُلَيْمَانَ بْنِ بُرَيْدَةَ، عَنْ أَبِيهِ، ‏:‏ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا أَتَى عَلَى الْمَقَابِرِ فَقَالَ ‏:‏ ‏\"‏ السَّلاَمُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ، أَنْتُمْ لَنَا فَرَطٌ وَنَحْنُ لَكُمْ تَبَعٌ، أَسْأَلُ اللَّهَ الْعَافِيَةَ لَنَا وَلَكُمْ ‏\"‏ ‏.‏",
+      "assessment": "Grade:  |  Sahih (Darussalam)  |  |",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "b7921ca26b2d1b5f0a8140257a9211b3713ec65a4df2bf5896a2bc66d7d56d43"
+    },
+    {
+      "id": "nasai:1310",
+      "url": "https://dorar.net/h/jt7XALYx/osoul",
+      "reference": "Sunan al-Nasai displayed 3/74 no.1310",
+      "arabicWithChain": ": ‌1310 - أخبرني محمد بن عبد الله بن عمار الموصلي، عن المعافى ، عن الأوزاعي (ح)، وأنبأنا علي بن خشرم، عن عيسى بن يونس - واللفظ له - عن الأوزاعي ، عن حسان بن عطية، عن محمد بن أبي عائشة قال: سمعت أبا هريرة يقول: قال رسول الله صلى الله عليه وسلم: إذا تشهد أحدكم، فليتعوذ بالله من أربع: من عذاب جهنم، وعذاب القبر، وفتنة المحيا والممات، ومن شر المسيح الدجال، ثم يدعو لنفسه بما بدا له.",
+      "assessment": "Primary-root wording compared; adds permission to supplicate personally after the four refuges.",
+      "acquisition": "Directly opened/read 2026-12-02; direct Sunnah display separately reopened.",
+      "arabicSha256": "9dbb3df8ae4d4fc005dfda701628618bd2953df16d200f733bee61b7dac8bd99"
+    },
+    {
+      "id": "tirmidhi:3413",
+      "url": "https://sunnah.com/tirmidhi:3413",
+      "requestedId": "tirmidhi:3413",
+      "reference": "Reference  |  : Jami` at-Tirmidhi 3413",
+      "arabicWithChain": "حَدَّثَنَا يَحْيَى بْنُ خَلَفٍ، حَدَّثَنَا ابْنُ أَبِي عَدِيٍّ، عَنْ هِشَامِ بْنِ حَسَّانَ، عَنْ مُحَمَّدِ بْنِ سِيرِينَ، عَنْ كَثِيرِ بْنِ أَفْلَحَ، عَنْ زَيْدِ بْنِ ثَابِتٍ، رضى الله عنه قَالَ أُمِرْنَا أَنْ نُسَبِّحَ دُبُرَ كُلِّ صَلاَةٍ ثَلاَثًا وَثَلاَثِينَ وَنَحْمَدَهُ ثَلاَثًا وَثَلاَثِينَ وَنُكَبِّرَهُ أَرْبَعًا وَثَلاَثِينَ ‏.‏ قَالَ فَرَأَى رَجُلٌ مِنَ الأَنْصَارِ فِي الْمَنَامِ فَقَالَ أَمَرَكُمْ رَسُولُ اللَّهِ صلى الله عليه وسلم أَنْ تُسَبِّحُوا فِي دُبُرِ كُلِّ صَلاَةٍ ثَلاَثًا وَثَلاَثِينَ وَتَحْمَدُوا اللَّهَ ثَلاَثًا وَثَلاَثِينَ وَتُكَبِّرُوا أَرْبَعًا وَثَلاَثِينَ قَالَ نَعَمْ ‏.‏ قَالَ فَاجْعَلُوا خَمْسًا وَعِشْرِينَ وَاجْعَلُوا التَّهْلِيلَ مَعَهُنَّ فَغَدَا عَلَى النَّبِيِّ صلى الله عليه وسلم فَحَدَّثَهُ فَقَالَ ‏\"‏ افْعَلُوا ‏\" ‏ ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ صَحِيحٌ ‏.‏",
+      "assessment": "Grade:  |  Hasan (Darussalam)  |  |",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "d92ca2e40819893a541002d2cdea0afd473e09b0f0d69d12609cf6cdc2c17be7"
+    },
+    {
+      "id": "bukhari:6329",
+      "url": "https://sunnah.com/bukhari:6329",
+      "requestedId": "bukhari:6329",
+      "reference": "Reference  |  : Sahih al-Bukhari 6329",
+      "arabicWithChain": "حَدَّثَنِي إِسْحَاقُ، أَخْبَرَنَا يَزِيدُ، أَخْبَرَنَا وَرْقَاءُ، عَنْ سُمَىٍّ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ،‏.‏ قَالُوا يَا رَسُولَ اللَّهِ ذَهَبَ أَهْلُ الدُّثُورِ بِالدَّرَجَاتِ وَالنَّعِيمِ الْمُقِيمِ‏.‏ قَالَ ‏\"‏ كَيْفَ ذَاكَ ‏\"‏‏.‏ قَالَ صَلَّوْا كَمَا صَلَّيْنَا، وَجَاهَدُوا كَمَا جَاهَدْنَا، وَأَنْفَقُوا مِنْ فُضُولِ أَمْوَالِهِمْ، وَلَيْسَتْ لَنَا أَمْوَالٌ‏.‏ قَالَ ‏\"‏ أَفَلاَ أُخْبِرُكُمْ بِأَمْرٍ تُدْرِكُونَ مَنْ كَانَ قَبْلَكُمْ، وَتَسْبِقُونَ مَنْ جَاءَ بَعْدَكُمْ، وَلاَ يَأْتِي أَحَدٌ بِمِثْلِ مَا جِئْتُمْ، إِلاَّ مَنْ جَاءَ بِمِثْلِهِ، تُسَبِّحُونَ فِي دُبُرِ كُلِّ صَلاَةٍ عَشْرًا، وَتَحْمَدُونَ عَشْرًا، وَتُكَبِّرُونَ عَشْرًا ‏\" ‏‏.‏ تَابَعَهُ عُبَيْدُ اللَّهِ بْنُ عُمَرَ عَنْ سُمَىٍّ وَرَوَاهُ ابْنُ عَجْلاَنَ عَنْ سُمَىٍّ وَرَجَاءِ بْنِ حَيْوَةَ‏.‏ وَرَوَاهُ جَرِيرٌ عَنْ عَبْدِ الْعَزِيزِ بْنِ رُفَيْعٍ عَنْ أَبِي صَالِحٍ عَنْ أَبِي الدَّرْدَاءِ‏.‏ وَرَوَاهُ سُهَيْلٌ عَنْ أَبِيهِ عَنْ أَبِي هُرَيْرَةَ عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "aa69ce2827392510edd70246c82882155fe7829ecfa62b7845416871d04569cb"
+    },
+    {
+      "id": "bukhari:832",
+      "url": "https://sunnah.com/bukhari:832",
+      "requestedId": "bukhari:832",
+      "reference": "Reference  |  : Sahih al-Bukhari 832, 833",
+      "arabicWithChain": "حَدَّثَنَا أَبُو الْيَمَانِ، قَالَ أَخْبَرَنَا شُعَيْبٌ، عَنِ الزُّهْرِيِّ، قَالَ أَخْبَرَنَا عُرْوَةُ بْنُ الزُّبَيْرِ، عَنْ عَائِشَةَ، زَوْجِ النَّبِيِّ صلى الله عليه وسلم أَخْبَرَتْهُ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ يَدْعُو فِي الصَّلاَةِ ‏\"‏ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَفِتْنَةِ الْمَمَاتِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْمَأْثَمِ وَالْمَغْرَمِ ‏\"‏‏.‏ فَقَالَ لَهُ قَائِلٌ مَا أَكْثَرَ مَا تَسْتَعِيذُ مِنَ الْمَغْرَمِ فَقَالَ ‏\"‏ إِنَّ الرَّجُلَ إِذَا غَرِمَ حَدَّثَ فَكَذَبَ، وَوَعَدَ فَأَخْلَفَ ‏\" ‏‏.‏ وَعَنِ الزُّهْرِيِّ، قَالَ أَخْبَرَنِي عُرْوَةُ، أَنَّ عَائِشَةَ ـ رضى الله عنها ـ قَالَتْ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَسْتَعِيذُ فِي صَلاَتِهِ مِنْ فِتْنَةِ الدَّجَّالِ",
+      "assessment": "Sahih collection; exact displayed route retained.",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "707c3d988061c59726c68cfffa755d9b991c62cb9b55bdb6e714336ac81cec33"
+    },
+    {
+      "id": "tirmidhi:3458",
+      "url": "https://sunnah.com/tirmidhi:3458",
+      "requestedId": "tirmidhi:3458",
+      "reference": "Reference  |  : Jami` at-Tirmidhi 3458",
+      "arabicWithChain": "حَدَّثَنَا مُحَمَّدُ بْنُ إِسْمَاعِيلَ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يَزِيدَ الْمُقْرِئُ، حَدَّثَنَا سَعِيدُ بْنُ أَبِي أَيُّوبَ، حَدَّثَنِي أَبُو مَرْحُومٍ، عَنْ سَهْلِ بْنِ مُعَاذِ بْنِ أَنَسٍ، عَنْ أَبِيهِ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَنْ أَكَلَ طَعَامًا فَقَالَ الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ ‏.‏ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ ‏\" ‏ ‏.‏ قَالَ هَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ وَأَبُو مَرْحُومٍ اسْمُهُ عَبْدُ الرَّحِيمِ بْنُ مَيْمُونٍ ‏.‏",
+      "assessment": "Grade:  |  Hasan (Darussalam)  |  |",
+      "acquisition": "Directly opened/read 2026-12-02; full Arabic chain, route clauses and canonical reference retained.",
+      "arabicSha256": "7b6f2104a7a21359b7fcd4d3c6f4119f245bd0226ca7003da6d591ffb5872498"
+    },
+    {
+      "id": "ibnhibban:861",
+      "url": "https://ablibrary.net/book_content/b/18945/142?lang=ar",
+      "continuationUrl": "https://ablibrary.net/book_content/b/18945/143?lang=ar",
+      "reference": "Sahih Ibn Hibban, al-Arnaut edition, no.861 across displayed pp142–143",
+      "arabicWithChain": "861 - أَخْبَرَنَا ابْنُ قُتَيْبَةَ ، قَالَ : حَدَّثَنَا يَزِيدُ بْنُ مَوْهَبٍ ، قَالَ : حَدَّثَنَا ابْنُ وَهْبٍ ، عَنْ سُلَيْمَانَ بْنِ بِلَالٍ ، عَنْ رَبِيعَةَ بْنِ أَبِي عَبْدِ الرَّحْمَنِ ، وَهُوَ رَبِيعَةُ الرَّأْيِ ، عَنْ عَبْدِ اللَّهِ بْنِ عَنْبَسَةَ ، عَنِ ابْنِ عَبَّاسٍ ( 2 ) ، أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ، قَالَ : « مَنْ قَالَ حِينَ يُصْبِحُ : اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ ، أَوْ بِأَحَدٍ مِنْ خَلْقِكَ ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ ، فَقَدْ أَدَّى شُكْرَ ذَلِكَ الْيَوْمَ »",
+      "assessment": "Compilation/edition attribution only: the next-page editor discusses the Ibn Abbas/Ibn Ghannam discrepancy, citing earlier critics. The book’s additional Diya attribution is still open.",
+      "acquisition": "Both adjoining primary edition pages directly opened/read 2026-12-02. Removed the unrelated footnote for previous report860; joined the actual interrupted report861.",
+      "arabicSha256": "61891110065630f8ab34141de869ec103bfcbaa555dc91aef2a6f21078c01086"
+    },
+    {
+      "id": "bukhari:5744",
+      "url": "https://sunnah.com/bukhari:5744",
+      "reference": "Reference  |  : Sahih al-Bukhari 5744",
+      "arabicWithChain": "حَدَّثَنِي أَحْمَدُ بْنُ أَبِي رَجَاءٍ، حَدَّثَنَا النَّضْرُ، عَنْ هِشَامِ بْنِ عُرْوَةَ، قَالَ أَخْبَرَنِي أَبِي، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ يَرْقِي يَقُولُ ‏\"‏ امْسَحِ الْبَاسَ رَبَّ النَّاسِ، بِيَدِكَ الشِّفَاءُ، لاَ كَاشِفَ لَهُ إِلاَّ أَنْتَ ‏\"‏‏.‏",
+      "assessment": "Sahih al-Bukhari: exact Urwah/Aishah route; not the Masruq route.",
+      "acquisition": "Directly reopened and read 2026-12-02; interface links stripped.",
+      "arabicSha256": "b9c615b424817031813cbde48398ff4cfa3c0ef77f0ed87a60c7e30fda3a97ff"
+    },
+    {
+      "id": "muslim:918a",
+      "url": "https://sunnah.com/muslim:918a",
+      "reference": "Reference  |  : Sahih Muslim 918a",
+      "arabicWithChain": "حَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ جَمِيعًا عَنْ إِسْمَاعِيلَ بْنِ جَعْفَرٍ، - قَالَ ابْنُ أَيُّوبَ حَدَّثَنَا إِسْمَاعِيلُ، - أَخْبَرَنِي سَعْدُ بْنُ سَعِيدٍ، عَنْ عُمَرَ بْنِ كَثِيرِ بْنِ أَفْلَحَ، عَنِ ابْنِ، سَفِينَةَ عَنْ أُمِّ سَلَمَةَ، أَنَّهَا قَالَتْ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏\"‏ مَا مِنْ مُسْلِمٍ تُصِيبُهُ مُصِيبَةٌ فَيَقُولُ مَا أَمَرَهُ اللَّهُ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا ‏.‏ إِلاَّ أَخْلَفَ اللَّهُ لَهُ خَيْرًا مِنْهَا ‏\" ‏ ‏.‏ قَالَتْ فَلَمَّا مَاتَ أَبُو سَلَمَةَ قُلْتُ أَىُّ الْمُسْلِمِينَ خَيْرٌ مِنْ أَبِي سَلَمَةَ أَوَّلُ بَيْتٍ هَاجَرَ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم ‏.‏ ثُمَّ إِنِّي قُلْتُهَا فَأَخْلَفَ اللَّهُ لِي رَسُولَ اللَّهِ صلى الله عليه وسلم ‏.‏ قَالَتْ أَرْسَلَ إِلَىَّ رَسُولُ اللَّهِ صلى الله عليه وسلم حَاطِبَ بْنَ أَبِي بَلْتَعَةَ يَخْطُبُنِي لَهُ فَقُلْتُ إِنَّ لِي بِنْتًا وَأَنَا غَيُورٌ ‏.‏ فَقَالَ ‏\"‏ أَمَّا ابْنَتُهَا فَنَدْعُو اللَّهَ أَنْ يُغْنِيَهَا عَنْهَا وَأَدْعُو اللَّهَ أَنْ يَذْهَبَ بِالْغَيْرَةِ ‏\"‏ ‏.‏",
+      "assessment": "Sahih Muslim; exact route and internal variant notes retained.",
+      "acquisition": "Direct canonical source opened/read 2026-12-02; unsuccessful a/b/c aliases of2194 were not counted as sources.",
+      "arabicSha256": "5216a88a1e90650bde9fdb192b467d4e0e4cbd6b42136ab3a65902d3091d2679"
+    },
+    {
+      "id": "muslim:2194",
+      "url": "https://sunnah.com/muslim:2194",
+      "reference": "Reference  |  : Sahih Muslim 2194",
+      "arabicWithChain": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَزُهَيْرُ بْنُ حَرْبٍ، وَابْنُ أَبِي عُمَرَ، - وَاللَّفْظُ لاِبْنِ أَبِي عُمَرَ - قَالُوا حَدَّثَنَا سُفْيَانُ، عَنْ عَبْدِ رَبِّهِ بْنِ سَعِيدٍ، عَنْ عَمْرَةَ، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا اشْتَكَى الإِنْسَانُ الشَّىْءَ مِنْهُ أَوْ كَانَتْ بِهِ قَرْحَةٌ أَوْ جَرْحٌ قَالَ النَّبِيُّ صلى الله عليه وسلم بِإِصْبَعِهِ هَكَذَا وَوَضَعَ سُفْيَانُ سَبَّابَتَهُ بِالأَرْضِ ثُمَّ رَفَعَهَا ‏\" ‏ بِاسْمِ اللَّهِ تُرْبَةُ أَرْضِنَا بِرِيقَةِ بَعْضِنَا لِيُشْفَى بِهِ سَقِيمُنَا بِإِذْنِ رَبِّنَا ‏\" ‏ ‏.‏ قَالَ ابْنُ أَبِي شَيْبَةَ ‏\"‏ يُشْفَى ‏\"‏ ‏.‏ وَقَالَ زُهَيْرٌ ‏\"‏ لِيُشْفَى سَقِيمُنَا ‏\"‏ ‏.‏",
+      "assessment": "Sahih Muslim; exact route and internal variant notes retained.",
+      "acquisition": "Direct canonical source opened/read 2026-12-02; unsuccessful a/b/c aliases of2194 were not counted as sources.",
+      "arabicSha256": "184df42f4ae47b7dd58ed4bad9b641658cb35a41d5a3e9a0d32ac82668f625a5"
+    },
+    {
+      "id": "bazzar:4368",
+      "url": "https://islamweb.net/ar/library/content/1000/253/%D9%85%D8%B3%D9%86%D8%AF-%D8%A8%D8%B1%D9%8A%D8%AF%D8%A9-%D8%A8%D9%86-%D8%A7%D9%84%D8%AD%D8%B5%D9%8A%D8%A8-%D8%B1%D8%B6%D9%8A-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D9%86%D9%87",
+      "reference": "Al-Bahr al-Zakhkhar / Musnad al-Bazzar 10/268 no.4368; adjoining4369 is a different transmission",
+      "arabicWithChain": "4368 - حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ بُنْدَارٌ ، وَبِشْرُ بْنُ آدَمَ ، قَالَا : نَا حَرَمِيُّ بْنُ عُمَارَةَ ، قَالَ : نَا شُعْبَةُ ، عَنْ عَلْقَمَةَ بْنِ مَرْثَدٍ ، عَنْ سُلَيْمَانَ بْنِ بُرَيْدَةَ ، عَنْ أَبِيهِ - رَضِيَ اللَّهُ عَنْهُ - أَنَّ النَّبِيَّ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - كَانَ إِذَا مَرَّ عَلَى الْقُبُورِ ، قَالَ : \" السَّلَامُ عَلَى دِيَارِ قَوْمٍ مُؤْمِنِينَ ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ . غَفَرَ اللَّهُ الْعَظِيمُ لَنَا وَلَكُمْ وَرَحِمَنَا وَإِيَّاكُمْ   .",
+      "assessment": "Primary wording/attribution confirmed; no grading is inferred merely from its presence. Dorar separately attributes a hasan-chain assessment to Ibn Abd al-Barr.",
+      "acquisition": "Full primary library display directly opened/read 2026-12-02. Removed only injected narrator/topic links and physical page marker; retained complete vocalized report.",
+      "arabicSha256": "19da4775067cbf8029ae69a1b263f71c24cc1ef6b8b16c75412e6f7dcf0942b1"
+    },
+    {
+      "id": "muslim:899b",
+      "url": "https://sunnah.com/muslim:899b",
+      "reference": "Reference  |  : Sahih Muslim 899b",
+      "arabicWithChain": "وَحَدَّثَنِي أَبُو الطَّاهِرِ، أَخْبَرَنَا ابْنُ وَهْبٍ، قَالَ سَمِعْتُ ابْنَ جُرَيْجٍ، يُحَدِّثُنَا عَنْ عَطَاءِ، بْنِ أَبِي رَبَاحٍ عَنْ عَائِشَةَ، زَوْجِ النَّبِيِّ صلى الله عليه وسلم أَنَّهَا قَالَتْ كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا عَصَفَتِ الرِّيحُ قَالَ ‏\"‏ اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ ‏\"‏ ‏.‏ قَالَتْ وَإِذَا تَخَيَّلَتِ السَّمَاءُ تَغَيَّرَ لَوْنُهُ وَخَرَجَ وَدَخَلَ وَأَقْبَلَ وَأَدْبَرَ فَإِذَا مَطَرَتْ سُرِّيَ عَنْهُ فَعَرَفْتُ ذَلِكَ فِي وَجْهِهِ ‏.‏ قَالَتْ عَائِشَةُ فَسَأَلْتُهُ فَقَالَ ‏\"‏ لَعَلَّهُ يَا عَائِشَةُ كَمَا قَالَ قَوْمُ عَادٍ ‏‏{‏ فَلَمَّا رَأَوْهُ عَارِضًا مُسْتَقْبِلَ أَوْدِيَتِهِمْ قَالُوا هَذَا عَارِضٌ مُمْطِرُنَا‏}‏ ‏\"‏ ‏.‏",
+      "assessment": "Sahih Muslim; full Aishah wind, clouds and Ad report, including the nested Quran quotation.",
+      "acquisition": "Directly reopened/read 2026-12-02; canonical route and full ending retained.",
+      "arabicSha256": "ae8ffdbf325fc3b424b54f17988f1c3abe1301cd7ea9c0005dcfd1bd54769547"
+    }
+  ],
+  "commentaries": [
+    {
+      "id": "muslim-edition-annotation:918",
+      "url": "https://sounah.com/hadith/10400/",
+      "role": "Displayed edition annotation quoting Nawawi and Qadi Iyad; not claimed to be a directly opened original Sharh manuscript/page.",
+      "arabic": "فإن كل خصلة ممدوحة في الكتاب الكريم تتضمن الأمر بها. كما أن المذمومة فيه تقتضي النهي عنها. : إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ، اللَّهُمَّ اللَّهُمَّ ! أْجُرْنِي كذا بهمزة واحدة. وهو أمر من أجره الله، إذا أصابه. فهمزة الوصل المجلوبة لصيغة الأمر أسقطت كما أسقطت في نحو فأتنا، كراهة توالي المثلين. وبابه نصر وضرب. فيجوز في الجيم الضم والكسر، والأول أكثر. قال النووي: قال القاضي: يقال: أجرني بالقصر والمد، حكاهما صاحب الأفعال. وقال الأصمعي وأكثر أهل اللغة: هو مقصور لا يمد.",
+      "arabicSha256": "ac2d88d22e830ef02528d5d87502a4347b571588997d4bc3b74d2344fe4d05a0"
+    }
+  ]
+}

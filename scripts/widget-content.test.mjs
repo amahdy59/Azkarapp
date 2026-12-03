@@ -69,6 +69,7 @@ test("native widget palettes and product icons remain bound to the app design sy
       ["foreground", "surface"],
       ["muted", "surface"],
       ["foreground", "tile"],
+      ["primary", "tile"],
       ["on_primary", "primary"],
     ]) {
       const a = luminance(color(mode, foreground)),

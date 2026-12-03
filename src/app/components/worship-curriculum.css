@@ -1,0 +1,213 @@
+.worship-curriculum {
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: 1rem var(--space-page, 1.25rem) 2rem;
+  display: grid;
+  gap: 1.25rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.worship-curriculum > *,
+.curriculum-actions > *,
+.curriculum-panel > * {
+  min-inline-size: 0;
+}
+.worship-curriculum header {
+  display: grid;
+  gap: 0.5rem;
+}
+.curriculum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.curriculum-actions > button {
+  white-space: normal;
+  block-size: auto;
+  min-block-size: 44px;
+}
+.curriculum-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.curriculum-instruction,
+.curriculum-practice,
+.curriculum-source-body {
+  display: grid;
+  gap: 1rem;
+}
+.curriculum-source-body summary {
+  min-block-size: 44px;
+  padding-block: 0.5rem;
+  cursor: pointer;
+}
+.curriculum-source-body summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.curriculum-instruction-text {
+  font-size: 1.125rem;
+  line-height: 2;
+  white-space: pre-line;
+}
+.curriculum-instruction progress {
+  inline-size: 100%;
+  block-size: 0.35rem;
+  accent-color: var(--primary);
+}
+.worship-curriculum summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding-block: 0.5rem;
+  font-weight: 600;
+}
+.worship-curriculum :is(summary, input):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.curriculum-search {
+  display: grid;
+  gap: 0.5rem;
+}
+.curriculum-search > span:last-child {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.curriculum-search svg {
+  inline-size: 1.25rem;
+  flex-shrink: 0;
+}
+.curriculum-search input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-small);
+}
+.curriculum-index {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+.curriculum-index button {
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 44px;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: start;
+  white-space: normal;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+}
+.curriculum-index button > span {
+  display: grid;
+  gap: 0.25rem;
+}
+.curriculum-words {
+  display: grid;
+  gap: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1rem;
+}
+.curriculum-words details {
+  border-block-end: 1px solid var(--border);
+  padding-block-end: 0.5rem;
+}
+.curriculum-sacred {
+  font-size: 1.375rem;
+  line-height: 2.2;
+  white-space: pre-line;
+  margin-block: 0.75rem;
+}
+.curriculum-tip {
+  border-inline-start: 3px solid var(--primary);
+  padding-inline-start: 1rem;
+}
+.curriculum-map {
+  display: grid;
+  gap: 1rem;
+}
+.curriculum-map-nodes {
+  display: grid;
+  gap: 0.75rem;
+  padding-inline-start: 1.5rem;
+}
+.curriculum-map ol {
+  list-style-type: decimal;
+}
+.curriculum-map ul {
+  list-style-type: disc;
+}
+.curriculum-map table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.curriculum-map :is(th, td) {
+  border-block-end: 1px solid var(--border);
+  padding: 0.5rem;
+  text-align: start;
+  vertical-align: top;
+}
+.curriculum-rakahs {
+  display: grid;
+  gap: 1rem;
+}
+.curriculum-rakahs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+}
+.curriculum-rakahs li {
+  flex: 1 1 7rem;
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.curriculum-source-body {
+  padding: 0 1.5rem 1.5rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.curriculum-practice [hidden] {
+  display: none;
+}
+.curriculum-instruction .worship-visual {
+  max-inline-size: 22rem;
+  margin-inline: auto;
+}
+html[data-app-material-resolved="glass"]:not(.high-contrast)
+  .worship-curriculum
+  :is(.curriculum-panel, .curriculum-index button, .curriculum-search input) {
+  background: var(--on-media-surface);
+}
+@media (max-width: 700px) {
+  .worship-curriculum {
+    padding-inline: 1rem;
+  }
+  .curriculum-panel {
+    padding: 1rem;
+  }
+  .curriculum-actions > button {
+    flex: 1 1 9rem;
+  }
+}
+@media (forced-colors: active) {
+  .worship-curriculum button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

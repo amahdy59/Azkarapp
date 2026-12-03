@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 for (const variant of [
@@ -25,6 +25,27 @@ for (const variant of [
     await expect(content).toHaveAttribute("lang", "ar");
     if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
     await page.evaluate(() => document.fonts.ready);
+    const previous = page.locator(".learn-turn-previous");
+    const next = page.locator(".learn-turn-next");
+    await expect(previous.locator("span")).toBeVisible();
+    await expect(next.locator("span")).toBeVisible();
+    const appearance = (button: Locator) =>
+      button.evaluate((element) => {
+        const style = getComputedStyle(element),
+          label = getComputedStyle(element.querySelector("span"));
+        return {
+          background: style.backgroundColor,
+          color: style.color,
+          radius: style.borderRadius,
+          width: element.getBoundingClientRect().width,
+          height: element.getBoundingClientRect().height,
+          labelPosition: label.position,
+        };
+      });
+    expect(await appearance(previous)).toEqual(await appearance(next));
+    expect(await previous.locator("span").evaluate((element) => element.getBoundingClientRect().width)).toBeGreaterThan(
+      20,
+    );
     expect(await reader.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     const before = await page.locator(".learn-reading-scroll").boundingBox();
     expect(before!.height).toBeGreaterThan(variant.height * 0.35);

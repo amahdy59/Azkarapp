@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Illustrative picker values only; quotations copied exactly from reviewed native content. -->
 <resources>
+    <string name="widget_preview_fajr" formatted="false">"Fajr"</string>
+    <string name="widget_preview_dhuhr" formatted="false">"Dhuhr"</string>
+    <string name="widget_preview_asr" formatted="false">"Asr"</string>
+    <string name="widget_preview_maghrib" formatted="false">"Maghrib"</string>
+    <string name="widget_preview_isha" formatted="false">"Isha"</string>
+    <string name="widget_preview_prayer_time_0" formatted="false">"5:01"</string>
+    <string name="widget_preview_prayer_time_1" formatted="false">"11:46"</string>
+    <string name="widget_preview_prayer_time_2" formatted="false">"2:36"</string>
+    <string name="widget_preview_prayer_time_3" formatted="false">"4:55"</string>
+    <string name="widget_preview_prayer_time_4" formatted="false">"6:17"</string>
     <string name="widget_preview_prayer" formatted="false">"Asr 3:15 PM"</string>
     <string name="widget_preview_surah" formatted="false">"Al-Baqarah"</string>
     <string name="widget_preview_page" formatted="false">"Page 42 · Juz 3"</string>

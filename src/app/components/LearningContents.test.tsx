@@ -69,3 +69,33 @@ it("uses reading order and chooses one row when printed contents repeat a source
   expect(screen.getByRole("link", { current: "location" })).toHaveAccessibleName(/Morning/);
   expect(screen.getAllByRole("link", { current: "location" })).toHaveLength(1);
 });
+
+it("passes distinct heading and search intent, leaving bookmark recovery untouched", () => {
+  const navigate = vi.fn();
+  render(<LearningContents {...props} onNavigate={navigate} />);
+  fireEvent.click(screen.getByRole("link", { name: /Introduction/ }));
+  expect(navigate).toHaveBeenLastCalledWith("p-4", { kind: "heading", text: "Introduction" });
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Middle" } });
+  fireEvent.click(screen.getByRole("link", { name: /Middle/ }));
+  expect(navigate).toHaveBeenLastCalledWith("p-8", { kind: "search", text: "Middle" });
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
+  fireEvent.click(screen.getByRole("tab", { name: "Bookmarks" }));
+  fireEvent.click(screen.getByRole("link", { name: /Middle/ }));
+  expect(navigate).toHaveBeenLastCalledWith("p-8", undefined);
+});
+
+it("announces invalid source pages and accepts Arabic digits using the actual page identity", () => {
+  const navigate = vi.fn();
+  render(<LearningContents {...props} onNavigate={navigate} />);
+  fireEvent.click(screen.getByText("Go to source page"));
+  const field = screen.getByRole("textbox", { name: "Source page number" });
+  fireEvent.change(field, { target: { value: "9" } });
+  fireEvent.click(screen.getByRole("button", { name: "Go", exact: true }));
+  expect(navigate).not.toHaveBeenCalled();
+  expect(field).toHaveAttribute("aria-invalid", "true");
+  expect(screen.getByRole("alert")).toHaveTextContent("not in this edition");
+  fireEvent.change(field, { target: { value: "١٨" } });
+  expect(field).not.toHaveAttribute("aria-invalid");
+  fireEvent.click(screen.getByRole("button", { name: "Go", exact: true }));
+  expect(navigate).toHaveBeenLastCalledWith("p-18", { kind: "page" });
+});

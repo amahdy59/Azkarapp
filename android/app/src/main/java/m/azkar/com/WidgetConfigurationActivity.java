@@ -6,72 +6,160 @@ import android.appwidget.AppWidgetProviderInfo;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.TextView;
+import androidx.core.view.ViewCompat;
+import java.util.ArrayList;
 
-/** Per-instance presentation only. Cancelling never modifies app settings. */
+/** Per-instance presentation drafts. Only Apply writes the preferences. */
 public class WidgetConfigurationActivity extends Activity {
+    private final ArrayList<Section> sections = new ArrayList<>();
+    private Context localized;
+    private WidgetAppearance.Palette palette;
+    private Bundle draft;
+    private String expandedKey;
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         setResult(RESULT_CANCELED);
         int id = getIntent().getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         AppWidgetProviderInfo info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id);
         if (info == null || !getPackageName().equals(info.provider.getPackageName())) { finish(); return; }
+        boolean prayers = PrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerRailWidget.class.getName().equals(info.provider.getClassName());
         String language = WidgetPlanStore.read(this).optString("language", getResources().getConfiguration().getLocales().get(0).getLanguage());
-        Context localized = WidgetAppearance.localized(this, language);
-        boolean dark = WidgetAppearance.dark(this, id);
-        LinearLayout root = WidgetActivityLayout.root(this, language, WidgetAppearance.palette(this, id));
-        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_configure), 22, dark, true);
-        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_configure_hint), 16, dark, false);
-        String[] values = {"app", "system", "light", "dark", "midnight"};
-        int[] labels = {R.string.widget_follow_app, R.string.widget_system, R.string.widget_light, R.string.widget_dark, R.string.widget_midnight};
+        localized = WidgetAppearance.localized(this, language);
+        palette = WidgetAppearance.palette(this, id);
+        draft = state;
+        expandedKey = state == null ? (prayers ? "calendar" : "theme") : state.getString("expanded", "");
+        LinearLayout root = WidgetActivityLayout.root(this, language, palette);
+        root.setPadding(dp(16), dp(12), dp(16), dp(12));
+        text(root, localized.getString(R.string.widget_configure), 22, false, true);
+        text(root, localized.getString(R.string.widget_configure_hint), 14, true, false);
         android.content.SharedPreferences prefs = getSharedPreferences("azkar_widget_instances", 0);
-        RadioGroup choices = choices(root, localized, dark, values, labels, prefs.getString("theme-" + id, "app"));
-        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_material), 18, dark, true);
-        String[] materials = {"app", "solid", "glass"};
-        int[] materialLabels = {R.string.widget_follow_app, R.string.widget_solid, R.string.widget_glass};
-        RadioGroup surfaces = choices(root, localized, dark, materials, materialLabels, prefs.getString("material-" + id, "app"));
-        WidgetActivityLayout.text(this, root, localized.getString(R.string.widget_spacing), 18, dark, true);
-        String[] densities = {"compact", "fill"};
-        RadioGroup spacing = choices(root, localized, dark, densities,
-                new int[]{R.string.widget_compact, R.string.widget_fill}, prefs.getString("density-" + id, "compact"));
-        Button apply = WidgetActivityLayout.button(this, localized.getString(R.string.widget_apply), WidgetAppearance.palette(this, id), true);
+        if (prayers) section(root, "calendar", R.string.widget_date_display,
+                new String[]{"gregorian", "hijri"}, new int[]{R.string.widget_gregorian, R.string.widget_hijri},
+                "hijri".equals(prefs.getString("calendar-" + id, "gregorian")) ? "hijri" : "gregorian", R.string.widget_hijri_hint);
+        section(root, "theme", R.string.widget_theme,
+                new String[]{"app", "system", "light", "dark", "midnight"},
+                new int[]{R.string.widget_follow_app, R.string.widget_system, R.string.widget_light, R.string.widget_dark, R.string.widget_midnight},
+                prefs.getString("theme-" + id, "app"), 0);
+        section(root, "material", R.string.widget_material, new String[]{"app", "solid", "glass"},
+                new int[]{R.string.widget_follow_app, R.string.widget_solid, R.string.widget_glass}, prefs.getString("material-" + id, "app"), 0);
+        section(root, "density", R.string.widget_spacing, new String[]{"compact", "fill"},
+                new int[]{R.string.widget_compact, R.string.widget_fill}, prefs.getString("density-" + id, "compact"), 0);
+        for (Section item : sections) update(item);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setTag("widget-settings-actions");
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(dp(16), dp(8), dp(16), dp(12));
+        Button cancel = WidgetActivityLayout.button(this, localized.getString(R.string.widget_cancel), palette, false);
+        Button apply = WidgetActivityLayout.button(this, localized.getString(R.string.widget_apply), palette, true);
+        cancel.setBackgroundTintList(null); cancel.setBackgroundResource(palette.tileDrawable);
+        String mode = WidgetAppearance.mode(this, id);
+        apply.setBackgroundTintList(null);
+        apply.setBackgroundResource(mode.equals("light") ? R.drawable.widget_action_light : mode.equals("dark") ? R.drawable.widget_action_dark : R.drawable.widget_action_midnight);
+        cancel.setMinHeight(dp(52)); apply.setMinHeight(dp(52));
+        LinearLayout.LayoutParams secondary = new LinearLayout.LayoutParams(0, -2, 1);
+        secondary.setMarginEnd(dp(8));
+        actions.addView(cancel, secondary);
+        actions.addView(apply, new LinearLayout.LayoutParams(0, -2, 1));
+        cancel.setOnClickListener(view -> finish());
         apply.setOnClickListener(view -> {
-            RadioButton theme = choices.findViewById(choices.getCheckedRadioButtonId());
-            RadioButton material = surfaces.findViewById(surfaces.getCheckedRadioButtonId());
-            RadioButton density = spacing.findViewById(spacing.getCheckedRadioButtonId());
-            if (theme == null || material == null || density == null) return;
-            prefs.edit().putString("theme-" + id, (String) theme.getTag())
-                    .putString("material-" + id, (String) material.getTag())
-                    .putString("density-" + id, (String) density.getTag()).apply();
+            android.content.SharedPreferences.Editor edit = prefs.edit();
+            for (Section item : sections) edit.putString(item.key + "-" + id, selected(item));
+            edit.apply();
             WidgetProvider.refreshAll(this);
             setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
             finish();
         });
-        root.addView(apply);
-        Button cancel = WidgetActivityLayout.button(this, localized.getString(R.string.widget_cancel), WidgetAppearance.palette(this, id), false);
-        cancel.setOnClickListener(view -> finish());
-        root.addView(cancel);
-        WidgetActivityLayout.show(this, root);
+        WidgetActivityLayout.show(this, root, actions);
     }
 
-    private RadioGroup choices(LinearLayout root, Context localized, boolean dark, String[] values, int[] labels, String selected) {
-        RadioGroup group = new RadioGroup(this);
+    private void section(LinearLayout root, String key, int title, String[] values, int[] labels, String saved, int hint) {
+        Section item = new Section();
+        item.key = key; item.title = localized.getString(title);
+        item.header = WidgetActivityLayout.button(this, "", palette, false);
+        item.header.setTag("section-" + key);
+        item.header.setBackgroundTintList(null);
+        item.header.setBackgroundResource(palette.tileDrawable);
+        item.header.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        item.header.setTextColor(palette.foreground); item.header.setTextSize(16);
+        item.header.setMinHeight(dp(64)); item.header.setPadding(dp(14), dp(10), dp(14), dp(10));
+        item.header.setCompoundDrawablePadding(dp(12));
+        ViewCompat.setAccessibilityHeading(item.header, true);
+        LinearLayout.LayoutParams headerLayout = new LinearLayout.LayoutParams(-1, -2);
+        headerLayout.topMargin = dp(10);
+        root.addView(item.header, headerLayout);
+        item.details = new LinearLayout(this);
+        item.details.setOrientation(LinearLayout.VERTICAL); item.details.setPadding(dp(10), dp(4), dp(10), dp(4));
+        item.group = new RadioGroup(this); item.group.setTag(key);
+        String chosen = draft == null ? saved : draft.getString("draft-" + key, saved);
         for (int i = 0; i < values.length; i++) {
-            RadioButton choice = new RadioButton(this);
-            choice.setId(View.generateViewId());
-            choice.setTag(values[i]);
-            choice.setText(localized.getString(labels[i]));
-            choice.setTextSize(18);
-            choice.setTextColor(WidgetAppearance.foreground(dark));
-            choice.setMinHeight(WidgetActivityLayout.dp(this, 48));
-            group.addView(choice);
-            if (values[i].equals(selected)) group.check(choice.getId());
+            RadioButton option = new RadioButton(this);
+            option.setId(View.generateViewId()); option.setTag(values[i]);
+            option.setText(localized.getString(labels[i])); option.setTextSize(16); option.setTextColor(palette.foreground);
+            option.setPadding(dp(4), dp(6), dp(4), dp(6)); option.setMinHeight(dp(48));
+            option.setButtonTintList(new android.content.res.ColorStateList(
+                    new int[][]{new int[]{android.R.attr.state_checked}, new int[0]}, new int[]{palette.primary, palette.muted}));
+            item.group.addView(option);
+            if (values[i].equals(chosen)) item.group.check(option.getId());
         }
-        root.addView(group);
-        return group;
+        if (item.group.getCheckedRadioButtonId() == -1) item.group.check(item.group.getChildAt(0).getId());
+        item.details.addView(item.group);
+        if (hint != 0) text(item.details, localized.getString(hint), 13, true, false);
+        root.addView(item.details); sections.add(item);
+        item.group.setOnCheckedChangeListener((group, checked) -> update(item));
+        item.header.setOnClickListener(view -> {
+            expandedKey = key.equals(expandedKey) ? "" : key;
+            for (Section section : sections) update(section);
+        });
     }
+
+    private String selected(Section item) { return (String) ((RadioButton) item.group.findViewById(item.group.getCheckedRadioButtonId())).getTag(); }
+
+    private void update(Section item) {
+        RadioButton choice = item.group.findViewById(item.group.getCheckedRadioButtonId());
+        android.text.SpannableString summary = new android.text.SpannableString(item.title + "\n" + choice.getText());
+        summary.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, item.title.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        summary.setSpan(new android.text.style.RelativeSizeSpan(0.875f), item.title.length() + 1, summary.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        summary.setSpan(new android.text.style.ForegroundColorSpan(palette.muted), item.title.length() + 1, summary.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        item.header.setText(summary);
+        boolean expanded = item.key.equals(expandedKey);
+        item.details.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        android.graphics.drawable.Drawable icon = getDrawable(expanded ? R.drawable.widget_icon_collapse : R.drawable.widget_icon_expand).mutate();
+        icon.setTint(palette.muted); icon.setBounds(0, 0, dp(20), dp(20));
+        item.header.setCompoundDrawablesRelative(null, null, icon, null);
+        ViewCompat.setStateDescription(item.header, localized.getString(expanded ? R.string.widget_expanded : R.string.widget_collapsed));
+    }
+
+    private void text(LinearLayout root, String value, int size, boolean muted, boolean heading) {
+        TextView text = new TextView(this);
+        text.setText(value); text.setTextSize(size); text.setTextColor(muted ? palette.muted : palette.foreground);
+        text.setPadding(0, dp(4), 0, dp(6));
+        if (heading) { text.setTypeface(null, android.graphics.Typeface.BOLD); ViewCompat.setAccessibilityHeading(text, true); }
+        root.addView(text, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        for (Section item : sections) state.putString("draft-" + item.key, selected(item));
+        state.putString("expanded", expandedKey);
+        super.onSaveInstanceState(state);
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && palette != null) {
+            androidx.core.view.WindowInsetsControllerCompat bars = androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            bars.setAppearanceLightStatusBars(!palette.dark);
+            bars.setAppearanceLightNavigationBars(!palette.dark);
+        }
+    }
+
+    private int dp(int value) { return WidgetActivityLayout.dp(this, value); }
+    private static final class Section { String key, title; Button header; RadioGroup group; LinearLayout details; }
 }

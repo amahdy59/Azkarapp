@@ -1,10 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { WorshipLessonScene } from "./WorshipLessonScene";
+vi.mock("../hooks/useReaderImage", () => ({
+  useReaderImage: (artwork?: { path: string }) => (artwork ? { url: `blob:${artwork.path}` } : undefined),
+}));
 
 describe("accessible image lesson", () => {
   it("shows a written-step fallback without retry or detail controls when no suitable image exists", () => {
-    render(<WorshipLessonScene guide="wudu" stage="w06" language="ar" reduceMotion />);
+    render(<WorshipLessonScene guide="wudu" stage="w00" language="ar" reduceMotion />);
     expect(screen.queryByRole("img")).toBeNull();
     expect(screen.getByRole("status")).toHaveTextContent("لا تتوفر صورة مناسبة");
     expect(screen.queryByRole("button")).toBeNull();
@@ -31,5 +34,19 @@ describe("accessible image lesson", () => {
     fireEvent.load(screen.getByRole("img"));
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.getByRole("button", { name: "Look at the detail" })).toBeEnabled();
+  });
+  it("selects useful alternate views explicitly and resets zoom/loading without changing the step", () => {
+    render(<WorshipLessonScene guide="wudu" stage="w04" language="en" reduceMotion />);
+    fireEvent.load(screen.getByRole("img"));
+    fireEvent.click(screen.getByRole("button", { name: "Look at the detail" }));
+    fireEvent.click(screen.getByRole("button", { name: /^View 2 of 2/ }));
+    expect(screen.getByRole("img")).toHaveAttribute("alt", "A separate view of expelling nose water.");
+    expect(screen.getByRole("img").style.transform).toBe("");
+    expect(screen.getByRole("button", { name: "Look at the detail" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /^View 2 of 2/ })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.error(screen.getByRole("img"));
+    fireEvent.click(screen.getByRole("button", { name: /^View 1 of 2/ }));
+    expect(screen.getByRole("img")).toHaveAttribute("alt", "Bringing water gently toward the nostrils.");
+    expect(screen.getByRole("status")).toHaveTextContent("Preparing");
   });
 });

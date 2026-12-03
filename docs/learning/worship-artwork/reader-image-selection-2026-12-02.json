@@ -1,0 +1,2668 @@
+{
+  "schema": 1,
+  "ownerRequest": "Select the best options from both supplied folders, upload to R2 and link useful variations.",
+  "independentTeachingAcceptance": false,
+  "inventories": {
+    "rest": [
+      {
+        "sha256": "20ec244508463020ec83cee7cbe8dc92413318876a706fd2e7d1cade30a5f374",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_demonstrating_bowing_gesture_1ec38541.jpg",
+        "index": 1,
+        "bytes": 624570
+      },
+      {
+        "sha256": "e015612492897c5bdaccb01f535fda5ac0a7b60f7697093a5ff34fdae1d99b44",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_demonstrating_hand_washing…_ac27c1e7.jpg",
+        "index": 2,
+        "bytes": 617107
+      },
+      {
+        "sha256": "6bc9ebb6e69236ee8c6600ae107cfa9e4bd1730fe891f5984f62a3a8ebb7d4b1",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_demonstrating_nose_water_e…_79a5edad.jpg",
+        "index": 3,
+        "bytes": 694408
+      },
+      {
+        "sha256": "4d3c1cf86e41787cc2eb1962b50cb2cf2dee7204ea1bbe6b61658a68a39e0fcc",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_seated_upright_on_chair_5e9630f2.jpg",
+        "index": 4,
+        "bytes": 669050
+      },
+      {
+        "sha256": "85a1be32b516528c732e351fba4b664e605909cc94d2fa86499d6c1392d3fb24",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_washing_face_for_wudu_42dc7514.jpg",
+        "index": 5,
+        "bytes": 643231
+      },
+      {
+        "sha256": "f1a4681b9c84209037d8bb70730952207293fb1686be311b48005385219d8548",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_washing_right_arm_de6c68a1.jpg",
+        "index": 6,
+        "bytes": 689705
+      },
+      {
+        "sha256": "542548d842059a24a829ac8c1e50381d52aaa2aa8c820dc5a05c3912e6275ecd",
+        "width": 896,
+        "height": 1200,
+        "filename": "Book_cover_background_upgrade_35cb22eb.jpg",
+        "index": 7,
+        "bytes": 854910
+      },
+      {
+        "sha256": "d1c419f229b11e988c05dff20d067ed02f0ec84a667a57e4cd61d3bf3b7a816a",
+        "width": 896,
+        "height": 1200,
+        "filename": "Book_cover_background_upgrade_cac6c266.jpg",
+        "index": 8,
+        "bytes": 1016249
+      },
+      {
+        "sha256": "0d0ba6fc8d97e2548ef710dca37ccc5707c3516595616b23511341dd78f3a2ec",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrating_ear_wiping_for_wudu_7d992203.jpg",
+        "index": 9,
+        "bytes": 625762
+      },
+      {
+        "sha256": "f0ad1728e84e757425a84173fe38384bda58fe7d24bfc71d17f6ee97b414c370",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrating_prostration_gestur…_bb0a5d46.jpg",
+        "index": 10,
+        "bytes": 700277
+      },
+      {
+        "sha256": "466e00cfe70f4be1fbc11b21c75fdd6a227d027111f95f0ba27fa0c1702d047d",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrating_sujud_prostration_…_c4ebdfdc.jpg",
+        "index": 11,
+        "bytes": 675098
+      },
+      {
+        "sha256": "e5a9d13d9d5d59ed670be6b3ce7d3bd132b6b898ef054460545a96d01bb6b7be",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_turning_head_left_106f6a72.jpg",
+        "index": 12,
+        "bytes": 645592
+      },
+      {
+        "sha256": "2caa8346972cbd58119129ceb855425ef2dd4a90cdd2b2a75de7ca3fd0bcbbe5",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_washing_left_arm_9df85606.jpg",
+        "index": 13,
+        "bytes": 713078
+      },
+      {
+        "sha256": "07ea57d2d9809fe0c7714d9611d556d02673c79c732ebbbb939153e435604b19",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_washing_left_foot_1792fe6e.jpg",
+        "index": 14,
+        "bytes": 791927
+      },
+      {
+        "sha256": "05118eec76f5df450141697cfa8a966dd8dc4eec169f7b609367276624658ba1",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_wiping_face_68b5f60b.jpg",
+        "index": 15,
+        "bytes": 624887
+      },
+      {
+        "sha256": "ae59f028c9a1568dfda16844f770c455859160d32fd5e620bf4f6ee15652e3ca",
+        "width": 1376,
+        "height": 768,
+        "filename": "Feet_aligned_for_sujud_prayer_d7c720ae.jpg",
+        "index": 16,
+        "bytes": 722993
+      },
+      {
+        "sha256": "9b238f505f9f2fffdf1d1d14cccef47bb0078fcdd70a74c8d181fcbf9949097c",
+        "width": 1376,
+        "height": 768,
+        "filename": "Hand_wiping_other_hand_1b1e2e2e.jpg",
+        "index": 17,
+        "bytes": 625892
+      },
+      {
+        "sha256": "75714b600a60888efdc3833156b664bd8c8a45ee31ba9777a547cc3eed3838b4",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_contacting_dry_earth_5815d4f1.jpg",
+        "index": 18,
+        "bytes": 740505
+      },
+      {
+        "sha256": "7fd3e0e808bfcd725b7f8b0f006010b1ec078b4fc3656578fa9892901f61621d",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_demonstrating_final_sitting_…_1678c2e5.jpg",
+        "index": 19,
+        "bytes": 666187
+      },
+      {
+        "sha256": "f3b04059018653ce0071d0c5cabd074fca4fa83e9f590b3f46dfbe00b0e78aa8",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_demonstrating_prostration_si…_0815603a.jpg",
+        "index": 20,
+        "bytes": 675529
+      },
+      {
+        "sha256": "e5ba4e9a795f37449c83016a0ff3420a549fe52906b377263a581668b505c3ff",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_demonstrating_sitting_prayer…_5b2591eb.jpg",
+        "index": 21,
+        "bytes": 685770
+      },
+      {
+        "sha256": "02e2689e4940e049d564571680bbcf825476408ce83434be4ffada9c19fcfe57",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_performing_bowing_posture_dd2678f1.jpg",
+        "index": 22,
+        "bytes": 743843
+      },
+      {
+        "sha256": "485b6e85962ff9b6c6fc0913897e5c4d618cb915846b4a46411141a8414947c2",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_performing_iftirash_sitting_…_93c34d3e.jpg",
+        "index": 23,
+        "bytes": 642228
+      },
+      {
+        "sha256": "f252e3dd5ea7cfad21cf8d4e3935f7b2481224f43c0737f90565ff860379f382",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_performing_salat_concluding_…_834f62a0.jpg",
+        "index": 24,
+        "bytes": 642629
+      },
+      {
+        "sha256": "5b24a3fb12fd053e9f5ce04b1551ad2fe263cd616c0dfd8fc2057ff90ba013a3",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_sitting_between_prostrations_bd427bae.jpg",
+        "index": 25,
+        "bytes": 690700
+      },
+      {
+        "sha256": "17105c9d005719db4804e0a92106b6af62eb528837541711c4e430b28e6e19b4",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_standing_upright_after_bowing_472cabe6.jpg",
+        "index": 26,
+        "bytes": 618491
+      },
+      {
+        "sha256": "a5824ed9448e72a264faec5a3ce2a9b5bac9e29977be07ba9636ca2b18f64047",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_wiping_forearm_dressing_4a19b3ec.jpg",
+        "index": 27,
+        "bytes": 650265
+      },
+      {
+        "sha256": "74f685f8ac1a45c034b0217b16c0e95360d929a35ae9af5e7edc263c538282fc",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_wiping_left_khuff_676ff4a4.jpg",
+        "index": 28,
+        "bytes": 643589
+      },
+      {
+        "sha256": "58fad419cdbd8600c5cf9d84546c44eec4aa3556118458bf5670c23a31fe9621",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_wiping_right_khuff_eea07727.jpg",
+        "index": 29,
+        "bytes": 680066
+      },
+      {
+        "sha256": "21aed29923c97c6e734a051a003e6425056332fd6d02afb62b4e5d3844f562fb",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_bringing_water_to_nose_b5644433.jpg",
+        "index": 30,
+        "bytes": 734659
+      },
+      {
+        "sha256": "8419c5faab97e017e999ea1fa92416456bbee184c1e42e2edd7f4397af0a8e2e",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_rinsing_mouth_with_water_0a19d5f7.jpg",
+        "index": 31,
+        "bytes": 658660
+      },
+      {
+        "sha256": "e911dd0460d298528081d128c07fef1a010072ac8f10060b2a9971df032eab66",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_starting_head_wipe_for_788f8297.jpg",
+        "index": 32,
+        "bytes": 642329
+      },
+      {
+        "sha256": "a464e86d6cf9f0e7e3e4dda69a634848db601b45175ab69cc47ec3b024a19d7f",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_wiping_nape_during_wudu_57808365.jpg",
+        "index": 33,
+        "bytes": 704880
+      },
+      {
+        "sha256": "e672bf5057c0db13edf02772bdd7792ef4d4f2bdb69646af4eee9bdfa1a1695d",
+        "width": 1376,
+        "height": 768,
+        "filename": "Right_hand_tashahhud_hand_config…_05cfc3b2.jpg",
+        "index": 34,
+        "bytes": 631641
+      },
+      {
+        "sha256": "dea24f5a1586000a1af5be72d2839ac8983151a8291e643624c98c0de3394f58",
+        "width": 1376,
+        "height": 768,
+        "filename": "Right_over_left_hand_placement_1a3cb8fc.jpg",
+        "index": 35,
+        "bytes": 585839
+      },
+      {
+        "sha256": "56ad805883cc50a85bd9d8a6e48adbccaa948e608e6fbb4b763935dd90d9aad6",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_hands_for_wudu_c51dfa87.jpg",
+        "index": 36,
+        "bytes": 672637
+      },
+      {
+        "sha256": "b50e31f40d8c189488ae0572d2d1659e092f9c7c5e5c1dd4fdfcac56c4fb7548",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_right_foot_seated_7a58ea77.jpg",
+        "index": 37,
+        "bytes": 819025
+      },
+      {
+        "sha256": "569db9382a83a49604b7f1bf05ef93e943a75b8f513ff55859b0a7bd9ef21138",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_right_heel_and_ankle_af46b27e.jpg",
+        "index": 38,
+        "bytes": 657830
+      },
+      {
+        "sha256": "7437290d65ee61cd51b5b20bc7ea6134e8ddf56e477dadcab5dafd6e9f93b8e1",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_toes_for_wudu_f15d6b56.jpg",
+        "index": 39,
+        "bytes": 649265
+      },
+      {
+        "sha256": "fd7b9c527eabb3dcbb867ae6dce79f3980c795d030dfb6be25792f1bb6c0e11c",
+        "width": 1376,
+        "height": 768,
+        "filename": "Woman_wearing_prayer_garment_1d5d4d1d.jpg",
+        "index": 40,
+        "bytes": 746598
+      }
+    ],
+    "prayer": [
+      {
+        "height": 768,
+        "filename": "Adult_bringing_water_to_mouth_ff57f6bf.jpg",
+        "bytes": 580364,
+        "index": 1,
+        "sha256": "33f734812946320a7bf859049ba54e5fa21ef70b7d7a67c7d0dc823e6e8a615c",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_ear_wiping_t…_66221355.jpg",
+        "bytes": 645096,
+        "index": 2,
+        "sha256": "94fcd7bf2fdab286eb8772282b22d6810860474f46e745cac914cdb07e37bc3d",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_head_wiping_…_ffee93b5.jpg",
+        "bytes": 875933,
+        "index": 3,
+        "sha256": "fed77c4be4f009e9610ee30a59bca4345906642ef1dddefa6cd4464da9082a17",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_prayer_hand_…_afb0615e.jpg",
+        "bytes": 801867,
+        "index": 4,
+        "sha256": "25031395942aca828facc55e8be826e5cdbfa7fd8cd562784fa09f8b97e067c4",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_prayer_posture_fc725a31.jpg",
+        "bytes": 894516,
+        "index": 5,
+        "sha256": "caf4d2b507b27251afa6c8ecc28f3acfdbe7a6e5bf4925e26606b805d716790d",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_prostration_…_03628d92.jpg",
+        "bytes": 657725,
+        "index": 6,
+        "sha256": "414fc995374b9fadd7453ae3f1b427d8d2cd92adf5e05a01f7041f5e7e162775",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_prostration_…_7d153954.jpg",
+        "bytes": 671254,
+        "index": 7,
+        "sha256": "2452b5417df98547ce2b86e5c96e8181a0dc08f412f57f3eee7d8f79578a8529",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_religious_ab…_223486eb.jpg",
+        "bytes": 884997,
+        "index": 8,
+        "sha256": "71fa924fd26311c9e7f4e44f765ac472bd3a6ea980d28a3ae118237f452213cb",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_ruku_prayer_…_1e53dd2a.jpg",
+        "bytes": 909082,
+        "index": 9,
+        "sha256": "1436923a8a88cdb5219cb866108a457c112e74e062f187cab590bf08e7b28cc1",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_seated_bowin…_18af7205.jpg",
+        "bytes": 689917,
+        "index": 10,
+        "sha256": "5ddc7ff2d554c68ef9bf04bbac5c7a82c3938b4ca70cb3084aa83ded06110ed3",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_seated_praye…_756b36e7.jpg",
+        "bytes": 661528,
+        "index": 11,
+        "sha256": "5a79db62b165257e0cb86ea38b9dfed2b9f2416df734bc0b39cb40ea4aece8ef",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrating_standing_pra…_3a06c8fe.jpg",
+        "bytes": 927179,
+        "index": 12,
+        "sha256": "74e9c85e36ba4c2953ca87583654734311e10ddba4ed3909e44cae865093542c",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_demonstrator_sitting_for_w…_e6530be8.jpg",
+        "bytes": 707609,
+        "index": 13,
+        "sha256": "75a91a4587e0ba1c0f884e1b99f70ff6fc56d36ad85dd5c2748da1cfd9b7f4aa",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_rinsing_mouth_with_water_1bc8c58a.jpg",
+        "bytes": 763355,
+        "index": 14,
+        "sha256": "1977c1c02be454db591f48f504edfb29757deddcdaad3fe8bc3e0992f0b2a459",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_sitting_in_prayer_posture_ac4a2ac9.jpg",
+        "bytes": 849494,
+        "index": 15,
+        "sha256": "920aee6999d1fd7d972b6780bf8684a50370e34481e87efdb3b6ea486f3de48e",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_washing_hands_with_water_1da136de.jpg",
+        "bytes": 847098,
+        "index": 16,
+        "sha256": "4655ea93f7b678a898da3c299afe78d08440131791ba3181960030775db9d779",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_washing_left_foot_d3e53077.jpg",
+        "bytes": 912982,
+        "index": 17,
+        "sha256": "57ac011ca7e69501a43c2766c9904d7a6054ead7bd8cbca09848a6cade5ddc9c",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_washing_right_arm_4a649de4.jpg",
+        "bytes": 674370,
+        "index": 18,
+        "sha256": "5f5cc9a28a91455bb76e509711818cd8a0552b155405f02d5e2588d9a0332ef3",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_washing_right_heel_water_6742620f.jpg",
+        "bytes": 824103,
+        "index": 19,
+        "sha256": "20b0674a9285ff1ba605aa620167c5dfef2c55f8da731751dd572e33e21786ed",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Adult_wiping_ears_for_prayer_99a28f18.jpg",
+        "bytes": 880288,
+        "index": 20,
+        "sha256": "3f9fffa81c53dd572267dfda534a41c6fd0f467d44d04afbce7b630d2b52fe37",
+        "width": 1376
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_36 PM-1.png",
+        "bytes": 2182416,
+        "index": 21,
+        "sha256": "44de1fbd3a0fabd917462d65884a55d31f8981f1aa87b282313991cf5668a0fa",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_38 PM-2.png",
+        "bytes": 2134983,
+        "index": 22,
+        "sha256": "345e401dbcc269f4faadd82f08d2d9c15dde7ac2b81fe9e02e126d08704e0429",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_39 PM-3.png",
+        "bytes": 2141057,
+        "index": 23,
+        "sha256": "408f623e0bec4626e96c0c1f064bc0268a689b914b9b5214780fda6b889e4a41",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_41 PM-4.png",
+        "bytes": 2251784,
+        "index": 24,
+        "sha256": "f22b66ccb3b9b9bd269368630e6115bdc6d15c6aaff4192db46d1395b04967b7",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_43 PM-5.png",
+        "bytes": 2051823,
+        "index": 25,
+        "sha256": "be0568972ae6b1d90b077cdeb9a983c77f4e787c525a554385f1c34b1339a27d",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_45 PM-6.png",
+        "bytes": 2222500,
+        "index": 26,
+        "sha256": "30470741661d400796e3d4df111394e2a5a0830454b7b31fed63d90be724f6a3",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_46 PM-7.png",
+        "bytes": 2348672,
+        "index": 27,
+        "sha256": "1d6bc7017f5fbce06834816f8f84f50d6c4f9fffec0943160b279c5b81799318",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_48 PM-8.png",
+        "bytes": 2279793,
+        "index": 28,
+        "sha256": "02568970e9230d8e4b279580c61659cac4b20fd84d6447cb6a927910943d39cc",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_50 PM-9.png",
+        "bytes": 2306556,
+        "index": 29,
+        "sha256": "535904eca708bd2ea2d6488ec2a8449f4b16109c2557b3ea339fb01dfe450496",
+        "width": 1086
+      },
+      {
+        "height": 1448,
+        "filename": "ChatGPT Image Nov 29, 2026, 11_47_52 PM-10.png",
+        "bytes": 2182710,
+        "index": 30,
+        "sha256": "468c3d53a162f5b09f1492c6c7898ffd7717a4007bddf667848849f2658919f0",
+        "width": 1086
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_correct_tashahhud_…_19c61772.jpg",
+        "bytes": 894069,
+        "index": 31,
+        "sha256": "f66c1c6232a4c129748d4c341c565167732497f560a07a0df0626decb35ab09f",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_dry_earth_hand_pla…_c4fd53b4.jpg",
+        "bytes": 837292,
+        "index": 32,
+        "sha256": "e90e4083fcf7843ebc10d464be04386ddcaa29b47254a29d5b10b88533270981",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_face_washing_for_a…_1c0f6264.jpg",
+        "bytes": 890692,
+        "index": 33,
+        "sha256": "6d050df0f3998f6a47bc85d3644c528e85f17734693cd518784e718aeff7f083",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_nose_water_expulsi…_acd66368.jpg",
+        "bytes": 647944,
+        "index": 34,
+        "sha256": "4672ec21f47177ac324360bd210a466f358aa95c60bf10f1495866412a3db26f",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_nose_water_washing_0823d970.jpg",
+        "bytes": 838775,
+        "index": 35,
+        "sha256": "306994e0043b97dd738cf3539e2143e6225e423cf045c33b860f641f0bf4d5d0",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_prayer_garment_cov…_ae806cc4.jpg",
+        "bytes": 871214,
+        "index": 36,
+        "sha256": "a4ce2508bfda663f5dcf07845b8d5588a719af8a869047c153626d2e0db48624",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_prayer_posture_for…_4f6f8ea3.jpg",
+        "bytes": 603866,
+        "index": 37,
+        "sha256": "e452be8af11ab4cc08168fdbb79f84682ee99b21c9304aa205d6a1b2ed3dc3e6",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_prayer_posture_for…_a9cbeaa6.jpg",
+        "bytes": 774233,
+        "index": 38,
+        "sha256": "8be152704077037ca74990d36b0476df700ecafb2fb67a038fa293cb8355f951",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_prayer_salam_posture_eaf065c4.jpg",
+        "bytes": 621706,
+        "index": 39,
+        "sha256": "803adc5c28a689dc0f2b1ab4b8a02e39046c8343346894810a70e2a5e740824a",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_prostration_for_wo…_20eff77d.jpg",
+        "bytes": 930212,
+        "index": 40,
+        "sha256": "2616bb945ee5c48915e27ea61f38ddc6d3462fdc4344442e49b34bef0974aa70",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_prostration_for_wo…_7e0e9da1.jpg",
+        "bytes": 933821,
+        "index": 41,
+        "sha256": "eb5c1aa44a62700dc6bf3b139feb962a2aba0b19cae807a5f3392cfd7c8a936a",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_ritual_head_wiping…_0ee381dd.jpg",
+        "bytes": 655889,
+        "index": 42,
+        "sha256": "76f4acbebbcdd7829bc969e20062420320904ba2a259d2f7d0632771179b9543",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_ritual_washing_of_arm_68961e69.jpg",
+        "bytes": 892116,
+        "index": 43,
+        "sha256": "96c71bec9af47cd8771982d65956b53d811c7f48d6aae34705023903b03334c6",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_sitting_posture_fo…_fed48641.jpg",
+        "bytes": 698812,
+        "index": 44,
+        "sha256": "78db90facb3871fb338893a7ca44cdc89911e5b61c1f1efd80f6d172d9d70fad",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_Tawarruk_sitting_p…_cf2e4b3b.jpg",
+        "bytes": 611930,
+        "index": 45,
+        "sha256": "65995752e524c7abd5274c142cdbee331a8ff089a7cdfcedcfab300744079d3f",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_tayammum_hand_ritual_ce4a1b4d.jpg",
+        "bytes": 857685,
+        "index": 46,
+        "sha256": "e1250c267dd246c91fc181be93a7dfe610aa667d6b55967e02963f9241e5b3f8",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_tayammum_hand_wipi…_cb75d32b.jpg",
+        "bytes": 601964,
+        "index": 47,
+        "sha256": "efc4c9613c7fc3c50b4feb6fe43f8fda8a5622ed7044c6dff82b96dcf913dc6e",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_tayammum_on_stone_…_3d7effd8.jpg",
+        "bytes": 885829,
+        "index": 48,
+        "sha256": "e6da15554f3c68c654daba0a9c4faf919131f191e63e34e63a01f1ad2402b635",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_tayammum_ritual_wi…_bc21cec4.jpg",
+        "bytes": 757099,
+        "index": 49,
+        "sha256": "c13f77f08faef3530ff89cc1625a5e4eecc13023019e72bfc044f77b57dce918",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrating_worship_posture_fo…_f1a1a659.jpg",
+        "bytes": 748550,
+        "index": 50,
+        "sha256": "2e9268ffd40f9a96fea8b83f9029e19ad7876086a109a0c3fa673f376ab7c6c8",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_performing_prayer_s…_ef9a8878.jpg",
+        "bytes": 857887,
+        "index": 51,
+        "sha256": "ce52b9f33dde6b3390efc0690c3901b9e17f2a72fb5e2793011cbcaa5e9a6e96",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_performing_ruku_bow…_57c73342.jpg",
+        "bytes": 641459,
+        "index": 52,
+        "sha256": "a1bb9c6033b7af26ab515e2f6619cbb5340e37b4016ff0f39173896d1dfee39c",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_returning_hands_to_…_8d418220.jpg",
+        "bytes": 821167,
+        "index": 53,
+        "sha256": "30f9c384c77382ffa063d1f9dc07630f088262982a4c3f306ff5f5c3aefb375c",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_showing_Tawarruk_si…_9a2ccd4c.jpg",
+        "bytes": 870559,
+        "index": 54,
+        "sha256": "e86336ffbeaea8b4cdd91c221a5c20a4800b49b0049a18cd97c39fa5815aafc3",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_sitting_on_stone_su…_1088fd60.jpg",
+        "bytes": 814998,
+        "index": 55,
+        "sha256": "c5c84893c5a11c79bf7a5e2f98a808409dcc6632e097912c00b61af2ec199261",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_standing_in_prayer_…_09776187.jpg",
+        "bytes": 674213,
+        "index": 56,
+        "sha256": "56b4ef535f1c9456778cd9018f191aed728bf8ccc2ce5dd72e2beeb193eaa3e7",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_washing_foot_toes_522758cf.jpg",
+        "bytes": 885228,
+        "index": 57,
+        "sha256": "199675690ea7ba5de2bd5c931195fc1ebc4b175216bfc2b04ed1831d727368b2",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_washing_left_arm_606a7763.jpg",
+        "bytes": 682665,
+        "index": 58,
+        "sha256": "6f831ae2ede56e299129512b40e7a4dff67593b9958b9cdbbec93765f988e45e",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_washing_left_arm_ef7af6a6.jpg",
+        "bytes": 875954,
+        "index": 59,
+        "sha256": "418b09a3f2d0e64f57e1cd472b864c91767349a76ef6321e7105ed9c87c6c60a",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_washing_nostrils_wi…_eb320d1d.jpg",
+        "bytes": 845499,
+        "index": 60,
+        "sha256": "b8a76d98cd410e2b309969e50a14d814f89fc448552c8a7e4c2fece0978fee1e",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_wiping_head_for_wor…_9c3f5d57.jpg",
+        "bytes": 745244,
+        "index": 61,
+        "sha256": "60c5ec36a23c0b1474449ad242a058ba20bd9e8c76c31f98ecf999721da1bdcf",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_wiping_khuff_with_w…_9032d2e4.jpg",
+        "bytes": 654650,
+        "index": 62,
+        "sha256": "55236f71136cf8b7340278eaed9a1a51320525095beee98a96fc28027240ff19",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Demonstrator_wiping_right_khuff_d5c69825.jpg",
+        "bytes": 669656,
+        "index": 63,
+        "sha256": "d8e60b9231cafb25808a29a8f51c1c9ba8e3f6410d252eac90c3dfd70aadecfe",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Feet_in_prayer_prostration_fa2c2475.jpg",
+        "bytes": 635695,
+        "index": 64,
+        "sha256": "41fa96bb22dc5f35a6bd11b89574c914af430c8c0ac95fd24fd6e7c6ba8eaf3e",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Feet_in_prostration_on_floor_3464bbd4.jpg",
+        "bytes": 816623,
+        "index": 65,
+        "sha256": "b111805c80970c941caa6d4e2260cbc5093b6b9c45b72599f7b0f88490f19f98",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Hand_pointing_during_tashahhud_e767d412.jpg",
+        "bytes": 634910,
+        "index": 66,
+        "sha256": "6487f65981fa8962fb298d62b33a6ac21e8b54212ee0d54089325ea496ed51c7",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Hand_pointing_during_tashahhud_g…_3a21ce17.jpg",
+        "bytes": 874981,
+        "index": 67,
+        "sha256": "a28db028304dca31c1871cda48825ec893e86d6ea6d62d4d2a1915a2b37e53a4",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Hand_washing_water_toward_nostrils_4c73ad36.jpg",
+        "bytes": 663789,
+        "index": 68,
+        "sha256": "6b5acda3bd757123abb8fc2e33f91333f8671753e6e553e41ab877e8334ff69d",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Hands_resting_in_prayer_posture_56da4f59.jpg",
+        "bytes": 663088,
+        "index": 69,
+        "sha256": "bdfc3b5e5a214b4fb744d83a677a916a4413719cd1905732c9c2201adc50f1f6",
+        "width": 1376
+      },
+      {
+        "height": 941,
+        "filename": "image.png_78f95161.jpg",
+        "bytes": 977670,
+        "index": 70,
+        "sha256": "026cf48d2774a8df784dede0f265a1b937fd5a4d533c3a8a92f22f302b224b4b",
+        "width": 1672
+      },
+      {
+        "height": 768,
+        "filename": "Man_demonstrating_bowing_gesture_fa95dc5d.jpg",
+        "bytes": 871475,
+        "index": 71,
+        "sha256": "34456063a667d80917fbd557c720f6ec4d41dc18ee4f8feb293225454de0d778",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Man_demonstrating_prayer_on_chair_1196a89e.jpg",
+        "bytes": 843885,
+        "index": 72,
+        "sha256": "30b7bde7cf1c75d750b281e91b6aede5a6ff9b65a132c5908123d631ea359db6",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Man_demonstrating_tayammum_on_stone_3077eda2.jpg",
+        "bytes": 864494,
+        "index": 73,
+        "sha256": "e1d562197da41ea6921ddf9f9eb946a4e4320b58a16fc1d7775ba1ca85cfd1a4",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Man_demonstrating_worship_gesture_a3533014.jpg",
+        "bytes": 889101,
+        "index": 74,
+        "sha256": "b174d60b64f62502e8606b3cc6c6dce2601298b0782ea322d1d76018847a7d44",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Man_washing_left_khuff_0c1f9dfd.jpg",
+        "bytes": 877384,
+        "index": 75,
+        "sha256": "1b9b9d2cfe388822083db9d8080f515af3cfd48da6dcec0f2bc7c1f53528698b",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Man_wiping_foot_for_ablution_c28bd56b.jpg",
+        "bytes": 889225,
+        "index": 76,
+        "sha256": "6eb1e576b9333ed211eca2812e7f51994214560c23de00b6ba7e972de1e1f126",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Man_wiping_forearm_dressing_b09eaa10.jpg",
+        "bytes": 840937,
+        "index": 77,
+        "sha256": "37ac914b4a91d2720a518877e8745f6f1f58f6a2e509714d2afd74eac9d1a426",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Person_demonstrating_tashahhud_s…_57615387.jpg",
+        "bytes": 605133,
+        "index": 78,
+        "sha256": "5984e9f2626f2d0d840e5d86e7289821c2d624554bb78bb8ee9a506f2b1cf210",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Person_washing_face_0b11db83.jpg",
+        "bytes": 663129,
+        "index": 79,
+        "sha256": "2a58a5e6ec6719b1aea0b1bfb3000eb31a9bec7862ed44552721f8d8d8a6d74a",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Person_washing_right_foot_6404c84a.jpg",
+        "bytes": 936283,
+        "index": 80,
+        "sha256": "b689b19d5dce669f12eb48767d263196f692496379f2d2505cee292dd3910e91",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Person_wiping_arm_dressing_411a5d1a.jpg",
+        "bytes": 657479,
+        "index": 81,
+        "sha256": "3e050aeccfa3c22d6da53ac2772776377cc3fb0721bf92edbbebaa812f467515",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Washing_foot_for_worship_0d5c49cc.jpg",
+        "bytes": 645356,
+        "index": 82,
+        "sha256": "ddae20bc865af6ffe4f216a83851e8246b3542cacdf5b3697b9c17f6964a39e5",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Washing_foot_for_worship_learning_c0edbf9b.jpg",
+        "bytes": 751920,
+        "index": 83,
+        "sha256": "f1b9f2d060d65655b31fdac7673018ed08187bf93b8692cdf80556318185ae14",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Washing_foot_toes_for_worship_d8091ee9.jpg",
+        "bytes": 671413,
+        "index": 84,
+        "sha256": "5719fef51c9cf2f2539186f41137579b4ae93f8655cbfb4467c4e3153f01c2cc",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Washing_hands_for_worship_app_8c40e690.jpg",
+        "bytes": 698957,
+        "index": 85,
+        "sha256": "4eafefeb07642a298caa76d611042c4b41500573a1f7201af632fb1e6a464b88",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Washing_heel_for_ablution_7e320409.jpg",
+        "bytes": 639613,
+        "index": 86,
+        "sha256": "bc33cd54dddd1429ac701f231066363855be89a2e2300eaf94700f59a0dd5e5f",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Washing_left_foot_for_worship_e32d4acd.jpg",
+        "bytes": 646965,
+        "index": 87,
+        "sha256": "73bb4aa8616430705d91ec3fc536af87e93f2c45f01b65262dc79aaa81810db6",
+        "width": 1376
+      },
+      {
+        "height": 768,
+        "filename": "Woman_praying_in_religious_garment_5982bc46.jpg",
+        "bytes": 690700,
+        "index": 88,
+        "sha256": "d8cc158f2f505be4b4e145fe75b54110f6e7186564354f53e85ab9b330aeab47",
+        "width": 1376
+      }
+    ]
+  },
+  "selected": [
+    {
+      "id": "hands",
+      "folder": "rest",
+      "original": {
+        "sha256": "56ad805883cc50a85bd9d8a6e48adbccaa948e608e6fbb4b763935dd90d9aad6",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_hands_for_wudu_c51dfa87.jpg",
+        "index": 36,
+        "bytes": 672637,
+        "master": "design-sources/reader-images-2026-12-02/hands.jpg"
+      },
+      "asset": {
+        "path": "20f4bea6f98b7f86c5ffef8173a175123bedca888c7514463a49f9749804ad04.webp",
+        "sha256": "20f4bea6f98b7f86c5ffef8173a175123bedca888c7514463a49f9749804ad04",
+        "bytes": 66794,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "غسل الكفين والأصابع.",
+          "en": "Washing the hands and fingers."
+        },
+        "detail": {
+          "ar": "غسل الكفين والأصابع.",
+          "en": "Washing the hands and fingers."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "hands-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Washing_hands_for_worship_app_8c40e690.jpg",
+        "bytes": 698957,
+        "index": 85,
+        "sha256": "4eafefeb07642a298caa76d611042c4b41500573a1f7201af632fb1e6a464b88",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/hands-detail.jpg"
+      },
+      "asset": {
+        "path": "f81a2f7effc4bbe8f79abcebf9356cdd5e330b6be5ede1b855b8793181bea19a.webp",
+        "sha256": "f81a2f7effc4bbe8f79abcebf9356cdd5e330b6be5ede1b855b8793181bea19a",
+        "bytes": 71308,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل غسل الأصابع والرسغ.",
+          "en": "A closer view of washing around the fingers and wrist."
+        },
+        "detail": {
+          "ar": "تفصيل غسل الأصابع والرسغ.",
+          "en": "A closer view of washing around the fingers and wrist."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "mouth",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Adult_bringing_water_to_mouth_ff57f6bf.jpg",
+        "bytes": 580364,
+        "index": 1,
+        "sha256": "33f734812946320a7bf859049ba54e5fa21ef70b7d7a67c7d0dc823e6e8a615c",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/mouth.jpg"
+      },
+      "asset": {
+        "path": "f2d99f7b92406ef56aada2ad3876fcfd769daa4740ea037e38642fd127b332bb.webp",
+        "sha256": "f2d99f7b92406ef56aada2ad3876fcfd769daa4740ea037e38642fd127b332bb",
+        "bytes": 39140,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تقريب قليل من الماء إلى الفم للمضمضة.",
+          "en": "Bringing a small handful of water to the mouth."
+        },
+        "detail": {
+          "ar": "تقريب قليل من الماء إلى الفم للمضمضة.",
+          "en": "Bringing a small handful of water to the mouth."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "mouth-side",
+      "folder": "rest",
+      "original": {
+        "sha256": "8419c5faab97e017e999ea1fa92416456bbee184c1e42e2edd7f4397af0a8e2e",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_rinsing_mouth_with_water_0a19d5f7.jpg",
+        "index": 31,
+        "bytes": 658660,
+        "master": "design-sources/reader-images-2026-12-02/mouth-side.jpg"
+      },
+      "asset": {
+        "path": "ab882cd04f5502fe6e9e67f7ee4b019cebb82604406c3a81047756f08932828c.webp",
+        "sha256": "ab882cd04f5502fe6e9e67f7ee4b019cebb82604406c3a81047756f08932828c",
+        "bytes": 61978,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "المضمضة من زاوية جانبية.",
+          "en": "Side view of bringing water to the mouth."
+        },
+        "detail": {
+          "ar": "المضمضة من زاوية جانبية.",
+          "en": "Side view of bringing water to the mouth."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "nose-intake",
+      "folder": "rest",
+      "original": {
+        "sha256": "21aed29923c97c6e734a051a003e6425056332fd6d02afb62b4e5d3844f562fb",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_bringing_water_to_nose_b5644433.jpg",
+        "index": 30,
+        "bytes": 734659,
+        "master": "design-sources/reader-images-2026-12-02/nose-intake.jpg"
+      },
+      "asset": {
+        "path": "bcd4940851b9b4f1a72f7fbe28c7012deb53bb6947bc95351ab52bfcb7b28666.webp",
+        "sha256": "bcd4940851b9b4f1a72f7fbe28c7012deb53bb6947bc95351ab52bfcb7b28666",
+        "bytes": 67766,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تقريب الماء برفق إلى الأنف.",
+          "en": "Bringing water gently toward the nostrils."
+        },
+        "detail": {
+          "ar": "تقريب الماء برفق إلى الأنف.",
+          "en": "Bringing water gently toward the nostrils."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "nose-expel",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Demonstrating_nose_water_expulsi…_acd66368.jpg",
+        "bytes": 647944,
+        "index": 34,
+        "sha256": "4672ec21f47177ac324360bd210a466f358aa95c60bf10f1495866412a3db26f",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/nose-expel.jpg"
+      },
+      "asset": {
+        "path": "3acd6d1a7c9d3d37690c3d2231920d344240121ccae9de8ff8cd03949d357fb0.webp",
+        "sha256": "3acd6d1a7c9d3d37690c3d2231920d344240121ccae9de8ff8cd03949d357fb0",
+        "bytes": 55926,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "صورة مستقلة للاستنثار.",
+          "en": "A separate view of expelling nose water."
+        },
+        "detail": {
+          "ar": "صورة مستقلة للاستنثار.",
+          "en": "A separate view of expelling nose water."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "face",
+      "folder": "rest",
+      "original": {
+        "sha256": "85a1be32b516528c732e351fba4b664e605909cc94d2fa86499d6c1392d3fb24",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_washing_face_for_wudu_42dc7514.jpg",
+        "index": 5,
+        "bytes": 643231,
+        "master": "design-sources/reader-images-2026-12-02/face.jpg"
+      },
+      "asset": {
+        "path": "ff8b33ab98463e8127d41812fae5ec71c842380ca4d48f5f5a288c7b34f1cf7e.webp",
+        "sha256": "ff8b33ab98463e8127d41812fae5ec71c842380ca4d48f5f5a288c7b34f1cf7e",
+        "bytes": 64932,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "غسل الوجه بالكفين؛ راجع الشرح لكامل حدود الغسل.",
+          "en": "Washing the face with both hands; read the complete coverage instruction."
+        },
+        "detail": {
+          "ar": "غسل الوجه بالكفين؛ راجع الشرح لكامل حدود الغسل.",
+          "en": "Washing the face with both hands; read the complete coverage instruction."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "face-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Person_washing_face_0b11db83.jpg",
+        "bytes": 663129,
+        "index": 79,
+        "sha256": "2a58a5e6ec6719b1aea0b1bfb3000eb31a9bec7862ed44552721f8d8d8a6d74a",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/face-detail.jpg"
+      },
+      "asset": {
+        "path": "d8cb6f8bc1d2beed99ea8cf3e2a4898ce8094268e20ef81aca3cc87053d8a772.webp",
+        "sha256": "d8cb6f8bc1d2beed99ea8cf3e2a4898ce8094268e20ef81aca3cc87053d8a772",
+        "bytes": 58866,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل غسل الوجه بالكفين.",
+          "en": "A closer view of both hands washing the face."
+        },
+        "detail": {
+          "ar": "تفصيل غسل الوجه بالكفين.",
+          "en": "A closer view of both hands washing the face."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "right-arm",
+      "folder": "rest",
+      "original": {
+        "sha256": "f1a4681b9c84209037d8bb70730952207293fb1686be311b48005385219d8548",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_washing_right_arm_de6c68a1.jpg",
+        "index": 6,
+        "bytes": 689705,
+        "master": "design-sources/reader-images-2026-12-02/right-arm.jpg"
+      },
+      "asset": {
+        "path": "acd786b68572a9cf7a04a204743d4dc92197dea0c0a9b9411ff3a643f7bb9a1b.webp",
+        "sha256": "acd786b68572a9cf7a04a204743d4dc92197dea0c0a9b9411ff3a643f7bb9a1b",
+        "bytes": 71410,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "غسل اليد مع المرفق؛ يشمل الغسل الكف كاملة أيضًا.",
+          "en": "Washing the arm including the elbow; the whole hand must also be washed."
+        },
+        "detail": {
+          "ar": "غسل اليد مع المرفق؛ يشمل الغسل الكف كاملة أيضًا.",
+          "en": "Washing the arm including the elbow; the whole hand must also be washed."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "left-arm",
+      "folder": "rest",
+      "original": {
+        "sha256": "2caa8346972cbd58119129ceb855425ef2dd4a90cdd2b2a75de7ca3fd0bcbbe5",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_washing_left_arm_9df85606.jpg",
+        "index": 13,
+        "bytes": 713078,
+        "master": "design-sources/reader-images-2026-12-02/left-arm.jpg"
+      },
+      "asset": {
+        "path": "da184a1141c374e0be2044ed28e804f36070f1b3fdb34f920f9fcc2b0d585745.webp",
+        "sha256": "da184a1141c374e0be2044ed28e804f36070f1b3fdb34f920f9fcc2b0d585745",
+        "bytes": 88546,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "غسل اليد الأخرى مع المرفق.",
+          "en": "The other arm is washed including the elbow."
+        },
+        "detail": {
+          "ar": "غسل اليد الأخرى مع المرفق.",
+          "en": "The other arm is washed including the elbow."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "head-start",
+      "folder": "rest",
+      "original": {
+        "sha256": "e911dd0460d298528081d128c07fef1a010072ac8f10060b2a9971df032eab66",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_starting_head_wipe_for_788f8297.jpg",
+        "index": 32,
+        "bytes": 642329,
+        "master": "design-sources/reader-images-2026-12-02/head-start.jpg"
+      },
+      "asset": {
+        "path": "cc677aabaca10b8d18ef42c56b8249ee8cba9e1abb5f59f75f3c482d1efca576.webp",
+        "sha256": "cc677aabaca10b8d18ef42c56b8249ee8cba9e1abb5f59f75f3c482d1efca576",
+        "bytes": 55624,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "اليدان المبللتان في مقدمة الرأس؛ هذه صورة من المسح.",
+          "en": "Wet hands at the front of the head. This is one frame of the wipe."
+        },
+        "detail": {
+          "ar": "اليدان المبللتان في مقدمة الرأس؛ هذه صورة من المسح.",
+          "en": "Wet hands at the front of the head. This is one frame of the wipe."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "head-front-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Demonstrator_wiping_head_for_wor…_9c3f5d57.jpg",
+        "bytes": 745244,
+        "index": 61,
+        "sha256": "60c5ec36a23c0b1474449ad242a058ba20bd9e8c76c31f98ecf999721da1bdcf",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/head-front-detail.jpg"
+      },
+      "asset": {
+        "path": "b07a1e1d4e20ce18a4c0f464f2cf6c315caf19e3f21b1c668654a5582ea2600e.webp",
+        "sha256": "b07a1e1d4e20ce18a4c0f464f2cf6c315caf19e3f21b1c668654a5582ea2600e",
+        "bytes": 76664,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل اليدين المبللتين في مقدمة الرأس.",
+          "en": "Closer view of wet hands at the front of the head."
+        },
+        "detail": {
+          "ar": "تفصيل اليدين المبللتين في مقدمة الرأس.",
+          "en": "Closer view of wet hands at the front of the head."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "head-back",
+      "folder": "rest",
+      "original": {
+        "sha256": "a464e86d6cf9f0e7e3e4dda69a634848db601b45175ab69cc47ec3b024a19d7f",
+        "width": 1376,
+        "height": 768,
+        "filename": "Person_wiping_nape_during_wudu_57808365.jpg",
+        "index": 33,
+        "bytes": 704880,
+        "master": "design-sources/reader-images-2026-12-02/head-back.jpg"
+      },
+      "asset": {
+        "path": "a24a50b6a1024f7155afd7dffb723fa52ac3653dffdfe9e80bd76ecd2bae10e0.webp",
+        "sha256": "a24a50b6a1024f7155afd7dffb723fa52ac3653dffdfe9e80bd76ecd2bae10e0",
+        "bytes": 85122,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "بلوغ مؤخر الرأس؛ يوضح النص الرجوع أيضًا.",
+          "en": "Hands reaching the back of the head; the written instruction also explains returning."
+        },
+        "detail": {
+          "ar": "بلوغ مؤخر الرأس؛ يوضح النص الرجوع أيضًا.",
+          "en": "Hands reaching the back of the head; the written instruction also explains returning."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "ears",
+      "folder": "rest",
+      "original": {
+        "sha256": "0d0ba6fc8d97e2548ef710dca37ccc5707c3516595616b23511341dd78f3a2ec",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrating_ear_wiping_for_wudu_7d992203.jpg",
+        "index": 9,
+        "bytes": 625762,
+        "master": "design-sources/reader-images-2026-12-02/ears.jpg"
+      },
+      "asset": {
+        "path": "fbb25c617961a82abc1f57044484d8e132ec1e7be80675da6dde8dc93b80a37f.webp",
+        "sha256": "fbb25c617961a82abc1f57044484d8e132ec1e7be80675da6dde8dc93b80a37f",
+        "bytes": 51762,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مسح الأذنين من الخلف؛ يوضح النص مواضع الأصابع.",
+          "en": "Rear view of wiping the ears; read the instruction for finger placement."
+        },
+        "detail": {
+          "ar": "مسح الأذنين من الخلف؛ يوضح النص مواضع الأصابع.",
+          "en": "Rear view of wiping the ears; read the instruction for finger placement."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "ears-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Adult_demonstrating_ear_wiping_t…_66221355.jpg",
+        "bytes": 645096,
+        "index": 2,
+        "sha256": "94fcd7bf2fdab286eb8772282b22d6810860474f46e745cac914cdb07e37bc3d",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/ears-detail.jpg"
+      },
+      "asset": {
+        "path": "6a8db86f07ad9a8525feaded7dc4b4ad88af17496f5481c97abe22cfc2fc1be2.webp",
+        "sha256": "6a8db86f07ad9a8525feaded7dc4b4ad88af17496f5481c97abe22cfc2fc1be2",
+        "bytes": 61340,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل الأصابع عند الأذنين من الخلف.",
+          "en": "Closer rear view of the fingers at the ears."
+        },
+        "detail": {
+          "ar": "تفصيل الأصابع عند الأذنين من الخلف.",
+          "en": "Closer rear view of the fingers at the ears."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "right-foot",
+      "folder": "rest",
+      "original": {
+        "sha256": "b50e31f40d8c189488ae0572d2d1659e092f9c7c5e5c1dd4fdfcac56c4fb7548",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_right_foot_seated_7a58ea77.jpg",
+        "index": 37,
+        "bytes": 819025,
+        "master": "design-sources/reader-images-2026-12-02/right-foot.jpg"
+      },
+      "asset": {
+        "path": "88d1f214725aaca22bfae9e6e88ba323497a3ce769f73525b35ec5b2bb1a97d8.webp",
+        "sha256": "88d1f214725aaca22bfae9e6e88ba323497a3ce769f73525b35ec5b2bb1a97d8",
+        "bytes": 138976,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "غسل القدم جلوسًا مع ظهور الأصابع والكعب.",
+          "en": "Seated foot washing, with the toes and ankle visible."
+        },
+        "detail": {
+          "ar": "غسل القدم جلوسًا مع ظهور الأصابع والكعب.",
+          "en": "Seated foot washing, with the toes and ankle visible."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "left-foot",
+      "folder": "rest",
+      "original": {
+        "sha256": "07ea57d2d9809fe0c7714d9611d556d02673c79c732ebbbb939153e435604b19",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_washing_left_foot_1792fe6e.jpg",
+        "index": 14,
+        "bytes": 791927,
+        "master": "design-sources/reader-images-2026-12-02/left-foot.jpg"
+      },
+      "asset": {
+        "path": "505b2be3a11aeea40ebc00a938b68827f741308dc83410d2aebeb1adb136c6a2.webp",
+        "sha256": "505b2be3a11aeea40ebc00a938b68827f741308dc83410d2aebeb1adb136c6a2",
+        "bytes": 102260,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "غسل القدم الأخرى من جلوس مستقر.",
+          "en": "Washing the other foot from a stable seated position."
+        },
+        "detail": {
+          "ar": "غسل القدم الأخرى من جلوس مستقر.",
+          "en": "Washing the other foot from a stable seated position."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "foot-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Washing_foot_for_worship_learning_c0edbf9b.jpg",
+        "bytes": 751920,
+        "index": 83,
+        "sha256": "f1b9f2d060d65655b31fdac7673018ed08187bf93b8692cdf80556318185ae14",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/foot-detail.jpg"
+      },
+      "asset": {
+        "path": "9caccae7a1b6464187ee89a3fe58804d0217dbf3b4661cf67ff282f5bb21b770.webp",
+        "sha256": "9caccae7a1b6464187ee89a3fe58804d0217dbf3b4661cf67ff282f5bb21b770",
+        "bytes": 77418,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل غسل القدم؛ أوصل الماء إلى العقب والكعب كما في الشرح.",
+          "en": "Closer view of foot washing; reach the heel and ankle as the text explains."
+        },
+        "detail": {
+          "ar": "تفصيل غسل القدم؛ أوصل الماء إلى العقب والكعب كما في الشرح.",
+          "en": "Closer view of foot washing; reach the heel and ankle as the text explains."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "toes",
+      "folder": "rest",
+      "original": {
+        "sha256": "7437290d65ee61cd51b5b20bc7ea6134e8ddf56e477dadcab5dafd6e9f93b8e1",
+        "width": 1376,
+        "height": 768,
+        "filename": "Washing_toes_for_wudu_f15d6b56.jpg",
+        "index": 39,
+        "bytes": 649265,
+        "master": "design-sources/reader-images-2026-12-02/toes.jpg"
+      },
+      "asset": {
+        "path": "fd98f8720e23b59547ac8866619b6490d2f27f532a7d9f8068f5138587d20edc.webp",
+        "sha256": "fd98f8720e23b59547ac8866619b6490d2f27f532a7d9f8068f5138587d20edc",
+        "bytes": 53844,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تخليل أصابع القدم برفق أثناء الغسل.",
+          "en": "Gentle access between the toes while washing."
+        },
+        "detail": {
+          "ar": "تخليل أصابع القدم برفق أثناء الغسل.",
+          "en": "Gentle access between the toes while washing."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "standing-upright",
+      "folder": "rest",
+      "original": {
+        "sha256": "17105c9d005719db4804e0a92106b6af62eb528837541711c4e430b28e6e19b4",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_standing_upright_after_bowing_472cabe6.jpg",
+        "index": 26,
+        "bytes": 618491,
+        "master": "design-sources/reader-images-2026-12-02/standing-upright.jpg"
+      },
+      "asset": {
+        "path": "de58883c816b898d5921e3247559476edd4bb63d1585c2108a5b11e3ef4b5293.webp",
+        "sha256": "de58883c816b898d5921e3247559476edd4bb63d1585c2108a5b11e3ef4b5293",
+        "bytes": 52754,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "الاعتدال قائمًا بعد الركوع؛ لا توضح الصورة مدة الطمأنينة.",
+          "en": "Fully upright standing after bowing. A still does not show duration."
+        },
+        "detail": {
+          "ar": "الاعتدال قائمًا بعد الركوع؛ لا توضح الصورة مدة الطمأنينة.",
+          "en": "Fully upright standing after bowing. A still does not show duration."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "standing-hands",
+      "folder": "rest",
+      "original": {
+        "sha256": "dea24f5a1586000a1af5be72d2839ac8983151a8291e643624c98c0de3394f58",
+        "width": 1376,
+        "height": 768,
+        "filename": "Right_over_left_hand_placement_1a3cb8fc.jpg",
+        "index": 35,
+        "bytes": 585839,
+        "master": "design-sources/reader-images-2026-12-02/standing-hands.jpg"
+      },
+      "asset": {
+        "path": "2e3186d10b2d7a24614010d30bab68026cf9a01be4981af613da96b8eb80fbe2.webp",
+        "sha256": "2e3186d10b2d7a24614010d30bab68026cf9a01be4981af613da96b8eb80fbe2",
+        "bytes": 40452,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل وضع اليدين أثناء القيام.",
+          "en": "Close view of overlapping hands while standing."
+        },
+        "detail": {
+          "ar": "تفصيل وضع اليدين أثناء القيام.",
+          "en": "Close view of overlapping hands while standing."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "standing-hands-alt",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Hands_resting_in_prayer_posture_56da4f59.jpg",
+        "bytes": 663088,
+        "index": 69,
+        "sha256": "bdfc3b5e5a214b4fb744d83a677a916a4413719cd1905732c9c2201adc50f1f6",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/standing-hands-alt.jpg"
+      },
+      "asset": {
+        "path": "b1c3a57de6522338c7e423dfb2ccc70dbd9f2581b8359f94ebbd2a542fc1aaa5.webp",
+        "sha256": "b1c3a57de6522338c7e423dfb2ccc70dbd9f2581b8359f94ebbd2a542fc1aaa5",
+        "bytes": 49586,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "زاوية أخرى لوضع اليدين أثناء القيام.",
+          "en": "Another close view of overlapping hands while standing."
+        },
+        "detail": {
+          "ar": "زاوية أخرى لوضع اليدين أثناء القيام.",
+          "en": "Another close view of overlapping hands while standing."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "bowing",
+      "folder": "rest",
+      "original": {
+        "sha256": "02e2689e4940e049d564571680bbcf825476408ce83434be4ffada9c19fcfe57",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_performing_bowing_posture_dd2678f1.jpg",
+        "index": 22,
+        "bytes": 743843,
+        "master": "design-sources/reader-images-2026-12-02/bowing.jpg"
+      },
+      "asset": {
+        "path": "fa777e2c17791ecc98794b707b4d31988a16cf13d2bd3bd50957da2e25fbc13b.webp",
+        "sha256": "fa777e2c17791ecc98794b707b4d31988a16cf13d2bd3bd50957da2e25fbc13b",
+        "bytes": 117156,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "نظرة عامة إلى الركوع واليدين على الركبتين.",
+          "en": "Bowing overview with hands on the knees."
+        },
+        "detail": {
+          "ar": "نظرة عامة إلى الركوع واليدين على الركبتين.",
+          "en": "Bowing overview with hands on the knees."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "prostration-side",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Adult_demonstrating_prostration_…_03628d92.jpg",
+        "bytes": 657725,
+        "index": 6,
+        "sha256": "414fc995374b9fadd7453ae3f1b427d8d2cd92adf5e05a01f7041f5e7e162775",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/prostration-side.jpg"
+      },
+      "asset": {
+        "path": "1ff28cf586bde19e84561adfc2dec2cf52dca1440269c0e0540daf5e2a1876e2.webp",
+        "sha256": "1ff28cf586bde19e84561adfc2dec2cf52dca1440269c0e0540daf5e2a1876e2",
+        "bytes": 60710,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "السجود من الجانب؛ يوضح النص مواضع الارتكاز المحجوبة.",
+          "en": "Side prostration view. Hidden contacts are explained in the full instruction."
+        },
+        "detail": {
+          "ar": "السجود من الجانب؛ يوضح النص مواضع الارتكاز المحجوبة.",
+          "en": "Side prostration view. Hidden contacts are explained in the full instruction."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "prostration-rear",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Adult_demonstrating_prostration_…_7d153954.jpg",
+        "bytes": 671254,
+        "index": 7,
+        "sha256": "2452b5417df98547ce2b86e5c96e8181a0dc08f412f57f3eee7d8f79578a8529",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/prostration-rear.jpg"
+      },
+      "asset": {
+        "path": "cb5bf340baa1e56cb6cc0fc8cd4a046563d5adc5b56d0d1608069f13c7319d23.webp",
+        "sha256": "cb5bf340baa1e56cb6cc0fc8cd4a046563d5adc5b56d0d1608069f13c7319d23",
+        "bytes": 61082,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "زاوية خلفية جانبية مكملة للسجود.",
+          "en": "Complementary rear-side prostration view."
+        },
+        "detail": {
+          "ar": "زاوية خلفية جانبية مكملة للسجود.",
+          "en": "Complementary rear-side prostration view."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "between-prostrations",
+      "folder": "rest",
+      "original": {
+        "sha256": "5b24a3fb12fd053e9f5ce04b1551ad2fe263cd616c0dfd8fc2057ff90ba013a3",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_sitting_between_prostrations_bd427bae.jpg",
+        "index": 25,
+        "bytes": 690700,
+        "master": "design-sources/reader-images-2026-12-02/between-prostrations.jpg"
+      },
+      "asset": {
+        "path": "616a3bbc6306b98803e926dd9d5f220ab80efa78403e5d7b6d8cf82092ee49a0.webp",
+        "sha256": "616a3bbc6306b98803e926dd9d5f220ab80efa78403e5d7b6d8cf82092ee49a0",
+        "bytes": 88574,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "الجلوس معتدلًا بين السجدتين؛ بعض تفاصيل القدمين محجوبة.",
+          "en": "Upright sitting between prostrations; some foot detail is hidden."
+        },
+        "detail": {
+          "ar": "الجلوس معتدلًا بين السجدتين؛ بعض تفاصيل القدمين محجوبة.",
+          "en": "Upright sitting between prostrations; some foot detail is hidden."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "salam-right",
+      "folder": "rest",
+      "original": {
+        "sha256": "f252e3dd5ea7cfad21cf8d4e3935f7b2481224f43c0737f90565ff860379f382",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_performing_salat_concluding_…_834f62a0.jpg",
+        "index": 24,
+        "bytes": 642629,
+        "master": "design-sources/reader-images-2026-12-02/salam-right.jpg"
+      },
+      "asset": {
+        "path": "3d178ad70c5c659a64725fb1459e44ebff437b4cfe0145222b29b843a09fa394.webp",
+        "sha256": "3d178ad70c5c659a64725fb1459e44ebff437b4cfe0145222b29b843a09fa394",
+        "bytes": 65924,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "الالتفات بالرأس عند التسليم مع البقاء جالسًا.",
+          "en": "Turning the head during salam while remaining seated."
+        },
+        "detail": {
+          "ar": "الالتفات بالرأس عند التسليم مع البقاء جالسًا.",
+          "en": "Turning the head during salam while remaining seated."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "salam-left",
+      "folder": "rest",
+      "original": {
+        "sha256": "e5a9d13d9d5d59ed670be6b3ce7d3bd132b6b898ef054460545a96d01bb6b7be",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_turning_head_left_106f6a72.jpg",
+        "index": 12,
+        "bytes": 645592,
+        "master": "design-sources/reader-images-2026-12-02/salam-left.jpg"
+      },
+      "asset": {
+        "path": "c18d8534491ce61c655d94f9659f7c9c8719fc96d060e24a1fc546607dea80fc.webp",
+        "sha256": "c18d8534491ce61c655d94f9659f7c9c8719fc96d060e24a1fc546607dea80fc",
+        "bytes": 67590,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "الالتفات المقابل بالرأس عند التسليم.",
+          "en": "The complementary head turn during salam."
+        },
+        "detail": {
+          "ar": "الالتفات المقابل بالرأس عند التسليم.",
+          "en": "The complementary head turn during salam."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "earth",
+      "folder": "rest",
+      "original": {
+        "sha256": "75714b600a60888efdc3833156b664bd8c8a45ee31ba9777a547cc3eed3838b4",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_contacting_dry_earth_5815d4f1.jpg",
+        "index": 18,
+        "bytes": 740505,
+        "master": "design-sources/reader-images-2026-12-02/earth.jpg"
+      },
+      "asset": {
+        "path": "481a089801e2a3893c37acef983ab4680b32ad688326a365a400c691e3b91e3b.webp",
+        "sha256": "481a089801e2a3893c37acef983ab4680b32ad688326a365a400c691e3b91e3b",
+        "bytes": 126550,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "ملامسة التراب الطاهر براحة الكفين.",
+          "en": "Both palms lightly contacting clean dry earth."
+        },
+        "detail": {
+          "ar": "ملامسة التراب الطاهر براحة الكفين.",
+          "en": "Both palms lightly contacting clean dry earth."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "tayammum-face",
+      "folder": "rest",
+      "original": {
+        "sha256": "05118eec76f5df450141697cfa8a966dd8dc4eec169f7b609367276624658ba1",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrator_wiping_face_68b5f60b.jpg",
+        "index": 15,
+        "bytes": 624887,
+        "master": "design-sources/reader-images-2026-12-02/tayammum-face.jpg"
+      },
+      "asset": {
+        "path": "9904bd68b442ee5bcbf033eb7a215cd0c5e0be82c0e99803dc0eb790a501c09d.webp",
+        "sha256": "9904bd68b442ee5bcbf033eb7a215cd0c5e0be82c0e99803dc0eb790a501c09d",
+        "bytes": 54078,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مسح الوجه في توضيح التيمم.",
+          "en": "Wiping the face in the tayammum demonstration."
+        },
+        "detail": {
+          "ar": "مسح الوجه في توضيح التيمم.",
+          "en": "Wiping the face in the tayammum demonstration."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "tayammum-hands",
+      "folder": "rest",
+      "original": {
+        "sha256": "9b238f505f9f2fffdf1d1d14cccef47bb0078fcdd70a74c8d181fcbf9949097c",
+        "width": 1376,
+        "height": 768,
+        "filename": "Hand_wiping_other_hand_1b1e2e2e.jpg",
+        "index": 17,
+        "bytes": 625892,
+        "master": "design-sources/reader-images-2026-12-02/tayammum-hands.jpg"
+      },
+      "asset": {
+        "path": "c41ad600eb29ca936365ca58dd776a3d3d09eaf80cc790993b73ec77d286fe41.webp",
+        "sha256": "c41ad600eb29ca936365ca58dd776a3d3d09eaf80cc790993b73ec77d286fe41",
+        "bytes": 58956,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مسح ظاهر إحدى اليدين بالأخرى.",
+          "en": "Wiping the back of one hand with the other."
+        },
+        "detail": {
+          "ar": "مسح ظاهر إحدى اليدين بالأخرى.",
+          "en": "Wiping the back of one hand with the other."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "tayammum-hands-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Demonstrating_tayammum_hand_wipi…_cb75d32b.jpg",
+        "bytes": 601964,
+        "index": 47,
+        "sha256": "efc4c9613c7fc3c50b4feb6fe43f8fda8a5622ed7044c6dff82b96dcf913dc6e",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/tayammum-hands-detail.jpg"
+      },
+      "asset": {
+        "path": "dff8be18f1b3d2fe082b0dc974a38673d2e4b5bb7f4d19ade7511d51c7ab69bf.webp",
+        "sha256": "dff8be18f1b3d2fe082b0dc974a38673d2e4b5bb7f4d19ade7511d51c7ab69bf",
+        "bytes": 43188,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل مسح ظاهر اليد.",
+          "en": "Closer view of wiping the back of the hand."
+        },
+        "detail": {
+          "ar": "تفصيل مسح ظاهر اليد.",
+          "en": "Closer view of wiping the back of the hand."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "khuff-right",
+      "folder": "rest",
+      "original": {
+        "sha256": "58fad419cdbd8600c5cf9d84546c44eec4aa3556118458bf5670c23a31fe9621",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_wiping_right_khuff_eea07727.jpg",
+        "index": 29,
+        "bytes": 680066,
+        "master": "design-sources/reader-images-2026-12-02/khuff-right.jpg"
+      },
+      "asset": {
+        "path": "64c5dcc1856296f28fd2ac803237a2078548ac7c7fcb86ef7d55c1c61e6ee84f.webp",
+        "sha256": "64c5dcc1856296f28fd2ac803237a2078548ac7c7fcb86ef7d55c1c61e6ee84f",
+        "bytes": 82342,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "اليد المبللة على ظاهر الخف؛ لا يُمسح باطنه.",
+          "en": "Wet hand on the upper surface of a khuff; no sole wiping."
+        },
+        "detail": {
+          "ar": "اليد المبللة على ظاهر الخف؛ لا يُمسح باطنه.",
+          "en": "Wet hand on the upper surface of a khuff; no sole wiping."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "khuff-left",
+      "folder": "rest",
+      "original": {
+        "sha256": "74f685f8ac1a45c034b0217b16c0e95360d929a35ae9af5e7edc263c538282fc",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_wiping_left_khuff_676ff4a4.jpg",
+        "index": 28,
+        "bytes": 643589,
+        "master": "design-sources/reader-images-2026-12-02/khuff-left.jpg"
+      },
+      "asset": {
+        "path": "0a8a0cb849fa623c0fc6de79ac878ea10b49341c817531fae6e1130bd58d2487.webp",
+        "sha256": "0a8a0cb849fa623c0fc6de79ac878ea10b49341c817531fae6e1130bd58d2487",
+        "bytes": 65448,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مسح ظاهر الخف الآخر.",
+          "en": "Wiping the upper surface of the other khuff."
+        },
+        "detail": {
+          "ar": "مسح ظاهر الخف الآخر.",
+          "en": "Wiping the upper surface of the other khuff."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "dressing",
+      "folder": "rest",
+      "original": {
+        "sha256": "a5824ed9448e72a264faec5a3ce2a9b5bac9e29977be07ba9636ca2b18f64047",
+        "width": 1376,
+        "height": 768,
+        "filename": "Man_wiping_forearm_dressing_4a19b3ec.jpg",
+        "index": 27,
+        "bytes": 650265,
+        "master": "design-sources/reader-images-2026-12-02/dressing.jpg"
+      },
+      "asset": {
+        "path": "d272af9924fa6356fdd4cd9942450eb96f0034a3555ab0acffac210bbf1f3443.webp",
+        "sha256": "d272af9924fa6356fdd4cd9942450eb96f0034a3555ab0acffac210bbf1f3443",
+        "bytes": 70798,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مسح ضماد قائم برفق عند الاستطاعة؛ تُراعى شروط الدرس.",
+          "en": "Gently wiping an intact dressing where feasible; keep the lesson conditions."
+        },
+        "detail": {
+          "ar": "مسح ضماد قائم برفق عند الاستطاعة؛ تُراعى شروط الدرس.",
+          "en": "Gently wiping an intact dressing where feasible; keep the lesson conditions."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "dressing-detail",
+      "folder": "prayer",
+      "original": {
+        "height": 768,
+        "filename": "Person_wiping_arm_dressing_411a5d1a.jpg",
+        "bytes": 657479,
+        "index": 81,
+        "sha256": "3e050aeccfa3c22d6da53ac2772776377cc3fb0721bf92edbbebaa812f467515",
+        "width": 1376,
+        "master": "design-sources/reader-images-2026-12-02/dressing-detail.jpg"
+      },
+      "asset": {
+        "path": "172651b6647234a8a5bcfc359db51e532b029734ebeef8cc1c2109cc9b06c69a.webp",
+        "sha256": "172651b6647234a8a5bcfc359db51e532b029734ebeef8cc1c2109cc9b06c69a",
+        "bytes": 57446,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل اليد على ضماد قائم.",
+          "en": "Closer view of a hand on an intact dressing."
+        },
+        "detail": {
+          "ar": "تفصيل اليد على ضماد قائم.",
+          "en": "Closer view of a hand on an intact dressing."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "chair-upright",
+      "folder": "rest",
+      "original": {
+        "sha256": "4d3c1cf86e41787cc2eb1962b50cb2cf2dee7204ea1bbe6b61658a68a39e0fcc",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_seated_upright_on_chair_5e9630f2.jpg",
+        "index": 4,
+        "bytes": 669050,
+        "master": "design-sources/reader-images-2026-12-02/chair-upright.jpg"
+      },
+      "asset": {
+        "path": "9ce864bdf5f9b950875d51caad45d449ad1126de0af58b00142b03f479b687ca.webp",
+        "sha256": "9ce864bdf5f9b950875d51caad45d449ad1126de0af58b00142b03f479b687ca",
+        "bytes": 73622,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مثال للصلاة جالسًا عند العجز عن القيام.",
+          "en": "Upright seated prayer example for inability to stand."
+        },
+        "detail": {
+          "ar": "مثال للصلاة جالسًا عند العجز عن القيام.",
+          "en": "Upright seated prayer example for inability to stand."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "chair-bowing",
+      "folder": "rest",
+      "original": {
+        "sha256": "20ec244508463020ec83cee7cbe8dc92413318876a706fd2e7d1cade30a5f374",
+        "width": 1376,
+        "height": 768,
+        "filename": "Adult_demonstrating_bowing_gesture_1ec38541.jpg",
+        "index": 1,
+        "bytes": 624570,
+        "master": "design-sources/reader-images-2026-12-02/chair-bowing.jpg"
+      },
+      "asset": {
+        "path": "50704cae2907430fd79e73ef87274a1c14a3905197f0465cd570e372e292a9bc.webp",
+        "sha256": "50704cae2907430fd79e73ef87274a1c14a3905197f0465cd570e372e292a9bc",
+        "bytes": 56424,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "إيماء مستطاع للركوع جلوسًا بالشخص والكرسي نفسيهما.",
+          "en": "A feasible seated bowing gesture, with the same chair and person."
+        },
+        "detail": {
+          "ar": "إيماء مستطاع للركوع جلوسًا بالشخص والكرسي نفسيهما.",
+          "en": "A feasible seated bowing gesture, with the same chair and person."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "chair-prostration",
+      "folder": "rest",
+      "original": {
+        "sha256": "f0ad1728e84e757425a84173fe38384bda58fe7d24bfc71d17f6ee97b414c370",
+        "width": 1376,
+        "height": 768,
+        "filename": "Demonstrating_prostration_gestur…_bb0a5d46.jpg",
+        "index": 10,
+        "bytes": 700277,
+        "master": "design-sources/reader-images-2026-12-02/chair-prostration.jpg"
+      },
+      "asset": {
+        "path": "d67633b6985ff0badf41e27d37abfc2c7c212c8469512b20bf613b09a732b2b8.webp",
+        "sha256": "d67633b6985ff0badf41e27d37abfc2c7c212c8469512b20bf613b09a732b2b8",
+        "bytes": 94226,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "إيماء للسجود أخفض من إيماء الركوع عند تعذر السجود على الأرض.",
+          "en": "A seated prostration gesture lower than the bowing gesture, when ground prostration is unavailable."
+        },
+        "detail": {
+          "ar": "إيماء للسجود أخفض من إيماء الركوع عند تعذر السجود على الأرض.",
+          "en": "A seated prostration gesture lower than the bowing gesture, when ground prostration is unavailable."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "covering",
+      "folder": "rest",
+      "original": {
+        "sha256": "fd7b9c527eabb3dcbb867ae6dce79f3980c795d030dfb6be25792f1bb6c0e11c",
+        "width": 1376,
+        "height": 768,
+        "filename": "Woman_wearing_prayer_garment_1d5d4d1d.jpg",
+        "index": 40,
+        "bytes": 746598,
+        "master": "design-sources/reader-images-2026-12-02/covering.jpg"
+      },
+      "asset": {
+        "path": "01c45d3ea686284e1d7c8ee9dbe7f9721bbd213aa17591ff0729344abc1c3b91.webp",
+        "sha256": "01c45d3ea686284e1d7c8ee9dbe7f9721bbd213aa17591ff0729344abc1c3b91",
+        "bytes": 84178,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مثال للباس صلاة واسع غير شفاف؛ اللون والتصميم اختياريان.",
+          "en": "An example of a loose opaque prayer garment. Its colour and design are optional."
+        },
+        "detail": {
+          "ar": "مثال للباس صلاة واسع غير شفاف؛ اللون والتصميم اختياريان.",
+          "en": "An example of a loose opaque prayer garment. Its colour and design are optional."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "mukhtar-cover",
+      "folder": "rest",
+      "original": {
+        "sha256": "542548d842059a24a829ac8c1e50381d52aaa2aa8c820dc5a05c3912e6275ecd",
+        "width": 896,
+        "height": 1200,
+        "filename": "Book_cover_background_upgrade_35cb22eb.jpg",
+        "index": 7,
+        "bytes": 854910,
+        "master": "design-sources/reader-images-2026-12-02/mukhtar-cover.jpg"
+      },
+      "asset": {
+        "path": "0d4208802ea4cc8885f883918f820ed3ad73a9480461bcc4cce0d4e42bfc2a4a.webp",
+        "sha256": "0d4208802ea4cc8885f883918f820ed3ad73a9480461bcc4cce0d4e42bfc2a4a",
+        "bytes": 129364,
+        "mime": "image/webp",
+        "width": 896,
+        "height": 1200,
+        "alt": {
+          "ar": "خلفية هندسية زخرفية.",
+          "en": "Decorative geometric background."
+        },
+        "detail": {
+          "ar": "خلفية هندسية زخرفية.",
+          "en": "Decorative geometric background."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "wird-cover",
+      "folder": "rest",
+      "original": {
+        "sha256": "d1c419f229b11e988c05dff20d067ed02f0ec84a667a57e4cd61d3bf3b7a816a",
+        "width": 896,
+        "height": 1200,
+        "filename": "Book_cover_background_upgrade_cac6c266.jpg",
+        "index": 8,
+        "bytes": 1016249,
+        "master": "design-sources/reader-images-2026-12-02/wird-cover.jpg"
+      },
+      "asset": {
+        "path": "3be398e2e3e8d551f1ce1dbbc7b7a6cb8a052287bc8a42d584ba537d76bf478c.webp",
+        "sha256": "3be398e2e3e8d551f1ce1dbbc7b7a6cb8a052287bc8a42d584ba537d76bf478c",
+        "bytes": 200612,
+        "mime": "image/webp",
+        "width": 896,
+        "height": 1200,
+        "alt": {
+          "ar": "خلفية زخرفية من الفجر إلى المساء.",
+          "en": "Decorative dawn-to-evening background."
+        },
+        "detail": {
+          "ar": "خلفية زخرفية من الفجر إلى المساء.",
+          "en": "Decorative dawn-to-evening background."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "review": "visually-inspected-review-only",
+      "independentTeachingAcceptance": false
+    }
+  ],
+  "bindings": [
+    {
+      "lessonId": "W-00",
+      "instruction": 0,
+      "textSha256": "3178d4dfe74289e8b89bed6ba5bb24124a6369627b55dbb5d065486ca6d03d5b",
+      "images": ["hands", "hands-detail"]
+    },
+    {
+      "lessonId": "W-00",
+      "instruction": 1,
+      "textSha256": "1ec79443680a9a3ee2080a9f9d1ddb540c7346d7f960fe75d5f20d96817aca18",
+      "images": ["mouth", "nose-intake", "nose-expel", "face", "right-arm", "left-arm"]
+    },
+    {
+      "lessonId": "W-00",
+      "instruction": 2,
+      "textSha256": "f4fcc5bb627cce468c48e824610c2216dbc520253997af3d48e16438bff42b9e",
+      "images": ["head-start", "head-front-detail", "head-back", "ears", "ears-detail"]
+    },
+    {
+      "lessonId": "W-00",
+      "instruction": 3,
+      "textSha256": "db2b6b63a5c16d55ce5e47bbe7b1521576bdf50c7bc902054bfc18f9e918f7a8",
+      "images": ["right-foot", "left-foot", "foot-detail", "toes"]
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 1,
+      "textSha256": "0a2dc28d1fa5a995349c2de94b7103cb65510c91030fea027be13a478f5ae479",
+      "images": ["earth", "tayammum-face", "tayammum-hands", "tayammum-hands-detail"]
+    },
+    {
+      "lessonId": "W-F",
+      "instruction": 1,
+      "textSha256": "924b96b7cb542c1c79734c0196d68188817f9a0610103d7f38de519416499150",
+      "images": ["khuff-right", "khuff-left"]
+    },
+    {
+      "lessonId": "W-G",
+      "instruction": 1,
+      "textSha256": "daf9cd8841a50a44aa94349b2bfa3fefd2f708050872b76a029920c5f5ba016c",
+      "images": ["dressing", "dressing-detail"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 0,
+      "textSha256": "e3976ba96b1d2cf5d3c38e560751e46fac6dbfe7cd3d886acfa611035b2e6eb5",
+      "images": ["owner-raised-hands"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 1,
+      "textSha256": "abdad5468253bbb3e7b515fee6ba6413d956743dfe970388b51cdc6b86e04ef1",
+      "images": ["owner-standing", "standing-hands", "standing-hands-alt"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 2,
+      "textSha256": "699ec389b998c201adfb9ca94bdd2efd2f669f96f4f49af9a68a3a5603eeb2eb",
+      "images": ["bowing", "standing-upright"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 3,
+      "textSha256": "9327da9abaccb8be65c60b320c95278f41ad7ca406678674f7b86de509a70ca8",
+      "images": ["prostration-side", "prostration-rear"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 4,
+      "textSha256": "8ce00bcb8c6076c6e20771f6727d28e810c37e1c97e3fb4280ea0c2c8534a8ce",
+      "images": ["between-prostrations", "prostration-side"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 5,
+      "textSha256": "ff3a51635e76ee421194dfed0fb74db3151c3dec4fb57d8dc06da530ba6f2046",
+      "images": ["owner-standing"]
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 7,
+      "textSha256": "730544ea3ef09559cfe62eb6b5d3ac0f55d4dc487b004114879aa381d958d8e8",
+      "images": ["salam-right", "salam-left"]
+    },
+    {
+      "lessonId": "P-A",
+      "instruction": 0,
+      "textSha256": "69b3bd6062255a9263eb334756bfddfae24fba535bfe542bb97d285deafec65a",
+      "images": ["covering"]
+    },
+    {
+      "lessonId": "A-08",
+      "instruction": 0,
+      "textSha256": "17bf02d53061cd3c917f9145285bf8a42d18bc584443851a6890b9cbdddb6fe3",
+      "images": ["covering"]
+    },
+    {
+      "textSha256": "2797de762d546bda9df05f8493aaa205307d2a084fa5effe6fbe85188cf199cf",
+      "instruction": 1,
+      "lessonId": "P-F",
+      "images": ["chair-upright"]
+    },
+    {
+      "textSha256": "d17dc2a5638cdaeb8606cffe671a07abdf7858f03a657f80988cb9d479d1d04e",
+      "instruction": 2,
+      "lessonId": "P-F",
+      "images": ["chair-bowing", "chair-prostration"]
+    }
+  ],
+  "missing": [
+    "Head wipe return frame with hands touching the front of the head",
+    "Tawarruk with left foot extending beneath the right leg and upright right foot",
+    "Whole iftirash tashahhud consistent with the selected exact hand detail",
+    "Right tashahhud hand with the selected thumb/middle-finger configuration clearly resting on thigh",
+    "Clear sitting-foot detail showing the selected left supporting foot and upright right foot",
+    "Close prostration feet with toe tips flexed toward qibla; current close-ups show unclear or contrary toe contact"
+  ],
+  "coverLimitation": "896×1200 supplied backgrounds are suitable screen masters, below requested print resolution; preserve aspect ratio without invented upscaling."
+}

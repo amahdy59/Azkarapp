@@ -1,0 +1,42 @@
+pnpm check --serial
+Result: FAILED (exit 1), 807.1 seconds.
+
+PASS: toolchain, build, typecheck, lint, audio manifest, Quran timings,
+listening timings, owner timing previews, provider timing estimates,
+type scale, motion rules, CSS utilities.
+
+FAIL: unit tests (649.6 seconds).
+460 test files passed, 10 failed; 3178 tests passed, 10 failed.
+All 10 failing cases are book/source/PDF freshness or consistency checks:
+scripts/audit-all-book-references.test.mjs
+scripts/audit-book-translations.test.mjs
+scripts/audit-current-book-readings.test.mjs
+scripts/audit-learning-book-content.test.mjs
+scripts/build-corrected-arabic-pdfs.test.mjs
+scripts/inventory-book-citations.test.mjs
+scripts/learning-books.test.mjs
+scripts/prepare-learning-source-notes.test.mjs
+scripts/prepare-publication-review.test.mjs
+scripts/source-english-editions.test.mjs
+
+FAIL: format (97.1 seconds).
+docs/agent/reports/BOOKS_CURRICULUM_PUBLICATION_2026_12_01_REPORT.md
+
+FAIL: bundle budget.
+dist total: 12586046 bytes; ceiling: 12582912 bytes; excess: 3134 bytes.
+Home startup JavaScript, CSS and HTML: 539452 gzip bytes.
+
+These failures belong to the combined checkout's pending book/publication
+work and total release artifact. None of the widget phase's source inputs
+are English-book publication hash inputs. No book files, assertions,
+coverage thresholds, bundle ceiling or baseline were changed to hide them.
+No publication performed; no complete quality pass or release readiness claimed.
+
+Widget-specific checks:
+Native WidgetIntegrationTest: 13 passed in 144.228 seconds.
+Native unit tests: 24 passed; native build and lint passed, zero lint errors.
+Focused Vitest: 4 files, 12 tests passed in 8.88 seconds.
+169 image hashes and 35 widget source/fixture hashes verified.
+Ordinary prayer native crops are pixel-identical to baseline in all 3 themes.
+
+Complete local gate output is retained at output-widget-quality.log.

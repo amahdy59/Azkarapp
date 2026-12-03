@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "font": "IBMPlexSansArabic-Regular",
+  "fontFile": "docs/external-sources/fonts_base64.json",
+  "fontKey": "plex400",
+  "fontSha256": "6010e7fd0dce5d527583951750728cbe3c895efbd16aa0f809ab8c824878c9d8",
+  "scope": "Chrome exports three combined shadda/vowel glyphs with NUL ToUnicode mappings. The exact original font glyph names were inspected using fontTools 4.69.1. Repair only the Unicode map; preserve every painted glyph, source string and diacritic.",
+  "glyphs": {
+    "04BE": { "name": "uni06510650", "unicode": "06510650" },
+    "0501": { "name": "uni0651064F", "unicode": "0651064F" },
+    "0503": { "name": "uni0651064E", "unicode": "0651064E" }
+  }
+}

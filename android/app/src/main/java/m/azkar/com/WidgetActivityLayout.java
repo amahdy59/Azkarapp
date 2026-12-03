@@ -56,6 +56,10 @@ final class WidgetActivityLayout {
     }
 
     static void show(Activity activity, LinearLayout root) {
+        show(activity, root, null);
+    }
+
+    static void show(Activity activity, LinearLayout root, LinearLayout actions) {
         ScrollView scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
         scroll.addView(root);
@@ -64,13 +68,33 @@ final class WidgetActivityLayout {
         androidx.core.view.WindowInsetsControllerCompat bars = androidx.core.view.WindowCompat.getInsetsController(activity.getWindow(), activity.getWindow().getDecorView());
         bars.setAppearanceLightStatusBars(!dark);
         bars.setAppearanceLightNavigationBars(!dark);
-        ViewCompat.setOnApplyWindowInsetsListener(scroll, (view, insets) -> {
+        View container = scroll;
+        if (actions != null) {
+            if (root.getBackground() instanceof android.graphics.drawable.ColorDrawable) {
+                int surface = ((android.graphics.drawable.ColorDrawable) root.getBackground()).getColor();
+                activity.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(surface));
+                activity.getWindow().setStatusBarColor(surface);
+                activity.getWindow().setNavigationBarColor(surface);
+            }
+            LinearLayout shell = new LinearLayout(activity);
+            shell.setOrientation(LinearLayout.VERTICAL);
+            shell.setLayoutDirection(root.getLayoutDirection());
+            shell.setBackground(root.getBackground().getConstantState().newDrawable());
+            shell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+            shell.addView(actions, new LinearLayout.LayoutParams(-1, -2));
+            container = shell;
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(container, (view, insets) -> {
+            bars.setAppearanceLightStatusBars(!dark);
+            bars.setAppearanceLightNavigationBars(!dark);
             androidx.core.graphics.Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
-        activity.setContentView(scroll);
-        ViewCompat.requestApplyInsets(scroll);
+        activity.setContentView(container);
+        bars.setAppearanceLightStatusBars(!dark);
+        bars.setAppearanceLightNavigationBars(!dark);
+        ViewCompat.requestApplyInsets(container);
     }
 
     static int dp(Context context, int value) { return Math.round(value * context.getResources().getDisplayMetrics().density); }

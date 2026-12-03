@@ -1,0 +1,1266 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "status": "editorial-explanatory-visuals-independent-teaching-review-pending",
+  "policy": "Visual summaries of the bound lesson; full instructions and attributed qualifications govern. Context objects are not required ritual equipment. No image certifies posture or personal rulings.",
+  "lessons": [
+    {
+      "lessonId": "W-00",
+      "lessonSha256": "5f05bf27a1f5f5c0e78f61f77a825712abddec50c668ea90800b00382d37efe2",
+      "image": "purification",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "water",
+          "title": {
+            "ar": "غسل الأعضاء",
+            "en": "Wash the limbs"
+          },
+          "detail": {
+            "ar": "الماء يصل إلى العضو كله",
+            "en": "Water reaches the whole required area"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:159"]
+        },
+        {
+          "icon": "wipe",
+          "title": {
+            "ar": "مسح الرأس",
+            "en": "Wipe the head"
+          },
+          "detail": {
+            "ar": "مسح مرة؛ ليس غسلًا ثلاثًا",
+            "en": "Wipe once; this is not three washes"
+          },
+          "step": 2,
+          "sourceIds": ["bukhari:185", "ibnbaz:wudu-guide"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-A",
+      "lessonSha256": "6d8fc0b8c0d85282d12210a5b2711e58b8850b577ad649ae49263ea4591cc5a7",
+      "image": "purification-tools",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "water",
+          "title": {
+            "ar": "إزالة النجاسة",
+            "en": "Remove impurity"
+          },
+          "detail": {
+            "ar": "تنظيف الموضع المتنجس",
+            "en": "Clean the affected place"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:135", "ibnbaz:ill-cleanliness", "ibnbaz:wudu-guide"]
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "ar": "رفع الحدث",
+            "en": "Ritual purification"
+          },
+          "detail": {
+            "ar": "الوضوء عمل مختلف عن تنظيف بقعة",
+            "en": "Wudu differs from cleaning a spot"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:135", "ibnbaz:ill-cleanliness", "ibnbaz:wudu-guide"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-B",
+      "lessonSha256": "c9c5f05ebb2f2665318b4a5ddb28cf228026be4401792d4af2770daa374cf6c0",
+      "image": "purification",
+      "layout": "decision",
+      "panels": [
+        {
+          "icon": "shield",
+          "title": {
+            "ar": "طهارة متيقنة",
+            "en": "Established purification"
+          },
+          "detail": {
+            "ar": "أحفظ الحالة المتيقنة",
+            "en": "Keep the established state"
+          },
+          "step": 3,
+          "sourceIds": ["bukhari:137"]
+        },
+        {
+          "icon": "question",
+          "title": {
+            "ar": "شك وحده",
+            "en": "Doubt alone"
+          },
+          "detail": {
+            "ar": "لا أكرر الفحص والغسل",
+            "en": "Do not repeatedly inspect and wash"
+          },
+          "step": 3,
+          "sourceIds": ["bukhari:137"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-C",
+      "lessonSha256": "9df7f4fb37e2f483936e6f01c12a833af609c28000fd531cac3477b46fd0474d",
+      "image": "purification",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "privacy",
+          "title": {
+            "ar": "خصوصية وتنظيف",
+            "en": "Privacy and cleansing"
+          },
+          "detail": {
+            "ar": "إزالة النجاسة من غير مبالغة",
+            "en": "Remove impurity without excess"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:152", "muslim:292a", "muslim:262a"]
+        },
+        {
+          "icon": "water",
+          "title": {
+            "ar": "وضوء عند سببه",
+            "en": "Wudu when needed"
+          },
+          "detail": {
+            "ar": "ليس التنظيف لازمًا قبل كل وضوء",
+            "en": "Cleansing is not required before every wudu"
+          },
+          "step": 2,
+          "sourceIds": ["ibnbaz:wudu-guide", "bukhari:137"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-D",
+      "lessonSha256": "009782172042ea97630c833e40ceed0e02a17886c62011b28d6c12dfb0fbcb89",
+      "image": "purification",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "water",
+          "title": {
+            "ar": "وصول الماء",
+            "en": "Water reaches"
+          },
+          "detail": {
+            "ar": "الجذور والجسم كله مع النية",
+            "en": "Hair roots and the whole body, with intention"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:248", "ibnbaz:ghusl", "ibnbaz:wudu-guide"]
+        },
+        {
+          "icon": "question",
+          "title": {
+            "ar": "حلم بلا أثر",
+            "en": "Dream without evidence"
+          },
+          "detail": {
+            "ar": "الحلم وحده لا يوجب الغسل",
+            "en": "The dream alone does not require ghusl"
+          },
+          "step": 0,
+          "sourceIds": ["muslim:349", "bukhari:282", "bukhari:320", "ibnbaz:ghusl"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-E",
+      "lessonSha256": "9077441a7948d35076f1feb287a46161a355b401814361c8366461c44cf09b78",
+      "image": "purification-tools",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "earth",
+          "title": {
+            "ar": "لمسة واحدة",
+            "en": "One touch"
+          },
+          "detail": {
+            "ar": "صعيد طيب؛ إزالة الغبار الزائد",
+            "en": "Clean earth; remove excess dust"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:338", "ibnbaz:tayammum"]
+        },
+        {
+          "icon": "wipe",
+          "title": {
+            "ar": "وجه وكفان",
+            "en": "Face and hands"
+          },
+          "detail": {
+            "ar": "إلى الرسغين؛ لا الفم والأنف",
+            "en": "To the wrists; no dust in mouth or nose"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:338", "ibnbaz:tayammum"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-F",
+      "lessonSha256": "15b0f788bd56ae730d5a08349b23ab52ef843de84dec6d94ddb92fd220d75647",
+      "image": "purification-tools",
+      "layout": "timeline",
+      "panels": [
+        {
+          "icon": "footwear",
+          "title": {
+            "ar": "لبس بعد طهارة",
+            "en": "Put on after purification"
+          },
+          "detail": {
+            "ar": "طهارة كاملة تشمل غسل القدمين",
+            "en": "Full purification includes washing the feet"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:206", "ibnbaz:khuff-conditions"]
+        },
+        {
+          "icon": "clock",
+          "title": {
+            "ar": "أول مسح بعد حدث",
+            "en": "First wipe after hadath"
+          },
+          "detail": {
+            "ar": "من هنا تبدأ المدة في هذا الاختيار",
+            "en": "This starts the clock in this selection"
+          },
+          "step": 2,
+          "sourceIds": ["muslim:276a", "ibnbaz:khuff-start"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-G",
+      "lessonSha256": "1324ebc48c3f530debc5a297eaede999a6f7743a483f04130fe5b021f21ea067",
+      "image": "illness",
+      "layout": "decision",
+      "panels": [
+        {
+          "icon": "water",
+          "title": {
+            "ar": "موضع سليم",
+            "en": "Sound skin"
+          },
+          "detail": {
+            "ar": "أغسل ما أستطيع غسله",
+            "en": "Wash what can safely be washed"
+          },
+          "step": 0,
+          "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"]
+        },
+        {
+          "icon": "dressing",
+          "title": {
+            "ar": "علاج لازم",
+            "en": "Necessary treatment"
+          },
+          "detail": {
+            "ar": "لا أنزعه إذا كان نزعه يضر",
+            "en": "Do not remove it if removal causes harm"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:dressing", "ibnbaz:wound-method"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-H",
+      "lessonSha256": "7ed5dd9519200efa0c51b5d4a3bde6fb531060bd20c0abfc10c444b7a76f9a1d",
+      "image": "illness",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "clock",
+          "title": {
+            "ar": "يدخل الوقت",
+            "en": "The time begins"
+          },
+          "detail": {
+            "ar": "تنظيف ووقاية ووضوء بحسب التوجيه",
+            "en": "Clean, protect and perform wudu as guided"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:chronic"]
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "ar": "أصلي مع العذر",
+            "en": "Pray with the concession"
+          },
+          "detail": {
+            "ar": "العذر المستمر نفسه لا يوجب البدء بلا نهاية",
+            "en": "The same ongoing excuse does not mean endless restarting"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:chronic"]
+        }
+      ]
+    },
+    {
+      "lessonId": "W-I",
+      "lessonSha256": "b14595befcc6bf3e61b237113020d4c3653bd37a44b74f1152f25cd832a0e8e9",
+      "image": "illness",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "privacy",
+          "title": {
+            "ar": "أحكام مختلفة",
+            "en": "Different rulings"
+          },
+          "detail": {
+            "ar": "الحيض والنفاس غير الاستحاضة",
+            "en": "Menstruation and postnatal bleeding differ from istihadah"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:306", "bukhari:320", "ibnbaz:postnatal"]
+        },
+        {
+          "icon": "water",
+          "title": {
+            "ar": "طهر ثابت",
+            "en": "Established purity"
+          },
+          "detail": {
+            "ar": "غسل ثم عودة إلى الصلاة",
+            "en": "Ghusl, then resume prayer"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:postnatal", "ibnbaz:ghusl"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-00",
+      "lessonSha256": "f2a25a253da3ecece25f6294203142f6affca6feb20e59727b388c7a92ac7fb2",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "ركعة واحدة",
+            "en": "One rakah"
+          },
+          "detail": {
+            "ar": "فيها سجدتان",
+            "en": "It contains two prostrations"
+          },
+          "step": 4,
+          "sourceIds": ["muslim:498", "abudawud:874"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "صلاة ركعتين",
+            "en": "Two-rakah prayer"
+          },
+          "detail": {
+            "ar": "مجموع السجدات أربع",
+            "en": "Four prostrations in total"
+          },
+          "step": 7,
+          "sourceIds": ["muslim:582", "muslim:498"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-A",
+      "lessonSha256": "a2061627549a70d7da293012a039dc20619c0131b8ec190ca662a5ce168d697c",
+      "image": "prayer",
+      "layout": "timeline",
+      "panels": [
+        {
+          "icon": "sun",
+          "title": {
+            "ar": "غروب الشمس",
+            "en": "Sunset"
+          },
+          "detail": {
+            "ar": "بداية حساب الليل",
+            "en": "The beginning of the night calculation"
+          },
+          "step": 3,
+          "sourceIds": ["muslim:612d"]
+        },
+        {
+          "icon": "dawn",
+          "title": {
+            "ar": "الفجر",
+            "en": "Dawn"
+          },
+          "detail": {
+            "ar": "نصف المدة هو منتصف الليل الشرعي",
+            "en": "Half this interval gives religious midnight"
+          },
+          "step": 3,
+          "sourceIds": ["muslim:612d"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-B",
+      "lessonSha256": "5ee4ae43a608c4ee03a6f706e3f9a1c30758b373aaca8f523c1b9a9f20342b82",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "pillar",
+          "title": {
+            "ar": "ركن متروك",
+            "en": "An omitted pillar"
+          },
+          "detail": {
+            "ar": "لا تعوضه سجدتا السهو وحدهما",
+            "en": "Two sahw prostrations alone do not replace it"
+          },
+          "step": 0,
+          "sourceIds": ["ibnbaz:pillars", "bukhari:6251"]
+        },
+        {
+          "icon": "book",
+          "title": {
+            "ar": "دعاء الاستفتاح",
+            "en": "Opening supplication"
+          },
+          "detail": {
+            "ar": "سنة؛ تركها لا يستدعي إعادة الصلاة",
+            "en": "Recommended; its omission does not require restarting"
+          },
+          "step": 3,
+          "sourceIds": ["ibnbaz:pillars"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-C",
+      "lessonSha256": "ff363c1e6d8a8f657b36f451efdd3fd8a1c9e427686636bfd058ffeb5290f61f",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "بعد الثانية",
+            "en": "After the second"
+          },
+          "detail": {
+            "ar": "أخير في ركعتين؛ أول في ثلاث أو أربع",
+            "en": "Final in two; first in three or four"
+          },
+          "step": 1,
+          "sourceIds": ["muslim:498", "bukhari:1224"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "نهاية العدد",
+            "en": "Complete the count"
+          },
+          "detail": {
+            "ar": "المغرب ثلاث؛ الرباعية أربع",
+            "en": "Maghrib: three; a four-rakah prayer: four"
+          },
+          "step": 2,
+          "sourceIds": ["bukhari:776", "muslim:498"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-D",
+      "lessonSha256": "683db62040473e8cd1490448c15a0bac2e2ca55fa9b9a54354cadc75b488a731",
+      "image": "congregation",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "rows",
+          "title": {
+            "ar": "الإمام أولًا",
+            "en": "Imam first"
+          },
+          "detail": {
+            "ar": "أتابع الإمام ولا أسبقه",
+            "en": "Follow without preceding him"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:722", "bukhari:690"]
+        },
+        {
+          "icon": "pause",
+          "title": {
+            "ar": "ثم المأموم",
+            "en": "Then the follower"
+          },
+          "detail": {
+            "ar": "أحافظ على الطمأنينة",
+            "en": "Maintain stillness"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:722", "bukhari:690"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-E",
+      "lessonSha256": "95fd975305760b8261268efce02394917455471e33d4aa7bad58cc4acb9afde6",
+      "image": "congregation",
+      "layout": "timeline",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "أدركت آخر المغرب",
+            "en": "Caught the last of Maghrib"
+          },
+          "detail": {
+            "ar": "هي الأولى لي في هذا المسار",
+            "en": "It is my first in this teaching path"
+          },
+          "step": 3,
+          "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "بعد سلام الإمام",
+            "en": "After the imam’s salam"
+          },
+          "detail": {
+            "ar": "الثانية وتشهد أول، ثم الثالثة والأخير",
+            "en": "Second and first tashahhud, then third and final"
+          },
+          "step": 3,
+          "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-F",
+      "lessonSha256": "12c16546546ac12949f80e6b66e3762871649c7b48201297c5f6bf65756cc35d",
+      "image": "illness",
+      "layout": "decision",
+      "panels": [
+        {
+          "icon": "chair",
+          "title": {
+            "ar": "ما أقدر عليه",
+            "en": "What I can do"
+          },
+          "detail": {
+            "ar": "أحافظ على الفعل الممكن",
+            "en": "Retain the action that is possible"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:1117"]
+        },
+        {
+          "icon": "dressing",
+          "title": {
+            "ar": "ما يتعذر",
+            "en": "What I cannot do"
+          },
+          "detail": {
+            "ar": "أتعلم بدله دون إيلام الجسم",
+            "en": "Learn its substitute without painful movement"
+          },
+          "step": 2,
+          "sourceIds": ["ibnbaz:ill-gestures"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-G",
+      "lessonSha256": "f935ef6c8c748ffb05b1f93a87398f0ce4ebbf249a5e47d53f6758d948e01342",
+      "image": "prayer",
+      "layout": "decision",
+      "panels": [
+        {
+          "icon": "question",
+          "title": {
+            "ar": "ثلاث أم أربع؟",
+            "en": "Three or four?"
+          },
+          "detail": {
+            "ar": "لا ترجيح في هذه الصورة",
+            "en": "Neither is more likely in this example"
+          },
+          "step": 2,
+          "sourceIds": ["muslim:571a", "bukhari:401"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "أبني على الثلاث",
+            "en": "Use the certain three"
+          },
+          "detail": {
+            "ar": "أكمل وأسجد قبل السلام في هذه الصورة",
+            "en": "Complete and prostrate before salam in this case"
+          },
+          "step": 2,
+          "sourceIds": ["muslim:571a", "bukhari:401"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-H",
+      "lessonSha256": "a1c51f82be43a7f77f8eaebec2366c8a2cfc5235a64a99e8f12e86b2525e5005",
+      "image": "travel",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "قصر",
+            "en": "Shortening"
+          },
+          "detail": {
+            "ar": "الرباعية تصير اثنتين بشروط السفر",
+            "en": "A four-rakah prayer becomes two on qualifying travel"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:1102", "ibnbaz:travel"]
+        },
+        {
+          "icon": "rows",
+          "title": {
+            "ar": "خلف مقيم",
+            "en": "Behind a resident"
+          },
+          "detail": {
+            "ar": "أتم أربعًا في الاختيار المذكور",
+            "en": "Complete four in the stated selection"
+          },
+          "step": 2,
+          "sourceIds": ["ibnbaz:traveller-imam"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-I",
+      "lessonSha256": "5cef9440bd345e5958a519168c38c24bee9d9a1d0296d05ebb68aeb3be9b7b0c",
+      "image": "travel",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "sun",
+          "title": {
+            "ar": "الظهر ثم العصر",
+            "en": "Zuhr, then Asr"
+          },
+          "detail": {
+            "ar": "كل صلاة بتكبيرها وتسليمها",
+            "en": "Each has its own opening and salam"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:combining"]
+        },
+        {
+          "icon": "moon",
+          "title": {
+            "ar": "المغرب ثم العشاء",
+            "en": "Maghrib, then Isha"
+          },
+          "detail": {
+            "ar": "الجمع لا يجعل الصلاتين صلاة واحدة",
+            "en": "Combining does not make them one prayer"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:combining"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-J",
+      "lessonSha256": "d458b1873b91cf7094165ac7efab20a8d3da771ca99453a4bf94f038fad8be7f",
+      "image": "prayer",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "clock",
+          "title": {
+            "ar": "أتذكر الصلاة",
+            "en": "Remember the prayer"
+          },
+          "detail": {
+            "ar": "أو أستيقظ وقد فاتت بالنوم",
+            "en": "Or wake after missing it through sleep"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:597", "muslim:684c"]
+        },
+        {
+          "icon": "water",
+          "title": {
+            "ar": "أتطهر وأصلي",
+            "en": "Purify and pray"
+          },
+          "detail": {
+            "ar": "عند التذكر؛ لا أنتظر الغد",
+            "en": "When remembered; do not wait until tomorrow"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:597", "muslim:684c"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-K",
+      "lessonSha256": "e8b3eba46aa7b415776d0d1b239b60af232d097797bf9681c4e21d7463afe385",
+      "image": "congregation",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "listen",
+          "title": {
+            "ar": "الخطبة أولًا",
+            "en": "Sermon first"
+          },
+          "detail": {
+            "ar": "استماع وترك الكلام والهاتف",
+            "en": "Listen; leave conversation and the phone"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:934"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "ثم ركعتان",
+            "en": "Then two rakahs"
+          },
+          "detail": {
+            "ar": "مع الإمام بعد الخطبة",
+            "en": "With the imam after the sermon"
+          },
+          "step": 2,
+          "sourceIds": ["ibnbaz:friday"]
+        }
+      ]
+    },
+    {
+      "lessonId": "P-L",
+      "lessonSha256": "1dda69b1bf858d46d5307b561637cd64803812828bdd47b334c29617882275f9",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "book",
+          "title": {
+            "ar": "القراءة في القيام",
+            "en": "Recitation while standing"
+          },
+          "detail": {
+            "ar": "الفاتحة وما تيسر من القرآن",
+            "en": "Fatihah and further Quran"
+          },
+          "step": 0,
+          "sourceIds": ["q1", "bukhari:776"]
+        },
+        {
+          "icon": "pause",
+          "title": {
+            "ar": "الركوع والسجود",
+            "en": "Bowing and prostration"
+          },
+          "detail": {
+            "ar": "تسبيح ودعاء في موضعهما",
+            "en": "Glorification and supplication in their places"
+          },
+          "step": 1,
+          "sourceIds": ["muslim:772", "abudawud:874"]
+        }
+      ]
+    },
+    {
+      "lessonId": "S-A",
+      "lessonSha256": "6350f4df173bcc7aea8d4540d42796cb726661108e2715d2176b878500d5db2c",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "سنة الفجر: اثنتان",
+            "en": "Fajr Sunnah: two"
+          },
+          "detail": {
+            "ar": "صلاة نافلة مستقلة",
+            "en": "A separate voluntary prayer"
+          },
+          "step": 0,
+          "sourceIds": ["muslim:728a", "tirmidhi:415"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "فريضة الفجر: اثنتان",
+            "en": "Fajr obligation: two"
+          },
+          "detail": {
+            "ar": "لا نجمع العددين كفريضة واحدة",
+            "en": "Do not add both counts into one obligation"
+          },
+          "step": 0,
+          "sourceIds": ["muslim:728a", "tirmidhi:415"]
+        }
+      ]
+    },
+    {
+      "lessonId": "S-B",
+      "lessonSha256": "1dd853ee38c4dacf4fe69db40c11d5f891d0b640eb13e89bf2e07af8e68728d1",
+      "image": "congregation",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "ركعتا العيد",
+            "en": "Two Eid rakahs"
+          },
+          "detail": {
+            "ar": "الأولى ثم الثانية مع التكبيرات المختارة",
+            "en": "First, then second, with the selected extra takbirs"
+          },
+          "step": 1,
+          "sourceIds": ["abudawud:1149", "ibnbaz:rain-prayer"]
+        },
+        {
+          "icon": "listen",
+          "title": {
+            "ar": "ثم الخطبة",
+            "en": "Then the sermon"
+          },
+          "detail": {
+            "ar": "الخطبة بعد الصلاة",
+            "en": "The sermon follows prayer"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:956", "ibnbaz:eid"]
+        }
+      ]
+    },
+    {
+      "lessonId": "S-C",
+      "lessonSha256": "42dd1654da4246a71efa7604de644617f1c82e8fc8968638645ae5348111bd74",
+      "image": "congregation",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "rows",
+          "title": {
+            "ar": "صلاة قيام وتكبير",
+            "en": "Standing and takbirs"
+          },
+          "detail": {
+            "ar": "فاتحة، صلاة على النبي، دعاء للميت",
+            "en": "Fatihah, salawat and supplication for the deceased"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:1335", "bukhari:6357", "ibnbaz:funeral"]
+        },
+        {
+          "icon": "pause",
+          "title": {
+            "ar": "بلا ركوع أو سجود",
+            "en": "No bowing or prostration"
+          },
+          "detail": {
+            "ar": "أتبع الإمام في العدد الثابت",
+            "en": "Follow the imam in an established count"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:1245", "ibnbaz:funeral"]
+        }
+      ]
+    },
+    {
+      "lessonId": "S-D",
+      "lessonSha256": "175793651535c6eee0e0ce8f574b81f4f7d2f85b370e1c08534ea065d96171e7",
+      "image": "congregation",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "كل ركعة",
+            "en": "Each rakah"
+          },
+          "detail": {
+            "ar": "قراءتان وركوعان ثم سجدتان",
+            "en": "Two recitations and bowings, then two prostrations"
+          },
+          "step": 1,
+          "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "مجموع الصلاة",
+            "en": "Whole prayer"
+          },
+          "detail": {
+            "ar": "ركعتان؛ أربعة ركوعات وأربع سجدات",
+            "en": "Two rakahs; four bowings and four prostrations"
+          },
+          "step": 2,
+          "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"]
+        }
+      ]
+    },
+    {
+      "lessonId": "S-E",
+      "lessonSha256": "afb5b89c919b51c928fdb7ffa3dd259d59546745d7c8333b5bf975f8d5bc2bb1",
+      "image": "illness",
+      "layout": "decision",
+      "panels": [
+        {
+          "icon": "water",
+          "title": {
+            "ar": "مشكلة في الطهارة",
+            "en": "Purification difficulty"
+          },
+          "detail": {
+            "ar": "أنتقل إلى درس الطهارة المناسب",
+            "en": "Use the appropriate purification lesson"
+          },
+          "step": 0,
+          "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"]
+        },
+        {
+          "icon": "chair",
+          "title": {
+            "ar": "مشكلة في الحركة",
+            "en": "Movement difficulty"
+          },
+          "detail": {
+            "ar": "أحدد ما أقدر عليه من الأفعال",
+            "en": "Identify which actions remain possible"
+          },
+          "step": 0,
+          "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-01",
+      "lessonSha256": "40d542a1ca92b2ca09da548d2998fca25e72ef8420e2564f0fba9c6c22b63992",
+      "image": "travel",
+      "layout": "decision",
+      "panels": [
+        {
+          "icon": "clock",
+          "title": {
+            "ar": "قبل انتهاء الوقت",
+            "en": "Before the time ends"
+          },
+          "detail": {
+            "ar": "أخطط للصلاة في الرحلة",
+            "en": "Plan prayer during the journey"
+          },
+          "step": 0,
+          "sourceIds": ["ibnbaz:aircraft", "q4-103"]
+        },
+        {
+          "icon": "chair",
+          "title": {
+            "ar": "بحسب القدرة",
+            "en": "According to ability"
+          },
+          "detail": {
+            "ar": "أؤدي الشروط والأفعال الممكنة",
+            "en": "Fulfil the conditions and actions possible"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:aircraft"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-02",
+      "lessonSha256": "43d52755da38a5ee2fa7e53a6e599b422b9e2fae8d5546f79718b64521684b36",
+      "image": "travel",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "compass",
+          "title": {
+            "ar": "الاتجاه غير معلوم",
+            "en": "Direction unknown"
+          },
+          "detail": {
+            "ar": "أسأل وأتحرى بالموجود",
+            "en": "Ask and investigate with available means"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:qibla"]
+        },
+        {
+          "icon": "chair",
+          "title": {
+            "ar": "الاستقبال متعذر",
+            "en": "Unable to face it"
+          },
+          "detail": {
+            "ar": "أصلي بحسب القدرة",
+            "en": "Pray according to ability"
+          },
+          "step": 2,
+          "sourceIds": ["ibnbaz:aircraft", "bukhari:943"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-03",
+      "lessonSha256": "334ecb9deba47878b0c1e9bf9b5e8a805f58224ad1d10e82371be4ff74e249f0",
+      "image": "illness",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "shield",
+          "title": {
+            "ar": "خطر حقيقي",
+            "en": "Real danger"
+          },
+          "detail": {
+            "ar": "السلامة والإنقاذ العاجل",
+            "en": "Immediate safety and rescue"
+          },
+          "step": 0,
+          "sourceIds": ["q2-239", "bukhari:943"]
+        },
+        {
+          "icon": "question",
+          "title": {
+            "ar": "ثم حكم الحالة",
+            "en": "Then the case’s ruling"
+          },
+          "detail": {
+            "ar": "تعلم الصلاة بحسب القدرة والعذر",
+            "en": "Learn prayer according to ability and excuse"
+          },
+          "step": 2,
+          "sourceIds": ["ibnbaz:combining", "ibnbaz:ill-cleanliness"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-04",
+      "lessonSha256": "e6e17a209b38d6a06c42a181159060d1cfc30e9d50f80bcff77e5863f8d4793d",
+      "image": "congregation",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "listen",
+          "title": {
+            "ar": "دعاء في خطبة",
+            "en": "Supplication in a sermon"
+          },
+          "detail": {
+            "ar": "صورة من طلب السقيا",
+            "en": "One form of seeking rain"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:1030", "ibnbaz:rain-prayer"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "صلاة استسقاء",
+            "en": "Particular rain prayer"
+          },
+          "detail": {
+            "ar": "ركعتان في الصورة المختارة",
+            "en": "Two rakahs in the selected form"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:rain-prayer"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-05",
+      "lessonSha256": "6001c4cbd25b81eaf4323bbf36de48e3e0204702c8538d5829a1829d0daaeac8",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "count",
+          "title": {
+            "ar": "سجدة تلاوة",
+            "en": "Recitation prostration"
+          },
+          "detail": {
+            "ar": "سجدة واحدة مخصوصة",
+            "en": "One particular prostration"
+          },
+          "step": 2,
+          "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"]
+        },
+        {
+          "icon": "count",
+          "title": {
+            "ar": "ليست ركعة",
+            "en": "It is not a rakah"
+          },
+          "detail": {
+            "ar": "لا فاتحة وركوع وسجدتين جديدتين",
+            "en": "No new Fatihah, bowing and two prostrations"
+          },
+          "step": 0,
+          "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-06",
+      "lessonSha256": "12003ae90049edab3a06e1edb5096f3899653fbcdb9447941b1d5581ad86345c",
+      "image": "prayer",
+      "layout": "sequence",
+      "panels": [
+        {
+          "icon": "book",
+          "title": {
+            "ar": "مهارة صغيرة",
+            "en": "One small skill"
+          },
+          "detail": {
+            "ar": "أفهم وأشاهد وأجرب",
+            "en": "Understand, observe and practise"
+          },
+          "step": 0,
+          "sourceIds": ["abudawud:495"]
+        },
+        {
+          "icon": "heart",
+          "title": {
+            "ar": "مراجعة برفق",
+            "en": "Gentle feedback"
+          },
+          "detail": {
+            "ar": "تعلم بلا سخرية أو مقارنة",
+            "en": "Learn without ridicule or comparison"
+          },
+          "step": 0,
+          "sourceIds": ["abudawud:495"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-07",
+      "lessonSha256": "78b50b5242fe7701c7d9f61286ab2b61726168cda6f17e486a03dc596568bbf7",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "book",
+          "title": {
+            "ar": "النص العربي",
+            "en": "Arabic text"
+          },
+          "detail": {
+            "ar": "أتعلم التلاوة تدريجيًا",
+            "en": "Learn recitation gradually"
+          },
+          "step": 0,
+          "sourceIds": ["q1", "bukhari:6251"]
+        },
+        {
+          "icon": "listen",
+          "title": {
+            "ar": "المعنى بالإنجليزية",
+            "en": "Meaning in English"
+          },
+          "detail": {
+            "ar": "شرح للمعنى لا بديل عن التلاوة",
+            "en": "Explains meaning; does not replace recitation"
+          },
+          "step": 0,
+          "sourceIds": ["q1", "bukhari:6251"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-08",
+      "lessonSha256": "f1a589853aed6bd8b6be45c5bc93ce4336d18d122eccf2e7dba9e9f60d7c14d3",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "fabric",
+          "title": {
+            "ar": "عدم الشفافية",
+            "en": "Opacity"
+          },
+          "detail": {
+            "ar": "الطول وحده لا يكفي",
+            "en": "Length alone is insufficient"
+          },
+          "step": 0,
+          "sourceIds": ["ibnbaz:covering"]
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "ar": "بقاء الستر",
+            "en": "Coverage maintained"
+          },
+          "detail": {
+            "ar": "أتحقق منه مع الركوع والسجود",
+            "en": "Check through bowing and prostration"
+          },
+          "step": 0,
+          "sourceIds": ["ibnbaz:covering"]
+        }
+      ]
+    },
+    {
+      "lessonId": "A-09",
+      "lessonSha256": "e0bb9f0cc0c99004344311c7f46319bff2d53b93fc408cdb4ad40b64d78cfa47",
+      "image": "prayer",
+      "layout": "compare",
+      "panels": [
+        {
+          "icon": "pause",
+          "title": {
+            "ar": "حركة لحاجة",
+            "en": "A needed movement"
+          },
+          "detail": {
+            "ar": "أنظر إلى الحاجة والقدر والحالة",
+            "en": "Consider need, extent and context"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:invalidators"]
+        },
+        {
+          "icon": "question",
+          "title": {
+            "ar": "لا عداد مخترع",
+            "en": "No invented counter"
+          },
+          "detail": {
+            "ar": "ليست كل حركة واحدة مبطلة",
+            "en": "Not every single movement invalidates prayer"
+          },
+          "step": 1,
+          "sourceIds": ["ibnbaz:invalidators"]
+        }
+      ]
+    }
+  ]
+}

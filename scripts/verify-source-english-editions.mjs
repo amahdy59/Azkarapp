@@ -25,11 +25,14 @@ const expected = sourceEnglishDefinitions.map((definition) => {
       : item.lang === "ar"
         ? []
         : item.children.flatMap(phrases);
+  const links = (item) =>
+    typeof item === "string" ? [] : [...(item.href ? [item.href] : []), ...item.children.flatMap(links)];
   return {
     id: resource.id,
     originalPages: definition.pages,
     pdfs: resource.pdfs,
     englishPhrases: edition.pack.units.flatMap((unit) => [unit.title, ...unit.nodes.flatMap(phrases)]),
+    references: [...new Set(edition.pack.units.flatMap((unit) => unit.nodes.flatMap(links)))],
   };
 });
 console.log(

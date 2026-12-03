@@ -22,23 +22,23 @@
     },
     {
       "file": "src/app/learning/catalogue.json",
-      "sha256": "213a7af293b75178865f9e9e71d53af452060ea3725278d0fd4876b22d9f8ffe"
+      "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-runtime.json",
-      "sha256": "875d0a42df5ade62ad76da5a11cdc51274e5d9d97093a5c40101009c768fe09c"
+      "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797"
     },
     {
       "file": "docs/learning/additional-source-notes-authoring.json",
-      "sha256": "bbe307760d1b2680c445bf045352ddc932ff20bc63e124def0b4bd41a0836f92"
+      "sha256": "77be325a77c7595c121ab79cbc74a5cc33b0558c4145a2d5af266f41c0794030"
     },
     {
       "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
-      "sha256": "d885dd50d58cdf5d78bb7df892542f6124f299b771be11614d3b768ead8af088"
+      "sha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4"
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "b1471d5e662f139d3776cb0025226a34deb33a3b9befb2e5c8e8efa3a8521378"
+      "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
     },
     {
       "file": "docs/learning/audit/original-source-excerpts-2026-11-30.json",
@@ -314,6 +314,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-40",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "muslim:486",
@@ -421,11 +426,16 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-30",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-29",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
         }
       ],
       "primarySourceId": "adab:708",
       "primaryArabicSha256": "df3f1d27834a5dcdab0a9c965a96dd0515a48cedd995346085b988614113a343",
-      "preferredReadingSha256": null,
+      "preferredReadingSha256": "420636ef2df0ad40e1465a73490ed2ba2863070f3ef76c3c440ba6406e7dac6a",
       "referenceUrls": ["https://sunnah.com/adab:708"]
     },
     {
@@ -455,6 +465,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-9",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-106",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "tirmidhi:3474",
@@ -477,6 +492,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-18",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-106",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "abudawud:1425",
@@ -577,6 +597,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-25",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-115",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "ibnhibban:7067",
@@ -645,6 +670,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-31",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-107",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "hakim:1949",
@@ -825,6 +855,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-36",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-110",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "tirmidhi:3235",
@@ -954,6 +989,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-19",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-113",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "ibnmajah:3871",
@@ -1071,6 +1111,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-59",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-107",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "abudawud:1495",
@@ -1093,6 +1138,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-38",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-110",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "hakim:1924",
@@ -1132,6 +1182,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-14",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-103",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "muslim:2696",
@@ -1268,6 +1323,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-42",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "bukhari:6347",
@@ -1336,10 +1396,14 @@
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
         }
       ],
-      "primarySourceId": "abudawud:5085",
-      "primaryArabicSha256": "e49ad1ba866b60a1d65e2cadb5ad4a00ff59a5a689b31a80bade9bf2cbb8693a",
+      "primarySourceId": "nasai:1617",
+      "primaryArabicSha256": "6ff570ae1d6d4678608fbb3550246ea67ab7159b7247ccc93ac4ab7204ad226b",
       "preferredReadingSha256": null,
-      "referenceUrls": ["https://sunnah.com/abudawud:5085"]
+      "referenceUrls": [
+        "https://sunnah.com/nasai:1617",
+        "https://sunnah.com/nasai:5535",
+        "https://sunnah.com/abudawud:5085"
+      ]
     },
     {
       "id": "poverty-exact-abu-dawud-reference",
@@ -1355,7 +1419,7 @@
       ],
       "primarySourceId": "abudawud:1544",
       "primaryArabicSha256": "fb6323283b326b8433130795aa2bf4839baea0e089a801181c6698f11acc2658",
-      "preferredReadingSha256": null,
+      "preferredReadingSha256": "a509187c2aa2359160f9988fcae1214f605a1875ffc218446d0ab58211ade2d0",
       "referenceUrls": ["https://sunnah.com/abudawud:1544"]
     },
     {
@@ -1385,6 +1449,11 @@
           "resourceId": "al-mukhtar",
           "unitId": "p-36",
           "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-107",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
         }
       ],
       "primarySourceId": "ahmad:3712",
@@ -2015,6 +2084,614 @@
       "referenceUrls": [
         "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
       ]
+    },
+    {
+      "id": "mukhtar-tawakkul-muslim-vocalization",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-17",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "muslim:2717",
+      "primaryArabicSha256": "edc249e75180c89605c9078d0a04c2ade220b59bbe8fe1c5648a551d5a0510d6",
+      "preferredReadingSha256": "f431373c0f7c3a0c5d31f7a865fd57cf60a3a55832806ab95b254290ce084a95",
+      "referenceUrls": ["https://sunnah.com/muslim:2717"]
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p16",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-16",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "bukhari:844",
+      "primaryArabicSha256": "f5721a2880d6236e568c858e972c381c195e7e0855f9283ed8c10342995d8909",
+      "preferredReadingSha256": "0ea70aa1bba8a323034f886846a2ee7abb9f1d851f9e786e90ed5a0aefdc6a72",
+      "referenceUrls": ["https://sunnah.com/bukhari:844"]
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p19",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-19",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "muslim:2720",
+      "primaryArabicSha256": "87aa0f798e282c07d1b149e498ccef0e82d95db3f1abfe650f11d22ede5f3a13",
+      "preferredReadingSha256": "3615f7df106fb211b7f37bc3ff5a3b4fb8d3e2a6733c0deb4cc618810ba3c01d",
+      "referenceUrls": ["https://sunnah.com/muslim:2720"]
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p28",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-28",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "abudawud:1551",
+      "primaryArabicSha256": "b678df042917d419c78a13788664e4f30a49367549af2e70146944c3afa61756",
+      "preferredReadingSha256": "4258f685c7bfaa54cf5a8cc6072c9aa89e5e5edda54f73ca9cd1d8a239cef97e",
+      "referenceUrls": ["https://sunnah.com/abudawud:1551"]
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p41",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-41",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "muslim:2722",
+      "primaryArabicSha256": "d8f26f934baeb870376d4ecd3722609814c8a9275a7dbedeb149610d0de23e16",
+      "preferredReadingSha256": "8e8857d54d35eb92bd9ade832ed3d588ca2ac5d965e14c6f17e94176c665f4fb",
+      "referenceUrls": ["https://sunnah.com/muslim:2722"]
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p48",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-48",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "muslim:598a-b",
+      "primaryArabicSha256": "e558ceb5595f7d81864f0e1eb87513cc5ac96e715c10c99cfc31b0427b3defcd",
+      "preferredReadingSha256": "54e7d913dec8b949bd258f1f0dfe4f684deb4a9a1377a572fb9da35d48a3c592",
+      "referenceUrls": ["https://sunnah.com/muslim:598a"]
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p49",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-49",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "muslim:771",
+      "primaryArabicSha256": "45c458ce4b0da25618787fc123983191efed1eb838846f12cc92f569b9b514a9",
+      "preferredReadingSha256": "6204e5d3cc72d063c4585931555e6cb3ba3a89713fb9ca803a3126e4f7bb0885",
+      "referenceUrls": ["https://sunnah.com/muslim:771"]
+    },
+    {
+      "id": "night-opening-exact-abu-dawud-reference",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-51",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "abudawud:874",
+      "primaryArabicSha256": "0f3bf6ea976b9426e636b2d55b7cf69b66b0a857c69ce4d1195b3edbd3ff7110",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/abudawud:874"]
+    },
+    {
+      "id": "rising-praise-exact-abu-dawud-reference",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-54",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "abudawud:874",
+      "primaryArabicSha256": "0f3bf6ea976b9426e636b2d55b7cf69b66b0a857c69ce4d1195b3edbd3ff7110",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/abudawud:874"]
+    },
+    {
+      "id": "umrah-guidance-distinct-muslim-forms",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-107",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "muslim:2725a",
+      "primaryArabicSha256": "35288e6cbc129db3067f11443b0788f034c78a4eb2fe5c803721809a7b45c3ac",
+      "preferredReadingSha256": "1367f66b2287ee91397615047218d67f0a90e23d1714d294aa7a8e3fe486236e",
+      "referenceUrls": ["https://sunnah.com/muslim:2725a", "https://sunnah.com/muslim:2725b"]
+    },
+    {
+      "id": "mukhtar-guidance-connecting-vowel",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-35",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3551",
+      "primaryArabicSha256": "26d846db834b6275ca639a87205fc3fbde7e84a125d825fe4d05a162d6f63085",
+      "preferredReadingSha256": "98e10f09cb76a408eccfe754c94a20d60857d4f50087ff8627bb02a87cb241ba",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3551"]
+    },
+    {
+      "id": "mukhtar-greatest-name-exact-tirmidhi-reference",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-10",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-104",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3475",
+      "primaryArabicSha256": "c1b19d1782c1e674e2f36327b66b4b0b52aab7af5b7cf11bfa258756321c792e",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3475", "https://sunnah.com/abudawud:1493"]
+    },
+    {
+      "id": "mukhtar-repentance-ghafur-exact-tirmidhi-reference",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-14",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3434",
+      "primaryArabicSha256": "c480685ba1b276bfc6d17cc1d78e8e2a079e07cd1b2063f51177c8d5da33a490",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3434", "https://sunnah.com/abudawud:1516"]
+    },
+    {
+      "id": "umrah-beard-consensus-attribution",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-123",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "bukhari:5892",
+      "primaryArabicSha256": "f5d5b98c7529dd232cd7cc24763eca8e69d17e6fe0a467df294b6758ff2cdb3b",
+      "preferredReadingSha256": null,
+      "referenceUrls": [
+        "https://sunnah.com/bukhari:5892",
+        "https://www.islamweb.net/ar/library/content/20/10335/%D9%81%D8%B5%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D9%82%D8%A9",
+        "https://sunnah.com/abudawud:4031"
+      ]
+    },
+    {
+      "id": "umrah-music-excerpt-and-consensus",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-123",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "bukhari:5590",
+      "primaryArabicSha256": "50f900ccded525dc187f86c2836756a3e641cffdcb4b5b7c3bb7d874287022de",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/bukhari:5590", "https://sunnah.com/bukhari:952"]
+    },
+    {
+      "id": "wird-witness-route-reward",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-22",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "abudawud:5069",
+      "primaryArabicSha256": "0afb4da3d7016427257b248c2bf681777576d587dec11f3c3679663c17133fb6",
+      "preferredReadingSha256": "6a942cec667cf80539486fc54d6ea3c3f2049f83318e340097c11c1906f19e6e",
+      "referenceUrls": ["https://sunnah.com/abudawud:5069", "https://dorar.net/h/TFo1eWEj/osoul"]
+    },
+    {
+      "id": "wird-thanksgiving-intact-route",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-23",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "abudawud:5073",
+      "primaryArabicSha256": "9f320c77d76450b842e92347cb2e0c3e5953e2059e0573ef060ce25f307d3fdf",
+      "preferredReadingSha256": "762425f19c3fc52eba56b3eb242ee0541a0a128119ce172c3131253447055228",
+      "referenceUrls": ["https://sunnah.com/abudawud:5073", "https://dorar.net/h/Cacuci2m/osoul"]
+    },
+    {
+      "id": "wird-repentance-quotation-close",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-33",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:2702a",
+      "primaryArabicSha256": "0de4f2fd178dbe24f0e00aced27bd979814d42ab7e4ae0e95765003a470f4818",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:2702a", "https://sunnah.com/muslim:2702b"]
+    },
+    {
+      "id": "wird-ruqyah-aishah-attribution",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-115",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "bukhari:5675",
+      "primaryArabicSha256": "68507e7d9547eaec79a6935bea22f5474ed506e5f67dd8e83e901f469622f988",
+      "preferredReadingSha256": null,
+      "referenceUrls": [
+        "https://sunnah.com/bukhari:5675",
+        "https://sunnah.com/bukhari:5744",
+        "https://sunnah.com/muslim:2191a"
+      ]
+    },
+    {
+      "id": "wird-wind-quotation-close",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "unitId": "p-118",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb"
+        }
+      ],
+      "primarySourceId": "muslim:899b",
+      "primaryArabicSha256": "6c7b5a458818dbe06eed8bf9eae822601e021a3a207ebd795b6606eb2105ab89",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:899b"]
+    },
+    {
+      "id": "umrah-delegation-intact-route",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-10",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "ibnmajah:2892",
+      "primaryArabicSha256": "62b3054cdb2c755692e082d1e455d6259e617de5704f5513953df43a95e30168",
+      "preferredReadingSha256": "7627ed4284446f80889e45a5765266314190b577b25c93386507092437279ad8",
+      "referenceUrls": ["https://sunnah.com/ibnmajah:2892", "https://sunnah.com/nasai:2625"]
+    },
+    {
+      "id": "umrah-pardon-ibnmajah-reference",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-116",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "ibnmajah:3850",
+      "primaryArabicSha256": "a3c7f754ee0f7b5730c365c8dd5c3ee42d8f1dc99c9372860633ce6c5a4b7894",
+      "preferredReadingSha256": "f8b8f765386d060fe6a207ac05d5f94b9a721c41745ad65a5ba906a12c5ac573",
+      "referenceUrls": ["https://sunnah.com/ibnmajah:3850"]
+    },
+    {
+      "id": "umrah-sayyid-istighfar-restore-laka",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-117",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "bukhari:6306",
+      "primaryArabicSha256": "ceb0f883def712de03afb8565ea0911ac87fce9bd13f46fe626f869fd7ea5f7f",
+      "preferredReadingSha256": "6ce7fa31440bfc23c2fe69c534c664fc6c10f56a5b689c1e42f52f38f239260f",
+      "referenceUrls": ["https://sunnah.com/bukhari:6306"]
+    },
+    {
+      "id": "umrah-trials-preserve-bukhari-6368",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-108",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "bukhari:6368",
+      "primaryArabicSha256": "7314e12791033ac8724f63e5c60ee68f8fa4e38face1ae5c08df60af7a3bb5c5",
+      "preferredReadingSha256": "3c0ca71cee5fe8a569d5932c92881148898aeed86eb35d1ca0de05a57d298ee0",
+      "referenceUrls": ["https://sunnah.com/bukhari:6368"]
+    },
+    {
+      "id": "umrah-khayr-masalah-restore-li",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-114",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "hakim:1911",
+      "primaryArabicSha256": "d7daa2da8f61d4f3c65847e93924113ec23530298626b09adb5e6500dc47d304",
+      "preferredReadingSha256": "62c2b2940c6cfe756515ab9b22ef0db206086f60d6c96314465723330a042932",
+      "referenceUrls": ["https://dorar.net/h/DW8y4Uwu?osoul=1"]
+    },
+    {
+      "id": "umrah-alim-ghayb-restore-min",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-114",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3392",
+      "primaryArabicSha256": "f33b317a254db1fda4d69dab8c4b0b585a4c2e1e6139ae0d3638f2b181098a11",
+      "preferredReadingSha256": "25d750b5f11eb3d943826f9dd04479664fd314b950e2223449e544b769a48f26",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3392"]
+    },
+    {
+      "id": "umrah-united-hearts-intact-abudawud",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "abudawud:969",
+      "primaryArabicSha256": "aa7a21895cbd61261b614bf21331a7ecdf31eb5b29acdd164d14d4ddbd9efe38",
+      "preferredReadingSha256": "33717d1eb90c72d8fc1b8d3438cb1ae6db0aa67e166b2baae2872833da47d07e",
+      "referenceUrls": ["https://sunnah.com/abudawud:969"]
+    },
+    {
+      "id": "umrah-iqsim-intact-tirmidhi",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-111",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3502",
+      "primaryArabicSha256": "7de5a84babf44a7de37dfd954c97682dd7fda143b2c5ad2816ba0bb8041bb474",
+      "preferredReadingSha256": "838594c3c5a479c434f1a33ae51dff358b9826dab8a9a4acd1e16ece2412d65c",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3502"]
+    },
+    {
+      "id": "umrah-short-tahlil-bukhari",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-103",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "bukhari:3293",
+      "primaryArabicSha256": "d63396e80a760eb78fe8e23411b36601d60fef7ac6ec5f88dc9c59735f42d358",
+      "preferredReadingSha256": "ab9dcfc8168f7be5114f0d221fc0ce06ee832842db3affb638c2d14e5b8fbf18",
+      "referenceUrls": ["https://sunnah.com/bukhari:3293"]
+    },
+    {
+      "id": "umrah-love-prayer-named-assessments",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-111",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3491",
+      "primaryArabicSha256": "7dc3dac50f07c077aecc658e694185215e3907222e61e4f545e79bde40cc5d78",
+      "preferredReadingSha256": "f297d8a7296018a6577c3216d6e63a97032a8105bb58cbe53b617a98c4bcb72b",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3491"]
+    },
+    {
+      "id": "umrah-rushd-named-assessments",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3483",
+      "primaryArabicSha256": "7ed30366d38e5d5582adc6f81b032648510e0ca67cd88c7134f378bdc434806e",
+      "preferredReadingSha256": "da0d3094f41cd6ec4cbcc987199857e3b51e5420412b4eac74b55e4a0b900a42",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3483"]
+    },
+    {
+      "id": "umrah-knowledge-excerpt-named-assessments",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3599",
+      "primaryArabicSha256": "9c07243c2ec17ba8491f5322c3522edc7a58a24a24263c2708d02904f6924469",
+      "preferredReadingSha256": "c902873b8883cf1c85e1b1d9c236300a57cd16dcd9972cb6cf751cdddb16460e",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3599"]
+    },
+    {
+      "id": "umrah-istighfar-named-assessments",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "unitId": "p-117",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3577",
+      "primaryArabicSha256": "b49cc402f9f8c98222f2046567581ddbce5e7c3b7be2e8c6b5034445902144b0",
+      "preferredReadingSha256": "ba17c4d7ce685848fefeec43982aa1ff9c99a0a47a9fe123d422932cd5aad440",
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3577"]
+    },
+    {
+      "id": "mukhtar-introduction-honoured-dua-narrator",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-6",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "tirmidhi:3370",
+      "primaryArabicSha256": "22260e1d94bd8a7004e94838bf5ecf1a7c8280b1abc36f394ba3f9639da2380b",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/tirmidhi:3370"]
+    },
+    {
+      "id": "mukhtar-safa-three-remembrances",
+      "application": "sourced-loaded-reading-correction",
+      "originalTextChanged": false,
+      "independentReview": "not-claimed",
+      "bindings": [
+        {
+          "resourceId": "al-mukhtar",
+          "unitId": "p-62",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+        }
+      ],
+      "primarySourceId": "muslim:1218a",
+      "primaryArabicSha256": "2bd9bbe4238d4b20b948ebca636195bbbbf241644b2f4995bc04ec3d175d7e26",
+      "preferredReadingSha256": null,
+      "referenceUrls": ["https://sunnah.com/muslim:1218a"]
     }
   ]
 }
