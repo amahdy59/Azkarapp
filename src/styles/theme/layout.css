@@ -34,8 +34,9 @@
   }
 
   .bottom-nav-items .bottom-nav-label {
-    min-block-size: 0;
-    line-height: 1.35;
+    min-block-size: 2em;
+    flex-shrink: 0;
+    line-height: 2;
   }
 }
 

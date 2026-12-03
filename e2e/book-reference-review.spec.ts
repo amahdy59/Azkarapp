@@ -28,13 +28,15 @@ for (const variant of [
       await expect(content).toHaveAttribute("lang", "ar");
       if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
       await page.evaluate(() => document.fonts.ready);
-      const text = await content.evaluate((element) =>
-        element
-          .textContent!.normalize("NFC")
-          .replace(/[\u064b-\u065f\u0670ـ]/g, "")
-          .replace(/\s+/g, " "),
-      );
-      expect(text).toContain(sample.expected);
+      const readingText = () =>
+        content.evaluate((element) =>
+          element
+            .textContent!.normalize("NFC")
+            .replace(/[\u064b-\u065f\u0670ـ]/g, "")
+            .replace(/\s+/g, " "),
+        );
+      await expect.poll(readingText).toContain(sample.expected);
+      const text = await readingText();
       expect(text).not.toContain(sample.absent);
       expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     }

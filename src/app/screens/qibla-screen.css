@@ -133,20 +133,3 @@
     display: none;
   }
 }
-
-@container qibla-screen (max-width: 12rem) {
-  .qibla-frame > .shared-screen-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-
-  .qibla-frame > .shared-screen-header > :has(> h1) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .qibla-frame > .shared-screen-header > :last-child {
-    grid-column: 2;
-    grid-row: 1;
-  }
-}

@@ -5,13 +5,14 @@ export async function openCompletedMorningFixture(page: Page, level: "core" | "c
   await page.addInitScript((level) => {
     if (location.hash !== "#/completion") return;
     const now = Date.now();
-    history.replaceState(
-      {
-        view: "completion",
-        finishedReading: { category: "morning", level, repeat: true, startedAt: now, finishedAt: now },
-      },
-      "",
-    );
+    const token = "browser-completed-morning";
+    const entry = {
+      view: "completion",
+      finishedReading: { category: "morning", level, repeat: true, startedAt: now, finishedAt: now },
+      token,
+    };
+    sessionStorage.setItem("azkarapp.finished-reading.v1", JSON.stringify(entry));
+    history.replaceState(entry, "", `${location.pathname}#/completion?entry=${token}`);
   }, level);
   await page.goto("/#/completion");
 }

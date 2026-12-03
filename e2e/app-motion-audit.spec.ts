@@ -146,6 +146,24 @@ for (const [language, mode, width] of [
           },
           { language, mode },
         );
+        if (route === "/completion")
+          await page.addInitScript(() => {
+            const now = Date.now();
+            const token = "browser-motion-completion";
+            const entry = {
+              view: "completion",
+              finishedReading: {
+                category: "morning",
+                level: "complete",
+                repeat: true,
+                startedAt: now,
+                finishedAt: now,
+              },
+              token,
+            };
+            sessionStorage.setItem("azkarapp.finished-reading.v1", JSON.stringify(entry));
+            history.replaceState(entry, "", location.pathname + location.search + "#/completion?entry=" + token);
+          });
         const evidence = [];
         await test.step(route, async () => {
           // A route-specific query creates one fresh document directly. A
