@@ -54,7 +54,11 @@
   font-size: 1.5rem;
 }
 .learn-umrah-guide details[open] .learn-guide-disclosure {
-  transform: rotate(180deg);
+  font-size: 0;
+}
+.learn-umrah-guide details[open] .learn-guide-disclosure::before {
+  content: "−";
+  font-size: 1.5rem;
 }
 .learn-umrah-guide nav {
   border-block-start: 1px solid var(--border);
