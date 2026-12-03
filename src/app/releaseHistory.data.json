@@ -5,13 +5,43 @@
       "تصفح دليل المعتمر الكامل بلغتيه مع مصادر قابلة للفتح ورسوم تساعدك على متابعة الطواف والسعي.",
       "اقرأ توضيحات أدق لمصادر الأذكار وأعدادها، مع التمييز بين الروايات وتوصيات مؤلف الكتاب.",
       "اقرأ أدعية الورد والمختار كاملة دون فصلها بين الصفحات، بخط موحّد ومراجع واضحة بلا صناديق زائدة.",
-      "تابع القراءة من موضعك المحفوظ وتنقل إلى الفصول ونتائج البحث بدقة عبر أدوات قراءة أكثر اختصارًا."
+      "تابع القراءة من موضعك المحفوظ وتنقل إلى الفصول ونتائج البحث بدقة، مع وضوح أدوات القراءة والعناوين عند تكبير النص."
     ],
     "en": [
       "Explore the full bilingual Umrah guide with openable sources and diagrams for following tawaf and sa‘i.",
       "Read clearer explanations of remembrance sources and counts, distinguishing reports from the compiler’s recommendations.",
       "Read complete Wird and Mukhtar prayers without page splits, with consistent type and clear references without extra boxes.",
-      "Resume your saved reading and reach chapters and search results precisely through more compact reading tools."
+      "Resume saved reading and reach chapters and search results precisely, with clear reading controls and headings at enlarged text sizes."
+    ]
+  },
+  {
+    "release": "2026-12-03.2",
+    "ar": [
+      "اقرأ دليل المعتمر الكامل بالعربية والإنجليزية مع مراجع قابلة للفتح ورسوم توضيحية للطواف والسعي.",
+      "نزّل دليل العمرة بثلاثة ألوان لكل لغة، مع أرقام صفحات وروابط للمصادر وفصول مرتبة.",
+      "اقرأ براحة أكبر على الهاتف، وافتح دليل الفصول دون تجاوز حدود الشاشة عند تكبير النص، وتنقل بزرّي السابق والتالي المتناسقين.",
+      "انتقل إلى العناوين ونتائج البحث داخل الكتب بدقة، وتصفح الأغلفة الجديدة مع الحفاظ على موضع القراءة."
+    ],
+    "en": [
+      "Read the complete Umrah guide in Arabic and English with linked references and tawaf and sa‘i illustrations.",
+      "Download the Umrah guide in three colours per language, with page numbers, source links and arranged chapters.",
+      "Read comfortably on phones, open the chapter guide without overflow at enlarged text sizes, and use matching Previous and Next buttons.",
+      "Reach headings and search results precisely inside books, and browse new covers while keeping your reading position."
+    ]
+  },
+  {
+    "release": "2026-12-03.1",
+    "ar": [
+      "اقرأ دليل المعتمر الكامل بالعربية والإنجليزية مع مراجع قابلة للفتح ورسوم توضيحية للطواف والسعي.",
+      "نزّل دليل العمرة بثلاثة ألوان لكل لغة، مع أرقام صفحات وروابط للمصادر وفصول مرتبة.",
+      "استمتع بمساحة قراءة أوسع ودليل فصول مختصر وزري تنقل متناسقين، مع وضوح عناوين التنقل عند تكبير النص.",
+      "انتقل إلى العناوين ونتائج البحث داخل الكتب بدقة، وتصفح الأغلفة الجديدة مع الحفاظ على موضع القراءة."
+    ],
+    "en": [
+      "Read the complete Umrah guide in Arabic and English with linked references and tawaf and sa‘i illustrations.",
+      "Download the Umrah guide in three colours per language, with page numbers, source links and arranged chapters.",
+      "Enjoy more reading space on phones, a compact chapter guide and matching navigation buttons, with readable enlarged navigation labels.",
+      "Reach headings and search results precisely inside books, and browse new covers while keeping your reading position."
     ]
   },
   {

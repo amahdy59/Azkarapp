@@ -2,12 +2,14 @@
 import importlib.util
 import tempfile
 import unittest
+import sys
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, DecodedStreamObject
 
 root = Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("book_finalize", root / "docs/external-sources/finalize-book-pdf.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

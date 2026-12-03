@@ -13,6 +13,7 @@
   color: var(--foreground);
 }
 .learn-umrah-guide summary {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -48,10 +49,16 @@
   line-height: 1.7;
 }
 .learn-guide-disclosure {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   font-size: 1.5rem;
 }
 .learn-umrah-guide details[open] .learn-guide-disclosure {
-  transform: rotate(45deg);
+  font-size: 0;
+}
+.learn-umrah-guide details[open] .learn-guide-disclosure::before {
+  content: "−";
+  font-size: 1.5rem;
 }
 .learn-umrah-guide nav {
   border-block-start: 1px solid var(--border);
@@ -122,6 +129,11 @@
   line-height: 1.8;
 }
 .learn-umrah-references a {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -331,6 +343,8 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   outline-offset: -3px;
 }
 .learn-reading-measure {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   max-inline-size: 42rem;
   margin-inline: auto;
 }
@@ -978,7 +992,9 @@ html[data-app-material-resolved="glass"] .learn-cover-copy {
   gap: 0.75rem;
 }
 .learn-source-link {
-  display: inline-flex;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  display: inline-block;
   align-items: center;
   min-block-size: 44px;
   color: var(--primary);
@@ -1121,4 +1137,9 @@ html[data-app-material-resolved="glass"] .learn-cover-copy {
     font-size: 1rem;
     line-height: 1.6;
   }
+}
+
+.learn-umrah-references .sr-only {
+  inset-block-start: 0;
+  inset-inline-start: 0;
 }

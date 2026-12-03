@@ -109,7 +109,16 @@ for (const scenario of scenarios) {
     await expect(previous).toBeEnabled();
     await expect(next).toBeEnabled();
     const desktopVolume = player.getByTestId("audio-desktop-volume");
-    const desktop = scenario.width >= 1440;
+    const desktop = await player
+      .locator(".audio-compact-card")
+      .evaluate(
+        (node) =>
+          node.clientWidth >= 65 * parseFloat(getComputedStyle(document.documentElement).fontSize) &&
+          !(
+            /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+          ),
+      );
     if (desktop) {
       await expect(desktopVolume).toBeVisible();
       const volume = desktopVolume.getByRole("button", { name: t(language, "audioPlayer.volume"), exact: true });
