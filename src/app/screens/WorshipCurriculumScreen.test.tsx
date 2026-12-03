@@ -93,10 +93,13 @@ describe("native comprehensive worship lessons", () => {
     expect(within(card).getByText(original.meaningEn, { exact: false })).toBeVisible();
     expect(within(card).queryByRole("button", { name: /^Listen/ })).toBeNull();
   });
-  it("keeps every bilingual instruction and practice answer reachable without image or audio dependencies", () => {
-    const view = render(<WorshipCurriculumScreen {...props} />);
-    for (const language of ["ar", "en"] as const)
-      for (const lesson of curriculum.lessons) {
+  it.each(
+    (["ar", "en"] as const).flatMap((language) => (["wudu", "prayer"] as const).map((guide) => ({ language, guide }))),
+  )(
+    "keeps every $guide instruction and practice answer reachable in $language without image or audio dependencies",
+    ({ language, guide }) => {
+      const view = render(<WorshipCurriculumScreen {...props} />);
+      for (const lesson of curriculum.lessons.filter((lesson) => lesson.guide === guide)) {
         localStorage.removeItem(LEARNING_STATE_KEY);
         view.rerender(
           <WorshipCurriculumScreen
@@ -126,5 +129,6 @@ describe("native comprehensive worship lessons", () => {
         );
         expect(screen.getByText(lesson.practice.answer[language])).toBeVisible();
       }
-  });
+    },
+  );
 });
