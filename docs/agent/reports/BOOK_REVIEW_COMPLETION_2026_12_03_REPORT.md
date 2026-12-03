@@ -54,6 +54,8 @@ The final English source rebuild, saved-file verification and install passed all
 
 The integrated branch also retains the independently prepared release-remediation commits for enlarged reader/Qibla layout and existing completion/audio/browser fixtures. The overlap in the Umrah PDF regression uses the current exact-download identity once, without mutating the source manifest or weakening byte/hash assertions. Remaining release results are reported against the final integrated commit.
 
+The serial full gate found exactly one stale legacy catalogue fingerprint: 3,256 tests passed, one audit-equality test failed; build, types, lint, format, audio/timing checks, motion/type rules, CSS utilities and bundle budgets passed. Regenerating the legacy content audit changed only its catalogue input hash, retaining all 233 historical units and unresolved reconciliation/independent-review statuses. Its targeted regression then passed. The full gate is repeated for the corrected snapshot; the earlier run is not reported as a pass.
+
 ## Visual/manual evidence
 
 The owner's pagination/type follow-up joins complete Al-Mukhtar numbered readings and Al-Wird source-page continuations before physical pagination. The subsequent request to reduce cards removes filled/outlined treatment from supporting source notes, vocabulary and introductory prose. The compiler's forgiveness recommendation remains plain text with its explicit attribution; a report's connected variant shares its reading surface. Only authored quotation blocks/numbered recitations receive the restrained reading outline. Every word and original source destination is retained, and one Arabic family covers headings, reading and notes.

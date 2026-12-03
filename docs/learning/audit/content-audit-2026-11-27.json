@@ -6,7 +6,7 @@
   "method": "Compare every current checksum-verified native unit with same-page PDF transcription candidates where a page mapping exists. Normalization and ordered word overlap locate differences; they do not establish fidelity, correct vowel marks or independent approval. Umrah's 16 adaptation units do not map one-to-one to its 138-page original. English remains bound to that adaptation, not established as original-faithful.",
   "inputs": {
     "docs/learning/audit/source-candidates-2026-11-27.json": "3219fd6f159f16b44352b7326169de74f63801827dc1332431c57845e8526c60",
-    "src/app/learning/catalogue.json": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+    "src/app/learning/catalogue.json": "8fd1aea3e09f46a667095893fda0e2e36148b7861c01511f172775b4e1f872ad",
     "docs/external-sources/book-source-corrections.json": "abd6bee377204e68bab68dfe1a13768e14a7c2b8f2247bd968babb4db95f730f",
     "docs/external-sources/book-prose-audit-corrections.json": "34287ff2448508244c042c9838597cc70b4af3170b415984c634944246f52ea8",
     "docs/external-sources/book-content.mjs": "55df623cabbc1fcb7af7c2b8c7734191c3b7df89db537094a2e851dc409105fe",
