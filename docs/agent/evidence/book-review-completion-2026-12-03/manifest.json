@@ -52,7 +52,7 @@
     "language": "en",
     "theme": "light",
     "pagesRendered": 137,
-    "sha256": "d09947b323776c6f22f7767f71cf12b90b8c0c6e1acc187decceb1b5a3d06f4d",
+    "sha256": "12d306c098f4b001ae800a638ce73c6d1244ff09d66cdc188a4d0c4ddff018ab",
     "spotPages": ["al-mukhtar-en-light-page-134.png"]
   },
   {
@@ -60,7 +60,7 @@
     "language": "en",
     "theme": "dark",
     "pagesRendered": 137,
-    "sha256": "9b55d22483791fef563759ac310fb899d86838ee998c83b910433ae267a3cbd3",
+    "sha256": "7813fd329463729a2229378cffed19555ce81f3407417304bff188655444767c",
     "spotPages": []
   },
   {
@@ -68,7 +68,7 @@
     "language": "en",
     "theme": "navy",
     "pagesRendered": 137,
-    "sha256": "9d4cde64c460fcdebe4a854a4cf441a4bf3c88954f1a92e7673b19259dea5435",
+    "sha256": "2f401cc6382b4ee88e850849f3c4e7d8fcdaeb46c26a3fd09f9700f561dd4858",
     "spotPages": []
   },
   {
@@ -76,7 +76,7 @@
     "language": "en",
     "theme": "light",
     "pagesRendered": 174,
-    "sha256": "acc0fc3cb454172c84e852f487cf5e1a74dc127fa024a531ed9254021803273f",
+    "sha256": "5330cda6a39a885b1b5ab6a437eace7bb4e63c94e39c2c2c749d995adca6ff9a",
     "spotPages": [
       "al-wird-an-nabawi-en-light-page-044.png",
       "al-wird-an-nabawi-en-light-page-054.png",
@@ -89,7 +89,7 @@
     "language": "en",
     "theme": "dark",
     "pagesRendered": 174,
-    "sha256": "95444ee403d128ab3e6ccb9f120f8649078bcf86d677dbc54636ca4b0bde9e12",
+    "sha256": "42eba6c00e86086ab9b9048d7f25bbf4ac5f334a8df963e552f05b2e10f4c9ae",
     "spotPages": []
   },
   {
@@ -97,7 +97,7 @@
     "language": "en",
     "theme": "navy",
     "pagesRendered": 174,
-    "sha256": "393a79fc4aecbb8e81f47ad31c2c99d3080a3631875728106c704705013a993c",
+    "sha256": "628aec19535aa11719bd9b5fe48f68c36e0e7203b6256fdca6db0dda1fe626a0",
     "spotPages": []
   }
 ]

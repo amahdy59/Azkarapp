@@ -7,7 +7,7 @@
   "inputs": [
     {
       "file": "docs/learning/audit/current-reading-audit-2026-11-30.json",
-      "sha256": "dd40b0d2fe66e8525673da719ae2e540505e3a031dcf160561fa5965249d8201"
+      "sha256": "ae1ac752994032fbcba7e375f618c5942440187cb38f299bd25114d1bc808465"
     },
     {
       "file": "src/app/learning/sourceNotes.json",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/learning/source-editions/english-source-export-manifest.json",
-      "sha256": "0e63069661ebf44349a6b354e9c62f62c91942e88b3438492a525d2193f30c44"
+      "sha256": "21a83bfdf502becdab53516c6ae6fd8d9af5f90cf8a8c9bc6b2935333c3c4fbf"
     },
     {
       "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",

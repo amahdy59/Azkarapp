@@ -102,6 +102,7 @@ export async function buildSourceEnglishEditions() {
     "docs/learning/source-editions/umrah-english-paragraph-quran.json",
     "docs/external-sources/fonts_base64.json",
     "docs/external-sources/assets/font-unicode-map.json",
+    "docs/external-sources/finalize-book-pdf.py",
   ];
   const manifest = {
     schema: 1,

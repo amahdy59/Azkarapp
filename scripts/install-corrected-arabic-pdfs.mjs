@@ -37,6 +37,11 @@ for (const item of manifest.resources) {
 // The extractor gained provenance callbacks only; confirm its unchanged source
 // pack through the full-reader tests, while retaining every other existing pin.
 full.inputs["scripts/pack-umrah-source-edition.mjs"] = hash(fs.readFileSync("scripts/pack-umrah-source-edition.mjs"));
+// The saved PDFs have also passed the current exact-font metadata finalizer;
+// retain that export provenance independently of the unchanged reading pack.
+full.inputs["docs/external-sources/finalize-book-pdf.py"] = hash(
+  fs.readFileSync("docs/external-sources/finalize-book-pdf.py"),
+);
 full.correctedPdfManifest = correctedPdfManifestPath;
 const compact = read("docs/learning/source-editions/umrah-full-runtime.json");
 compact.pdfs = Object.fromEntries(
