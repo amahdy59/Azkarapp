@@ -534,7 +534,7 @@ function AvailableLearningReader({
                     onReturn={returnFromEndnote}
                   />
                 )}
-                {pack && index === pack.units.length - 1 && (
+                {pack && (continuous || index === pack.units.length - 1) && (
                   <p className="mt-6 text-sm text-muted-foreground">{learningT(language, "end")}</p>
                 )}
               </div>

@@ -55,6 +55,8 @@
 .worship-navigation-title[data-page-title] {
   visibility: visible;
   margin: 0;
+  flex-basis: 0;
+  block-size: 44px;
 }
 .worship-navigation-title > button {
   display: block;

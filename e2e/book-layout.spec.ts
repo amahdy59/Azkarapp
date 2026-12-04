@@ -97,6 +97,7 @@ for (const language of ["ar", "en"] as const) {
         await next.evaluate((element) => element.scrollIntoView({ block: "start" }));
         await expect.poll(() => region.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
         await region.focus();
+        await expect(region).toBeFocused();
         await page.keyboard.press("End");
         await expect
           .poll(() =>

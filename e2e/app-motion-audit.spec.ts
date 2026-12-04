@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { fixtureReminderCatalogue } from "./fixtures/reminderCatalogue";
+import { prepareCompletedMorningFixture } from "./helpers/completed-morning";
 
 const families = {
   primary: ["/home", "/quran-wird", "/azkar", "/azkar/saved", "/progress/month", "/settings"],
@@ -152,6 +153,7 @@ for (const [language, mode, width] of [
           // hash-only goto followed by reload starts the intermediate route's
           // async work and immediately aborts it, producing WebKit page errors.
           // Interaction transitions have separate navigation coverage below.
+          if (route === "/completion") await prepareCompletedMorningFixture(page);
           await page.goto(`/?motion-endpoint=${encodeURIComponent(route)}#${route}`);
           await page.bringToFront();
           expect(await page.evaluate(() => document.visibilityState)).toBe("visible");
@@ -181,8 +183,13 @@ for (const [language, mode, width] of [
           }
           const settled = await probe.evaluate((observer) => observer.read());
           await expect
-            .poll(() => probe.evaluate((observer) => observer.read().frames.length))
-            .toBeGreaterThanOrEqual(settled.frames.length + 2);
+            .poll(() =>
+              probe.evaluate((observer, minimumFrames) => {
+                const sample = observer.read();
+                return sample.frames.length >= minimumFrames && sample.idleFrames >= 5;
+              }, settled.frames.length + 2),
+            )
+            .toBe(true);
           const result = await probe.evaluate((observer) => {
             observer.stop();
             return observer.read();

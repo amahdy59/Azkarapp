@@ -54,7 +54,13 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
       await playEnglishTranslation(page);
     }
     const player = page.getByRole("region", { name: language === "ar" ? "مشغل الصوت" : "Audio player", exact: true });
-    await expect(player.getByRole("button")).toHaveCount(width === 1440 ? 7 : 6); // Stop, options, expand, transport, and desktop volume.
+    const systemVolume = await page.evaluate(
+      () =>
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+    );
+    await expect(player.getByRole("button")).toHaveCount(width === 1440 && !systemVolume ? 7 : 6);
+    if (systemVolume) await expect(player.getByTestId("audio-desktop-volume").getByRole("button")).toHaveCount(0);
     await expect(player.getByRole("slider")).toHaveCount(1);
     await expect(page.getByTestId("reader-benefit-dock-button")).toHaveCount(0);
     const compactSeek = player.getByRole("slider");

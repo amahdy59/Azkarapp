@@ -641,7 +641,7 @@ test("@cross-browser Learn reaches the last book on a short Arabic viewport", as
   await enter(page, "#/learn", "ar");
   const header = page.getByTestId("shared-screen-header");
   await expect(header.getByRole("button")).toHaveCount(1);
-  const surface = page.locator(".app-screen-surface");
+  const surface = page.locator(".learn-library");
   const lastBook = surface.locator(".learn-catalogue article").last();
   await expect(lastBook).toBeAttached();
   const covers = surface.locator(".learn-book-cover");
@@ -649,19 +649,25 @@ test("@cross-browser Learn reaches the last book on a short Arabic viewport", as
   expect(new Set(coverUrls).size).toBe(coverUrls.length);
 
   await surface.hover({ position: { x: 12, y: 170 } });
+  const action = lastBook.getByRole("button").last();
   if (isMobile) {
-    await surface.focus();
-    await page.keyboard.press("End");
+    await action.focus();
+    await expect(action).toBeFocused();
   } else {
-    // Firefox limits the distance of each wheel event to a viewport.
+    // Courses follow the catalogue, so the final book is before the scroll end.
     await expect
       .poll(async () => {
-        await page.mouse.wheel(0, 600);
-        return surface.evaluate((node) => node.scrollTop + node.clientHeight >= node.scrollHeight - 2);
+        const visible = await action.evaluate((node) => {
+          const bounds = node.getBoundingClientRect();
+          const viewport = node.closest(".learn-library")!.getBoundingClientRect();
+          return bounds.top >= viewport.top && bounds.bottom <= viewport.bottom;
+        });
+        if (!visible) await page.mouse.wheel(0, 200);
+        return visible;
       })
       .toBe(true);
   }
-  await expect(lastBook.getByRole("button").last()).toBeInViewport();
+  await expect(action).toBeInViewport();
   await expect.poll(() => lastBook.locator("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
 
   await expect.poll(() => surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);

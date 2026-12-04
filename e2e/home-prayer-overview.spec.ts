@@ -28,6 +28,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
       await page.setViewportSize(viewport);
       await expect(page.getByTestId("home-prayer-interval")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       const before = await documentTop();
       await scroll.evaluate((node) => {
         node.scrollTop = 180;

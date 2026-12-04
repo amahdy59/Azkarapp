@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { learningT } from "../src/app/i18n/learning";
 import type { LearningSourceNote } from "../src/app/learning/sourceNotes";
 const corrections = JSON.parse(fs.readFileSync("src/app/learning/readingCorrections.json", "utf8")) as {
   changes: { resourceId: string; unitId: string; after: string }[];
@@ -34,7 +35,12 @@ for (let start = 0; start < sourcePages.length; start += 12) {
         await expect(rendered).toBeAttached();
         await expect(rendered.getByRole("link")).toHaveCount(note.references.length);
         for (const reference of note.references)
-          await expect(rendered.locator(`a[href="${reference.url}"]`)).toBeAttached();
+          await expect(
+            rendered.getByRole("link", {
+              name: `${reference.collection.ar} ${reference.number}${learningT("ar", "sourceNewTab")}`,
+              exact: true,
+            }),
+          ).toHaveAttribute("href", reference.url);
         if (note.reading) await expect(rendered.locator("blockquote")).toHaveText(note.reading);
         else await expect(rendered.locator("blockquote")).toHaveCount(0);
       }

@@ -14,6 +14,25 @@
   },
   "checks": [
     {
+      "name": "release commit pre-push hook",
+      "commit": "466f71df6b8a443710efeafd088f6c231cef43e5",
+      "qualitySeconds": 186.3,
+      "coreBrowserTests": 28,
+      "frozenInstall": "pass",
+      "pagesBuild": "pass",
+      "result": "pass"
+    },
+    {
+      "name": "ordinary production book journeys",
+      "tests": 10,
+      "result": "pass"
+    },
+    {
+      "name": "staged content-addressed artifact byte integrity",
+      "artifacts": 68,
+      "result": "pass"
+    },
+    {
       "name": "initial isolated complete quality gate",
       "tests": 3374,
       "files": 491,

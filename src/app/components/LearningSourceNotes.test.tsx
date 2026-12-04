@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { LearningSourceNotes } from "./LearningSourceNotes";
 import data from "../learning/sourceNotes.json";
 
@@ -46,4 +46,23 @@ it("omits an empty Info action when optional children contain only absent entrie
     </LearningSourceNotes>,
   );
   expect(screen.queryByRole("button", { name: "Text and source notes" })).not.toBeInTheDocument();
+});
+
+it("retains separately named collections that share a primary source URL across language changes", () => {
+  const note = data.find((entry) => entry.id === "wird-thanksgiving-intact-route")!;
+  const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  try {
+    const view = render(<LearningSourceNotes notes={[note]} language="ar" />);
+    fireEvent.click(screen.getByRole("button", { name: "توضيح النص والمصدر" }));
+    expect(screen.getAllByRole("link")).toHaveLength(note.references.length);
+    view.rerender(<LearningSourceNotes notes={[note]} language="en" />);
+    for (const reference of note.references) {
+      const link = screen.getByText(String(reference.number), { selector: "bdi", exact: true }).closest("a")!;
+      expect(within(link).getByText(reference.collection.en, { exact: true })).toBeVisible();
+      expect(link).toHaveAttribute("href", reference.url);
+    }
+    expect(errors).not.toHaveBeenCalled();
+  } finally {
+    errors.mockRestore();
+  }
 });

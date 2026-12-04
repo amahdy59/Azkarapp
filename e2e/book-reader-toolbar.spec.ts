@@ -1,5 +1,6 @@
 import { test, expect, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { learningT } from "../src/app/i18n/learning";
 
 for (const variant of [
   { width: 390, height: 844, language: "ar", themeMode: "navy", appMaterial: "glass", enlarged: false },
@@ -175,12 +176,18 @@ for (const variant of [
     }
     await page.goto("/#/learn/dalil-al-mutamir/p-1?lang=en");
     await expect(content).toHaveAttribute("lang", "en");
-    await expect(reader.locator(".learn-edition-badge")).toBeVisible();
+    await expect(reader.locator("h1")).toHaveAttribute("lang", "en");
     await page.screenshot({
       path: testInfo.outputPath(`reader-toolbar-${variant.width}-${variant.language}-english.png`),
       fullPage: true,
     });
     await options.click();
+    const edition = page
+      .getByRole("dialog")
+      .locator("details")
+      .filter({ has: page.getByText(learningT(ar ? "ar" : "en", "editionStatus"), { exact: true }) });
+    await edition.locator("summary").click();
+    await expect(edition).toContainText(learningT(ar ? "ar" : "en", "englishDraft"));
     await expect(
       page.getByRole("dialog").getByRole("radio", { name: ar ? "الإنجليزية" : "English", exact: true }),
     ).toBeChecked();

@@ -1,10 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { startOutageOrigin } from "./helpers/outage-origin";
 const artwork = JSON.parse(readFileSync("src/app/learning/readerArtwork.json", "utf8"));
 const additions = JSON.parse(readFileSync("src/app/learning/readerArtworkAdditions.json", "utf8"));
-const evidence = "docs/agent/evidence/worship-images-2026-12-03";
 
 async function enter(page: Page, route: string, language = "en", theme = "light", origin = "") {
   await page.addInitScript(
@@ -80,6 +79,19 @@ for (const config of [
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(source).toBeFocused();
+    // The source sheet returns to its opener below the image. Inspect image
+    // choices after bringing their complete target area clear of sticky chrome.
+    await choices.scrollIntoViewIfNeeded();
+    expect(
+      await choices
+        .getByRole("button")
+        .first()
+        .evaluate((element) => {
+          const target = element.getBoundingClientRect();
+          const header = document.querySelector(".worship-navigation")!.getBoundingClientRect();
+          return target.top >= header.bottom && target.bottom <= innerHeight;
+        }),
+    ).toBe(true);
     const axe = await new AxeBuilder({ page })
       .include(".worship-curriculum")
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -98,8 +110,7 @@ for (const config of [
       const image = page.getByTestId("worship-artwork");
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
       await image.scrollIntoViewIfNeeded();
-      mkdirSync(evidence, { recursive: true });
-      await page.screenshot({ path: `${evidence}/head-return-${config.language}-${config.width}.png` });
+      await page.screenshot({ path: info.outputPath(`head-return-${config.language}-${config.width}.png`) });
     }
   });
 
@@ -128,8 +139,7 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
     await expect(page.locator(".worship-image-caption")).toContainText("does not establish a particular");
     if (info.project.name === "desktop-chromium") {
       await image.scrollIntoViewIfNeeded();
-      mkdirSync(evidence, { recursive: true });
-      await page.screenshot({ path: `${evidence}/tashahhud-pointing-en-390.png` });
+      await page.screenshot({ path: info.outputPath("tashahhud-pointing-en-390.png") });
     }
     await page.evaluate(async () => navigator.serviceWorker.ready);
     await page.reload();
@@ -273,8 +283,7 @@ test("@cross-browser narrow enlarged Arabic views reflow, keep keyboard controls
         .analyze()
     ).violations,
   ).toEqual([]);
-  mkdirSync(evidence, { recursive: true });
-  await page.screenshot({ path: `${evidence}/${testInfo.project.name}-ar-320-enlarged.png`, fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath(`${testInfo.project.name}-ar-320-enlarged.png`), fullPage: true });
 });
 
 test("both cover backgrounds retain selectable titles, full source content and offline decoration", async ({
