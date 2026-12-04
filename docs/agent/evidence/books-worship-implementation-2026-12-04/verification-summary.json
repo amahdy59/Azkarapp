@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-04",
+  "independentAcceptance": false,
+  "scope": "Observed local implementation checkpoints; final exact-commit hook, CI and production outcomes are recorded after release.",
+  "books": {
+    "editions": 8,
+    "units": 710,
+    "paragraphs": 5355
+  },
+  "worship": {
+    "lessons": 37,
+    "instructions": 139,
+    "recitationCards": 18
+  },
+  "checks": [
+    {
+      "name": "initial isolated complete quality gate",
+      "tests": 3374,
+      "files": 491,
+      "result": "pass"
+    },
+    {
+      "name": "complete book/worship feature matrix",
+      "tests": 146,
+      "result": "pass"
+    },
+    {
+      "name": "Chromium repair sweep",
+      "tests": 60,
+      "result": "pass"
+    },
+    {
+      "name": "Firefox/WebKit repair sweep",
+      "tests": 110,
+      "result": "pass"
+    },
+    {
+      "name": "final recommendation matrix",
+      "tests": 18,
+      "result": "pass"
+    },
+    {
+      "name": "final model, screen and immediate-position subset",
+      "tests": 97,
+      "result": "pass"
+    },
+    {
+      "name": "core smoke",
+      "tests": 28,
+      "result": "pass"
+    },
+    {
+      "name": "file tools overlay",
+      "tests": 6,
+      "result": "pass"
+    },
+    {
+      "name": "current offered saved PDFs",
+      "editions": 24,
+      "result": "pass"
+    },
+    {
+      "name": "production dependency audit",
+      "result": "no known vulnerabilities found"
+    },
+    {
+      "name": "complete browser inventory",
+      "tests": 5792,
+      "result": "pass"
+    }
+  ],
+  "countsAreOverlapping": true
+}

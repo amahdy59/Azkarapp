@@ -4,7 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { format, resolveConfig } from "prettier";
 
-export const citationInventoryPath = "docs/learning/audit/citation-inventory-2026-11-29.json";
+export const citationInventoryPath = "docs/learning/audit/citation-inventory-2026-12-04.json";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const text = (node) => (typeof node === "string" ? node : node.children.map(text).join(""));
@@ -71,7 +71,7 @@ export function buildBookCitationInventory() {
   });
   return {
     schema: 1,
-    date: "2026-11-29",
+    date: "2026-12-04",
     status: "complete-explicit-citation-occurrence-inventory-reference-audit-open",
     method:
       "Enumerate every explicit metadata node and citation-bearing leaf paragraph from checksum-verified current Arabic packs, preserving node paths, text and source pages. A scoped page-level check is a locator, never proof that every citation or paragraph on that page was verified. Source labels without a number need primary identification; joint labels need each cited source. Quran references, narrator metadata and compiler grading remain separately inspectable. Implicit uncited claims, prose/diacritics, narration conditions and original/adaptation mapping still require semantic review. No record grants independent review or runtime content approval.",

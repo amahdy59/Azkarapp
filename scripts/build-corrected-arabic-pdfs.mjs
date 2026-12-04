@@ -22,8 +22,16 @@ const escape = (s) =>
 const textOf = (n) => (typeof n === "string" ? n : n.children.map(textOf).join(""));
 // Explicit RTL HTML owns direction in exports. Imported bidi controls otherwise
 // split Skia/PDF extraction runs in the middle of a complete Arabic clause.
-export const publicationReadingText = (text) => text.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "");
-export const publicationReadingRuns = (text) => text.match(/[^،.؛:;]*[،.؛:;]+|[^،.؛:;]+$/gu) ?? [text];
+export const publicationReadingText = (text) =>
+  text
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "")
+    // A word-initial non-joiner has no joining effect after whitespace, but can
+    // split Skia's extraction run and reverse the adjacent words in the PDF.
+    .replace(/(^|\s)\u200c/gu, "$1");
+export const publicationReadingRuns = (text) =>
+  (text.match(/[^،.؛:;()]*[،.؛:;()]+|[^،.؛:;()]+$/gu) ?? [text]).flatMap((part) =>
+    part.split(/([0-9٠-٩]+)/gu).filter(Boolean),
+  );
 const storeAsset = async (bytes, mime, extension) => {
   const sha256 = hash(bytes);
   return { path: `${sha256}.${extension}`, sha256, bytes: bytes.length, mime };
@@ -149,9 +157,10 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
     reading.replaceChildren(
       ...parts.map((text) => {
         const run = document.createElement("bdi");
-        run.dir = "rtl";
+        run.dir = /^[0-9٠-٩]+$/u.test(text) ? "ltr" : "rtl";
         run.style.display = "inline-block";
         run.style.maxInlineSize = "100%";
+        run.style.whiteSpace = "pre-wrap";
         run.textContent = text;
         return run;
       }),

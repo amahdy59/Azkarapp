@@ -54,7 +54,11 @@ export function validateWorshipManuscript(manuscript, diagramDocument) {
     if (graphic.sourceIds.some((id) => !sources.has(id)) || graphic.nodes.some((n) => !n.ar || !n.en))
       throw Error("Unresolved graphic reference");
   }
-  if (manuscript.recitationCards.length !== 17) throw Error("Expected complete recitation cards");
+  if (
+    manuscript.recitationCards.length !== 18 ||
+    new Set(manuscript.recitationCards.map((card) => card.id)).size !== 18
+  )
+    throw Error("Expected complete recitation cards");
   for (const card of manuscript.recitationCards) {
     if (sha(card.arabic) !== card.provenance.arabicSha256) throw Error("Changed recitation " + card.id);
     if (!card.meaningEn || card.sourceIds.some((id) => !sources.has(id)))
@@ -69,8 +73,7 @@ export function validateWorshipManuscript(manuscript, diagramDocument) {
         throw Error("Approved recitation differs " + card.id);
     } else {
       const source = sources.get(card.provenance.sourceId);
-      if (!source?.arabicWithChain.includes(card.arabic))
-        throw Error("Funeral quotation is not an exact source excerpt");
+      if (!source?.arabicWithChain.includes(card.arabic)) throw Error("Recitation is not an exact source excerpt");
     }
   }
   for (const source of sources.values()) {
@@ -82,7 +85,7 @@ export function validateWorshipManuscript(manuscript, diagramDocument) {
     lessons: 37,
     steps: manuscript.lessons.reduce((n, l) => n + l.steps.length, 0),
     diagrams: 35,
-    recitationCards: 17,
+    recitationCards: 18,
     independentAcceptance: false,
   };
 }
@@ -244,7 +247,7 @@ export function renderWorshipPublication(manuscript, diagramDocument, lang, modu
 ${lessonVisualCss}</style></head><body><main><section class="cover"><div class="eyebrow">AZKARAPP · ${t.proof}</div><h1>${t[module]}</h1><p>${escape(manuscript.title[lang])}</p>${ornament}<figure style="margin:0"><img src="data:image/webp;base64,${imageData}" width="1280" height="720" alt="${module === "purification" ? (lang === "ar" ? "حوض نظيف وماء ومنشفة في مكان هادئ" : "A clean basin, water and folded towel in a calm setting") : lang === "ar" ? "مكان صلاة منزلي هادئ وسجادة بسيطة" : "A calm home prayer space with a plain mat"}"><figcaption class="caption">${t.caption}</figcaption></figure><p class="notice">${t.boundary}</p></section>
 <section class="intro" id="contents"><h2>${t.contents}</h2><ol class="toc">${lessons.map((l) => `<li><a href="#${l.id}">${escape(l.title[lang])}</a></li>`).join("")}</ol><h3>${t.method}</h3><p>${escape(manuscript.teacherMethod[lang])}</p><p>${escape(manuscript.sourcePolicy[lang])}</p><p class="caption">${t.boundary}</p></section>
 ${lessons.map((l) => `<article class="lesson" id="${l.id}" data-lesson="${l.id}"><div class="lesson-visual-page"><header><span class="eyebrow" dir="ltr">${l.id}</span>${ornament}<h2>${escape(l.title[lang])}</h2><p class="aim"><b>${t.aim}:</b> ${escape(l.objective[lang])}</p></header>${renderLessonVisual(lessonVisuals.get(l.id), lang, lessonImages)}${renderTeachingGraphic(graphics.get(l.graphic), lang)}<aside class="visual-question"><b>${lang === "ar" ? "توقف وفكر" : "Pause and think"}</b><p>${escape(l.practice.question[lang])}</p><span class="caption">${lang === "ar" ? "اقرأ التعليمات ثم راجع إجابتك في التدريب." : "Read the instructions, then check your answer in the practice panel."}</span></aside></div><div class="lesson-body"><header class="lesson-body-heading"><span class="eyebrow" dir="ltr">${l.id}</span><h3>${escape(l.title[lang])}</h3></header>${renderSteps(l)}<aside class="fiqh"><h3>${t.fiqh}</h3>${escape(l.fiqh[lang])}</aside><section class="practice"><h3>${visualIcon("question")}${t.practice}</h3><p>${escape(l.practice.question[lang])}</p><p class="answer"><b>${t.answer}:</b> ${escape(l.practice.answer[lang])}</p></section><p class="references"><b>${t.sources}:</b> ${refs([...new Set(l.steps.flatMap((s) => s.sources))])}</p><a class="back" href="#contents">${t.return}</a></div></article>`).join("")}
-<section class="cards"><h2>${t.cards}</h2><p class="caption">${lang === "ar" ? "النص العربي هو نص القراءة. المعنى الإنجليزي للشرح، ولا يحل محل التلاوة." : "Arabic is the recited text. The English rendering explains the meaning and does not replace recitation."}</p>${cards.map((c) => `<article class="card" data-card="${c.id}"><h3 lang="ar" dir="rtl">${escape(c.title)}</h3><div class="sacred" lang="ar" dir="rtl">${escape(c.arabic)}</div>${lang === "en" ? `<p class="meaning" lang="en" dir="ltr">${escape(c.meaningEn)}</p>` : ""}<p class="references">${refs(c.sourceIds.length ? c.sourceIds : [c.id === "quran-1" ? "q1" : "q112"])}</p></article>`).join("")}</section>
+<section class="cards"><h2>${t.cards}</h2><p class="caption">${lang === "ar" ? "النص العربي هو نص القراءة. المعنى الإنجليزي للشرح، ولا يحل محل التلاوة." : "Arabic is the recited text. The English rendering explains the meaning and does not replace recitation."}</p>${cards.map((c) => `<article class="card" data-card="${c.id}"><h3 lang="ar" dir="rtl">${escape(c.title)}</h3>${c.context ? `<p class="notice">${escape(c.context[lang])}</p>` : ""}${c.assessment ? `<p class="caption">${escape(c.assessment[lang])}</p>` : ""}<div class="sacred" lang="ar" dir="rtl">${escape(c.arabic)}</div>${lang === "en" ? `<p class="meaning" lang="en" dir="ltr">${escape(c.meaningEn)}</p>` : ""}<p class="references">${refs(c.sourceIds.length ? c.sourceIds : [c.id === "quran-1" ? "q1" : "q112"])}</p></article>`).join("")}</section>
 <footer>Azkarapp · ${t.proof} · ${t.boundary}</footer></main></body></html>`;
 }
 

@@ -68,16 +68,28 @@ for (const language of ["ar", "en"] as const) {
           );
           const frameLeft = main.left + (main.width - frameWidth) / 2;
           const back = header.querySelector('button[aria-label="Back"], button[aria-label="رجوع"]');
-          const backWidth = back?.getClientRects().length
-            ? back.getBoundingClientRect().width + parseFloat(getComputedStyle(header).columnGap)
-            : 0;
+          const headerStyle = getComputedStyle(header);
+          const stacked =
+            headerStyle.display === "grid" && getComputedStyle(heading.parentElement!).gridRowStart === "2";
+          const backWidth =
+            !stacked && back?.getClientRects().length
+              ? back.getBoundingClientRect().width + parseFloat(getComputedStyle(header).columnGap)
+              : 0;
           const expectedLeading = rtl ? frameLeft + frameWidth - gutter - backWidth : frameLeft + gutter + backWidth;
           const subtitle = heading.parentElement?.querySelector("p");
           return {
             titleTop: title.top - bounds.top,
             topPadding: header.classList.contains("library-stationary-header")
               ? header.querySelector(".library-header-layout > :first-child")!.getBoundingClientRect().top - bounds.top
-              : parseFloat(getComputedStyle(header).paddingTop),
+              : stacked
+                ? Math.max(
+                    ...[...header.children]
+                      .filter((child) => child !== heading.parentElement)
+                      .map((child) => child.getBoundingClientRect().bottom),
+                  ) -
+                  bounds.top +
+                  parseFloat(headerStyle.rowGap)
+                : parseFloat(headerStyle.paddingTop),
             leading: rtl ? title.right : title.left,
             expectedLeading,
             fontSize: getComputedStyle(heading).fontSize,

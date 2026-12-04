@@ -1,5 +1,6 @@
 import type { Ref } from "react";
-import { ArrowPrevious, List, PanelLeftIcon, SlidersHorizontal } from "./icons";
+import { ArrowPrevious, SlidersHorizontal } from "./icons";
+import { LearningContentsToggle } from "./LearningContentsToggle";
 import { Button } from "./ui/button";
 import { learningT } from "../i18n/learning";
 import type { AppLanguage } from "../types";
@@ -9,10 +10,8 @@ export function LearningReaderHeader({
   language,
   bookLanguage,
   title,
-  hasReview,
   ready,
   wide,
-  contentsExpanded,
   contentsRef,
   onBack,
   onContents,
@@ -21,21 +20,15 @@ export function LearningReaderHeader({
   language: AppLanguage;
   bookLanguage: LearningLanguage;
   title: string;
-  hasReview: boolean;
   ready: boolean;
   wide: boolean;
-  contentsExpanded: boolean;
   contentsRef: Ref<HTMLButtonElement>;
   onBack: () => void;
   onContents: (opener: HTMLButtonElement) => void;
   onOptions: (opener: HTMLButtonElement) => void;
 }) {
-  const toggleLabel = learningT(
-    language,
-    wide ? (contentsExpanded ? "collapseContents" : "expandContents") : "contents",
-  );
   return (
-    <header className="learn-reader-header">
+    <header className="learn-reader-header" data-wide={wide || undefined}>
       <Button variant="ghost" size="icon" onClick={onBack} aria-label={learningT(language, "back")}>
         <ArrowPrevious aria-hidden="true" />
       </Button>
@@ -43,26 +36,10 @@ export function LearningReaderHeader({
         <h1 lang={bookLanguage} dir={bookLanguage === "ar" ? "rtl" : "ltr"}>
           {title}
         </h1>
-        {hasReview && <span className="learn-edition-badge">{learningT(language, "reviewBadge")}</span>}
       </div>
-      <Button
-        ref={contentsRef}
-        variant="outline"
-        size="icon"
-        className="learn-contents-toggle"
-        aria-label={toggleLabel}
-        title={toggleLabel}
-        onClick={(event) => onContents(event.currentTarget)}
-        disabled={!ready}
-        aria-haspopup={wide ? undefined : "dialog"}
-        aria-expanded={wide ? contentsExpanded : undefined}
-      >
-        {wide && contentsExpanded ? (
-          <PanelLeftIcon className="learn-panel-icon" aria-hidden="true" />
-        ) : (
-          <List aria-hidden="true" />
-        )}
-      </Button>
+      {!wide && (
+        <LearningContentsToggle language={language} ready={ready} buttonRef={contentsRef} onToggle={onContents} />
+      )}
       <Button
         variant="outline"
         className="learn-toolbar-action learn-compact-action"

@@ -1094,6 +1094,43 @@
       "arabicWithChain": "حَدَّثَنَا عَبَّاسُ بْنُ عَبْدِ الْعَظِيمِ الْعَنْبَرِيُّ، وَغَيْرُ، وَاحِدٍ، قَالُوا حَدَّثَنَا أَبُو دَاوُدَ الطَّيَالِسِيُّ، حَدَّثَنَا عِمْرَانُ الْقَطَّانُ، عَنْ قَتَادَةَ، عَنْ سَعِيدِ بْنِ أَبِي الْحَسَنِ، عَنْ أَبِي هُرَيْرَةَ، رضى الله عنه عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ لَيْسَ شَيْءٌ أَكْرَمَ عَلَى اللَّهِ تَعَالَى مِنَ الدُّعَاءِ ‏\" ‏ ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ لاَ نَعْرِفُهُ مَرْفُوعًا إِلاَّ مِنْ حَدِيثِ عِمْرَانَ الْقَطَّانِ وَعِمْرَانُ الْقَطَّانُ هُوَ ابْنُ دَاوَرَ وَيُكْنَى أَبَا الْعَوَّامِ ‏.‏ حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، عَنْ عِمْرَانَ الْقَطَّانِ، بِهَذَا الإِسْنَادِ نَحْوَهُ ‏.‏",
       "arabicSha256": "22260e1d94bd8a7004e94838bf5ecf1a7c8280b1abc36f394ba3f9639da2380b",
       "provenance": "Direct browser source display read on 2026-12-02; complete Arabic block transcribed from web tool output. A separate shell fetch failed and is not represented as successful retrieval."
+    },
+    {
+      "id": "ibnhibban:861",
+      "url": "https://dorar.net/h/qSuxXa3z/osoul",
+      "continuationUrl": "https://ablibrary.net/book_content/b/18945/143?lang=ar",
+      "reference": "Sahih Ibn Hibban, al-Arnaut edition, no.861 across displayed pp142–143",
+      "arabicWithChain": "861 - أَخْبَرَنَا ابْنُ قُتَيْبَةَ ، قَالَ : حَدَّثَنَا يَزِيدُ بْنُ مَوْهَبٍ ، قَالَ : حَدَّثَنَا ابْنُ وَهْبٍ ، عَنْ سُلَيْمَانَ بْنِ بِلَالٍ ، عَنْ رَبِيعَةَ بْنِ أَبِي عَبْدِ الرَّحْمَنِ ، وَهُوَ رَبِيعَةُ الرَّأْيِ ، عَنْ عَبْدِ اللَّهِ بْنِ عَنْبَسَةَ ، عَنِ ابْنِ عَبَّاسٍ ( 2 ) ، أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ، قَالَ : « مَنْ قَالَ حِينَ يُصْبِحُ : اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ ، أَوْ بِأَحَدٍ مِنْ خَلْقِكَ ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ ، فَقَدْ أَدَّى شُكْرَ ذَلِكَ الْيَوْمَ »",
+      "assessment": "Presence in the compilation is verified. The retained Ibn Abbas chain differs from Abu Dawud’s Ibn Ghannam chain; no consensus grade is inferred.",
+      "acquisition": "Both adjoining primary edition pages directly opened/read 2026-12-02. Removed the unrelated footnote for previous report860; joined the actual interrupted report861.",
+      "arabicSha256": "61891110065630f8ab34141de869ec103bfcbaa555dc91aef2a6f21078c01086"
+    },
+    {
+      "id": "hakim:1328",
+      "url": "https://dorar.net/h/44K7NtzH?osoul=1",
+      "reference": "Al-Mustadrak displayed 1/511 no.1328; separate summary labels1346",
+      "arabicWithChain": ": 1328 - حدثنا أبو محمد عبد العزيز بن عبد الرحمن الخلال، بمكة، ثنا عبد الرحمن بن إسحاق الكاتب، ثنا إبراهيم بن المنذر الحزامي، ثنا الحسين بن زيد بن علي بن الحسين بن علي، عن جعفر بن محمد، عن أبيه، عن يزيد بن عبد الله بن ركانة بن المطلب، قال: كان رسول الله صلى الله عليه وسلم إذا قام للجنازة ليصلي عليها قال: اللهم عبدك، وابن أمتك احتاج إلى رحمتك، وأنت غني عن عذابه إن كان محسنا ‌فزد ‌في ‌إحسانه، وإن كان مسيئا فتجاوز عنه هذا إسناد صحيح ويزيد بن ركانة وأبوه ركانة بن عبد يزيد صحابيان من بني المطلب بن عبد مناف، ولم يخرجاه",
+      "assessment": "Al-Hakim's own grading/companion identification is retained as his statement; no consensus or independent chain acceptance is inferred.",
+      "acquisition": "Directly opened/read primary-root display 2026-12-02; numbering/edition kept distinct.",
+      "arabicSha256": "ed4eb258134d7f53b411f8f97453868c69efdcbd793097e9613a7a3e12fb3deb"
+    },
+    {
+      "id": "diya:128",
+      "url": "https://dorar.net/h/qSuxXa3z/osoul",
+      "reference": "Al-Ahadith al-Mukhtarah 11/134, Dar Khidr 128; continuous numbering 4001",
+      "arabicWithChain": "128 - أخبرنا أبو الفتوح مسعود بن أبي القاسم بن عبد الكريم بن غيث الدقاق، بباب البصرة من بغداد، أن أبا القاسم إسماعيل بن أحمد السمرقندي أخبرهم، أبنا عبد العزيز بن علي بن أحمد ثنا يونس بن عبد الأعلى، ثنا ابن وهب، ثنا سليمان بن بلال، عن ربيعة بن أبي عبد الرحمن، عن عبد الله بن عنبسة، عن ابن عباس، أن رسول الله صلى الله عليه وسلم، قال: \" من قال حين يصبح: اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك، لا شريك لك، لك الحمد، ولك الشكر فقد أدى شكر ذلك اليوم \".",
+      "grade": "Included by al-Diya; no independent chain grading inferred.",
+      "provenance": "Primary book passage directly read through Dorar roots on 2026-12-03; corroborated by hdith.com/encyclopedia/book/b-25/h/49880. The latter distinguishes Dar Khidr 128 from continuous 4001. Shell retrieval returned 403 and is not represented as an acquired HTML snapshot.",
+      "arabicSha256": "c4d0ddb27c6dfe6ddcd9cf9fa990450a764b01da77b99b1b7a999b2e1a8d328f"
+    },
+    {
+      "id": "ilal:472",
+      "url": "https://khzanah.com/books/1350/text/ar/85",
+      "reference": "Ibn Abi Hatim, Al-Ilal, al-Humayd edition, question 472",
+      "arabicWithChain": "٤٧٢ - وسألتُ أَبِي عَنْ حديثٍ رَوَاهُ أَبُو مُصعَب (¬١) ، عَنِ الْحُسَيْنِ بْنِ زَيْدِ بْنِ عليٍّ، عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ (¬٢) ، عَنِ يَزِيدَ بْنِ رُكانَة: أنَّ النبيَّ (ص) صلَّى عَلَى ميِّتٍ، فكبَّر، فَقَالَ: اللَّهُمَّ، عَبْدُكَ، وَابْنُ أَمَتِكَ، احتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ أَغْنَى عَنْ عَذَابِهِ؟ قَالَ أَبِي: هَذَا حديثٌ مُنكَرٌٌ لا أصلَ له.",
+      "grade": "Abu Hatim: munkar, no basis, for the specified route. Al-Hakim’s differently named chain remains separate.",
+      "provenance": "Primary critical-source question directly opened/read 2026-12-03. Editorial footnotes excluded; retain the displayed doubled tanwin in منكرٌٌ rather than silently normalizing the witness.",
+      "arabicSha256": "c26e6a4974e5fc15ffce4b27947f513f9108004257025d8dde18a00477e817ae"
     }
   ]
 }

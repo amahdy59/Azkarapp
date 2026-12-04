@@ -4,6 +4,45 @@ import { LearningContent } from "./LearningContent";
 vi.mock("./umrah-learning.css?inline", () => ({ default: ".source-recitation{display:block}" }));
 
 describe("book chapter presentation", () => {
+  it("exposes multiple editorial annotations as notes rather than duplicate complementary landmarks", () => {
+    render(
+      <LearningContent
+        nodes={[
+          { tag: "aside", className: "note", children: ["First exact source annotation"] },
+          { tag: "aside", className: "note", children: ["Second exact source annotation"] },
+        ]}
+        images={{}}
+        linkFor={(id) => id}
+        onNavigate={() => {}}
+      />,
+    );
+    expect(screen.getAllByRole("note")).toHaveLength(2);
+    expect(screen.queryAllByRole("complementary")).toHaveLength(0);
+  });
+  it("marks only number-only metadata for inline layout without changing words or order", () => {
+    const { container } = render(
+      <LearningContent
+        nodes={[
+          {
+            tag: "div",
+            className: "panel",
+            children: [
+              { tag: "div", className: "metadata", children: [{ tag: "span", className: "number", children: ["٤٨"] }] },
+              { tag: "p", className: "quote", children: ["Exact Arabic reading."] },
+            ],
+          },
+          { tag: "p", className: "metadata", children: ["Item 49"] },
+          { tag: "p", className: "metadata", children: ["[Source reference]"] },
+        ]}
+        images={{}}
+        linkFor={(id) => id}
+        onNavigate={() => {}}
+      />,
+    );
+    expect(container.querySelectorAll("[data-item-number]")).toHaveLength(2);
+    expect(container.querySelector(".learn-panel")?.textContent).toBe("٤٨Exact Arabic reading.");
+    expect(screen.getByText("[Source reference]")).not.toHaveAttribute("data-item-number");
+  });
   it("retains Umrah source geometry and reading styles in an ordinary production build", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);

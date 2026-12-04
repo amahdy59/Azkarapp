@@ -1,0 +1,2289 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "reviewer": "coding-agent",
+  "resourceId": "al-wird-an-nabawi",
+  "status": "full-page-reading-pass-focused-source-checks-whole-book-review-open",
+  "method": "Read all137 current Arabic source-page units, including front matter, compiler comments and continuation pages. The source checks below are manually selected and compared with exact primary Arabic, chain, context, counts and named assessments. The full page reading pass is not exhaustive acceptance of every source label, introductory claim, lexical gloss, fiqh statement or English sentence. Existing46 scoped dispositions remain separate and overlap; counts must not be added as unique claims.",
+  "summary": {
+    "pagesRead": 137,
+    "focusedSourceChecks": 39,
+    "capturedPrimaryDisplays": 64,
+    "wholeBookAccepted": false,
+    "exhaustiveReferenceReview": "open"
+  },
+  "inputs": [
+    {
+      "file": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
+      "sha256": "56a42b81533df51193a6a325d8129dc8d1d7701d6a824dcb00d03c3f3e5fdf09"
+    },
+    {
+      "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+      "sha256": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34"
+    },
+    {
+      "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+      "sha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+    },
+    {
+      "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+      "sha256": "686830474edc78432853c0a1f86028ab0c2b52982e2468937932fa5a3105d3fc"
+    },
+    {
+      "file": "src/app/learning/readingCorrections.json",
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+    },
+    {
+      "file": "src/app/learning/sourceNotes.json",
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+    },
+    {
+      "file": "docs/learning/source-editions/english-reading-corrections.json",
+      "sha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
+    },
+    {
+      "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+      "sha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+    },
+    {
+      "file": "docs/learning/source-editions/english-source-export-manifest.json",
+      "sha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+    },
+    {
+      "file": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json",
+      "sha256": "942bda94844b587c14a0e21f8a7544705295e03153a1a274425745784068dea7"
+    }
+  ],
+  "pageReadBindings": [
+    {
+      "unitId": "p-1",
+      "sourcePage": 1,
+      "currentUnitTextSha256": "94c5870a581467d08aa2c9a251bd6e8f51055d7d9beeb79c1796ae868c76944a",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-2",
+      "sourcePage": 2,
+      "currentUnitTextSha256": "fd22b55d51414ac7b43c90520a8510cae8be373d48702fdcf718d9250b90a8fb",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-3",
+      "sourcePage": 3,
+      "currentUnitTextSha256": "2e8b6e723207b30e57062cb8f64ccb7e89bd3b78a975a235c12808c973b0fa93",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-4",
+      "sourcePage": 4,
+      "currentUnitTextSha256": "ace9e9c45662c072c7c5d89525f7ed3917481a228af0abaf35ef3c45d611c7a2",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-5",
+      "sourcePage": 5,
+      "currentUnitTextSha256": "0c2c6acec4e0c7ae767c037d158ca7d9e164e02649dbeed5401453dedd09ac7a",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-6",
+      "sourcePage": 6,
+      "currentUnitTextSha256": "34482e9eb062c2db8e2e10ded747dfa3c7a98f2e5734648e213db3dd4833767b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-7",
+      "sourcePage": 7,
+      "currentUnitTextSha256": "a3af3a828477f6bfd8c22db54def0be4485371a453c45edf1a1f90723dd1400e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-8",
+      "sourcePage": 8,
+      "currentUnitTextSha256": "00c6ad1738812f80e356b3d03374051868f2d0816828c3a2f2151ddce9d8d321",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-9",
+      "sourcePage": 9,
+      "currentUnitTextSha256": "06e56d6907728b9591b5ba98a906a269f3b628f702f875614ebb49b43dba6d4b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-10",
+      "sourcePage": 10,
+      "currentUnitTextSha256": "b01a1f4d2c6b26929b0e35c185ea0d2da6b3a4da2a6873fb5f910e17ed5a9a88",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-11",
+      "sourcePage": 11,
+      "currentUnitTextSha256": "bf48cb40c94a8f5c04a8ce18e616d5b2c35719ea49dedfe8854b1e13048b6763",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-12",
+      "sourcePage": 12,
+      "currentUnitTextSha256": "95a6e094141fbd5076aecb7ae2241f864038fbbb7d111e0b355c4108ec13ab7a",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-13",
+      "sourcePage": 13,
+      "currentUnitTextSha256": "344a3624caa36b56e0e64e384f4a57f5358d4a8f9cb661e6da4c9eeda26fa091",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-14",
+      "sourcePage": 14,
+      "currentUnitTextSha256": "25ce523cc7148db4558e5804ba268c20a4a9e3a88d8df2271ae462adc91cdb31",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-15",
+      "sourcePage": 15,
+      "currentUnitTextSha256": "14981dc71509a39c5382fc68d6e05bb9067a69652868e2595113bd9559698f21",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-16",
+      "sourcePage": 16,
+      "currentUnitTextSha256": "1b44398de5a6cbc882cb14108dc549d36683f5d6d9334b7db45dd14ec589e3c0",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-17",
+      "sourcePage": 17,
+      "currentUnitTextSha256": "9dace3c015d2ebf8c95e58f45c1d04d2850754fdce988e660ba77b8ceb59fff9",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-18",
+      "sourcePage": 18,
+      "currentUnitTextSha256": "c5fd69fe22c7de37c57c92c116780749934693daccd8ea760a78020a0b1105e6",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-19",
+      "sourcePage": 19,
+      "currentUnitTextSha256": "db405dec5582dd4ed6e7978ef9d7eb22a52598199238c343d32baa312d27adb3",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-20",
+      "sourcePage": 20,
+      "currentUnitTextSha256": "d08f6043aaa5313e10b587ef98450b445d0f7d64118b58e6a660337dcb2ecbc3",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-21",
+      "sourcePage": 21,
+      "currentUnitTextSha256": "6dc0711ca1d8f69eedc7789dc58ff0d3eed3092b580b9e9f917645115979623f",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-22",
+      "sourcePage": 22,
+      "currentUnitTextSha256": "5c95a8f5e7d01026419074f4ec9f335a429f80c2e28d8b46b18f60f399f6663e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-23",
+      "sourcePage": 23,
+      "currentUnitTextSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-24",
+      "sourcePage": 24,
+      "currentUnitTextSha256": "1a7d98bb913e47c0976cfc3feae75f38e36854f4bdfb7cd0aabd7122e2bb8c11",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-25",
+      "sourcePage": 25,
+      "currentUnitTextSha256": "54f82bff0c4f4673787ded1305d2aab25e40cd4ffffd7ea59ccc85bbaf3c7874",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-26",
+      "sourcePage": 26,
+      "currentUnitTextSha256": "03c15205ef1c92666e63562e021894defd20a4c39c4dfa616638dc69e9c4774d",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-27",
+      "sourcePage": 27,
+      "currentUnitTextSha256": "992f823954525763209cd420fd458ef2f71ee3089a5f3989f5500ba09baf6686",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-28",
+      "sourcePage": 28,
+      "currentUnitTextSha256": "92872ff882f34ab1a4dbd47a2d34507aae518d1bcf9a02362dd5de5cc329c373",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-29",
+      "sourcePage": 29,
+      "currentUnitTextSha256": "ad64058f0c98e0527869849d0d92febcb94a270c1e119f5f0e7e3aa7620292e2",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-30",
+      "sourcePage": 30,
+      "currentUnitTextSha256": "de80f2eaf226204e062c6746e7032f3a03d6e441c92f2e2b59a3f363cd2d0a8e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-31",
+      "sourcePage": 31,
+      "currentUnitTextSha256": "78cda7169e4c40054757b1e4bb0d6ecec1d5c19099924c4c5d7741314a8fa7a5",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-32",
+      "sourcePage": 32,
+      "currentUnitTextSha256": "8ffafcceee501f2f736461959bbf02d3306dc763c2e1dbc4fb1528a3d8a54a18",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-33",
+      "sourcePage": 33,
+      "currentUnitTextSha256": "926b5dfb0f0182e237bbe7f33b8e14df7b577c316e18c813f5411a273eecc21c",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-34",
+      "sourcePage": 34,
+      "currentUnitTextSha256": "00ddf55188f0bb830dd03cb5c8d1180865555dd3ac1b21d6c5fc4c2f1a9b89f2",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-35",
+      "sourcePage": 35,
+      "currentUnitTextSha256": "b1e5d92269e601ecb21eb3ddc12fe302d0dc1261f12a6876c9c76a1b46732cbe",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-36",
+      "sourcePage": 36,
+      "currentUnitTextSha256": "10f0737824ffc36a7d66e0f8808e5400c6460c7c409251931f4827b2a4e9ff2e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-37",
+      "sourcePage": 37,
+      "currentUnitTextSha256": "59741c4bcf5d3388b4441a6348926383d5b7eaa4f069872a89aedacc7e7152e8",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-38",
+      "sourcePage": 38,
+      "currentUnitTextSha256": "94960d93e2bce61d5cb1cd214ea12a395cbee2e088b5bc162d38bf202ff0677f",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-39",
+      "sourcePage": 39,
+      "currentUnitTextSha256": "24d01cd344ca26767d41820ab179f23abdc2e9d97e3ef73e3da5ea9e3e8bdc19",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-40",
+      "sourcePage": 40,
+      "currentUnitTextSha256": "0bc84b543ebd6c7678970009abc9433a1971313ba92f6c166973c1f8fe12360e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-41",
+      "sourcePage": 41,
+      "currentUnitTextSha256": "7c02a6b4e5ac3764c22c7a668c80b5411bec55659707baf326152bb603726d4f",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-42",
+      "sourcePage": 42,
+      "currentUnitTextSha256": "df007433c5e42c821d5051580eef48af1bd3b8d87dc6028bb27093beba3aea10",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-43",
+      "sourcePage": 43,
+      "currentUnitTextSha256": "ee4f97f844a7a492c167afa54d908826ee0108dbc98f4b74b971f11b8f51d59e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-44",
+      "sourcePage": 44,
+      "currentUnitTextSha256": "b870752e70d74bf18ccc19a2058a0d107a07629b6a91240510579c1145a017c3",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-45",
+      "sourcePage": 45,
+      "currentUnitTextSha256": "09cdace6bf36c6f16e07603c8103224fadfd15bf16b36ac77681ad924125853d",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-46",
+      "sourcePage": 46,
+      "currentUnitTextSha256": "b44e494332c0e19b6e810f2ed75f96994b44c64b3cdd35945a68cbe546023f65",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-47",
+      "sourcePage": 47,
+      "currentUnitTextSha256": "ba17da9ed3eb5fc44b331d0b3a71521bc1887b7524586f2a8b038f94e5e057bc",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-48",
+      "sourcePage": 48,
+      "currentUnitTextSha256": "f49e40fa1d27938fcb5eb9d0c3b34afeeacbde4d49dfe8b0988e6d01476fd5a7",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-49",
+      "sourcePage": 49,
+      "currentUnitTextSha256": "42f5cedfd36a632e7e6dbf8d132ae9adb1f8d720177c8c3dfe2778b1d7a73586",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-50",
+      "sourcePage": 50,
+      "currentUnitTextSha256": "a0712522f93f582b58a7f35b2ce77e6cbdcb71df7fe83d8a00e828f51ea0287d",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-51",
+      "sourcePage": 51,
+      "currentUnitTextSha256": "da39150a427b40347a58e67859c1cb29e883dc60b0813b918773bb6a0815b2c5",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-52",
+      "sourcePage": 52,
+      "currentUnitTextSha256": "a90d22c0545de7117ca2bf4e8bcffb4e4969e0465966321d26b0ca075f10dc7f",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-53",
+      "sourcePage": 53,
+      "currentUnitTextSha256": "28704e0b255a85415465573850f2dbb5c6cb54efa97bc62c541a1b7912bc4d70",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-54",
+      "sourcePage": 54,
+      "currentUnitTextSha256": "d75fd6a6f52061a25e25f88515089441765b50f3ea33a542abf07ae9fa06095c",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-55",
+      "sourcePage": 55,
+      "currentUnitTextSha256": "7c30c4069bd142106c7c1445d9038013f9fea86d0d39b77aa4b2fb7a6ce1cc21",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-56",
+      "sourcePage": 56,
+      "currentUnitTextSha256": "01f4865296737b03788c57de94129f8f06da28bc0c4a54a0137357d370a587c2",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-57",
+      "sourcePage": 57,
+      "currentUnitTextSha256": "d06bdcf2a721b015c9e2a99c5360e8aefba3d4d6b2a5f2475c710da41956b1d5",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-58",
+      "sourcePage": 58,
+      "currentUnitTextSha256": "0c60bb3ee5b481bf1ae4fa00470ba073fee070229f4ca96bb2aa96706ba61b65",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-59",
+      "sourcePage": 59,
+      "currentUnitTextSha256": "ddd243305c9059a1a3ebf62d89f2b3baeab319b33d9efe1922ec46db8718dfc4",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-60",
+      "sourcePage": 60,
+      "currentUnitTextSha256": "f4d5fe76a4e5e7fd752352b83b310f3b91d354ae148ec3cd8d1c7a282e71ba31",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-61",
+      "sourcePage": 61,
+      "currentUnitTextSha256": "c1503704a70832867921a568906f1959edb3d747e4380d5780794b1bc16280b5",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-62",
+      "sourcePage": 62,
+      "currentUnitTextSha256": "5a7fded3fedf8db51207313bfd29c773df6f6d044b4473aade2503d2b7bc2154",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-63",
+      "sourcePage": 63,
+      "currentUnitTextSha256": "b3034e3244e103288212dec260f86ec063f0f24f6516e9b0c72c2d3fc74d15be",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-64",
+      "sourcePage": 64,
+      "currentUnitTextSha256": "45b1601b2928b2729dfbd585737dbd72c7a2bf7b11683757c07fedb6356d04ac",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-65",
+      "sourcePage": 65,
+      "currentUnitTextSha256": "49eb6409a426296b157c38dddfb09a40e637791847cbfe4a9943ab1573997345",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-66",
+      "sourcePage": 66,
+      "currentUnitTextSha256": "97060d1a022281f3f58fe547e5b188162c9ce7f7c4574d531a3178b9fdaabff6",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-67",
+      "sourcePage": 67,
+      "currentUnitTextSha256": "2dde059da1359bc0ad8eb8dd976983a242aaae9025ec716fdd5143c48871048b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-68",
+      "sourcePage": 68,
+      "currentUnitTextSha256": "e95600af9e763d7afdf16104d0bbeb21bd1eca2975e26af302afd65792ef6dbc",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-69",
+      "sourcePage": 69,
+      "currentUnitTextSha256": "500d6df59ca4b532b33f0126cb6c07200f98627d83a14df239b89d1ee8a93ba8",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-70",
+      "sourcePage": 70,
+      "currentUnitTextSha256": "334200fe0a8eb064cb62a91298358d821f391153385de7af5970381a5a56690e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-71",
+      "sourcePage": 71,
+      "currentUnitTextSha256": "069f722f26b43d6172ea256e01bef2232503851eecdde00bb5c54a5c9b3d38cd",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-72",
+      "sourcePage": 72,
+      "currentUnitTextSha256": "590098eb178bb5e034104d68ae814e144e79aa45990e2188e1fb4639b4481e82",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-73",
+      "sourcePage": 73,
+      "currentUnitTextSha256": "f47214bda89f953625d609c6584c42e2f833b6222a2363b15d70788a0fab0697",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-74",
+      "sourcePage": 74,
+      "currentUnitTextSha256": "0fd55a020c61e859beca393cc75b3dd8362c09cfbc49ea2b1b98defd80b3eff0",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-75",
+      "sourcePage": 75,
+      "currentUnitTextSha256": "7e0402cbd8630fd0cda4f35d2a3a469146e17c0fda563a93c39718aac6ad51ea",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-76",
+      "sourcePage": 76,
+      "currentUnitTextSha256": "f327615f29562ce706e2bd422153f5f8fdc8c553c56eaa34abf18d83f22d4be2",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-77",
+      "sourcePage": 77,
+      "currentUnitTextSha256": "3faae3f73b4c599295eaae6b57f44219ed743611ecfa1b263545a17e76266378",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-78",
+      "sourcePage": 78,
+      "currentUnitTextSha256": "d85f6f8706ef61b3a62cbc9c186cfe18200718e69e0550004368db39f3691ef2",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-79",
+      "sourcePage": 79,
+      "currentUnitTextSha256": "d7e891300aff77cc1150473d824ddc40e9cbd68a2e2a00a73ba4f54534582789",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-80",
+      "sourcePage": 80,
+      "currentUnitTextSha256": "5c2c2b9e2d7c16b8092bc4b50c82503fa6d7f58687c0c4de11e20b5583d94363",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-81",
+      "sourcePage": 81,
+      "currentUnitTextSha256": "7988b77cb1f3e58cd9c6005470e3ff9d90effdafd478636472518ca37c0c9e01",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-82",
+      "sourcePage": 82,
+      "currentUnitTextSha256": "94349691c5d72d18bfa511765cad431d9aae024450c37ab9c3daa1b1409bae00",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-83",
+      "sourcePage": 83,
+      "currentUnitTextSha256": "234d353eb7eba484bfa1c16af3f65a83e2d0828e840b99aabd7d52bddd73a830",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-84",
+      "sourcePage": 84,
+      "currentUnitTextSha256": "fd1e6ed7e2feda272b8be0de18bfd02168fff7823d0d165a3e928f3670593a79",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-85",
+      "sourcePage": 85,
+      "currentUnitTextSha256": "f3a537fbde46244b9e8c4c29c642eb800bc040e9487d6db83122e382f22e6aaf",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-86",
+      "sourcePage": 86,
+      "currentUnitTextSha256": "f8b1a3ea669a03f1d1d02cd1e914bd2370fb499089f381a715d111fa6a9c56cb",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-87",
+      "sourcePage": 87,
+      "currentUnitTextSha256": "27f2614a3f371fd425800f9bb561778966a961c7c764bfb688a3392a0f093c4a",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-88",
+      "sourcePage": 88,
+      "currentUnitTextSha256": "07a309866d5e4c0bd1375784e6319053885a45df15a6c73257540a304f36bf4c",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-89",
+      "sourcePage": 89,
+      "currentUnitTextSha256": "04db3f34889b899111cdb955e7964478dbdfa119fdd5e35ca73f3a446917842c",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-90",
+      "sourcePage": 90,
+      "currentUnitTextSha256": "980ade6fa968856ee8d2b2881017b3c6dae82227236f9bee8f7e4df382392741",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-91",
+      "sourcePage": 91,
+      "currentUnitTextSha256": "e2ad5a9fb67aabf2ecd2f59403c6622743c749d26bf926bf73b0f8da7b833583",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-92",
+      "sourcePage": 92,
+      "currentUnitTextSha256": "55e49e642202f7711c4b69f1125066467fc99643a79bf88d14367e3392b60877",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-93",
+      "sourcePage": 93,
+      "currentUnitTextSha256": "db58c50ee8cbba1f332cd47f9f3f01923a3cf2a3416d91d3e282aa91144013bb",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-94",
+      "sourcePage": 94,
+      "currentUnitTextSha256": "bca6a075a1d7fe439f91f15a999603b5ad911a85eea24483ecfb841b3f81fc51",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-95",
+      "sourcePage": 95,
+      "currentUnitTextSha256": "58f920a6af112d61a487ef892c3c696f30188741872b4040803fecb4c7fd0ba7",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-96",
+      "sourcePage": 96,
+      "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-97",
+      "sourcePage": 97,
+      "currentUnitTextSha256": "d1e3ac965c614f7363bc8458fc3b52df60f9c1ddc35203d17a039b14683b3fa0",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-98",
+      "sourcePage": 98,
+      "currentUnitTextSha256": "a757a0d84dd5fd7e95f410a72db8d9fea32fb350d479fac3421cfdbbc2a46292",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-99",
+      "sourcePage": 99,
+      "currentUnitTextSha256": "2cfae9552e6feec5a16d505a77cbfe8ac1bb9359e367b1a4339ae0bbcd2b63bf",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-100",
+      "sourcePage": 100,
+      "currentUnitTextSha256": "256eb46f103988fc99e73b2cfd30cbe7daaba8fe10297932b8f731f6668ea128",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-101",
+      "sourcePage": 101,
+      "currentUnitTextSha256": "20ce9ebd7b7acdede274ba95826157e25716fe60026b75235c07105b101bfc95",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-102",
+      "sourcePage": 102,
+      "currentUnitTextSha256": "ca71bb9324347a214ff2e3e9e2029010f07cbbd23f4392bb7889d26fafc5dd3b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-103",
+      "sourcePage": 103,
+      "currentUnitTextSha256": "fb8740bcf1a3c5ab9cb34d3c934a1fa45346bc57c878bcbd6ba338d4d3434b2d",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-104",
+      "sourcePage": 104,
+      "currentUnitTextSha256": "ec008e9d6c8f4a91c065164e3108c32094210a5398e85d36f0d230bd9a133632",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-105",
+      "sourcePage": 105,
+      "currentUnitTextSha256": "1ccd63f2ba8535fe4893f6795a580d3507f50eeaf0de3b0f3b4021179951e91c",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-106",
+      "sourcePage": 106,
+      "currentUnitTextSha256": "c4220e9342de5f3b3b53df362f4527b0e5b2a8e1c3bf5567346c0527228a891b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-107",
+      "sourcePage": 107,
+      "currentUnitTextSha256": "caf6538973bf908cd8e69e4da38c7962f068e47d428defd75bdfc10948c43c8c",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-108",
+      "sourcePage": 108,
+      "currentUnitTextSha256": "be568196c7048a4e034f4e1f0cd298f2882f922187f6b1a150f898886a0e255e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-109",
+      "sourcePage": 109,
+      "currentUnitTextSha256": "3a7aa88c6e8b94f076f835b1d2a6e8523d16c9d4c27afef518b0f1ffbbf3bceb",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-110",
+      "sourcePage": 110,
+      "currentUnitTextSha256": "38d5dfdcc4a322cb7f2352aff01f847be058bc21494f51d738179bb81246559f",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-111",
+      "sourcePage": 111,
+      "currentUnitTextSha256": "149a06a0ee4ccebb732e8de50400ba8fee1aa6b90a05ca927fd04037cf9649b7",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-112",
+      "sourcePage": 112,
+      "currentUnitTextSha256": "32b1dfc7b42772ee85f4b47d4c772eaa0c6404efe0b01fc5cf4fe321a56d4730",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-113",
+      "sourcePage": 113,
+      "currentUnitTextSha256": "58c0d34adbd6424a7ec48c0163b0127373f70dfb2a67141a41fffb63be7e6f67",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-114",
+      "sourcePage": 114,
+      "currentUnitTextSha256": "420ccc6388b4546a33837b78e117cdde1790ed00db46968ce7954e22f4628d55",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-115",
+      "sourcePage": 115,
+      "currentUnitTextSha256": "409fe2e7c4ee83dd77c347c516af69fe8457a2d1270fc1592912d1fe127b18ee",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-116",
+      "sourcePage": 116,
+      "currentUnitTextSha256": "b7d746e71a5f2d6c49b0d71549c90ad0e0ee172d4bd245d1d5c9c146646351ca",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-117",
+      "sourcePage": 117,
+      "currentUnitTextSha256": "ffde6881b3ec33a1e48dcd32de48783982e55bbedc798f5d89efc1903bdec973",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-118",
+      "sourcePage": 118,
+      "currentUnitTextSha256": "0e3fad78af83f321b70c0a07ec65973f7d0ba925dc4d0c6d760ade5f4128ad7d",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-119",
+      "sourcePage": 119,
+      "currentUnitTextSha256": "2e4232f7707dc0ba16efe1288bb47ed0277b09d5bd5266174943666c92a7071b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-120",
+      "sourcePage": 120,
+      "currentUnitTextSha256": "740935cca34872d7cf857953edb56fd8600f93783f9998b2c0be9078061dbd2a",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-121",
+      "sourcePage": 121,
+      "currentUnitTextSha256": "bc8d4390bb98d22e5eb1b84dd5b20610ee8cc5a376d71adb03d41af5a26511f5",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-122",
+      "sourcePage": 122,
+      "currentUnitTextSha256": "df4442a5019426e71b8119ccee308f0cad6d606cdb6872e43a53558ed0173a76",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-123",
+      "sourcePage": 123,
+      "currentUnitTextSha256": "b260c25c6e2b20ad4aa17b9ad566187fde4028419bfa69687167c4dcf6456415",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-124",
+      "sourcePage": 124,
+      "currentUnitTextSha256": "976d89ac9fc852accfc6f932277dbedf14bd68e68c6fc41896d0e47cda56975b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-125",
+      "sourcePage": 125,
+      "currentUnitTextSha256": "47823a67577bc9725ee9ccf01caa701598a2cc78b8655245153d3f6b97d4087e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-126",
+      "sourcePage": 126,
+      "currentUnitTextSha256": "212d96ae8e1cbee1ef1d9df219d33d00d387f08e1d8c6d6a71f6a91552a728c3",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-127",
+      "sourcePage": 127,
+      "currentUnitTextSha256": "17771a8911a63d621ebbd40d2476b93822a4f6e57b63f6453dfe94b51e81d6a1",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-128",
+      "sourcePage": 128,
+      "currentUnitTextSha256": "efe4eac41fbd0e03384334498382664b838123c6b535964f4dd84310145a5ef3",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-129",
+      "sourcePage": 129,
+      "currentUnitTextSha256": "e1dd067cf78853ce3513769cc25ecd8d95059289fae3cd811b0fe61825c5e95a",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-130",
+      "sourcePage": 130,
+      "currentUnitTextSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-131",
+      "sourcePage": 131,
+      "currentUnitTextSha256": "c3f542309817b046776059ea0080f6c4936209eb67dc43a2300f51a938759167",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-132",
+      "sourcePage": 132,
+      "currentUnitTextSha256": "8e3b763ae481c6801de79a329e3128af00e95dc295afc9896e89822ad3c5f32b",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-133",
+      "sourcePage": 133,
+      "currentUnitTextSha256": "c3474bf6ce8ccd7b3c44866695517af88c40d71a33a7f5b7c21a7bfe373af77e",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-134",
+      "sourcePage": 134,
+      "currentUnitTextSha256": "617fd1d84bbb4ed9a7c61a83caad76c090dcdb3be730b8018213c309e91554d5",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-135",
+      "sourcePage": 135,
+      "currentUnitTextSha256": "32472e4c072e3ba70725c5b63069dd276788b68a5c95231a25753c46bd43a473",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-136",
+      "sourcePage": 136,
+      "currentUnitTextSha256": "fc65ce024ec36a4f3c1904c2438b5e26aa9b080cde54ec49be227668d1046b22",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    },
+    {
+      "unitId": "p-137",
+      "sourcePage": 137,
+      "currentUnitTextSha256": "ef28175f994e9b479bd0370822b0224783d882735138b54893819c3f443cc7d4",
+      "readingDisposition": "text-read-not-all-claims-accepted"
+    }
+  ],
+  "checks": [
+    {
+      "id": "introduction-garden",
+      "disposition": "named-assessment-preserved",
+      "comparison": "The quoted garden/planting report and Tirmidhi’s own hasan-gharib statement are present in3462. The displayed Darussalam assessment is weak; the compiler explicitly attributes the earlier assessment, so it must not be silently replaced by the later one. This confirms the selected report and named statement, not all introductory devotional claims.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-6",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "34482e9eb062c2db8e2e10ded747dfa3c7a98f2e5734648e213db3dd4833767b"
+        }
+      ],
+      "references": ["https://sunnah.com/tirmidhi:3462"],
+      "primarySourceEvidence": [
+        {
+          "id": "tirmidhi:3462",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/tirmidhi:3462",
+          "arabicSha256": "0d92cf708ff3032c73aa8099f1b0a21527d590f6500f50990c0164e8e604ace8"
+        }
+      ]
+    },
+    {
+      "id": "introduction-mufridun",
+      "disposition": "wording-context-confirmed",
+      "comparison": "Jumdan, the question about al-mufridun and the answer identifying those who remember Allah abundantly agree with Muslim2676 through al-Ala and his father. No fixed count or additional promise is supplied by this report.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-14",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "25ce523cc7148db4558e5804ba268c20a4a9e3a88d8df2271ae462adc91cdb31"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:2676"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:2676",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2676",
+          "arabicSha256": "44bedb93dbccba90c073c4aa5587c57d64602981ed268bbd81b7104a08987596"
+        }
+      ]
+    },
+    {
+      "id": "introduction-best-deeds",
+      "disposition": "selected-route-confirmed-other-attributions-open",
+      "comparison": "The question about the best deeds and the answer dhikr Allah taala agree with3377. The final statement about rescue from punishment is explicitly Muadh’s statement in the displayed report, not an extra sentence silently attributed to the Prophet. The generic Ahmad/Ibn Majah joint labels still require their own display comparison.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-14",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "25ce523cc7148db4558e5804ba268c20a4a9e3a88d8df2271ae462adc91cdb31"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-15",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "14981dc71509a39c5382fc68d6e05bb9067a69652868e2595113bd9559698f21"
+        }
+      ],
+      "references": ["https://sunnah.com/tirmidhi:3377"],
+      "primarySourceEvidence": [
+        {
+          "id": "tirmidhi:3377",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/tirmidhi:3377",
+          "arabicSha256": "81ca08581b51b96ac62f06691e46e24eb34a54c1095826d0042d28d796cb3abd"
+        }
+      ]
+    },
+    {
+      "id": "fitrah-ibn-abza",
+      "disposition": "timing-and-route-confirmed",
+      "comparison": "Ahmad15363 explicitly includes both morning and evening through Abd Allah ibn Abd al-Rahman ibn Abza from his father, and the four-part formula including the religion of Muhammad. Nearby morning-only transmissions do not justify deleting this route’s evening wording. The al-Risalah editor calls this chain hasan and the report sahih; those are distinct assessments.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-20",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "d08f6043aaa5313e10b587ef98450b445d0f7d64118b58e6a660337dcb2ecbc3"
+        }
+      ],
+      "references": ["https://ablibrary.net/book_content/b/13305/79?lang=ar"],
+      "primarySourceEvidence": [
+        {
+          "id": "ahmad:15363",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://ablibrary.net/book_content/b/13305/79?lang=ar",
+          "arabicSha256": "8a5b6a8b07676a6c106da8a24c997e35c21c9178573128b78fdedff86ab74a56"
+        }
+      ]
+    },
+    {
+      "id": "fitrah-ibn-masud",
+      "disposition": "distinct-route-confirmed",
+      "comparison": "Bazzar1911 has Ibn Masud’s form ending mukhlisina lahu al-din and an evening counterpart. It is separate from Ibn Abza’s form, not an omitted clause to be merged into it. The complete chain and the compiler’s adjoining transmission note are retained in evidence.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-20",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "d08f6043aaa5313e10b587ef98450b445d0f7d64118b58e6a660337dcb2ecbc3"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-21",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "6dc0711ca1d8f69eedc7789dc58ff0d3eed3092b580b9e9f917645115979623f"
+        }
+      ],
+      "references": [
+        "https://islamweb.org/ar/library/content/72/1738/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A8%D9%86-%D9%8A%D8%B2%D9%8A%D8%AF-%D8%B9%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "bazzar:1911",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://islamweb.org/ar/library/content/72/1738/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A8%D9%86-%D9%8A%D8%B2%D9%8A%D8%AF-%D8%B9%D9%86-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87",
+          "arabicSha256": "24a56588deeb6e85d80baa52af65a7140a1c2a0efb18d841eeecc3dfdf7e7c40"
+        }
+      ]
+    },
+    {
+      "id": "witnessing-rewards",
+      "disposition": "supported-repair-exports-verified",
+      "comparison": "The complete quarter/half/three-quarter/four-times sequence and morning-or-evening setting belong to Abu Dawud5069. Nasai9753 has a different chain, morning setting, extra wording and quarter/four repetitions only. The reader now identifies5069 and Al-Albani’s weak-chain assessment, instead of attributing all details indiscriminately to both sources.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-22",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "5c95a8f5e7d01026419074f4ec9f335a429f80c2e28d8b46b18f60f399f6663e"
+        }
+      ],
+      "references": ["https://sunnah.com/abudawud:5069", "https://dorar.net/h/TFo1eWEj/osoul"],
+      "primarySourceEvidence": [
+        {
+          "id": "abudawud:5069",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/abudawud:5069",
+          "arabicSha256": "0afb4da3d7016427257b248c2bf681777576d587dec11f3c3679663c17133fb6"
+        },
+        {
+          "id": "nasai-kubra:9753",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/TFo1eWEj/osoul",
+          "arabicSha256": "988861ef9bf5f0d1528341f90025193a72bbf273169a1427703421520aff33a2"
+        }
+      ]
+    },
+    {
+      "id": "thanksgiving-routes",
+      "disposition": "supported-repair-exports-verified-attribution-still-open",
+      "comparison": "The previous quotation combined Nasai’s additional creation clause/day ending with Abu Dawud’s evening ending. The current reading selects the complete5073 quotation and identifies the Nasai morning alternative separately. Al-Albani’s weak-chain assessment is named. Ibn Hibban861 preserves the Ibn Abbas reading in its displayed chain; its editor discusses Ibn Ghannam and earlier critics. The compiler’s additional al-Diya authentication is retained as an attribution, not accepted without its own primary verification.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-22",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "5c95a8f5e7d01026419074f4ec9f335a429f80c2e28d8b46b18f60f399f6663e"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-23",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/abudawud:5073",
+        "https://dorar.net/h/Cacuci2m/osoul",
+        "https://dorar.net/h/Cacuci2m/osoul",
+        "https://ablibrary.net/book_content/b/18945/142?lang=ar"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "abudawud:5073",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/abudawud:5073",
+          "arabicSha256": "9f320c77d76450b842e92347cb2e0c3e5953e2059e0573ef060ce25f307d3fdf"
+        },
+        {
+          "id": "nasai-kubra:9835",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/Cacuci2m/osoul",
+          "arabicSha256": "390cd0f74c571c97f9f57289d19cd82612635503003d4a1c99008dd85f6ddd96"
+        },
+        {
+          "id": "bayhaqi-shuab:4368",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/Cacuci2m/osoul",
+          "arabicSha256": "29252b926fe0daa158404747c145c3a6ec4f40dfa319756356eb3f15d1812eae"
+        },
+        {
+          "id": "ibnhibban:861",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://ablibrary.net/book_content/b/18945/142?lang=ar",
+          "arabicSha256": "61891110065630f8ab34141de869ec103bfcbaa555dc91aef2a6f21078c01086"
+        }
+      ]
+    },
+    {
+      "id": "three-praises",
+      "disposition": "wording-timing-count-confirmed",
+      "comparison": "Nasai al-Kubra10406 contains the Abu Zurah/Abu Hurayrah route, three repetitions of the morning praise/testimony and the same in the evening. The separate al-Wadii hasan assessment is identified as a named assessment, not an independently inferred chain ruling.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-23",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03"
+        }
+      ],
+      "references": ["https://dorar.net/h/my2xm5Uu/osoul"],
+      "primarySourceEvidence": [
+        {
+          "id": "nasai-kubra:10406",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/my2xm5Uu/osoul",
+          "arabicSha256": "59f576d4f1483d06da6f269c289729f6aa5270338b21729497259b47b93a1b8e"
+        }
+      ]
+    },
+    {
+      "id": "bed-trust",
+      "disposition": "authentic-variants-preserved",
+      "comparison": "Bukhari247 supports the book’s second Allahumma before amantu and the correction la wa-nabiyyika. Bukhari6311 is a different authentic wording without that second Allahumma; its existence does not authorize removing the word from the247 form. The last-words instruction and night/death condition remain intact. Other Muslim joint wording remains a separate comparison.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-43",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ee4f97f844a7a492c167afa54d908826ee0108dbc98f4b74b971f11b8f51d59e"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-44",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "b870752e70d74bf18ccc19a2058a0d107a07629b6a91240510579c1145a017c3"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:247", "https://sunnah.com/bukhari:6311"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:247",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:247",
+          "arabicSha256": "bc3c7c2f3706136bd95e5d9fc5ba7b19ada1e8e7d965d522a49e056da1c693bb"
+        },
+        {
+          "id": "bukhari:6311",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6311",
+          "arabicSha256": "af5da90b7b1e6d0cdd213419cb2174ed28813590e0904136d425d61b55438cc5"
+        }
+      ]
+    },
+    {
+      "id": "bed-name-order",
+      "disposition": "distinct-narrators-preserved",
+      "comparison": "6324 is Hudhayfah through Ribi and begins bismika Allahumma;6325 is Abu Dharr through Kharashah and begins Allahumma bismika. The book’s waking praise is common to them. The short likewise attribution does not turn their different opening word orders into a single verbatim route.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-44",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "b870752e70d74bf18ccc19a2058a0d107a07629b6a91240510579c1145a017c3"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:6324", "https://sunnah.com/bukhari:6325"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:6324",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6324",
+          "arabicSha256": "fbd1766125cdae3228c7e63061037583c1fb424331e08959cef79cf63c671dbb"
+        },
+        {
+          "id": "bukhari:6325",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6325",
+          "arabicSha256": "daf657d3d996716c505318a7bc81b4a1575fcee6bf9325e76b781bcb8d111095"
+        }
+      ]
+    },
+    {
+      "id": "waking-bodily-health",
+      "disposition": "selected-excerpt-confirmed",
+      "comparison": "The waking praise thanking Allah for bodily health, restored soul and permission to remember Him is an actual excerpt in3401. The complete report also discusses returning to bed, dusting it three times and the mercy form of the bed supplication. The isolated waking excerpt does not transfer the bed count to the waking praise. Tirmidhi calls the report hasan; the displayed Darussalam assessment differs.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-44",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "b870752e70d74bf18ccc19a2058a0d107a07629b6a91240510579c1145a017c3"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-45",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "09cdace6bf36c6f16e07603c8103224fadfd15bf16b36ac77681ad924125853d"
+        }
+      ],
+      "references": ["https://sunnah.com/tirmidhi:3401"],
+      "primarySourceEvidence": [
+        {
+          "id": "tirmidhi:3401",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/tirmidhi:3401",
+          "arabicSha256": "83fccd1195bb376b6135352d54722fc9b1847906012ddffaef8da878236453eb"
+        }
+      ]
+    },
+    {
+      "id": "dream-heavy-mountain",
+      "disposition": "wording-narrator-context-confirmed",
+      "comparison": "Bukhari5747 supplies the book’s exact waking/spitting wording and Abu Salama’s heavy-mountain comment. Muslim2261d also contains that comment but specifies the left side;2261e records which transmitters omit the comment and adds turning over in Ibn Rumh’s route. Preserve these distinctions instead of treating2261a or2261b as the full quoted source.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-46",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "b44e494332c0e19b6e810f2ed75f96994b44c64b3cdd35945a68cbe546023f65"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/bukhari:5747",
+        "https://sunnah.com/muslim:2261d",
+        "https://sunnah.com/muslim:2261e"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:5747",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:5747",
+          "arabicSha256": "858cd15f71445785d15174fd234de3a2d59949f7db0f34680aeac24fb03ab370"
+        },
+        {
+          "id": "muslim:2261d",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2261d",
+          "arabicSha256": "d34238be8cd268f72d5492f350faaa9ebcf7747b93822b67d939a473641aa9f0"
+        },
+        {
+          "id": "muslim:2261e",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2261e",
+          "arabicSha256": "4f6d9bb5f4808e20409c2b2c0d34f792da7a0001e74ac83bc27937585f18541a"
+        }
+      ]
+    },
+    {
+      "id": "dream-loved-ones",
+      "disposition": "separate-dream-routes-preserved",
+      "comparison": "The good-dream/loved-ones restriction, evil-dream refuge, three spits and not retelling a bad dream are supported across the explicitly selected dream routes. Different source clauses are kept in their own reports; a threefold act does not become an invented repetition count for every phrase.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-46",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "b44e494332c0e19b6e810f2ed75f96994b44c64b3cdd35945a68cbe546023f65"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-47",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ba17da9ed3eb5fc44b331d0b3a71521bc1887b7524586f2a8b038f94e5e057bc"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/muslim:2261f",
+        "https://sunnah.com/bukhari:7044",
+        "https://sunnah.com/bukhari:6986"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:2261f",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2261f",
+          "arabicSha256": "e0b99ab9af09ff1b0d69782d7afb3e13e8fe8993f31b9db7215534c6b21b2b99"
+        },
+        {
+          "id": "bukhari:7044",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:7044",
+          "arabicSha256": "9030684b29a04aa6312b2f9d0ed44cfc12ad6bfdd7e7aa91b4a23af51d56cfb7"
+        },
+        {
+          "id": "bukhari:6986",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6986",
+          "arabicSha256": "b4cbfae15203941a988503d377e70929853a39b17c1539da8974f8a332c7bb0a"
+        }
+      ]
+    },
+    {
+      "id": "dream-turning-side",
+      "disposition": "context-count-confirmed",
+      "comparison": "The turning-over clause is present in2261e’s Ibn Rumh route and in Jabir’s2262 report. In2262 the leftward spitting and seeking refuge are each explicitly three times; this is additional contextual evidence rather than identical wording in every Abu Qatada route.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-47",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ba17da9ed3eb5fc44b331d0b3a71521bc1887b7524586f2a8b038f94e5e057bc"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:2261e", "https://sunnah.com/muslim:2262"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:2261e",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2261e",
+          "arabicSha256": "4f6d9bb5f4808e20409c2b2c0d34f792da7a0001e74ac83bc27937585f18541a"
+        },
+        {
+          "id": "muslim:2262",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2262",
+          "arabicSha256": "32e0df4ad98148ec820606a3dff58405f17aa924c0c9e891307e6f44e093b73d"
+        }
+      ]
+    },
+    {
+      "id": "dream-abu-said",
+      "disposition": "wording-narrator-confirmed",
+      "comparison": "The Abu Said report through Abd Allah ibn Khabbab contains thanking Allah for a good dream and not recounting a bad one. It remains separate from Abu Qatada’s report; the book does not replace one narrator by the other.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-47",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ba17da9ed3eb5fc44b331d0b3a71521bc1887b7524586f2a8b038f94e5e057bc"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:6985"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:6985",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6985",
+          "arabicSha256": "72cb012e8932486157008f8cb69380ee1c8edaa512775bb47c7c23638a667f91"
+        }
+      ]
+    },
+    {
+      "id": "toilet-vocalization",
+      "disposition": "valid-displayed-form-preserved",
+      "comparison": "Muslim375a contains the toilet refuge and the displayed sukun form of al-khubth. The compiler’s lexical discussion is not itself a new prophetic sentence. A valid displayed vocalization is not changed merely to make it resemble another edition. Bukhari’s joint source remains a separate label check.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-51",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "da39150a427b40347a58e67859c1cb29e883dc60b0813b918773bb6a0815b2c5"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:375a"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:375a",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:375a",
+          "arabicSha256": "9e397fa765886dff183c6e9b5a414ab9edf5b351ad580a23162c357db1b08d2f"
+        }
+      ]
+    },
+    {
+      "id": "clothing-umm-khalid",
+      "disposition": "authentic-variants-and-chain-preserved",
+      "comparison": "3071 supports Khalid ibn Said through his father and Umm Khalid, the yellow shirt, the three blessings and abli wa-akhlifi.5993 has abli wa-akhliqi;5823 has a different chain/black small garment. Do not replace the book’s selected chain, color or blessing with a different authentic incident’s details.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-58",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "0c60bb3ee5b481bf1ae4fa00470ba073fee070229f4ca96bb2aa96706ba61b65"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/bukhari:3071",
+        "https://sunnah.com/bukhari:5993",
+        "https://sunnah.com/bukhari:5823"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:3071",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:3071",
+          "arabicSha256": "30a8ba607d0d494bbf9c1f7350036cc4b2ad6260b23d5524908f898550672515"
+        },
+        {
+          "id": "bukhari:5993",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:5993",
+          "arabicSha256": "b059090c4bfe04766765ec88e73b36de56f20db79952c47f6c4a4d17168c486f"
+        },
+        {
+          "id": "bukhari:5823",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:5823",
+          "arabicSha256": "52d900bb00df40676d5c7aa7171d704ce0ff4fe1af635609a2e02c94b066a730"
+        }
+      ]
+    },
+    {
+      "id": "night-opening-praise",
+      "disposition": "selected-wording-confirmed-other-label-open",
+      "comparison": "6317 matches the light/qayyim opening order, the sequence of truths, submission/trust/belief and the two alternative final declarations. The book’s alternative qayyam is not merged into the selected wording. The generic Muslim parallel and the compiler’s lexical explanation still need their own source disposition.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-73",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "f47214bda89f953625d609c6584c42e2f833b6222a2363b15d70788a0fab0697"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:6317"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:6317",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6317",
+          "arabicSha256": "83e923325d8d98972d97cb017c98b16a509c3ec84dbccab366748dae6488871a"
+        }
+      ]
+    },
+    {
+      "id": "rising-ali",
+      "disposition": "selected-excerpt-confirmed",
+      "comparison": "The Ali route in771a contains Allahumma rabbana laka al-hamd and the separate fills of heavens, earth and what lies between. Preserve it as the Ali excerpt instead of replacing it by Abu Said’s related but different wording.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-78",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "d85f6f8706ef61b3a62cbc9c186cfe18200718e69e0550004368db39f3691ef2"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-79",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "d7e891300aff77cc1150473d824ddc40e9cbd68a2e2a00a73ba4f54534582789"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:771"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:771a",
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "url": "https://sunnah.com/muslim:771",
+          "arabicSha256": "b964c51fd093f376ce3493e9885ea11688cd6e32a77098c62b68e0d029f17d15"
+        }
+      ]
+    },
+    {
+      "id": "rising-abu-said",
+      "disposition": "wording-and-chain-confirmed",
+      "comparison": "477 through Qazaah/Abu Said matches the book’s rising praise, ahl al-thana wa-l-majd, ahaqqu ma qala al-abd, and no-giver/no-withholder clauses. The adjacent explanation of ahaqqu is compiler commentary and is not part of the report.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-79",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "d7e891300aff77cc1150473d824ddc40e9cbd68a2e2a00a73ba4f54534582789"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:477"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:477",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:477",
+          "arabicSha256": "5f98e71f72721689352386a1291d77303dc54f595ff38cfd5a419b107844ec24"
+        }
+      ]
+    },
+    {
+      "id": "salawat-abu-said",
+      "disposition": "authentic-variants-preserved",
+      "comparison": "4798 contains the first Abu Said form with ala ali Ibrahim in the salat comparison and Ibrahim in the blessing comparison.6358 supplies the second form with Ibrahim then Ibrahim wa-ali Ibrahim. Both are authentic separate forms. Bukhari6359 concerns charity and Ibn Abi Awfa; it is counterevidence against using that adjacent number for this salawat formula.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-66",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "97060d1a022281f3f58fe547e5b188162c9ce7f7c4574d531a3178b9fdaabff6"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-87",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "27f2614a3f371fd425800f9bb561778966a961c7c764bfb688a3392a0f093c4a"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-88",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "07a309866d5e4c0bd1375784e6319053885a45df15a6c73257540a304f36bf4c"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:4798", "https://sunnah.com/bukhari:6358"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:4798",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:4798",
+          "arabicSha256": "4325cabb48fbfb2c7c3adfc8b28c0e2111e1aa35902673bbe74962b79c15c8d5"
+        },
+        {
+          "id": "bukhari:6358",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6358",
+          "arabicSha256": "d235c8986e50cbee9922d072ef775eab6f45263d7fddaa091acc5aaa07eb24e6"
+        }
+      ]
+    },
+    {
+      "id": "prayer-refuge-debt",
+      "disposition": "wording-and-context-confirmed",
+      "comparison": "The combined832/833 display contains Aishah’s prayer refuge and the explanation that debt can lead a person to lie and break promises. The book’s five refuge clauses and the following explanation are present; this display is not counted as two independently acquired sources.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-89",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "04db3f34889b899111cdb955e7964478dbdfa119fdd5e35ca73f3a446917842c"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:832"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:832",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:832",
+          "arabicSha256": "707c3d988061c59726c68cfffa755d9b991c62cb9b55bdb6e714336ac81cec33"
+        }
+      ]
+    },
+    {
+      "id": "personal-prayer-after-tashahhud",
+      "disposition": "additional-clause-confirmed",
+      "comparison": "Nasai1310 explicitly ends the four-refuge instruction with permission to supplicate for oneself as one wishes. The book labels that clause as Nasai’s wording rather than appending it to the quoted Muslim wording without attribution.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-89",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "04db3f34889b899111cdb955e7964478dbdfa119fdd5e35ca73f3a446917842c"
+        }
+      ],
+      "references": ["https://dorar.net/h/jt7XALYx/osoul"],
+      "primarySourceEvidence": [
+        {
+          "id": "nasai:1310",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/jt7XALYx/osoul",
+          "arabicSha256": "9dbb3df8ae4d4fc005dfda701628618bd2953df16d200f733bee61b7dac8bd99"
+        }
+      ]
+    },
+    {
+      "id": "post-prayer-33-33-34",
+      "disposition": "count-and-context-confirmed",
+      "comparison": "Muslim596a gives33 tasbih,33 tahmid and34 takbir after each obligatory prayer. This supports the post-prayer form independently of the separate bed report; the count is not rejected merely because another post-prayer form totals100 by adding tahlil.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-96",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:596a"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:596a",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:596a",
+          "arabicSha256": "154d9ea4c0c6108acbd9e833067141157239a4d6e35c6fe5017dc838387e9af8"
+        }
+      ]
+    },
+    {
+      "id": "post-prayer-four-25",
+      "disposition": "count-and-prophetic-approval-confirmed",
+      "comparison": "3413 records the initial33/33/34 instruction, the Ansari’s dream proposing25 with tahlil, and the Prophet’s approval ifalu. The fourfold25 form is therefore not presented as a dream alone without prophetic approval. Tirmidhi’s sahih statement and the displayed Darussalam hasan assessment stay attributed.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-96",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6"
+        }
+      ],
+      "references": ["https://sunnah.com/tirmidhi:3413"],
+      "primarySourceEvidence": [
+        {
+          "id": "tirmidhi:3413",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/tirmidhi:3413",
+          "arabicSha256": "d92ca2e40819893a541002d2cdea0afd473e09b0f0d69d12609cf6cdc2c17be7"
+        }
+      ]
+    },
+    {
+      "id": "post-prayer-ten",
+      "disposition": "selected-count-confirmed",
+      "comparison": "6329 explicitly gives ten tasbih, ten tahmid and ten takbir after each prayer. The compiler’s short practical restatement is supported, even though the entire practical sentence is not a continuous verbatim matn in the display. Muslim’s parallel label is still separate.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-96",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:6329"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:6329",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6329",
+          "arabicSha256": "aa69ce2827392510edd70246c82882155fe7829ecfa62b7845416871d04569cb"
+        }
+      ]
+    },
+    {
+      "id": "food-forgiveness",
+      "disposition": "selected-route-confirmed-other-attributions-open",
+      "comparison": "3458 contains the praise after eating, min ghayri hawlin minni wa-la quwwah, forgiveness of preceding sins and Tirmidhi’s hasan-gharib assessment. The current English and Arabic remain selected translations/quotations; Ahmad, Abu Dawud and Ibn Majah labels are not all accepted solely from this Tirmidhi display.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-102",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ca71bb9324347a214ff2e3e9e2029010f07cbbd23f4392bb7889d26fafc5dd3b"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-103",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "fb8740bcf1a3c5ab9cb34d3c934a1fa45346bc57c878bcbd6ba338d4d3434b2d"
+        }
+      ],
+      "references": ["https://sunnah.com/tirmidhi:3458"],
+      "primarySourceEvidence": [
+        {
+          "id": "tirmidhi:3458",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/tirmidhi:3458",
+          "arabicSha256": "7b6f2104a7a21359b7fcd4d3c6f4119f245bd0226ca7003da6d591ffb5872498"
+        }
+      ]
+    },
+    {
+      "id": "food-servant-report",
+      "disposition": "two-primary-routes-confirmed",
+      "comparison": "Both primary-root displays contain the unnamed servant’s report, bismillah before food and the praise with atamta, asqayta, aghnayta, aqnayta, hadayta and ijtabayta. Ahmad’s eight-or-nine-year uncertainty and Nasai’s eight years are kept as route differences. Do not silently replace ijtabayta by a different edition’s ahyayta.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-103",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "fb8740bcf1a3c5ab9cb34d3c934a1fa45346bc57c878bcbd6ba338d4d3434b2d"
+        }
+      ],
+      "references": ["https://dorar.net/h/aoMt3VlK/osoul", "https://dorar.net/h/aoMt3VlK/osoul"],
+      "primarySourceEvidence": [
+        {
+          "id": "ahmad:23184",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/aoMt3VlK/osoul",
+          "arabicSha256": "09fd480d8f923f0858dedf0059d673b645415d8ff0fc5a81b1b0549a8f988797"
+        },
+        {
+          "id": "nasai-kubra:6898",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/aoMt3VlK/osoul",
+          "arabicSha256": "01c1df22754ddc9b1b0f7a41a2f0f6e49975b9bb9292fa16bdec242a70eb4fa3"
+        }
+      ]
+    },
+    {
+      "id": "council-saaib",
+      "disposition": "connected-chain-and-wording-confirmed",
+      "comparison": "The initially reported balagh from Ismail is followed in15729 by his explicit consultation with Yazid ibn Khusayfah, who confirms the report from al-Saaib ibn Yazid. The book quotes that connected chain segment and the same formula/reward. It must not be reassigned to Abu Hurayrah merely because another familiar council-expiation report exists.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-106",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "c4220e9342de5f3b3b53df362f4527b0e5b2a8e1c3bf5567346c0527228a891b"
+        }
+      ],
+      "references": ["https://dorar.net/h/weoQFnmC/osoul"],
+      "primarySourceEvidence": [
+        {
+          "id": "ahmad:15729",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/weoQFnmC/osoul",
+          "arabicSha256": "756a5d3511df7717971b440ab5ce0537a5d08ee366ebbb8584f9e506007f4dae"
+        }
+      ]
+    },
+    {
+      "id": "calamity-hamza",
+      "disposition": "displayed-vocalization-preserved",
+      "comparison": "The uncommon ajurni form with one hamza and sukun is present in Muslim918a. The separately captured edition annotation discusses elision of the imperative hamzat al-wasl and quotes Nawawi/Qadi Iyad on short/long forms. This is evidence against inventing a typographic correction to the displayed form; it is not a claimed directly opened original Nawawi commentary page.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-108",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "be568196c7048a4e034f4e1f0cd298f2882f922187f6b1a150f898886a0e255e"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:918a"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:918a",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:918a",
+          "arabicSha256": "5216a88a1e90650bde9fdb192b467d4e0e4cbd6b42136ab3a65902d3091d2679"
+        }
+      ]
+    },
+    {
+      "id": "ruqyah-aishah-attribution",
+      "disposition": "supported-repair-exports-verified",
+      "comparison": "The incorrect Prophet-specific honorific after the pronoun referring to Aishah in the compiler’s attribution is repaired. The Masruq and Urwah quotations are now separately bound to exact Bukhari5675 and5744 wording. Muslim2191a is a parallel route, not permission to merge the two Bukhari quotations. The existing English attribution was already correct.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-115",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "409fe2e7c4ee83dd77c347c516af69fe8457a2d1270fc1592912d1fe127b18ee"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/bukhari:5675",
+        "https://sunnah.com/bukhari:5744",
+        "https://sunnah.com/muslim:2191a"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:5675",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:5675",
+          "arabicSha256": "68507e7d9547eaec79a6935bea22f5474ed506e5f67dd8e83e901f469622f988"
+        },
+        {
+          "id": "bukhari:5744",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:5744",
+          "arabicSha256": "b9c615b424817031813cbde48398ff4cfa3c0ef77f0ed87a60c7e30fda3a97ff"
+        },
+        {
+          "id": "muslim:2191a",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2191a",
+          "arabicSha256": "546d2a50c6e91d02fa3ec362c2d7a50824affbfb40caf19fe8d32549d08ef497"
+        }
+      ]
+    },
+    {
+      "id": "ruqyah-earth",
+      "disposition": "authentic-variants-preserved",
+      "comparison": "Bukhari5745 supplies the selected Amrah/Aishah wording yashfa saqimuna. Muslim2194 records alternative forms including li-yushfa bihi and Ibn Abi Shaybah’s yashfa. The book’s Bukhari wording remains valid; the failed invented2194a/b/c URLs are not treated as missing evidence for the real canonical2194 report.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-115",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "409fe2e7c4ee83dd77c347c516af69fe8457a2d1270fc1592912d1fe127b18ee"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:5745", "https://sunnah.com/muslim:2194"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:5745",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:5745",
+          "arabicSha256": "b63d8ca489b1489972608a24381e52842f2b94dff4e4e66c0aadc7e4015f439c"
+        },
+        {
+          "id": "muslim:2194",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2194",
+          "arabicSha256": "184df42f4ae47b7dd58ed4bad9b641658cb35a41d5a3e9a0d32ac82668f625a5"
+        }
+      ]
+    },
+    {
+      "id": "ruqyah-jibril",
+      "disposition": "wording-chain-context-confirmed",
+      "comparison": "2186 through Abu Nadrah/Abu Said contains Jibril’s question, the Prophet’s answer and bismillah arqika repeated at both ends. The book preserves the complete selected formula without inventing a fixed threefold or sevenfold count.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-116",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "b7d746e71a5f2d6c49b0d71549c90ad0e0ee172d4bd245d1d5c9c146646351ca"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:2186"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:2186",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:2186",
+          "arabicSha256": "bc510a293bf6fd2d47414774af3ae1bad019ab57e5387d5a06fb4415ca0e6fa5"
+        }
+      ]
+    },
+    {
+      "id": "children-refuge",
+      "disposition": "wording-narrator-context-confirmed",
+      "comparison": "3371 through Said ibn Jubayr/Ibn Abbas contains the refuge for Hasan and Husayn and the reference to Ibrahim protecting Ismail and Ishaq. Keep the quoted audhu form of this report instead of silently replacing it by a familiar adapted dual-person teaching form. No count is invented.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-117",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ffde6881b3ec33a1e48dcd32de48783982e55bbedc798f5d89efc1903bdec973"
+        }
+      ],
+      "references": ["https://sunnah.com/bukhari:3371"],
+      "primarySourceEvidence": [
+        {
+          "id": "bukhari:3371",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:3371",
+          "arabicSha256": "8275779e4915734720dd3964790a5fb5d59da2966bff1227cebee1e7155b7f25"
+        }
+      ]
+    },
+    {
+      "id": "funeral-servant",
+      "disposition": "primary-attribution-confirmed-assessment-open",
+      "comparison": "The complete primary Mustadrak1328 display contains the book’s chain and formula and al-Hakim’s own chain/companion assessment. Presence in the collection confirms attribution, not agreement about the chain; later criticism and the distinction between Yazid ibn Rukanah and Yazid ibn Abd Allah ibn Rukanah require their own primary critical-source comparison.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-130",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70"
+        }
+      ],
+      "references": ["https://dorar.net/h/44K7NtzH?osoul=1"],
+      "primarySourceEvidence": [
+        {
+          "id": "hakim:1328",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/44K7NtzH?osoul=1",
+          "arabicSha256": "ed4eb258134d7f53b411f8f97453868c69efdcbd793097e9613a7a3e12fb3deb"
+        }
+      ]
+    },
+    {
+      "id": "graves-aishah",
+      "disposition": "selected-excerpts-confirmed",
+      "comparison": "974b contains Muhammad ibn Qays’s opening, the command concerning al-Baqi and the response to Aishah’s question.974a supplies the second greeting; the book selects an excerpt ending before the further supplication for al-Baqi. That excerpt is not rejected or expanded automatically into a purported complete report.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-131",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "c3f542309817b046776059ea0080f6c4936209eb67dc43a2300f51a938759167"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-132",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "8e3b763ae481c6801de79a329e3128af00e95dc295afc9896e89822ad3c5f32b"
+        }
+      ],
+      "references": ["https://sunnah.com/muslim:974a", "https://sunnah.com/muslim:974b"],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:974a",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:974a",
+          "arabicSha256": "75939b21364611d34a2208aed9cbd9fad4168b20e2934718dbf4b23a3438de03"
+        },
+        {
+          "id": "muslim:974b",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:974b",
+          "arabicSha256": "1ff5225c79dd24feff2d5d17a1afd677acb9d7a8f9ca20e13a0fb8c0ee9a0b23"
+        }
+      ]
+    },
+    {
+      "id": "graves-buraidah-variants",
+      "disposition": "wording-and-extra-source-boundaries-confirmed",
+      "comparison": "Muslim975 explicitly distinguishes Abu Bakr’s salam ala and Zuhayr’s salam alaykum, with the common following greeting. The additional antum lana farat wa-nahnu lakum taba is present in Nasai2040 and Ahmad23039 and is labelled separately in the book; it must not be silently inserted into Muslim’s text.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-132",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "8e3b763ae481c6801de79a329e3128af00e95dc295afc9896e89822ad3c5f32b"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-133",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "c3474bf6ce8ccd7b3c44866695517af88c40d71a33a7f5b7c21a7bfe373af77e"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/muslim:975",
+        "https://sunnah.com/nasai:2040",
+        "https://dorar.net/h/L2WKrFjF?osoul=1"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:975",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:975",
+          "arabicSha256": "0502847d4f3800c10edd832dfb7c45f11b206f61a52e37fb772f2b4422632d6d"
+        },
+        {
+          "id": "nasai:2040",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/nasai:2040",
+          "arabicSha256": "b7921ca26b2d1b5f0a8140257a9211b3713ec65a4df2bf5896a2bc66d7d56d43"
+        },
+        {
+          "id": "ahmad:23039",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://dorar.net/h/L2WKrFjF?osoul=1",
+          "arabicSha256": "88fe518d11827b7f3fca13e8877085cbae0c93d6c509d96742398ed44d1d9c39"
+        }
+      ]
+    },
+    {
+      "id": "graves-bazzar",
+      "disposition": "primary-wording-attribution-confirmed",
+      "comparison": "The complete directly opened Bazzar4368 chain and matn contain ghafara Allah al-azim lana wa-lakum wa-rahimana wa-iyyakum. The book correctly labels the extra sentence as Bazzar’s route. The adjoining4369 is an abbreviated parallel transmission, not a second independently quoted full formula.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-133",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "c3474bf6ce8ccd7b3c44866695517af88c40d71a33a7f5b7c21a7bfe373af77e"
+        }
+      ],
+      "references": [
+        "https://islamweb.net/ar/library/content/1000/253/%D9%85%D8%B3%D9%86%D8%AF-%D8%A8%D8%B1%D9%8A%D8%AF%D8%A9-%D8%A8%D9%86-%D8%A7%D9%84%D8%AD%D8%B5%D9%8A%D8%A8-%D8%B1%D8%B6%D9%8A-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D9%86%D9%87"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "bazzar:4368",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://islamweb.net/ar/library/content/1000/253/%D9%85%D8%B3%D9%86%D8%AF-%D8%A8%D8%B1%D9%8A%D8%AF%D8%A9-%D8%A8%D9%86-%D8%A7%D9%84%D8%AD%D8%B5%D9%8A%D8%A8-%D8%B1%D8%B6%D9%8A-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D9%86%D9%87",
+          "arabicSha256": "19da4775067cbf8029ae69a1b263f71c24cc1ef6b8b16c75412e6f7dcf0942b1"
+        }
+      ]
+    },
+    {
+      "id": "quotation-closures",
+      "disposition": "supported-repair-exports-verified",
+      "comparison": "Closed the quotation after the compiler’s Quranic forgiveness example on33 and after the Quranic excerpt in the wind report on118. Existing punctuation guards prove no word, vocalization or number changed. English118 also closes its outer quotation before the citation. The compiler’s alternative forgiveness examples are not all claimed to occur verbatim in2702.",
+      "independentAcceptance": "not-claimed",
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-32",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "8ffafcceee501f2f736461959bbf02d3306dc763c2e1dbc4fb1528a3d8a54a18"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-33",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "926b5dfb0f0182e237bbe7f33b8e14df7b577c316e18c813f5411a273eecc21c"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-118",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "0e3fad78af83f321b70c0a07ec65973f7d0ba925dc4d0c6d760ade5f4128ad7d"
+        }
+      ],
+      "references": [
+        "https://sunnah.com/muslim:2702a",
+        "https://sunnah.com/muslim:2702b",
+        "https://sunnah.com/muslim:899b"
+      ],
+      "primarySourceEvidence": [
+        {
+          "id": "muslim:2702a",
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "url": "https://sunnah.com/muslim:2702a",
+          "arabicSha256": "0de4f2fd178dbe24f0e00aced27bd979814d42ab7e4ae0e95765003a470f4818"
+        },
+        {
+          "id": "muslim:2702b",
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "url": "https://sunnah.com/muslim:2702b",
+          "arabicSha256": "bfbfb58012e0260f090216640f4135bd8f4d8ac64398507784e544802df8773a"
+        },
+        {
+          "id": "muslim:899b",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/muslim:899b",
+          "arabicSha256": "ae8ffdbf325fc3b424b54f17988f1c3abe1301cd7ea9c0005dcfd1bd54769547"
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "status": "callout-placement-corrected-reader-and-PDF",
+    "affectedPages": [32, 37, 125],
+    "sourceTextChanged": false,
+    "readingPackIdentityChanged": false,
+    "description": "Move existing reward/count callouts beside their own passage. Closed quotations receive notes afterwards; introductory or unfinished passages receive their count before the paragraph. No unrelated callout is guessed into place."
+  },
+  "correctionNoteIds": [
+    "wird-witness-route-reward",
+    "wird-thanksgiving-intact-route",
+    "wird-repentance-quotation-close",
+    "wird-ruqyah-aishah-attribution",
+    "wird-wind-quotation-close"
+  ],
+  "verifiedArtifacts": [
+    {
+      "language": "ar",
+      "appearance": "light",
+      "path": "bb4c26b1c17d06f5033c63eb0e50a4659c46390c6722a1c5502573335d832dfd.pdf",
+      "sha256": "bb4c26b1c17d06f5033c63eb0e50a4659c46390c6722a1c5502573335d832dfd",
+      "bytes": 3691463,
+      "mime": "application/pdf"
+    },
+    {
+      "language": "ar",
+      "appearance": "dark",
+      "path": "1d839924ba2375f8425412888a157435fe3f05eaaf9a75113a7d707d5dc65afa.pdf",
+      "sha256": "1d839924ba2375f8425412888a157435fe3f05eaaf9a75113a7d707d5dc65afa",
+      "bytes": 3692185,
+      "mime": "application/pdf"
+    },
+    {
+      "language": "ar",
+      "appearance": "navy",
+      "path": "98b99131fe74e6ea331da6aba90af819fe081b8796a1c387c572dcec2434b30b.pdf",
+      "sha256": "98b99131fe74e6ea331da6aba90af819fe081b8796a1c387c572dcec2434b30b",
+      "bytes": 3692214,
+      "mime": "application/pdf"
+    },
+    {
+      "language": "en",
+      "appearance": "light",
+      "path": "bfff586c1a3598925444ffc63a315179b07ad2d67bd34c65ab0a1f0b8f3d685e.pdf",
+      "sha256": "bfff586c1a3598925444ffc63a315179b07ad2d67bd34c65ab0a1f0b8f3d685e",
+      "bytes": 1229754,
+      "mime": "application/pdf"
+    },
+    {
+      "language": "en",
+      "appearance": "dark",
+      "path": "56e596268cf8f106c8b4cdee22b3c1a9d8fe532960b241dfab032b5a01131c27.pdf",
+      "sha256": "56e596268cf8f106c8b4cdee22b3c1a9d8fe532960b241dfab032b5a01131c27",
+      "bytes": 1232800,
+      "mime": "application/pdf"
+    },
+    {
+      "language": "en",
+      "appearance": "navy",
+      "path": "bf92101e3c93ea7d84c4a0b675640b743ea4bde90ce317a4e2ab2a6eeb850565.pdf",
+      "sha256": "bf92101e3c93ea7d84c4a0b675640b743ea4bde90ce317a4e2ab2a6eeb850565",
+      "bytes": 1230877,
+      "mime": "application/pdf"
+    }
+  ],
+  "remaining": [
+    "Complete each generic/joint source label separately; a selected matching route does not verify every collection printed beside it.",
+    "Verify the compiler’s Ibn Hibban/al-Diya authentication against original critical sources, preserving the Ibn Abbas/Ibn Ghannam discrepancy and attributed assessments.",
+    "Finish independent claims in front matter, lexical commentary and fiqh; a full text read does not authenticate those claims.",
+    "Finish line-by-line English semantic and source parity review.",
+    "Keep full original/adapted Umrah and Mukhtar non-numbered material open under their own ledgers."
+  ],
+  "aggregateInputRevalidation": {
+    "date": "2026-12-02",
+    "scope": "Shared input files gained Umrah evidence/corrections. All existing scoped evidence signatures, canonical excerpts, coverage and open acceptance status passed unchanged. No manuscript, disposition or primary-source record is modified by this metadata refresh.",
+    "previousInputs": [
+      {
+        "file": "docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json",
+        "sha256": "56a42b81533df51193a6a325d8129dc8d1d7701d6a824dcb00d03c3f3e5fdf09"
+      },
+      {
+        "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sha256": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34"
+      },
+      {
+        "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+        "sha256": "3b30ef4e61037ab327fbfc682315393670cbda39f2858c5d10060ec18a69feb1"
+      },
+      {
+        "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+        "sha256": "686830474edc78432853c0a1f86028ab0c2b52982e2468937932fa5a3105d3fc"
+      },
+      {
+        "file": "src/app/learning/readingCorrections.json",
+        "sha256": "b8a37f1c7dce96b54477a682b508bb71c41c93be8c24a2ff14f5c1235389d3af"
+      },
+      {
+        "file": "src/app/learning/sourceNotes.json",
+        "sha256": "55ec17deab45eb9f97748f9c2034d7fd9ac7a25a9131bc84f1e4fd091ead2e6a"
+      },
+      {
+        "file": "docs/learning/source-editions/english-reading-corrections.json",
+        "sha256": "4939db8bb0cef36154b1d1a6e54d0e410f6c2b85a9e1da73bdd56659a4254833"
+      },
+      {
+        "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+        "sha256": "6b83f8514230e6663f16bac1b29bcac0b44d974e05a25d0d093a7beba32576c2"
+      },
+      {
+        "file": "docs/learning/source-editions/english-source-export-manifest.json",
+        "sha256": "9081dc03e0a59a34773123821e621adbf20f097f7f758513d65d7553859d5eac"
+      }
+    ]
+  },
+  "inputReconciliation": {
+    "previousFile": "docs/learning/audit/wird-reading-review-2026-12-02.json",
+    "previousSha256": "873c3f0033569f722d8294d42afd94fd247b3d1e707db72e83b6c5a5f9160254",
+    "method": "Carry forward unchanged scoped dispositions and independently checked source fingerprints. Re-read four changed Wird pages against the already recorded bilingual editorial pass and its exact current Arabic hashes. This is a dated input reconciliation, not exhaustive or independent religious acceptance.",
+    "changedTargets": [
+      {
+        "check": "thanksgiving-routes",
+        "sourcePage": 23,
+        "beforeSha256": "0f4fe6480f78929f569b024217577dac81827101b1bf9ee74fa59e633633b8d9",
+        "afterSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      },
+      {
+        "check": "three-praises",
+        "sourcePage": 23,
+        "beforeSha256": "0f4fe6480f78929f569b024217577dac81827101b1bf9ee74fa59e633633b8d9",
+        "afterSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      },
+      {
+        "check": "post-prayer-33-33-34",
+        "sourcePage": 96,
+        "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+        "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      },
+      {
+        "check": "post-prayer-four-25",
+        "sourcePage": 96,
+        "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+        "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      },
+      {
+        "check": "post-prayer-ten",
+        "sourcePage": 96,
+        "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+        "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      },
+      {
+        "check": "funeral-servant",
+        "sourcePage": 130,
+        "beforeSha256": "946c890dd6be4b841f35790f839ba1cbafdabc582ace82c575483ef21f1454a7",
+        "afterSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      },
+      {
+        "check": "quotation-closures",
+        "sourcePage": 32,
+        "beforeSha256": "8bd3258e313ce2c15e00dcb555dd3aa300a650ed6f46b1c383737c8755ca8b12",
+        "afterSha256": "8ffafcceee501f2f736461959bbf02d3306dc763c2e1dbc4fb1528a3d8a54a18",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      }
+    ],
+    "changedInputs": [
+      {
+        "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+        "beforeSha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+        "afterSha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+      },
+      {
+        "file": "src/app/learning/readingCorrections.json",
+        "beforeSha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+        "afterSha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+      },
+      {
+        "file": "src/app/learning/sourceNotes.json",
+        "beforeSha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+        "afterSha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+      },
+      {
+        "file": "docs/learning/source-editions/english-reading-corrections.json",
+        "beforeSha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+        "afterSha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
+      },
+      {
+        "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+        "beforeSha256": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd",
+        "afterSha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+      },
+      {
+        "file": "docs/learning/source-editions/english-source-export-manifest.json",
+        "beforeSha256": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f",
+        "afterSha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+      }
+    ]
+  }
+}

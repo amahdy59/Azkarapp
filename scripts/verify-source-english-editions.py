@@ -29,6 +29,20 @@ for resource in expected:
         text = "\n".join(re.sub(r"English source edition\s*·\s*Page\s*\d+\s*/\s*\d+", "", page.extract_text()) for page in reader.pages)
         assert "\x00" not in text and "\ufffd" not in text
         normalized = normalize(text)
+        if resource["id"] == "al-mukhtar":
+            numbered = set()
+            for page in reader.pages:
+                body = re.sub(r"English source edition\s*·\s*Page\s*\d+\s*/\s*\d+", "", page.extract_text())
+                labels = list(re.finditer(r"\bItem\s+(\d+)\b", body))
+                for index, label in enumerate(labels):
+                    numbered.add(int(label.group(1)))
+                    following = body[label.end():labels[index + 1].start() if index + 1 < len(labels) else len(body)]
+                    following = re.sub(r"Quran\s+[\d:\s–−-]+", "", following)
+                    following = re.sub(r"Translation\s+of\s+meaning:\s*Saheeh\s+International", "", following)
+                    assert re.search(r"[A-Za-z\u0600-\u06ff]", following), (
+                        resource["id"], appearance, "Orphan numbered item", label.group(1)
+                    )
+            assert numbered == set(range(1, 208)), (resource["id"], appearance, "Numbered item coverage")
         for phrase in resource["englishPhrases"]:
             assert normalize(phrase) in normalized, (resource["id"], appearance, "Missing English phrase", phrase[:180])
         for page in range(1, resource["originalPages"] + 1):

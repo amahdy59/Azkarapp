@@ -29,13 +29,18 @@ for (const variant of [
       const ornament = chapter.locator(".book-section-ornament");
       await expect(ornament).toHaveAttribute("aria-hidden", "true");
       await expect(ornament).toHaveAttribute("focusable", "false");
-      expect(
-        await ornament.evaluate((node) => {
-          const graphic = node.getBoundingClientRect();
-          const heading = node.parentElement!.getBoundingClientRect();
-          return graphic.left >= heading.left - 1 && graphic.right <= heading.right + 1;
-        }),
-      ).toBe(true);
+      if (sample.book === "dalil-al-mutamir-full") {
+        // Its source heading already belongs to the full-guide context;
+        // the redundant inline ornament is deliberately suppressed.
+        await expect(ornament).toBeHidden();
+      } else
+        expect(
+          await ornament.evaluate((node) => {
+            const graphic = node.getBoundingClientRect();
+            const heading = node.parentElement!.getBoundingClientRect();
+            return graphic.left >= heading.left - 1 && graphic.right <= heading.right + 1;
+          }),
+        ).toBe(true);
       expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
       const geometry = await page.locator(".learn-reading-scroll").boundingBox();
       expect(geometry!.height).toBeGreaterThan(variant.height * 0.35);

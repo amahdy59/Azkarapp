@@ -8,7 +8,7 @@ import { format, resolveConfig } from "prettier";
 import { normalizePrimaryWords } from "./compare-book-primary-passages.mjs";
 
 export const sourceNotesPath = "src/app/learning/sourceNotes.json";
-export const sourceNotesEvidencePath = "docs/learning/audit/applied-source-notes-2026-11-29.json";
+export const sourceNotesEvidencePath = "docs/learning/audit/applied-source-notes-2026-12-04.json";
 export const readingCorrectionsRuntimePath = "src/app/learning/readingCorrections.runtime.json";
 export const editorialDataRuntimePath = "src/app/learning/editorialData.runtime.bin";
 const authoringPath = "docs/learning/source-notes-authoring.json";
@@ -38,6 +38,7 @@ const names = {
   hakim: { ar: "المستدرك للحاكم", en: "Al-Mustadrak (al-Hakim)" },
   "tabarani-kabir": { ar: "المعجم الكبير للطبراني", en: "Al-Mujam al-Kabir (at-Tabarani)" },
   diya: { ar: "الأحاديث المختارة للضياء", en: "Al-Ahadith al-Mukhtarah (ad-Diya)" },
+  ilal: { ar: "العلل لابن أبي حاتم", en: "Al-Ilal (Ibn Abi Hatim)" },
   ibnsunni: { ar: "عمل اليوم والليلة لابن السني", en: "Amal al-Yawm wa-l-Laylah (Ibn al-Sunni)" },
   "ahmad-islamweb": { ar: "مسند أحمد، طبعة إسلام ويب", en: "Musnad Ahmad, Islamweb edition" },
   tuhfa: { ar: "حاشية ابن قاسم على تحفة المحتاج", en: "Ibn Qasim’s commentary on Tuhfat al-Muhtaj" },
@@ -116,14 +117,24 @@ export function verifyEditorialQualification(primary, allowedIds, edit) {
   }
   if (edit.sourceIds.some((id) => !bound.has(id))) throw new Error("Unbound editorial qualification source");
   const quotations = [...edit.after.matchAll(/«([^»]+)»/gu)].map((match) => match[1]);
+  const originalQuotations = [...edit.before.matchAll(/«([^»]+)»/gu)].map((match) => match[1]);
   if (quotations.length !== qualification.quotationReadings.length)
     throw new Error("Unbound editorial qualification quotation");
   for (const [index, reading] of qualification.quotationReadings.entries()) {
     const source = primary.get(reading.sourceId);
+    const excerpt = source && primaryArabicExcerpt(source.arabicWithChain, reading.text);
+    // Attribution-only edits may retain an already printed quotation exactly.
+    // Bind its original marks as well as the independently identified source
+    // excerpt; this does not certify the printed edition's vocalization.
+    const preserved =
+      reading.preservedTextSha256 !== undefined &&
+      reading.text === originalQuotations[index] &&
+      hash(reading.text) === reading.preservedTextSha256 &&
+      reading.sourceExcerpt === excerpt;
     if (
       !bound.has(reading.sourceId) ||
       reading.text !== quotations[index] ||
-      primaryArabicExcerpt(source.arabicWithChain, reading.text) !== reading.text
+      (reading.preservedTextSha256 !== undefined ? !preserved : excerpt !== reading.text)
     )
       throw new Error("Editorial qualification changed its primary quotation");
   }
@@ -231,7 +242,8 @@ export function buildLearningSourceNotes() {
         !names[collection] ||
         !(
           reference.kind === "original-book-excerpt" ||
-          /^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+          /^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url) ||
+          (collection === "ilal" && reference.url === "https://khzanah.com/books/1350/text/ar/85")
         )
       )
         throw new Error("Unrecognized primary source reference");
@@ -308,7 +320,8 @@ export function buildLearningSourceNotes() {
         !names[collection] ||
         !(
           reference.kind === "original-book-excerpt" ||
-          /^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+          /^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url) ||
+          (collection === "ilal" && reference.url === "https://khzanah.com/books/1350/text/ar/85")
         )
       )
         throw new Error("Unrecognized additional primary reference");
@@ -374,7 +387,7 @@ export function buildLearningSourceNotes() {
     corrections: { words, resources: runtimeResources },
     evidence: {
       schema: 1,
-      date: "2026-11-29",
+      date: "2026-12-04",
       scope: "owner-authorized-sourced-reader-corrections-and-notes",
       authorization:
         "Owner authorizes source-supported reader corrections with concise Info references, complete intact supplications and personal review after publication. Original PDFs remain unchanged; independent acceptance is not claimed.",

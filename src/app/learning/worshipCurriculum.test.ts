@@ -6,6 +6,7 @@ import {
   curriculumSourceLabel,
   hasCurriculumAudio,
   recitationsForInstruction,
+  instructionSegments,
 } from "./worshipCurriculum";
 import { isCurriculumStage, lessonStageId, WORSHIP_LESSON_IDS } from "./worshipCurriculumIdentity";
 import { normalizeLearningState } from "./learningState";
@@ -14,6 +15,43 @@ import presentation from "./worshipPresentation.json";
 import { instructionText } from "./worshipCurriculum";
 
 describe("curriculum links, sources and learning isolation", () => {
+  it("keeps the exact instruction text when presenting beginner action groups", () => {
+    for (const lesson of curriculum.lessons.filter((lesson) => ["W-00", "P-00"].includes(lesson.id)))
+      for (let index = 0; index < lesson.steps.length; index++)
+        for (const language of ["ar", "en"] as const) {
+          const original = instructionText(lesson, index, language);
+          expect(instructionSegments(original).join("")).toBe(original);
+        }
+  });
+  it("separates rinsing from the following face wash while retaining the original connectors", () => {
+    const lesson = curriculum.lessons.find((lesson) => lesson.id === "W-00")!;
+    const arabic = instructionSegments(instructionText(lesson, 1, "ar"));
+    const english = instructionSegments(instructionText(lesson, 1, "en"));
+    expect(arabic[0]).toBe("أتمضمض وأستنشق وأستنثر برفق،");
+    expect(arabic[1]).toBe(" ثم أغسل وجهي كله.");
+    expect(english[0]).toBe("Rinse the mouth, draw water gently into the nose and expel it,");
+    expect(english[1]).toBe(" then wash the whole face.");
+    expect(arabic.join("")).toBe(instructionText(lesson, 1, "ar"));
+    expect(english.join("")).toBe(instructionText(lesson, 1, "en"));
+  });
+  it("matches recitation aids to their instruction and preserves the exact qualified interim source", () => {
+    const lesson = curriculum.lessons.find((lesson) => lesson.id === "P-L")!;
+    expect(recitationsForInstruction(lesson, 0).map((card) => card.id)).toEqual(["quran-1", "quran-112"]);
+    expect(recitationsForInstruction(lesson, 1).map((card) => card.id)).toEqual([
+      "say-in-prayer-ruku-tasbih",
+      "say-in-prayer-rising-praise",
+      "say-in-prayer-sujud-tasbih",
+      "say-in-prayer-between-prostrations-brief",
+    ]);
+    const interim = curriculumCard("interim-abudawud-832")!;
+    const learner = curriculum.lessons.find((lesson) => lesson.id === "A-07")!;
+    expect(recitationsForInstruction(lesson, 3)).toEqual([interim]);
+    expect(recitationsForInstruction(learner, 1)).toEqual([interim]);
+    expect(interim.sourceIds).toEqual(["abudawud:832"]);
+    expect(interim.context?.en).toContain("not a permanent substitute");
+    expect(interim.assessment?.en).toBe("Hasan — al-Albani");
+    expect(hasCurriculumAudio(interim)).toBe(false);
+  });
   it("gives a concrete source-checked nullifier instruction while preserving the original and named selection", () => {
     const lesson = curriculum.lessons.find((l) => l.id === "W-B")!;
     const clarification = presentation.clarifications[0]!;

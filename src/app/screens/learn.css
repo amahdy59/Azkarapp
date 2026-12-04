@@ -1,3 +1,11 @@
+.learn-library {
+  scroll-padding-block: 1rem;
+  padding-block-end: max(1.5rem, var(--chrome-safe-bottom), var(--floating-audio-clearance, 0px));
+}
+.learn-library-body {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+}
 .learn-catalogue {
   display: grid;
   gap: 1.25rem;
@@ -221,12 +229,83 @@
 .learn-book-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.25rem;
+  gap: 0.75rem;
+  padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 1.75rem;
+  border-radius: 1.25rem;
   background: var(--card);
   color: var(--foreground);
+}
+.learn-book-downloads {
+  border-block-start: 1px solid var(--border);
+}
+.learn-book-downloads summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding-block: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+.learn-book-downloads summary::-webkit-details-marker {
+  display: none;
+}
+.learn-book-downloads summary > span {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.learn-book-downloads summary svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex: none;
+}
+.learn-book-downloads[open] .learn-disclosure-icon {
+  transform: rotate(180deg);
+}
+.learn-book-downloads summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+.learn-book-downloads > div {
+  padding-block: 0.375rem;
+}
+.learn-book-edition {
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+.learn-book-edition summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.learn-book-edition summary::-webkit-details-marker {
+  display: none;
+}
+.learn-book-edition summary svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+.learn-book-edition[open] summary svg {
+  transform: rotate(180deg);
+}
+.learn-book-edition summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+.learn-book-edition p {
+  margin-block: 0.25rem 0.5rem;
 }
 .learn-book-summary {
   display: flex;
@@ -282,6 +361,9 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   gap: 0.125rem 0.75rem;
   min-inline-size: 0;
 }
+.learn-reader-header[data-wide] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
 .learn-reader-title h1 {
   min-inline-size: 0;
   margin: 0;
@@ -318,11 +400,23 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   min-inline-size: 0;
   min-block-size: 0;
 }
+.learn-reading-context {
+  flex: 0 0 auto;
+  max-block-size: 35%;
+  overflow-y: auto;
+  background: var(--reading-canvas);
+}
+.learn-reading-context .learn-umrah-guide {
+  margin: 0;
+  border-inline: 0;
+  border-block-start: 0;
+  border-radius: 0;
+}
 .learn-reading-scroll {
   flex: 1;
   min-block-size: 0;
   overflow-y: auto;
-  padding: 1.25rem max(1rem, var(--app-safe-area-right)) 2rem max(1rem, var(--app-safe-area-left));
+  padding: 0.75rem max(1rem, var(--app-safe-area-right)) 1rem max(1rem, var(--app-safe-area-left));
   scroll-padding-block: 1rem;
   background: var(--reading-canvas);
 }
@@ -345,7 +439,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   font-size: 1.25rem;
   line-height: 1.6;
   font-weight: 700;
-  margin-block-end: 1.25rem;
+  margin-block-end: 0.5rem;
   overflow-wrap: anywhere;
 }
 .learn-reader-navigation {
@@ -374,6 +468,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   justify-self: end;
 }
 .learn-reader-position {
+  inline-size: 9ch;
   min-inline-size: 0;
   text-align: center;
   line-height: 1.5;
@@ -390,8 +485,14 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 .learn-reader-location > .learn-reader-position {
   flex: 0 1 auto;
 }
+.learn-source-notes-slot {
+  flex: 0 0 44px;
+  inline-size: 44px;
+  block-size: 44px;
+}
 .learn-reader-header > [data-size="icon"],
-.learn-bookmark-button {
+.learn-bookmark-button,
+.learn-source-notes-slot > button {
   inline-size: 44px;
   min-inline-size: 44px;
   block-size: 44px;
@@ -431,6 +532,51 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   margin-inline-start: auto;
 }
 .learn-sidebar {
+  display: none;
+}
+.learn-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+.learn-destinations > button {
+  flex: 1 1 auto;
+  white-space: normal;
+}
+.learn-page-continuation {
+  margin-block: 0.75rem;
+  color: var(--muted-foreground);
+  font: 500 0.875rem / 1.7 var(--font-ui-arabic);
+}
+.learn-sidebar-controls {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-end: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+.learn-sidebar-panel .learn-contents-tabs {
+  margin-inline-end: 52px;
+  min-block-size: 44px;
+}
+.learn-sidebar-controls button {
+  inline-size: 44px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  border-radius: 14px;
+}
+.learn-sidebar-controls svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.learn-sidebar-panel {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.learn-sidebar-panel[hidden] {
   display: none;
 }
 .learn-contents {
@@ -596,33 +742,116 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   overflow-wrap: break-word;
   text-align: start;
 }
+.learn-continuous-book > .learn-prose,
+.learn-paged-book > .learn-prose {
+  display: flow-root;
+}
+.learn-continuous-book > .learn-prose + .learn-prose {
+  margin-block-start: 0;
+}
+.learn-page-boundary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1rem;
+  color: var(--muted-foreground);
+  font: 500 0.8125rem / 1.7 var(--font-ui-arabic);
+}
+.learn-page-boundary::before,
+.learn-page-boundary::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid var(--border-control);
+}
+.learn-page-boundary > span {
+  flex: 0 1 auto;
+}
+.learn-prose .learn-panel:has(> [data-item-number]),
+.learn-prose > section:has(> [data-item-number]) {
+  display: flow-root;
+}
+.learn-prose .learn-panel > [data-item-number],
+.learn-prose > section > [data-item-number]:not([hidden]) {
+  float: inline-start;
+  margin-block: 0.625rem 0;
+  margin-inline: 0 0.625rem;
+}
+.learn-prose [data-item-number] .learn-number {
+  margin: 0;
+}
+.learn-continuous-book .learn-prose > div > .learn-panel:first-of-type {
+  margin-block-start: 0;
+}
+.learn-continuous-book .learn-prose > div > .learn-panel:last-of-type {
+  margin-block-end: 0;
+}
+.learn-continuous-book .learn-prose:has(+ [data-source-continuation]) .learn-panel:last-of-type .learn-text {
+  margin-block-end: 0;
+}
+.learn-continuous-book .learn-prose[data-source-continuation] .learn-panel:first-of-type .learn-text {
+  margin-block-start: 0;
+}
+.learn-continuous-book
+  .learn-prose[lang="en"]:has(+ [data-source-continuation])
+  > section:last-of-type
+  > p:last-of-type {
+  margin-block-end: 0;
+}
+.learn-continuous-book
+  .learn-prose[lang="en"][data-source-continuation]
+  > section:first-of-type
+  > p:not(.learn-metadata):first-of-type,
+.learn-continuous-book .learn-prose[lang="en"][data-source-continuation] > section:first-of-type > .learn-metadata + p {
+  margin-block-start: 0;
+}
+.learn-prose .learn-metadata[hidden] {
+  display: none;
+}
 .learn-prose[data-text-size="small"] {
   font-size: 1rem;
 }
 .learn-prose[data-text-size="large"] {
   font-size: 1.375rem;
 }
-.learn-prose h2,
-.learn-prose h3,
-.learn-prose h4 {
+.learn-prose :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-ui-arabic);
-  font-size: 1.1em;
   font-weight: 700;
-  line-height: 1.8;
-  margin-block: 1.75rem 1rem;
+  line-height: 1.65;
+  margin-block: 1.25rem 0.5rem;
   text-wrap: balance;
+  break-after: avoid;
+  break-inside: avoid;
+}
+.learn-prose :is(h1, h2) {
+  font-size: 1.2em;
+}
+.learn-prose h3 {
+  font-size: 1.08em;
+}
+.learn-prose :is(h4, h5, h6) {
+  font-size: 1em;
+}
+.learn-prose :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, div, section) {
+  margin-block-start: 0;
+}
+.learn-prose > style + :is(h1, h2, h3, div),
+.learn-prose > style + div > :first-child {
+  margin-block-start: 0;
 }
 .learn-prose p,
 .learn-prose ul,
 .learn-prose ol {
-  margin-block: 0.75rem;
+  margin-block: 0.625rem;
+  orphans: 3;
+  widows: 3;
 }
 .book-section-ornament {
-  display: block;
-  inline-size: 6rem;
+  display: inline-block;
+  inline-size: 2.25rem;
   max-inline-size: 100%;
   block-size: auto;
-  margin-block-end: 0.5rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
   color: var(--primary);
   fill: none;
   stroke: currentColor;
@@ -648,7 +877,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 }
 .learn-prose .learn-panel {
   padding: clamp(0.75rem, 2.5vw, 1.5rem);
-  margin-block: 1.5rem;
+  margin-block: 1rem;
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   background: var(--card);
@@ -661,7 +890,7 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 }
 .learn-prose .learn-panel:not(a) + .learn-panel:not(a) {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 1.5rem;
+  padding-block-start: 1rem;
 }
 .learn-prose .learn-panel .learn-panel {
   margin-block: 0;
@@ -675,12 +904,71 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
 .learn-prose .learn-meta {
   color: var(--muted-foreground);
   font-family: var(--font-ui-arabic);
-  font-size: 0.8em;
+  font-size: clamp(0.8125rem, 0.75em, 1rem);
+  line-height: 1.75;
+  margin-block: 0.375rem 0;
+  padding-block-start: 0;
+}
+.learn-inline-reference {
+  color: var(--muted-foreground);
+  font-size: 0.75em;
+  line-height: 1.7;
+  white-space: normal;
+}
+.learn-endnote-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  margin-inline-start: 0.25rem;
+  padding-inline: 0.25rem;
+  color: var(--primary);
+  border-radius: 0.375rem;
+  font-size: 0.75em;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+.learn-endnote-marker:focus-visible,
+.learn-endnotes li:focus {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.learn-endnotes {
+  margin-block-start: 1.5rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1rem;
+  font-family: var(--font-ui-arabic);
+  font-size: 0.875rem;
   line-height: 1.9;
-  padding-block-start: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.learn-endnotes h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-block-end: 0.75rem;
+}
+.learn-endnotes ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.learn-endnotes li {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  border-block-start: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+.learn-endnotes h3 {
+  font-weight: 700;
+  margin-block-end: 0.375rem;
+}
+.learn-endnotes .learn-source-link {
+  margin-inline-end: 1rem;
 }
 .learn-prose .learn-metadata {
-  margin-block-end: 0.75rem;
+  margin-block-end: 0.375rem;
   font-size: 0.85em;
 }
 .learn-prose .learn-text {
@@ -704,6 +992,9 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
+}
+.learn-prose .learn-metadata .learn-metadata {
+  margin: 0;
 }
 .learn-prose .learn-number {
   display: inline-block;
@@ -778,7 +1069,7 @@ html[data-app-material-resolved="glass"] .learn-cover-copy {
   font-size: 0.85em;
 }
 .learn-prose:is([data-book="al-mukhtar"], [data-book="al-wird-an-nabawi"]) h2:not(.learn-title) {
-  padding-block-end: 0.75rem;
+  padding-block-end: 0.375rem;
   border-block-end: 1px solid var(--border);
 }
 .learn-prose[lang="en"] {
@@ -905,7 +1196,7 @@ html[data-app-material-resolved="glass"] .learn-cover-copy {
     justify-self: center;
   }
   .learn-reader-location {
-    flex-direction: column;
+    flex-direction: row;
   }
 }
 .learn-prose .learn-quran,
@@ -1075,12 +1366,16 @@ html[data-app-material-resolved="glass"] .learn-cover-copy {
 }
 @media (min-width: 75rem) {
   .learn-sidebar {
+    position: relative;
     display: flex;
     flex-direction: column;
     flex: 0 0 18rem;
     min-inline-size: 0;
     border-inline-end: 1px solid var(--border);
     background: var(--card);
+  }
+  .learn-sidebar[data-collapsed] {
+    flex-basis: 60px;
   }
 }
 @media (forced-colors: active) {
@@ -1096,6 +1391,11 @@ html[data-app-material-resolved="glass"] .learn-cover-copy {
   }
 }
 @media (max-width: 40rem) {
+  .learn-turn {
+    inline-size: 44px;
+    padding: 0;
+    align-self: center;
+  }
   .learn-compact-action {
     inline-size: 44px;
     min-inline-size: 44px;

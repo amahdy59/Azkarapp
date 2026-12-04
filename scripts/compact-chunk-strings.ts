@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { compactStringFragments } from "./compact-string-fragments";
 import { Buffer } from "node:buffer";
 import { transformWithEsbuild, type Plugin } from "vite";
 
@@ -33,7 +34,7 @@ export function compactChunkStrings(code: string): string | undefined {
       // Directives must remain literal expression statements in their scope.
       if (!key && !module && !ts.isExpressionStatement(parent)) {
         const literal = node.getText(source);
-        if (literal.length >= 8) {
+        if (literal.length >= 4) {
           const occurrences = candidates.get(literal) ?? [];
           occurrences.push(node);
           candidates.set(literal, occurrences);
@@ -53,8 +54,11 @@ export function compactChunkStrings(code: string): string | undefined {
     do name = `$${(next++).toString(36)}`;
     while (identifiers.has(name));
     // Count UTF-8 bytes, including the declaration and every replacement.
-    if ((nodes.length - 1) * Buffer.byteLength(literal) <= nodes.length * (name.length + 4) + name.length + 24)
-      continue;
+    // Minification normally shortens the getter name, so consider its best
+    // case (one identifier plus two parentheses) before rejecting frequent UI
+    // labels. The plugin compares the actual final UTF-8 bytes below and
+    // discards the candidate if real name allocation does not save space.
+    if ((nodes.length - 1) * Buffer.byteLength(literal) <= nodes.length * 3 + 21) continue;
     // Hoisted literal getters remain usable when an import cycle calls an
     // exported function before this module body runs. A const pool adds a TDZ.
     declarations.push(`function ${name}(){return ${literal}}`);
@@ -86,7 +90,8 @@ export function compactChunkStringsPlugin(): Plugin {
       handler(code, _chunk, options) {
         // Keep source maps authoritative for diagnostic builds.
         if (options.sourcemap) return;
-        const compacted = compactChunkStrings(code);
+        const fragments = compactStringFragments(code);
+        const compacted = compactChunkStrings(fragments ?? code) ?? fragments;
         if (!compacted) return;
         return transformWithEsbuild(compacted, "chunk.js", {
           minify: true,
@@ -94,7 +99,9 @@ export function compactChunkStringsPlugin(): Plugin {
           target: "es2020",
           legalComments: "inline",
           sourcemap: false,
-        }).then((result) => ({ code: result.code, map: null }));
+        }).then((result) =>
+          Buffer.byteLength(result.code) < Buffer.byteLength(code) ? { code: result.code, map: null } : undefined,
+        );
       },
     },
   };

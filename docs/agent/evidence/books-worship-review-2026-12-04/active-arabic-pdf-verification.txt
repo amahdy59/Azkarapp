@@ -1,0 +1,12 @@
+{"resourceId": "al-mukhtar", "theme": "light", "pages": 116, "correctedReadings": 166, "sourceUrls": 98, "sha256": "d78d628e4a25fb6da74d9e0f5165ae1be113c86ceeaa39e4ec2f13aa8fdc2b75"}
+{"resourceId": "al-mukhtar", "theme": "dark", "pages": 116, "correctedReadings": 166, "sourceUrls": 98, "sha256": "2a42c4ef1ac717526b94d0a1206c852c5f12a14e5d46e89f84869e25c9b23610"}
+{"resourceId": "al-mukhtar", "theme": "navy", "pages": 116, "correctedReadings": 166, "sourceUrls": 98, "sha256": "f21fa4093125b357d9c56f1a325b92676d3e5ac5236cc7c9b2fd8cf11e2adffb"}
+{"resourceId": "dalil-al-mutamir", "theme": "light", "pages": 27, "correctedReadings": 4, "sourceUrls": 3, "sha256": "825fb7bb4a16e96df1d809fc49da93e70d0289735e3b680afe1576725c1f9161"}
+{"resourceId": "dalil-al-mutamir", "theme": "dark", "pages": 27, "correctedReadings": 4, "sourceUrls": 3, "sha256": "74cd14d3cf476e056eb5aedeea26b2f7ce008895ef28b0d15382229c64cd5853"}
+{"resourceId": "dalil-al-mutamir", "theme": "navy", "pages": 27, "correctedReadings": 4, "sourceUrls": 3, "sha256": "305fa9d2b13e28035921c1d4ec564ca20fe2b30c95f6933b1c1e094d8e432f68"}
+{"resourceId": "al-wird-an-nabawi", "theme": "light", "pages": 143, "correctedReadings": 26, "sourceUrls": 30, "sha256": "a265d6cde90b1dbead6d5fa88f6e1fed4ef59f1376608dfad375f996064d170c"}
+{"resourceId": "al-wird-an-nabawi", "theme": "dark", "pages": 143, "correctedReadings": 26, "sourceUrls": 30, "sha256": "259331fbf94925108dfedcbcd84f97fa8f7e486a781eaa67d32420d20f4eaba2"}
+{"resourceId": "al-wird-an-nabawi", "theme": "navy", "pages": 143, "correctedReadings": 26, "sourceUrls": 30, "sha256": "eed2841296d38b704168e1f8b3884b716850e7994f4f046433ce30d38da2ea75"}
+{"resourceId": "dalil-al-mutamir-full", "theme": "light", "pages": 219, "correctedReadings": 56, "sourceUrls": 42, "sha256": "dce06f91c123078be9aed0ce66a360503e18b173f98abd54be789234f293d7c7"}
+{"resourceId": "dalil-al-mutamir-full", "theme": "dark", "pages": 219, "correctedReadings": 56, "sourceUrls": 42, "sha256": "8f59737470fab1f9bc2a38c7b288d1edee36bce104a9fe8aea5724696759672a"}
+{"resourceId": "dalil-al-mutamir-full", "theme": "navy", "pages": 219, "correctedReadings": 56, "sourceUrls": 42, "sha256": "448ea0c359043cf18e8762f0dadf1a9902f092d3cfe2751342e64fec01cb2ca4"}

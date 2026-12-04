@@ -474,7 +474,7 @@
       "practice": {
         "question": {
           "ar": "لبست بعد وضوء الساعة الثامنة، وأول مسح بعد حدث كان العاشرة. ما نقطة بدء المدة في هذا المسار؟",
-          "en": "You put them on after wudu at8; the first wipe after hadath was10. Which starts this course’s clock?"
+          "en": "You put them on after wudu at 8; the first wipe after hadath was 10. Which starts this course’s clock?"
         },
         "answer": {
           "ar": "العاشرة؛ هذا اختيار ابن باز المسمى في الدرس.",
@@ -850,7 +850,7 @@
             "ar": "أنصاف الليل الشرعية تحسب من الغروب إلى الفجر، لا من الساعة الثانية عشرة دائمًا. اختلاف بداية العصر، والتقاويم في العروض العالية، وتعذر تحديد القبلة، تحتاج تعليمًا منسوبًا؛ أعرض ضبط الحساب بوصفه حسابًا.",
             "en": "Religious midnight is calculated between sunset and dawn; it is not always 00:00. Asr-start differences, high-latitude timetables and inability to determine qibla require attributed guidance; present calculation settings as calculations."
           },
-          "sources": ["muslim:612d"]
+          "sources": ["muslim:612d", "ibnbaz:night-midpoint"]
         }
       ],
       "fiqh": {
@@ -860,7 +860,7 @@
       "practice": {
         "question": {
           "ar": "هل منتصف الليل في الحديث يعني دائمًا ١٢:٠٠؟",
-          "en": "Does the report’s middle of the night always mean12:00?"
+          "en": "Does the report’s middle of the night always mean 12:00?"
         },
         "answer": {
           "ar": "لا؛ أتعلم حسابه من الغروب إلى الفجر.",
@@ -1653,7 +1653,8 @@
         "say-in-prayer-tashahhud",
         "say-in-prayer-ibrahimiyyah",
         "say-in-prayer-before-salam-refuge",
-        "say-salam"
+        "say-salam",
+        "interim-abudawud-832"
       ]
     },
     {
@@ -2433,7 +2434,7 @@
         },
         "ordered": true
       },
-      "recitations": []
+      "recitations": ["quran-1", "interim-abudawud-832"]
     },
     {
       "id": "A-08",
@@ -2700,6 +2701,19 @@
       "meaningEn": "O Allah, forgive him, have mercy on him, grant him well-being and pardon him. Honour his reception, widen his entrance, wash him with water, snow and hail, and cleanse him of sins as You cleanse a white garment of dirt. Give him a home, family and spouse better than his former ones; admit him to Paradise and protect him from the punishment of the grave, or the punishment of the Fire. The final “or” is retained from this selected route.",
       "sourceIds": ["muslim:963a"],
       "audioClipId": null
+    },
+    {
+      "id": "interim-abudawud-832",
+      "title": { "ar": "ذكر مؤقت للعاجز عن قراءة القرآن", "en": "Interim remembrance while learning Quran" },
+      "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلاَ إِلَهَ إِلاَّ اللَّهُ وَاللَّهُ أَكْبَرُ وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+      "meaningEn": "Glory be to Allah, praise belongs to Allah, there is no deity except Allah, Allah is the Greatest, and there is no might or strength except through Allah.",
+      "sourceIds": ["abudawud:832"],
+      "audioClipId": null,
+      "context": {
+        "ar": "لمن لم يستطع قراءة شيء من القرآن بعدُ، مع إرشاد المعلّم والاستمرار في التعلّم؛ ليس بديلًا دائمًا للقادر على التعلّم.",
+        "en": "For someone not yet able to recite any Quran, with a teacher’s guidance while continuing to learn; not a permanent substitute for an able learner."
+      },
+      "assessment": { "ar": "حسن — الألباني", "en": "Hasan — al-Albani" }
     }
   ],
   "sources": [
@@ -3010,6 +3024,11 @@
       "url": "https://binbaz.org.sa/fatwas/4022/بيان-كيفية-الوضوء-والصلاة",
       "title": "ابن باز: بيان كيفية الوضوء والصلاة"
     },
-    { "id": "q112", "url": "https://quran.com/112", "title": "الإخلاص / Al-Ikhlas 112:1–4" }
+    { "id": "q112", "url": "https://quran.com/112", "title": "الإخلاص / Al-Ikhlas 112:1–4" },
+    {
+      "id": "ibnbaz:night-midpoint",
+      "url": "https://binbaz.org.sa/audios/239/06-من-حديث-انكسرت-احدى-زندي-فسالت-رسول-الله-ﷺ-فامرني-ان-امسح-على-الجباىر",
+      "title": "حساب نصف الليل ووقت الاختيار والضرورة"
+    }
   ]
 }

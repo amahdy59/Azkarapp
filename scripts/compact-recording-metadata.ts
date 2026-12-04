@@ -30,11 +30,15 @@ export function compactRecordingMetadata(): Plugin {
     apply: "build",
     enforce: "post",
     transform(code, id) {
-      if (
-        !id.replaceAll("\\", "/").endsWith("/src/app/audio/additionalAudio.data.json") ||
-        !code.includes("export default")
-      )
-        return;
+      const files = [
+        "/src/app/audio/additionalAudio.data.json",
+        "/src/app/learning/worshipCurriculum.runtime.json",
+        "/src/app/learning/worshipContent.json",
+        "/src/app/learning/readerArtwork.json",
+        "/src/app/content/reviewedCollectionCitations.json",
+        "/src/app/content/homeReminderFallbacks.json",
+      ];
+      if (!files.some((file) => id.replaceAll("\\", "/").endsWith(file)) || !code.includes("export default")) return;
       return { code: recordingMetadataCode(JSON.parse(readFileSync(id, "utf8"))), map: null };
     },
   };

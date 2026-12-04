@@ -92,8 +92,13 @@ for (const variant of [
       await expect(content).toBeVisible();
       await expect(page.locator("[data-reading-target]")).toHaveCount(0);
       await expect
-        .poll(() => page.locator(".learn-reading-scroll").evaluate((element) => element.scrollTop))
-        .toBeLessThan(80);
+        .poll(() =>
+          content.evaluate((element) => {
+            const region = element.closest(".learn-reading-scroll")!.getBoundingClientRect();
+            return Math.abs(element.getBoundingClientRect().top - region.top);
+          }),
+        )
+        .toBeLessThan(20);
       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
       await expect(content).toHaveAttribute("data-book-page", "cover");

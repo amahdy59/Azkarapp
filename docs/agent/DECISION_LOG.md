@@ -1,3 +1,7 @@
+## Book release scope — 2026-12-04
+
+The owner authorizes applying the complete book and worship review. The release is prepared in `codex/books-worship-release` from current main, with only book/worship changes and their verified dependencies. Separate local-only Tafsir, ayah, audio and persistence work in the shared checkout is excluded. Complete full-Umrah Arabic/English availability follows the existing owner publication decision; other review-only editions and the comprehensive worship course remain gated. Exact-commit local, CI and Pages gates remain mandatory.
+
 ## Release all pending changes — 2026-12-03
 
 The owner requests checking further improvements and pushing all changes, with material missing implementation reported before pushing. This authorizes the intact main-branch release cycle and supersedes earlier local-only push holds. Preserve unfinished curriculum/media review gates and independent device acceptance. Referenced publication/audit assets ship; unreferenced intermediate exports remain locally archived under ignored output. The integrated quality and deployment results must be fresh and recorded.

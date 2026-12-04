@@ -21,9 +21,21 @@ describe("Arabic PDF and digital-reader correction parity", () => {
   it("delegates bidi formatting to RTL HTML without changing any letter, vowel or punctuation", () => {
     const text = "وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ\u200f.\u200f الْحَمْدُ لِلَّهِ،";
     expect(publicationReadingText(text)).toBe("وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ. الْحَمْدُ لِلَّهِ،");
+    expect(publicationReadingText("اللهم \u200cخير \u200cالمسألة")).toBe("اللهم خير المسألة");
+    expect(publicationReadingText("دا\u200cخل")).toBe("دا\u200cخل");
     const clean = publicationReadingText(text);
     expect(publicationReadingRuns(clean).join("")).toBe(clean);
     expect(publicationReadingRuns(clean)).toEqual(["وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ.", " الْحَمْدُ لِلَّهِ،"]);
+    const numbered = "أورده الضياء ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس،";
+    expect(publicationReadingRuns(numbered)).toEqual([
+      "أورده الضياء ",
+      "١٢٨",
+      " (",
+      "٤٠٠١",
+      " بالترقيم المتصل)",
+      " من طريق ابن عنبسة عن ابن عباس،",
+    ]);
+    expect(publicationReadingRuns(numbered).join("")).toBe(numbered);
   });
   it("publishes the verified PDF set without changing its reading-pack identity", () => {
     const manifest = JSON.parse(fs.readFileSync(correctedPdfManifestPath));
@@ -49,6 +61,10 @@ describe("Arabic PDF and digital-reader correction parity", () => {
   it.each(arabicPdfResources())("includes the complete atomic readings and references for $id", async (resource) => {
     const result = await correctedArabicDocument(resource);
     const document = new JSDOM(result.html).window.document;
+    // Inline-block edges otherwise discard the original spaces around isolated
+    // reference numbers, joining Arabic words visually despite intact DOM text.
+    for (const run of document.querySelectorAll(".source-corrected-reading > bdi"))
+      expect(run.style.whiteSpace).toBe("pre-wrap");
     const original = JSON.parse(gunzipSync(fs.readFileSync(`docs/learning/assets/${resource.pack.path}`)));
     const snapshot = JSON.stringify(original);
     const { applyLearningReadingCorrections } = loadTypeScriptModule("src/app/learning/readingCorrections.ts");
@@ -98,7 +114,8 @@ describe("Arabic PDF and digital-reader correction parity", () => {
     const travel = document.querySelector('.page[data-source-page="125"] aside.source-note-repeat');
     expect(travel.nextElementSibling.textContent).toContain("قَالَ ابْنُ جُرَيْجٍ");
     const repentance = document.querySelector('.page[data-source-page="32"] aside.source-note-repeat');
-    expect(repentance.nextElementSibling.textContent).toContain("فَالْوِرْدُ النَّبَوِيُّ");
+    expect(repentance.nextElementSibling.textContent).toContain("ويقترح المصنف");
+    expect(repentance.nextElementSibling.textContent).toContain("لا سرد جميع هذه الصيغ في لفظ روايتي مسلم");
     expect(repentance.parentElement.lastElementChild.textContent).toContain("رَبِّ");
   });
 

@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-04",
+  "independentAcceptance": false,
+  "changes": [
+    {
+      "file": "docs/learning/audit/current-book-reference-review-2026-12-04.json",
+      "revision": {
+        "previousFile": "docs/learning/audit/current-book-reference-review-2026-12-01.json",
+        "previousSha256": "d5fefdb8004ccd1bbb27cc386ffe3302f88946a603465d27eda8e0fd6b0c61e8",
+        "method": "Carry forward unchanged scoped dispositions and independently checked source fingerprints. Re-read four changed Wird pages against the already recorded bilingual editorial pass and its exact current Arabic hashes. This is a dated input reconciliation, not exhaustive or independent religious acceptance.",
+        "changedTargets": [
+          {
+            "check": "wird-post-prayer-distinct-counts",
+            "sourcePage": 96,
+            "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+            "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          }
+        ],
+        "changedInputs": [
+          {
+            "file": "docs/learning/audit/current-reading-audit-2026-12-04.json",
+            "beforeSha256": "3677d2bdbab7bd00962f506f27aa26873f5adf1f5c9ddcc02d0d585d054c8c55",
+            "afterSha256": "ca43bbf0592b6ca1beff91e01ac440e8a62ab937c775b8c9d7698a46cdf99e02"
+          },
+          {
+            "file": "src/app/learning/sourceNotes.json",
+            "beforeSha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+            "afterSha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+          },
+          {
+            "file": "src/app/learning/readingCorrections.json",
+            "beforeSha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+            "afterSha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+          },
+          {
+            "file": "docs/learning/source-editions/english-reading-corrections.json",
+            "beforeSha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+            "afterSha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
+          },
+          {
+            "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+            "beforeSha256": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd",
+            "afterSha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+          },
+          {
+            "file": "docs/learning/source-editions/english-source-export-manifest.json",
+            "beforeSha256": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f",
+            "afterSha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+          },
+          {
+            "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+            "beforeSha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+            "afterSha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/learning/audit/wird-reading-review-2026-12-04.json",
+      "revision": {
+        "previousFile": "docs/learning/audit/wird-reading-review-2026-12-02.json",
+        "previousSha256": "873c3f0033569f722d8294d42afd94fd247b3d1e707db72e83b6c5a5f9160254",
+        "method": "Carry forward unchanged scoped dispositions and independently checked source fingerprints. Re-read four changed Wird pages against the already recorded bilingual editorial pass and its exact current Arabic hashes. This is a dated input reconciliation, not exhaustive or independent religious acceptance.",
+        "changedTargets": [
+          {
+            "check": "thanksgiving-routes",
+            "sourcePage": 23,
+            "beforeSha256": "0f4fe6480f78929f569b024217577dac81827101b1bf9ee74fa59e633633b8d9",
+            "afterSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          },
+          {
+            "check": "three-praises",
+            "sourcePage": 23,
+            "beforeSha256": "0f4fe6480f78929f569b024217577dac81827101b1bf9ee74fa59e633633b8d9",
+            "afterSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          },
+          {
+            "check": "post-prayer-33-33-34",
+            "sourcePage": 96,
+            "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+            "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          },
+          {
+            "check": "post-prayer-four-25",
+            "sourcePage": 96,
+            "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+            "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          },
+          {
+            "check": "post-prayer-ten",
+            "sourcePage": 96,
+            "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+            "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          },
+          {
+            "check": "funeral-servant",
+            "sourcePage": 130,
+            "beforeSha256": "946c890dd6be4b841f35790f839ba1cbafdabc582ace82c575483ef21f1454a7",
+            "afterSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          },
+          {
+            "check": "quotation-closures",
+            "sourcePage": 32,
+            "beforeSha256": "8bd3258e313ce2c15e00dcb555dd3aa300a650ed6f46b1c383737c8755ca8b12",
+            "afterSha256": "8ffafcceee501f2f736461959bbf02d3306dc763c2e1dbc4fb1528a3d8a54a18",
+            "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+          }
+        ],
+        "changedInputs": [
+          {
+            "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+            "beforeSha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+            "afterSha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+          },
+          {
+            "file": "src/app/learning/readingCorrections.json",
+            "beforeSha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+            "afterSha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+          },
+          {
+            "file": "src/app/learning/sourceNotes.json",
+            "beforeSha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+            "afterSha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+          },
+          {
+            "file": "docs/learning/source-editions/english-reading-corrections.json",
+            "beforeSha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+            "afterSha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
+          },
+          {
+            "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+            "beforeSha256": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd",
+            "afterSha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+          },
+          {
+            "file": "docs/learning/source-editions/english-source-export-manifest.json",
+            "beforeSha256": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f",
+            "afterSha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+          }
+        ]
+      }
+    },
+    {
+      "file": "docs/learning/audit/mukhtar-numbered-reading-review-2026-12-04.json",
+      "revision": {
+        "previousFile": "docs/learning/audit/mukhtar-numbered-reading-review-2026-12-02.json",
+        "previousSha256": "8f8623940ddcb08e9a1d5d3e4cb43ec0cc574ec63c94f77ddda5e14b7cd28431",
+        "method": "Carry forward unchanged scoped dispositions and independently checked source fingerprints. Re-read four changed Wird pages against the already recorded bilingual editorial pass and its exact current Arabic hashes. This is a dated input reconciliation, not exhaustive or independent religious acceptance.",
+        "changedTargets": [],
+        "changedInputs": [
+          {
+            "file": "src/app/learning/readingCorrections.json",
+            "beforeSha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+            "afterSha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+          },
+          {
+            "file": "src/app/learning/sourceNotes.json",
+            "beforeSha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+            "afterSha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+          },
+          {
+            "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+            "beforeSha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+            "afterSha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+          }
+        ]
+      }
+    }
+  ]
+}

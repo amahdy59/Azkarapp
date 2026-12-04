@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 import { format, resolveConfig } from "prettier";
 import { normalizePrimaryWords } from "./compare-book-primary-passages.mjs";
 
-export const currentReadingAuditPath = "docs/learning/audit/current-reading-audit-2026-11-30.json";
+export const currentReadingAuditPath = "docs/learning/audit/current-reading-audit-2026-12-04.json";
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const text = (node) => (typeof node === "string" ? node : node.children.map(text).join(""));
@@ -157,7 +157,7 @@ export function buildCurrentReadingAudit() {
   });
   return {
     schema: 1,
-    date: "2026-11-30",
+    date: "2026-12-04",
     status: "current-reader-wording-inventory-semantic-audit-open",
     method:
       "Checksum-verify each current Arabic/English pack, validate every correction target before projecting any edit, then inventory semantic reading paragraphs and complete normalized primary matches. The historical source-wording comparison remains separate. Matching ignores vowels/punctuation and cannot accept attribution, grades, repetition, benefits, fiqh, complete translation or independent review. Cross-page quotations, unbracketed claims, captions and short excerpts still need semantic inspection; no match does not mean inauthentic. English is inventoried but never compared as if it were Arabic.",

@@ -3,36 +3,36 @@
     "id": "al-mukhtar",
     "title": "Selected Authentic Supplications",
     "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
-    "pack": ["53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd", 38410, "bin"],
+    "pack": ["8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4", 38559, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["d70ff0eb3c58b5f3f5deda070fd5628c6daf001b52129e4d81e824c2d703a8f2", 1057383, "pdf"],
-      "dark": ["266d5488f761a3ce80573dfad084f22f8a58fea8cd74f754a970cc1974ae960d", 1059671, "pdf"],
-      "navy": ["cde701d5e2b553ace8a436ad0a2fd63a08b5aa9094be5e7ca1a3200ae7fad283", 1058190, "pdf"]
+      "light": ["1614a0c6b3bae352ba39835c3f6fa3105c6445411102d285ac679fe0b2c20106", 1344886, "pdf"],
+      "dark": ["01768222bf6d6f7037a5b579b2d43d5d3fa14c9cbc48f26a1842296eabfdcc8f", 1348101, "pdf"],
+      "navy": ["171594b690603246b7d4c954d76564b90e81bc5e2e289df8d6ffc82f23fbad74", 1345932, "pdf"]
     }
   },
   {
     "id": "al-wird-an-nabawi",
     "title": "The Prophetic Wird",
     "author": "Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz",
-    "pack": ["019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6", 48559, "bin"],
+    "pack": ["8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c", 49465, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["990d102c2a5c9c8031be2910e1a2c2ca3e8446ff4c31a112b4f41a9e4d43d8b3", 1229754, "pdf"],
-      "dark": ["2bca10212171b8f88094525c393c4e92078ddce27323a7927805ffda09e9a96b", 1232800, "pdf"],
-      "navy": ["bc8ad9fdfc5a4077e6d65df94ab822b475b6ba515f327d23e01fcdc67f99ce3e", 1230877, "pdf"]
+      "light": ["1ed3e1ff7c5bd8846d0584ec36f43dfd12316100f4b6d51029601c1d6d5f1d39", 1293015, "pdf"],
+      "dark": ["8f4b9d0bc59b75e32023643c1bebe3cfabdac488740f5d6a3a5caedc2cd2425d", 1296209, "pdf"],
+      "navy": ["871eae4aacea5802c5b669e22d021c0db4bab666d3249d924e292eb67a61f57d", 1294169, "pdf"]
     }
   },
   {
     "id": "dalil-al-mutamir-full",
     "title": "The Umrah Guide — Full Original",
     "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
-    "pack": ["e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a", 91039, "bin"],
+    "pack": ["f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25", 91328, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["f4708f23fd55d80f1007d56b5846fe72f7c8a2b88994895508ba9fadad9e4e72", 11220546, "pdf"],
-      "dark": ["53ded9ef842783da40ae9127ac9c02d61008bac8dca2e34f8f846ac0969e4776", 11224659, "pdf"],
-      "navy": ["3ae2226981f2a9fad9748dda78e41f85f2c2a6c0a210e13bee4106a4a5487a23", 11222189, "pdf"]
+      "light": ["38a5c6e3b8ac2bd09e0602902e89938c662c6c854179196627492e441839099c", 11333906, "pdf"],
+      "dark": ["96d82647575c7d94340be8961d9363c933f6ea7db62938d366b0e45e3a60a543", 11338376, "pdf"],
+      "navy": ["bd86beb2c39b050df798b03fb628154834b34692c45fe5566efbbf9fac5edda8", 11335669, "pdf"]
     }
   }
 ]

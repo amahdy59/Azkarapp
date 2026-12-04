@@ -32,7 +32,7 @@ describe("comprehensive curriculum publication preparation", () => {
       lessons: expect.any(Array),
       steps: 139,
       diagrams: 35,
-      recitationCards: 17,
+      recitationCards: 18,
       visualLessons: 37,
       visualConceptPanels: 74,
       contextIllustrations: 6,
@@ -61,7 +61,7 @@ describe("comprehensive curriculum publication preparation", () => {
     expect(doc.querySelectorAll("#books [data-wird-source-check]")).toHaveLength(39);
     const wrongTarget = globalThis.structuredClone(packet.books.directReferenceReview);
     wrongTarget.checks[0].targets[0].currentUnitTextSha256 = "changed";
-    const reading = JSON.parse(fs.readFileSync("docs/learning/audit/current-reading-audit-2026-11-30.json"));
+    const reading = JSON.parse(fs.readFileSync("docs/learning/audit/current-reading-audit-2026-12-04.json"));
     const notes = JSON.parse(fs.readFileSync("src/app/learning/sourceNotes.json"));
     expect(() => assertDirectReferenceReview(wrongTarget, reading, notes)).toThrow(/target/);
     const wrongPrimary = globalThis.structuredClone(packet.books.directReferenceReview);

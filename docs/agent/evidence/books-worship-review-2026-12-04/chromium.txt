@@ -1,0 +1,115 @@
+$ playwright test "e2e/learning-library.spec.ts" "e2e/worship-curriculum.spec.ts" "e2e/book-navigation-targets.spec.ts" "--project=desktop-chromium" "--grep" "offline reopening|saved books reopen|first offline course|book passage navigation" "--workers=2"
+
+Running 8 tests using 2 workers
+
+(node:51348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 (18.5s)
+(node:42816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 (19.5s)
+(node:13704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-320 (5.2s)
+  ok 4 [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-320 (5.4s)
+  ok 6 [desktop-chromium] › e2e\learning-library.spec.ts:227:1 › @cross-browser English offline reopening and removal preserve the saved Arabic edition (5.7s)
+  ok 7 [desktop-chromium] › e2e\learning-library.spec.ts:410:1 › saved books reopen offline, report eviction and retain bookmarks after removal (3.5s)
+  ok 8 [desktop-chromium] › e2e\worship-curriculum.spec.ts:158:1 › first offline course visit after installation includes every lesson and unchanged Arabic recitation (2.6s)
+  x  5 [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 (21.1s)
+
+
+  1) [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 
+    [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 
+    [desktop-chromium] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 
+  5 passed (48.7s)
+[ELIFECYCLE] Command failed with exit code 1.

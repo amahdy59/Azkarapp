@@ -1,3 +1,9 @@
+[Applied recommendations phase report](reports/BOOKS_WORSHIP_RECOMMENDATIONS_2026_12_04_REPORT.md) records the completed implementation and isolated release boundary.
+
+## Book release scope — 2026-12-04
+
+The owner authorizes applying the complete book and worship review. The release is prepared in `codex/books-worship-release` from current main, with only book/worship changes and their verified dependencies. Separate local-only Tafsir, ayah, audio and persistence work in the shared checkout is excluded. Complete full-Umrah Arabic/English availability follows the existing owner publication decision; other review-only editions and the comprehensive worship course remain gated. Exact-commit local, CI and Pages gates remain mandatory.
+
 # Agent working index
 
 ## Active phase

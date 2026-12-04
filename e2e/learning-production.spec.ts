@@ -62,6 +62,7 @@ test("ordinary production withholds unreviewed worship guides and preserves loca
   await back.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#\/learn$/);
+  await expect(page.locator(".learn-destinations")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Explore the guide · Ablution" })).toHaveCount(0);
 });
 test.beforeEach(async ({ page }) => {
@@ -113,15 +114,19 @@ test("ordinary production exposes four Arabic editions and the distinct English 
   );
   await page.goto(`${origin}/#/learn`);
   await expect(page.getByRole("article")).toHaveCount(4);
+  for (const summary of await page.locator(".learn-book-downloads summary, .learn-book-edition summary").all())
+    await summary.click();
   await expect(page.getByRole("button", { name: "Download PDF", exact: true })).toHaveCount(4);
   await expect(page.getByText(/Source verification is pending/)).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
-  await expect(page.getByRole("radio", { name: "English", exact: true })).toBeChecked();
-  await page.getByRole("radio", { name: "Arabic", exact: true }).click();
+  const adaptation = page.getByRole("article").filter({ has: page.locator("#title-dalil-al-mutamir") });
+  await expect(adaptation.getByRole("radio", { name: "English", exact: true })).toBeChecked();
+  await adaptation.getByRole("radio", { name: "Arabic", exact: true }).click();
   await expect(page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true })).toBeVisible();
   await expect(page.getByText(/covers 16 source pages/)).toBeVisible();
-  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
-  await page.getByRole("button", { name: "Continue reading", exact: true }).click();
+  await expect(adaptation.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(2);
+  await adaptation.getByRole("button", { name: "Continue reading", exact: true }).click();
   await expect(page).toHaveURL(/\/p-6$/);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
   await page.goto(`${origin}/#/settings/downloads`);
@@ -129,7 +134,7 @@ test("ordinary production exposes four Arabic editions and the distinct English 
     .locator("summary")
     .filter({ hasText: /^Books$/ })
     .click();
-  await expect(page.getByTestId("learning-downloads").getByRole("region")).toHaveCount(5);
+  await expect(page.getByTestId("learning-downloads").getByRole("region")).toHaveCount(6);
   await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
 });
 
@@ -184,6 +189,15 @@ test("all Arabic direct links load their publication and preserve bookmarks", as
     expect(saved[id].bookmarks).toEqual(records[id as keyof typeof records].bookmarks);
   }
   expect(requests.length).toBeGreaterThanOrEqual(2);
+});
+
+test("full English Umrah direct links and reloads retain their edition in ordinary production", async ({ page }) => {
+  await page.goto(`${origin}/#/learn/dalil-al-mutamir-full/p-35?lang=en`);
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
+  await page.reload();
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
 });
 
 test("an unsupported English route recovers safely without touching valid saved editions", async ({ page }) => {
@@ -293,14 +307,18 @@ test("all four Arabic cards download their exact PDF bytes and reflow at enlarge
     (item: { language: string }) => item.language === "ar",
   )) {
     const card = page.getByRole("article").filter({ has: page.locator(`#title-${resource.id}`) });
+    await card.locator(".learn-book-downloads summary").click();
     const event = page.waitForEvent("download");
     await card.getByRole("button", { name: "Download PDF", exact: true }).click();
     const download = await event;
     expect(download.suggestedFilename()).toBe(`${resource.id}-light.pdf`);
     const bytes = await readFile((await download.path())!);
+    const current = JSON.parse(await readFile("docs/learning/source-editions/umrah-current-pdfs.json", "utf8"));
+    const expected =
+      resource.id === full.id ? { sha256: current.ar.light[0], bytes: current.ar.light[1] } : resource.pdfs.light;
     expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
-    expect(bytes.length).toBe(resource.pdfs.light.bytes);
-    expect(createHash("sha256").update(bytes).digest("hex")).toBe(resource.pdfs.light.sha256);
+    expect(bytes.length).toBe(expected.bytes);
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe(expected.sha256);
     await expect(card.getByRole("status").filter({ hasText: "PDF sent" })).toBeVisible();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

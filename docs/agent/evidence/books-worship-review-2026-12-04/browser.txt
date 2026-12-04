@@ -1,0 +1,255 @@
+$ playwright test "e2e/book-paged-view.spec.ts" "e2e/book-navigation-targets.spec.ts" "e2e/book-reference-review.spec.ts" "e2e/worship-instruction-first.spec.ts" "e2e/worship-curriculum.spec.ts" "--project=desktop-firefox-smoke" "--project=mobile-webkit-smoke" "--workers=2"
+
+Running 48 tests using 2 workers
+
+(node:21896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 (36.2s)
+(node:23664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 (37.1s)
+(node:64976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-320 (18.1s)
+  ok  4 [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-320 (19.0s)
+  ok  6 [desktop-firefox-smoke] › e2e\book-paged-view.spec.ts:6:3 › @cross-browser books en default to pages and preserve explicit continuous choice (27.1s)
+  x   5 [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 (37.9s)
+(node:44760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [desktop-firefox-smoke] › e2e\book-paged-view.spec.ts:6:3 › @cross-browser books ar default to pages and preserve explicit continuous choice (22.9s)
+  ok  8 [desktop-firefox-smoke] › e2e\book-reference-review.spec.ts:9:3 › @cross-browser original reference repairs reflow in light (8.9s)
+  ok  9 [desktop-firefox-smoke] › e2e\book-reference-review.spec.ts:9:3 › @cross-browser original reference repairs reflow in dark (7.8s)
+  ok 10 [desktop-firefox-smoke] › e2e\book-reference-review.spec.ts:9:3 › @cross-browser original reference repairs reflow in navy (6.5s)
+  ok 11 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:33:1 › @cross-browser complete course navigation, self-paced practice and saved continuation retain independent records (6.7s)
+  ok 12 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:76:1 › @cross-browser enlarged course accessibility fallbacks retain readable content and source focus recovery (6.8s)
+  ok 13 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser ar 320 200% light lesson, map and protected sources reflow (6.7s)
+  ok 14 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser en 390 100% midnight lesson, map and protected sources reflow (7.6s)
+  ok 15 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser ar 768 100% dark lesson, map and protected sources reflow (7.0s)
+  ok 16 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser en 1440 100% light lesson, map and protected sources reflow (7.2s)
+  ok 17 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index en 390 100% scrolls, groups and recovers search (9.1s)
+  ok 18 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index ar 320 200% scrolls, groups and recovers search (9.2s)
+  ok 19 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index ar 768 100% scrolls, groups and recovers search (8.4s)
+  ok 20 [desktop-firefox-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index en 1440 100% scrolls, groups and recovers search (6.7s)
+  ok 21 [desktop-firefox-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first en 390 optional learning stays out of the reading flow (8.9s)
+  ok 22 [desktop-firefox-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first ar 320 optional learning stays out of the reading flow (9.2s)
+  ok 23 [desktop-firefox-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first ar 768 optional learning stays out of the reading flow (9.4s)
+  ok 24 [desktop-firefox-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first en 1440 optional learning stays out of the reading flow (10.9s)
+(node:56148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  25 [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 (29.3s)
+(node:54372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  26 [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 (34.1s)
+(node:28772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 27 [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-320 (11.2s)
+  ok 28 [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-320 (11.2s)
+  x  29 [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 (33.2s)
+(node:38920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 30 [mobile-webkit-smoke] › e2e\book-paged-view.spec.ts:6:3 › @cross-browser books en default to pages and preserve explicit continuous choice (21.5s)
+  ok 31 [mobile-webkit-smoke] › e2e\book-paged-view.spec.ts:6:3 › @cross-browser books ar default to pages and preserve explicit continuous choice (20.0s)
+  ok 32 [mobile-webkit-smoke] › e2e\book-reference-review.spec.ts:9:3 › @cross-browser original reference repairs reflow in light (3.8s)
+  ok 33 [mobile-webkit-smoke] › e2e\book-reference-review.spec.ts:9:3 › @cross-browser original reference repairs reflow in dark (3.5s)
+  ok 34 [mobile-webkit-smoke] › e2e\book-reference-review.spec.ts:9:3 › @cross-browser original reference repairs reflow in navy (8.4s)
+  ok 35 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:33:1 › @cross-browser complete course navigation, self-paced practice and saved continuation retain independent records (7.9s)
+  ok 36 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:76:1 › @cross-browser enlarged course accessibility fallbacks retain readable content and source focus recovery (2.5s)
+  ok 37 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser ar 320 200% light lesson, map and protected sources reflow (2.2s)
+  ok 38 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser en 390 100% midnight lesson, map and protected sources reflow (2.7s)
+  ok 39 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser ar 768 100% dark lesson, map and protected sources reflow (3.0s)
+  ok 40 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:117:3 › @cross-browser en 1440 100% light lesson, map and protected sources reflow (4.3s)
+  ok 41 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index en 390 100% scrolls, groups and recovers search (4.4s)
+  ok 42 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index ar 320 200% scrolls, groups and recovers search (3.5s)
+  ok 43 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index ar 768 100% scrolls, groups and recovers search (5.4s)
+  ok 44 [mobile-webkit-smoke] › e2e\worship-curriculum.spec.ts:199:3 › @cross-browser course index en 1440 100% scrolls, groups and recovers search (7.5s)
+  ok 45 [mobile-webkit-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first en 390 optional learning stays out of the reading flow (5.6s)
+  ok 46 [mobile-webkit-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first ar 320 optional learning stays out of the reading flow (4.9s)
+  ok 47 [mobile-webkit-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first ar 768 optional learning stays out of the reading flow (6.0s)
+  ok 48 [mobile-webkit-smoke] › e2e\worship-instruction-first.spec.ts:11:3 › @cross-browser instruction first en 1440 optional learning stays out of the reading flow (8.6s)
+
+
+  1) [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-desktop-firefox-smoke\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-desktop-firefox-smoke\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-desktop-firefox-smoke\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-desktop-firefox-smoke\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-desktop-firefox-smoke\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-desktop-firefox-smoke\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-desktop-firefox-smoke\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-desktop-firefox-smoke\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-desktop-firefox-smoke\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-mobile-webkit-smoke\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-mobile-webkit-smoke\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-365d4-k-passage-navigation-ar-390-mobile-webkit-smoke\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-mobile-webkit-smoke\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-mobile-webkit-smoke\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-dfb25--passage-navigation-en-1280-mobile-webkit-smoke\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 20
+    Received:   28
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+       99 |           }),
+      100 |         )
+    > 101 |         .toBeLessThan(20);
+          |          ^
+      102 |       expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
+      103 |       await page.goto(`/#/learn/${book}/p-1${ar ? "" : "?lang=en"}`);
+      104 |       await expect(content).toHaveAttribute("data-book-page", "cover");
+        at C:\Users\AhmedMahdy\OneDrive - Advansys IS\Documents\Antigravity\Azkarapp\e2e\book-navigation-targets.spec.ts:101:10
+
+    Error Context: test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-mobile-webkit-smoke\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-mobile-webkit-smoke\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\book-navigation-targets--c-3a436-k-passage-navigation-en-768-mobile-webkit-smoke\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 
+    [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 
+    [desktop-firefox-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 
+    [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation ar-390 
+    [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-1280 
+    [mobile-webkit-smoke] › e2e\book-navigation-targets.spec.ts:11:3 › @cross-browser book passage navigation en-768 
+  42 passed (7.4m)
+[ELIFECYCLE] Command failed with exit code 1.

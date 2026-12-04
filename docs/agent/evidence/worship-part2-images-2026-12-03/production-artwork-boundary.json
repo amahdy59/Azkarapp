@@ -1,0 +1,9 @@
+{
+  "build": "pnpm build:pages",
+  "curriculumReviewEnabled": false,
+  "selectedImages": 10,
+  "selectedImageHashesFoundInProduction": [],
+  "outputBytes": 12580335,
+  "outputBudgetBytes": 12582912,
+  "runtimeManifestSha256": "d6c49d094c48b8c1840147b077fca9b82af132d008ea5c6763e3cfbd7dd829b4"
+}

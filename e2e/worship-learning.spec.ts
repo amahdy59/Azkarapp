@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 
 const artwork = JSON.parse(readFileSync("src/app/learning/worshipArtwork.json", "utf8"));
+const additions = JSON.parse(readFileSync("src/app/learning/readerArtworkAdditions.json", "utf8"));
 const readerArtwork = JSON.parse(readFileSync("src/app/learning/readerArtwork.json", "utf8"));
 const imageStages = { prayer: { p02: "owner-standing", p01: "owner-raised-hands" } };
 
@@ -25,7 +26,7 @@ test("@cross-browser guide continuation, practice recovery and Back preserve boo
   await enter(page);
   await page.getByRole("button", { name: "Basic Arabic step-by-step guide · Prayer" }).click();
   await expect(page).toHaveURL(/learn\/guides\/prayer\/p00/);
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("heading", { name: "تكبيرة الإحرام", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "تكبيرة الإحرام", exact: true })).toBeVisible();
@@ -90,7 +91,7 @@ test("@cross-browser 320px enlarged Arabic, sources focus recovery and images re
   expect(axe.violations).toEqual([]);
 });
 
-test("@cross-browser actual image decoding, explicit detail view and reduced motion preserve the full image", async ({
+test("@cross-browser actual image decoding, concise image choices and reduced motion preserve the full image", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -100,23 +101,18 @@ test("@cross-browser actual image decoding, explicit detail view and reduced mot
   await expect(page.getByRole("button", { name: /^Listen/ })).toHaveCount(0);
   await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1086);
   await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalHeight)).toBe(1448);
-  await expect(page.getByRole("button", { name: "Full image", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Look at the detail", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Look at the detail", exact: true })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transform)).not.toBe("none");
+  await expect(page.getByRole("button", { name: /Full image|Look at the detail|Show all views/ })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Views for this instruction" }).getByRole("button")).toHaveCount(3);
+  await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transform)).toBe("none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transitionDuration)).toBe("0s");
-  await page.getByRole("button", { name: "Full image", exact: true }).click();
   await page.screenshot({
     path: "output/priority-teaching-review-2026-11-30/owner-standing-overview.png",
     fullPage: true,
   });
   await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transform)).toBe("none");
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Full image", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Full image|Look at the detail/ })).toHaveCount(0);
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
@@ -127,13 +123,13 @@ test("missing overview recovers without blocking the instruction or next step", 
     page.getByText("The illustration is unavailable. You can continue with the complete step text."),
   ).toBeVisible();
   await expect(page.locator(".worship-instruction")).toContainText("نضع اليد اليمنى على اليسرى");
-  await expect(page.getByRole("button", { name: "Look at the detail" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Look at the detail" })).toHaveCount(0);
   await page.unroute(/\/__learning-assets__\/[a-f0-9]{64}\.webp$/);
   await page.getByRole("button", { name: "Reload illustration" }).click();
   await expect
     .poll(() => page.getByTestId("worship-artwork").evaluate((node: HTMLImageElement) => node.naturalWidth))
     .toBe(1086);
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page).toHaveURL(/\/p03/);
 });
 
@@ -152,10 +148,7 @@ test("both authorized overviews decode at their declared dimensions and retain t
         .poll(() => image.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight]))
         .toEqual([1086, 1448]);
       await expect(image).toHaveAttribute("src", new RegExp(artwork.images[id as keyof typeof artwork.images].sha256));
-      await expect(page.getByRole("button", { name: "Full image", exact: true })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
+      await expect(page.getByRole("button", { name: /Full image|Look at the detail/ })).toHaveCount(0);
     }
   }
   expect(seen.size).toBe(2);
@@ -163,7 +156,16 @@ test("both authorized overviews decode at their declared dimensions and retain t
 
 test("all unsupported stages retain complete text without rejected or substituted images", async ({ page }) => {
   await enter(page, "#/learn/guides/wudu/w00");
-  const supported = new Set([...Object.keys(readerArtwork.stages), "p01", "p02", "p03", "p04", "p10", "p16"]);
+  const supported = new Set([
+    ...Object.keys(readerArtwork.stages),
+    ...Object.keys(additions.stages),
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p10",
+    "p16",
+  ]);
   for (const [guide, prefix, count] of [
     ["wudu", "w", 14],
     ["prayer", "p", 19],

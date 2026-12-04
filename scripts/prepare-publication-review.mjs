@@ -10,8 +10,8 @@ import { manuscriptPath, diagramPath, validateWorshipManuscript } from "./build-
 import { lessonVisualPath, loadLessonVisuals, visualAssets } from "./worship-lesson-visuals.mjs";
 
 export const curriculumPath = "docs/learning/comprehensive-curriculum.json";
-export const numberedReviewPath = "docs/learning/audit/mukhtar-numbered-reading-review-2026-12-02.json";
-export const wirdReviewPath = "docs/learning/audit/wird-reading-review-2026-12-02.json";
+export const numberedReviewPath = "docs/learning/audit/mukhtar-numbered-reading-review-2026-12-04.json";
+export const wirdReviewPath = "docs/learning/audit/wird-reading-review-2026-12-04.json";
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const escape = (value) =>
@@ -176,7 +176,7 @@ export async function buildPublicationReview() {
   const reading = buildCurrentReadingAudit();
   const originals = buildAllBookReferenceReview();
   const translations = await buildTranslationAudit();
-  const directReviewPath = "docs/learning/audit/current-book-reference-review-2026-12-01.json";
+  const directReviewPath = "docs/learning/audit/current-book-reference-review-2026-12-04.json";
   const directReview = read(directReviewPath);
   assertDirectReferenceReview(directReview, reading, read("src/app/learning/sourceNotes.json"));
   const numberedReview = read(numberedReviewPath);

@@ -7,7 +7,7 @@ import { buildBookContentAudit } from "./audit-learning-book-content.mjs";
 
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const sha = (value) => createHash("sha256").update(value).digest("hex");
-export const referenceReviewPath = "docs/learning/audit/all-books-reference-review-2026-11-29.json";
+export const referenceReviewPath = "docs/learning/audit/all-books-reference-review-2026-12-04.json";
 
 /** Coverage and provenance, never an automatic religious/content approval. */
 export function buildAllBookReferenceReview() {
@@ -104,7 +104,7 @@ export function buildAllBookReferenceReview() {
   ];
   return {
     schema: 1,
-    date: "2026-11-29",
+    date: "2026-12-04",
     completion: "incomplete-source-reconciliation-and-independent-reference-review",
     method:
       "All original PDF pages and current Arabic reading units are identified by checksum. Extraction comparison, source-image transcription, specific repairs and independent verification of cited religious references are distinct evidence; no numerical matching score grants approval.",

@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-04",
+  "scope": "exact offered PDF bytes and saved document structure, not religious or assistive-technology acceptance",
+  "independentAcceptance": false,
+  "inputs": {
+    "src/app/learning/catalogue.json": "e1067475462da282a3b164f3e4ace9b0dfe4a1afb59170b019a6f82a4c5afa92",
+    "docs/learning/source-editions/english-source-runtime.json": "f61887f34d465d8244e60eb44916b1e1839babd8c0ba20e61b6150f66a7d52ab",
+    "docs/learning/source-editions/umrah-current-pdfs.json": "93701c4e58cac54cc3acac6ed9003f766d32658348edf1d5ca536f7377e76bc7"
+  },
+  "editions": [
+    {
+      "id": "al-mukhtar",
+      "language": "ar",
+      "theme": "light",
+      "asset": {
+        "path": "6c155c0b7ef56506a8d34b20b4ddd8ae1113100e4ea0f0540f667f65e32a22ae.pdf",
+        "sha256": "6c155c0b7ef56506a8d34b20b4ddd8ae1113100e4ea0f0540f667f65e32a22ae",
+        "bytes": 4724187,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 116,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-mukhtar",
+      "language": "ar",
+      "theme": "dark",
+      "asset": {
+        "path": "b9fbb04afe1d51bb4ee680c6f2efc1ec9c0a5ef16e8cfb2c0c7c974f67cf52d1.pdf",
+        "sha256": "b9fbb04afe1d51bb4ee680c6f2efc1ec9c0a5ef16e8cfb2c0c7c974f67cf52d1",
+        "bytes": 4725274,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 116,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-mukhtar",
+      "language": "ar",
+      "theme": "navy",
+      "asset": {
+        "path": "d381c2e826c814d9c4c5b9a8b26b4cb918bc1e87d93b211c4490013f273584c5.pdf",
+        "sha256": "d381c2e826c814d9c4c5b9a8b26b4cb918bc1e87d93b211c4490013f273584c5",
+        "bytes": 4725113,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 116,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "ar",
+      "theme": "light",
+      "asset": {
+        "path": "061579e83561af59cb6294d2bf4f26f96e81cdf5c4892dc958861e5a7673256a.pdf",
+        "sha256": "061579e83561af59cb6294d2bf4f26f96e81cdf5c4892dc958861e5a7673256a",
+        "bytes": 1538438,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 27,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "ar",
+      "theme": "dark",
+      "asset": {
+        "path": "d16ca6dc3a80326bc9896ac9c529def42b476833a97e672ec1e3e88a155e30ed.pdf",
+        "sha256": "d16ca6dc3a80326bc9896ac9c529def42b476833a97e672ec1e3e88a155e30ed",
+        "bytes": 1538626,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 27,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "ar",
+      "theme": "navy",
+      "asset": {
+        "path": "53940312b953ef2882e0de97343865285abb5166d706b52067b46695331788cb.pdf",
+        "sha256": "53940312b953ef2882e0de97343865285abb5166d706b52067b46695331788cb",
+        "bytes": 1538567,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 27,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "ar",
+      "theme": "light",
+      "asset": {
+        "path": "3607bb67546753e2ac70bfc664235396fa1309b1cff2364981ee64e8d128dd70.pdf",
+        "sha256": "3607bb67546753e2ac70bfc664235396fa1309b1cff2364981ee64e8d128dd70",
+        "bytes": 3730875,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 143,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "ar",
+      "theme": "dark",
+      "asset": {
+        "path": "366ac28ae24fcd8e731d73a4e32fbb90b3478a87934de34bab2fd06936f3662d.pdf",
+        "sha256": "366ac28ae24fcd8e731d73a4e32fbb90b3478a87934de34bab2fd06936f3662d",
+        "bytes": 3731595,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 143,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "ar",
+      "theme": "navy",
+      "asset": {
+        "path": "c7c684b2faba92dc5c4459b9347f9e2cb1a3fee154d97fe5afae24a97a01f1fd.pdf",
+        "sha256": "c7c684b2faba92dc5c4459b9347f9e2cb1a3fee154d97fe5afae24a97a01f1fd",
+        "bytes": 3731626,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 143,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "en",
+      "theme": "light",
+      "asset": {
+        "path": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba.pdf",
+        "sha256": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba",
+        "bytes": 1282200,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 27,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "en",
+      "theme": "dark",
+      "asset": {
+        "path": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976.pdf",
+        "sha256": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976",
+        "bytes": 1282211,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 27,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "en",
+      "theme": "navy",
+      "asset": {
+        "path": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0.pdf",
+        "sha256": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0",
+        "bytes": 1282223,
+        "mime": "application/pdf"
+      },
+      "physicalPages": 27,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "ar",
+      "theme": "light",
+      "asset": {
+        "path": "3a6c725a380ddf1c7417b69f9e31c9047f102ac8f3002095e35d0549ee5cf687.pdf",
+        "sha256": "3a6c725a380ddf1c7417b69f9e31c9047f102ac8f3002095e35d0549ee5cf687",
+        "bytes": 10237744
+      },
+      "physicalPages": 219,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "ar",
+      "theme": "dark",
+      "asset": {
+        "path": "36096b9c379afcd591db8bf8801b46218478bfb7ff9fdc441ae1adc0d0cafb9a.pdf",
+        "sha256": "36096b9c379afcd591db8bf8801b46218478bfb7ff9fdc441ae1adc0d0cafb9a",
+        "bytes": 10239563
+      },
+      "physicalPages": 219,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "ar",
+      "theme": "navy",
+      "asset": {
+        "path": "60c621bd55aa517abeaac81b3612d513aa19d5e06218ad778dc28ba524bc4796.pdf",
+        "sha256": "60c621bd55aa517abeaac81b3612d513aa19d5e06218ad778dc28ba524bc4796",
+        "bytes": 10239315
+      },
+      "physicalPages": 219,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-mukhtar",
+      "language": "en",
+      "theme": "light",
+      "asset": {
+        "path": "1614a0c6b3bae352ba39835c3f6fa3105c6445411102d285ac679fe0b2c20106.pdf",
+        "sha256": "1614a0c6b3bae352ba39835c3f6fa3105c6445411102d285ac679fe0b2c20106",
+        "bytes": 1344886
+      },
+      "physicalPages": 162,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-mukhtar",
+      "language": "en",
+      "theme": "dark",
+      "asset": {
+        "path": "01768222bf6d6f7037a5b579b2d43d5d3fa14c9cbc48f26a1842296eabfdcc8f.pdf",
+        "sha256": "01768222bf6d6f7037a5b579b2d43d5d3fa14c9cbc48f26a1842296eabfdcc8f",
+        "bytes": 1348101
+      },
+      "physicalPages": 162,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-mukhtar",
+      "language": "en",
+      "theme": "navy",
+      "asset": {
+        "path": "171594b690603246b7d4c954d76564b90e81bc5e2e289df8d6ffc82f23fbad74.pdf",
+        "sha256": "171594b690603246b7d4c954d76564b90e81bc5e2e289df8d6ffc82f23fbad74",
+        "bytes": 1345932
+      },
+      "physicalPages": 162,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "en",
+      "theme": "light",
+      "asset": {
+        "path": "1ed3e1ff7c5bd8846d0584ec36f43dfd12316100f4b6d51029601c1d6d5f1d39.pdf",
+        "sha256": "1ed3e1ff7c5bd8846d0584ec36f43dfd12316100f4b6d51029601c1d6d5f1d39",
+        "bytes": 1293015
+      },
+      "physicalPages": 178,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "en",
+      "theme": "dark",
+      "asset": {
+        "path": "8f4b9d0bc59b75e32023643c1bebe3cfabdac488740f5d6a3a5caedc2cd2425d.pdf",
+        "sha256": "8f4b9d0bc59b75e32023643c1bebe3cfabdac488740f5d6a3a5caedc2cd2425d",
+        "bytes": 1296209
+      },
+      "physicalPages": 178,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "en",
+      "theme": "navy",
+      "asset": {
+        "path": "871eae4aacea5802c5b669e22d021c0db4bab666d3249d924e292eb67a61f57d.pdf",
+        "sha256": "871eae4aacea5802c5b669e22d021c0db4bab666d3249d924e292eb67a61f57d",
+        "bytes": 1294169
+      },
+      "physicalPages": 178,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "en",
+      "theme": "light",
+      "asset": {
+        "path": "0b4c21a2d835ed3ce14c392331227637faf1a1b3fe61e0859ccd0218ae89beb1.pdf",
+        "sha256": "0b4c21a2d835ed3ce14c392331227637faf1a1b3fe61e0859ccd0218ae89beb1",
+        "bytes": 11697279
+      },
+      "physicalPages": 253,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "en",
+      "theme": "dark",
+      "asset": {
+        "path": "6d5b6c8ee0c923839986ea3edfb82906425ad13d73bdc250054838ddc8ee9db4.pdf",
+        "sha256": "6d5b6c8ee0c923839986ea3edfb82906425ad13d73bdc250054838ddc8ee9db4",
+        "bytes": 11702719
+      },
+      "physicalPages": 253,
+      "tagged": true,
+      "outlines": true
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "en",
+      "theme": "navy",
+      "asset": {
+        "path": "22a574975799c4a5f5757cde42874d26b0189093916bb21d47ba6530b6c77430.pdf",
+        "sha256": "22a574975799c4a5f5757cde42874d26b0189093916bb21d47ba6530b6c77430",
+        "bytes": 11701997
+      },
+      "physicalPages": 253,
+      "tagged": true,
+      "outlines": true
+    }
+  ]
+}

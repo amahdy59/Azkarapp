@@ -1,0 +1,69 @@
+{
+  "bucket": "azkar-audio",
+  "results": [
+    {
+      "id": "prostration-feet-detail",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/originals/04fe72d2bf881b90194baf976844070b1bf0ca8c0bea1d9647b5ef2272c13e02.jpg",
+      "sha256": "04fe72d2bf881b90194baf976844070b1bf0ca8c0bea1d9647b5ef2272c13e02",
+      "bytes": 815322,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "prostration-feet-detail",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/d0e1ada0f04f7746604df25db314b8bb027ac5a8ec042c05ba769fd2b0e35a45.webp",
+      "sha256": "d0e1ada0f04f7746604df25db314b8bb027ac5a8ec042c05ba769fd2b0e35a45",
+      "bytes": 137090,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "sitting-feet-detail",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/originals/cecfeca758ccb09e472771055394479fae35d54a13d165017696514113487bab.jpg",
+      "sha256": "cecfeca758ccb09e472771055394479fae35d54a13d165017696514113487bab",
+      "bytes": 620639,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "sitting-feet-detail",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/a2cc342df7fbaa7d8c2376072fd9633b09507fa985d7c550f939b144df312f8c.webp",
+      "sha256": "a2cc342df7fbaa7d8c2376072fd9633b09507fa985d7c550f939b144df312f8c",
+      "bytes": 70290,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "tashahhud-pointing",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/originals/3c8c991faa7e29cf6598397e16fefe4539c34d5a1bf570bce27ebf3b45e2cb50.jpg",
+      "sha256": "3c8c991faa7e29cf6598397e16fefe4539c34d5a1bf570bce27ebf3b45e2cb50",
+      "bytes": 847828,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "tashahhud-pointing",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/b301e969d84d35fda171a53a4dbd697609aefced6c70847112dc90f87c136198.webp",
+      "sha256": "b301e969d84d35fda171a53a4dbd697609aefced6c70847112dc90f87c136198",
+      "bytes": 160538,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "head-return",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/originals/6c1b3858df0fdda96158195f5ffef608c4092ed7c41a6c43b51240cce547f4ba.jpg",
+      "sha256": "6c1b3858df0fdda96158195f5ffef608c4092ed7c41a6c43b51240cce547f4ba",
+      "bytes": 627767,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    },
+    {
+      "id": "head-return",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/9c5c79857595b679c23071aa6dec7674fd1382abce36feb98ec1fd69360c43d0.webp",
+      "sha256": "9c5c79857595b679c23071aa6dec7674fd1382abce36feb98ec1fd69360c43d0",
+      "bytes": 59294,
+      "status": "uploaded",
+      "verifiedOrigins": ["https://wa-zaker.com", "https://amahdy59.github.io"]
+    }
+  ]
+}

@@ -12,27 +12,15 @@
       "panels": [
         {
           "icon": "water",
-          "title": {
-            "ar": "غسل الأعضاء",
-            "en": "Wash the limbs"
-          },
-          "detail": {
-            "ar": "الماء يصل إلى العضو كله",
-            "en": "Water reaches the whole required area"
-          },
+          "title": { "ar": "غسل الأعضاء", "en": "Wash the limbs" },
+          "detail": { "ar": "الماء يصل إلى العضو كله", "en": "Water reaches the whole required area" },
           "step": 1,
           "sourceIds": ["bukhari:159"]
         },
         {
           "icon": "wipe",
-          "title": {
-            "ar": "مسح الرأس",
-            "en": "Wipe the head"
-          },
-          "detail": {
-            "ar": "مسح مرة؛ ليس غسلًا ثلاثًا",
-            "en": "Wipe once; this is not three washes"
-          },
+          "title": { "ar": "مسح الرأس", "en": "Wipe the head" },
+          "detail": { "ar": "مسح مرة؛ ليس غسلًا ثلاثًا", "en": "Wipe once; this is not three washes" },
           "step": 2,
           "sourceIds": ["bukhari:185", "ibnbaz:wudu-guide"]
         }
@@ -46,27 +34,15 @@
       "panels": [
         {
           "icon": "water",
-          "title": {
-            "ar": "إزالة النجاسة",
-            "en": "Remove impurity"
-          },
-          "detail": {
-            "ar": "تنظيف الموضع المتنجس",
-            "en": "Clean the affected place"
-          },
+          "title": { "ar": "إزالة النجاسة", "en": "Remove impurity" },
+          "detail": { "ar": "تنظيف الموضع المتنجس", "en": "Clean the affected place" },
           "step": 1,
           "sourceIds": ["bukhari:135", "ibnbaz:ill-cleanliness", "ibnbaz:wudu-guide"]
         },
         {
           "icon": "shield",
-          "title": {
-            "ar": "رفع الحدث",
-            "en": "Ritual purification"
-          },
-          "detail": {
-            "ar": "الوضوء عمل مختلف عن تنظيف بقعة",
-            "en": "Wudu differs from cleaning a spot"
-          },
+          "title": { "ar": "رفع الحدث", "en": "Ritual purification" },
+          "detail": { "ar": "الوضوء عمل مختلف عن تنظيف بقعة", "en": "Wudu differs from cleaning a spot" },
           "step": 1,
           "sourceIds": ["bukhari:135", "ibnbaz:ill-cleanliness", "ibnbaz:wudu-guide"]
         }
@@ -80,27 +56,15 @@
       "panels": [
         {
           "icon": "shield",
-          "title": {
-            "ar": "طهارة متيقنة",
-            "en": "Established purification"
-          },
-          "detail": {
-            "ar": "أحفظ الحالة المتيقنة",
-            "en": "Keep the established state"
-          },
+          "title": { "ar": "طهارة متيقنة", "en": "Established purification" },
+          "detail": { "ar": "أحفظ الحالة المتيقنة", "en": "Keep the established state" },
           "step": 3,
           "sourceIds": ["bukhari:137"]
         },
         {
           "icon": "question",
-          "title": {
-            "ar": "شك وحده",
-            "en": "Doubt alone"
-          },
-          "detail": {
-            "ar": "لا أكرر الفحص والغسل",
-            "en": "Do not repeatedly inspect and wash"
-          },
+          "title": { "ar": "شك وحده", "en": "Doubt alone" },
+          "detail": { "ar": "لا أكرر الفحص والغسل", "en": "Do not repeatedly inspect and wash" },
           "step": 3,
           "sourceIds": ["bukhari:137"]
         }
@@ -114,27 +78,15 @@
       "panels": [
         {
           "icon": "privacy",
-          "title": {
-            "ar": "خصوصية وتنظيف",
-            "en": "Privacy and cleansing"
-          },
-          "detail": {
-            "ar": "إزالة النجاسة من غير مبالغة",
-            "en": "Remove impurity without excess"
-          },
+          "title": { "ar": "خصوصية وتنظيف", "en": "Privacy and cleansing" },
+          "detail": { "ar": "إزالة النجاسة من غير مبالغة", "en": "Remove impurity without excess" },
           "step": 0,
           "sourceIds": ["bukhari:152", "muslim:292a", "muslim:262a"]
         },
         {
           "icon": "water",
-          "title": {
-            "ar": "وضوء عند سببه",
-            "en": "Wudu when needed"
-          },
-          "detail": {
-            "ar": "ليس التنظيف لازمًا قبل كل وضوء",
-            "en": "Cleansing is not required before every wudu"
-          },
+          "title": { "ar": "وضوء عند سببه", "en": "Wudu when needed" },
+          "detail": { "ar": "ليس التنظيف لازمًا قبل كل وضوء", "en": "Cleansing is not required before every wudu" },
           "step": 2,
           "sourceIds": ["ibnbaz:wudu-guide", "bukhari:137"]
         }
@@ -148,27 +100,15 @@
       "panels": [
         {
           "icon": "water",
-          "title": {
-            "ar": "وصول الماء",
-            "en": "Water reaches"
-          },
-          "detail": {
-            "ar": "الجذور والجسم كله مع النية",
-            "en": "Hair roots and the whole body, with intention"
-          },
+          "title": { "ar": "وصول الماء", "en": "Water reaches" },
+          "detail": { "ar": "الجذور والجسم كله مع النية", "en": "Hair roots and the whole body, with intention" },
           "step": 1,
           "sourceIds": ["bukhari:248", "ibnbaz:ghusl", "ibnbaz:wudu-guide"]
         },
         {
           "icon": "question",
-          "title": {
-            "ar": "حلم بلا أثر",
-            "en": "Dream without evidence"
-          },
-          "detail": {
-            "ar": "الحلم وحده لا يوجب الغسل",
-            "en": "The dream alone does not require ghusl"
-          },
+          "title": { "ar": "حلم بلا أثر", "en": "Dream without evidence" },
+          "detail": { "ar": "الحلم وحده لا يوجب الغسل", "en": "The dream alone does not require ghusl" },
           "step": 0,
           "sourceIds": ["muslim:349", "bukhari:282", "bukhari:320", "ibnbaz:ghusl"]
         }
@@ -182,27 +122,15 @@
       "panels": [
         {
           "icon": "earth",
-          "title": {
-            "ar": "لمسة واحدة",
-            "en": "One touch"
-          },
-          "detail": {
-            "ar": "صعيد طيب؛ إزالة الغبار الزائد",
-            "en": "Clean earth; remove excess dust"
-          },
+          "title": { "ar": "لمسة واحدة", "en": "One touch" },
+          "detail": { "ar": "صعيد طيب؛ إزالة الغبار الزائد", "en": "Clean earth; remove excess dust" },
           "step": 1,
           "sourceIds": ["bukhari:338", "ibnbaz:tayammum"]
         },
         {
           "icon": "wipe",
-          "title": {
-            "ar": "وجه وكفان",
-            "en": "Face and hands"
-          },
-          "detail": {
-            "ar": "إلى الرسغين؛ لا الفم والأنف",
-            "en": "To the wrists; no dust in mouth or nose"
-          },
+          "title": { "ar": "وجه وكفان", "en": "Face and hands" },
+          "detail": { "ar": "إلى الرسغين؛ لا الفم والأنف", "en": "To the wrists; no dust in mouth or nose" },
           "step": 1,
           "sourceIds": ["bukhari:338", "ibnbaz:tayammum"]
         }
@@ -210,33 +138,21 @@
     },
     {
       "lessonId": "W-F",
-      "lessonSha256": "15b0f788bd56ae730d5a08349b23ab52ef843de84dec6d94ddb92fd220d75647",
+      "lessonSha256": "cc096123ab0d581e8bbefcd394156b7015227cf90c83f87c04d145c8370a410b",
       "image": "purification-tools",
       "layout": "timeline",
       "panels": [
         {
           "icon": "footwear",
-          "title": {
-            "ar": "لبس بعد طهارة",
-            "en": "Put on after purification"
-          },
-          "detail": {
-            "ar": "طهارة كاملة تشمل غسل القدمين",
-            "en": "Full purification includes washing the feet"
-          },
+          "title": { "ar": "لبس بعد طهارة", "en": "Put on after purification" },
+          "detail": { "ar": "طهارة كاملة تشمل غسل القدمين", "en": "Full purification includes washing the feet" },
           "step": 0,
           "sourceIds": ["bukhari:206", "ibnbaz:khuff-conditions"]
         },
         {
           "icon": "clock",
-          "title": {
-            "ar": "أول مسح بعد حدث",
-            "en": "First wipe after hadath"
-          },
-          "detail": {
-            "ar": "من هنا تبدأ المدة في هذا الاختيار",
-            "en": "This starts the clock in this selection"
-          },
+          "title": { "ar": "أول مسح بعد حدث", "en": "First wipe after hadath" },
+          "detail": { "ar": "من هنا تبدأ المدة في هذا الاختيار", "en": "This starts the clock in this selection" },
           "step": 2,
           "sourceIds": ["muslim:276a", "ibnbaz:khuff-start"]
         }
@@ -250,27 +166,15 @@
       "panels": [
         {
           "icon": "water",
-          "title": {
-            "ar": "موضع سليم",
-            "en": "Sound skin"
-          },
-          "detail": {
-            "ar": "أغسل ما أستطيع غسله",
-            "en": "Wash what can safely be washed"
-          },
+          "title": { "ar": "موضع سليم", "en": "Sound skin" },
+          "detail": { "ar": "أغسل ما أستطيع غسله", "en": "Wash what can safely be washed" },
           "step": 0,
           "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"]
         },
         {
           "icon": "dressing",
-          "title": {
-            "ar": "علاج لازم",
-            "en": "Necessary treatment"
-          },
-          "detail": {
-            "ar": "لا أنزعه إذا كان نزعه يضر",
-            "en": "Do not remove it if removal causes harm"
-          },
+          "title": { "ar": "علاج لازم", "en": "Necessary treatment" },
+          "detail": { "ar": "لا أنزعه إذا كان نزعه يضر", "en": "Do not remove it if removal causes harm" },
           "step": 1,
           "sourceIds": ["ibnbaz:dressing", "ibnbaz:wound-method"]
         }
@@ -284,23 +188,14 @@
       "panels": [
         {
           "icon": "clock",
-          "title": {
-            "ar": "يدخل الوقت",
-            "en": "The time begins"
-          },
-          "detail": {
-            "ar": "تنظيف ووقاية ووضوء بحسب التوجيه",
-            "en": "Clean, protect and perform wudu as guided"
-          },
+          "title": { "ar": "يدخل الوقت", "en": "The time begins" },
+          "detail": { "ar": "تنظيف ووقاية ووضوء بحسب التوجيه", "en": "Clean, protect and perform wudu as guided" },
           "step": 1,
           "sourceIds": ["ibnbaz:chronic"]
         },
         {
           "icon": "shield",
-          "title": {
-            "ar": "أصلي مع العذر",
-            "en": "Pray with the concession"
-          },
+          "title": { "ar": "أصلي مع العذر", "en": "Pray with the concession" },
           "detail": {
             "ar": "العذر المستمر نفسه لا يوجب البدء بلا نهاية",
             "en": "The same ongoing excuse does not mean endless restarting"
@@ -318,10 +213,7 @@
       "panels": [
         {
           "icon": "privacy",
-          "title": {
-            "ar": "أحكام مختلفة",
-            "en": "Different rulings"
-          },
+          "title": { "ar": "أحكام مختلفة", "en": "Different rulings" },
           "detail": {
             "ar": "الحيض والنفاس غير الاستحاضة",
             "en": "Menstruation and postnatal bleeding differ from istihadah"
@@ -331,14 +223,8 @@
         },
         {
           "icon": "water",
-          "title": {
-            "ar": "طهر ثابت",
-            "en": "Established purity"
-          },
-          "detail": {
-            "ar": "غسل ثم عودة إلى الصلاة",
-            "en": "Ghusl, then resume prayer"
-          },
+          "title": { "ar": "طهر ثابت", "en": "Established purity" },
+          "detail": { "ar": "غسل ثم عودة إلى الصلاة", "en": "Ghusl, then resume prayer" },
           "step": 1,
           "sourceIds": ["ibnbaz:postnatal", "ibnbaz:ghusl"]
         }
@@ -352,27 +238,15 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "ركعة واحدة",
-            "en": "One rakah"
-          },
-          "detail": {
-            "ar": "فيها سجدتان",
-            "en": "It contains two prostrations"
-          },
+          "title": { "ar": "ركعة واحدة", "en": "One rakah" },
+          "detail": { "ar": "فيها سجدتان", "en": "It contains two prostrations" },
           "step": 4,
           "sourceIds": ["muslim:498", "abudawud:874"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "صلاة ركعتين",
-            "en": "Two-rakah prayer"
-          },
-          "detail": {
-            "ar": "مجموع السجدات أربع",
-            "en": "Four prostrations in total"
-          },
+          "title": { "ar": "صلاة ركعتين", "en": "Two-rakah prayer" },
+          "detail": { "ar": "مجموع السجدات أربع", "en": "Four prostrations in total" },
           "step": 7,
           "sourceIds": ["muslim:582", "muslim:498"]
         }
@@ -380,35 +254,23 @@
     },
     {
       "lessonId": "P-A",
-      "lessonSha256": "a2061627549a70d7da293012a039dc20619c0131b8ec190ca662a5ce168d697c",
+      "lessonSha256": "c04e9cbe25e21d625cddadf7b8823f6e306fe7031ed51563781fd4f05cf8420a",
       "image": "prayer",
       "layout": "timeline",
       "panels": [
         {
           "icon": "sun",
-          "title": {
-            "ar": "غروب الشمس",
-            "en": "Sunset"
-          },
-          "detail": {
-            "ar": "بداية حساب الليل",
-            "en": "The beginning of the night calculation"
-          },
+          "title": { "ar": "غروب الشمس", "en": "Sunset" },
+          "detail": { "ar": "بداية حساب الليل", "en": "The beginning of the night calculation" },
           "step": 3,
-          "sourceIds": ["muslim:612d"]
+          "sourceIds": ["muslim:612d", "ibnbaz:night-midpoint"]
         },
         {
           "icon": "dawn",
-          "title": {
-            "ar": "الفجر",
-            "en": "Dawn"
-          },
-          "detail": {
-            "ar": "نصف المدة هو منتصف الليل الشرعي",
-            "en": "Half this interval gives religious midnight"
-          },
+          "title": { "ar": "الفجر", "en": "Dawn" },
+          "detail": { "ar": "نصف المدة هو منتصف الليل الشرعي", "en": "Half this interval gives religious midnight" },
           "step": 3,
-          "sourceIds": ["muslim:612d"]
+          "sourceIds": ["muslim:612d", "ibnbaz:night-midpoint"]
         }
       ]
     },
@@ -420,23 +282,14 @@
       "panels": [
         {
           "icon": "pillar",
-          "title": {
-            "ar": "ركن متروك",
-            "en": "An omitted pillar"
-          },
-          "detail": {
-            "ar": "لا تعوضه سجدتا السهو وحدهما",
-            "en": "Two sahw prostrations alone do not replace it"
-          },
+          "title": { "ar": "ركن متروك", "en": "An omitted pillar" },
+          "detail": { "ar": "لا تعوضه سجدتا السهو وحدهما", "en": "Two sahw prostrations alone do not replace it" },
           "step": 0,
           "sourceIds": ["ibnbaz:pillars", "bukhari:6251"]
         },
         {
           "icon": "book",
-          "title": {
-            "ar": "دعاء الاستفتاح",
-            "en": "Opening supplication"
-          },
+          "title": { "ar": "دعاء الاستفتاح", "en": "Opening supplication" },
           "detail": {
             "ar": "سنة؛ تركها لا يستدعي إعادة الصلاة",
             "en": "Recommended; its omission does not require restarting"
@@ -454,27 +307,15 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "بعد الثانية",
-            "en": "After the second"
-          },
-          "detail": {
-            "ar": "أخير في ركعتين؛ أول في ثلاث أو أربع",
-            "en": "Final in two; first in three or four"
-          },
+          "title": { "ar": "بعد الثانية", "en": "After the second" },
+          "detail": { "ar": "أخير في ركعتين؛ أول في ثلاث أو أربع", "en": "Final in two; first in three or four" },
           "step": 1,
           "sourceIds": ["muslim:498", "bukhari:1224"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "نهاية العدد",
-            "en": "Complete the count"
-          },
-          "detail": {
-            "ar": "المغرب ثلاث؛ الرباعية أربع",
-            "en": "Maghrib: three; a four-rakah prayer: four"
-          },
+          "title": { "ar": "نهاية العدد", "en": "Complete the count" },
+          "detail": { "ar": "المغرب ثلاث؛ الرباعية أربع", "en": "Maghrib: three; a four-rakah prayer: four" },
           "step": 2,
           "sourceIds": ["bukhari:776", "muslim:498"]
         }
@@ -488,27 +329,15 @@
       "panels": [
         {
           "icon": "rows",
-          "title": {
-            "ar": "الإمام أولًا",
-            "en": "Imam first"
-          },
-          "detail": {
-            "ar": "أتابع الإمام ولا أسبقه",
-            "en": "Follow without preceding him"
-          },
+          "title": { "ar": "الإمام أولًا", "en": "Imam first" },
+          "detail": { "ar": "أتابع الإمام ولا أسبقه", "en": "Follow without preceding him" },
           "step": 1,
           "sourceIds": ["bukhari:722", "bukhari:690"]
         },
         {
           "icon": "pause",
-          "title": {
-            "ar": "ثم المأموم",
-            "en": "Then the follower"
-          },
-          "detail": {
-            "ar": "أحافظ على الطمأنينة",
-            "en": "Maintain stillness"
-          },
+          "title": { "ar": "ثم المأموم", "en": "Then the follower" },
+          "detail": { "ar": "أحافظ على الطمأنينة", "en": "Maintain stillness" },
           "step": 1,
           "sourceIds": ["bukhari:722", "bukhari:690"]
         }
@@ -522,23 +351,14 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "أدركت آخر المغرب",
-            "en": "Caught the last of Maghrib"
-          },
-          "detail": {
-            "ar": "هي الأولى لي في هذا المسار",
-            "en": "It is my first in this teaching path"
-          },
+          "title": { "ar": "أدركت آخر المغرب", "en": "Caught the last of Maghrib" },
+          "detail": { "ar": "هي الأولى لي في هذا المسار", "en": "It is my first in this teaching path" },
           "step": 3,
           "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "بعد سلام الإمام",
-            "en": "After the imam’s salam"
-          },
+          "title": { "ar": "بعد سلام الإمام", "en": "After the imam’s salam" },
           "detail": {
             "ar": "الثانية وتشهد أول، ثم الثالثة والأخير",
             "en": "Second and first tashahhud, then third and final"
@@ -556,27 +376,15 @@
       "panels": [
         {
           "icon": "chair",
-          "title": {
-            "ar": "ما أقدر عليه",
-            "en": "What I can do"
-          },
-          "detail": {
-            "ar": "أحافظ على الفعل الممكن",
-            "en": "Retain the action that is possible"
-          },
+          "title": { "ar": "ما أقدر عليه", "en": "What I can do" },
+          "detail": { "ar": "أحافظ على الفعل الممكن", "en": "Retain the action that is possible" },
           "step": 1,
           "sourceIds": ["bukhari:1117"]
         },
         {
           "icon": "dressing",
-          "title": {
-            "ar": "ما يتعذر",
-            "en": "What I cannot do"
-          },
-          "detail": {
-            "ar": "أتعلم بدله دون إيلام الجسم",
-            "en": "Learn its substitute without painful movement"
-          },
+          "title": { "ar": "ما يتعذر", "en": "What I cannot do" },
+          "detail": { "ar": "أتعلم بدله دون إيلام الجسم", "en": "Learn its substitute without painful movement" },
           "step": 2,
           "sourceIds": ["ibnbaz:ill-gestures"]
         }
@@ -590,23 +398,14 @@
       "panels": [
         {
           "icon": "question",
-          "title": {
-            "ar": "ثلاث أم أربع؟",
-            "en": "Three or four?"
-          },
-          "detail": {
-            "ar": "لا ترجيح في هذه الصورة",
-            "en": "Neither is more likely in this example"
-          },
+          "title": { "ar": "ثلاث أم أربع؟", "en": "Three or four?" },
+          "detail": { "ar": "لا ترجيح في هذه الصورة", "en": "Neither is more likely in this example" },
           "step": 2,
           "sourceIds": ["muslim:571a", "bukhari:401"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "أبني على الثلاث",
-            "en": "Use the certain three"
-          },
+          "title": { "ar": "أبني على الثلاث", "en": "Use the certain three" },
           "detail": {
             "ar": "أكمل وأسجد قبل السلام في هذه الصورة",
             "en": "Complete and prostrate before salam in this case"
@@ -624,10 +423,7 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "قصر",
-            "en": "Shortening"
-          },
+          "title": { "ar": "قصر", "en": "Shortening" },
           "detail": {
             "ar": "الرباعية تصير اثنتين بشروط السفر",
             "en": "A four-rakah prayer becomes two on qualifying travel"
@@ -637,14 +433,8 @@
         },
         {
           "icon": "rows",
-          "title": {
-            "ar": "خلف مقيم",
-            "en": "Behind a resident"
-          },
-          "detail": {
-            "ar": "أتم أربعًا في الاختيار المذكور",
-            "en": "Complete four in the stated selection"
-          },
+          "title": { "ar": "خلف مقيم", "en": "Behind a resident" },
+          "detail": { "ar": "أتم أربعًا في الاختيار المذكور", "en": "Complete four in the stated selection" },
           "step": 2,
           "sourceIds": ["ibnbaz:traveller-imam"]
         }
@@ -658,27 +448,15 @@
       "panels": [
         {
           "icon": "sun",
-          "title": {
-            "ar": "الظهر ثم العصر",
-            "en": "Zuhr, then Asr"
-          },
-          "detail": {
-            "ar": "كل صلاة بتكبيرها وتسليمها",
-            "en": "Each has its own opening and salam"
-          },
+          "title": { "ar": "الظهر ثم العصر", "en": "Zuhr, then Asr" },
+          "detail": { "ar": "كل صلاة بتكبيرها وتسليمها", "en": "Each has its own opening and salam" },
           "step": 1,
           "sourceIds": ["ibnbaz:combining"]
         },
         {
           "icon": "moon",
-          "title": {
-            "ar": "المغرب ثم العشاء",
-            "en": "Maghrib, then Isha"
-          },
-          "detail": {
-            "ar": "الجمع لا يجعل الصلاتين صلاة واحدة",
-            "en": "Combining does not make them one prayer"
-          },
+          "title": { "ar": "المغرب ثم العشاء", "en": "Maghrib, then Isha" },
+          "detail": { "ar": "الجمع لا يجعل الصلاتين صلاة واحدة", "en": "Combining does not make them one prayer" },
           "step": 1,
           "sourceIds": ["ibnbaz:combining"]
         }
@@ -692,27 +470,15 @@
       "panels": [
         {
           "icon": "clock",
-          "title": {
-            "ar": "أتذكر الصلاة",
-            "en": "Remember the prayer"
-          },
-          "detail": {
-            "ar": "أو أستيقظ وقد فاتت بالنوم",
-            "en": "Or wake after missing it through sleep"
-          },
+          "title": { "ar": "أتذكر الصلاة", "en": "Remember the prayer" },
+          "detail": { "ar": "أو أستيقظ وقد فاتت بالنوم", "en": "Or wake after missing it through sleep" },
           "step": 0,
           "sourceIds": ["bukhari:597", "muslim:684c"]
         },
         {
           "icon": "water",
-          "title": {
-            "ar": "أتطهر وأصلي",
-            "en": "Purify and pray"
-          },
-          "detail": {
-            "ar": "عند التذكر؛ لا أنتظر الغد",
-            "en": "When remembered; do not wait until tomorrow"
-          },
+          "title": { "ar": "أتطهر وأصلي", "en": "Purify and pray" },
+          "detail": { "ar": "عند التذكر؛ لا أنتظر الغد", "en": "When remembered; do not wait until tomorrow" },
           "step": 0,
           "sourceIds": ["bukhari:597", "muslim:684c"]
         }
@@ -726,27 +492,15 @@
       "panels": [
         {
           "icon": "listen",
-          "title": {
-            "ar": "الخطبة أولًا",
-            "en": "Sermon first"
-          },
-          "detail": {
-            "ar": "استماع وترك الكلام والهاتف",
-            "en": "Listen; leave conversation and the phone"
-          },
+          "title": { "ar": "الخطبة أولًا", "en": "Sermon first" },
+          "detail": { "ar": "استماع وترك الكلام والهاتف", "en": "Listen; leave conversation and the phone" },
           "step": 1,
           "sourceIds": ["bukhari:934"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "ثم ركعتان",
-            "en": "Then two rakahs"
-          },
-          "detail": {
-            "ar": "مع الإمام بعد الخطبة",
-            "en": "With the imam after the sermon"
-          },
+          "title": { "ar": "ثم ركعتان", "en": "Then two rakahs" },
+          "detail": { "ar": "مع الإمام بعد الخطبة", "en": "With the imam after the sermon" },
           "step": 2,
           "sourceIds": ["ibnbaz:friday"]
         }
@@ -760,27 +514,15 @@
       "panels": [
         {
           "icon": "book",
-          "title": {
-            "ar": "القراءة في القيام",
-            "en": "Recitation while standing"
-          },
-          "detail": {
-            "ar": "الفاتحة وما تيسر من القرآن",
-            "en": "Fatihah and further Quran"
-          },
+          "title": { "ar": "القراءة في القيام", "en": "Recitation while standing" },
+          "detail": { "ar": "الفاتحة وما تيسر من القرآن", "en": "Fatihah and further Quran" },
           "step": 0,
           "sourceIds": ["q1", "bukhari:776"]
         },
         {
           "icon": "pause",
-          "title": {
-            "ar": "الركوع والسجود",
-            "en": "Bowing and prostration"
-          },
-          "detail": {
-            "ar": "تسبيح ودعاء في موضعهما",
-            "en": "Glorification and supplication in their places"
-          },
+          "title": { "ar": "الركوع والسجود", "en": "Bowing and prostration" },
+          "detail": { "ar": "تسبيح ودعاء في موضعهما", "en": "Glorification and supplication in their places" },
           "step": 1,
           "sourceIds": ["muslim:772", "abudawud:874"]
         }
@@ -794,27 +536,15 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "سنة الفجر: اثنتان",
-            "en": "Fajr Sunnah: two"
-          },
-          "detail": {
-            "ar": "صلاة نافلة مستقلة",
-            "en": "A separate voluntary prayer"
-          },
+          "title": { "ar": "سنة الفجر: اثنتان", "en": "Fajr Sunnah: two" },
+          "detail": { "ar": "صلاة نافلة مستقلة", "en": "A separate voluntary prayer" },
           "step": 0,
           "sourceIds": ["muslim:728a", "tirmidhi:415"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "فريضة الفجر: اثنتان",
-            "en": "Fajr obligation: two"
-          },
-          "detail": {
-            "ar": "لا نجمع العددين كفريضة واحدة",
-            "en": "Do not add both counts into one obligation"
-          },
+          "title": { "ar": "فريضة الفجر: اثنتان", "en": "Fajr obligation: two" },
+          "detail": { "ar": "لا نجمع العددين كفريضة واحدة", "en": "Do not add both counts into one obligation" },
           "step": 0,
           "sourceIds": ["muslim:728a", "tirmidhi:415"]
         }
@@ -828,10 +558,7 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "ركعتا العيد",
-            "en": "Two Eid rakahs"
-          },
+          "title": { "ar": "ركعتا العيد", "en": "Two Eid rakahs" },
           "detail": {
             "ar": "الأولى ثم الثانية مع التكبيرات المختارة",
             "en": "First, then second, with the selected extra takbirs"
@@ -841,14 +568,8 @@
         },
         {
           "icon": "listen",
-          "title": {
-            "ar": "ثم الخطبة",
-            "en": "Then the sermon"
-          },
-          "detail": {
-            "ar": "الخطبة بعد الصلاة",
-            "en": "The sermon follows prayer"
-          },
+          "title": { "ar": "ثم الخطبة", "en": "Then the sermon" },
+          "detail": { "ar": "الخطبة بعد الصلاة", "en": "The sermon follows prayer" },
           "step": 0,
           "sourceIds": ["bukhari:956", "ibnbaz:eid"]
         }
@@ -862,10 +583,7 @@
       "panels": [
         {
           "icon": "rows",
-          "title": {
-            "ar": "صلاة قيام وتكبير",
-            "en": "Standing and takbirs"
-          },
+          "title": { "ar": "صلاة قيام وتكبير", "en": "Standing and takbirs" },
           "detail": {
             "ar": "فاتحة، صلاة على النبي، دعاء للميت",
             "en": "Fatihah, salawat and supplication for the deceased"
@@ -875,14 +593,8 @@
         },
         {
           "icon": "pause",
-          "title": {
-            "ar": "بلا ركوع أو سجود",
-            "en": "No bowing or prostration"
-          },
-          "detail": {
-            "ar": "أتبع الإمام في العدد الثابت",
-            "en": "Follow the imam in an established count"
-          },
+          "title": { "ar": "بلا ركوع أو سجود", "en": "No bowing or prostration" },
+          "detail": { "ar": "أتبع الإمام في العدد الثابت", "en": "Follow the imam in an established count" },
           "step": 0,
           "sourceIds": ["bukhari:1245", "ibnbaz:funeral"]
         }
@@ -896,23 +608,14 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "كل ركعة",
-            "en": "Each rakah"
-          },
-          "detail": {
-            "ar": "قراءتان وركوعان ثم سجدتان",
-            "en": "Two recitations and bowings, then two prostrations"
-          },
+          "title": { "ar": "كل ركعة", "en": "Each rakah" },
+          "detail": { "ar": "قراءتان وركوعان ثم سجدتان", "en": "Two recitations and bowings, then two prostrations" },
           "step": 1,
           "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "مجموع الصلاة",
-            "en": "Whole prayer"
-          },
+          "title": { "ar": "مجموع الصلاة", "en": "Whole prayer" },
           "detail": {
             "ar": "ركعتان؛ أربعة ركوعات وأربع سجدات",
             "en": "Two rakahs; four bowings and four prostrations"
@@ -930,27 +633,15 @@
       "panels": [
         {
           "icon": "water",
-          "title": {
-            "ar": "مشكلة في الطهارة",
-            "en": "Purification difficulty"
-          },
-          "detail": {
-            "ar": "أنتقل إلى درس الطهارة المناسب",
-            "en": "Use the appropriate purification lesson"
-          },
+          "title": { "ar": "مشكلة في الطهارة", "en": "Purification difficulty" },
+          "detail": { "ar": "أنتقل إلى درس الطهارة المناسب", "en": "Use the appropriate purification lesson" },
           "step": 0,
           "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"]
         },
         {
           "icon": "chair",
-          "title": {
-            "ar": "مشكلة في الحركة",
-            "en": "Movement difficulty"
-          },
-          "detail": {
-            "ar": "أحدد ما أقدر عليه من الأفعال",
-            "en": "Identify which actions remain possible"
-          },
+          "title": { "ar": "مشكلة في الحركة", "en": "Movement difficulty" },
+          "detail": { "ar": "أحدد ما أقدر عليه من الأفعال", "en": "Identify which actions remain possible" },
           "step": 0,
           "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"]
         }
@@ -964,27 +655,15 @@
       "panels": [
         {
           "icon": "clock",
-          "title": {
-            "ar": "قبل انتهاء الوقت",
-            "en": "Before the time ends"
-          },
-          "detail": {
-            "ar": "أخطط للصلاة في الرحلة",
-            "en": "Plan prayer during the journey"
-          },
+          "title": { "ar": "قبل انتهاء الوقت", "en": "Before the time ends" },
+          "detail": { "ar": "أخطط للصلاة في الرحلة", "en": "Plan prayer during the journey" },
           "step": 0,
           "sourceIds": ["ibnbaz:aircraft", "q4-103"]
         },
         {
           "icon": "chair",
-          "title": {
-            "ar": "بحسب القدرة",
-            "en": "According to ability"
-          },
-          "detail": {
-            "ar": "أؤدي الشروط والأفعال الممكنة",
-            "en": "Fulfil the conditions and actions possible"
-          },
+          "title": { "ar": "بحسب القدرة", "en": "According to ability" },
+          "detail": { "ar": "أؤدي الشروط والأفعال الممكنة", "en": "Fulfil the conditions and actions possible" },
           "step": 1,
           "sourceIds": ["ibnbaz:aircraft"]
         }
@@ -998,27 +677,15 @@
       "panels": [
         {
           "icon": "compass",
-          "title": {
-            "ar": "الاتجاه غير معلوم",
-            "en": "Direction unknown"
-          },
-          "detail": {
-            "ar": "أسأل وأتحرى بالموجود",
-            "en": "Ask and investigate with available means"
-          },
+          "title": { "ar": "الاتجاه غير معلوم", "en": "Direction unknown" },
+          "detail": { "ar": "أسأل وأتحرى بالموجود", "en": "Ask and investigate with available means" },
           "step": 1,
           "sourceIds": ["ibnbaz:qibla"]
         },
         {
           "icon": "chair",
-          "title": {
-            "ar": "الاستقبال متعذر",
-            "en": "Unable to face it"
-          },
-          "detail": {
-            "ar": "أصلي بحسب القدرة",
-            "en": "Pray according to ability"
-          },
+          "title": { "ar": "الاستقبال متعذر", "en": "Unable to face it" },
+          "detail": { "ar": "أصلي بحسب القدرة", "en": "Pray according to ability" },
           "step": 2,
           "sourceIds": ["ibnbaz:aircraft", "bukhari:943"]
         }
@@ -1032,27 +699,15 @@
       "panels": [
         {
           "icon": "shield",
-          "title": {
-            "ar": "خطر حقيقي",
-            "en": "Real danger"
-          },
-          "detail": {
-            "ar": "السلامة والإنقاذ العاجل",
-            "en": "Immediate safety and rescue"
-          },
+          "title": { "ar": "خطر حقيقي", "en": "Real danger" },
+          "detail": { "ar": "السلامة والإنقاذ العاجل", "en": "Immediate safety and rescue" },
           "step": 0,
           "sourceIds": ["q2-239", "bukhari:943"]
         },
         {
           "icon": "question",
-          "title": {
-            "ar": "ثم حكم الحالة",
-            "en": "Then the case’s ruling"
-          },
-          "detail": {
-            "ar": "تعلم الصلاة بحسب القدرة والعذر",
-            "en": "Learn prayer according to ability and excuse"
-          },
+          "title": { "ar": "ثم حكم الحالة", "en": "Then the case’s ruling" },
+          "detail": { "ar": "تعلم الصلاة بحسب القدرة والعذر", "en": "Learn prayer according to ability and excuse" },
           "step": 2,
           "sourceIds": ["ibnbaz:combining", "ibnbaz:ill-cleanliness"]
         }
@@ -1066,27 +721,15 @@
       "panels": [
         {
           "icon": "listen",
-          "title": {
-            "ar": "دعاء في خطبة",
-            "en": "Supplication in a sermon"
-          },
-          "detail": {
-            "ar": "صورة من طلب السقيا",
-            "en": "One form of seeking rain"
-          },
+          "title": { "ar": "دعاء في خطبة", "en": "Supplication in a sermon" },
+          "detail": { "ar": "صورة من طلب السقيا", "en": "One form of seeking rain" },
           "step": 0,
           "sourceIds": ["bukhari:1030", "ibnbaz:rain-prayer"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "صلاة استسقاء",
-            "en": "Particular rain prayer"
-          },
-          "detail": {
-            "ar": "ركعتان في الصورة المختارة",
-            "en": "Two rakahs in the selected form"
-          },
+          "title": { "ar": "صلاة استسقاء", "en": "Particular rain prayer" },
+          "detail": { "ar": "ركعتان في الصورة المختارة", "en": "Two rakahs in the selected form" },
           "step": 1,
           "sourceIds": ["ibnbaz:rain-prayer"]
         }
@@ -1100,27 +743,15 @@
       "panels": [
         {
           "icon": "count",
-          "title": {
-            "ar": "سجدة تلاوة",
-            "en": "Recitation prostration"
-          },
-          "detail": {
-            "ar": "سجدة واحدة مخصوصة",
-            "en": "One particular prostration"
-          },
+          "title": { "ar": "سجدة تلاوة", "en": "Recitation prostration" },
+          "detail": { "ar": "سجدة واحدة مخصوصة", "en": "One particular prostration" },
           "step": 2,
           "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"]
         },
         {
           "icon": "count",
-          "title": {
-            "ar": "ليست ركعة",
-            "en": "It is not a rakah"
-          },
-          "detail": {
-            "ar": "لا فاتحة وركوع وسجدتين جديدتين",
-            "en": "No new Fatihah, bowing and two prostrations"
-          },
+          "title": { "ar": "ليست ركعة", "en": "It is not a rakah" },
+          "detail": { "ar": "لا فاتحة وركوع وسجدتين جديدتين", "en": "No new Fatihah, bowing and two prostrations" },
           "step": 0,
           "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"]
         }
@@ -1134,27 +765,15 @@
       "panels": [
         {
           "icon": "book",
-          "title": {
-            "ar": "مهارة صغيرة",
-            "en": "One small skill"
-          },
-          "detail": {
-            "ar": "أفهم وأشاهد وأجرب",
-            "en": "Understand, observe and practise"
-          },
+          "title": { "ar": "مهارة صغيرة", "en": "One small skill" },
+          "detail": { "ar": "أفهم وأشاهد وأجرب", "en": "Understand, observe and practise" },
           "step": 0,
           "sourceIds": ["abudawud:495"]
         },
         {
           "icon": "heart",
-          "title": {
-            "ar": "مراجعة برفق",
-            "en": "Gentle feedback"
-          },
-          "detail": {
-            "ar": "تعلم بلا سخرية أو مقارنة",
-            "en": "Learn without ridicule or comparison"
-          },
+          "title": { "ar": "مراجعة برفق", "en": "Gentle feedback" },
+          "detail": { "ar": "تعلم بلا سخرية أو مقارنة", "en": "Learn without ridicule or comparison" },
           "step": 0,
           "sourceIds": ["abudawud:495"]
         }
@@ -1168,27 +787,15 @@
       "panels": [
         {
           "icon": "book",
-          "title": {
-            "ar": "النص العربي",
-            "en": "Arabic text"
-          },
-          "detail": {
-            "ar": "أتعلم التلاوة تدريجيًا",
-            "en": "Learn recitation gradually"
-          },
+          "title": { "ar": "النص العربي", "en": "Arabic text" },
+          "detail": { "ar": "أتعلم التلاوة تدريجيًا", "en": "Learn recitation gradually" },
           "step": 0,
           "sourceIds": ["q1", "bukhari:6251"]
         },
         {
           "icon": "listen",
-          "title": {
-            "ar": "المعنى بالإنجليزية",
-            "en": "Meaning in English"
-          },
-          "detail": {
-            "ar": "شرح للمعنى لا بديل عن التلاوة",
-            "en": "Explains meaning; does not replace recitation"
-          },
+          "title": { "ar": "المعنى بالإنجليزية", "en": "Meaning in English" },
+          "detail": { "ar": "شرح للمعنى لا بديل عن التلاوة", "en": "Explains meaning; does not replace recitation" },
           "step": 0,
           "sourceIds": ["q1", "bukhari:6251"]
         }
@@ -1202,27 +809,15 @@
       "panels": [
         {
           "icon": "fabric",
-          "title": {
-            "ar": "عدم الشفافية",
-            "en": "Opacity"
-          },
-          "detail": {
-            "ar": "الطول وحده لا يكفي",
-            "en": "Length alone is insufficient"
-          },
+          "title": { "ar": "عدم الشفافية", "en": "Opacity" },
+          "detail": { "ar": "الطول وحده لا يكفي", "en": "Length alone is insufficient" },
           "step": 0,
           "sourceIds": ["ibnbaz:covering"]
         },
         {
           "icon": "shield",
-          "title": {
-            "ar": "بقاء الستر",
-            "en": "Coverage maintained"
-          },
-          "detail": {
-            "ar": "أتحقق منه مع الركوع والسجود",
-            "en": "Check through bowing and prostration"
-          },
+          "title": { "ar": "بقاء الستر", "en": "Coverage maintained" },
+          "detail": { "ar": "أتحقق منه مع الركوع والسجود", "en": "Check through bowing and prostration" },
           "step": 0,
           "sourceIds": ["ibnbaz:covering"]
         }
@@ -1236,27 +831,15 @@
       "panels": [
         {
           "icon": "pause",
-          "title": {
-            "ar": "حركة لحاجة",
-            "en": "A needed movement"
-          },
-          "detail": {
-            "ar": "أنظر إلى الحاجة والقدر والحالة",
-            "en": "Consider need, extent and context"
-          },
+          "title": { "ar": "حركة لحاجة", "en": "A needed movement" },
+          "detail": { "ar": "أنظر إلى الحاجة والقدر والحالة", "en": "Consider need, extent and context" },
           "step": 1,
           "sourceIds": ["ibnbaz:invalidators"]
         },
         {
           "icon": "question",
-          "title": {
-            "ar": "لا عداد مخترع",
-            "en": "No invented counter"
-          },
-          "detail": {
-            "ar": "ليست كل حركة واحدة مبطلة",
-            "en": "Not every single movement invalidates prayer"
-          },
+          "title": { "ar": "لا عداد مخترع", "en": "No invented counter" },
+          "detail": { "ar": "ليست كل حركة واحدة مبطلة", "en": "Not every single movement invalidates prayer" },
           "step": 1,
           "sourceIds": ["ibnbaz:invalidators"]
         }

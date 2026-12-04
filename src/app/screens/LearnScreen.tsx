@@ -1,5 +1,5 @@
-import { lazy, Suspense, useMemo, useState } from "react";
-import { BookOpen, Download } from "../components/icons";
+import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { BookOpen, ChevronDown, Download } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
@@ -10,6 +10,7 @@ import { updateLearningState } from "../learning/learningState";
 import { cancelLearningDownload, startLearningDownload } from "../learning/learningDownloads";
 import { useLearningOffline, useLearningPdf, useLearningState } from "../hooks/useLearningLibrary";
 import { learningT } from "../i18n/learning";
+import { worshipAvailabilityT } from "../i18n/worshipAvailability";
 import type { AppLanguage } from "../types";
 import type { LearningResource, LearningResourceId } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
@@ -17,10 +18,10 @@ import "./learn.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 
 declare const __LEARNING_REVIEW__: boolean;
-const WorshipGuideCards =
-  import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)
-    ? lazy(() => import("../components/WorshipGuideCards").then((module) => ({ default: module.WorshipGuideCards })))
-    : () => null;
+const showGuides = import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__);
+const WorshipGuideCards = showGuides
+  ? lazy(() => import("../components/WorshipGuideCards").then((module) => ({ default: module.WorshipGuideCards })))
+  : () => null;
 
 export function LearnScreen({
   language,
@@ -47,6 +48,7 @@ export function LearnScreen({
     [language, editions, state],
   );
   const [storageNotice, setStorageNotice] = useState(false);
+  const booksHeading = useRef<HTMLHeadingElement>(null);
   const { statuses, job } = useLearningOffline(resources);
   return (
     <ScreenContainer
@@ -55,9 +57,9 @@ export function LearnScreen({
       aria-label={learningT(language, "title")}
       role="region"
       tabIndex={0}
-      className="overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+      className="learn-library overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
     >
-      <div className="mx-auto w-full max-w-7xl px-page">
+      <div className="learn-library-body mx-auto w-full max-w-7xl px-page">
         <Header
           title={learningT(language, "title")}
           subtitle={learningT(language, "subtitle")}
@@ -66,12 +68,28 @@ export function LearnScreen({
           elevateOnScroll={false}
           style={{ position: "static", paddingInline: 0 }}
         />
-        <Suspense fallback={null}>
-          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
-        </Suspense>
+        {showGuides && (
+          <nav className="learn-destinations" aria-label={learningT(language, "exploreLearn")}>
+            <Button
+              variant="outline"
+              onClick={() => {
+                booksHeading.current?.scrollIntoView({ block: "start" });
+                booksHeading.current?.focus({ preventScroll: true });
+              }}
+            >
+              {learningT(language, "books")}
+            </Button>
+            <Button variant="outline" onClick={() => onOpenGuide("wudu", "lessons")}>
+              {worshipAvailabilityT(language, "wudu")}
+            </Button>
+            <Button variant="outline" onClick={() => onOpenGuide("prayer", "lessons")}>
+              {worshipAvailabilityT(language, "prayer")}
+            </Button>
+          </nav>
+        )}
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
-            <h2 id="learn-books-title" className="text-title font-bold">
+            <h2 ref={booksHeading} tabIndex={-1} id="learn-books-title" className="text-title font-bold">
               {learningT(language, "books")}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">{learningT(language, "booksDescription")}</p>
@@ -128,9 +146,13 @@ export function LearnScreen({
                   }}
                 />
                 {learningEditionNotice(language, resource) && (
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {learningEditionNotice(language, resource, true)}
-                  </p>
+                  <details className="learn-book-edition">
+                    <summary>
+                      <span>{learningEditionNotice(language, resource)}</span>
+                      <ChevronDown aria-hidden="true" />
+                    </summary>
+                    <p>{learningEditionNotice(language, resource, true)}</p>
+                  </details>
                 )}
                 <Button
                   className="mt-auto w-full"
@@ -142,15 +164,24 @@ export function LearnScreen({
                   <BookOpen aria-hidden="true" />
                   {learningT(language, state[learningEditionId(resource)]?.position ? "continue" : "read")}
                 </Button>
-                <BookPdfDownload language={language} resource={resource} />
-                <LearningOfflineActions
-                  language={language}
-                  resourceId={learningEditionId(resource)}
-                  status={statuses[learningEditionId(resource)]}
-                  job={job}
-                  onSave={() => void startLearningDownload(resource)}
-                  onCancel={cancelLearningDownload}
-                />
+                <details className="learn-book-downloads">
+                  <summary>
+                    <Download aria-hidden="true" />
+                    <span>{learningT(language, "downloadOptions")}</span>
+                    <ChevronDown className="learn-disclosure-icon" aria-hidden="true" />
+                  </summary>
+                  <div className="space-y-3">
+                    <BookPdfDownload language={language} resource={resource} />
+                    <LearningOfflineActions
+                      language={language}
+                      resourceId={learningEditionId(resource)}
+                      status={statuses[learningEditionId(resource)]}
+                      job={job}
+                      onSave={() => void startLearningDownload(resource)}
+                      onCancel={cancelLearningDownload}
+                    />
+                  </div>
+                </details>
               </article>
             ))}
           </div>
@@ -159,6 +190,9 @@ export function LearnScreen({
             {storageNotice ? learningT(language, "sessionOnly") : ""}
           </p>
         </section>
+        <Suspense fallback={null}>
+          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
+        </Suspense>
       </div>
     </ScreenContainer>
   );

@@ -1,0 +1,77 @@
+/* Derived editions share the native reader's quiet cover and linked-note anatomy. */
+.intro {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-block: 1rem;
+  text-align: center;
+}
+.intro::before {
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin: 1.5rem auto 2rem;
+  border: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+.intro .note,
+.intro nav {
+  text-align: start;
+}
+.endnote-marker {
+  display: inline;
+  min-height: 0;
+  padding-inline: 0.2em;
+  vertical-align: super;
+  font-size: 0.8em;
+}
+.publication-endnotes {
+  inline-size: min(100% - 2rem, 54rem);
+  margin: 2rem auto;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1rem;
+}
+.publication-endnotes > ol {
+  padding-inline-start: 1.5rem;
+}
+.publication-endnotes > ol > li {
+  margin-block: 1rem;
+  break-inside: avoid;
+}
+@media print {
+  .intro {
+    min-block-size: 170mm;
+    padding: 10mm;
+    margin: 0;
+    border-radius: 3mm;
+  }
+  .intro > a {
+    display: none;
+  }
+  .intro::before {
+    margin-block: 12mm 16mm;
+  }
+  section > .metadata:first-child {
+    break-after: avoid;
+  }
+  figcaption {
+    break-after: avoid;
+  }
+  blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+  section:has(> .metadata) {
+    break-inside: avoid;
+  }
+  .publication-endnotes {
+    inline-size: 100%;
+    break-before: page;
+    margin: 0;
+  }
+  .publication-endnotes h2,
+  .publication-endnotes h3 {
+    break-after: avoid;
+  }
+}

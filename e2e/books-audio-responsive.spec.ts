@@ -77,9 +77,7 @@ for (const language of ["ar", "en"]) {
     await page.goto("/#/azkar/evening/1");
     await page.getByTestId("reader-audio-dock-button").click();
     const player = page.getByRole("region", { name: language === "ar" ? "مشغل الصوت" : "Audio player", exact: true });
-    await player
-      .getByRole("button", { name: language === "ar" ? "توسيع المشغل" : "Expand player", exact: true })
-      .click();
+    await player.getByTestId("reader-audio-expand").click();
     const sidebar = player.getByTestId("audio-options-sidebar");
     await expect(sidebar).toHaveCount(0);
     const geometry = await player.evaluate((root) => {

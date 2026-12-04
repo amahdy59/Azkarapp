@@ -1,0 +1,1698 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "reviewer": "coding-agent",
+  "status": "engineering-and-editorial-findings-recorded-exhaustive-reference-acceptance-open",
+  "scope": {
+    "structuralEditions": 8,
+    "readingUnits": 710,
+    "semanticParagraphInventory": 5353,
+    "existingBilingualBookPass": "201 source pages / 402 language units, current hashes revalidated; not a fresh independent sentence-by-sentence retranslation",
+    "lessonsEditoriallyRead": 37,
+    "instructions": 139,
+    "livePrimaryDisplays": 13
+  },
+  "inputs": [
+    {
+      "file": "src/app/learning/catalogue.json",
+      "sha256": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+    },
+    {
+      "file": "src/app/learning/readingCorrections.json",
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+    },
+    {
+      "file": "src/app/learning/sourceNotes.json",
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+    },
+    {
+      "file": "src/app/learning/editorialData.runtime.bin",
+      "sha256": "cff4176790bc4c652e148bbe334e8ad5704f278d5de19a8467e5cf31c907859e"
+    },
+    {
+      "file": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json",
+      "sha256": "942bda94844b587c14a0e21f8a7544705295e03153a1a274425745784068dea7"
+    },
+    {
+      "file": "docs/learning/source-editions/english-reading-corrections.json",
+      "sha256": "b2879e5c88321943990936c7a1f51ae591cf6678ed9a311dd1c42f90a5e77e3a"
+    },
+    {
+      "file": "docs/learning/source-editions/umrah-current-reader.json",
+      "sha256": "a63845ddd1a40897369593d52c9fb135330538d2362116653494de8eac0017df"
+    },
+    {
+      "file": "docs/learning/source-editions/umrah-current-pdfs.json",
+      "sha256": "b1e1393a92eade8726bf562b5a139b27b40020fd9c0eb14e1c618a67bab93e8e"
+    },
+    {
+      "file": "docs/learning/curriculum/manuscript-2026-12-02.json",
+      "sha256": "44f54c8670c2669ec273155d89503ea473dcf03ac3f1b6e39a6c72d24e9f2a1e"
+    },
+    {
+      "file": "src/app/learning/worshipCurriculum.runtime.json",
+      "sha256": "46c52b499b547401270bac6c4905778243ff559282ea762e3d9e49c2657f1c32"
+    },
+    {
+      "file": "src/app/learning/worshipPresentation.json",
+      "sha256": "ba665d78df3936f0b1126923754c4f006b91c560d97bc3ea18e573eebb95b302"
+    },
+    {
+      "file": "src/app/learning/readerArtworkCoverage.json",
+      "sha256": "a4b9ed60a82ada22156daa86e8ae9e65497c31b726f9e7b5e3fd474a8e6a2cad"
+    }
+  ],
+  "books": [
+    {
+      "id": "al-mukhtar",
+      "language": "ar",
+      "pages": 64,
+      "contentsCount": 23,
+      "brokenContents": [],
+      "genericLabels": [
+        {
+          "page": 6,
+          "path": "4.3.7",
+          "text": "[صحيح: أبو داود وغيره]."
+        },
+        {
+          "page": 7,
+          "path": "4.5.5",
+          "text": "[رواه أبو داود وغيره، صحيح]"
+        },
+        {
+          "page": 7,
+          "path": "4.7.5",
+          "text": "[رواه ابن حبان وغيره، حسن]"
+        },
+        {
+          "page": 26,
+          "path": "4.3.5",
+          "text": "[أبو داود وغيره، بإسناد صحيح]"
+        },
+        {
+          "page": 27,
+          "path": "4.1.3",
+          "text": "[أبو داود وغيره، بإسناد صحيح ]"
+        },
+        {
+          "page": 28,
+          "path": "4.5.5",
+          "text": "[أبو داود وغيره، بإسناد صحيح]"
+        },
+        {
+          "page": 31,
+          "path": "4.7.5",
+          "text": "[ابن ماجه وغيره، بإسناد صحيح]"
+        },
+        {
+          "page": 46,
+          "path": "4.3.5",
+          "text": "[الترمذي وغيره، بإسناد صحيح ]"
+        }
+      ],
+      "jointLabels": []
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "ar",
+      "pages": 16,
+      "contentsCount": 12,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": [
+        {
+          "page": 4,
+          "path": "4.3.5",
+          "text": "📚 متفق عليه من حديث أبي هريرة رضي الله عنه"
+        },
+        {
+          "page": 4,
+          "path": "4.5.3",
+          "text": "📚 رواه الترمذي والنسائي بإسناد صحيح"
+        },
+        {
+          "page": 11,
+          "path": "4.6.5",
+          "text": "📚 متفق عليه من حديث أبي هريرة رضي الله عنه"
+        }
+      ]
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "ar",
+      "pages": 137,
+      "contentsCount": 45,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": [
+        {
+          "page": 15,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه أحمد والترمذي وابن ماجه."
+        },
+        {
+          "page": 19,
+          "path": "4.1.1.1.13",
+          "text": "أخرجه البخاري في الأدب المفرد بهذا اللفظ، ورواه أحمد وأصحاب السنن بروايات"
+        },
+        {
+          "page": 20,
+          "path": "4.1.1.1.11",
+          "text": "أخرجه أحمد. ويشهد له ما أخرجه البزار عن عبد الرحمن بن يزيد، عن عبد الله ابن مسعود رضي الله عنه قال: كان رسول الله ﷺ إذا أصبح قال:"
+        },
+        {
+          "page": 23,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وأورده ابن حبان في صحيحه ٨٦١ والضياء في المختارة ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس، مقابل ابن غنام في طريق أبي داود؛ ولا يدل الإدراج على اتفاق النقاد أو زوال اختلاف اسم الراوي."
+        },
+        {
+          "page": 24,
+          "path": "4.1.1.1.5",
+          "text": "أخرجه أبو داود والنسائي وابن ماجه."
+        },
+        {
+          "page": 25,
+          "path": "4.1.1.1.5",
+          "text": "أخرجه أبو داود والترمذي. وجاء من حديث عبد الله بن عمرو مثل حديث أبي هريرة رضي الله عنهما، إلا أنه زاد في آخره:"
+        },
+        {
+          "page": 25,
+          "path": "4.1.1.1.9",
+          "text": "أخرجه أحمد والترمذي."
+        },
+        {
+          "page": 26,
+          "path": "4.1.1.1.9",
+          "text": "أخرجه أحمد وأبو داود والترمذي."
+        },
+        {
+          "page": 27,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه أحمد وأبو داود وابن ماجه."
+        },
+        {
+          "page": 28,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه النسائي في الكبرى والحاكم والضياء في المختارة."
+        },
+        {
+          "page": 31,
+          "path": "4.1.1.1.3",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 31,
+          "path": "4.1.1.1.11",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 38,
+          "path": "4.1.1.1.3",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 39,
+          "path": "4.1.1.1.3",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 42,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه أبو داود والترمذي."
+        },
+        {
+          "page": 42,
+          "path": "4.1.1.1.9",
+          "text": "أخرجه أبو داود والحاكم والطبراني في الكبير. وفي رواية للحاكم:"
+        },
+        {
+          "page": 43,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه أحمد وأبو داود والنسائي. وهو مروي من حديث البراء بن عازب عند أحمد والنسائي والترمذي، ومروي من حديث عبد الله ابن مسعود عند أحمد والنسائي وابن ماجه وفي بعض روايات حديث البراء وابن مسعود: «يوم تجمع عبادك» وليس فيهما ثلاث مرات."
+        },
+        {
+          "page": 44,
+          "path": "4.1.1.1.3",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 46,
+          "path": "4.3.1.1.5",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 48,
+          "path": "4.1.1.1.5",
+          "text": "أخرجه أحمد وأبو داود والترمذي."
+        },
+        {
+          "page": 51,
+          "path": "4.3.1.1.5",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 52,
+          "path": "4.3.1.1.5",
+          "text": "أخرجه أحمد وأبو داود والترمذي."
+        },
+        {
+          "page": 56,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه الخمسة."
+        },
+        {
+          "page": 60,
+          "path": "4.3.1.1.5",
+          "text": "متفق عليه. واللفظ لمسلم."
+        },
+        {
+          "page": 63,
+          "path": "4.3.1.1.5",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 76,
+          "path": "4.1.1.1.13",
+          "text": "أخرجه أحمد وأبو داود والنسائي."
+        },
+        {
+          "page": 94,
+          "path": "4.1.1.1.3",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 96,
+          "path": "4.1.1.1.9",
+          "text": "أخرجه أحمد والنسائي والترمذي."
+        },
+        {
+          "page": 96,
+          "path": "4.1.1.1.13",
+          "text": "أخرجه البخاري ٦٣٢٩ بهذا العدد؛ ولمسلم في الحديث ٥٩٥ روايتان بأعداد مختلفة."
+        },
+        {
+          "page": 97,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه الخمسة إلا ابن ماجه."
+        },
+        {
+          "page": 97,
+          "path": "4.1.1.1.7",
+          "text": "أخرجه الخمسة إلا ابن ماجه."
+        },
+        {
+          "page": 97,
+          "path": "4.1.1.1.11",
+          "text": "أخرجه الخمسة إلا ابن ماجه."
+        },
+        {
+          "page": 98,
+          "path": "4.1.1.1.7",
+          "text": "أخرجه أحمد والترمذي."
+        },
+        {
+          "page": 100,
+          "path": "4.3.1.1.5",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 101,
+          "path": "4.1.1.1.3",
+          "text": "أخرجه أحمد والأربعة."
+        },
+        {
+          "page": 114,
+          "path": "4.1.1.1.3",
+          "text": "متفق عليه."
+        },
+        {
+          "page": 114,
+          "path": "4.1.1.1.9",
+          "text": "أخرجه أحمد وأبو داود."
+        },
+        {
+          "page": 114,
+          "path": "4.1.1.1.15",
+          "text": "أخرجه أحمد والترمذي والضياء في المختارة."
+        }
+      ]
+    },
+    {
+      "id": "dalil-al-mutamir",
+      "language": "en",
+      "pages": 16,
+      "contentsCount": 12,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": []
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "ar",
+      "pages": 138,
+      "contentsCount": 103,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": []
+    },
+    {
+      "id": "al-mukhtar",
+      "language": "en",
+      "pages": 64,
+      "contentsCount": 23,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": []
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "en",
+      "pages": 137,
+      "contentsCount": 45,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": []
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "en",
+      "pages": 138,
+      "contentsCount": 100,
+      "brokenContents": [],
+      "genericLabels": [],
+      "jointLabels": []
+    }
+  ],
+  "sourceFilterCaveat": "Generic/joint metadata are conservative review candidates, not exhaustive claim counts or authenticity verdicts. Existing scoped dispositions may already cover a named route.",
+  "staleEvidence": [
+    {
+      "file": "docs/learning/audit/all-books-reference-review-2026-11-29.json",
+      "status": "incomplete-source-reconciliation-and-independent-reference-review",
+      "recordedInputs": 9,
+      "changedInputs": [
+        {
+          "file": "docs/learning/source-editions/umrah-full-runtime.json",
+          "recorded": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+          "actual": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723"
+        },
+        {
+          "file": "src/app/learning/catalogue.json",
+          "recorded": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+          "actual": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/applied-source-notes-2026-11-29.json",
+      "recordedInputs": 10,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/catalogue.json",
+          "recorded": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+          "actual": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+        },
+        {
+          "file": "docs/learning/source-editions/umrah-full-runtime.json",
+          "recorded": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+          "actual": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/citation-inventory-2026-11-29.json",
+      "status": "complete-explicit-citation-occurrence-inventory-reference-audit-open",
+      "recordedInputs": 3,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/catalogue.json",
+          "recorded": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+          "actual": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+        },
+        {
+          "file": "docs/learning/source-editions/umrah-full-runtime.json",
+          "recorded": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+          "actual": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/content-audit-2026-11-27.json",
+      "status": "incomplete-source-reconciliation",
+      "recordedInputs": 8,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/catalogue.json",
+          "recorded": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+          "actual": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/current-book-reference-review-2026-12-01.json",
+      "status": "scoped-corrections-verified-exhaustive-reference-review-open",
+      "recordedInputs": 10,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/sourceNotes.json",
+          "recorded": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+          "actual": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+        },
+        {
+          "file": "src/app/learning/readingCorrections.json",
+          "recorded": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+          "actual": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+        },
+        {
+          "file": "docs/learning/source-editions/english-reading-corrections.json",
+          "recorded": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+          "actual": "b2879e5c88321943990936c7a1f51ae591cf6678ed9a311dd1c42f90a5e77e3a"
+        },
+        {
+          "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+          "recorded": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd",
+          "actual": "e3598aa13f3d8ebf6ea7974c24f0cd4228fba5a776f55396cd42c59e22bd629e"
+        },
+        {
+          "file": "docs/learning/source-editions/english-source-export-manifest.json",
+          "recorded": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f",
+          "actual": "97a43164f2b5b36d23708561aab2523551c2ed87ab4cc6d8dfdebfab2f84a755"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "recorded": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+          "actual": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",
+      "status": "scoped-current-reading-comparison-full-reference-audit-open",
+      "recordedInputs": 2,
+      "changedInputs": [
+        {
+          "file": "docs/learning/audit/current-reading-audit-2026-11-30.json",
+          "recorded": "4998a5a58ecda877902c0e4c899415d0f9c9c0afbc89c8be81c0ddbde0e98cb5",
+          "actual": "3677d2bdbab7bd00962f506f27aa26873f5adf1f5c9ddcc02d0d585d054c8c55"
+        },
+        {
+          "file": "src/app/learning/sourceNotes.json",
+          "recorded": "384e76f92143a6b4e8faac1d73da086eaea86ece663efa9e85757df5ac16b78f",
+          "actual": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/current-reading-audit-2026-11-30.json",
+      "status": "current-reader-wording-inventory-semantic-audit-open",
+      "recordedInputs": 8,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/catalogue.json",
+          "recorded": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+          "actual": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+        },
+        {
+          "file": "src/app/learning/readingCorrections.json",
+          "recorded": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+          "actual": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+        },
+        {
+          "file": "src/app/learning/sourceNotes.json",
+          "recorded": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+          "actual": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+        },
+        {
+          "file": "docs/learning/source-editions/umrah-full-runtime.json",
+          "recorded": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+          "actual": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "recorded": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+          "actual": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+        },
+        {
+          "file": "docs/learning/source-editions/english-source-runtime.json",
+          "recorded": "dd90e8d73023ef2647d1e7904c77dbbf4b2c25b334f88b1958a59f4b5b20bc8d",
+          "actual": "05e5d2c1aea938ac34837a2df286a57be3d1e389ce7ab9cc75051cfd95f6919c"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/mukhtar-numbered-reading-review-2026-12-02.json",
+      "status": "numbered-reading-dispositions-recorded-whole-book-reference-review-open",
+      "recordedInputs": 611,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/readingCorrections.json",
+          "recorded": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+          "actual": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+        },
+        {
+          "file": "src/app/learning/sourceNotes.json",
+          "recorded": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+          "actual": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "recorded": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+          "actual": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/translation-coverage-2026-11-30.json",
+      "status": "complete-edition-coverage-inventory-content-and-independent-review-open",
+      "recordedInputs": 26,
+      "changedInputs": [
+        {
+          "file": "src/app/learning/catalogue.json",
+          "recorded": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+          "actual": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e"
+        },
+        {
+          "file": "docs/learning/source-editions/umrah-full-runtime.json",
+          "recorded": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+          "actual": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/umrah-reader-reference-acceptance-2026-12-02.json",
+      "status": "owner-linked-reference-criterion-accepted",
+      "recordedInputs": 10,
+      "changedInputs": [
+        {
+          "file": "docs/learning/source-editions/umrah-full-runtime.json",
+          "recorded": "6efa3cb6ae1bbcd1d2da7dbdbe95defc40d38d561970f51f0013b9135ae4319b",
+          "actual": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723"
+        },
+        {
+          "file": "src/app/learning/readingCorrections.json",
+          "recorded": "11f6ab5ed491f14bcc5d1d5f8d002102e8c927bb9938475a7efa5fb6084aee7b",
+          "actual": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "recorded": "2fa9b6097b20de5411ce237a2fea13b66333f6de41e0aa3c9540b062705071f0",
+          "actual": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+        }
+      ]
+    },
+    {
+      "file": "docs/learning/audit/wird-reading-review-2026-12-02.json",
+      "status": "full-page-reading-pass-focused-source-checks-whole-book-review-open",
+      "recordedInputs": 9,
+      "changedInputs": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "recorded": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+          "actual": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+        },
+        {
+          "file": "src/app/learning/readingCorrections.json",
+          "recorded": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+          "actual": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+        },
+        {
+          "file": "src/app/learning/sourceNotes.json",
+          "recorded": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+          "actual": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+        },
+        {
+          "file": "docs/learning/source-editions/english-reading-corrections.json",
+          "recorded": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+          "actual": "b2879e5c88321943990936c7a1f51ae591cf6678ed9a311dd1c42f90a5e77e3a"
+        },
+        {
+          "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+          "recorded": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd",
+          "actual": "e3598aa13f3d8ebf6ea7974c24f0cd4228fba5a776f55396cd42c59e22bd629e"
+        },
+        {
+          "file": "docs/learning/source-editions/english-source-export-manifest.json",
+          "recorded": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f",
+          "actual": "97a43164f2b5b36d23708561aab2523551c2ed87ab4cc6d8dfdebfab2f84a755"
+        }
+      ]
+    }
+  ],
+  "lessonReview": [
+    {
+      "id": "W-00",
+      "title": {
+        "ar": "الوضوء خطوة خطوة",
+        "en": "Wudu, step by step"
+      },
+      "fullBilingualLessonSha256": "151e3f91dbfac8a38d6a10f6de3d7988818046ac8593be5f7db97e55ed4f72b0",
+      "instructions": 5,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-A",
+      "title": {
+        "ar": "الماء والنجاسة والحائل",
+        "en": "Water, impurity and barriers"
+      },
+      "fullBilingualLessonSha256": "e0209d61a0b48796009f352e7032f0bc08b48ff07415707e1a27da076689cad1",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-B",
+      "title": {
+        "ar": "النواقض واليقين والشك",
+        "en": "Nullifiers, certainty and doubt"
+      },
+      "fullBilingualLessonSha256": "7f26469dd36f66e923c9a6207780d7cb383ea9af5eeec9728a44f5f460cd5d57",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-C",
+      "title": {
+        "ar": "قضاء الحاجة والتنظيف",
+        "en": "Toilet cleansing"
+      },
+      "fullBilingualLessonSha256": "c7126b264384db61d2f75d0ec8d526022dd59fbd6a6e1d8fe82b6b5948616376",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-D",
+      "title": {
+        "ar": "الغسل: متى وكيف",
+        "en": "Ghusl: when and how"
+      },
+      "fullBilingualLessonSha256": "139716357fffd931217e3626844879e89500d722a398728227fd78e1a800fbfc",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-E",
+      "title": {
+        "ar": "التيمم عند فقد الماء أو تعذر استعماله",
+        "en": "Tayammum when water is unavailable or unusable"
+      },
+      "fullBilingualLessonSha256": "c9b87a00436515721a39e730a860ed5a76a4db0a8acd63972ca06407cbeffb5e",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-F",
+      "title": {
+        "ar": "المسح على الخفين والجوربين",
+        "en": "Wiping over khuffs and socks"
+      },
+      "fullBilingualLessonSha256": "831cfff474b5664ed301052d1b25cce99cc5e1945c3fb4f5beddfd5a21adfc31",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["EDITORIAL-01"]
+    },
+    {
+      "id": "W-G",
+      "title": {
+        "ar": "الجروح والضمادات",
+        "en": "Wounds and dressings"
+      },
+      "fullBilingualLessonSha256": "932fdf28be568b70652865f895324b820fb141821b6d5fa40df1fb2392c48bba",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-H",
+      "title": {
+        "ar": "الحدث المستمر",
+        "en": "Continuous discharge"
+      },
+      "fullBilingualLessonSha256": "40fddc3d1c8873b2f3e424114981664aaae6360fe7bb1ecc8dbae98178f348e7",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "W-I",
+      "title": {
+        "ar": "الحيض والنفاس والاستحاضة",
+        "en": "Menstruation, postnatal bleeding and istihadah"
+      },
+      "fullBilingualLessonSha256": "007eb61d83bce9433fccb8f5fd1a0ccf1026fc4a1fba78d594a2e5a7eb69eca7",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-00",
+      "title": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "fullBilingualLessonSha256": "31a76ec06a65e8e6e93c6b57c26c979bb206796371951509d9e8ab997c1d9ea3",
+      "instructions": 8,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-A",
+      "title": {
+        "ar": "قبل الصلاة وأوقاتها",
+        "en": "Before prayer and its times"
+      },
+      "fullBilingualLessonSha256": "dcf033ce72c7b8b982961e15fbd6e509717e56e60a3ad1b0a799c328d1e0b14b",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["CONTENT-03", "EDITORIAL-01"]
+    },
+    {
+      "id": "P-B",
+      "title": {
+        "ar": "الأركان والواجبات والسنن",
+        "en": "Pillars, duties and recommendations"
+      },
+      "fullBilingualLessonSha256": "2d2d07709f73e78d82603304f2ddfb1aa6ea8943fa171e68ef2a8e816693ac0d",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-C",
+      "title": {
+        "ar": "مسارات الركعتين والثلاث والأربع",
+        "en": "Two-, three- and four-rakah routes"
+      },
+      "fullBilingualLessonSha256": "4704fb5f0d0bfeed2fa8a7645725fdf86fa837da82e7a57a5febed5312411d89",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-D",
+      "title": {
+        "ar": "الصلاة مع الإمام",
+        "en": "Following the imam"
+      },
+      "fullBilingualLessonSha256": "7ee51e07381d3127d96ea8f1051145d84e7b826031291528a9702ab56715b26a",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-E",
+      "title": {
+        "ar": "المسبوق وإتمام ما فات",
+        "en": "Joining late and completing prayer"
+      },
+      "fullBilingualLessonSha256": "804c7bb5f7770739a657c48af4fd2bd25f71657eaa7997c1346c2e517e13a104",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-F",
+      "title": {
+        "ar": "الصلاة مع المرض أو الإعاقة",
+        "en": "Prayer with illness or disability"
+      },
+      "fullBilingualLessonSha256": "375d9a8b836839a1d1e4fb44b39cbc00f447f81004b13e61a9ee3a17fe55648c",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-G",
+      "title": {
+        "ar": "السهو والشك وإصلاح الصلاة",
+        "en": "Mistakes, doubt and recovery"
+      },
+      "fullBilingualLessonSha256": "5c8806561a935da83083e7328af25c0b6411cd96eb58de021547f656c0e93c63",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-H",
+      "title": {
+        "ar": "قصر الصلاة في السفر",
+        "en": "Shortening prayer on travel"
+      },
+      "fullBilingualLessonSha256": "3428ad783369aea1d12155704bda078090913aef889dd0e76f02093907eb9d58",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-I",
+      "title": {
+        "ar": "الجمع بين الصلاتين",
+        "en": "Combining prayers"
+      },
+      "fullBilingualLessonSha256": "225b9ffcc60a240716b10fd63f2846eeeeefa606649dce1dc413752aa5b7fea5",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-J",
+      "title": {
+        "ar": "الفائتة بالنوم والنسيان",
+        "en": "Prayer missed through sleep or forgetfulness"
+      },
+      "fullBilingualLessonSha256": "026ac026cb8826fd6bc822c2b40750f918209695a1a891b20138940c3bc999b7",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-K",
+      "title": {
+        "ar": "الجمعة والخطبة",
+        "en": "Friday prayer and sermon"
+      },
+      "fullBilingualLessonSha256": "104d737400729e5a17ee1ee44669ef762a4069326bd3c900a56dc42b88643612",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "P-L",
+      "title": {
+        "ar": "خريطة القراءة والأذكار",
+        "en": "Recitation and remembrance map"
+      },
+      "fullBilingualLessonSha256": "e31927279e6b1528eb91dd9af10ee70f89c52e871c17f7df7a22eed69ca13aa0",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["UX-02", "CONTENT-02"]
+    },
+    {
+      "id": "S-A",
+      "title": {
+        "ar": "الرواتب والوتر وصلاة الليل",
+        "en": "Regular Sunnah prayers, witr and night prayer"
+      },
+      "fullBilingualLessonSha256": "85bc292308d76f608ba04e97f5979eacacac9b70255b48630ca4967e882fbdf3",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "S-B",
+      "title": {
+        "ar": "صلاة العيد",
+        "en": "Eid prayer"
+      },
+      "fullBilingualLessonSha256": "4313a763d1a509820396bf3ea44ac83050b880027c7d1587c07323517d7d64b7",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "S-C",
+      "title": {
+        "ar": "صلاة الجنازة",
+        "en": "Funeral prayer"
+      },
+      "fullBilingualLessonSha256": "cb5a061b4affafeb06cb325e5a907c7f4bfa2d4fc0c97299f47a234afe8226d4",
+      "instructions": 5,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "S-D",
+      "title": {
+        "ar": "صلاة الكسوف والخسوف",
+        "en": "Eclipse prayer"
+      },
+      "fullBilingualLessonSha256": "a20153e8eb6a13905eaac175e0668d2787367a2fad282b55b6d61deb7e629331",
+      "instructions": 4,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "S-E",
+      "title": {
+        "ar": "كيف أختار المسار الخاص",
+        "en": "Choosing the appropriate special-case path"
+      },
+      "fullBilingualLessonSha256": "0a8a916946f972b0d86c58aa4b7e7f1baad4c9426d410e0181978d3bfcc3ae13",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-01",
+      "title": {
+        "ar": "الصلاة في الطائرة والمركبات",
+        "en": "Prayer in aircraft and vehicles"
+      },
+      "fullBilingualLessonSha256": "78a4ecdb1d34b0b2e2733a33f8c03d16fa6d9d84e8c04d4a6cb92456774150e6",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-02",
+      "title": {
+        "ar": "القبلة عند الاشتباه أو العجز",
+        "en": "Qibla when uncertain or unable"
+      },
+      "fullBilingualLessonSha256": "3035e0839a0b14843db9c9d62508bf392bfa55b9c678c6e0158d0e161f52ae50",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-03",
+      "title": {
+        "ar": "الخوف والطوارئ",
+        "en": "Fear and emergencies"
+      },
+      "fullBilingualLessonSha256": "2c90810f89eb516a0b7f210833fbd878db9fd7e296b919e0ef74a711a6349555",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-04",
+      "title": {
+        "ar": "صلاة الاستسقاء",
+        "en": "Prayer for rain"
+      },
+      "fullBilingualLessonSha256": "d8862aec2a51b9ef9ed284ea5e844b0905c3ca86e11bc1a7d050371cd40c0a13",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-05",
+      "title": {
+        "ar": "سجود التلاوة",
+        "en": "Prostration of recitation"
+      },
+      "fullBilingualLessonSha256": "f451bbb740a38263e1cc863eafea192f193c4b4f67a06dcdee609210d3f6c997",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-06",
+      "title": {
+        "ar": "تعليم الطفل برفق",
+        "en": "Teaching a child gently"
+      },
+      "fullBilingualLessonSha256": "a37f63422a1433a8a8b5d5d5d1dbdfd9df9d60b12958f7d1426a0c21a2f6e642",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-07",
+      "title": {
+        "ar": "المتعلم الجديد وصعوبة التلاوة",
+        "en": "New learners and difficulty reciting"
+      },
+      "fullBilingualLessonSha256": "a55a6342dc3babeb074a1b7a6a316a37310c1a0d9ed9c2834d059e75acb457a7",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["CONTENT-02"]
+    },
+    {
+      "id": "A-08",
+      "title": {
+        "ar": "خصوصية المرأة والستر",
+        "en": "Women’s covering and privacy"
+      },
+      "fullBilingualLessonSha256": "ed0e2af64ca461b797283533828c37f305a661040ac5041f15420dcae84832c4",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    },
+    {
+      "id": "A-09",
+      "title": {
+        "ar": "ما يقطع الصلاة وما لا يقطعها",
+        "en": "Interruptions and invalidating actions"
+      },
+      "fullBilingualLessonSha256": "0c8b6506c6d6c1d9de6a367b5cec2824e78f8a10732acbff44ac693dd6d45646",
+      "instructions": 3,
+      "disposition": "bilingual-editorial-and-learning-sequence-read-source-records-resolve-independent-acceptance-pending",
+      "findings": ["global-visual-and-accessibility-recommendations"]
+    }
+  ],
+  "sourceChecks": [
+    {
+      "url": "https://sunnah.com/bukhari:159",
+      "opened": "2026-12-04",
+      "lessonId": "W-00",
+      "targets": [
+        {
+          "instruction": 1,
+          "textSha256": "3178d4dfe74289e8b89bed6ba5bb24124a6369627b55dbb5d065486ca6d03d5b"
+        },
+        {
+          "instruction": 2,
+          "textSha256": "1ec79443680a9a3ee2080a9f9d1ddb540c7346d7f960fe75d5f20d96817aca18"
+        },
+        {
+          "instruction": 4,
+          "textSha256": "db2b6b63a5c16d55ce5e47bbe7b1521576bdf50c7bc902054bfc18f9e918f7a8"
+        }
+      ],
+      "disposition": "The displayed Uthman sequence supports the named washing sequence; the lesson also uses separately attributed practical details.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/bukhari:185",
+      "opened": "2026-12-04",
+      "lessonId": "W-00",
+      "targets": [
+        {
+          "instruction": 3,
+          "textSha256": "f4fcc5bb627cce468c48e824610c2216dbc520253997af3d48e16438bff42b9e"
+        }
+      ],
+      "disposition": "Front-to-back and return head wiping is supported by the identified report.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://binbaz.org.sa/fatwas/4022/بيان-كيفية-الوضوء-والصلاة",
+      "opened": "2026-12-04",
+      "lessonId": "W-00",
+      "targets": [
+        {
+          "instruction": 1,
+          "textSha256": "3178d4dfe74289e8b89bed6ba5bb24124a6369627b55dbb5d065486ca6d03d5b"
+        },
+        {
+          "instruction": 3,
+          "textSha256": "f4fcc5bb627cce468c48e824610c2216dbc520253997af3d48e16438bff42b9e"
+        },
+        {
+          "instruction": 5,
+          "textSha256": "a458c206111060dba38707b9d6b363d96def26b3fad17ad12420599166a5d139"
+        }
+      ],
+      "disposition": "The official explanation supports the selected practical path and distinguishes washing counts from head wiping; this is named-author guidance.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/muslim:612d",
+      "opened": "2026-12-04",
+      "lessonId": "P-A",
+      "targets": [
+        {
+          "instruction": 2,
+          "textSha256": "de803371aa7b48834f6f50f70a99946541e7f19cc94ef66e9368dfe568b6e496"
+        },
+        {
+          "instruction": 4,
+          "textSha256": "c7fee25d94a6f127f098db0a62b5e9eb8ebd951d82a53a0cbde48317ae2d6aed"
+        }
+      ],
+      "disposition": "The exact route supplies the listed time limits. The sunset/dawn midpoint calculation needs its own explanatory support; a link to this report alone does not explain that calculation.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/muslim:588a",
+      "opened": "2026-12-04",
+      "lessonId": "P-00",
+      "targets": [
+        {
+          "instruction": 7,
+          "textSha256": "8430dc37592e9e789d62e386840a437a61b9eb9789de46fbc0e46b420ac7b0f8"
+        }
+      ],
+      "disposition": "The four-refuge recitation belongs after tashahhud, rather than a separately numbered new prayer action.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/abudawud:874",
+      "opened": "2026-12-04",
+      "lessonId": "P-00",
+      "targets": [
+        {
+          "instruction": 5,
+          "textSha256": "8ce00bcb8c6076c6e20771f6727d28e810c37e1c97e3fb4280ea0c2c8534a8ce"
+        }
+      ],
+      "disposition": "The between-prostrations forgiveness wording is present in this route.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/muslim:957",
+      "opened": "2026-12-04",
+      "lessonId": "S-C",
+      "targets": [
+        {
+          "instruction": 4,
+          "textSha256": "9fbfa5febcdc38bd6910e9e9031d2d50df724fbc26d9ee35a803b79b15ecfc83"
+        }
+      ],
+      "disposition": "The five-takbir route remains separate from the selected four-takbir teaching.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/bukhari:1245",
+      "opened": "2026-12-04",
+      "lessonId": "S-C",
+      "targets": [
+        {
+          "instruction": 1,
+          "textSha256": "f9f720008c343b8764ce9acebe80bd49247c7b628b2f3e954dc5675f64f64b96"
+        },
+        {
+          "instruction": 4,
+          "textSha256": "9fbfa5febcdc38bd6910e9e9031d2d50df724fbc26d9ee35a803b79b15ecfc83"
+        }
+      ],
+      "disposition": "The named Najashi report supplies four takbirs and rows; it is not a complete standalone manual of funeral prayer.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/bukhari:1044",
+      "opened": "2026-12-04",
+      "lessonId": "S-D",
+      "targets": [
+        {
+          "instruction": 2,
+          "textSha256": "d3d5222826b2b21898e42991cb942982c81e2ccaea5a939cc855f3515a5ff13a"
+        },
+        {
+          "instruction": 3,
+          "textSha256": "9552a3b8b5db5050adcda1e5479290787e2c152a41e543a7ca517373927d6acc"
+        }
+      ],
+      "disposition": "The described repeated bowing sequence supports the selected two-rakah eclipse route without merging alternative reports.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/abudawud:832",
+      "opened": "2026-12-04",
+      "lessonId": "A-07",
+      "targets": [
+        {
+          "instruction": 2,
+          "textSha256": "ef3e3b74388f565155273772c9a50443588c7a02d4090e836a1ab7d87bb52477"
+        }
+      ],
+      "disposition": "The linked interim remembrance exists; the native lesson does not expose its corresponding recitation card. Add only through the reviewed source-card process.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://sunnah.com/bukhari:6329",
+      "opened": "2026-12-04",
+      "lessonId": null,
+      "targets": [],
+      "disposition": "The tenfold post-prayer formula is present in this identified route; it does not transfer that count to every parallel Muslim report.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://binbaz.org.sa/audios/239/06-من-حديث-انكسرت-احدى-زندي-فسالت-رسول-الله-ﷺ-فامرني-ان-امسح-على-الجباىر",
+      "opened": "2026-12-04",
+      "lessonId": "P-A",
+      "targets": [
+        {
+          "instruction": 4,
+          "textSha256": "c7fee25d94a6f127f098db0a62b5e9eb8ebd951d82a53a0cbde48317ae2d6aed"
+        }
+      ],
+      "disposition": "The official named-author commentary explains proportional night duration and distinguishes the chosen time from necessity. This is a provenance candidate, not a new all-school rule.",
+      "independentAcceptance": false
+    },
+    {
+      "url": "https://www.dar-alifta.org/ar/fatwa/details/19284/كيفية-تقدير-نصف-الليل-وثلثه-وسدسه-لقيامه-والصلاة-فيه",
+      "opened": "2026-12-04",
+      "lessonId": "P-A",
+      "targets": [
+        {
+          "instruction": 4,
+          "textSha256": "c7fee25d94a6f127f098db0a62b5e9eb8ebd951d82a53a0cbde48317ae2d6aed"
+        }
+      ],
+      "disposition": "The official calculation explanation explicitly uses sunset-to-dawn duration divided by two. This supports the calculation as attributed explanation, not a claim of uniform legal consequences.",
+      "independentAcceptance": false
+    }
+  ],
+  "verification": {
+    "unitFeature": {
+      "passed": 142,
+      "failed": 0,
+      "files": 11,
+      "seconds": 20.01
+    },
+    "unitEvidence": {
+      "passed": 20,
+      "failed": 7,
+      "files": 7,
+      "seconds": 59.64
+    },
+    "firefoxWebkit": {
+      "passed": 42,
+      "failed": 6,
+      "minutes": 7.4
+    },
+    "chromiumNavigationOffline": {
+      "passed": 5,
+      "failed": 3,
+      "seconds": 48.7
+    },
+    "offeredPdfs": [
+      {
+        "id": "al-mukhtar",
+        "language": "ar",
+        "theme": "light",
+        "path": "d78d628e4a25fb6da74d9e0f5165ae1be113c86ceeaa39e4ec2f13aa8fdc2b75.pdf",
+        "sha256": "d78d628e4a25fb6da74d9e0f5165ae1be113c86ceeaa39e4ec2f13aa8fdc2b75",
+        "bytes": 4720103,
+        "mime": "application/pdf",
+        "pages": 116,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 98,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "al-mukhtar",
+        "language": "ar",
+        "theme": "dark",
+        "path": "2a42c4ef1ac717526b94d0a1206c852c5f12a14e5d46e89f84869e25c9b23610.pdf",
+        "sha256": "2a42c4ef1ac717526b94d0a1206c852c5f12a14e5d46e89f84869e25c9b23610",
+        "bytes": 4721084,
+        "mime": "application/pdf",
+        "pages": 116,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 98,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-mukhtar",
+        "language": "ar",
+        "theme": "navy",
+        "path": "f21fa4093125b357d9c56f1a325b92676d3e5ac5236cc7c9b2fd8cf11e2adffb.pdf",
+        "sha256": "f21fa4093125b357d9c56f1a325b92676d3e5ac5236cc7c9b2fd8cf11e2adffb",
+        "bytes": 4720922,
+        "mime": "application/pdf",
+        "pages": 116,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 98,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir",
+        "language": "ar",
+        "theme": "light",
+        "path": "825fb7bb4a16e96df1d809fc49da93e70d0289735e3b680afe1576725c1f9161.pdf",
+        "sha256": "825fb7bb4a16e96df1d809fc49da93e70d0289735e3b680afe1576725c1f9161",
+        "bytes": 1538384,
+        "mime": "application/pdf",
+        "pages": 27,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 3,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir",
+        "language": "ar",
+        "theme": "dark",
+        "path": "74cd14d3cf476e056eb5aedeea26b2f7ce008895ef28b0d15382229c64cd5853.pdf",
+        "sha256": "74cd14d3cf476e056eb5aedeea26b2f7ce008895ef28b0d15382229c64cd5853",
+        "bytes": 1538572,
+        "mime": "application/pdf",
+        "pages": 27,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 3,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir",
+        "language": "ar",
+        "theme": "navy",
+        "path": "305fa9d2b13e28035921c1d4ec564ca20fe2b30c95f6933b1c1e094d8e432f68.pdf",
+        "sha256": "305fa9d2b13e28035921c1d4ec564ca20fe2b30c95f6933b1c1e094d8e432f68",
+        "bytes": 1538512,
+        "mime": "application/pdf",
+        "pages": 27,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 3,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "language": "ar",
+        "theme": "light",
+        "path": "a265d6cde90b1dbead6d5fa88f6e1fed4ef59f1376608dfad375f996064d170c.pdf",
+        "sha256": "a265d6cde90b1dbead6d5fa88f6e1fed4ef59f1376608dfad375f996064d170c",
+        "bytes": 3728451,
+        "mime": "application/pdf",
+        "pages": 143,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 30,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "language": "ar",
+        "theme": "dark",
+        "path": "259331fbf94925108dfedcbcd84f97fa8f7e486a781eaa67d32420d20f4eaba2.pdf",
+        "sha256": "259331fbf94925108dfedcbcd84f97fa8f7e486a781eaa67d32420d20f4eaba2",
+        "bytes": 3729171,
+        "mime": "application/pdf",
+        "pages": 143,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 30,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "language": "ar",
+        "theme": "navy",
+        "path": "eed2841296d38b704168e1f8b3884b716850e7994f4f046433ce30d38da2ea75.pdf",
+        "sha256": "eed2841296d38b704168e1f8b3884b716850e7994f4f046433ce30d38da2ea75",
+        "bytes": 3729202,
+        "mime": "application/pdf",
+        "pages": 143,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 30,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir",
+        "language": "en",
+        "theme": "light",
+        "path": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba.pdf",
+        "sha256": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba",
+        "bytes": 1282200,
+        "mime": "application/pdf",
+        "pages": 27,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 13,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir",
+        "language": "en",
+        "theme": "dark",
+        "path": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976.pdf",
+        "sha256": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976",
+        "bytes": 1282211,
+        "mime": "application/pdf",
+        "pages": 27,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 13,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir",
+        "language": "en",
+        "theme": "navy",
+        "path": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0.pdf",
+        "sha256": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0",
+        "bytes": 1282223,
+        "mime": "application/pdf",
+        "pages": 27,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 13,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-mukhtar",
+        "language": "en",
+        "theme": "light",
+        "path": "c29069c69a83624e92ae0f3c17e9f74bdeb6649d4abb2f38a422d6c06c1d9629.pdf",
+        "sha256": "c29069c69a83624e92ae0f3c17e9f74bdeb6649d4abb2f38a422d6c06c1d9629",
+        "bytes": 1058677,
+        "pages": 137,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 97,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "al-mukhtar",
+        "language": "en",
+        "theme": "dark",
+        "path": "a30e7d0d30dd7d0281b6cf4b840b4df7324a49fcf42f7eac6ee2efd1ac9ef246.pdf",
+        "sha256": "a30e7d0d30dd7d0281b6cf4b840b4df7324a49fcf42f7eac6ee2efd1ac9ef246",
+        "bytes": 1060967,
+        "pages": 137,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 97,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-mukhtar",
+        "language": "en",
+        "theme": "navy",
+        "path": "34c937f62d948968336f750597918fa823a3ce025c777752a60c4bbc0cbac704.pdf",
+        "sha256": "34c937f62d948968336f750597918fa823a3ce025c777752a60c4bbc0cbac704",
+        "bytes": 1059485,
+        "pages": 137,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 97,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "language": "en",
+        "theme": "light",
+        "path": "ea90e8efdb60b70e4f897ca79002a31b32ae7e7d7cb14eb1e7b0e111965ea01b.pdf",
+        "sha256": "ea90e8efdb60b70e4f897ca79002a31b32ae7e7d7cb14eb1e7b0e111965ea01b",
+        "bytes": 1243809,
+        "pages": 174,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 26,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "language": "en",
+        "theme": "dark",
+        "path": "55a504ca2c62bdc2a750617dda2c956564d6f91b079b555d2dd4d91a8b87ed4c.pdf",
+        "sha256": "55a504ca2c62bdc2a750617dda2c956564d6f91b079b555d2dd4d91a8b87ed4c",
+        "bytes": 1246866,
+        "pages": 174,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 26,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "language": "en",
+        "theme": "navy",
+        "path": "d2728410a9ee1161522af21adcb7dce3a456573aa404bf5d6b8a46f0c215aa18.pdf",
+        "sha256": "d2728410a9ee1161522af21adcb7dce3a456573aa404bf5d6b8a46f0c215aa18",
+        "bytes": 1244950,
+        "pages": 174,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 26,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "language": "ar",
+        "theme": "light",
+        "path": "dce06f91c123078be9aed0ce66a360503e18b173f98abd54be789234f293d7c7.pdf",
+        "sha256": "dce06f91c123078be9aed0ce66a360503e18b173f98abd54be789234f293d7c7",
+        "bytes": 10236164,
+        "pages": 219,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 308,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "language": "ar",
+        "theme": "dark",
+        "path": "8f59737470fab1f9bc2a38c7b288d1edee36bce104a9fe8aea5724696759672a.pdf",
+        "sha256": "8f59737470fab1f9bc2a38c7b288d1edee36bce104a9fe8aea5724696759672a",
+        "bytes": 10237977,
+        "pages": 219,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 308,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "language": "ar",
+        "theme": "navy",
+        "path": "448ea0c359043cf18e8762f0dadf1a9902f092d3cfe2751342e64fec01cb2ca4.pdf",
+        "sha256": "448ea0c359043cf18e8762f0dadf1a9902f092d3cfe2751342e64fec01cb2ca4",
+        "bytes": 10237734,
+        "pages": 219,
+        "lang": "ar",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 308,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "language": "en",
+        "theme": "light",
+        "path": "ed3f635baf47d6bd45462c8c2eae20101c4d1d937201b489698a2e8d68fb8057.pdf",
+        "sha256": "ed3f635baf47d6bd45462c8c2eae20101c4d1d937201b489698a2e8d68fb8057",
+        "bytes": 11585977,
+        "pages": 244,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 308,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": true,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "language": "en",
+        "theme": "dark",
+        "path": "dfb1e0adec3ec0987acbb9b3a4bfd502329a5d5a666b46faaa9f6df635c2cc90.pdf",
+        "sha256": "dfb1e0adec3ec0987acbb9b3a4bfd502329a5d5a666b46faaa9f6df635c2cc90",
+        "bytes": 11591123,
+        "pages": 244,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 308,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "language": "en",
+        "theme": "navy",
+        "path": "b45746110d19daf5a3296163a9e413a371659c238a8e20f20cb938c65ad3daff.pdf",
+        "sha256": "b45746110d19daf5a3296163a9e413a371659c238a8e20f20cb938c65ad3daff",
+        "bytes": 11590430,
+        "pages": 244,
+        "lang": "en",
+        "tagged": true,
+        "outline": true,
+        "uriLinks": 308,
+        "emptyTextPages": [],
+        "invalidTextPages": [],
+        "allTextPagesInspectedMechanically": false,
+        "issues": []
+      }
+    ],
+    "activeArabicCorrectedPdfVerification": {
+      "passed": 12,
+      "failed": 0,
+      "method": "Existing verifier unchanged; its expected correction clauses and source links checked against the exact Arabic assets offered by the catalogue, including the current full-Umrah override."
+    },
+    "historicalManifestPdfVerification": "Fails on older full-Umrah asset at source p114; does not establish a missing clause in the active six PDFs."
+  },
+  "independentReligiousAcceptance": false,
+  "applicationCodeChanged": false
+}

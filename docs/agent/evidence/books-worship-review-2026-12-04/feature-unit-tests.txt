@@ -1,0 +1,10 @@
+$ vitest run "scripts/devotional-book-completion.test.mjs" "scripts/book-reference-continuation.test.mjs" "scripts/book-source-corrections.test.mjs" "scripts/umrah-reference-completion.test.mjs" "scripts/umrah-current-reader.test.mjs" "scripts/pack-worship-curriculum.test.mjs" "src/app/learning/worshipCurriculum.test.ts" "src/app/learning/worship.test.ts" "src/app/learning/readingNavigation.test.ts" "src/app/components/LearningContent.test.tsx" "src/app/screens/WorshipCurriculumScreen.test.tsx"
+
+ RUN  v4.1.9 C:/Users/AhmedMahdy/OneDrive - Advansys IS/Documents/Antigravity/Azkarapp
+
+
+ Test Files  11 passed (11)
+      Tests  142 passed (142)
+   Start at  10:17:22
+   Duration  20.01s (transform 5.83s, setup 5.37s, import 21.34s, tests 31.08s, environment 8.06s)
+

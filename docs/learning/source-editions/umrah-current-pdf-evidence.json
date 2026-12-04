@@ -2,19 +2,21 @@
   "schema": 1,
   "status": "verified-local-umrah-editions",
   "inputs": {
-    "scripts/build-umrah-final-pdfs.mjs": "9910e024f0477f5ff0299aea651387db8fa0adc26c15bd0e60623007f507462b",
-    "scripts/build-corrected-arabic-pdfs.mjs": "a0247ba7f9637b626169f344b3d9603b5c13814ceba6fbe4d106cf94388c0af9",
-    "scripts/source-english-editions.mjs": "7f2a6034e6c7c16e2d272332378f90fae071903b5b5ee0b66773999bf860b2d6",
-    "src/app/learning/readingCorrections.json": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
-    "src/app/learning/sourceNotes.json": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+    "docs/external-sources/source-english-reading.css": "c2c9c039cf2389b452c84cd035fc3e36025cbf23a2519b6740b70a67dd374e81",
+    "src/app/learning/readingEndnotes.ts": "0d48c41afc15f6e5d2abf6938be13b6020cbd30e7e7cc5c465cd6b89048f856b",
+    "scripts/build-umrah-final-pdfs.mjs": "11a6488c18fda51d6405039ec516f0f569a0a7846352455d4c9c21892f8ab902",
+    "scripts/build-corrected-arabic-pdfs.mjs": "9dee834fc6718f75f0c180e4cf322c3ac556a01e099cb3628c091434df638c0c",
+    "scripts/source-english-editions.mjs": "f9b7cce9be5181019a51f544ecbeb57db8bab43566cdbfba8820b265749b3111",
+    "src/app/learning/readingCorrections.json": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90",
+    "src/app/learning/sourceNotes.json": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d",
     "src/app/learning/umrahReaderReferences.json": "782205deda5329dfe32846d7db286b7b6d88b694aa6347ef22e46d9e9fc2c4b1",
-    "docs/learning/source-editions/english-reading-corrections.json": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+    "docs/learning/source-editions/english-reading-corrections.json": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18",
     "docs/learning/source-editions/umrah-full-source.ar.json": "a67ba86a27770fd6d8cb083b25373e5e4b312f649faa72bada7af11785ebffaa",
     "src/app/components/UmrahReaderGuide.tsx": "a081c0f8606f3afaf2b2fb5592dc4026ff084aeb075c26af54df2f38b96cf6fc",
     "src/app/components/LearningDiagram.tsx": "9caec97e1f245b40adf3a665b5b08ea0ad50ae523893b901f3fa887d3e0be40a",
     "src/app/components/UmrahSourceDiagram.tsx": "ae48743a8bd497218d22dd3d6c518f632639e0970e1decb4748ab6eca71bbadb",
     "src/app/learning/umrahReader.ts": "e2e5151ae0a18df3d4b80f6be8c2b5436f0e89b97642b31b3ce9c4f2338691df",
-    "src/app/i18n/learning.ts": "414140b789b0d9b3cb4e844de1db62ed484535938d136c200adb1b655de64d3a",
+    "src/app/i18n/learning.ts": "e4167b8b8a032fbf3c9acdcc1c8a091a7991e566c2f07cf49cc27a8c4dfed620",
     "src/app/components/umrah-learning.css": "3c21e17c52f65fe472b9437a016adc5caf1cd0b456c2119e7ad6480423ca7a05",
     "docs/external-sources/corrected-publication.css": "7f2894258e8865cdc3982c27e3d458c1315a522607fce7fa1ad8dee3857220c2",
     "docs/external-sources/fonts_base64.json": "26d6b52e0bb3c622263539bd9cbe00c4557825596c9d2e67115b7a2d20816fb3"
@@ -25,7 +27,7 @@
       "theme": "light",
       "pages": 219,
       "sourceLinks": 308,
-      "sha256": "bb58b86fe22570600c6adcc1ff9c10cd602a02c29c8ba1228f0650dac9965932",
+      "sha256": "3a6c725a380ddf1c7417b69f9e31c9047f102ac8f3002095e35d0549ee5cf687",
       "tagged": true
     },
     {
@@ -33,7 +35,7 @@
       "theme": "dark",
       "pages": 219,
       "sourceLinks": 308,
-      "sha256": "7037b1829dcc20ceb64a874663b5b3ff18de0ee6f5ea218af8c6f9ce80978460",
+      "sha256": "36096b9c379afcd591db8bf8801b46218478bfb7ff9fdc441ae1adc0d0cafb9a",
       "tagged": true
     },
     {
@@ -41,31 +43,31 @@
       "theme": "navy",
       "pages": 219,
       "sourceLinks": 308,
-      "sha256": "098a09b3f2aa61931be5d4133b4824e282e4a8ce13afe0ba25b04dfc4c13d329",
+      "sha256": "60c621bd55aa517abeaac81b3612d513aa19d5e06218ad778dc28ba524bc4796",
       "tagged": true
     },
     {
       "language": "en",
       "theme": "light",
-      "pages": 244,
+      "pages": 253,
       "sourceLinks": 308,
-      "sha256": "ccd9717c666347cca0c5491128226e554e74817744e8f05e8000e111a0e758f7",
+      "sha256": "0b4c21a2d835ed3ce14c392331227637faf1a1b3fe61e0859ccd0218ae89beb1",
       "tagged": true
     },
     {
       "language": "en",
       "theme": "dark",
-      "pages": 244,
+      "pages": 253,
       "sourceLinks": 308,
-      "sha256": "5626de1cba936fa43ec1b381cbabfcc7fa476c290bf2a87b48f4b8f0f2d50c0f",
+      "sha256": "6d5b6c8ee0c923839986ea3edfb82906425ad13d73bdc250054838ddc8ee9db4",
       "tagged": true
     },
     {
       "language": "en",
       "theme": "navy",
-      "pages": 244,
+      "pages": 253,
       "sourceLinks": 308,
-      "sha256": "90a8ab133b3220c126109a020a5c8d3b87d2209540c71622d651403f83319baa",
+      "sha256": "22a574975799c4a5f5757cde42874d26b0189093916bb21d47ba6530b6c77430",
       "tagged": true
     }
   ],
@@ -76,7 +78,7 @@
       "pages": 219,
       "correctedReadings": 56,
       "sourceUrls": 42,
-      "sha256": "bb58b86fe22570600c6adcc1ff9c10cd602a02c29c8ba1228f0650dac9965932"
+      "sha256": "3a6c725a380ddf1c7417b69f9e31c9047f102ac8f3002095e35d0549ee5cf687"
     },
     {
       "resourceId": "dalil-al-mutamir-full",
@@ -84,7 +86,7 @@
       "pages": 219,
       "correctedReadings": 56,
       "sourceUrls": 42,
-      "sha256": "7037b1829dcc20ceb64a874663b5b3ff18de0ee6f5ea218af8c6f9ce80978460"
+      "sha256": "36096b9c379afcd591db8bf8801b46218478bfb7ff9fdc441ae1adc0d0cafb9a"
     },
     {
       "resourceId": "dalil-al-mutamir-full",
@@ -92,8 +94,8 @@
       "pages": 219,
       "correctedReadings": 56,
       "sourceUrls": 42,
-      "sha256": "098a09b3f2aa61931be5d4133b4824e282e4a8ce13afe0ba25b04dfc4c13d329"
+      "sha256": "60c621bd55aa517abeaac81b3612d513aa19d5e06218ad778dc28ba524bc4796"
     }
   ],
-  "readerManifestSha256": "50cdf16f11da965b8d14650a8c94d2a4aaefe8123ba66c7645244288a49aefed"
+  "readerManifestSha256": "d6168b5db7cabf03ab2ee62a3ae9391736e0f8b9879f7aa98eb6ae3c1d004e56"
 }

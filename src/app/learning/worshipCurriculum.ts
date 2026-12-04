@@ -38,10 +38,27 @@ const stepCards: Record<string, string[][]> = {
     ["say-salam"],
   ],
   "S-C": [[], ["quran-1", "say-in-prayer-ibrahimiyyah"], ["funeral-muslim-963a"], [], []],
+  "P-L": [
+    ["quran-1", "quran-112"],
+    [
+      "say-in-prayer-ruku-tasbih",
+      "say-in-prayer-rising-praise",
+      "say-in-prayer-sujud-tasbih",
+      "say-in-prayer-between-prostrations-brief",
+    ],
+    ["say-in-prayer-tashahhud", "say-in-prayer-ibrahimiyyah", "say-in-prayer-before-salam-refuge"],
+    ["interim-abudawud-832"],
+  ],
+  "A-07": [["quran-1"], ["interim-abudawud-832"], ["quran-1"]],
 };
 export function recitationsForInstruction(lesson: WorshipLesson, index: number) {
-  const ids = stepCards[lesson.id]?.[index] ?? (lesson.id === "P-L" ? lesson.recitations : []);
+  const ids = stepCards[lesson.id]?.[index] ?? [];
   return ids.map(curriculumCard).filter((card) => card !== undefined);
+}
+
+/** Presentation-only sentence/sequence boundaries; joining restores every original character. */
+export function instructionSegments(text: string): string[] {
+  return text.split(/(?<=[.!?؛])(?=\s)|(?<=[،,])(?=\s+(?:ثم|then)\s)/u);
 }
 
 /** Keep familiar source identities readable without translating sacred/report text. */

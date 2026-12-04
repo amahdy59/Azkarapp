@@ -1466,7 +1466,7 @@
       "block": 1,
       "before": "Ishaq ibn Abd Allah ibn Abi Talhah narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When a man leaves his house and says: In Allah’s Name; I place my trust in Allah; there is no power or strength except through Allah—he is then told: You have been guided, sufficed and protected. The devils move away from him, and another devil says: How can you approach a man who has been guided, sufficed and protected?” Narrated by Abu Dawud and at-Tirmidhi.",
       "beforeSha256": "cd632fc7e2406727bd3d7704058d3fd3265140ad6c3ab736c5d946b1c1992cbe",
-      "after": "Ishaq ibn Abd Allah ibn Abi Talhah narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When a man leaves his house and says: In Allah’s Name; I place my trust in Allah; there is no power or strength except through Allah—he is then told: You have been guided, sufficed and protected. The devils move away from him, and another devil says: How can you approach a man who has been guided, sufficed and protected?” Narrated by Abu Dawud and at-Tirmidhi.",
+      "after": "Ishaq ibn Abd Allah ibn Abi Talhah narrated from Anas ibn Malik, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: “When a man leaves his house and says: In Allah’s Name; I place my trust in Allah; there is no power or strength except through Allah—he is then told: You have been guided, sufficed and protected. The devils move away from him, and another devil says: How can you approach a man who has been guided, sufficed and protected?” [Sunan Abi Dawud 5095; sahih according to Al-Albani.]",
       "sourceIds": ["abudawud:5095", "abudawud:5094"],
       "arabicCorrectionIds": ["wird-leaving-home-identified-routes"],
       "explanation": "The first remembrance is Abu Dawud 5095; Umm Salamah’s prayer continues on the next page and is 5094. Al-Albani grades both sahih. They remain separate reports."
@@ -1478,7 +1478,7 @@
       "block": 1,
       "before": "Abu Nadrah narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, obtained a new garment, he named it—a shirt or a turban—and then said: “O Allah, to You belongs all praise. You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi.",
       "beforeSha256": "f8846f8e346df5cab3c704d08967a245f889e76244eea701cc932e5b8d2b3672",
-      "after": "Abu Nadrah narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, obtained a new garment, he named it—a shirt or a turban—and then said: “O Allah, to You belongs all praise. You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.” Narrated by Ahmad, Abu Dawud and at-Tirmidhi.",
+      "after": "Abu Nadrah narrated from Abu Sa’id al-Khudri, may Allah be pleased with him, who said: When the Messenger of Allah, peace and blessings be upon him, obtained a new garment, he named it—a shirt or a turban—and then said: “O Allah, to You belongs all praise. You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made.” [Sunan Abi Dawud 4020; sahih according to Al-Albani.]",
       "sourceIds": ["abudawud:4020"],
       "arabicCorrectionIds": ["wird-clothing-companion-boundary"],
       "explanation": "The garment prayer is Abu Dawud 4020. Abu Nadrah attributes تبلي ويخلف الله to the Companions; it is not merged into the Prophet’s words."
@@ -1738,10 +1738,10 @@
       "block": 0,
       "before": "said: “Whoever says in the morning: O Allah, whatever favour has come to me or to any of Your creation this morning is from You alone, without partner. To You belongs all praise and to You belongs all thanks—has discharged the thanks of that day. Whoever says the same in the evening has discharged the thanks of that night.” Narrated by Abu Dawud. An-Nasa’i narrated it without the evening clause. Ibn Hibban and al-Diya authenticated it through Ibn Anbasah from Ibn Abbas.",
       "beforeSha256": "eb3f890c87df33305889883df1442238e669cf3ae119a2c63fe5ad2faadbab83",
-      "after": "said: “Whoever says in the morning: O Allah, whatever favour has come to me this morning is from You alone, without partner. To You belongs all praise and to You belongs all thanks—has discharged the thanks of his day. Whoever says the same in the evening has discharged the thanks of that night.” Narrated by Abu Dawud 5073 in this wording; Al-Albani grades its chain weak. Nasai al-Kubra 9835 has a morning wording including favours received by the speaker or any of Allah’s creation, without the evening clause. The compiler attributes authentication through Ibn Anbasah from Ibn Abbas to Ibn Hibban and al-Diya; verification of that attribution remains separate.",
-      "sourceIds": ["abudawud:5073", "nasai-kubra:9835"],
+      "after": "said: “Whoever says in the morning: O Allah, whatever favour has come to me this morning is from You alone, without partner. To You belongs all praise and to You belongs all thanks—has discharged the thanks of his day. Whoever says the same in the evening has discharged the thanks of that night.” Narrated by Abu Dawud 5073 in this wording; Al-Albani grades its chain weak. Nasai al-Kubra 9835 has a morning wording including favours received by the speaker or any of Allah’s creation, without the evening clause. Ibn Hibban includes the report in his Sahih, no. 861, and al-Diya in Al-Mukhtarah, no. 128 (continuous numbering 4001), through Ibn Anbasah from Ibn Abbas, whereas Abu Dawud’s route names Ibn Ghannam. Inclusion does not establish agreement among critics or remove the narrator-name difference.",
+      "sourceIds": ["abudawud:5073", "nasai-kubra:9835", "ibnhibban:861", "diya:128"],
       "arabicCorrectionIds": ["wird-thanksgiving-intact-route", "wird-thanksgiving-intact-route/citation"],
-      "explanation": "Selects one intact quoted route, preserves the compiler’s named attribution and makes the differing wording and grading explicit."
+      "explanation": "Uses Abu Dawud 5073 without merging Nasai’s morning wording with the evening clause, and attributes the weak-chain assessment to Al-Albani. The Ibn Abbas route occurs in Ibn Hibban 861 and al-Diya’s Al-Mukhtarah 128 (continuous numbering 4001), while Abu Dawud’s route names Ibn Ghannam. Inclusion in those compilations does not establish agreement among critics or remove the narrator-name difference."
     },
     {
       "id": "english-wird-wind-quotation-close",
@@ -2163,7 +2163,7 @@
       "block": 4,
       "before": "It is recommended to face the Qibla on Safa and say: “There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. There is no deity except Allah alone. He fulfilled His promise, supported His servant and defeated the confederates alone.” Then supplicate as you wish, raising your hands. Then repeat the preceding remembrance without a supplication.",
       "beforeSha256": "d62e5c5fd017078f0812099a06d08a5ccf4832125e8a703bf0574af5e8ef33dd",
-      "after": "Repeat this remembrance three times, making supplication between the repetitions, as described in Jabir’s report. [Sahih Muslim 1218a].",
+      "after": "It is recommended to face the Qibla on Safa and say: “There is no deity except Allah alone, without partner. His is the dominion and to Him belongs all praise, and He has power over all things. There is no deity except Allah alone. He fulfilled His promise, supported His servant and defeated the confederates alone.” Then supplicate as you wish, raising your hands. Repeat this remembrance three times, making supplication between the repetitions, as described in Jabir’s report. [Sahih Muslim 1218a].",
       "sourceIds": ["muslim:1218a"],
       "arabicCorrectionIds": ["mukhtar-safa-three-remembrances/citation"],
       "explanation": "Jabir’s report in Muslim 1218a describes the remembrance three times with supplication between. The abbreviated instruction is completed without inventing a circuit-specific prayer or changing the remembrance formula.",
@@ -2172,6 +2172,67 @@
         "beforeSha256": "1fd2bd15f165894eda7a572fd99e69a909e37280420401d3f813fd3536cfc4aa",
         "after": "This edited instruction follows the three repetitions and intervening supplication in Muslim 1218a. The abbreviated original wording is preserved separately in the original-source translation."
       }
+    },
+    {
+      "id": "english-wird-forgiveness-compiler-recommendation",
+      "resourceId": "al-wird-an-nabawi",
+      "sourcePage": 32,
+      "block": 2,
+      "before": "The prophetic daily devotion, then, is to say a hundred times a day: “I seek Allah’s forgiveness”; or “I seek Allah’s forgiveness and repent to Him”; or “I seek forgiveness from Allah, besides whom there is no deity, the Ever-Living, the Sustainer, and repent to Him”; or “O Allah, forgive us, have mercy on us and accept our repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord, forgive me and accept my repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord,",
+      "beforeSha256": "5ce8bc8482ec7a8295c7e78895e4d3f26d975263b3f498f9164bed283d62c675",
+      "after": "For daily seeking of forgiveness, the compiler recommends choosing one of the following formulas and saying it a hundred times. This is his practical recommendation; the two Muslim reports do not enumerate all these formulas: “I seek Allah’s forgiveness”; or “I seek Allah’s forgiveness and repent to Him”; or “I seek forgiveness from Allah, besides whom there is no deity, the Ever-Living, the Sustainer, and repent to Him”; or “O Allah, forgive us, have mercy on us and accept our repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord, forgive me and accept my repentance. You are indeed the Accepting of repentance, the Merciful”; or “My Lord,",
+      "sourceIds": ["muslim:2702a", "muslim:2702b"],
+      "arabicCorrectionIds": ["wird-forgiveness-compiler-recommendation/citation"],
+      "explanation": "Muslim 2702a–b establishes seeking forgiveness and repentance a hundred times daily. The following choice of formulas is the compiler’s practical recommendation; these two reports do not list each formula with that count or make the alternatives one narration. The formulas, count and order are preserved.",
+      "annotationAfter": {
+        "sourcePage": 33,
+        "block": 0,
+        "before": "forgive and have mercy, and You are the best of the merciful”; or other formulas for seeking forgiveness.",
+        "beforeSha256": "20c90e8f784f93ba565d63469acc038d6349e07e91deff0dafcdbd06d51375a3"
+      }
+    },
+    {
+      "id": "english-wird-funeral-servant-critical-assessments",
+      "resourceId": "al-wird-an-nabawi",
+      "sourcePage": 130,
+      "block": 1,
+      "before": "Ja’far ibn Muhammad narrated from his father, from Yazid ibn Abd Allah ibn Rukanah ibn al-Muttalib, who said: When the Messenger of Allah, peace and blessings be upon him, stood to pray over a deceased person, he said: “O Allah, Your servant and the son of Your female servant is in need of Your mercy, while You have no need to punish him. If he did good, increase his goodness; if he did wrong, pardon him.” Narrated by al-Hakim.",
+      "beforeSha256": "7e00eaf11a0aa700ab100552d983b3b1bd7f402d72036822a9e4e18d213c07f3",
+      "after": "Ja’far ibn Muhammad narrated from his father, from Yazid ibn Abd Allah ibn Rukanah ibn al-Muttalib, who said: When the Messenger of Allah, peace and blessings be upon him, stood to pray over a deceased person, he said: “O Allah, Your servant and the son of Your female servant is in need of Your mercy, while You have no need to punish him. If he did good, increase his goodness; if he did wrong, pardon him.” Narrated by al-Hakim in Al-Mustadrak 1328, who calls its chain authentic. Al-Ilal, question 472, records Abu Hatim’s criticism of the al-Husayn ibn Zayd–Jafar–his father–Yazid ibn Rukanah route; al-Hakim’s display names Yazid ibn Abd Allah ibn Rukanah. Each assessment is attributed to its author, and the narrator-name difference is preserved.",
+      "sourceIds": ["hakim:1328", "ilal:472"],
+      "arabicCorrectionIds": ["wird-funeral-servant-critical-assessments/citation"],
+      "explanation": "Al-Hakim includes the prayer in Al-Mustadrak 1328 and calls its chain authentic. In Al-Ilal, question 472, Ibn Abi Hatim reports his father’s rejection of the al-Husayn ibn Zayd–Jafar–his father–Yazid ibn Rukanah route. Al-Hakim’s display names Yazid ibn Abd Allah ibn Rukanah. The narrator-name difference remains explicit; no agreement among critics is claimed."
+    },
+    {
+      "id": "english-wird-tenfold-bukhari-wording",
+      "resourceId": "al-wird-an-nabawi",
+      "sourcePage": 96,
+      "block": 1,
+      "item": 2,
+      "before": "“Glory be to Allah” ten times, “All praise is due to Allah” ten times and “Allah is greatest” ten times. Narrated by al-Bukhari and Muslim.",
+      "beforeSha256": "d18f595e8bef721bb2433107bbe9951d27218a4d4e897e67ca04ce8842a20b9e",
+      "after": "“Glory be to Allah” ten times, “All praise is due to Allah” ten times and “Allah is greatest” ten times. [Sahih al-Bukhari 6329; this tenfold wording. Muslim 595a–b has different counts.]",
+      "sourceIds": ["bukhari:6329"],
+      "arabicCorrectionIds": ["wird-tenfold-bukhari-wording/citation"],
+      "explanation": "Bukhari 6329 explicitly gives ten glorifications, ten praises and ten proclamations of greatness after prayer. Muslim 595a–b is a related report with thirty-three and Suhayl’s explanation of eleven for each; it is not the same tenfold wording. The valid alternatives remain separate; no remembrance or repetition count is changed."
+    },
+    {
+      "id": "english-umrah-p16-explicit-prophetic-referent",
+      "resourceId": "dalil-al-mutamir-full",
+      "sourcePage": 16,
+      "block": 3,
+      "before": "[They should be in the best condition in which they would wish Allah to see them, in their words, deeds and conduct. Their companions should see only good treatment from them. This was the way of Yusuf with the two young men who were imprisoned with him, who testified to his goodness. It was also his way, peace and blessings be upon him, in his character, generosity and manners towards his Companions. He was the best companion to his companions and the best neighbour to his neighbours. If you seek gain, follow his guidance. Allah, Most High, says:",
+      "beforeSha256": "e45bcc7bfbf00bea47dc7a8d3925feacad3f838c20389346ba1da6457189024c",
+      "after": "[They should be in the best condition in which they would wish Allah to see them, in their words, deeds and conduct. Their companions should see only good treatment from them. This was the way of Yusuf with the two young men who were imprisoned with him, who testified to his goodness. It was also the way of the Prophet Muhammad, peace and blessings be upon him, in his character, generosity and manners towards his Companions. He was the best companion to his companions and the best neighbour to his neighbours. If you seek gain, follow his guidance. Allah, Most High, says:",
+      "sourceIds": ["umrah-original:16"],
+      "arabicCorrectionIds": [],
+      "translationSource": {
+        "block": 3,
+        "originalPdfSha256": "3d6f6d9b148db8db04246e04da3e79ce84dc2b637e75ae6cfc23e37b0e0bb4a2",
+        "sourceImageSha256": "2ffb683b41de5a4db33112a1f8756f1620853fdae7351436dd5b64eab78faeda",
+        "blockSha256": "43f866e7a6be729c569a83c9b07cd45d85a3a780f35ab3ed75ac0faca03dae4e"
+      },
+      "explanation": "Clarifies the referent marked ﷺ in the original Arabic after its preceding Yusuf example. The archived original-source English draft and Arabic source remain unchanged."
     }
   ]
 }

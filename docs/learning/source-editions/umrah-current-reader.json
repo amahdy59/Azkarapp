@@ -3,7 +3,7 @@
   "resourceId": "dalil-al-mutamir-full",
   "language": "en",
   "status": "current-reader-pdf-refresh-separate",
-  "pack": ["e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a", 91039, "bin"],
+  "pack": ["f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25", 91328, "bin"],
   "pages": 138,
   "inputs": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "file": "scripts/source-english-editions.mjs",
-      "sha256": "7f2a6034e6c7c16e2d272332378f90fae071903b5b5ee0b66773999bf860b2d6"
+      "sha256": "f9b7cce9be5181019a51f544ecbeb57db8bab43566cdbfba8820b265749b3111"
     },
     {
       "file": "docs/learning/source-editions/umrah-full-english-draft.json",
@@ -20,15 +20,15 @@
     },
     {
       "file": "docs/learning/source-editions/english-reading-corrections.json",
-      "sha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24"
+      "sha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
     },
     {
       "file": "src/app/learning/readingCorrections.json",
-      "sha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947"
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
     },
     {
       "file": "src/app/learning/sourceNotes.json",
-      "sha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f"
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
     },
     {
       "file": "src/app/learning/umrahReaderReferences.json",

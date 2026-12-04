@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildBookContentAudit } from "./audit-learning-book-content.mjs";
+import { buildBookContentAudit, contentAuditPath } from "./audit-learning-book-content.mjs";
 
 describe("available-book source audit", () => {
   it("covers the exact current editions and does not let stale evidence imply approval", () => {
-    const saved = JSON.parse(fs.readFileSync("docs/learning/audit/content-audit-2026-11-27.json", "utf8"));
+    const saved = JSON.parse(fs.readFileSync(contentAuditPath, "utf8"));
     const current = buildBookContentAudit();
     expect(saved).toEqual(current);
     expect(current.units).toHaveLength(233);

@@ -6,39 +6,15 @@
     {
       "id": "wudu-sequence",
       "type": "flow",
-      "title": {
-        "ar": "ترتيب الوضوء",
-        "en": "Wudu sequence"
-      },
+      "title": { "ar": "ترتيب الوضوء", "en": "Wudu sequence" },
       "nodes": [
-        {
-          "ar": "النية والتسمية",
-          "en": "Intend and name Allah"
-        },
-        {
-          "ar": "الكفان",
-          "en": "Hands"
-        },
-        {
-          "ar": "الفم والأنف",
-          "en": "Mouth and nose"
-        },
-        {
-          "ar": "الوجه",
-          "en": "Face"
-        },
-        {
-          "ar": "اليدان مع المرفقين",
-          "en": "Arms including elbows"
-        },
-        {
-          "ar": "الرأس والأذنان: مسح",
-          "en": "Head and ears: wipe"
-        },
-        {
-          "ar": "القدمان مع الكعبين",
-          "en": "Feet including ankles"
-        }
+        { "ar": "النية والتسمية", "en": "Intend and name Allah" },
+        { "ar": "الكفان", "en": "Hands" },
+        { "ar": "الفم والأنف", "en": "Mouth and nose" },
+        { "ar": "الوجه", "en": "Face" },
+        { "ar": "اليدان مع المرفقين", "en": "Arms including elbows" },
+        { "ar": "الرأس والأذنان: مسح", "en": "Head and ears: wipe" },
+        { "ar": "القدمان مع الكعبين", "en": "Feet including ankles" }
       ],
       "lessonIds": ["W-00"],
       "sourceIds": [
@@ -50,12 +26,7 @@
         "bukhari:158",
         "muslim:234b"
       ],
-      "lessonSha256": [
-        {
-          "id": "W-00",
-          "sha256": "5f05bf27a1f5f5c0e78f61f77a825712abddec50c668ea90800b00382d37efe2"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-00", "sha256": "5f05bf27a1f5f5c0e78f61f77a825712abddec50c668ea90800b00382d37efe2" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -64,27 +35,12 @@
     {
       "id": "purification-branches",
       "type": "flow",
-      "title": {
-        "ar": "ما المطلوب؟",
-        "en": "What is needed?"
-      },
+      "title": { "ar": "ما المطلوب؟", "en": "What is needed?" },
       "nodes": [
-        {
-          "ar": "نجاسة معلومة: أزيلها",
-          "en": "Known impurity: remove it"
-        },
-        {
-          "ar": "حدث أصغر: وضوء",
-          "en": "Minor hadath: wudu"
-        },
-        {
-          "ar": "حدث أكبر: غسل",
-          "en": "Major hadath: ghusl"
-        },
-        {
-          "ar": "عجز معتبر: مسار الرخصة",
-          "en": "Qualifying inability: concession path"
-        }
+        { "ar": "نجاسة معلومة: أزيلها", "en": "Known impurity: remove it" },
+        { "ar": "حدث أصغر: وضوء", "en": "Minor hadath: wudu" },
+        { "ar": "حدث أكبر: غسل", "en": "Major hadath: ghusl" },
+        { "ar": "عجز معتبر: مسار الرخصة", "en": "Qualifying inability: concession path" }
       ],
       "lessonIds": ["W-A"],
       "sourceIds": [
@@ -95,12 +51,7 @@
         "q5-6",
         "ibnbaz:pillars"
       ],
-      "lessonSha256": [
-        {
-          "id": "W-A",
-          "sha256": "6d8fc0b8c0d85282d12210a5b2711e58b8850b577ad649ae49263ea4591cc5a7"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-A", "sha256": "6d8fc0b8c0d85282d12210a5b2711e58b8850b577ad649ae49263ea4591cc5a7" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -109,23 +60,11 @@
     {
       "id": "certainty",
       "type": "flow",
-      "title": {
-        "ar": "اليقين قبل الشك",
-        "en": "Certainty before doubt"
-      },
+      "title": { "ar": "اليقين قبل الشك", "en": "Certainty before doubt" },
       "nodes": [
-        {
-          "ar": "حالة ثابتة",
-          "en": "Established state"
-        },
-        {
-          "ar": "احتمال بلا دليل؟",
-          "en": "Unsupported possibility?"
-        },
-        {
-          "ar": "أبقى على الحالة الثابتة",
-          "en": "Retain the established state"
-        }
+        { "ar": "حالة ثابتة", "en": "Established state" },
+        { "ar": "احتمال بلا دليل؟", "en": "Unsupported possibility?" },
+        { "ar": "أبقى على الحالة الثابتة", "en": "Retain the established state" }
       ],
       "lessonIds": ["W-B"],
       "sourceIds": [
@@ -137,12 +76,7 @@
         "abudawud:181",
         "bukhari:137"
       ],
-      "lessonSha256": [
-        {
-          "id": "W-B",
-          "sha256": "c9c5f05ebb2f2665318b4a5ddb28cf228026be4401792d4af2770daa374cf6c0"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-B", "sha256": "c9c5f05ebb2f2665318b4a5ddb28cf228026be4401792d4af2770daa374cf6c0" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -151,36 +85,16 @@
     {
       "id": "cleansing-check",
       "type": "flow",
-      "title": {
-        "ar": "تنظيف بلا تكرار مرهق",
-        "en": "Clean without endless repetition"
-      },
+      "title": { "ar": "تنظيف بلا تكرار مرهق", "en": "Clean without endless repetition" },
       "nodes": [
-        {
-          "ar": "خصوصية وسلامة",
-          "en": "Privacy and safety"
-        },
-        {
-          "ar": "ماء أو استجمار بشروطه",
-          "en": "Water or qualified dry cleansing"
-        },
-        {
-          "ar": "زوال النجاسة",
-          "en": "Impurity removed"
-        },
-        {
-          "ar": "وضوء عند الحاجة",
-          "en": "Wudu when needed"
-        }
+        { "ar": "خصوصية وسلامة", "en": "Privacy and safety" },
+        { "ar": "ماء أو استجمار بشروطه", "en": "Water or qualified dry cleansing" },
+        { "ar": "زوال النجاسة", "en": "Impurity removed" },
+        { "ar": "وضوء عند الحاجة", "en": "Wudu when needed" }
       ],
       "lessonIds": ["W-C"],
       "sourceIds": ["bukhari:152", "muslim:292a", "muslim:262a", "ibnbaz:istijmar", "ibnbaz:wudu-guide", "bukhari:137"],
-      "lessonSha256": [
-        {
-          "id": "W-C",
-          "sha256": "9df7f4fb37e2f483936e6f01c12a833af609c28000fd531cac3477b46fd0474d"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-C", "sha256": "9df7f4fb37e2f483936e6f01c12a833af609c28000fd531cac3477b46fd0474d" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -189,31 +103,13 @@
     {
       "id": "ghusl-sequence",
       "type": "flow",
-      "title": {
-        "ar": "الغسل المرتب",
-        "en": "Ordered ghusl"
-      },
+      "title": { "ar": "الغسل المرتب", "en": "Ordered ghusl" },
       "nodes": [
-        {
-          "ar": "نية وغسل اليدين",
-          "en": "Intention and wash hands"
-        },
-        {
-          "ar": "إزالة النجاسة",
-          "en": "Remove impurity"
-        },
-        {
-          "ar": "وضوء",
-          "en": "Wudu"
-        },
-        {
-          "ar": "أصول الشعر والرأس",
-          "en": "Hair roots and head"
-        },
-        {
-          "ar": "الماء إلى البدن كله",
-          "en": "Water reaches the whole body"
-        }
+        { "ar": "نية وغسل اليدين", "en": "Intention and wash hands" },
+        { "ar": "إزالة النجاسة", "en": "Remove impurity" },
+        { "ar": "وضوء", "en": "Wudu" },
+        { "ar": "أصول الشعر والرأس", "en": "Hair roots and head" },
+        { "ar": "الماء إلى البدن كله", "en": "Water reaches the whole body" }
       ],
       "lessonIds": ["W-D"],
       "sourceIds": [
@@ -226,12 +122,7 @@
         "muslim:330a",
         "q5-6"
       ],
-      "lessonSha256": [
-        {
-          "id": "W-D",
-          "sha256": "009782172042ea97630c833e40ceed0e02a17886c62011b28d6c12dfb0fbcb89"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-D", "sha256": "009782172042ea97630c833e40ceed0e02a17886c62011b28d6c12dfb0fbcb89" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -240,36 +131,16 @@
     {
       "id": "tayammum",
       "type": "flow",
-      "title": {
-        "ar": "تيمم عند قيام سببه",
-        "en": "Tayammum when its reason applies"
-      },
+      "title": { "ar": "تيمم عند قيام سببه", "en": "Tayammum when its reason applies" },
       "nodes": [
-        {
-          "ar": "نية وصعيد طيب",
-          "en": "Intention and clean earth"
-        },
-        {
-          "ar": "ضربة واحدة",
-          "en": "One touch"
-        },
-        {
-          "ar": "الوجه",
-          "en": "Face"
-        },
-        {
-          "ar": "الكفان إلى الرسغين",
-          "en": "Hands to the wrists"
-        }
+        { "ar": "نية وصعيد طيب", "en": "Intention and clean earth" },
+        { "ar": "ضربة واحدة", "en": "One touch" },
+        { "ar": "الوجه", "en": "Face" },
+        { "ar": "الكفان إلى الرسغين", "en": "Hands to the wrists" }
       ],
       "lessonIds": ["W-E"],
       "sourceIds": ["q5-6", "ibnbaz:tayammum", "ibnbaz:ill-cleanliness", "bukhari:338"],
-      "lessonSha256": [
-        {
-          "id": "W-E",
-          "sha256": "9077441a7948d35076f1feb287a46161a355b401814361c8366461c44cf09b78"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-E", "sha256": "9077441a7948d35076f1feb287a46161a355b401814361c8366461c44cf09b78" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -278,27 +149,12 @@
     {
       "id": "wiping-clock",
       "type": "flow",
-      "title": {
-        "ar": "وقت المسح في المسار المختار",
-        "en": "Selected wiping clock"
-      },
+      "title": { "ar": "وقت المسح في المسار المختار", "en": "Selected wiping clock" },
       "nodes": [
-        {
-          "ar": "لبس بعد طهارة كاملة",
-          "en": "Put on after full purification"
-        },
-        {
-          "ar": "حدث أصغر ثم أول مسح",
-          "en": "Minor hadath, then first wipe"
-        },
-        {
-          "ar": "مقيم: يوم وليلة",
-          "en": "Resident: one day and night"
-        },
-        {
-          "ar": "مسافر: ثلاثة أيام بلياليها",
-          "en": "Traveller: three days and nights"
-        }
+        { "ar": "لبس بعد طهارة كاملة", "en": "Put on after full purification" },
+        { "ar": "حدث أصغر ثم أول مسح", "en": "Minor hadath, then first wipe" },
+        { "ar": "مقيم: يوم وليلة", "en": "Resident: one day and night" },
+        { "ar": "مسافر: ثلاثة أيام بلياليها", "en": "Traveller: three days and nights" }
       ],
       "lessonIds": ["W-F"],
       "sourceIds": [
@@ -310,12 +166,7 @@
         "ibnbaz:khuff-start",
         "nasai:127"
       ],
-      "lessonSha256": [
-        {
-          "id": "W-F",
-          "sha256": "15b0f788bd56ae730d5a08349b23ab52ef843de84dec6d94ddb92fd220d75647"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-F", "sha256": "cc096123ab0d581e8bbefcd394156b7015227cf90c83f87c04d145c8370a410b" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -324,27 +175,12 @@
     {
       "id": "ability",
       "type": "flow",
-      "title": {
-        "ar": "أفعل ما أستطيع",
-        "en": "Do what is possible"
-      },
+      "title": { "ar": "أفعل ما أستطيع", "en": "Do what is possible" },
       "nodes": [
-        {
-          "ar": "أحدد موضع العجز",
-          "en": "Identify the limitation"
-        },
-        {
-          "ar": "أحافظ على المقدور",
-          "en": "Retain achievable actions"
-        },
-        {
-          "ar": "أطبق الرخصة المناسبة",
-          "en": "Apply the appropriate concession"
-        },
-        {
-          "ar": "أصلي بحسب القدرة",
-          "en": "Pray according to ability"
-        }
+        { "ar": "أحدد موضع العجز", "en": "Identify the limitation" },
+        { "ar": "أحافظ على المقدور", "en": "Retain achievable actions" },
+        { "ar": "أطبق الرخصة المناسبة", "en": "Apply the appropriate concession" },
+        { "ar": "أصلي بحسب القدرة", "en": "Pray according to ability" }
       ],
       "lessonIds": ["W-G", "P-F"],
       "sourceIds": [
@@ -357,14 +193,8 @@
         "ibnbaz:aircraft"
       ],
       "lessonSha256": [
-        {
-          "id": "W-G",
-          "sha256": "1324ebc48c3f530debc5a297eaede999a6f7743a483f04130fe5b021f21ea067"
-        },
-        {
-          "id": "P-F",
-          "sha256": "12c16546546ac12949f80e6b66e3762871649c7b48201297c5f6bf65756cc35d"
-        }
+        { "id": "W-G", "sha256": "1324ebc48c3f530debc5a297eaede999a6f7743a483f04130fe5b021f21ea067" },
+        { "id": "P-F", "sha256": "12c16546546ac12949f80e6b66e3762871649c7b48201297c5f6bf65756cc35d" }
       ],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
@@ -374,36 +204,16 @@
     {
       "id": "chronic-plan",
       "type": "flow",
-      "title": {
-        "ar": "خطة الحدث المستمر",
-        "en": "Continuous-discharge plan"
-      },
+      "title": { "ar": "خطة الحدث المستمر", "en": "Continuous-discharge plan" },
       "nodes": [
-        {
-          "ar": "إرشاد يحدد الحالة",
-          "en": "Guidance identifies the case"
-        },
-        {
-          "ar": "دخول الوقت في هذا الاختيار",
-          "en": "Time begins in this selection"
-        },
-        {
-          "ar": "تنظيف وتحفظ وطهارة",
-          "en": "Clean, protect and purify"
-        },
-        {
-          "ar": "صلاة بلا إعادة مستمرة",
-          "en": "Pray without endless restarting"
-        }
+        { "ar": "إرشاد يحدد الحالة", "en": "Guidance identifies the case" },
+        { "ar": "دخول الوقت في هذا الاختيار", "en": "Time begins in this selection" },
+        { "ar": "تنظيف وتحفظ وطهارة", "en": "Clean, protect and purify" },
+        { "ar": "صلاة بلا إعادة مستمرة", "en": "Pray without endless restarting" }
       ],
       "lessonIds": ["W-H"],
       "sourceIds": ["bukhari:306", "ibnbaz:chronic"],
-      "lessonSha256": [
-        {
-          "id": "W-H",
-          "sha256": "7ed5dd9519200efa0c51b5d4a3bde6fb531060bd20c0abfc10c444b7a76f9a1d"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-H", "sha256": "7ed5dd9519200efa0c51b5d4a3bde6fb531060bd20c0abfc10c444b7a76f9a1d" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -412,27 +222,12 @@
     {
       "id": "bleeding-branches",
       "type": "flow",
-      "title": {
-        "ar": "حالات مختلفة",
-        "en": "Distinct situations"
-      },
+      "title": { "ar": "حالات مختلفة", "en": "Distinct situations" },
       "nodes": [
-        {
-          "ar": "حيض ونفاس: أحكامهما",
-          "en": "Menstruation/postnatal rulings"
-        },
-        {
-          "ar": "طهر ثابت: غسل وصلاة",
-          "en": "Established purity: ghusl and prayer"
-        },
-        {
-          "ar": "استحاضة: خطة مناسبة",
-          "en": "Istihadah: appropriate plan"
-        },
-        {
-          "ar": "التباس: سؤال خاص",
-          "en": "Uncertainty: private guidance"
-        }
+        { "ar": "حيض ونفاس: أحكامهما", "en": "Menstruation/postnatal rulings" },
+        { "ar": "طهر ثابت: غسل وصلاة", "en": "Established purity: ghusl and prayer" },
+        { "ar": "استحاضة: خطة مناسبة", "en": "Istihadah: appropriate plan" },
+        { "ar": "التباس: سؤال خاص", "en": "Uncertainty: private guidance" }
       ],
       "lessonIds": ["W-I"],
       "sourceIds": [
@@ -444,12 +239,7 @@
         "ibnbaz:menstruation-makeup",
         "ibnbaz:chronic"
       ],
-      "lessonSha256": [
-        {
-          "id": "W-I",
-          "sha256": "b14595befcc6bf3e61b237113020d4c3653bd37a44b74f1152f25cd832a0e8e9"
-        }
-      ],
+      "lessonSha256": [{ "id": "W-I", "sha256": "b14595befcc6bf3e61b237113020d4c3653bd37a44b74f1152f25cd832a0e8e9" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -458,35 +248,14 @@
     {
       "id": "rakah-sequence",
       "type": "flow",
-      "title": {
-        "ar": "ركعة واحدة",
-        "en": "One rakah"
-      },
+      "title": { "ar": "ركعة واحدة", "en": "One rakah" },
       "nodes": [
-        {
-          "ar": "قيام وقراءة",
-          "en": "Stand and recite"
-        },
-        {
-          "ar": "ركوع",
-          "en": "Bow"
-        },
-        {
-          "ar": "اعتدال",
-          "en": "Rise fully"
-        },
-        {
-          "ar": "سجدة أولى",
-          "en": "First prostration"
-        },
-        {
-          "ar": "جلوس بين السجدتين",
-          "en": "Sit between prostrations"
-        },
-        {
-          "ar": "سجدة ثانية",
-          "en": "Second prostration"
-        }
+        { "ar": "قيام وقراءة", "en": "Stand and recite" },
+        { "ar": "ركوع", "en": "Bow" },
+        { "ar": "اعتدال", "en": "Rise fully" },
+        { "ar": "سجدة أولى", "en": "First prostration" },
+        { "ar": "جلوس بين السجدتين", "en": "Sit between prostrations" },
+        { "ar": "سجدة ثانية", "en": "Second prostration" }
       ],
       "lessonIds": ["P-00"],
       "sourceIds": [
@@ -508,12 +277,7 @@
         "muslim:588a",
         "muslim:582"
       ],
-      "lessonSha256": [
-        {
-          "id": "P-00",
-          "sha256": "f2a25a253da3ecece25f6294203142f6affca6feb20e59727b388c7a92ac7fb2"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-00", "sha256": "f2a25a253da3ecece25f6294203142f6affca6feb20e59727b388c7a92ac7fb2" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -522,31 +286,13 @@
     {
       "id": "prayer-times",
       "type": "flow",
-      "title": {
-        "ar": "علامات الوقت",
-        "en": "Time markers"
-      },
+      "title": { "ar": "علامات الوقت", "en": "Time markers" },
       "nodes": [
-        {
-          "ar": "الفجر: الفجر الصادق",
-          "en": "Fajr: true dawn"
-        },
-        {
-          "ar": "الظهر: زوال الشمس",
-          "en": "Zuhr: after zenith"
-        },
-        {
-          "ar": "العصر: وقته المعتبر",
-          "en": "Asr: its recognized start"
-        },
-        {
-          "ar": "المغرب: غروب الشمس",
-          "en": "Maghrib: sunset"
-        },
-        {
-          "ar": "العشاء: زوال الشفق",
-          "en": "Isha: twilight disappears"
-        }
+        { "ar": "الفجر: الفجر الصادق", "en": "Fajr: true dawn" },
+        { "ar": "الظهر: زوال الشمس", "en": "Zuhr: after zenith" },
+        { "ar": "العصر: وقته المعتبر", "en": "Asr: its recognized start" },
+        { "ar": "المغرب: غروب الشمس", "en": "Maghrib: sunset" },
+        { "ar": "العشاء: زوال الشفق", "en": "Isha: twilight disappears" }
       ],
       "lessonIds": ["P-A"],
       "sourceIds": [
@@ -557,12 +303,7 @@
         "bukhari:6251",
         "ibnbaz:wudu-guide"
       ],
-      "lessonSha256": [
-        {
-          "id": "P-A",
-          "sha256": "a2061627549a70d7da293012a039dc20619c0131b8ec190ca662a5ce168d697c"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-A", "sha256": "c04e9cbe25e21d625cddadf7b8823f6e306fe7031ed51563781fd4f05cf8420a" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -571,36 +312,16 @@
     {
       "id": "prayer-categories",
       "type": "flow",
-      "title": {
-        "ar": "أحدد النوع قبل الإصلاح",
-        "en": "Identify the category before recovery"
-      },
+      "title": { "ar": "أحدد النوع قبل الإصلاح", "en": "Identify the category before recovery" },
       "nodes": [
-        {
-          "ar": "شرط: قبل الصلاة ومعها",
-          "en": "Condition: governs prayer"
-        },
-        {
-          "ar": "ركن: لا يجبر بالسهو وحده",
-          "en": "Pillar: not replaced by sahw alone"
-        },
-        {
-          "ar": "واجب: للعمد والسهو تفصيل",
-          "en": "Duty: distinguish intent and mistake"
-        },
-        {
-          "ar": "سنة: لا أعيد لتركها",
-          "en": "Recommendation: omission does not require restart"
-        }
+        { "ar": "شرط: قبل الصلاة ومعها", "en": "Condition: governs prayer" },
+        { "ar": "ركن: لا يجبر بالسهو وحده", "en": "Pillar: not replaced by sahw alone" },
+        { "ar": "واجب: للعمد والسهو تفصيل", "en": "Duty: distinguish intent and mistake" },
+        { "ar": "سنة: لا أعيد لتركها", "en": "Recommendation: omission does not require restart" }
       ],
       "lessonIds": ["P-B"],
       "sourceIds": ["ibnbaz:pillars", "bukhari:6251"],
-      "lessonSha256": [
-        {
-          "id": "P-B",
-          "sha256": "5ee4ae43a608c4ee03a6f706e3f9a1c30758b373aaca8f523c1b9a9f20342b82"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-B", "sha256": "5ee4ae43a608c4ee03a6f706e3f9a1c30758b373aaca8f523c1b9a9f20342b82" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -609,10 +330,7 @@
     {
       "id": "rakah-map",
       "type": "rakahs",
-      "title": {
-        "ar": "موضع التشهد الأخير",
-        "en": "Final-sitting map"
-      },
+      "title": { "ar": "موضع التشهد الأخير", "en": "Final-sitting map" },
       "nodes": [],
       "lessonIds": ["P-C"],
       "sourceIds": [
@@ -624,12 +342,7 @@
         "bukhari:6357",
         "ibnbaz:travel"
       ],
-      "lessonSha256": [
-        {
-          "id": "P-C",
-          "sha256": "ff363c1e6d8a8f657b36f451efdd3fd8a1c9e427686636bfd058ffeb5290f61f"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-C", "sha256": "ff363c1e6d8a8f657b36f451efdd3fd8a1c9e427686636bfd058ffeb5290f61f" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -638,23 +351,11 @@
     {
       "id": "imam-follow",
       "type": "flow",
-      "title": {
-        "ar": "المتابعة بطمأنينة",
-        "en": "Follow with stillness"
-      },
+      "title": { "ar": "المتابعة بطمأنينة", "en": "Follow with stillness" },
       "nodes": [
-        {
-          "ar": "الإمام يبدأ الفعل",
-          "en": "Imam begins the action"
-        },
-        {
-          "ar": "أتبعه ولا أسبقه",
-          "en": "Follow without preceding"
-        },
-        {
-          "ar": "أستقر في الفعل",
-          "en": "Settle in the posture"
-        }
+        { "ar": "الإمام يبدأ الفعل", "en": "Imam begins the action" },
+        { "ar": "أتبعه ولا أسبقه", "en": "Follow without preceding" },
+        { "ar": "أستقر في الفعل", "en": "Settle in the posture" }
       ],
       "lessonIds": ["P-D"],
       "sourceIds": [
@@ -666,12 +367,7 @@
         "ibnbaz:follower-fatihah",
         "ibnbaz:seated-imam"
       ],
-      "lessonSha256": [
-        {
-          "id": "P-D",
-          "sha256": "683db62040473e8cd1490448c15a0bac2e2ca55fa9b9a54354cadc75b488a731"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-D", "sha256": "683db62040473e8cd1490448c15a0bac2e2ca55fa9b9a54354cadc75b488a731" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -680,36 +376,16 @@
     {
       "id": "latecomer",
       "type": "flow",
-      "title": {
-        "ar": "إدراك آخر ركعة من المغرب",
-        "en": "Catching Maghrib’s last rakah"
-      },
+      "title": { "ar": "إدراك آخر ركعة من المغرب", "en": "Catching Maghrib’s last rakah" },
       "nodes": [
-        {
-          "ar": "مع الإمام: أولى لي",
-          "en": "With imam: my first"
-        },
-        {
-          "ar": "بعد سلامه: ثانية",
-          "en": "After his salam: my second"
-        },
-        {
-          "ar": "تشهد أول",
-          "en": "First tashahhud"
-        },
-        {
-          "ar": "ثالثة وتشهد أخير",
-          "en": "Third and final tashahhud"
-        }
+        { "ar": "مع الإمام: أولى لي", "en": "With imam: my first" },
+        { "ar": "بعد سلامه: ثانية", "en": "After his salam: my second" },
+        { "ar": "تشهد أول", "en": "First tashahhud" },
+        { "ar": "ثالثة وتشهد أخير", "en": "Third and final tashahhud" }
       ],
       "lessonIds": ["P-E"],
       "sourceIds": ["bukhari:635", "ibnbaz:late", "ibnbaz:late-order", "ibnbaz:traveller-imam"],
-      "lessonSha256": [
-        {
-          "id": "P-E",
-          "sha256": "95fd975305760b8261268efce02394917455471e33d4aa7bad58cc4acb9afde6"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-E", "sha256": "95fd975305760b8261268efce02394917455471e33d4aa7bad58cc4acb9afde6" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -718,27 +394,12 @@
     {
       "id": "sahw",
       "type": "flow",
-      "title": {
-        "ar": "حالات لا تخلط",
-        "en": "Keep recovery cases distinct"
-      },
+      "title": { "ar": "حالات لا تخلط", "en": "Keep recovery cases distinct" },
       "nodes": [
-        {
-          "ar": "ركن مفقود: أستدركه",
-          "en": "Missing pillar: restore it"
-        },
-        {
-          "ar": "شك بلا ترجيح: الأقل",
-          "en": "No stronger likelihood: lower count"
-        },
-        {
-          "ar": "غلبة ظن: أعمل بها",
-          "en": "Stronger likelihood: act on it"
-        },
-        {
-          "ar": "سلام مبكر: إتمام ثم سهو",
-          "en": "Early salam: complete, then sahw"
-        }
+        { "ar": "ركن مفقود: أستدركه", "en": "Missing pillar: restore it" },
+        { "ar": "شك بلا ترجيح: الأقل", "en": "No stronger likelihood: lower count" },
+        { "ar": "غلبة ظن: أعمل بها", "en": "Stronger likelihood: act on it" },
+        { "ar": "سلام مبكر: إتمام ثم سهو", "en": "Early salam: complete, then sahw" }
       ],
       "lessonIds": ["P-G"],
       "sourceIds": [
@@ -751,12 +412,7 @@
         "bukhari:401",
         "bukhari:137"
       ],
-      "lessonSha256": [
-        {
-          "id": "P-G",
-          "sha256": "f935ef6c8c748ffb05b1f93a87398f0ce4ebbf249a5e47d53f6758d948e01342"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-G", "sha256": "f935ef6c8c748ffb05b1f93a87398f0ce4ebbf249a5e47d53f6758d948e01342" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -765,19 +421,11 @@
     {
       "id": "travel-table",
       "type": "travel",
-      "title": {
-        "ar": "عدد الفرائض مع القصر",
-        "en": "Obligatory counts when shortening"
-      },
+      "title": { "ar": "عدد الفرائض مع القصر", "en": "Obligatory counts when shortening" },
       "nodes": [],
       "lessonIds": ["P-H"],
       "sourceIds": ["bukhari:1102", "ibnbaz:travel", "ibnbaz:departure", "ibnbaz:traveller-imam", "muslim:686a"],
-      "lessonSha256": [
-        {
-          "id": "P-H",
-          "sha256": "a1c51f82be43a7f77f8eaebec2366c8a2cfc5235a64a99e8f12e86b2525e5005"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-H", "sha256": "a1c51f82be43a7f77f8eaebec2366c8a2cfc5235a64a99e8f12e86b2525e5005" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -786,36 +434,16 @@
     {
       "id": "combining",
       "type": "flow",
-      "title": {
-        "ar": "صلاتان مستقلتان",
-        "en": "Two separate prayers"
-      },
+      "title": { "ar": "صلاتان مستقلتان", "en": "Two separate prayers" },
       "nodes": [
-        {
-          "ar": "ظهر ثم عصر",
-          "en": "Zuhr then Asr"
-        },
-        {
-          "ar": "أو مغرب ثم عشاء",
-          "en": "Or Maghrib then Isha"
-        },
-        {
-          "ar": "لكل صلاة افتتاح وتسليم",
-          "en": "Each has its own opening and salam"
-        },
-        {
-          "ar": "الفجر لا يجمع",
-          "en": "Fajr is not combined"
-        }
+        { "ar": "ظهر ثم عصر", "en": "Zuhr then Asr" },
+        { "ar": "أو مغرب ثم عشاء", "en": "Or Maghrib then Isha" },
+        { "ar": "لكل صلاة افتتاح وتسليم", "en": "Each has its own opening and salam" },
+        { "ar": "الفجر لا يجمع", "en": "Fajr is not combined" }
       ],
       "lessonIds": ["P-I"],
       "sourceIds": ["bukhari:1111", "muslim:705a", "ibnbaz:travel", "ibnbaz:ill-combining", "ibnbaz:combining"],
-      "lessonSha256": [
-        {
-          "id": "P-I",
-          "sha256": "5cef9440bd345e5958a519168c38c24bee9d9a1d0296d05ebb68aeb3be9b7b0c"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-I", "sha256": "5cef9440bd345e5958a519168c38c24bee9d9a1d0296d05ebb68aeb3be9b7b0c" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -824,36 +452,16 @@
     {
       "id": "missed-prayer",
       "type": "flow",
-      "title": {
-        "ar": "نوم أو نسيان",
-        "en": "Sleep or forgetfulness"
-      },
+      "title": { "ar": "نوم أو نسيان", "en": "Sleep or forgetfulness" },
       "nodes": [
-        {
-          "ar": "أتذكر الصلاة",
-          "en": "Remember the prayer"
-        },
-        {
-          "ar": "أتطهر",
-          "en": "Purify"
-        },
-        {
-          "ar": "أصلي عند التذكر",
-          "en": "Pray when remembered"
-        },
-        {
-          "ar": "أرتب وسائل التذكير",
-          "en": "Arrange reminders"
-        }
+        { "ar": "أتذكر الصلاة", "en": "Remember the prayer" },
+        { "ar": "أتطهر", "en": "Purify" },
+        { "ar": "أصلي عند التذكر", "en": "Pray when remembered" },
+        { "ar": "أرتب وسائل التذكير", "en": "Arrange reminders" }
       ],
       "lessonIds": ["P-J"],
       "sourceIds": ["bukhari:597", "muslim:684c", "ibnbaz:missed"],
-      "lessonSha256": [
-        {
-          "id": "P-J",
-          "sha256": "d458b1873b91cf7094165ac7efab20a8d3da771ca99453a4bf94f038fad8be7f"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-J", "sha256": "d458b1873b91cf7094165ac7efab20a8d3da771ca99453a4bf94f038fad8be7f" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -862,36 +470,16 @@
     {
       "id": "friday",
       "type": "flow",
-      "title": {
-        "ar": "ترتيب الجمعة",
-        "en": "Friday order"
-      },
+      "title": { "ar": "ترتيب الجمعة", "en": "Friday order" },
       "nodes": [
-        {
-          "ar": "استعداد وحضور",
-          "en": "Prepare and attend"
-        },
-        {
-          "ar": "خطبة وإنصات",
-          "en": "Sermon and listening"
-        },
-        {
-          "ar": "ركعتان مع الإمام",
-          "en": "Two rakahs with the imam"
-        },
-        {
-          "ar": "حالة الفوات: درس المسبوق",
-          "en": "If missed: latecomer lesson"
-        }
+        { "ar": "استعداد وحضور", "en": "Prepare and attend" },
+        { "ar": "خطبة وإنصات", "en": "Sermon and listening" },
+        { "ar": "ركعتان مع الإمام", "en": "Two rakahs with the imam" },
+        { "ar": "حالة الفوات: درس المسبوق", "en": "If missed: latecomer lesson" }
       ],
       "lessonIds": ["P-K"],
       "sourceIds": ["ibnbaz:friday-obligation", "bukhari:934", "ibnbaz:friday", "bukhari:937", "muslim:881a"],
-      "lessonSha256": [
-        {
-          "id": "P-K",
-          "sha256": "e8b3eba46aa7b415776d0d1b239b60af232d097797bf9681c4e21d7463afe385"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-K", "sha256": "e8b3eba46aa7b415776d0d1b239b60af232d097797bf9681c4e21d7463afe385" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -900,31 +488,13 @@
     {
       "id": "recitation-map",
       "type": "flow",
-      "title": {
-        "ar": "القول في موضعه",
-        "en": "Recitation in its place"
-      },
+      "title": { "ar": "القول في موضعه", "en": "Recitation in its place" },
       "nodes": [
-        {
-          "ar": "قيام: فاتحة وقرآن",
-          "en": "Standing: Fatihah and Quran"
-        },
-        {
-          "ar": "ركوع وسجود: تسبيح ودعاء",
-          "en": "Bowing/prostration: glorification and dua"
-        },
-        {
-          "ar": "اعتدال: حمد",
-          "en": "Rising: praise"
-        },
-        {
-          "ar": "بين السجدتين: استغفار",
-          "en": "Between prostrations: forgiveness"
-        },
-        {
-          "ar": "جلوس أخير: تشهد وصلاة ودعاء",
-          "en": "Final sitting: tashahhud, salawat and dua"
-        }
+        { "ar": "قيام: فاتحة وقرآن", "en": "Standing: Fatihah and Quran" },
+        { "ar": "ركوع وسجود: تسبيح ودعاء", "en": "Bowing/prostration: glorification and dua" },
+        { "ar": "اعتدال: حمد", "en": "Rising: praise" },
+        { "ar": "بين السجدتين: استغفار", "en": "Between prostrations: forgiveness" },
+        { "ar": "جلوس أخير: تشهد وصلاة ودعاء", "en": "Final sitting: tashahhud, salawat and dua" }
       ],
       "lessonIds": ["P-L"],
       "sourceIds": [
@@ -937,12 +507,7 @@
         "muslim:588a",
         "abudawud:832"
       ],
-      "lessonSha256": [
-        {
-          "id": "P-L",
-          "sha256": "1dda69b1bf858d46d5307b561637cd64803812828bdd47b334c29617882275f9"
-        }
-      ],
+      "lessonSha256": [{ "id": "P-L", "sha256": "1dda69b1bf858d46d5307b561637cd64803812828bdd47b334c29617882275f9" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -951,10 +516,7 @@
     {
       "id": "rawatib",
       "type": "rawatib",
-      "title": {
-        "ar": "الرواتب الاثنتا عشرة",
-        "en": "The twelve regular Sunnah rakahs"
-      },
+      "title": { "ar": "الرواتب الاثنتا عشرة", "en": "The twelve regular Sunnah rakahs" },
       "nodes": [],
       "lessonIds": ["S-A"],
       "sourceIds": [
@@ -966,12 +528,7 @@
         "bukhari:586",
         "bukhari:597"
       ],
-      "lessonSha256": [
-        {
-          "id": "S-A",
-          "sha256": "6350f4df173bcc7aea8d4540d42796cb726661108e2715d2176b878500d5db2c"
-        }
-      ],
+      "lessonSha256": [{ "id": "S-A", "sha256": "6350f4df173bcc7aea8d4540d42796cb726661108e2715d2176b878500d5db2c" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -980,36 +537,16 @@
     {
       "id": "eid",
       "type": "flow",
-      "title": {
-        "ar": "الصورة المختارة للعيد",
-        "en": "Selected Eid form"
-      },
+      "title": { "ar": "الصورة المختارة للعيد", "en": "Selected Eid form" },
       "nodes": [
-        {
-          "ar": "الأولى: إحرام + ٦ زوائد",
-          "en": "First: opening + 6 extra"
-        },
-        {
-          "ar": "قراءة ثم إتمام الركعة",
-          "en": "Recite, then complete rakah"
-        },
-        {
-          "ar": "الثانية: قيام + ٥ زوائد",
-          "en": "Second: rising + 5 extra"
-        },
-        {
-          "ar": "إتمام وتسليم ثم خطبة",
-          "en": "Complete, salam, then sermon"
-        }
+        { "ar": "الأولى: إحرام + ٦ زوائد", "en": "First: opening + 6 extra" },
+        { "ar": "قراءة ثم إتمام الركعة", "en": "Recite, then complete rakah" },
+        { "ar": "الثانية: قيام + ٥ زوائد", "en": "Second: rising + 5 extra" },
+        { "ar": "إتمام وتسليم ثم خطبة", "en": "Complete, salam, then sermon" }
       ],
       "lessonIds": ["S-B"],
       "sourceIds": ["bukhari:956", "ibnbaz:eid", "abudawud:1149", "ibnbaz:rain-prayer"],
-      "lessonSha256": [
-        {
-          "id": "S-B",
-          "sha256": "1dd853ee38c4dacf4fe69db40c11d5f891d0b640eb13e89bf2e07af8e68728d1"
-        }
-      ],
+      "lessonSha256": [{ "id": "S-B", "sha256": "1dd853ee38c4dacf4fe69db40c11d5f891d0b640eb13e89bf2e07af8e68728d1" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1018,36 +555,16 @@
     {
       "id": "funeral",
       "type": "flow",
-      "title": {
-        "ar": "الجنازة: أربع تكبيرات في هذه الصورة",
-        "en": "Funeral: four takbirs in this form"
-      },
+      "title": { "ar": "الجنازة: أربع تكبيرات في هذه الصورة", "en": "Funeral: four takbirs in this form" },
       "nodes": [
-        {
-          "ar": "الأولى: الفاتحة",
-          "en": "First: Fatihah"
-        },
-        {
-          "ar": "الثانية: الصلاة على النبي ﷺ",
-          "en": "Second: salawat"
-        },
-        {
-          "ar": "الثالثة: دعاء للميت",
-          "en": "Third: dua for the deceased"
-        },
-        {
-          "ar": "الرابعة ثم تسليم",
-          "en": "Fourth, then salam"
-        }
+        { "ar": "الأولى: الفاتحة", "en": "First: Fatihah" },
+        { "ar": "الثانية: الصلاة على النبي ﷺ", "en": "Second: salawat" },
+        { "ar": "الثالثة: دعاء للميت", "en": "Third: dua for the deceased" },
+        { "ar": "الرابعة ثم تسليم", "en": "Fourth, then salam" }
       ],
       "lessonIds": ["S-C"],
       "sourceIds": ["bukhari:1245", "ibnbaz:funeral", "bukhari:1335", "bukhari:6357", "muslim:963a", "muslim:957"],
-      "lessonSha256": [
-        {
-          "id": "S-C",
-          "sha256": "42dd1654da4246a71efa7604de644617f1c82e8fc8968638645ae5348111bd74"
-        }
-      ],
+      "lessonSha256": [{ "id": "S-C", "sha256": "42dd1654da4246a71efa7604de644617f1c82e8fc8968638645ae5348111bd74" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1056,36 +573,16 @@
     {
       "id": "eclipse",
       "type": "flow",
-      "title": {
-        "ar": "ركعتان وأربعة ركوعات",
-        "en": "Two rakahs and four bowings"
-      },
+      "title": { "ar": "ركعتان وأربعة ركوعات", "en": "Two rakahs and four bowings" },
       "nodes": [
-        {
-          "ar": "الأولى: قراءتان وركوعان",
-          "en": "First: two recitations and bowings"
-        },
-        {
-          "ar": "ثم سجدتان",
-          "en": "Then two prostrations"
-        },
-        {
-          "ar": "الثانية: قراءتان وركوعان",
-          "en": "Second: two recitations and bowings"
-        },
-        {
-          "ar": "ثم سجدتان وجلوس أخير",
-          "en": "Then two prostrations and final sitting"
-        }
+        { "ar": "الأولى: قراءتان وركوعان", "en": "First: two recitations and bowings" },
+        { "ar": "ثم سجدتان", "en": "Then two prostrations" },
+        { "ar": "الثانية: قراءتان وركوعان", "en": "Second: two recitations and bowings" },
+        { "ar": "ثم سجدتان وجلوس أخير", "en": "Then two prostrations and final sitting" }
       ],
       "lessonIds": ["S-D"],
       "sourceIds": ["bukhari:1044", "bukhari:1063", "ibnbaz:eclipse"],
-      "lessonSha256": [
-        {
-          "id": "S-D",
-          "sha256": "175793651535c6eee0e0ce8f574b81f4f7d2f85b370e1c08534ea065d96171e7"
-        }
-      ],
+      "lessonSha256": [{ "id": "S-D", "sha256": "175793651535c6eee0e0ce8f574b81f4f7d2f85b370e1c08534ea065d96171e7" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1094,36 +591,16 @@
     {
       "id": "special-route",
       "type": "flow",
-      "title": {
-        "ar": "أين الصعوبة؟",
-        "en": "Where is the difficulty?"
-      },
+      "title": { "ar": "أين الصعوبة؟", "en": "Where is the difficulty?" },
       "nodes": [
-        {
-          "ar": "طهارة: الماء والقدرة",
-          "en": "Purification: water and ability"
-        },
-        {
-          "ar": "حركة: ما أستطيعه",
-          "en": "Movement: achievable actions"
-        },
-        {
-          "ar": "وقت: حكم الجمع",
-          "en": "Time: combining guidance"
-        },
-        {
-          "ar": "اتجاه: تحر وقدرة",
-          "en": "Direction: effort and ability"
-        }
+        { "ar": "طهارة: الماء والقدرة", "en": "Purification: water and ability" },
+        { "ar": "حركة: ما أستطيعه", "en": "Movement: achievable actions" },
+        { "ar": "وقت: حكم الجمع", "en": "Time: combining guidance" },
+        { "ar": "اتجاه: تحر وقدرة", "en": "Direction: effort and ability" }
       ],
       "lessonIds": ["S-E"],
       "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a", "q4-103", "bukhari:943", "ibnbaz:ill-cleanliness"],
-      "lessonSha256": [
-        {
-          "id": "S-E",
-          "sha256": "afb5b89c919b51c928fdb7ffa3dd259d59546745d7c8333b5bf975f8d5bc2bb1"
-        }
-      ],
+      "lessonSha256": [{ "id": "S-E", "sha256": "afb5b89c919b51c928fdb7ffa3dd259d59546745d7c8333b5bf975f8d5bc2bb1" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1132,36 +609,16 @@
     {
       "id": "vehicle",
       "type": "flow",
-      "title": {
-        "ar": "أخطط للصلاة في السفر",
-        "en": "Plan prayer during travel"
-      },
+      "title": { "ar": "أخطط للصلاة في السفر", "en": "Plan prayer during travel" },
       "nodes": [
-        {
-          "ar": "وقت واتجاه ومكان",
-          "en": "Time, direction and space"
-        },
-        {
-          "ar": "أؤدي المقدور من الشروط",
-          "en": "Fulfil achievable conditions"
-        },
-        {
-          "ar": "عند العجز: جلوس وإيماء",
-          "en": "When unable: seated gestures"
-        },
-        {
-          "ar": "كل صلاة في وقتها أو جمع معتبر",
-          "en": "Each in time or valid combining"
-        }
+        { "ar": "وقت واتجاه ومكان", "en": "Time, direction and space" },
+        { "ar": "أؤدي المقدور من الشروط", "en": "Fulfil achievable conditions" },
+        { "ar": "عند العجز: جلوس وإيماء", "en": "When unable: seated gestures" },
+        { "ar": "كل صلاة في وقتها أو جمع معتبر", "en": "Each in time or valid combining" }
       ],
       "lessonIds": ["A-01"],
       "sourceIds": ["ibnbaz:aircraft", "q4-103", "bukhari:999", "ibnbaz:combining"],
-      "lessonSha256": [
-        {
-          "id": "A-01",
-          "sha256": "40d542a1ca92b2ca09da548d2998fca25e72ef8420e2564f0fba9c6c22b63992"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-01", "sha256": "40d542a1ca92b2ca09da548d2998fca25e72ef8420e2564f0fba9c6c22b63992" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1170,36 +627,16 @@
     {
       "id": "qibla",
       "type": "flow",
-      "title": {
-        "ar": "معرفة الاتجاه",
-        "en": "Establish direction"
-      },
+      "title": { "ar": "معرفة الاتجاه", "en": "Establish direction" },
       "nodes": [
-        {
-          "ar": "أسأل وأتحرى",
-          "en": "Ask and investigate"
-        },
-        {
-          "ar": "أعمل بالمعلومة المعتبرة",
-          "en": "Use reliable information"
-        },
-        {
-          "ar": "تبين أثناءها: أستدير",
-          "en": "Discovery during prayer: turn"
-        },
-        {
-          "ar": "تبين بعدها: حكم سببي",
-          "en": "Discovery afterwards: cause-specific ruling"
-        }
+        { "ar": "أسأل وأتحرى", "en": "Ask and investigate" },
+        { "ar": "أعمل بالمعلومة المعتبرة", "en": "Use reliable information" },
+        { "ar": "تبين أثناءها: أستدير", "en": "Discovery during prayer: turn" },
+        { "ar": "تبين بعدها: حكم سببي", "en": "Discovery afterwards: cause-specific ruling" }
       ],
       "lessonIds": ["A-02"],
       "sourceIds": ["bukhari:6251", "ibnbaz:qibla", "ibnbaz:aircraft", "bukhari:943"],
-      "lessonSha256": [
-        {
-          "id": "A-02",
-          "sha256": "43d52755da38a5ee2fa7e53a6e599b422b9e2fae8d5546f79718b64521684b36"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-02", "sha256": "43d52755da38a5ee2fa7e53a6e599b422b9e2fae8d5546f79718b64521684b36" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1208,36 +645,16 @@
     {
       "id": "emergency",
       "type": "flow",
-      "title": {
-        "ar": "السلامة والقدرة",
-        "en": "Safety and ability"
-      },
+      "title": { "ar": "السلامة والقدرة", "en": "Safety and ability" },
       "nodes": [
-        {
-          "ar": "خطر حقيقي",
-          "en": "Real danger"
-        },
-        {
-          "ar": "سلامة وإنقاذ",
-          "en": "Safety and rescue"
-        },
-        {
-          "ar": "ما أمكن من الصلاة",
-          "en": "Achievable prayer actions"
-        },
-        {
-          "ar": "إرشاد للحالة المركبة",
-          "en": "Guidance for interacting excuses"
-        }
+        { "ar": "خطر حقيقي", "en": "Real danger" },
+        { "ar": "سلامة وإنقاذ", "en": "Safety and rescue" },
+        { "ar": "ما أمكن من الصلاة", "en": "Achievable prayer actions" },
+        { "ar": "إرشاد للحالة المركبة", "en": "Guidance for interacting excuses" }
       ],
       "lessonIds": ["A-03"],
       "sourceIds": ["q2-239", "bukhari:943", "ibnbaz:combining", "ibnbaz:ill-cleanliness"],
-      "lessonSha256": [
-        {
-          "id": "A-03",
-          "sha256": "334ecb9deba47878b0c1e9bf9b5e8a805f58224ad1d10e82371be4ff74e249f0"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-03", "sha256": "334ecb9deba47878b0c1e9bf9b5e8a805f58224ad1d10e82371be4ff74e249f0" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1246,36 +663,16 @@
     {
       "id": "rain",
       "type": "flow",
-      "title": {
-        "ar": "صلاة الاستسقاء في المسار المختار",
-        "en": "Selected rain-prayer form"
-      },
+      "title": { "ar": "صلاة الاستسقاء في المسار المختار", "en": "Selected rain-prayer form" },
       "nodes": [
-        {
-          "ar": "الأولى: إحرام + ٦ زوائد",
-          "en": "First: opening + 6 extra"
-        },
-        {
-          "ar": "الثانية: قيام + ٥ زوائد",
-          "en": "Second: rising + 5 extra"
-        },
-        {
-          "ar": "إتمام الصلاة",
-          "en": "Complete prayer"
-        },
-        {
-          "ar": "موعظة ودعاء واستغفار",
-          "en": "Admonition, dua and forgiveness"
-        }
+        { "ar": "الأولى: إحرام + ٦ زوائد", "en": "First: opening + 6 extra" },
+        { "ar": "الثانية: قيام + ٥ زوائد", "en": "Second: rising + 5 extra" },
+        { "ar": "إتمام الصلاة", "en": "Complete prayer" },
+        { "ar": "موعظة ودعاء واستغفار", "en": "Admonition, dua and forgiveness" }
       ],
       "lessonIds": ["A-04"],
       "sourceIds": ["bukhari:1030", "ibnbaz:rain-prayer"],
-      "lessonSha256": [
-        {
-          "id": "A-04",
-          "sha256": "e6e17a209b38d6a06c42a181159060d1cfc30e9d50f80bcff77e5863f8d4793d"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-04", "sha256": "e6e17a209b38d6a06c42a181159060d1cfc30e9d50f80bcff77e5863f8d4793d" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1284,32 +681,15 @@
     {
       "id": "tilawah",
       "type": "flow",
-      "title": {
-        "ar": "سجدة التلاوة خارج الصلاة",
-        "en": "Recitation prostration outside prayer"
-      },
+      "title": { "ar": "سجدة التلاوة خارج الصلاة", "en": "Recitation prostration outside prayer" },
       "nodes": [
-        {
-          "ar": "تكبير عند النزول",
-          "en": "Takbir on descending"
-        },
-        {
-          "ar": "سجدة واحدة وذكر ودعاء",
-          "en": "One prostration, remembrance and dua"
-        },
-        {
-          "ar": "رفع بلا تشهد أو تسليم",
-          "en": "Rise without tashahhud or salam"
-        }
+        { "ar": "تكبير عند النزول", "en": "Takbir on descending" },
+        { "ar": "سجدة واحدة وذكر ودعاء", "en": "One prostration, remembrance and dua" },
+        { "ar": "رفع بلا تشهد أو تسليم", "en": "Rise without tashahhud or salam" }
       ],
       "lessonIds": ["A-05"],
       "sourceIds": ["bukhari:1077", "ibnbaz:tilawah", "bukhari:722"],
-      "lessonSha256": [
-        {
-          "id": "A-05",
-          "sha256": "6001c4cbd25b81eaf4323bbf36de48e3e0204702c8538d5829a1829d0daaeac8"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-05", "sha256": "6001c4cbd25b81eaf4323bbf36de48e3e0204702c8538d5829a1829d0daaeac8" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1318,39 +698,18 @@
     {
       "id": "learning-cycle",
       "type": "flow",
-      "title": {
-        "ar": "تعلم متدرج",
-        "en": "Gradual learning"
-      },
+      "title": { "ar": "تعلم متدرج", "en": "Gradual learning" },
       "nodes": [
-        {
-          "ar": "أفهم وأشاهد",
-          "en": "Understand and observe"
-        },
-        {
-          "ar": "أتدرب مع المساعدة",
-          "en": "Practise with help"
-        },
-        {
-          "ar": "أحاول وأتلقى التصحيح",
-          "en": "Try and receive feedback"
-        },
-        {
-          "ar": "أراجع على مهل",
-          "en": "Review calmly"
-        }
+        { "ar": "أفهم وأشاهد", "en": "Understand and observe" },
+        { "ar": "أتدرب مع المساعدة", "en": "Practise with help" },
+        { "ar": "أحاول وأتلقى التصحيح", "en": "Try and receive feedback" },
+        { "ar": "أراجع على مهل", "en": "Review calmly" }
       ],
       "lessonIds": ["A-06", "A-07"],
       "sourceIds": ["abudawud:495", "bukhari:6251", "bukhari:1117", "bukhari:282", "q1", "abudawud:832"],
       "lessonSha256": [
-        {
-          "id": "A-06",
-          "sha256": "12003ae90049edab3a06e1edb5096f3899653fbcdb9447941b1d5581ad86345c"
-        },
-        {
-          "id": "A-07",
-          "sha256": "78b50b5242fe7701c7d9f61286ab2b61726168cda6f17e486a03dc596568bbf7"
-        }
+        { "id": "A-06", "sha256": "12003ae90049edab3a06e1edb5096f3899653fbcdb9447941b1d5581ad86345c" },
+        { "id": "A-07", "sha256": "78b50b5242fe7701c7d9f61286ab2b61726168cda6f17e486a03dc596568bbf7" }
       ],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
@@ -1360,36 +719,16 @@
     {
       "id": "covering",
       "type": "flow",
-      "title": {
-        "ar": "ستر ثابت مع الحركة",
-        "en": "Covering maintained through movement"
-      },
+      "title": { "ar": "ستر ثابت مع الحركة", "en": "Covering maintained through movement" },
       "nodes": [
-        {
-          "ar": "قماش غير شفاف",
-          "en": "Opaque fabric"
-        },
-        {
-          "ar": "ستر مناسب للحالة",
-          "en": "Appropriate covering"
-        },
-        {
-          "ar": "ثبات عند الركوع والسجود",
-          "en": "Maintained when bowing/prostrating"
-        },
-        {
-          "ar": "تفصيل فقهي منسوب",
-          "en": "Attributed juristic detail"
-        }
+        { "ar": "قماش غير شفاف", "en": "Opaque fabric" },
+        { "ar": "ستر مناسب للحالة", "en": "Appropriate covering" },
+        { "ar": "ثبات عند الركوع والسجود", "en": "Maintained when bowing/prostrating" },
+        { "ar": "تفصيل فقهي منسوب", "en": "Attributed juristic detail" }
       ],
       "lessonIds": ["A-08"],
       "sourceIds": ["ibnbaz:covering", "muslim:498", "bukhari:306", "ibnbaz:postnatal"],
-      "lessonSha256": [
-        {
-          "id": "A-08",
-          "sha256": "f1a589853aed6bd8b6be45c5bc93ce4336d18d122eccf2e7dba9e9f60d7c14d3"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-08", "sha256": "f1a589853aed6bd8b6be45c5bc93ce4336d18d122eccf2e7dba9e9f60d7c14d3" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."
@@ -1398,36 +737,16 @@
     {
       "id": "interruptions",
       "type": "flow",
-      "title": {
-        "ar": "أحدد ما وقع",
-        "en": "Identify what occurred"
-      },
+      "title": { "ar": "أحدد ما وقع", "en": "Identify what occurred" },
       "nodes": [
-        {
-          "ar": "عمد أم سهو؟",
-          "en": "Intentional or mistaken?"
-        },
-        {
-          "ar": "حاجة أم عبث؟",
-          "en": "Needed or unnecessary?"
-        },
-        {
-          "ar": "شرط أم ركن أم سنة؟",
-          "en": "Condition, pillar or recommendation?"
-        },
-        {
-          "ar": "إصلاح مناسب للحالة",
-          "en": "Appropriate recovery"
-        }
+        { "ar": "عمد أم سهو؟", "en": "Intentional or mistaken?" },
+        { "ar": "حاجة أم عبث؟", "en": "Needed or unnecessary?" },
+        { "ar": "شرط أم ركن أم سنة؟", "en": "Condition, pillar or recommendation?" },
+        { "ar": "إصلاح مناسب للحالة", "en": "Appropriate recovery" }
       ],
       "lessonIds": ["A-09"],
       "sourceIds": ["ibnbaz:invalidators", "bukhari:135", "ibnbaz:sahw"],
-      "lessonSha256": [
-        {
-          "id": "A-09",
-          "sha256": "e0bb9f0cc0c99004344311c7f46319bff2d53b93fc408cdb4ad40b64d78cfa47"
-        }
-      ],
+      "lessonSha256": [{ "id": "A-09", "sha256": "e0bb9f0cc0c99004344311c7f46319bff2d53b93fc408cdb4ad40b64d78cfa47" }],
       "caption": {
         "ar": "خريطة تذكير؛ اقرأ خطوات الدرس وتفصيله الفقهي قبل التطبيق.",
         "en": "A reminder map; read the lesson sequence and its attributed fiqh detail before applying it."

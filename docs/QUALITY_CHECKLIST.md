@@ -1,3 +1,9 @@
+## Concise Tafsir and offline acceptance — local 2026-12-04
+
+Verify all 6,236 source projections and canonical keys, preserved footnotes/attribution, manifest trust, compressed/decoded bounds and corruption rejection. Check panel-only adjacent-ayah selection across surah/page boundaries, exact bookmark/copy/share ownership, original reading geometry/state and focused opener return. Short ayah labels keep descriptive matching accessible names; normal-size lines stay compact and enlarged labels reflow.
+
+Run the Tafsir source/service/offline unit suites plus `e2e/tafsir.spec.ts`, `tafsir-storage.spec.ts`, `tafsir-offline.spec.ts` and `tafsir-overlay-geometry.spec.ts`; retain affected ayah/sharing/overlay regressions. Real engine transactions cover reloads, other-tab removal/cancellation, staged atomic updates and concurrent additions. Actual app checks cover disconnected reload, denied/quota storage, corruption/repair, cancel/resume through all 114 surahs and confirmed removal. Check both languages and solid/Glass/accessibility fallbacks at phone, tablet, desktop and 320px/200%, including opaque backgrounds, hit-testing, 44px actions and nested focus/Escape recovery. Complete repository/release gates and physical-device/AT acceptance remain separate.
+
 ## Android background audio — local 2026-11-30
 
 Verify one native session/clock across in-app playback, Home/another app, screen off and Activity return. Exercise system play/pause/seek/Previous/Next/Stop, stale card intents, finite queue boundaries and current title/reciter/artwork. Test every segment, embedded repetition and ritual round with auto-continue on/off. Sleep, pause, manual track changes, errors and seeks must not become natural completion; delayed completion batches remain additive and retain their configured progress day.

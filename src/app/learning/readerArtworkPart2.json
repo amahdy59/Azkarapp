@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "images": {
+    "barrier-removal": {
+      "path": "d93c7027e8ebfc4e8a811a8040094533618415ed50b8fbd063acd63ccdb05b7c.webp",
+      "sha256": "d93c7027e8ebfc4e8a811a8040094533618415ed50b8fbd063acd63ccdb05b7c",
+      "bytes": 71218,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "يد تزيل غشاءً شفافًا من جلد سليم عند المغسلة.",
+        "en": "A hand peeling a clear film from intact skin beside a sink."
+      },
+      "detail": {
+        "ar": "مثال لحائل قابل للإزالة عن جلد سليم؛ ليس عرضًا لإزالة ضماد علاجي. راجع درس الجروح للضماد الضروري.",
+        "en": "An example of a removable barrier on intact skin, not removal of a medical dressing. Necessary dressings have their own lesson."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "ring-water": {
+      "path": "3f998efeff0946fd8dbfa29d358b4bd2e1bcb3a7ec75470602b26f94b785121e.webp",
+      "sha256": "3f998efeff0946fd8dbfa29d358b4bd2e1bcb3a7ec75470602b26f94b785121e",
+      "bytes": 75602,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "أصابع تحرك خاتمًا تحت ماء جارٍ على اليد.",
+        "en": "Fingers moving a ring under running water on the hand."
+      },
+      "detail": {
+        "ar": "تفصيل لتحريك ما يحجب الماء تحت الخاتم. هذه لقطة لجزء من غسل اليد، وليست وضوءًا كاملًا.",
+        "en": "A detail of moving an obstruction beneath a ring. This is part of hand washing, not a complete wudu."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "finger-washing": {
+      "path": "5578a8c0dde904d8424dd8ff889adaaee87339b4f2551789d51a1d5e0801a1e2.webp",
+      "sha256": "5578a8c0dde904d8424dd8ff889adaaee87339b4f2551789d51a1d5e0801a1e2",
+      "bytes": 56202,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "أصابع اليدين متداخلة مع جريان الماء بينهما.",
+        "en": "Interlaced fingers with water running between the hands."
+      },
+      "detail": {
+        "ar": "تفصيل مساعد لغسل اليدين وما بين الأصابع؛ تبقى بقية الخطوة وتعليماتها في النص.",
+        "en": "A supporting detail of washing the hands and between the fingers; the text gives the complete instruction."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "heel-washing": {
+      "path": "75229f0b371ce98d8d09e55a8bd78125f0e3dadc3f5965ecac97965a48732f92.webp",
+      "sha256": "75229f0b371ce98d8d09e55a8bd78125f0e3dadc3f5965ecac97965a48732f92",
+      "bytes": 72150,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "يد تغسل مؤخر القدم قرب العقب والكعب مع جريان الماء.",
+        "en": "A hand washing the back of the foot near the heel and ankle under running water."
+      },
+      "detail": {
+        "ar": "تفصيل للعقب وقرب الكعب؛ غسل القدم يشمل أيضًا باقيها وما بين أصابعها كما في الخطوة.",
+        "en": "A heel and ankle-area detail. The instruction also includes the rest of the foot and between the toes."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "ghusl-hair-roots": {
+      "path": "a29bfcab716562e88dfe53fec364552edd05745c6352cf534fed073ef8c4ebb9.webp",
+      "sha256": "a29bfcab716562e88dfe53fec364552edd05745c6352cf534fed073ef8c4ebb9",
+      "bytes": 122368,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "يدان تفرقان شعرًا مبتلًا فتظهر فروة الرأس عند أصوله.",
+        "en": "Hands parting wet hair to expose the scalp at its roots."
+      },
+      "detail": {
+        "ar": "تفصيل لأصول الشعر في الغسل؛ لا تعرض الصورة غسل البدن كله أو شعرًا مضفورًا. اتبع الخطوة الكاملة.",
+        "en": "A hair-root detail for ghusl. It does not show whole-body washing or braided hair; follow the complete instruction."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "ghusl-private-setting": {
+      "path": "5a3caaa77bd94a0fbfb18870b9bcafdfebf9275bc9de0d6204cfffc02de22abd.webp",
+      "sha256": "5a3caaa77bd94a0fbfb18870b9bcafdfebf9275bc9de0d6204cfffc02de22abd",
+      "bytes": 43720,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مكان استحمام خالٍ من الأشخاص فيه دش ومنشفة مطوية.",
+        "en": "An unoccupied shower space with a showerhead and folded towel."
+      },
+      "detail": {
+        "ar": "مثال لمكان الاستحمام فقط؛ المكان والمنشفة لا يثبتان النية أو اكتمال الغسل. يوضح النص متطلبات الغسل.",
+        "en": "A shower setting only. The room and towel do not establish intention or completion; the text explains ghusl requirements."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "assisted-washing": {
+      "path": "f7520c563a97e6b51f60dd1493836f7b47a9d98ad8b7ca21db1ffa3da13b8f5b.webp",
+      "sha256": "f7520c563a97e6b51f60dd1493836f7b47a9d98ad8b7ca21db1ffa3da13b8f5b",
+      "bytes": 130098,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مساعد يصب الماء على يد وساعد شخص جالس مع إسناد ذراعه.",
+        "en": "A helper pouring water over a seated person’s hand and forearm while supporting the arm."
+      },
+      "detail": {
+        "ar": "مثال لمساعدة شخص في غسل ذراعه؛ ليست الصورة وضوءًا كاملًا أو تشخيصًا للاستطاعة. رتّب المساعدة الممكنة كما في الدرس.",
+        "en": "An example of assistance with arm washing, not a complete wudu or an assessment of ability. Arrange feasible help as the lesson explains."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "tayammum-excess-dust": {
+      "path": "2452dc145b90a8e57c516e37cace5eed144b6973158f132bf4c17f0589ec9bfb.webp",
+      "sha256": "2452dc145b90a8e57c516e37cace5eed144b6973158f132bf4c17f0589ec9bfb",
+      "bytes": 108342,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "يدان فوق صعيد ترابي مع ذرات غبار تتساقط منهما.",
+        "en": "Hands above an earthy surface with loose dust falling away."
+      },
+      "detail": {
+        "ar": "لقطة لنفض الغبار الزائد ضمن خطوة التيمم؛ ليست ضربة إضافية ولا تعرض تسلسل المسح كاملًا.",
+        "en": "A still of removing excess dust within tayammum, not an extra strike or the complete wiping sequence."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "sermon-listening": {
+      "path": "d2650a72128b05fe5e955422719f7e088fb0232f4b11e83363394b1900faec4b.webp",
+      "sha256": "d2650a72128b05fe5e955422719f7e088fb0232f4b11e83363394b1900faec4b",
+      "bytes": 248594,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "مصلون جالسون بهدوء ومتجهون إلى الأمام داخل المسجد.",
+        "en": "A seated congregation facing forward quietly inside a mosque."
+      },
+      "detail": {
+        "ar": "مشهد مساعد للإنصات؛ لا يحدد عدد الركعات أو ترتيب الخطبة والصلاة. اقرأ التعليمات الخاصة بالجمعة.",
+        "en": "A supporting scene for listening. It does not establish rakah counts or sermon/prayer order; read the Friday-prayer instructions."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "funeral-standing": {
+      "path": "6e3b9580a72952764e9f152dc77cf47a765588994d8f622ddbe6dca65e93d7be.webp",
+      "sha256": "6e3b9580a72952764e9f152dc77cf47a765588994d8f622ddbe6dca65e93d7be",
+      "bytes": 225576,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "صفوف مصلين واقفين أمام نعش مغطى وبعض الأيدي مرفوعة للتكبير.",
+        "en": "Rows of standing worshippers facing a covered bier, with hands raised for takbir."
+      },
+      "detail": {
+        "ar": "مشهد للقيام والتكبير في صلاة الجنازة دون كشف الجسد؛ الصورة لا تحدد رقم التكبيرة أو تعرض التسلسل كله.",
+        "en": "A scene of standing and takbir in funeral prayer with the body covered. The still does not identify a numbered takbir or show the whole sequence."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    }
+  },
+  "lessons": {
+    "W-00": {
+      "3": ["right-foot", "left-foot", "foot-detail", "toes", "heel-washing"]
+    },
+    "W-A": {
+      "2": ["barrier-removal", "ring-water"]
+    },
+    "W-C": {
+      "2": ["finger-washing"]
+    },
+    "W-D": {
+      "1": ["ghusl-hair-roots"],
+      "2": ["ghusl-private-setting"]
+    },
+    "W-E": {
+      "1": ["earth", "tayammum-excess-dust", "tayammum-face", "tayammum-hands", "tayammum-hands-detail"]
+    },
+    "P-F": {
+      "0": ["assisted-washing"]
+    },
+    "P-K": {
+      "1": ["sermon-listening"]
+    },
+    "S-C": {
+      "0": ["funeral-standing"]
+    }
+  }
+}

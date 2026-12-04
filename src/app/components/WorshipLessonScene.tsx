@@ -4,10 +4,12 @@ import { worshipT } from "../i18n/worship";
 import { worshipArtworkUrl } from "../learning/worshipArtwork";
 import { readerArtworks, stageArtworkIds, type ReaderArtwork } from "../learning/readerArtwork";
 import { useReaderImage } from "../hooks/useReaderImage";
+import { readerArtworkLabel } from "../learning/readerArtworkLabels";
+import "./worship-scene.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 import type { AppLanguage } from "../types";
 
-/** Images are still, never mirrored in RTL, and never presented as simulated movement. */
+/** Still images retain their full framing and anatomical direction in RTL/LTR. */
 export function WorshipLessonScene({
   guide,
   stage,
@@ -37,32 +39,28 @@ function SceneViews({
   reduceMotion: boolean;
 }) {
   const [selected, setSelected] = useState(0);
-  const [detail, setDetail] = useState(false);
   const artwork = readerArtworks[ids[selected] ?? ""];
   return (
-    <div className="worship-visual">
-      <SingleScene
-        key={artwork?.path ?? "text"}
-        artwork={artwork}
-        language={language}
-        reduceMotion={reduceMotion}
-        detail={detail}
-        setDetail={setDetail}
-      />
+    <div className="worship-scene" data-views={ids.length}>
+      <SingleScene key={artwork?.path ?? "text"} artwork={artwork} language={language} reduceMotion={reduceMotion} />
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {ids.length > 1
+          ? `${worshipT(language, "imageNumber", { current: selected + 1, total: ids.length })}: ${readerArtworkLabel(ids[selected]!, language) ?? artwork?.alt[language]}`
+          : ""}
+      </p>
       {ids.length > 1 && (
-        <div className="worship-segmented" role="group" aria-label={worshipT(language, "otherViews")}>
+        <div className="worship-view-choices" role="group" aria-label={worshipT(language, "otherViews")}>
           {ids.map((id, index) => (
             <Button
               key={id}
               variant="outline"
               aria-pressed={selected === index}
-              onClick={() => {
-                setDetail(false);
+              onClick={(event) => {
+                event.currentTarget.focus({ preventScroll: true });
                 setSelected(index);
               }}
             >
-              {worshipT(language, "imageNumber", { current: index + 1, total: ids.length })}
-              <span className="sr-only">: {readerArtworks[id]?.alt[language]}</span>
+              {readerArtworkLabel(id, language) ?? readerArtworks[id]?.alt[language]}
             </Button>
           ))}
         </div>
@@ -75,14 +73,10 @@ function SingleScene({
   artwork,
   language,
   reduceMotion,
-  detail,
-  setDetail,
 }: {
   artwork?: ReaderArtwork;
   language: AppLanguage;
   reduceMotion: boolean;
-  detail: boolean;
-  setDetail: (value: boolean) => void;
 }) {
   const captionId = useId();
   const [phase, setPhase] = useState<"loading" | "ready" | "failed">("loading");
@@ -93,7 +87,7 @@ function SingleScene({
   return (
     <figure className="worship-visual" data-still={reduceMotion || undefined}>
       <div
-        className={`worship-image-wrap${!artwork ? " is-text" : ""}${detail && phase === "ready" ? " is-detail" : ""}`}
+        className={`worship-image-wrap${!artwork ? " is-text" : ""}`}
         style={artwork ? { aspectRatio: `${artwork.width} / ${artwork.height}` } : undefined}
       >
         {artwork && src && !failed && (
@@ -105,13 +99,9 @@ function SingleScene({
             height={artwork.height}
             alt={artwork.alt[language]}
             decoding="async"
-            fetchPriority="high"
+            loading="eager"
             onLoad={() => setPhase("ready")}
             onError={() => setPhase("failed")}
-            style={{
-              transformOrigin: `${artwork.focus.x}% ${artwork.focus.y}%`,
-              transform: detail && phase === "ready" ? `scale(${artwork.focus.scale})` : undefined,
-            }}
             aria-describedby={captionId}
           />
         )}
@@ -132,24 +122,11 @@ function SingleScene({
           </div>
         )}
       </div>
-      <figcaption id={captionId} className="worship-image-caption">
-        {artwork && <p>{artwork.detail[language]}</p>}
-        {artwork && (
-          <div role="group" aria-label={worshipT(language, "imageView")} className="worship-segmented">
-            <Button variant="ghost" aria-pressed={!detail} onClick={() => setDetail(false)}>
-              {worshipT(language, "fullImage")}
-            </Button>
-            <Button
-              variant="ghost"
-              aria-pressed={detail}
-              disabled={phase !== "ready" || failed}
-              onClick={() => setDetail(true)}
-            >
-              {worshipT(language, "detailImage")}
-            </Button>
-          </div>
-        )}
-      </figcaption>
+      {artwork && (
+        <figcaption id={captionId} className="worship-image-caption">
+          <p>{artwork.detail[language]}</p>
+        </figcaption>
+      )}
     </figure>
   );
 }

@@ -95,9 +95,9 @@ it("applies the authorized findings and continued corrections with references an
         result.corrections.resources.findIndex(([id]) => id === b.resourceId),
     ),
   );
-  expect(result.notes).toHaveLength(140);
-  expect(new Set(result.notes.map((note) => note.id)).size).toBe(140);
-  expect(result.notes.reduce((sum, note) => sum + note.bindings.length, 0)).toBe(189);
+  expect(result.notes).toHaveLength(143);
+  expect(new Set(result.notes.map((note) => note.id)).size).toBe(143);
+  expect(result.notes.reduce((sum, note) => sum + note.bindings.length, 0)).toBe(193);
   for (const note of result.notes)
     expect(new Set(note.bindings.map((binding) => `${binding.resourceId}:${binding.unitId}`)).size).toBe(
       note.bindings.length,
@@ -280,6 +280,9 @@ it("binds editorial qualifications to primary evidence and rejects unverified qu
     "umrah-appendix-ibn-masud-approved-personal-prayer/citation",
     "mukhtar-introduction-honoured-dua-narrator/citation",
     "mukhtar-safa-three-remembrances/citation",
+    "wird-forgiveness-compiler-recommendation/citation",
+    "wird-funeral-servant-critical-assessments/citation",
+    "wird-tenfold-bukhari-wording/citation",
   ]);
   for (const edit of edits) {
     expect(() => verifyEditorialQualification(primary, edit.sourceIds, edit)).not.toThrow();
@@ -309,6 +312,31 @@ it("binds editorial qualifications to primary evidence and rejects unverified qu
   }
   expect(edits[1].after).toContain("وَالْخَمْرَ وَالْمَعَازِفَ");
   expect(edits[1].after).toContain("البخاري ٩٥٢");
+});
+
+it("allows attribution-only qualification to preserve a printed quotation without silently revocalizing it", () => {
+  const edit = read("src/app/learning/readingCorrections.json").changes.find(
+    (change) => change.id === "wird-funeral-servant-critical-assessments/citation",
+  );
+  const sources = new Map(
+    read("docs/learning/audit/supplementary-primary-sources-2026-11-29.json").records.map((s) => [s.id, s]),
+  );
+  expect(() => verifyEditorialQualification(sources, edit.sourceIds, edit)).not.toThrow();
+  expect(edit.after.match(/«([^»]+)»/u)[1]).toBe(edit.before.match(/«([^»]+)»/u)[1]);
+  for (const mutate of [
+    (copy) => (copy.editorialQualification.quotationReadings[0].preservedTextSha256 = "changed"),
+    (copy) => (copy.editorialQualification.quotationReadings[0].sourceExcerpt += " زيادة"),
+    (copy) => (copy.before = copy.before.replace("اللَّهُمَّ", "اللَّهُمَّ زيادة")),
+    (copy) => {
+      const reading = copy.editorialQualification.quotationReadings[0];
+      copy.after = copy.after.replace(reading.text, reading.sourceExcerpt);
+      reading.text = reading.sourceExcerpt;
+    },
+  ]) {
+    const copy = globalThis.structuredClone(edit);
+    mutate(copy);
+    expect(() => verifyEditorialQualification(sources, edit.sourceIds, copy)).toThrow();
+  }
 });
 
 it("keeps Wird morning/evening rewards and the ruqyah narrator bound to their own primary routes", () => {

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import { Buffer } from "node:buffer";
 import { runInNewContext } from "node:vm";
 import { expect, it } from "vitest";
@@ -27,4 +28,18 @@ it("preserves nested/empty arrays, numeric sentinels, nulls, Unicode and special
   expect(decode(recordingMetadataCode(data))).toEqual(data);
   expect(Object.getPrototypeOf(decode(recordingMetadataCode(data)))).toBe(Object.prototype);
   expect(compactRecordingMetadata().transform("export default {}", "/repo/other.json")).toBeUndefined();
+});
+
+it("restores every worship, artwork and source field through the production transform", () => {
+  for (const file of [
+    "src/app/learning/worshipCurriculum.runtime.json",
+    "src/app/learning/worshipContent.json",
+    "src/app/learning/readerArtwork.json",
+    "src/app/content/reviewedCollectionCitations.json",
+    "src/app/content/homeReminderFallbacks.json",
+  ]) {
+    const original = JSON.parse(fs.readFileSync(file, "utf8"));
+    const result = compactRecordingMetadata().transform("export default {}", path.resolve(file));
+    expect(decode(result.code)).toEqual(original);
+  }
 });

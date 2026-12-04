@@ -19,7 +19,7 @@ import {
   fullEnglishParagraphQuranPath,
 } from "./validate-full-umrah-english.mjs";
 
-export const translationAuditPath = "docs/learning/audit/translation-coverage-2026-11-30.json";
+export const translationAuditPath = "docs/learning/audit/translation-coverage-2026-12-04.json";
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 
@@ -166,7 +166,7 @@ export async function buildTranslationAudit() {
   const units = books.flatMap((book) => book.units);
   return {
     schema: 1,
-    date: "2026-11-30",
+    date: "2026-12-04",
     status: "complete-edition-coverage-inventory-content-and-independent-review-open",
     method:
       "Verify original PDF identities and current Arabic packs, enumerate every available reading unit and explicit citation, resolve all authored English Quran pairings and bind the manual adaptation comparison to exact source and translation hashes. Missing full editions are findings, never filled by Arabic, samples, overrides or a different adaptation. This is not complete semantic/reference acceptance of all Arabic books.",

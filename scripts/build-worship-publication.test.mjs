@@ -19,7 +19,7 @@ describe("comprehensive worship publication proofs", () => {
       lessons: 37,
       steps: 139,
       diagrams: 35,
-      recitationCards: 17,
+      recitationCards: 18,
       independentAcceptance: false,
     });
     expect(m.lessons.filter((l) => l.module === "purification")).toHaveLength(10);

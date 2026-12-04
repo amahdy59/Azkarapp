@@ -13,6 +13,47 @@ import {
 } from "./source-english-editions.mjs";
 
 const clean = (value) => value.replace(/\s+/gu, " ").trim();
+const linkedNotes = (document, element) =>
+  [...element.querySelectorAll(".endnote-marker")].map((link) => {
+    const note = document.getElementById(link.hash.slice(1));
+    expect(note).not.toBeNull();
+    expect(note.querySelector(`a[href="#${link.id}"]`)).not.toBeNull();
+    return note;
+  });
+it("clarifies the English referent only with an exact unchanged original-Arabic witness", () => {
+  const original = JSON.parse(fs.readFileSync("docs/learning/source-editions/umrah-full-english-draft.json"));
+  const change = JSON.parse(fs.readFileSync(englishReadingCorrectionsPath)).changes.find(
+    (change) => change.id === "english-umrah-p16-explicit-prophetic-referent",
+  );
+  const snapshot = JSON.stringify(original);
+  const corrected = correctedEnglishDraft(original, [change]);
+  expect(corrected.pages.find((page) => page.sourcePage === 16).blocks[3].text).toContain("the Prophet Muhammad");
+  expect(JSON.stringify(original)).toBe(snapshot);
+  for (const mutate of [
+    (copy) => {
+      copy.translationSource.block = 2;
+    },
+    (copy) => {
+      copy.translationSource.blockSha256 = "changed";
+    },
+    (copy) => {
+      copy.translationSource.sourceImageSha256 = "changed";
+    },
+    (copy) => {
+      copy.translationSource.originalPdfSha256 = "changed";
+    },
+    (copy) => {
+      copy.sourceIds = ["bukhari:1"];
+    },
+    (copy) => {
+      copy.arabicCorrectionIds = ["invented"];
+    },
+  ]) {
+    const copy = globalThis.structuredClone(change);
+    mutate(copy);
+    expect(() => correctedEnglishDraft(original, [copy])).toThrow();
+  }
+});
 describe("complete source English reading editions", () => {
   it("binds installed review packs and saved PDFs to exact authoring and exporter inputs", () => {
     const manifest = JSON.parse(fs.readFileSync(sourceEnglishManifestPath));
@@ -105,6 +146,26 @@ describe("complete source English reading editions", () => {
       expect(() => correctedEnglishDraft(draft, copy)).toThrow();
     }
   });
+  it("corrects one exactly bound list item while retaining all neighbouring formulas and original authoring", () => {
+    const draft = JSON.parse(fs.readFileSync("docs/learning/source-editions/al-wird-an-nabawi-english-draft.json"));
+    const before = JSON.stringify(draft);
+    const change = JSON.parse(fs.readFileSync(englishReadingCorrectionsPath)).changes.find(
+      (item) => item.id === "english-wird-tenfold-bukhari-wording",
+    );
+    const original = draft.pages.find((page) => page.sourcePage === 96).blocks[1].items;
+    const corrected = correctedEnglishDraft(draft, [change]);
+    const items = corrected.pages.find((page) => page.sourcePage === 96).blocks[1].items;
+    expect(items).toEqual(original.map((item, index) => (index === 2 ? change.after : item)));
+    expect(items[2]).toContain("Bukhari 6329");
+    expect(items[2]).toContain("different counts");
+    expect(JSON.stringify(draft)).toBe(before);
+    for (const item of [-1, 0, 100, 2.5, "2", undefined]) {
+      expect(() => correctedEnglishDraft(draft, [{ ...change, item }])).toThrow();
+    }
+    expect(() => correctedEnglishDraft(draft, [{ ...change, block: 0 }])).toThrow();
+    expect(() => correctedEnglishDraft(draft, [{ ...change, beforeSha256: "changed" }])).toThrow();
+    expect(() => correctedEnglishDraft(draft, [change, change])).toThrow();
+  });
   it("carries complete corrected prayer wording and separate routes into English without unsupported counts", () => {
     const mukhtar = compileSourceEnglishEdition(sourceEnglishDefinitions[0]);
     const item = (number) =>
@@ -141,7 +202,7 @@ describe("complete source English reading editions", () => {
     expect(witnessing).toContain("without specifying the half and three-quarter rewards");
     const thanksgiving = wird.readingDraft.pages.find((page) => page.sourcePage === 23).blocks[0].text;
     expect(thanksgiving).not.toContain("or to any of Your creation this morning");
-    expect(thanksgiving).toContain("Ibn Hibban and al-Diya; verification of that attribution remains separate");
+    expect(thanksgiving).toContain("continuous numbering 4001");
     expect(wird.readingDraft.pages.find((page) => page.sourcePage === 118).blocks[3].text).toBe(
       "” Narrated by Muslim.",
     );
@@ -161,7 +222,11 @@ describe("complete source English reading editions", () => {
       "“O Allah, guide me and direct me aright.” [Sahih Muslim 2725a]. Or: “O Allah, I ask You for guidance and right direction.” [Sahih Muslim 2725b].",
     );
     const document = new JSDOM(sourceEnglishHtml(umrah, "navy")).window.document;
-    expect(document.querySelectorAll('#p-107 aside p > a[href^="https://sunnah.com/muslim:2725"]')).toHaveLength(2);
+    expect(
+      linkedNotes(document, document.getElementById("p-107")).flatMap((note) => [
+        ...note.querySelectorAll('aside p > a[href^="https://sunnah.com/muslim:2725"]'),
+      ]),
+    ).toHaveLength(2);
   });
   it("keeps editorial notes after complete cross-page readings and rejects changed continuation targets", () => {
     const mukhtar = compileSourceEnglishEdition(sourceEnglishDefinitions[0]);
@@ -173,7 +238,12 @@ describe("complete source English reading editions", () => {
     const closing = [...continuation.querySelectorAll("section")].find((section) =>
       section.textContent.includes("make me content with it"),
     );
-    expect(closing.textContent).toContain("Restores ويسره");
+    expect(
+      linkedNotes(document, closing)
+        .map((note) => note.textContent)
+        .join(" "),
+    ).toContain("Restores ويسره");
+    expect(closing.textContent).not.toContain("Restores ويسره");
     expect(closing.querySelector("p:not(.metadata)").textContent).toContain("make me content with it");
     for (const number of [54, 72, 128, 165, 169, 170, 183, 206]) {
       const locations = mukhtar.readingDraft.pages
@@ -191,7 +261,12 @@ describe("complete source English reading editions", () => {
     expect(wirdDocument.getElementById("p-113").textContent).not.toContain("Corrected العليم الحليم");
     const completed = wirdDocument.getElementById("p-114").querySelector("section");
     expect(completed.querySelector("p").textContent).toContain("Lord of the noble Throne");
-    expect(completed.textContent).toContain("Corrected العليم الحليم");
+    expect(
+      linkedNotes(wirdDocument, completed)
+        .map((note) => note.textContent)
+        .join(" "),
+    ).toContain("Corrected العليم الحليم");
+    expect(completed.textContent).not.toContain("Corrected العليم الحليم");
     const changes = JSON.parse(fs.readFileSync(englishReadingCorrectionsPath)).changes;
     changes.find((c) => c.id === "english-wird-distress-greatness").annotationAfter.beforeSha256 = "changed";
     expect(() => correctedEnglishDraft(wird.draft, changes)).toThrow(/annotation continuation/);

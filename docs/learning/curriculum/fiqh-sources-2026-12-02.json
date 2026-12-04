@@ -407,6 +407,15 @@
       "checkedAt": "2026-12-02",
       "scope": "Practical selection attributed to Ibn Baz; not a claim that all four schools agree.",
       "openedDisplaySha256": "bc631e73d28b7f99d3d1d8bb8893d7a433902da789c60339e3bb651682e024b8"
+    },
+    {
+      "id": "ibnbaz:night-midpoint",
+      "url": "https://binbaz.org.sa/audios/239/06-من-حديث-انكسرت-احدى-زندي-فسالت-رسول-الله-ﷺ-فامرني-ان-امسح-على-الجباىر",
+      "title": "حساب نصف الليل ووقت الاختيار والضرورة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-04",
+      "scope": "The named-author commentary explains taking half the night duration from sunset and distinguishes the selected and necessity times. The calculation is not an automatic personal ruling.",
+      "excerpt": "ثم يدخل وقتُ العشاء إلى نصف الليل الأوسط، يعني: توسط الزمان، فإذا كان الليلُ اثنا عشرة ساعة من غروب الشمس، فينتهي وقتُ العشاء في الساعة السادسة، وإذا كان الليلُ عشرًا انتهى وقتُ العشاء بالساعة الخامسة"
     }
   ]
 }

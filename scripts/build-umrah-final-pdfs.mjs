@@ -18,6 +18,8 @@ const directory = "output/pdf/umrah-final-2026-12-02";
 fs.mkdirSync(directory, { recursive: true });
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const inputs = [
+  "docs/external-sources/source-english-reading.css",
+  "src/app/learning/readingEndnotes.ts",
   "scripts/build-umrah-final-pdfs.mjs",
   "scripts/build-corrected-arabic-pdfs.mjs",
   "scripts/source-english-editions.mjs",

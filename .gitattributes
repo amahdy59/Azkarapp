@@ -12,4 +12,6 @@
 *.woff2 binary
 *.ttf binary
 *.otf binary
+*.pdf binary
+*.bin binary
 *.eot binary

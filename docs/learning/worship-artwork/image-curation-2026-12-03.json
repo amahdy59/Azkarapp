@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "independentTeachingAcceptance": false,
+  "before": 79,
+  "after": 45,
+  "bindings": [
+    {
+      "lessonId": "W-F",
+      "instruction": 0,
+      "textSha256": "077d5fddad85f8de8a0b3766c1d0d9f389ea08a9ee4859451c8fdb964e08215c",
+      "sourceIds": ["bukhari:206", "ibnbaz:khuff-conditions"],
+      "images": ["right-foot"]
+    },
+    {
+      "lessonId": "W-G",
+      "instruction": 0,
+      "textSha256": "a7045c8d9b8e2d2dad6ce4e0a337a2e07839f4509518a56c664af8fcacede953",
+      "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"],
+      "images": ["right-arm"]
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 0,
+      "textSha256": "53b96b406bc0f62288f511a75a2972c15c48a2ca8ce2c91ae4f4429c4662ff93",
+      "sourceIds": ["ibnbaz:pillars", "bukhari:6251"],
+      "images": ["bowing", "prostration-side"]
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 3,
+      "textSha256": "cd090c8cc561e857f81c9bece35ed34738bfba913403cf178ac7a032efa736fb",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "ibnbaz:travel"],
+      "images": ["salam-right", "salam-left"]
+    },
+    {
+      "lessonId": "P-D",
+      "instruction": 3,
+      "textSha256": "1317884f1398f2027efff275ce3021444b0e7c325bf4c5f9f499f8c7e4bfab30",
+      "sourceIds": ["bukhari:722", "ibnbaz:seated-imam"],
+      "images": ["chair-upright"]
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 0,
+      "textSha256": "0ef93ebd50fe4bb1a3ded2d4125f0686d8ac6ce3c1bcf6fe62c0cb862a1486a3",
+      "sourceIds": ["bukhari:635", "ibnbaz:late"],
+      "images": ["owner-raised-hands"]
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 1,
+      "textSha256": "8283eb31322dec81c6d406693f5bddd5fed3fcbaa04a54d7d77adefd6ca2da8d",
+      "sourceIds": ["ibnbaz:late", "ibnbaz:late"],
+      "images": ["bowing"]
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 1,
+      "textSha256": "8ef3aa25e744e184533400c253f7cd887c5023ffe417bd71d559184071ec9920",
+      "sourceIds": ["muslim:772", "abudawud:874"],
+      "images": ["bowing", "standing-upright", "between-prostrations"]
+    },
+    {
+      "lessonId": "S-A",
+      "instruction": 1,
+      "textSha256": "5a4e3bef8b54fac10dcd25352a31b590fcabe863e72bfdb8cdc2854f9e65ba17",
+      "sourceIds": ["bukhari:990", "ibnbaz:witr-time"],
+      "images": ["sitting-feet-detail", "salam-right"]
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 1,
+      "textSha256": "13ef9761cfeb4f62ef73af0e4189bf61a8ec9a1089030f5105ea67611ae2abd9",
+      "sourceIds": ["abudawud:1149", "ibnbaz:rain-prayer"],
+      "images": ["owner-raised-hands", "bowing"]
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 2,
+      "textSha256": "be7f12272929ffe8c7266a5a664a2308eb81e5c2680e99de913d643e5a05432a",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "images": ["sitting-feet-detail", "salam-right"]
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 1,
+      "textSha256": "d3d5222826b2b21898e42991cb942982c81e2ccaea5a939cc855f3515a5ff13a",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "images": ["bowing", "prostration-side"]
+    },
+    {
+      "lessonId": "A-01",
+      "instruction": 1,
+      "textSha256": "7d1e6772271b8bbe64b897cba6c2ff9e6f432fb067dd30322777e59845521b0a",
+      "sourceIds": ["ibnbaz:aircraft"],
+      "images": ["chair-bowing", "chair-prostration"]
+    },
+    {
+      "lessonId": "A-04",
+      "instruction": 1,
+      "textSha256": "9d8fde258c8b799e3a598427466e874e85b90ab5823aec2c8ac47974fe23ebb7",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "images": ["owner-raised-hands", "bowing"]
+    },
+    {
+      "lessonId": "A-05",
+      "instruction": 2,
+      "textSha256": "a515276d205c43c78e5b713dba8577c1dda115896fa56340a21f639e78b7de3d",
+      "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"],
+      "images": ["prostration-side"]
+    },
+    {
+      "lessonId": "A-06",
+      "instruction": 1,
+      "textSha256": "371a4ce8e311a38a8e7ee3f914bdd0a39543ba29ef5da18fcf959af5d164b212",
+      "sourceIds": ["bukhari:6251", "bukhari:1117"],
+      "images": ["hands", "bowing"]
+    },
+    {
+      "lessonId": "A-08",
+      "instruction": 1,
+      "textSha256": "fffdc817c532ffaa5af753167593d3a910bc777aec64e55aa5a39a2231035a7c",
+      "sourceIds": ["muslim:498", "ibnbaz:covering"],
+      "images": ["bowing", "prostration-side"]
+    }
+  ],
+  "changes": [
+    {
+      "lessonId": "W-00",
+      "instruction": 4,
+      "textSha256": "a458c206111060dba38707b9d6b363d96def26b3fad17ad12420599166a5d139",
+      "sourceIds": ["bukhari:157", "bukhari:158", "muslim:234b"],
+      "before": ["hands", "head-start"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-D",
+      "instruction": 3,
+      "textSha256": "7bb67522f4a5c9bb0f3f8878660254adb4561c127e001e4e668cc7017f0eb2ed",
+      "sourceIds": ["muslim:330a", "q5-6"],
+      "before": ["ghusl-hair-roots"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 2,
+      "textSha256": "ed3a91d76617f005b3ff07636dc884ef97948f6f2a53142cf7315c60002b6433",
+      "sourceIds": ["q5-6", "ibnbaz:tayammum"],
+      "before": ["hands", "ghusl-private-setting"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 3,
+      "textSha256": "9fac879b7d84ff5ba87d2a64bb43745923ce3695bf339fdb2919c1e3a8101981",
+      "sourceIds": ["ibnbaz:tayammum"],
+      "before": ["earth", "assisted-washing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-F",
+      "instruction": 3,
+      "textSha256": "cc6d35e1d7e35b7d59b7e19659ede4ce727abd37039b7d24de6902b83971e920",
+      "sourceIds": ["ibnbaz:khuff-conditions", "nasai:127"],
+      "before": ["right-foot", "ghusl-private-setting"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-G",
+      "instruction": 0,
+      "textSha256": "a7045c8d9b8e2d2dad6ce4e0a337a2e07839f4509518a56c664af8fcacede953",
+      "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"],
+      "before": ["dressing", "right-arm"],
+      "after": ["right-arm"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-H",
+      "instruction": 1,
+      "textSha256": "04419284cadb429b36766cdcb18897d0811ca9723a04d592ff9df7b84fea8b00",
+      "sourceIds": ["ibnbaz:chronic"],
+      "before": ["hands"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "W-I",
+      "instruction": 1,
+      "textSha256": "48820f5915160114ee198869f790a0f90075efe174be23045b145c74f565aec2",
+      "sourceIds": ["ibnbaz:postnatal", "ibnbaz:ghusl"],
+      "before": ["ghusl-private-setting"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 0,
+      "textSha256": "53b96b406bc0f62288f511a75a2972c15c48a2ca8ce2c91ae4f4429c4662ff93",
+      "sourceIds": ["ibnbaz:pillars", "bukhari:6251"],
+      "before": ["bowing", "prostration-side", "owner-standing"],
+      "after": ["bowing", "prostration-side"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 1,
+      "textSha256": "ae557f2d6284a6dba9f0281d7c62ede064986606bfbce066ebd5a3d7543d3496",
+      "sourceIds": ["ibnbaz:pillars"],
+      "before": ["sitting-feet-detail", "salam-right"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 2,
+      "textSha256": "29ed72bc47a3f5ada64bb2f3ef25078032ced5693677f423b66e7e4a00813a4c",
+      "sourceIds": ["ibnbaz:pillars"],
+      "before": ["between-prostrations", "standing-upright"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 3,
+      "textSha256": "09e03e74dd9ff957d74e21905ee7267b3a9f185205f4f7b0ca0fb6b132915fa3",
+      "sourceIds": ["ibnbaz:pillars"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 2,
+      "textSha256": "05768e012b694c59f59e59e371148450132e6383748b892025effbcbeb82cdb1",
+      "sourceIds": ["bukhari:776", "muslim:498"],
+      "before": ["owner-standing", "sitting-feet-detail"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 3,
+      "textSha256": "cd090c8cc561e857f81c9bece35ed34738bfba913403cf178ac7a032efa736fb",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "ibnbaz:travel"],
+      "before": ["tashahhud-pointing", "salam-right", "salam-left"],
+      "after": ["salam-right", "salam-left"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-D",
+      "instruction": 2,
+      "textSha256": "516c58e959754c7317d7b1ef22af83188ddcd074658b27f454570c2770c18821",
+      "sourceIds": ["ibnbaz:follower-fatihah", "ibnbaz:late"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 0,
+      "textSha256": "0ef93ebd50fe4bb1a3ded2d4125f0686d8ac6ce3c1bcf6fe62c0cb862a1486a3",
+      "sourceIds": ["bukhari:635", "ibnbaz:late"],
+      "before": ["owner-raised-hands", "prostration-side", "sitting-feet-detail"],
+      "after": ["owner-raised-hands"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 1,
+      "textSha256": "8283eb31322dec81c6d406693f5bddd5fed3fcbaa04a54d7d77adefd6ca2da8d",
+      "sourceIds": ["ibnbaz:late", "ibnbaz:late"],
+      "before": ["owner-raised-hands", "bowing"],
+      "after": ["bowing"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 2,
+      "textSha256": "88190bef7720b62d135da8e4ea1db029fffcd091ea3fccd8630acfe77e8e31b7",
+      "sourceIds": ["bukhari:635", "ibnbaz:late-order"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 3,
+      "textSha256": "c57abd19a9880283f397810f93bfd215a6df6bbd72948c90074484145c6831fd",
+      "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"],
+      "before": ["owner-standing", "sitting-feet-detail"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-F",
+      "instruction": 3,
+      "textSha256": "6f08ad1b206465f4f3d7e003c750c88baa335859c169cb17b2fa7b3867b8f6a2",
+      "sourceIds": ["ibnbaz:aircraft", "ibnbaz:ill-cleanliness"],
+      "before": ["chair-upright"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 0,
+      "textSha256": "75bbff269be283f6f7e091a5bfc59ddecfc49e8ff844c09b02bdc9a81bcef2f0",
+      "sourceIds": ["bukhari:135", "bukhari:6251", "ibnbaz:pillars"],
+      "before": ["hands"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 1,
+      "textSha256": "a5b6aee32dc4acb2570745f0935309fc59216a9a56d8e0c132b4bf7c2c8dc62d",
+      "sourceIds": ["bukhari:1224", "ibnbaz:sahw"],
+      "before": ["standing-upright", "prostration-side"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 2,
+      "textSha256": "28a4ad9a3615b9ad87f5ebb0c33135aba37be3966bc68d9934ebc1c7f3a59d19",
+      "sourceIds": ["muslim:571a", "bukhari:401"],
+      "before": ["prostration-side"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 3,
+      "textSha256": "583cfd63b5da5a37a9ec910daa9586cb548ebebf43d20c5e37d9c8fa505e2dce",
+      "sourceIds": ["ibnbaz:sahw", "ibnbaz:pillars", "bukhari:137"],
+      "before": ["prostration-side"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-H",
+      "instruction": 0,
+      "textSha256": "00c48b7a0557f25dc840811243bc2d9ddd14570ef5d2e428bb1e60774c38372d",
+      "sourceIds": ["bukhari:1102", "ibnbaz:travel"],
+      "before": ["owner-standing", "prostration-side"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-I",
+      "instruction": 1,
+      "textSha256": "d995a8b69a037b51f582837e1a11378458cd65c95e501c544ef67abd6d8c38ef",
+      "sourceIds": ["ibnbaz:combining"],
+      "before": ["owner-raised-hands", "salam-right"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-J",
+      "instruction": 0,
+      "textSha256": "876a754f71380b24f35d0f71275da6129c8b2595fac33f791c00bd93a90e4e80",
+      "sourceIds": ["bukhari:597", "muslim:684c"],
+      "before": ["hands", "owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 0,
+      "textSha256": "2cbeb75581682bd340caba787e37246a22424c97c78c27d605952a233cfd35e6",
+      "sourceIds": ["q1", "bukhari:776"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 3,
+      "textSha256": "35faf4ab2c6efe46f62c82ac637a713427817ebe18a0d4dacd3d1f622b4ee3cb",
+      "sourceIds": ["abudawud:832"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-A",
+      "instruction": 2,
+      "textSha256": "7ca660d00ba9cb977bc02eb51123f30bca5f5ab0a43ed684052b0edfdf918e82",
+      "sourceIds": ["ibnbaz:witr-forms"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 2,
+      "textSha256": "be7f12272929ffe8c7266a5a664a2308eb81e5c2680e99de913d643e5a05432a",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "before": ["owner-standing", "sitting-feet-detail", "salam-right"],
+      "after": ["sitting-feet-detail", "salam-right"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 1,
+      "textSha256": "9becf07cab42901ff9c4e52704fe5d60590f332f2c61316418bdba70bc62b0fc",
+      "sourceIds": ["bukhari:1335", "bukhari:6357", "ibnbaz:funeral"],
+      "before": ["funeral-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 2,
+      "textSha256": "7d5183043eea3d4e268feffbf218a81787514e139a41d4c2ad5bbdcd6825b75e",
+      "sourceIds": ["muslim:963a", "ibnbaz:funeral"],
+      "before": ["funeral-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 1,
+      "textSha256": "d3d5222826b2b21898e42991cb942982c81e2ccaea5a939cc855f3515a5ff13a",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "before": ["owner-standing", "bowing", "prostration-side"],
+      "after": ["bowing", "prostration-side"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 2,
+      "textSha256": "9552a3b8b5db5050adcda1e5479290787e2c152a41e543a7ca517373927d6acc",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "before": ["bowing", "prostration-side", "salam-right"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "S-E",
+      "instruction": 0,
+      "textSha256": "3494a578dead19546562b8c749e08ffc30d33a436665c8c6f53fa4cbd4fa8f00",
+      "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"],
+      "before": ["assisted-washing", "chair-upright"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "A-02",
+      "instruction": 2,
+      "textSha256": "23753561e7a4177108b14a46909b32523f007006edb9abf79c08391a72929c72",
+      "sourceIds": ["ibnbaz:aircraft", "bukhari:943"],
+      "before": ["chair-upright"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "A-04",
+      "instruction": 1,
+      "textSha256": "9d8fde258c8b799e3a598427466e874e85b90ab5823aec2c8ac47974fe23ebb7",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "before": ["owner-raised-hands", "bowing", "salam-right"],
+      "after": ["owner-raised-hands", "bowing"],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "A-05",
+      "instruction": 1,
+      "textSha256": "49c3732583b359401c569c376ce3d53bd80dee5591841e008387dfb8c72e6688",
+      "sourceIds": ["bukhari:722", "ibnbaz:tilawah"],
+      "before": ["prostration-side", "owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "A-06",
+      "instruction": 2,
+      "textSha256": "717f3dc09d7bb596a0b16db8addc3fb20527a9687d5791ccb6f966fd3e7fde43",
+      "sourceIds": ["bukhari:282", "abudawud:495"],
+      "before": ["ghusl-private-setting"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "A-07",
+      "instruction": 0,
+      "textSha256": "13987b72946a73f7ab93b4e86b2e1107f85311a9f91bd1add6649d3307912fce",
+      "sourceIds": ["q1", "bukhari:6251"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    },
+    {
+      "lessonId": "A-07",
+      "instruction": 1,
+      "textSha256": "ef3e3b74388f565155273772c9a50443588c7a02d4090e836a1ab7d87bb52477",
+      "sourceIds": ["abudawud:832"],
+      "before": ["owner-standing"],
+      "after": [],
+      "reason": "Remove repeated or generic context imagery; retain direct action detail at one useful placement per lesson."
+    }
+  ],
+  "policy": "Quality and relevance supersede photographic coverage counts. No added photograph repeats within its lesson, including earlier placements. Original foundation repeat-action demonstrations remain separate."
+}

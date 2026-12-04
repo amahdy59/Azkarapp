@@ -85,6 +85,8 @@ export async function buildSourceEnglishEditions() {
     await browser.close();
   }
   const inputPaths = [
+    "docs/external-sources/source-english-reading.css",
+    "src/app/learning/readingEndnotes.ts",
     "scripts/source-english-editions.mjs",
     "docs/learning/source-editions/english-reading-corrections.json",
     "src/app/learning/readingCorrections.json",

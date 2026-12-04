@@ -1,0 +1,39 @@
+.worship-scene {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 0.75rem;
+}
+.worship-view-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.worship-view-choices > button {
+  flex: 0 1 auto;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ds-radius-small);
+  min-block-size: 44px;
+  block-size: auto;
+  line-height: 1.5;
+  text-align: center;
+}
+.worship-view-choices [aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: inset 3px 0 var(--primary);
+  background-color: var(--muted);
+}
+[dir="rtl"] .worship-view-choices [aria-pressed="true"] {
+  box-shadow: inset -3px 0 var(--primary);
+}
+.curriculum-instruction .worship-scene .worship-visual {
+  max-inline-size: 100%;
+}
+@media (forced-colors: active) {
+  .worship-view-choices [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

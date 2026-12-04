@@ -1,10 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-02",
-  "title": {
-    "ar": "دليل تعلّم الطهارة والصلاة",
-    "en": "Learning purification and prayer"
-  },
+  "title": { "ar": "دليل تعلّم الطهارة والصلاة", "en": "Learning purification and prayer" },
   "status": "complete-editorial-manuscript-independent-review-pending",
   "sourcePolicy": {
     "ar": "تقدم الرواية المحددة من الصحيحين عند تعارض النقل. وتحفظ الصيغ الصحيحة المتعددة منفصلة. التفصيل العملي المختلف فيه منسوب إلى اختيار ابن باز حيث سمي، ولا يدعي إجماع المذاهب.",
@@ -22,10 +19,7 @@
     {
       "id": "W-00",
       "module": "purification",
-      "title": {
-        "ar": "الوضوء خطوة خطوة",
-        "en": "Wudu, step by step"
-      },
+      "title": { "ar": "الوضوء خطوة خطوة", "en": "Wudu, step by step" },
       "objective": {
         "ar": "أُتم وضوءًا مرتبًا من غير إسراف أو تكرار بسبب الشك.",
         "en": "Perform an ordered wudu without waste or repetition caused by doubt."
@@ -87,10 +81,7 @@
     {
       "id": "W-A",
       "module": "purification",
-      "title": {
-        "ar": "الماء والنجاسة والحائل",
-        "en": "Water, impurity and barriers"
-      },
+      "title": { "ar": "الماء والنجاسة والحائل", "en": "Water, impurity and barriers" },
       "objective": {
         "ar": "أميز إزالة النجاسة عن رفع الحدث.",
         "en": "Distinguish removing impurity from ritual purification."
@@ -138,10 +129,7 @@
     {
       "id": "W-B",
       "module": "purification",
-      "title": {
-        "ar": "النواقض واليقين والشك",
-        "en": "Nullifiers, certainty and doubt"
-      },
+      "title": { "ar": "النواقض واليقين والشك", "en": "Nullifiers, certainty and doubt" },
       "objective": {
         "ar": "أستجيب للحدث المتيقن وأترك الوسوسة.",
         "en": "Respond to established hadath and avoid obsessive doubt."
@@ -196,10 +184,7 @@
     {
       "id": "W-C",
       "module": "purification",
-      "title": {
-        "ar": "قضاء الحاجة والتنظيف",
-        "en": "Toilet cleansing"
-      },
+      "title": { "ar": "قضاء الحاجة والتنظيف", "en": "Toilet cleansing" },
       "objective": {
         "ar": "أتعلم النظافة مع الخصوصية ومن غير مبالغة.",
         "en": "Learn cleansing with privacy and without excess."
@@ -247,10 +232,7 @@
     {
       "id": "W-D",
       "module": "purification",
-      "title": {
-        "ar": "الغسل: متى وكيف",
-        "en": "Ghusl: when and how"
-      },
+      "title": { "ar": "الغسل: متى وكيف", "en": "Ghusl: when and how" },
       "objective": {
         "ar": "أميز أسباب الغسل وطريقته مع خصوصية المتعلم.",
         "en": "Recognize causes of ghusl and its method, with learner privacy."
@@ -363,10 +345,7 @@
     {
       "id": "W-F",
       "module": "purification",
-      "title": {
-        "ar": "المسح على الخفين والجوربين",
-        "en": "Wiping over khuffs and socks"
-      },
+      "title": { "ar": "المسح على الخفين والجوربين", "en": "Wiping over khuffs and socks" },
       "objective": {
         "ar": "أعرف شروط الرخصة وبداية مدتها.",
         "en": "Recognize the concession’s conditions and starting time."
@@ -408,7 +387,7 @@
       "practice": {
         "question": {
           "ar": "لبست بعد وضوء الساعة الثامنة، وأول مسح بعد حدث كان العاشرة. ما نقطة بدء المدة في هذا المسار؟",
-          "en": "You put them on after wudu at8; the first wipe after hadath was10. Which starts this course’s clock?"
+          "en": "You put them on after wudu at 8; the first wipe after hadath was 10. Which starts this course’s clock?"
         },
         "answer": {
           "ar": "العاشرة؛ هذا اختيار ابن باز المسمى في الدرس.",
@@ -421,10 +400,7 @@
     {
       "id": "W-G",
       "module": "purification",
-      "title": {
-        "ar": "الجروح والضمادات",
-        "en": "Wounds and dressings"
-      },
+      "title": { "ar": "الجروح والضمادات", "en": "Wounds and dressings" },
       "objective": {
         "ar": "أحفظ الطهارة بحسب القدرة دون نزع علاج يضرني.",
         "en": "Purify as able without harmful removal of treatment."
@@ -472,10 +448,7 @@
     {
       "id": "W-H",
       "module": "purification",
-      "title": {
-        "ar": "الحدث المستمر",
-        "en": "Continuous discharge"
-      },
+      "title": { "ar": "الحدث المستمر", "en": "Continuous discharge" },
       "objective": {
         "ar": "أصلي مع عذري ولا أكرر الطهارة بلا نهاية.",
         "en": "Pray with the concession rather than repeatedly restarting."
@@ -523,10 +496,7 @@
     {
       "id": "W-I",
       "module": "purification",
-      "title": {
-        "ar": "الحيض والنفاس والاستحاضة",
-        "en": "Menstruation, postnatal bleeding and istihadah"
-      },
+      "title": { "ar": "الحيض والنفاس والاستحاضة", "en": "Menstruation, postnatal bleeding and istihadah" },
       "objective": {
         "ar": "أميز الأحكام وأحفظ خصوصية السؤال.",
         "en": "Distinguish the rulings while keeping questions private."
@@ -581,10 +551,7 @@
     {
       "id": "P-00",
       "module": "prayer",
-      "title": {
-        "ar": "صلاة ركعتين خطوة خطوة",
-        "en": "A complete two-rakah prayer"
-      },
+      "title": { "ar": "صلاة ركعتين خطوة خطوة", "en": "A complete two-rakah prayer" },
       "objective": {
         "ar": "أصل بين القراءة والأفعال والطمأنينة إلى التسليم.",
         "en": "Connect recitation, movement and stillness through the final salam."
@@ -667,10 +634,7 @@
     {
       "id": "P-A",
       "module": "prayer",
-      "title": {
-        "ar": "قبل الصلاة وأوقاتها",
-        "en": "Before prayer and its times"
-      },
+      "title": { "ar": "قبل الصلاة وأوقاتها", "en": "Before prayer and its times" },
       "objective": {
         "ar": "أتحقق من الشروط دون جعل حساب التطبيق فتوى.",
         "en": "Check prerequisites without treating app calculation as a ruling."
@@ -702,7 +666,7 @@
             "ar": "أنصاف الليل الشرعية تحسب من الغروب إلى الفجر، لا من الساعة الثانية عشرة دائمًا. اختلاف بداية العصر، والتقاويم في العروض العالية، وتعذر تحديد القبلة، تحتاج تعليمًا منسوبًا؛ أعرض ضبط الحساب بوصفه حسابًا.",
             "en": "Religious midnight is calculated between sunset and dawn; it is not always 00:00. Asr-start differences, high-latitude timetables and inability to determine qibla require attributed guidance; present calculation settings as calculations."
           },
-          "sources": ["muslim:612d"]
+          "sources": ["muslim:612d", "ibnbaz:night-midpoint"]
         }
       ],
       "fiqh": {
@@ -712,7 +676,7 @@
       "practice": {
         "question": {
           "ar": "هل منتصف الليل في الحديث يعني دائمًا ١٢:٠٠؟",
-          "en": "Does the report’s middle of the night always mean12:00?"
+          "en": "Does the report’s middle of the night always mean 12:00?"
         },
         "answer": {
           "ar": "لا؛ أتعلم حسابه من الغروب إلى الفجر.",
@@ -725,10 +689,7 @@
     {
       "id": "P-B",
       "module": "prayer",
-      "title": {
-        "ar": "الأركان والواجبات والسنن",
-        "en": "Pillars, duties and recommendations"
-      },
+      "title": { "ar": "الأركان والواجبات والسنن", "en": "Pillars, duties and recommendations" },
       "objective": {
         "ar": "أميز نوع المتروك قبل تعلم إصلاح الخطأ.",
         "en": "Identify what was omitted before learning recovery."
@@ -783,10 +744,7 @@
     {
       "id": "P-C",
       "module": "prayer",
-      "title": {
-        "ar": "مسارات الركعتين والثلاث والأربع",
-        "en": "Two-, three- and four-rakah routes"
-      },
+      "title": { "ar": "مسارات الركعتين والثلاث والأربع", "en": "Two-, three- and four-rakah routes" },
       "objective": {
         "ar": "أضع التشهد الأول والأخير في موضعهما.",
         "en": "Place the first and final tashahhud correctly."
@@ -826,14 +784,8 @@
         "en": "These maps are for an individual or one who caught the whole prayer, not latecomer completion maps."
       },
       "practice": {
-        "question": {
-          "ar": "ما الجلسات في أربع ركعات؟",
-          "en": "Where are the tashahhud sittings in four rakahs?"
-        },
-        "answer": {
-          "ar": "أول بعد الثانية، وأخير بعد الرابعة.",
-          "en": "First after two; final after four."
-        }
+        "question": { "ar": "ما الجلسات في أربع ركعات؟", "en": "Where are the tashahhud sittings in four rakahs?" },
+        "answer": { "ar": "أول بعد الثانية، وأخير بعد الرابعة.", "en": "First after two; final after four." }
       },
       "graphic": "rakah-map",
       "status": "complete-editorial-script-independent-review-pending"
@@ -841,10 +793,7 @@
     {
       "id": "P-D",
       "module": "prayer",
-      "title": {
-        "ar": "الصلاة مع الإمام",
-        "en": "Following the imam"
-      },
+      "title": { "ar": "الصلاة مع الإمام", "en": "Following the imam" },
       "objective": {
         "ar": "أتابع الإمام من غير سبق أو مزاحمة.",
         "en": "Follow the imam without preceding or crowding."
@@ -899,10 +848,7 @@
     {
       "id": "P-E",
       "module": "prayer",
-      "title": {
-        "ar": "المسبوق وإتمام ما فات",
-        "en": "Joining late and completing prayer"
-      },
+      "title": { "ar": "المسبوق وإتمام ما فات", "en": "Joining late and completing prayer" },
       "objective": {
         "ar": "أدخل مع الإمام وأتم الفائت بهدوء.",
         "en": "Join the imam and complete what was missed calmly."
@@ -957,10 +903,7 @@
     {
       "id": "P-F",
       "module": "prayer",
-      "title": {
-        "ar": "الصلاة مع المرض أو الإعاقة",
-        "en": "Prayer with illness or disability"
-      },
+      "title": { "ar": "الصلاة مع المرض أو الإعاقة", "en": "Prayer with illness or disability" },
       "objective": {
         "ar": "أؤدي ما أستطيع وأستعمل الرخصة فيما أعجز عنه.",
         "en": "Do what is possible and use the concession for what is not."
@@ -1015,10 +958,7 @@
     {
       "id": "P-G",
       "module": "prayer",
-      "title": {
-        "ar": "السهو والشك وإصلاح الصلاة",
-        "en": "Mistakes, doubt and recovery"
-      },
+      "title": { "ar": "السهو والشك وإصلاح الصلاة", "en": "Mistakes, doubt and recovery" },
       "objective": {
         "ar": "أميز الركن والواجب والعدد قبل اختيار الإصلاح.",
         "en": "Distinguish pillar, duty and count before choosing recovery."
@@ -1073,10 +1013,7 @@
     {
       "id": "P-H",
       "module": "prayer",
-      "title": {
-        "ar": "قصر الصلاة في السفر",
-        "en": "Shortening prayer on travel"
-      },
+      "title": { "ar": "قصر الصلاة في السفر", "en": "Shortening prayer on travel" },
       "objective": {
         "ar": "أميز الصلاة التي تقصر وشروط مسار السفر المختار.",
         "en": "Identify which prayers shorten and this travel selection’s conditions."
@@ -1131,10 +1068,7 @@
     {
       "id": "P-I",
       "module": "prayer",
-      "title": {
-        "ar": "الجمع بين الصلاتين",
-        "en": "Combining prayers"
-      },
+      "title": { "ar": "الجمع بين الصلاتين", "en": "Combining prayers" },
       "objective": {
         "ar": "أفصل الجمع عن القصر وأختار الزوج الصحيح.",
         "en": "Separate combining from shortening and identify permitted pairs."
@@ -1189,14 +1123,8 @@
     {
       "id": "P-J",
       "module": "prayer",
-      "title": {
-        "ar": "الفائتة بالنوم والنسيان",
-        "en": "Prayer missed through sleep or forgetfulness"
-      },
-      "objective": {
-        "ar": "أبادر للصلاة عند الاستيقاظ أو التذكر.",
-        "en": "Pray when waking or remembering."
-      },
+      "title": { "ar": "الفائتة بالنوم والنسيان", "en": "Prayer missed through sleep or forgetfulness" },
+      "objective": { "ar": "أبادر للصلاة عند الاستيقاظ أو التذكر.", "en": "Pray when waking or remembering." },
       "steps": [
         {
           "text": {
@@ -1240,10 +1168,7 @@
     {
       "id": "P-K",
       "module": "prayer",
-      "title": {
-        "ar": "الجمعة والخطبة",
-        "en": "Friday prayer and sermon"
-      },
+      "title": { "ar": "الجمعة والخطبة", "en": "Friday prayer and sermon" },
       "objective": {
         "ar": "أميز الجمعة عن الظهر وأستمع للخطبة.",
         "en": "Distinguish Friday prayer from Zuhr and listen to the sermon."
@@ -1298,10 +1223,7 @@
     {
       "id": "P-L",
       "module": "prayer",
-      "title": {
-        "ar": "خريطة القراءة والأذكار",
-        "en": "Recitation and remembrance map"
-      },
+      "title": { "ar": "خريطة القراءة والأذكار", "en": "Recitation and remembrance map" },
       "objective": {
         "ar": "أقرأ النص الموثق في موضعه وأتعلم معناه.",
         "en": "Read sourced text in its place and learn its meaning."
@@ -1356,10 +1278,7 @@
     {
       "id": "S-A",
       "module": "prayer",
-      "title": {
-        "ar": "الرواتب والوتر وصلاة الليل",
-        "en": "Regular Sunnah prayers, witr and night prayer"
-      },
+      "title": { "ar": "الرواتب والوتر وصلاة الليل", "en": "Regular Sunnah prayers, witr and night prayer" },
       "objective": {
         "ar": "أميز الفريضة عن النافلة وأتعلم صورة وتر واضحة.",
         "en": "Distinguish obligation from voluntary prayer and learn a clear witr form."
@@ -1414,14 +1333,8 @@
     {
       "id": "S-B",
       "module": "prayer",
-      "title": {
-        "ar": "صلاة العيد",
-        "en": "Eid prayer"
-      },
-      "objective": {
-        "ar": "أعرف ترتيب الصلاة والتكبير والخطبة.",
-        "en": "Learn the prayer, takbirs and sermon order."
-      },
+      "title": { "ar": "صلاة العيد", "en": "Eid prayer" },
+      "objective": { "ar": "أعرف ترتيب الصلاة والتكبير والخطبة.", "en": "Learn the prayer, takbirs and sermon order." },
       "steps": [
         {
           "text": {
@@ -1457,14 +1370,8 @@
         "en": "The extra-takbir display clarifies whether opening/rising takbirs are included. Recognized forms differ; the app does not remove a rakah to repair a takbir count."
       },
       "practice": {
-        "question": {
-          "ar": "أين خطبة العيد: قبل الصلاة أم بعدها؟",
-          "en": "Is the Eid sermon before or after prayer?"
-        },
-        "answer": {
-          "ar": "بعد الصلاة، كما في خبر أبي سعيد.",
-          "en": "After prayer, as in Abu Said’s report."
-        }
+        "question": { "ar": "أين خطبة العيد: قبل الصلاة أم بعدها؟", "en": "Is the Eid sermon before or after prayer?" },
+        "answer": { "ar": "بعد الصلاة، كما في خبر أبي سعيد.", "en": "After prayer, as in Abu Said’s report." }
       },
       "graphic": "eid",
       "status": "complete-editorial-script-independent-review-pending"
@@ -1472,10 +1379,7 @@
     {
       "id": "S-C",
       "module": "prayer",
-      "title": {
-        "ar": "صلاة الجنازة",
-        "en": "Funeral prayer"
-      },
+      "title": { "ar": "صلاة الجنازة", "en": "Funeral prayer" },
       "objective": {
         "ar": "أعرف ترتيبًا كاملًا من غير ركوع أو سجود.",
         "en": "Learn a full sequence without bowing or prostration."
@@ -1537,14 +1441,8 @@
     {
       "id": "S-D",
       "module": "prayer",
-      "title": {
-        "ar": "صلاة الكسوف والخسوف",
-        "en": "Eclipse prayer"
-      },
-      "objective": {
-        "ar": "أميز ركعتين بكل منهما ركوعان.",
-        "en": "Recognize two rakahs with two bowings in each."
-      },
+      "title": { "ar": "صلاة الكسوف والخسوف", "en": "Eclipse prayer" },
+      "objective": { "ar": "أميز ركعتين بكل منهما ركوعان.", "en": "Recognize two rakahs with two bowings in each." },
       "steps": [
         {
           "text": {
@@ -1584,10 +1482,7 @@
           "ar": "كم ركوعًا في كل ركعة من الصورة المختارة؟",
           "en": "How many bowings in each rakah of this form?"
         },
-        "answer": {
-          "ar": "ركوعان، ثم سجدتان بعدهما.",
-          "en": "Two bowings, followed by two prostrations."
-        }
+        "answer": { "ar": "ركوعان، ثم سجدتان بعدهما.", "en": "Two bowings, followed by two prostrations." }
       },
       "graphic": "eclipse",
       "status": "complete-editorial-script-independent-review-pending"
@@ -1595,10 +1490,7 @@
     {
       "id": "S-E",
       "module": "prayer",
-      "title": {
-        "ar": "كيف أختار المسار الخاص",
-        "en": "Choosing the appropriate special-case path"
-      },
+      "title": { "ar": "كيف أختار المسار الخاص", "en": "Choosing the appropriate special-case path" },
       "objective": {
         "ar": "أصل إلى الدرس المناسب من غير تخمين حكم شخصي.",
         "en": "Find the appropriate lesson without guessing a personal ruling."
@@ -1646,10 +1538,7 @@
     {
       "id": "A-01",
       "module": "prayer",
-      "title": {
-        "ar": "الصلاة في الطائرة والمركبات",
-        "en": "Prayer in aircraft and vehicles"
-      },
+      "title": { "ar": "الصلاة في الطائرة والمركبات", "en": "Prayer in aircraft and vehicles" },
       "objective": {
         "ar": "أخطط للصلاة داخل الوقت مع مراعاة القدرة.",
         "en": "Plan prayer within its time and actual ability."
@@ -1697,10 +1586,7 @@
     {
       "id": "A-02",
       "module": "prayer",
-      "title": {
-        "ar": "القبلة عند الاشتباه أو العجز",
-        "en": "Qibla when uncertain or unable"
-      },
+      "title": { "ar": "القبلة عند الاشتباه أو العجز", "en": "Qibla when uncertain or unable" },
       "objective": {
         "ar": "أميز طلب الاتجاه من العجز عن استقباله.",
         "en": "Distinguish finding direction from inability to face it."
@@ -1748,10 +1634,7 @@
     {
       "id": "A-03",
       "module": "prayer",
-      "title": {
-        "ar": "الخوف والطوارئ",
-        "en": "Fear and emergencies"
-      },
+      "title": { "ar": "الخوف والطوارئ", "en": "Fear and emergencies" },
       "objective": {
         "ar": "أحفظ الصلاة والسلامة بحسب الاستطاعة.",
         "en": "Preserve prayer and safety according to ability."
@@ -1799,10 +1682,7 @@
     {
       "id": "A-04",
       "module": "prayer",
-      "title": {
-        "ar": "صلاة الاستسقاء",
-        "en": "Prayer for rain"
-      },
+      "title": { "ar": "صلاة الاستسقاء", "en": "Prayer for rain" },
       "objective": {
         "ar": "أعرف الفرق بين الدعاء للمطر والصلاة المخصوصة.",
         "en": "Distinguish rain supplication from the particular prayer."
@@ -1850,10 +1730,7 @@
     {
       "id": "A-05",
       "module": "prayer",
-      "title": {
-        "ar": "سجود التلاوة",
-        "en": "Prostration of recitation"
-      },
+      "title": { "ar": "سجود التلاوة", "en": "Prostration of recitation" },
       "objective": {
         "ar": "أميز سجدة التلاوة عن ركعة كاملة.",
         "en": "Distinguish recitation prostration from a complete rakah."
@@ -1901,10 +1778,7 @@
     {
       "id": "A-06",
       "module": "prayer",
-      "title": {
-        "ar": "تعليم الطفل برفق",
-        "en": "Teaching a child gently"
-      },
+      "title": { "ar": "تعليم الطفل برفق", "en": "Teaching a child gently" },
       "objective": {
         "ar": "أبني مهارة قصيرة مفهومة مع ولي الأمر.",
         "en": "Build a short understandable skill with a guardian."
@@ -1941,10 +1815,7 @@
           "ar": "هل علامة إتمام الطفل للدرس تثبت أنه صلى اليوم؟",
           "en": "Does a child’s completed lesson prove today’s prayer was performed?"
         },
-        "answer": {
-          "ar": "لا؛ هذا سجل تعلم منفصل.",
-          "en": "No. It is a separate learning record."
-        }
+        "answer": { "ar": "لا؛ هذا سجل تعلم منفصل.", "en": "No. It is a separate learning record." }
       },
       "graphic": "learning-cycle",
       "status": "complete-editorial-script-independent-review-pending"
@@ -1952,10 +1823,7 @@
     {
       "id": "A-07",
       "module": "prayer",
-      "title": {
-        "ar": "المتعلم الجديد وصعوبة التلاوة",
-        "en": "New learners and difficulty reciting"
-      },
+      "title": { "ar": "المتعلم الجديد وصعوبة التلاوة", "en": "New learners and difficulty reciting" },
       "objective": {
         "ar": "أصلي بما أقدر عليه وأواصل تعلم النص الصحيح.",
         "en": "Pray according to ability while learning the correct text."
@@ -2003,10 +1871,7 @@
     {
       "id": "A-08",
       "module": "prayer",
-      "title": {
-        "ar": "خصوصية المرأة والستر",
-        "en": "Women’s covering and privacy"
-      },
+      "title": { "ar": "خصوصية المرأة والستر", "en": "Women’s covering and privacy" },
       "objective": {
         "ar": "أتعلم الستر وأحفظ خصوصية أحكام الطهارة.",
         "en": "Learn covering and preserve privacy in purification questions."
@@ -2054,10 +1919,7 @@
     {
       "id": "A-09",
       "module": "prayer",
-      "title": {
-        "ar": "ما يقطع الصلاة وما لا يقطعها",
-        "en": "Interruptions and invalidating actions"
-      },
+      "title": { "ar": "ما يقطع الصلاة وما لا يقطعها", "en": "Interruptions and invalidating actions" },
       "objective": {
         "ar": "أميز العمد والسهو والضرورة قبل الحكم.",
         "en": "Distinguish intention, mistake and necessity before judging."
@@ -2123,7 +1985,7 @@
     },
     {
       "file": "docs/learning/curriculum/fiqh-sources-2026-12-02.json",
-      "sha256": "27a29bfb5135efe6c2d3bf31aff3b4f4d4256535bca03e321b24ac653b1e92b7"
+      "sha256": "9babdf827e2eeb6e48bf2006d788f1073aeb3dd3312e86ad54b79fed73fc81dd"
     }
   ],
   "recitationCards": [
@@ -2362,6 +2224,25 @@
         "file": "docs/learning/curriculum/primary-sources-2026-12-02.json",
         "sourceId": "muslim:963a",
         "arabicSha256": "705030e9ea7d2bab6d7d13f83075f07b4f66e48484cbd8a164ffbbfb5af06cad"
+      },
+      "status": "exact-primary-excerpt-meaning-editorial-review-pending"
+    },
+    {
+      "id": "interim-abudawud-832",
+      "module": "prayer",
+      "title": "ذكر مؤقت للعاجز عن قراءة القرآن",
+      "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلاَ إِلَهَ إِلاَّ اللَّهُ وَاللَّهُ أَكْبَرُ وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+      "meaningEn": "Glory be to Allah, praise belongs to Allah, there is no deity except Allah, Allah is the Greatest, and there is no might or strength except through Allah.",
+      "sourceIds": ["abudawud:832"],
+      "context": {
+        "ar": "لمن لم يستطع قراءة شيء من القرآن بعدُ، مع إرشاد المعلّم والاستمرار في التعلّم؛ ليس بديلًا دائمًا للقادر على التعلّم.",
+        "en": "For someone not yet able to recite any Quran, with a teacher’s guidance while continuing to learn; not a permanent substitute for an able learner."
+      },
+      "assessment": { "ar": "حسن — الألباني", "en": "Hasan — al-Albani" },
+      "provenance": {
+        "file": "docs/learning/curriculum/primary-sources-2026-12-02.json",
+        "sourceId": "abudawud:832",
+        "arabicSha256": "aad779c8d2f09bc237e6b0fefbec36b1fbbfe96b70405c560ae90fbd8f22ddb4"
       },
       "status": "exact-primary-excerpt-meaning-editorial-review-pending"
     }
@@ -4044,6 +3925,15 @@
       "title": "الإخلاص / Al-Ikhlas 112:1–4",
       "type": "quran",
       "provenance": "Canonical Quran reference; exact recitation retained from approved worshipContent."
+    },
+    {
+      "id": "ibnbaz:night-midpoint",
+      "url": "https://binbaz.org.sa/audios/239/06-من-حديث-انكسرت-احدى-زندي-فسالت-رسول-الله-ﷺ-فامرني-ان-امسح-على-الجباىر",
+      "title": "حساب نصف الليل ووقت الاختيار والضرورة",
+      "type": "attributed-fiqh",
+      "checkedAt": "2026-12-04",
+      "scope": "The named-author commentary explains taking half the night duration from sunset and distinguishes the selected and necessity times. The calculation is not an automatic personal ruling.",
+      "excerpt": "ثم يدخل وقتُ العشاء إلى نصف الليل الأوسط، يعني: توسط الزمان، فإذا كان الليلُ اثنا عشرة ساعة من غروب الشمس، فينتهي وقتُ العشاء في الساعة السادسة، وإذا كان الليلُ عشرًا انتهى وقتُ العشاء بالساعة الخامسة"
     }
   ],
   "review": {

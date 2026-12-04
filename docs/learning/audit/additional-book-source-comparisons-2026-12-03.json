@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "reviewer": "coding-agent",
+  "status": "additional-source-comparisons-recorded-not-whole-book-authentication",
+  "method": "Authored comparisons from the directly opened primary text or named commentary displays. URLs identify the editions inspected; these short dispositions do not substitute for the separately checksum-bound exact Arabic quotation evidence in the correction register. Each target binds the full bilingual reader text actually reviewed.",
+  "checks": [
+    {
+      "id": "mukhtar-written-prayers",
+      "resourceId": "al-mukhtar",
+      "pages": [60],
+      "urls": [
+        "https://old.binothaimeen.net/content/261",
+        "https://audio.islamweb.com/audio/lectures/fullcontent/112609"
+      ],
+      "comparison": "The named Ibn Uthaymin statements distinguish the absence of prescribed circuit-specific prayers from permission to read a meaningful transmitted prayer when needed. The compiler's consensus assertion remains attributed to that speaker, rather than becoming an independent editorial claim.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 60,
+          "arabicTextSha256": "3a1cbbb6772598f00bf45279413deb5f180849bb1e11b812932e29d19b9e646b",
+          "englishTextSha256": "3699632ec3e3d5c114cde155bdac70e22744e1428aa95fab803422cafdf26c31"
+        }
+      ]
+    },
+    {
+      "id": "wird-tabari-do-not-weaken",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [8],
+      "urls": ["https://www.islamweb.net/ar/library/content/50/3237/?idfrom=&idto=&start="],
+      "comparison": "Al-Tabari records the attributed Ibn Abbas explanations of not slowing or weakening in remembrance. The gloss remains commentary, not additional Quran wording or an independently authenticated new prophetic report.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 8,
+          "arabicTextSha256": "00c6ad1738812f80e356b3d03374051868f2d0816828c3a2f2151ddce9d8d321",
+          "englishTextSha256": "ef3102c2d9dd4318dcd78a3b32b47bfc5a99c0e72b60c21405dd0392ca2fb00c"
+        }
+      ]
+    },
+    {
+      "id": "wird-night-sufficiency",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [36, 37],
+      "urls": [
+        "https://ablibrary.net/book_content/b/5514/91?lang=ar",
+        "https://ablibrary.net/book_content/b/5514/92?lang=ar"
+      ],
+      "comparison": "Al-Nawawi records alternative explanations of sufficiency, including night prayer and protection from harm. The compiler and English list preserve alternatives; they do not issue a new unconditional instruction to abandon night worship.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 36,
+          "arabicTextSha256": "10f0737824ffc36a7d66e0f8808e5400c6460c7c409251931f4827b2a4e9ff2e",
+          "englishTextSha256": "2a5c64cf32cb54f08b704dfaea02da4b5d86e424c7caca460edfc5a3f23e5ec9"
+        },
+        {
+          "sourcePage": 37,
+          "arabicTextSha256": "59741c4bcf5d3388b4441a6348926383d5b7eaa4f069872a89aedacc7e7152e8",
+          "englishTextSha256": "d1be8cbbb1b418063eecbbfcd72efaf9478126567b55cccff65e3bfdb99b8f75"
+        }
+      ]
+    },
+    {
+      "id": "wird-night-praise-parallels",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [73],
+      "urls": ["https://sunnah.com/bukhari:6317", "https://sunnah.com/muslim:769a"],
+      "comparison": "The selected Bukhari order and the related Muslim order are not identical in every phrase. The preserved compiler selection is not described as one verbatim text jointly printed by both sources. Lexical explanation is outside the quotation.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 73,
+          "arabicTextSha256": "f47214bda89f953625d609c6584c42e2f833b6222a2363b15d70788a0fab0697",
+          "englishTextSha256": "6b5460d2685fe9d7aa00568b4489d55b123268289a305f6ba783898dfbcc0e59"
+        }
+      ]
+    },
+    {
+      "id": "wird-spirit-explanations",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [81],
+      "urls": ["https://ablibrary.net/book_content/b/5512/205?lang=ar"],
+      "comparison": "Al-Nawawi records differing explanations of the Spirit with attributed or tentative wording. The Arabic and English preserve that uncertainty and the conclusion Allah knows best; no one explanation is elevated into an exclusive identification.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 81,
+          "arabicTextSha256": "7988b77cb1f3e58cd9c6005470e3ff9d90effdafd478636472518ca37c0c9e01",
+          "englishTextSha256": "b7ca2ad6f2444a090b6d6f04e86525f9ecc99ef8d2b755ef7878a9db0a21fafe"
+        }
+      ]
+    },
+    {
+      "id": "wird-food-gloss",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [102],
+      "urls": ["https://www.islamweb.net/ar/library/content/52/9974/?idfrom=&idto=&start="],
+      "comparison": "Ibn Hajar discusses more than one interpretation and grammatical reading of the food-praise expressions. The compiler selects an explanation that the English follows. This is a rendering of the selected gloss, not a declaration that every alternative explanation is wrong.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 102,
+          "arabicTextSha256": "ca71bb9324347a214ff2e3e9e2029010f07cbbd23f4392bb7889d26fafc5dd3b",
+          "englishTextSha256": "fed59458c6d27a691af5f4de8f8e303dd6603ee15cd1c4d435ea140920ba30c4"
+        }
+      ]
+    },
+    {
+      "id": "wird-food-forgiveness-parallels",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [102, 103],
+      "urls": [
+        "https://sunnah.com/tirmidhi:3458",
+        "https://sunnah.com/abudawud:4023",
+        "https://sunnah.com/ibnmajah:3285",
+        "https://www.islamicurdubooks.com/hadith/hadith-.php?bookid=24&hadith_number=15632"
+      ],
+      "comparison": "The book selects forgiveness of preceding sins. A future-sins addition in a related Abu Dawud display is not imported into the selected wording. Source presence and named grading stay separate; related reports are not merged.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 102,
+          "arabicTextSha256": "ca71bb9324347a214ff2e3e9e2029010f07cbbd23f4392bb7889d26fafc5dd3b",
+          "englishTextSha256": "fed59458c6d27a691af5f4de8f8e303dd6603ee15cd1c4d435ea140920ba30c4"
+        },
+        {
+          "sourcePage": 103,
+          "arabicTextSha256": "fb8740bcf1a3c5ab9cb34d3c934a1fa45346bc57c878bcbd6ba338d4d3434b2d",
+          "englishTextSha256": "3827d885b362f98fbf49c9e575eec672d994cb960661fb6202f40732433a97d1"
+        }
+      ]
+    },
+    {
+      "id": "wird-thanksgiving-critical-witnesses",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [23],
+      "urls": ["https://dorar.net/h/qSuxXa3z/osoul", "https://hdith.com/encyclopedia/book/b-25/h/49880"],
+      "comparison": "The Ibn Hibban861 and al-Diya128 (continuous4001) displays identify the Ibn Abbas route. Abu Dawud5073 names Ibn Ghannam. The correction preserves the narrator discrepancy and attributes assessments to their authors; witness identification does not establish critical consensus.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 23,
+          "arabicTextSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
+          "englishTextSha256": "d2d2bc1741e81d98b59265ebd093ce76e50f2f7f2c04b16bb916b1301bde77fe"
+        }
+      ]
+    },
+    {
+      "id": "wird-funeral-critical-difference",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [130],
+      "urls": ["https://dorar.net/h/44K7NtzH?osoul=1", "https://khzanah.com/books/1350/text/ar/85"],
+      "comparison": "Al-Hakim1328 and Abu Hatim's Al-Ilal question472 supply distinct named assessments. Their differing Yazid narrator names remain explicit. The original quoted devotional words are preserved; this audit does not silently identify the two narrator names as one person.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 130,
+          "arabicTextSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70",
+          "englishTextSha256": "27bf699163b7f416452b6a8dda53f075027038e129e635c6aeb21bf67a3ed1d1"
+        }
+      ]
+    },
+    {
+      "id": "wird-tenfold-joint-label",
+      "resourceId": "al-wird-an-nabawi",
+      "pages": [96],
+      "urls": ["https://sunnah.com/bukhari:6329", "https://sunnah.com/muslim:595a", "https://sunnah.com/muslim:595b"],
+      "comparison": "Bukhari6329 gives ten for each of the three phrases. Muslim595a gives33, while595b records Suhayl's11-each explanation. The Arabic citation and the exact English list item now identify the selected tenfold source and preserve the different options.",
+      "disposition": "scoped-comparison-recorded",
+      "independentAcceptance": false,
+      "targets": [
+        {
+          "sourcePage": 96,
+          "arabicTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+          "englishTextSha256": "47e9af676f894d5b1bdb53fc5ee6e902e86757e9ef3cc8de5361803043c518bd"
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "The generic unnamed others labels cannot identify individual collection witnesses.",
+    "Whole-book acceptance of every joint-source label is not granted by this focused comparison register.",
+    "The Umm Khalid longevity sentence retains the original comparison draft's pronoun; the competing interpretation of its referent is not silently resolved."
+  ]
+}

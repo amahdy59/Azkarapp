@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const directory = "docs/learning/audit";
+export const contentAuditPath = `${directory}/content-audit-2026-12-04.json`;
 const candidatePath = `${directory}/source-candidates-2026-11-27.json`;
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -104,7 +105,7 @@ export function buildBookContentAudit() {
   return {
     schema: 1,
     scope:
-      "All 217 available Arabic adaptation units and all 16 English Umrah units. No complete English Al-Mukhtar or Wird edition exists.",
+      "Legacy comparison of 217 Arabic adaptation units and 16 English Umrah adaptation units. Later complete source-English editions are inventoried separately; this legacy comparison does not judge their coverage.",
     completion: "incomplete-source-reconciliation",
     publication: "owner-authorized-after-required-checks",
     method:
@@ -122,7 +123,7 @@ export function buildBookContentAudit() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const audit = buildBookContentAudit();
-  fs.writeFileSync(`${directory}/content-audit-2026-11-27.json`, JSON.stringify(audit, null, 2) + "\n");
+  fs.writeFileSync(contentAuditPath, JSON.stringify(audit, null, 2) + "\n");
   console.log(
     `${audit.units.length} units inventoried; source reconciliation remains incomplete; publication: ${audit.publication}.`,
   );

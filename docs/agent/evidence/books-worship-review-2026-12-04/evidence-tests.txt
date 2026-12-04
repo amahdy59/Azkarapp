@@ -1,0 +1,603 @@
+$ vitest run "scripts/audit-current-book-readings.test.mjs" "scripts/audit-all-book-references.test.mjs" "scripts/inventory-book-citations.test.mjs" "scripts/audit-book-translations.test.mjs" "scripts/umrah-final-pdfs.test.mjs" "scripts/source-english-editions.test.mjs" "scripts/build-corrected-arabic-pdfs.test.mjs"
+
+ RUN  v4.1.9 C:/Users/AhmedMahdy/OneDrive - Advansys IS/Documents/Antigravity/Azkarapp
+
+ ❯ |tooling| scripts/audit-all-book-references.test.mjs (1 test | 1 failed) 421ms
+     × accounts for every original page and exact current edition without promoting unfinished reviews 416ms
+ ❯ |tooling| scripts/inventory-book-citations.test.mjs (1 test | 1 failed) 295ms
+   × binds each explicit citation occurrence to its exact current reading unit without granting approval 292ms
+ ❯ |tooling| scripts/umrah-final-pdfs.test.mjs (1 test | 1 failed) 222ms
+   × offers only the six exact saved Umrah PDFs with matching content and source-link evidence 219ms
+ ❯ |tooling| scripts/audit-current-book-readings.test.mjs (1 test | 1 failed) 4885ms
+   × inventories every current edition and reproduces the actual reader's atomic correction layer 4883ms
+ ❯ |tooling| scripts/audit-book-translations.test.mjs (2 tests | 1 failed) 9437ms
+     × accounts for every edition without counting samples or another edition as a complete translation 6305ms
+ ❯ |tooling| scripts/build-corrected-arabic-pdfs.test.mjs (12 tests | 2 failed) 32894ms
+     × publishes the verified PDF set without changing its reading-pack identity 48ms
+     × keeps Wird callouts beside their own reading instead of splitting later supplications 1930ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |tooling| scripts/audit-all-book-references.test.mjs > all-three-book reference coverage > accounts for every original page and exact current edition without promoting unfinished reviews
+AssertionError: expected { schema: 1, date: '2026-11-29', …(6) } to deeply equal { schema: 1, date: '2026-11-29', …(6) }
+
+- Expected
++ Received
+
+@@ -6093,11 +6093,11 @@
+        "file": "docs/learning/source-editions/umrah-full-source.ar.json",
+        "sha256": "a67ba86a27770fd6d8cb083b25373e5e4b312f649faa72bada7af11785ebffaa",
+      },
+      {
+        "file": "docs/learning/source-editions/umrah-full-runtime.json",
+-       "sha256": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723",
++       "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+      },
+      {
+        "file": "docs/external-sources/book-source-corrections.json",
+        "sha256": "abd6bee377204e68bab68dfe1a13768e14a7c2b8f2247bd968babb4db95f730f",
+      },
+@@ -6117,11 +6117,11 @@
+        "file": "docs/external-sources/mukhtar-source-headings.json",
+        "sha256": "f9e08725002d2b36ca3b403599d55c827b776bc5e9f6e4d7914ffe60407fdc20",
+      },
+      {
+        "file": "src/app/learning/catalogue.json",
+-       "sha256": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e",
++       "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+      },
+    ],
+    "method": "All original PDF pages and current Arabic reading units are identified by checksum. Extraction comparison, source-image transcription, specific repairs and independent verification of cited religious references are distinct evidence; no numerical matching score grants approval.",
+    "primaryReferenceSubset": {
+      "checks": 110,
+
+ ❯ scripts/audit-all-book-references.test.mjs:8:70
+      6|   it("accounts for every original page and exact current edition witho…
+      7|     const current = buildAllBookReferenceReview();
+      8|     expect(JSON.parse(fs.readFileSync(referenceReviewPath, "utf8"))).t…
+       |                                                                      ^
+      9|     expect(current.books.map((book) => book.pages.length)).toEqual([64…
+     10|     expect(current.coverage).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |tooling| scripts/audit-book-translations.test.mjs > book translation source coverage > accounts for every edition without counting samples or another edition as a complete translation
+AssertionError: expected { schema: 1, date: '2026-11-30', …(9) } to deeply equal { schema: 1, date: '2026-11-30', …(9) }
+
+- Expected
++ Received
+
+@@ -8329,11 +8329,11 @@
+      ],
+    },
+    "inputs": [
+      {
+        "file": "src/app/learning/catalogue.json",
+-       "sha256": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e",
++       "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+      },
+      {
+        "file": "docs/learning/english-umrah.json",
+        "sha256": "478f865dfdde6a3a625fe00b987176f3a8678ad04ec468b728f1e124852c9ea4",
+      },
+@@ -8373,11 +8373,11 @@
+        "file": "docs/learning/audit/source-candidates-2026-11-27.json",
+        "sha256": "3219fd6f159f16b44352b7326169de74f63801827dc1332431c57845e8526c60",
+      },
+      {
+        "file": "docs/learning/source-editions/umrah-full-runtime.json",
+-       "sha256": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723",
++       "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+      },
+      {
+        "file": "docs/learning/audit/english-umrah-semantic-review-2026-11-30.json",
+        "sha256": "b61d1f528973ed025c263b917588a9fc559187c3bcd578c69e3608a72920a35e",
+      },
+
+ ❯ scripts/audit-book-translations.test.mjs:9:71
+      7|   it("accounts for every edition without counting samples or another e…
+      8|     const audit = await buildTranslationAudit();
+      9|     expect(JSON.parse(fs.readFileSync(translationAuditPath, "utf8"))).…
+       |                                                                       ^
+     10|     expect(audit.books.map((book) => book.units.length)).toEqual([64, …
+     11|     expect(audit.summary).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |tooling| scripts/audit-current-book-readings.test.mjs > inventories every current edition and reproduces the actual reader's atomic correction layer
+AssertionError: expected { schema: 1, date: '2026-11-30', …(5) } to deeply equal { schema: 1, date: '2026-11-30', …(5) }
+
+- Expected
++ Received
+
+@@ -11474,12 +11474,12 @@
+                  3,
+                ],
+                "originalTextSha256": "1deb3095116140e272391273c9b341c28226a150f9bc8394a69be8d776cd9c92",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+-               "text": "أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وأورده ابن حبان في صحيحه ٨٦١ والضياء في المختارة ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس، مقابل ابن غنام في طريق أبي داود؛ ولا يدل الإدراج على اتفاق النقاد أو زوال اختلاف اسم الراوي.",
+-               "textSha256": "25a7bd823ac33b1ce7ad479c7ddf6e1a620717e9215dcf7bef339e070b780171",
++               "text": "أخرجه أبو داود ٥٠٧٣ بهذا اللفظ، وضعّف الألباني إسناده. وللنسائي في الكبرى ٩٨٣٥ لفظ في الصباح يتضمن ما أصبح بالمرء أو بأحد من الخلق، دون جملة المساء. وينسب المصنف تصحيحه إلى ابن حبان والضياء من طريق ابن عنبسة عن ابن عباس؛ ويظل تحقيق هذا العزو منفصلًا.",
++               "textSha256": "08737b5677f77a52f7a5c3d2f6a16b7763513a3f5d8121d2ad353629f521acc8",
+                "unitSourceNoteIds": [
+                  "wird-thanksgiving-intact-route",
+                ],
+              },
+              {
+@@ -11544,11 +11544,11 @@
+                  "wird-thanksgiving-intact-route",
+                ],
+              },
+            ],
+            "sourcePage": 23,
+-           "textSha256": "40833cac506174edab56064be55c03e6a88dec1dcabb212af1cb9297da216f03",
++           "textSha256": "0f4fe6480f78929f569b024217577dac81827101b1bf9ee74fa59e633633b8d9",
+            "unitId": "p-23",
+          },
+          {
+            "paragraphs": [
+              {
+@@ -12661,13 +12661,11 @@
+                "originalTextSha256": "92d2c45b48c632cb91414c161c1873ff0c0b5f856a6538402d419e53654042e7",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "عَنْ أَبِي بُرْدَةَ قَالَ: سَمِعْتُ الْأَغَرَّ الْمُزَنِيَّ، وَكَانَ مِنْ أَصْحَابِ النَّبِيِّ ﷺ يُحَدِّثُ ابْنَ عُمَرَ رضي الله عنهما قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ:",
+                "textSha256": "e90a7de1fad5746815e844e49273d31915983342461983aea7c88c4f1379feb6",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [
+                  "muslim:2702b",
+@@ -12689,13 +12687,11 @@
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "«يَا أَيُّهَا النَّاسُ تُوبُوا إِلَى اللَّهِ فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ».",
+                "textSha256": "5b2f7fe1a1c4d948047261822f100de2a877c48d41813639f11751e8df0e0eb8",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -12708,13 +12704,11 @@
+                "originalTextSha256": "c72e1257e4f2ba98f950a573c96e2a8e987ceb29d2ac02d483455ae35c8c1065",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "أخرجه مسلم. وفي رواية له:",
+                "textSha256": "c72e1257e4f2ba98f950a573c96e2a8e987ceb29d2ac02d483455ae35c8c1065",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [
+                  "muslim:2702a",
+@@ -12736,13 +12730,11 @@
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "«إِنَّهُ لَيُغَانُ عَلَى قَلْبِي، وَإِنِّي لَأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ».",
+                "textSha256": "dce03061ea9ed87b4dc0e92afeedf506de3879980eb037137117d7b293aa705a",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -12755,18 +12747,14 @@
+                "originalTextSha256": "e5b50c2ae0ca5f9d0545603bb2d73714edcfa9ce01c39213364a8e32998a78be",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "لَيُغَانُ: غِينَ عَلَى قَلْبِهِ غُطِّيَ عَلَيْهِ وَأُلْبِسَ وَسُتِرَ.",
+                "textSha256": "e5b50c2ae0ca5f9d0545603bb2d73714edcfa9ce01c39213364a8e32998a78be",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+-               "appliedCorrectionIds": [
+-                 "wird-forgiveness-compiler-recommendation/citation",
+-               ],
++               "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+                  4,
+                  1,
+                  1,
+@@ -12774,15 +12762,13 @@
+                  11,
+                ],
+                "originalTextSha256": "fbd0b670a0ebe20d3043c9f2f945a210d3050214195ea3724c7849171ac9d2f1",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+-               "text": "ويقترح المصنف للاستغفار اليومي اختيار إحدى الصيغ الآتية وقولها مائة مرة؛ وهذا تطبيقه العملي، لا سرد جميع هذه الصيغ في لفظ روايتي مسلم:",
+-               "textSha256": "720aeef4835f373d16c05e9a8ccaa416e0e947a3fb736c2d86c99977b30719fc",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "text": "فَالْوِرْدُ النَّبَوِيُّ: أَنْ يُقَالَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ:",
++               "textSha256": "c7bc04f10293e9ed3244d3a697783c4b578a74ec021011633c15671ce670b36d",
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -12818,17 +12804,15 @@
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "«أَسْتَغْفِرُ اللَّهَ» أَوْ «أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ» أَوْ «أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ» أَوْ «اللَّهُمَّ اغْفِرْ لَنَا وَارْحَمْنَا، وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ» أَوْ «رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ» أَوْ «رَبِّ",
+                "textSha256": "3d473cfadadf7aacfe77825ae6523a5425537bf9adfb536216a6e13d28121ef0",
+-               "unitSourceNoteIds": [
+-                 "wird-forgiveness-compiler-recommendation",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+            ],
+            "sourcePage": 32,
+-           "textSha256": "8ffafcceee501f2f736461959bbf02d3306dc763c2e1dbc4fb1528a3d8a54a18",
++           "textSha256": "8bd3258e313ce2c15e00dcb555dd3aa300a650ed6f46b1c383737c8755ca8b12",
+            "unitId": "p-32",
+          },
+          {
+            "paragraphs": [
+              {
+@@ -12848,11 +12832,10 @@
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "﴿ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ﴾»",
+                "textSha256": "c1113e0c89cc25dad7ca2dcd7bf6ac416f0a3e72c08e9bb35c542d5f77c64cc7",
+                "unitSourceNoteIds": [
+                  "wird-repentance-quotation-close",
+-                 "wird-forgiveness-compiler-recommendation",
+                ],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+@@ -12868,11 +12851,10 @@
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "أَوْ غَيْرِهَا مِنْ صِيَغِ الاسْتِغْفَارِ.",
+                "textSha256": "7fe35a595d78c2447621d4ef5f8643a04ef503fddbd2962b6c1db95fa3ae2c06",
+                "unitSourceNoteIds": [
+                  "wird-repentance-quotation-close",
+-                 "wird-forgiveness-compiler-recommendation",
+                ],
+              },
+            ],
+            "sourcePage": 33,
+            "textSha256": "926b5dfb0f0182e237bbe7f33b8e14df7b577c316e18c813f5411a273eecc21c",
+@@ -18896,13 +18878,11 @@
+                "originalTextSha256": "e7e742006be95a6c534438b35b8347a81519f199f757480990f394ce9974067d",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "وَلَهُ الْجَمْعُ بَيْنَ التَّسْبِيحِ وَالتَّحْمِيدِ وَالتَّكْبِيرِ وَلَهُ الْإِفْرَادُ.",
+                "textSha256": "2d6ad5093944b9e336868af9d34578cc2f68590271607f5c9ef838dd084ec181",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -18920,13 +18900,11 @@
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "«سُبْحَانَ اللهِ ثَلَاثًا وَثَلَاثِينَ مَرَّةً، وَالْحَمْدُ لِلَّهِ ثَلَاثًا وَثَلَاثِينَ مَرَّةً، وَاللهُ أَكْبَرُ أَرْبَعًا وَثَلَاثِينَ مَرَّةً».",
+                "textSha256": "7279f5cef85aa70ee62bf4b8066949181e9f8f4ff70254440514b125ff326ac3",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -18939,13 +18917,11 @@
+                "originalTextSha256": "13f4435cd3f9a5017926cd5cfb602e71f962a92b74b5d99cffc1acb11b864b58",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "أخرجه مسلم.",
+                "textSha256": "13f4435cd3f9a5017926cd5cfb602e71f962a92b74b5d99cffc1acb11b864b58",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -18963,13 +18939,11 @@
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "«سُبْحَانَ اللهِ خَمْسًا وَعِشْرِينَ مَرَّةً، وَالْحَمْدُ لِلَّهِ خَمْسًا وَعِشْرِينَ مَرَّةً، وَاللهُ أَكْبَرُ خَمْسًا وَعِشْرِينَ مَرَّةً، وَلَا إِلَهَ إِلَّا اللهُ خَمْسًا وَعِشْرِينَ مَرَّةً».",
+                "textSha256": "6ed2a6080082042062dfe1c719d4e0b0c91a762de827df0fef25fb63105bbe18",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -18982,13 +18956,11 @@
+                "originalTextSha256": "5a76dd78fce0679c3597b526088c3ca20ff661f83be26bb8813eadc147301497",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "أخرجه أحمد والنسائي والترمذي.",
+                "textSha256": "5a76dd78fce0679c3597b526088c3ca20ff661f83be26bb8813eadc147301497",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -19006,18 +18978,14 @@
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "«سُبْحَانَ اللهِ عَشْرَ مَرَّاتٍ، وَالْحَمْدُ لِلَّهِ عَشْرَ مَرَّاتٍ، وَاللهُ أَكْبَرُ عَشْرَ مَرَّاتٍ».",
+                "textSha256": "909deb949c683c504adeeda69ff63f379b424bc0d6a3e663a225201c5cffe382",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+-               "appliedCorrectionIds": [
+-                 "wird-tenfold-bukhari-wording/citation",
+-               ],
++               "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+                  4,
+                  1,
+                  1,
+@@ -19025,15 +18993,13 @@
+                  13,
+                ],
+                "originalTextSha256": "fa94b8bd02dfdc70887aae182716e321a10fd2b008ced31bf354661f7aa89a01",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+-               "text": "أخرجه البخاري ٦٣٢٩ بهذا العدد؛ ولمسلم في الحديث ٥٩٥ روايتان بأعداد مختلفة.",
+-               "textSha256": "cb7ce611d3a3b1faeabf76c3a713de87f04f8e1d114a29211b37b53419a33e7a",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "text": "متفق عليه.",
++               "textSha256": "fa94b8bd02dfdc70887aae182716e321a10fd2b008ced31bf354661f7aa89a01",
++               "unitSourceNoteIds": [],
+              },
+              {
+                "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+@@ -19046,17 +19012,15 @@
+                "originalTextSha256": "5c38eb5d65e3b19242dd78dc7b4a295ee60a840890b30723a3b55b163ac0c9d5",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "﴿قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا﴾",
+                "textSha256": "8291a064f9ff58fcba84ac457d89d4708f84c3fa1fd2952bf7f986b98489448f",
+-               "unitSourceNoteIds": [
+-                 "wird-tenfold-bukhari-wording",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+            ],
+            "sourcePage": 96,
+-           "textSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
++           "textSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+            "unitId": "p-96",
+          },
+          {
+            "paragraphs": [
+              {
+@@ -21888,18 +21852,14 @@
+                "originalTextSha256": "6357583b20cd53f95a8a49e62477c020699dd52655fce42075ef6e1028e0c547",
+                "quotations": [],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+                "text": "فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، اللَّهُمَّ فَاغْفِرْ لَهُ وَارْحَمْهُ إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ». أخرجه أحمد وأبو داود وابن ماجه.",
+                "textSha256": "f6b1c932513464e039768270d8d7dccd2ee25886d0ef08124a811448080bac89",
+-               "unitSourceNoteIds": [
+-                 "wird-funeral-servant-critical-assessments",
+-               ],
++               "unitSourceNoteIds": [],
+              },
+              {
+-               "appliedCorrectionIds": [
+-                 "wird-funeral-servant-critical-assessments/citation",
+-               ],
++               "appliedCorrectionIds": [],
+                "completePrimaryMatches": [],
+                "nodePath": [
+                  4,
+                  1,
+                  1,
+@@ -21907,26 +21867,22 @@
+                  3,
+                ],
+                "originalTextSha256": "17821c0f106d0be9a55cca6f1f7a494610ab078608437b36824db8a56b839d59",
+                "quotations": [
+                  {
+-                   "completePrimaryMatches": [
+-                     "hakim:1328",
+-                   ],
++                   "completePrimaryMatches": [],
+                    "text": "اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ",
+                  },
+                ],
+                "referenceAcceptance": "not-inferred-from-wording-match",
+-               "text": "عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ، عَنْ يَزِيدَ بْنِ عَبْدِ اللَّهِ بْنِ رُكَانَةَ بْنِ الْمُطَّلِبِ، قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَامَ لِلْجِنَازَةِ لِيُصَلِّيَ عَلَيْهَا قَالَ: «اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ». أخرجه الحاكم في المستدرك ١٣٢٨ وصحح إسناده. وفي العلل لابن أبي حاتم ٤٧٢ نقد أبي حاتم لطريق الحسين بن زيد عن جعفر عن أبيه عن يزيد بن ركانة؛ وسياق الحاكم يسميه يزيد بن عبد الله بن ركانة. يذكر الحكم منسوبًا إلى صاحبه، مع حفظ اختلاف اسم الراوي.",
+-               "textSha256": "010cd34c3e4b6cecaa2b3193e5966c88ffd3eea7aec4e66ee92b937196d6a3e7",
+-               "unitSourceNoteIds": [
+-                 "wird-funeral-servant-critical-assessments",
+-               ],
++               "text": "عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ، عَنْ أَبِيهِ، عَنْ يَزِيدَ بْنِ عَبْدِ اللَّهِ بْنِ رُكَانَةَ بْنِ الْمُطَّلِبِ، قَالَ: كَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَامَ لِلْجِنَازَةِ لِيُصَلِّيَ عَلَيْهَا قَالَ: «اللَّهُمَّ عَبْدُكَ، وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ إِنْ كَانَ مُحْسِنًا فَزِدْ فِي إِحْسَانِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ». أخرجه الحاكم.",
++               "textSha256": "f5273e91d5db9ec1633d967d4b15edcb93eb7866929aeee0cdbf091194cc6a82",
++               "unitSourceNoteIds": [],
+              },
+            ],
+            "sourcePage": 130,
+-           "textSha256": "7384b25020fd021e214727052333084a80a5fef0bf7b1b7d7f5784ce819a9b70",
++           "textSha256": "946c890dd6be4b841f35790f839ba1cbafdabc582ace82c575483ef21f1454a7",
+            "unitId": "p-130",
+          },
+          {
+            "paragraphs": [
+              {
+
+ ❯ scripts/audit-current-book-readings.test.mjs:20:41
+     18|   );
+     19|   const audit = buildCurrentReadingAudit();
+     20|   expect(read(currentReadingAuditPath)).toEqual(audit);
+       |                                         ^
+     21|   expect(audit.books.map((book) => book.units.length)).toEqual([64, 16…
+     22|   expect(audit.summary.fullyVerifiedBooks).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |tooling| scripts/build-corrected-arabic-pdfs.test.mjs > Arabic PDF and digital-reader correction parity > publishes the verified PDF set without changing its reading-pack identity
+AssertionError: expected { light: { …(4) }, …(2) } to deeply equal { light: { …(4) }, …(2) }
+
+- Expected
++ Received
+
+  {
+    "dark": {
+-     "bytes": 4725274,
++     "bytes": 4721084,
+      "mime": "application/pdf",
+-     "path": "7b9f0c9aacc0aa45ef17112853128d1425fd12144cc9145b8303eb790c9831ac.pdf",
+-     "sha256": "7b9f0c9aacc0aa45ef17112853128d1425fd12144cc9145b8303eb790c9831ac",
++     "path": "2a42c4ef1ac717526b94d0a1206c852c5f12a14e5d46e89f84869e25c9b23610.pdf",
++     "sha256": "2a42c4ef1ac717526b94d0a1206c852c5f12a14e5d46e89f84869e25c9b23610",
+    },
+    "light": {
+-     "bytes": 4724187,
++     "bytes": 4720103,
+      "mime": "application/pdf",
+-     "path": "8be8a573e4bca5b19795a77ec19c51e8bac4c2779fdcbeafb04ba70151e67527.pdf",
+-     "sha256": "8be8a573e4bca5b19795a77ec19c51e8bac4c2779fdcbeafb04ba70151e67527",
++     "path": "d78d628e4a25fb6da74d9e0f5165ae1be113c86ceeaa39e4ec2f13aa8fdc2b75.pdf",
++     "sha256": "d78d628e4a25fb6da74d9e0f5165ae1be113c86ceeaa39e4ec2f13aa8fdc2b75",
+    },
+    "navy": {
+-     "bytes": 4725113,
++     "bytes": 4720922,
+      "mime": "application/pdf",
+-     "path": "24a15750ee0e8d792fb79546ce4a0b840c56e6240d961364987968f19c5e3132.pdf",
+-     "sha256": "24a15750ee0e8d792fb79546ce4a0b840c56e6240d961364987968f19c5e3132",
++     "path": "f21fa4093125b357d9c56f1a325b92676d3e5ac5236cc7c9b2fd8cf11e2adffb.pdf",
++     "sha256": "f21fa4093125b357d9c56f1a325b92676d3e5ac5236cc7c9b2fd8cf11e2adffb",
+    },
+  }
+
+ ❯ scripts/build-corrected-arabic-pdfs.test.mjs:45:29
+
+     43|       const resource = arabicPdfResources().find((resource) => resourc…
+     44|       expect(resource.pack.sha256).toBe(item.packSha256);
+     45|       expect(resource.pdfs).toEqual(item.pdfs);
+       |                             ^
+     46|     }
+     47|   });
+ Test Files  6 failed | 1 passed (7)
+      Tests  7 failed | 20 passed (27)
+   Start at  10:20:20
+   Duration  59.64s (transform 777ms, setup 0ms, import 19.50s, tests 100.98s, environment 2ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |tooling| scripts/build-corrected-arabic-pdfs.test.mjs > Arabic PDF and digital-reader correction parity > keeps Wird callouts beside their own reading instead of splitting later supplications
+AssertionError: expected ' ويقترح المصنف للاستغفار اليومي اختيا…' to contain 'فَالْوِرْدُ النَّبَوِيُّ'
+
+Expected: "فَالْوِرْدُ النَّبَوِيُّ"
+Received: " ويقترح المصنف للاستغفار اليومي اختيار إحدى الصيغ الآتية وقولها مائة مرة؛ وهذا تطبيقه العملي، لا سرد جميع هذه الصيغ في لفظ روايتي مسلم: "
+
+ ❯ scripts/build-corrected-arabic-pdfs.test.mjs:115:55
+    113|     expect(travel.nextElementSibling.textContent).toContain("قَالَ ابْ…
+    114|     const repentance = document.querySelector('.page[data-source-page=…
+    115|     expect(repentance.nextElementSibling.textContent).toContain("فَالْ…
+       |                                                       ^
+    116|     expect(repentance.parentElement.lastElementChild.textContent).toCo…
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |tooling| scripts/inventory-book-citations.test.mjs > binds each explicit citation occurrence to its exact current reading unit without granting approval
+AssertionError: expected { schema: 1, date: '2026-11-29', …(5) } to deeply equal { schema: 1, date: '2026-11-29', …(5) }
+
+- Expected
++ Received
+
+@@ -9646,15 +9646,15 @@
+    ],
+    "date": "2026-11-29",
+    "inputs": [
+      {
+        "file": "src/app/learning/catalogue.json",
+-       "sha256": "94a5465ccefaa531de35e3ad1bcd595e748d8d627ad3478d840fba0e802c5f0e",
++       "sha256": "4e5b8d24a02cc5da10d1d3e68d876009aa30f987e35b71d55f8b9b410e579a1f",
+      },
+      {
+        "file": "docs/learning/source-editions/umrah-full-runtime.json",
+-       "sha256": "16c34c27fce51dc6d6f105af2fdaa0b7e4d24ca5ff79cac10f7d6d6cf8a09723",
++       "sha256": "a17a500e9e3ad183a2c85436421579ebdfbac4d8ecd450b20643249acb2a2797",
+      },
+      {
+        "file": "docs/learning/audit/primary-reference-checks-2026-11-29.json",
+        "sha256": "2aaac22d9bea435fef6d2157602488c2a3bd978001d6d6a29f079884d69f21f1",
+      },
+
+ ❯ scripts/inventory-book-citations.test.mjs:7:70
+      5| it("binds each explicit citation occurrence to its exact current readi…
+      6|   const current = buildBookCitationInventory();
+      7|   expect(JSON.parse(fs.readFileSync(citationInventoryPath, "utf8"))).t…
+       |                                                                      ^
+      8|   expect(current.books.map((book) => book.pages.length)).toEqual([64, …
+      9|   expect(current.summary.readingUnits).toBe(355);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |tooling| scripts/umrah-final-pdfs.test.mjs > offers only the six exact saved Umrah PDFs with matching content and source-link evidence
+AssertionError: expected 'ea9d1566834e1e508d33c7fd97978b9db1b09…' to be '2ee4ee4294739cf65991ba968ce78538cb756…' // Object.is equality
+
+Expected: "2ee4ee4294739cf65991ba968ce78538cb756df978d458520f1fc29e31d1a2f7"
+Received: "ea9d1566834e1e508d33c7fd97978b9db1b09612e68c05c2066fc55d06bec815"
+
+ ❯ scripts/umrah-final-pdfs.test.mjs:27:100
+     25|         });
+     26|     }
+     27|   for (const [file, digest] of Object.entries(evidence.inputs)) expect…
+       |                                                                                                    ^
+     28|   expect(sha(fs.readFileSync("docs/learning/source-editions/umrah-curr…
+     29|     evidence.readerManifestSha256,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+[ELIFECYCLE] Command failed with exit code 1.

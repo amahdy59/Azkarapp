@@ -33,9 +33,11 @@ test("@cross-browser full Umrah preserves contents, bookmarks and legacy edition
   const editionDialog = page.getByRole("dialog");
   await editionDialog.getByText("Edition status and coverage", { exact: true }).click();
   const coverage = editionDialog.locator("details[open] p");
-  await expect(coverage).toContainText("All 138 source pages have comparison records.");
-  await expect(coverage).toContainText("Independent Arabic and religious-source review is pending.");
-  await expect(coverage).toContainText("Its reading position and bookmarks are separate from the earlier adaptation.");
+  await expect(coverage).toContainText(
+    "Covers all 138 original source pages, with corrected Arabic and English readings",
+  );
+  await expect(coverage).toContainText("recognized scholarly opinions may differ");
+  await expect(coverage).toContainText("Reading position and bookmarks are separate from the earlier adaptation.");
   await page.keyboard.press("Escape");
   await expect(options).toBeFocused();
   await expect(content.getByRole("link")).toHaveCount(21);
@@ -193,6 +195,7 @@ test("full Umrah saves offline independently, reopens and retains reading record
   const book = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true }) });
+  await book.locator(".learn-book-downloads summary").click();
   await book.getByRole("button", { name: "Save offline", exact: true }).click();
   await expect(book.getByText("Available offline", { exact: true })).toBeVisible();
   await page.evaluate(async () => navigator.serviceWorker.ready);
@@ -236,6 +239,7 @@ test("source image failure preserves selectable guidance and full-source PDF dow
     if (request.url().endsWith(".pdf")) pdfRequests++;
   });
   await page.getByRole("button", { name: "Reading options", exact: true }).click();
+  await page.getByTestId("learning-file-tools").locator("summary").click();
   expect(pdfRequests).toBe(0);
   const download = page.waitForEvent("download");
   await page.getByRole("dialog").getByRole("button", { name: "Download PDF", exact: true }).click();

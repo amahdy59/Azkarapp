@@ -2,6 +2,18 @@ import { translateDictionary } from "./index";
 import type { AppLanguage } from "../types";
 
 const en = {
+  exploreLearn: "Explore Learn",
+  continuedPage: "Continued from the previous source page",
+  continuesPage: "This passage continues on the next source page",
+  readingMode: "Reading view",
+  paged: "Page by page",
+  continuous: "Continuous scrolling",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  sourceNoteNumber: "Read source note {number}",
+  bookEndnotes: "Source and editorial notes",
+  returnToPassage: "Return to the passage",
+  downloadOptions: "Downloads & PDF",
   umrahBookGuide: "Umrah book guide",
   umrahCurrentSection: "You are reading",
   umrahOrientation: "Overview and preparation",
@@ -147,6 +159,7 @@ const en = {
   small: "Small",
   medium: "Medium",
   large: "Large",
+  fileTools: "Offline reading and PDF",
   offlineTitle: "Books for offline reading",
   offlineHelp: "Save books with their images. PDFs download separately.",
   saveOffline: "Save offline",
@@ -187,6 +200,18 @@ const en = {
 };
 
 const ar: typeof en = {
+  exploreLearn: "تصفّح قسم التعلّم",
+  continuedPage: "تتمة المقطع من صفحة المصدر السابقة",
+  continuesPage: "يتواصل هذا المقطع في صفحة المصدر التالية",
+  readingMode: "طريقة القراءة",
+  paged: "صفحة بصفحة",
+  continuous: "تمرير متواصل",
+  previousPage: "الصفحة السابقة",
+  nextPage: "الصفحة التالية",
+  sourceNoteNumber: "قراءة توضيح المصدر {number}",
+  bookEndnotes: "إحالات وتوضيحات المصادر",
+  returnToPassage: "العودة إلى المقطع",
+  downloadOptions: "التنزيل وملفات PDF",
   umrahBookGuide: "دليل أقسام كتاب العمرة",
   umrahCurrentSection: "تقرأ الآن",
   umrahOrientation: "نظرة عامة والاستعداد",
@@ -326,6 +351,7 @@ const ar: typeof en = {
   small: "صغير",
   medium: "متوسط",
   large: "كبير",
+  fileTools: "القراءة دون اتصال وملفات PDF",
   offlineTitle: "كتب للقراءة دون إنترنت",
   offlineHelp: "احفظ الكتب مع صورها. تُنزّل ملفات PDF بصورة منفصلة.",
   saveOffline: "حفظ دون إنترنت",

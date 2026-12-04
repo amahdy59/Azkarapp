@@ -63,6 +63,7 @@ const cardTitles = [
   "Complete Al-Fatihah",
   "Complete Al-Ikhlas",
   "Supplication for the deceased",
+  "Interim remembrance while learning Quran",
 ];
 
 export function projectWorshipCurriculum(manuscript, diagrams) {
@@ -75,17 +76,22 @@ export function projectWorshipCurriculum(manuscript, diagrams) {
     meaningEn: c.meaningEn,
     sourceIds: c.sourceIds.length ? c.sourceIds : [c.id === "quran-1" ? "q1" : "q112"],
     audioClipId: c.provenance.clipId ?? null,
+    ...(c.context ? { context: c.context, assessment: c.assessment } : {}),
   }));
   const lessons = manuscript.lessons.map((l) => {
     const g = graphMap.get(l.graphic);
     const recitations =
       l.id === "W-00"
         ? purificationCards
-        : l.id === "P-00" || l.id === "P-L"
+        : l.id === "P-00"
           ? prayerCards
-          : l.id === "S-C"
-            ? ["quran-1", "say-in-prayer-ibrahimiyyah", "funeral-muslim-963a"]
-            : [];
+          : l.id === "P-L"
+            ? [...prayerCards, "interim-abudawud-832"]
+            : l.id === "A-07"
+              ? ["quran-1", "interim-abudawud-832"]
+              : l.id === "S-C"
+                ? ["quran-1", "say-in-prayer-ibrahimiyyah", "funeral-muslim-963a"]
+                : [];
     return {
       id: l.id,
       guide: l.module === "purification" ? "wudu" : "prayer",

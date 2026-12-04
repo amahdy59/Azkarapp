@@ -1,0 +1,2755 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "reviewer": "coding-agent",
+  "status": "scoped-corrections-verified-exhaustive-reference-review-open",
+  "method": "Read selected exact current-reader paragraphs and current source notes against directly opened primary displays. Bind actual current pack/unit identities. Metadata checks and quotation checks are separate; no unmatched passage is rejected automatically and no independent reviewer acceptance is inferred. Continuation closes only documented findings using exact-bound corrections and verified saved PDFs. Archived-primary vocalization comparisons are labelled separately from directly opened displays. Summary counts concern scoped findings and do not certify the complete 886-citation inventory.",
+  "inputs": [
+    {
+      "file": "docs/learning/audit/current-reading-audit-2026-12-04.json",
+      "sha256": "ca43bbf0592b6ca1beff91e01ac440e8a62ab937c775b8c9d7698a46cdf99e02"
+    },
+    {
+      "file": "src/app/learning/sourceNotes.json",
+      "sha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+    },
+    {
+      "file": "src/app/learning/readingCorrections.json",
+      "sha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+    },
+    {
+      "file": "docs/learning/source-editions/english-reading-corrections.json",
+      "sha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
+    },
+    {
+      "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+      "sha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+    },
+    {
+      "file": "docs/learning/source-editions/english-source-export-manifest.json",
+      "sha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+    },
+    {
+      "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",
+      "sha256": "6f7a9b1c970b38c40ae8980c1f373ed9b7a9c797ae8a59133e9718d6db35135b"
+    },
+    {
+      "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+      "sha256": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34"
+    },
+    {
+      "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+      "sha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+    },
+    {
+      "file": "docs/learning/audit/review-continuation-sources-2026-12-02.json",
+      "sha256": "a45278dd557d75aab28dabc49c3fc702e75462f31abcb0ae1b9d0a0a7e5750b9"
+    },
+    {
+      "file": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json",
+      "sha256": "942bda94844b587c14a0e21f8a7544705295e03153a1a274425745784068dea7"
+    },
+    {
+      "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+      "sha256": "686830474edc78432853c0a1f86028ab0c2b52982e2468937932fa5a3105d3fc"
+    }
+  ],
+  "sourceNoteFingerprintEncoding": "UTF-8 compact JSON without ASCII escaping; field order preserved",
+  "summary": {
+    "checks": 46,
+    "directPrimaryDisplays": 38,
+    "fullyAcceptedBooks": 0,
+    "resolvedScopedFindings": 23,
+    "newOpenPublicationFindings": 0,
+    "currentArabicDiacriticDefects": 0,
+    "sourceEnglishPreferredReadingParityGaps": 0,
+    "exhaustiveReferenceReview": "open"
+  },
+  "checks": [
+    {
+      "id": "guidance-label-alternatives",
+      "sourceNoteIds": ["guidance-label-alternatives"],
+      "sourceNoteSha256": ["651fd820c29ff30945989a4b94df4bc6254c561c565bdad9c95215497534eec8"],
+      "references": ["https://sunnah.com/muslim:2725a", "https://sunnah.com/muslim:2725b"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-17",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "9ee9229b492b5d492f386b94475474492ec2fd434557b61598eb18af8b43b791"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Current p17 separates the two guidance formulas with an alternative marker. Each formula is in its separately identified route.",
+      "scopeLimit": "Only the two selected formulas; other supplications on p17 remain outside this disposition.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-17",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "bdd90edda90c94acd456961fb788c3583caa366f4223fb0ee8e542741b76c48f"
+        }
+      ]
+    },
+    {
+      "id": "abu-darda-label-companion",
+      "sourceNoteIds": ["abu-darda-label-companion"],
+      "sourceNoteSha256": ["0d94fa9a6e6261e8a0f4a9e560c2e885894937caea5271761c59969e3c58bc6c"],
+      "references": ["https://sunnah.com/adab:675"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-36",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "54acb0d6a9571d671c01fd15e3ae0713799bc845cd12f64506cd7d0b90e641be"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The displayed report identifies Abu al-Darda as the speaker. The current source note correctly identifies a companion statement.",
+      "scopeLimit": "The source does not establish prophetic attribution or an uninspected Ibn Asakir route.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-36",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "54acb0d6a9571d671c01fd15e3ae0713799bc845cd12f64506cd7d0b90e641be"
+        }
+      ]
+    },
+    {
+      "id": "thunder-label-companion",
+      "sourceNoteIds": ["thunder-label-companion"],
+      "sourceNoteSha256": ["62f9a1d180638956688e2fbdff137f89026c4b45c617e0c0400f8d7f9ae3c447"],
+      "references": ["https://sunnah.com/adab:723"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-47",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "cd22317fc48642f7d11e7da718c0d5a634cb88704d65e7b583603d5b03b7c9f5"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The report attributes the thunder remembrance to Abdullah ibn al-Zubayr, consistent with the current source note.",
+      "scopeLimit": "Do not infer a prophetic report or infer exact thunder timing from a contextual graphic.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-47",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "cd22317fc48642f7d11e7da718c0d5a634cb88704d65e7b583603d5b03b7c9f5"
+        }
+      ]
+    },
+    {
+      "id": "separate-count-evidence",
+      "sourceNoteIds": ["separate-count-evidence"],
+      "sourceNoteSha256": ["91417192fb9699550a8eec74052a600d4f950eafdbe6f2b43eefdc7fbc56f48b"],
+      "references": ["https://sunnah.com/muslim:772", "https://sunnah.com/abudawud:874"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-52",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "737956da6f0736b2622ca92442db1bc74b6326c92160ad2b5b9b27b925f93464"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-54",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "77fee335e4317f64e576c16796007d2233ddebb1c5aaf3f298ea6a70ae1948c3"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-56",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "3c555bb5e604f5948dff30ff957fafb6d0fb8cfa2b90ea73dfe7c8626c3a0280"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Current p52/p54/p56 retain the respective short formulas without an independently asserted fixed three. The two displayed reports support these words; their Arabic does not establish three repetitions for each selected formula.",
+      "scopeLimit": "The opening three takbirs in Abu Dawud 874 must not be transferred to every later phrase. This does not deny other independently sourced repetition evidence.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-52",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "4320dcb5e49bf4f2ba1ce46e3dad12647c8d52fc2ec7ca0e36cd0503d86f6ecc"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-54",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "7b1553cb68b5d2b7931b5f5ebb70249792c854c3fc199f18df7d7e49ccbe68a0"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-56",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "3c555bb5e604f5948dff30ff957fafb6d0fb8cfa2b90ea73dfe7c8626c3a0280"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-retain-named-grades",
+      "sourceNoteIds": ["knowledge-retain-named-grades"],
+      "sourceNoteSha256": ["08681e2689aeafef2e1d904b98f1b2549227de43b937e7d412c3941a73825f14"],
+      "references": ["https://sunnah.com/tirmidhi:3599"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-31",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "5507a74e95aedb5d8422218904e6053d8ee685bdaa02a59e29427f26ce23f128"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The p31 selected wording is an excerpt of the displayed report. The current note distinguishes Tirmidhi Hasan gharib from Darussalam Daif.",
+      "scopeLimit": "No unanimous authentication is claimed; the omitted remainder and every other prayer on the page are outside this confirmation.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-31",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "5507a74e95aedb5d8422218904e6053d8ee685bdaa02a59e29427f26ce23f128"
+        }
+      ]
+    },
+    {
+      "id": "safa-intact-muslim-route",
+      "sourceNoteIds": ["safa-intact-muslim-route"],
+      "sourceNoteSha256": ["3197f59cc43861b35c17c9e54e11d939882ca40ddc23f7152dd524823fc897b9"],
+      "references": ["https://sunnah.com/muslim:1218a"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-43",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "aaae7fbab8c90e70dadda11d185faedc7eb73a5794286bf10dba2727e0c062a9"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Current full-Umrah p43 retains the identified Safa formula without inserting the added life/death clause. The reported threefold remembrance with intervening supplication remains distinguished from the compiler explanation.",
+      "scopeLimit": "The detailed final-no-dua explanatory bracket is attributed guidance, not verbatim wording of the inspected primary passage. Its fiqh disposition remains open.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-43",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "aaae7fbab8c90e70dadda11d185faedc7eb73a5794286bf10dba2727e0c062a9"
+        }
+      ]
+    },
+    {
+      "id": "muadh-preserve-singular-route",
+      "sourceNoteIds": ["muadh-preserve-singular-route", "muadh-dhikr-exact-abu-dawud-reference"],
+      "sourceNoteSha256": [
+        "068629c4a5dba508c1bed75e18da888d552f2cf92533672ed71df5055a58c352",
+        "3e74a0d52a2c265f0790f5cdc99d8b67558d9586178b1a0fbca762d5fc6d471f"
+      ],
+      "references": ["https://sunnah.com/abudawud:1522"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-43",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "53edfc2b2493113e1c01b240e0e4ee13b1f6e01588b70447529beef23da55b43"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-57",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "c7092cd833cddf6f2eb691b03e39f04c332c2ee3720718a01e827b7ce86d44d4"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-115",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "4625695e026b177b9ae598275df03539aa9579d43c068cf84a8621effdd153c5"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Current full-Umrah p115 and Al-Mukhtar p43/p57 use the singular help-me formula corresponding to the displayed Muadh report.",
+      "scopeLimit": "The phrase about the end of prayer requires separate jurisprudential interpretation; do not resolve before/after salam from the English translation alone.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-43",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "53edfc2b2493113e1c01b240e0e4ee13b1f6e01588b70447529beef23da55b43"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-57",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "c7092cd833cddf6f2eb691b03e39f04c332c2ee3720718a01e827b7ce86d44d4"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-115",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "7317b04e3e06ca403954f5382210438a848c77c7fce95e687e791877f368af4b"
+        }
+      ]
+    },
+    {
+      "id": "wird-distress-greatness",
+      "sourceNoteIds": ["wird-distress-greatness"],
+      "sourceNoteSha256": ["12702d7462bba5fdafbc2c74e7805502dd64008019ee17ac6c263a5fa8de2ab5"],
+      "references": ["https://sunnah.com/muslim:2730a"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-113",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "58c0d34adbd6424a7ec48c0163b0127373f70dfb2a67141a41fffb63be7e6f67"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-114",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "420ccc6388b4546a33837b78e117cdde1790ed00db46968ce7954e22f4628d55"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Current Wird p113-p114 supplies the selected greatness wording and intact continuation, consistent with Muslim 2730a.",
+      "scopeLimit": "This is a confirmation of an already-applied correction; the other printed collection leg is not independently verified by this one route.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-113",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "58c0d34adbd6424a7ec48c0163b0127373f70dfb2a67141a41fffb63be7e6f67"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-114",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "420ccc6388b4546a33837b78e117cdde1790ed00db46968ce7954e22f4628d55"
+        }
+      ]
+    },
+    {
+      "id": "umrah-virtue-abu-hurayrah",
+      "references": ["https://sunnah.com/bukhari:1773"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-10",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "12a8e6e6c4277f4f6440229034ea28bb342d7fcdc24d5d747b0b6a7fcf634176"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-12",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "1cf78faabae3d19e47238c663a6990af05f4c6cfb5bf8fcf8494a8672b94ae4e"
+        }
+      ],
+      "disposition": "selected-current-quotation-and-attribution-confirmed",
+      "finding": "The selected Umrah/Hajj quotation and Abu Hurayrah attribution agree with the displayed Bukhari route.",
+      "scopeLimit": "Surrounding practical claims, other collection legs and every other page statement are not accepted by this check.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-10",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "77f5cf6477e3086411b8d0d4583e788b9b04df6895c942ed185e5146e60c9363"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-12",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "1cf78faabae3d19e47238c663a6990af05f4c6cfb5bf8fcf8494a8672b94ae4e"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "umrah-virtue-named-grade",
+      "references": ["https://sunnah.com/tirmidhi:810"],
+      "targets": [],
+      "disposition": "source-metadata-comparison-only",
+      "finding": "The displayed Arabic compiler assessment and Darussalam grade are distinct named judgements; retain their attribution.",
+      "scopeLimit": "No current paragraph is marked fully accepted by this metadata comparison.",
+      "independentReview": "not-claimed",
+      "previousTargets": [],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "mukhtar-p17-malformed-tawakkul-diacritics",
+      "references": ["https://sunnah.com/muslim:2717"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-17",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "9ee9229b492b5d492f386b94475474492ec2fd434557b61598eb18af8b43b791"
+        }
+      ],
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction",
+      "finding": "Removed the conflicting vocalization marks using the exact Muslim 2717 excerpt; the reader and all three Arabic PDFs use the correction.",
+      "nodePath": [4, 3, 3],
+      "before": "تَوَكَّلْتَُّ",
+      "proposedAfter": "تَوَكَّلْتُ",
+      "scopeLimit": "This closes the identified correction only. Other statements and variants on the page are not accepted by this disposition; original-source authoring remains archived.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-17",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "bdd90edda90c94acd456961fb788c3583caa366f4223fb0ee8e542741b76c48f"
+        }
+      ],
+      "originalFinding": "Current reader text has conflicting extra combining marks on the final ta of tawakkaltu. The displayed primary Arabic has the normal singular form. The existing normalized complete-primary match does not detect this diacritic defect.",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Removed the conflicting vocalization marks using the exact Muslim 2717 excerpt; the reader and all three Arabic PDFs use the correction.",
+        "arabicCorrectionIds": ["mukhtar-tawakkul-muslim-vocalization"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "mukhtar-english-guidance-alternatives",
+      "references": ["https://sunnah.com/muslim:2725a", "https://sunnah.com/muslim:2725b"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-17",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "eeeec2782a3ae5bc005dcff6bdf75cae13b2ab93bfdc2ae617305a67dd55172c"
+        }
+      ],
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction",
+      "finding": "The English reading and three PDFs show separately quoted alternatives with Muslim 2725a and 2725b.",
+      "before": "O Allah, guide me and direct me aright. O Allah, I ask You for guidance and right direction.",
+      "proposedAfter": "Present the two meanings as separately quoted alternatives with Muslim 2725a and 2725b; do not imply one continuous report.",
+      "scopeLimit": "This closes the identified correction only. Other statements and variants on the page are not accepted by this disposition; original-source authoring remains archived.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-17",
+          "packSha256": "23eb767f32a7e043c01a1dab3cecae33bfb94d3f950789c4e7f7685618643153",
+          "currentUnitTextSha256": "9111cdcf0353f11bc7a317090968bcf7f379338b263a414a78930525623b1f2d"
+        }
+      ],
+      "originalFinding": "The source-English draft presents both guidance forms consecutively inside one quotation, while current Arabic p17 identifies them as alternatives. Under the owner source-priority decision, a corrected English reading must preserve their separate route identities.",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The English reading and three PDFs show separately quoted alternatives with Muslim 2725a and 2725b.",
+        "arabicCorrectionIds": [],
+        "englishCorrectionIds": ["english-guidance-distinct-muslim-forms"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-english-distress-preferred-reading",
+      "references": ["https://sunnah.com/muslim:2730a"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "en",
+          "unitId": "p-113",
+          "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
+          "currentUnitTextSha256": "216618047945c730f01e8249dc0591a890e9cab6d73a8edd4f0fa0a1b8fac22d"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "en",
+          "unitId": "p-114",
+          "packSha256": "8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c",
+          "currentUnitTextSha256": "3763ea60248f75c346a7da5d0f6f7f422af5d3b0e94617775e5b5ece2fee3951"
+        }
+      ],
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction",
+      "finding": "The English reading uses the Great and retains the p114 continuation, matching the selected Muslim 2730a reading.",
+      "before": "the All-Knowing, the Forbearing",
+      "proposedAfter": "Use the Great, the Forbearing in a separately identified corrected English reading; preserve the original-source edition and p114 continuation.",
+      "scopeLimit": "This closes the identified correction only. Other statements and variants on the page are not accepted by this disposition; original-source authoring remains archived.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "en",
+          "unitId": "p-113",
+          "packSha256": "9d305edb45b5780796b24607787d60499b2b5af9e335add7d2b6b3f3cb69b2d5",
+          "currentUnitTextSha256": "0506d244aff4ae91190204aad5b12bede0b3dc04560c3efcc29792f4b308c7f3"
+        }
+      ],
+      "originalFinding": "The source-English draft retains All-Knowing from the printed original. The corrected Arabic reader and the identified Muslim route use greatness. This is an unresolved corrected-reading parity issue, not evidence that the source-faithful archival translation failed to follow its original.",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The English reading uses the Great and retains the p114 continuation, matching the selected Muslim 2730a reading.",
+        "arabicCorrectionIds": [],
+        "englishCorrectionIds": ["english-wird-distress-greatness"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-wird-an-nabawi",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "bfff586c1a3598925444ffc63a315179b07ad2d67bd34c65ab0a1f0b8f3d685e"
+          },
+          {
+            "resourceId": "al-wird-an-nabawi",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "56e596268cf8f106c8b4cdee22b3c1a9d8fe532960b241dfab032b5a01131c27"
+          },
+          {
+            "resourceId": "al-wird-an-nabawi",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "bf92101e3c93ea7d84c4a0b675640b743ea4bde90ce317a4e2ab2a6eeb850565"
+          }
+        ]
+      },
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "umrah-english-safa-preferred-reading",
+      "references": ["https://sunnah.com/muslim:1218a"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-43",
+          "packSha256": "f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25",
+          "currentUnitTextSha256": "0082508336534954d8bf48249e29358e9f988623d0f470d0a9c15fe3b7bf6374"
+        }
+      ],
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction",
+      "finding": "The English Safa quotation follows the selected Muslim 1218a formula; preceding praise guidance remains separate.",
+      "before": "He gives life and causes death, and He has power over all things.",
+      "proposedAfter": "Translate the exact selected corrected Arabic formula, keeping preceding compiler guidance and the primary quotation separate; do not describe this as unchanged source translation.",
+      "scopeLimit": "This closes the identified correction only. Other statements and variants on the page are not accepted by this disposition; original-source authoring remains archived.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-43",
+          "packSha256": "f2bc02926ae33f4620bfa9cb66309e8fd5fccf010e1fffb41a4f95753b997bfd",
+          "currentUnitTextSha256": "d1e7bc8930bb89c0ee56bbc33ad77e105d1199578cfcf860f24463bad710a5c9"
+        }
+      ],
+      "originalFinding": "The source-English draft retains the source book life/death addition and a prefixed greatness formula inside its quoted Safa text. Current corrected Arabic uses the identified Muslim formula. A preferred English reading must match that selected Arabic rather than silently combine forms.",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The English Safa quotation follows the selected Muslim 1218a formula; preceding praise guidance remains separate.",
+        "arabicCorrectionIds": [],
+        "englishCorrectionIds": ["english-safa-intact-muslim-form"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "fe56796ee93ce5ac9846815d1a50c3f4e228d9988d382a18ba27ac971ddcd8cd"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "02e9d2d7d2131f31278974dfe0490299b824c6a4fd79e16c8726e25506367693"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "bf432f02235aecc1f4399ede4c6ba74cca30d03ba50da90b2de9f4b56dc50dda"
+          }
+        ]
+      },
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "umrah-english-muadh-singular-parity",
+      "references": ["https://sunnah.com/abudawud:1522"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-115",
+          "packSha256": "f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25",
+          "currentUnitTextSha256": "d2444b26d40f5959bb20ad7bd9209010e49b1ce4194149a0a8df54d53e5d6198"
+        }
+      ],
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction",
+      "finding": "The English Muadh supplication uses help me, matching Abu Dawud 1522 and corrected Arabic.",
+      "before": "O Allah, help us to remember You, thank You and worship You well.",
+      "proposedAfter": "Use help me / remember You / thank You / worship You well for the selected singular route. Before/after salam interpretation remains a separate attributed fiqh issue.",
+      "scopeLimit": "This closes the identified correction only. Other statements and variants on the page are not accepted by this disposition; original-source authoring remains archived.",
+      "independentReview": "not-claimed",
+      "previousTargets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-115",
+          "packSha256": "f2bc02926ae33f4620bfa9cb66309e8fd5fccf010e1fffb41a4f95753b997bfd",
+          "currentUnitTextSha256": "254f12a64caf42960a29771969baf1a04d3fce887d7ab995fed6bdd20e05de67"
+        }
+      ],
+      "originalFinding": "The source-English draft retains help us from the original adaptation, while the corrected Arabic reading and identified Muadh report are singular. Corrected English publication needs the singular selected meaning; the source-faithful archival edition remains distinct.",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The English Muadh supplication uses help me, matching Abu Dawud 1522 and corrected Arabic.",
+        "arabicCorrectionIds": [],
+        "englishCorrectionIds": ["english-muadh-singular-reading"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "fe56796ee93ce5ac9846815d1a50c3f4e228d9988d382a18ba27ac971ddcd8cd"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "02e9d2d7d2131f31278974dfe0490299b824c6a4fd79e16c8726e25506367693"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "bf432f02235aecc1f4399ede4c6ba74cca30d03ba50da90b2de9f4b56dc50dda"
+          }
+        ]
+      },
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p16",
+      "comparison": "exact-archived-primary-Arabic-including-vocalization",
+      "references": ["https://sunnah.com/bukhari:844"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-16",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "e6bef2fd9094dc8f13972c068ca8ef8b159957ecfdbca65c55c7e32c611fcd47"
+        }
+      ],
+      "finding": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+      "before": "لِمَا مَنَعْتَُّ، وَلَا يَنْفَعُ",
+      "proposedAfter": "لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ",
+      "scopeLimit": "Only the exact identified quotation span; surrounding text is preserved.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["mukhtar-primary-vocalization-p16"],
+      "sourceNoteSha256": ["9881aff9770547d43d29d1f277c4b6ba85278424be5c011231dd3b3c3fd9447d"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+        "arabicCorrectionIds": ["mukhtar-primary-vocalization-p16"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p19",
+      "comparison": "exact-archived-primary-Arabic-including-vocalization",
+      "references": ["https://sunnah.com/muslim:2720"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-19",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "b896593365f4dea6c5195ee140390ab9b43e865c34ef58be1107e7a33d2790f9"
+        }
+      ],
+      "finding": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+      "before": "رَاحَةًٍّ لِي مِنْ كُلِّ شَر",
+      "proposedAfter": "رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
+      "scopeLimit": "Only the exact identified quotation span; surrounding text is preserved.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["mukhtar-primary-vocalization-p19"],
+      "sourceNoteSha256": ["1dc87fe2336b0f9d9dc52a00320e526a15268deaf37723cf47ef3f24a1d57cbf"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+        "arabicCorrectionIds": ["mukhtar-primary-vocalization-p19"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p28",
+      "comparison": "exact-archived-primary-Arabic-including-vocalization",
+      "references": ["https://sunnah.com/abudawud:1551"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-28",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "b5751adb9a6317a7a65726a3f5d6cfa07db2cb35874469dc7a8aa1c57afe2e9b"
+        }
+      ],
+      "finding": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+      "before": "سَمْعِي، وَمِنِّْ شَرِّ بَصَرِي",
+      "proposedAfter": "سَمْعِي وَمِنْ شَرِّ بَصَرِي",
+      "scopeLimit": "Only the exact identified quotation span; surrounding text is preserved.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["mukhtar-primary-vocalization-p28"],
+      "sourceNoteSha256": ["56fe7496b5db19c720f65a86dc289973eda07699ea2ebec8d6287edf2e7780cd"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+        "arabicCorrectionIds": ["mukhtar-primary-vocalization-p28"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p41",
+      "comparison": "exact-archived-primary-Arabic-including-vocalization",
+      "references": ["https://sunnah.com/muslim:2722"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-41",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "a62b9e3557d3cc6d505862404ab19f8b57611888db7caa28fc3d0d78ae1685d4"
+        }
+      ],
+      "finding": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+      "before": "وَالْكَسَلِ، وَالْجُبْنَِّ وَالْبُخْلِ",
+      "proposedAfter": "وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ",
+      "scopeLimit": "Only the exact identified quotation span; surrounding text is preserved.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["mukhtar-primary-vocalization-p41"],
+      "sourceNoteSha256": ["04b29fe3ef6acfe228a5cd6d9c11c8cc78af7f851f00ae4042a986579c64a5d5"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+        "arabicCorrectionIds": ["mukhtar-primary-vocalization-p41"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p48",
+      "comparison": "exact-archived-primary-Arabic-including-vocalization",
+      "references": ["https://sunnah.com/muslim:598a"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-48",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "896f7fa5f06cb03a2138af05e7fcbf5ce3b2faab17ba779956aae44028a95704"
+        }
+      ],
+      "finding": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+      "before": "كَمَا بَاعَدْتََّ بَيْنَ الْمَشْرِقِ",
+      "proposedAfter": "كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ",
+      "scopeLimit": "Only the exact identified quotation span; surrounding text is preserved.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["mukhtar-primary-vocalization-p48"],
+      "sourceNoteSha256": ["e33074740fc9373c6570b0c32f7ea03ad8a72406315c8160f525e23d15226d96"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+        "arabicCorrectionIds": ["mukhtar-primary-vocalization-p48"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "mukhtar-primary-vocalization-p49",
+      "comparison": "exact-archived-primary-Arabic-including-vocalization",
+      "references": ["https://sunnah.com/muslim:771"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-49",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "8dd249e8173f4abd621b4ab359845f854f93a0c2a277bdb3f57afb1835ecc40e"
+        }
+      ],
+      "finding": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+      "before": "وَاهْدِنِي لأَِحْسَنِ الْأَخْلَاقِ، لَا يَهْدِي لأَِحْسَنِهَا إِلَّا أَنْتَ",
+      "proposedAfter": "وَاهْدِنِي لأَحْسَنِ الأَخْلاَقِ لاَ يَهْدِي لأَحْسَنِهَا إِلاَّ أَنْتَ",
+      "scopeLimit": "Only the exact identified quotation span; surrounding text is preserved.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["mukhtar-primary-vocalization-p49"],
+      "sourceNoteSha256": ["b88a38e630553dc17682bff58bd41523d76bb8b91b7d70e84812a9e6360b0210"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected conflicting vowel marks in this identified excerpt following the cited report, preserving the rest of the paragraph.",
+        "arabicCorrectionIds": ["mukhtar-primary-vocalization-p49"],
+        "englishCorrectionIds": [],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "night-waking-sequence-context",
+      "comparison": "direct-primary-display-wording-attribution-and-count",
+      "references": [
+        "https://sunnah.com/nasai:1617",
+        "https://sunnah.com/nasai:5535",
+        "https://sunnah.com/abudawud:5085"
+      ],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-45",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "dd99393f1e6fd10f4b206388188439c20e2cf256b1f73a32df8e39750a4f1ac6"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-51",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "52633adeee250a6de34819c183362212b618a9c3fcbc3e146b7a2d8983b78dc3"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-52",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "737956da6f0736b2622ca92442db1bc74b6326c92160ad2b5b9b27b925f93464"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-45",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-52",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "1692605510a47e0b8783539bf77f25f1a9174e0da25c10d42be826eef69a041d"
+        }
+      ],
+      "finding": "The original supplication is supported by an-Nasai 1617/5535. Corrected the derived attribution and distinguished Abu Dawud 5085 as another route. Ten repetitions of the final prayer are not prescribed by the selected Nasai route.",
+      "scopeLimit": "Only the specified route and source note; no new global count or grading judgement.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["night-waking-sequence-context"],
+      "sourceNoteSha256": ["8ec0d8d2530f854113790e3a25b31a62653a1077984b0a924fd7900a325eadc6"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The original supplication is supported by an-Nasai 1617/5535. Corrected the derived attribution and distinguished Abu Dawud 5085 as another route. Ten repetitions of the final prayer are not prescribed by the selected Nasai route. Quotation boundaries now close each route separately, leaving the narrator’s refuge description outside the recited words; every word, vowel and number is preserved.",
+        "arabicCorrectionIds": [
+          "night-waking-sequence-context/citation",
+          "night-waking-sequence-second/citation",
+          "night-waking-quotation-boundaries"
+        ],
+        "englishCorrectionIds": ["english-mukhtar-45-155", "english-mukhtar-52-174"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "night-opening-exact-abu-dawud-reference",
+      "comparison": "direct-primary-display-wording-attribution-and-count",
+      "references": ["https://sunnah.com/abudawud:874"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-51",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "52633adeee250a6de34819c183362212b618a9c3fcbc3e146b7a2d8983b78dc3"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-51",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "aee0a4243eaaf01173a4f26b33ba964b2d2236fe770195929938d32973efeced"
+        }
+      ],
+      "finding": "Identified Abu Dawud 874 for the night-opening excerpt; its three takbirs are explained separately.",
+      "scopeLimit": "Only the specified route and source note; no new global count or grading judgement.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["night-opening-exact-abu-dawud-reference"],
+      "sourceNoteSha256": ["fd0a7655125020fb90148fcc98ff13269bbe73009b07e97a7a0ae820342f0c97"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Identified Abu Dawud 874 for the night-opening excerpt; its three takbirs are explained separately.",
+        "arabicCorrectionIds": ["night-opening-exact-abu-dawud-reference/citation"],
+        "englishCorrectionIds": ["english-mukhtar-51-173"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "rising-praise-exact-abu-dawud-reference",
+      "comparison": "direct-primary-display-wording-attribution-and-count",
+      "references": ["https://sunnah.com/abudawud:874"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-54",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "77fee335e4317f64e576c16796007d2233ddebb1c5aaf3f298ea6a70ae1948c3"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-54",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "a20211a3ffb909f0c0fe668eed8848e926e9144738fba4bac2d5f259de9084d2"
+        }
+      ],
+      "finding": "Identified Abu Dawud 874 for praise after bowing without inventing a fixed count.",
+      "scopeLimit": "Only the specified route and source note; no new global count or grading judgement.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["rising-praise-exact-abu-dawud-reference"],
+      "sourceNoteSha256": ["5809643be28f0d00af546c03b34b288add7ca74f51952ccc6e900d8e14e3472e"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Identified Abu Dawud 874 for praise after bowing without inventing a fixed count.",
+        "arabicCorrectionIds": ["rising-praise-exact-abu-dawud-reference/citation"],
+        "englishCorrectionIds": ["english-mukhtar-54-185"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "umrah-guidance-distinct-muslim-forms",
+      "comparison": "direct-primary-display-and-exact-separate-source-spans",
+      "references": ["https://sunnah.com/muslim:2725a", "https://sunnah.com/muslim:2725b"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-107",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "6010da8373496e19d0a637b1226fd777b8abfdc76e91649bab9fe20328578ec7"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-107",
+          "packSha256": "f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25",
+          "currentUnitTextSha256": "c346690d6c96e3ebb0c87f8462a73a45021d316f153e0536f54f8017f9fc3c61"
+        }
+      ],
+      "finding": "The Umrah appendix now presents the two forms as alternatives, each following its own route in Muslim 2725a and 2725b. They are not one continuous quotation.",
+      "before": "«اللهم اهدني، وسددني، اللهم إني أسألك الهدى والسداد».",
+      "proposedAfter": "«اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي»؛ أو: «اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ».",
+      "scopeLimit": "The two formulas and their separation only; other appendix supplications require their own route dispositions.",
+      "independentReview": "not-claimed",
+      "sourceNoteIds": ["umrah-guidance-distinct-muslim-forms"],
+      "sourceNoteSha256": ["172912f1e6fa47932bceec943dce9e0ef80c70a417c5624de86b0805945c114b"],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The Umrah appendix now presents the two forms as alternatives, each following its own route in Muslim 2725a and 2725b. They are not one continuous quotation.",
+        "arabicCorrectionIds": ["umrah-guidance-distinct-muslim-forms"],
+        "englishCorrectionIds": ["english-umrah-guidance-distinct-muslim-forms"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "09ee13cadbb473bce1fd06d3ca1abf36cfbe07907b829cb8cf9670468000446e"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "2972b7bd1b5d124deae9ce9f353a1fdbeb91724a0b3020e9a38027b95b44eeb2"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "9fd3650783758e46b2b3dd127135b0108bb123c1907f480a9e5a9cf87140915d"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "fe56796ee93ce5ac9846815d1a50c3f4e228d9988d382a18ba27ac971ddcd8cd"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "02e9d2d7d2131f31278974dfe0490299b824c6a4fd79e16c8726e25506367693"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "bf432f02235aecc1f4399ede4c6ba74cca30d03ba50da90b2de9f4b56dc50dda"
+          }
+        ]
+      },
+      "disposition": "resolved-source-bound-reader-and-saved-pdf-correction"
+    },
+    {
+      "id": "wird-light-muslim-763l",
+      "references": ["https://sunnah.com/muslim:763l"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-60",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "f4d5fe76a4e5e7fd752352b83b310f3b91d354ae148ec3cd8d1c7a282e71ba31"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The complete selected light supplication, including the tongue and the final request for light, is in Muslim 763l. Its setting is going out to prayer.",
+      "scopeLimit": "This route is retained intact; other Muslim 763 wordings are not substituted or merged.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "muslim:763l",
+          "arabicSha256": "ccfa2dde2c55a5c0034cb1f9db437eb1b2400f71323e98672f4e1d76c22e148c"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "umrah-light-muslim-763j",
+      "references": ["https://sunnah.com/muslim:763j"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "594f2580bfc8b3dd58c86e13483356075a3072fa898fdec6e32dbc9e5eb1226f"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The appendix light supplication follows Muslim 763j, including the self and the concluding request to increase light.",
+      "scopeLimit": "The compiler reports twelve remembered clauses. No further clauses are inferred from the report of nineteen.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "muslim:763j",
+          "arabicSha256": "5f5269a826f67337b9517e7b25a1fb39ce6210254723ef6241dc8bc0cc023646"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-bedtime-bukhari-ghafr",
+      "references": ["https://sunnah.com/bukhari:7393"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-37",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "59741c4bcf5d3388b4441a6348926383d5b7eaa4f069872a89aedacc7e7152e8"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-38",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "94960d93e2bce61d5cb1cd214ea12a395cbee2e088b5bc162d38bf202ff0677f"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Bukhari 7393 supports three dustings of the bedding and the ending asking forgiveness if the soul is retained.",
+      "scopeLimit": "Bukhari 6320 has the distinct mercy wording. Neither authentic ending is corrected to the other.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:7393",
+          "arabicSha256": "0c0a0ca461580cfa9a39e3dfff8fe293d5708dee354aa8c47ce0d21a8f1027a7"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-bedtime-counts-bukhari",
+      "references": ["https://sunnah.com/bukhari:5361"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-39",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "24d01cd344ca26767d41820ab179f23abdc2e9d97e3ef73e3da5ea9e3e8bdc19"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The Ali and Fatimah bedtime narration prescribes 33 tasbih, 33 tahmid and 34 takbir and describes this as better than a servant.",
+      "scopeLimit": "The numbers are bedtime instructions in this route; do not transfer other prayer counts into it.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:5361",
+          "arabicSha256": "ce72c04af86f925255bf6f225c049f19097a1018a51bfa45585d3a2e649b6d82"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-morning-evening-adab-1199",
+      "references": ["https://sunnah.com/adab:1199", "https://sunnah.com/tirmidhi:3391"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-19",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "db405dec5582dd4ed6e7978ef9d7eb22a52598199238c343d32baa312d27adb3"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-20",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "d08f6043aaa5313e10b587ef98450b445d0f7d64118b58e6a660337dcb2ecbc3"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The selected morning nushur/evening masir supplications are supported by Adab 1199. Tirmidhi 3391 has the reversed endings in a different route; the compiler already discloses the difference.",
+      "scopeLimit": "The introductory narration is summarized by the compiler; the selected dua wording is not rejected because another route differs.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "adab:1199",
+          "arabicSha256": "57d01133a842d948473f9e9730a3428e9e770ef8e562452051c86d94456fa545"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "tirmidhi:3391",
+          "arabicSha256": "8b23be743783ff34f7ebbacf0142b108a33b343048b0d603b1d01f8702d4464d"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-paradise-planting-named-grades",
+      "references": ["https://sunnah.com/tirmidhi:3462"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-6",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "34482e9eb062c2db8e2e10ded747dfa3c7a98f2e5734648e213db3dd4833767b"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The Ibrahim narration and four planting formulas occur in Tirmidhi 3462. At-Tirmidhi calls it hasan gharib; the displayed Darussalam judgment is daif.",
+      "scopeLimit": "Retain attribution of each judgment. The compiler explicitly cites At-Tirmidhi; grading disagreement does not prove a transcription error or consensus.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "tirmidhi:3462",
+          "arabicSha256": "0d92cf708ff3032c73aa8099f1b0a21527d590f6500f50990c0164e8e604ace8"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-best-deeds-narrator-context",
+      "references": ["https://sunnah.com/tirmidhi:3377"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-14",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "25ce523cc7148db4558e5804ba268c20a4a9e3a88d8df2271ae462adc91cdb31"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Tirmidhi 3377 supports the question about the best deeds. The Muadh remark follows separately, and the compiler discusses the route reported without Abu al-Darda.",
+      "scopeLimit": "Muadh’s following remark is not silently made part of the prophetic question; the displayed Darussalam grade is hasan.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "tirmidhi:3377",
+          "arabicSha256": "81ca08581b51b96ac62f06691e46e24eb34a54c1095826d0042d28d796cb3abd"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-meal-bukhari-5459",
+      "references": ["https://sunnah.com/bukhari:5459"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-102",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "ca71bb9324347a214ff2e3e9e2029010f07cbbd23f4392bb7889d26fafc5dd3b"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Both selected meal-praise forms are in Bukhari 5459, including the second ending without anhu.",
+      "scopeLimit": "Do not insert anhu from the distinct Bukhari 5458 reading to standardize authentic variants.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:5459",
+          "arabicSha256": "1a860ec1c216dce9d70c5b397bf287be58913377754b817722babc0d67b75960"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-ruqyah-bukhari-routes",
+      "references": ["https://sunnah.com/bukhari:5744", "https://sunnah.com/bukhari:5745"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-115",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "409fe2e7c4ee83dd77c347c516af69fe8457a2d1270fc1592912d1fe127b18ee"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The Urwah route supports Wipe away the suffering and the Amrah route supports the earth/saliva supplication. They are distinct narrations from Aishah.",
+      "scopeLimit": "This checks these two quoted prayers and their transmitters, not medical efficacy claims or every gloss on this page.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:5744",
+          "arabicSha256": "b9c615b424817031813cbde48398ff4cfa3c0ef77f0ed87a60c7e30fda3a97ff"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:5745",
+          "arabicSha256": "b63d8ca489b1489972608a24381e52842f2b94dff4e4e66c0aadc7e4015f439c"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-funeral-muslim-963",
+      "references": ["https://sunnah.com/muslim:963a"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-128",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "efe4eac41fbd0e03384334498382664b838123c6b535964f4dd84310145a5ef3"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "The Awf ibn Malik funeral prayer is supported by Muslim 963a, including the concluding alternative grave or Fire and his wish to have been that deceased person.",
+      "scopeLimit": "Keep the source alternative as reported; it is not a prescribed repetition count or a conflated ending.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "muslim:963a",
+          "arabicSha256": "7b162a438c228f2724fa5000dfc4430c899ad21d5b6564ecf7f91bd577a1431e"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-graves-muslim-974-routes",
+      "references": ["https://sunnah.com/muslim:974a", "https://sunnah.com/muslim:974b"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-131",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "c3f542309817b046776059ea0080f6c4936209eb67dc43a2300f51a938759167"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-132",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "8e3b763ae481c6801de79a329e3128af00e95dc295afc9896e89822ad3c5f32b"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Muslim 974b supports Gabriel’s instruction and the taught greeting to Aishah. Muslim 974a supports the separate greeting beginning with dar qawm muminin.",
+      "scopeLimit": "The 974a excerpt omits its final specific prayer for Baqi; it is an excerpt, not evidence that the source lacks that conclusion.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "muslim:974a",
+          "arabicSha256": "75939b21364611d34a2208aed9cbd9fad4168b20e2934718dbf4b23a3438de03"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "muslim:974b",
+          "arabicSha256": "1ff5225c79dd24feff2d5d17a1afd677acb9d7a8f9ca20e13a0fb8c0ee9a0b23"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-adhan-wasilah-primary-context",
+      "references": ["https://sunnah.com/muslim:384", "https://sunnah.com/bukhari:614"],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-64",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "45b1601b2928b2729dfbd585737dbd72c7a2bf7b11683757c07fedb6356d04ac"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-65",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "49eb6409a426296b157c38dddfb09a40e637791847cbfe4a9943ab1573997345"
+        },
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-67",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "2dde059da1359bc0ad8eb8dd976983a242aaae9025ec716fdd5143c48871048b"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Muslim 384 orders response to the caller, blessing the Prophet and asking for wasilah; Bukhari 614 supports the quoted call-to-prayer supplication and stated intercession.",
+      "scopeLimit": "These numbered routes do not include an added innaka la tukhlif al-miad clause. Only their printed quotations are confirmed.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "muslim:384",
+          "arabicSha256": "3720d24f6430a5752cc0c6e22f9bee1f341b2636b8e3d7e9a321ff33f7e582a4"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:614",
+          "arabicSha256": "f7750b096ebd2d58e2324e7c8501ccc9f5cc15e1449a2b746cef1fa9ecf477ce"
+        }
+      ],
+      "sourceNoteSha256": []
+    },
+    {
+      "id": "wird-post-prayer-distinct-counts",
+      "references": [
+        "https://sunnah.com/tirmidhi:3413",
+        "https://sunnah.com/nasai:1348",
+        "https://sunnah.com/bukhari:6329"
+      ],
+      "targets": [
+        {
+          "resourceId": "al-wird-an-nabawi",
+          "language": "ar",
+          "unitId": "p-96",
+          "packSha256": "8fa35c0e5884187a92f644a55f7588f993aaa7e486de30e8b9fdafb60f0d4cbb",
+          "currentUnitTextSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6"
+        }
+      ],
+      "disposition": "selected-current-reading-or-attribution-confirmed",
+      "finding": "Tirmidhi 3413 supports the approved alternative of 25 each including tahlil. Nasai 1348 supports ten each of tasbih/tahmid/takbir after the five prayers and separately 33/33/34 at bedtime.",
+      "scopeLimit": "These are explanatory count summaries, not continuous literal quotations. The remaining jointly printed collection attributions are not accepted by inference.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-numbered-primary-display-read-2026-12-02",
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "tirmidhi:3413",
+          "arabicSha256": "d92ca2e40819893a541002d2cdea0afd473e09b0f0d69d12609cf6cdc2c17be7"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "nasai:1348",
+          "arabicSha256": "9910ecc1d1960dbb8ae3f2bd0e6da2b87ac3cd9d867cd5130333d7277c39a01e"
+        },
+        {
+          "id": "bukhari:6329",
+          "file": "docs/learning/audit/wird-review-continuation-sources-2026-12-02.json",
+          "url": "https://sunnah.com/bukhari:6329",
+          "arabicSha256": "aa69ce2827392510edd70246c82882155fe7829ecfa62b7845416871d04569cb"
+        }
+      ],
+      "sourceNoteSha256": [],
+      "comparison": "undefined Current p96 explicitly attributes the separate tenfold form to Bukhari6329, retained as a distinct alternative to Muslim595a–b; the 2026-12-03 bilingual pass records this clarification."
+    },
+    {
+      "id": "fear-ruler-ibn-abbas-attribution-continuation-review",
+      "sourceNoteIds": ["fear-ruler-ibn-abbas-attribution"],
+      "sourceNoteSha256": ["ec55fc4ff7bc71d6cd1ba222aa5014ec55b6af6c94b372fbe87c3f189206c273"],
+      "references": ["https://sunnah.com/adab:708"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-29",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "b8a703381a6886eed6773d4d05cb27c565668367828a609c983deac78926a3e0"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-30",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "65208a5bb2c8e9c6448e41cc735ec4873c5c7d84dea0b7efa66a26a77042d247"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-30",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "88de7eabacaba8724f73256c9511e1be4dde18b05f26dab6639452c16e33b02e"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "Corrected the identified vowel against the archived numbered primary source; the Ibn Abbas continuation also loses a stray quotation mark where applicable.",
+      "scopeLimit": "This exact occurrence and its cited route only. Original facsimiles and source-faithful translation authoring remain archived.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "archived-numbered-primary-Arabic-compared-2026-12-02",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected the identified vowel against the archived numbered primary source; the Ibn Abbas continuation also loses a stray quotation mark where applicable.",
+        "arabicCorrectionIds": ["mukhtar-seven-heavens-vocalization", "ibn-abbas-stray-quotation-mark"],
+        "englishCorrectionIds": ["english-mukhtar-30-92"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "adab:708",
+          "arabicSha256": "df3f1d27834a5dcdab0a9c965a96dd0515a48cedd995346085b988614113a343"
+        }
+      ]
+    },
+    {
+      "id": "poverty-exact-abu-dawud-reference-continuation-review",
+      "sourceNoteIds": ["poverty-exact-abu-dawud-reference"],
+      "sourceNoteSha256": ["2130565c687206320267c2f9aed5b05531d277d0545bee9ca1877bd8ea33e1ce"],
+      "references": ["https://sunnah.com/abudawud:1544"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-45",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "dd99393f1e6fd10f4b206388188439c20e2cf256b1f73a32df8e39750a4f1ac6"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-45",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "Corrected the identified vowel against the archived numbered primary source; the Ibn Abbas continuation also loses a stray quotation mark where applicable.",
+      "scopeLimit": "This exact occurrence and its cited route only. Original facsimiles and source-faithful translation authoring remain archived.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "archived-numbered-primary-Arabic-compared-2026-12-02",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected the identified vowel against the archived numbered primary source; the Ibn Abbas continuation also loses a stray quotation mark where applicable.",
+        "arabicCorrectionIds": ["mukhtar-poverty-inni-vocalization"],
+        "englishCorrectionIds": ["english-mukhtar-45-156"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "abudawud:1544",
+          "arabicSha256": "fb6323283b326b8433130795aa2bf4839baea0e089a801181c6698f11acc2658"
+        }
+      ]
+    },
+    {
+      "id": "mukhtar-guidance-connecting-vowel-continuation-review",
+      "sourceNoteIds": ["mukhtar-guidance-connecting-vowel"],
+      "sourceNoteSha256": ["a5bf8019f23114b063508fa2feb469e23aa7b9058755ba0c556379bcacf3aea4"],
+      "references": ["https://sunnah.com/tirmidhi:3551"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-35",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "ed477f42606f2192b9276448769845bb254e7a6771f9018147b7a922a2064707"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-35",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "54a1703b5c93b0421c33370ecf39ed420c92090362b8cda8f3063c03131fa281"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "Uses the connecting vowel in Tirmidhi 3551; the pause form is not described as a changed narration word.",
+      "scopeLimit": "This exact occurrence and its cited route only. Original facsimiles and source-faithful translation authoring remain archived.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "archived-numbered-primary-Arabic-compared-2026-12-02",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Uses the connecting vowel in Tirmidhi 3551; the pause form is not described as a changed narration word.",
+        "arabicCorrectionIds": ["mukhtar-guidance-connecting-vowel"],
+        "englishCorrectionIds": ["english-mukhtar-guidance-connecting-vowel"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "id": "tirmidhi:3551",
+          "arabicSha256": "26d846db834b6275ca639a87205fc3fbde7e84a125d825fe4d05a162d6f63085"
+        }
+      ]
+    },
+    {
+      "id": "mukhtar-greatest-name-exact-tirmidhi-reference-continuation-review",
+      "sourceNoteIds": ["mukhtar-greatest-name-exact-tirmidhi-reference"],
+      "sourceNoteSha256": ["a5464c95d22e41590bd8bb3ffa9bdd02c32210019bd51cd4156e827c8600e99e"],
+      "references": ["https://sunnah.com/tirmidhi:3475", "https://sunnah.com/abudawud:1493"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-10",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "a62ece837ef5d7f429e5e43b6d4c64d185918c2ef36ad992c71377ec0d934844"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-10",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "8fd2b31887e6073efe47f552d86f3853ad3f222cd35d6de0f6ce393edb1e124c"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "The displayed words are supported by the exact Tirmidhi route; the former Abu Dawud-only citation described a different wording.",
+      "scopeLimit": "This exact occurrence and its cited route only. Original facsimiles and source-faithful translation authoring remain archived.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "archived-numbered-primary-Arabic-compared-2026-12-02",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The displayed words are supported by the exact Tirmidhi route; the former Abu Dawud-only citation described a different wording.",
+        "arabicCorrectionIds": ["mukhtar-greatest-name-exact-tirmidhi-reference/citation"],
+        "englishCorrectionIds": ["english-mukhtar-greatest-name-exact-tirmidhi-reference"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "id": "tirmidhi:3475",
+          "arabicSha256": "c1b19d1782c1e674e2f36327b66b4b0b52aab7af5b7cf11bfa258756321c792e"
+        },
+        {
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "id": "abudawud:1493",
+          "arabicSha256": "0c87d0260a3e2de6fe898339a0902edeedfffaf250bd428994d0f4ed16f4014f"
+        }
+      ]
+    },
+    {
+      "id": "mukhtar-repentance-ghafur-exact-tirmidhi-reference-continuation-review",
+      "sourceNoteIds": ["mukhtar-repentance-ghafur-exact-tirmidhi-reference"],
+      "sourceNoteSha256": ["3b810af822ee09d080100894e3b8c01d6816bb6353989661885a082330934cdc"],
+      "references": ["https://sunnah.com/tirmidhi:3434", "https://sunnah.com/abudawud:1516"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-14",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "7114412b04dcfaf435af1fc676987ce04738af7c3b441fd67b1c8a946ad6c133"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-14",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "0e13b6b6bdb38905e6023c2f91d2ac71391acadd8a69c21e2bb7cc537db3a8de"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "The displayed words are supported by the exact Tirmidhi route; the former Abu Dawud-only citation described a different wording.",
+      "scopeLimit": "This exact occurrence and its cited route only. Original facsimiles and source-faithful translation authoring remain archived.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "archived-numbered-primary-Arabic-compared-2026-12-02",
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "The displayed words are supported by the exact Tirmidhi route; the former Abu Dawud-only citation described a different wording.",
+        "arabicCorrectionIds": ["mukhtar-repentance-ghafur-exact-tirmidhi-reference/citation"],
+        "englishCorrectionIds": ["english-mukhtar-repentance-ghafur-exact-tirmidhi-reference"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "id": "tirmidhi:3434",
+          "arabicSha256": "c480685ba1b276bfc6d17cc1d78e8e2a079e07cd1b2063f51177c8d5da33a490"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "abudawud:1516",
+          "arabicSha256": "600961567347cc5e44a3d583acb51409ed3d28f0290204f68535e2ac6175d144"
+        }
+      ]
+    },
+    {
+      "id": "umrah-beard-consensus-attribution",
+      "sourceNoteIds": ["umrah-beard-consensus-attribution"],
+      "sourceNoteSha256": ["e01559b0ae0eb4b2cbd2d6b270a15625c0e3a9e053d41f9fc083668df368d675"],
+      "references": [
+        "https://sunnah.com/bukhari:5892",
+        "https://www.islamweb.net/ar/library/content/20/10335/%D9%81%D8%B5%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D9%82%D8%A9",
+        "https://sunnah.com/abudawud:4031"
+      ],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-123",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "c8fe5fcbe5acf5e45196c2c55ea52e492a671902c564c5726b63f8c7f9e604e3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-123",
+          "packSha256": "f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25",
+          "currentUnitTextSha256": "b50e4215de88d0c84e4f362bfcf817c7e8dcb3907f6064b5263adcef1e609354"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "Bukhari 5892 establishes the command to leave the beard. The four-school consensus assertion is qualified because Ibn Qasim’s commentary records disapproval attributed to the two shaykhs, Ibn al-Rifah’s objection and other prohibiting views. This does not negate the authentic hadith or establish a new consensus. The original universal historical claim has no identified reference.",
+      "scopeLimit": "The unsupported universal assertions are qualified using specific counterevidence. This is not a complete comparative fiqh chapter or a change to application audio policy.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "mixed-direct-displays-and-archived-primary-comparison-2026-12-02",
+      "directReferences": [
+        "https://sunnah.com/bukhari:5892",
+        "https://www.islamweb.net/ar/library/content/20/10335/%D9%81%D8%B5%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D9%82%D8%A9"
+      ],
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:5892",
+          "arabicSha256": "f5d5b98c7529dd232cd7cc24763eca8e69d17e6fe0a467df294b6758ff2cdb3b"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "tuhfa:9-376",
+          "arabicSha256": "093bc94610f191a2939687fa78384707a36e2d8d1f1757d8813b694027afb813"
+        },
+        {
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "id": "abudawud:4031",
+          "arabicSha256": "4de575aa2a3647c54d57779b3381d072e82b39e9028e5fec65d451965ca9a42c"
+        }
+      ],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Bukhari 5892 establishes the command to leave the beard. The four-school consensus assertion is qualified because Ibn Qasim’s commentary records disapproval attributed to the two shaykhs, Ibn al-Rifah’s objection and other prohibiting views. This does not negate the authentic hadith or establish a new consensus. The original universal historical claim has no identified reference.",
+        "arabicCorrectionIds": ["umrah-beard-consensus-attribution/citation"],
+        "englishCorrectionIds": ["english-umrah-beard-consensus-attribution"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "09ee13cadbb473bce1fd06d3ca1abf36cfbe07907b829cb8cf9670468000446e"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "2972b7bd1b5d124deae9ce9f353a1fdbeb91724a0b3020e9a38027b95b44eeb2"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "9fd3650783758e46b2b3dd127135b0108bb123c1907f480a9e5a9cf87140915d"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "fe56796ee93ce5ac9846815d1a50c3f4e228d9988d382a18ba27ac971ddcd8cd"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "02e9d2d7d2131f31278974dfe0490299b824c6a4fd79e16c8726e25506367693"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "bf432f02235aecc1f4399ede4c6ba74cca30d03ba50da90b2de9f4b56dc50dda"
+          }
+        ]
+      }
+    },
+    {
+      "id": "umrah-music-excerpt-and-consensus",
+      "sourceNoteIds": ["umrah-music-excerpt-and-consensus"],
+      "sourceNoteSha256": ["00a7591aed7d675d752e9729ce22f14c4be6024d3b92012d2bb1ba1999a58f39"],
+      "references": ["https://sunnah.com/bukhari:5590", "https://sunnah.com/bukhari:952"],
+      "targets": [
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-123",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "c8fe5fcbe5acf5e45196c2c55ea52e492a671902c564c5726b63f8c7f9e604e3"
+        },
+        {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-123",
+          "packSha256": "f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25",
+          "currentUnitTextSha256": "b50e4215de88d0c84e4f362bfcf817c7e8dcb3907f6064b5263adcef1e609354"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "Restored wine in the quoted list from Bukhari 5590. A universal consensus about every kind of singing is not inferred from it: Bukhari 952 records the two girls singing on Eid and Aishah’s qualification that they were not professional singers. Detailed rulings remain attributed. The compiler’s general statement about hardened hearts is not presented as prophetic wording.",
+      "scopeLimit": "The unsupported universal assertions are qualified using specific counterevidence. This is not a complete comparative fiqh chapter or a change to application audio policy.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "mixed-direct-displays-and-archived-primary-comparison-2026-12-02",
+      "directReferences": ["https://sunnah.com/bukhari:952"],
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+          "id": "bukhari:5590",
+          "arabicSha256": "50f900ccded525dc187f86c2836756a3e641cffdcb4b5b7c3bb7d874287022de"
+        },
+        {
+          "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+          "id": "bukhari:952",
+          "arabicSha256": "2192169e42cd23eb4c651f2d2c9f6c74ff48758672678a241b2869bcb6883565"
+        }
+      ],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Restored wine in the quoted list from Bukhari 5590. A universal consensus about every kind of singing is not inferred from it: Bukhari 952 records the two girls singing on Eid and Aishah’s qualification that they were not professional singers. Detailed rulings remain attributed. The compiler’s general statement about hardened hearts is not presented as prophetic wording.",
+        "arabicCorrectionIds": ["umrah-music-excerpt-and-consensus/citation"],
+        "englishCorrectionIds": ["english-umrah-music-excerpt-and-consensus"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "09ee13cadbb473bce1fd06d3ca1abf36cfbe07907b829cb8cf9670468000446e"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "2972b7bd1b5d124deae9ce9f353a1fdbeb91724a0b3020e9a38027b95b44eeb2"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "9fd3650783758e46b2b3dd127135b0108bb123c1907f480a9e5a9cf87140915d"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "fe56796ee93ce5ac9846815d1a50c3f4e228d9988d382a18ba27ac971ddcd8cd"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "02e9d2d7d2131f31278974dfe0490299b824c6a4fd79e16c8726e25506367693"
+          },
+          {
+            "resourceId": "dalil-al-mutamir-full",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "bf432f02235aecc1f4399ede4c6ba74cca30d03ba50da90b2de9f4b56dc50dda"
+          }
+        ]
+      }
+    },
+    {
+      "id": "majesty-873-narrator-correction",
+      "sourceNoteIds": ["majesty-bowing-abu-dawud-identity"],
+      "references": ["https://sunnah.com/abudawud:873"],
+      "targets": [
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-11",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "f995375436cdfdde1bb50eaaae1fb4c7a3e65a6f1ce4d0ecf12168debd4628a6"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "ar",
+          "unitId": "p-53",
+          "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3",
+          "currentUnitTextSha256": "b8e1ac08ff76ab240e34e61082221f553405d3f10102253d97a1e596f69fd3d2"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-11",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "9cbdd7d1e2d3c7fc8ed475e5fc60d62330e20664914297c3254e83c91526c143"
+        },
+        {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-53",
+          "packSha256": "8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4",
+          "currentUnitTextSha256": "ee685e488cc6898edaa3f235eccf9324968ae6eccbb222f67f3e28ea148545ac"
+        }
+      ],
+      "disposition": "source-bound-correction-applied",
+      "finding": "The earlier correction labels for Mukhtar items 14 and 179 and their bilingual notes incorrectly named Hudhayfah. Abu Dawud 873 is narrated by Awf ibn Malik al-Ashjai. Both exact-bound Arabic citations and both English explanations now identify Awf; the supplication words are unchanged. Saved PDFs were rebuilt and verified.",
+      "scopeLimit": "Only these two repeated narrator labels and explanations. The adjacent Abu Dawud 874 is the distinct Hudhayfah account; its narrator is unchanged.",
+      "independentReview": "not-claimed",
+      "evidenceMethod": "direct-primary-display-and-exact-current-item-comparison-2026-12-02",
+      "directReferences": ["https://sunnah.com/abudawud:873"],
+      "primarySourceEvidence": [
+        {
+          "file": "docs/learning/audit/review-continuation-sources-2026-12-02.json",
+          "id": "abudawud:873",
+          "arabicSha256": "f97f5570cf84647820b01d848c2dfccffb4075b3012152fe7e4ba84d883ab8d0"
+        }
+      ],
+      "resolution": {
+        "date": "2026-12-02",
+        "description": "Corrected the coding-agent-authored narrator error, retaining all original source evidence and devotional wording.",
+        "arabicCorrectionIds": [
+          "majesty-bowing-abu-dawud-identity/citation",
+          "majesty-bowing-abu-dawud-identity-179/citation"
+        ],
+        "englishCorrectionIds": ["english-mukhtar-11-14", "english-mukhtar-53-179"],
+        "verifiedArtifacts": [
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "light",
+            "sha256": "b5a05370cd6738715fe5a82d585b6200631552c9af5934d981c7248979faf646"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "dark",
+            "sha256": "fea72502ebdf423fa68e764a6f5b5fe03b9d68547b478225de05c48f1601d891"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "ar",
+            "appearance": "navy",
+            "sha256": "58e8ef8b6c3ca76b84acdbfa2bf36ebd790cafa84378bc6e2db11a1e075ab062"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "light",
+            "sha256": "0610db45e651c36975472cc5fde313542714418362a8b775dc4e22732361da63"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "dark",
+            "sha256": "5bfb0478832d91dde38a420aa16afb2e4bfefccb4b3f630fe7c981650ca276c9"
+          },
+          {
+            "resourceId": "al-mukhtar",
+            "language": "en",
+            "appearance": "navy",
+            "sha256": "1f8aa7ab9ae9095d7ce30c4528889bf06dfde4d15fa0ded4793c6e123ed6a22a"
+          }
+        ]
+      },
+      "sourceNoteSha256": ["27d170c424b8f8fc5df4067c2221ea6318920b080a34a215de52067bba71ced7"]
+    }
+  ],
+  "sourceAuthority": "Owner decision, 2026-12-01: verified Bukhari/Muslim reports take precedence in source/text conflicts; preserve exact routes and distinct authenticated variants.",
+  "completionDate": "2026-12-02",
+  "baseline": {
+    "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",
+    "sha256": "6f7a9b1c970b38c40ae8980c1f373ed9b7a9c797ae8a59133e9718d6db35135b"
+  },
+  "inventoryRevalidation": {
+    "date": "2026-12-02",
+    "scope": "Rebind existing scoped dispositions to the current inventory after supported adjacent-page corrections and the shared Umrah p104 annotation. Preserve the selected findings, route evidence and whole-book open status; this is not a new exhaustive review.",
+    "previousInputs": [
+      {
+        "file": "docs/learning/audit/current-reading-audit-2026-11-30.json",
+        "sha256": "77449e792ad2bfd43a9b77fe1cf1af37337c505efa569188bbab13e12e24c17e"
+      },
+      {
+        "file": "src/app/learning/sourceNotes.json",
+        "sha256": "55ec17deab45eb9f97748f9c2034d7fd9ac7a25a9131bc84f1e4fd091ead2e6a"
+      },
+      {
+        "file": "src/app/learning/readingCorrections.json",
+        "sha256": "b8a37f1c7dce96b54477a682b508bb71c41c93be8c24a2ff14f5c1235389d3af"
+      },
+      {
+        "file": "docs/learning/source-editions/english-reading-corrections.json",
+        "sha256": "4939db8bb0cef36154b1d1a6e54d0e410f6c2b85a9e1da73bdd56659a4254833"
+      },
+      {
+        "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+        "sha256": "6b83f8514230e6663f16bac1b29bcac0b44d974e05a25d0d093a7beba32576c2"
+      },
+      {
+        "file": "docs/learning/source-editions/english-source-export-manifest.json",
+        "sha256": "9081dc03e0a59a34773123821e621adbf20f097f7f758513d65d7553859d5eac"
+      },
+      {
+        "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",
+        "sha256": "6f7a9b1c970b38c40ae8980c1f373ed9b7a9c797ae8a59133e9718d6db35135b"
+      },
+      {
+        "file": "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
+        "sha256": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34"
+      },
+      {
+        "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+        "sha256": "3b30ef4e61037ab327fbfc682315393670cbda39f2858c5d10060ec18a69feb1"
+      },
+      {
+        "file": "docs/learning/audit/review-continuation-sources-2026-12-02.json",
+        "sha256": "a45278dd557d75aab28dabc49c3fc702e75462f31abcb0ae1b9d0a0a7e5750b9"
+      }
+    ],
+    "changes": [
+      {
+        "check": "muadh-preserve-singular-route",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-115",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "7317b04e3e06ca403954f5382210438a848c77c7fce95e687e791877f368af4b"
+        },
+        "currentUnitTextSha256": "4625695e026b177b9ae598275df03539aa9579d43c068cf84a8621effdd153c5",
+        "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+      },
+      {
+        "check": "mukhtar-english-guidance-alternatives",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-17",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "eeeec2782a3ae5bc005dcff6bdf75cae13b2ab93bfdc2ae617305a67dd55172c"
+        },
+        "currentUnitTextSha256": "eeeec2782a3ae5bc005dcff6bdf75cae13b2ab93bfdc2ae617305a67dd55172c",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "umrah-english-safa-preferred-reading",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-43",
+          "packSha256": "454b8ede5a802331330b926acd57c33b97fea2e5b2f3a981025dff9d244505bf",
+          "currentUnitTextSha256": "0082508336534954d8bf48249e29358e9f988623d0f470d0a9c15fe3b7bf6374"
+        },
+        "currentUnitTextSha256": "0082508336534954d8bf48249e29358e9f988623d0f470d0a9c15fe3b7bf6374",
+        "packSha256": "e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a"
+      },
+      {
+        "check": "umrah-english-muadh-singular-parity",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-115",
+          "packSha256": "454b8ede5a802331330b926acd57c33b97fea2e5b2f3a981025dff9d244505bf",
+          "currentUnitTextSha256": "e9bbbe2957cdd01f93a925334fef6f0ed181a2c5dc971f09deea956570e1e2d7"
+        },
+        "currentUnitTextSha256": "d2444b26d40f5959bb20ad7bd9209010e49b1ce4194149a0a8df54d53e5d6198",
+        "packSha256": "e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a"
+      },
+      {
+        "check": "night-waking-sequence-context",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-45",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        },
+        "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "night-waking-sequence-context",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-52",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "1692605510a47e0b8783539bf77f25f1a9174e0da25c10d42be826eef69a041d"
+        },
+        "currentUnitTextSha256": "1692605510a47e0b8783539bf77f25f1a9174e0da25c10d42be826eef69a041d",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "night-opening-exact-abu-dawud-reference",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-51",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "a5e41518b0be60630898b6ae620913ab231907dde1c09343739adb32afcfb696"
+        },
+        "currentUnitTextSha256": "aee0a4243eaaf01173a4f26b33ba964b2d2236fe770195929938d32973efeced",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "rising-praise-exact-abu-dawud-reference",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-54",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "7084421ed3bf2d544182d101be01f05fff0b32cc38d09bbebd3482839cba3870"
+        },
+        "currentUnitTextSha256": "a20211a3ffb909f0c0fe668eed8848e926e9144738fba4bac2d5f259de9084d2",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "umrah-guidance-distinct-muslim-forms",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-107",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "3beed3a16048b5202ceeadc651130a3ac8eb313c881cadfdec16ded8bdba5ce6"
+        },
+        "currentUnitTextSha256": "6010da8373496e19d0a637b1226fd777b8abfdc76e91649bab9fe20328578ec7",
+        "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+      },
+      {
+        "check": "umrah-guidance-distinct-muslim-forms",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-107",
+          "packSha256": "454b8ede5a802331330b926acd57c33b97fea2e5b2f3a981025dff9d244505bf",
+          "currentUnitTextSha256": "e9da9a1cc11f9499eb1edf5c21ee4a99774ec678a1173b2e477c8600298b8729"
+        },
+        "currentUnitTextSha256": "c346690d6c96e3ebb0c87f8462a73a45021d316f153e0536f54f8017f9fc3c61",
+        "packSha256": "e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a"
+      },
+      {
+        "check": "umrah-light-muslim-763j",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "ar",
+          "unitId": "p-112",
+          "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
+          "currentUnitTextSha256": "6d8a3e1a4247776af67d8b4a72182a94b63518b3b7f13a98919eaae10e62999d"
+        },
+        "currentUnitTextSha256": "594f2580bfc8b3dd58c86e13483356075a3072fa898fdec6e32dbc9e5eb1226f",
+        "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+      },
+      {
+        "check": "fear-ruler-ibn-abbas-attribution-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-30",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "88de7eabacaba8724f73256c9511e1be4dde18b05f26dab6639452c16e33b02e"
+        },
+        "currentUnitTextSha256": "88de7eabacaba8724f73256c9511e1be4dde18b05f26dab6639452c16e33b02e",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "poverty-exact-abu-dawud-reference-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-45",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390"
+        },
+        "currentUnitTextSha256": "4920c1c0102498492cd73e54d838500fd464084673eac36cf9fa2b1e4e552390",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "mukhtar-guidance-connecting-vowel-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-35",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "54a1703b5c93b0421c33370ecf39ed420c92090362b8cda8f3063c03131fa281"
+        },
+        "currentUnitTextSha256": "54a1703b5c93b0421c33370ecf39ed420c92090362b8cda8f3063c03131fa281",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "mukhtar-greatest-name-exact-tirmidhi-reference-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-10",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "8fd2b31887e6073efe47f552d86f3853ad3f222cd35d6de0f6ce393edb1e124c"
+        },
+        "currentUnitTextSha256": "8fd2b31887e6073efe47f552d86f3853ad3f222cd35d6de0f6ce393edb1e124c",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "mukhtar-greatest-name-exact-tirmidhi-reference-continuation-review",
+        "annotation": "mukhtar-greatest-name-exact-tirmidhi-reference",
+        "previousSha256": "cdddc0bb00ca063b81b3e2c5a94261fe935e45eb4c75c9ada01b39083147e768",
+        "currentSha256": "a5464c95d22e41590bd8bb3ffa9bdd02c32210019bd51cd4156e827c8600e99e",
+        "reason": "Same named Tirmidhi route and supported distinction from Abu Dawud; annotation also binds the existing Umrah p104 occurrence."
+      },
+      {
+        "check": "mukhtar-repentance-ghafur-exact-tirmidhi-reference-continuation-review",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-14",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "0e13b6b6bdb38905e6023c2f91d2ac71391acadd8a69c21e2bb7cc537db3a8de"
+        },
+        "currentUnitTextSha256": "0e13b6b6bdb38905e6023c2f91d2ac71391acadd8a69c21e2bb7cc537db3a8de",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "umrah-beard-consensus-attribution",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-123",
+          "packSha256": "454b8ede5a802331330b926acd57c33b97fea2e5b2f3a981025dff9d244505bf",
+          "currentUnitTextSha256": "b50e4215de88d0c84e4f362bfcf817c7e8dcb3907f6064b5263adcef1e609354"
+        },
+        "currentUnitTextSha256": "b50e4215de88d0c84e4f362bfcf817c7e8dcb3907f6064b5263adcef1e609354",
+        "packSha256": "e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a"
+      },
+      {
+        "check": "umrah-music-excerpt-and-consensus",
+        "previous": {
+          "resourceId": "dalil-al-mutamir-full",
+          "language": "en",
+          "unitId": "p-123",
+          "packSha256": "454b8ede5a802331330b926acd57c33b97fea2e5b2f3a981025dff9d244505bf",
+          "currentUnitTextSha256": "b50e4215de88d0c84e4f362bfcf817c7e8dcb3907f6064b5263adcef1e609354"
+        },
+        "currentUnitTextSha256": "b50e4215de88d0c84e4f362bfcf817c7e8dcb3907f6064b5263adcef1e609354",
+        "packSha256": "e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a"
+      },
+      {
+        "check": "majesty-873-narrator-correction",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-11",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "9cbdd7d1e2d3c7fc8ed475e5fc60d62330e20664914297c3254e83c91526c143"
+        },
+        "currentUnitTextSha256": "9cbdd7d1e2d3c7fc8ed475e5fc60d62330e20664914297c3254e83c91526c143",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      },
+      {
+        "check": "majesty-873-narrator-correction",
+        "previous": {
+          "resourceId": "al-mukhtar",
+          "language": "en",
+          "unitId": "p-53",
+          "packSha256": "d5e9b33006f470ebf565698cef05c7e140cfd08b153b467c583b1b08bfc1a814",
+          "currentUnitTextSha256": "ee685e488cc6898edaa3f235eccf9324968ae6eccbb222f67f3e28ea148545ac"
+        },
+        "currentUnitTextSha256": "ee685e488cc6898edaa3f235eccf9324968ae6eccbb222f67f3e28ea148545ac",
+        "packSha256": "53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd"
+      }
+    ],
+    "allPrimaryEvidenceSignaturesPreserved": true
+  },
+  "inputReconciliation": {
+    "previousFile": "docs/learning/audit/current-book-reference-review-2026-12-01.json",
+    "previousSha256": "d5fefdb8004ccd1bbb27cc386ffe3302f88946a603465d27eda8e0fd6b0c61e8",
+    "method": "Carry forward unchanged scoped dispositions and independently checked source fingerprints. Re-read four changed Wird pages against the already recorded bilingual editorial pass and its exact current Arabic hashes. This is a dated input reconciliation, not exhaustive or independent religious acceptance.",
+    "changedTargets": [
+      {
+        "check": "wird-post-prayer-distinct-counts",
+        "sourcePage": 96,
+        "beforeSha256": "71d637b0fa012af514b00745a45acd83d7841efc973ff91d66099dd76ae6a231",
+        "afterSha256": "89ef1586a3e9c44b01ebad563f8e8de5d15c8e82014f0e810edbb381dffea1a6",
+        "reviewWitness": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json"
+      }
+    ],
+    "changedInputs": [
+      {
+        "file": "docs/learning/audit/current-reading-audit-2026-12-04.json",
+        "beforeSha256": "3677d2bdbab7bd00962f506f27aa26873f5adf1f5c9ddcc02d0d585d054c8c55",
+        "afterSha256": "ca43bbf0592b6ca1beff91e01ac440e8a62ab937c775b8c9d7698a46cdf99e02"
+      },
+      {
+        "file": "src/app/learning/sourceNotes.json",
+        "beforeSha256": "0006d64f8b68b928ab8cc744869c434785fba0b62100275181ecbf280a05258f",
+        "afterSha256": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d"
+      },
+      {
+        "file": "src/app/learning/readingCorrections.json",
+        "beforeSha256": "3d12604d6bcc50c3f752e2c3e7860e738c0d8c25f94e4758ac7d1d000efb3947",
+        "afterSha256": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90"
+      },
+      {
+        "file": "docs/learning/source-editions/english-reading-corrections.json",
+        "beforeSha256": "a9da8713c32bbb0476b56397bcf4157300f4495b451d029af81170884ff64c24",
+        "afterSha256": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18"
+      },
+      {
+        "file": "docs/learning/corrected-arabic-pdf-manifest.json",
+        "beforeSha256": "334fcb439bd1fc23028c7d10bb87af16f61c1f63cf934954f940d003203e25dd",
+        "afterSha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+      },
+      {
+        "file": "docs/learning/source-editions/english-source-export-manifest.json",
+        "beforeSha256": "4cbc401b1ea9b7f7c12c823275d4d94ff24478013e6477367933c155b32d9e1f",
+        "afterSha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+      },
+      {
+        "file": "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
+        "beforeSha256": "a5291375f6fecb3891b35355b23f9cfe0ae32fa7209c1af43bdd61973eb3d5d4",
+        "afterSha256": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3"
+      }
+    ]
+  }
+}

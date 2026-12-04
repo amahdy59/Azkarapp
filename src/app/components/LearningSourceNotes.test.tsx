@@ -37,3 +37,13 @@ it("shows separate sources for alternate forms without inventing preferred wordi
   rerender(<LearningSourceNotes notes={[]} language="en" />);
   expect(screen.queryByRole("note")).not.toBeInTheDocument();
 });
+it("omits an empty Info action when optional children contain only absent entries", () => {
+  render(
+    <LearningSourceNotes notes={[]} language="en">
+      {undefined}
+      {false}
+      {null}
+    </LearningSourceNotes>,
+  );
+  expect(screen.queryByRole("button", { name: "Text and source notes" })).not.toBeInTheDocument();
+});

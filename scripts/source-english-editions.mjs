@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
+import { loadTypeScriptModule } from "./load-typescript-module.mjs";
 import { validateOriginalEnglishDraft } from "./validate-original-english-drafts.mjs";
 import { validateFullUmrahEnglish, fullArabicSourcePath } from "./validate-full-umrah-english.mjs";
 
@@ -44,7 +45,33 @@ export const sourceEnglishNotice =
 
 export const englishReadingCorrectionsPath = "docs/learning/source-editions/english-reading-corrections.json";
 
+/** A translation-only clarification must bind the unchanged original Arabic page/image. */
+function translationReference(change) {
+  const binding = change.translationSource;
+  const source = read(fullArabicSourcePath);
+  const page = source.pages.find((page) => page.page === change.sourcePage);
+  const block = Number.isInteger(binding?.block) ? page?.blocks[binding.block] : undefined;
+  if (
+    change.resourceId !== "dalil-al-mutamir-full" ||
+    !binding ||
+    !block ||
+    source.originalPdfSha256 !== binding.originalPdfSha256 ||
+    page.sourceImageSha256 !== binding.sourceImageSha256 ||
+    sourceEnglishHash(JSON.stringify(block)) !== binding.blockSha256 ||
+    JSON.stringify(change.sourceIds) !== JSON.stringify([`umrah-original:${change.sourcePage}`]) ||
+    change.arabicCorrectionIds?.length
+  )
+    throw Error(`Stale original-Arabic translation witness: ${change.id}`);
+  return {
+    id: change.sourceIds[0],
+    collection: { ar: "دليل المعتمر — الأصل", en: "Original Umrah book" },
+    number: String(change.sourcePage),
+    url: `https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/${source.originalPdfSha256}.pdf#page=${change.sourcePage}`,
+  };
+}
+
 function correctionReferences(change) {
+  if (change.translationSource) return [translationReference(change)];
   const registry = new Map(Object.entries(read("docs/agent/evidence/home-reminder-fallback-sources-2026-10-18.json")));
   for (const file of [
     "docs/learning/audit/primary-source-snapshots-2026-11-29.json",
@@ -69,35 +96,48 @@ export function correctedEnglishDraft(original, changes = read(englishReadingCor
   for (const change of changes.filter((change) => change.resourceId === original.resourceId)) {
     const key = `${change.sourcePage}:${change.block}`;
     const block = draft.pages.find((page) => page.sourcePage === change.sourcePage)?.blocks[change.block];
+    const listItem = Object.hasOwn(change, "item");
+    const before = listItem
+      ? block && ["list", "bullet-list"].includes(block.type) && Number.isInteger(change.item) && change.item >= 0
+        ? block.items[change.item]
+        : undefined
+      : block?.type === "paragraph"
+        ? block.text
+        : undefined;
     if (
       targets.has(key) ||
       !block ||
-      block.type !== "paragraph" ||
-      block.text !== change.before ||
-      sourceEnglishHash(block.text) !== change.beforeSha256 ||
+      typeof before !== "string" ||
+      before !== change.before ||
+      sourceEnglishHash(before) !== change.beforeSha256 ||
       !change.after?.trim()
     )
       throw Error(`Stale or duplicate English reading correction: ${change.id}`);
-    if (!change.arabicCorrectionIds?.length || !change.sourceIds?.length)
-      throw Error(`Missing matching Arabic correction: ${change.id}`);
-    const sources = new Set();
-    for (const id of change.arabicCorrectionIds) {
-      const edits = arabic.filter(
-        (edit) => edit.resourceId === change.resourceId && (edit.id === id || edit.sourceNoteId === id),
-      );
-      if (
-        !edits.length ||
-        !edits.every(
-          (edit) =>
-            edit.resourceId === change.resourceId && change.sourceIds.some((source) => edit.sourceIds.includes(source)),
-        )
-      )
+    if (change.translationSource) {
+      translationReference(change);
+    } else {
+      if (!change.arabicCorrectionIds?.length || !change.sourceIds?.length)
         throw Error(`Missing matching Arabic correction: ${change.id}`);
-      for (const edit of edits) for (const source of edit.sourceIds) sources.add(source);
+      const sources = new Set();
+      for (const id of change.arabicCorrectionIds) {
+        const edits = arabic.filter(
+          (edit) => edit.resourceId === change.resourceId && (edit.id === id || edit.sourceNoteId === id),
+        );
+        if (
+          !edits.length ||
+          !edits.every(
+            (edit) =>
+              edit.resourceId === change.resourceId &&
+              change.sourceIds.some((source) => edit.sourceIds.includes(source)),
+          )
+        )
+          throw Error(`Missing matching Arabic correction: ${change.id}`);
+        for (const edit of edits) for (const source of edit.sourceIds) sources.add(source);
+      }
+      if (!change.sourceIds.every((id) => sources.has(id)))
+        throw Error(`Mismatched English correction source: ${change.id}`);
+      correctionReferences(change);
     }
-    if (!change.sourceIds.every((id) => sources.has(id)))
-      throw Error(`Mismatched English correction source: ${change.id}`);
-    correctionReferences(change);
     if (change.annotationAfter) {
       const target = original.pages.find((page) => page.sourcePage === change.annotationAfter.sourcePage)?.blocks[
         change.annotationAfter.block
@@ -113,7 +153,8 @@ export function correctedEnglishDraft(original, changes = read(englishReadingCor
         throw Error(`Stale English annotation continuation: ${change.id}`);
     }
     targets.add(key);
-    block.text = change.after;
+    if (listItem) block.items[change.item] = change.after;
+    else block.text = change.after;
     if (change.translationNote) {
       if (
         block.translationNote !== change.translationNote.before ||
@@ -308,6 +349,16 @@ export function compileSourceEnglishEdition(definition) {
   if (!contents.length)
     for (const unit of units)
       if (!unit.title.startsWith("Original page")) contents.push({ title: unit.title, unitId: unit.id });
+  if (definition.id === "dalil-al-mutamir-full") {
+    const orientation = [
+      { title: "Cover and publication details", unitId: "p-1" },
+      { title: "Book sources", unitId: "p-3" },
+      { title: "Tawaf and sa‘i landmarks", unitId: "p-7" },
+    ];
+    if (orientation.some((entry) => !units.some((unit) => unit.id === entry.unitId)))
+      throw Error("Missing English orientation unit");
+    contents.unshift(...orientation);
+  }
   const pack = { schema: 1, resourceId: definition.id, language: "en", units, contents };
   const bytes = gzipSync(JSON.stringify(pack), { level: 9 });
   // RFC 1952 OS=255 (unknown): zlib otherwise emits the host OS here, making
@@ -329,8 +380,10 @@ export function sourceEnglishHtml(edition, appearance = "light") {
     dark: ["#171916", "#f4f1e9", "#e4c889", "#65685e", "#252922"],
     navy: ["#101a2e", "#f2f4f8", "#e7cc91", "#64748b", "#1c2b44"],
   }[appearance];
-  const render = (item) => {
+  const endnotes = loadTypeScriptModule("src/app/learning/readingEndnotes.ts").planLearningEndnotes(edition.pack);
+  const render = (item, includeNotes = false) => {
     if (typeof item === "string") return escape(item).replaceAll("\n", "<br>");
+    if (!includeNotes && endnotes.omitted.has(item)) return "";
     const attrs = [
       item.lang ? `lang="${item.lang}"` : "",
       item.dir ? `dir="${item.dir}"` : "",
@@ -342,13 +395,22 @@ export function sourceEnglishHtml(edition, appearance = "light") {
       .join(" ");
     if (item.tag === "img")
       return `<img src="data:image/png;base64,${fs.readFileSync(`docs/learning/assets/${item.asset}`).toString("base64")}" alt="${escape(item.alt)}">`;
-    return `<${item.tag}${attrs ? " " + attrs : ""}>${item.children.map(render).join("")}</${item.tag}>`;
+    const markers = (endnotes.after.get(item) ?? [])
+      .map(
+        (note) =>
+          `<a class="endnote-marker" id="passage-note-${note.number}" href="#editorial-note-${note.number}" aria-label="Source note ${note.number}"><sup>${note.number}</sup></a>`,
+      )
+      .join("");
+    return `<${item.tag}${attrs ? " " + attrs : ""}>${item.children.map((child) => render(child, includeNotes)).join("")}</${item.tag}>${markers}`;
   };
+  const renderedEndnotes = endnotes.notes.length
+    ? `<section class="publication-endnotes" aria-labelledby="editorial-notes-title"><h2 id="editorial-notes-title">Source and editorial notes</h2><ol>${endnotes.notes.map((note) => `<li id="editorial-note-${note.number}"><h3>${note.number} · Original source page ${note.sourcePage}</h3>${render(note.node, true)}<a href="#passage-note-${note.number}">Return to the passage</a></li>`).join("")}</ol></section>`
+    : "";
   return `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(edition.definition.title)}</title><style>
 @font-face{font-family:SourceUI;src:url(data:font/woff2;base64,${fonts.plex400});font-weight:400}@font-face{font-family:SourceUI;src:url(data:font/woff2;base64,${fonts.plex700});font-weight:700}@font-face{font-family:SourceQuran;src:url(data:font/woff2;base64,${fonts.amiri})}
 :root{color-scheme:${appearance === "light" ? "light" : "dark"};--paper:${colors[0]};--ink:${colors[1]};--accent:${colors[2]};--line:${colors[3]};--soft:${colors[4]}}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 SourceUI,system-ui,sans-serif}main,.intro{width:min(100% - 2rem,54rem);margin:auto}.intro{padding-block:2rem}h1,h2,h3{line-height:1.45}h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.2rem;break-after:avoid}article{border-block-start:1px solid var(--line);padding-block:1.5rem}article>header{margin-block-end:1.5rem}section{margin-block:1.1rem;overflow-wrap:anywhere}p{margin-block:.8rem}figure{margin:1rem 0}figure.quran{border:1px solid var(--line);border-radius:.65rem;padding:1rem;break-inside:avoid}blockquote{margin:1rem 0}blockquote[lang=ar]{font:1.5rem/2.1 SourceQuran,serif}img{display:block;max-width:100%;max-height:80vh;object-fit:contain;margin:auto}.note{background:var(--soft);border-inline-start:3px solid var(--accent);padding:.8rem 1rem}.metadata,.meta,figcaption{font-size:.85rem}.metadata,figcaption{color:var(--accent)}a{color:var(--accent);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.intro nav ul{columns:2;padding-inline-start:1.2rem}dt{font-weight:700}dd{margin-inline-start:1rem;margin-block-end:1rem}li{margin-block:.35rem}header p{font-size:.85rem}article footer{margin-block-start:1.5rem}
 @page{size:A5;margin:12mm 11mm 15mm} @media print{:root{color-scheme:only light}body{font-size:10.5pt;line-height:1.65}.intro,main{width:100%}.intro{break-after:page}.intro nav,article footer{display:none}article{break-after:page;border:0;padding:0}article>header{margin-block-end:5mm}h1{font-size:21pt}h2{font-size:14pt}h3{font-size:12pt}.metadata,.meta,figcaption,header p{font-size:8.5pt}blockquote[lang=ar]{font-size:16pt}.note{padding:3mm 4mm}figure.quran{padding:4mm}img{max-height:155mm}p{orphans:3;widows:3}a{min-height:0;display:inline}section{margin-block:4mm}}
-</style></head><body><div class="intro" id="top"><a href="#reading">Skip to reading</a><h1>${escape(edition.definition.title)}</h1><p>Compiled by ${escape(edition.definition.author)}.</p><aside class="note">${escape(sourceEnglishNotice)}</aside><p>${edition.pack.units.length} original pages · ${edition.report.quranPairs.length} Arabic/English Quran meaning pairings.</p><nav aria-label="Book contents"><ul>${edition.pack.contents.map((entry) => `<li><a href="#${entry.unitId}">${escape(entry.title)}</a></li>`).join("")}</ul></nav></div><main id="reading">${edition.pack.units.map((unit) => `<article id="${unit.id}" aria-labelledby="heading-${unit.id}"><header><p>Original PDF page ${unit.sourcePage} of ${edition.definition.pages}</p><p id="heading-${unit.id}" class="metadata">${escape(unit.title)}</p></header>${unit.nodes.map(render).join("")}<footer><a href="#top">Back to contents</a></footer></article>`).join("")}</main></body></html>`;
+${fs.readFileSync("docs/external-sources/source-english-reading.css", "utf8")}</style></head><body><div class="intro" id="top"><a href="#reading">Skip to reading</a><h1>${escape(edition.definition.title)}</h1><p>Compiled by ${escape(edition.definition.author)}.</p><aside class="note">${escape(sourceEnglishNotice)}</aside><p>${edition.pack.units.length} original pages · ${edition.report.quranPairs.length} Arabic/English Quran meaning pairings.</p><nav aria-label="Book contents"><ul>${edition.pack.contents.map((entry) => `<li><a href="#${entry.unitId}">${escape(entry.title)}</a></li>`).join("")}</ul></nav></div><main id="reading">${edition.pack.units.map((unit) => `<article id="${unit.id}" aria-labelledby="heading-${unit.id}"><header><p>Original PDF page ${unit.sourcePage} of ${edition.definition.pages}</p><p id="heading-${unit.id}" class="metadata">${escape(unit.title)}</p></header>${unit.nodes.map((item) => render(item)).join("")}<footer><a href="#top">Back to contents</a></footer></article>`).join("")}</main>${renderedEndnotes}</body></html>`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

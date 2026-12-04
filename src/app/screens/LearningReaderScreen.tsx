@@ -7,12 +7,15 @@ import { Modal, SheetHeader } from "../components/ResponsiveSheet";
 import { LearningReaderHeader } from "../components/LearningReaderHeader";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { LearningContent } from "../components/LearningContent";
+import { LearningEndnotes } from "../components/LearningEndnotes";
+import { planLearningEndnotes } from "../learning/readingEndnotes";
 import { UmrahReaderGuide, UmrahReaderDiagram, UmrahReaderReferences } from "../components/UmrahReaderGuide";
 import { LearningSourceNotes } from "../components/LearningSourceNotes";
 import { learningSourceNotes } from "../learning/sourceNotes";
 import { applyLearningReadingCorrections } from "../learning/readingCorrections";
 import { loadLearningEditorialData, type LearningEditorialData } from "../learning/editorialData";
 import { LearningContents } from "../components/LearningContents";
+import { LearningContentsToggle } from "../components/LearningContentsToggle";
 import { LearningOfflineActions } from "../components/LearningOfflineActions";
 import { LearningLanguageChoices } from "../components/LearningLanguageChoices";
 import { learningEditionNotice, learningEditions, resolveLearningResource } from "../learning/catalogue";
@@ -20,18 +23,23 @@ import { learningEditionId, type LearningLanguage } from "../learning/types";
 import { fetchLearningAsset, loadLearningPack } from "../learning/learningAssets";
 import { cancelLearningDownload, startLearningDownload } from "../learning/learningDownloads";
 import { readLearningState, updateLearningState } from "../learning/learningState";
-import { useLearningOffline, useLearningPdf, useLearningPosition, useLearningState } from "../hooks/useLearningLibrary";
+import { useLearningOffline, useLearningPdf, useLearningState } from "../hooks/useLearningLibrary";
+import { useLearningFlowPosition } from "../hooks/useLearningFlowPosition";
 import { learningT } from "../i18n/learning";
 import { formatNumerals } from "../formatting";
-import { findLearningReadingTarget, type LearningReadingTarget } from "../learning/readingNavigation";
+import {
+  findLearningReadingTarget,
+  adjacentLearningReading,
+  learningNumberedContinuations,
+  learningRepeatedItemLabels,
+  type LearningReadingTarget,
+} from "../learning/readingNavigation";
 import { routeToHash } from "../routing";
 import type { AppLanguage, TextSizeOption } from "../types";
 import type { LearningNode, LearningPack, LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
 import "./learn.css";
 
 const emptyBookmarks: string[] = [];
-const containsHeading = (node: LearningNode): boolean =>
-  typeof node !== "string" && (/^h[1-6]$/.test(node.tag) || node.children.some(containsHeading));
 
 interface LearningReaderProps {
   language: AppLanguage;
@@ -95,6 +103,9 @@ function AvailableLearningReader({
   const [loadedPack, setPack] = useState<LearningPack | null>(null);
   const [editorial, setEditorial] = useState<LearningEditorialData | null>(null);
   const pack = loadedPack?.language === resource.language ? loadedPack : null;
+  const continuations = useMemo(() => (pack ? learningNumberedContinuations(pack) : new Set<string>()), [pack]);
+  const endnotes = useMemo(() => (pack ? planLearningEndnotes(pack) : undefined), [pack]);
+  const repeatedItemLabels = useMemo(() => (pack ? learningRepeatedItemLabels(pack) : undefined), [pack]);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [panel, setPanel] = useState<"contents" | "options" | null>(null);
@@ -102,6 +113,8 @@ function AvailableLearningReader({
   const [panelContent, setPanelContent] = useState<"contents" | "options">("contents");
   const wide = useMediaQuery("(min-width: 75rem)");
   const [showContents, setShowContents] = useState(true);
+  const [readingMode, setReadingMode] = useState<"paged" | "continuous">("paged");
+  const continuous = readingMode === "continuous";
   const contentsOpener = useRef<HTMLButtonElement>(null);
   const [notice, setNotice] = useState<
     "bookmarked" | "bookmarkRemoved" | "sessionOnly" | "sectionUnavailable" | "languageUnavailable" | null
@@ -110,18 +123,32 @@ function AvailableLearningReader({
   const [imageError, setImageError] = useState(false);
   const [imageAttempt, setImageAttempt] = useState(0);
   const scroll = useRef<HTMLElement>(null);
+  const endnoteReturn = useRef<HTMLElement | null>(null);
+  const showEndnote = (number: number) => {
+    const region = scroll.current;
+    const target = region?.querySelector<HTMLElement>(`#learning-endnote-${number}`);
+    if (!region || !target) return;
+    endnoteReturn.current = region.querySelector<HTMLElement>(`[data-endnote="${number}"]`);
+    region.scrollTop += target.getBoundingClientRect().top - region.getBoundingClientRect().top - 12;
+    target.focus({ preventScroll: true });
+  };
   const focusReading = useRef(false);
   const [readingTarget, setReadingTarget] = useState<{
     identity: string;
     unitId: string;
     target: LearningReadingTarget;
+    element?: HTMLElement;
   } | null>(null);
+  const handledReadingTarget = useRef<typeof readingTarget>(null);
   const unit = pack?.units.find((item) => item.id === unitId);
-  const index = unit && pack ? pack.units.indexOf(unit) : 0;
+  const readingReady = Boolean(unit);
+  const imageUnit = continuous ? undefined : unit?.id;
   const bookmarks = state[identity]?.bookmarks || emptyBookmarks;
-  const isBookmarked = unit ? bookmarks.includes(unit.id) : false;
   const storageFailure = useCallback(() => setNotice("sessionOnly"), []);
-  useLearningPosition(resource, unit?.id, scroll, storageFailure);
+  const visibleUnitId = useLearningFlowPosition(resource, unit?.id, scroll, storageFailure, onUnitChange, continuous);
+  const visibleUnit = pack?.units.find((item) => item.id === visibleUnitId) || unit;
+  const index = visibleUnit && pack ? pack.units.indexOf(visibleUnit) : 0;
+  const isBookmarked = visibleUnit ? bookmarks.includes(visibleUnit.id) : false;
   useEffect(() => {
     if (resource.language !== contentLanguage) {
       setNotice("languageUnavailable");
@@ -160,7 +187,9 @@ function AvailableLearningReader({
   }, [pack, unit, unitId, identity, onUnitChange]);
 
   useEffect(() => {
-    if (!unit) return;
+    if (!pack) return;
+    const region = scroll.current;
+    if (!region) return;
     const paths = new Set<string>();
     const inspect = (node: LearningNode) => {
       if (typeof node !== "string") {
@@ -168,48 +197,78 @@ function AvailableLearningReader({
         node.children.forEach(inspect);
       }
     };
-    unit.nodes.forEach(inspect);
     const request = new AbortController();
     const urls: string[] = [];
     setImages({});
     setImageError(false);
-    void Promise.all(
-      resource.images
-        .filter((asset) => paths.has(asset.path))
-        .map(async (asset) => {
+    const load = (id: string) => {
+      paths.clear();
+      pack.units.find((item) => item.id === id)?.nodes.forEach(inspect);
+      for (const asset of resource.images.filter((item) => paths.has(item.path))) {
+        if (requested.has(asset.path)) continue;
+        requested.add(asset.path);
+        void (async () => {
           const bytes = await fetchLearningAsset(asset, request.signal, true, identity);
           request.signal.throwIfAborted();
           const url = URL.createObjectURL(new Blob([bytes], { type: asset.mime }));
           urls.push(url);
           setImages((previous) => ({ ...previous, [asset.path]: url }));
-        }),
-    ).catch(() => {
-      if (!request.signal.aborted) setImageError(true);
-    });
+        })().catch(() => {
+          if (!request.signal.aborted) setImageError(true);
+        });
+      }
+    };
+    const requested = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          load((entry.target as HTMLElement).dataset.learningUnit!);
+        }
+      },
+      { root: region, rootMargin: "100% 0px" },
+    );
+    region.querySelectorAll("[data-learning-unit]").forEach((fragment) => observer.observe(fragment));
     return () => {
       request.abort();
+      observer.disconnect();
       urls.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, [unit, resource, identity, imageAttempt]);
+  }, [pack, resource, identity, imageAttempt, readingReady, continuous, imageUnit]);
 
   useEffect(() => {
     const region = scroll.current;
-    if (!region || !unit || readingTarget?.unitId !== unit.id || readingTarget.identity !== identity) return;
+    if (
+      !region ||
+      !unit ||
+      readingTarget?.unitId !== unit.id ||
+      readingTarget.identity !== identity ||
+      handledReadingTarget.current === readingTarget
+    )
+      return;
     let cancelled = false;
     let frame: number | undefined;
     let marked: HTMLElement | undefined;
     void Promise.resolve(document.fonts?.ready).then(() => {
       if (cancelled) return;
       frame = requestAnimationFrame(() => {
-        if (readingTarget.target.kind === "page") {
-          region.scrollTop = 0;
+        handledReadingTarget.current = readingTarget;
+        if (readingTarget.element?.isConnected) {
+          region.scrollTop +=
+            readingTarget.element.getBoundingClientRect().top - region.getBoundingClientRect().top - 12;
           return;
         }
-        const article = region.querySelector<HTMLElement>(".learn-prose");
+        if (readingTarget.target.kind === "page") {
+          const fragment = region.querySelector<HTMLElement>(`[data-learning-unit="${unit.id}"]`);
+          if (fragment)
+            region.scrollTop += fragment.getBoundingClientRect().top - region.getBoundingClientRect().top - 12;
+          return;
+        }
+        const article = region.querySelector<HTMLElement>(`[data-learning-unit="${unit.id}"]`);
         if (!article) return;
         marked = findLearningReadingTarget(article, readingTarget.target);
         if (!marked) {
-          region.scrollTop = 0;
+          region.scrollTop += article.getBoundingClientRect().top - region.getBoundingClientRect().top - 12;
           return;
         }
         marked.setAttribute("data-reading-target", "");
@@ -223,9 +282,9 @@ function AvailableLearningReader({
     };
   }, [unit, readingTarget, identity]);
 
-  const go = (id: string, target?: LearningReadingTarget) => {
+  const go = (id: string, target?: LearningReadingTarget, element?: HTMLElement) => {
     setNotice(null);
-    setReadingTarget(target ? { identity, unitId: id, target } : null);
+    setReadingTarget({ identity, unitId: id, target: target || { kind: "passage" }, element });
     const closingPanel = panel !== null;
     focusReading.current = closingPanel;
     onUnitChange(id);
@@ -233,6 +292,33 @@ function AvailableLearningReader({
     requestAnimationFrame(() => {
       if (!closingPanel) scroll.current?.focus({ preventScroll: true });
     });
+  };
+  const adjacentReading = (direction: -1 | 1) => {
+    const region = scroll.current;
+    if (!region || !pack) return;
+    if (!continuous) {
+      const next = pack.units[index + direction];
+      if (next) go(next.id, { kind: "page" });
+      return;
+    }
+    const target = adjacentLearningReading(region, direction);
+    const targetUnit = target?.closest<HTMLElement>("[data-learning-unit]")?.dataset.learningUnit;
+    if (target && targetUnit) go(targetUnit, { kind: "passage" }, target);
+    else {
+      const next = pack.units[index + direction];
+      if (next) go(next.id);
+    }
+  };
+  const returnFromEndnote = (id: string) => {
+    const target = endnoteReturn.current;
+    const region = scroll.current;
+    if (!target?.isConnected || !region) {
+      go(id);
+      return;
+    }
+    region.scrollTop += target.getBoundingClientRect().top - region.getBoundingClientRect().top - 24;
+    target.focus({ preventScroll: true });
+    endnoteReturn.current = null;
   };
   const linkFor = (id: string) =>
     routeToHash({
@@ -248,10 +334,12 @@ function AvailableLearningReader({
     setPanel(name);
   };
   const bookmark = () => {
-    if (!unit) return;
+    if (!visibleUnit) return;
     const saved = updateLearningState(identity, (previous) => ({
       ...previous,
-      bookmarks: isBookmarked ? previous.bookmarks.filter((id) => id !== unit.id) : [...previous.bookmarks, unit.id],
+      bookmarks: isBookmarked
+        ? previous.bookmarks.filter((id) => id !== visibleUnit.id)
+        : [...previous.bookmarks, visibleUnit.id],
     }));
     setNotice(saved ? (isBookmarked ? "bookmarkRemoved" : "bookmarked") : "sessionOnly");
   };
@@ -275,36 +363,62 @@ function AvailableLearningReader({
         language={language}
         bookLanguage={resource.language}
         title={resource.title}
-        hasReview={resource.id !== "dalil-al-mutamir-full" && Boolean(learningEditionNotice(language, resource))}
         ready={Boolean(pack)}
         wide={wide}
-        contentsExpanded={showContents}
         contentsRef={contentsOpener}
         onBack={onBack}
         onContents={(opener) => {
-          if (wide) {
-            opener.focus({ preventScroll: true });
-            setShowContents((shown) => !shown);
-          } else openPanel("contents", opener);
+          openPanel("contents", opener);
         }}
         onOptions={(opener) => openPanel("options", opener)}
       />
       <div className="learn-reading-layout">
-        {pack && (!wide || showContents) && (
-          <aside className="learn-sidebar" aria-label={learningT(language, "contents")}>
-            <LearningContents
-              language={language}
-              direction={direction}
-              pack={pack}
-              unitId={unitId}
-              selectedHeading={selectedHeading}
-              bookmarks={bookmarks}
-              linkFor={linkFor}
-              onNavigate={go}
-            />
+        {pack && (
+          <aside
+            className="learn-sidebar"
+            data-collapsed={!showContents || undefined}
+            aria-label={learningT(language, "contents")}
+          >
+            {wide && (
+              <div className="learn-sidebar-controls">
+                <LearningContentsToggle
+                  language={language}
+                  ready
+                  expanded={showContents}
+                  controls="learning-contents-panel"
+                  buttonRef={contentsOpener}
+                  onToggle={(opener) => {
+                    opener.focus({ preventScroll: true });
+                    setShowContents((shown) => !shown);
+                  }}
+                />
+              </div>
+            )}
+            <div id="learning-contents-panel" className="learn-sidebar-panel" hidden={!showContents}>
+              <LearningContents
+                language={language}
+                direction={direction}
+                pack={pack}
+                unitId={visibleUnit?.id}
+                selectedHeading={selectedHeading}
+                bookmarks={bookmarks}
+                linkFor={linkFor}
+                onNavigate={go}
+              />
+            </div>
           </aside>
         )}
         <div className="learn-reading-main">
+          {unit && resource.id === "dalil-al-mutamir-full" && (
+            <div className="learn-reading-context">
+              <UmrahReaderGuide
+                page={visibleUnit?.sourcePage || unit.sourcePage}
+                language={resource.language}
+                linkFor={linkFor}
+                onNavigate={go}
+              />
+            </div>
+          )}
           {!pack && (
             <div className="space-y-4 overflow-y-auto p-6" role={error ? "alert" : "status"}>
               <p>{learningT(language, error ? "loadError" : "loading")}</p>
@@ -323,7 +437,7 @@ function AvailableLearningReader({
             <section
               ref={scroll}
               tabIndex={0}
-              aria-label={`${resource.title} · ${learningT(language, "sourcePage", { page: formatNumerals(unit.sourcePage, language) })}`}
+              aria-label={resource.title}
               className="learn-reading-scroll"
               data-testid="learning-reading-scroll"
             >
@@ -336,22 +450,6 @@ function AvailableLearningReader({
                 {notice && !bookmarkFeedback && (
                   <p className="learn-draft-notice text-sm">{learningT(language, notice)}</p>
                 )}
-                <div className="learn-section-context">
-                  {!unit.nodes.some(containsHeading) && (
-                    <h2
-                      className="learn-section-heading"
-                      lang={resource.language}
-                      dir={resource.language === "ar" ? "rtl" : "ltr"}
-                    >
-                      {unit.title}
-                    </h2>
-                  )}
-                  <LearningSourceNotes
-                    key={unit.id}
-                    notes={learningSourceNotes(resource, unit.id, Boolean(pack?.previousEdition), editorial)}
-                    language={language}
-                  />
-                </div>
                 {imageError && (
                   <div className="mb-3 text-sm" role="status">
                     <p>{learningT(language, "imageError")}</p>
@@ -360,44 +458,80 @@ function AvailableLearningReader({
                     </Button>
                   </div>
                 )}
-                {resource.id === "dalil-al-mutamir-full" && (
-                  <UmrahReaderGuide
-                    key={unit.id}
-                    page={unit.sourcePage}
-                    language={resource.language}
-                    linkFor={linkFor}
-                    onNavigate={go}
-                  />
-                )}
                 <article
-                  className="learn-prose"
-                  data-book={resource.id}
-                  data-book-page={
-                    (resourceId === "al-mukhtar" || resourceId === "al-wird-an-nabawi") && unit.sourcePage === 1
-                      ? "cover"
-                      : undefined
-                  }
-                  data-text-size={textSize}
+                  className={continuous ? "learn-continuous-book" : "learn-paged-book"}
+                  data-reading-mode={readingMode}
                   lang={resource.language}
                   dir={resource.language === "ar" ? "rtl" : "ltr"}
-                  data-testid="learning-content"
                 >
-                  <LearningContent
-                    nodes={unit.nodes}
-                    images={images}
+                  {(continuous ? pack?.units : [unit])?.map((fragment, fragmentIndex) => (
+                    <div
+                      key={fragment.id}
+                      className="learn-prose"
+                      data-learning-unit={fragment.id}
+                      data-source-continuation={(continuous && continuations.has(fragment.id)) || undefined}
+                      data-book={resource.id}
+                      data-book-page={
+                        (resourceId === "al-mukhtar" || resourceId === "al-wird-an-nabawi") && fragment.sourcePage === 1
+                          ? "cover"
+                          : undefined
+                      }
+                      data-text-size={textSize}
+                      lang={resource.language}
+                      dir={resource.language === "ar" ? "rtl" : "ltr"}
+                      data-testid={fragment.id === unit.id ? "learning-content" : undefined}
+                    >
+                      {(!continuous || fragmentIndex > 0) && (
+                        <div
+                          className="learn-page-boundary"
+                          role="separator"
+                          dir={direction}
+                          aria-label={learningT(language, "sourcePage", {
+                            page: formatNumerals(fragment.sourcePage, language),
+                          })}
+                        >
+                          <span aria-hidden="true">
+                            {learningT(language, "pageShort", { page: formatNumerals(fragment.sourcePage, language) })}
+                          </span>
+                        </div>
+                      )}
+                      {!continuous && continuations.has(fragment.id) && (
+                        <p className="learn-page-continuation" dir={direction}>
+                          {learningT(language, "continuedPage")}
+                        </p>
+                      )}
+                      <LearningContent
+                        nodes={fragment.nodes}
+                        images={images}
+                        linkFor={linkFor}
+                        onNavigate={go}
+                        coverBookId={fragment.sourcePage === 1 ? resource.id : undefined}
+                        includeStyles={fragmentIndex === 0}
+                        endnotes={endnotes}
+                        language={language}
+                        onEndnote={showEndnote}
+                        repeatedItemLabels={continuous ? repeatedItemLabels : undefined}
+                      />
+                      {resource.id === "dalil-al-mutamir-full" && (
+                        <UmrahReaderDiagram page={fragment.sourcePage} language={resource.language} />
+                      )}
+                      {!continuous &&
+                        pack?.units[pack.units.indexOf(fragment) + 1] &&
+                        continuations.has(pack.units[pack.units.indexOf(fragment) + 1]!.id) && (
+                          <p className="learn-page-continuation" dir={direction}>
+                            {learningT(language, "continuesPage")}
+                          </p>
+                        )}
+                    </div>
+                  ))}
+                </article>
+                {endnotes && (
+                  <LearningEndnotes
+                    notes={continuous ? endnotes.notes : endnotes.notes.filter((note) => note.unitId === unit.id)}
+                    language={language}
                     linkFor={linkFor}
                     onNavigate={go}
-                    coverBookId={unit.sourcePage === 1 ? resource.id : undefined}
-                  />
-                  {resource.id === "dalil-al-mutamir-full" && (
-                    <UmrahReaderDiagram page={unit.sourcePage} language={resource.language} />
-                  )}
-                </article>
-                {resource.id === "dalil-al-mutamir-full" && (
-                  <UmrahReaderReferences
-                    key={`references-${unit.id}`}
-                    page={unit.sourcePage}
-                    language={resource.language}
+                    onReturn={returnFromEndnote}
                   />
                 )}
                 {pack && index === pack.units.length - 1 && (
@@ -410,18 +544,19 @@ function AvailableLearningReader({
             <footer className="learn-reader-footer">
               <nav aria-label={learningT(language, "title")} className="learn-reader-navigation">
                 <Button
+                  variant="outline"
                   className="learn-turn learn-turn-previous"
-                  aria-label={learningT(language, "previous")}
+                  aria-label={learningT(language, continuous ? "previous" : "previousPage")}
                   disabled={index === 0}
-                  onClick={() => go(pack.units[index - 1]!.id)}
+                  onClick={() => adjacentReading(-1)}
                 >
                   <ChevronPrevious aria-hidden="true" />
-                  <span>{learningT(language, "previousShort")}</span>
+                  <span className="learn-action-label">{learningT(language, "previousShort")}</span>
                 </Button>
                 <div className="learn-reader-location">
                   <p
                     className="learn-reader-position text-sm text-muted-foreground"
-                    aria-label={`${learningT(language, "sourcePage", { page: formatNumerals(unit.sourcePage, language) })} · ${learningT(
+                    aria-label={`${learningT(language, "sourcePage", { page: formatNumerals(visibleUnit?.sourcePage || unit.sourcePage, language) })} · ${learningT(
                       language,
                       "position",
                       {
@@ -430,7 +565,9 @@ function AvailableLearningReader({
                       },
                     )}`}
                   >
-                    {learningT(language, "pageShort", { page: formatNumerals(unit.sourcePage, language) })}
+                    {learningT(language, "pageShort", {
+                      page: formatNumerals(visibleUnit?.sourcePage || unit.sourcePage, language),
+                    })}
                   </p>
                   <Button
                     variant="ghost"
@@ -443,14 +580,54 @@ function AvailableLearningReader({
                   >
                     {isBookmarked ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}
                   </Button>
+                  <div className="learn-source-notes-slot">
+                    <LearningSourceNotes
+                      key={visibleUnit?.id}
+                      notes={learningSourceNotes(
+                        resource,
+                        visibleUnit?.id || unit.id,
+                        Boolean(pack?.previousEdition),
+                        editorial,
+                      )}
+                      language={language}
+                    >
+                      {resource.id === "dalil-al-mutamir-full" ? (
+                        <UmrahReaderReferences
+                          page={visibleUnit?.sourcePage || unit.sourcePage}
+                          language={resource.language}
+                        />
+                      ) : undefined}
+                      {endnotes?.notes.some((note) => note.unitId === visibleUnit?.id) ? (
+                        <div
+                          className="learn-prose"
+                          lang={resource.language}
+                          dir={resource.language === "ar" ? "rtl" : "ltr"}
+                        >
+                          {endnotes.notes
+                            .filter((note) => note.unitId === visibleUnit?.id)
+                            .map((note) => (
+                              <LearningContent
+                                key={note.number}
+                                nodes={[note.node]}
+                                images={images}
+                                linkFor={linkFor}
+                                onNavigate={go}
+                                includeStyles={false}
+                              />
+                            ))}
+                        </div>
+                      ) : undefined}
+                    </LearningSourceNotes>
+                  </div>
                 </div>
                 <Button
+                  variant="outline"
                   className="learn-turn learn-turn-next"
-                  aria-label={learningT(language, "next")}
+                  aria-label={learningT(language, continuous ? "next" : "nextPage")}
                   disabled={index === pack.units.length - 1}
-                  onClick={() => go(pack.units[index + 1]!.id)}
+                  onClick={() => adjacentReading(1)}
                 >
-                  <span>{learningT(language, "nextShort")}</span>
+                  <span className="learn-action-label">{learningT(language, "nextShort")}</span>
                   <ChevronNext aria-hidden="true" />
                 </Button>
               </nav>
@@ -489,7 +666,7 @@ function AvailableLearningReader({
             language={language}
             direction={direction}
             pack={pack}
-            unitId={unitId}
+            unitId={visibleUnit?.id}
             selectedHeading={selectedHeading}
             bookmarks={bookmarks}
             linkFor={linkFor}
@@ -498,6 +675,25 @@ function AvailableLearningReader({
         )}
         {panelContent === "options" && (
           <div className="space-y-6 overflow-y-auto p-4">
+            <fieldset>
+              <legend className="mb-2 text-sm font-semibold">{learningT(language, "readingMode")}</legend>
+              <div className="flex flex-wrap gap-2">
+                {(["paged", "continuous"] as const).map((mode) => (
+                  <label key={mode} className="learn-radio">
+                    <input
+                      type="radio"
+                      name="learn-reading-mode"
+                      checked={readingMode === mode}
+                      onChange={() => {
+                        setReadingTarget(null);
+                        setReadingMode(mode);
+                      }}
+                    />
+                    {learningT(language, mode)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <LearningLanguageChoices
               language={language}
               value={resource.language}
@@ -524,48 +720,53 @@ function AvailableLearningReader({
               </div>
               <p className="mt-2 text-sm text-muted-foreground">{learningT(language, "sizeHelp")}</p>
             </fieldset>
-            <section aria-label={learningT(language, "offlineTitle")} className="space-y-2">
-              <h2 className="font-bold">{learningT(language, "offlineTitle")}</h2>
-              <LearningOfflineActions
-                language={language}
-                resourceId={identity}
-                status={statuses[identity]}
-                job={job}
-                onSave={() => void startLearningDownload(resource)}
-                onCancel={cancelLearningDownload}
-              />
-            </section>
-            <section aria-label={learningT(language, "pdf")} className="space-y-3">
-              <h2 className="font-bold">{learningT(language, "pdf")}</h2>
-              <p className="text-sm text-muted-foreground">{learningT(language, "pdfHelp")}</p>
-              <fieldset disabled={pdf.phase === "busy"}>
-                <legend className="mb-2 text-sm font-semibold">{learningT(language, "edition")}</legend>
-                <div className="flex flex-wrap gap-2">
-                  {(["light", "dark", "navy"] as PdfEdition[]).map((edition) => (
-                    <label key={edition} className="learn-radio">
-                      <input
-                        type="radio"
-                        name="learn-pdf-edition"
-                        checked={pdf.edition === edition}
-                        onChange={() => pdf.setEdition(edition)}
-                      />
-                      {learningT(language, edition)}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <Button disabled={pdf.phase === "busy"} onClick={() => void pdf.download()}>
-                <Download aria-hidden="true" />
-                {learningT(language, pdf.phase === "busy" ? "pdfBusy" : "pdf")}
-              </Button>
-              <p role={pdf.phase === "failed" ? "alert" : "status"} className="text-sm">
-                {pdf.phase === "saved"
-                  ? learningT(language, "pdfSaved")
-                  : pdf.phase === "failed"
-                    ? learningT(language, "pdfFailed")
-                    : ""}
-              </p>
-            </section>
+            <details className="group border-t border-border/60 pt-3" data-testid="learning-file-tools">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:ring-[3px] focus-visible:ring-ring">
+                {learningT(language, "fileTools")}
+              </summary>
+              <section aria-label={learningT(language, "offlineTitle")} className="space-y-2">
+                <h2 className="font-bold">{learningT(language, "offlineTitle")}</h2>
+                <LearningOfflineActions
+                  language={language}
+                  resourceId={identity}
+                  status={statuses[identity]}
+                  job={job}
+                  onSave={() => void startLearningDownload(resource)}
+                  onCancel={cancelLearningDownload}
+                />
+              </section>
+              <section aria-label={learningT(language, "pdf")} className="space-y-3">
+                <h2 className="font-bold">{learningT(language, "pdf")}</h2>
+                <p className="text-sm text-muted-foreground">{learningT(language, "pdfHelp")}</p>
+                <fieldset disabled={pdf.phase === "busy"}>
+                  <legend className="mb-2 text-sm font-semibold">{learningT(language, "edition")}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {(["light", "dark", "navy"] as PdfEdition[]).map((edition) => (
+                      <label key={edition} className="learn-radio">
+                        <input
+                          type="radio"
+                          name="learn-pdf-edition"
+                          checked={pdf.edition === edition}
+                          onChange={() => pdf.setEdition(edition)}
+                        />
+                        {learningT(language, edition)}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <Button disabled={pdf.phase === "busy"} onClick={() => void pdf.download()}>
+                  <Download aria-hidden="true" />
+                  {learningT(language, pdf.phase === "busy" ? "pdfBusy" : "pdf")}
+                </Button>
+                <p role={pdf.phase === "failed" ? "alert" : "status"} className="text-sm">
+                  {pdf.phase === "saved"
+                    ? learningT(language, "pdfSaved")
+                    : pdf.phase === "failed"
+                      ? learningT(language, "pdfFailed")
+                      : ""}
+                </p>
+              </section>
+            </details>
             {learningEditionNotice(language, resource) && (
               <details>
                 <summary className="min-h-11 cursor-pointer py-2 font-semibold">

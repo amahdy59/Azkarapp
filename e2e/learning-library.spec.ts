@@ -138,6 +138,7 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
   const english = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "The Umrah Guide", exact: true }) });
+  await english.locator(".learn-book-edition summary").click();
   await expect(english.getByText(/16-page Umrah adaptation/)).toBeVisible();
   await expect(english.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
   await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(4);
@@ -202,6 +203,7 @@ test("@cross-browser English reading reflows in Arabic UI and downloads matching
   });
   await page.getByRole("button", { name: "خيارات القراءة", exact: true }).click();
   const dialog = page.getByRole("dialog");
+  await dialog.getByTestId("learning-file-tools").locator("summary").click();
   expect(
     (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations,
   ).toEqual([]);
@@ -293,7 +295,7 @@ test("@cross-browser More and Home open one Learn catalogue and retain reader hi
   await page.getByRole("button", { name: "Read book", exact: true }).first().click();
   await expect(page.getByTestId("learning-content")).toBeVisible();
   await expect(page).toHaveURL(/#\/learn\/al-mukhtar\/p-4$/);
-  await page.getByRole("button", { name: "Next section", exact: true }).click();
+  await page.getByRole("button", { name: "Next page", exact: true }).click();
   await expect(page).toHaveURL(/\/p-5$/);
   await page.goBack();
   await expect(page).toHaveURL(/#\/learn$/);
@@ -379,7 +381,11 @@ test("@cross-browser Arabic search, bookmarks and protected contents work at nar
   });
   await page.evaluate(async () => document.fonts.ready);
   await page.getByTestId("learning-reading-scroll").evaluate((element) => {
-    element.scrollTop = (element.scrollHeight - element.clientHeight) * 0.6;
+    const fragment = element.querySelector<HTMLElement>('[data-learning-unit="p-32"]')!;
+    element.scrollTop +=
+      fragment.getBoundingClientRect().top -
+      element.getBoundingClientRect().top +
+      Math.max(0, fragment.offsetHeight - element.clientHeight) * 0.6;
   });
   await expect
     .poll(() =>
@@ -390,9 +396,13 @@ test("@cross-browser Arabic search, bookmarks and protected contents work at nar
   await expect(page.getByRole("button", { name: "إزالة علامة هذا المقطع", exact: true })).toBeVisible();
   await expect
     .poll(() =>
-      page
-        .getByTestId("learning-reading-scroll")
-        .evaluate((element) => element.scrollTop / (element.scrollHeight - element.clientHeight)),
+      page.getByTestId("learning-reading-scroll").evaluate((element) => {
+        const fragment = element.querySelector<HTMLElement>('[data-learning-unit="p-32"]')!;
+        return (
+          (element.getBoundingClientRect().top - fragment.getBoundingClientRect().top) /
+          Math.max(1, fragment.offsetHeight - element.clientHeight)
+        );
+      }),
     )
     .toBeCloseTo(0.6, 1);
 });
@@ -402,6 +412,7 @@ test("saved books reopen offline, report eviction and retain bookmarks after rem
   const book = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true }) });
+  await book.locator(".learn-book-downloads summary").click();
   await book.getByRole("button", { name: "Save offline", exact: true }).click();
   await expect(book.getByText("Available offline", { exact: true })).toBeVisible();
   await book.getByRole("button", { name: "Read book", exact: true }).click();
@@ -452,6 +463,7 @@ test("book failure recovers and optional PDFs download only when requested", asy
   await page.getByRole("dialog").getByRole("radio", { name: "Large", exact: true }).check();
   await expect(page.getByTestId("learning-content")).toHaveAttribute("data-text-size", "large");
   expect(pdfRequests).toBe(0);
+  await page.getByTestId("learning-file-tools").locator("summary").click();
   const download = page.waitForEvent("download");
   await page.getByRole("dialog").getByRole("button", { name: "Download PDF", exact: true }).click();
   expect((await download).suggestedFilename()).toBe("al-mukhtar-light.pdf");

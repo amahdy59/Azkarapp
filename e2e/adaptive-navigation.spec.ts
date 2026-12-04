@@ -48,6 +48,12 @@ for (const language of ["ar", "en"] as const) {
           const box = (await link.boundingBox())!;
           expect(box.width).toBeGreaterThanOrEqual(44);
           expect(box.height).toBeGreaterThanOrEqual(44);
+          expect(
+            await link.evaluate((node) => {
+              const box = node.getBoundingClientRect();
+              return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+            }),
+          ).toBe(true);
           expect(await link.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
           expect(
             await link.locator(".bottom-nav-label").evaluate((node) => {
