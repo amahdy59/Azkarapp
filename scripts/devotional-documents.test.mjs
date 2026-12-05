@@ -21,6 +21,7 @@ describe("devotional book content integrity", () => {
         .digest("hex"),
     );
     expect(map.fonts["IBMPlexSansArabic-Bold"]["1211"]).toBe("06500651");
+    expect(map.fonts["AmiriQuran-Regular"]["1172"]).toBe("0640");
     for (const font of Object.values(map.fonts)) expect(Object.values(font)).not.toContain("0000");
   });
   it("restores all 22 sequential source entries, 100 through 121, from exact reviewed Quran word ranges", () => {

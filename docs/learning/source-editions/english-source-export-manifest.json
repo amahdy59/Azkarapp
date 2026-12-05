@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "status": "complete-original-source-english-review-editions",
+  "independentReview": "pending",
+  "inputs": {
+    "scripts/source-english-editions.mjs": "c14672250c942e3a2e8c3fdad7f6fe89e7ff489985ca254fa98adc07d38e5aba",
+    "scripts/build-source-english-editions.mjs": "e252626d2785068707387187a15c55432e05f737b3bf173f842c2c95991f0e4d",
+    "scripts/validate-original-english-drafts.mjs": "8276e4f60ae0395f4977c71e315b883000bf31fb9b317d793e20f644cba18f85",
+    "scripts/validate-full-umrah-english.mjs": "54f077e512fe794f7819d37731fa4a5b0ce6563643b04b78d08b6d16d1a715c6",
+    "docs/learning/audit/original-front-matter-review-2026-11-30.json": "61bbbd88272051de22e4cecda249b6d73be716d7ba808a1030e2d8cc3b9b663b",
+    "docs/learning/audit/umrah-full-pages-28-46-review-2026-11-30.json": "7492269f5a39ecc34c68440967d28389014284c37dd4946034fd93faf0936c6b",
+    "docs/learning/source-editions/umrah-full-runtime.json": "779e199ec6669d6142d2bc97e493643b9e0b6b7c3f4740557a218d245be8f744",
+    "docs/learning/source-editions/umrah-english-paragraph-quran.json": "f1c170bb98f934dc9942e5785e05d3624f5e524ebb59c3a63b19106948d9af61",
+    "docs/external-sources/fonts_base64.json": "26d6b52e0bb3c622263539bd9cbe00c4557825596c9d2e67115b7a2d20816fb3",
+    "docs/external-sources/assets/font-unicode-map.json": "45a298a2ee79d18028bf328f820ba058db11a6942b6588157611bae9f7bce4b8"
+  },
+  "resources": [
+    {
+      "id": "al-mukhtar",
+      "language": "en",
+      "kind": "book",
+      "status": "draft-for-review",
+      "reviewOnly": true,
+      "title": "Selected Authentic Supplications",
+      "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
+      "authoringFile": "docs/learning/source-editions/al-mukhtar-english-draft.json",
+      "authoringSha256": "b7b4640e04e75877cda6552dd65671318f4f0e6e96249779737f5ce5444640e6",
+      "originalPages": 64,
+      "quranPairs": 70,
+      "pack": {
+        "path": "79d644250a52eb919f6a224b709e61832eae3e00d20b26533910ad7793a52390.bin",
+        "sha256": "79d644250a52eb919f6a224b709e61832eae3e00d20b26533910ad7793a52390",
+        "bytes": 29014,
+        "mime": "application/gzip"
+      },
+      "images": [],
+      "pdfs": {
+        "light": {
+          "path": "57bfca9db8c9681da77b04e82089766c4dce8ea7468b0007c69488b0e4abc671.pdf",
+          "sha256": "57bfca9db8c9681da77b04e82089766c4dce8ea7468b0007c69488b0e4abc671",
+          "bytes": 823602,
+          "mime": "application/pdf"
+        },
+        "dark": {
+          "path": "a0300ca302fcbf2523b3aa8c7f28793d9c999e2ca49028d669b2a3bdb8e812f8.pdf",
+          "sha256": "a0300ca302fcbf2523b3aa8c7f28793d9c999e2ca49028d669b2a3bdb8e812f8",
+          "bytes": 825489,
+          "mime": "application/pdf"
+        },
+        "navy": {
+          "path": "43b1ff874017ae75068ca0513e71eacdc5d64820ae10042af0f6725c973be3d7.pdf",
+          "sha256": "43b1ff874017ae75068ca0513e71eacdc5d64820ae10042af0f6725c973be3d7",
+          "bytes": 824297,
+          "mime": "application/pdf"
+        }
+      }
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "language": "en",
+      "kind": "book",
+      "status": "draft-for-review",
+      "reviewOnly": true,
+      "title": "The Prophetic Wird",
+      "author": "Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz",
+      "authoringFile": "docs/learning/source-editions/al-wird-an-nabawi-english-draft.json",
+      "authoringSha256": "5e2e3d6ee455cf8f00ad1af0c01d9bde9b90b46294e605912f386b50d2ccc0f4",
+      "originalPages": 137,
+      "quranPairs": 74,
+      "pack": {
+        "path": "b15e5d7da8ccd3feae28baceb762b03455500d1e29f8666a5dfe420866213434.bin",
+        "sha256": "b15e5d7da8ccd3feae28baceb762b03455500d1e29f8666a5dfe420866213434",
+        "bytes": 46827,
+        "mime": "application/gzip"
+      },
+      "images": [],
+      "pdfs": {
+        "light": {
+          "path": "5671ba26fbfa331b0506361d73b5d4ce6bef126e0471a8fb27352b4728b0e300.pdf",
+          "sha256": "5671ba26fbfa331b0506361d73b5d4ce6bef126e0471a8fb27352b4728b0e300",
+          "bytes": 1195465,
+          "mime": "application/pdf"
+        },
+        "dark": {
+          "path": "26d814b32465b7c5c9a38ee43a2246b0d8333e4cb50c40bca3f3eadb31d04e65.pdf",
+          "sha256": "26d814b32465b7c5c9a38ee43a2246b0d8333e4cb50c40bca3f3eadb31d04e65",
+          "bytes": 1198499,
+          "mime": "application/pdf"
+        },
+        "navy": {
+          "path": "550d719109d6ffb270225d10d3ac97455e4c68dc13e76837ffedf224e8cd5208.pdf",
+          "sha256": "550d719109d6ffb270225d10d3ac97455e4c68dc13e76837ffedf224e8cd5208",
+          "bytes": 1196560,
+          "mime": "application/pdf"
+        }
+      }
+    },
+    {
+      "id": "dalil-al-mutamir-full",
+      "language": "en",
+      "kind": "book",
+      "status": "draft-for-review",
+      "reviewOnly": true,
+      "title": "The Umrah Guide — Full Original",
+      "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
+      "authoringFile": "docs/learning/source-editions/umrah-full-english-draft.json",
+      "authoringSha256": "8fe4b6a316537984c4c45147db165621d1a192f816e10c906ba828a23d4df7e4",
+      "originalPages": 138,
+      "quranPairs": 104,
+      "pack": {
+        "path": "bce8ee8b3522c3f27763d7e6d2cd49ec6e2a23f61220dac3fab48c5a221376d5.bin",
+        "sha256": "bce8ee8b3522c3f27763d7e6d2cd49ec6e2a23f61220dac3fab48c5a221376d5",
+        "bytes": 87684,
+        "mime": "application/gzip"
+      },
+      "images": [
+        {
+          "path": "c9482227b88035d605c99dd60e7ccbd81b8d4071121b86c9c8a93d7f3cc01321.png",
+          "sha256": "c9482227b88035d605c99dd60e7ccbd81b8d4071121b86c9c8a93d7f3cc01321",
+          "bytes": 1646076,
+          "mime": "image/png"
+        },
+        {
+          "path": "b82367057a80b79c8822c9af8e5127ecdd4ca41193603d373f9e43a873cb8295.png",
+          "sha256": "b82367057a80b79c8822c9af8e5127ecdd4ca41193603d373f9e43a873cb8295",
+          "bytes": 1074117,
+          "mime": "image/png"
+        },
+        {
+          "path": "1fbcba1dcde9a2e27d489cad3f7fc6e28e761ab95d71c3898dda708e73be3322.png",
+          "sha256": "1fbcba1dcde9a2e27d489cad3f7fc6e28e761ab95d71c3898dda708e73be3322",
+          "bytes": 1075948,
+          "mime": "image/png"
+        },
+        {
+          "path": "d001fde559492d78c858cbbe6d92f696f5259a3b37f792e9ffde2fd27e18b5a3.png",
+          "sha256": "d001fde559492d78c858cbbe6d92f696f5259a3b37f792e9ffde2fd27e18b5a3",
+          "bytes": 1864419,
+          "mime": "image/png"
+        }
+      ],
+      "pdfs": {
+        "light": {
+          "path": "62901bc2ec5c1c518f856519eb15a5e0d3f59796b1fb449f9c6c07db2c7a805b.pdf",
+          "sha256": "62901bc2ec5c1c518f856519eb15a5e0d3f59796b1fb449f9c6c07db2c7a805b",
+          "bytes": 11140210,
+          "mime": "application/pdf"
+        },
+        "dark": {
+          "path": "21863c3ecb5a696ffa053f75b5136a35251d2bc672ceddb4e217ce4da05c8c64.pdf",
+          "sha256": "21863c3ecb5a696ffa053f75b5136a35251d2bc672ceddb4e217ce4da05c8c64",
+          "bytes": 11143957,
+          "mime": "application/pdf"
+        },
+        "navy": {
+          "path": "641345ab84410c8ddaca7bb196bec92eb8d55ef9764a69d4b9f5ec32c16ca5ad.pdf",
+          "sha256": "641345ab84410c8ddaca7bb196bec92eb8d55ef9764a69d4b9f5ec32c16ca5ad",
+          "bytes": 11141768,
+          "mime": "application/pdf"
+        }
+      }
+    }
+  ]
+}

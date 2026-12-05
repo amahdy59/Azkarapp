@@ -2105,5 +2105,181 @@
         "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
       }
     ]
+  },
+  {
+    "id": "complete-umrah-comprehensive-dua-ibnmajah-3846",
+    "title": { "ar": "الدعاء الجامع كاملًا", "en": "The complete comprehensive supplication" },
+    "explanation": {
+      "ar": "أُكمل الدعاء وفق ابن ماجه ٣٨٤٦، دون تغيير الأصل المحفوظ.",
+      "en": "Completed from Ibn Majah 3846; the archived original is unchanged."
+    },
+    "reading": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ عَبْدُكَ وَنَبِيُّكَ وَأَعُوذُ بِكَ مِنْ شَرِّ مَا عَاذَ بِهِ عَبْدُكَ وَنَبِيُّكَ اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ وَأَسْأَلُكَ أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا",
+    "references": [
+      {
+        "collection": { "ar": "سنن ابن ماجه", "en": "Sunan Ibn Majah" },
+        "number": "3846",
+        "url": "https://sunnah.com/ibnmajah:3846"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "dalil-al-mutamir",
+        "unitId": "p-15",
+        "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+      },
+      {
+        "resourceId": "al-mukhtar",
+        "unitId": "p-37",
+        "packSha256": "919b3f039634711160ee8fe084ea9242f50f1fc98924f722c8b9f8b9fac3c2a3"
+      }
+    ]
+  },
+  {
+    "id": "complete-umrah-travel-muslim-1342",
+    "title": { "ar": "دعاء السفر كاملًا", "en": "The complete outward-journey supplication" },
+    "explanation": {
+      "ar": "أُكمل الاختصار وفق مسلم ١٣٤٢. يسبق الدعاء تكبير ثلاث مرات، وتبقى زيادة الرجوع منفصلة.",
+      "en": "Completes the excerpt from Muslim 1342. Three takbirs precede it; the return addition remains separate."
+    },
+    "reading": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الأَهْلِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالأَهْلِ",
+    "references": [
+      {
+        "collection": { "ar": "صحيح مسلم", "en": "Sahih Muslim" },
+        "number": "1342",
+        "url": "https://sunnah.com/muslim:1342"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "dalil-al-mutamir",
+        "unitId": "p-5",
+        "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "unitId": "p-15",
+        "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+      }
+    ]
+  },
+  {
+    "id": "complete-umrah-safa-muslim-1218a",
+    "title": { "ar": "الذكر على الصفا كاملًا", "en": "The complete remembrance at al-Safa" },
+    "explanation": {
+      "ar": "أُكمل الحذف وفق مسلم ١٢١٨أ: أنجز وعده ونصر عبده وهزم الأحزاب وحده. ورد تكرار الذكر ثلاثًا مع الدعاء بين ذلك، وفعل مثله على المروة.",
+      "en": "Completes Muslim 1218a's remembrance of the fulfilled promise, helped servant and defeated confederates. The report repeats it three times with supplication between, and the same at al-Marwah."
+    },
+    "reading": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كَلِّ شَىْءٍ قَدِيرٌ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ أَنْجَزَ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الأَحْزَابَ وَحْدَهُ",
+    "references": [
+      {
+        "collection": { "ar": "صحيح مسلم", "en": "Sahih Muslim" },
+        "number": "1218a",
+        "url": "https://sunnah.com/muslim:1218a"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "dalil-al-mutamir",
+        "unitId": "p-9",
+        "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+      }
+    ]
+  },
+  {
+    "id": "umrah-safa-begin-muslim-1218a",
+    "title": { "ar": "البدء بالصفا", "en": "Beginning at al-Safa" },
+    "explanation": {
+      "ar": "أُثبت «أبدأ بما بدأ الله به» وفق مسلم ١٢١٨أ بدل صيغة الجمع في المختصر.",
+      "en": "Uses Muslim 1218a’s first-person wording instead of the abridgement’s plural form."
+    },
+    "reading": "أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",
+    "references": [
+      {
+        "collection": { "ar": "صحيح مسلم", "en": "Sahih Muslim" },
+        "number": "1218a",
+        "url": "https://sunnah.com/muslim:1218a"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "dalil-al-mutamir",
+        "unitId": "p-9",
+        "packSha256": "8bc31816963fb7c0b0ac74a168c0ac7a25c14246c524f21c184463206f2fca4d"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "unitId": "p-99",
+        "packSha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2"
+      }
+    ]
+  },
+  {
+    "id": "wird-back-cover-raising-station",
+    "title": { "ar": "تصحيح نقل خاتمة المؤلف", "en": "Restoring the author’s closing words" },
+    "explanation": {
+      "ar": "أُعيد لفظ «وأرفعها» وفق الغلاف الخلفي في صفحة الأصل ١٣٧ بدل «وأوفاها» في النسخة الرقمية. هذه عبارة للمؤلف، وليست حديثًا نبويًا.",
+      "en": "Restores the wording on original PDF page137 instead of a transcription error in the digital edition. These are the author’s closing words, not a prophetic report."
+    },
+    "reading": "وأزكاها عند الله وأعظمها، وأرفعها لمقام العبد عند ربه وأرضاها",
+    "references": [
+      {
+        "collection": { "ar": "الورد النبوي — الأصل المصوّر", "en": "The Prophetic Wird — original facsimile" },
+        "number": "137",
+        "url": "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "al-wird-an-nabawi",
+        "unitId": "p-137",
+        "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+      }
+    ]
+  },
+  {
+    "id": "wird-back-cover-turning-to-allah",
+    "title": { "ar": "تصحيح نقل خاتمة المؤلف", "en": "Restoring the author’s closing words" },
+    "explanation": {
+      "ar": "أُعيد لفظ «إنابته» وفق الغلاف الخلفي في صفحة الأصل ١٣٧ بدل «إضاءته» في النسخة الرقمية. هذه عبارة للمؤلف، وليست حديثًا نبويًا.",
+      "en": "Restores the wording on original PDF page137 instead of a transcription error in the digital edition. These are the author’s closing words, not a prophetic report."
+    },
+    "reading": "والذكر برهان على حياة القلب وسلامته، وطهارته وإنابته",
+    "references": [
+      {
+        "collection": { "ar": "الورد النبوي — الأصل المصوّر", "en": "The Prophetic Wird — original facsimile" },
+        "number": "137",
+        "url": "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "al-wird-an-nabawi",
+        "unitId": "p-137",
+        "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+      }
+    ]
+  },
+  {
+    "id": "wird-back-cover-contentment",
+    "title": { "ar": "تصحيح نقل خاتمة المؤلف", "en": "Restoring the author’s closing words" },
+    "explanation": {
+      "ar": "أُعيد لفظ «وترضى» وفق الغلاف الخلفي في صفحة الأصل ١٣٧ بدل «وتهنأ» في النسخة الرقمية. هذه عبارة للمؤلف، وليست حديثًا نبويًا.",
+      "en": "Restores the wording on original PDF page137 instead of a transcription error in the digital edition. These are the author’s closing words, not a prophetic report."
+    },
+    "reading": "اذكر خالقك لعلك تسعد وتنعم وترضى في الدنيا والأخرى",
+    "references": [
+      {
+        "collection": { "ar": "الورد النبوي — الأصل المصوّر", "en": "The Prophetic Wird — original facsimile" },
+        "number": "137",
+        "url": "https://raw.githubusercontent.com/amahdy59/Azkarapp/main/docs/learning/assets/8b8d8482ed0c7f1a8a9c3714414a0c1c4488bfd87567c644837f0979c06d5816.pdf#page=137"
+      }
+    ],
+    "bindings": [
+      {
+        "resourceId": "al-wird-an-nabawi",
+        "unitId": "p-137",
+        "packSha256": "1910ee378ae98f8fd298865fc73c232fab0e1a13a2fa0f1255197d7bff48e014"
+      }
+    ]
   }
 ]

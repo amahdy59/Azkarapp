@@ -1,7 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { parseHash, parseLocation, routeToHash } from "./routing";
 
 describe("routeToHash", () => {
+  it("keeps source-English review routes unavailable in ordinary production", () => {
+    vi.stubEnv("DEV", false);
+    vi.stubGlobal("__LEARNING_REVIEW__", false);
+    try {
+      for (const id of ["al-mukhtar", "al-wird-an-nabawi", "dalil-al-mutamir-full"])
+        expect(parseHash(`#/learn/${id}/p-8?lang=en`)).toBeNull();
+      expect(parseHash("#/learn/dalil-al-mutamir/p-8?lang=en")?.learningLanguage).toBe("en");
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
   it("keeps Learn resource and source-section links stable without changing Azkar routes", () => {
     expect(routeToHash({ view: "learn" })).toBe("#/learn");
     for (const learningResourceId of [
@@ -107,7 +119,14 @@ describe("parseHash", () => {
       learningLanguage: "en",
     } as const;
     expect(parseHash(routeToHash(english)!)).toEqual(english);
-    expect(parseHash("#/learn/al-mukhtar/p-8?lang=en")).toBeNull();
+    for (const id of ["al-mukhtar", "al-wird-an-nabawi", "dalil-al-mutamir-full"]) {
+      expect(parseHash(`#/learn/${id}/p-8?lang=en`)).toEqual({
+        view: "learning_reader",
+        learningResourceId: id,
+        learningUnitId: "p-8",
+        learningLanguage: "en",
+      });
+    }
     expect(parseHash("#/learn/dalil-al-mutamir?lang=fr")).toBeNull();
   });
   it("round-trips every linkable view", () => {

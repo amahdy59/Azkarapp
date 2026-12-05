@@ -1,3 +1,13 @@
+## Close each source correction in digital editions and PDFs — 2026-11-30
+
+The owner directs: “once you identify text from a book (reference) you should include it and correct any mistakes if any with our digital editions or PDFs. we should complete this cycle efficiently and effectively.” Complete each supported finding through source comparison, exact corrected reading, reference, native digital edition and newly generated PDF appearances, then verify the actual artifacts. Audit-only findings do not close an applicable correction. Preserve immutable original source PDFs as evidence; this restriction does not prohibit correcting the app’s derived publication PDFs. Keep the distinct original-page English draft faithful and distinguish its original wording from the corrected digital reading. Do not invent primary-route certainty or independent religious/language acceptance. No push is requested.
+
+## Full-book corrections and owner review after publication — 2026-11-30
+
+The owner agrees to all four proposed review decisions and directs: “apply all recommendations. I agree to them. I'll review after publishing.” Prepare the complete 138-page Umrah original as the main Umrah edition after the actual content checks; retain the 16-page adaptation separately labelled abridged, with its existing saved records. Preserve the books' attributed fiqh positions and add brief source-supported clarification where recognized alternatives matter. Expand abbreviated supplications using complete, identified source readings with concise notes across all three books; never combine narration routes or rewrite immutable original PDFs.
+
+The owner explicitly defers their personal review until after publication. This supersedes owner-review-before-publication holds for this scope. Do not invent independent specialist acceptance, publish nonexistent/incomplete English editions as complete, or bypass source integrity, accessibility, quality or exact-commit deployment gates. The earlier rejected prayer imagery and media/pronunciation constraints remain distinct from these book decisions. Work in `codex/books-lessons-audit` follows phases/BOOKS_LESSONS_AUDIT_2026_11_30.md.
+
 ## Consolidate, push and verify deployment — 2026-11-30
 
 The owner explicitly selects **Preserve separately and report remaining work** for the unfinished prayer/ablution learning prototype in codex/learn-worship. Its dirty files are outside this main release and remain untouched.
@@ -5780,3 +5790,15 @@ The owner accepts the refined notification/tasbih concepts and requests implemen
 2026-11-30 follow-up: the owner requires the selected word bold and definition regular, with a slightly tighter gap. Keep the shared selected Reading font; use 700/400 weights and a 0.25rem word-to-definition gap. Canonical Mushaf text remains unchanged. No push.
 
 The owner accepts the image proposal in this chat and requests particular care with alignment and UX/visual design. Refine only the anchored meaning card: a quieter neutral outline/shadow, one selected Reading font family for all card text (the latest owner preference), using the existing --font-zikr token and unchanged settings choices/defaults, a larger readable explanation, aligned Arabic text and a separate left close target in both interface languages. Preserve exact reviewed wording, page theme/opacity, optional All meanings, dismissal/focus recovery and canonical reading geometry. Long meanings scroll below the stationary header/Close. The selected word uses a soft highlight/solid underline with the keyboard focus ring retained. No commit, push or publication. See [the scope](phases/QURAN_MEANING_CARD_LOCAL_2026_11_29.md).
+
+## Refine publication spacing and source-note hierarchy — 2026-11-30
+
+The owner supplies the current Wird and Al-Mukhtar PDF screenshots and asks to improve look and feel, alignment, padding, visual design and UX along the way. Refine the derived publication layout within the same correction-closure phase: consistent card/content insets, quieter inline references, compact source-note hierarchy, aligned numeral/reference runs and clearer section spacing. Preserve every religious/source word, selected reading, count, attribution and source-page identity. Natural whitespace at an original-page boundary is preferable to clipping, shrinking devotional text or changing reading order. Verify actual saved light/dark/navy PDFs before updating downloads. No push requested.
+
+## Owner approves current book drafts — 2026-11-30
+
+The owner approves the current draft and asks to mark it complete unless a major issue remains. Close owner review of this exact available draft snapshot, bound by file hashes in [the approval record](../learning/audit/owner-draft-approval-2026-11-30.json). Al-Mukhtar64/64 and full Umrah138/138 are complete, owner-approved translation drafts. Wird12/137 is an approved partial draft;125 original pages remain untranslated in the integrated authoring edition. Full English reader/PDF integration, complete primary-reference audit and qualified independent review remain separate open work. Do not present owner approval as independent scholarly acceptance or all-book completion. No publication or push is requested.
+
+## Complete all remaining book translations — 2026-11-30
+
+The owner instructs completing all125 remaining Wird pages and all books/translations, then reiterates continuation. All339 original-page English translations are now authored. Continue local source-English reader/PDF integration and closure of source findings through the existing correction layer, retaining edition-specific saved records and immutable originals. The earlier owner approval stays bound to its reviewed snapshot. Complete translation coverage does not invent independent scholarly review or close the855-occurrence reference audit. No push requested.

@@ -5,6 +5,7 @@ import { expect, it } from "vitest";
 import {
   buildLearningSourceNotes,
   primaryArabicExcerpt,
+  correctionReading,
   sourceNotesPath,
   sourceNotesEvidencePath,
   readingCorrectionsRuntimePath,
@@ -66,9 +67,9 @@ it("applies the authorized findings and continued corrections with references an
         result.corrections.resources.findIndex(([id]) => id === b.resourceId),
     ),
   );
-  expect(result.notes).toHaveLength(85);
-  expect(new Set(result.notes.map((note) => note.id)).size).toBe(85);
-  expect(result.notes.reduce((sum, note) => sum + note.bindings.length, 0)).toBe(113);
+  expect(result.notes).toHaveLength(92);
+  expect(new Set(result.notes.map((note) => note.id)).size).toBe(92);
+  expect(result.notes.reduce((sum, note) => sum + note.bindings.length, 0)).toBe(123);
   for (const note of result.notes)
     expect(new Set(note.bindings.map((binding) => `${binding.resourceId}:${binding.unitId}`)).size).toBe(
       note.bindings.length,
@@ -80,6 +81,9 @@ it("applies the authorized findings and continued corrections with references an
   );
   read("docs/learning/audit/supplementary-primary-sources-2026-11-29.json").records.forEach((source) =>
     primary.set(source.id, source),
+  );
+  read("docs/learning/audit/original-source-excerpts-2026-11-30.json").records.forEach((source) =>
+    primary.set(source.id, { ...source, arabicWithChain: source.text }),
   );
   for (const note of result.notes) {
     expect(note.references.length).toBeGreaterThan(0);
@@ -96,6 +100,11 @@ it("applies the authorized findings and continued corrections with references an
     if (note.reading) expect(primary.get(evidence.primarySourceId).arabicWithChain).toContain(note.reading);
   }
   const distress = result.notes.find((note) => note.id === "wird-distress-greatness");
+  const closing = result.notes.filter((note) => note.id.startsWith("wird-back-cover-"));
+  expect(closing).toHaveLength(3);
+  expect(closing.map((note) => note.reading).join(" ")).toContain("وأرفعها");
+  expect(closing.every((note) => note.references[0].url.endsWith(".pdf#page=137"))).toBe(true);
+  expect(closing.every((note) => note.explanation.en.includes("not a prophetic report"))).toBe(true);
   expect(distress.reading).toContain("الْعَظِيمُ الْحَلِيمُ");
   expect(distress.bindings.map((binding) => binding.unitId)).toEqual(["p-113", "p-114"]);
   const counts = result.notes.find((note) => note.id === "separate-count-evidence");
@@ -109,6 +118,21 @@ it("applies the authorized findings and continued corrections with references an
   expect(result.notes.find((note) => note.id === "fear-ruler-ibn-abbas-attribution").references[0].url).toBe(
     "https://sunnah.com/adab:708",
   );
+});
+
+it("preserves explanatory context exactly while validating only the primary reading inside it", () => {
+  const edit = {
+    before: "Face the direction: «short».",
+    after: "Face the direction: «complete primary wording».",
+    preserveContext: { prefix: "Face the direction: «", suffix: "»." },
+  };
+  expect(correctionReading(edit)).toBe("complete primary wording");
+  expect(() => correctionReading({ ...edit, after: "Invented direction: «complete primary wording»." })).toThrow(
+    /context/,
+  );
+  expect(() => correctionReading({ ...edit, before: "Different old context" })).toThrow(/context/);
+  expect(() => correctionReading({ ...edit, preserveContext: { prefix: "", suffix: "" } })).toThrow(/context/);
+  expect(correctionReading({ after: "unchanged direct reading" })).toBe("unchanged direct reading");
 });
 
 it("rejects edited, reordered or invented preferred text and retains source vocalization", () => {

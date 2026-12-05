@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "local-review-only",
+  "status": "owner-authorized-draft-independent-review-pending",
   "originalPdfSha256": "3d6f6d9b148db8db04246e04da3e79ce84dc2b637e75ae6cfc23e37b0e0bb4a2",
   "sourcePages": 138,
   "contentsEntries": 103,
@@ -10,7 +10,7 @@
     "docs/learning/source-editions/umrah-source-artwork.json": "f8309814500f7f340f47539ce2020e0fd39ec7d06dc60ca7de1efc3d4b324b6d",
     "scripts/render-umrah-source-review.mjs": "d9b9feb4b9a35678a1ed7db72f8a446ac8f2d7ba94f9b4f1e21e93cdc8692818",
     "scripts/umrah-source-content.mjs": "49bb14f1a85eaf3cc83e02fda2dc782e6fdd06d08045078b34e228b0826e9bb2",
-    "scripts/pack-umrah-source-edition.mjs": "f8fbe33993746d2329f3a0ce53d887727697adec4ca5a473bf92dce9fa459cb0",
+    "scripts/pack-umrah-source-edition.mjs": "1ea60c3260ee96712bd7214a7f3f7392f76a378ee95fe721e4aaefde67fab8e1",
     "docs/external-sources/finalize-book-pdf.py": "a435623de26c6b78ee6becc72825a103bb50a7aded19017f767063c52ceb5f56",
     "scripts/finalize-english-edition-pdf.py": "98053ba42bdeb69c0023c5829171f341b303f961917067b091df79ed0f6b2cf3",
     "scripts/umrah-teaching-diagrams.mjs": "786676be543e255294fc0bd6463ed304c7cc10125adf8bdf85bc32ffdc38cc2c",
@@ -23,7 +23,6 @@
     "kind": "book",
     "language": "ar",
     "status": "draft-for-review",
-    "reviewOnly": true,
     "pack": {
       "path": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2.bin",
       "sha256": "025bf54d5938a1740546e95328e9214d55d3bc0afc0228fe8eafed8d9097d2a2",
@@ -58,23 +57,24 @@
     ],
     "pdfs": {
       "light": {
-        "path": "db2d4210d51208cafccbb1904625319f0410b9ab14ece30c82b7d13975be9fbf.pdf",
-        "sha256": "db2d4210d51208cafccbb1904625319f0410b9ab14ece30c82b7d13975be9fbf",
-        "bytes": 9454950,
+        "path": "ce40c32fd18e86e1023de4b6ea78767628a24e7022c147436caa2fdb05c902ac.pdf",
+        "sha256": "ce40c32fd18e86e1023de4b6ea78767628a24e7022c147436caa2fdb05c902ac",
+        "bytes": 9484976,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "43ceeac47b15bbab338b4e56c2c4538cd831d1c55b7cfd62631e4025a73fe0ed.pdf",
-        "sha256": "43ceeac47b15bbab338b4e56c2c4538cd831d1c55b7cfd62631e4025a73fe0ed",
-        "bytes": 9456810,
+        "path": "2d7b504544f69df20b864c653ac0aac23e9f7f10666c8a1f33090b2f26c87423.pdf",
+        "sha256": "2d7b504544f69df20b864c653ac0aac23e9f7f10666c8a1f33090b2f26c87423",
+        "bytes": 9486828,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "a8e0dbdabdd8b3b2ee17fee31a5becfbbc15695aa7d2a551d073d10e256c3e2f.pdf",
-        "sha256": "a8e0dbdabdd8b3b2ee17fee31a5becfbbc15695aa7d2a551d073d10e256c3e2f",
-        "bytes": 9456505,
+        "path": "e19a552a62f780dbe8463f1bdceeaab87c170a134fe6126804da26bfc58ca33a.pdf",
+        "sha256": "e19a552a62f780dbe8463f1bdceeaab87c170a134fe6126804da26bfc58ca33a",
+        "bytes": 9486515,
         "mime": "application/pdf"
       }
     }
-  }
+  },
+  "correctedPdfManifest": "docs/learning/corrected-arabic-pdf-manifest.json"
 }

@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "reviewer": "coding-agent",
+  "status": "partial-source-comparison-not-independent-acceptance",
+  "scope": "Original Umrah pages 28–46, with block-by-block English rendering. The findings below are scoped checks and unresolved dispositions; they do not verify all claims on a page or supersede the original text. Exact page hashes are pinned in the reviewPages records.",
+  "independentReview": "pending",
+  "findings": [
+    {
+      "id": "ihram-clothing-route-difference",
+      "pages": [28, 30],
+      "references": ["https://sunnah.com/bukhari:1542", "https://sunnah.com/bukhari:1841"],
+      "disposition": "routes-distinguished-fiqh-attributed",
+      "finding": "The earlier clothing report includes cutting the footwear. The Arabic Arafat report permits fallback footwear/trousers without that clause, while its displayed English inserts a parenthetical cutting instruction absent from that Arabic route. Translate the book's no-cutting position faithfully; do not use the site's English insertion as exact Arabic equivalence or claim these routes alone settle the juristic reconciliation. The perfume restriction is supported by the earlier clothing report."
+    },
+    {
+      "id": "women-ihram-clothing-and-face",
+      "pages": [29, 31, 38, 39],
+      "references": ["https://sunnah.com/bukhari:1838"],
+      "disposition": "selected-prohibitions-supported-broader-rulings-attributed",
+      "finding": "The Arabic report explicitly names the niqab and gloves. Its displayed English generalizes the face wording. This does not independently establish the book's broader unrelated-men face-covering rule, the male face/mask ruling or its compensatory offering. Those remain attributed source positions; no medical-mask policy or universal consensus is inferred."
+    },
+    {
+      "id": "mosque-entry-components",
+      "pages": [33],
+      "references": ["https://sunnah.com/abudawud:466", "https://sunnah.com/muslim:713a"],
+      "disposition": "specified-components-supported-composite-not-one-report",
+      "finding": "Abu Dawud 466 supports the refuge component and displays al-Albani's Sahih assessment. Muslim 713a supports the mercy-doors component. These are distinct reports; do not attribute the book's entire combined entry formula, naming/blessings preface or right-foot instruction to either one alone."
+    },
+    {
+      "id": "black-stone-umar-quotation",
+      "pages": [35, 36],
+      "references": ["https://sunnah.com/bukhari:1597"],
+      "disposition": "narrator-and-meaning-supported-word-order-variant",
+      "finding": "The checked report identifies Umar and supports the quoted meaning and following the Prophet. The book's benefit/harm order and Messenger/Prophet wording differ from this selected route. The separate Muslim leg and the following al-Tabari quotation require their own comparison; this finding does not certify either or the surrounding commentary. Preserve the attribution across the p35/p36 boundary."
+    },
+    {
+      "id": "ramal-count-and-context",
+      "pages": [37, 39, 44],
+      "references": [
+        "https://sunnah.com/bukhari:1603",
+        "https://sunnah.com/muslim:1261a",
+        "https://sunnah.com/muslim:1266a"
+      ],
+      "disposition": "count-supported-contexts-distinguished",
+      "finding": "Bukhari 1603 supports three of seven circuits. Muslim 1261a distinguishes the first tawaf's three/four pattern and the valley movement in sa'i. Muslim 1266a describes an earlier circumstance with walking between the corners; do not collapse the reports into an identical route or use it alone to refute the book's entire-three-circuits instruction."
+    },
+    {
+      "id": "tawaf-opening-dua-attribution",
+      "pages": [37],
+      "references": [],
+      "disposition": "specific-primary-route-and-grade-unresolved",
+      "finding": "The book attributes the faith/Book/covenant/Sunnah formula to the Prophet without a numbered route at this location. None of the scoped reports compared here establishes that attribution. Preserve it as the compiler's claim in the faithful draft and require specific route/grade evidence for a verified devotional correction."
+    },
+    {
+      "id": "tawaf-prayer-and-safa-sequence",
+      "pages": [42, 43, 44],
+      "references": ["https://sunnah.com/muslim:1218a"],
+      "disposition": "sequence-supported-additions-separate",
+      "finding": "Jabir's report supports the Station, two-rak'ah, return-to-Stone and Safa sequence, and first-person beginning, repeated remembrance and Marwah continuation. It does not supply the book's life/death addition in the selected Safa formula or, in the checked passage, its fallback pointing after the two rak'ahs. Preserve those as separate source wording with unresolved specific support. The compiler's exact supplication-between-repetitions explanation is not a new literal quotation from the report."
+    },
+    {
+      "id": "source-fiqh-and-commentary-boundaries",
+      "pages": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+      "references": [],
+      "disposition": "faithful-translation-independent-source-acceptance-open",
+      "finding": "Retain all source blocks, compiler brackets, footnotes, page-crossing sentences, seven circuits/passages and men's/women's distinctions. Watch/ring permissions, sanctuary vegetation exceptions, the two secondary-book quotations, invalidation/restarting tawaf, interruption rules, present mosque boundaries, photography commentary and exact hair-cutting measurement remain attributed source material rather than newly established consensus. The original p16 cross-reference on p46 remains a source-page reference."
+    }
+  ],
+  "reviewPages": [
+    {
+      "sourcePage": 28,
+      "sourcePageSha256": "ab9e8fb10708d9f89fc7993078363ed739f5d3c88f749f21db43b3690807cd0c",
+      "englishPageSha256": "86841b31ffad00541722622f9961a0e0ce6e419acf835fdcf58809893670110e",
+      "findingIds": ["ihram-clothing-route-difference", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 29,
+      "sourcePageSha256": "9c7822ce49d7a0bba18232124656214fa0b12ed34c210ed995a56b21d202471a",
+      "englishPageSha256": "1cd3c5c71f7646ed660ae03469111342abdd4167625c10918b683f77f28ad320",
+      "findingIds": ["women-ihram-clothing-and-face", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 30,
+      "sourcePageSha256": "1fe2abf52a0fe58dacd8864c5a971b7ad4dcb1b06973d4e8c1c7cf2e7c195dc1",
+      "englishPageSha256": "ee7834a91074cb6ddf19d86d2bb9020e8e13b341e5fbaa4d20362a1dd8b25d70",
+      "findingIds": ["ihram-clothing-route-difference", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 31,
+      "sourcePageSha256": "5b26671558332b1a6e912476f12fcafc72d79443a7d4cccc6579c90440541129",
+      "englishPageSha256": "04e553eca59656791ae9c4e0ff1fd70f0ede77390ebd6a73da5309a6492b2b3e",
+      "findingIds": ["women-ihram-clothing-and-face", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 32,
+      "sourcePageSha256": "186a054477a92423b470044a81253ebefc285da474b22ad62c755797de6bb1bd",
+      "englishPageSha256": "efd501b13571ee81acdbbd5ae0a48bdc903cec53e08f239556b8cc17b7d9c397",
+      "findingIds": ["source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 33,
+      "sourcePageSha256": "9bd802b3cc3ae259018ffdddc727d141f99ddaf89bd64119107c537195675cb8",
+      "englishPageSha256": "8d92b4df74f8ad04fbc48b07c26c56e0f745a08d6abd04ecb4a4c735fdfb3a9f",
+      "findingIds": ["mosque-entry-components", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 34,
+      "sourcePageSha256": "d79bb861e5e136ced4fa530305df62cad365f6c47dd2707019e21b274ac4c843",
+      "englishPageSha256": "2335ddf44a85c7ad0e9383428cd9c3affa814c7a11b141a4c462a29113c8d2e5",
+      "findingIds": ["source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 35,
+      "sourcePageSha256": "37c2b0e12df1362f643cd2a84c22baad7bbd6da2cd52f89853daf23cd5fd80a6",
+      "englishPageSha256": "88d90219d93655ddedaea2af0eeff84cc8157e0c58d1b9d0b0e39b282283579a",
+      "findingIds": ["black-stone-umar-quotation", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 36,
+      "sourcePageSha256": "8c1bfa07597fcd1a68870c39606da862d9fdbe940c7690e23b30952fdb3a384a",
+      "englishPageSha256": "199aba177e7ee624431fd685341c8ba3ebb4daca98519f76217dbbe41f417332",
+      "findingIds": ["black-stone-umar-quotation", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 37,
+      "sourcePageSha256": "3c66edc0d83b49a029db356e188e2a1b6999905306c3f6c065605befcfbabf64",
+      "englishPageSha256": "ac045d151a3c60684bd840f4513c1de7024b097a6027e58f8410759a70fedf78",
+      "findingIds": [
+        "ramal-count-and-context",
+        "tawaf-opening-dua-attribution",
+        "source-fiqh-and-commentary-boundaries"
+      ]
+    },
+    {
+      "sourcePage": 38,
+      "sourcePageSha256": "44b1e0d61453d499f9b83946c0761447e6ebf40eb0833dcc254861f43022939f",
+      "englishPageSha256": "dd4d38a6838d7e9e4978dbd1d45573b9ff17e10f81ab95cca2af75d137c50d7c",
+      "findingIds": ["women-ihram-clothing-and-face", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 39,
+      "sourcePageSha256": "142e55317ad0e3a8ecfb4d2f1481776d5ef27912d583603c9f604d75c768d488",
+      "englishPageSha256": "4b411da86ebbe6a1f37d278933200a59845d73bd79a8f7f74eb629dac8d9dd4b",
+      "findingIds": [
+        "women-ihram-clothing-and-face",
+        "ramal-count-and-context",
+        "source-fiqh-and-commentary-boundaries"
+      ]
+    },
+    {
+      "sourcePage": 40,
+      "sourcePageSha256": "68a2e78b45bed025bd198ee19a8a84337625ffdd1862521334143f9a5c240719",
+      "englishPageSha256": "af5a4d6c490f05e3d4528715f68ae9b896ba40020c74006b8b114bef40140e18",
+      "findingIds": ["source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 41,
+      "sourcePageSha256": "08fe9307c694465604f122af550a24064bfae7f612c3d8f71ae9f683b0d2feb6",
+      "englishPageSha256": "328ce250362e6942a5d86324531a310b1ef7872afe00ae99542de1f43dbba91c",
+      "findingIds": ["source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 42,
+      "sourcePageSha256": "363958bad76579e0e5fa4549200467a17f1e31fd315098d041c657d8308219cf",
+      "englishPageSha256": "03ef841341475b2417edd1799d3f0e05f8800f121332cffd155bf9cee7dfbdff",
+      "findingIds": ["tawaf-prayer-and-safa-sequence", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 43,
+      "sourcePageSha256": "5c10d4e10b0c25848366763b285c8584c1ba630d57c5076bb7cb61f204ff8771",
+      "englishPageSha256": "416f65081917e1eb14cc1bd59682064f9599a1e9358ce8d96e25ad9d5b14ae3c",
+      "findingIds": ["tawaf-prayer-and-safa-sequence", "source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 44,
+      "sourcePageSha256": "e519225ffd529fd6c5b967640a84d5fa2a5e046dc285d299cf30a6d1efcc7349",
+      "englishPageSha256": "9589d4e3a171add4f8091dbea9ee0b0564c66dc9e154bd4235770c8e054d9acc",
+      "findingIds": [
+        "ramal-count-and-context",
+        "tawaf-prayer-and-safa-sequence",
+        "source-fiqh-and-commentary-boundaries"
+      ]
+    },
+    {
+      "sourcePage": 45,
+      "sourcePageSha256": "8b93736cfdaeae35edd45f65b13cc40d90dd01d510150982cd5def2b65033914",
+      "englishPageSha256": "8b9cc3fa0130ee3133576d9bdc717451106cc5942357576f6e864d93c227f9ea",
+      "findingIds": ["source-fiqh-and-commentary-boundaries"]
+    },
+    {
+      "sourcePage": 46,
+      "sourcePageSha256": "587a881d66ce6c6c9feee01ebdf0bda621902066223fa0d125e56b03568d7b41",
+      "englishPageSha256": "574c301c2ff64d8894b9f47a401c6c55521ee2060d1c71445b30e1a65331ad49",
+      "findingIds": ["source-fiqh-and-commentary-boundaries"]
+    }
+  ]
+}

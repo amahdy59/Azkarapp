@@ -106,7 +106,7 @@ export function buildBookContentAudit() {
     scope:
       "All 217 available Arabic adaptation units and all 16 English Umrah units. No complete English Al-Mukhtar or Wird edition exists.",
     completion: "incomplete-source-reconciliation",
-    publication: "held",
+    publication: "owner-authorized-after-required-checks",
     method:
       "Compare every current checksum-verified native unit with same-page PDF transcription candidates where a page mapping exists. Normalization and ordered word overlap locate differences; they do not establish fidelity, correct vowel marks or independent approval. Umrah's 16 adaptation units do not map one-to-one to its 138-page original. English remains bound to that adaptation, not established as original-faithful.",
     inputs: Object.fromEntries(inputs.map((file) => [file, sha(fs.readFileSync(file))])),
@@ -123,5 +123,7 @@ export function buildBookContentAudit() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const audit = buildBookContentAudit();
   fs.writeFileSync(`${directory}/content-audit-2026-11-27.json`, JSON.stringify(audit, null, 2) + "\n");
-  console.log(`${audit.units.length} units inventoried; source reconciliation remains incomplete; publication held.`);
+  console.log(
+    `${audit.units.length} units inventoried; source reconciliation remains incomplete; publication: ${audit.publication}.`,
+  );
 }

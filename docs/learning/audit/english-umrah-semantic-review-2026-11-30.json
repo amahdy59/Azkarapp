@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "reviewer": "coding-agent",
+  "status": "all-16-adaptation-pages-compared-independent-review-pending",
+  "method": "Read every English title, paragraph, list, quotation, step, mistake/correction, caption and Quran binding against the resolved Arabic adaptation in source-page order. Record omissions and source questions separately from translation fidelity. This does not review the absent full-source English edition or endorse every ruling in the adaptation.",
+  "independentLanguageReview": "pending",
+  "independentReligiousReview": "pending",
+  "pages": [
+    {
+      "sourcePage": 1,
+      "findingIds": ["authority-attribution"],
+      "comparison": "Title, compiler, scope, free-distribution notice and source-attributed approval claims retained. English explicitly disclaims inherited approval.",
+      "sourceArabicSha256": "3d9561df8f921af3ea4518601e47229674b31d2593e40d28e1b73594561af6e9",
+      "englishPageSha256": "8443f1301d569d06e320a07d9368bdc1e7670827e7bf4bb750a1b5a202201c66"
+    },
+    {
+      "sourcePage": 2,
+      "findingIds": ["contents-not-coverage"],
+      "comparison": "All twelve entries and target numbers retained. Topics not developed by the adaptation are explicitly identified, rather than silently fabricated.",
+      "sourceArabicSha256": "a902589e05432b7fb0c5bab25147685b33e22737091a26bd8681817ef648a2f6",
+      "englishPageSha256": "136726296f0fda413861b64afaf4e805177c7079c9baf83ba710bf505001bee9"
+    },
+    {
+      "sourcePage": 3,
+      "findingIds": ["practical-guidance-context"],
+      "comparison": "Foreword and all six stages retained, including seven circuits/passages, men's idtiba and whole-head cutting. Men's fitted-clothing instruction is explained on p6.",
+      "sourceArabicSha256": "074430eb1046d08fe2d4ee38904c612fdc457b8c2425d1849ff9226598b75d22",
+      "englishPageSha256": "fab18c420a2155aeffb76fc4ab9d88af574f6ddbce7f72cbfcb6cdfeb61d882a"
+    },
+    {
+      "sourcePage": 4,
+      "findingIds": ["virtue-route-and-grade"],
+      "comparison": "Both hadith excerpts, narrator/source attribution and all three preparations retained. The second quote is an excerpt, not the complete Tirmidhi narration.",
+      "sourceArabicSha256": "9409e6e1134e57f0be312919e9420d9c0debac39f4319b736fb13fe07005a259",
+      "englishPageSha256": "23bddcf65589916b04202cd20715068e9d4e5522a79e48db9fbb7e4c2da5f691"
+    },
+    {
+      "sourcePage": 5,
+      "findingIds": ["travel-excerpt"],
+      "comparison": "All miqats and the air-travel warning remain translated. Owner-authorized completion adds the protection clauses in Muslim 1342, with three opening takbirs and the distinct return addition explained in a note.",
+      "sourceArabicSha256": "193ff379245acb890fb0962ddd60b8c6677aa3d6155534830b4bb10d1747a49f",
+      "englishPageSha256": "28e05f1e777add3c197838a71b8daa639f3a5087d50f7bddbe812348b54db295"
+    },
+    {
+      "sourcePage": 6,
+      "findingIds": ["practical-guidance-context"],
+      "comparison": "All three preparation items, sex-specific clothing instructions, complete printed talbiyah, cessation at tawaf and conditional stipulation retained.",
+      "sourceArabicSha256": "e7ba5fad3584486d43264fff1038742dfee4cfc3eb7aa861afe1b91e42b95dd6",
+      "englishPageSha256": "f370aaf332e8042964d46d9b87f62c4a7f786cfdbd02e02468bdf5c16711feda"
+    },
+    {
+      "sourcePage": 7,
+      "findingIds": ["practical-guidance-context"],
+      "comparison": "All nine printed prohibitions and five permissions retained. Gender restrictions and source attribution of invalidation retained; this comparison does not resolve fiqh differences.",
+      "sourceArabicSha256": "ca19ccf341461a18ca1fa31ca690deccc9409d5b2d7cfc0307ca675c00c0b51a",
+      "englishPageSha256": "c3b32e1e36646b5ddb28e6ddd81abaf0c1ff65666b20dcadb70f1490d349240b"
+    },
+    {
+      "sourcePage": 8,
+      "findingIds": ["tawaf-source-scope"],
+      "comparison": "Five numbered instructions and source citation retained. Quran excerpt and surah openings remain Arabic/English pairs, explicitly distinguished from complete surahs. Diagram direction does not change with locale.",
+      "sourceArabicSha256": "cf5b8dfe7c6e5799cffee906497247a8614e1a807755405a899a7c61e093ff25",
+      "englishPageSha256": "4233c797014dd947b05b7d1c008545c9d69c4d93a65084ecc3adddbe563f5cbb"
+    },
+    {
+      "sourcePage": 9,
+      "findingIds": ["safa-wording-route"],
+      "comparison": "All five steps and Quran excerpt retained. Corrected first-person beginning and complete Safa remembrance follow Muslim 1218a, with the original abbreviation/plural and repetition context explicitly identified.",
+      "sourceArabicSha256": "c6cb17c0a0c325498168de895f315cafccb2dd2baa9d27d4fa858ba90b282f95",
+      "englishPageSha256": "04215c3370110759f41d05d7d5ee0318cc8ae1232bcfd6e76c9d8ad8f9b7d55b"
+    },
+    {
+      "sourcePage": 10,
+      "findingIds": ["practical-guidance-context"],
+      "comparison": "All six mistake/correction pairs and concluding principle retained; source-specific judgement about whole-head cutting is attributed.",
+      "sourceArabicSha256": "59bae9fad14623b797cc672746910a2e809f26cf1b4897b466e7c7d3ce38e5d0",
+      "englishPageSha256": "f4859f84d1705103eae951cc44653cb147d8ff21b6e22517f8838ecff309a3df"
+    },
+    {
+      "sourcePage": 11,
+      "findingIds": ["mosque-reward-and-rawdah"],
+      "comparison": "Reward comparison and Haram exception retained; three etiquette items include independence from Umrah and the Rawdah quotation. Caption does not replace the exact hadith comparison.",
+      "sourceArabicSha256": "7e1e2150c704f83b68d6e18d4b690567ab1727559ffd0670797ce79ff10525b6",
+      "englishPageSha256": "48a16fe945a0f54001b9303f8988f9617487bcfc0482ff32ebfe6568922fdb81"
+    },
+    {
+      "sourcePage": 12,
+      "findingIds": ["greeting-example-attribution"],
+      "comparison": "Full printed greeting, both Companion greetings and movement/voice/crowding guidance retained. Printed examples are not established as verbatim prescribed prophetic greetings by this translation.",
+      "sourceArabicSha256": "7aaf6ec1ac23a568887fedcc99a3e1a0d3a8e7d6b95dac079dc700c32e03a28a",
+      "englishPageSha256": "94179db672c752ec0ea2d637971b889b5f440044a49b8aa7b61d6c424b930d51"
+    },
+    {
+      "sourcePage": 13,
+      "findingIds": ["practical-guidance-context"],
+      "comparison": "All three permitted categories, two Quran bindings, cave example and two source-attributed prohibitions retained. The draft identifies the source's judgements rather than claiming consensus.",
+      "sourceArabicSha256": "b1ad5ba97148ef61680259bdc188ed4986d4f4bce3e758cf77d4b0a7f3cd2a4d",
+      "englishPageSha256": "1d4bbc401ff189ec9ef50304b3e64c4eeae0945b7f8f3c66a3cb84e00e576283"
+    },
+    {
+      "sourcePage": 14,
+      "findingIds": ["practical-guidance-context"],
+      "comparison": "All three general items and four women's items retained. Mahram instruction is source-attributed; no contemporary administrative rule is inferred.",
+      "sourceArabicSha256": "eba3f93289e6094ef8c09dac1fa8f05b245fb8e95429c619652c9bafe053c020",
+      "englishPageSha256": "f26c83f6df347f0779c0ebcaabd4cfc9241bea758cf7f0118d49f5ddb06eda77"
+    },
+    {
+      "sourcePage": 15,
+      "findingIds": ["comprehensive-dua-excerpt"],
+      "comparison": "All printed clauses and sixteen sources are translated in order. Owner-authorized correction supplies the remaining Paradise, Fire and good-decree clauses of Ibn Majah 3846, explicitly distinguishing the complete sourced reading from the adaptation's original abbreviation.",
+      "sourceArabicSha256": "c3bf1d71b9141439594d1d65a9a86c91847cd1dad312706029eda65554865dd5",
+      "englishPageSha256": "9bf21705eaf3b0e7c24a27eab7eee908541f215b0e784ab6d128f3b9c9803f93"
+    },
+    {
+      "sourcePage": 16,
+      "findingIds": ["authority-attribution"],
+      "comparison": "Conclusion, distribution conditions, closing invocation and production month retained. Credits/dates explicitly belong to the Arabic adaptation, not English approval.",
+      "sourceArabicSha256": "4aee044be945d7ab38a042e7721b3949b15d0701886bb262ba92d1e4e5da6419",
+      "englishPageSha256": "d2b5f9606af60cce76ac062486345eadc8ba2a29b7042e51d0d56781a13aaf07"
+    }
+  ],
+  "findings": [
+    {
+      "id": "authority-attribution",
+      "status": "faithful-attribution-independent-claim-unverified",
+      "pages": [1, 16],
+      "detail": "The adaptation's supervision/review and production claims are translated as source statements. No independent approval of the adaptation or English translation is established."
+    },
+    {
+      "id": "contents-not-coverage",
+      "status": "disclosed-source-omission",
+      "pages": [2],
+      "detail": "The adaptation's contents mention a child's Umrah and Quba, but the body does not develop those topics. English correctly discloses this. Translation completion of this adaptation cannot imply coverage of the 138-page original."
+    },
+    {
+      "id": "virtue-route-and-grade",
+      "status": "scoped-primary-comparison-grade-attribution-open",
+      "pages": [4],
+      "urls": [
+        "https://sunnah.com/bukhari:1773",
+        "https://sunnah.com/muslim:1349a",
+        "https://sunnah.com/tirmidhi:810",
+        "https://sunnah.com/nasai:2631"
+      ],
+      "detail": "First quote and Abu Hurayrah attribution agree with the identified Bukhari/Muslim displays. Both other collection displays contain the second excerpt through silver. Tirmidhi's own judgement is hasan sahih gharib; the website separately shows Darussalam's hasan. Preserve attribution and do not call every printed grading authority identical. Nasa'i English legacy alias is 2632 while displayed Arabic reference is 2631."
+    },
+    {
+      "id": "travel-excerpt",
+      "status": "completed-identified-route-with-context",
+      "pages": [5],
+      "urls": ["https://sunnah.com/muslim:1342"],
+      "detail": "Arabic and English supply the complete outward-journey reading in Muslim 1342. The original Quran boundary and archived source stay intact; three preceding takbirs and the separately quoted return addition are explained, not fused into a new narration."
+    },
+    {
+      "id": "practical-guidance-context",
+      "status": "source-faithful-qualified-fiqh-review-open",
+      "pages": [3, 6, 7, 10, 13, 14],
+      "detail": "Travel preparation, ihram restrictions, invalidation/cutting, tawassul and women's travel instructions are translated source positions. Their qualifications and juristic alternatives require identified qualified review; source fidelity is not a universal ruling or current travel-policy check."
+    },
+    {
+      "id": "tawaf-source-scope",
+      "status": "additional-claim-sources-identified-fiqh-qualifications-open",
+      "pages": [8],
+      "urls": [
+        "https://sunnah.com/muslim:1218a",
+        "https://sunnah.com/abudawud:1883",
+        "https://sunnah.com/abudawud:1892",
+        "https://sunnah.com/bukhari:1609"
+      ],
+      "detail": "Muslim 1218a supports seven circuits, running three/walking four and prayer at the Station with the named surahs. Abu Dawud 1883 records idtiba, graded hasan by al-Albani on the display. Abu Dawud 1892 records the between-corners dua, also graded hasan by al-Albani. Bukhari 1609 records touching the two Yemen-facing corners. Each supports its scoped claim; the blanket Muslim citation alone does not establish all of the page's fiqh qualifications or a universal consensus. English references identify the additional sources."
+    },
+    {
+      "id": "safa-wording-route",
+      "status": "corrected-to-identified-muslim-route",
+      "pages": [9],
+      "urls": ["https://sunnah.com/muslim:1218a"],
+      "detail": "Arabic and English now follow Muslim 1218a’s first-person beginning and complete remembrance through fulfillment of the promise, help of the servant and defeat of the confederates. Exact original explanatory context is preserved; notes identify the original plural/ellipsis and the reported three repetitions with supplication between."
+    },
+    {
+      "id": "mosque-reward-and-rawdah",
+      "status": "scoped-primary-comparison-supported",
+      "pages": [11],
+      "urls": ["https://sunnah.com/bukhari:1190", "https://sunnah.com/muslim:1394a", "https://sunnah.com/bukhari:1196"],
+      "detail": "Bukhari's Abu Hurayrah report supports better than one thousand with the Haram exception; Muslim's wording expresses a thousand-fold excellence. The Rawdah excerpt matches the identified Bukhari report but omits its subsequent pulpit clause. None of these texts establishes the page's entire visiting-etiquette list."
+    },
+    {
+      "id": "greeting-example-attribution",
+      "status": "source-example-primary-prophetic-attribution-not-established",
+      "pages": [12],
+      "detail": "Printed visitor greetings are translated examples. No hadith number in this adaptation establishes this whole formula as a fixed prophetic prescription; independent teaching review must keep that distinction."
+    },
+    {
+      "id": "comprehensive-dua-excerpt",
+      "status": "completed-source-reading-arabic-and-english-independent-review-pending",
+      "pages": [15],
+      "urls": ["https://sunnah.com/ibnmajah:3846"],
+      "detail": "The original printed excerpt omits the Paradise, Fire and good-decree clauses in Ibn Majah 3846. The owner authorizes completion. Arabic and English now include those clauses and explicitly identify the corrected reading; archived originals remain intact. The English native pack and all three 27-page PDF appearances were rebuilt; saved-PDF structural/text checks passed and the changed light page 24 was visually inspected. Independent acceptance remains unclaimed."
+    }
+  ]
+}

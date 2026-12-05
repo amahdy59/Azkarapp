@@ -31,7 +31,7 @@ describe("device-local learning state", () => {
     expect(readLearningState()["dalil-al-mutamir"]).toEqual(legacy["dalil-al-mutamir"]);
     expect(readLearningState()["dalil-al-mutamir:en"]).toEqual(legacy["dalil-al-mutamir:en"]);
     expect(readLearningState()["dalil-al-mutamir-full"]?.position?.unitId).toBe("p-103");
-    expect(normalizeLearningState({ "dalil-al-mutamir-full:en": { bookmarks: ["p-103"] } })).toEqual({});
+    expect(normalizeLearningState({ "unknown-book:en": { bookmarks: ["p-103"] } })).toEqual({});
   });
   it("preserves optional visit recency while rejecting malformed values and retaining legacy records", () => {
     for (const invalid of [-1, 0, 1.5, NaN, Infinity, "100", null]) {
@@ -62,8 +62,20 @@ describe("device-local learning state", () => {
         "al-mukhtar:en": { bookmarks: ["p-1"] },
         "al-mukhtar": { bookmarks: [], contentLanguage: "en" },
       }),
-    ).toEqual({ "al-mukhtar": { bookmarks: [] } });
+    ).toEqual({ "al-mukhtar": { bookmarks: [], contentLanguage: "en" }, "al-mukhtar:en": { bookmarks: ["p-1"] } });
   });
+  it.each(["al-mukhtar", "al-wird-an-nabawi", "dalil-al-mutamir-full"] as const)(
+    "keeps the new English source record separate from existing Arabic state for %s",
+    (id) => {
+      const arabic = { bookmarks: ["p-5"], position: { unitId: "p-5", offset: 0.3 } };
+      updateLearningState(id, () => arabic);
+      updateLearningState(`${id}:en`, () => ({ bookmarks: ["p-9"], position: { unitId: "p-9", offset: 0.8 } }));
+      expect(readLearningState()[id]).toEqual(arabic);
+      expect(readLearningState()[`${id}:en`]?.bookmarks).toEqual(["p-9"]);
+      updateLearningState(`${id}:en`, (previous) => ({ ...previous, bookmarks: [] }));
+      expect(readLearningState()[id]).toEqual(arabic);
+    },
+  );
   it("normalizes malformed data without touching devotional completion", () => {
     expect(
       normalizeLearningState({

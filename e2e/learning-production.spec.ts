@@ -47,7 +47,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("ordinary production withholds the full-source review before asset or position hooks mount", async ({ page }) => {
+test("ordinary production opens the full Arabic source without changing abridgement records", async ({ page }) => {
   const records = {
     "dalil-al-mutamir": { position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },
     "dalil-al-mutamir-full": { position: { unitId: "p-103", offset: 0.4 }, bookmarks: ["p-103"] },
@@ -57,19 +57,23 @@ test("ordinary production withholds the full-source review before asset or posit
   page.on("request", (request) => {
     if (request.url().includes("/__learning-assets__/")) requests.push(request.url());
   });
-  await page.goto(`${origin}/#/learn/dalil-al-mutamir-full/p-103`);
-  await expect(page.getByRole("heading", { name: "Book unavailable", exact: true })).toBeVisible();
-  await expect(page.getByTestId("learning-content")).toHaveCount(0);
-  expect(requests).toEqual([]);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!))).toEqual(records);
-  await page.getByRole("button", { name: "Back to Learn", exact: true }).click();
-  await expect(page.getByRole("article")).toHaveCount(3);
-  await expect(page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true })).toHaveCount(0);
+  await page.goto(origin + "/#/learn/dalil-al-mutamir-full/p-103");
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
+  await expect(page.getByTestId("learning-content")).toContainText("الأدعية والأذكار");
+  const full = JSON.parse(
+    await readFile("docs/learning/source-editions/umrah-full-export-manifest.json", "utf8"),
+  ).resource;
+  expect(requests.some((url) => url.includes(full.pack.path))).toBe(true);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!));
+  expect(saved["dalil-al-mutamir"]).toEqual(records["dalil-al-mutamir"]);
+  expect(saved["dalil-al-mutamir-full"].bookmarks).toEqual(["p-103"]);
+  expect(saved["dalil-al-mutamir-full"].position.unitId).toBe("p-103");
+  await page.goto(origin + "/#/learn");
+  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true })).toBeVisible();
 });
 
-test("ordinary production exposes three Arabic books with PDF downloads and honest source notices", async ({
-  page,
-}) => {
+test("ordinary production exposes four Arabic editions and the distinct English adaptation", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem(
       "azkar.learning.v1",
@@ -80,12 +84,15 @@ test("ordinary production exposes three Arabic books with PDF downloads and hone
     ),
   );
   await page.goto(`${origin}/#/learn`);
-  await expect(page.getByRole("article")).toHaveCount(3);
-  await expect(page.getByRole("button", { name: "Download PDF", exact: true })).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("button", { name: "Download PDF", exact: true })).toHaveCount(4);
   await expect(page.getByText(/Source verification is pending/)).toHaveCount(2);
-  await expect(page.getByRole("heading", { name: "دليل المعتمر", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "English", exact: true })).toBeChecked();
+  await page.getByRole("radio", { name: "Arabic", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true })).toBeVisible();
   await expect(page.getByText(/covers 16 source pages/)).toBeVisible();
-  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
   await page.getByRole("button", { name: "Continue reading", exact: true }).click();
   await expect(page).toHaveURL(/\/p-6$/);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
@@ -94,13 +101,11 @@ test("ordinary production exposes three Arabic books with PDF downloads and hone
     .locator("summary")
     .filter({ hasText: /^Books$/ })
     .click();
-  await expect(page.getByTestId("learning-downloads").getByRole("region")).toHaveCount(3);
-  await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toHaveCount(0);
+  await expect(page.getByTestId("learning-downloads").getByRole("region")).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
 });
 
-test("Home continues the latest Arabic book while preserving the unavailable English draft's records", async ({
-  page,
-}) => {
+test("Home continues the latest book while preserving the separate English adaptation records", async ({ page }) => {
   const records = {
     "dalil-al-mutamir": {
       position: { unitId: "p-6", offset: 0.3 },
@@ -153,26 +158,21 @@ test("all Arabic direct links load their publication and preserve bookmarks", as
   expect(requests.length).toBeGreaterThanOrEqual(2);
 });
 
-test("an unavailable English link recovers to the same book's saved Arabic position without touching English records", async ({
-  page,
-}) => {
-  await page.addInitScript(() =>
-    localStorage.setItem(
-      "azkar.learning.v1",
-      JSON.stringify({
-        "dalil-al-mutamir": { contentLanguage: "en", position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },
-        "dalil-al-mutamir:en": { position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] },
-      }),
-    ),
-  );
-  await page.goto(`${origin}/#/learn/dalil-al-mutamir/p-9?lang=en`);
-  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
-  await expect(page).toHaveURL(/\/p-6$/);
-  await expect(page.getByTestId("learning-reading-scroll").getByText(/requested edition is unavailable/)).toBeVisible();
-  await expect(page.getByRole("status")).toHaveText(/requested edition is unavailable/);
-  expect(
-    await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!)["dalil-al-mutamir:en"]),
-  ).toEqual({ position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] });
+test("an unsupported English route recovers safely without touching valid saved editions", async ({ page }) => {
+  const records = {
+    "al-mukhtar": { position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },
+    "dalil-al-mutamir:en": { position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] },
+  };
+  await page.addInitScript((records) => localStorage.setItem("azkar.learning.v1", JSON.stringify(records)), records);
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/__learning-assets__/")) requests.push(request.url());
+  });
+  await page.goto(origin + "/#/learn/al-mukhtar/p-9?lang=en");
+  await expect(page.getByRole("heading", { name: "Azkar", exact: true })).toBeVisible();
+  await expect(page.getByTestId("learning-content")).toHaveCount(0);
+  expect(requests).toEqual([]);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!))).toEqual(records);
 });
 
 test("a previously saved Arabic edition remains offline-capable and removable without losing records", async ({
@@ -223,14 +223,47 @@ test("a previously saved Arabic edition remains offline-capable and removable wi
   expect(requests).toEqual([]);
 });
 
-test("all three book cards download their exact PDF bytes and reflow at enlarged phone size", async ({ page }) => {
+test("the production English adaptation retains complete source readings and separate Arabic progress", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "azkar.learning.v1",
+      JSON.stringify({
+        "dalil-al-mutamir": { contentLanguage: "en", position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },
+        "dalil-al-mutamir:en": { position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] },
+      }),
+    ),
+  );
+  for (const [unit, phrase] of [
+    [15, "I seek refuge in You from the Fire"],
+    [5, "ill return in property and family"],
+    [9, "defeated the confederates alone"],
+  ] as const) {
+    await page.goto(`${origin}/#/learn/dalil-al-mutamir/p-${unit}?lang=en`);
+    await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+    await expect(page.getByTestId("learning-content")).toContainText(phrase);
+  }
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!));
+  expect(saved["dalil-al-mutamir"].position).toEqual({ unitId: "p-6", offset: 0.3 });
+  expect(saved["dalil-al-mutamir"].bookmarks).toEqual(["p-6"]);
+  expect(saved["dalil-al-mutamir:en"].position.unitId).toBe("p-9");
+  expect(saved["dalil-al-mutamir:en"].bookmarks).toEqual(["p-9"]);
+});
+
+test("all four Arabic cards download their exact PDF bytes and reflow at enlarged phone size", async ({ page }) => {
   const catalogue = JSON.parse(await readFile("src/app/learning/catalogue.json", "utf8"));
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto(`${origin}/#/learn`);
   await page.locator("html").evaluate((node) => {
     node.style.fontSize = "200%";
   });
-  for (const resource of catalogue.filter((item: { language: string }) => item.language === "ar")) {
+  const full = JSON.parse(
+    await readFile("docs/learning/source-editions/umrah-full-export-manifest.json", "utf8"),
+  ).resource;
+  for (const resource of [catalogue[0], full, ...catalogue.slice(1)].filter(
+    (item: { language: string }) => item.language === "ar",
+  )) {
     const card = page.getByRole("article").filter({ has: page.locator(`#title-${resource.id}`) });
     const event = page.waitForEvent("download");
     await card.getByRole("button", { name: "Download PDF", exact: true }).click();

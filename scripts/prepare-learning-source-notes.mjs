@@ -19,9 +19,11 @@ const fullPath = "docs/learning/source-editions/umrah-full-runtime.json";
 const additionalAuthoringPath = "docs/learning/additional-source-notes-authoring.json";
 const supplementaryPath = "docs/learning/audit/supplementary-primary-sources-2026-11-29.json";
 const correctionsPath = "src/app/learning/readingCorrections.json";
+const originalExcerptsPath = "docs/learning/audit/original-source-excerpts-2026-11-30.json";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const names = {
+  "wird-original": { ar: "الورد النبوي — الأصل المصوّر", en: "The Prophetic Wird — original facsimile" },
   muslim: { ar: "صحيح مسلم", en: "Sahih Muslim" },
   abudawud: { ar: "سنن أبي داود", en: "Sunan Abi Dawud" },
   tirmidhi: { ar: "جامع الترمذي", en: "Jami at-Tirmidhi" },
@@ -54,6 +56,20 @@ export function primaryArabicExcerpt(source, preferred) {
   return source.slice(words[index].start, words[index + target.length - 1].end);
 }
 
+/** Preserve exact existing explanatory furniture around one primary reading.
+ * Context is never authored by this boundary: both original and replacement
+ * must have the identical explicit prefix/suffix, with a nonempty inner text. */
+export function correctionReading(edit) {
+  if (!edit.preserveContext) return edit.after;
+  const { prefix, suffix } = edit.preserveContext;
+  if (typeof prefix !== "string" || typeof suffix !== "string" || (!prefix && !suffix))
+    throw new Error("Invalid preserved reading context");
+  for (const value of [edit.before, edit.after])
+    if (!value.startsWith(prefix) || !value.endsWith(suffix) || value.length <= prefix.length + suffix.length)
+      throw new Error("Changed preserved reading context");
+  return edit.after.slice(prefix.length, suffix ? -suffix.length : undefined);
+}
+
 export function buildLearningSourceNotes() {
   const proposals = read(proposalsPath).items;
   const authoring = read(authoringPath).notes;
@@ -65,6 +81,23 @@ export function buildLearningSourceNotes() {
     if (hash(source.arabicWithChain) !== source.arabicSha256) throw new Error("Changed supplementary primary Arabic");
     primary.set(source.id, source);
   });
+  for (const source of read(originalExcerptsPath).records) {
+    const original = read("docs/learning/source-editions/originals.json").books.find(
+      (book) => book.id === source.resourceId,
+    );
+    const expectedUrl = `https://raw.githubusercontent.com/amahdy59/Azkarapp/main/${original?.path}#page=${source.sourcePage}`;
+    if (
+      !original ||
+      original.sha256 !== source.originalPdfSha256 ||
+      hash(fs.readFileSync(original.path)) !== original.sha256 ||
+      source.url !== expectedUrl ||
+      hash(source.text) !== source.textSha256 ||
+      source.id !== `wird-original:${source.sourcePage}` ||
+      source.resourceId !== "al-wird-an-nabawi"
+    )
+      throw new Error("Changed original source excerpt");
+    primary.set(source.id, { ...source, arabicWithChain: source.text, kind: "original-book-excerpt" });
+  }
   const resources = read(cataloguePath).filter((resource) => resource.language === "ar");
   const full = read(fullPath).pack;
   resources.push({ id: "dalil-al-mutamir-full", pack: { path: `${full[0]}.${full[2]}`, sha256: full[0] } });
@@ -102,7 +135,10 @@ export function buildLearningSourceNotes() {
       if (
         !reference ||
         !names[collection] ||
-        !/^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+        !(
+          reference.kind === "original-book-excerpt" ||
+          /^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+        )
       )
         throw new Error("Unrecognized primary source reference");
       return { collection: names[collection], number: number.replace("-m7", " (M7)"), url: reference.url };
@@ -149,11 +185,12 @@ export function buildLearningSourceNotes() {
       if (nodeText(node) !== edit.before || hash(edit.before) !== edit.beforeSha256)
         throw new Error("Changed original correction target");
       if (!edit.sourceIds.every((id) => copy.sourceIds.includes(id))) throw new Error("Missing correction source");
+      const selectedReading = correctionReading(edit);
       if (
         !edit.id.endsWith("/citation") &&
         (!reading ||
-          primaryArabicExcerpt(source.arabicWithChain, edit.after) !== edit.after ||
-          !reading.includes(edit.after))
+          primaryArabicExcerpt(source.arabicWithChain, selectedReading) !== selectedReading ||
+          !reading.includes(selectedReading))
       )
         throw new Error("Correction must use the exact identified primary reading");
     }
@@ -178,7 +215,10 @@ export function buildLearningSourceNotes() {
       if (
         !reference ||
         !names[collection] ||
-        !/^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+        !(
+          reference.kind === "original-book-excerpt" ||
+          /^https:\/\/(?:sunnah\.com|dorar\.net|islamicurdubooks\.com|www\.islamweb\.net)\//.test(reference.url)
+        )
       )
         throw new Error("Unrecognized additional primary reference");
       return { collection: names[collection], number: number.replace("-m7", " (M7)"), url: reference.url };
@@ -246,7 +286,7 @@ export function buildLearningSourceNotes() {
       date: "2026-11-29",
       scope: "owner-authorized-sourced-reader-corrections-and-notes",
       authorization:
-        "Owner authorizes applying the twelve findings and continuing the remaining source-supported fixes, with references behind Info. Work remains local without push.",
+        "Owner authorizes source-supported reader corrections with concise Info references, complete intact supplications and personal review after publication. Original PDFs remain unchanged; independent acceptance is not claimed.",
       inputs: [
         authoringPath,
         proposalsPath,
@@ -257,6 +297,7 @@ export function buildLearningSourceNotes() {
         additionalAuthoringPath,
         supplementaryPath,
         correctionsPath,
+        originalExcerptsPath,
       ].map((file) => ({
         file,
         sha256: hash(fs.readFileSync(file)),
@@ -278,7 +319,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     editorialDataRuntimePath,
     gzipSync(
       JSON.stringify({
-        notes: result.notes,
+        // Serialize corrections first for better cross-section gzip reuse.
+        // Both arrays and every decoded field retain their original order/value.
         corrections: {
           resources: result.corrections.resources.map(([id, digest, edits]) => [
             id,
@@ -291,8 +333,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             ]),
           ]),
         },
+        notes: result.notes,
       }),
-      { level: 9 },
+      { level: 9, memLevel: 6 },
     ),
   );
   console.log(

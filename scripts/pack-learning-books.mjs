@@ -60,9 +60,14 @@ const styles = [
   [/title|intro-besmalah|signature-name/, "title"],
 ];
 
-export async function extractBook(document, storeAsset) {
+export async function extractBook(document, storeAsset, { onNode } = {}) {
   const images = new Map();
   async function node(source) {
+    const result = await readNode(source);
+    onNode?.(result, source);
+    return result;
+  }
+  async function readNode(source) {
     if (source.nodeType === 3) return source.textContent.replace(/\s+/g, " ");
     if (source.nodeType !== 1 || source.matches(skip)) return null;
     if (source.matches(".teaching-diagram"))

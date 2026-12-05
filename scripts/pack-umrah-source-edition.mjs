@@ -18,8 +18,9 @@ const compact = (value) => value.replace(/\s+/g, " ").trim();
 const resourceId = "dalil-al-mutamir-full";
 
 /** Only known source-block markup is accepted; no executable HTML enters the pack. */
-export function extractFullUmrahPack(html) {
+export function extractFullUmrahPack(html, { onNode, onDocument } = {}) {
   const document = new JSDOM(html).window.document;
+  onDocument?.(document);
   const allowed = new Set([
     "p",
     "h2",
@@ -65,6 +66,11 @@ export function extractFullUmrahPack(html) {
     "source-original-artwork": "original-artwork",
   };
   function node(element) {
+    const result = readNode(element);
+    onNode?.(result, element);
+    return result;
+  }
+  function readNode(element) {
     if (element.nodeType === 3) return element.textContent;
     if (element.nodeType !== 1) return null;
     if (element.matches(".source-original,.source-page")) return null;
@@ -194,7 +200,6 @@ export async function buildFullUmrahEdition() {
     kind: "book",
     language: "ar",
     status: "draft-for-review",
-    reviewOnly: true,
     pack: packAsset,
     images: artwork.figures.map((figure) => figure.asset),
     pdfs,
@@ -230,7 +235,7 @@ export async function buildFullUmrahEdition() {
     JSON.stringify(
       {
         schema: 1,
-        status: "local-review-only",
+        status: "owner-authorized-draft-independent-review-pending",
         originalPdfSha256: source.originalPdfSha256,
         sourcePages: pack.units.length,
         contentsEntries: pack.contents.length,
