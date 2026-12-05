@@ -1,3 +1,7 @@
+## Publication hold during content improvements — 2026-12-03
+
+The owner asks to hold publishing while further content improvements are underway. Stop the current push and its local gate processes; keep all commits and independent edits safe. Do not retry a push or deployment until the owner resumes publication. Use focused tests during editing and complete the intact final release gates once the intended batch is stable. The original pending batch reached origin/main at 494da587; its failed Quality run prevented Pages deployment. Repair commits through 41e0eaba remain local in the isolated release checkout.
+
 ## Release all pending changes — 2026-12-03
 
 The owner requests checking further improvements and pushing all changes, with material missing implementation reported before pushing. This authorizes the intact main-branch release cycle and supersedes earlier local-only push holds. Preserve unfinished curriculum/media review gates and independent device acceptance. Referenced publication/audit assets ship; unreferenced intermediate exports remain locally archived under ignored output. The integrated quality and deployment results must be fresh and recorded.
