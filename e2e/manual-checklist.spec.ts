@@ -577,6 +577,7 @@ test("the Reduce motion setting neutralises animation but keeps press feedback",
 });
 
 test("motion stays on when the setting is off", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await seedAndOpen(page, { reduceMotion: false });
 
   const metrics = await page.evaluate(() => {

@@ -139,7 +139,20 @@ for (const appearance of [
     const during = (await card.boundingBox())!;
     expect(Math.abs(during.y - before.y)).toBeLessThanOrEqual(1);
     expect(Math.abs(during.height - before.height)).toBeLessThanOrEqual(1);
-    const picker = sheet.getByRole("combobox");
+    const presets = sheet.locator("[data-progress-preset]");
+    await expect(presets).toHaveCount(6);
+    await presets.first().focus();
+    await expect(presets.first()).toBeFocused();
+    await page.screenshot({ path: info.outputPath("progress-filter.png"), scale: "css" });
+    expect(
+      (await new AxeBuilder({ page }).include('[data-testid="progress-filter-sheet"]').analyze()).violations,
+    ).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(opener).toBeFocused();
+    expect(Math.abs((await card.boundingBox())!.y - before.y)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: info.outputPath("progress-cards.png"), scale: "css" });
+    await page.getByTestId("progress-tab-trends").click();
+    const picker = page.getByRole("combobox", { name: /Show trend for|عرض اتجاه/ });
     await picker.click();
     const menu = page.getByRole("listbox");
     await expect(menu).toHaveAttribute("data-dropdown-surface");
@@ -156,14 +169,6 @@ for (const appearance of [
       .toBe(true);
     await page.keyboard.press("Escape");
     await expect(picker).toBeFocused();
-    await page.screenshot({ path: info.outputPath("progress-filter.png"), scale: "css" });
-    expect(
-      (await new AxeBuilder({ page }).include('[data-testid="progress-filter-sheet"]').analyze()).violations,
-    ).toEqual([]);
-    await page.keyboard.press("Escape");
-    await expect(opener).toBeFocused();
-    expect(Math.abs((await card.boundingBox())!.y - before.y)).toBeLessThanOrEqual(1);
-    await page.screenshot({ path: info.outputPath("progress-cards.png"), scale: "css" });
     await page.goto("/#/azkar");
     const library = page.getByTestId("library-filter-disclosure");
     const trigger = library.locator(".responsive-filter-trigger");

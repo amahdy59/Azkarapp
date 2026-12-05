@@ -39,7 +39,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(page.getByTestId("shared-screen-header")).toHaveCount(1);
     await page.getByTestId("progress-filters-toggle").click();
     const sheet = page.getByTestId("progress-filter-sheet");
-    const period = sheet.getByRole("combobox").first();
+    const period = sheet.locator("[data-progress-preset]").first();
     await period.focus();
     await expect(period).toBeFocused();
     // Native focus scrolling can finish after focus capture (notably WebKit).

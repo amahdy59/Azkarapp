@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { topOverlay, useOverlayBack } from "../hooks/useOverlayBack";
 import { useOverlayOrigin } from "../hooks/useOverlayOrigin";
 import { useToolbarPanel } from "../hooks/useToolbarPanel";
@@ -138,29 +138,30 @@ export function MushafNavigationModal({
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    if (searchQuery.trim() !== "") return;
-    const frame = requestAnimationFrame(() => {
-      const container = tabContentRef.current;
-      if (!container) return;
-      const target =
-        container.querySelector<HTMLElement>('[data-current-quarter="true"]') ??
-        container.querySelector<HTMLElement>('[aria-current="true"], [aria-current="page"]');
-      if (target) {
-        const bounds = container.getBoundingClientRect();
-        const current = target.getBoundingClientRect();
-        container.scrollTop += current.top - bounds.top - (container.clientHeight - current.height) / 2;
-        const index = inlineIndexRef.current;
-        if (inline && index) {
-          const viewport = index.getBoundingClientRect();
-          const item = target.getBoundingClientRect();
-          if (item.bottom > viewport.bottom) index.scrollTop += Math.ceil(item.bottom - viewport.bottom);
-        }
+  const revealCurrent = useCallback(() => {
+    const container = tabContentRef.current;
+    if (!container) return;
+    const target =
+      container.querySelector<HTMLElement>('[data-current-quarter="true"]') ??
+      container.querySelector<HTMLElement>('[aria-current="true"], [aria-current="page"]');
+    if (target) {
+      const bounds = container.getBoundingClientRect();
+      const current = target.getBoundingClientRect();
+      container.scrollTop += current.top - bounds.top - (container.clientHeight - current.height) / 2;
+      const index = inlineIndexRef.current;
+      if (inline && index) {
+        const viewport = index.getBoundingClientRect();
+        const item = target.getBoundingClientRect();
+        if (item.bottom > viewport.bottom) index.scrollTop += Math.ceil(item.bottom - viewport.bottom);
       }
-    });
+    }
+  }, [inline]);
+
+  useEffect(() => {
+    if (!isOpen || searchQuery.trim() !== "") return;
+    const frame = requestAnimationFrame(revealCurrent);
     return () => cancelAnimationFrame(frame);
-  }, [isOpen, activeTab, searchQuery, currentPage, inline]);
+  }, [isOpen, activeTab, searchQuery, currentPage, revealCurrent]);
 
   const handleJump = (page: number) => {
     const valid = Math.max(1, Math.min(604, Math.floor(page)));
@@ -550,7 +551,13 @@ export function MushafNavigationModal({
             </form>
 
             {/* Direct Page Selection Grid */}
-            <details className="group" data-testid="mushaf-quick-pages">
+            <details
+              className="group"
+              data-testid="mushaf-quick-pages"
+              onToggle={(event) => {
+                if (event.currentTarget.open) requestAnimationFrame(revealCurrent);
+              }}
+            >
               <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:ring-[3px] focus-visible:ring-ring">
                 {t(language, "mushaf.quickJump")}
               </summary>

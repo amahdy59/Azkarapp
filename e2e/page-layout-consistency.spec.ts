@@ -169,7 +169,8 @@ for (const mode of ["default", "app", "os"] as const) {
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     const dates = page.getByTestId("progress-filter-sheet");
-    await expect(dates.getByRole("combobox")).toBeVisible();
+    await expect(dates.locator("[data-progress-preset]")).toHaveCount(6);
+    await expect(dates.locator("[data-progress-preset]").first()).toBeVisible();
     const animation = await dates.evaluate((node) => ({
       name: getComputedStyle(node).animationName,
       seconds: parseFloat(getComputedStyle(node).animationDuration),

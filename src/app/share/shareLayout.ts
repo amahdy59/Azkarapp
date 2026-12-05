@@ -322,7 +322,10 @@ export function measureShareSection(
   ctx.textBaseline = "alphabetic";
   const lines = wrapShareText(
     section.quranRendering?.text ?? section.text,
-    (value) => ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en")).width,
+    (value) => {
+      const ink = ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en"));
+      return Math.max(ink.width, (ink.actualBoundingBoxLeft ?? 0) + (ink.actualBoundingBoxRight ?? 0));
+    },
     section.quranText ? width - 16 : width,
     section.quranRendering?.verseEndGlyphs,
   );

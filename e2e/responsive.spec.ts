@@ -598,9 +598,10 @@ test("Progress toolbar stays opaque after scrolling without changing Home", asyn
     surface.dispatchEvent(new Event("scroll"));
   });
   await expect(header).toHaveAttribute("data-scrolled", "true");
-  await expect(
-    page.getByTestId("progress-filter-sheet").getByRole("combobox", { name: "Date range", exact: true }),
-  ).toBeVisible();
+  const dateFilters = page.getByTestId("progress-filter-sheet").getByRole("group", { name: "Date range", exact: true });
+  await expect(dateFilters).toBeVisible();
+  await expect(dateFilters.locator("[data-progress-preset]")).toHaveCount(6);
+  await expect(dateFilters.getByRole("button", { pressed: true })).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("progress-filters-toggle")).toBeFocused();
   await expect(header.getByRole("tablist")).toBeVisible();

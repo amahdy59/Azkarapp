@@ -365,11 +365,15 @@ for (const language of ["ar", "en"] as const) {
     await page.getByTestId("mushaf-quick-settings").click();
     const settings = page.getByTestId("mushaf-settings-sheet");
     await expect(settings).toBeVisible();
-    const follow = settings.getByRole("switch", { name: t(language, "mushaf.themeFollowApp"), exact: true });
-    if ((await follow.getAttribute("aria-checked")) !== "true") await follow.click();
-    await expect(follow).toHaveAttribute("aria-checked", "true");
     await expect(quick).toBeHidden();
     await expectReaderPanel(page, settings);
+    const follow = settings.getByRole("switch", { name: t(language, "mushaf.themeFollowApp"), exact: true });
+    if ((await follow.getAttribute("aria-checked")) !== "true") {
+      await follow.focus();
+      await follow.press("Space");
+      await expect(follow).toBeFocused();
+    }
+    await expect(follow).toHaveAttribute("aria-checked", "true");
     await expect(settings.getByTestId("modal-close-button")).toBeVisible();
     expect(
       (

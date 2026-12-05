@@ -10,7 +10,13 @@ export function drawInkTop(ctx: CanvasRenderingContext2D, text: string, x: numbe
   ctx.textBaseline = "alphabetic";
   const metrics = ctx.measureText(text);
   const size = Number(ctx.font.match(/(\d+)px/u)?.[1] ?? 30);
-  ctx.fillText(text, x, top + (metrics.actualBoundingBoxAscent ?? size * 0.8));
+  const bearing =
+    ctx.textAlign === "right"
+      ? -(metrics.actualBoundingBoxRight ?? 0)
+      : ctx.textAlign === "left"
+        ? (metrics.actualBoundingBoxLeft ?? 0)
+        : 0;
+  ctx.fillText(text, x + bearing, top + (metrics.actualBoundingBoxAscent ?? size * 0.8));
 }
 
 export function centeredInkBaseline(ctx: CanvasRenderingContext2D, text: string, center: number): number {
@@ -51,11 +57,11 @@ export function drawShareReference(ctx: CanvasRenderingContext2D, text: string, 
       ctx.textAlign = "left";
       let numberX = cursor - run.width;
       for (const part of run.numbers) {
-        ctx.fillText(part, numberX, baseline);
+        ctx.fillText(part, numberX + (ctx.measureText(part).actualBoundingBoxLeft ?? 0), baseline);
         numberX += ctx.measureText(part).width;
       }
       ctx.textAlign = "right";
-    } else ctx.fillText(run.text, cursor, baseline);
+    } else ctx.fillText(run.text, cursor - (ctx.measureText(run.text).actualBoundingBoxRight ?? 0), baseline);
     cursor -= run.width;
   }
   ctx.restore();

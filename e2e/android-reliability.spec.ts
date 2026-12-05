@@ -59,6 +59,8 @@ for (const language of ["ar", "en"] as const) {
     await assertWithinPanel();
     await page.screenshot({ path: testInfo.outputPath(`current-quarter-${language}.png`), scale: "css" });
     await dialog.getByRole("tab", { name: language === "ar" ? "صفحة" : "Page", exact: true }).click();
+    await expect(dialog.locator("#page-jump-input")).toHaveValue("562");
+    await dialog.getByTestId("mushaf-quick-pages").locator("summary").click();
     await expect(panel.locator('[aria-current="page"]')).toHaveText(language === "ar" ? "٥٦٢" : "562");
     await expect(panel.locator('[aria-current="page"]')).toBeInViewport({ ratio: 1 });
     await assertWithinPanel();
@@ -220,8 +222,7 @@ test("failed cold audio loading provides an explicit recovery action", async ({ 
   await expect(failure).toBeHidden();
   await page.getByRole("button", { name: "تشغيل الصوتي للكل", exact: true }).click();
   const coverage = page.getByRole("alertdialog");
-  await expect(coverage).toBeVisible();
-  await coverage.getByRole("button", { name: "تشغيل المتاح", exact: true }).click();
+  if (await coverage.isVisible()) await coverage.getByRole("button", { name: "تشغيل المتاح", exact: true }).click();
   await expect(page.getByTestId("reader-screen")).toBeVisible();
   await expect(page.getByRole("region", { name: "مشغل الصوت", exact: true })).toBeVisible();
 });

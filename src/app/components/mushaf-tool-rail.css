@@ -1,9 +1,11 @@
 .mushaf-tool-rail {
   padding: 12px 8px;
+  scroll-padding-block: 8px;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
 .mushaf-rail-cell {
+  scroll-margin-block: 8px;
   min-height: 64px;
   padding: 8px;
   gap: 6px;

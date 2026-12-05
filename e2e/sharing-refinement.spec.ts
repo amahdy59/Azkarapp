@@ -10,7 +10,7 @@ import { getAzkarForMode } from "../src/app/content/azkar";
 import { t } from "../src/app/i18n";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { shareFooterAnchor, shareFooterBox } from "../src/app/share/shareCardLayout";
+import { SHARE_CARD, shareFooterAnchor, shareFooterBox, shareHeaderBox } from "../src/app/share/shareCardLayout";
 
 async function expectDividerClearance(page: Page) {
   const ink = await page.evaluate(
@@ -31,7 +31,7 @@ async function expectDividerClearance(page: Page) {
 
 async function openSharing(page: Page, language = "ar", route = "morning", recoverFit = false) {
   await page.addInitScript(
-    ({ language }) => {
+    ({ language, card, singleBounds }) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
       localStorage.setItem(
         "azkarapp.state.v1",
@@ -49,6 +49,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
       const originalRect = CanvasRenderingContext2D.prototype.roundRect;
       const originalMove = CanvasRenderingContext2D.prototype.moveTo;
       const originalLine = CanvasRenderingContext2D.prototype.lineTo;
+      const originalImage = CanvasRenderingContext2D.prototype.drawImage;
       const points = new WeakMap<CanvasRenderingContext2D, { x: number; y: number }>();
       const cardDividers: { y: number; panelId: number }[] = [];
       (window as unknown as { cardDividers: unknown[] }).cardDividers = cardDividers;
@@ -58,14 +59,21 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
       };
       CanvasRenderingContext2D.prototype.lineTo = function (x, y) {
         const start = points.get(this);
-        if (this.canvas.width === 1080 && start?.x === 116 && x === 964 && start.y === y) {
+        if (this.canvas.width === 1080 && start?.x === card.inset && x === card.width - card.inset && start.y === y) {
           cardDividers.push({ y, panelId: artwork.get(this)!.panelId! });
         }
         originalLine.call(this, x, y);
       };
       const artwork = new WeakMap<
         CanvasRenderingContext2D,
-        { brandBottom?: number; wordmarkBottom?: number; panelTop?: number; panelId?: number; panelBottom: number }
+        {
+          brandBottom?: number;
+          wordmarkBottom?: number;
+          panelTop?: number;
+          panelId?: number;
+          panelBottom: number;
+          footer?: boolean;
+        }
       >();
       const artworkChecks: { kind: string; clearance: number }[] = [];
       let panelId = 0;
@@ -79,6 +87,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
         panelBottom: number;
         size: number;
         panelId: number;
+        baseline: number;
       }[] = [];
       (window as unknown as { cardInk: unknown[] }).cardInk = cardInk;
       (window as unknown as { artworkChecks: unknown[] }).artworkChecks = artworkChecks;
@@ -88,15 +97,34 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
       >();
       const pillEvidence: { top: number; height: number; centered?: number; gap?: number }[] = [];
       (window as unknown as { pillEvidence: unknown[] }).pillEvidence = pillEvidence;
+      CanvasRenderingContext2D.prototype.drawImage = function (
+        this: CanvasRenderingContext2D,
+        image: CanvasImageSource,
+        ...coords: number[]
+      ) {
+        if (
+          this.canvas.width === card.width &&
+          coords.length === 4 &&
+          coords[2] === card.textWidth &&
+          coords[3] === 24
+        ) {
+          cardDividers.push({ y: coords[1]! + 12, panelId: artwork.get(this)!.panelId! });
+        }
+        return Reflect.apply(originalImage, this, [image, ...coords]);
+      } as typeof originalImage;
       CanvasRenderingContext2D.prototype.roundRect = function (x, y, width, height, radii) {
-        if (this.canvas.width === 1080 && width === 952) {
+        if (this.canvas.width === card.width && width === card.textWidth && height === card.footerHeight) {
+          const state = artwork.get(this);
+          if (state) state.footer = true;
+        }
+        if (this.canvas.width === 1080 && width === card.panelWidth) {
           const bounds = artwork.get(this) ?? { panelBottom: 0 };
           bounds.panelBottom = Math.max(bounds.panelBottom, y + height);
           bounds.panelTop = y;
           bounds.panelId = ++panelId;
           artwork.set(this, bounds);
         }
-        if (this.canvas.width === 1080 && height === 50) {
+        if (this.canvas.width === 1080 && height === 48) {
           const pill = { top: y, height };
           pills.set(this, pill);
           pillEvidence.push(pill);
@@ -108,6 +136,15 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
         if (this.canvas.width === 1080) {
           const bounds = this.measureText(text);
           const state = artwork.get(this) ?? { panelBottom: 0 };
+          if (
+            state.panelTop === undefined &&
+            /(?:36|48|52|64)px/u.test(this.font) &&
+            (x === card.inset || x === card.width - card.inset || x === card.width / 2)
+          ) {
+            const bounds = singleBounds[this.canvas.height];
+            if (bounds && y >= bounds.top)
+              Object.assign(state, { panelTop: bounds.top, panelBottom: bounds.bottom, panelId: ++panelId });
+          }
           if (text === "وَذَكِّرْ") state.wordmarkBottom = y + bounds.actualBoundingBoxDescent;
           if (text === "wa-zaker") {
             artworkChecks.push({
@@ -115,7 +152,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
               clearance: y - bounds.actualBoundingBoxAscent - state.wordmarkBottom!,
             });
             state.brandBottom = y + bounds.actualBoundingBoxDescent;
-          } else if (state.brandBottom !== undefined && state.panelBottom === 0 && /(?:46|54)px/u.test(this.font)) {
+          } else if (state.brandBottom !== undefined && state.panelBottom === 0 && /40px/u.test(this.font)) {
             artworkChecks.push({ kind: "header", clearance: y - bounds.actualBoundingBoxAscent - state.brandBottom });
             state.brandBottom = undefined;
           }
@@ -124,6 +161,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
           artwork.set(this, state);
           if (
             state.panelTop !== undefined &&
+            !state.footer &&
             text !== "wa-zaker.com" &&
             !/^(?:Card |بطاقة |Scan to get the app|امسح لتنزيل التطبيق)/u.test(text)
           ) {
@@ -137,6 +175,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
               panelBottom: state.panelBottom,
               size: Number(this.font.match(/(\d+)px/u)?.[1]),
               panelId: state.panelId!,
+              baseline: y,
             });
           }
         }
@@ -166,7 +205,20 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
         else original.call(this, text, x, y, maxWidth);
       };
     },
-    { language },
+    {
+      language,
+      card: SHARE_CARD,
+      singleBounds: Object.fromEntries(
+        (["story", "square", "portrait", "tall"] as const).map((format) => {
+          const top = shareHeaderBox(format).titleTop - 24;
+          const height = { story: 1920, square: 1080, portrait: 1350, tall: 2920 }[format];
+          return [
+            height,
+            { top, bottom: shareFooterBox(shareFooterAnchor(format, height)).y - SHARE_CARD.footerClearance },
+          ];
+        }),
+      ),
+    },
   );
   await page.goto(`./#/azkar/${route}`);
   await page.getByTestId("share-collection-button").click();
@@ -183,6 +235,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
   }
   await expect(modal.getByRole("img").first()).toBeVisible();
   await sharingStep(modal, "share");
+  await expect(modal.locator(".sharing-preview-stage")).toHaveAttribute("aria-busy", "false", { timeout: 60000 });
   return modal;
 }
 
@@ -361,8 +414,8 @@ test("sharing preview supports readable Arabic, sources and accessible controls 
   for (const line of ink) {
     expect(line.text).not.toMatch(/[0-9۰-۹]/u);
     expect(line.text).not.toBe("المصدر");
-    expect(line.left, line.text).toBeGreaterThanOrEqual(110);
-    expect(line.right, line.text).toBeLessThanOrEqual(975);
+    expect(line.left, line.text).toBeGreaterThanOrEqual(SHARE_CARD.inset);
+    expect(line.right, line.text).toBeLessThanOrEqual(SHARE_CARD.width - SHARE_CARD.inset);
     expect(line.top).toBeGreaterThanOrEqual(line.panelTop + 23);
     expect(line.bottom).toBeLessThanOrEqual(line.panelBottom - 23);
   }
@@ -380,11 +433,13 @@ test("sharing preview supports readable Arabic, sources and accessible controls 
     expect(pill.gap).toBeCloseTo(16, 1);
   }
   for (const measure of measures) {
-    expect(measure.width).toBeLessThanOrEqual(858);
+    expect(measure.width).toBeLessThanOrEqual(SHARE_CARD.textWidth);
     expect(measure.direction).toBe("rtl");
     expect(["right", "center"]).toContain(measure.alignment);
     expect(measure.y + measure.descent).toBeLessThanOrEqual(measure.canvasHeight - 170);
-    expect(measure.x - measure.width / (measure.alignment === "center" ? 2 : 1)).toBeGreaterThanOrEqual(110);
+    expect(measure.x - measure.width / (measure.alignment === "center" ? 2 : 1)).toBeGreaterThanOrEqual(
+      SHARE_CARD.inset,
+    );
   }
   const results = await new AxeBuilder({ page })
     .include('[data-testid="collection-share-modal"]')
@@ -407,11 +462,19 @@ test("sharing preview supports readable Arabic, sources and accessible controls 
 test("compact sources are optional and never exceed two image lines @cross-browser", async ({ page }, testInfo) => {
   const modal = await openSharing(page, "ar");
   await expect(modal.getByText("جارٍ تجهيز بقية البطاقات…")).toHaveCount(0);
-  const sourceLines = await page.evaluate(() =>
-    (window as unknown as { cardInk: { text: string; size: number; panelId: number }[] }).cardInk.filter(
-      (line) => line.size === 34,
-    ),
-  );
+  const sourceLines = await page.evaluate(() => {
+    const runs = (
+      window as unknown as { cardInk: { text: string; size: number; panelId: number; baseline: number }[] }
+    ).cardInk.filter((line) => line.size === 34);
+    const lines = new Map<string, { text: string; panelId: number }>();
+    for (const run of runs) {
+      const key = `${run.panelId}:${run.baseline}`;
+      const line = lines.get(key) ?? { text: "", panelId: run.panelId };
+      line.text += run.text;
+      lines.set(key, line);
+    }
+    return [...lines.values()];
+  });
   expect(sourceLines.length).toBeGreaterThan(0);
   // Verified bilingual citations now identify the narration, rather than the
   // legacy collection's volume/page locator.

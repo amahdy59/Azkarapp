@@ -19,6 +19,8 @@ After an explanation of the seven-day package quarantine, the owner explicitly a
 
 ## Acceptance
 
+The owner's subsequent instruction explicitly defers Cloudflare credential repair and publication: complete all pushes, Quality/Security and GitHub Pages deployment now. GitHub Pages must verify exact current main and the expected live application. Cloudflare's existing failure remains disclosed and deferred; do not claim primary-domain or Worker publication for this release. Preserve the verified-Quality primary-site workflow for later credential repair.
+
 No hidden failing gate, stale release note, forced history, weakened assertion, religious-source rewrite or fabricated screenshot. Production identity must match the pushed SHA. Real-device and assistive-technology acceptance remains distinct from browser/build success; successful deployment is not a claim of universal defect freedom.
 
 ## Deployed pipeline finding

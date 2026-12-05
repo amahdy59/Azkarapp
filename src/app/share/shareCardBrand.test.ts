@@ -10,6 +10,19 @@ import { SHARE_PILL } from "./shareLayout";
 import { SHARE_CARD, shareFooterBox } from "./shareCardLayout";
 
 describe("share card visible-ink spacing", () => {
+  it("aligns paragraph ink to the margin despite outward glyph bearings", () => {
+    const ctx = {
+      font: "500 52px serif",
+      textAlign: "right",
+      measureText: () => ({ actualBoundingBoxLeft: 99, actualBoundingBoxRight: 1, actualBoundingBoxAscent: 40 }),
+      fillText: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    drawInkTop(ctx, "Arabic", 976, 200);
+    expect(vi.mocked(ctx.fillText).mock.calls[0]![1] + 1).toBe(976);
+    ctx.textAlign = "left";
+    drawInkTop(ctx, "English", 104, 200);
+    expect(vi.mocked(ctx.fillText).mock.calls[1]![1] - 99).toBe(104);
+  });
   for (const [text, ascent, descent] of [
     ["٣ مرات", 29, 9],
     ["3 repetitions", 22, 7],

@@ -1,3 +1,7 @@
+## Defer Cloudflare and finish GitHub Pages release — 2026-12-05
+
+After Cloudflare rejected the existing CI token and reconnection still lacked Account API Tokens Write, the owner explicitly requests ignoring Cloudflare for now and ensuring everything else is pushed and deployed. Complete all-worktree preservation, local gates, exact-main Quality/Security and GitHub Pages production verification. Do not repair Cloudflare credentials or claim primary-domain/Worker deployment. Preserve the Quality-gated primary pipeline for a later authorized resumption. This narrows the coordinated release's publication acceptance; application, content, accessibility and complete-test contracts remain unchanged.
+
 ## Text-only sharing wordmark approved — 2026-12-05
 
 The owner subsequently requests the heading `English Translation` rather than its Arabic equivalent. Export headings follow the language of that English section in both interface locales, with LTR/start alignment; studio controls remain localized. A dedicated i18n heading key separates this from existing UI summaries. Preserve translator attribution and exact reviewed translation text.

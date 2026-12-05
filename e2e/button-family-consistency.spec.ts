@@ -84,7 +84,7 @@ for (const scenario of [
     await expect(dialog).toBeVisible();
     const cancel = dialog.getByRole("button", { name: t(scenario.language, "common.close"), exact: true });
     await expect(
-      dialog.getByRole("combobox", { name: dashboardText(scenario.language, "dateRange"), exact: true }),
+      dialog.getByRole("group", { name: dashboardText(scenario.language, "dateRange"), exact: true }),
     ).toBeVisible();
     await cancel.click();
     await expect(dialog).toBeHidden();

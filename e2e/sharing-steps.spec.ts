@@ -88,7 +88,10 @@ for (const language of ["ar", "en"] as const) {
     const save = modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true });
     await expect(save).toBeEnabled();
     await modal.getByText(t(language, "shareStudio.readCard"), { exact: true }).click();
-    await expect(modal.getByText(t(language, "shareStudio.translation"), { exact: true }).first()).toBeVisible();
+    const translation = modal.getByText(t(language, "shareStudio.translation"), { exact: true }).first();
+    const nextCard = modal.getByRole("button", { name: t(language, "shareStoryPack.nextPage"), exact: true });
+    while (!(await translation.isVisible()) && (await nextCard.isEnabled())) await nextCard.click();
+    await expect(translation).toBeVisible();
     const download = page.waitForEvent("download");
     await save.click();
     const saved = await download;

@@ -36,11 +36,6 @@ for (const language of ["ar", "en"] as const) {
     await seed(page, language);
     await page.setViewportSize({ width: 834, height: 1112 });
     await page.goto("/#/progress/last30");
-    const range = page.getByRole("combobox", {
-      name: language === "ar" ? "نطاق التاريخ" : "Date range",
-      exact: true,
-      includeHidden: true,
-    });
     await expect(page.getByTestId("progress-filters-toggle")).toHaveAttribute("data-progress-value", "last30");
     const date = page.getByTestId("garden-view-date");
     const dates = await date.textContent();
@@ -116,8 +111,10 @@ for (const language of ["ar", "en"] as const) {
       document.documentElement.style.fontSize = "200%";
     });
     await page.getByTestId("progress-filters-toggle").click();
-    await range.scrollIntoViewIfNeeded();
-    const control = (await range.boundingBox())!;
+    const preset = page.getByTestId("progress-filter-sheet").locator("[data-progress-preset]").first();
+    await preset.focus();
+    await expect(preset).toBeFocused();
+    const control = (await preset.boundingBox())!;
     const picker = (await page.getByTestId("progress-filter-sheet").boundingBox())!;
     expect(control.y).toBeGreaterThanOrEqual(picker.y);
     expect(control.y + control.height).toBeLessThanOrEqual(picker.y + picker.height);

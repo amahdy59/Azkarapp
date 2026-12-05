@@ -161,8 +161,15 @@ test("keeps progress in the Wird overview and turns one semantic page by swipe, 
   }
   await expect(ayahSheet).toContainText("ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ");
   await expect(ayahSheet.getByRole("button", { name: "نسخ الآية" })).toBeEnabled();
-  await ayahSheet.getByRole("button", { name: "حفظ الآية" }).click();
-  await expect(ayahSheet.getByRole("status")).toHaveText("تم حفظ الآية.");
+  const saveAyah = ayahSheet.getByRole("button", { name: t("ar", "reader.saveAyahActionLabel"), exact: true });
+  await expect(saveAyah).toHaveAttribute("aria-pressed", "false");
+  await saveAyah.click();
+  await expect(
+    ayahSheet.getByRole("button", { name: t("ar", "reader.savedAyahActionLabel"), exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(ayahSheet.getByRole("status").filter({ hasText: t("ar", "reader.ayahBookmarkSaved") })).toHaveText(
+    t("ar", "reader.ayahBookmarkSaved"),
+  );
   await ayahSheet.getByRole("button", { name: "إغلاق" }).click();
 
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
@@ -630,7 +637,7 @@ test("keeps reading settings in a consistent wide-screen side panel", async ({ p
   const panel = page.getByTestId("mushaf-settings-sheet");
   await expect(panel).toBeVisible();
   await expect(panel).toHaveAttribute("data-side", "right");
-  await panel.locator(".mushaf-advanced-display > summary").click();
+  await panel.getByTestId("mushaf-advanced-display").locator("summary").click();
   await expect(page.getByText("تخطيط الصفحة")).toBeVisible();
   await expect(page.getByText("مكان شريط الأدوات")).toBeVisible();
 

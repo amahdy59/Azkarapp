@@ -239,10 +239,12 @@ test("keyboard help disables character actions while preserving native counting"
   await expect(dialog).not.toBeVisible();
   await page.locator("#main-content").focus();
   await page.keyboard.press("r");
-  await expect(counter).toHaveText(/1\s*\/\s*100/);
+  await expect(counter.locator(".counter-number")).toHaveText("1");
+  await expect(counter).toContainText("of 100");
   await counter.focus();
   await page.keyboard.press("Space");
-  await expect(counter).toHaveText(/2\s*\/\s*100/);
+  await expect(counter.locator(".counter-number")).toHaveText("2");
+  await expect(counter).toContainText("of 100");
   await expect(page.getByRole("button", { name: "Read guided after-prayer azkar" })).toHaveCount(0);
   await page.goto("/#/azkar/after-prayer/1");
   await expect(page.getByTestId("reader-screen")).toHaveAttribute("data-reader-category", "after_prayer");

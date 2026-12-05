@@ -50,10 +50,15 @@ for (const language of ["ar", "en"] as const) {
     const draws = await page.evaluate(
       () => (window as unknown as { sharingDraws: { text: string; font: string }[] }).sharingDraws,
     );
-    expect(draws.some((draw) => /(?:Part |الجزء )/u.test(draw.text))).toBe(true);
+    // The polished layout uses whole-pack card numbering and continuation cues.
+    const cardNumber = new RegExp(
+      `^${t(language, "shareStoryPack.pageCount", { current: "(\\S+)", total: "(\\S+)" })}$`,
+      "u",
+    );
+    expect(draws.some((draw) => cardNumber.test(draw.text))).toBe(true);
     expect(draws.some((draw) => draw.text === t(language, "shareStudio.continuedBefore"))).toBe(true);
     expect(draws.some((draw) => draw.text === t(language, "shareStudio.continuedAfter"))).toBe(true);
-    const numbering = draws.filter((draw) => /^(?:Part |Card |الجزء |بطاقة )/u.test(draw.text));
+    const numbering = draws.filter((draw) => cardNumber.test(draw.text));
     expect(numbering.length).toBeGreaterThan(0);
     expect(numbering.every((draw) => !(language === "en" ? /[٠-٩۰-۹]/u : /[0-9۰-۹]/u).test(draw.text))).toBe(true);
     expect(draws.some((draw) => /مرة واحدة|Repeat once/u.test(draw.text))).toBe(false);

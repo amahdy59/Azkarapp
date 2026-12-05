@@ -54,7 +54,7 @@ for (const language of ["ar", "en"] as const) {
       const trigger = page.getByTestId("progress-filters-toggle");
       await trigger.click();
       const filters = page.locator(".progress-range-toolbar");
-      await expect(filters.getByRole("combobox", { includeHidden: true })).toHaveCount(1);
+      await expect(filters.locator("[data-progress-preset]")).toHaveCount(6);
       const period = filters.getByRole("combobox", {
         name: ar ? "نطاق التاريخ" : "Date range",
         exact: true,
@@ -64,7 +64,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("progress-filter-sheet")).toBeHidden();
       await expect(trigger).toHaveAttribute("data-progress-value", "week");
       await chooseProgressOption(period, "custom");
-      const editor = page.getByTestId("progress-date-sheet");
+      const editor = page.getByTestId("progress-inline-dates");
       await expect(editor).toBeVisible();
       const start = editor.getByLabel(ar ? "تاريخ البداية" : "Start date", { exact: true });
       const end = editor.getByLabel(ar ? "تاريخ النهاية" : "End date", { exact: true });
