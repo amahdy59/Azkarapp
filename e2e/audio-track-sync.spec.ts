@@ -110,7 +110,7 @@ async function openSurahScenario(page: Page, scenario: (typeof scenarios)[number
     await page.getByTestId("mushaf-quick-audio").click();
   }
   const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
-  await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await expect(
     player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true }),
   ).toBeDisabled();

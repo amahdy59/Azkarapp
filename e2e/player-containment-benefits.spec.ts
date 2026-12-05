@@ -44,7 +44,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("mushaf-immersive-more")).toBeFocused();
       await page.keyboard.press("Escape");
       await expect(page.getByTestId("reader-mushaf-button")).toBeVisible();
-      await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
       await expect(player.getByTestId("reader-benefit-dock-button")).toHaveCount(0);
       for (const size of [
         { width: 360, height: 740 },
@@ -93,7 +93,7 @@ test("short Quran recordings show complete canonical Mushaf excerpts offline fro
   for (const id of ["m-hm-75", "m-hm-76a", "m-hm-76b", "m-hm-76c"]) {
     await page.goto(`/#/azkar/morning/${items.findIndex((z) => z.id === id) + 1}`);
     await page.getByTestId("reader-audio-dock-button").click();
-    await page.getByRole("button", { name: t("ar", "audioPlayer.expand"), exact: true }).click();
+    await page.getByTestId("reader-audio-expand").click();
     await expect(page.getByTestId("mushaf-excerpt")).toBeVisible();
     expect(
       await page.getByTestId("mushaf-excerpt").evaluate((el) => el.scrollWidth - el.clientWidth),

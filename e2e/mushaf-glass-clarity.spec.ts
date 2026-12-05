@@ -45,13 +45,13 @@ for (const language of ["ar", "en"] as const) {
     await expect(gloss).toBeHidden();
     await page.getByTestId("mushaf-more-actions").click();
     await expect(page.getByTestId("mushaf-quick-menu")).toHaveCSS("background-color", "rgb(16, 27, 58)");
+    await page.getByTestId("mushaf-quick-settings").click();
     const hint = page.getByTestId("mushaf-material-hint");
     await expect(hint).toBeVisible();
     await expect(hint).toContainText(t(language, "mushaf.glassActive"));
-    await page.getByTestId("quick-theme-light").click();
+    await page.getByTestId("mushaf-theme-option-light").click();
     await expect(hint).toBeVisible();
-    await expect(page.getByTestId("quick-theme-light")).toHaveAttribute("aria-checked", "true");
-    await page.getByTestId("mushaf-quick-settings").click();
+    await expect(page.getByTestId("mushaf-theme-option-light")).toHaveAttribute("aria-checked", "true");
     await expect(page.getByTestId("mushaf-settings-sheet")).toHaveCSS("background-color", "rgb(255, 253, 248)");
     await expect(page.getByTestId("mushaf-settings-sheet").getByTestId("mushaf-material-hint")).toBeVisible();
     await page.screenshot({ path: info.outputPath(`mushaf-glass-colors-${language}.png`) });
@@ -70,6 +70,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(hud).toHaveCSS("background-color", "rgb(16, 27, 58)");
     await expect(hud).toHaveCSS("backdrop-filter", "none");
     await page.getByTestId("mushaf-more-actions").click();
+    await page.getByTestId("mushaf-quick-settings").click();
     // The status disappears when the effective surface is solid or high contrast.
     await page.locator("html").evaluate((root) => {
       root.dataset.appMaterialResolved = "solid";

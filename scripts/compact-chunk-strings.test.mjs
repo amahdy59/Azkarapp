@@ -5,6 +5,29 @@ import { describe, expect, it } from "vitest";
 import { compactChunkStrings, compactChunkStringsPlugin } from "./compact-chunk-strings.ts";
 
 describe("emitted string compaction", () => {
+  it("shares frequent four-character UI values while preserving exact output and rejecting growth", async () => {
+    const code = `result=[${Array(60).fill('"word"').join(",")}];`;
+    const compacted = compactChunkStrings(code);
+    expect(compacted).toBeDefined();
+    expect(Buffer.byteLength(compacted)).toBeLessThan(Buffer.byteLength(code));
+    const result = await compactChunkStringsPlugin().renderChunk.handler(code, {}, {});
+    expect(Buffer.byteLength(result.code)).toBeLessThan(Buffer.byteLength(code));
+    const context = { result: null };
+    runInNewContext(result.code, context);
+    expect(Array.from(context.result)).toEqual(Array(60).fill("word"));
+    expect(compactChunkStrings('result=["word","word"];')).toBeUndefined();
+  });
+  it("evaluates short repeated locale/tag labels by final minified bytes and leaves every value exact", async () => {
+    const labels = Array.from({ length: 100 }, (_, index) => (index % 2 ? "ar" : "div"));
+    const code = `export{};result=${JSON.stringify(labels)};`;
+    const result = await compactChunkStringsPlugin().renderChunk.handler(code, {}, {});
+    expect(result).toBeDefined();
+    expect(Buffer.byteLength(result.code)).toBeLessThan(Buffer.byteLength(code));
+    const context = { result: null };
+    runInNewContext(result.code.replace(/export\s*\{\s*\};?/g, ""), context);
+    expect(Array.from(context.result)).toEqual(labels);
+    expect(compactChunkStrings('result=["ar","ar"];')).toBeUndefined();
+  });
   it("compacts frequent shorter labels only when the emitted bytes shrink", () => {
     const code = `result=[${Array(30).fill('"same-label"').join(",")}];`;
     const compacted = compactChunkStrings(code);

@@ -3,8 +3,16 @@ import { t } from "../i18n";
 import type { AppLanguage } from "../types";
 
 /** Recovery shares the footer tools; it never covers the recited text. */
-export function ListeningResumeButton({ language, onResume }: { language: AppLanguage; onResume: () => void }) {
-  const label = t(language, "quranListening.returnToVerse");
+export function ListeningResumeButton({
+  language,
+  onResume,
+  word = false,
+}: {
+  language: AppLanguage;
+  onResume: () => void;
+  word?: boolean;
+}) {
+  const label = t(language, word ? "audioPlayer.returnToWord" : "quranListening.returnToVerse");
   return (
     <button
       type="button"

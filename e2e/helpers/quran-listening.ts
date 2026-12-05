@@ -102,6 +102,6 @@ export async function openListeningPage(
   await page.goto(`/#/azkar/${item.route}/${index + 1}`);
   await page.getByRole("button", { name: t(language, "reader.listenToSurah"), exact: true }).click();
   const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
-  await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   return player;
 }

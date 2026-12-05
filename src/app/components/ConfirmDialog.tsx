@@ -117,7 +117,7 @@ export function ConfirmDialog({
           <AlertDialogCancel
             onClick={onCancel}
             disabled={isConfirming}
-            className="h-11 rounded-xl border border-border-control bg-background px-5 text-subtitle font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="h-auto min-h-11 whitespace-normal break-words py-2 rounded-xl border border-border-control bg-background px-5 text-subtitle font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             {cancelLabel}
           </AlertDialogCancel>
@@ -126,7 +126,7 @@ export function ConfirmDialog({
               type="button"
               onClick={onSecondary}
               disabled={isConfirming}
-              className="h-11 rounded-xl border border-border-control bg-muted px-5 text-subtitle font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              className="h-auto min-h-11 whitespace-normal break-words py-2 rounded-xl border border-border-control bg-muted px-5 text-subtitle font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
             >
               {secondaryLabel}
             </button>
@@ -138,7 +138,7 @@ export function ConfirmDialog({
             }}
             disabled={isConfirming}
             aria-busy={isConfirming || undefined}
-            className={`h-11 rounded-xl px-5 text-subtitle font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+            className={`h-auto min-h-11 whitespace-normal break-words py-2 rounded-xl px-5 text-subtitle font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
               destructive
                 ? "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive"
                 : "bg-primary text-primary-foreground hover:bg-primary/90"

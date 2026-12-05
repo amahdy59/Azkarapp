@@ -1,0 +1,77 @@
+.curriculum-map .curriculum-visual-route {
+  list-style: none;
+  padding: 0;
+  margin-block: 1rem;
+  display: grid;
+  gap: 0;
+}
+.curriculum-visual-route > li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.625rem;
+  min-inline-size: 0;
+  isolation: isolate;
+}
+.curriculum-visual-route > li > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+@container worship-course (max-width: 22rem) {
+  .curriculum-visual-route[data-ordered="true"] > li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--border);
+  }
+  .curriculum-visual-route[data-ordered="true"] .curriculum-route-number {
+    flex: none;
+    inline-size: 2rem;
+  }
+  .curriculum-visual-route[data-ordered="true"] > li:not(:last-child)::after {
+    display: none;
+  }
+}
+.curriculum-route-number {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  block-size: 2rem;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 700;
+  line-height: 1;
+}
+.curriculum-visual-route[data-ordered="true"] > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: calc(1rem - 1px);
+  inset-block-start: 2rem;
+  inset-block-end: -1.25rem;
+  border-inline-start: 2px solid var(--border);
+}
+.curriculum-map .curriculum-visual-route[data-ordered="false"] {
+  gap: 0.75rem;
+}
+.curriculum-visual-route[data-ordered="false"] > li {
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--primary);
+  background: var(--muted);
+  border-radius: 0.375rem;
+}
+@media (forced-colors: active) {
+  .curriculum-route-number,
+  .curriculum-visual-route[data-ordered="false"] > li {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .curriculum-visual-route[data-ordered="true"] > li:not(:last-child)::after {
+    border-color: CanvasText;
+  }
+}

@@ -178,7 +178,7 @@ for (const scenario of [
     }
     const player = page.getByRole("region", { name: t(scenario.language, "audioPlayer.region"), exact: true });
     await expect(player).toHaveAttribute("data-variant", "compact");
-    await player.getByRole("button", { name: t(scenario.language, "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(player).toHaveAttribute("data-variant", "expanded");
     await expect(player.getByTestId("audio-options-sidebar")).toHaveCount(0);
     const reading = player.locator(".audio-expanded-reading");

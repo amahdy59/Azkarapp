@@ -406,7 +406,7 @@ export function QuranWirdScreen({
                   <button
                     type="button"
                     onClick={() => onContinue()}
-                    className="surface-control-finish mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-btn bg-primary px-4 text-sm font-extrabold text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                    className="surface-control-finish mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-btn bg-primary px-4 text-sm font-extrabold text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                   >
                     <BookOpen size={18} aria-hidden="true" />
                     {t(language, "mushaf.continueReading")}
@@ -481,7 +481,7 @@ export function QuranWirdScreen({
                   <button
                     type="button"
                     onClick={() => onContinue()}
-                    className="surface-control-finish mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-btn bg-primary px-4 text-sm font-extrabold text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                    className="surface-control-finish mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-btn bg-primary px-4 text-sm font-extrabold text-primary-foreground transition-[background-color,transform] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                   >
                     <BookOpen size={18} aria-hidden="true" />
                     {t(language, "mushaf.continueReading")}
@@ -1130,11 +1130,11 @@ export function QuranWirdScreen({
                       closeDraft();
                     }}
                     variant="outline"
-                    className="min-h-12 h-auto flex-1 whitespace-normal"
+                    className="min-h-11 h-auto flex-1 whitespace-normal"
                   >
                     {t(language, "mushaf.cancelPlan")}
                   </Button>
-                  <Button type="submit" className="min-h-12 h-auto flex-1 whitespace-normal">
+                  <Button type="submit" className="min-h-11 h-auto flex-1 whitespace-normal">
                     {t(language, "mushaf.savePlan")}
                   </Button>
                 </div>

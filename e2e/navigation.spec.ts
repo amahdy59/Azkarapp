@@ -231,10 +231,9 @@ test("secondary app state is deep-linkable and browser Back restores Settings ro
   const dates = page.getByTestId("progress-filters-toggle");
   await expect(dates).toHaveAttribute("data-progress-value", "month");
   await dates.click();
-  await expect(page.getByRole("combobox", { name: "Date range", exact: true, includeHidden: true })).toHaveAttribute(
-    "data-progress-value",
-    "month",
-  );
+  await expect(
+    page.getByRole("group", { name: "Date range", exact: true }).getByRole("button", { name: "Month", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Escape");
   await expect(dates).toBeFocused();
 
@@ -347,7 +346,7 @@ test("collection keeps canonical order and reset stays inside the app canvas", a
   await expect(page.locator('[data-ritual-group="three_quls"]')).toHaveCount(1);
   await expect(page.getByTestId("routine-mode-filter")).toHaveAccessibleName("Routine length: Complete");
 
-  await page.getByRole("button", { name: "Reset Progress", exact: true }).click();
+  await page.getByRole("button", { name: "Reset this collection", exact: true }).click();
 
   const shellBox = await page.locator(".app-shell").boundingBox();
   const dialogBox = await page.getByRole("alertdialog").boundingBox();
@@ -358,5 +357,5 @@ test("collection keeps canonical order and reset stays inside the app canvas", a
 
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.getByText("0 of 24", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Reset Progress", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Reset this collection", exact: true })).toHaveCount(0);
 });

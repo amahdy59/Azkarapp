@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from "react";
-import { BookOpen, Download } from "../components/icons";
+import { BookOpen, ChevronDown, Download } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
@@ -55,9 +55,9 @@ export function LearnScreen({
       aria-label={learningT(language, "title")}
       role="region"
       tabIndex={0}
-      className="overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+      className="learn-library overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
     >
-      <div className="mx-auto w-full max-w-7xl px-page">
+      <div className="learn-library-body mx-auto w-full max-w-7xl px-page">
         <Header
           title={learningT(language, "title")}
           subtitle={learningT(language, "subtitle")}
@@ -66,9 +66,6 @@ export function LearnScreen({
           elevateOnScroll={false}
           style={{ position: "static", paddingInline: 0 }}
         />
-        <Suspense fallback={null}>
-          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
-        </Suspense>
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 id="learn-books-title" className="text-title font-bold">
@@ -128,9 +125,13 @@ export function LearnScreen({
                   }}
                 />
                 {learningEditionNotice(language, resource) && (
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {learningEditionNotice(language, resource, true)}
-                  </p>
+                  <details className="learn-book-edition">
+                    <summary>
+                      <span>{learningEditionNotice(language, resource)}</span>
+                      <ChevronDown aria-hidden="true" />
+                    </summary>
+                    <p>{learningEditionNotice(language, resource, true)}</p>
+                  </details>
                 )}
                 <Button
                   className="mt-auto w-full"
@@ -142,15 +143,24 @@ export function LearnScreen({
                   <BookOpen aria-hidden="true" />
                   {learningT(language, state[learningEditionId(resource)]?.position ? "continue" : "read")}
                 </Button>
-                <BookPdfDownload language={language} resource={resource} />
-                <LearningOfflineActions
-                  language={language}
-                  resourceId={learningEditionId(resource)}
-                  status={statuses[learningEditionId(resource)]}
-                  job={job}
-                  onSave={() => void startLearningDownload(resource)}
-                  onCancel={cancelLearningDownload}
-                />
+                <details className="learn-book-downloads">
+                  <summary>
+                    <Download aria-hidden="true" />
+                    <span>{learningT(language, "downloadOptions")}</span>
+                    <ChevronDown className="learn-disclosure-icon" aria-hidden="true" />
+                  </summary>
+                  <div className="space-y-3">
+                    <BookPdfDownload language={language} resource={resource} />
+                    <LearningOfflineActions
+                      language={language}
+                      resourceId={learningEditionId(resource)}
+                      status={statuses[learningEditionId(resource)]}
+                      job={job}
+                      onSave={() => void startLearningDownload(resource)}
+                      onCancel={cancelLearningDownload}
+                    />
+                  </div>
+                </details>
               </article>
             ))}
           </div>
@@ -159,6 +169,9 @@ export function LearnScreen({
             {storageNotice ? learningT(language, "sessionOnly") : ""}
           </p>
         </section>
+        <Suspense fallback={null}>
+          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
+        </Suspense>
       </div>
     </ScreenContainer>
   );

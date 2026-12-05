@@ -2,6 +2,10 @@ import { translateDictionary } from "./index";
 import type { AppLanguage } from "../types";
 
 const en = {
+  sourceNoteNumber: "Read source note {number}",
+  bookEndnotes: "Source and editorial notes",
+  returnToPassage: "Return to the passage",
+  downloadOptions: "Downloads & PDF",
   umrahBookGuide: "Umrah book guide",
   umrahCurrentSection: "You are reading",
   umrahOrientation: "Overview and preparation",
@@ -147,6 +151,7 @@ const en = {
   small: "Small",
   medium: "Medium",
   large: "Large",
+  fileTools: "Offline reading and PDF",
   offlineTitle: "Books for offline reading",
   offlineHelp: "Save books with their images. PDFs download separately.",
   saveOffline: "Save offline",
@@ -187,6 +192,10 @@ const en = {
 };
 
 const ar: typeof en = {
+  sourceNoteNumber: "قراءة توضيح المصدر {number}",
+  bookEndnotes: "إحالات وتوضيحات المصادر",
+  returnToPassage: "العودة إلى المقطع",
+  downloadOptions: "التنزيل وملفات PDF",
   umrahBookGuide: "دليل أقسام كتاب العمرة",
   umrahCurrentSection: "تقرأ الآن",
   umrahOrientation: "نظرة عامة والاستعداد",
@@ -326,6 +335,7 @@ const ar: typeof en = {
   small: "صغير",
   medium: "متوسط",
   large: "كبير",
+  fileTools: "القراءة دون اتصال وملفات PDF",
   offlineTitle: "كتب للقراءة دون إنترنت",
   offlineHelp: "احفظ الكتب مع صورها. تُنزّل ملفات PDF بصورة منفصلة.",
   saveOffline: "حفظ دون إنترنت",

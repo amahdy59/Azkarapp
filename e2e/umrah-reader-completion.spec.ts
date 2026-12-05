@@ -55,10 +55,12 @@ for (const lang of ["ar", "en"] as const) {
         await page.goto(`/#/learn/dalil-al-mutamir-full/p-${number}?lang=${lang}`);
         await expect(content).toHaveAttribute("lang", lang);
         await expect(content).not.toBeEmpty();
+        await page.locator(".learn-source-notes-slot button").click();
         await expect(page.locator(`[data-umrah-references="${number}"] > a`)).toHaveAttribute(
           "href",
           expect.stringContaining(`#page=${number}`),
         );
+        await page.keyboard.press("Escape");
         await expect(page.locator(".learn-umrah-guide summary")).toBeVisible();
       }
     });
@@ -84,8 +86,11 @@ for (const lang of ["ar", "en"] as const) {
         await page.locator(".learn-reading-measure").evaluate((e) => e.scrollWidth - e.clientWidth),
       ).toBeLessThanOrEqual(1);
       const refs = page.locator(".learn-umrah-references");
+      await page.locator(".learn-source-notes-slot button").click();
       await expect(refs.locator("a").first()).toHaveAttribute("href", expect.stringContaining(`#page=${sample.page}`));
       if (await refs.locator("summary").count()) await refs.locator("summary").click();
+      expect((await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations).toEqual([]);
+      await page.keyboard.press("Escape");
       expect((await new AxeBuilder({ page }).include(".learn-reading-measure").analyze()).violations).toEqual([]);
       await page.screenshot({
         path: info.outputPath(`umrah-${lang}-${sample.page}-${sample.width}.png`),
@@ -142,7 +147,9 @@ for (const lang of ["ar", "en"] as const) {
       await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
       await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", lang);
       await expect(page.getByRole("button", { name: "Remove this bookmark", exact: true })).toBeVisible();
+      await page.locator(".learn-source-notes-slot button").click();
       await expect(page.locator('[data-umrah-references="43"]')).toBeAttached();
+      await page.keyboard.press("Escape");
       const identity = lang === "ar" ? "dalil-al-mutamir-full" : "dalil-al-mutamir-full:en";
       const state = await page.evaluate((id) => JSON.parse(localStorage.getItem("azkar.learning.v1")!)[id], identity);
       expect(state.position.unitId).toBe("p-43");

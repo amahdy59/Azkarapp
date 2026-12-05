@@ -171,6 +171,22 @@ describe("the reader applies the gesture on every layout", () => {
 });
 
 describe("one gesture across both reading surfaces", () => {
+  it("does not turn a page when an ayah hold consumes the pointer release", () => {
+    const onNext = vi.fn();
+    function ConsumedSurface() {
+      const { pointerProps } = useSwipeGestures({ direction: "rtl", onNext, onPrev: vi.fn() });
+      return (
+        <div data-testid="consumed-surface" {...pointerProps} onPointerUpCapture={(event) => event.preventDefault()} />
+      );
+    }
+    render(<ConsumedSurface />);
+    const surface = screen.getByTestId("consumed-surface");
+    fireEvent.pointerDown(surface, { pointerId: 1, button: 0, clientX: 20, clientY: 20 });
+    fireEvent.pointerMove(surface, { pointerId: 1, clientX: 120, clientY: 20 });
+    fireEvent.pointerUp(surface, { pointerId: 1, clientX: 120, clientY: 20 });
+    expect(onNext).not.toHaveBeenCalled();
+  });
+
   it("never commits a cancelled pointer and leaves committed Mushaf turns to the viewer", () => {
     const onNext = vi.fn();
     function PointerSurface() {

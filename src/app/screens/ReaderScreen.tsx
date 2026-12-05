@@ -63,7 +63,16 @@ import { isLongSurah } from "../content/mushafPages";
 import { getSurahMeta } from "../content/surahInfo";
 import { SurahArtwork } from "../components/SurahArtwork";
 import type { AudioController } from "../audio/AudioProvider";
-import type { AppLanguage, CategoryId, RoutineMode, MushafTextScale, TextSizeOption, ThemeMode, Zikr } from "../types";
+import type {
+  AppLanguage,
+  CategoryId,
+  RoutineMode,
+  MushafTextScale,
+  QuranVerseBookmark,
+  TextSizeOption,
+  ThemeMode,
+  Zikr,
+} from "../types";
 import { isPrayerName } from "../content/prayerTimes";
 import { ProgressBar } from "../components/ProgressBar";
 import { CounterKeyboardHelp } from "../components/CounterKeyboardHelp";
@@ -200,6 +209,8 @@ export function ReaderScreen({
   surahAudio,
   mushafTextScale = "medium",
   mushafBookmarks = [],
+  mushafVerseBookmarks = [],
+  onToggleMushafVerseBookmark,
   surahReadingPages,
   onSurahPageChange,
   onToggleMushafBookmark,
@@ -264,6 +275,8 @@ export function ReaderScreen({
   /** Passed to the immersive Mushaf so it matches the Mushaf proper. */
   mushafTextScale?: MushafTextScale;
   mushafBookmarks?: readonly number[];
+  mushafVerseBookmarks?: readonly QuranVerseBookmark[];
+  onToggleMushafVerseBookmark?: (verseKey: string, page: number) => void;
   /** The Mushaf page each multi-page surah was last left on, keyed by zikr id. */
   surahReadingPages?: Record<string, number>;
   /** Reports the page a surah is being read at, so it survives a restart. */
@@ -1591,17 +1604,22 @@ export function ReaderScreen({
                   <span>{t(language, hapticFeedback ? "counter.disableVibration" : "counter.enableVibration")}</span>
                 </ReaderOptionsAction>
               )}
-              <ReaderOptionsAction
-                onClick={handleResetCounter}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors hover:bg-muted text-muted-foreground hover:text-foreground"
-              >
-                <RotateCcw size={16} aria-hidden="true" />
-                <span>{t(language, "reader.resetCounter")}</span>
-              </ReaderOptionsAction>
             </ReaderOptionsSection>
           </>
         )}
 
+        {!longSurah && (
+          <>
+            <ReaderOptionsDivider className="my-1 h-px bg-border/60" />
+            <ReaderOptionsAction
+              onClick={handleResetCounter}
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors hover:bg-muted text-muted-foreground hover:text-foreground"
+            >
+              <RotateCcw size={16} aria-hidden="true" />
+              <span>{t(language, "reader.resetCounter")}</span>
+            </ReaderOptionsAction>
+          </>
+        )}
         {onReset && (
           <>
             <ReaderOptionsDivider className="my-1 h-px bg-border/60" />
@@ -1686,6 +1704,8 @@ export function ReaderScreen({
           textScale={mushafTextScale}
           bookmarkedPages={mushafBookmarks}
           onTogglePageBookmark={onToggleMushafBookmark}
+          verseBookmarks={mushafVerseBookmarks}
+          onToggleVerseBookmark={onToggleMushafVerseBookmark}
           mushafSettings={mushafSettings}
           surahAudio={surahAudio}
           audioController={audioController}

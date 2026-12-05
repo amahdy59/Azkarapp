@@ -36,7 +36,8 @@ test("Compact mode retains Arabic recovery offline in every theme @cross-browser
   await expect(retry).toBeVisible();
   for (const theme of ["light", "dark", "midnight"] as const) {
     await page.getByTestId("mushaf-more-actions").click();
-    await page.getByTestId(`quick-theme-${theme}`).click();
+    await page.getByTestId("mushaf-quick-settings").click();
+    await page.getByTestId(`mushaf-theme-option-${theme}`).click();
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("mushaf-quick-menu")).toBeHidden();
     await expect(page.locator(".quran-pane-choice span").first()).toHaveCSS(

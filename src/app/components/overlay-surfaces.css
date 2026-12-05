@@ -254,3 +254,8 @@ html [data-toolbar-panel] {
     color: CanvasText;
   }
 }
+
+.ayah-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "language": "ar",
+    "width": 390,
+    "scale": 100,
+    "theme": "light",
+    "scroll": 390,
+    "violations": [],
+    "filename": "theme-ar-390-100-light.png"
+  },
+  {
+    "language": "en",
+    "width": 834,
+    "scale": 100,
+    "theme": "dark",
+    "scroll": 834,
+    "violations": [],
+    "filename": "theme-en-834-100-dark.png"
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "scale": 100,
+    "theme": "midnight",
+    "scroll": 1440,
+    "violations": [],
+    "filename": "theme-en-1440-100-midnight.png"
+  },
+  {
+    "language": "en",
+    "width": 320,
+    "scale": 200,
+    "theme": "light",
+    "scroll": 320,
+    "violations": [],
+    "filename": "theme-en-320-200-light.png"
+  }
+]

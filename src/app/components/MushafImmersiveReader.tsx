@@ -29,6 +29,7 @@ import type {
   MushafTextScale,
   MushafTheme,
   MushafToolbarSide,
+  QuranVerseBookmark,
   ThemeMode,
   Zikr,
 } from "../types";
@@ -113,6 +114,8 @@ export function MushafImmersiveReader({
   textScale = "medium",
   bookmarkedPages = [],
   onTogglePageBookmark,
+  verseBookmarks = [],
+  onToggleVerseBookmark,
   mushafSettings,
   surahAudio,
   audioController,
@@ -140,6 +143,8 @@ export function MushafImmersiveReader({
   /** Pages the reader has marked, so the rail can show and toggle the state. */
   bookmarkedPages?: readonly number[];
   onTogglePageBookmark?: (page: number) => void;
+  verseBookmarks?: readonly QuranVerseBookmark[];
+  onToggleVerseBookmark?: (verseKey: string, page: number) => void;
   /** The Mushaf-wide reading preferences, so this view can change them too. */
   mushafSettings?: MushafSurahSettings;
   /** The surah's recitation, driven by the app's one audio controller. */
@@ -190,6 +195,12 @@ export function MushafImmersiveReader({
   const [activeAyah, setActiveAyah] = useState<{ verseKey: string; text: string | null; pageNumber: number } | null>(
     null,
   );
+  const [selectedVerseKey, setSelectedVerseKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (!selectedVerseKey) return;
+    const timer = window.setTimeout(() => setSelectedVerseKey(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [selectedVerseKey]);
   const [localTheme, setLocalTheme] = useState<MushafPageTheme>(theme ?? "midnight");
   const [themeHud, setThemeHud] = useState<ThemeMode | null>(null);
   const themeHudTimer = useRef<number | null>(null);
@@ -651,6 +662,15 @@ export function MushafImmersiveReader({
       language={language}
       direction={direction}
       bookmarks={[...bookmarkedPages]}
+      verseBookmarks={[...verseBookmarks]}
+      onSelectVerseBookmark={(bookmark) => {
+        const index = pageNumbers.indexOf(bookmark.page);
+        if (index < 0) return;
+        playback.pauseFollowing();
+        setPageTuple([index, 0]);
+        setSelectedVerseKey(bookmark.verseKey);
+        setIsIndexOpen(false);
+      }}
       initialTab={indexTab}
       // The span is the whole difference from the Mushaf's own index.
       pageRange={{ first: pageNumbers[0]!, last: pageNumbers[pageNumbers.length - 1]! }}
@@ -867,7 +887,7 @@ export function MushafImmersiveReader({
             isBookmarked={isPageBookmarked}
             useQcfGlyphs={spreadQcf}
             showWordMeanings={wordMeaningsReady}
-            highlightedVerseKey={playback.cue.verseKey}
+            highlightedVerseKey={selectedVerseKey ?? playback.cue.verseKey}
             highlightedWord={playback.cue.word}
             {...(shell.rail && !isFocusMode ? { railContent: toolRail, railSide: toolbarSide } : {})}
             topLeftControl={mobileTopLeft}
@@ -1042,9 +1062,14 @@ export function MushafImmersiveReader({
         }}
         verseKey={activeAyah?.verseKey ?? null}
         text={activeAyah?.text ?? null}
+        pageNumber={activeAyah?.pageNumber}
         language={language}
-        isBookmarked={false}
-        onBookmark={() => undefined}
+        isBookmarked={verseBookmarks.some((bookmark) => bookmark.verseKey === activeAyah?.verseKey)}
+        onBookmark={
+          onToggleVerseBookmark && activeAyah
+            ? () => onToggleVerseBookmark(activeAyah.verseKey, activeAyah.pageNumber)
+            : undefined
+        }
       />
     </section>
   );

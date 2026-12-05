@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "lessons": {
+    "W-F": {
+      "0": ["right-foot"]
+    },
+    "W-G": {
+      "0": ["right-arm"]
+    },
+    "P-B": {
+      "0": ["bowing", "prostration-side"]
+    },
+    "P-C": {
+      "3": ["salam-right", "salam-left"]
+    },
+    "P-D": {
+      "3": ["chair-upright"]
+    },
+    "P-E": {
+      "0": ["owner-raised-hands"],
+      "1": ["bowing"]
+    },
+    "P-L": {
+      "1": ["bowing", "standing-upright", "between-prostrations"]
+    },
+    "S-A": {
+      "1": ["sitting-feet-detail", "salam-right"]
+    },
+    "S-B": {
+      "1": ["owner-raised-hands", "bowing"],
+      "2": ["sitting-feet-detail", "salam-right"]
+    },
+    "S-D": {
+      "1": ["bowing", "prostration-side"]
+    },
+    "A-01": {
+      "1": ["chair-bowing", "chair-prostration"]
+    },
+    "A-04": {
+      "1": ["owner-raised-hands", "bowing"]
+    },
+    "A-05": {
+      "2": ["prostration-side"]
+    },
+    "A-06": {
+      "1": ["hands", "bowing"]
+    },
+    "A-08": {
+      "1": ["bowing", "prostration-side"]
+    }
+  }
+}

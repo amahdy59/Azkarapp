@@ -54,7 +54,7 @@ export function LanguageScreen({
               key={lang.code}
               value={lang.code}
               data-testid={`language-option-${lang.code}`}
-              className="min-h-16 w-full px-4"
+              className="min-h-11 w-full px-4 py-1"
               dir={lang.code === "ar" ? "rtl" : "ltr"}
               lang={lang.code}
             >
@@ -73,7 +73,7 @@ export function LanguageScreen({
         <Button
           data-testid="confirm-language"
           onClick={() => onContinue(selected)}
-          className="min-h-14 w-full text-title"
+          className="w-full py-1 text-title"
         >
           {t(language, "common.continue")}
         </Button>

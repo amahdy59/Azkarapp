@@ -176,7 +176,7 @@ export function SearchScreen({
           <label htmlFor={searchInputId} className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
             {t(language, "search.inputAriaLabel")}
           </label>
-          <div className="field-shell flex h-12 items-center gap-3 rounded-full border border-border-control bg-card px-4">
+          <div className="field-shell flex min-h-11 items-center gap-3 rounded-full border border-border-control bg-card px-4">
             <Search size={18} className="shrink-0 text-primary" aria-hidden="true" />
             <input
               id={searchInputId}

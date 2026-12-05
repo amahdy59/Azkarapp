@@ -1,0 +1,2691 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "status": "proposed-visual-production-plan",
+  "independentTeachingAcceptance": false,
+  "inputs": [
+    {
+      "file": "src/app/learning/worshipCurriculum.runtime.json",
+      "sha256": "46c52b499b547401270bac6c4905778243ff559282ea762e3d9e49c2657f1c32"
+    },
+    {
+      "file": "src/app/learning/readerArtwork.json",
+      "sha256": "49f3b8d9355f284ec116aa900b9829120182fae185454c6594cae641d5ecf028"
+    },
+    {
+      "file": "docs/learning/curriculum/manuscript-2026-12-02.json",
+      "sha256": "44f54c8670c2669ec273155d89503ea473dcf03ac3f1b6e39a6c72d24e9f2a1e"
+    }
+  ],
+  "summary": {
+    "lessons": 37,
+    "instructions": 139,
+    "currentlyWithArtwork": 18,
+    "currentlyWithoutArtwork": 121,
+    "requestedImages": [
+      "salat-08-sujud-feet-detail.png",
+      "salat-10-sitting-feet-detail.png",
+      "salat-11-tashahhud-iftirash.png",
+      "salat-12-tashahhud-hand-detail.png",
+      "salat-13-tawarruk.png",
+      "wudu-10-head-return.png"
+    ],
+    "visualFamilies": [
+      "count",
+      "coverage",
+      "decision",
+      "distinction",
+      "learning",
+      "objects",
+      "privacy",
+      "recitation",
+      "sequence",
+      "spatial",
+      "storyboard",
+      "timeline"
+    ]
+  },
+  "instructions": [
+    {
+      "id": "W-00:1",
+      "lessonId": "W-00",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الوضوء خطوة خطوة",
+        "en": "Wudu, step by step"
+      },
+      "instruction": 1,
+      "instructionSha256": "e2a55be6b99508345524689a8d629c2cd40c08e724700ecdcda29d89ceafa326",
+      "sourceIds": ["bukhari:159", "ibnbaz:wudu-guide"],
+      "lessonDiagramId": "wudu-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Preparation objects, then the existing hands-washing image; show intention as an inward preparation label, never a spoken formula.",
+      "existingArtworkIds": ["hands", "hands-detail"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-00:2",
+      "lessonId": "W-00",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الوضوء خطوة خطوة",
+        "en": "Wudu, step by step"
+      },
+      "instruction": 2,
+      "instructionSha256": "2dc5771ee6aaee381b660ae90403d37ef1698a7009f2e5cc313fe78d9685362f",
+      "sourceIds": ["bukhari:159"],
+      "lessonDiagramId": "wudu-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Six named action views: mouth, nose intake, nose expulsion, whole face, right hand/arm/elbow, left hand/arm/elbow. Add hand-to-elbow coverage key beside each arm view.",
+      "existingArtworkIds": ["mouth", "nose-intake", "nose-expel", "face", "right-arm", "left-arm"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-00:3",
+      "lessonId": "W-00",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الوضوء خطوة خطوة",
+        "en": "Wudu, step by step"
+      },
+      "instruction": 3,
+      "instructionSha256": "e9fc42904dd8085101b07d174a7d9e4d45f751945e2fac28100ad989674ae23b",
+      "sourceIds": ["bukhari:185", "ibnbaz:wudu-guide"],
+      "lessonDiagramId": "wudu-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Three endpoints of one head wipe: front, back, return; then separate ear detail. A bracket labels the whole wipe once, rather than implying three repetitions.",
+      "existingArtworkIds": ["head-start", "head-front-detail", "head-back", "ears", "ears-detail"],
+      "requestedImages": ["wudu-10-head-return.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-00:4",
+      "lessonId": "W-00",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الوضوء خطوة خطوة",
+        "en": "Wudu, step by step"
+      },
+      "instruction": 4,
+      "instructionSha256": "30a80c40bcc9b7e086174f05d5939662ad196851e9150f8cba067e6d8ea4fa3e",
+      "sourceIds": ["bukhari:159", "ibnbaz:pillars"],
+      "lessonDiagramId": "wudu-sequence",
+      "visualFamily": "coverage",
+      "visualBrief": "Right/left foot washing views with heel, ankle and toe-space callouts; complete text explains coverage that a still cannot prove.",
+      "existingArtworkIds": ["right-foot", "left-foot", "foot-detail", "toes"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-00:5",
+      "lessonId": "W-00",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الوضوء خطوة خطوة",
+        "en": "Wudu, step by step"
+      },
+      "instruction": 5,
+      "instructionSha256": "8ee8c886214ef78011e93b2fce62104b4206f7c59b78a08f943c26e00441c258",
+      "sourceIds": ["bukhari:157", "bukhari:158", "muslim:234b"],
+      "lessonDiagramId": "wudu-sequence",
+      "visualFamily": "distinction",
+      "visualBrief": "Separate full-wash alternatives from the once-only head wipe; place the exact after-wudu remembrance card beside a finish marker.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-A:1",
+      "lessonId": "W-A",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الماء والنجاسة والحائل",
+        "en": "Water, impurity and barriers"
+      },
+      "instruction": 1,
+      "instructionSha256": "24e563403bfb43814ec62890ec9be3f96a4d73f0a2a7733b2e20334255c55258",
+      "sourceIds": ["ibnbaz:water"],
+      "lessonDiagramId": "purification-branches",
+      "visualFamily": "objects",
+      "visualBrief": "Plain water vessel as the example of purifying water; a named liquid distinction, with suspicion explicitly separate from established impurity.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-A:2",
+      "lessonId": "W-A",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الماء والنجاسة والحائل",
+        "en": "Water, impurity and barriers"
+      },
+      "instruction": 2,
+      "instructionSha256": "8cef8fdda221771c365822fdee4c94aa102e7d2999c694f0a9db4b0beeb16727",
+      "sourceIds": ["bukhari:135", "ibnbaz:ill-cleanliness", "ibnbaz:wudu-guide"],
+      "lessonDiagramId": "purification-branches",
+      "visualFamily": "distinction",
+      "visualBrief": "Two separate tasks: remove known impurity / ritual purification. Body, clothing and place are neutral labelled icons, not intimate anatomy.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-A:3",
+      "lessonId": "W-A",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الماء والنجاسة والحائل",
+        "en": "Water, impurity and barriers"
+      },
+      "instruction": 3,
+      "instructionSha256": "2620ac6c0823b07d571d966aac0359a4610af1ed563cde5719d144eb65125430",
+      "sourceIds": ["q5-6", "ibnbaz:pillars"],
+      "lessonDiagramId": "purification-branches",
+      "visualFamily": "coverage",
+      "visualBrief": "Hand/ring and surface-coating object diagram: accessible skin, impermeable barrier and remaining dye have distinct labels; medical dressing links to its own lesson.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-B:1",
+      "lessonId": "W-B",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "النواقض واليقين والشك",
+        "en": "Nullifiers, certainty and doubt"
+      },
+      "instruction": 1,
+      "instructionSha256": "b9708764b68f2313447e5440612ac13e525e27c60651f5b32b7f8f9dc6477bb2",
+      "sourceIds": ["bukhari:135", "bukhari:269", "muslim:376a", "ibnbaz:nullifiers"],
+      "lessonDiagramId": "certainty",
+      "visualFamily": "decision",
+      "visualBrief": "Source-listed events and awareness states in labelled branches; no illustrated private parts or diagnosis from an eye/sleep icon.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-B:2",
+      "lessonId": "W-B",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "النواقض واليقين والشك",
+        "en": "Nullifiers, certainty and doubt"
+      },
+      "instruction": 2,
+      "instructionSha256": "17132e1b533d65539de1eaac2b3c3421c1d0a92fc7647179218295387ef2c910",
+      "sourceIds": ["muslim:360a", "abudawud:181"],
+      "lessonDiagramId": "certainty",
+      "visualFamily": "distinction",
+      "visualBrief": "Two named examples in the attributed teaching path, with source/qualification marker; avoid depicting a disputed selection as universal.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-B:3",
+      "lessonId": "W-B",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "النواقض واليقين والشك",
+        "en": "Nullifiers, certainty and doubt"
+      },
+      "instruction": 3,
+      "instructionSha256": "a584b445ca2e9ca484e0921c15266fdab36904442c22825af3286b9c581320cf",
+      "sourceIds": ["ibnbaz:nullifiers"],
+      "lessonDiagramId": "certainty",
+      "visualFamily": "decision",
+      "visualBrief": "Keep the selected clarified ruling and case-specific qualification in text beside labelled event cards; no blanket invalidates/does-not-invalidate chart inferred from a category name.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-B:4",
+      "lessonId": "W-B",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "النواقض واليقين والشك",
+        "en": "Nullifiers, certainty and doubt"
+      },
+      "instruction": 4,
+      "instructionSha256": "414103ebada4333623e8c62e54f8c1fe23469e15215fc2ec577fc97323a6ef61",
+      "sourceIds": ["bukhari:137"],
+      "lessonDiagramId": "certainty",
+      "visualFamily": "decision",
+      "visualBrief": "Established purification stays on the main line; mere uncertainty loops back without repeated checking. Label certainty rather than inventing mandatory sound/smell tests.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-C:1",
+      "lessonId": "W-C",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "قضاء الحاجة والتنظيف",
+        "en": "Toilet cleansing"
+      },
+      "instruction": 1,
+      "instructionSha256": "3f300ee64e75ecb21a9cb1f8ab53cf16970e819f0784137fac3befbed9b9762d",
+      "sourceIds": ["bukhari:152", "muslim:292a", "muslim:262a"],
+      "lessonDiagramId": "cleansing-check",
+      "visualFamily": "objects",
+      "visualBrief": "Private room symbol, water container and left-hand action label; no private anatomy or staged cleansing photograph.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-C:2",
+      "lessonId": "W-C",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "قضاء الحاجة والتنظيف",
+        "en": "Toilet cleansing"
+      },
+      "instruction": 2,
+      "instructionSha256": "e1bdae99c969e1690721dce98bf47b65913d00a75a63cb1e14b0ddfa12229d37",
+      "sourceIds": ["muslim:262a", "ibnbaz:istijmar"],
+      "lessonDiagramId": "cleansing-check",
+      "visualFamily": "sequence",
+      "visualBrief": "Permissible clean materials → numbered wipes → actual-cleaning check. Separate the three-wipe minimum from the instruction for impurity beyond the area.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-C:3",
+      "lessonId": "W-C",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "قضاء الحاجة والتنظيف",
+        "en": "Toilet cleansing"
+      },
+      "instruction": 3,
+      "instructionSha256": "6b7820dfc29bc332eea9474999e079ab8fcad89a2750617de1a5750e9a8a0a1e",
+      "sourceIds": ["ibnbaz:wudu-guide", "bukhari:137"],
+      "lessonDiagramId": "cleansing-check",
+      "visualFamily": "sequence",
+      "visualBrief": "Existing hand-washing image, then finish; show passing wind as a distinct wudu route rather than repeating private cleansing.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-D:1",
+      "lessonId": "W-D",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الغسل: متى وكيف",
+        "en": "Ghusl: when and how"
+      },
+      "instruction": 1,
+      "instructionSha256": "8902359344701ededbe1e565f77432981743aa5792eb7099c9249d0633529d81",
+      "sourceIds": ["muslim:349", "bukhari:282", "bukhari:320", "ibnbaz:ghusl"],
+      "lessonDiagramId": "ghusl-sequence",
+      "visualFamily": "privacy",
+      "visualBrief": "Private guidance card with neutral water/lock symbols and the complete listed causes in selectable text; no bodily illustrations or diagnostic questionnaire.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-D:2",
+      "lessonId": "W-D",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الغسل: متى وكيف",
+        "en": "Ghusl: when and how"
+      },
+      "instruction": 2,
+      "instructionSha256": "d2d6ebb24c340e40d3e0b0284c3e80ee06dfb14d9047be133b1cbeb4b13409e2",
+      "sourceIds": ["bukhari:248", "ibnbaz:ghusl", "ibnbaz:wudu-guide"],
+      "lessonDiagramId": "ghusl-sequence",
+      "visualFamily": "sequence",
+      "visualBrief": "Intention/preparation → hands/wudu → roots/head → whole-body water coverage, using water/object graphics without exposed anatomy.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-D:3",
+      "lessonId": "W-D",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الغسل: متى وكيف",
+        "en": "Ghusl: when and how"
+      },
+      "instruction": 3,
+      "instructionSha256": "b4688f6753cd0b00de5b92ef9fc7cf5cace214db3fe5c8adc1cc4d57b62b4c40",
+      "sourceIds": ["ibnbaz:ghusl"],
+      "lessonDiagramId": "ghusl-sequence",
+      "visualFamily": "distinction",
+      "visualBrief": "Sufficient source-described ghusl and fuller ordered form in separate labelled lanes; ordinary cleaning shower is not silently equated with either.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-D:4",
+      "lessonId": "W-D",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الغسل: متى وكيف",
+        "en": "Ghusl: when and how"
+      },
+      "instruction": 4,
+      "instructionSha256": "1d083c7f3b4f19d67fb217bd455337b38862c926f31c313b94c6e026330a6327",
+      "sourceIds": ["muslim:330a", "q5-6"],
+      "lessonDiagramId": "ghusl-sequence",
+      "visualFamily": "coverage",
+      "visualBrief": "Non-body hair-root/water cross-section concept, with the exact braid qualification and inability links beside it; avoid instructing hairstyle removal from an image.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-E:1",
+      "lessonId": "W-E",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "التيمم عند فقد الماء أو تعذر استعماله",
+        "en": "Tayammum when water is unavailable or unusable"
+      },
+      "instruction": 1,
+      "instructionSha256": "fb880e72405bd0396e64186ee4fb0791723182eccb44f1c663e112dd72d25287",
+      "sourceIds": ["q5-6", "ibnbaz:tayammum", "ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "tayammum",
+      "visualFamily": "decision",
+      "visualBrief": "Usable safe water / unavailable or unusable water branches; drinking/safety icons illustrate the existing qualifications without a new eligibility algorithm.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-E:2",
+      "lessonId": "W-E",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "التيمم عند فقد الماء أو تعذر استعماله",
+        "en": "Tayammum when water is unavailable or unusable"
+      },
+      "instruction": 2,
+      "instructionSha256": "ca4f51201997bc50f2b6eb325104c01c5ea8c5c86118373365f6c083d5e2e182",
+      "sourceIds": ["bukhari:338", "ibnbaz:tayammum"],
+      "lessonDiagramId": "tayammum",
+      "visualFamily": "storyboard",
+      "visualBrief": "Existing clean-earth contact → excess dust removed in a labelled intermediate frame → face → hands to wrists. Distinguish it from washing arms.",
+      "existingArtworkIds": ["earth", "tayammum-face", "tayammum-hands", "tayammum-hands-detail"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-E:3",
+      "lessonId": "W-E",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "التيمم عند فقد الماء أو تعذر استعماله",
+        "en": "Tayammum when water is unavailable or unusable"
+      },
+      "instruction": 3,
+      "instructionSha256": "f4e6a099388f238bdae6e32e5967610495a66927736e12bab51366ddee8079eb",
+      "sourceIds": ["q5-6", "ibnbaz:tayammum"],
+      "lessonDiagramId": "tayammum",
+      "visualFamily": "sequence",
+      "visualBrief": "Reason remains → prayer; usable water returns → relevant future purification, with ghusl kept distinct from wudu.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-E:4",
+      "lessonId": "W-E",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "التيمم عند فقد الماء أو تعذر استعماله",
+        "en": "Tayammum when water is unavailable or unusable"
+      },
+      "instruction": 4,
+      "instructionSha256": "f772e14b4b971b7e464f517db4a974c4021418d72dd15bd3e370a27dd9b41cb9",
+      "sourceIds": ["ibnbaz:tayammum"],
+      "lessonDiagramId": "tayammum",
+      "visualFamily": "objects",
+      "visualBrief": "Clean earth and feasible assistance as source-bound examples; plastic/paint symbols are labelled as non-automatic substitutes, not an exhaustive materials ruling.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-F:1",
+      "lessonId": "W-F",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "المسح على الخفين والجوربين",
+        "en": "Wiping over khuffs and socks"
+      },
+      "instruction": 1,
+      "instructionSha256": "27004a188b0ec75fe21719ba5b4f2d32d55fba9fd513a2c1df2586bc157ff315",
+      "sourceIds": ["bukhari:206", "ibnbaz:khuff-conditions"],
+      "lessonDiagramId": "wiping-clock",
+      "visualFamily": "sequence",
+      "visualBrief": "Full purification including feet → suitable footwear. Keep the source qualification beside the footwear icon, not just a generic sock image.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-F:2",
+      "lessonId": "W-F",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "المسح على الخفين والجوربين",
+        "en": "Wiping over khuffs and socks"
+      },
+      "instruction": 2,
+      "instructionSha256": "fd734f64af6996d7fefd768656e70820f7a9f272a5aa096b8742a3366311233c",
+      "sourceIds": ["abudawud:162", "ibnbaz:wiping-method"],
+      "lessonDiagramId": "wiping-clock",
+      "visualFamily": "storyboard",
+      "visualBrief": "Existing right/left upper-khuff wiping views with top-surface callout; sole and washing are visually separate actions.",
+      "existingArtworkIds": ["khuff-right", "khuff-left"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-F:3",
+      "lessonId": "W-F",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "المسح على الخفين والجوربين",
+        "en": "Wiping over khuffs and socks"
+      },
+      "instruction": 3,
+      "instructionSha256": "10bfe56062b794875f3e86d4efb1d7c0a1ea09109c00607d08ee90b1bbf0e9bf",
+      "sourceIds": ["muslim:276a", "ibnbaz:khuff-start"],
+      "lessonDiagramId": "wiping-clock",
+      "visualFamily": "timeline",
+      "visualBrief": "Illustrative first qualifying wipe is the start marker; resident/traveller durations appear in distinct labelled rows with named attribution and no automatic countdown eligibility.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-F:4",
+      "lessonId": "W-F",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "المسح على الخفين والجوربين",
+        "en": "Wiping over khuffs and socks"
+      },
+      "instruction": 4,
+      "instructionSha256": "6f2ae991293e4db08da788207b26d5f66413aef1bb1504f717a9424efc679435",
+      "sourceIds": ["ibnbaz:khuff-conditions", "nasai:127"],
+      "lessonDiagramId": "wiping-clock",
+      "visualFamily": "decision",
+      "visualBrief": "Janabah, removal and expiry are distinct branches with their exact next-purification explanation; no reset button implies a newly valid clock.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-G:1",
+      "lessonId": "W-G",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الجروح والضمادات",
+        "en": "Wounds and dressings"
+      },
+      "instruction": 1,
+      "instructionSha256": "8d873f6f22e1fdfa0d31977aac776683feffe6231a757e54d00377a77f8fb11b",
+      "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "distinction",
+      "visualBrief": "Sound skin / open wound / necessary dressing as neutral non-graphic area markers; preserve treatment and harm qualifications.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-G:2",
+      "lessonId": "W-G",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الجروح والضمادات",
+        "en": "Wounds and dressings"
+      },
+      "instruction": 2,
+      "instructionSha256": "7fc0678532b03127e7e39c19cb28f0870d937c2f2b3be196807126be4d2ba7f0",
+      "sourceIds": ["ibnbaz:dressing", "ibnbaz:wound-method"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "storyboard",
+      "visualBrief": "Existing dressing image plus labelled wash-if-harmless / wipe-if-feasible branches; keep dressing concession separate from footwear timing.",
+      "existingArtworkIds": ["dressing", "dressing-detail"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-G:3",
+      "lessonId": "W-G",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الجروح والضمادات",
+        "en": "Wounds and dressings"
+      },
+      "instruction": 3,
+      "instructionSha256": "ab90c9490d3d741ae012ddb8def5428d633ca5b0d53c3eb74c1327b5f331b636",
+      "sourceIds": ["ibnbaz:dressing", "ibnbaz:wound-method"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "decision",
+      "visualBrief": "Neither action feasible → case-specific substitute guidance; depict no automatic requirement to combine every concession.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-H:1",
+      "lessonId": "W-H",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحدث المستمر",
+        "en": "Continuous discharge"
+      },
+      "instruction": 1,
+      "instructionSha256": "dc4fb6e798f8e0acc56ed12b3a31256d51f961ab2e13cf881e2f4b07f9537125",
+      "sourceIds": ["bukhari:306", "ibnbaz:chronic"],
+      "lessonDiagramId": "chronic-plan",
+      "visualFamily": "timeline",
+      "visualBrief": "Illustrative occasional interval and continuous-pattern strips, explicitly not a medical diagnostic chart; direct ambiguity to private guidance.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-H:2",
+      "lessonId": "W-H",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحدث المستمر",
+        "en": "Continuous discharge"
+      },
+      "instruction": 2,
+      "instructionSha256": "25657ebf9a3c0f0d74ad9bd2308150600cec106567537bce4d89dba4559b864f",
+      "sourceIds": ["ibnbaz:chronic"],
+      "lessonDiagramId": "chronic-plan",
+      "visualFamily": "sequence",
+      "visualBrief": "Time begins → clean/protect as able → wudu → prayer in the named selection; continuing excused discharge does not create an endless restart loop.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-H:3",
+      "lessonId": "W-H",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحدث المستمر",
+        "en": "Continuous discharge"
+      },
+      "instruction": 3,
+      "instructionSha256": "c5c5f1e81c17f340e88245181ed90eefe40938e8a7c89f850b9cb0538bb66606",
+      "sourceIds": ["ibnbaz:chronic"],
+      "lessonDiagramId": "chronic-plan",
+      "visualFamily": "decision",
+      "visualBrief": "Usual sufficient interval / changed pattern branches retain the exact text and private guidance route, with other nullifiers visibly separate.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-I:1",
+      "lessonId": "W-I",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحيض والنفاس والاستحاضة",
+        "en": "Menstruation, postnatal bleeding and istihadah"
+      },
+      "instruction": 1,
+      "instructionSha256": "5778517bcbf4b2cbac9361f580020c8cce8897fcbafb9062feba16ec56aced73",
+      "sourceIds": ["bukhari:306", "bukhari:320", "ibnbaz:postnatal"],
+      "lessonDiagramId": "bleeding-branches",
+      "visualFamily": "privacy",
+      "visualBrief": "Three named categories in neutral labelled lanes; no red/green body images, universal day-count rules or automatic calendar diagnosis.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-I:2",
+      "lessonId": "W-I",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحيض والنفاس والاستحاضة",
+        "en": "Menstruation, postnatal bleeding and istihadah"
+      },
+      "instruction": 2,
+      "instructionSha256": "daf9e32e9cecbb5f6c2f65493d2784dc761d6f095af4df5b1f36827f6ac55e0e",
+      "sourceIds": ["ibnbaz:postnatal", "ibnbaz:ghusl"],
+      "lessonDiagramId": "bleeding-branches",
+      "visualFamily": "sequence",
+      "visualBrief": "Established purity → ghusl → prayer; returning/prolonged bleeding branches to specific guidance, not a universal forty-day timer.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-I:3",
+      "lessonId": "W-I",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحيض والنفاس والاستحاضة",
+        "en": "Menstruation, postnatal bleeding and istihadah"
+      },
+      "instruction": 3,
+      "instructionSha256": "4a5575d6b28cdfeefec7bcb458dbd00a5e0ebba21fd91ca2580df862dcd7682c",
+      "sourceIds": ["muslim:335a", "ibnbaz:menstruation-makeup"],
+      "lessonDiagramId": "bleeding-branches",
+      "visualFamily": "distinction",
+      "visualBrief": "Prayer and Ramadan fasting in separate labelled make-up rows under the exact stated circumstance; keep other missed-prayer cases separate.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "W-I:4",
+      "lessonId": "W-I",
+      "guide": "wudu",
+      "lessonTitle": {
+        "ar": "الحيض والنفاس والاستحاضة",
+        "en": "Menstruation, postnatal bleeding and istihadah"
+      },
+      "instruction": 4,
+      "instructionSha256": "75ee2875d79bfee2fde820150f1f775f149573d8e9de95dd730675f671de6fb9",
+      "sourceIds": ["bukhari:306", "ibnbaz:chronic"],
+      "lessonDiagramId": "bleeding-branches",
+      "visualFamily": "privacy",
+      "visualBrief": "Link to continuous-discharge plan plus a private-guidance symbol; no form asking the learner to disclose intimate facts.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:1",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 1,
+      "instructionSha256": "1e0386f147c5faf1091797339392ff5dc5bd1c6fb3ebcd13513b94d917b8b1c2",
+      "sourceIds": ["bukhari:6251", "bukhari:1117", "ibnbaz:pillars"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Compact prerequisites strip then existing opening-takbir overview; distinguish inward intention from any spoken formula.",
+      "existingArtworkIds": ["owner-raised-hands"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:2",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 2,
+      "instructionSha256": "e3ab6f13ee98c88772e55484408137085c98265f635b3d9fcbd9a92ca796410e",
+      "sourceIds": ["bukhari:740", "bukhari:744", "bukhari:776", "ibnbaz:wudu-guide"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "recitation",
+      "visualBrief": "Existing standing/hand placement view with an action-linked recitation stack; exact complete Arabic stays native, with meaning separately identified.",
+      "existingArtworkIds": ["owner-standing", "standing-hands", "standing-hands-alt"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:3",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 3,
+      "instructionSha256": "5a6045e5b4522df750b40d0c04bbd026245ac9572e384433182131da9b445457",
+      "sourceIds": ["bukhari:795", "muslim:498", "muslim:772"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Bowing → fully upright after bowing, with separate exact remembrance placement and a stillness cue; do not animate a guessed transition.",
+      "existingArtworkIds": ["bowing", "standing-upright"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:4",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 4,
+      "instructionSha256": "7e1d08d6a481d6935e0e7434fef30c48c9bd836be0ba5a0cd66710a6b7a47efc",
+      "sourceIds": ["bukhari:812", "muslim:479a", "muslim:772"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "coverage",
+      "visualBrief": "Existing side/rear prostration images with numbered contact key and new feet detail; source text explains hidden contacts and ability.",
+      "existingArtworkIds": ["prostration-side", "prostration-rear"],
+      "requestedImages": ["salat-08-sujud-feet-detail.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:5",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 5,
+      "instructionSha256": "16e9c764122ab2dfdfa3dbc4281b1c35c2f03ec9867b3eb69068d9112c6b1f4b",
+      "sourceIds": ["muslim:498", "abudawud:874"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Upright between-prostrations sitting → second prostration; bracket both prostrations inside the same rakah, using new sitting-foot detail.",
+      "existingArtworkIds": ["between-prostrations", "prostration-side"],
+      "requestedImages": ["salat-10-sitting-feet-detail.png", "salat-08-sujud-feet-detail.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:6",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 6,
+      "instructionSha256": "027c379eadbd235f8c3cd2c31be03449b44ad4d445ae1e9961ee95a170758a01",
+      "sourceIds": ["bukhari:776", "bukhari:795"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "sequence",
+      "visualBrief": "A second-rakah action ribbon reuses the same accepted posture images; distinguish rising takbir from a new opening takbir.",
+      "existingArtworkIds": ["owner-standing"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:7",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 7,
+      "instructionSha256": "14d61527adf3a7348525891fe18ed0b95ae5fd4b252d864b292ba8a090476ec9",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "muslim:588a"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "recitation",
+      "visualBrief": "New iftirash overview and exact hand detail paired with complete tashahhud/salawat/refuges cards; two-rakah final sitting is explicitly labelled.",
+      "existingArtworkIds": [],
+      "requestedImages": ["salat-11-tashahhud-iftirash.png", "salat-12-tashahhud-hand-detail.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-00:8",
+      "lessonId": "P-00",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة ركعتين خطوة خطوة",
+        "en": "A complete two-rakah prayer"
+      },
+      "instruction": 8,
+      "instructionSha256": "2a5ce3c6fc676a582c7879c5a7d63e96bddbbe729c4af5700d2a318dcd91a58f",
+      "sourceIds": ["muslim:582", "muslim:498"],
+      "lessonDiagramId": "rakah-sequence",
+      "visualFamily": "storyboard",
+      "visualBrief": "Separate actual right and left salam views → completed two-rakah count. A distinct tally differentiates rakahs from prostrations.",
+      "existingArtworkIds": ["salam-right", "salam-left"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-A:1",
+      "lessonId": "P-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قبل الصلاة وأوقاتها",
+        "en": "Before prayer and its times"
+      },
+      "instruction": 1,
+      "instructionSha256": "26e4acd7e1221f5c196836782e3b65544f7f1b56b76c806a1ed98362262cc6ae",
+      "sourceIds": ["q5-6", "ibnbaz:covering", "ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "prayer-times",
+      "visualFamily": "coverage",
+      "visualBrief": "Prerequisites as a labelled checklist with the existing garment example; required covering/ability qualifications remain visible in text.",
+      "existingArtworkIds": ["covering"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-A:2",
+      "lessonId": "P-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قبل الصلاة وأوقاتها",
+        "en": "Before prayer and its times"
+      },
+      "instruction": 2,
+      "instructionSha256": "382a690258cbad0572fb0db6497af1b3a260f90aa03eaa1a5d5b4649b7276b5e",
+      "sourceIds": ["muslim:612d"],
+      "lessonDiagramId": "prayer-times",
+      "visualFamily": "timeline",
+      "visualBrief": "Dawn-to-night prayer-window ribbon with explicit named boundaries and separate Asr qualifications. An example diagram does not replace app calculations.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-A:3",
+      "lessonId": "P-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قبل الصلاة وأوقاتها",
+        "en": "Before prayer and its times"
+      },
+      "instruction": 3,
+      "instructionSha256": "4bb30bb50d326b140bdb29098124c6e013f47300e3e7554f4222aaae8e77a551",
+      "sourceIds": ["bukhari:6251", "ibnbaz:wudu-guide"],
+      "lessonDiagramId": "prayer-times",
+      "visualFamily": "spatial",
+      "visualBrief": "Qibla/place/prayer identity preparation diagram; keep inward intention separate from spoken words and compass wobble.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-A:4",
+      "lessonId": "P-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قبل الصلاة وأوقاتها",
+        "en": "Before prayer and its times"
+      },
+      "instruction": 4,
+      "instructionSha256": "89cb108b37de9875b4e92565e952908cee5f17b4267edd6fa374fc51c8316362",
+      "sourceIds": ["muslim:612d"],
+      "lessonDiagramId": "prayer-times",
+      "visualFamily": "timeline",
+      "visualBrief": "Sunset → midpoint → dawn diagram, contrasting illustrative religious midnight with civil 00:00 without changing calculation settings.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-B:1",
+      "lessonId": "P-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الأركان والواجبات والسنن",
+        "en": "Pillars, duties and recommendations"
+      },
+      "instruction": 1,
+      "instructionSha256": "6a220af5c3aa871a1ec8de28ec07bcec89d7c634ada70cc373e9440a1f111b47",
+      "sourceIds": ["ibnbaz:pillars", "bukhari:6251"],
+      "lessonDiagramId": "prayer-categories",
+      "visualFamily": "distinction",
+      "visualBrief": "Condition outside the action sequence; pillars inside it. Highlight the named classification and inability qualification.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-B:2",
+      "lessonId": "P-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الأركان والواجبات والسنن",
+        "en": "Pillars, duties and recommendations"
+      },
+      "instruction": 2,
+      "instructionSha256": "eb6de3ca6c70eb272fce4b5f0501ed83bb98ddb9b9695ce718d82f78e3afdf81",
+      "sourceIds": ["ibnbaz:pillars"],
+      "lessonDiagramId": "prayer-categories",
+      "visualFamily": "sequence",
+      "visualBrief": "Final-sitting and order sequence within the attributed pillar classification; distinguish an omitted pillar from a recommended manner.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-B:3",
+      "lessonId": "P-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الأركان والواجبات والسنن",
+        "en": "Pillars, duties and recommendations"
+      },
+      "instruction": 3,
+      "instructionSha256": "042731b6143e9f87e6a7249b51ec9807e453e97f2f7ae638a3da6dbea11fb955",
+      "sourceIds": ["ibnbaz:pillars"],
+      "lessonDiagramId": "prayer-categories",
+      "visualFamily": "distinction",
+      "visualBrief": "Source-listed duties in a separate lane, with deliberate/accidental omission leading to distinct sourced explanations.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-B:4",
+      "lessonId": "P-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الأركان والواجبات والسنن",
+        "en": "Pillars, duties and recommendations"
+      },
+      "instruction": 4,
+      "instructionSha256": "e5e4c20374088f3f2b82f51fa8f70fb118cc79f8143296029c8dab5a7186c837",
+      "sourceIds": ["ibnbaz:pillars"],
+      "lessonDiagramId": "prayer-categories",
+      "visualFamily": "distinction",
+      "visualBrief": "Opening supplication/further recitation as source-described recommendations; show continue/consult recovery rather than a blanket restart.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-C:1",
+      "lessonId": "P-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "مسارات الركعتين والثلاث والأربع",
+        "en": "Two-, three- and four-rakah routes"
+      },
+      "instruction": 1,
+      "instructionSha256": "f8988424e5e08b7e30bfb85a34b32c72f91959edd99a45a0bf90fd6a7f4da7f7",
+      "sourceIds": ["fiqh-rakahs"],
+      "lessonDiagramId": "rakah-map",
+      "visualFamily": "count",
+      "visualBrief": "Five named prayer rows with resident rakah counts; circles/blocks represent rakahs only, not app taps or prostrations.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-C:2",
+      "lessonId": "P-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "مسارات الركعتين والثلاث والأربع",
+        "en": "Two-, three- and four-rakah routes"
+      },
+      "instruction": 2,
+      "instructionSha256": "1bec46ae6021b9fd06a2ab246ef01677eb0bc3f398ed2c65de72789747371cbc",
+      "sourceIds": ["muslim:498", "bukhari:1224"],
+      "lessonDiagramId": "rakah-map",
+      "visualFamily": "sequence",
+      "visualBrief": "Two-rakah final sitting versus first sitting in a longer prayer; new iftirash image appears only at the appropriate source-bound point.",
+      "existingArtworkIds": [],
+      "requestedImages": ["salat-11-tashahhud-iftirash.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-C:3",
+      "lessonId": "P-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "مسارات الركعتين والثلاث والأربع",
+        "en": "Two-, three- and four-rakah routes"
+      },
+      "instruction": 3,
+      "instructionSha256": "5eecd08c81471f63b61e41a6d8de9a97490fa5e7c5029d737cbad56e9f9e5f9f",
+      "sourceIds": ["bukhari:776", "muslim:498"],
+      "lessonDiagramId": "rakah-map",
+      "visualFamily": "count",
+      "visualBrief": "Three-/four-rakah lanes show Fatihah and final-sitting positions, using the separate tawarruk asset only with the selected teaching qualification.",
+      "existingArtworkIds": [],
+      "requestedImages": ["salat-13-tawarruk.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-C:4",
+      "lessonId": "P-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "مسارات الركعتين والثلاث والأربع",
+        "en": "Two-, three- and four-rakah routes"
+      },
+      "instruction": 4,
+      "instructionSha256": "880b82ffc9506037c0ffe7abf7dc7ae3363f2a71d55baf6ae941747c64940bb4",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "ibnbaz:travel"],
+      "lessonDiagramId": "rakah-map",
+      "visualFamily": "sequence",
+      "visualBrief": "Final recitation → salam endpoint, with travel shortening linked as a separate route rather than modifying every row.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-D:1",
+      "lessonId": "P-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع الإمام",
+        "en": "Following the imam"
+      },
+      "instruction": 1,
+      "instructionSha256": "b5bc541dad7fb66987b7eb14e00c93ce98eab9bb0dd1248ae1b0275d608ab080",
+      "sourceIds": ["bukhari:635", "ibnbaz:late", "bukhari:699"],
+      "lessonDiagramId": "imam-follow",
+      "visualFamily": "spatial",
+      "visualBrief": "Top-down single male follower to the imam’s right versus multiple followers behind; labelled qibla and calm entry, without mirroring anatomy.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-D:2",
+      "lessonId": "P-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع الإمام",
+        "en": "Following the imam"
+      },
+      "instruction": 2,
+      "instructionSha256": "09bdbb3634558f38fae47c0bc4221c4f588c673518580e7e6784f35df84866cb",
+      "sourceIds": ["bukhari:722", "bukhari:690"],
+      "lessonDiagramId": "imam-follow",
+      "visualFamily": "sequence",
+      "visualBrief": "Imam action → follower action in two named lanes, with stillness retained. No arbitrary countdown or race mechanic.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-D:3",
+      "lessonId": "P-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع الإمام",
+        "en": "Following the imam"
+      },
+      "instruction": 3,
+      "instructionSha256": "4b3461e48a30ac6f993369d346826c7564b4d5f6f78412aae8eef45e97e7d6da",
+      "sourceIds": ["ibnbaz:follower-fatihah", "ibnbaz:late"],
+      "lessonDiagramId": "imam-follow",
+      "visualFamily": "recitation",
+      "visualBrief": "Quiet personal Fatihah / listen sequence in the selected path; late arrival branches to its lesson rather than a universal rule icon.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-D:4",
+      "lessonId": "P-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع الإمام",
+        "en": "Following the imam"
+      },
+      "instruction": 4,
+      "instructionSha256": "648b3bf93789ae675d44c5d36bb11059a56f9471d7d02a3ef5132c008501149f",
+      "sourceIds": ["bukhari:722", "ibnbaz:seated-imam"],
+      "lessonDiagramId": "imam-follow",
+      "visualFamily": "distinction",
+      "visualBrief": "Excused seated imam: retain the named preference and permitted alternative as text-bound examples; a chair icon never forces all followers to sit.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-E:1",
+      "lessonId": "P-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المسبوق وإتمام ما فات",
+        "en": "Joining late and completing prayer"
+      },
+      "instruction": 1,
+      "instructionSha256": "ffa8f35a2bd7499e71f478538db819bf11ae01df7c716a685e7f527039753d58",
+      "sourceIds": ["bukhari:635", "ibnbaz:late"],
+      "lessonDiagramId": "latecomer",
+      "visualFamily": "sequence",
+      "visualBrief": "Standing opening takbir → join the current posture; reuse posture thumbnails with named stage markers rather than wait-for-next-rakah logic.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-E:2",
+      "lessonId": "P-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المسبوق وإتمام ما فات",
+        "en": "Joining late and completing prayer"
+      },
+      "instruction": 2,
+      "instructionSha256": "b24ca060aaa7e82b20d1cf2db051ee26fd6ab00585f68e1cb22fe0c9dc8bc46e",
+      "sourceIds": ["ibnbaz:late", "ibnbaz:late"],
+      "lessonDiagramId": "latecomer",
+      "visualFamily": "sequence",
+      "visualBrief": "Standing opening → bowing before imam rises in the named path; show opening and possible bowing takbirs as different events.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-E:3",
+      "lessonId": "P-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المسبوق وإتمام ما فات",
+        "en": "Joining late and completing prayer"
+      },
+      "instruction": 3,
+      "instructionSha256": "2d3545e18d4085e11cfa09f7c4fdc05325c880fb55f2dd52860a79d470580fe8",
+      "sourceIds": ["bukhari:635", "ibnbaz:late-order"],
+      "lessonDiagramId": "latecomer",
+      "visualFamily": "count",
+      "visualBrief": "Zuhr example: two caught + two completed = four, with imam salam and personal completion clearly separated.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-E:4",
+      "lessonId": "P-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المسبوق وإتمام ما فات",
+        "en": "Joining late and completing prayer"
+      },
+      "instruction": 4,
+      "instructionSha256": "15ca38fe7398a1a770db9dedb7c0b21ff67cf596f5264a53843192740d50572f",
+      "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"],
+      "lessonDiagramId": "latecomer",
+      "visualFamily": "count",
+      "visualBrief": "Worked Maghrib last-rakah example: caught first → second/first sitting → third/final sitting. Resident/traveller imam cases remain separate examples.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-F:1",
+      "lessonId": "P-F",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع المرض أو الإعاقة",
+        "en": "Prayer with illness or disability"
+      },
+      "instruction": 1,
+      "instructionSha256": "6d748d4528b00671cc0e9b311d2765d48d574990f8d08dffd50b8a88bda08865",
+      "sourceIds": ["bukhari:1117", "ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "decision",
+      "visualBrief": "Available purification, safe space and feasible help precede the ability route; no instruction to wait until recovery.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-F:2",
+      "lessonId": "P-F",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع المرض أو الإعاقة",
+        "en": "Prayer with illness or disability"
+      },
+      "instruction": 2,
+      "instructionSha256": "fdde631b998e47db6c7671155e238cbe9e97a25bbac98cd597d3e53ea5e51592",
+      "sourceIds": ["bukhari:1117"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "storyboard",
+      "visualBrief": "Stand as able → seated accepted image → side-resting symbol if needed; each remaining ability stays independently visible.",
+      "existingArtworkIds": ["chair-upright"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-F:3",
+      "lessonId": "P-F",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع المرض أو الإعاقة",
+        "en": "Prayer with illness or disability"
+      },
+      "instruction": 3,
+      "instructionSha256": "a954d98015fabdc7cb2054f4a3db7c20cc57c886a254e58236181a753cb3ddf5",
+      "sourceIds": ["ibnbaz:ill-gestures"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "storyboard",
+      "visualBrief": "Existing chair bowing/prostration gestures side by side only when legible; caption relative lower gesture, never a numeric angle or raised cushion target.",
+      "existingArtworkIds": ["chair-bowing", "chair-prostration"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-F:4",
+      "lessonId": "P-F",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة مع المرض أو الإعاقة",
+        "en": "Prayer with illness or disability"
+      },
+      "instruction": 4,
+      "instructionSha256": "4d477e4925d8c5351a3662fef6d0ff7990e16fe7a9afc0a1939dffc23b6b2dba",
+      "sourceIds": ["ibnbaz:aircraft", "ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "ability",
+      "visualFamily": "spatial",
+      "visualBrief": "Stable seat/resting position and feasible qibla labelled on a simple safe-space diagram; no bodily performance scoring.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-G:1",
+      "lessonId": "P-G",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "السهو والشك وإصلاح الصلاة",
+        "en": "Mistakes, doubt and recovery"
+      },
+      "instruction": 1,
+      "instructionSha256": "6f909cbc4193d1f75b9d4204bfa9fc3c8965fc176cccad67d47d53f23b939437",
+      "sourceIds": ["bukhari:135", "bukhari:6251", "ibnbaz:pillars"],
+      "lessonDiagramId": "sahw",
+      "visualFamily": "decision",
+      "visualBrief": "Separate established purification loss from an omitted pillar; source-bound recovery routes never imply two prostrations replace either requirement.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-G:2",
+      "lessonId": "P-G",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "السهو والشك وإصلاح الصلاة",
+        "en": "Mistakes, doubt and recovery"
+      },
+      "instruction": 2,
+      "instructionSha256": "d6336762117be424a59217452a9d15266ebf330bc8c5a65bedcffdb4199eb259",
+      "sourceIds": ["bukhari:1224", "ibnbaz:sahw"],
+      "lessonDiagramId": "sahw",
+      "visualFamily": "sequence",
+      "visualBrief": "Forgotten first tashahhud remembered after full standing: continue → the taught before-salam prostrations; final tashahhud is visibly a different case.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-G:3",
+      "lessonId": "P-G",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "السهو والشك وإصلاح الصلاة",
+        "en": "Mistakes, doubt and recovery"
+      },
+      "instruction": 3,
+      "instructionSha256": "677dad0535780bae3cf8cf58af8c7bf44a98d23d07cc4aebba10b600e8d1f6ba",
+      "sourceIds": ["muslim:571a", "bukhari:401"],
+      "lessonDiagramId": "sahw",
+      "visualFamily": "decision",
+      "visualBrief": "Two distinct doubt cases: no stronger likelihood / stronger likelihood after consideration. Put before-/after-salam endpoints in separate named source-bound branches.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-G:4",
+      "lessonId": "P-G",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "السهو والشك وإصلاح الصلاة",
+        "en": "Mistakes, doubt and recovery"
+      },
+      "instruction": 4,
+      "instructionSha256": "02997cf51dfd41ac9b71b8262f2f676103ba08ad74ba4b9ac68cf59ba44c4c8e",
+      "sourceIds": ["ibnbaz:sahw", "ibnbaz:pillars", "bukhari:137"],
+      "lessonDiagramId": "sahw",
+      "visualFamily": "sequence",
+      "visualBrief": "Early salam remembered soon → complete missing prayer → the taught after-salam recovery. New unsupported after-finish doubt exits the loop without restarting.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-H:1",
+      "lessonId": "P-H",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قصر الصلاة في السفر",
+        "en": "Shortening prayer on travel"
+      },
+      "instruction": 1,
+      "instructionSha256": "7f917c4fbb28e381a807dc12df33d4a6467b9d713f31e7e2906f39682ae68037",
+      "sourceIds": ["bukhari:1102", "ibnbaz:travel"],
+      "lessonDiagramId": "travel-table",
+      "visualFamily": "count",
+      "visualBrief": "Resident/travel table: only source-listed four-rakah prayers shorten; Fajr and Maghrib retain distinct counts. Combining is a separate diagram.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-H:2",
+      "lessonId": "P-H",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قصر الصلاة في السفر",
+        "en": "Shortening prayer on travel"
+      },
+      "instruction": 2,
+      "instructionSha256": "c49cf0b6b63f553522ca28898a62b178a323720061caa58f569320ca949bc6fe",
+      "sourceIds": ["ibnbaz:travel", "ibnbaz:departure"],
+      "lessonDiagramId": "travel-table",
+      "visualFamily": "timeline",
+      "visualBrief": "Journey/settlement/stay illustration with explicitly named selection and approximate distance; no claim that the numbers are unanimous.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-H:3",
+      "lessonId": "P-H",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قصر الصلاة في السفر",
+        "en": "Shortening prayer on travel"
+      },
+      "instruction": 3,
+      "instructionSha256": "9a1f56958a7d03f26f5f6b194eed6142a47e4141cd5691b0b0c2f8ca4f70acc9",
+      "sourceIds": ["ibnbaz:traveller-imam"],
+      "lessonDiagramId": "travel-table",
+      "visualFamily": "spatial",
+      "visualBrief": "Traveller behind resident / travelling imam with residents as distinct labelled row examples, each with its source-defined completion count.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-H:4",
+      "lessonId": "P-H",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "قصر الصلاة في السفر",
+        "en": "Shortening prayer on travel"
+      },
+      "instruction": 4,
+      "instructionSha256": "8138f65ddada0b3eba52590fec2999f113c04a6d0a9d8fee36c23d4e7b78e7db",
+      "sourceIds": ["muslim:686a", "ibnbaz:travel"],
+      "lessonDiagramId": "travel-table",
+      "visualFamily": "sequence",
+      "visualBrief": "Qualifying travel in safety → reassess on returning home; luggage remains a decorative context object, not an eligibility signal.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-I:1",
+      "lessonId": "P-I",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمع بين الصلاتين",
+        "en": "Combining prayers"
+      },
+      "instruction": 1,
+      "instructionSha256": "df85ceef9528c5dc7a4a8127418feffdb2e4a17e6a2211a08e8ff02d301fcbed",
+      "sourceIds": ["bukhari:1111", "muslim:705a", "ibnbaz:travel", "ibnbaz:ill-combining"],
+      "lessonDiagramId": "combining",
+      "visualFamily": "distinction",
+      "visualBrief": "Two eligible prayer pairs in separate labelled lanes; Fajr is outside the pairs. Shortening and combining have different visual units.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-I:2",
+      "lessonId": "P-I",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمع بين الصلاتين",
+        "en": "Combining prayers"
+      },
+      "instruction": 2,
+      "instructionSha256": "aaea90ebdfafdbde76cfe25fe0c7ad8e8c20c93d346460c251b1f82a9e2bb182",
+      "sourceIds": ["ibnbaz:combining"],
+      "lessonDiagramId": "combining",
+      "visualFamily": "timeline",
+      "visualBrief": "Advance/delayed windows with each prayer’s opening and salam explicitly separated; do not draw one merged long prayer.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-I:3",
+      "lessonId": "P-I",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمع بين الصلاتين",
+        "en": "Combining prayers"
+      },
+      "instruction": 3,
+      "instructionSha256": "ef38539f38bb8532d4392b22bd9f80d21c02519fd5fab028b751f28ac9657d40",
+      "sourceIds": ["muslim:705a", "ibnbaz:combining"],
+      "lessonDiagramId": "combining",
+      "visualFamily": "sequence",
+      "visualBrief": "Plan established travel/treatment need → permitted arrangement with qualifications; no drag-and-drop that lets learners move all prayer times arbitrarily.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-I:4",
+      "lessonId": "P-I",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمع بين الصلاتين",
+        "en": "Combining prayers"
+      },
+      "instruction": 4,
+      "instructionSha256": "6455ee779e5e9aac1c3d21d0613163d5c396163d5cb138f4f644625a4d1d616e",
+      "sourceIds": ["ibnbaz:combining"],
+      "lessonDiagramId": "combining",
+      "visualFamily": "decision",
+      "visualBrief": "Named reason plus its conditions → guidance; ordinary each-in-time branch stays visible. Weather symbol is context, not an automatic ruling.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-J:1",
+      "lessonId": "P-J",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الفائتة بالنوم والنسيان",
+        "en": "Prayer missed through sleep or forgetfulness"
+      },
+      "instruction": 1,
+      "instructionSha256": "f8d4d9c4344000dd96673eaf67b87ef727062d9f7b6c56adb25665015237eb03",
+      "sourceIds": ["bukhari:597", "muslim:684c"],
+      "lessonDiagramId": "missed-prayer",
+      "visualFamily": "sequence",
+      "visualBrief": "Sleep/forgetfulness → remember → purify/pray → future reminder; no next-day waiting clock.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-J:2",
+      "lessonId": "P-J",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الفائتة بالنوم والنسيان",
+        "en": "Prayer missed through sleep or forgetfulness"
+      },
+      "instruction": 2,
+      "instructionSha256": "0c85c1a1ff0d63d123a2b5a9b0cdbe02511c824da09f9b6150e38342c5ddae07",
+      "sourceIds": ["bukhari:597", "ibnbaz:missed"],
+      "lessonDiagramId": "missed-prayer",
+      "visualFamily": "distinction",
+      "visualBrief": "Sleep/forgetfulness and deliberate omission in separate lanes; repentance/qualified guidance cannot be replaced by a generic missed marker.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-J:3",
+      "lessonId": "P-J",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الفائتة بالنوم والنسيان",
+        "en": "Prayer missed through sleep or forgetfulness"
+      },
+      "instruction": 3,
+      "instructionSha256": "d9ec77711dcea565b222049455788d1e419749a0f04e7e46f9b59f9127ddf91b",
+      "sourceIds": ["ibnbaz:missed"],
+      "lessonDiagramId": "missed-prayer",
+      "visualFamily": "count",
+      "visualBrief": "Multiple-prayer ordering example framed by source qualification; app tracking marks are visibly separate from whether worship occurred.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-K:1",
+      "lessonId": "P-K",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمعة والخطبة",
+        "en": "Friday prayer and sermon"
+      },
+      "instruction": 1,
+      "instructionSha256": "aaa9847e3ecd6e078a6cd25aaccdb8734ddd99ace7cf1c35e7a87d55bbf2d7e9",
+      "sourceIds": ["ibnbaz:friday-obligation"],
+      "lessonDiagramId": "friday",
+      "visualFamily": "decision",
+      "visualBrief": "Source-qualified attendance and exemptions as labelled paths, with calm non-harmful arrival; no demographic diagnosis or forced personal disclosure.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-K:2",
+      "lessonId": "P-K",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمعة والخطبة",
+        "en": "Friday prayer and sermon"
+      },
+      "instruction": 2,
+      "instructionSha256": "ce1bd4f2a98b1a3d6954a8857449566a00322f3e9d64c23aa462581bdda3406d",
+      "sourceIds": ["bukhari:934"],
+      "lessonDiagramId": "friday",
+      "visualFamily": "objects",
+      "visualBrief": "Quiet sermon listening diagram with a muted phone/context symbol; avoid implying the app should be operated during the sermon.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-K:3",
+      "lessonId": "P-K",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمعة والخطبة",
+        "en": "Friday prayer and sermon"
+      },
+      "instruction": 3,
+      "instructionSha256": "e209ec9612c54803e71744707116b92a79df23f59c941f976f93946799bee7fc",
+      "sourceIds": ["ibnbaz:friday"],
+      "lessonDiagramId": "friday",
+      "visualFamily": "count",
+      "visualBrief": "Sermon then two Friday rakahs; late-arrival split shows the sourced caught-rakah versus Zuhr completion cases separately.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-K:4",
+      "lessonId": "P-K",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الجمعة والخطبة",
+        "en": "Friday prayer and sermon"
+      },
+      "instruction": 4,
+      "instructionSha256": "90bbfb958fdaf1cb87a459669c0728fd1bd62ecca5a9ca4a3e1d81feb6e867d0",
+      "sourceIds": ["bukhari:937", "muslim:881a", "ibnbaz:friday-obligation"],
+      "lessonDiagramId": "friday",
+      "visualFamily": "distinction",
+      "visualBrief": "Excused Zuhr path and two/four after-Friday authenticated alternatives in distinct optional lanes, without merging reports.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-L:1",
+      "lessonId": "P-L",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خريطة القراءة والأذكار",
+        "en": "Recitation and remembrance map"
+      },
+      "instruction": 1,
+      "instructionSha256": "1bedf346f37b5918ada41dd2d30f184478d1c4ecdfcf8c3a52482889e123f8e9",
+      "sourceIds": ["q1", "bukhari:776"],
+      "lessonDiagramId": "recitation-map",
+      "visualFamily": "recitation",
+      "visualBrief": "Verified Fatihah reading/learning card, Arabic and English meaning as distinct layers; no generated scripture in pixels.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-L:2",
+      "lessonId": "P-L",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خريطة القراءة والأذكار",
+        "en": "Recitation and remembrance map"
+      },
+      "instruction": 2,
+      "instructionSha256": "93adf12669141d577f56bbeeb9bf3a2a6d56c55abc63befccbfbef9cfbd3743d",
+      "sourceIds": ["muslim:772", "abudawud:874"],
+      "lessonDiagramId": "recitation-map",
+      "visualFamily": "recitation",
+      "visualBrief": "Bowing/rising/prostration/sitting posture markers point to their exact remembrance cards, with separate authentic forms preserved.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-L:3",
+      "lessonId": "P-L",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خريطة القراءة والأذكار",
+        "en": "Recitation and remembrance map"
+      },
+      "instruction": 3,
+      "instructionSha256": "4432e5a9c8920ba363c3d6c74eefd463fd7690f7432b0ebbbd858b1d1958a163",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "muslim:588a"],
+      "lessonDiagramId": "recitation-map",
+      "visualFamily": "recitation",
+      "visualBrief": "Tashahhud → salawat → refuges/supplication at the correct sitting, using new sitting/hand details with complete native text.",
+      "existingArtworkIds": [],
+      "requestedImages": ["salat-11-tashahhud-iftirash.png", "salat-12-tashahhud-hand-detail.png"],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "P-L:4",
+      "lessonId": "P-L",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خريطة القراءة والأذكار",
+        "en": "Recitation and remembrance map"
+      },
+      "instruction": 4,
+      "instructionSha256": "96978e47490a87afce837bc8af30bfe6f9ba43788ffbb17ea2ab13ddf79c8664",
+      "sourceIds": ["abudawud:832"],
+      "lessonDiagramId": "recitation-map",
+      "visualFamily": "learning",
+      "visualBrief": "Interim inability support → guided learning → verified Fatihah route, without presenting the concession as an able learner’s permanent replacement.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-A:1",
+      "lessonId": "S-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الرواتب والوتر وصلاة الليل",
+        "en": "Regular Sunnah prayers, witr and night prayer"
+      },
+      "instruction": 1,
+      "instructionSha256": "696bca1c3ae6cc2acdc5c0872cfe48a7f6b4cce4b2e038647c02fec7e73a8854",
+      "sourceIds": ["muslim:728a", "tirmidhi:415"],
+      "lessonDiagramId": "rawatib",
+      "visualFamily": "count",
+      "visualBrief": "Obligatory counts and rawatib before/after counts in visibly distinct bands, with report identity and no combined competition score.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-A:2",
+      "lessonId": "S-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الرواتب والوتر وصلاة الليل",
+        "en": "Regular Sunnah prayers, witr and night prayer"
+      },
+      "instruction": 2,
+      "instructionSha256": "9177b9d73893a3d5df93418640e7435cb067626f5aa6123bbec7b94b33e2caf5",
+      "sourceIds": ["bukhari:990", "ibnbaz:witr-time"],
+      "lessonDiagramId": "rawatib",
+      "visualFamily": "sequence",
+      "visualBrief": "Pairs with salam → distinct final single-rakah witr example, against a before-dawn boundary; late waking is an optional plan, not a requirement.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-A:3",
+      "lessonId": "S-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الرواتب والوتر وصلاة الليل",
+        "en": "Regular Sunnah prayers, witr and night prayer"
+      },
+      "instruction": 3,
+      "instructionSha256": "1fe4743ac1a0e05966b257725d7e6a2de6a3f473294c4111a213b232afdff1f4",
+      "sourceIds": ["ibnbaz:witr-forms"],
+      "lessonDiagramId": "rawatib",
+      "visualFamily": "distinction",
+      "visualBrief": "Main sourced witr form with valid alternatives in optional detail; qunut is not drawn as a mandatory validity gate.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-A:4",
+      "lessonId": "S-A",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الرواتب والوتر وصلاة الليل",
+        "en": "Regular Sunnah prayers, witr and night prayer"
+      },
+      "instruction": 4,
+      "instructionSha256": "705773e74ab087c9ada9285452eae20f12a60e51ae5192ec1e81b693841bbfa7",
+      "sourceIds": ["bukhari:586", "bukhari:597"],
+      "lessonDiagramId": "rawatib",
+      "visualFamily": "timeline",
+      "visualBrief": "Restricted voluntary-time guidance and exceptions as source-bound labelled ranges; forgotten obligations remain a separate route.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-B:1",
+      "lessonId": "S-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة العيد",
+        "en": "Eid prayer"
+      },
+      "instruction": 1,
+      "instructionSha256": "d7d3a4cfce1042403c74dd8bffcfee26db79a87ad5827fcd729abc17aab16979",
+      "sourceIds": ["bukhari:956", "ibnbaz:eid"],
+      "lessonDiagramId": "eid",
+      "visualFamily": "sequence",
+      "visualBrief": "Eid overview: two rakahs → sermon, compared only as needed with Friday’s different order; no adhan/iqamah icons inserted.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-B:2",
+      "lessonId": "S-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة العيد",
+        "en": "Eid prayer"
+      },
+      "instruction": 2,
+      "instructionSha256": "6574da97d648aa19fe79c988e6418ddd31fc5f75c88dd793e8e2cc52340df2e0",
+      "sourceIds": ["abudawud:1149", "ibnbaz:rain-prayer"],
+      "lessonDiagramId": "eid",
+      "visualFamily": "count",
+      "visualBrief": "First-rakah opening takbir has its own marker, followed by six extra markers in the named form, then recitation.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-B:3",
+      "lessonId": "S-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة العيد",
+        "en": "Eid prayer"
+      },
+      "instruction": 3,
+      "instructionSha256": "19f1abe881aba50d12dfd37e3b0437ee84a5053fbfc32b088585ff5e51944bd6",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "lessonDiagramId": "eid",
+      "visualFamily": "count",
+      "visualBrief": "Second-rakah rising takbir separate from five extra markers, then recitation/completion; count labels remain selectable.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-B:4",
+      "lessonId": "S-B",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة العيد",
+        "en": "Eid prayer"
+      },
+      "instruction": 4,
+      "instructionSha256": "e556a19f6761e901c8c062d352b84a2f4cb5a1701bce07236e093bf37f8bbd89",
+      "sourceIds": ["ibnbaz:eid"],
+      "lessonDiagramId": "eid",
+      "visualFamily": "decision",
+      "visualBrief": "Follow recognized imam form; extra-takbir omission and missed entire prayer are distinct cases requiring their own explanations.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-C:1",
+      "lessonId": "S-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الجنازة",
+        "en": "Funeral prayer"
+      },
+      "instruction": 1,
+      "instructionSha256": "2f80e6d826093cb09cba8a62925c37acd9a490e336c81e1f89cacd05bce64bd8",
+      "sourceIds": ["bukhari:1245", "ibnbaz:funeral"],
+      "lessonDiagramId": "funeral",
+      "visualFamily": "sequence",
+      "visualBrief": "Standing-only funeral sequence, with preparation and qibla; do not insert bowing/prostration thumbnails from ordinary prayer.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-C:2",
+      "lessonId": "S-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الجنازة",
+        "en": "Funeral prayer"
+      },
+      "instruction": 2,
+      "instructionSha256": "070646222c141ad8fe12a4801871600e354fe01cd81084a41e365eecaf8997cc",
+      "sourceIds": ["bukhari:1335", "bukhari:6357", "ibnbaz:funeral"],
+      "lessonDiagramId": "funeral",
+      "visualFamily": "recitation",
+      "visualBrief": "First/second takbir slots point to complete Fatihah/salawat cards with distinct attribution, not a composite invented formula.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-C:3",
+      "lessonId": "S-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الجنازة",
+        "en": "Funeral prayer"
+      },
+      "instruction": 3,
+      "instructionSha256": "efc4bfa698df52d946e1624c747f5ae728278f1682b903b65bc38d672e8e646a",
+      "sourceIds": ["muslim:963a", "ibnbaz:funeral"],
+      "lessonDiagramId": "funeral",
+      "visualFamily": "recitation",
+      "visualBrief": "Third takbir points to the complete sourced dua card and pronoun qualification; no generated Arabic image or body depiction.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-C:4",
+      "lessonId": "S-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الجنازة",
+        "en": "Funeral prayer"
+      },
+      "instruction": 4,
+      "instructionSha256": "5f685c06406d41de4d872430506658383715373452a75a8cb015212b582de1d4",
+      "sourceIds": ["ibnbaz:funeral", "muslim:957"],
+      "lessonDiagramId": "funeral",
+      "visualFamily": "count",
+      "visualBrief": "Fourth takbir → selected one right salam; separately labelled authentic five-takbir alternative remains optional and unmerged.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-C:5",
+      "lessonId": "S-C",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الجنازة",
+        "en": "Funeral prayer"
+      },
+      "instruction": 5,
+      "instructionSha256": "75d91de7ad923d25ef7ce7b50eb35b68ab23d98ccbea547d476979067d4b492e",
+      "sourceIds": ["bukhari:1245"],
+      "lessonDiagramId": "funeral",
+      "visualFamily": "privacy",
+      "visualBrief": "Dignified practice boundary and separate related-topic links, without body handling/exposure imagery or a funeral-law certificate.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-D:1",
+      "lessonId": "S-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الكسوف والخسوف",
+        "en": "Eclipse prayer"
+      },
+      "instruction": 1,
+      "instructionSha256": "6386b266eace536d5de765cf3ce644ab78a84fd6852c6618e6039c111e06a9e4",
+      "sourceIds": ["bukhari:1044", "bukhari:1063"],
+      "lessonDiagramId": "eclipse",
+      "visualFamily": "objects",
+      "visualBrief": "Neutral solar/lunar eclipse illustration with textual source context; do not attribute a person’s life/death or create an automatic local ruling.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-D:2",
+      "lessonId": "S-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الكسوف والخسوف",
+        "en": "Eclipse prayer"
+      },
+      "instruction": 2,
+      "instructionSha256": "002c110d35ad3426ec12756cd1605da4f0854455383d4406e3c3d87c60bb7edb",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "lessonDiagramId": "eclipse",
+      "visualFamily": "count",
+      "visualBrief": "One rakah contains first recitation/bowing, second recitation/bowing, then two prostrations; bracket the whole unit correctly.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-D:3",
+      "lessonId": "S-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الكسوف والخسوف",
+        "en": "Eclipse prayer"
+      },
+      "instruction": 3,
+      "instructionSha256": "e7d09cc7a6fd69236fe84728ad81c7d44d9c4686863d702501a8ab007e31971f",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "lessonDiagramId": "eclipse",
+      "visualFamily": "count",
+      "visualBrief": "Two full rakah brackets total four bowings/four prostrations; final sitting/salam is outside the repeated action tally.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-D:4",
+      "lessonId": "S-D",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الكسوف والخسوف",
+        "en": "Eclipse prayer"
+      },
+      "instruction": 4,
+      "instructionSha256": "e5033378607b284c64e32b919d19cf045928a26b16e36981702bedab807fcd19",
+      "sourceIds": ["bukhari:1063"],
+      "lessonDiagramId": "eclipse",
+      "visualFamily": "sequence",
+      "visualBrief": "Follow imam → continue remembrance if needed; explicit no-sun-gazing safety caption stays beside the visual.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-E:1",
+      "lessonId": "S-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "كيف أختار المسار الخاص",
+        "en": "Choosing the appropriate special-case path"
+      },
+      "instruction": 1,
+      "instructionSha256": "d787898ed7c574ab7280b1606fbfe7924507337dc3d3dd2da9bfcacb63739673",
+      "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"],
+      "lessonDiagramId": "special-route",
+      "visualFamily": "decision",
+      "visualBrief": "Four labelled needs: purification, movement, time, direction. Links open their existing lessons without dropping all conditions.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-E:2",
+      "lessonId": "S-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "كيف أختار المسار الخاص",
+        "en": "Choosing the appropriate special-case path"
+      },
+      "instruction": 2,
+      "instructionSha256": "51c7aab09d82ca1805ba039d1f90faf3d001de5debaf32e52069b364a1e204f7",
+      "sourceIds": ["q4-103", "bukhari:943"],
+      "lessonDiagramId": "special-route",
+      "visualFamily": "spatial",
+      "visualBrief": "Compact topic navigation map groups the annexes by need; icons are labels, not diagnostic buttons.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "S-E:3",
+      "lessonId": "S-E",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "كيف أختار المسار الخاص",
+        "en": "Choosing the appropriate special-case path"
+      },
+      "instruction": 3,
+      "instructionSha256": "4c66114646b3391b09310b64091cb448f9fad2be0617addaa5af124e8c2e74bc",
+      "sourceIds": ["ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "special-route",
+      "visualFamily": "privacy",
+      "visualBrief": "Combined/changing excuses → specific private guidance, with what is possible/time context as prompts rather than required health fields.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-01:1",
+      "lessonId": "A-01",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة في الطائرة والمركبات",
+        "en": "Prayer in aircraft and vehicles"
+      },
+      "instruction": 1,
+      "instructionSha256": "58965fbf186c0e5c0ff691ab7daa93345670273b20b3d1008864b05bf7306558",
+      "sourceIds": ["ibnbaz:aircraft", "q4-103"],
+      "lessonDiagramId": "vehicle",
+      "visualFamily": "timeline",
+      "visualBrief": "Illustrative departure/flight/local-time planning strip; distinguish feasible ground prayer within time from a flight spanning it.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-01:2",
+      "lessonId": "A-01",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة في الطائرة والمركبات",
+        "en": "Prayer in aircraft and vehicles"
+      },
+      "instruction": 2,
+      "instructionSha256": "3616e218c7eb969a8a82203e1656a0e3d4dfeca41d590d68f382f09dd35ee409",
+      "sourceIds": ["ibnbaz:aircraft"],
+      "lessonDiagramId": "vehicle",
+      "visualFamily": "spatial",
+      "visualBrief": "Available safe space / seated feasible gesture in a neutral vehicle plan; no person placed in an unsafe aisle or driver operating the app.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-01:3",
+      "lessonId": "A-01",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الصلاة في الطائرة والمركبات",
+        "en": "Prayer in aircraft and vehicles"
+      },
+      "instruction": 3,
+      "instructionSha256": "ecb4323cdb37093c5b4c5800ca362728727c6efe0fe4c2b5244c95e38f113e57",
+      "sourceIds": ["bukhari:999", "ibnbaz:combining"],
+      "lessonDiagramId": "vehicle",
+      "visualFamily": "distinction",
+      "visualBrief": "Voluntary-on-mount report versus obligation qualifications; Fajr remains separate from combining-pair examples.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-02:1",
+      "lessonId": "A-02",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "القبلة عند الاشتباه أو العجز",
+        "en": "Qibla when uncertain or unable"
+      },
+      "instruction": 1,
+      "instructionSha256": "ae5ae4d6f89b86573f19caaa6f3cdda80ddbe52f31e4c155eb6a1bfb1f990e9b",
+      "sourceIds": ["bukhari:6251", "ibnbaz:qibla"],
+      "lessonDiagramId": "qibla",
+      "visualFamily": "spatial",
+      "visualBrief": "Reliable direction source/person/aid → settle direction; sensor wobble does not create repeated turn arrows.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-02:2",
+      "lessonId": "A-02",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "القبلة عند الاشتباه أو العجز",
+        "en": "Qibla when uncertain or unable"
+      },
+      "instruction": 2,
+      "instructionSha256": "3aa247d924f0b1ba55bbb9c716148f9b14a046475d3498fae4f19c8b09fb38ac",
+      "sourceIds": ["ibnbaz:qibla"],
+      "lessonDiagramId": "qibla",
+      "visualFamily": "decision",
+      "visualBrief": "Investigate → discovery during/after prayer in the named selection, with town/traveller qualification retained in distinct examples.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-02:3",
+      "lessonId": "A-02",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "القبلة عند الاشتباه أو العجز",
+        "en": "Qibla when uncertain or unable"
+      },
+      "instruction": 3,
+      "instructionSha256": "ae79caf9bba4b9724c2c72273b120944c14a7bf03481586787d2475bb14b4fcf",
+      "sourceIds": ["ibnbaz:aircraft", "bukhari:943"],
+      "lessonDiagramId": "qibla",
+      "visualFamily": "spatial",
+      "visualBrief": "Feasible body/resting orientation with inability caption; missing internet is not drawn as a stop-prayer gate.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-03:1",
+      "lessonId": "A-03",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الخوف والطوارئ",
+        "en": "Fear and emergencies"
+      },
+      "instruction": 1,
+      "instructionSha256": "1cf20b53aaee326ac050f6f66de6ffdba0a33bafbd4efe74b819f9e3823c63a0",
+      "sourceIds": ["q2-239", "bukhari:943"],
+      "lessonDiagramId": "emergency",
+      "visualFamily": "sequence",
+      "visualBrief": "Immediate safety first, then feasible worship path; no generated disaster spectacle or operational rescue instructions.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-03:2",
+      "lessonId": "A-03",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الخوف والطوارئ",
+        "en": "Fear and emergencies"
+      },
+      "instruction": 2,
+      "instructionSha256": "6f330029b4b011aac9f79699460c84097e51af14b21912416d164e8410ee8bf5",
+      "sourceIds": ["q2-239", "bukhari:943"],
+      "lessonDiagramId": "emergency",
+      "visualFamily": "distinction",
+      "visualBrief": "Established fear/actual ability and ordinary comfortable travel are labelled different contexts under the cited text.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-03:3",
+      "lessonId": "A-03",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "الخوف والطوارئ",
+        "en": "Fear and emergencies"
+      },
+      "instruction": 3,
+      "instructionSha256": "b0a32f6f7dfec6ac5458b5ba05b39b73bf54a6fc9383e74cf50a874c360aed1f",
+      "sourceIds": ["ibnbaz:combining", "ibnbaz:ill-cleanliness"],
+      "lessonDiagramId": "emergency",
+      "visualFamily": "timeline",
+      "visualBrief": "Care/rescue context and expiring time prompt specific attributed guidance; diagram is not a danger detector.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-04:1",
+      "lessonId": "A-04",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الاستسقاء",
+        "en": "Prayer for rain"
+      },
+      "instruction": 1,
+      "instructionSha256": "566f4d9c6ecd82d4bef99e3b96ab7dc34d03c1672a0ac77f420324ed3ab0e646",
+      "sourceIds": ["bukhari:1030", "ibnbaz:rain-prayer"],
+      "lessonDiagramId": "rain",
+      "visualFamily": "distinction",
+      "visualBrief": "Rain supplication during sermon / particular prayer as two named forms, without treating every dua as a new prayer.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-04:2",
+      "lessonId": "A-04",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الاستسقاء",
+        "en": "Prayer for rain"
+      },
+      "instruction": 2,
+      "instructionSha256": "4eb19649580426b1c9eed3457eef0dcff59320c254533f75e00308f27b0ec18f",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "lessonDiagramId": "rain",
+      "visualFamily": "count",
+      "visualBrief": "Reuse source-bound Eid-like two-rakah takbir distinction: opening/rising separate from the six/five extras in the named teaching.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-04:3",
+      "lessonId": "A-04",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "صلاة الاستسقاء",
+        "en": "Prayer for rain"
+      },
+      "instruction": 3,
+      "instructionSha256": "c853ee2bd891cf7c8bb9765fefd3753b818d037b582eb3861f77366b13355593",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "lessonDiagramId": "rain",
+      "visualFamily": "sequence",
+      "visualBrief": "Admonition, supplication, repentance and forgiveness as source-listed elements; forecast symbol remains context only.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-05:1",
+      "lessonId": "A-05",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "سجود التلاوة",
+        "en": "Prostration of recitation"
+      },
+      "instruction": 1,
+      "instructionSha256": "c1f690dad88d0ff02a867d2dde69ea337d7a70ccc6a4494b3aab0fd6afbfb013",
+      "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"],
+      "lessonDiagramId": "tilawah",
+      "visualFamily": "recitation",
+      "visualBrief": "Verified Quran prostration location points to one prostration action; decorative app icon is explicitly not independent evidence.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-05:2",
+      "lessonId": "A-05",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "سجود التلاوة",
+        "en": "Prostration of recitation"
+      },
+      "instruction": 2,
+      "instructionSha256": "3aaebb60a0f6f82e0135ed017306516a3af306c95d55cfca3e1a17f8b04740de",
+      "sourceIds": ["bukhari:722", "ibnbaz:tilawah"],
+      "lessonDiagramId": "tilawah",
+      "visualFamily": "sequence",
+      "visualBrief": "Imam prostrates → follower follows → return to recitation; if omitted, no independent follower branch against the imam.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-05:3",
+      "lessonId": "A-05",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "سجود التلاوة",
+        "en": "Prostration of recitation"
+      },
+      "instruction": 3,
+      "instructionSha256": "9b782aac4679462e185257151de69458d24d4aed4d68eff32d1bc0eaff2c09c1",
+      "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"],
+      "lessonDiagramId": "tilawah",
+      "visualFamily": "distinction",
+      "visualBrief": "Inside/outside prayer sequences as separate lanes with their exact takbir/ending distinctions and attributed qualifications; never merge with forgetfulness prostrations.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-06:1",
+      "lessonId": "A-06",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "تعليم الطفل برفق",
+        "en": "Teaching a child gently"
+      },
+      "instruction": 1,
+      "instructionSha256": "0754c49c58bc762cb99447674384256913270aa5f8fe5846e6509c39ddea2ed8",
+      "sourceIds": ["abudawud:495"],
+      "lessonDiagramId": "learning-cycle",
+      "visualFamily": "learning",
+      "visualBrief": "Guardian-led name → show → safe practise → specific gentle feedback cycle; no child photograph required.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-06:2",
+      "lessonId": "A-06",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "تعليم الطفل برفق",
+        "en": "Teaching a child gently"
+      },
+      "instruction": 2,
+      "instructionSha256": "8b1ba889f745f7b96aa66f2797d94b579e9e25fdd51fe954a26a16417b8f59b8",
+      "sourceIds": ["bukhari:6251", "bukhari:1117"],
+      "lessonDiagramId": "learning-cycle",
+      "visualFamily": "sequence",
+      "visualBrief": "Small wudu/rakah learning chunks with explicit practice context and stop-for-pain cue; no worship-performance score.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-06:3",
+      "lessonId": "A-06",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "تعليم الطفل برفق",
+        "en": "Teaching a child gently"
+      },
+      "instruction": 3,
+      "instructionSha256": "c46997ef10b7846a959f46b231bc8eb38dbe9c8f1cf91216f96db8f1a05f54f4",
+      "sourceIds": ["bukhari:282", "abudawud:495"],
+      "lessonDiagramId": "learning-cycle",
+      "visualFamily": "privacy",
+      "visualBrief": "Private age-appropriate guidance route and trusted adult symbol; no exposed body image or public progress proof.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-07:1",
+      "lessonId": "A-07",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المتعلم الجديد وصعوبة التلاوة",
+        "en": "New learners and difficulty reciting"
+      },
+      "instruction": 1,
+      "instructionSha256": "3c5e2dc8160d8bd390e0d1ed3cda935a1591271c4fba4db524acbfdea546aefe",
+      "sourceIds": ["q1", "bukhari:6251"],
+      "lessonDiagramId": "learning-cycle",
+      "visualFamily": "learning",
+      "visualBrief": "Meaning/sequence → verified Fatihah phrase learning with teacher/audio; Arabic and translation remain visually distinct.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-07:2",
+      "lessonId": "A-07",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المتعلم الجديد وصعوبة التلاوة",
+        "en": "New learners and difficulty reciting"
+      },
+      "instruction": 2,
+      "instructionSha256": "6234483990109644b1b88f4b0e53daab935d37642e1199ffdddf0667626a9438",
+      "sourceIds": ["abudawud:832"],
+      "lessonDiagramId": "learning-cycle",
+      "visualFamily": "decision",
+      "visualBrief": "Current inability → sourced temporary remembrance with guidance → continuing Quran learning, never a permanent shortcut badge.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-07:3",
+      "lessonId": "A-07",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "المتعلم الجديد وصعوبة التلاوة",
+        "en": "New learners and difficulty reciting"
+      },
+      "instruction": 3,
+      "instructionSha256": "48761451d209ce01e1cd473dcb796b791aa1b11c0d7de294e135d9d614e4e780",
+      "sourceIds": ["bukhari:6251", "abudawud:832"],
+      "lessonDiagramId": "learning-cycle",
+      "visualFamily": "learning",
+      "visualBrief": "Outside-prayer practice → less prompting → gentle correction, retaining complete text and pronunciation-review limits.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-08:1",
+      "lessonId": "A-08",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خصوصية المرأة والستر",
+        "en": "Women’s covering and privacy"
+      },
+      "instruction": 1,
+      "instructionSha256": "94a87ddbc497235cd724db5ce0d3a1f1f13c098d534c639f7fbd814df9edfbc3",
+      "sourceIds": ["ibnbaz:covering"],
+      "lessonDiagramId": "covering",
+      "visualFamily": "coverage",
+      "visualBrief": "Existing opaque loose garment example with exact source qualifications about covering, face/hands/feet and setting; no colour/design requirement.",
+      "existingArtworkIds": ["covering"],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-08:2",
+      "lessonId": "A-08",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خصوصية المرأة والستر",
+        "en": "Women’s covering and privacy"
+      },
+      "instruction": 2,
+      "instructionSha256": "2158573dc2da91804dfcf239a3fdc88c7b5efb3446561d0c6ede7a079a7e793e",
+      "sourceIds": ["muslim:498", "ibnbaz:covering"],
+      "lessonDiagramId": "covering",
+      "visualFamily": "spatial",
+      "visualBrief": "Shared action-learning route and congregation-space labels; clothing imagery does not establish a different posture rule.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-08:3",
+      "lessonId": "A-08",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "خصوصية المرأة والستر",
+        "en": "Women’s covering and privacy"
+      },
+      "instruction": 3,
+      "instructionSha256": "de4a6136d3470c6e9a4dcbb5a8016189ee54ffdd128df67a651258b8cfaba7f0",
+      "sourceIds": ["bukhari:306", "ibnbaz:postnatal"],
+      "lessonDiagramId": "covering",
+      "visualFamily": "privacy",
+      "visualBrief": "Private links to the relevant purification lessons; calendar/garment icons do not diagnose purity or demand disclosure.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-09:1",
+      "lessonId": "A-09",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "ما يقطع الصلاة وما لا يقطعها",
+        "en": "Interruptions and invalidating actions"
+      },
+      "instruction": 1,
+      "instructionSha256": "e84c9a467280902f6a00a2d4489c94557a3eeb702f8547896c6fee92e2b814a9",
+      "sourceIds": ["ibnbaz:invalidators"],
+      "lessonDiagramId": "interruptions",
+      "visualFamily": "objects",
+      "visualBrief": "Distraction preparation with neutral phone/food/conversation symbols, distinct from prescribed remembrance/necessary alerts.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-09:2",
+      "lessonId": "A-09",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "ما يقطع الصلاة وما لا يقطعها",
+        "en": "Interruptions and invalidating actions"
+      },
+      "instruction": 2,
+      "instructionSha256": "9a821630c3b97672e301ac5b4574ba040f377e5d9214aa686c0405f8b993a8bd",
+      "sourceIds": ["ibnbaz:invalidators"],
+      "lessonDiagramId": "interruptions",
+      "visualFamily": "distinction",
+      "visualBrief": "Small necessary action / extensive unnecessary activity as source-qualified examples, without a universal movement counter.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    },
+    {
+      "id": "A-09:3",
+      "lessonId": "A-09",
+      "guide": "prayer",
+      "lessonTitle": {
+        "ar": "ما يقطع الصلاة وما لا يقطعها",
+        "en": "Interruptions and invalidating actions"
+      },
+      "instruction": 3,
+      "instructionSha256": "053beb7177abbf884500d123c5c21cd3d01334ad71ed46745c060490aa6fe2a9",
+      "sourceIds": ["bukhari:135", "ibnbaz:invalidators", "ibnbaz:sahw"],
+      "lessonDiagramId": "interruptions",
+      "visualFamily": "decision",
+      "visualBrief": "Identify actual event and intention/excuse → relevant recovery lesson; unsupported post-finish doubt exits repeated checking.",
+      "existingArtworkIds": [],
+      "requestedImages": [],
+      "status": "planned-not-implemented-independent-teaching-acceptance-pending",
+      "accessibility": "Native selectable labels and complete instruction remain available; provide concise figure name/caption and equivalent list/table for relationships. Do not mirror bodily laterality or require image loading."
+    }
+  ]
+}

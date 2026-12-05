@@ -2,6 +2,7 @@ import { createRef } from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { LearningReaderHeader } from "./LearningReaderHeader";
+import { LearningContentsToggle } from "./LearningContentsToggle";
 
 it("keeps book language independent of English chrome and names the consolidated actions", () => {
   const onOptions = vi.fn();
@@ -13,7 +14,6 @@ it("keeps book language independent of English chrome and names the consolidated
       ready
       hasReview
       wide={false}
-      contentsExpanded
       contentsRef={createRef()}
       onBack={vi.fn()}
       onContents={vi.fn()}
@@ -32,7 +32,7 @@ it("keeps book language independent of English chrome and names the consolidated
   expect(screen.getByRole("button", { name: "Contents & search" })).toHaveTextContent("");
 });
 
-it("exposes desktop panel state and disables contents until text is ready", () => {
+it("leaves desktop index ownership to its sidebar", () => {
   render(
     <LearningReaderHeader
       language="ar"
@@ -41,41 +41,50 @@ it("exposes desktop panel state and disables contents until text is ready", () =
       ready={false}
       hasReview={false}
       wide
-      contentsExpanded={false}
       contentsRef={createRef()}
       onBack={vi.fn()}
       onContents={vi.fn()}
       onOptions={vi.fn()}
     />,
   );
-  const contents = screen.getByRole("button", { name: "توسيع الفهرس" });
-  expect(contents).toBeDisabled();
-  expect(contents).toHaveAttribute("aria-expanded", "false");
-  expect(contents).not.toHaveAttribute("aria-haspopup");
+  expect(screen.queryByRole("button", { name: "توسيع الفهرس" })).not.toBeInTheDocument();
+  expect(screen.getAllByRole("button")).toHaveLength(2);
   expect(screen.queryByText("مراجعة", { exact: true })).not.toBeInTheDocument();
 });
 
 it("names the expanded icon action and sends its real focus-return target", () => {
   const onContents = vi.fn();
   render(
-    <LearningReaderHeader
+    <LearningContentsToggle
       language="en"
-      bookLanguage="ar"
-      title="Book"
       ready
-      hasReview={false}
-      wide
-      contentsExpanded
-      contentsRef={createRef()}
-      onBack={vi.fn()}
-      onContents={onContents}
-      onOptions={vi.fn()}
+      expanded
+      controls="learning-contents-panel"
+      buttonRef={createRef()}
+      onToggle={onContents}
     />,
   );
   const toggle = screen.getByRole("button", { name: "Collapse contents" });
   expect(toggle).toHaveAttribute("aria-expanded", "true");
   expect(toggle).toHaveAttribute("title", "Collapse contents");
+  expect(toggle).toHaveAttribute("aria-controls", "learning-contents-panel");
   expect(toggle).toHaveTextContent("");
   fireEvent.click(toggle);
   expect(onContents).toHaveBeenCalledWith(toggle);
+});
+
+it("retains the named expansion control when its content panel is collapsed", () => {
+  render(
+    <LearningContentsToggle
+      language="ar"
+      ready={false}
+      expanded={false}
+      controls="learning-contents-panel"
+      onToggle={vi.fn()}
+    />,
+  );
+  const toggle = screen.getByRole("button", { name: "توسيع الفهرس" });
+  expect(toggle).toBeDisabled();
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  expect(toggle).not.toHaveAttribute("aria-haspopup");
 });

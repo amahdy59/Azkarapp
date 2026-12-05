@@ -3,24 +3,24 @@
     "id": "al-mukhtar",
     "title": "Selected Authentic Supplications",
     "author": "Abu Muhammad Yusuf ibn Zabn Allah al-Utayr",
-    "pack": ["53b369940dc1ae900a1b6d15869c9902ee961aea3c95188641695f7065b398cd", 38410, "bin"],
+    "pack": ["8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4", 38559, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["d70ff0eb3c58b5f3f5deda070fd5628c6daf001b52129e4d81e824c2d703a8f2", 1057383, "pdf"],
-      "dark": ["266d5488f761a3ce80573dfad084f22f8a58fea8cd74f754a970cc1974ae960d", 1059671, "pdf"],
-      "navy": ["cde701d5e2b553ace8a436ad0a2fd63a08b5aa9094be5e7ca1a3200ae7fad283", 1058190, "pdf"]
+      "light": ["c29069c69a83624e92ae0f3c17e9f74bdeb6649d4abb2f38a422d6c06c1d9629", 1058677, "pdf"],
+      "dark": ["a30e7d0d30dd7d0281b6cf4b840b4df7324a49fcf42f7eac6ee2efd1ac9ef246", 1060967, "pdf"],
+      "navy": ["34c937f62d948968336f750597918fa823a3ce025c777752a60c4bbc0cbac704", 1059485, "pdf"]
     }
   },
   {
     "id": "al-wird-an-nabawi",
     "title": "The Prophetic Wird",
     "author": "Ali ibn Abd al-Rahman ibn Abd Allah al-Uwayshiz",
-    "pack": ["019c9ea725fa8b298fabfa3279d23f9d576dfcdbbffb32e0dc7f47340abafbd6", 48559, "bin"],
+    "pack": ["8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c", 49465, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["990d102c2a5c9c8031be2910e1a2c2ca3e8446ff4c31a112b4f41a9e4d43d8b3", 1229754, "pdf"],
-      "dark": ["2bca10212171b8f88094525c393c4e92078ddce27323a7927805ffda09e9a96b", 1232800, "pdf"],
-      "navy": ["bc8ad9fdfc5a4077e6d65df94ab822b475b6ba515f327d23e01fcdc67f99ce3e", 1230877, "pdf"]
+      "light": ["ea90e8efdb60b70e4f897ca79002a31b32ae7e7d7cb14eb1e7b0e111965ea01b", 1243809, "pdf"],
+      "dark": ["55a504ca2c62bdc2a750617dda2c956564d6f91b079b555d2dd4d91a8b87ed4c", 1246866, "pdf"],
+      "navy": ["d2728410a9ee1161522af21adcb7dce3a456573aa404bf5d6b8a46f0c215aa18", 1244950, "pdf"]
     }
   },
   {
@@ -30,9 +30,9 @@
     "pack": ["e1b2f2b95189c3fd30fab8d0b1ad2a3796023777d2ef4cae5071d7e37a8dc35a", 91039, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["f4708f23fd55d80f1007d56b5846fe72f7c8a2b88994895508ba9fadad9e4e72", 11220546, "pdf"],
-      "dark": ["53ded9ef842783da40ae9127ac9c02d61008bac8dca2e34f8f846ac0969e4776", 11224659, "pdf"],
-      "navy": ["3ae2226981f2a9fad9748dda78e41f85f2c2a6c0a210e13bee4106a4a5487a23", 11222189, "pdf"]
+      "light": ["b4b08bf8703ad2ab30c4fe2bd0b6fbcc5b5e0310f96845a2777e6f9d7600e051", 11220546, "pdf"],
+      "dark": ["48801bcdc064bc58795f7a36d8b8d8f493433db044e00fa6286e8852c2c15f0b", 11224659, "pdf"],
+      "navy": ["e408203bae8056b5984fac6727fd878eaf74ebdf7cdca2d7fc46eee25136b66c", 11222189, "pdf"]
     }
   }
 ]

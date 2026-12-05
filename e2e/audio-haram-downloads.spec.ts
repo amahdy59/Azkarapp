@@ -273,7 +273,7 @@ for (const voice of voices) {
       await page.getByTestId("mushaf-quick-audio").click();
     }
     const player = page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true });
-    await player.getByRole("button", { name: t("ar", "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(player).toContainText(voice.ar);
     // Page 604 opens An-Nas; select Al-Ikhlas through real same-reciter track navigation.
     for (const surahNumber of [113, 112]) {

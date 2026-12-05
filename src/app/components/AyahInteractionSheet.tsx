@@ -34,7 +34,7 @@ export function AyahInteractionSheet({
   pageNumber?: number;
   language: AppLanguage;
   isBookmarked: boolean;
-  onBookmark: () => void;
+  onBookmark?: () => void;
 }) {
   const descriptionId = useId();
   const [copied, setCopied] = useState(false);
@@ -135,7 +135,7 @@ export function AyahInteractionSheet({
   }
 
   const actionClass =
-    "flex min-h-14 w-full min-w-0 items-center justify-start gap-3 rounded-2xl px-5 py-3 text-start transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-wait disabled:opacity-55";
+    "flex min-h-11 w-full min-w-0 items-center justify-start gap-2 rounded-xl px-3 py-2 text-start transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-wait disabled:opacity-55";
 
   return (
     <ResponsiveSheet
@@ -202,70 +202,7 @@ export function AyahInteractionSheet({
           </Suspense>
         ) : (
           <>
-            <div className="pt-2" />
-
-            <div className="mx-5 mb-3 rounded-2xl border border-border/60 bg-card p-5 shadow-xs">
-              {text ? (
-                <p
-                  className="zikr-text text-center text-xl sm:text-2xl leading-loose font-normal text-foreground"
-                  lang="ar"
-                  dir="rtl"
-                  data-testid="ayah-sheet-text"
-                  style={QURAN_TEXT_STYLE}
-                >
-                  <AyahMushafText text={text} verseKey={verseKey!} pageNumber={pageNumber} language={language} />
-                </p>
-              ) : (
-                <p className="text-center text-sm font-semibold text-muted-foreground" role="status">
-                  {t(language, "reader.loadingAyah")}
-                </p>
-              )}
-            </div>
-
-            {translation && (
-              <div
-                className="mx-5 mb-3 rounded-2xl border border-border/60 bg-muted/30 p-4 text-start"
-                dir="ltr"
-                lang="en"
-                data-testid="ayah-sheet-translation-container"
-              >
-                <div
-                  className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"
-                  lang={language}
-                  dir={language === "ar" ? "rtl" : "ltr"}
-                >
-                  <Translate size={14} className="text-primary shrink-0" aria-hidden="true" />
-                  <span>{t(language, "quranListening.translation")} · Saheeh International</span>
-                </div>
-                <p
-                  className="text-sm sm:text-base leading-relaxed text-foreground"
-                  data-testid="ayah-sheet-translation"
-                >
-                  {translation}
-                </p>
-              </div>
-            )}
-            {meanings.length > 0 && (
-              <div
-                className="mx-5 mb-3 rounded-2xl border border-border/60 bg-muted/30 p-4"
-                data-testid="ayah-meanings-container"
-              >
-                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-primary">
-                  <BookOpen size={14} className="shrink-0" aria-hidden="true" />
-                  <h4>{t(language, "reader.wordMeaningsTitle")}</h4>
-                </div>
-                <div className="space-y-2 pe-1" lang="ar" dir="rtl">
-                  {meanings.map((m) => (
-                    <div key={m.id} className="text-sm leading-relaxed flex items-baseline gap-2">
-                      <span className="font-bold text-foreground shrink-0">{m.word}:</span>
-                      <span className="text-muted-foreground">{m.explanationArabic}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="flex flex-col gap-2 px-5">
+            <div className="ayah-action-grid gap-2 px-5 py-3" data-testid="ayah-sheet-actions">
               <button
                 ref={imageTrigger}
                 type="button"
@@ -289,7 +226,9 @@ export function AyahInteractionSheet({
 
               <button
                 type="button"
+                disabled={!onBookmark}
                 onClick={() => {
+                  if (!onBookmark) return;
                   onBookmark();
                   setFeedback({
                     message: t(language, isBookmarked ? "reader.ayahBookmarkRemoved" : "reader.ayahBookmarkSaved"),
@@ -317,6 +256,66 @@ export function AyahInteractionSheet({
                 <span className="font-semibold">{t(language, "reader.copyAyah")}</span>
               </button>
             </div>
+
+            <div className="pt-2" />
+
+            <div className="mx-5 mb-3 border-b border-border/60 py-4">
+              {text ? (
+                <p
+                  className="zikr-text text-center text-xl sm:text-2xl leading-loose font-normal text-foreground"
+                  lang="ar"
+                  dir="rtl"
+                  data-testid="ayah-sheet-text"
+                  style={QURAN_TEXT_STYLE}
+                >
+                  <AyahMushafText text={text} verseKey={verseKey!} pageNumber={pageNumber} language={language} />
+                </p>
+              ) : (
+                <p className="text-center text-sm font-semibold text-muted-foreground" role="status">
+                  {t(language, "reader.loadingAyah")}
+                </p>
+              )}
+            </div>
+
+            {translation && (
+              <div
+                className="mx-5 mb-3 border-b border-border/60 py-4 text-start"
+                dir="ltr"
+                lang="en"
+                data-testid="ayah-sheet-translation-container"
+              >
+                <div
+                  className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"
+                  lang={language}
+                  dir={language === "ar" ? "rtl" : "ltr"}
+                >
+                  <Translate size={14} className="text-primary shrink-0" aria-hidden="true" />
+                  <span>{t(language, "quranListening.translation")} · Saheeh International</span>
+                </div>
+                <p
+                  className="text-sm sm:text-base leading-relaxed text-foreground"
+                  data-testid="ayah-sheet-translation"
+                >
+                  {translation}
+                </p>
+              </div>
+            )}
+            {meanings.length > 0 && (
+              <div className="mx-5 mb-3 border-b border-border/60 py-4" data-testid="ayah-meanings-container">
+                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-primary">
+                  <BookOpen size={14} className="shrink-0" aria-hidden="true" />
+                  <h4>{t(language, "reader.wordMeaningsTitle")}</h4>
+                </div>
+                <div className="space-y-2 pe-1" lang="ar" dir="rtl">
+                  {meanings.map((m) => (
+                    <div key={m.id} className="text-sm leading-relaxed flex items-baseline gap-2">
+                      <span className="font-bold text-foreground shrink-0">{m.word}:</span>
+                      <span className="text-muted-foreground">{m.explanationArabic}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {feedback && (
               <p

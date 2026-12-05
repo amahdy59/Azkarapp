@@ -84,7 +84,7 @@ for (const language of ["ar", "en"] as const) {
       scale: "css",
       animations: "disabled",
     });
-    await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(temporary).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(temporary).toBeVisible();
@@ -190,7 +190,7 @@ for (const language of ["ar", "en"] as const) {
       });
       await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
       await expect(temporary).toBeVisible();
-      await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
       await expect(temporary).toHaveCount(0);
       await page.keyboard.press("Escape");
       await expect(temporary).toHaveAccessibleName(`${t(language, "counter.countDisplayedDhikr")} ${ratio(4)}`);

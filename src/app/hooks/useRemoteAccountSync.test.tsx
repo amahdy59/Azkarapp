@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { useCallback, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_APP_STATE } from "../state";
 import type { AppStateSnapshot } from "../types";
 
@@ -241,5 +241,94 @@ describe("serialized sync queue", () => {
 
     expect(maximumActive).toBe(1);
     expect(order).toEqual(["first:start", "first:end", "second:start", "second:end"]);
+  });
+});
+
+describe("queued account upload ownership", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.clearAllMocks();
+    authMocks.syncRemoteState.mockResolvedValue(undefined);
+  });
+  afterEach(() => vi.useRealTimers());
+
+  function uploadHook() {
+    const owner = privateState({ ...DEFAULT_APP_STATE.profile, isGuest: false, accountUserId: "account-a" });
+    const callbacks = {
+      onRemoteState: vi.fn(),
+      onRemoteHydrationChange: vi.fn(),
+      requestGuestMigrationDecision: vi.fn(),
+    };
+    const hook = renderHook(
+      ({ state, ready }) =>
+        useRemoteAccountSync({
+          initialState: owner,
+          state,
+          isGuest: state.profile.isGuest,
+          currentStreak: 0,
+          longestStreak: 0,
+          remoteSyncReady: ready,
+          skipInitialHydration: true,
+          ...callbacks,
+        }),
+      { initialProps: { state: owner, ready: true } },
+    );
+    return { ...hook, owner };
+  }
+
+  it("rejects a session owned by a different account before sending any snapshot", async () => {
+    authMocks.getCurrentSession.mockResolvedValue(accountSession("account-b"));
+    uploadHook();
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    expect(authMocks.getCurrentSession).toHaveBeenCalled();
+    expect(authMocks.syncRemoteState).not.toHaveBeenCalled();
+  });
+
+  it("invalidates a pending session lookup across sign-out and sign-in, including the same owner", async () => {
+    const lookup = deferred<Session>();
+    authMocks.getCurrentSession.mockReturnValueOnce(lookup.promise).mockResolvedValue(accountSession("account-a"));
+    const { rerender, owner } = uploadHook();
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    rerender({ state: DEFAULT_APP_STATE, ready: false });
+    rerender({ state: owner, ready: true });
+    await act(async () => {
+      lookup.resolve(accountSession("account-a"));
+      await lookup.promise;
+    });
+    expect(authMocks.syncRemoteState).not.toHaveBeenCalled();
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    expect(authMocks.syncRemoteState).toHaveBeenCalledExactlyOnceWith(accountSession("account-a"), owner, {
+      currentStreak: 0,
+      longestStreak: 0,
+    });
+  });
+
+  it("drops snapshots already waiting behind an upload when the account changes", async () => {
+    const pendingUpload = deferred<void>();
+    authMocks.getCurrentSession.mockResolvedValue(accountSession("account-a"));
+    authMocks.syncRemoteState.mockReturnValueOnce(pendingUpload.promise);
+    const { rerender, owner } = uploadHook();
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    rerender({ state: { ...owner, savedZikrIds: [] }, ready: true });
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    rerender({ state: DEFAULT_APP_STATE, ready: false });
+    authMocks.getCurrentSession.mockResolvedValue(accountSession("account-b"));
+    await act(async () => {
+      pendingUpload.resolve();
+      await pendingUpload.promise;
+    });
+    expect(authMocks.syncRemoteState).toHaveBeenCalledOnce();
+    expect(authMocks.syncRemoteState.mock.calls[0]?.[0].user.id).toBe("account-a");
+  });
+
+  it("does not retry or report stale failures after signing out", async () => {
+    authMocks.getCurrentSession.mockResolvedValue(accountSession("account-a"));
+    authMocks.syncRemoteState.mockRejectedValue(new Error("offline"));
+    const { rerender, result } = uploadHook();
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    rerender({ state: DEFAULT_APP_STATE, ready: false });
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(authMocks.syncRemoteState).toHaveBeenCalledOnce();
+    expect(result.current.syncError).toBe("");
   });
 });

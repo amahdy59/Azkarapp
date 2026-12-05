@@ -3,7 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, mkdirSync } from "node:fs";
 import { startOutageOrigin } from "./helpers/outage-origin";
 const artwork = JSON.parse(readFileSync("src/app/learning/readerArtwork.json", "utf8"));
-const evidence = "docs/agent/evidence/reader-artwork-2026-12-02";
+const additions = JSON.parse(readFileSync("src/app/learning/readerArtworkAdditions.json", "utf8"));
+const evidence = "docs/agent/evidence/worship-images-2026-12-03";
 
 async function enter(page: Page, route: string, language = "en", theme = "light", origin = "") {
   await page.addInitScript(
@@ -11,13 +12,170 @@ async function enter(page: Page, route: string, language = "en", theme = "light"
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
       localStorage.setItem(
         "azkarapp.state.v1",
-        JSON.stringify({ settings: { language, theme, appMaterial: "glass" } }),
+        JSON.stringify({ settings: { language, themeMode: theme, appMaterial: "glass", reduceMotion: true } }),
       );
     },
     { language, theme },
   );
   return page.goto(`${origin}/#/learn/${route}`, { waitUntil: "domcontentloaded" });
 }
+
+for (const config of [
+  { language: "en", width: 390, scale: "100%", theme: "midnight" },
+  { language: "ar", width: 320, scale: "200%", theme: "light" },
+])
+  test(`@cross-browser concise ${config.language} image choices preserve full framing, keyboard access and sources`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: config.width, height: 900 });
+    await enter(page, "guides/wudu/lesson-W-00", config.language, config.theme);
+    await page.evaluate((scale) => {
+      document.documentElement.style.fontSize = scale;
+    }, config.scale);
+    const next = page.getByRole("button", { name: config.language === "ar" ? "التالي" : "Next", exact: true });
+    await next.click();
+    await next.click();
+    const choices = page.getByRole("group", {
+      name: config.language === "ar" ? "صور هذه الخطوة" : "Views for this instruction",
+    });
+    const names =
+      config.language === "ar"
+        ? ["البداية", "الخلف", "العودة", "مسح الأذنين", "تفصيل الأذنين"]
+        : ["Start", "Back", "Return", "Wipe the ears", "Ear detail"];
+    const ids = ["head-start", "head-back", "head-return", "ears", "ears-detail"];
+    await expect(choices.getByRole("button")).toHaveCount(5);
+    for (let i = 0; i < names.length; i++) {
+      const choice = choices.getByRole("button", { name: names[i], exact: true });
+      await choice.focus();
+      await page.keyboard.press("Enter");
+      await expect(choice).toBeFocused();
+      await expect(choice).toHaveAttribute("aria-pressed", "true");
+      const image = page.getByTestId("worship-artwork");
+      await expect(image).toHaveAttribute(
+        "alt",
+        (additions.images[ids[i]] ?? artwork.images[ids[i]]).alt[config.language],
+      );
+      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+      expect(await image.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+      if (config.scale === "100%")
+        expect(
+          await choice.evaluate((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getClientRects().length;
+          }),
+        ).toBe(1);
+    }
+    await expect(page.getByTestId("worship-artwork")).toHaveCount(1);
+    await expect(
+      page.getByRole("button", {
+        name: /Full image|Look at the detail|Show all views|View [0-9]|الصورة [0-9]|الصورة كاملة|شاهد التفصيل|اعرض كل الصور/,
+      }),
+    ).toHaveCount(0);
+    expect(await page.locator(".curriculum-screen").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    const source = page.getByRole("button", {
+      name: config.language === "ar" ? "المصادر وتفصيل التعليم" : "Sources and teaching detail",
+    });
+    await source.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(source).toBeFocused();
+    const axe = await new AxeBuilder({ page })
+      .include(".worship-curriculum")
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations).toEqual([]);
+    const targets = await page
+      .locator(".worship-scene button:visible")
+      .evaluateAll((nodes) =>
+        nodes
+          .filter((el) => el.getBoundingClientRect().width < 43.9 || el.getBoundingClientRect().height < 43.9)
+          .map((el) => el.textContent),
+      );
+    expect(targets).toEqual([]);
+    if (info.project.name === "desktop-chromium") {
+      await choices.getByRole("button", { name: config.language === "ar" ? "العودة" : "Return", exact: true }).click();
+      const image = page.getByTestId("worship-artwork");
+      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+      await image.scrollIntoViewIfNeeded();
+      mkdirSync(evidence, { recursive: true });
+      await page.screenshot({ path: `${evidence}/head-return-${config.language}-${config.width}.png` });
+    }
+  });
+
+test("@cross-browser new prayer details use exact assets and preserve saved instruction through offline reload", async ({
+  page: initialPage,
+  context,
+  baseURL,
+}, info) => {
+  let page = initialPage;
+  const origin = await startOutageOrigin(baseURL!, { localScriptsOnly: true });
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await enter(page, "guides/prayer/lesson-P-00", "en", "light", origin.url);
+    const next = page.getByRole("button", { name: "Next", exact: true });
+    for (let i = 0; i < 3; i++) await next.click();
+    await page.getByRole("button", { name: "Prostration: feet" }).click();
+    let image = page.getByTestId("worship-artwork");
+    await expect(image).toHaveAttribute("alt", additions.images["prostration-feet-detail"].alt.en);
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+    for (let i = 0; i < 3; i++) await next.click();
+    await expect(image).toHaveAttribute("alt", additions.images["sitting-feet-detail"].alt.en);
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+    await page.getByRole("button", { name: "Hand" }).click();
+    await expect(image).toHaveAttribute("alt", additions.images["tashahhud-pointing"].alt.en);
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+    await expect(page.locator(".worship-image-caption")).toContainText("does not establish a particular");
+    if (info.project.name === "desktop-chromium") {
+      await image.scrollIntoViewIfNeeded();
+      mkdirSync(evidence, { recursive: true });
+      await page.screenshot({ path: `${evidence}/tashahhud-pointing-en-390.png` });
+    }
+    await page.evaluate(async () => navigator.serviceWorker.ready);
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+    await page.getByRole("button", { name: "Hand" }).click();
+    await expect
+      .poll(() => page.getByTestId("worship-artwork").evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBe(1376);
+    // Stop a test-owned origin rather than WebKit's unreliable offline toggle.
+    // A fresh tab must reopen through the service worker with no origin server.
+    await page.close();
+    await origin.stop();
+    await expect(fetch(origin.url)).rejects.toThrow();
+    page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    const reopened = await enter(page, "guides/prayer/lesson-P-00", "en", "light", origin.url);
+    expect(reopened?.fromServiceWorker()).toBe(true);
+    await expect(page.getByRole("heading", { name: "Instruction 7 of 8" })).toBeVisible();
+    image = page.getByTestId("worship-artwork");
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+    await page.getByRole("button", { name: "Hand" }).click();
+    await expect(image).toHaveAttribute("alt", additions.images["tashahhud-pointing"].alt.en);
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
+  } finally {
+    await origin.stop();
+  }
+});
+
+test("@cross-browser basic-guide sitting details retain native scrolling and source focus", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await enter(page, "guides/prayer/p11", "en", "dark");
+  const pane = page.getByRole("region", { name: "Prayer", exact: true });
+  await pane.focus();
+  await page.keyboard.press("End");
+  await expect.poll(() => pane.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
+  await page.getByRole("button", { name: "Hand" }).click();
+  await expect(page.getByTestId("worship-artwork")).toHaveAttribute(
+    "alt",
+    additions.images["tashahhud-pointing"].alt.en,
+  );
+  const source = page.getByRole("button", { name: "Sources for this step" });
+  await source.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(source).toBeFocused();
+});
 
 test("@cross-browser selected views verify, preserve anatomy direction and survive offline reload", async ({
   page: initialPage,
@@ -30,7 +188,7 @@ test("@cross-browser selected views verify, preserve anatomy direction and survi
     let image = page.getByTestId("worship-artwork");
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
     await expect(image).toHaveAttribute("alt", artwork.images["nose-intake"].alt.en);
-    const alternate = page.getByRole("button", { name: /^View 2 of 2/ });
+    const alternate = page.getByRole("button", { name: "Expel nose water" });
     await alternate.focus();
     await page.keyboard.press("Enter");
     await expect(image).toHaveAttribute("alt", artwork.images["nose-expel"].alt.en);
@@ -57,7 +215,7 @@ test("@cross-browser selected views verify, preserve anatomy direction and survi
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
     image = page.getByTestId("worship-artwork");
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
-    await page.getByRole("button", { name: /^View 2 of 2/ }).click();
+    await page.getByRole("button", { name: "Expel nose water" }).click();
     await expect(image).toHaveAttribute("alt", artwork.images["nose-expel"].alt.en);
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1376);
   } finally {
@@ -83,7 +241,7 @@ test("@cross-browser corrupt bytes are rejected; retry and alternate views retai
   await expect
     .poll(() => page.getByTestId("worship-artwork").evaluate((node: HTMLImageElement) => node.naturalWidth))
     .toBe(1376);
-  await page.getByRole("button", { name: /^View 2 of 2/ }).click();
+  await page.getByRole("button", { name: "Fingers and wrist" }).click();
   await expect(page.getByTestId("worship-artwork")).toHaveAttribute("alt", artwork.images["hands-detail"].alt.en);
 });
 
@@ -105,7 +263,7 @@ test("@cross-browser narrow enlarged Arabic views reflow, keep keyboard controls
     expect(bounds!.width).toBeGreaterThanOrEqual(44);
     expect(bounds!.height).toBeGreaterThanOrEqual(44);
   }
-  await page.getByRole("button", { name: /^الصورة 2 من 2/ }).click();
+  await page.getByRole("button", { name: "الأصابع والرسغ" }).click();
   await expect(page.getByTestId("worship-artwork")).toHaveAttribute("alt", artwork.images["hands-detail"].alt.ar);
   expect(
     (

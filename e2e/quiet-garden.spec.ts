@@ -146,13 +146,11 @@ test("Arabic large text keeps Progress controls and month details usable at comp
 
   const period = page.getByRole("combobox", { name: "نطاق التاريخ", exact: true, includeHidden: true });
   if (!(await period.isVisible())) await page.getByTestId("progress-filters-toggle").click();
-  await period.click();
-  const options = page.getByRole("option");
-  await expect(options).toHaveCount(6);
-  for (const option of await options.all()) {
-    const box = await option.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.height).toBeGreaterThanOrEqual(44);
+  const choices = page.getByTestId("progress-filter-sheet").locator("[data-progress-preset]");
+  await expect(choices).toHaveCount(6);
+  for (const choice of await choices.all()) {
+    await choice.scrollIntoViewIfNeeded();
+    expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
   await page.keyboard.press("Escape");
   await chooseProgressOption(period, "month");

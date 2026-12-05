@@ -860,7 +860,7 @@ export function DownloadsPanel({
                   data-testid="download-selection"
                   onToggle={(event) => setCustomizing(event.currentTarget.open)}
                 >
-                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-lg py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
                     <span className="flex min-w-0 items-center gap-2">
                       <Download size={20} aria-hidden="true" />
                       {t(language, "downloads.chooseDownloads")}
@@ -872,7 +872,7 @@ export function DownloadsPanel({
                     {categories.map((category) => (
                       <label
                         key={category.id}
-                        className="flex min-h-12 cursor-pointer flex-wrap items-center gap-3 border-b border-border/40 py-3 text-sm"
+                        className="flex min-h-11 cursor-pointer flex-wrap items-center gap-3 border-b border-border/40 py-2 text-sm"
                       >
                         <input
                           type="checkbox"
@@ -1041,7 +1041,7 @@ export function DownloadsPanel({
             data-testid="quran-recording-disclosure"
             onToggle={(event) => setQuranOpen(event.currentTarget.open)}
           >
-            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl p-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
               <span>{t(language, "quranDownloads.title")}</span>
               <ChevronDown size={18} aria-hidden="true" className="shrink-0" />
             </summary>
@@ -1060,7 +1060,7 @@ export function DownloadsPanel({
         </Card>
         <Card as="section" padding="none">
           <details data-testid="download-management" onToggle={(event) => setManagementOpen(event.currentTarget.open)}>
-            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl p-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
               <span className="flex min-w-0 items-center gap-2">
                 <Database size={20} aria-hidden="true" />
                 {t(language, "downloads.manageDownloads")}

@@ -2,6 +2,30 @@
 
 ## Active phase
 
+[Compact sticky worship navigation](phases/WORSHIP_STICKY_NAV_2026_12_03.md) adds one shared single-line navigation to curriculum index/lessons and basic guides, with scroll-revealed context, opaque surfaces, labelled actions and focus clearance. Preserve independent headers/audio/books and existing review/release gates.
+
+[Tafsir Phase 1A](phases/TAFSIR_SOURCE_CONTRACT_2026_12_03.md) is this chat's approved source/resource-contract milestone. Bounded live evidence checks source metadata and mappings; [the contract](../external-sources/TAFSIR_MUKHTASAR_RESOURCE_CONTRACT_2026_12_03.md) records nullable footnotes, invalid-key substitution, offline/update design and unresolved exact-edition clearance. No full source import or application integration is authorized by this milestone; preserve the concurrent scopes below.
+
+[Curriculum image curation](phases/WORSHIP_IMAGE_CURATION_2026_12_03.md) supersedes maximizing photo coverage after the owner's repetition report. Keep 17 focused additions, remove photos from 34 instructions and simplify eight more placements; no retained additive asset repeats elsewhere in its lesson. Current coverage is 45/139. [Curation rationale and review links](../learning/worship-artwork/IMAGE_CURATION_2026_12_03.md).
+
+[Expanded curriculum photograph coverage](phases/WORSHIP_IMAGE_COVERAGE_2026_12_03.md) follows the owner's request for as much useful imagery as possible. It adds 51 source-bound placements in 29 lessons using verified existing assets, raising photographic coverage to 79/139 instructions while retaining short choices, full instructions, prior placements and review-only activation. [Coverage review and remaining concepts](../learning/worship-artwork/IMAGE_COVERAGE_EXPANSION_2026_12_03.md).
+
+[Approved audio experience](phases/AUDIO_EXPERIENCE_2026_12_03.md) is this chat’s audio-only implementation after the owner approves the review and concept boards. Preserve independent overlay/book/worship scopes. Actual RTL/LTR responsive evidence and the intact quality gates precede the existing visual-review/publication boundary.
+
+[Native worship map slice](phases/WORSHIP_NATIVE_MAPS_2026_12_03.md) continues the illustrated curriculum plan with connected ordered W-00/P-00 maps and separate P-G recovery cases, reusing exact native bilingual text and the existing Lesson map disclosure. It preserves the independent overlay/book/state work and all review/release gates.
+
+[Overlay and Mushaf refinement](phases/OVERLAY_MUSHAF_REFINEMENT_2026_12_03.md) is this chat's owner-approved implementation of the overlay audit, including phone/desktop screenshot evidence. Preserve the independent book/content/worship work below; presentation review precedes publication.
+
+[Second worship image batch](phases/WORSHIP_PART2_IMAGES_2026_12_03.md) inspects all 63 files in the owner's `part 2` folder and integrates ten useful photographs into nine exact instructions, including the first ghusl photographs. [The review and remaining requests](../learning/worship-artwork/PART2_IMAGE_REVIEW_2026_12_03.md) records the owner's broader eye-visibility permission, selected purposes and five remaining image requests. Reuse concise single-image presentation, preserve reviewed text and keep independent teaching acceptance separate.
+
+[Shared book layout review](phases/BOOK_LAYOUT_REVIEW_2026_12_03.md) is this chat's owner-requested visual follow-up: continuous all-book reading, compact hierarchy/references, a books-first scrolling catalogue, desktop index-owned collapse controls and preserved linked endnotes. Show actual screenshots before publication; preserve the independently changing source-review, export and worship work.
+
+[Owner worship-image integration](phases/WORSHIP_IMAGES_2026_12_03.md) inspects 19 supplied files, selects four useful unlabelled views, preserves exact instruction bindings and adds concise named choices with native scrolling. The owner's clutter correction removes zoom/all-view modes and visible view counters, with Next / Previous instruction navigation. The [current image review](../learning/worship-artwork/NEW_IMAGE_REVIEW_2026_12_03.md) records the specific owner permission for the unlabelled eye-visible head-wipe still and three remaining shot requests. Independent pose/teaching acceptance and production withholding remain intact.
+
+[Worship mobile usability](phases/WORSHIP_MOBILE_UX_2026_12_03.md) follows the owner's scroll-failure report: restore native scroll access, make course entry and grouped lessons clearer, and verify keyboard/touch, narrow enlarged text and source-sheet recovery. Preserve the review-only activation boundary and independent book-reference work.
+
+The owner's subsequent [illustrated learning plan](../learning/curriculum/VISUAL_EXPERIENCE_PLAN_2026_12_03.md) specifies course/lesson/instruction/practice flow, reusable graphic families, accessibility and all 139 instruction visuals. Only [six missing procedural views](../learning/worship-artwork/IMAGE_REQUEST_2026_12_03.md) are requested from the owner; other visual gaps use native diagrams. This is a production plan, distinct from completed mobile-scroll engineering and independent teaching acceptance.
+
 [Pending work release review](phases/RELEASE_REVIEW_2026_12_03.md) is the owner's latest instruction to check further improvements and push all pending changes. It supersedes historical local-only push holds, preserves content/media review gates and requires fresh integrated checks plus exact-commit deployment verification.
 
 [Umrah mobile guide](phases/UMRAH_MOBILE_GUIDE_2026_12_03.md) is the owner's compactness follow-up: a single-row mobile chapter disclosure, readable enlarged reflow and bounded section-list scrolling. Preserve the completed reader/PDF content, saved identities and release hold.
@@ -248,3 +272,7 @@ The [final-touch implementation report](reports/FINAL_TOUCH_QUALITY_MOTION_2026_
 - [Historical phases and release evidence](HISTORY.md): preserved earlier index, phase links and publication decisions.
 
 Owner decisions and approved contracts retain precedence. Historical “active/current” descriptions do not create simultaneous implementation scopes. Keep one current pointer here; append completed evidence to the appropriate phase/report rather than growing another current-phase list.
+
+## App review reliability checkpoint — 2026-12-03
+
+[The reliability phase](phases/APP_REVIEW_RELIABILITY_2026_12_03.md) and [implementation report](reports/APP_REVIEW_RELIABILITY_2026_12_03_REPORT.md) cover account-bound queued uploads, local-tab reconciliation, migration consent, full-English Umrah routing and enlarged theme controls. The five fixes remain local while release scope and the independent book-layout/evidence work are resolved. Existing content/media and visual-review gates remain authoritative.

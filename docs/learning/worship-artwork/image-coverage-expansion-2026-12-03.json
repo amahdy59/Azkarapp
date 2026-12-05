@@ -1,0 +1,832 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "independentTeachingAcceptance": false,
+  "before": 28,
+  "after": 79,
+  "totalInstructions": 139,
+  "bindings": [
+    {
+      "lessonId": "W-00",
+      "instruction": 4,
+      "images": ["hands", "head-start"],
+      "textSha256": "a458c206111060dba38707b9d6b363d96def26b3fad17ad12420599166a5d139",
+      "sourceIds": ["bukhari:157", "bukhari:158", "muslim:234b"],
+      "purpose": "Washing and wiping examples, not a photographic count or extra wash.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-D",
+      "instruction": 3,
+      "images": ["ghusl-hair-roots"],
+      "textSha256": "7bb67522f4a5c9bb0f3f8878660254adb4561c127e001e4e668cc7017f0eb2ed",
+      "sourceIds": ["muslim:330a", "q5-6"],
+      "purpose": "Reuse roots detail for the explicit dry-root warning; the photo does not demonstrate braids or require undoing them.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 2,
+      "images": ["hands", "ghusl-private-setting"],
+      "textSha256": "ed3a91d76617f005b3ff07636dc884ef97948f6f2a53142cf7315c60002b6433",
+      "sourceIds": ["q5-6", "ibnbaz:tayammum"],
+      "purpose": "Water-purification alternatives and earth/assistance explicitly mentioned; no photograph decides ability or surface eligibility.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 3,
+      "images": ["earth", "assisted-washing"],
+      "textSha256": "9fac879b7d84ff5ba87d2a64bb43745923ce3695bf339fdb2919c1e3a8101981",
+      "sourceIds": ["ibnbaz:tayammum"],
+      "purpose": "Water-purification alternatives and earth/assistance explicitly mentioned; no photograph decides ability or surface eligibility.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-F",
+      "instruction": 0,
+      "images": ["right-foot"],
+      "textSha256": "077d5fddad85f8de8a0b3766c1d0d9f389ea08a9ee4859451c8fdb964e08215c",
+      "sourceIds": ["bukhari:206", "ibnbaz:khuff-conditions"],
+      "purpose": "Foot washing explicitly required before covering and after expiry/removal; shower context supports the separate ghusl requirement.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-F",
+      "instruction": 3,
+      "images": ["right-foot", "ghusl-private-setting"],
+      "textSha256": "cc6d35e1d7e35b7d59b7e19659ede4ce727abd37039b7d24de6902b83971e920",
+      "sourceIds": ["ibnbaz:khuff-conditions", "nasai:127"],
+      "purpose": "Foot washing explicitly required before covering and after expiry/removal; shower context supports the separate ghusl requirement.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-G",
+      "instruction": 0,
+      "images": ["dressing", "right-arm"],
+      "textSha256": "a7045c8d9b8e2d2dad6ce4e0a337a2e07839f4509518a56c664af8fcacede953",
+      "sourceIds": ["q5-6", "ibnbaz:ill-cleanliness"],
+      "purpose": "Necessary intact dressing and sound-arm washing are contrasted in the text; not an instruction to remove treatment.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-H",
+      "instruction": 1,
+      "images": ["hands"],
+      "textSha256": "04419284cadb429b36766cdcb18897d0811ca9723a04d592ff9df7b84fea8b00",
+      "sourceIds": ["ibnbaz:chronic"],
+      "purpose": "Hand washing supports the explicit wudu action, not diagnosis, time eligibility or private symptoms.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-I",
+      "instruction": 1,
+      "images": ["ghusl-private-setting"],
+      "textSha256": "48820f5915160114ee198869f790a0f90075efe174be23045b145c74f565aec2",
+      "sourceIds": ["ibnbaz:postnatal", "ibnbaz:ghusl"],
+      "purpose": "Unoccupied shower setting supports explicit ghusl after established purity, not a diagnosis or calendar rule.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 0,
+      "images": ["bowing", "prostration-side", "owner-standing"],
+      "textSha256": "53b96b406bc0f62288f511a75a2972c15c48a2ca8ce2c91ae4f4429c4662ff93",
+      "sourceIds": ["ibnbaz:pillars", "bukhari:6251"],
+      "purpose": "Examples of the explicitly named actions; images do not establish their classification, omission rules or full order.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 1,
+      "images": ["sitting-feet-detail", "salam-right"],
+      "textSha256": "ae557f2d6284a6dba9f0281d7c62ede064986606bfbce066ebd5a3d7543d3496",
+      "sourceIds": ["ibnbaz:pillars"],
+      "purpose": "Examples of the explicitly named actions; images do not establish their classification, omission rules or full order.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 2,
+      "images": ["between-prostrations", "standing-upright"],
+      "textSha256": "29ed72bc47a3f5ada64bb2f3ef25078032ced5693677f423b66e7e4a00813a4c",
+      "sourceIds": ["ibnbaz:pillars"],
+      "purpose": "Examples of the explicitly named actions; images do not establish their classification, omission rules or full order.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-B",
+      "instruction": 3,
+      "images": ["owner-standing"],
+      "textSha256": "09e03e74dd9ff957d74e21905ee7267b3a9f185205f4f7b0ca0fb6b132915fa3",
+      "sourceIds": ["ibnbaz:pillars"],
+      "purpose": "Examples of the explicitly named actions; images do not establish their classification, omission rules or full order.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 2,
+      "images": ["owner-standing", "sitting-feet-detail"],
+      "textSha256": "05768e012b694c59f59e59e371148450132e6383748b892025effbcbeb82cdb1",
+      "sourceIds": ["bukhari:776", "muslim:498"],
+      "purpose": "Named standing, sitting, pointing or salam actions; text/map provides rakah counts and sitting conditions.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 3,
+      "images": ["tashahhud-pointing", "salam-right", "salam-left"],
+      "textSha256": "cd090c8cc561e857f81c9bece35ed34738bfba913403cf178ac7a032efa736fb",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "ibnbaz:travel"],
+      "purpose": "Named standing, sitting, pointing or salam actions; text/map provides rakah counts and sitting conditions.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-D",
+      "instruction": 2,
+      "images": ["owner-standing"],
+      "textSha256": "516c58e959754c7317d7b1ef22af83188ddcd074658b27f454570c2770c18821",
+      "sourceIds": ["ibnbaz:follower-fatihah", "ibnbaz:late"],
+      "purpose": "Standing recitation or the explicit seated-imam alternative; no image establishes row placement or follower timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-D",
+      "instruction": 3,
+      "images": ["chair-upright"],
+      "textSha256": "1317884f1398f2027efff275ce3021444b0e7c325bf4c5f9f499f8c7e4bfab30",
+      "sourceIds": ["bukhari:722", "ibnbaz:seated-imam"],
+      "purpose": "Standing recitation or the explicit seated-imam alternative; no image establishes row placement or follower timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 0,
+      "images": ["owner-raised-hands", "prostration-side", "sitting-feet-detail"],
+      "textSha256": "0ef93ebd50fe4bb1a3ded2d4125f0686d8ac6ce3c1bcf6fe62c0cb862a1486a3",
+      "sourceIds": ["bukhari:635", "ibnbaz:late"],
+      "purpose": "Opening, bowing, joining, standing and sitting examples; text supplies timing, counts and imam-following conditions.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 1,
+      "images": ["owner-raised-hands", "bowing"],
+      "textSha256": "8283eb31322dec81c6d406693f5bddd5fed3fcbaa04a54d7d77adefd6ca2da8d",
+      "sourceIds": ["ibnbaz:late", "ibnbaz:late"],
+      "purpose": "Opening, bowing, joining, standing and sitting examples; text supplies timing, counts and imam-following conditions.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 2,
+      "images": ["owner-standing"],
+      "textSha256": "88190bef7720b62d135da8e4ea1db029fffcd091ea3fccd8630acfe77e8e31b7",
+      "sourceIds": ["bukhari:635", "ibnbaz:late-order"],
+      "purpose": "Opening, bowing, joining, standing and sitting examples; text supplies timing, counts and imam-following conditions.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-E",
+      "instruction": 3,
+      "images": ["owner-standing", "sitting-feet-detail"],
+      "textSha256": "c57abd19a9880283f397810f93bfd215a6df6bbd72948c90074484145c6831fd",
+      "sourceIds": ["ibnbaz:late-order", "ibnbaz:traveller-imam"],
+      "purpose": "Opening, bowing, joining, standing and sitting examples; text supplies timing, counts and imam-following conditions.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-F",
+      "instruction": 3,
+      "images": ["chair-upright"],
+      "textSha256": "6f08ad1b206465f4f3d7e003c750c88baa335859c169cb17b2fa7b3867b8f6a2",
+      "sourceIds": ["ibnbaz:aircraft", "ibnbaz:ill-cleanliness"],
+      "purpose": "Existing safe seated example; no photographic angle or body-based assessment is prescribed.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 0,
+      "images": ["hands"],
+      "textSha256": "75bbff269be283f6f7e091a5bfc59ddecfc49e8ff844c09b02bdc9a81bcef2f0",
+      "sourceIds": ["bukhari:135", "bukhari:6251", "ibnbaz:pillars"],
+      "purpose": "Explicit purification, standing or prostration action only; text/map retains case distinctions and before/after-salam timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 1,
+      "images": ["standing-upright", "prostration-side"],
+      "textSha256": "a5b6aee32dc4acb2570745f0935309fc59216a9a56d8e0c132b4bf7c2c8dc62d",
+      "sourceIds": ["bukhari:1224", "ibnbaz:sahw"],
+      "purpose": "Explicit purification, standing or prostration action only; text/map retains case distinctions and before/after-salam timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 2,
+      "images": ["prostration-side"],
+      "textSha256": "28a4ad9a3615b9ad87f5ebb0c33135aba37be3966bc68d9934ebc1c7f3a59d19",
+      "sourceIds": ["muslim:571a", "bukhari:401"],
+      "purpose": "Explicit purification, standing or prostration action only; text/map retains case distinctions and before/after-salam timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-G",
+      "instruction": 3,
+      "images": ["prostration-side"],
+      "textSha256": "583cfd63b5da5a37a9ec910daa9586cb548ebebf43d20c5e37d9c8fa505e2dce",
+      "sourceIds": ["ibnbaz:sahw", "ibnbaz:pillars", "bukhari:137"],
+      "purpose": "Explicit purification, standing or prostration action only; text/map retains case distinctions and before/after-salam timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-H",
+      "instruction": 0,
+      "images": ["owner-standing", "prostration-side"],
+      "textSha256": "00c48b7a0557f25dc840811243bc2d9ddd14570ef5d2e428bb1e60774c38372d",
+      "sourceIds": ["bukhari:1102", "ibnbaz:travel"],
+      "purpose": "Standing and prostration retained in a shortened prayer; photographs do not establish travel eligibility or count.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-I",
+      "instruction": 1,
+      "images": ["owner-raised-hands", "salam-right"],
+      "textSha256": "d995a8b69a037b51f582837e1a11378458cd65c95e501c544ef67abd6d8c38ef",
+      "sourceIds": ["ibnbaz:combining"],
+      "purpose": "Opening and salam illustrate separate prayers; do not merge into one or infer combining eligibility.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-J",
+      "instruction": 0,
+      "images": ["hands", "owner-standing"],
+      "textSha256": "876a754f71380b24f35d0f71275da6129c8b2595fac33f791c00bd93a90e4e80",
+      "sourceIds": ["bukhari:597", "muslim:684c"],
+      "purpose": "Purification and standing explicitly required when remembered; no photograph diagnoses deliberate omission.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 0,
+      "images": ["owner-standing"],
+      "textSha256": "2cbeb75581682bd340caba787e37246a22424c97c78c27d605952a233cfd35e6",
+      "sourceIds": ["q1", "bukhari:776"],
+      "purpose": "Recitation posture and explicitly named remembrance locations; exact Arabic remains selectable in text cards.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 1,
+      "images": ["bowing", "standing-upright", "between-prostrations"],
+      "textSha256": "8ef3aa25e744e184533400c253f7cd887c5023ffe417bd71d559184071ec9920",
+      "sourceIds": ["muslim:772", "abudawud:874"],
+      "purpose": "Recitation posture and explicitly named remembrance locations; exact Arabic remains selectable in text cards.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 3,
+      "images": ["owner-standing"],
+      "textSha256": "35faf4ab2c6efe46f62c82ac637a713427817ebe18a0d4dacd3d1f622b4ee3cb",
+      "sourceIds": ["abudawud:832"],
+      "purpose": "Recitation posture and explicitly named remembrance locations; exact Arabic remains selectable in text cards.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-A",
+      "instruction": 1,
+      "images": ["sitting-feet-detail", "salam-right"],
+      "textSha256": "5a4e3bef8b54fac10dcd25352a31b590fcabe863e72bfdb8cdc2854f9e65ba17",
+      "sourceIds": ["bukhari:990", "ibnbaz:witr-time"],
+      "purpose": "Sitting, salam or standing in the explicitly taught night-prayer/witr path; no photograph establishes counts or qunut timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-A",
+      "instruction": 2,
+      "images": ["owner-standing"],
+      "textSha256": "7ca660d00ba9cb977bc02eb51123f30bca5f5ab0a43ed684052b0edfdf918e82",
+      "sourceIds": ["ibnbaz:witr-forms"],
+      "purpose": "Sitting, salam or standing in the explicitly taught night-prayer/witr path; no photograph establishes counts or qunut timing.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 1,
+      "images": ["owner-raised-hands", "bowing"],
+      "textSha256": "13ef9761cfeb4f62ef73af0e4189bf61a8ec9a1089030f5105ea67611ae2abd9",
+      "sourceIds": ["abudawud:1149", "ibnbaz:rain-prayer"],
+      "purpose": "Opening, bowing, standing, final sitting and salam action details; no image claims the extra-takbir count.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 2,
+      "images": ["owner-standing", "sitting-feet-detail", "salam-right"],
+      "textSha256": "be7f12272929ffe8c7266a5a664a2308eb81e5c2680e99de913d643e5a05432a",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "purpose": "Opening, bowing, standing, final sitting and salam action details; no image claims the extra-takbir count.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 1,
+      "images": ["funeral-standing"],
+      "textSha256": "9becf07cab42901ff9c4e52704fe5d60590f332f2c61316418bdba70bc62b0fc",
+      "sourceIds": ["bukhari:1335", "bukhari:6357", "ibnbaz:funeral"],
+      "purpose": "Standing funeral context only; caption expressly identifies neither a numbered takbir nor a full sequence. No seated salam image used.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 2,
+      "images": ["funeral-standing"],
+      "textSha256": "7d5183043eea3d4e268feffbf218a81787514e139a41d4c2ad5bbdcd6825b75e",
+      "sourceIds": ["muslim:963a", "ibnbaz:funeral"],
+      "purpose": "Standing funeral context only; caption expressly identifies neither a numbered takbir nor a full sequence. No seated salam image used.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 1,
+      "images": ["owner-standing", "bowing", "prostration-side"],
+      "textSha256": "d3d5222826b2b21898e42991cb942982c81e2ccaea5a939cc855f3515a5ff13a",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "purpose": "Individual explicitly named prayer actions, not a purported eclipse sequence photograph; text/map establishes repeated-bowing order.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 2,
+      "images": ["bowing", "prostration-side", "salam-right"],
+      "textSha256": "9552a3b8b5db5050adcda1e5479290787e2c152a41e543a7ca517373927d6acc",
+      "sourceIds": ["bukhari:1044", "ibnbaz:eclipse"],
+      "purpose": "Individual explicitly named prayer actions, not a purported eclipse sequence photograph; text/map establishes repeated-bowing order.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-E",
+      "instruction": 0,
+      "images": ["assisted-washing", "chair-upright"],
+      "textSha256": "3494a578dead19546562b8c749e08ffc30d33a436665c8c6f53fa4cbd4fa8f00",
+      "sourceIds": ["q5-6", "bukhari:1117", "muslim:686a"],
+      "purpose": "Named purification and movement difficulties illustrated by existing assistance/seated examples; no diagnosis.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-01",
+      "instruction": 1,
+      "images": ["chair-bowing", "chair-prostration"],
+      "textSha256": "7d1e6772271b8bbe64b897cba6c2ff9e6f432fb067dd30322777e59845521b0a",
+      "sourceIds": ["ibnbaz:aircraft"],
+      "purpose": "Seated gestures only for the explicit inability alternative; not a vehicle photograph or permission to obstruct an aisle.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-02",
+      "instruction": 2,
+      "images": ["chair-upright"],
+      "textSha256": "23753561e7a4177108b14a46909b32523f007006edb9abf79c08391a72929c72",
+      "sourceIds": ["ibnbaz:aircraft", "bukhari:943"],
+      "purpose": "Seated inability example accompanies the explicit illness condition; not a qibla indicator.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-04",
+      "instruction": 1,
+      "images": ["owner-raised-hands", "bowing", "salam-right"],
+      "textSha256": "9d8fde258c8b799e3a598427466e874e85b90ab5823aec2c8ac47974fe23ebb7",
+      "sourceIds": ["ibnbaz:rain-prayer"],
+      "purpose": "Named opening, bowing and salam only; no claim the photograph is of an actual rain prayer or establishes extra counts.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-05",
+      "instruction": 1,
+      "images": ["prostration-side", "owner-standing"],
+      "textSha256": "49c3732583b359401c569c376ce3d53bd80dee5591841e008387dfb8c72e6688",
+      "sourceIds": ["bukhari:722", "ibnbaz:tilawah"],
+      "purpose": "Explicit prostration and return-to-standing action examples; text distinguishes recitation prostration from other forms.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-05",
+      "instruction": 2,
+      "images": ["prostration-side"],
+      "textSha256": "a515276d205c43c78e5b713dba8577c1dda115896fa56340a21f639e78b7de3d",
+      "sourceIds": ["bukhari:1077", "ibnbaz:tilawah"],
+      "purpose": "Explicit prostration and return-to-standing action examples; text distinguishes recitation prostration from other forms.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-06",
+      "instruction": 1,
+      "images": ["hands", "bowing"],
+      "textSha256": "371a4ce8e311a38a8e7ee3f914bdd0a39543ba29ef5da18fcf959af5d164b212",
+      "sourceIds": ["bukhari:6251", "bukhari:1117"],
+      "purpose": "Adult demonstration of named washing/bowing actions, or unoccupied private shower setting; no exposed body or required child model.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-06",
+      "instruction": 2,
+      "images": ["ghusl-private-setting"],
+      "textSha256": "717f3dc09d7bb596a0b16db8addc3fb20527a9687d5791ccb6f966fd3e7fde43",
+      "sourceIds": ["bukhari:282", "abudawud:495"],
+      "purpose": "Adult demonstration of named washing/bowing actions, or unoccupied private shower setting; no exposed body or required child model.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-07",
+      "instruction": 0,
+      "images": ["owner-standing"],
+      "textSha256": "13987b72946a73f7ab93b4e86b2e1107f85311a9f91bd1add6649d3307912fce",
+      "sourceIds": ["q1", "bukhari:6251"],
+      "purpose": "Standing-recitation context only; the complete text and verified recording/teacher govern learning and pronunciation.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-07",
+      "instruction": 1,
+      "images": ["owner-standing"],
+      "textSha256": "ef3e3b74388f565155273772c9a50443588c7a02d4090e836a1ab7d87bb52477",
+      "sourceIds": ["abudawud:832"],
+      "purpose": "Standing-recitation context only; the complete text and verified recording/teacher govern learning and pronunciation.",
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "A-08",
+      "instruction": 1,
+      "images": ["bowing", "prostration-side"],
+      "textSha256": "fffdc817c532ffaa5af753167593d3a910bc777aec64e55aa5a39a2231035a7c",
+      "sourceIds": ["muslim:498", "ibnbaz:covering"],
+      "purpose": "Shared bowing/prostration actions explicitly taught; male model does not replace covering guidance or imply different female postures.",
+      "independentTeachingAcceptance": false
+    }
+  ],
+  "unillustrated": [
+    {
+      "lessonId": "W-A",
+      "instruction": 0,
+      "textSha256": "75fd79911daddd5dd525a2bd865639b0a790cd6af7dc0934a3019baab4a03bce",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-A",
+      "instruction": 1,
+      "textSha256": "98c637d810364d6016248bb5bc314d5dc1028f89664fa2bac2e21143535670a8",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-B",
+      "instruction": 0,
+      "textSha256": "bd6bca963d5c1089e40818f40e61472bb643db0a4ba6f698f4104226866a4e81",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-B",
+      "instruction": 1,
+      "textSha256": "7c2a32e94fafb1cecc1e7c3308338a5e5febc04f6337fff27889e6bed56ee484",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-B",
+      "instruction": 2,
+      "textSha256": "911fa0f42fe859a0049b833b2ac2f68b6efbf0e262cae61b16650848d3cb5ea3",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-B",
+      "instruction": 3,
+      "textSha256": "4bd13c89a0afaacae7ebf3bbf064a9db866b99e8acdef57bec32dd1f47051970",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-C",
+      "instruction": 0,
+      "textSha256": "56c31464ae18ab351df8c34c86606b38d1fd890c5bc5a41515ccc7f88569ac65",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-C",
+      "instruction": 1,
+      "textSha256": "cd8ae3c704444f0b80a7027ce32af918e312e80f05fa6fdfafe5e058477cd459",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-D",
+      "instruction": 0,
+      "textSha256": "4a2cce07974ce26a4b348feb0ab8e7f0cf73e4aa37642adce3e0198e71d7a44b",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 0,
+      "textSha256": "823705b9b05c64e11aa35ffe6403ba1f4184aaad3d10d0176db42cec412a69a6",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-F",
+      "instruction": 2,
+      "textSha256": "8dfe2709812833369ca9696cf9d054246d85640d3e3386794d2fd81a45f624fd",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-G",
+      "instruction": 2,
+      "textSha256": "d5d9148339234d1d9c7ae7ccedbb9aa0484c7ddb64f1e3babc17eab3fac5017d",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-H",
+      "instruction": 0,
+      "textSha256": "a2e047352ed2f95a8540c2eeacacfbc935eb85f08a0df653c0171213d0a48412",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-H",
+      "instruction": 2,
+      "textSha256": "041aac797f09438f371fc085a6ede964a4015cc2b689cd18482400172ae003dd",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-I",
+      "instruction": 0,
+      "textSha256": "dee5c022cb81df53f1eb6f4bf17220830d390f6a544ee0257bdb93734054eed9",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-I",
+      "instruction": 2,
+      "textSha256": "b9ec7dc4778586c1b034a65f8ba8fbe5df7c8cb65997675272ea939c59bc85c8",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "W-I",
+      "instruction": 3,
+      "textSha256": "fb27bccbac5e265876993fc9e84b88db765e9d76f9a6e41d307c48b4ecd1c8a8",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-A",
+      "instruction": 1,
+      "textSha256": "de803371aa7b48834f6f50f70a99946541e7f19cc94ef66e9368dfe568b6e496",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-A",
+      "instruction": 2,
+      "textSha256": "bc8447f11029a2e9bfdb11d5df5175ed3edd2939cafaf969bc63720f6be4302a",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-A",
+      "instruction": 3,
+      "textSha256": "c7fee25d94a6f127f098db0a62b5e9eb8ebd951d82a53a0cbde48317ae2d6aed",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 0,
+      "textSha256": "00fa8e858fd6a03ebc7e72968be734d78d3b921e0694d78e7e2296d367f32604",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-D",
+      "instruction": 0,
+      "textSha256": "907afe5862b461da983c79a56ffafec2a51af51cc50ae4209f424c99f0d41cdd",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-D",
+      "instruction": 1,
+      "textSha256": "18beb1e43032401465a5b798e4107d0af72a1d573fbfd900687f4d6c4bb18bb2",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-H",
+      "instruction": 1,
+      "textSha256": "e91edf39f940fd99c3cc0d72bb3151f0edbf0828ab30a3e64a35472be002f28c",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-H",
+      "instruction": 2,
+      "textSha256": "151784d4bcd6a052c595b7b6e018cd18c3be980a1af2fd82c8427f88fc14b671",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-H",
+      "instruction": 3,
+      "textSha256": "f331de932a30ee218c01a0cfda0fd931e937e3edf325e816884803e49ce8c3e2",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-I",
+      "instruction": 0,
+      "textSha256": "076c2b801e31b9847fab5121061bcc152a593c3d1701b0c79f2e87304fffe9fc",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-I",
+      "instruction": 2,
+      "textSha256": "e39b48a39a4dfdf8486365f93958206b60ef6dd8c6a334c517db368a5a2f0683",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-I",
+      "instruction": 3,
+      "textSha256": "c7ffd6caaaa69cb6e181f7f1746bf3661aa1574d1d470b62c2bff80c53de4cbd",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-J",
+      "instruction": 1,
+      "textSha256": "b0eca9afc522655cfe138b53715688dc665b557fccb15402d142cfeb8181c35c",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-J",
+      "instruction": 2,
+      "textSha256": "c5978d2cc21fb16a2efd3d3cb439ad24d18e25d4d9869df29fece220afadda64",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-K",
+      "instruction": 0,
+      "textSha256": "b53ba43c137fb9eb462a25e8beb35868f629282160373692bec3756e53666b8d",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-K",
+      "instruction": 2,
+      "textSha256": "079aa12a5afae4ab6d0954f828e4560a8d3fab22cb3cd6a91ba79a16ef1ec5ef",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "P-K",
+      "instruction": 3,
+      "textSha256": "0109f74ecd1bd28da833362af5b045e2347a12a62d61bcaa8bad546ca33d1f24",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-A",
+      "instruction": 0,
+      "textSha256": "1bf6168c50f2e1d27d8ce6c6b89cd5f5de1e8b327f2722187e8e9911243b86aa",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-A",
+      "instruction": 3,
+      "textSha256": "cf39ffb5c6cd5bced199d7075e15b8cad1b065bebf8393bbdf2fb60e68ce7360",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 0,
+      "textSha256": "de99fa400419414683ff88724244a1594fbedcaeffa285ff362c49a6db5d2e4c",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-B",
+      "instruction": 3,
+      "textSha256": "b3ffafbd9ac53c0ca616f390d868d8d4c7e30ad4d8a241b8c52d2e22482b3ee4",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 3,
+      "textSha256": "9fbfa5febcdc38bd6910e9e9031d2d50df724fbc26d9ee35a803b79b15ecfc83",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 4,
+      "textSha256": "1aee67bd6c85cbc6bae39b06af4712c24c5df2a77069cf54ea8623f9308e6a02",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 0,
+      "textSha256": "fc10ef0db5c7f900082f764a3867397bef8e3c78bcb22a076715ea1913c7e970",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-D",
+      "instruction": 3,
+      "textSha256": "c2714b83e0bf79410f8b162e3674d5bcbc0670676f9ed7e7a3af78b690814b09",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-E",
+      "instruction": 1,
+      "textSha256": "9e2e422ebe071a5746c7508adfafee5d8626c8d4ad69d51533d0800d6fc93d08",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "S-E",
+      "instruction": 2,
+      "textSha256": "7905a3b2121d06cfb4f5897adf113831c54947084d9bb467b42fc21960b968c8",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-01",
+      "instruction": 0,
+      "textSha256": "9478194608cc44bbd506044e14a96538a96d44eb7dbdf7713503d00ef3e90c33",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-01",
+      "instruction": 2,
+      "textSha256": "c48743b5d94e825b9355b039a50476710af2bf0db59f9a6f35c282c05a165741",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-02",
+      "instruction": 0,
+      "textSha256": "743cd464489cc548768410a6726bbabc7eb1f9d7fda64d3542230bf4a8de3105",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-02",
+      "instruction": 1,
+      "textSha256": "1eea58b48962c566521bb2811b0c85218f2ecef367cec29374d8601c72599d9e",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-03",
+      "instruction": 0,
+      "textSha256": "c05cbd7452f1ab8abdb5ed8ea7f9599553ecfb6730aa6b34b6f94be9d0aff2a1",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-03",
+      "instruction": 1,
+      "textSha256": "111d22f7d60d7175c62e62eeec13f8b5e0310efd63bb6386a59d046ada54729e",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-03",
+      "instruction": 2,
+      "textSha256": "c949c9846ec22a968ecdc1dfda7645934d709996ade1e9ed3b155a666f5138ca",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-04",
+      "instruction": 0,
+      "textSha256": "bee6383f80869a0792be5514e5738f562c16722b20af0175ba57b7d65de2b8d6",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-04",
+      "instruction": 2,
+      "textSha256": "32b0956ee857c08b6871dc8516fa10309344b734a8c3887f86a892cc00020bb6",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-05",
+      "instruction": 0,
+      "textSha256": "c821c5ef439e7270fcaf96da75f9a1c6721b338107ef175823bfb2f464e8ae67",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-06",
+      "instruction": 0,
+      "textSha256": "29bcba4c74db7ef64e2529d6497ba0211497422438983e8af6ff3489226c2f96",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-07",
+      "instruction": 2,
+      "textSha256": "188bb5bcc66b52afcb120af18a44e67cf93d74e96484a32396e61c1bbec62470",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-08",
+      "instruction": 2,
+      "textSha256": "d4909a3b67c33c565f17e97459c7768c5a2decfe942d48a46a3d41829e64b78a",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-09",
+      "instruction": 0,
+      "textSha256": "c22b1459e2862a012a0d7cc08f8281b4e942a55711f62a5475fc89f178fe1fa7",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-09",
+      "instruction": 1,
+      "textSha256": "b259f854844ef60330f97b65f712680b4680921b5e1005deb82d65e45365d7e0",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    },
+    {
+      "lessonId": "A-09",
+      "instruction": 2,
+      "textSha256": "9610327ec3b26d0ccef7d05ddd4592045a1964a1861ff9d70fe60c0b0521ddee",
+      "reason": "No supplied selected photograph directly illustrates this instruction without inferring a condition, timing, eligibility, diagnosis or unseen action. Preserve full text and native map; do not add decorative or misleading imagery."
+    }
+  ],
+  "assetPolicy": "Reuse exact previously selected verified assets, no new image bytes, mirrors, crops or uploads."
+}

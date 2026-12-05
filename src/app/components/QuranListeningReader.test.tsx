@@ -98,15 +98,15 @@ describe("read-only listening controls", () => {
     expect(screen.queryByRole("button", { name: "Listening options" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Follow recitation" })).toBeNull();
     rerender(show(host));
-    const words = screen.getByRole("button", { name: "Highlight words" });
+    const words = screen.getByRole("switch", { name: "Highlight words" });
     expect(host).toContainElement(words);
     expect(container.querySelector('[data-testid="quran-listening-preferences"]')).toBeNull();
     fireEvent.click(words);
-    expect(words).toHaveAttribute("aria-pressed", "false");
+    expect(words).toHaveAttribute("aria-checked", "false");
     rerender(show(null));
     expect(host).toBeEmptyDOMElement();
     rerender(show(host));
-    expect(screen.getByRole("button", { name: "Highlight words" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("switch", { name: "Highlight words" })).toHaveAttribute("aria-checked", "false");
     unmount();
     expect(host).toBeEmptyDOMElement();
     host.remove();
@@ -199,19 +199,19 @@ describe("read-only listening controls", () => {
       </div>
     );
     const { container, rerender } = render(show(0.5));
-    const follow = screen.getByRole("button", { name: "Follow recitation" });
-    expect(follow).toHaveAttribute("aria-pressed", "true");
+    const follow = screen.getByRole("switch", { name: "Follow recitation" });
+    expect(follow).toHaveAttribute("aria-checked", "true");
     follow.focus();
     rerender(show(3));
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     expect(follow).toHaveFocus();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
-    expect(follow).toHaveAttribute("aria-pressed", "false");
+    expect(follow).toHaveAttribute("aria-checked", "false");
     expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
     fireEvent.click(follow);
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     fireEvent.wheel(container.querySelector(".audio-expanded-text")!);
-    expect(follow).toHaveAttribute("aria-pressed", "false");
+    expect(follow).toHaveAttribute("aria-checked", "false");
   });
   it("retains an English browsed page across translation gestures and playback updates until following resumes", () => {
     vi.mocked(timings.resolveQuranTiming).mockReturnValue(annotation);
@@ -221,29 +221,29 @@ describe("read-only listening controls", () => {
       </div>
     );
     const { container, rerender } = render(show(3));
-    const follow = screen.getByRole("button", { name: "Follow recitation" });
+    const follow = screen.getByRole("switch", { name: "Follow recitation" });
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
     fireEvent.pointerDown(screen.getByTestId("quran-page-translation").querySelector("[role=region]")!);
     rerender(show(4));
     expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
-    expect(follow).toHaveAttribute("aria-pressed", "false");
+    expect(follow).toHaveAttribute("aria-checked", "false");
     fireEvent.click(follow);
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "ArrowUp" });
-    expect(follow).toHaveAttribute("aria-pressed", "true");
+    expect(follow).toHaveAttribute("aria-checked", "true");
     fireEvent.keyDown(container.querySelector(".audio-expanded-text")!, { key: "PageUp" });
-    expect(follow).toHaveAttribute("aria-pressed", "false");
+    expect(follow).toHaveAttribute("aria-checked", "false");
     fireEvent.click(follow);
     fireEvent.wheel(container.querySelector(".audio-expanded-text")!);
-    expect(follow).toHaveAttribute("aria-pressed", "false");
+    expect(follow).toHaveAttribute("aria-checked", "false");
   });
   it("makes word emphasis optional and clears it after a recording loses approved alignment", () => {
     vi.mocked(timings.resolveQuranTiming).mockReturnValue(annotation);
     const { container, rerender } = render(
       <QuranListeningReader entry={entry} segment={null} currentTime={1} language="en" />,
     );
-    const words = screen.getByRole("button", { name: "Highlight words" });
-    expect(words).toHaveAttribute("aria-pressed", "true");
+    const words = screen.getByRole("switch", { name: "Highlight words" });
+    expect(words).toHaveAttribute("aria-checked", "true");
     expect(container.querySelector('[data-playback-word="true"]')).not.toBeNull();
     fireEvent.click(words);
     expect(container.querySelector('[data-playback-word="true"]')).toBeNull();

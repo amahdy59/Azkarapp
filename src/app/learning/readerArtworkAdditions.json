@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "images": {
+    "prostration-feet-detail": {
+      "path": "d0e1ada0f04f7746604df25db314b8bb027ac5a8ec042c05ba769fd2b0e35a45.webp",
+      "sha256": "d0e1ada0f04f7746604df25db314b8bb027ac5a8ec042c05ba769fd2b0e35a45",
+      "bytes": 137090,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل القدمين وأصابع القدمين الملامسة للبِساط في السجود.",
+        "en": "Close view of the feet and toe contact with the prayer rug during prostration."
+      },
+      "detail": {
+        "ar": "هذه صورة لتفصيل القدمين فقط؛ اقرأ الخطوة الكاملة لبقية مواضع السجود والاستطاعة، ولا تقِس صحة الصلاة بصورة.",
+        "en": "This view shows the feet only. Read the complete instruction for the other contacts and ability conditions; a photograph does not assess prayer."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "sitting-feet-detail": {
+      "path": "a2cc342df7fbaa7d8c2376072fd9633b09507fa985d7c550f939b144df312f8c.webp",
+      "sha256": "a2cc342df7fbaa7d8c2376072fd9633b09507fa985d7c550f939b144df312f8c",
+      "bytes": 70290,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل قدم تحت الجالس والقدم الأخرى قائمة؛ الجزء العلوي من الجلسة خارج الإطار.",
+        "en": "A sitting-foot detail with one foot beneath the seated person and the other upright; the upper posture is outside the frame."
+      },
+      "detail": {
+        "ar": "تفصيل مساعد للقدمين في الجلوس، وليس صورة كاملة لهيئة التشهد أو التورك. تبقى هيئة الجلسة موضحة في النص والمصادر.",
+        "en": "A supporting view of the feet while sitting, not a complete tashahhud or tawarruk demonstration. The full sitting and its qualifications remain in the instruction and sources."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "tashahhud-pointing": {
+      "path": "b301e969d84d35fda171a53a4dbd697609aefced6c70847112dc90f87c136198.webp",
+      "sha256": "b301e969d84d35fda171a53a4dbd697609aefced6c70847112dc90f87c136198",
+      "bytes": 160538,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "تفصيل يد على الفخذ والسبابة ممدودة للإشارة في التشهد.",
+        "en": "Close view of a hand resting on the thigh with the index finger extended for tashahhud."
+      },
+      "detail": {
+        "ar": "توضح الصورة الإشارة بالسبابة ووضع اليد على الفخذ فقط؛ لا تثبت هيئة محددة لاتصال الإبهام بالوسطى أو حركة الإصبع.",
+        "en": "This view illustrates pointing and hand placement on the thigh only; it does not establish a particular thumb–middle-finger contact or finger movement."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    },
+    "head-return": {
+      "path": "9c5c79857595b679c23071aa6dec7674fd1382abce36feb98ec1fd69360c43d0.webp",
+      "sha256": "9c5c79857595b679c23071aa6dec7674fd1382abce36feb98ec1fd69360c43d0",
+      "bytes": 59294,
+      "mime": "image/webp",
+      "width": 1376,
+      "height": 768,
+      "alt": {
+        "ar": "اليدان عند مقدمة الرأس في صورة غير معنونة ضمن شرح مسح الرأس.",
+        "en": "Both hands at the front of the head in an unlabelled head-wiping still."
+      },
+      "detail": {
+        "ar": "صورة عند مقدمة الرأس ضمن المسح؛ الصورة الثابتة لا تثبت اتجاه الحركة أو اكتمالها. اقرأ الخطوة الكاملة، فهذه ليست إعادة مستقلة للمسح.",
+        "en": "One still at the front of the head during the wipe. It does not prove movement direction or completion; read the full instruction. This is not an additional repetition of wiping."
+      },
+      "focus": {
+        "x": 50,
+        "y": 50,
+        "scale": 1.4
+      }
+    }
+  },
+  "stages": {
+    "w08": ["head-start", "head-back", "head-return"],
+    "p07": ["prostration-side", "prostration-rear", "prostration-feet-detail"],
+    "p08": ["between-prostrations", "sitting-feet-detail"],
+    "p09": ["prostration-side", "prostration-rear", "prostration-feet-detail"],
+    "p11": ["sitting-feet-detail", "tashahhud-pointing"]
+  },
+  "lessons": {
+    "W-00": {
+      "2": ["head-start", "head-back", "head-return", "ears", "ears-detail"]
+    },
+    "P-00": {
+      "3": ["prostration-side", "prostration-rear", "prostration-feet-detail"],
+      "4": ["between-prostrations", "sitting-feet-detail", "prostration-side", "prostration-feet-detail"],
+      "6": ["sitting-feet-detail", "tashahhud-pointing"]
+    },
+    "P-C": {
+      "1": ["sitting-feet-detail"]
+    },
+    "P-L": {
+      "2": ["tashahhud-pointing"]
+    }
+  }
+}

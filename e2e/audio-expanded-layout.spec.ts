@@ -127,8 +127,11 @@ for (const scenario of listeningScenarios) {
       expect(compact.collision).toBe(false);
       expect(compact.direction).toBe(arabic ? "rtl" : "ltr");
       expect(compact.closeAtStart).toBe(!arabic);
-      if ("textScale" in scenario) expect(compact.transportBelow).toBe(true);
-      else expect(compact.transportAtEnd).toBe(!arabic);
+      const wideDock = await player.evaluate(
+        (node) => node.clientWidth >= 48 * parseFloat(getComputedStyle(document.documentElement).fontSize),
+      );
+      if (wideDock) expect(compact.transportAtEnd).toBe(!arabic);
+      else expect(compact.transportBelow).toBe(true);
       expect(compact.overflow).toBeLessThanOrEqual(1);
       const seek = player.getByRole("slider", { name: arabic ? "تقديم أو تأخير الصوت" : "Seek audio" });
       await expect(seek).toBeVisible();
@@ -149,7 +152,7 @@ for (const scenario of listeningScenarios) {
         .analyze();
       expect(scan.violations).toEqual([]);
     }
-    const expand = player.getByRole("button", { name: arabic ? "توسيع المشغل" : "Expand player", exact: true });
+    const expand = player.getByTestId("reader-audio-expand");
     await expand.focus();
     await page.keyboard.press("Enter");
     await expect(player).toHaveAttribute("data-variant", "expanded");
@@ -254,7 +257,7 @@ for (const scenario of listeningScenarios) {
     expect(await autoLabel.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
     const optionGeometry = await autoPlay.evaluate((node) => {
       const bounds = node.getBoundingClientRect(),
-        check = node.querySelector(".audio-option-check")!.getBoundingClientRect();
+        check = node.querySelector(".settings-toggle-track")!.getBoundingClientRect();
       return {
         width: bounds.width,
         height: bounds.height,
@@ -380,7 +383,7 @@ for (const scenario of listeningScenarios) {
     page,
   }, testInfo) => {
     const { arabic, player, canvas } = await openListeningScenario(page, scenario);
-    await player.getByRole("button", { name: arabic ? "توسيع المشغل" : "Expand player", exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(player).toHaveAttribute("data-variant", "expanded");
     const reading = player.getByRole("region", { name: arabic ? "جارٍ التشغيل" : "Now playing" });
     const optionsTrigger = player.getByRole("button", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true });
@@ -433,19 +436,15 @@ for (const scenario of listeningScenarios) {
       });
     }
     expect((await reading.boundingBox())!.height).toBeGreaterThanOrEqual(90);
-    // Fitting content belongs at the center of the reading canvas. Overflow
-    // must instead start at the top, with both ends reachable by scrolling.
+    // Approved short-passage rhythm starts below metadata; both ends of
+    // overflowing content must still be reachable by independent scrolling.
     const alignment = await reading.evaluate((el) => {
       const region = el.getBoundingClientRect();
       const content = el.querySelector('[data-testid="reading-text-transition"]')!.getBoundingClientRect();
       const style = getComputedStyle(el);
       const paddingTop = parseFloat(style.paddingTop);
       const paddingBottom = parseFloat(style.paddingBottom);
-      const available = el.clientHeight - paddingTop - paddingBottom;
-      const fits = content.height <= available;
-      const verticalError = fits
-        ? Math.abs(content.y + content.height / 2 - (region.y + (el.clientHeight + paddingTop - paddingBottom) / 2))
-        : Math.abs(content.top - region.top - paddingTop);
+      const verticalError = Math.abs(content.top - region.top - paddingTop);
       const horizontalError = Math.abs(content.x + content.width / 2 - (region.x + region.width / 2));
       el.scrollTop = el.scrollHeight;
       const end = el.querySelector('[data-testid="reading-text-transition"]')!.getBoundingClientRect();
@@ -530,9 +529,7 @@ for (const scenario of listeningScenarios) {
     }
     await page.keyboard.press("Escape");
     await expect(player).toHaveAttribute("data-variant", "compact");
-    await expect(
-      player.getByRole("button", { name: arabic ? "توسيع المشغل" : "Expand player", exact: true }),
-    ).toBeFocused();
+    await expect(player.getByTestId("reader-audio-expand")).toBeFocused();
     await expect(canvas.locator("[inert]")).toHaveCount(0);
     await expect(page.locator("[data-audio-covered]")).toHaveCount(0);
   });
@@ -572,7 +569,7 @@ for (const appearance of [
     }, appearance);
     await page.goto("/#/azkar/evening/1");
     await page.getByTestId("reader-audio-dock-button").click();
-    await page.getByRole("button", { name: "توسيع المشغل", exact: true }).click();
+    await page.getByTestId("reader-audio-expand").click();
     await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${appearance.theme}`));
     const header = page.locator(".audio-expanded-header");
     await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");

@@ -1519,7 +1519,14 @@ function AppContent({
     if (saved) setPersistenceNoticeDismissed(false);
   }, []);
   const handleSavePending = useCallback(() => setLocalSaveStatus("pending"), []);
-  useAppStatePersistence(appStateSnapshot, handlePersistenceResult, handleSavePending);
+  const applyOtherTabState = useCallback(
+    (state: AppStateSnapshot) => {
+      applyStateSnapshot(state);
+      setCounterResetVersion((version) => version + 1);
+    },
+    [applyStateSnapshot],
+  );
+  useAppStatePersistence(appStateSnapshot, handlePersistenceResult, handleSavePending, applyOtherTabState);
   /**
    * The Mushaf is a reading surface, not a screen with a menu bar.
    *
@@ -2622,6 +2629,14 @@ function AppContent({
                   audioController={audioController}
                   mushafTextScale={mushafTextScale}
                   mushafBookmarks={mushafBookmarks}
+                  mushafVerseBookmarks={mushafVerseBookmarks}
+                  onToggleMushafVerseBookmark={(verseKey, page) =>
+                    setMushafVerseBookmarks((previous) =>
+                      previous.some((bookmark) => bookmark.verseKey === verseKey)
+                        ? previous.filter((bookmark) => bookmark.verseKey !== verseKey)
+                        : [...previous, { verseKey, page }],
+                    )
+                  }
                   surahReadingPages={surahReadingPages}
                   onSurahPageChange={rememberSurahPage}
                   partialZikrCounts={partialZikrCounts}

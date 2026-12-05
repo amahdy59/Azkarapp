@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Children, useState, type ReactNode } from "react";
 import { learningT } from "../i18n/learning";
 import { Modal, SheetHeader } from "./ResponsiveSheet";
 import { Button } from "./ui/button";
@@ -10,12 +10,14 @@ import type { AppLanguage } from "../types";
 export function LearningSourceNotes({
   notes,
   language,
+  children,
 }: {
   notes: readonly LearningSourceNote[];
   language: AppLanguage;
+  children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  if (!notes.length) return null;
+  if (!notes.length && !Children.count(Children.toArray(children))) return null;
   return (
     <>
       <Button
@@ -73,6 +75,7 @@ export function LearningSourceNotes({
               </ul>
             </section>
           ))}
+          {children}
         </aside>
       </Modal>
     </>

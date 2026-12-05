@@ -7,6 +7,61 @@ const sourceEnglish = JSON.parse(
   fs.readFileSync("docs/learning/source-editions/english-source-export-manifest.json", "utf8"),
 );
 
+for (const viewport of [
+  { width: 320, height: 900, themeMode: "light", enlarged: true },
+  { width: 390, height: 844, themeMode: "dark", enlarged: false },
+  { width: 768, height: 1024, themeMode: "navy", enlarged: false },
+  { width: 1440, height: 1000, themeMode: "light", enlarged: false },
+]) {
+  test(`@cross-browser completed book review preserves full readings at ${viewport.width}`, async ({ page }, info) => {
+    await page.setViewportSize(viewport);
+    await page.route(/\/__browser-test-api(?:\/|\?|$)/, (route) => route.abort());
+    await page.addInitScript((themeMode) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({ settings: { language: "en", themeMode, appMaterial: "glass", reduceMotion: true } }),
+      );
+    }, viewport.themeMode);
+    const content = page.getByTestId("learning-content");
+    await page.goto("/#/learn/al-mukhtar/p-62?lang=en");
+    await expect(content).toHaveAttribute("lang", "en");
+    for (const clause of [
+      "face the Qibla on Safa",
+      "There is no deity except Allah alone, without partner.",
+      "He fulfilled His promise, supported His servant and defeated the confederates alone.",
+      "Then supplicate as you wish, raising your hands.",
+      "Repeat this remembrance three times, making supplication between the repetitions",
+    ])
+      await expect(content).toContainText(clause);
+    await expect(content).not.toContainText("without a supplication");
+    if (viewport.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+    await page.evaluate(() => document.fonts.ready);
+    expect(await content.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: info.outputPath(`safa-complete-${viewport.width}.png`), scale: "css" });
+    for (const language of ["ar", "en"]) {
+      await page.goto(`/#/learn/al-wird-an-nabawi/p-32?lang=${language}`);
+      await expect(content).toHaveAttribute("lang", language);
+      await expect(content).toContainText(language === "ar" ? "ويقترح المصنف" : "the compiler recommends");
+      await expect(content).toContainText(language === "ar" ? "مائة مرة" : "a hundred times");
+      await page.goto(`/#/learn/al-wird-an-nabawi/p-96?lang=${language}`);
+      await expect(content).toContainText(
+        language === "ar" ? "البخاري ٦٣٢٩ بهذا العدد" : "Sahih al-Bukhari 6329; this tenfold wording",
+      );
+      await page.goto(`/#/learn/al-wird-an-nabawi/p-130?lang=${language}`);
+      await expect(content).toContainText(language === "ar" ? "العلل لابن أبي حاتم ٤٧٢" : "Al-Ilal, question 472");
+      await expect(content).toContainText(
+        language === "ar" ? "يزيد بن عبد الله بن ركانة" : "Yazid ibn Abd Allah ibn Rukanah",
+      );
+      expect(await content.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    expect((await new AxeBuilder({ page }).include('[data-testid="learning-content"]').analyze()).violations).toEqual(
+      [],
+    );
+    await page.screenshot({ path: info.outputPath(`wird-critical-assessments-${viewport.width}.png`), scale: "css" });
+  });
+}
+
 test("@cross-browser Umrah delegation assessments and travel quotation stay distinct", async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.addInitScript(() => {
@@ -49,7 +104,7 @@ test("@cross-browser Wird callouts stay beside their readings at enlarged narrow
   });
   const content = page.getByTestId("learning-content");
   for (const sample of [
-    { number: 32, callout: "فِي الْيَوْمِ مِائَةَ مَرَّةٍ", next: "فَالْوِرْدُ النَّبَوِيُّ" },
+    { number: 32, callout: "فِي الْيَوْمِ مِائَةَ مَرَّةٍ", next: "لَيُغَانُ" },
     { number: 37, callout: "مَنْ قَرَأَهُمَا فِي لَيْلَةٍ كَفَتَاهُ", next: "إِصْرًا" },
     { number: 125, callout: "كَبَّرَ ثَلَاثًا", next: "قَالَ ابْنُ جُرَيْجٍ" },
   ]) {
@@ -86,7 +141,8 @@ test("@cross-browser Wird source routes, grading and quotation endings agree acr
   await expect(content).toContainText("دون تفصيل النصف وثلاثة الأرباع");
   await page.goto("/#/learn/al-wird-an-nabawi/p-23?lang=ar");
   await expect(content).toContainText("بهذا اللفظ");
-  await expect(content).toContainText("ويظل تحقيق هذا العزو منفصلًا");
+  await expect(content).toContainText("الضياء في المختارة ١٢٨");
+  await expect(content).toContainText("لا يدل الإدراج على اتفاق النقاد");
   await page.goto("/#/learn/al-wird-an-nabawi/p-115?lang=ar");
   await expect(content).toContainText("عُرْوَةَ عَنْهَا رَضِيَ اللَّهُ عَنْهَا");
   await expect(content).not.toContainText("عَنْهَا ﷺ");
@@ -98,7 +154,8 @@ test("@cross-browser Wird source routes, grading and quotation endings agree acr
   await expect(content).toContainText("Al-Albani grades its chain weak");
   await expect(content).toContainText("without specifying the half and three-quarter rewards");
   await page.goto("/#/learn/al-wird-an-nabawi/p-23?lang=en");
-  await expect(content).toContainText("verification of that attribution remains separate");
+  await expect(content).toContainText("continuous numbering 4001");
+  await expect(content).toContainText("Inclusion does not establish agreement among critics");
   await expect(content.locator('a[href="https://sunnah.com/abudawud:5073"]')).toHaveCount(1);
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
@@ -281,6 +338,7 @@ for (const sample of [
     expect(records[`${sample.id}:en`].bookmarks).toEqual([`p-${sample.page}`]);
     await page.getByRole("button", { name: "Reading options", exact: true }).click();
     const dialog = page.getByRole("dialog");
+    await dialog.getByTestId("learning-file-tools").locator("summary").click();
     for (const appearance of ["light", "dark", "navy"]) {
       await dialog.getByRole("radio", { name: appearance, exact: false }).check();
       const waiting = page.waitForEvent("download");

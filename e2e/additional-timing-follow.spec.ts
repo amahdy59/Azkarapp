@@ -72,7 +72,7 @@ test("@cross-browser additional exact-file estimates load on demand, keep gaps a
   expect(timingRequests).toHaveLength(0);
   await page.getByTestId("reader-audio-dock-button").click();
   const player = page.getByRole("region", { name: "Audio player", exact: true });
-  await player.getByRole("button", { name: "Expand player", exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   const trigger = player.getByRole("button", { name: "Audio options", exact: true });
   await trigger.click();
   const options = page.getByRole("dialog", { name: "Audio options", exact: true });
@@ -87,7 +87,7 @@ test("@cross-browser additional exact-file estimates load on demand, keep gaps a
   ).toBe(record.s);
   const readingOptions = options.locator(".audio-reading-options");
   await revealAudioReadingOptions(page);
-  await expect(readingOptions.getByRole("button", { name: "Estimated word highlights", exact: true })).toBeVisible();
+  await expect(readingOptions.getByRole("switch", { name: "Highlight words", exact: true })).toBeVisible();
   expect(timingRequests).toHaveLength(1);
   expect(timingRequests[0]).toContain(partition.sha256);
   await page.keyboard.press("Escape");

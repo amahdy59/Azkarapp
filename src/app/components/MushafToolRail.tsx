@@ -86,10 +86,10 @@ export const MUSHAF_RAIL_WIDTH = { regular: 72, compact: 60 } as const;
 
 /** Rail controls share one anatomy; only the label's size steps down. */
 const RAIL_CELL =
-  "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
+  "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-0 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
 /** Arabic ink reaches well past a 1.15 line box, so a clamped caption would
  *  crop its own descenders. */
-const RAIL_LABEL = "line-clamp-2 max-w-full text-center text-micro font-extrabold leading-[1.6]";
+const RAIL_LABEL = "max-w-full whitespace-normal break-words text-center text-micro font-extrabold leading-[1.6]";
 
 function RailButton({ action, highlight }: { action: MushafToolRailAction; highlight?: boolean }) {
   const isToggle = action.pressed !== undefined;

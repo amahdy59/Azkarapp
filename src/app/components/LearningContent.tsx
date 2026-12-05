@@ -5,6 +5,9 @@ import { LearningDiagram } from "./LearningDiagram";
 import { BookSectionOrnament } from "./BookSectionOrnament";
 import { BookCoverBackground } from "./BookCoverBackground";
 import { planReadingCallouts } from "../learning/readingCallouts";
+import { splitInlineReference, type LearningEndnote } from "../learning/readingEndnotes";
+import { learningT } from "../i18n/learning";
+import type { AppLanguage } from "../types";
 import reviewStyles from "./umrah-learning.css?inline";
 /** Renders validated publication data as native, selectable HTML. */
 export function LearningContent({
@@ -13,18 +16,60 @@ export function LearningContent({
   linkFor,
   onNavigate,
   coverBookId,
+  includeStyles = true,
+  endnotes,
+  language = "en",
+  onEndnote,
+  repeatedItemLabels,
 }: {
   nodes: LearningNode[];
   images: Record<string, string>;
   linkFor: (unitId: string) => string;
   onNavigate: (unitId: string) => void;
   coverBookId?: string;
+  includeStyles?: boolean;
+  endnotes?: { omitted: ReadonlySet<LearningNode>; after: ReadonlyMap<LearningNode, LearningEndnote[]> };
+  language?: AppLanguage;
+  onEndnote?: (number: number) => void;
+  repeatedItemLabels?: ReadonlySet<LearningNode>;
 }) {
   const callouts = planReadingCallouts(nodes);
   const moved = new Set(callouts.map(({ note }) => note));
+  const embedsMarker = (node: LearningNode) =>
+    typeof node !== "string" && !["ol", "ul", "dl", "table", "thead", "tbody", "tfoot", "tr", "a"].includes(node.tag);
+  const renderMarker = (node: LearningNode, key?: string) => {
+    const notes = endnotes?.after.get(node);
+    return notes?.length ? (
+      <button
+        key={key}
+        type="button"
+        className="learn-endnote-marker"
+        data-endnote={notes[0]!.number}
+        aria-label={learningT(language, "sourceNoteNumber", { number: notes.map((note) => note.number).join(", ") })}
+        onClick={() => onEndnote?.(notes[0]!.number)}
+      >
+        <sup>{notes.map((note) => note.number).join(", ")}</sup>
+      </button>
+    ) : null;
+  };
   const render = (node: LearningNode, key: number | string): ReactNode => {
-    if (typeof node === "string") return node;
-    const children = renderGroup(node.children);
+    if (typeof node === "string") {
+      const parts = splitInlineReference(node);
+      return parts.reference ? (
+        <span key={key}>
+          {parts.text}
+          <small className="learn-inline-reference">{parts.reference}</small>
+        </span>
+      ) : (
+        node
+      );
+    }
+    const children = (
+      <>
+        {renderGroup(node.children)}
+        {embedsMarker(node) && renderMarker(node)}
+      </>
+    );
     const className = node.className ? `learn-${node.className}` : undefined;
     if (node.tag === "diagram")
       return (
@@ -71,6 +116,7 @@ export function LearningContent({
         lang: node.lang,
         dir: node.dir,
         scope: node.scope,
+        hidden: repeatedItemLabels?.has(node) || undefined,
         ...(node.tag === "ol" && node.className === "steps" ? { role: "list" } : {}),
       },
       node.tag === "br" ? undefined : node.tag === "h2" ? (
@@ -86,17 +132,18 @@ export function LearningContent({
   };
   const renderGroup = (group: LearningNode[]): ReactNode[] =>
     group.flatMap((node, key) => {
-      if (typeof node !== "string" && moved.has(node)) return [];
+      if (endnotes?.omitted.has(node) || (typeof node !== "string" && moved.has(node))) return [];
       const adjacent = callouts.filter(({ anchor }) => anchor === node);
       return [
         ...adjacent.filter(({ before }) => before).map(({ note }, index) => render(note, `before-${key}-${index}`)),
         render(node, key),
+        ...(!embedsMarker(node) ? [renderMarker(node, `endnote-${key}`)] : []),
         ...adjacent.filter(({ before }) => !before).map(({ note }, index) => render(note, `after-${key}-${index}`)),
       ];
     });
   return (
     <>
-      <style>{reviewStyles}</style>
+      {includeStyles && <style>{reviewStyles}</style>}
       {coverBookId ? (
         <BookCoverBackground bookId={coverBookId}>{renderGroup(nodes)}</BookCoverBackground>
       ) : (

@@ -27,8 +27,8 @@ for (const variant of [
     await page.evaluate(() => document.fonts.ready);
     const previous = page.locator(".learn-turn-previous");
     const next = page.locator(".learn-turn-next");
-    await expect(previous.locator("span")).toBeVisible();
-    await expect(next.locator("span")).toBeVisible();
+    await expect(previous).toHaveAccessibleName(ar ? "المقطع السابق" : "Previous section");
+    await expect(next).toHaveAccessibleName(ar ? "المقطع التالي" : "Next section");
     const appearance = (button: Locator) =>
       button.evaluate((element) => {
         const style = getComputedStyle(element),
@@ -43,14 +43,18 @@ for (const variant of [
         };
       });
     expect(await appearance(previous)).toEqual(await appearance(next));
-    expect(await previous.locator("span").evaluate((element) => element.getBoundingClientRect().width)).toBeGreaterThan(
-      20,
-    );
+    const labelWidth = await previous.locator("span").evaluate((element) => element.getBoundingClientRect().width);
+    if (variant.width > 640) expect(labelWidth).toBeGreaterThan(20);
+    else {
+      expect(labelWidth).toBe(1);
+      expect((await previous.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+      expect((await next.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    }
     expect(await reader.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     const before = await page.locator(".learn-reading-scroll").boundingBox();
     expect(before!.height).toBeGreaterThan(variant.height * 0.35);
     await expect(reader.locator("header")).toHaveCount(1);
-    await expect(reader.locator("header button")).toHaveCount(3);
+    await expect(reader.locator("header button")).toHaveCount(variant.width >= 1200 ? 2 : 3);
     await expect(reader.locator("header")).not.toContainText(ar ? "الفهرس" : "Contents");
     await expect(reader.locator(".learn-sidebar-heading, .learn-section-tools, .learn-reader-toolbar")).toHaveCount(0);
     await expect(reader.locator(".learn-reading-scroll").getByRole("button", { name: /Bookmark|علامة/ })).toHaveCount(
@@ -117,11 +121,14 @@ for (const variant of [
       await distant.click();
       await expect(selected).toHaveAttribute("href", target!);
       const contents = reader.locator(".learn-contents-toggle");
+      await expect(sidebar.locator(".learn-contents-toggle")).toHaveCount(1);
+      await expect(reader.locator("header .learn-contents-toggle")).toHaveCount(0);
       await expect(contents).toHaveAccessibleName(ar ? "طي الفهرس" : "Collapse contents");
       await contents.click();
       await expect(contents).toBeFocused();
       await expect(contents).toHaveAttribute("aria-expanded", "false");
       await expect(contents).toHaveAccessibleName(ar ? "توسيع الفهرس" : "Expand contents");
+      await expect(page.locator("#learning-contents-panel")).toBeHidden();
       await contents.click();
       await expect(sidebar).toBeVisible();
       await expect(selected).toHaveAttribute("href", target!);

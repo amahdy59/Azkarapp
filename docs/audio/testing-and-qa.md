@@ -1,3 +1,7 @@
+## Current audio review checks — 2026-12-03
+
+Exercise `audio-experience-improvements.spec.ts` for the approved title/options split, equal transport targets, title/primary centre alignment, 320×568/200% text, one timeline, default/optional high-visibility cues with unchanged text/dimensions, ordinary-Mushaf appearance after collapse, Forced Colors, active speed/sleep summary and offline Next recovery without expansion. Existing compact, expanded-layout, continuity, stream, exact-track synchronization, provider/native and temporary-counter suites remain. Binary word/repeat/follow controls now use switch/aria-checked semantics; their previous pressed-button locators are superseded, not removed. Timing estimates remain explicit in on-demand details and screen-reader status, rather than repeated in the switch label. Separate concurrent test output directories and build snapshots, and record real rendered screenshots rather than generated concepts.
+
 # Audio testing and QA
 
 At narrow player widths and enlarged text, the seek range occupies a full row below timestamps and recovery controls. Verify both RTL/LTR, long Quran durations, keyboard seeking, queue dismissal/focus recovery and a range width greater than 44px. The existing `audio-track-sync` transport matrix retains these assertions and captures the narrow timeline. Concurrent local browser runs must reserve distinct `E2E_PORT` values; the browser server now keeps a separate `output/browser-build-<port>` snapshot so one build cannot delete another active run's chunks.

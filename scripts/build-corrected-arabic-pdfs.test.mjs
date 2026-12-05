@@ -24,6 +24,16 @@ describe("Arabic PDF and digital-reader correction parity", () => {
     const clean = publicationReadingText(text);
     expect(publicationReadingRuns(clean).join("")).toBe(clean);
     expect(publicationReadingRuns(clean)).toEqual(["وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ.", " الْحَمْدُ لِلَّهِ،"]);
+    const numbered = "أورده الضياء ١٢٨ (٤٠٠١ بالترقيم المتصل) من طريق ابن عنبسة عن ابن عباس،";
+    expect(publicationReadingRuns(numbered)).toEqual([
+      "أورده الضياء ",
+      "١٢٨",
+      " (",
+      "٤٠٠١",
+      " بالترقيم المتصل)",
+      " من طريق ابن عنبسة عن ابن عباس،",
+    ]);
+    expect(publicationReadingRuns(numbered).join("")).toBe(numbered);
   });
   it("publishes the verified PDF set without changing its reading-pack identity", () => {
     const manifest = JSON.parse(fs.readFileSync(correctedPdfManifestPath));
@@ -49,6 +59,10 @@ describe("Arabic PDF and digital-reader correction parity", () => {
   it.each(arabicPdfResources())("includes the complete atomic readings and references for $id", async (resource) => {
     const result = await correctedArabicDocument(resource);
     const document = new JSDOM(result.html).window.document;
+    // Inline-block edges otherwise discard the original spaces around isolated
+    // reference numbers, joining Arabic words visually despite intact DOM text.
+    for (const run of document.querySelectorAll(".source-corrected-reading > bdi"))
+      expect(run.style.whiteSpace).toBe("pre-wrap");
     const original = JSON.parse(gunzipSync(fs.readFileSync(`docs/learning/assets/${resource.pack.path}`)));
     const snapshot = JSON.stringify(original);
     const { applyLearningReadingCorrections } = loadTypeScriptModule("src/app/learning/readingCorrections.ts");

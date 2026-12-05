@@ -113,6 +113,8 @@ test("ordinary production exposes four Arabic editions and the distinct English 
   );
   await page.goto(`${origin}/#/learn`);
   await expect(page.getByRole("article")).toHaveCount(4);
+  for (const summary of await page.locator(".learn-book-downloads summary, .learn-book-edition summary").all())
+    await summary.click();
   await expect(page.getByRole("button", { name: "Download PDF", exact: true })).toHaveCount(4);
   await expect(page.getByText(/Source verification is pending/)).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
@@ -184,6 +186,15 @@ test("all Arabic direct links load their publication and preserve bookmarks", as
     expect(saved[id].bookmarks).toEqual(records[id as keyof typeof records].bookmarks);
   }
   expect(requests.length).toBeGreaterThanOrEqual(2);
+});
+
+test("full English Umrah direct links and reloads retain their edition in ordinary production", async ({ page }) => {
+  await page.goto(`${origin}/#/learn/dalil-al-mutamir-full/p-35?lang=en`);
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
+  await page.reload();
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
 });
 
 test("an unsupported English route recovers safely without touching valid saved editions", async ({ page }) => {
@@ -293,6 +304,7 @@ test("all four Arabic cards download their exact PDF bytes and reflow at enlarge
     (item: { language: string }) => item.language === "ar",
   )) {
     const card = page.getByRole("article").filter({ has: page.locator(`#title-${resource.id}`) });
+    await card.locator(".learn-book-downloads summary").click();
     const event = page.waitForEvent("download");
     await card.getByRole("button", { name: "Download PDF", exact: true }).click();
     const download = await event;

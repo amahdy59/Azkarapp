@@ -1,6 +1,106 @@
 import { describe, expect, it } from "vitest";
-import { findLearningReadingTarget, learningHeadingTarget, learningPageTarget } from "./readingNavigation";
+import {
+  findLearningPassageStart,
+  findLearningReadingTarget,
+  learningHeadingTarget,
+  learningPageTarget,
+  learningNumberedContinuations,
+  learningRepeatedItemLabels,
+  adjacentLearningReading,
+} from "./readingNavigation";
 import type { LearningPack } from "./types";
+
+it("navigates between actual reading starts rather than source continuation seams", () => {
+  const region = document.createElement("section");
+  region.innerHTML =
+    '<div class="learn-prose"><section><p class="learn-metadata">Item 167</p><p>Beginning</p></section></div><div class="learn-prose"><section><p class="learn-metadata" hidden>Item 167</p><p>Continuation</p></section><section><p class="learn-metadata">Item 168</p><p>Next complete reading</p></section></div>';
+  region.getBoundingClientRect = () => ({ top: 0 }) as DOMRect;
+  const sections = region.querySelectorAll<HTMLElement>(".learn-prose > section");
+  sections.forEach((section, index) => {
+    section.getBoundingClientRect = () => ({ top: [-100, 100, 250][index] }) as DOMRect;
+  });
+  expect(adjacentLearningReading(region, 1)).toBe(sections[2]);
+  expect(adjacentLearningReading(region, -1)).toBe(sections[0]);
+});
+
+it("keeps one English item identity across a source-page continuation without hiding a later chapter item", () => {
+  const label = () => ({ tag: "p", className: "metadata", children: ["Item 167"] });
+  const first = label(),
+    continued = label(),
+    newChapter = label();
+  const pack: LearningPack = {
+    schema: 1,
+    resourceId: "al-mukhtar",
+    language: "en",
+    contents: [],
+    units: [[first], [continued], [{ tag: "h2", children: ["Chapter"] }, newChapter]].map((nodes, index) => ({
+      id: `p-${index + 1}`,
+      title: "",
+      sourcePage: index + 1,
+      text: "",
+      nodes,
+    })),
+  };
+  expect([...learningRepeatedItemLabels(pack)]).toEqual([continued]);
+  const book = document.createElement("div");
+  book.innerHTML =
+    '<div data-learning-unit="p-1"><section><p class="learn-metadata">Item 167</p><p>Beginning</p></section></div><div data-learning-unit="p-2"><section><p class="learn-metadata" hidden>Item 167</p><p>Continuation</p></section></div>';
+  expect(findLearningPassageStart(book.children[1] as HTMLElement)).toBe(book.querySelector("section"));
+});
+
+it("marks only structural numbered continuations, preserving every original node", () => {
+  const paragraph = { tag: "p", className: "text", children: ["Exact unchanged words"] };
+  const panel = (number: boolean, cited: boolean) => ({
+    tag: "div",
+    className: "panel",
+    children: [
+      ...(number ? [{ tag: "span", className: "number", children: ["1"] }] : []),
+      paragraph,
+      ...(cited ? [{ tag: "div", className: "meta", children: ["Source"] }] : []),
+    ],
+  });
+  const pack: LearningPack = {
+    schema: 1,
+    resourceId: "al-mukhtar",
+    language: "ar",
+    contents: [],
+    units: [
+      [panel(true, false)],
+      [panel(false, false)],
+      [panel(false, true)],
+      [panel(true, true)],
+      [panel(false, false)],
+      [{ tag: "h2", children: ["New chapter"] }, panel(false, false)],
+    ].map((nodes, index) => ({
+      id: `p-${index + 1}`,
+      title: "Source",
+      sourcePage: index + 1,
+      text: "Exact unchanged words",
+      nodes,
+    })),
+  };
+  const original = JSON.stringify(pack);
+  expect([...learningNumberedContinuations(pack)]).toEqual(["p-2", "p-3"]);
+  expect(JSON.stringify(pack)).toBe(original);
+});
+
+describe("complete numbered reading arrivals", () => {
+  it("finds a prayer's beginning before a source boundary and a following chapter without changing words", () => {
+    const book = document.createElement("div");
+    book.innerHTML =
+      '<article data-learning-unit="p-47"><div class="learn-panel"><span class="learn-number">165</span><p class="learn-text">Beginning of the prayer</p></div></article><article data-learning-unit="p-48"><div class="learn-panel"><p class="learn-text">continuation</p><div class="learn-meta">Reference</div></div><h2>Following chapter</h2><div class="learn-panel"><span class="learn-number">166</span><p class="learn-text">Another prayer</p></div></article>';
+    const original = book.innerHTML;
+    expect(findLearningPassageStart(book.children[1] as HTMLElement)).toBe(book.querySelector(".learn-panel"));
+    expect(book.innerHTML).toBe(original);
+  });
+  it("keeps cited endings, new numbers and chapter starts independent", () => {
+    for (const first of ['<span class="learn-number">2</span>', "<h2>Chapter</h2>"]) {
+      const book = document.createElement("div");
+      book.innerHTML = `<article data-learning-unit="p-1"><div class="learn-panel"><p class="learn-text">Reading</p><div class="learn-meta">Its reference</div></div></article><article data-learning-unit="p-2"><div class="learn-panel">${first}<p class="learn-text">New reading</p></div></article>`;
+      expect(findLearningPassageStart(book.children[1] as HTMLElement)).toBe(book.children[1]);
+    }
+  });
+});
 
 describe("source-page navigation", () => {
   const pack: LearningPack = {

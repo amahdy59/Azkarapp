@@ -1,6 +1,7 @@
 import { curriculumT } from "../i18n/worshipCurriculum";
 import type { WorshipLesson } from "../learning/worshipCurriculum";
 import type { AppLanguage } from "../types";
+import "./worship-map.css";
 
 /** Native selectable diagrams preserve sequence and bodily direction independently of RTL. */
 export function WorshipLessonMap({ lesson, language }: { lesson: WorshipLesson; language: AppLanguage }) {
@@ -24,6 +25,7 @@ export function WorshipLessonMap({ lesson, language }: { lesson: WorshipLesson; 
           [0, 2],
         ];
   const List = graphic.ordered ? "ol" : "ul";
+  const structured = ["W-00", "P-00", "P-G"].includes(lesson.id);
   return (
     <figure className="curriculum-map" data-graphic={graphic.id}>
       <figcaption className="font-semibold">{graphic.title[language]}</figcaption>
@@ -61,9 +63,20 @@ export function WorshipLessonMap({ lesson, language }: { lesson: WorshipLesson; 
           </tbody>
         </table>
       ) : (
-        <List className="curriculum-map-nodes">
+        <List
+          className={`curriculum-map-nodes${structured ? " curriculum-visual-route" : ""}`}
+          data-ordered={structured ? String(graphic.ordered) : undefined}
+          role="list"
+        >
           {graphic.nodes.map((node, i) => (
-            <li key={i}>{node[language]}</li>
+            <li key={i}>
+              {structured && graphic.ordered && (
+                <span className="curriculum-route-number" aria-hidden="true">
+                  {new Intl.NumberFormat(language).format(i + 1)}
+                </span>
+              )}
+              <span>{node[language]}</span>
+            </li>
           ))}
         </List>
       )}

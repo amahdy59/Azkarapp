@@ -29,7 +29,7 @@ test("complete Al-Imran reading offers its exact recording without stale word cu
   expect(new URL(source).searchParams.get("sha256")).toBe(
     "f4ba5b49fef6bb91d693276907cb6d6bdfac22118b768fe13ebb1625516d4607",
   );
-  await player.getByRole("button", { name: "Expand player", exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await page.evaluate(() => {
     const audio = (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio;
     audio.duration = 282.432;
@@ -148,7 +148,7 @@ test("English narrated words retain readable contrast in light and dark travel p
     await page.getByRole("button", { name: "Reader options", exact: true }).click();
     await playEnglishTranslation(page);
     const player = page.getByRole("region", { name: "Audio player", exact: true });
-    await player.getByRole("button", { name: "Expand player", exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     const source = await page.evaluate(
       () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
     );
@@ -245,7 +245,7 @@ for (const id of ["m-hm-91", "e-hm-91", "misc-ref-3", "m-hm-96", "e-hm-96", "fri
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src))
       .toContain("/english-george/");
-    await player.getByRole("button", { name: "Expand player", exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await player.getByRole("button", { name: "Audio options", exact: true }).click();
     const options = page.getByRole("dialog", { name: "Audio options", exact: true });
     await expect(options.getByTestId("audio-reciter-select")).toContainText("English Translation");
@@ -312,7 +312,7 @@ test("Al-Kahf retains its default alongside verified Quran reciters and Escape p
   await page.goto("/#/azkar/friday-kahf/1");
   await page.getByRole("button", { name: "Listen to surah", exact: true }).click();
   const player = page.getByRole("region", { name: "Audio player", exact: true });
-  await player.getByRole("button", { name: "Expand player", exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await player.getByRole("button", { name: "Audio options", exact: true }).click();
   const options = page.getByRole("dialog", { name: "Audio options", exact: true });
   await expect(options.getByTestId("audio-reciter-select")).toContainText("Muhammad Shari");

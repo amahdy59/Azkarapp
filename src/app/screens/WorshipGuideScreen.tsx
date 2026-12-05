@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
-import { ArrowPrevious } from "../components/icons";
 import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
 import { WorshipLessonScene } from "../components/WorshipLessonScene";
+import { WorshipNavigation } from "../components/WorshipNavigation";
 import { WorshipPractice } from "../components/WorshipPractice";
 import { worshipT } from "../i18n/worship";
 import {
@@ -82,15 +82,24 @@ function WorshipGuide({
     requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
   };
   return (
-    <ScreenContainer dir={direction} screenName={worshipT(language, guide)}>
+    <ScreenContainer
+      dir={direction}
+      screenName={worshipT(language, guide)}
+      role="region"
+      aria-label={worshipT(language, guide)}
+      tabIndex={0}
+      className="worship-guide-scroll overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+    >
+      <WorshipNavigation
+        title={worshipT(language, guide)}
+        language={language}
+        onBack={onBack}
+        onLessons={() => {
+          audio.pause();
+          onStageChange("lessons");
+        }}
+      />
       <div className="worship-page">
-        <div className="worship-topline">
-          <Button variant="ghost" onClick={onBack}>
-            <ArrowPrevious aria-hidden="true" />
-            {worshipT(language, "back")}
-          </Button>
-          <span className="worship-eyebrow">{worshipT(language, "arabic")}</span>
-        </div>
         <header className="worship-heading">
           <div>
             <p className="worship-eyebrow">{worshipT(language, "title")}</p>

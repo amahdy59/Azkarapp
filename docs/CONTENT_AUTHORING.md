@@ -1,5 +1,13 @@
 # Content authoring guide
 
+## Book review qualifications — 2026-12-03
+
+An English list correction binds an explicit zero-based `item` within the exact source-page/block list, its untouched text/hash and matching Arabic correction. It changes only that item; neighbouring formulas, counts and original authoring remain unchanged. Invalid types, indices and duplicate block targets fail closed. Al-Wird p96 attributes the tenfold wording to Bukhari 6329 and distinguishes Muslim 595a–b's different counts.
+
+The owner approves retaining Al-Wird p32's practical recommendation while explicitly distinguishing the compiler's choice of formulas from Muslim 2702a–b's hundredfold repentance/seeking-forgiveness reports. Preserve every formula, its order, the count and the p32–33 continuation. English annotations follow the completed reading.
+
+Attribution-only qualifications may preserve an existing quoted reading with `preservedTextSha256` and a separately exact `sourceExcerpt`. The validator requires the unchanged original quotation (including marks), its hash, ordered quotation position and an exact identified primary excerpt. This records a source comparison without silently changing an already printed vocalization or claiming that normalized word matching verifies its marks. New or changed quotations still require the existing exact-primary-reading rule. The funeral comparison preserves al-Hakim's narrator identity and Abu Hatim's differently named route and attributes each assessment.
+
 ## Native worship curriculum review — 2026-12-02
 
 `node scripts/pack-worship-curriculum.mjs` validates and projects the existing 37-lesson manuscript into `worshipCurriculum.runtime.json`, preserving all 139 bilingual instructions, 17 exact Arabic cards, practical qualifications and native map semantics. The generated evidence ledger binds each instruction to its source IDs and input hashes; it retains the existing editorial disposition and never asserts independent acceptance or consensus. Four exact-bound methodological comparisons move to Sources through `worshipPresentation.json`; their complete originals remain available and stale matches fall back safely. Actual application conditions remain in the instructions. Optional valid-alternative tips supplement one sourced path. Changes to religious teaching still require source review, not just regenerating hashes.

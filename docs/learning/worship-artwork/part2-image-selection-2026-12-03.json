@@ -1,0 +1,1053 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "status": "owner-supplied-images-agent-visual-comparison-independent-acceptance-pending",
+  "ownerEyePermission": {
+    "scope": "Owner explicitly permits suitable eye-visible photographs from this batch on 2026-12-03."
+  },
+  "independentTeachingAcceptance": false,
+  "curriculumSha256": "46c52b499b547401270bac6c4905778243ff559282ea762e3d9e49c2657f1c32",
+  "inventory": [
+    {
+      "index": 1,
+      "name": "Helper_pouring_water_on_hand_65a3b0c5.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 655271,
+      "sha256": "cd3015ce4ed4c3aae122f3f776a8072dffc2a89746d668b67c2258ccdb39aa9e",
+      "disposition": "Alternative assisted-washing view; the selected close view more clearly shows support and water contact."
+    },
+    {
+      "index": 2,
+      "name": "Man_bowing_in_prayer_posture_93ed94b4.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 765415,
+      "sha256": "c4981c16bd5f3a6b6b146d8a1a6a8274e6a5e6efdc12ea2222f52b7422d34615",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 3,
+      "name": "Man_clapping_dust_on_stone_0fe6500b.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 725070,
+      "sha256": "a81e6f1d4fcb891cd2bc7e9386aa4a0338cceee5a3319d0bf07ef3980ad98921",
+      "disposition": "Alternative to a selected image from this batch; kept out to avoid redundant views."
+    },
+    {
+      "index": 4,
+      "name": "Man_cleaning_teeth_with_miswak_443f993f.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 729795,
+      "sha256": "027e4b6aebef1d49a9a803db02d137be3d3c577bf67208cfaa8c0a2bdf36eedc",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 5,
+      "name": "Man_cleaning_teeth_with_miswak_86ae2241.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 707560,
+      "sha256": "d49c52e87b00c70da5f7c096dec7c9a820ce389286d366b1b87d6475bf393902",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 6,
+      "name": "Man_counting_dhikr_on_fingers_47a502c1.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 683156,
+      "sha256": "61555ce4a815dae722404017762a6822647068e5dfdcdaa0bfcc48426a1feff0",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 7,
+      "name": "Man_drying_arm_with_towel_1fabe4e3.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 703450,
+      "sha256": "256a85a0eff80d99b5481bb07f607e35de8262a3eeecb302c16e0110bd17ea28",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 8,
+      "name": "Man_holding_hands_in_supplication_6b6a1ca2.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 735865,
+      "sha256": "a52565bcf87392e81b8b855dd4e72bf2eff371b98fb9dab349f8aa6e83994f83",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 9,
+      "name": "Man_in_prostration_prayer_d792adfe.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 748440,
+      "sha256": "dec0df87fec8465af8db13ffdadbf53e2346f97501cebae26792edfe5d2f58e0",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 10,
+      "name": "Man_joining_congregational_praye…_2e24b689.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 862602,
+      "sha256": "714e5a5f9081899530282280f2bfbd56245fe52c71759afd9d5494228b46e29a",
+      "disposition": "Still does not establish the joining sequence or row placement clearly enough; retain the full sourced latecomer text."
+    },
+    {
+      "index": 11,
+      "name": "Man_peeling_sticker_from_hand_827ecd5c.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 710975,
+      "sha256": "e99788fde49479665b4213042fff27b3d927c55790f3668d16451d790d250ad4",
+      "disposition": "Alternative to a selected image from this batch; kept out to avoid redundant views."
+    },
+    {
+      "index": 12,
+      "name": "Man_peeling_sticker_from_hand_9387efb9.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 674322,
+      "sha256": "e5bd46bd2d8a8d5c8bef7b3f5b727e6770fe2eff4368f4018168655bded2516f",
+      "disposition": "Selected: barrier-removal. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 13,
+      "name": "Man_performing_assisted_wudu_9d839716.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 847095,
+      "sha256": "dfa2048ebe39cd087a72b4ea0a1bb04f3af9e63777c66238d098feaddd396938",
+      "disposition": "Selected: assisted-washing. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 14,
+      "name": "Man_performing_prayer_sitting_d1caa631.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 749631,
+      "sha256": "83fa9d69632e2bd016682b2d191831b64f1c47c5d7b98822d59761d57c51cf8a",
+      "disposition": "Existing seated-prayer images already illustrate ability-based movement; avoid redundant views or implied required angles."
+    },
+    {
+      "index": 15,
+      "name": "Man_performing_prayer_turning_head_c8151450.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 694386,
+      "sha256": "b4625e661f9f5d7b4ccc7c7095b909455065dbabb3670c569070f880235f8670",
+      "disposition": "Existing right/left salam views already preserve anatomical direction; no extra selector added."
+    },
+    {
+      "index": 16,
+      "name": "Man_performing_prostration_on_rug_533859d7.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 711769,
+      "sha256": "f7387bdbb5e4822b97f8f3e64150d5341943d9381658698d02bda2389b9a9c1e",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 17,
+      "name": "Man_performing_supplication_10c5b497.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 650886,
+      "sha256": "dfa6f1a687d610afe7f665fb8d58b822dc917c73a15dbf5293e194d6a4055d7a",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 18,
+      "name": "Man_performing_supplication_f08d3108.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 702838,
+      "sha256": "4142136ed7167c3cf12ca071e9fa214ef3a4f5c3a1c9f95baa3c222a4bd7cfb1",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 19,
+      "name": "Man_performing_tayammum_on_stone_04b5dc01.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 832980,
+      "sha256": "07db43f3c40e71f4925478ac134cc3956ee6167eb788799b8a9f335dba2687fe",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 20,
+      "name": "Man_performing_wudu_75cd1d3c.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 680036,
+      "sha256": "588c8d10a6cc180da58cf1e521839640729ed188bcc27f6e6146b4f8ba045aa4",
+      "disposition": "Beard detail does not add a separately taught action in the current text; retain existing whole-face washing views."
+    },
+    {
+      "index": 21,
+      "name": "Man_performing_wudu_cleaning_khu…_1ff1e0f2.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 665562,
+      "sha256": "935eb4ef671af19073bcc27f40591130aed250ed2fbbfc8249e147b298a71bba",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 22,
+      "name": "Man_performing_wudu_cleaning_khu…_402b8695.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 694971,
+      "sha256": "9f276fd142e0b1e36b6a6129f0fb83def6146159c8ff62cd349b50f020ca9710",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 23,
+      "name": "Man_performing_wudu_cleaning_nose_15640cd2.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 650374,
+      "sha256": "07cb629b6b71231130af8188ce99b831aac3e785d6dbb029d9bd9513c4763729",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 24,
+      "name": "Man_performing_wudu_cleaning_nose_3987fd6b.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 742760,
+      "sha256": "acda0e8dbc5030fd8b03ced6ea7cc60876ca1b1909e38cba46df694d976bfef1",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 25,
+      "name": "Man_performing_wudu_medical_bandage_a73ea807.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 620489,
+      "sha256": "e33e7fc15242028e5eb5ec2e8fe01ba074355b8ca21853707d416114e61c488d",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 26,
+      "name": "Man_performing_wudu_medical_bandage_da7d2024.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 679186,
+      "sha256": "b39003a6240d4cd8bfc49f83d1fc53a8f14b394c9b2bf7e9cf6a5ee4877e29fb",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 27,
+      "name": "Man_performing_wudu_with_water_eb7de8ba.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 690135,
+      "sha256": "be7da9b25ef61cea3fc989d9aaa755ea121592d3a4b23754bc5ddee8c37f1f0d",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 28,
+      "name": "Man_placing_prayer_barrier_eaa8ce39.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 793997,
+      "sha256": "f82e319270ab30fe317fc66a4b0c065470679be583fac2c00462360e43719ae1",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 29,
+      "name": "Man_placing_shoes_on_rack_1c73c5e4.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 885725,
+      "sha256": "7cd0b0ed3f058d268b32b07a3771a71f5e9e36e7759e7df691409b08c7cec7a6",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 30,
+      "name": "Man_placing_shoes_on_rack_6832adbe.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 850953,
+      "sha256": "8b23e3c3fa7bdf59d92260e633601348fd1cdd6d059419db5e4861addc2a76ec",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 31,
+      "name": "Man_praying_in_humble_posture_7ee78e84.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 688071,
+      "sha256": "a2485c29a5f8a3244e758cfe50f3dac2e03cbfe82fd1caf128635bedfc721ffd",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 32,
+      "name": "Man_praying_in_mosque_501fe666.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 778643,
+      "sha256": "c196771271f96d99ccac382073af2c15e24542148f2ef6b57856b56f0bc1538d",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 33,
+      "name": "Man_praying_sitting_on_chair_3bb182d6.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 789633,
+      "sha256": "9fd0d0e4ffd24f0ed39a7871bf79dfa84ad9f80f725511246fc58990bdc4bdbf",
+      "disposition": "Existing seated-prayer images already illustrate ability-based movement; avoid redundant views or implied required angles."
+    },
+    {
+      "index": 34,
+      "name": "Man_separating_wet_hair_0c44a2e6.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 802160,
+      "sha256": "9a29ae43d0569ba239581a6ae8bde5a593fc0278fcad44f145ad308c6ee2eb1f",
+      "disposition": "Selected: ghusl-hair-roots. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 35,
+      "name": "Man_shaking_dust_off_hands_c3d03dfe.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 774385,
+      "sha256": "6fea4158513454862c44d74d4deea7b8235af1023f9665d14942d7eef9cc84e7",
+      "disposition": "Selected: tayammum-excess-dust. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 36,
+      "name": "Man_sitting_between_two_prostrat…_710a2203.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 693811,
+      "sha256": "0149a8957ebf0ffa74c620f3b62d5b088ffff8b11544eb043ec81fbbc69af08b",
+      "disposition": "Full-size comparison does not clearly establish the requested upright-right-foot and supporting-left-foot arrangement; not used to close a precise sitting request."
+    },
+    {
+      "index": 37,
+      "name": "Man_sitting_in_prayer_pose_e2065f63.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 712389,
+      "sha256": "855414c72c5257cb5f38143c7c612d6a60fb1bc21f6410d414696340bbb8c5db",
+      "disposition": "Full-size comparison does not clearly establish the requested upright-right-foot and supporting-left-foot arrangement; not used to close a precise sitting request."
+    },
+    {
+      "index": 38,
+      "name": "Man_standing_in_prayer_66b57838.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 707376,
+      "sha256": "48986d376a850d38e60dbd6d3d35149449e6ca9064bd43bf98db9371a814ad92",
+      "disposition": "Standing with arms lowered in a still does not identify rising from bowing or another particular taught moment; existing standing images retained."
+    },
+    {
+      "index": 39,
+      "name": "Man_standing_in_prayer_8f960b2d.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 748327,
+      "sha256": "93fb054e123b8e8e370ed3269a7f35bb8c6e58f9bb1facf39b5cbac7cccf83a0",
+      "disposition": "Standing with arms lowered in a still does not identify rising from bowing or another particular taught moment; existing standing images retained."
+    },
+    {
+      "index": 40,
+      "name": "Man_stepping_across_mosque_thres…_0a663dc8.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 722664,
+      "sha256": "2b7a8dcc68695fab4377dd33cc3b2db9183dfd1f5c8e7261e3dc6335ba896b01",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 41,
+      "name": "Man_stepping_across_mosque_thres…_cf294ee5.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 718123,
+      "sha256": "fd553f1120cca71b49bc685662c684cc42f038e7966690bd2fb1494da3397a0c",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 42,
+      "name": "Man_twisting_ring_with_water_8f2e5ae8.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 696400,
+      "sha256": "39c87faf62642d6b8b019e7e5711a0adf6a658fa63e0776d13fa201f43d22765",
+      "disposition": "Selected: ring-water. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 43,
+      "name": "Man_washing_arm_during_ablution_aa9c3005.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 713670,
+      "sha256": "0eb56df340f7babd25a46ffe2cabd78deaf83ba22e06bf3ca9bae730651e58e4",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 44,
+      "name": "Man_washing_arm_during_wudu_9c6ece30.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 733245,
+      "sha256": "10d2a68e0858c7736f8a20c3db435c88920ba8e81cdccd1a97cd4ae126084c11",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 45,
+      "name": "Man_washing_beard_during_wudu_bd944d17.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 721461,
+      "sha256": "7842e42e70c11e873ad2f32bf1998d830e512ef6e12d21011b0f49fa18f340f2",
+      "disposition": "Beard detail does not add a separately taught action in the current text; retain existing whole-face washing views."
+    },
+    {
+      "index": 46,
+      "name": "Man_washing_face_for_Wudu_059e0767.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 673112,
+      "sha256": "5a02df74970eef22de12b918f72e3ab8ebc54725b59e8f3582b0cefce1be344a",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 47,
+      "name": "Man_washing_face_water_5bbda506.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 686989,
+      "sha256": "f8aa9980774cf7bcc1aada6eaedd896175dde2416d308322488ab870d6cdcb98",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 48,
+      "name": "Man_washing_fingers_with_water_71441175.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 641364,
+      "sha256": "0d957238db563b5f232da2aabbc0c2b6c67ebd78be3aba51dfc371bcdeedee9b",
+      "disposition": "Selected: finger-washing. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 49,
+      "name": "Man_washing_foot_09a402ca.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 709429,
+      "sha256": "0b5af156e02ff3f188a0e29916981abe000784e1aa4c8ea6e172042ec9b93f04",
+      "disposition": "Selected: heel-washing. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 50,
+      "name": "Man_washing_foot_6ad3695f.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 739595,
+      "sha256": "1f65ea0ee5632cb4064acc0b676bb4e53f830dad89f3229feb8b1db36d9417ec",
+      "disposition": "Alternative to a selected image from this batch; kept out to avoid redundant views."
+    },
+    {
+      "index": 51,
+      "name": "Man_washing_foot_for_wudu_3db2c134.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 653915,
+      "sha256": "fe2ab04b9d401efdf8e92e4674dc5560a9fc52853390ff5ff46e474c46e1c1ad",
+      "disposition": "Alternative to a selected image from this batch; kept out to avoid redundant views."
+    },
+    {
+      "index": 52,
+      "name": "Man_washing_forearm_during_wudu_0f0415fb.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 693193,
+      "sha256": "8e41e145f5b27d01103a7cf6fea2754f95ac3ab16b1ca23884920f91f8a9c9be",
+      "disposition": "Existing selected images already cover this action; no extra selector added for a redundant angle."
+    },
+    {
+      "index": 53,
+      "name": "Man_wiping_turban_during_wudu_57534f78.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 731292,
+      "sha256": "7372008dc8203968ae911ff4e83d145de284a26cdc4efa44b5daff25c0128f7d",
+      "disposition": "No matching explicit action in the current selected curriculum instruction; do not create a new procedural requirement from an image."
+    },
+    {
+      "index": 54,
+      "name": "Men_gathering_for_prayer_89ecc576.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1014773,
+      "sha256": "f6af6acdbd8fbedd7521d737a32151607d3730ff2f22b45e9abe1343a9a711f3",
+      "disposition": "Generic Eid gathering does not demonstrate the taught additional-takbir sequence; not added merely as decoration."
+    },
+    {
+      "index": 55,
+      "name": "Men_listening_to_sermon_800436a3.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1069353,
+      "sha256": "e6e915d8da7a89b7d3308a24869843e84e2c77597c4a0656b3985366945eb581",
+      "disposition": "Selected: sermon-listening. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 56,
+      "name": "Men_performing_eclipse_prayer_bb4d2e7b.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 950455,
+      "sha256": "088283c64ebee234efb843f451b7e9658f3426166a56a28b1fdf31879c0a23c5",
+      "disposition": "Generic congregational bowing cannot show the distinctive repeated-bowing eclipse sequence; a source-bound native sequence is more useful."
+    },
+    {
+      "index": 57,
+      "name": "Men_performing_funeral_prayer_dbcb9ac2.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 969442,
+      "sha256": "9d188adfc5c96012e060741156a38081da3ca9e1d40c26fea4caa56134d559fb",
+      "disposition": "Selected: funeral-standing. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 58,
+      "name": "Men_performing_funeral_prayer_f3447df5.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 921826,
+      "sha256": "301e152676ade2e13c9875855b6dd4f05b1346a6890d9b271b634e245a8207d3",
+      "disposition": "Alternative to a selected image from this batch; kept out to avoid redundant views."
+    },
+    {
+      "index": 59,
+      "name": "Men_standing_in_congregational_p…_b24c36bc.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 762839,
+      "sha256": "8f019a1b66d3a6197b8b5b38ad253e80f823149f014fc11ae9815d72dcd9226e",
+      "disposition": "Perspective does not unambiguously establish the single-follower position for the intended instruction; do not infer it from the filename."
+    },
+    {
+      "index": 60,
+      "name": "Shower_head_and_towel_on_7463d4ff.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 758875,
+      "sha256": "2530aecfea064730e1ad35ac9cbd89e10cb8e0429dbac95e2eb8054a7f9f31bd",
+      "disposition": "Alternative to a selected image from this batch; kept out to avoid redundant views."
+    },
+    {
+      "index": 61,
+      "name": "Showerhead_and_towel_on_bench_635d223f.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 638814,
+      "sha256": "02de627f469050f46b510721f4b8860d1b83f22cfe10c668ee7a033646cc9e54",
+      "disposition": "Selected: ghusl-private-setting. Full framing retained; limited native bilingual caption and exact instruction binding."
+    },
+    {
+      "index": 62,
+      "name": "Traveler_praying_on_mat_outdoors_cba8433a.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 813120,
+      "sha256": "e67a46b5564c39c74416ed8c361a522b7b9131586d5c00335a4f9ac44c7c3948",
+      "disposition": "Luggage and scenery do not establish travel eligibility or prayer counts; retain the planned attributed travel diagram."
+    },
+    {
+      "index": 63,
+      "name": "Traveler_praying_outdoors_on_mat_9e88f152.jpg",
+      "width": 1376,
+      "height": 768,
+      "bytes": 803829,
+      "sha256": "146f7f69282488df434dfa1f49da82e4a8003071c25672d81cfa601d5c79dd62",
+      "disposition": "Luggage and scenery do not establish travel eligibility or prayer counts; retain the planned attributed travel diagram."
+    }
+  ],
+  "selected": [
+    {
+      "id": "barrier-removal",
+      "original": {
+        "filename": "Man_peeling_sticker_from_hand_9387efb9.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/barrier-removal.jpg",
+        "sha256": "e5bd46bd2d8a8d5c8bef7b3f5b727e6770fe2eff4368f4018168655bded2516f",
+        "bytes": 674322,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "d93c7027e8ebfc4e8a811a8040094533618415ed50b8fbd063acd63ccdb05b7c.webp",
+        "sha256": "d93c7027e8ebfc4e8a811a8040094533618415ed50b8fbd063acd63ccdb05b7c",
+        "bytes": 71218,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "يد تزيل غشاءً شفافًا من جلد سليم عند المغسلة.",
+          "en": "A hand peeling a clear film from intact skin beside a sink."
+        },
+        "detail": {
+          "ar": "مثال لحائل قابل للإزالة عن جلد سليم؛ ليس عرضًا لإزالة ضماد علاجي. راجع درس الجروح للضماد الضروري.",
+          "en": "An example of a removable barrier on intact skin, not removal of a medical dressing. Necessary dressings have their own lesson."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "ring-water",
+      "original": {
+        "filename": "Man_twisting_ring_with_water_8f2e5ae8.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/ring-water.jpg",
+        "sha256": "39c87faf62642d6b8b019e7e5711a0adf6a658fa63e0776d13fa201f43d22765",
+        "bytes": 696400,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "3f998efeff0946fd8dbfa29d358b4bd2e1bcb3a7ec75470602b26f94b785121e.webp",
+        "sha256": "3f998efeff0946fd8dbfa29d358b4bd2e1bcb3a7ec75470602b26f94b785121e",
+        "bytes": 75602,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "أصابع تحرك خاتمًا تحت ماء جارٍ على اليد.",
+          "en": "Fingers moving a ring under running water on the hand."
+        },
+        "detail": {
+          "ar": "تفصيل لتحريك ما يحجب الماء تحت الخاتم. هذه لقطة لجزء من غسل اليد، وليست وضوءًا كاملًا.",
+          "en": "A detail of moving an obstruction beneath a ring. This is part of hand washing, not a complete wudu."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "finger-washing",
+      "original": {
+        "filename": "Man_washing_fingers_with_water_71441175.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/finger-washing.jpg",
+        "sha256": "0d957238db563b5f232da2aabbc0c2b6c67ebd78be3aba51dfc371bcdeedee9b",
+        "bytes": 641364,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "5578a8c0dde904d8424dd8ff889adaaee87339b4f2551789d51a1d5e0801a1e2.webp",
+        "sha256": "5578a8c0dde904d8424dd8ff889adaaee87339b4f2551789d51a1d5e0801a1e2",
+        "bytes": 56202,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "أصابع اليدين متداخلة مع جريان الماء بينهما.",
+          "en": "Interlaced fingers with water running between the hands."
+        },
+        "detail": {
+          "ar": "تفصيل مساعد لغسل اليدين وما بين الأصابع؛ تبقى بقية الخطوة وتعليماتها في النص.",
+          "en": "A supporting detail of washing the hands and between the fingers; the text gives the complete instruction."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "heel-washing",
+      "original": {
+        "filename": "Man_washing_foot_09a402ca.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/heel-washing.jpg",
+        "sha256": "0b5af156e02ff3f188a0e29916981abe000784e1aa4c8ea6e172042ec9b93f04",
+        "bytes": 709429,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "75229f0b371ce98d8d09e55a8bd78125f0e3dadc3f5965ecac97965a48732f92.webp",
+        "sha256": "75229f0b371ce98d8d09e55a8bd78125f0e3dadc3f5965ecac97965a48732f92",
+        "bytes": 72150,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "يد تغسل مؤخر القدم قرب العقب والكعب مع جريان الماء.",
+          "en": "A hand washing the back of the foot near the heel and ankle under running water."
+        },
+        "detail": {
+          "ar": "تفصيل للعقب وقرب الكعب؛ غسل القدم يشمل أيضًا باقيها وما بين أصابعها كما في الخطوة.",
+          "en": "A heel and ankle-area detail. The instruction also includes the rest of the foot and between the toes."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "ghusl-hair-roots",
+      "original": {
+        "filename": "Man_separating_wet_hair_0c44a2e6.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/ghusl-hair-roots.jpg",
+        "sha256": "9a29ae43d0569ba239581a6ae8bde5a593fc0278fcad44f145ad308c6ee2eb1f",
+        "bytes": 802160,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "a29bfcab716562e88dfe53fec364552edd05745c6352cf534fed073ef8c4ebb9.webp",
+        "sha256": "a29bfcab716562e88dfe53fec364552edd05745c6352cf534fed073ef8c4ebb9",
+        "bytes": 122368,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "يدان تفرقان شعرًا مبتلًا فتظهر فروة الرأس عند أصوله.",
+          "en": "Hands parting wet hair to expose the scalp at its roots."
+        },
+        "detail": {
+          "ar": "تفصيل لأصول الشعر في الغسل؛ لا تعرض الصورة غسل البدن كله أو شعرًا مضفورًا. اتبع الخطوة الكاملة.",
+          "en": "A hair-root detail for ghusl. It does not show whole-body washing or braided hair; follow the complete instruction."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "ghusl-private-setting",
+      "original": {
+        "filename": "Showerhead_and_towel_on_bench_635d223f.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/ghusl-private-setting.jpg",
+        "sha256": "02de627f469050f46b510721f4b8860d1b83f22cfe10c668ee7a033646cc9e54",
+        "bytes": 638814,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "5a3caaa77bd94a0fbfb18870b9bcafdfebf9275bc9de0d6204cfffc02de22abd.webp",
+        "sha256": "5a3caaa77bd94a0fbfb18870b9bcafdfebf9275bc9de0d6204cfffc02de22abd",
+        "bytes": 43720,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مكان استحمام خالٍ من الأشخاص فيه دش ومنشفة مطوية.",
+          "en": "An unoccupied shower space with a showerhead and folded towel."
+        },
+        "detail": {
+          "ar": "مثال لمكان الاستحمام فقط؛ المكان والمنشفة لا يثبتان النية أو اكتمال الغسل. يوضح النص متطلبات الغسل.",
+          "en": "A shower setting only. The room and towel do not establish intention or completion; the text explains ghusl requirements."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "assisted-washing",
+      "original": {
+        "filename": "Man_performing_assisted_wudu_9d839716.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/assisted-washing.jpg",
+        "sha256": "dfa2048ebe39cd087a72b4ea0a1bb04f3af9e63777c66238d098feaddd396938",
+        "bytes": 847095,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "f7520c563a97e6b51f60dd1493836f7b47a9d98ad8b7ca21db1ffa3da13b8f5b.webp",
+        "sha256": "f7520c563a97e6b51f60dd1493836f7b47a9d98ad8b7ca21db1ffa3da13b8f5b",
+        "bytes": 130098,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مساعد يصب الماء على يد وساعد شخص جالس مع إسناد ذراعه.",
+          "en": "A helper pouring water over a seated person’s hand and forearm while supporting the arm."
+        },
+        "detail": {
+          "ar": "مثال لمساعدة شخص في غسل ذراعه؛ ليست الصورة وضوءًا كاملًا أو تشخيصًا للاستطاعة. رتّب المساعدة الممكنة كما في الدرس.",
+          "en": "An example of assistance with arm washing, not a complete wudu or an assessment of ability. Arrange feasible help as the lesson explains."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "tayammum-excess-dust",
+      "original": {
+        "filename": "Man_shaking_dust_off_hands_c3d03dfe.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/tayammum-excess-dust.jpg",
+        "sha256": "6fea4158513454862c44d74d4deea7b8235af1023f9665d14942d7eef9cc84e7",
+        "bytes": 774385,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "2452dc145b90a8e57c516e37cace5eed144b6973158f132bf4c17f0589ec9bfb.webp",
+        "sha256": "2452dc145b90a8e57c516e37cace5eed144b6973158f132bf4c17f0589ec9bfb",
+        "bytes": 108342,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "يدان فوق صعيد ترابي مع ذرات غبار تتساقط منهما.",
+          "en": "Hands above an earthy surface with loose dust falling away."
+        },
+        "detail": {
+          "ar": "لقطة لنفض الغبار الزائد ضمن خطوة التيمم؛ ليست ضربة إضافية ولا تعرض تسلسل المسح كاملًا.",
+          "en": "A still of removing excess dust within tayammum, not an extra strike or the complete wiping sequence."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "sermon-listening",
+      "original": {
+        "filename": "Men_listening_to_sermon_800436a3.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/sermon-listening.jpg",
+        "sha256": "e6e915d8da7a89b7d3308a24869843e84e2c77597c4a0656b3985366945eb581",
+        "bytes": 1069353,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "d2650a72128b05fe5e955422719f7e088fb0232f4b11e83363394b1900faec4b.webp",
+        "sha256": "d2650a72128b05fe5e955422719f7e088fb0232f4b11e83363394b1900faec4b",
+        "bytes": 248594,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "مصلون جالسون بهدوء ومتجهون إلى الأمام داخل المسجد.",
+          "en": "A seated congregation facing forward quietly inside a mosque."
+        },
+        "detail": {
+          "ar": "مشهد مساعد للإنصات؛ لا يحدد عدد الركعات أو ترتيب الخطبة والصلاة. اقرأ التعليمات الخاصة بالجمعة.",
+          "en": "A supporting scene for listening. It does not establish rakah counts or sermon/prayer order; read the Friday-prayer instructions."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "funeral-standing",
+      "original": {
+        "filename": "Men_performing_funeral_prayer_dbcb9ac2.jpg",
+        "master": "design-sources/worship-part2-2026-12-03/funeral-standing.jpg",
+        "sha256": "9d188adfc5c96012e060741156a38081da3ca9e1d40c26fea4caa56134d559fb",
+        "bytes": 969442,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "6e3b9580a72952764e9f152dc77cf47a765588994d8f622ddbe6dca65e93d7be.webp",
+        "sha256": "6e3b9580a72952764e9f152dc77cf47a765588994d8f622ddbe6dca65e93d7be",
+        "bytes": 225576,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "صفوف مصلين واقفين أمام نعش مغطى وبعض الأيدي مرفوعة للتكبير.",
+          "en": "Rows of standing worshippers facing a covered bier, with hands raised for takbir."
+        },
+        "detail": {
+          "ar": "مشهد للقيام والتكبير في صلاة الجنازة دون كشف الجسد؛ الصورة لا تحدد رقم التكبيرة أو تعرض التسلسل كله.",
+          "en": "A scene of standing and takbir in funeral prayer with the body covered. The still does not identify a numbered takbir or show the whole sequence."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 84,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    }
+  ],
+  "bindings": [
+    {
+      "lessonId": "W-00",
+      "instruction": 3,
+      "images": ["right-foot", "left-foot", "foot-detail", "toes", "heel-washing"],
+      "textSha256": "db2b6b63a5c16d55ce5e47bbe7b1521576bdf50c7bc902054bfc18f9e918f7a8",
+      "sourceIds": ["bukhari:159", "ibnbaz:pillars"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-A",
+      "instruction": 2,
+      "images": ["barrier-removal", "ring-water"],
+      "textSha256": "296a9e17cb5b1a45919496a3ff21873795fe342c98816795353ff4848b6f16f5",
+      "sourceIds": ["q5-6", "ibnbaz:pillars"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-C",
+      "instruction": 2,
+      "images": ["finger-washing"],
+      "textSha256": "76be8b8e0a3fa3ac242d80d052899320e8ed81aaeae00753e50f04e8044a1003",
+      "sourceIds": ["ibnbaz:wudu-guide", "bukhari:137"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-D",
+      "instruction": 1,
+      "images": ["ghusl-hair-roots"],
+      "textSha256": "984222f2b411658b8fd873c3e40fb0fa8daf6f14524bccbe8f4167e72bca9949",
+      "sourceIds": ["bukhari:248", "ibnbaz:ghusl", "ibnbaz:wudu-guide"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-D",
+      "instruction": 2,
+      "images": ["ghusl-private-setting"],
+      "textSha256": "8acc9cfc2b875a7c68b294179bc786200287f81be06e6614727d7326e92c540e",
+      "sourceIds": ["ibnbaz:ghusl"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "W-E",
+      "instruction": 1,
+      "images": ["earth", "tayammum-excess-dust", "tayammum-face", "tayammum-hands", "tayammum-hands-detail"],
+      "textSha256": "0a2dc28d1fa5a995349c2de94b7103cb65510c91030fea027be13a478f5ae479",
+      "sourceIds": ["bukhari:338", "ibnbaz:tayammum"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-F",
+      "instruction": 0,
+      "images": ["assisted-washing"],
+      "textSha256": "2e964a1349d07f35887cb1030ce69c00d6aeac36eeae0331159c7ec61abf8fe1",
+      "sourceIds": ["bukhari:1117", "ibnbaz:ill-cleanliness"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-K",
+      "instruction": 1,
+      "images": ["sermon-listening"],
+      "textSha256": "90e8d34c1115a8e665ec5b26d1a05b464765b276260919c89da9ec9cef298a10",
+      "sourceIds": ["bukhari:934"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "S-C",
+      "instruction": 0,
+      "images": ["funeral-standing"],
+      "textSha256": "f9f720008c343b8764ce9acebe80bd49247c7b628b2f3e954dc5675f64f64b96",
+      "sourceIds": ["bukhari:1245", "ibnbaz:funeral"],
+      "independentTeachingAcceptance": false
+    }
+  ],
+  "stageBindings": [],
+  "remaining": [
+    "Braided-hair roots with water access, without exposed anatomy.",
+    "Water reaching behind the ears and the nape; show just the relevant area.",
+    "Whole iftirash tashahhud with the requested supporting-foot arrangement visible.",
+    "Selected whole tawarruk with upright right foot and visible left-foot route.",
+    "Exact source-matched thumb/middle-finger configuration for the right-hand detail."
+  ]
+}

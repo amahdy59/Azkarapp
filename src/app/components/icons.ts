@@ -102,6 +102,7 @@ export {
   Signal03 as Signal,
   SkipBack,
   SkipForward,
+  StopSquare,
   Stars01 as Stars,
   Star01 as Star,
   Stars01 as Sparkles,

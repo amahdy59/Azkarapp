@@ -102,7 +102,7 @@ for (const scenario of [
     await page.screenshot({ path: testInfo.outputPath("offline-downloads-with-player.png"), fullPage: true });
     const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(scan.violations).toEqual([]);
-    await player.getByRole("button", { name: t(scenario.language, "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(player).toHaveAttribute("data-variant", "expanded");
     await player.getByRole("button", { name: t(scenario.language, "audioPlayer.collapse"), exact: true }).click();
     await expect(player).toHaveAttribute("data-variant", "compact");

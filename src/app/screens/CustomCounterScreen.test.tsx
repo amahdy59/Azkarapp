@@ -218,12 +218,12 @@ describe("CustomCounterScreen", () => {
     render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} onSaveMasbahaState={save} />);
     fireEvent.click(screen.getByTestId("custom-counter-surface"));
     await options(user, true);
-    await user.click(screen.getByRole("button", { name: "Reset Counter", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Reset this zikr’s count", exact: true }));
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     await user.click(screen.getByRole("button", { name: "Cancel", exact: true }));
     expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("1 / 100"));
     await options(user, true);
-    await user.click(screen.getByRole("button", { name: "Reset Counter", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Reset this zikr’s count", exact: true }));
     await user.click(screen.getByRole("button", { name: "Reset Counter to 0", exact: true }));
     expect(save).toHaveBeenLastCalledWith(expect.objectContaining({ count: 0, items: undefined }));
   });

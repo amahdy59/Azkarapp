@@ -155,6 +155,11 @@ for (const scenario of scenarios) {
         transportY: transport.y + transport.height / 2,
         progressY: progress.y + progress.height / 2,
         height: bounds.height,
+        wide: bounds.width >= 48 * parseFloat(getComputedStyle(document.documentElement).fontSize),
+        identityBottom: identity.bottom,
+        transportTop: transport.top,
+        transportBottom: transport.bottom,
+        progressTop: progress.top,
         overflow: node.scrollWidth - node.clientWidth,
       };
     });
@@ -165,10 +170,13 @@ for (const scenario of scenarios) {
       expect(target.hit).toBe(true);
     }
     expect(geometry.overflow).toBeLessThanOrEqual(1);
-    if (scenario.scale === 1) {
+    if (geometry.wide) {
       expect(Math.abs(geometry.identityY - geometry.transportY)).toBeLessThanOrEqual(1);
-      if (scenario.width === 390) expect(geometry.height).toBeLessThanOrEqual(120);
-      if (scenario.width >= 834) expect(Math.abs(geometry.identityY - geometry.progressY)).toBeLessThanOrEqual(1);
+      expect(Math.abs(geometry.identityY - geometry.progressY)).toBeLessThanOrEqual(1);
+    } else {
+      expect(geometry.transportTop).toBeGreaterThanOrEqual(geometry.identityBottom);
+      expect(geometry.progressTop).toBeGreaterThanOrEqual(geometry.transportBottom);
+      if (scenario.scale === 1) expect(geometry.height).toBeLessThanOrEqual(184);
     }
     expect(Math.sign((await previous.boundingBox())!.x - (await next.boundingBox())!.x)).toBe(
       language === "ar" ? 1 : -1,

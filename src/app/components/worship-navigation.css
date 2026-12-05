@@ -1,0 +1,65 @@
+.worship-navigation {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  align-self: stretch;
+  flex: 0 0 auto;
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  padding-block: 4px;
+  padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+  background: var(--background);
+  color: var(--foreground);
+  border-block-end: 1px solid transparent;
+}
+.worship-navigation[data-scrolled] {
+  border-block-end-color: var(--border);
+}
+.worship-navigation > button {
+  flex: 0 0 44px;
+  inline-size: 44px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+}
+.worship-navigation > button > svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.worship-navigation-title {
+  min-inline-size: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  visibility: hidden;
+}
+.worship-navigation[data-scrolled] .worship-navigation-title {
+  visibility: visible;
+}
+html[data-app-material-resolved="glass"]:not(.high-contrast) .worship-navigation {
+  background: var(--on-media-surface);
+}
+.curriculum-screen,
+.worship-guide-scroll {
+  scroll-padding-block-start: max(64px, calc(1.4rem + 20px));
+}
+.worship-guide-scroll > .worship-page {
+  flex: 0 0 auto;
+}
+@media (forced-colors: active) {
+  .worship-navigation {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .worship-navigation[data-scrolled] {
+    border-color: CanvasText;
+  }
+}

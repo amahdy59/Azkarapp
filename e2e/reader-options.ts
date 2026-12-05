@@ -7,7 +7,7 @@ export async function playEnglishTranslation(page: Page) {
   if (await page.getByRole("menu").count()) await page.keyboard.press("Escape");
   await page.getByTestId("reader-audio-dock-button").click();
   const player = page.getByRole("region", { name: t("en", "audioPlayer.region"), exact: true });
-  await player.getByRole("button", { name: t("en", "audioPlayer.expand"), exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await player.getByRole("button", { name: "Audio options", exact: true }).click();
   const options = page
     .getByRole("dialog", { name: "Audio options", exact: true })

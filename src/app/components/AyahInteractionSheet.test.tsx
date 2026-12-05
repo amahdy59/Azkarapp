@@ -7,6 +7,24 @@ import { __resetQuranTranslationsCacheForTesting } from "../content/quranTransla
 import { loadSurahWordMeanings } from "../content/quranWordMeanings";
 
 describe("AyahInteractionSheet", () => {
+  it("does not announce a saved bookmark when no bookmark owner is available", async () => {
+    const user = userEvent.setup();
+    render(
+      <AyahInteractionSheet
+        isOpen
+        onClose={vi.fn()}
+        verseKey="2:255"
+        text="ٱللَّهُ"
+        language="en"
+        isBookmarked={false}
+      />,
+    );
+    const bookmark = screen.getByRole("button", { name: "Bookmark ayah" });
+    expect(bookmark).toBeDisabled();
+    await user.click(bookmark);
+    expect(screen.queryByText("Ayah bookmarked.")).not.toBeInTheDocument();
+  });
+
   it("puts the emphasized image action before text sharing while keeping both available", () => {
     render(
       <AyahInteractionSheet
@@ -24,6 +42,9 @@ describe("AyahInteractionSheet", () => {
     expect(image.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(image.style.backgroundColor).toBe("var(--primary)");
     expect(image.style.color).toBe("var(--primary-foreground)");
+    expect(
+      image.compareDocumentPosition(screen.getByTestId("ayah-sheet-text")) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(image).toBeEnabled();
     expect(text).toBeEnabled();
   });

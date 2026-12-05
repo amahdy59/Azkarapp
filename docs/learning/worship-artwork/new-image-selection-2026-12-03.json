@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "status": "owner-supplied-images-agent-visual-comparison-independent-acceptance-pending",
+  "ownerEyePermission": {
+    "id": "head-return",
+    "scope": "Use the unlabelled image as supplied; owner explicitly approved visible eyes in this still on 2026-12-03."
+  },
+  "independentTeachingAcceptance": false,
+  "inventory": [
+    {
+      "index": 1,
+      "name": "Feet_during_sustration_prayer_65655c9d.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "090681ad9500622d19b6ab400621ea5b9338372f8c644c4db2f57df1fa231420",
+      "disposition": "Not activated: baked-in Arabic caption; unlabelled feet detail selected instead."
+    },
+    {
+      "index": 2,
+      "name": "Feet_in_prostration_during_prayer_630acd56 (1).jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "aa606376b2f6f16387c523c2b26f2d31428e20a93205ec4696b1fc3a1a1fc49f",
+      "disposition": "Not activated: alternative rear angle does not add clearer toe-contact evidence than the selected view."
+    },
+    {
+      "index": 3,
+      "name": "Feet_in_prostration_during_prayer_630acd56.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "aa606376b2f6f16387c523c2b26f2d31428e20a93205ec4696b1fc3a1a1fc49f",
+      "disposition": "Exact duplicate of Feet_in_prostration_during_prayer_630acd56 (1).jpg. No second asset created."
+    },
+    {
+      "index": 4,
+      "name": "Feet_in_prostration_during_prayer_897b45a2 (1).jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "04fe72d2bf881b90194baf976844070b1bf0ca8c0bea1d9647b5ef2272c13e02",
+      "disposition": "Selected as limited feet/contact detail, not a complete posture certificate."
+    },
+    {
+      "index": 5,
+      "name": "Feet_in_prostration_during_prayer_897b45a2.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "04fe72d2bf881b90194baf976844070b1bf0ca8c0bea1d9647b5ef2272c13e02",
+      "disposition": "Exact duplicate of Feet_in_prostration_during_prayer_897b45a2 (1).jpg. No second asset created."
+    },
+    {
+      "index": 6,
+      "name": "Feet_placement_for_prayer_diagram_87719d31.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "ae013f5c9d8829da7fdb6629c373f6ef9fdf7adaf0f5cabce5629ae4bb84b345",
+      "disposition": "Not activated: baked-in English labels prevent native localization/text resizing; keep as authoring reference only."
+    },
+    {
+      "index": 7,
+      "name": "Feet_pressing_prayer_rug_8fff2b9a.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "d83a971fa056fb1752e1af040241b1e7927825eeb461d38465b9240cd470b598",
+      "disposition": "Not activated: near toe anatomy/contact is less clear than the selected feet view; avoid redundant close-ups."
+    },
+    {
+      "index": 8,
+      "name": "Feet_sitting_in_prayer_pose_bceee930.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "d557cf8954e411fd6640cb94034e7eebbe6db29ca7601b5b1dd7af3a0203a8a0",
+      "disposition": "Not activated: baked-in Arabic caption and partial posture; selected clean sitting detail instead."
+    },
+    {
+      "index": 9,
+      "name": "Foot_anatomical_diagram_with_labels_38813270.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "71cb7723a5aef365296eb708ba49f44e72aa1f83a36f84b8cbaa7cb8868afbc3",
+      "disposition": "Not activated: generated Arabic labels/leader endpoints require correction and cannot resize/localize natively."
+    },
+    {
+      "index": 10,
+      "name": "Hand_in_Tashahhud_position_durin…_1766bb29.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "5922cd26fd57f7c0b80bca700a8d276c17121e537bfeb6ed281cc813bc9afaf7",
+      "disposition": "Not activated: baked-in Arabic caption; clean pointing close-up selected instead."
+    },
+    {
+      "index": 11,
+      "name": "Hand_resting_in_prayer_position_fe4d4ffb.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "3c8c991faa7e29cf6598397e16fefe4539c34d5a1bf570bce27ebf3b45e2cb50",
+      "disposition": "Selected for visible pointing/resting only; does not close the exact thumb/middle-finger configuration request."
+    },
+    {
+      "index": 12,
+      "name": "Person_demonstrating_prayer_sitt…_0a7fc933.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "9760ab258101ec617b8eecb75e852b162baf1ec71096fe375d4db6ae4a79caae",
+      "disposition": "Not activated: both heels/feet appear raised; does not establish the requested flat left supporting-foot arrangement."
+    },
+    {
+      "index": 13,
+      "name": "Person_demonstrating_sitting_pra…_4dd0176a.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2941a30e5807eae172095adb0d26fd39a3309db81063229a325d20f7d11847da",
+      "disposition": "Not activated: both feet upright; not substituted into the selected iftirash teaching."
+    },
+    {
+      "index": 14,
+      "name": "Person_performing_head-wipe_return_927ad6da.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "d6759d893bcf4fc90c7415d232be59ba267d3f3ed89f5d3cfc4010dbc5dfeeec",
+      "disposition": "Not activated: baked-in English title/arrow; use the clean still with explicit owner eye-visibility permission."
+    },
+    {
+      "index": 15,
+      "name": "Person_performing_head-wipe_return_ea13c421.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "6c1b3858df0fdda96158195f5ffef608c4092ed7c41a6c43b51240cce547f4ba",
+      "disposition": "Selected with owner explicit permission for visible eyes; only a still endpoint, not proof of motion."
+    },
+    {
+      "index": 16,
+      "name": "Person_performing_head_wipe_in_9f17e5b0.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "65569d61765e3eee1a5f67cf9149059df47efcb055859eab6fdec374840b02fc",
+      "disposition": "Not activated: baked-in Arabic label and redundant scene; clean head-wipe still selected."
+    },
+    {
+      "index": 17,
+      "name": "Person_sitting_in_prayer_posture_2f477bca.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "594a6392f94ea789bd151f42ced1ec3316bd9b65c8167fb9ede6015e7a3c3ca1",
+      "disposition": "Not activated: feet presentation differs from the requested upright-right-foot tawarruk form; no teaching-path replacement."
+    },
+    {
+      "index": 18,
+      "name": "Worshipper_demonstrating_Iftiras…_8f53323a (1).jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "cecfeca758ccb09e472771055394479fae35d54a13d165017696514113487bab",
+      "disposition": "Selected as a partial sitting-foot view only; whole iftirash and precise hand are not visible."
+    },
+    {
+      "index": 19,
+      "name": "Worshipper_demonstrating_Iftiras…_8f53323a.jpg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "cecfeca758ccb09e472771055394479fae35d54a13d165017696514113487bab",
+      "disposition": "Exact duplicate of Worshipper_demonstrating_Iftiras…_8f53323a (1).jpg. No second asset created."
+    }
+  ],
+  "selected": [
+    {
+      "id": "prostration-feet-detail",
+      "original": {
+        "filename": "Feet_in_prostration_during_prayer_897b45a2.jpg",
+        "master": "design-sources/worship-images-2026-12-03/prostration-feet-detail.jpg",
+        "sha256": "04fe72d2bf881b90194baf976844070b1bf0ca8c0bea1d9647b5ef2272c13e02",
+        "bytes": 815322,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "d0e1ada0f04f7746604df25db314b8bb027ac5a8ec042c05ba769fd2b0e35a45.webp",
+        "sha256": "d0e1ada0f04f7746604df25db314b8bb027ac5a8ec042c05ba769fd2b0e35a45",
+        "bytes": 137090,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل القدمين وأصابع القدمين الملامسة للبِساط في السجود.",
+          "en": "Close view of the feet and toe contact with the prayer rug during prostration."
+        },
+        "detail": {
+          "ar": "هذه صورة لتفصيل القدمين فقط؛ اقرأ الخطوة الكاملة لبقية مواضع السجود والاستطاعة، ولا تقِس صحة الصلاة بصورة.",
+          "en": "This view shows the feet only. Read the complete instruction for the other contacts and ability conditions; a photograph does not assess prayer."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 85,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "sitting-feet-detail",
+      "original": {
+        "filename": "Worshipper_demonstrating_Iftiras…_8f53323a.jpg",
+        "master": "design-sources/worship-images-2026-12-03/sitting-feet-detail.jpg",
+        "sha256": "cecfeca758ccb09e472771055394479fae35d54a13d165017696514113487bab",
+        "bytes": 620639,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "a2cc342df7fbaa7d8c2376072fd9633b09507fa985d7c550f939b144df312f8c.webp",
+        "sha256": "a2cc342df7fbaa7d8c2376072fd9633b09507fa985d7c550f939b144df312f8c",
+        "bytes": 70290,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل قدم تحت الجالس والقدم الأخرى قائمة؛ الجزء العلوي من الجلسة خارج الإطار.",
+          "en": "A sitting-foot detail with one foot beneath the seated person and the other upright; the upper posture is outside the frame."
+        },
+        "detail": {
+          "ar": "تفصيل مساعد للقدمين في الجلوس، وليس صورة كاملة لهيئة التشهد أو التورك. تبقى هيئة الجلسة موضحة في النص والمصادر.",
+          "en": "A supporting view of the feet while sitting, not a complete tashahhud or tawarruk demonstration. The full sitting and its qualifications remain in the instruction and sources."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 85,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "tashahhud-pointing",
+      "original": {
+        "filename": "Hand_resting_in_prayer_position_fe4d4ffb.jpg",
+        "master": "design-sources/worship-images-2026-12-03/tashahhud-pointing.jpg",
+        "sha256": "3c8c991faa7e29cf6598397e16fefe4539c34d5a1bf570bce27ebf3b45e2cb50",
+        "bytes": 847828,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "b301e969d84d35fda171a53a4dbd697609aefced6c70847112dc90f87c136198.webp",
+        "sha256": "b301e969d84d35fda171a53a4dbd697609aefced6c70847112dc90f87c136198",
+        "bytes": 160538,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "تفصيل يد على الفخذ والسبابة ممدودة للإشارة في التشهد.",
+          "en": "Close view of a hand resting on the thigh with the index finger extended for tashahhud."
+        },
+        "detail": {
+          "ar": "توضح الصورة الإشارة بالسبابة ووضع اليد على الفخذ فقط؛ لا تثبت هيئة محددة لاتصال الإبهام بالوسطى أو حركة الإصبع.",
+          "en": "This view illustrates pointing and hand placement on the thigh only; it does not establish a particular thumb–middle-finger contact or finger movement."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 85,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    },
+    {
+      "id": "head-return",
+      "original": {
+        "filename": "Person_performing_head-wipe_return_ea13c421.jpg",
+        "master": "design-sources/worship-images-2026-12-03/head-return.jpg",
+        "sha256": "6c1b3858df0fdda96158195f5ffef608c4092ed7c41a6c43b51240cce547f4ba",
+        "bytes": 627767,
+        "width": 1376,
+        "height": 768
+      },
+      "asset": {
+        "path": "9c5c79857595b679c23071aa6dec7674fd1382abce36feb98ec1fd69360c43d0.webp",
+        "sha256": "9c5c79857595b679c23071aa6dec7674fd1382abce36feb98ec1fd69360c43d0",
+        "bytes": 59294,
+        "mime": "image/webp",
+        "width": 1376,
+        "height": 768,
+        "alt": {
+          "ar": "اليدان عند مقدمة الرأس في صورة غير معنونة ضمن شرح مسح الرأس.",
+          "en": "Both hands at the front of the head in an unlabelled head-wiping still."
+        },
+        "detail": {
+          "ar": "صورة عند مقدمة الرأس ضمن المسح؛ الصورة الثابتة لا تثبت اتجاه الحركة أو اكتمالها. اقرأ الخطوة الكاملة، فهذه ليست إعادة مستقلة للمسح.",
+          "en": "One still at the front of the head during the wipe. It does not prove movement direction or completion; read the full instruction. This is not an additional repetition of wiping."
+        },
+        "focus": {
+          "x": 50,
+          "y": 50,
+          "scale": 1.4
+        }
+      },
+      "conversion": {
+        "quality": 85,
+        "cropped": false,
+        "mirrored": false,
+        "resized": false
+      },
+      "independentTeachingAcceptance": false
+    }
+  ],
+  "bindings": [
+    {
+      "lessonId": "W-00",
+      "instruction": 2,
+      "images": ["head-start", "head-back", "head-return", "ears", "ears-detail"],
+      "textSha256": "f4fcc5bb627cce468c48e824610c2216dbc520253997af3d48e16438bff42b9e",
+      "sourceIds": ["bukhari:185", "ibnbaz:wudu-guide"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 3,
+      "images": ["prostration-side", "prostration-rear", "prostration-feet-detail"],
+      "textSha256": "9327da9abaccb8be65c60b320c95278f41ad7ca406678674f7b86de509a70ca8",
+      "sourceIds": ["bukhari:812", "muslim:479a", "muslim:772"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 4,
+      "images": ["between-prostrations", "sitting-feet-detail", "prostration-side", "prostration-feet-detail"],
+      "textSha256": "8ce00bcb8c6076c6e20771f6727d28e810c37e1c97e3fb4280ea0c2c8534a8ce",
+      "sourceIds": ["muslim:498", "abudawud:874"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-00",
+      "instruction": 6,
+      "images": ["sitting-feet-detail", "tashahhud-pointing"],
+      "textSha256": "8430dc37592e9e789d62e386840a437a61b9eb9789de46fbc0e46b420ac7b0f8",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "muslim:588a"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-C",
+      "instruction": 1,
+      "images": ["sitting-feet-detail"],
+      "textSha256": "db05373bf7dd65f1f72d90d0b83e758e1156f0c3187b745bfb00d0cad911eb68",
+      "sourceIds": ["muslim:498", "bukhari:1224"],
+      "independentTeachingAcceptance": false
+    },
+    {
+      "lessonId": "P-L",
+      "instruction": 2,
+      "images": ["tashahhud-pointing"],
+      "textSha256": "7e3f9e4d4292c2d5e6ea5ac99cc655a32d705eb46fabf5d9ec78e72673200f17",
+      "sourceIds": ["bukhari:831", "bukhari:6357", "muslim:588a"],
+      "independentTeachingAcceptance": false
+    }
+  ],
+  "stageBindings": [
+    {
+      "stageId": "w08",
+      "images": ["head-start", "head-back", "head-return"],
+      "clipId": "w08-explain",
+      "spokenTextSha256": "6a8bff354e237fd9a1645532c543d5dc4d392b2bbf70589d19eee509db92055e"
+    },
+    {
+      "stageId": "p07",
+      "images": ["prostration-side", "prostration-rear", "prostration-feet-detail"],
+      "clipId": "p07-explain",
+      "spokenTextSha256": "7f7032164ed8a3662978e2d6b447a63cb9486f8b3443a052cf50f0609ea3862d"
+    },
+    {
+      "stageId": "p08",
+      "images": ["between-prostrations", "sitting-feet-detail"],
+      "clipId": "p08-explain",
+      "spokenTextSha256": "6f47dbc5cbe05fa52968600927d79577a5e267ca09d6bea90a4fd5015c3a7a31"
+    },
+    {
+      "stageId": "p09",
+      "images": ["prostration-side", "prostration-rear", "prostration-feet-detail"],
+      "clipId": "p09-explain",
+      "spokenTextSha256": "e28b65b882cd00b29f8270d3f146db536ab23c82c23829d02d40aefa92c61201"
+    },
+    {
+      "stageId": "p11",
+      "images": ["sitting-feet-detail", "tashahhud-pointing"],
+      "clipId": "p11-explain",
+      "spokenTextSha256": "dfbe44ce022b61cbf86bb2a0d9fd98815021a1206679d1ca855f1156f61119db"
+    }
+  ],
+  "remaining": [
+    "Whole iftirash tashahhud with visible supporting left foot/upright right foot and reference-matched right hand.",
+    "Whole selected tawarruk with seat on the ground, left foot beneath the right leg and upright right foot.",
+    "Exact selected thumb/middle-finger contact on the right thigh; pointing-only close-up does not close this request."
+  ]
+}

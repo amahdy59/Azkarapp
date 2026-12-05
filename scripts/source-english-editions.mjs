@@ -69,12 +69,20 @@ export function correctedEnglishDraft(original, changes = read(englishReadingCor
   for (const change of changes.filter((change) => change.resourceId === original.resourceId)) {
     const key = `${change.sourcePage}:${change.block}`;
     const block = draft.pages.find((page) => page.sourcePage === change.sourcePage)?.blocks[change.block];
+    const listItem = Object.hasOwn(change, "item");
+    const before = listItem
+      ? block && ["list", "bullet-list"].includes(block.type) && Number.isInteger(change.item) && change.item >= 0
+        ? block.items[change.item]
+        : undefined
+      : block?.type === "paragraph"
+        ? block.text
+        : undefined;
     if (
       targets.has(key) ||
       !block ||
-      block.type !== "paragraph" ||
-      block.text !== change.before ||
-      sourceEnglishHash(block.text) !== change.beforeSha256 ||
+      typeof before !== "string" ||
+      before !== change.before ||
+      sourceEnglishHash(before) !== change.beforeSha256 ||
       !change.after?.trim()
     )
       throw Error(`Stale or duplicate English reading correction: ${change.id}`);
@@ -113,7 +121,8 @@ export function correctedEnglishDraft(original, changes = read(englishReadingCor
         throw Error(`Stale English annotation continuation: ${change.id}`);
     }
     targets.add(key);
-    block.text = change.after;
+    if (listItem) block.items[change.item] = change.after;
+    else block.text = change.after;
     if (change.translationNote) {
       if (
         block.translationNote !== change.translationNote.before ||

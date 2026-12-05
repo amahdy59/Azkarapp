@@ -23,6 +23,7 @@ export interface SurahTrackNavigation {
   select: (index: number, autoPlay?: boolean) => boolean;
   retry: () => void;
   dismissError: () => void;
+  cancelPending?: () => void;
 }
 
 /** A virtual queue keeps only the selected surah's verified text in the plan.
@@ -94,6 +95,10 @@ export function useSurahTrackNavigation(
     [readState, readPreferences, load],
   );
   const dismissError = useCallback(() => setErrorIndex(null), []);
+  const cancelPending = useCallback(() => {
+    request.current++;
+    setPendingIndex(null);
+  }, []);
   const retry = useCallback(() => {
     if (errorIndex !== null) select(errorIndex);
   }, [errorIndex, select]);
@@ -109,7 +114,8 @@ export function useSurahTrackNavigation(
             select,
             retry,
             dismissError,
+            cancelPending,
           },
-    [surah, pendingIndex, errorIndex, select, retry, dismissError],
+    [surah, pendingIndex, errorIndex, select, retry, dismissError, cancelPending],
   );
 }

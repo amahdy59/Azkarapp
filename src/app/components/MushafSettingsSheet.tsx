@@ -147,6 +147,7 @@ export function MushafSettingsSheet({
       />
 
       <div className="mushaf-settings-body flex flex-col gap-5 p-5 sm:p-6 overflow-y-auto min-h-0 flex-1">
+        <p className="text-xs leading-relaxed text-muted-foreground">{t(language, "mushaf.appliesImmediately")}</p>
         {/* Section: Themes (Clean Swatches + App Theme Badge) */}
         <section aria-labelledby="mushaf-theme-heading" className="flex flex-col gap-2.5">
           <h3 id="mushaf-theme-heading" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -219,7 +220,7 @@ export function MushafSettingsSheet({
               role="switch"
               aria-checked={colorGestures}
               onClick={() => onSelectColorGestures(!colorGestures)}
-              className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-lg text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
             >
               <span>{t(language, "mushaf.colorGestures")}</span>
               <ToggleTrack checked={colorGestures} />
@@ -261,6 +262,7 @@ export function MushafSettingsSheet({
                   <div
                     role="radiogroup"
                     aria-labelledby="mushaf-layout-heading"
+                    dir={direction}
                     aria-describedby="mushaf-layout-hint"
                     className="grid grid-cols-3 gap-1.5 rounded-xl border border-border/60 bg-muted/40 p-1"
                   >
@@ -272,6 +274,8 @@ export function MushafSettingsSheet({
                           type="button"
                           role="radio"
                           aria-checked={isSelected}
+                          tabIndex={isSelected ? 0 : -1}
+                          onKeyDown={handleRadioNavigation}
                           data-testid={`mushaf-layout-option-${id}`}
                           onClick={() => onSelectLayout(id)}
                           className={`flex min-h-[44px] items-center justify-center rounded-lg px-2 text-center text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
@@ -307,6 +311,7 @@ export function MushafSettingsSheet({
                   <div
                     role="radiogroup"
                     aria-labelledby="mushaf-toolbar-side-heading"
+                    dir={direction}
                     className="grid grid-cols-2 gap-1.5 rounded-xl border border-border/60 bg-muted/40 p-1"
                   >
                     {toolbarSideOptions.map(([id, label]) => {
@@ -317,6 +322,8 @@ export function MushafSettingsSheet({
                           type="button"
                           role="radio"
                           aria-checked={isSelected}
+                          tabIndex={isSelected ? 0 : -1}
+                          onKeyDown={handleRadioNavigation}
                           data-testid={`mushaf-toolbar-side-option-${id}`}
                           onClick={() => onSelectToolbarSide(id)}
                           className={segmentClass(isSelected)}
@@ -338,12 +345,12 @@ export function MushafSettingsSheet({
           that footer and has no room for a list. It belongs where a desktop
           reader goes looking for it. */}
         {showKeyboardHelp && (
-          <section aria-labelledby="mushaf-keys-heading" className="flex flex-col gap-2 border-t border-border/40 pt-4">
-            <h3 id="mushaf-keys-heading" className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-              {t(language, "mushaf.keyboardTitle")}
-            </h3>
-            <MushafKeyboardShortcutList language={language} />
-          </section>
+          <details className="mushaf-advanced-display border-t border-border/40 pt-4">
+            <summary>{t(language, "mushaf.keyboardTitle")}</summary>
+            <div className="pt-3">
+              <MushafKeyboardShortcutList language={language} />
+            </div>
+          </details>
         )}
       </div>
     </div>

@@ -1,3 +1,7 @@
+## Approved player review — 2026-12-03
+
+The compact title/reciter now expands; a separate options action opens the existing protected panel. Expanded metadata is passive beside the options icon. Both sizes expose real preparation/buffering and requested-surah failure with Retry/Keep listening, plus token-invalidating cancellation without changing the current recording. Stop is visually distinct from Hide. The existing one-controller/native/web, frozen context and exact-timing boundaries remain intact. Word appearance is a visit-local Subtle/High visibility choice shared with ordinary Mushaf playback until the player unmounts; it does not change the timing data or displayed text. See agent/phases/AUDIO_EXPERIENCE_2026_12_03.md for the current contract; older compact passive-waveform/clickable-options-title descriptions below are historical.
+
 # Audio architecture
 
 ## Android background media session — local 2026-11-30

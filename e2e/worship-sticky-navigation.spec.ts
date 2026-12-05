@@ -1,0 +1,131 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { mkdirSync } from "node:fs";
+
+for (const config of [
+  { language: "en", width: 390, theme: "midnight", material: "glass", scale: "100%" },
+  { language: "ar", width: 320, theme: "light", material: "solid", scale: "200%" },
+  { language: "en", width: 1440, theme: "light", material: "solid", scale: "100%" },
+  { language: "ar", width: 768, theme: "dark", material: "solid", scale: "100%" },
+]) {
+  test(`@cross-browser sticky ${config.language} ${config.width} navigation stays single-line and protects content`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: config.width, height: 900 });
+    await page.addInitScript((config) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: {
+            language: config.language,
+            themeMode: config.theme,
+            appMaterial: config.material,
+            reduceMotion: true,
+          },
+        }),
+      );
+    }, config);
+    for (const stage of ["lesson-W-00", "lessons", "w08"]) {
+      await page.goto(`/#/learn/guides/wudu/${stage}`);
+      const nav = page.locator(".worship-navigation");
+      await expect(nav).toBeVisible();
+      await page.evaluate((scale) => {
+        document.documentElement.style.fontSize = scale;
+      }, config.scale);
+      const viewport = page.locator(".app-screen-surface").filter({ has: nav });
+      await viewport.evaluate((el) => {
+        el.scrollTop = 0;
+      });
+      await expect(nav).not.toHaveAttribute("data-scrolled");
+      const initialHeight = await nav.evaluate((el) => el.getBoundingClientRect().height);
+      await viewport.evaluate((el) => {
+        el.scrollTop = el.scrollHeight / 2;
+      });
+      await expect(nav).toHaveAttribute("data-scrolled", "true");
+      await expect(nav.locator(".worship-navigation-title")).toBeVisible();
+      const metrics = await nav.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const parent = el.closest(".app-screen-surface")!.getBoundingClientRect();
+        const buttons = [...el.querySelectorAll("button")].map((button) => {
+          const b = button.getBoundingClientRect();
+          return {
+            width: b.width,
+            height: b.height,
+            hit: button.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)),
+          };
+        });
+        return {
+          top: r.top,
+          parentTop: parent.top,
+          left: r.left,
+          right: r.right,
+          parentLeft: parent.left,
+          parentRight: parent.right,
+          height: r.height,
+          overflow: el.scrollWidth > el.clientWidth + 1,
+          color: getComputedStyle(el).backgroundColor,
+          buttons,
+        };
+      });
+      expect(Math.abs(metrics.top - metrics.parentTop)).toBeLessThan(2);
+      expect(Math.abs(metrics.left - metrics.parentLeft)).toBeLessThan(2);
+      expect(Math.abs(metrics.right - metrics.parentRight)).toBeLessThan(2);
+      expect(Math.abs(metrics.height - initialHeight)).toBeLessThan(1);
+      expect(metrics.height).toBeLessThan(65);
+      expect(metrics.overflow).toBe(false);
+      expect(metrics.color).not.toMatch(/transparent|rgba\([^)]*,\s*0\)/);
+      for (const b of metrics.buttons) {
+        expect(b.width).toBeGreaterThanOrEqual(44);
+        expect(b.height).toBeGreaterThanOrEqual(44);
+        expect(b.hit).toBe(true);
+      }
+      if (stage === "lesson-W-00") {
+        const mapSummary = page.locator(".curriculum-map-disclosure > summary");
+        expect(await mapSummary.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+        if (config.scale === "100%")
+          expect(
+            await page.locator(".curriculum-map-disclosure").evaluate((el) => el.getBoundingClientRect().height),
+          ).toBeLessThan(65);
+        const next = page.getByRole("button", { name: config.language === "ar" ? "التالي" : "Next", exact: true });
+        await next.focus();
+        await page.keyboard.press("Enter");
+        const heading = page.locator("#curriculum-step-heading");
+        await expect(heading).toBeFocused();
+        expect(await heading.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(
+          await nav.evaluate((el) => el.getBoundingClientRect().bottom),
+        );
+        const sources = page.getByRole("button", {
+          name: config.language === "ar" ? "المصادر وتفصيل التعليم" : "Sources and teaching detail",
+          exact: true,
+        });
+        await sources.click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(sources).toBeFocused();
+      }
+      await viewport.evaluate((el) => {
+        el.scrollTop = el.scrollHeight / 2;
+      });
+      await expect(nav).toHaveAttribute("data-scrolled", "true");
+      await expect(nav.locator(".worship-navigation-title")).toBeVisible();
+      if (info.project.name === "desktop-chromium") {
+        mkdirSync("docs/agent/evidence/worship-sticky-navigation-2026-12-03", { recursive: true });
+        await page.screenshot({
+          path: `docs/agent/evidence/worship-sticky-navigation-2026-12-03/${stage}-${config.language}-${config.width}.png`,
+        });
+      }
+      const axe = await new AxeBuilder({ page })
+        .include(".worship-navigation")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(axe.violations).toEqual([]);
+      if (stage !== "lessons") {
+        await nav
+          .getByRole("button", { name: config.language === "ar" ? "كل الدروس" : "All lessons", exact: true })
+          .click();
+        await expect(page.locator(".curriculum-contents")).toBeVisible();
+      }
+    }
+  });
+}

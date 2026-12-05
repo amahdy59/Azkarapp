@@ -52,6 +52,22 @@ export async function expectProgressFilterFocus(control: Locator) {
 }
 
 export async function chooseProgressOption(control: Locator, value: string) {
+  if (!(await control.count())) {
+    const page = control.page();
+    const opener = page.getByTestId("progress-filters-toggle");
+    const dialog = page.getByTestId("progress-filter-sheet");
+    if (!(await dialog.isVisible())) await opener.click();
+    await dialog.locator(`[data-progress-preset="${value === "editDates" ? "custom" : value}"]`).click();
+    if (value === "custom" || value === "editDates") {
+      await expect(dialog.locator('input[type="date"]').first()).toBeFocused();
+      await expect(page.getByRole("dialog")).toHaveCount(1);
+    } else {
+      await expect(dialog).toBeHidden();
+      await expect(opener).toHaveAttribute("data-progress-value", value);
+      await expect(opener).toBeFocused();
+    }
+    return;
+  }
   const opensDateEditor = value === "custom" || value === "editDates";
   const filters = control.page().getByTestId("progress-filters-toggle");
   if (!(await control.isVisible()) && (await filters.isVisible())) await filters.click();
