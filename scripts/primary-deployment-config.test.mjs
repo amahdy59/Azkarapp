@@ -3,6 +3,19 @@ import { expect, test } from "vitest";
 
 const workflow = readFileSync(".github/workflows/deploy-cloudflare-pages.yml", "utf8");
 
+test("shared CI actions receive repository configuration through supported inputs", () => {
+  const action = readFileSync(".github/actions/setup-and-test/action.yml", "utf8");
+  const quality = readFileSync(".github/workflows/quality.yml", "utf8");
+  // GitHub rejects these workflow-only contexts while loading composite metadata.
+  expect(action).not.toMatch(/\$\{\{\s*(?:vars|secrets)\./);
+  expect(action).toContain("VITE_TAJWEED_PAGES_ENABLED: ${{ inputs.vite-tajweed-pages-enabled }}");
+  for (const caller of quality.split("uses: ./.github/actions/setup-and-test").slice(1)) {
+    expect(caller.split(/\n      - /)[0]).toContain(
+      "vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}",
+    );
+  }
+});
+
 test("primary publication requires trusted successful Quality and rechecks the exact current commit", () => {
   expect(workflow).toContain('workflows: ["Quality"]');
   expect(workflow).toContain("github.event.workflow_run.conclusion == 'success'");

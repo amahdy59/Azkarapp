@@ -18,6 +18,9 @@ inputs:
   vite-audio-base-url:
     description: "VITE_AUDIO_BASE_URL environment variable"
     required: false
+  vite-tajweed-pages-enabled:
+    description: "Optional production full-page Tajweed availability flag"
+    required: false
 
 runs:
   using: "composite"
@@ -55,7 +58,7 @@ runs:
       shell: bash
       env:
         VITE_AUDIO_BASE_URL: ${{ inputs.vite-audio-base-url }}
-        VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
+        VITE_TAJWEED_PAGES_ENABLED: ${{ inputs.vite-tajweed-pages-enabled }}
 
     - name: Verify every hosted audio recording
       if: inputs.scope != 'browser'

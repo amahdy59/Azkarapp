@@ -72,6 +72,14 @@ Appearance normalization/migration, device persistence/concurrent merge and remo
 
 The final release commit is additionally subject to the unmodified pre-push frozen install, complete check, core browser suite and Pages build. CI independently runs complete Quality, the full 6,674-case browser inventory, Android, production audit and both verified-site deployment/smoke paths. The exact final run results remain available in Actions and are required before declaring publication complete.
 
+## Publication remediation
+
+All ten bounded Git transfers completed, and `63b833d9` reached remote main with all audited history preserved. The final atomic push removed every owned transfer tag. The temporary repository deploy key was revoked and its private local files removed immediately after confirmation. All 23 existing worktrees were clean; all 44 local branch heads and seven stash commits were ancestors of main.
+
+Quality run `47519422395` exposed an unsupported `vars` expression in the shared composite action before tests could start. The repository variable is now passed from both Quality callers through a declared input, following the existing audio configuration pattern. A regression rejects workflow-only contexts inside composite metadata and checks every caller. All three deployment-configuration tests and targeted formatting passed. This is a workflow-only remediation; the fresh bilingual application notes continue to describe the application release awaiting deployment.
+
+Worker run `47519422369` rejected the existing CI token (`Invalid access token`, Cloudflare code 9109). The connected account lacks token-management permission, so credential repair requires reconnection with Account API Tokens Write or replacement of the GitHub deployment secret. Website publication remains gated on successful exact-current-main Quality; no failing gate is bypassed. Final workflow and production results are still required.
+
 ## Visual/manual evidence
 
 [Actual Masbaha screenshots](../evidence/masbaha-designs-2026-12-05/README.md): Arabic phone designs, English app-color variants, quick/global settings, enlarged narrow settings, tablet and desktop. [All-worktree/PDF/header evidence](../evidence/worktree-consolidation-2026-12-05/README.md) records raw sources, exact saved-page comparisons and browser frame refusal. These are app/saved-file captures, not generated mockups.

@@ -32,6 +32,7 @@ jobs:
         with:
           scope: quality
           vite-audio-base-url: ${{ vars.VITE_AUDIO_BASE_URL }}
+          vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
       - name: Prove every browser test belongs to exactly one shard
         run: pnpm test:e2e:inventory
@@ -80,6 +81,7 @@ jobs:
           browser-test-list: output/browser-schedule/${{ matrix.name }}.txt
           browser-projects: ${{ matrix.projects }}
           vite-audio-base-url: ${{ vars.VITE_AUDIO_BASE_URL }}
+          vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
       - name: Preserve mergeable browser report
         if: always()
