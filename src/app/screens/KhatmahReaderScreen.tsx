@@ -1,3 +1,4 @@
+import { toMushafLines } from "../content/mushafLines";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import {
   MushafChromeButton,
@@ -27,6 +28,7 @@ import type {
 import type { AudioController } from "../audio/AudioProvider";
 import { useMushafPlayback } from "../hooks/useMushafPlayback";
 import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
+import { useTajweedPages } from "../hooks/useTajweedPages";
 import {
   ArrowPrevious,
   ArrowNext,
@@ -89,23 +91,6 @@ const PAPER_SETTLE = "transform var(--motion-duration-fast) var(--motion-ease-st
 const COMPLETION_NOTICE_MS = 4000;
 
 /** A page's words, bucketed into the reference's fifteen line slots. */
-function toMushafLines(pageData: MushafVerseData[] | null) {
-  if (!pageData) return [];
-  const lineMap = new Map<
-    number,
-    { verseKey: string; position: number; isEnd: number; text: string; qcfCode?: string }[]
-  >();
-  for (const verse of pageData) {
-    for (const w of verse.w) {
-      const [position, lineNumber, isEnd, text, qcfCode] = w;
-      if (!lineMap.has(lineNumber)) lineMap.set(lineNumber, []);
-      lineMap.get(lineNumber)!.push({ verseKey: verse.k, position, isEnd, text, qcfCode });
-    }
-  }
-  const result = [];
-  for (let i = 1; i <= 15; i++) result.push(lineMap.get(i) || []);
-  return result;
-}
 
 interface ResolvedPage {
   page: number;
@@ -220,10 +205,16 @@ export function KhatmahReaderScreen({
   } | null>(null);
   const [highlightedVerseKey, setHighlightedVerseKey] = useState<string | null>(null);
   const ayahRequestId = useRef(0);
+  const tajweedAyahs = useRef<Record<string, string>>({});
 
   const handleAyahAction = useCallback(
     (verseKey: string, pageNumber: number, action: "details" | "share" = "details") => {
       const requestId = ++ayahRequestId.current;
+      const sourceText = tajweedAyahs.current[verseKey];
+      if (sourceText) {
+        setActiveAyah({ verseKey, text: sourceText, pageNumber, action });
+        return;
+      }
       setActiveAyah({ verseKey, text: null, pageNumber, action });
       void loadCanonicalAyahText(verseKey, pageNumber)
         .then((text) => {
@@ -534,9 +525,27 @@ export function KhatmahReaderScreen({
     return () => window.clearTimeout(timer);
   }, [completionSeen]);
 
-  const displayPage = resolved?.page ?? currentPage;
-  const pageData = resolved?.data ?? null;
-  const wordMeaningsReady = useMushafMeaningsReady(pageData, other?.data, showWordMeanings);
+  const [tajweedEnabled, setTajweedEnabled] = useState(false);
+  const forcedColors = useMediaQuery("(forced-colors: active)");
+  const colourFacing = spreadRoom
+    ? currentPage === spreadStart(currentPage)
+      ? Math.min(currentPage + 1, LAST_PAGE)
+      : spreadStart(currentPage)
+    : null;
+  const tajweed = useTajweedPages(
+    tajweedEnabled && !forcedColors && readingMode === "mushaf",
+    currentPage,
+    colourFacing,
+    resolvedTheme,
+  );
+  const currentTajweed = tajweed.pages.find((page) => page.page === currentPage);
+  const otherTajweed = tajweed.pages.find((page) => page.page === colourFacing);
+  tajweedAyahs.current = { ...currentTajweed?.ayahTexts, ...otherTajweed?.ayahTexts };
+  const visibleResolved = currentTajweed ?? resolved;
+  const visibleOther = otherTajweed ?? other;
+  const displayPage = visibleResolved?.page ?? currentPage;
+  const pageData = visibleResolved?.data ?? null;
+  const wordMeaningsReady = useMushafMeaningsReady(pageData, visibleOther?.data, showWordMeanings);
 
   const isPageBookmarked = initialBookmarks.includes(displayPage);
   const togglePageBookmark = useCallback(() => {
@@ -613,24 +622,27 @@ export function KhatmahReaderScreen({
   }, [currentPage, resolved?.page, resolved, spreadRoom, leftNumber, rightNumber]);
 
   // Transform data into the reference 15 lines
-  const lines = useMemo(() => toMushafLines(pageData), [pageData]);
+  const lines = useMemo(() => toMushafLines(pageData, currentTajweed), [pageData, currentTajweed]);
 
-  const otherLines = useMemo(() => (other ? toMushafLines(other.data) : []), [other]);
-  const otherReady = other && other.page === otherNumber ? { ...other, lines: otherLines } : null;
+  const otherLines = useMemo(
+    () => (visibleOther ? toMushafLines(visibleOther.data, otherTajweed) : []),
+    [visibleOther, otherTajweed],
+  );
+  const otherReady = visibleOther && visibleOther.page === otherNumber ? { ...visibleOther, lines: otherLines } : null;
 
   // The right-hand page is drawn first, because that is the one read first.
   const rightSide =
     displayPage === rightNumber
-      ? { page: displayPage, lines, qcf: resolved?.qcf ?? false }
+      ? { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false }
       : otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf };
   const leftSide =
     displayPage === rightNumber
       ? otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf }
-      : { page: displayPage, lines, qcf: resolved?.qcf ?? false };
+      : { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false };
   const spreadReady = Boolean(leftNumber && rightSide && leftSide);
   const spreadQcf = spreadReady && rightSide && leftSide ? resolveSpreadQcfMode(rightSide.qcf, leftSide.qcf) : false;
 
-  const useQcfGlyphs = resolved?.qcf ?? false;
+  const useQcfGlyphs = visibleResolved?.qcf ?? false;
 
   // Compute Surah and Juz for the header
   const { surahName, surahShortName, juzNumber } = useMemo(() => {
@@ -1334,6 +1346,11 @@ export function KhatmahReaderScreen({
       </div>
 
       <AyahInteractionSheet
+        sourceWords={
+          activeAyah
+            ? (currentTajweed?.ayahWords[activeAyah.verseKey] ?? otherTajweed?.ayahWords[activeAyah.verseKey])
+            : undefined
+        }
         initialAction={activeAyah?.action}
         isOpen={activeAyah !== null}
         onClose={() => {
@@ -1343,6 +1360,7 @@ export function KhatmahReaderScreen({
         verseKey={activeAyah?.verseKey ?? null}
         text={activeAyah?.text ?? null}
         pageNumber={activeAyah?.pageNumber}
+        onNavigateAyah={handleAyahAction}
         language={language}
         isBookmarked={
           activeAyah?.verseKey
@@ -1391,6 +1409,20 @@ export function KhatmahReaderScreen({
 
       {/* Reading Settings Sheet */}
       <MushafSettingsSheet
+        tajweed={{
+          language,
+          enabled: tajweedEnabled,
+          onSelect: setTajweedEnabled,
+          status: tajweed.status,
+          forcedColors,
+          onRetry: tajweed.retry,
+          words: [...(currentTajweed?.studyWords ?? []), ...(otherTajweed?.studyWords ?? [])],
+          onRemove: async () => {
+            setTajweedEnabled(false);
+            const service = await import("../content/tajweedPages");
+            await service.clearTajweedPages();
+          },
+        }}
         open={isOptionsMenuOpen}
         onClose={() => setIsOptionsMenuOpen(false)}
         language={language}

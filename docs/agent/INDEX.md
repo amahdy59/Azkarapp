@@ -1,12 +1,136 @@
-[Applied recommendations phase report](reports/BOOKS_WORSHIP_RECOMMENDATIONS_2026_12_04_REPORT.md) records the completed implementation and isolated release boundary.
+## Owner-authorized Masbaha completion and all-worktree release — 2026-12-05
 
-## Book release scope — 2026-12-04
+[The coordinated release](phases/CONSOLIDATED_RELEASE_2026_12_05.md) supersedes the publication holds below for the owner's complete pending batch, expressly including every worktree. Masbaha designs now follow global app colours; both global Appearance and quick settings expose the design choice. Only the exact cross-spawn/minimatch age exceptions are approved. Complete local/CI/production verification and the worktree audit remain required; earlier reports retain their original snapshot limits.
 
-The owner authorizes applying the complete book and worship review. The release is prepared in `codex/books-worship-release` from current main, with only book/worship changes and their verified dependencies. Separate local-only Tafsir, ayah, audio and persistence work in the shared checkout is excluded. Complete full-Umrah Arabic/English availability follows the existing owner publication decision; other review-only editions and the comprehensive worship course remain gated. Exact-commit local, CI and Pages gates remain mandatory.
+## Text-only sharing brand and held push preparation — local 2026-12-05
+
+The owner approves the text-only sharing wordmark and corrects the English section heading to `English Translation` in both card locales. [The bounded follow-up](phases/TEXT_ONLY_SHARE_BRAND_LOCAL_2026_12_05.md) preserves the SVG library, measured geometry and reviewed text. [Current results](reports/TEXT_ONLY_SHARE_BRAND_LOCAL_2026_12_05_REPORT.md): focused/i18n tests, all 24 three-engine feature checks, 126 refreshed QR checks and 27 contrast checks pass. The [gallery](evidence/sharing-layout-2026-12-05/README.md) now shows the text-only header and English heading. Full quality passes every stage except the unchanged total-output budget; Pages also exceeds it by 5,848 bytes. Development-tool audit findings remain unresolved. No staging, commit, push or deployment.
+
+## Share-card layout, RTL and accessibility — local 2026-12-05
+
+The owner's [bounded refinement phase](phases/SHARING_LAYOUT_RTL_LOCAL_2026_12_05.md) supersedes the older sharing presentation pointers only: shared 8px geometry, equal margins, measured mirrored footer, correct numeric ranges and proportionate frames, with complete source-preserving exports. Before/after evidence covers every theme and both languages. Preserve independent counter, content, audio, security and integration work. No commit, push or deployment is authorized.
+
+[Final local report](reports/SHARING_LAYOUT_RTL_LOCAL_2026_12_05_REPORT.md) and [before/after gallery](evidence/sharing-layout-2026-12-05/README.md) record the owner's heading-spacing follow-up, 157 focused tests, all 54 browser feature cases verified across runs, 126 QR checks and final passing `pnpm check` / Pages build for that snapshot. The newer text-only follow-up above supersedes its retained-crescent choice. Physical-device acceptance and publication remain separate.
+
+## Current local release-readiness implementation — 2026-12-05
+
+The owner requests applying all final recommendations while continuing independent sharing-card and Masbaha design work. [The readiness phase](phases/RELEASE_READINESS_LOCAL_2026_12_05.md) owns tooling/dependency, bundle, release-note and publication preparation. Preserve concurrent visuals and reviewed content. No commit, push, remote activation or deployment until the owner's signal. Earlier planning-only testing restrictions are superseded for this implementation; dependency quarantine and source/device acceptance remain authoritative.
+
+[Local implementation/results](reports/RELEASE_READINESS_LOCAL_2026_12_05_REPORT.md), [actual checkpoint evidence](evidence/release-readiness-2026-12-05/README.md) and [held-release handoff](RELEASE_HANDOFF_2026_12_05.md) distinguish completed local preparation from the pending dependency decision, ongoing owner visuals and unperformed publication.
+
+## Compact sharing brand and app QR — local 2026-12-04
+
+[Implementation report](reports/SHARING_BRANDING_QR_LOCAL_2026_12_04_REPORT.md) and [actual final screenshot gallery](evidence/sharing-branding-qr-2026-12-04/README.md) record the approved compact identity/title and labelled Play Store QR footer. Earlier card-header evidence is superseded. Masbaha remains a meaningful radar proposal only. No commit, push or publication.
+
+## Tooltip spacing and chat completion — local 2026-12-04
+
+The owner approves 14px text-leading / 6px Close-side padding, mirrored in LTR, and requests finalizing this chat without pushing. [Final phase](phases/TOOLTIP_PADDING_FINAL_LOCAL_2026_12_04.md) and [report](reports/TOOLTIP_PADDING_FINAL_LOCAL_2026_12_04_REPORT.md) cover geometry, source corrections, one-line audio titles and screenshots. Preserve all concurrent work and the publication hold.
+
+## Reader hover acceptance follow-up — local 2026-12-04
+
+The owner accepts all remaining recommendations without pushing. [The follow-up report](reports/HOVER_ACCEPTANCE_FOLLOWUP_2026_12_04_REPORT.md) records non-color selected cues, separate two-tone keyboard focus, hover-capability gating, touch/boundary/loading/completion regressions and whole-checkout verification. Preserve every independent pending phase; physical Android/TalkBack acceptance remains separate. No commit, push or deployment.
+
+## Local Tafsir/Tajweed integrated review — 2026-12-04
+
+The owner requests completing the remaining phases, desktop Mushaf breathing room and actual screenshot evidence while repeatedly holding pushes/publication. [Phase 4](reports/TAJWEED_FULL_PAGE_4_2026_12_04_REPORT.md) now includes authenticated Content Sync, original source-font rendering, optional independent storage, signed correction/withdrawal and the padded desktop rail. [Phase 5](phases/TAFSIR_TAJWEED_INTEGRATION_5_2026_12_04.md) owns the final local gate and [review report](reports/TAFSIR_TAJWEED_INTEGRATION_5_2026_12_04_REPORT.md). [Screenshot gallery](evidence/tafsir-tajweed-final-2026-12-04/README.md). Earlier research-only pointers below are historical. Production private sync, exact-commit CI and deployment remain unperformed under the hold; preserve all independent work.
+
+## Current Tafsir/Tajweed local completion and screenshot review — 2026-12-04
+
+The owner requests all remaining local phases, desktop Mushaf breathing room/relevant controls and actual screenshot evidence, while repeatedly withholding pushes/publication. [Phase 4 implementation](reports/TAJWEED_FULL_PAGE_4_2026_12_04_REPORT.md) and [Phase 5 local release validation](phases/TAFSIR_TAJWEED_INTEGRATION_5_2026_12_04.md) supersede historical missing-credential/runtime-off pointers. Keep all pending work local. The [operations runbook](../external-sources/QF_TAJWEED_OPERATIONS_2026_12_04.md) separates prepared private backend configuration from unperformed provisioning, secret setup, CI and deployment. No green production status is inferred from local implementation.
+
+## Local sharing appearance and counter exploration — 2026-12-04
+
+The owner approves sharing improvements and requires actual screenshot evidence before publication. [The scoped phase](phases/SHARING_FULL_BLEED_LOCAL_2026_12_04.md) preserves complete reviewed exports, explicit destination sizes and all independent work. [Implementation report](reports/SHARING_FULL_BLEED_LOCAL_2026_12_04_REPORT.md) and [actual screenshot gallery](evidence/sharing-full-bleed-2026-12-04/README.md) record the local sharing result and combined-checkout limits. Masbaha remains a separately labelled radar concept; no counter implementation or publication is authorized here. The no-commit/no-push hold remains.
 
 # Agent working index
 
+## Exhaustive word-meaning source/diacritics audit — local 2026-12-04
+
+The owner requests reviewing and validating every word-meaning entry, then reiterates continuing without pushing. [The audit phase](phases/WORD_MEANING_DIACRITICS_AUDIT_LOCAL_2026_12_04.md) accounts for the complete public/bundled corpus, exact source archives, printed-edition comparisons and canonical/runtime headings. Source extraction and explicitly recorded mark repairs remain separate from independent scholarly certification. Preserve the approved compact layout, separately reviewed overrides and all concurrent work. No commit, push, upload or deployment.
+
+## Reader hover contrast — local 2026-12-04
+
+The owner requests correcting unreadable hovered reader controls and checking similar states without pushing. [The focused phase](phases/HOVER_CONTRAST_LOCAL_2026_12_04.md) keeps selected/primary foreground and background paired through hover, keyboard focus and pressing in the rail and header/footer furniture. Preserve all independent work and the publication hold. [Verification report](reports/HOVER_CONTRAST_LOCAL_2026_12_04_REPORT.md).
+
+## Compact meaning cards and stable audio labels — local 2026-12-04
+
+The owner requests smaller word-meaning cards with accurate selected-word marks, single-line playable titles, then content-hugging boxes with tighter internal spacing. [The focused phase](phases/COMPACT_MEANINGS_AUDIO_LOCAL_2026_12_04.md) preserves exact Quran/definition sources, selected Reading fonts, 44px targets and recovery. Actual screenshot review is required. Keep all work local; no commit, push or publication. Preserve every independent phase below.
+
+## Local security foundation — 2026-12-04
+
+The owner requests applying security recommendations without pushing or disrupting the app. The [bounded phase](phases/SECURITY_FOUNDATION_LOCAL_2026_12_04.md), [security/PQC register](../SECURITY.md) and [verification report](reports/SECURITY_FOUNDATION_LOCAL_2026_12_04_REPORT.md) distinguish local hardening from staged signatures/CI and independent validation. Preserve all other active work and the publication hold. No production keys, live security settings, commit, push or deployment are included.
+
+## Recorded audio availability audit — 2026-12-04
+
+[The focused audit](phases/AUDIO_AVAILABILITY_AUDIT_2026_12_04.md) checks uploaded/shared recordings and all reciter coverage. The owner accepts four exact v2 recordings and authorizes their R2 reuse/upload and local activation: the screenshot dua and shared morning/evening/sleep formula now resolve in Arabic/English. [Results](reports/AUDIO_AVAILABILITY_AUDIT_2026_12_04_REPORT.md) include hosted byte proofs, coverage/delivery guards, delayed-focus repair and browser evidence. Three other source suspensions remain. Preserve reviewed text, exact timing identities, independent work and the application commit/push/deployment hold.
+
+## Local overlay interaction repair — 2026-12-04
+
+[The focused local phase](phases/OVERLAY_INTERACTION_STABILITY_LOCAL_2026_12_04.md) addresses disappearing nested menus and volume controls by coordinating the existing overlay dependencies. Preserve the independent phases below; this request authorizes local verification only. Results and remaining whole-checkout limits are recorded in [the phase report](reports/OVERLAY_INTERACTION_STABILITY_LOCAL_2026_12_04_REPORT.md).
+
+The owner's subsequent screenshot restores [centered fitting zikr text](phases/AUDIO_TEXT_CENTERING_LOCAL_2026_12_04.md) between the header and transport, retaining top-first overflow and unchanged canonical Quran. The owner explicitly requests applying the recommendations locally without publication; see [the centering report](reports/AUDIO_TEXT_CENTERING_LOCAL_2026_12_04_REPORT.md).
+
+## Current testing review and publication hold — 2026-12-04
+
+The owner is implementing additional changes and explicitly defers publication. [Testing/deployment audit](reports/TESTING_DEPLOYMENT_AUDIT_2026_12_04_REPORT.md), [local scope](phases/TESTING_DEPLOYMENT_AUDIT_2026_12_04.md) and [developer guide](../TESTING_AND_DEPLOYMENT.md) record current recommendations and measured gaps. Keep these updates local; no new commit, push, workflow dispatch or deployment until the owner resumes publication. This hold does not stop independently authorized local feature work below. Earlier book pushes already exist, but their cancelled/failed verification does not establish a successful deployment.
+
+## Latest book and worship review
+
+[Applied recommendations phase report](reports/BOOKS_WORSHIP_RECOMMENDATIONS_2026_12_04_REPORT.md) records the implemented source, native UX, publication and accessibility repairs, with independent acceptance limits and the isolated release boundary retained.
+
+[Implementation dispositions](../learning/BOOKS_WORSHIP_IMPROVEMENTS_2026_12_04.md) and the [approved implementation scope](phases/BOOKS_WORSHIP_RECOMMENDATIONS_2026_12_04.md) track the owner's follow-up request to apply the recommendations. Source and independent acceptance boundaries remain explicit.
+
+[Books, salat and ablution review](../learning/BOOKS_WORSHIP_REVIEW_2026_12_04.md) records current-edition/source-evidence findings and prioritized visual/UX recommendations. The [phase report](reports/BOOKS_WORSHIP_FULL_REVIEW_2026_12_04_REPORT.md) and [actual evidence](evidence/books-worship-review-2026-12-04/README.md) distinguish passing active-PDF/offline checks from stale historical evidence and the reproduced source-page-arrival mismatch. This is a review-only checkpoint; it does not activate withheld content, implement the redesign or close independent acceptance. Existing implementation pointers below remain intact.
+
 ## Active phase
+
+[Phase 4 — source-confirmed full-page Tajweed integration](phases/TAJWEED_FULL_PAGE_4_2026_12_04.md) follows the owner's request to proceed and independently confirm authentic resources. Source/account/layout/contrast evidence precedes activation; accepted word study and independent active work remain intact.
+
+[Phase 3 — isolated Tajweed rendering comparison](phases/TAJWEED_RENDERING_POC_3_2026_12_04.md) follows the owner's next-phase authorization. This chat builds a local rendering experiment and exact primary-source comparison; production integration remains Phase 4. Preserve the independent active work below.
+
+[Accepted Tajweed word learning — Phase 2](phases/TAJWEED_WORD_LEARNING_2_2026_12_04.md) follows the owner’s explicit full acceptance of the review and request to incorporate it. The [implementation report](reports/TAJWEED_WORD_LEARNING_2_2026_12_04_REPORT.md) records the optional exact-word study, 12,241-word subset, separate offline cache and actual-app checks. This supersedes the earlier runtime-off/reviewer-wait pointers below; historical audit measurements remain intact. Full-page rendering remains Phase 3/4 and integration/release blockers remain explicit.
+
+[Tajweed primary-reference review](reports/TAJWEED_PRIMARY_REVIEW_2026_12_04_REPORT.md) follows the owner’s request for agent review now and owner review later. The source-linked inventory covers 186 rules/59 ahkam, with selected necessary checks on all 10,911 flagged-rule spans and five bilingual findings. General-principle support is distinguished from partial references and occurrence correctness; exact-text/provenance and integration blockers remain open. No immediate reviewer input is requested again and no runtime Tajweed is enabled.
+
+[Word-level Tajweed Phase 2](phases/TAJWEED_WORD_SOURCE_2_2026_12_04.md) follows the owner’s instruction to continue. [Source qualification report](reports/TAJWEED_WORD_SOURCE_2_2026_12_04_REPORT.md) records 23 passing audit tests and the complete 604-page/6,236-ayah mapping observation. Product implementation remains open: the pinned candidate’s reference edition lacks verified provenance, 6,173 ayahs differ in exact text, and pending/disputed rules plus reviewed explanations need qualified content acceptance. See the [source/reviewer handoff](../external-sources/TAJWEED_WORD_SOURCE_REVIEW_2026_12_04.md). No runtime Tajweed, source upload or full-page rendering is enabled. Existing 1D and integration blockers remain explicit.
+
+[Tafsir 1C integration](phases/TAFSIR_INTEGRATION_1C_2026_12_04.md) and the subsequent [1D offline checkpoint](phases/TAFSIR_OFFLINE_1D_2026_12_04.md) follow the owner’s explicit request to complete 1B–1D and use another clearly permitted concise source. [1B closure](reports/AYAH_INTERACTIONS_1B_2026_12_04_REPORT.md) records the combined 30 passing browser checks and separate whole-checkout blockers. [1C implementation report](reports/TAFSIR_INTEGRATION_1C_2026_12_04_REPORT.md) records the permitted Al-Muyassar source, 114 unchanged chapters and pinned optional delivery. [1D implementation/acceptance report](reports/TAFSIR_OFFLINE_1D_2026_12_04_REPORT.md) records optional verified storage, the unresolved WebKit disconnected-reload check and intact whole-checkout blockers. [Actual action-row/source gallery](evidence/tafsir-1c-1d-2026-12-04/README.md) covers the latest request for four side-by-side actions and reading-only Tafsir sharing boundaries. Preserve all independent work; Tajweed and integrated release remain separate.
+
+[Ayah interactions and desktop scrollbar access](phases/AYAH_INTERACTIONS_1B_2026_12_03.md) covers the approved ayah gesture/bookmark parity work and the owner's follow-up for both reading indexes, long dialogs, theme-aware scrollbars and ordinary 44px controls with retained documented exceptions. Actual Arabic/English browser evidence and [the phase report](reports/AYAH_INTERACTIONS_SCROLLBARS_2026_12_03_REPORT.md) record validation.
+
+[Book pages and reading mode](phases/BOOK_PAGED_READER_2026_12_03.md) follows the owner's latest correction: page-by-page default, explicit continuous option, labelled source-page dividers and duaa numbers alongside text. This supersedes the earlier continuous-only layout choice. Preserve source/edition evidence and normalized saved positions; see [the report](reports/BOOK_PAGED_READER_2026_12_03_REPORT.md) for validation and release blockers.
+
+[Audio queue recovery](reports/AUDIO_QUEUE_RECOVERY_2026_12_03_REPORT.md) continues the audio check: opening Queue and clearing search reveal its distant current track without moving focus or the reader. Latest combined Pages budget is over its unchanged ceiling; coordinated integration must resolve it before publication.
+
+[Single-line audio title refinement](reports/AUDIO_TITLE_REFINEMENT_2026_12_03_REPORT.md) follows the owner's screenshot correction: one-line labels, full-width centred phone metadata, symmetric controls and complete Queue/accessibility recovery without shrinking text. Preserve the color follow-up and integrated release gates.
+
+[Instruction-first curriculum](phases/WORSHIP_INSTRUCTION_FIRST_2026_12_03.md) follows the owner's simplicity correction: one title in the sticky header, instruction card first, objective/save/co-learning behind About this lesson, and collapsed optional practice plus adjacent-lesson navigation only at the final instruction. Full reviewed text, sources, maps, saved progress and review gates remain intact.
+
+[Audio color consistency follow-up](reports/AUDIO_COLOR_CONSISTENCY_2026_12_03_REPORT.md) corrects collection accents lost on expansion/options, Glass focus-ring mismatch and native timeline color drift. The actual six-theme/material screenshots and focused results supplement the approved audio phase; complete integration gates still precede publication.
+
+[Compact sticky worship navigation](phases/WORSHIP_STICKY_NAV_2026_12_03.md) adds one shared single-line navigation to curriculum index/lessons and basic guides, with scroll-revealed context, opaque surfaces, labelled actions and focus clearance. Preserve independent headers/audio/books and existing review/release gates.
+
+[Tafsir Phase 1A](phases/TAFSIR_SOURCE_CONTRACT_2026_12_03.md) is this chat's approved source/resource-contract milestone. Bounded live evidence checks source metadata and mappings; [the contract](../external-sources/TAFSIR_MUKHTASAR_RESOURCE_CONTRACT_2026_12_03.md) records nullable footnotes, invalid-key substitution, offline/update design and unresolved exact-edition clearance. No full source import or application integration is authorized by this milestone; preserve the concurrent scopes below.
+
+[Curriculum image curation](phases/WORSHIP_IMAGE_CURATION_2026_12_03.md) supersedes maximizing photo coverage after the owner's repetition report. Keep 17 focused additions, remove photos from 34 instructions and simplify eight more placements; no retained additive asset repeats elsewhere in its lesson. Current coverage is 45/139. [Curation rationale and review links](../learning/worship-artwork/IMAGE_CURATION_2026_12_03.md).
+
+[Expanded curriculum photograph coverage](phases/WORSHIP_IMAGE_COVERAGE_2026_12_03.md) follows the owner's request for as much useful imagery as possible. It adds 51 source-bound placements in 29 lessons using verified existing assets, raising photographic coverage to 79/139 instructions while retaining short choices, full instructions, prior placements and review-only activation. [Coverage review and remaining concepts](../learning/worship-artwork/IMAGE_COVERAGE_EXPANSION_2026_12_03.md).
+
+[Approved audio experience](phases/AUDIO_EXPERIENCE_2026_12_03.md) is this chat’s audio-only implementation after the owner approves the review and concept boards. Preserve independent overlay/book/worship scopes. The [phase report](reports/AUDIO_EXPERIENCE_2026_12_03_REPORT.md) records 118 focused audio unit passes, 51 final browser passes, production Pages verification and the unresolved complete-workspace gate. See the [actual RTL/LTR screenshots](evidence/audio-experience-2026-12-03/README.md); publication requires intact complete gates.
+
+[Native worship map slice](phases/WORSHIP_NATIVE_MAPS_2026_12_03.md) continues the illustrated curriculum plan with connected ordered W-00/P-00 maps and separate P-G recovery cases, reusing exact native bilingual text and the existing Lesson map disclosure. It preserves the independent overlay/book/state work and all review/release gates.
+
+[Overlay and Mushaf refinement](phases/OVERLAY_MUSHAF_REFINEMENT_2026_12_03.md) is this chat's owner-approved implementation of the overlay audit, including phone/desktop screenshot evidence. Preserve the independent book/content/worship work below; presentation review precedes publication.
+
+[Second worship image batch](phases/WORSHIP_PART2_IMAGES_2026_12_03.md) inspects all 63 files in the owner's `part 2` folder and integrates ten useful photographs into nine exact instructions, including the first ghusl photographs. [The review and remaining requests](../learning/worship-artwork/PART2_IMAGE_REVIEW_2026_12_03.md) records the owner's broader eye-visibility permission, selected purposes and five remaining image requests. Reuse concise single-image presentation, preserve reviewed text and keep independent teaching acceptance separate.
+
+[Shared book layout review](phases/BOOK_LAYOUT_REVIEW_2026_12_03.md) is this chat's owner-requested visual follow-up: continuous all-book reading, compact hierarchy/references, a books-first scrolling catalogue, desktop index-owned collapse controls and preserved linked endnotes. Show actual screenshots before publication; preserve the independently changing source-review, export and worship work.
+
+[Owner worship-image integration](phases/WORSHIP_IMAGES_2026_12_03.md) inspects 19 supplied files, selects four useful unlabelled views, preserves exact instruction bindings and adds concise named choices with native scrolling. The owner's clutter correction removes zoom/all-view modes and visible view counters, with Next / Previous instruction navigation. The [current image review](../learning/worship-artwork/NEW_IMAGE_REVIEW_2026_12_03.md) records the specific owner permission for the unlabelled eye-visible head-wipe still and three remaining shot requests. Independent pose/teaching acceptance and production withholding remain intact.
+
+[Worship mobile usability](phases/WORSHIP_MOBILE_UX_2026_12_03.md) follows the owner's scroll-failure report: restore native scroll access, make course entry and grouped lessons clearer, and verify keyboard/touch, narrow enlarged text and source-sheet recovery. Preserve the review-only activation boundary and independent book-reference work.
+
+The owner's subsequent [illustrated learning plan](../learning/curriculum/VISUAL_EXPERIENCE_PLAN_2026_12_03.md) specifies course/lesson/instruction/practice flow, reusable graphic families, accessibility and all 139 instruction visuals. Only [six missing procedural views](../learning/worship-artwork/IMAGE_REQUEST_2026_12_03.md) are requested from the owner; other visual gaps use native diagrams. This is a production plan, distinct from completed mobile-scroll engineering and independent teaching acceptance.
 
 [Pending work release review](phases/RELEASE_REVIEW_2026_12_03.md) is the owner's latest instruction to check further improvements and push all pending changes. It supersedes historical local-only push holds, preserves content/media review gates and requires fresh integrated checks plus exact-commit deployment verification.
 
@@ -254,3 +378,7 @@ The [final-touch implementation report](reports/FINAL_TOUCH_QUALITY_MOTION_2026_
 - [Historical phases and release evidence](HISTORY.md): preserved earlier index, phase links and publication decisions.
 
 Owner decisions and approved contracts retain precedence. Historical “active/current” descriptions do not create simultaneous implementation scopes. Keep one current pointer here; append completed evidence to the appropriate phase/report rather than growing another current-phase list.
+
+## App review reliability checkpoint — 2026-12-03
+
+[The reliability phase](phases/APP_REVIEW_RELIABILITY_2026_12_03.md) and [implementation report](reports/APP_REVIEW_RELIABILITY_2026_12_03_REPORT.md) cover account-bound queued uploads, local-tab reconciliation, migration consent, full-English Umrah routing and enlarged theme controls. The five fixes remain local while release scope and the independent book-layout/evidence work are resolved. Existing content/media and visual-review gates remain authoritative.

@@ -30,6 +30,32 @@ it("preserves nested/empty arrays, numeric sentinels, nulls, Unicode and special
   expect(compactRecordingMetadata().transform("export default {}", "/repo/other.json")).toBeUndefined();
 });
 
+it("shares repeated recording strings losslessly without colliding with literal arrays or sentinels", async () => {
+  const original = JSON.parse(fs.readFileSync("src/app/audio/additionalAudio.data.json", "utf8"));
+  const shared = recordingMetadataCode(original, true);
+  expect(decode(shared)).toEqual(original);
+  const [before, after] = await Promise.all([
+    transformWithEsbuild(recordingMetadataCode(original), "data.js", { minify: true, charset: "utf8" }),
+    transformWithEsbuild(shared, "data.js", { minify: true, charset: "utf8" }),
+  ]);
+  expect(Buffer.byteLength(before.code) - Buffer.byteLength(after.code)).toBeGreaterThan(1000);
+  const repeated = "Repeated Arabic transcript عَرَبِيّ and original source provenance. ".repeat(8);
+  const tricky = {
+    first: repeated,
+    second: [repeated, [-2, 0], [-1, repeated]],
+    third: { value: repeated },
+    empty: [],
+  };
+  expect(decode(recordingMetadataCode(tricky, true))).toEqual(tricky);
+  const keyed = JSON.parse('{"__proto__":{"id":"__proto__","value":[-3,0]},"second":{"id":"second","value":null}}');
+  expect(decode(recordingMetadataCode(keyed, true))).toEqual(keyed);
+  const result = compactRecordingMetadata().transform(
+    "export default {}",
+    path.resolve("src/app/audio/additionalAudio.data.json"),
+  );
+  expect(decode(result.code)).toEqual(original);
+});
+
 it("restores every worship, artwork and source field through the production transform", () => {
   for (const file of [
     "src/app/learning/worshipCurriculum.runtime.json",
@@ -41,5 +67,7 @@ it("restores every worship, artwork and source field through the production tran
     const original = JSON.parse(fs.readFileSync(file, "utf8"));
     const result = compactRecordingMetadata().transform("export default {}", path.resolve(file));
     expect(decode(result.code)).toEqual(original);
+    expect(JSON.stringify(decode(result.code))).toBe(JSON.stringify(original));
+    expect(Buffer.byteLength(result.code)).toBeLessThanOrEqual(Buffer.byteLength(recordingMetadataCode(original)));
   }
 });

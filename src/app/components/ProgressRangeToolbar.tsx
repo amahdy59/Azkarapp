@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { CalendarType } from "../calendarPeriods";
 import type { AppLanguage } from "../types";
 import { dashboardText as text } from "../i18n/progressDashboard";
@@ -22,6 +22,7 @@ export function ProgressRangeToolbar({
   onPeriod,
   onCustom,
   dateTestId = "garden-view-date",
+  inline = false,
 }: {
   period: ProgressPreset | "custom";
   range: ProgressRange;
@@ -31,8 +32,10 @@ export function ProgressRangeToolbar({
   onPeriod: (period: ProgressPreset) => void;
   onCustom: (range: ProgressRange) => void;
   dateTestId?: string;
+  inline?: boolean;
 }) {
   const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(range);
   const [error, setError] = useState<ReturnType<typeof validateProgressRange>>(null);
@@ -41,6 +44,108 @@ export function ProgressRangeToolbar({
     setError(null);
   };
   const focus = () => document.getElementById(`${id}-period`)?.focus({ preventScroll: true });
+  const editDates = () => {
+    setDraft({
+      startKey: range.startKey > today ? today : range.startKey,
+      endKey: range.endKey > today ? today : range.endKey,
+    });
+    setError(null);
+    setEditing(true);
+  };
+  useEffect(() => {
+    if (inline && editing) formRef.current?.querySelector<HTMLInputElement>("input")?.focus();
+  }, [inline, editing]);
+  const dateForm = (
+    <form
+      ref={formRef}
+      className="min-h-0 space-y-4 overflow-y-auto px-4 pb-4"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        const problem = validateProgressRange(draft, today);
+        setError(problem);
+        if (!problem) {
+          onCustom(draft);
+          close();
+        }
+      }}
+    >
+      <p id={`${id}-help`} className="progress-help">
+        {text(language, "dateHelp")}
+      </p>
+      <div className="progress-range-fields">
+        {(["startKey", "endKey"] as const).map((key) => (
+          <label key={key} className={`block min-w-0 space-y-1 ${FIELD_LABEL_CLASS}`}>
+            <span>{text(language, key === "startKey" ? "start" : "end")}</span>
+            <input
+              className={FIELD_CONTROL_CLASS}
+              type="date"
+              dir="ltr"
+              value={draft[key]}
+              max={today}
+              aria-invalid={Boolean(error)}
+              aria-describedby={`${id}-help${error ? ` ${id}-error` : ""}`}
+              onChange={(event) => {
+                setDraft({ ...draft, [key]: event.target.value });
+                setError(null);
+              }}
+            />
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${id}-error`} role="alert" className="text-sm font-semibold text-destructive">
+          {text(language, error)}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="submit"
+          className="min-h-11 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground progress-focus"
+        >
+          {text(language, "apply")}
+        </button>
+        <button
+          type="button"
+          className="min-h-11 rounded-lg border border-border-control px-4 py-2 text-sm font-semibold progress-focus"
+          onClick={() => {
+            close();
+            if (inline) requestAnimationFrame(focus);
+          }}
+        >
+          {text(language, "cancel")}
+        </button>
+      </div>
+    </form>
+  );
+  if (inline)
+    return (
+      <div className="progress-range-toolbar" role="group" aria-label={text(language, "dateRange")}>
+        <p className="min-w-0 break-words text-xs text-muted-foreground" data-testid={dateTestId}>
+          {formatProgressRange(range, language, calendar)}
+        </p>
+        <div className="progress-range-presets" hidden={editing}>
+          {(["last30", "day", "week", "month", "year", "custom"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              id={value === "custom" ? `${id}-period` : undefined}
+              data-progress-preset={value}
+              aria-pressed={value === period}
+              className="min-h-11 min-w-0 whitespace-normal break-words rounded-xl border border-border-control px-3 py-2 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
+              onClick={() => (value === "custom" ? editDates() : onPeriod(value))}
+            >
+              {text(language, value)}
+            </button>
+          ))}
+        </div>
+        {editing && (
+          <div className="pt-3" data-testid="progress-inline-dates">
+            {dateForm}
+          </div>
+        )}
+      </div>
+    );
   return (
     <div className="progress-range-toolbar" role="group" aria-label={text(language, "dateRange")}>
       <ProgressSelectField<ProgressPreset | "custom" | "editDates">
@@ -93,63 +198,7 @@ export function ProgressRangeToolbar({
           onClose={close}
           className="progress-date-sheet-header"
         />
-        <form
-          className="min-h-0 space-y-4 overflow-y-auto px-4 pb-4"
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            const problem = validateProgressRange(draft, today);
-            setError(problem);
-            if (!problem) {
-              onCustom(draft);
-              close();
-            }
-          }}
-        >
-          <p id={`${id}-help`} className="progress-help">
-            {text(language, "dateHelp")}
-          </p>
-          <div className="progress-range-fields">
-            {(["startKey", "endKey"] as const).map((key) => (
-              <label key={key} className={`block min-w-0 space-y-1 ${FIELD_LABEL_CLASS}`}>
-                <span>{text(language, key === "startKey" ? "start" : "end")}</span>
-                <input
-                  className={FIELD_CONTROL_CLASS}
-                  type="date"
-                  dir="ltr"
-                  value={draft[key]}
-                  max={today}
-                  aria-invalid={Boolean(error)}
-                  aria-describedby={`${id}-help${error ? ` ${id}-error` : ""}`}
-                  onChange={(event) => {
-                    setDraft({ ...draft, [key]: event.target.value });
-                    setError(null);
-                  }}
-                />
-              </label>
-            ))}
-          </div>
-          {error && (
-            <p id={`${id}-error`} role="alert" className="text-sm font-semibold text-destructive">
-              {text(language, error)}
-            </p>
-          )}
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="submit"
-              className="min-h-11 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground progress-focus"
-            >
-              {text(language, "apply")}
-            </button>
-            <button
-              type="button"
-              className="min-h-11 rounded-lg border border-border-control px-4 py-2 text-sm font-semibold progress-focus"
-              onClick={close}
-            >
-              {text(language, "cancel")}
-            </button>
-          </div>
-        </form>
+        {dateForm}
       </ResponsiveSheet>
     </div>
   );

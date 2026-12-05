@@ -1,0 +1,18 @@
+{
+  "sourceBase": "9e91d14a614022f5ff5864441ffe30f54c0868a7",
+  "dirtyLocalReview": true,
+  "publicationPerformed": false,
+  "browserCorePassed": 28,
+  "storyExportPassed": 6,
+  "browserInventoryIdentities": 6626,
+  "pagesBytes": 12575484,
+  "pagesLimit": 12582912,
+  "homeStartupGzip": 541032,
+  "nativeBuild": "assembleDebug lintDebug testDebugUnitTest bundleRelease: passed",
+  "completeCheck": "489.5s; all stages passed except concurrent sharing formatting; complete pnpm format:check follow-up passed after correction",
+  "productionArtifactSmoke": "Arabic/English passed; localReview true",
+  "runtimeAudit": "No known vulnerabilities found",
+  "fullAudit": { "critical": 1, "high": 21, "moderate": 1, "low": 1 },
+  "pendingSecurityVersions": ["tar@8.0.2", "cross-spawn@7.1.1", "minimatch@11.0.10"],
+  "securityQuarantineDecision": "pending; no exception applied"
+}

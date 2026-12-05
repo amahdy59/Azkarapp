@@ -11,6 +11,7 @@ it.each(["ar", "en"] as const)(
     const change = vi.fn();
     render(<ShareFormatSelect value="story" onChange={change} language={language} />);
     expect(screen.getByTestId("share-format-platforms").children).toHaveLength(2);
+    expect(screen.getByTestId("share-format-platforms")).toBeVisible();
     await user.click(screen.getByRole("combobox", { name: t(language, "shareStudio.format") }));
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(4);

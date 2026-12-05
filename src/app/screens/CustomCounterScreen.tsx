@@ -2,8 +2,10 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ReferenceCard } from "../components/ReferenceCard";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { MasbahaDhikrSheet } from "../components/MasbahaDhikrSheet";
+import { MasbahaArtwork, MasbahaBeads, MasbahaRosette, MasbahaScenery } from "../components/MasbahaArtwork";
 import { IconButton } from "../components/LayoutShells";
 import "../components/masbaha.css";
+import "../components/masbaha-appearance.css";
 import { MasbahaSettingsSheet } from "../components/MasbahaSettingsSheet";
 import { DevotionalAction } from "../components/DevotionalControls";
 import { useStandaloneReadingFocus } from "../hooks/useStandaloneReadingFocus";
@@ -39,7 +41,7 @@ import { getProgressDayKey } from "../progress";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { COMPACT_TOUCH_KEYBOARD_HELP_QUERY, isCounterShortcutBlocked } from "../keyboardShortcuts";
 import { getReadingFontSize } from "./readingTypography";
-import type { AppLanguage, TextSizeOption, Zikr } from "../types";
+import type { AppLanguage, MasbahaAppearance, TextSizeOption, Zikr } from "../types";
 
 const SharingPreview = lazy(() =>
   import("../components/CollectionShareModal").then((module) => ({ default: module.CollectionShareModal })),
@@ -90,6 +92,8 @@ export function CustomCounterScreen({
   reduceMotion = false,
   textSize = "medium",
   onTextSizeChange,
+  appearance = "landscape",
+  onAppearanceChange,
   initialMasbahaState,
   onSaveMasbahaState,
   progressDayStartHour,
@@ -102,6 +106,8 @@ export function CustomCounterScreen({
   reduceMotion?: boolean;
   textSize?: TextSizeOption;
   onTextSizeChange?: (size: TextSizeOption) => void;
+  appearance?: MasbahaAppearance;
+  onAppearanceChange?: (appearance: MasbahaAppearance) => void;
   initialMasbahaState?: MasbahaSavedState;
   onSaveMasbahaState?: (state: MasbahaSavedState) => void;
   progressDayStartHour?: number;
@@ -115,6 +121,8 @@ export function CustomCounterScreen({
   };
 }) {
   const language: AppLanguage = isArabic ? "ar" : "en";
+  const [localAppearance, setLocalAppearance] = useState(appearance);
+  const activeAppearance = onAppearanceChange ? appearance : localAppearance;
   const nativeBlocked = Boolean(
     nativeCounter?.available && (nativeCounter.active || nativeCounter.busy || nativeCounter.error),
   );
@@ -429,486 +437,500 @@ export function CustomCounterScreen({
   };
 
   return (
-    <ScreenContainer
-      dir={direction}
-      data-reading-focus={focusMode}
-      className="masbaha-screen !pb-0"
-      screenName={t(language, "counter.tasbeehTitle")}
-    >
-      <div className="masbaha-main">
-        <ReadingHeaderSurface data-testid="custom-counter-desktop-hero">
-          <div className="masbaha-header" data-testid="custom-counter-header-toolbar">
-            <IconButton label={t(language, "common.back")} onClick={onBack} className={READING_HEADER_ACTION_CLASS}>
-              <ArrowPrevious size={20} data-rtl-flip aria-hidden="true" />
-            </IconButton>
-            <h1 className="text-xl font-bold">{t(language, "counter.tasbeehTitle")}</h1>
-            <button
-              ref={moreTriggerRef}
-              type="button"
-              className={READING_HEADER_ACTION_CLASS}
-              data-testid="masbaha-settings-trigger"
-              disabled={nativeBlocked}
-              aria-label={t(language, "counter.settings")}
-              aria-haspopup="dialog"
-              aria-expanded={settingsOpen}
-              onClick={() => setPanel("settings")}
-            >
-              <SlidersHorizontal size={20} aria-hidden="true" />
-            </button>
-          </div>
-        </ReadingHeaderSurface>
-        <div
-          ref={readingScrollRef}
-          className="masbaha-reading reader-text-scroll"
-          // A scrollable reading region needs keyboard entry, matching Reader/Salawat.
-          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-          tabIndex={0}
-          role="region"
-          aria-label={t(language, "reader.readingText")}
-        >
-          {nativeCounter?.available && (nativeCounter.active || nativeCounter.error || nativeCounter.busy) && (
-            <section
-              className="mx-auto mb-3 w-full max-w-md rounded-xl border border-border bg-card p-4 text-center"
-              data-prevent-count="true"
-            >
-              <p className="text-sm" role="status">
-                {t(
-                  language,
-                  nativeCounter.error
-                    ? "counter.lockScreenError"
-                    : nativeCounter.busy
-                      ? "counter.lockScreenSaving"
-                      : "counter.lockScreenActive",
-                )}
-              </p>
-              {!nativeCounter.busy && (
-                <Button variant="outline" className="mt-3" onClick={() => void nativeCounter.recover()}>
-                  {t(language, "counter.lockScreenReturn")}
-                </Button>
-              )}
-            </section>
-          )}
-          <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-            {counterAnnouncement}
-          </p>
-          <div
-            className="masbaha-stage"
-            {...(nativeBlocked ? { inert: "" } : {})}
-            aria-disabled={nativeBlocked || undefined}
-            data-testid="reader-card"
-            data-counting-mode="canvas"
-            {...surfaceProps}
-            onKeyDownCapture={() => {
-              suppressTapRef.current = false;
-            }}
-            onPointerDownCapture={(event) => {
-              if (event.pointerType !== "touch") suppressTapRef.current = false;
-            }}
-            onTouchStart={(event) => {
-              const touch = event.touches[0];
-              if (!touch) return;
-              const cancelled = event.touches.length !== 1;
-              touchGesture.current = { x: touch.clientX, y: touch.clientY, cancelled };
-              suppressTapRef.current = cancelled;
-              if (!cancelled) swipeTouchStart(event);
-            }}
-            onTouchMove={(event) => {
-              const start = touchGesture.current;
-              const touch = event.touches[0];
-              if (!start || !touch) return;
-              if (event.touches.length !== 1) start.cancelled = true;
-              if (start.cancelled || Math.abs(touch.clientY - start.y) > 14) suppressTapRef.current = true;
-              if (!start.cancelled) swipeTouchMove(event);
-            }}
-            onTouchEnd={(event) => {
-              if (!touchGesture.current?.cancelled) swipeTouchEnd(event);
-              // Suppression survives the synthesized click; the next touch starts
-              // a new gesture, so rapid intentional taps remain independent.
-            }}
-            onTouchCancel={() => {
-              if (touchGesture.current) touchGesture.current.cancelled = true;
-              suppressTapRef.current = true;
-            }}
-          >
-            <div className="masbaha-dhikr" data-testid="custom-counter-content">
-              <div style={pressStyle} className="w-full">
-                <p
-                  className="zikr-text text-center font-medium leading-[2.1] text-foreground"
-                  dir="rtl"
-                  lang="ar"
-                  style={{
-                    fontFamily: "var(--font-zikr)",
-                    fontSize: getReadingFontSize({
-                      textSize: currentTextSize,
-                      arabicLength: activeText.length,
-                      longSurah: false,
-                    }),
-                  }}
-                >
-                  {activeText}
-                </p>
-                {!isArabic && (
-                  <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground" dir="ltr">
-                    {selectedAuthentic.textEn}
-                  </p>
-                )}
-              </div>
+    <MasbahaArtwork>
+      <ScreenContainer
+        dir={direction}
+        data-reading-focus={focusMode}
+        className={`masbaha-screen masbaha-look-${activeAppearance} !pb-0`}
+        data-masbaha-appearance={activeAppearance}
+        screenName={t(language, "counter.tasbeehTitle")}
+      >
+        <div className="masbaha-main">
+          {!focusMode && activeAppearance === "landscape" && <MasbahaScenery />}
+          <ReadingHeaderSurface data-testid="custom-counter-desktop-hero">
+            <div className="masbaha-header" data-testid="custom-counter-header-toolbar">
+              <IconButton label={t(language, "common.back")} onClick={onBack} className={READING_HEADER_ACTION_CLASS}>
+                <ArrowPrevious size={20} data-rtl-flip aria-hidden="true" />
+              </IconButton>
+              <h1 className="text-xl font-bold">{t(language, "counter.tasbeehTitle")}</h1>
+              <button
+                ref={moreTriggerRef}
+                type="button"
+                className={READING_HEADER_ACTION_CLASS}
+                data-testid="masbaha-settings-trigger"
+                disabled={nativeBlocked}
+                aria-label={t(language, "counter.settings")}
+                aria-haspopup="dialog"
+                aria-expanded={settingsOpen}
+                onClick={() => setPanel("settings")}
+              >
+                <SlidersHorizontal size={20} aria-hidden="true" />
+              </button>
             </div>
-            <div className="masbaha-counter-area">
-              <ZikrCounterSurface
-                presentation="masbaha"
-                count={count}
-                total={target}
-                complete={isTargetComplete}
-                onTap={handleTap}
-                onCompleteTap={handleTap}
-                language={language}
-                instructionText={t(language, "reader.tapAnywhere")}
-                testId="custom-counter-surface"
-                reduceMotion={reduceMotion}
-              />
-              {showCompletionDialog && isTargetComplete && (
-                <section className="masbaha-completion" data-testid="masbaha-completion" data-prevent-count="true">
-                  <p className="text-sm font-semibold" role="status">
-                    <Check size={18} aria-hidden="true" className="inline-block me-2" />
-                    {t(language, "counter.completeQuiet")}
-                  </p>
-                  <Button
-                    onClick={() => {
-                      setLaps((value) => value + 1);
-                      setCount(0);
-                      setShowCompletionDialog(false);
+          </ReadingHeaderSurface>
+          <div
+            ref={readingScrollRef}
+            className="masbaha-reading reader-text-scroll"
+            // A scrollable reading region needs keyboard entry, matching Reader/Salawat.
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+            tabIndex={0}
+            role="region"
+            aria-label={t(language, "reader.readingText")}
+          >
+            {nativeCounter?.available && (nativeCounter.active || nativeCounter.error || nativeCounter.busy) && (
+              <section
+                className="mx-auto mb-3 w-full max-w-md rounded-xl border border-border bg-card p-4 text-center"
+                data-prevent-count="true"
+              >
+                <p className="text-sm" role="status">
+                  {t(
+                    language,
+                    nativeCounter.error
+                      ? "counter.lockScreenError"
+                      : nativeCounter.busy
+                        ? "counter.lockScreenSaving"
+                        : "counter.lockScreenActive",
+                  )}
+                </p>
+                {!nativeCounter.busy && (
+                  <Button variant="outline" className="mt-3" onClick={() => void nativeCounter.recover()}>
+                    {t(language, "counter.lockScreenReturn")}
+                  </Button>
+                )}
+              </section>
+            )}
+            <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+              {counterAnnouncement}
+            </p>
+            <div
+              className="masbaha-stage"
+              {...(nativeBlocked ? { inert: "" } : {})}
+              aria-disabled={nativeBlocked || undefined}
+              data-testid="reader-card"
+              data-counting-mode="canvas"
+              {...surfaceProps}
+              onKeyDownCapture={() => {
+                suppressTapRef.current = false;
+              }}
+              onPointerDownCapture={(event) => {
+                if (event.pointerType !== "touch") suppressTapRef.current = false;
+              }}
+              onTouchStart={(event) => {
+                const touch = event.touches[0];
+                if (!touch) return;
+                const cancelled = event.touches.length !== 1;
+                touchGesture.current = { x: touch.clientX, y: touch.clientY, cancelled };
+                suppressTapRef.current = cancelled;
+                if (!cancelled) swipeTouchStart(event);
+              }}
+              onTouchMove={(event) => {
+                const start = touchGesture.current;
+                const touch = event.touches[0];
+                if (!start || !touch) return;
+                if (event.touches.length !== 1) start.cancelled = true;
+                if (start.cancelled || Math.abs(touch.clientY - start.y) > 14) suppressTapRef.current = true;
+                if (!start.cancelled) swipeTouchMove(event);
+              }}
+              onTouchEnd={(event) => {
+                if (!touchGesture.current?.cancelled) swipeTouchEnd(event);
+                // Suppression survives the synthesized click; the next touch starts
+                // a new gesture, so rapid intentional taps remain independent.
+              }}
+              onTouchCancel={() => {
+                if (touchGesture.current) touchGesture.current.cancelled = true;
+                suppressTapRef.current = true;
+              }}
+            >
+              {!focusMode && (
+                <div className="masbaha-ornament">{activeAppearance !== "minimal" && <MasbahaRosette />}</div>
+              )}
+              <div className="masbaha-dhikr" data-testid="custom-counter-content">
+                <div style={pressStyle} className="w-full">
+                  <p
+                    className="zikr-text text-center font-medium leading-[2.1] text-foreground"
+                    dir="rtl"
+                    lang="ar"
+                    style={{
+                      fontFamily: "var(--font-zikr)",
+                      fontSize: getReadingFontSize({
+                        textSize: currentTextSize,
+                        arabicLength: activeText.length,
+                        longSurah: false,
+                      }),
                     }}
                   >
-                    {t(language, "counter.newRoundShort")}
-                  </Button>
-                  <Button variant="outline" data-testid="custom-counter-return-btn" onClick={onBack}>
-                    {t(language, "counter.finish")}
-                  </Button>
-                </section>
-              )}
-            </div>
-            <div className="masbaha-actions" data-prevent-count="true" data-testid="masbaha-support-actions">
-              {!focusMode && (
+                    {activeText}
+                  </p>
+                  {!isArabic && (
+                    <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground" dir="ltr">
+                      {selectedAuthentic.textEn}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="masbaha-counter-area">
+                <div className="masbaha-counter-frame">
+                  {activeAppearance === "beads" && !focusMode && <MasbahaBeads />}
+                  <ZikrCounterSurface
+                    presentation="masbaha"
+                    count={count}
+                    total={target}
+                    complete={isTargetComplete}
+                    onTap={handleTap}
+                    onCompleteTap={handleTap}
+                    language={language}
+                    instructionText={t(language, "reader.tapAnywhere")}
+                    testId="custom-counter-surface"
+                    reduceMotion={reduceMotion}
+                  />
+                  {activeAppearance === "beads" && !focusMode && <MasbahaScenery tassel />}
+                </div>
+                {showCompletionDialog && isTargetComplete && (
+                  <section className="masbaha-completion" data-testid="masbaha-completion" data-prevent-count="true">
+                    <p className="text-sm font-semibold" role="status">
+                      <Check size={18} aria-hidden="true" className="inline-block me-2" />
+                      {t(language, "counter.completeQuiet")}
+                    </p>
+                    <Button
+                      onClick={() => {
+                        setLaps((value) => value + 1);
+                        setCount(0);
+                        setShowCompletionDialog(false);
+                      }}
+                    >
+                      {t(language, "counter.newRoundShort")}
+                    </Button>
+                    <Button variant="outline" data-testid="custom-counter-return-btn" onClick={onBack}>
+                      {t(language, "counter.finish")}
+                    </Button>
+                  </section>
+                )}
+              </div>
+              <div className="masbaha-actions" data-prevent-count="true" data-testid="masbaha-support-actions">
+                {!focusMode && (
+                  <DevotionalAction
+                    onClick={undoCount}
+                    disabled={count === 0}
+                    aria-label={t(language, "counter.undoCount")}
+                  >
+                    <Undo size={20} aria-hidden="true" />
+                    <span>{t(language, "common.undo")}</span>
+                  </DevotionalAction>
+                )}
+                {!focusMode && (
+                  <DevotionalAction
+                    data-testid="counter-zikr-filter"
+                    aria-label={t(language, "counter.chooseDhikr")}
+                    aria-haspopup="dialog"
+                    aria-expanded={panel === "dhikr"}
+                    onClick={() => setPanel("dhikr")}
+                  >
+                    <List size={20} aria-hidden="true" />
+                    <span>{t(language, "counter.dhikrShort")}</span>
+                  </DevotionalAction>
+                )}
                 <DevotionalAction
-                  onClick={undoCount}
-                  disabled={count === 0}
-                  aria-label={t(language, "counter.undoCount")}
+                  ref={focusToggleRef}
+                  data-testid="reader-tools-toggle"
+                  aria-label={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
+                  aria-pressed={focusMode}
+                  onClick={() => setFocusMode((value) => !value)}
                 >
-                  <Undo size={20} aria-hidden="true" />
-                  <span>{t(language, "common.undo")}</span>
+                  {focusMode ? <Minimize size={20} aria-hidden="true" /> : <Maximize size={20} aria-hidden="true" />}
+                  <span>{t(language, focusMode ? "reader.exitFocusShort" : "reader.focusShort")}</span>
                 </DevotionalAction>
-              )}
-              {!focusMode && (
-                <DevotionalAction
-                  data-testid="counter-zikr-filter"
-                  aria-label={t(language, "counter.chooseDhikr")}
-                  aria-haspopup="dialog"
-                  aria-expanded={panel === "dhikr"}
-                  onClick={() => setPanel("dhikr")}
-                >
-                  <List size={20} aria-hidden="true" />
-                  <span>{t(language, "counter.dhikrShort")}</span>
-                </DevotionalAction>
-              )}
-              <DevotionalAction
-                ref={focusToggleRef}
-                data-testid="reader-tools-toggle"
-                aria-label={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
-                aria-pressed={focusMode}
-                onClick={() => setFocusMode((value) => !value)}
-              >
-                {focusMode ? <Minimize size={20} aria-hidden="true" /> : <Maximize size={20} aria-hidden="true" />}
-                <span>{t(language, focusMode ? "reader.exitFocusShort" : "reader.focusShort")}</span>
-              </DevotionalAction>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {settingsOpen && (
-        <MasbahaSettingsSheet
-          target={target}
-          language={language}
-          direction={direction}
-          textSize={currentTextSize}
-          feedback={{
-            sound: soundEnabled,
-            haptics: sessionHaptics,
-            vibrationAvailable: typeof navigator.vibrate === "function",
-          }}
-          onClose={() => setPanel(null)}
-          onApply={(nextTarget, feedback, size) => {
-            changeTarget(nextTarget);
-            setSessionHaptics(feedback.haptics);
-            if (feedback.sound !== soundEnabled) toggleSound();
-            handleTextSizeChange(size);
-            setPanel(null);
-          }}
-          actions={[
-            ...(nativeCounter?.available
-              ? [
-                  {
-                    label: t(language, "counter.lockScreenStart"),
-                    icon: <Lock aria-hidden="true" />,
-                    disabled: nativeCounter.active || nativeCounter.busy || nativeCounter.error || isTargetComplete,
-                    onClick: () => {
-                      setPanel(null);
-                      void nativeCounter.start(
-                        {
-                          count,
-                          target,
-                          laps,
-                          selectedZikrId: selectedAuthentic.id,
-                          dayKey: currentDayKey,
-                          items: {
-                            ...savedItems,
-                            [selectedAuthentic.id]: { count, target, laps, dayKey: currentDayKey },
+        {settingsOpen && (
+          <MasbahaSettingsSheet
+            appearance={activeAppearance}
+            target={target}
+            language={language}
+            direction={direction}
+            textSize={currentTextSize}
+            feedback={{
+              sound: soundEnabled,
+              haptics: sessionHaptics,
+              vibrationAvailable: typeof navigator.vibrate === "function",
+            }}
+            onClose={() => setPanel(null)}
+            onApply={(nextTarget, feedback, size, nextAppearance) => {
+              changeTarget(nextTarget);
+              setSessionHaptics(feedback.haptics);
+              if (feedback.sound !== soundEnabled) toggleSound();
+              handleTextSizeChange(size);
+              if (onAppearanceChange) onAppearanceChange(nextAppearance);
+              else setLocalAppearance(nextAppearance);
+              setPanel(null);
+            }}
+            actions={[
+              ...(nativeCounter?.available
+                ? [
+                    {
+                      label: t(language, "counter.lockScreenStart"),
+                      icon: <Lock aria-hidden="true" />,
+                      disabled: nativeCounter.active || nativeCounter.busy || nativeCounter.error || isTargetComplete,
+                      onClick: () => {
+                        setPanel(null);
+                        void nativeCounter.start(
+                          {
+                            count,
+                            target,
+                            laps,
+                            selectedZikrId: selectedAuthentic.id,
+                            dayKey: currentDayKey,
+                            items: {
+                              ...savedItems,
+                              [selectedAuthentic.id]: { count, target, laps, dayKey: currentDayKey },
+                            },
                           },
-                        },
-                        activeText,
-                      );
+                          activeText,
+                        );
+                      },
+                      testId: "counter-lock-screen-start",
                     },
-                    testId: "counter-lock-screen-start",
-                  },
-                ]
-              : []),
-            {
-              label: t(language, "counter.virtueReference"),
-              icon: <BookOpen aria-hidden="true" />,
-              onClick: () => setPanel("reference"),
-              testId: "custom-counter-benefit-dock-button",
-            },
-            {
-              label: t(language, "reader.shareAction"),
-              icon: <Share2 aria-hidden="true" />,
-              onClick: () => setPanel("share"),
-              testId: "counter-share-button",
-            },
-            {
-              label: t(language, "reader.resetCounter"),
-              icon: <RotateCcw aria-hidden="true" />,
-              onClick: requestReset,
-              disabled: count === 0 && laps === 0,
-              destructive: true,
-            },
-            ...(isWide && !compactTouch
-              ? [
-                  {
-                    label: t(language, "reader.keyboardShortcuts"),
-                    icon: <Keyboard aria-hidden="true" />,
-                    onClick: () => setPanel("keyboard"),
-                  },
-                ]
-              : []),
-          ]}
-        />
-      )}
-      {panel === "dhikr" && (
-        <MasbahaDhikrSheet
-          items={AUTHENTIC_AZKAR_COLLECTION}
-          current={selectedAuthentic}
-          savedItems={liveSavedItems}
+                  ]
+                : []),
+              {
+                label: t(language, "counter.virtueReference"),
+                icon: <BookOpen aria-hidden="true" />,
+                onClick: () => setPanel("reference"),
+                testId: "custom-counter-benefit-dock-button",
+              },
+              {
+                label: t(language, "reader.shareAction"),
+                icon: <Share2 aria-hidden="true" />,
+                onClick: () => setPanel("share"),
+                testId: "counter-share-button",
+              },
+              {
+                label: t(language, "reader.resetCounter"),
+                icon: <RotateCcw aria-hidden="true" />,
+                onClick: requestReset,
+                disabled: count === 0 && laps === 0,
+                destructive: true,
+              },
+              ...(isWide && !compactTouch
+                ? [
+                    {
+                      label: t(language, "reader.keyboardShortcuts"),
+                      icon: <Keyboard aria-hidden="true" />,
+                      onClick: () => setPanel("keyboard"),
+                    },
+                  ]
+                : []),
+            ]}
+          />
+        )}
+        {panel === "dhikr" && (
+          <MasbahaDhikrSheet
+            items={AUTHENTIC_AZKAR_COLLECTION}
+            current={selectedAuthentic}
+            savedItems={liveSavedItems}
+            language={language}
+            direction={direction}
+            onClose={() => setPanel(null)}
+            onContinue={(item) => {
+              if (item.id !== selectedAuthentic.id) switchToZikr(item, true);
+              setPanel(null);
+            }}
+          />
+        )}
+
+        <CounterKeyboardHelp
           language={language}
           direction={direction}
-          onClose={() => setPanel(null)}
-          onContinue={(item) => {
-            if (item.id !== selectedAuthentic.id) switchToZikr(item, true);
-            setPanel(null);
-          }}
-        />
-      )}
-
-      <CounterKeyboardHelp
-        language={language}
-        direction={direction}
-        open={keyboardHelpOpen}
-        onOpenChange={setKeyboardHelpOpen}
-        showTrigger={false}
-        onCloseAutoFocus={(event) => {
-          event.preventDefault();
-          moreTriggerRef.current?.focus();
-        }}
-        shortcuts={[
-          { keys: ["Space"], label: t(language, "reader.shortcutCount") },
-          { keys: ["R"], label: t(language, "reader.shortcutReset") },
-          { keys: ["Esc"], label: t(language, "reader.shortcutBack") },
-        ]}
-      />
-      {showResetDialog && (
-        <ResponsiveSheet
-          open
-          onClose={() => setShowResetDialog(false)}
+          open={keyboardHelpOpen}
+          onOpenChange={setKeyboardHelpOpen}
+          showTrigger={false}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             moreTriggerRef.current?.focus();
           }}
-          title={t(language, "counter.resetConfirmTitle")}
-          direction={direction}
-          language={language}
-          maxWidthClassName="max-w-sm"
-          showCloseButton={false}
-          drawerClassName="pb-[max(1.5rem,var(--app-safe-area-bottom))]"
-        >
-          <div className="flex min-h-0 flex-col overflow-hidden text-start">
-            <SheetHeader
-              title={t(language, "counter.resetConfirmTitle")}
-              icon={<RotateCcw size={20} aria-hidden="true" />}
-              onClose={() => setShowResetDialog(false)}
-              language={language}
-              direction={direction}
-            />
-            <div className="min-h-0 overflow-y-auto p-5 sm:p-6">
-              <p className="text-sm font-medium leading-6 text-muted-foreground">
-                {t(language, "counter.resetConfirmBody", { count: formatNumerals(count, language) })}
-              </p>
-              <div className="mt-5 flex gap-2">
-                <Button variant="outline" onClick={() => setShowResetDialog(false)} className="flex-1">
-                  {t(language, "common.cancel")}
-                </Button>
-                <Button
-                  variant="destructive"
-                  onClick={() => {
-                    handleReset();
-                    setShowResetDialog(false);
-                  }}
-                  className="flex-1"
-                >
-                  {t(language, "counter.resetToZero")}
-                </Button>
-              </div>
-            </div>
-          </div>
-        </ResponsiveSheet>
-      )}
-
-      {pendingZikr && (
-        <ResponsiveSheet
-          open
-          onClose={() => setPendingZikr(null)}
-          title={t(language, "counter.changeDhikrTitle")}
-          direction={direction}
-          language={language}
-          maxWidthClassName="max-w-sm"
-          showCloseButton={false}
-          drawerClassName="pb-[max(1.5rem,var(--app-safe-area-bottom))]"
-        >
-          <div className="flex min-h-0 flex-col overflow-hidden text-start">
-            <SheetHeader
-              title={t(language, "counter.changeDhikrTitle")}
-              icon={<RotateCcw size={20} aria-hidden="true" />}
-              onClose={() => setPendingZikr(null)}
-              language={language}
-              direction={direction}
-            />
-            <div className="min-h-0 overflow-y-auto p-5 sm:p-6">
-              <p className="text-sm font-medium leading-6 text-muted-foreground">
-                {t(language, "counter.changeDhikrBody", { count: formatNumerals(count, language) })}
-              </p>
-              <div className="mt-5 space-y-2">
-                <Button onClick={() => handleSaveAndSwitch(pendingZikr)} className="w-full">
-                  {t(language, "counter.saveAndSwitch")}
-                </Button>
-                <div className="flex gap-2">
-                  <Button variant="outline" onClick={() => setPendingZikr(null)} className="flex-1">
+          shortcuts={[
+            { keys: ["Space"], label: t(language, "reader.shortcutCount") },
+            { keys: ["R"], label: t(language, "reader.shortcutReset") },
+            { keys: ["Esc"], label: t(language, "reader.shortcutBack") },
+          ]}
+        />
+        {showResetDialog && (
+          <ResponsiveSheet
+            open
+            onClose={() => setShowResetDialog(false)}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              moreTriggerRef.current?.focus();
+            }}
+            title={t(language, "counter.resetConfirmTitle")}
+            direction={direction}
+            language={language}
+            maxWidthClassName="max-w-sm"
+            showCloseButton={false}
+            drawerClassName="pb-[max(1.5rem,var(--app-safe-area-bottom))]"
+          >
+            <div className="flex min-h-0 flex-col overflow-hidden text-start">
+              <SheetHeader
+                title={t(language, "counter.resetConfirmTitle")}
+                icon={<RotateCcw size={20} aria-hidden="true" />}
+                onClose={() => setShowResetDialog(false)}
+                language={language}
+                direction={direction}
+              />
+              <div className="min-h-0 overflow-y-auto p-5 sm:p-6">
+                <p className="text-sm font-medium leading-6 text-muted-foreground">
+                  {t(language, "counter.resetConfirmBody", { count: formatNumerals(count, language) })}
+                </p>
+                <div className="mt-5 flex gap-2">
+                  <Button variant="outline" onClick={() => setShowResetDialog(false)} className="flex-1">
                     {t(language, "common.cancel")}
                   </Button>
                   <Button
-                    variant="outline"
-                    onClick={() => handleResetAndSwitch(pendingZikr)}
-                    className="flex-1 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    variant="destructive"
+                    onClick={() => {
+                      handleReset();
+                      setShowResetDialog(false);
+                    }}
+                    className="flex-1"
                   >
-                    {t(language, "counter.changeDhikrConfirm")}
+                    {t(language, "counter.resetToZero")}
                   </Button>
                 </div>
               </div>
             </div>
-          </div>
-        </ResponsiveSheet>
-      )}
+          </ResponsiveSheet>
+        )}
 
-      {showReference && (
-        <ResponsiveSheet
-          open
-          onClose={() => setShowReference(false)}
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            moreTriggerRef.current?.focus();
-          }}
-          title={t(language, "counter.virtueReference")}
-          direction={direction}
-          language={language}
-          testId="custom-counter-reference-sheet"
-          maxWidthClassName="max-w-md"
-          showCloseButton={false}
-          drawerClassName="pb-[max(1.25rem,var(--app-safe-area-bottom))]"
-        >
-          <div className="flex flex-col h-full max-h-[82vh] overflow-hidden text-start">
-            <SheetHeader
-              title={t(language, "counter.virtueReference")}
-              icon={<BookOpen size={20} aria-hidden="true" />}
-              onClose={() => setShowReference(false)}
-              language={language}
-              direction={direction}
-            />
-
-            <div className="flex-1 overflow-y-auto space-y-3.5 px-5 py-4 pe-4">
-              <ReferenceCard
-                title={t(language, "reader.benefitLabel")}
-                titleHeadingId="masbaha-benefit-heading"
-                body={isArabic ? selectedAuthentic.virtueAr : selectedAuthentic.virtueEn}
-                bodyTestId="masbaha-virtue-text"
-                copyable={true}
-                copyText={isArabic ? selectedAuthentic.virtueAr : selectedAuthentic.virtueEn}
-                language={language}
-                direction={direction}
-                isArabicText={isArabic}
-              />
-
-              <ReferenceCard
-                title={t(language, "reader.hadithLabel")}
-                titleHeadingId="masbaha-hadith-heading"
-                body={
-                  isArabic
-                    ? selectedAuthentic.hadithTextAr
-                    : (selectedAuthentic.hadithTextEn ?? selectedAuthentic.hadithTextAr)
-                }
-                bodyTestId="masbaha-hadith-text"
-                copyable={true}
-                copyText={
-                  isArabic
-                    ? selectedAuthentic.hadithTextAr
-                    : (selectedAuthentic.hadithTextEn ?? selectedAuthentic.hadithTextAr)
-                }
-                copyAriaLabel={t(language, "reader.copyHadith")}
-                sourceText={`${isArabic ? selectedAuthentic.sourceRefAr : selectedAuthentic.sourceRefEn} · ${isArabic ? selectedAuthentic.hadithGradeAr : selectedAuthentic.hadithGradeEn}`}
-                sourceUrl={selectedAuthentic.sourceUrl}
-                sourceTestId="masbaha-hadith-source"
-                sourceHeadingId="masbaha-source-heading"
-                language={language}
-                direction={direction}
-                isArabicText={isArabic}
-              />
-            </div>
-          </div>
-        </ResponsiveSheet>
-      )}
-
-      {shareOpen && (
-        <Suspense fallback={null}>
-          <SharingPreview
+        {pendingZikr && (
+          <ResponsiveSheet
             open
-            onClose={() => setShareOpen(false)}
-            single
-            collectionTitle={selectedAuthentic.shortNameAr || t(language, "counter.tasbeehTitle")}
-            collectionTitleArabic={selectedAuthentic.shortNameAr}
-            items={[authenticItemToShareZikr(selectedAuthentic)]}
-            readerIndex={0}
+            onClose={() => setPendingZikr(null)}
+            title={t(language, "counter.changeDhikrTitle")}
+            direction={direction}
             language={language}
-            themeMode="midnight"
-          />
-        </Suspense>
-      )}
-    </ScreenContainer>
+            maxWidthClassName="max-w-sm"
+            showCloseButton={false}
+            drawerClassName="pb-[max(1.5rem,var(--app-safe-area-bottom))]"
+          >
+            <div className="flex min-h-0 flex-col overflow-hidden text-start">
+              <SheetHeader
+                title={t(language, "counter.changeDhikrTitle")}
+                icon={<RotateCcw size={20} aria-hidden="true" />}
+                onClose={() => setPendingZikr(null)}
+                language={language}
+                direction={direction}
+              />
+              <div className="min-h-0 overflow-y-auto p-5 sm:p-6">
+                <p className="text-sm font-medium leading-6 text-muted-foreground">
+                  {t(language, "counter.changeDhikrBody", { count: formatNumerals(count, language) })}
+                </p>
+                <div className="mt-5 space-y-2">
+                  <Button onClick={() => handleSaveAndSwitch(pendingZikr)} className="w-full">
+                    {t(language, "counter.saveAndSwitch")}
+                  </Button>
+                  <div className="flex gap-2">
+                    <Button variant="outline" onClick={() => setPendingZikr(null)} className="flex-1">
+                      {t(language, "common.cancel")}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => handleResetAndSwitch(pendingZikr)}
+                      className="flex-1 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    >
+                      {t(language, "counter.changeDhikrConfirm")}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ResponsiveSheet>
+        )}
+
+        {showReference && (
+          <ResponsiveSheet
+            open
+            onClose={() => setShowReference(false)}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              moreTriggerRef.current?.focus();
+            }}
+            title={t(language, "counter.virtueReference")}
+            direction={direction}
+            language={language}
+            testId="custom-counter-reference-sheet"
+            maxWidthClassName="max-w-md"
+            showCloseButton={false}
+            drawerClassName="pb-[max(1.25rem,var(--app-safe-area-bottom))]"
+          >
+            <div className="flex flex-col h-full max-h-[82vh] overflow-hidden text-start">
+              <SheetHeader
+                title={t(language, "counter.virtueReference")}
+                icon={<BookOpen size={20} aria-hidden="true" />}
+                onClose={() => setShowReference(false)}
+                language={language}
+                direction={direction}
+              />
+
+              <div className="flex-1 overflow-y-auto space-y-3.5 px-5 py-4 pe-4">
+                <ReferenceCard
+                  title={t(language, "reader.benefitLabel")}
+                  titleHeadingId="masbaha-benefit-heading"
+                  body={isArabic ? selectedAuthentic.virtueAr : selectedAuthentic.virtueEn}
+                  bodyTestId="masbaha-virtue-text"
+                  copyable={true}
+                  copyText={isArabic ? selectedAuthentic.virtueAr : selectedAuthentic.virtueEn}
+                  language={language}
+                  direction={direction}
+                  isArabicText={isArabic}
+                />
+
+                <ReferenceCard
+                  title={t(language, "reader.hadithLabel")}
+                  titleHeadingId="masbaha-hadith-heading"
+                  body={
+                    isArabic
+                      ? selectedAuthentic.hadithTextAr
+                      : (selectedAuthentic.hadithTextEn ?? selectedAuthentic.hadithTextAr)
+                  }
+                  bodyTestId="masbaha-hadith-text"
+                  copyable={true}
+                  copyText={
+                    isArabic
+                      ? selectedAuthentic.hadithTextAr
+                      : (selectedAuthentic.hadithTextEn ?? selectedAuthentic.hadithTextAr)
+                  }
+                  copyAriaLabel={t(language, "reader.copyHadith")}
+                  sourceText={`${isArabic ? selectedAuthentic.sourceRefAr : selectedAuthentic.sourceRefEn} · ${isArabic ? selectedAuthentic.hadithGradeAr : selectedAuthentic.hadithGradeEn}`}
+                  sourceUrl={selectedAuthentic.sourceUrl}
+                  sourceTestId="masbaha-hadith-source"
+                  sourceHeadingId="masbaha-source-heading"
+                  language={language}
+                  direction={direction}
+                  isArabicText={isArabic}
+                />
+              </div>
+            </div>
+          </ResponsiveSheet>
+        )}
+
+        {shareOpen && (
+          <Suspense fallback={null}>
+            <SharingPreview
+              open
+              onClose={() => setShareOpen(false)}
+              single
+              collectionTitle={selectedAuthentic.shortNameAr || t(language, "counter.tasbeehTitle")}
+              collectionTitleArabic={selectedAuthentic.shortNameAr}
+              items={[authenticItemToShareZikr(selectedAuthentic)]}
+              readerIndex={0}
+              language={language}
+              themeMode="midnight"
+            />
+          </Suspense>
+        )}
+      </ScreenContainer>
+    </MasbahaArtwork>
   );
 }

@@ -60,6 +60,20 @@ test.each(["fastingRamadan", "comprehensiveDuas", "inPrayerSupplications"])(
   },
 );
 
+test("Masbaha row packing preserves every reviewed byte, key order, target and category result", () => {
+  const source = readFileSync("src/app/content/authenticAzkar.ts", "utf8");
+  const packed = compactAudioLiterals().transform(source, "/repo/src/app/content/authenticAzkar.ts");
+  expect(packed).toBeDefined();
+  const before = evaluate(source),
+    after = evaluate(packed.code);
+  expect(after.AUTHENTIC_AZKAR_COLLECTION).toEqual(before.AUTHENTIC_AZKAR_COLLECTION);
+  after.AUTHENTIC_AZKAR_COLLECTION.forEach((row, i) =>
+    expect(Object.keys(row)).toEqual(Object.keys(before.AUTHENTIC_AZKAR_COLLECTION[i])),
+  );
+  for (const language of ["ar", "en"])
+    expect(after.getAuthenticZikrCategories(language)).toEqual(before.getAuthenticZikrCategories(language));
+});
+
 test.each(["Core", "Duas"])(
   "emitted %s audio assets retain every exact reviewed value and frozen catalogue",
   (kind) => {

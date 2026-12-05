@@ -1,0 +1,52 @@
+{
+  "observedOn": "2026-12-04",
+  "authority": "Owner: Allow these four media uploads and local activation",
+  "bucket": "azkar-audio",
+  "originalObjectsUnchanged": true,
+  "results": [
+    {
+      "variantId": "friday-dua-18-abdullah-muhammad-v2",
+      "relativePath": "dua/friday-dua-18/abdullah-muhammad/v2/friday-dua-18.mp3",
+      "sha256": "ba1fbd3f3442eea87d1a76ebe8271cdefb425c008a38d3e42a87d37219460f9d",
+      "byteSize": 338444,
+      "result": "reused",
+      "fullHostedSha256": true,
+      "mime": true,
+      "productionCors": true,
+      "range": true
+    },
+    {
+      "variantId": "friday-dua-18-english-george-v2",
+      "relativePath": "dua/friday-dua-18/english-george/v2/friday-dua-18.mp3",
+      "sha256": "eba18b0ef6d6dbc6acd451894e0a488743f21f551f494341e2c4a476e0dbba18",
+      "byteSize": 265868,
+      "result": "reused",
+      "fullHostedSha256": true,
+      "mime": true,
+      "productionCors": true,
+      "range": true
+    },
+    {
+      "variantId": "m-hm-85-abdullah-muhammad-v2",
+      "relativePath": "dua/m-hm-85/abdullah-muhammad/v2/m-hm-85.mp3",
+      "sha256": "c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2",
+      "byteSize": 301868,
+      "result": "reused",
+      "fullHostedSha256": true,
+      "mime": true,
+      "productionCors": true,
+      "range": true
+    },
+    {
+      "variantId": "m-hm-85-english-george-v2",
+      "relativePath": "dua/m-hm-85/english-george/v2/m-hm-85.mp3",
+      "sha256": "54b3f658fc7556a5f02b54c5c67bcdbeaf4214a678e041c3cd9c99633deb5d46",
+      "byteSize": 184364,
+      "result": "reused",
+      "fullHostedSha256": true,
+      "mime": true,
+      "productionCors": true,
+      "range": true
+    }
+  ]
+}

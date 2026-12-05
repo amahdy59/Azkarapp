@@ -1,0 +1,334 @@
+{
+  "date": "2026-12-03",
+  "applicationCommit": "327afad4",
+  "push": "held-by-owner",
+  "fullQuality": {
+    "command": "pnpm check",
+    "status": "pass",
+    "seconds": 223.1,
+    "tests": 3257
+  },
+  "featureBrowser": {
+    "command": "pnpm exec playwright test e2e/book-review-release.spec.ts --project=desktop-chromium --project=desktop-firefox-smoke --project=mobile-webkit-smoke --workers=1",
+    "stats": {
+      "startTime": "2026-12-03T09:32:18.134Z",
+      "duration": 188030.809,
+      "expected": 49,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "screenshots": [
+      {
+        "file": "book-review-release--cross-4849d-lete-dua-remain-distinct-ar-desktop-chromium-complete-umrah-dua-ar-320-200.png",
+        "sha256": "505f5a80194682bc739bfdec2b43c06f23614705e0f753a45e6d1c78c09d642f"
+      },
+      {
+        "file": "book-review-release--cross-4849d-lete-dua-remain-distinct-ar-desktop-firefox-smoke-complete-umrah-dua-ar-320-200.png",
+        "sha256": "e3e8c895d842e5873faed838dd357aa9cb06da7dd1c0e5684f2f9145db1bb546"
+      },
+      {
+        "file": "book-review-release--cross-4849d-lete-dua-remain-distinct-ar-mobile-webkit-smoke-complete-umrah-dua-ar-320-200.png",
+        "sha256": "93afb1ac095d387df2c998ff073bc38e8783de25419302673d21303943c048a0"
+      },
+      {
+        "file": "book-review-release--cross-4fe9e-serves-full-readings-at-390-desktop-chromium-safa-complete-390.png",
+        "sha256": "357005f7a8d4141d4b77cfb54268eba811e76e49b3631151ba013dea55f2243b"
+      },
+      {
+        "file": "book-review-release--cross-4fe9e-serves-full-readings-at-390-desktop-chromium-wird-critical-assessments-390.png",
+        "sha256": "cf9a25370170ec4cdea3cff742c50fb79f784f3cd66cd26633afc034ca845383"
+      },
+      {
+        "file": "book-review-release--cross-4fe9e-serves-full-readings-at-390-desktop-firefox-smoke-safa-complete-390.png",
+        "sha256": "7ee5e32c4795add77b100492f0b444c29c2099666316cb924018f7ce3bab931a"
+      },
+      {
+        "file": "book-review-release--cross-4fe9e-serves-full-readings-at-390-desktop-firefox-smoke-wird-critical-assessments-390.png",
+        "sha256": "3a73392a4a2d28cf06e96bacfab54f9185d6f8e744e4bc9ba823d600fc41a89c"
+      },
+      {
+        "file": "book-review-release--cross-4fe9e-serves-full-readings-at-390-mobile-webkit-smoke-safa-complete-390.png",
+        "sha256": "a8d584cb91b5a21d84b6702d16e8a591c148f8ed5cd760ef7938e83b736662bc"
+      },
+      {
+        "file": "book-review-release--cross-4fe9e-serves-full-readings-at-390-mobile-webkit-smoke-wird-critical-assessments-390.png",
+        "sha256": "1e1719b1efed48f66a257f538f68a4cee87d7c0db844f1a0559d3f70cc502da0"
+      },
+      {
+        "file": "book-review-release--cross-6b683-es-saved-Arabic-and-exports-desktop-chromium-al-mukhtar-english-320-200.png",
+        "sha256": "94fe34587f91dadf1d82c5f1b8719cdd83bdab4a829d02bc5bcff4b62a357002"
+      },
+      {
+        "file": "book-review-release--cross-6b683-es-saved-Arabic-and-exports-desktop-firefox-smoke-al-mukhtar-english-320-200.png",
+        "sha256": "02ccb28144012bbf0666ae62d3daa071913221798f4620d946c366ac75c89bfc"
+      },
+      {
+        "file": "book-review-release--cross-6b683-es-saved-Arabic-and-exports-mobile-webkit-smoke-al-mukhtar-english-320-200.png",
+        "sha256": "91a209795b3912bf0d799e21d2fb4de017a9e1005d686c0a82deb463ab380370"
+      },
+      {
+        "file": "book-review-release--cross-7823e-es-saved-Arabic-and-exports-desktop-chromium-dalil-al-mutamir-full-english-320-200.png",
+        "sha256": "c42449e17cdd8570e21451177124c9e8cb24ea49c442e053f02db2a21b4ba664"
+      },
+      {
+        "file": "book-review-release--cross-7823e-es-saved-Arabic-and-exports-desktop-firefox-smoke-dalil-al-mutamir-full-english-320-200.png",
+        "sha256": "dbae984042563ecbc167f85e16ab129f81110f54a9e4c84df5d45dfd311b76a5"
+      },
+      {
+        "file": "book-review-release--cross-7823e-es-saved-Arabic-and-exports-mobile-webkit-smoke-dalil-al-mutamir-full-english-320-200.png",
+        "sha256": "7ce8e5ad331f493a631f43d10dccd5de7f06ea7c6ef93940a1230bb1dc0982e3"
+      },
+      {
+        "file": "book-review-release--cross-7b545-s-at-enlarged-narrow-widths-desktop-chromium-wird-callout-320-200.png",
+        "sha256": "29cc595ca205d1aa52d768b9570afff25be3f0dd0e03eb157962278ffd741b1d"
+      },
+      {
+        "file": "book-review-release--cross-7b545-s-at-enlarged-narrow-widths-desktop-firefox-smoke-wird-callout-320-200.png",
+        "sha256": "85b20e8e05e8f85a03e0edf48c00a19d38550c5079506b3445dcfbae8251d19c"
+      },
+      {
+        "file": "book-review-release--cross-7b545-s-at-enlarged-narrow-widths-mobile-webkit-smoke-wird-callout-320-200.png",
+        "sha256": "a5240376251d995de863465c1463e6035587f06bc6c3e13e5c57e013d50315cc"
+      },
+      {
+        "file": "book-review-release--cross-99af5-es-saved-Arabic-and-exports-desktop-chromium-al-wird-an-nabawi-english-320-200.png",
+        "sha256": "47ee1a52f3f920bb9fc3bd24168e2248df1292e7a177802252f489bf93ff7adf"
+      },
+      {
+        "file": "book-review-release--cross-99af5-es-saved-Arabic-and-exports-desktop-firefox-smoke-al-wird-an-nabawi-english-320-200.png",
+        "sha256": "c50d865013c8d5e5cd19ca03f35bc9867954a593764566dbee9d189083c369b4"
+      },
+      {
+        "file": "book-review-release--cross-99af5-es-saved-Arabic-and-exports-mobile-webkit-smoke-al-wird-an-nabawi-english-320-200.png",
+        "sha256": "8f6061e19d5cd607bcd44b1890c7b99b70d2383d2d1439c0449ae42383ee4e46"
+      },
+      {
+        "file": "book-review-release--cross-9be95-ated-readings-and-languages-desktop-chromium-narrator-english-320-200.png",
+        "sha256": "a772327f9f4a5593f92ca7c1aeb141f99ba7698274f3855e7755934fc70880cd"
+      },
+      {
+        "file": "book-review-release--cross-9be95-ated-readings-and-languages-desktop-chromium-narrator-source-note-320-200.png",
+        "sha256": "8475184dad0b7a1178941d9af94a64cfc16add80e86068407f10b2ce658929f4"
+      },
+      {
+        "file": "book-review-release--cross-9be95-ated-readings-and-languages-desktop-firefox-smoke-narrator-english-320-200.png",
+        "sha256": "5cb6607571610dd2b01827db38804bda68262d087fa1683f0faea763a677b09a"
+      },
+      {
+        "file": "book-review-release--cross-9be95-ated-readings-and-languages-desktop-firefox-smoke-narrator-source-note-320-200.png",
+        "sha256": "3903c0733719fff624f1fe012999253f0a31c6e17643a3157a78806e31b46573"
+      },
+      {
+        "file": "book-review-release--cross-9be95-ated-readings-and-languages-mobile-webkit-smoke-narrator-english-320-200.png",
+        "sha256": "c0905c384a4c712b21d401674914eb09f0bac5e02dea251280717efb546fadc8"
+      },
+      {
+        "file": "book-review-release--cross-9be95-ated-readings-and-languages-mobile-webkit-smoke-narrator-source-note-320-200.png",
+        "sha256": "c1c944c922cd116bde2294fe9c7e19822429f41db5b80a227bab0767caac231f"
+      },
+      {
+        "file": "book-review-release--cross-a0210-lish-istikhara-continuation-desktop-chromium-istikhara-complete-before-note.png",
+        "sha256": "9929129e83a00664d43d3c63ac7af3c5a99cb322c90f5144fcc1dbfcdf3b5cfe"
+      },
+      {
+        "file": "book-review-release--cross-a0210-lish-istikhara-continuation-desktop-firefox-smoke-istikhara-complete-before-note.png",
+        "sha256": "b4feea263e9fccfc7a91bd9a9e148e6d08ddad1e81676110a397b77d07999b24"
+      },
+      {
+        "file": "book-review-release--cross-a0210-lish-istikhara-continuation-mobile-webkit-smoke-istikhara-complete-before-note.png",
+        "sha256": "0af65713dc37337dd72f0913b356aeff6803171300fdbe906dcd7bd5ca1d173d"
+      },
+      {
+        "file": "book-review-release--cross-ac587-erves-full-readings-at-1440-desktop-chromium-safa-complete-1440.png",
+        "sha256": "bd27686448af9997bbc256f57579daef7823b62ada966ae184517453979cfa9d"
+      },
+      {
+        "file": "book-review-release--cross-ac587-erves-full-readings-at-1440-desktop-chromium-wird-critical-assessments-1440.png",
+        "sha256": "ba7b16d361a391465abd8a82b2166fdb400f7b9ffcd758ed1c75e830a6376312"
+      },
+      {
+        "file": "book-review-release--cross-ac587-erves-full-readings-at-1440-desktop-firefox-smoke-safa-complete-1440.png",
+        "sha256": "6f499b14549b45d65aa75b07e7dbb2b80b66269dd931d2855d50f56fe67f766b"
+      },
+      {
+        "file": "book-review-release--cross-ac587-erves-full-readings-at-1440-desktop-firefox-smoke-wird-critical-assessments-1440.png",
+        "sha256": "cf4e954e7f0b8ad3d0fe2b65160a76f47ad1e746bdb008fdfe12d630572d2c11"
+      },
+      {
+        "file": "book-review-release--cross-ac587-erves-full-readings-at-1440-mobile-webkit-smoke-safa-complete-1440.png",
+        "sha256": "69856f430fa821eb3c2a22596a66558ae63f819155fa6c5475dd8dc0c379ad95"
+      },
+      {
+        "file": "book-review-release--cross-ac587-erves-full-readings-at-1440-mobile-webkit-smoke-wird-critical-assessments-1440.png",
+        "sha256": "7b228ef3a97c201a9c52868fbf9f3a5c1a09fc9666ba8471331de0566ea75c26"
+      },
+      {
+        "file": "book-review-release--cross-b3519--text-from-consensus-claims-desktop-chromium-umrah-advice-english-320-200.png",
+        "sha256": "0ffd893fed3d63e336e457ec79379ba3c873559aa6b17f2f74cf786cb555cc4c"
+      },
+      {
+        "file": "book-review-release--cross-b3519--text-from-consensus-claims-desktop-firefox-smoke-umrah-advice-english-320-200.png",
+        "sha256": "387704aa32c515c814eb91356b97c18c2e3d1368648bc313681a3891f3dc541d"
+      },
+      {
+        "file": "book-review-release--cross-b3519--text-from-consensus-claims-mobile-webkit-smoke-umrah-advice-english-320-200.png",
+        "sha256": "6d139b2e62507b0804688540b766321f046f1b7e23f92fba3a1573d7b6ac1f87"
+      },
+      {
+        "file": "book-review-release--cross-cb70f-vel-quotation-stay-distinct-desktop-chromium-umrah-complete-travel-before-note.png",
+        "sha256": "8c7080b35d47873917459d2cb968f8db82f4acec75fa10abcb519c47f5ec8792"
+      },
+      {
+        "file": "book-review-release--cross-cb70f-vel-quotation-stay-distinct-desktop-firefox-smoke-umrah-complete-travel-before-note.png",
+        "sha256": "b7291ea6b5d180065a43b87e5b80d5183b0c97db3913da47c1db843f4a91ab7b"
+      },
+      {
+        "file": "book-review-release--cross-cb70f-vel-quotation-stay-distinct-mobile-webkit-smoke-umrah-complete-travel-before-note.png",
+        "sha256": "66e1bbeb64f5650eca9b8fdd1bef95e2dabffba234f5ebcc1e362e9b5988973d"
+      },
+      {
+        "file": "book-review-release--cross-d2dbb-serves-full-readings-at-768-desktop-chromium-safa-complete-768.png",
+        "sha256": "558e84c3e60a3522cedd8b4f1824a85ae48c6a52183c9c1b285db9df7eec121f"
+      },
+      {
+        "file": "book-review-release--cross-d2dbb-serves-full-readings-at-768-desktop-chromium-wird-critical-assessments-768.png",
+        "sha256": "2c2eefedcb4e76b382046a276a2d953e1bf0a081e3cd59dad54c999fff9abdfb"
+      },
+      {
+        "file": "book-review-release--cross-d2dbb-serves-full-readings-at-768-desktop-firefox-smoke-safa-complete-768.png",
+        "sha256": "d41d33b5761ae180143061edeac115a8d3dac3d4c79d7425f68c0bc0c540a39d"
+      },
+      {
+        "file": "book-review-release--cross-d2dbb-serves-full-readings-at-768-desktop-firefox-smoke-wird-critical-assessments-768.png",
+        "sha256": "b9740d03f22afe7a20af895b2ce0e89e9003ef210894fcc92239df66f5859256"
+      },
+      {
+        "file": "book-review-release--cross-d2dbb-serves-full-readings-at-768-mobile-webkit-smoke-safa-complete-768.png",
+        "sha256": "f5328a1da90ba600687e06670041a2c0b1a818924ab41b7c19ccfb5fdf61deb0"
+      },
+      {
+        "file": "book-review-release--cross-d2dbb-serves-full-readings-at-768-mobile-webkit-smoke-wird-critical-assessments-768.png",
+        "sha256": "bf512a924bddaaae907204db70056cc279c0fe445b4bfe2c6f53c53ee3084afe"
+      },
+      {
+        "file": "book-review-release--cross-d7c04-serves-full-readings-at-320-desktop-chromium-safa-complete-320.png",
+        "sha256": "77fa6fa7b9bc1a94e408f0da9502a7da24f16ddf794aac61b466e2461eeeda8c"
+      },
+      {
+        "file": "book-review-release--cross-d7c04-serves-full-readings-at-320-desktop-chromium-wird-critical-assessments-320.png",
+        "sha256": "2e28d82cef8d7c29de23405d4f4cb915e633aa195acc26f5984ab6f5c3d3bb5c"
+      },
+      {
+        "file": "book-review-release--cross-d7c04-serves-full-readings-at-320-desktop-firefox-smoke-safa-complete-320.png",
+        "sha256": "92d94edecc5515fdd7aac6d6334f5dd4913454f8dac8f3fc65952f11d054ddfe"
+      },
+      {
+        "file": "book-review-release--cross-d7c04-serves-full-readings-at-320-desktop-firefox-smoke-wird-critical-assessments-320.png",
+        "sha256": "efb50998f5bff4997a6462d2ecbfa639c95396736c96b63c0abc9cddfce59972"
+      },
+      {
+        "file": "book-review-release--cross-d7c04-serves-full-readings-at-320-mobile-webkit-smoke-safa-complete-320.png",
+        "sha256": "07e8702b08fd686514fa4b57da5f77bceaa6de5deb0dff58ecdd2104e247a4f5"
+      },
+      {
+        "file": "book-review-release--cross-d7c04-serves-full-readings-at-320-mobile-webkit-smoke-wird-critical-assessments-320.png",
+        "sha256": "af700ca6ce84b2958b3eae9755b94a0909840d391eeddcad9d097d158fcf4e25"
+      },
+      {
+        "file": "book-review-release--cross-f0778-lete-dua-remain-distinct-en-desktop-chromium-complete-umrah-dua-en-320-200.png",
+        "sha256": "5ccef78f5232f3f353f550caba9b6b846e5587cda6ea2a66dbac58c7f313164e"
+      },
+      {
+        "file": "book-review-release--cross-f0778-lete-dua-remain-distinct-en-desktop-firefox-smoke-complete-umrah-dua-en-320-200.png",
+        "sha256": "a6df8b8a3e98feda78fb00f03833822fd75e252bcd801db5e11a9012977e9508"
+      },
+      {
+        "file": "book-review-release--cross-f0778-lete-dua-remain-distinct-en-mobile-webkit-smoke-complete-umrah-dua-en-320-200.png",
+        "sha256": "398f6abf8821fb18e48d1ddc1b5fa4a8c01fedbf539cccf9322a30b54ff7c1e9"
+      },
+      {
+        "file": "book-review-release--cross-fad54-ings-agree-across-languages-desktop-chromium-wird-thanksgiving-english-320-200.png",
+        "sha256": "84cc52d6f71bfa9991ed728781cc0d135d867f2c6ad279e1f27c75c91a0055f6"
+      },
+      {
+        "file": "book-review-release--cross-fad54-ings-agree-across-languages-desktop-firefox-smoke-wird-thanksgiving-english-320-200.png",
+        "sha256": "4f946393c0e4f744b9fe21fd1ecd546594dfb44adf0f4ed191ae61128fd19b86"
+      },
+      {
+        "file": "book-review-release--cross-fad54-ings-agree-across-languages-mobile-webkit-smoke-wird-thanksgiving-english-320-200.png",
+        "sha256": "5e337d53dedc3e4dc6885d28f32748534aca25493520123d62913c56d23c2e7c"
+      }
+    ]
+  },
+  "englishPaint": [
+    {
+      "resourceId": "al-mukhtar",
+      "theme": "light",
+      "pages": 137,
+      "changedPaintedPages": [],
+      "sha256": "12d306c098f4b001ae800a638ce73c6d1244ff09d66cdc188a4d0c4ddff018ab"
+    },
+    {
+      "resourceId": "al-mukhtar",
+      "theme": "dark",
+      "pages": 137,
+      "changedPaintedPages": [],
+      "sha256": "7813fd329463729a2229378cffed19555ce81f3407417304bff188655444767c"
+    },
+    {
+      "resourceId": "al-mukhtar",
+      "theme": "navy",
+      "pages": 137,
+      "changedPaintedPages": [],
+      "sha256": "2f401cc6382b4ee88e850849f3c4e7d8fcdaeb46c26a3fd09f9700f561dd4858"
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "theme": "light",
+      "pages": 174,
+      "changedPaintedPages": [],
+      "sha256": "5330cda6a39a885b1b5ab6a437eace7bb4e63c94e39c2c2c749d995adca6ff9a"
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "theme": "dark",
+      "pages": 174,
+      "changedPaintedPages": [],
+      "sha256": "42eba6c00e86086ab9b9048d7f25bbf4ac5f334a8df963e552f05b2e10f4c9ae"
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "theme": "navy",
+      "pages": 174,
+      "changedPaintedPages": [],
+      "sha256": "628aec19535aa11719bd9b5fe48f68c36e0e7203b6256fdca6db0dda1fe626a0"
+    },
+    {
+      "resourceId": "dalil-al-mutamir-full",
+      "theme": "light",
+      "pages": 279,
+      "changedPaintedPages": [],
+      "sha256": "7db30dd474a4a789fa49f324a188d1da4659270a836d9375f67d01044749ad7c"
+    },
+    {
+      "resourceId": "dalil-al-mutamir-full",
+      "theme": "dark",
+      "pages": 279,
+      "changedPaintedPages": [],
+      "sha256": "b96eba8f90ad0b1265fc8608fb5377450741d5c726bb27ae82351ab7020b6ebe"
+    },
+    {
+      "resourceId": "dalil-al-mutamir-full",
+      "theme": "navy",
+      "pages": 279,
+      "changedPaintedPages": [],
+      "sha256": "d65b7f0d406d5422d49bea418e79a1b96bccf57e0c6e0c20f7b825b4e5de8e98"
+    }
+  ],
+  "pagesBuild": {
+    "command": "pnpm build:pages",
+    "status": "pass",
+    "homeStartupGzipBytes": 534396
+  }
+}

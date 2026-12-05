@@ -95,7 +95,7 @@ describe("CollectionShareModal", () => {
     await waitFor(() =>
       expect(vi.mocked(generateAllCollectionStoryPages).mock.lastCall![0]).toMatchObject({
         single: true,
-        format: "portrait",
+        format: "story",
         allItems: [expect.objectContaining({ id: item.id, reminder: true })],
       }),
     );
@@ -269,7 +269,7 @@ describe("CollectionShareModal", () => {
         }),
     );
     goStep("design");
-    fireEvent.click(screen.getByRole("button", { name: "Gold · Evening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Emerald · Deep green" }));
     await waitFor(() => expect(finish).toBeDefined());
     expect(screen.getByRole("img")).toHaveAttribute("src", previous);
     goStep("share");
@@ -319,10 +319,10 @@ describe("CollectionShareModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next step" }));
     expect(screen.getByRole("combobox", { name: "Image size" })).toHaveClass("sharing-select-trigger");
     expect(screen.queryByRole("checkbox", { name: "Include reviewed English translation" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Gold · Evening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Emerald · Deep green" }));
     await waitFor(() =>
       expect(generateAllCollectionStoryPages).toHaveBeenLastCalledWith(
-        expect.objectContaining({ appearance: "gold", content: expect.objectContaining({ meaning: true }) }),
+        expect.objectContaining({ appearance: "emerald", content: expect.objectContaining({ meaning: true }) }),
       ),
     );
     const calls = vi.mocked(generateAllCollectionStoryPages).mock.calls.length;
@@ -330,7 +330,7 @@ describe("CollectionShareModal", () => {
     expect(screen.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
     expect(screen.queryByRole("button", { name: "Previous step" })).not.toBeInTheDocument();
     goStep("design");
-    expect(screen.getByRole("button", { name: "Gold · Evening" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Emerald · Deep green" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Previous step" }));
     screen.getByText("Customize content").closest("details")!.open = true;
     expect(screen.getByRole("checkbox", { name: "Include reviewed English translation" })).toBeChecked();
@@ -584,7 +584,7 @@ describe("CollectionShareModal", () => {
     expect(screen.getByRole("group", { name: "Image settings" })).toBeVisible();
     const size = screen.getByRole("combobox", { name: "Image size" });
     expect(size).toHaveAccessibleDescription(
-      "Long readings continue across numbered cards, with their source on every part.",
+      "Choose Story for Status, Portrait for feeds, or Square for posts. Long readings continue across numbered cards with their source.",
     );
     goStep("content");
     expect(screen.getByRole("combobox", { name: "Label language" })).toHaveAccessibleDescription(
@@ -656,7 +656,7 @@ describe("CollectionShareModal", () => {
     goStep("share");
     expect(screen.getByText("Choose a compatible size to enable saving.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Copy text", exact: true })).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "Use Tall reading image" }));
+    fireEvent.click(screen.getByRole("button", { name: "Use Long chat image" }));
     await screen.findByRole("img");
     expect(generateAllCollectionStoryPages).toHaveBeenCalledWith(expect.objectContaining({ format: "tall" }));
   });
@@ -771,12 +771,12 @@ describe("CollectionShareModal", () => {
 
     await screen.findByRole("img");
     goStep("design");
-    fireEvent.click(screen.getByRole("button", { name: "ذهبي · مسائي" }));
+    fireEvent.click(screen.getByRole("button", { name: "زمردي · أخضر عميق" }));
 
     await waitFor(() =>
       expect(generateAllCollectionStoryPages).toHaveBeenCalledWith(
         expect.objectContaining({
-          appearance: "gold",
+          appearance: "emerald",
         }),
       ),
     );

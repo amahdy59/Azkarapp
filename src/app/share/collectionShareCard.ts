@@ -1,14 +1,14 @@
 import type { AppLanguage, ThemeMode } from "../types";
 import { prepareQuranGlyphs } from "./quranGlyphs";
 import { t } from "../i18n";
+import { fillRoundedRect, strokeRoundedRect } from "./canvasBotanicals";
 import {
-  DAYLIGHT_BOTANICAL_PALETTE,
-  MIDNIGHT_BOTANICAL_PALETTE,
-  drawCardCornerBotanicals,
-  drawOrnateFlourish,
-  fillRoundedRect,
-  strokeRoundedRect,
-} from "./canvasBotanicals";
+  drawShareCardBackdrop,
+  drawShareCardLowerLandscape,
+  drawShareSectionDivider,
+  loadShareCardArtwork,
+  type ShareCardArtwork,
+} from "./shareCardArtwork";
 import { dataUrlToBlob } from "./zikrShareCard";
 import {
   SHARE_ARABIC_FONT,
@@ -32,8 +32,15 @@ import {
   type ShareItem,
   type ShareLayoutPage,
 } from "./shareLayout";
-import { centeredInkBaseline, drawInkTop, drawShareBrand, drawWebsiteText } from "./shareCardBrand";
+import {
+  centeredInkBaseline,
+  drawInkTop,
+  drawShareBrand,
+  drawAppDownloadFooter,
+  drawShareReference,
+} from "./shareCardBrand";
 import { SHARE_CONTINUATION_HEIGHT } from "./shareContinuation";
+import { SHARE_CARD, isolateShareReference, shareFooterBox, shareHeaderBox } from "./shareCardLayout";
 
 export const COLLECTION_STORY_WIDTH = 1080;
 export const COLLECTION_STORY_HEIGHT = 1920;
@@ -74,6 +81,7 @@ export interface CollectionStoryPageInput {
   url?: string;
   qr?: boolean;
   layout?: ShareLayoutPage;
+  artwork?: ShareCardArtwork | null;
   /** Short single readings balance within the frame; long readings keep their top anchor. */
   contentAlignment?: "start" | "center" | "balanced";
 }
@@ -90,29 +98,35 @@ export interface GeneratedCollectionStoryCard {
   height: number;
 }
 export const SHARE_PALETTES = {
-  olive: {
-    background: "#f6f1e7",
-    surface: "#ffffff",
-    text: "#182e24",
-    accent: "#315b42",
-    secondary: "#4b5d50",
-    border: "#d6dacd",
+  ivory: {
+    background: "#F7F3EA",
+    surface: "#FFFDF8",
+    text: "#24372F",
+    accent: "#835F26",
+    secondary: "#42534A",
+    border: "#D8CEBA",
+    pillSurface: "#EFE7D6",
+    divider: "#BCA57D",
   },
-  gold: {
-    background: "#091426",
-    surface: "#152339",
-    text: "#f8f5ed",
-    accent: "#efd18a",
-    secondary: "#c4d0de",
-    border: "#35475d",
+  emerald: {
+    background: "#102D2A",
+    surface: "#153834",
+    text: "#F8F4E9",
+    accent: "#E3C47E",
+    secondary: "#D4E1D7",
+    border: "#4B766B",
+    pillSurface: "#1B4640",
+    divider: "#77A18C",
   },
-  lavender: {
-    background: "#111527",
-    surface: "#20263b",
-    text: "#f7f5ff",
-    accent: "#d5c5f4",
-    secondary: "#c8cce0",
-    border: "#444b67",
+  midnight: {
+    background: "#0B182A",
+    surface: "#122338",
+    text: "#F8F4E9",
+    accent: "#E3C47E",
+    secondary: "#C8D3DF",
+    border: "#36506A",
+    pillSurface: "#162A44",
+    divider: "#759FA0",
   },
 } as const;
 
@@ -137,10 +151,9 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
   const language = input.language ?? "ar";
   const appearance = input.appearance ?? defaultShareAppearance(undefined, input.themeMode);
   const palette = SHARE_PALETTES[appearance];
-  const botanicals = appearance === "olive" ? DAYLIGHT_BOTANICAL_PALETTE : MIDNIGHT_BOTANICAL_PALETTE;
   const geometry = shareGeometry(
     format,
-    input.qr || (input.items.length === 1 && input.items[0]?.reminder),
+    input.qr || input.content?.qr || (input.items.length === 1 && input.items[0]?.reminder),
     input.single,
     input.content?.subtitle,
   );
@@ -152,27 +165,23 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
   }));
   const textLeft = (canvas.width - geometry.textWidth) / 2;
   const textRight = canvas.width - textLeft;
-  const layout = input.layout ?? layoutSharePages(ctx, items, format, input.content, input.single)[0];
+  const readingQr = Boolean(input.qr || input.content?.qr || (input.items.length === 1 && input.items[0]?.reminder));
+  const layout =
+    input.layout ?? layoutSharePages(ctx, items, format, { ...input.content, qr: readingQr }, input.single)[0];
   if (!layout || (!input.layout && layout.totalPages > 1)) throw new RangeError("Items require separate cards.");
-  ctx.fillStyle = palette.background;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const wash = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-  wash.addColorStop(0, palette.background);
-  wash.addColorStop(0.55, palette.surface);
-  wash.addColorStop(1, palette.background);
-  ctx.globalAlpha = 0.35;
-  ctx.fillStyle = wash;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.globalAlpha = 1;
-  drawCardCornerBotanicals(ctx, canvas.width, canvas.height, botanicals, true);
-  strokeRoundedRect(ctx, 32, 32, canvas.width - 64, canvas.height - 64, 36, palette.border, 2);
-  drawShareBrand(
-    ctx,
-    format === "story" || format === "tall" ? (input.single || input.content?.subtitle ? 80 : 64) : 32,
-    palette.text,
-    palette.accent,
-    appearance === "olive" ? "#e6eddf" : "#091426",
-  );
+  drawShareCardBackdrop(ctx, {
+    width: canvas.width,
+    height: canvas.height,
+    format,
+    appearance,
+    palette,
+    single: Boolean(input.single),
+    topBoundary: geometry.top,
+    footerTop: geometry.footer,
+    artwork: input.artwork,
+  });
+  if (!input.single) strokeRoundedRect(ctx, 32, 32, canvas.width - 64, canvas.height - 64, 36, palette.border, 2);
+  drawShareBrand(ctx, shareHeaderBox(format).brandTop, palette.text);
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
   ctx.direction = language === "ar" ? "rtl" : "ltr";
@@ -188,24 +197,28 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
   ctx.fillStyle = palette.secondary;
   if (!input.single && input.content?.subtitle && input.collectionSubtitle)
     drawInkTop(ctx, shareDisplayDigits(input.collectionSubtitle, language), 540, geometry.titleY + titleSize + 12);
-  else if (input.single) drawOrnateFlourish(ctx, 540, geometry.top - 20, 112, palette.accent);
+
   const totalHeight =
     layout.fragments.reduce((sum, fragment) => sum + fragment.height, 0) +
     (layout.fragments.length - 1) * SHARE_COMPACT.panelGap;
   const freeSpace = Math.max(0, geometry.bottom - geometry.top - totalHeight);
-  const balanced =
-    (input.contentAlignment ?? "balanced") === "balanced" &&
-    input.single &&
-    layout.fragments.length === 1 &&
-    totalHeight < (geometry.bottom - geometry.top) * 0.7;
-  let y =
-    geometry.top + (input.contentAlignment === "center" || balanced ? freeSpace / 2 : Math.min(24, freeSpace / 2));
+  const landscapeClearBottom = geometry.footer - 228 - 190 - 16;
+  const landscapeReserve =
+    format === "story" && input.single && totalHeight <= landscapeClearBottom - geometry.top
+      ? Math.max(0, geometry.bottom - landscapeClearBottom)
+      : 0;
+  const usableRoom = Math.max(0, freeSpace - landscapeReserve);
+  const centeredOffset =
+    input.contentAlignment === "center" ? usableRoom / 2 : input.single ? 0 : Math.min(24, freeSpace / 2);
+  let y = geometry.top + centeredOffset;
   for (const fragment of layout.fragments) {
-    const x = 64;
-    fillRoundedRect(ctx, x, y, geometry.width, fragment.height, 28, palette.surface);
-    strokeRoundedRect(ctx, x, y, geometry.width, fragment.height, 28, palette.border, 2);
+    const x = (canvas.width - geometry.width) / 2;
+    if (!input.single) {
+      fillRoundedRect(ctx, x, y, geometry.width, fragment.height, 28, palette.surface);
+      strokeRoundedRect(ctx, x, y, geometry.width, fragment.height, 28, palette.border, 2);
+    }
     if (fragment.heading) {
-      ctx.font = `600 ${fragment.heading.fontSize}px ${fragment.heading.direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
+      ctx.font = `500 ${fragment.heading.fontSize}px ${fragment.heading.direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
       ctx.direction = fragment.heading.direction;
       ctx.textAlign = "center";
       ctx.fillStyle = palette.accent;
@@ -223,16 +236,10 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
     ctx.font = `600 30px ${SHARE_ARABIC_FONT}`;
     if (input.single && repetition) {
       const pillWidth = ctx.measureText(repetition).width + 32;
-      fillRoundedRect(
-        ctx,
-        language === "ar" ? x + 48 : x + geometry.width - 48 - pillWidth,
-        utilityY + SHARE_PILL.top,
-        pillWidth,
-        SHARE_PILL.height,
-        25,
-        palette.accent,
-      );
-      ctx.fillStyle = palette.background;
+      const pillX = language === "ar" ? x + 48 : x + geometry.width - 48 - pillWidth;
+      fillRoundedRect(ctx, pillX, utilityY + SHARE_PILL.top, pillWidth, SHARE_PILL.height, 25, palette.pillSurface);
+      strokeRoundedRect(ctx, pillX, utilityY + SHARE_PILL.top, pillWidth, SHARE_PILL.height, 25, palette.border, 1.5);
+      ctx.fillStyle = palette.accent;
       ctx.textAlign = "center";
       ctx.direction = language === "ar" ? "rtl" : "ltr";
       ctx.textBaseline = "alphabetic";
@@ -252,42 +259,97 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
       sectionY += SHARE_CONTINUATION_HEIGHT;
     };
     if (fragment.part > 1) continuation("continuedBefore");
-    const sections = [...fragment.sections, ...(input.single && fragment.citation ? [fragment.citation] : [])];
+    const adjacentQuranSource = Boolean(
+      input.single &&
+      fragment.item.quranText &&
+      fragment.citation &&
+      fragment.sections.some((section) => section.key === "arabic"),
+    );
+    const sections = adjacentQuranSource
+      ? fragment.sections.flatMap((section) => (section.key === "arabic" ? [section, fragment.citation!] : [section]))
+      : [...fragment.sections, ...(input.single && fragment.citation ? [fragment.citation] : [])];
     sections.forEach((section, sectionIndex) => {
-      if (section.key === "source" && fragment.part < fragment.parts) continuation("continuedAfter");
+      if (section.key === "source" && fragment.part < fragment.parts && !adjacentQuranSource)
+        continuation("continuedAfter");
       if (sectionIndex > 0) sectionY += input.single ? SHARE_SECTION_GAP : SHARE_COMPACT.sectionGap;
-      if (sectionIndex > 0) {
-        ctx.beginPath();
-        ctx.strokeStyle = palette.border;
-        ctx.lineWidth = 1;
-        ctx.moveTo(textLeft, sectionY - SHARE_DIVIDER_CLEARANCE);
-        ctx.lineTo(textRight, sectionY - SHARE_DIVIDER_CLEARANCE);
-        ctx.stroke();
+      if (sectionIndex > 0 && section.key !== "source") {
+        drawShareSectionDivider(ctx, {
+          xLeft: textLeft,
+          xRight: textRight,
+          y: sectionY - SHARE_DIVIDER_CLEARANCE,
+          palette,
+          single: Boolean(input.single),
+          artwork: input.artwork,
+        });
       }
       ctx.direction = section.direction;
-      const centered = section.key === "arabic" && section.lines.length <= 2;
+      const singleLineSource = Boolean(input.single && section.key === "source" && section.lines.length === 1);
+      const centered =
+        singleLineSource ||
+        (section.key === "arabic" &&
+          Boolean(section.quranText) &&
+          (input.single ? section.lines.length <= 6 : section.lines.length <= 2));
       ctx.textAlign = centered ? "center" : section.direction === "rtl" ? "right" : "left";
       const inset = section.quranText ? 8 : 0;
       const textX = centered ? 540 : section.direction === "rtl" ? textRight - inset : textLeft + inset;
       if (section.key !== "arabic" && section.key !== "source") {
-        ctx.font = `600 28px ${language === "ar" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
+        const labelLanguage = section.key === "translation" ? "en" : language;
+        ctx.font = `600 32px ${labelLanguage === "ar" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
         ctx.fillStyle = palette.accent;
-        drawInkTop(ctx, t(language, `shareStudio.${section.key}`), textX, sectionY);
-        sectionY += 44;
+        ctx.direction = labelLanguage === "ar" ? "rtl" : "ltr";
+        ctx.textAlign = labelLanguage === "ar" ? "right" : "left";
+        drawInkTop(
+          ctx,
+          t(
+            language,
+            section.key === "translation" ? "shareStudio.englishTranslationHeading" : `shareStudio.${section.key}`,
+          ),
+          labelLanguage === "ar" ? textRight : textLeft,
+          sectionY,
+        );
+        ctx.direction = section.direction;
+        ctx.textAlign = centered ? "center" : section.direction === "rtl" ? "right" : "left";
+        sectionY += SHARE_CARD.sectionLabelHeight;
       }
       ctx.font = getShareSectionFont(section, section.fontSize);
       ctx.fillStyle = section.key === "source" ? palette.secondary : palette.text;
-      for (const line of section.lines) {
-        // Isolate reference numbers without changing the reviewed text payload.
+      if (singleLineSource) {
         const displayLine =
-          section.key === "source" && section.direction === "rtl"
-            ? shareDisplayDigits(line.trim(), "ar").replace(/[٠-٩]+(?:[/:٫٬.][٠-٩]+)*/gu, "\u2066$&\u2069")
-            : shareDisplayDigits(line.trim(), section.direction === "rtl" ? "ar" : "en");
-        drawInkTop(ctx, displayLine, textX, sectionY);
+          section.direction === "rtl"
+            ? isolateShareReference(shareDisplayDigits(section.lines[0]!.trim(), "ar"))
+            : shareDisplayDigits(section.lines[0]!.trim(), "en");
+        const textWidth = ctx.measureText(displayLine).width;
+        const ruleHalf = textWidth / 2 + 24;
+        const ruleY = sectionY + section.lineHeight * 0.48;
+        if (!adjacentQuranSource && 540 - ruleHalf - textLeft >= 24) {
+          ctx.save();
+          ctx.strokeStyle = palette.divider;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(Math.max(textLeft, 540 - ruleHalf - 90), ruleY);
+          ctx.lineTo(540 - ruleHalf, ruleY);
+          ctx.moveTo(540 + ruleHalf, ruleY);
+          ctx.lineTo(Math.min(textRight, 540 + ruleHalf + 90), ruleY);
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawShareReference(ctx, displayLine, 540, sectionY);
         sectionY += section.lineHeight;
+      } else {
+        for (const line of section.lines) {
+          // Isolate reference numbers without changing the reviewed text payload.
+          const displayLine =
+            section.key === "source" && section.direction === "rtl"
+              ? isolateShareReference(shareDisplayDigits(line.trim(), "ar"))
+              : shareDisplayDigits(line.trim(), section.direction === "rtl" ? "ar" : "en");
+          if (section.key === "source") drawShareReference(ctx, displayLine, textX, sectionY);
+          else drawInkTop(ctx, displayLine, textX, sectionY);
+          sectionY += section.lineHeight;
+        }
       }
     });
-    if (input.single && !fragment.citation && fragment.part < fragment.parts) continuation("continuedAfter");
+    if (input.single && (!fragment.citation || adjacentQuranSource) && fragment.part < fragment.parts)
+      continuation("continuedAfter");
     if (!input.single) {
       if (fragment.part < fragment.parts) continuation("continuedAfter");
       if (sections.length) sectionY += SHARE_COMPACT.sectionGap;
@@ -310,9 +372,9 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
         ctx.textAlign = language === "ar" ? "right" : "left";
         citation.lines.forEach((line, index) => {
           const text = shareDisplayDigits(line.trim(), citation.direction === "rtl" ? "ar" : "en");
-          drawInkTop(
+          drawShareReference(
             ctx,
-            citation.direction === "rtl" ? text.replace(/[٠-٩]+(?:[/:٫٬.][٠-٩]+)*/gu, "\u2066$&\u2069") : text,
+            citation.direction === "rtl" ? isolateShareReference(text) : text,
             language === "ar" ? textRight : textLeft,
             sectionY + index * citation.lineHeight,
           );
@@ -321,11 +383,22 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
     }
     y += fragment.height + SHARE_COMPACT.panelGap;
   }
+  const contentBottom = Math.max(geometry.top, y - SHARE_COMPACT.panelGap);
+  if (input.single) {
+    drawShareCardLowerLandscape(ctx, {
+      width: canvas.width,
+      contentBottom,
+      footerTop: geometry.footer,
+      format,
+      appearance,
+      palette,
+      artwork: input.artwork,
+    });
+  }
   ctx.direction = language === "ar" ? "rtl" : "ltr";
   ctx.textAlign = "center";
   ctx.font = `600 30px ${SHARE_ARABIC_FONT}`;
   ctx.fillStyle = palette.accent;
-  const hasQr = Boolean(input.qr || (input.items.length === 1 && input.items[0]?.reminder));
   if (input.totalPages > 1)
     drawInkTop(
       ctx,
@@ -334,9 +407,23 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
         total: formatShareNumber(input.totalPages, language),
       }),
       540,
-      geometry.footer - (hasQr ? 120 : 48),
+      shareFooterBox(geometry.footer).y - 40,
     );
-  drawWebsiteText(ctx, 540, geometry.footer, palette.accent);
+  const readingUrl = input.items.length === 1 && input.items[0]?.reminder ? input.items[0].readingUrl : input.url;
+  drawAppDownloadFooter(
+    ctx,
+    geometry.footer,
+    language,
+    palette.accent,
+    palette.pillSurface,
+    palette.border,
+    readingQr && readingUrl
+      ? {
+          url: readingUrl,
+          label: t(language, input.items[0]?.reminder ? "shareStudio.mushafQr" : "shareStudio.readingQr"),
+        }
+      : undefined,
+  );
   return canvas;
 }
 
@@ -362,44 +449,21 @@ export function releaseSharePages(pages: GeneratedCollectionStoryCard[]): void {
 export async function generateCollectionStoryPage(
   input: CollectionStoryPageInput,
 ): Promise<GeneratedCollectionStoryCard> {
-  const canvas = renderCollectionStoryPage(input);
-  const qrUrl = input.items.length === 1 && input.items[0]?.reminder ? input.items[0].readingUrl : input.url;
-  if ((input.qr || (input.items.length === 1 && input.items[0]?.reminder)) && qrUrl) {
-    const { default: qrcode } = await import("qrcode-generator");
-    const code = qrcode(0, "M");
-    code.addData(qrUrl);
-    code.make();
-    const ctx = canvas.getContext("2d")!;
-    const modules = code.getModuleCount();
-    const unit = 3;
-    const size = (modules + 8) * unit;
-    const x = 64;
-    const y = Math.min(
-      shareGeometry(input.format ?? "story").footer - size / 2,
-      canvas.height - (input.format === "story" ? 80 : 40) - size,
-    );
-    if (y + size <= canvas.height - 40) {
-      if (input.items[0]?.reminder) {
-        ctx.font = `600 24px ${SHARE_ARABIC_FONT}`;
-        ctx.fillStyle =
-          SHARE_PALETTES[input.appearance ?? defaultShareAppearance(undefined, input.themeMode)].secondary;
-        ctx.direction = input.language === "en" ? "ltr" : "rtl";
-        ctx.textAlign = "center";
-        drawInkTop(ctx, t(input.language ?? "ar", "shareStudio.mushafQr"), x + size / 2, y - 38);
-      }
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x, y, size, size);
-      ctx.fillStyle = "#10241a";
-      for (let row = 0; row < modules; row++)
-        for (let col = 0; col < modules; col++)
-          if (code.isDark(row, col)) ctx.fillRect(x + (col + 4) * unit, y + (row + 4) * unit, unit, unit);
-    }
-  }
+  const appearance = input.appearance ?? defaultShareAppearance(undefined, input.themeMode);
+  const artwork = input.artwork === undefined ? await loadShareCardArtwork(appearance) : input.artwork;
+  const canvas = renderCollectionStoryPage({ ...input, artwork });
   const safeName = `azkar-${input.format ?? "story"}-${String(input.pageNumber).padStart(3, "0")}-of-${input.totalPages}-${input.items[0]?.id.replace(/[^a-zA-Z0-9_-]/gu, "-") ?? "collection"}.png`;
   const encoded = await canvasToPngFile(canvas, safeName);
   const { ctx } = createCanvas();
   const layout =
-    input.layout ?? layoutSharePages(ctx, input.items, input.format ?? "story", input.content, input.single)[0];
+    input.layout ??
+    layoutSharePages(
+      ctx,
+      input.items,
+      input.format ?? "story",
+      { ...input.content, qr: input.qr || input.content?.qr },
+      input.single,
+    )[0];
   if (!layout) {
     URL.revokeObjectURL(encoded.dataUrl);
     throw new Error("Empty share layout.");
@@ -435,7 +499,7 @@ export async function generateAllCollectionStoryPages(
         document.fonts.load(`400 36px ${SHARE_ARABIC_FONT}`, "المصدر"),
         document.fonts.load(`600 60px ${SHARE_ARABIC_FONT}`, "أذكار"),
         document.fonts.load(`700 60px ${SHARE_ARABIC_FONT}`, "أذكار"),
-        document.fonts.load(`400 36px ${SHARE_UI_FONT}`, "Meaning and source"),
+        document.fonts.load(`400 48px ${SHARE_UI_FONT}`, "Meaning and source"),
         document.fonts.load(`600 30px ${SHARE_UI_FONT}`, "wa-zaker.com"),
         document.fonts.ready,
       ]);
@@ -451,13 +515,22 @@ export async function generateAllCollectionStoryPages(
           : undefined,
       })),
     );
+    const appearance = options.appearance ?? defaultShareAppearance(undefined, options.themeMode);
+    const artwork = options.artwork === undefined ? await loadShareCardArtwork(appearance) : options.artwork;
     if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
     const { ctx } = createCanvas();
-    const layouts = layoutSharePages(ctx, items, options.format ?? "story", options.content, options.single);
+    const layouts = layoutSharePages(
+      ctx,
+      items,
+      options.format ?? "story",
+      { ...options.content, qr: options.qr || options.content?.qr },
+      options.single,
+    );
     for (const layout of layouts) {
       if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
       const page = await generateCollectionStoryPage({
         ...options,
+        artwork,
         items: layout.fragments.map((fragment) => fragment.item),
         layout,
         pageNumber: layout.pageNumber,
@@ -488,7 +561,7 @@ export async function getCompatibleShareFormats(
       document.fonts.load(`400 64px ${SHARE_QURAN_FONT}`, "قُلْ"),
       document.fonts.load(`600 40px ${SHARE_ARABIC_FONT}`, "سورة"),
       document.fonts.load(`400 36px ${SHARE_ARABIC_FONT}`, "المصدر"),
-      document.fonts.load(`400 36px ${SHARE_UI_FONT}`, "Meaning and source"),
+      document.fonts.load(`400 48px ${SHARE_UI_FONT}`, "Meaning and source"),
       document.fonts.load(`600 30px ${SHARE_UI_FONT}`, "wa-zaker.com"),
       document.fonts.ready,
     ]);

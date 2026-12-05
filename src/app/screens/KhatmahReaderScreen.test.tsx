@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { KhatmahReaderScreen } from "./KhatmahReaderScreen";
 import { getProgressDayKey } from "../progress";
+import { __resetWordMeaningsCacheForTesting, loadSurahWordMeanings } from "../content/quranWordMeanings";
 
 /** Two consecutive pages of the reference layout, with one reviewed difficult
  *  word (2:255 "ٱلۡقَيُّومُ") so the meanings switch has something to reveal. */
@@ -337,6 +338,9 @@ describe("KhatmahReaderScreen wird progress", () => {
 
 describe("KhatmahReaderScreen difficult words", () => {
   it("waits for the visible chapter meanings before turning study mode on", async () => {
+    // Other suites in this worker may have already loaded this chapter.
+    // This assertion intentionally exercises acquisition, not the warm path.
+    __resetWordMeaningsCacheForTesting();
     let finishMeanings!: (value: { ok: true; json: () => Promise<Record<string, unknown>> }) => void;
     vi.stubGlobal(
       "fetch",
@@ -362,6 +366,25 @@ describe("KhatmahReaderScreen difficult words", () => {
     finishMeanings({ ok: true, json: async () => ({}) });
     await waitFor(() => expect(toggle).toHaveAttribute("aria-checked", "true"));
     expect(toggle).toHaveAttribute("aria-busy", "false");
+  });
+
+  it("uses an already loaded chapter without reporting a pending acquisition", async () => {
+    __resetWordMeaningsCacheForTesting();
+    const pageFetch = fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL, init?: RequestInit) =>
+        String(input).includes("word-meanings") ? Promise.resolve(new Response("{}")) : pageFetch(input, init),
+      ),
+    );
+    await loadSurahWordMeanings(2);
+    renderReader();
+    await screen.findByRole("article", { name: "صفحة ٤٢" });
+    const toggle = screen.getByRole("switch", { name: "معاني الكلمات" });
+    await userEvent.setup().click(toggle);
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    expect(toggle).toHaveAttribute("aria-busy", "false");
+    __resetWordMeaningsCacheForTesting();
   });
 
   it("exposes a switch that reveals the reviewed meanings", async () => {

@@ -13,9 +13,12 @@ import type { AyahShareOptions } from "./AyahShareStudio";
 import { AyahMushafText } from "./AyahMushafText";
 
 type Feedback = { message: string; error: boolean } | null;
+const AyahTafsir = lazy(() => import("./AyahTafsir"));
+const AyahTajweedStudy = lazy(() => import("./AyahTajweedStudy"));
 const AyahShareStudio = lazy(() => import("./AyahShareStudio"));
 
 export function AyahInteractionSheet({
+  sourceWords,
   initialAction = "details",
   isOpen,
   onClose,
@@ -25,7 +28,9 @@ export function AyahInteractionSheet({
   language,
   isBookmarked,
   onBookmark,
+  onNavigateAyah,
 }: {
+  sourceWords?: { position: number; text: string }[];
   initialAction?: "details" | "share";
   isOpen: boolean;
   onClose: () => void;
@@ -34,12 +39,14 @@ export function AyahInteractionSheet({
   pageNumber?: number;
   language: AppLanguage;
   isBookmarked: boolean;
-  onBookmark: () => void;
+  onBookmark?: () => void;
+  onNavigateAyah?: (verseKey: string, pageNumber: number) => void;
 }) {
   const descriptionId = useId();
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
-  const [meanings, setMeanings] = useState<QuranWordMeaning[]>([]);
+  const [loadedMeanings, setLoadedMeanings] = useState<{ verseKey: string; items: QuranWordMeaning[] } | null>(null);
+  const meanings = loadedMeanings?.verseKey === verseKey ? loadedMeanings.items : [];
   const [loadedTranslation, setLoadedTranslation] = useState<{ verseKey: string; text: string | null } | null>(null);
   const translation = loadedTranslation?.verseKey === verseKey ? loadedTranslation.text : null;
   const [imageShare, setImageShare] = useState(false);
@@ -53,7 +60,7 @@ export function AyahInteractionSheet({
 
   useEffect(() => {
     if (!isOpen || !verseKey) {
-      setMeanings([]);
+      setLoadedMeanings(null);
       setLoadedTranslation(null);
       return;
     }
@@ -66,7 +73,7 @@ export function AyahInteractionSheet({
     });
     void loadSurahWordMeanings(surah).then(() => {
       if (!cancelled) {
-        setMeanings(getAyahWordMeanings(verseKey));
+        setLoadedMeanings({ verseKey, items: getAyahWordMeanings(verseKey) });
       }
     });
     return () => {
@@ -75,11 +82,9 @@ export function AyahInteractionSheet({
   }, [isOpen, verseKey]);
 
   useEffect(() => {
-    if (!isOpen) {
-      setCopied(false);
-      setFeedback(null);
-    }
-  }, [isOpen]);
+    setCopied(false);
+    setFeedback(null);
+  }, [isOpen, verseKey]);
 
   useEffect(() => {
     if (!copied) return;
@@ -135,7 +140,7 @@ export function AyahInteractionSheet({
   }
 
   const actionClass =
-    "flex min-h-14 w-full min-w-0 items-center justify-start gap-3 rounded-2xl px-5 py-3 text-start transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-wait disabled:opacity-55";
+    "ayah-action flex min-h-11 w-full min-w-0 items-center rounded-xl transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-wait disabled:opacity-55";
 
   return (
     <ResponsiveSheet
@@ -202,9 +207,102 @@ export function AyahInteractionSheet({
           </Suspense>
         ) : (
           <>
+            <div
+              className="ayah-actions-region px-5 py-3"
+              data-testid="ayah-sheet-actions"
+              role="group"
+              aria-label={t(language, "reader.ayahActionsLabel")}
+            >
+              <div className="ayah-action-grid">
+                <button
+                  ref={imageTrigger}
+                  aria-label={t(language, "reader.shareAyahImageLabel")}
+                  type="button"
+                  onClick={() => setImageShare(true)}
+                  className={`${actionClass} shadow-xs hover:opacity-95 active:scale-[0.99]`}
+                  style={{ backgroundColor: "var(--primary)", color: "var(--primary-foreground)" }}
+                  disabled={!text}
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center text-primary-foreground">
+                    <Share2 size={18} aria-hidden="true" />
+                  </span>
+                  <span data-action-label className="ayah-action-label-full font-semibold">
+                    {t(language, "reader.shareAyahImageShort")}
+                  </span>
+                  <span data-action-label className="ayah-action-label-compact font-semibold">
+                    {t(language, "reader.shareAyahImageCompact")}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-label={t(language, "reader.shareAyahTextLabel")}
+                  onClick={() => void handleShare()}
+                  className={actionClass}
+                  disabled={!text}
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center text-foreground">
+                    <Share2 size={18} aria-hidden="true" />
+                  </span>
+                  <span data-action-label className="ayah-action-label-full font-semibold">
+                    {t(language, "reader.shareAyahTextShort")}
+                  </span>
+                  <span data-action-label className="ayah-action-label-compact font-semibold">
+                    {t(language, "reader.shareAyahTextCompact")}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!onBookmark}
+                  aria-pressed={isBookmarked}
+                  aria-label={t(language, isBookmarked ? "reader.savedAyahActionLabel" : "reader.saveAyahActionLabel")}
+                  onClick={() => {
+                    if (!onBookmark) return;
+                    onBookmark();
+                    setFeedback({
+                      message: t(language, isBookmarked ? "reader.ayahBookmarkRemoved" : "reader.ayahBookmarkSaved"),
+                      error: false,
+                    });
+                  }}
+                  className={actionClass}
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center text-foreground">
+                    <Bookmark
+                      size={18}
+                      className={isBookmarked ? "fill-primary text-primary" : ""}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span data-action-label className="font-semibold">
+                    {t(language, isBookmarked ? "reader.savedAyahShort" : "reader.saveAyahShort")}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-label={t(language, "reader.copyAyah")}
+                  onClick={() => void handleCopy()}
+                  className={actionClass}
+                  disabled={!text}
+                >
+                  <span className="flex size-5 shrink-0 items-center justify-center text-foreground">
+                    {copied ? (
+                      <Check size={18} className="text-primary" aria-hidden="true" />
+                    ) : (
+                      <Copy size={18} aria-hidden="true" />
+                    )}
+                  </span>
+                  <span data-action-label className="font-semibold">
+                    {t(language, "reader.copyAyahShort")}
+                  </span>
+                </button>
+              </div>
+            </div>
+
             <div className="pt-2" />
 
-            <div className="mx-5 mb-3 rounded-2xl border border-border/60 bg-card p-5 shadow-xs">
+            <div className="mx-5 mb-3 border-b border-border/60 py-4">
               {text ? (
                 <p
                   className="zikr-text text-center text-xl sm:text-2xl leading-loose font-normal text-foreground"
@@ -222,9 +320,31 @@ export function AyahInteractionSheet({
               )}
             </div>
 
+            {isOpen && verseKey && pageNumber && (
+              <Suspense fallback={null}>
+                <AyahTajweedStudy
+                  verseKey={verseKey}
+                  pageNumber={pageNumber}
+                  language={language}
+                  sourceWords={sourceWords}
+                />
+              </Suspense>
+            )}
+
+            {isOpen && verseKey && (
+              <Suspense fallback={null}>
+                <AyahTafsir
+                  verseKey={verseKey}
+                  pageNumber={pageNumber}
+                  language={language}
+                  onNavigate={onNavigateAyah}
+                />
+              </Suspense>
+            )}
+
             {translation && (
               <div
-                className="mx-5 mb-3 rounded-2xl border border-border/60 bg-muted/30 p-4 text-start"
+                className="mx-5 mb-3 border-b border-border/60 py-4 text-start"
                 dir="ltr"
                 lang="en"
                 data-testid="ayah-sheet-translation-container"
@@ -246,10 +366,7 @@ export function AyahInteractionSheet({
               </div>
             )}
             {meanings.length > 0 && (
-              <div
-                className="mx-5 mb-3 rounded-2xl border border-border/60 bg-muted/30 p-4"
-                data-testid="ayah-meanings-container"
-              >
+              <div className="mx-5 mb-3 border-b border-border/60 py-4" data-testid="ayah-meanings-container">
                 <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-primary">
                   <BookOpen size={14} className="shrink-0" aria-hidden="true" />
                   <h4>{t(language, "reader.wordMeaningsTitle")}</h4>
@@ -264,59 +381,6 @@ export function AyahInteractionSheet({
                 </div>
               </div>
             )}
-
-            <div className="flex flex-col gap-2 px-5">
-              <button
-                ref={imageTrigger}
-                type="button"
-                onClick={() => setImageShare(true)}
-                className={`${actionClass} shadow-xs hover:opacity-95 active:scale-[0.99]`}
-                style={{ backgroundColor: "var(--primary)", color: "var(--primary-foreground)" }}
-                disabled={!text}
-              >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground">
-                  <Share2 size={18} aria-hidden="true" />
-                </span>
-                <span className="font-semibold">{t(language, "reader.shareAyahImage")}</span>
-              </button>
-
-              <button type="button" onClick={() => void handleShare()} className={actionClass} disabled={!text}>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
-                  <Share2 size={18} aria-hidden="true" />
-                </span>
-                <span className="font-semibold">{t(language, "reader.shareAyah")}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onBookmark();
-                  setFeedback({
-                    message: t(language, isBookmarked ? "reader.ayahBookmarkRemoved" : "reader.ayahBookmarkSaved"),
-                    error: false,
-                  });
-                }}
-                className={actionClass}
-              >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
-                  <Bookmark size={18} className={isBookmarked ? "fill-primary text-primary" : ""} aria-hidden="true" />
-                </span>
-                <span className="font-semibold">
-                  {t(language, isBookmarked ? "reader.removeAyahBookmark" : "reader.bookmarkAyah")}
-                </span>
-              </button>
-
-              <button type="button" onClick={() => void handleCopy()} className={actionClass} disabled={!text}>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
-                  {copied ? (
-                    <Check size={18} className="text-primary" aria-hidden="true" />
-                  ) : (
-                    <Copy size={18} aria-hidden="true" />
-                  )}
-                </span>
-                <span className="font-semibold">{t(language, "reader.copyAyah")}</span>
-              </button>
-            </div>
 
             {feedback && (
               <p

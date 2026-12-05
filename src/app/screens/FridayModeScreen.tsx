@@ -326,7 +326,7 @@ export function FridayModeScreen({
           <button
             type="button"
             onClick={onStartKahf}
-            className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-subtitle font-black text-white shadow-sm transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring dark:bg-primary dark:text-primary-foreground"
+            className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-subtitle font-black text-white shadow-sm transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring dark:bg-primary dark:text-primary-foreground"
           >
             <BookOpen size={19} />
             {t(language, kahfStarted && !kahfComplete ? "friday.kahfContinue" : "friday.kahfStart")}

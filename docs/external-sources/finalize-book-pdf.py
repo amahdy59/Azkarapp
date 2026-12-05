@@ -30,11 +30,27 @@ def finalize(file):
             if value.idnum in seen or "/ToUnicode" not in font:
                 continue
             seen.add(value.idnum)
-            name = str(font.get("/BaseFont", "")).split("+")[-1]
+            descriptor = font.get("/FontDescriptor", {})
+            name = str(font.get("/BaseFont", descriptor.get("/FontName", ""))).split("+")[-1]
             if name not in mapping["fonts"]:
                 continue
-            descendant = font["/DescendantFonts"][0].get_object()
+            type3 = font.get("/Subtype") == "/Type3"
+            descendant = font if type3 else font["/DescendantFonts"][0].get_object()
             assert descendant.get("/CIDToGIDMap") == "/Identity", f"Non-identity glyph map: {name}"
+            glyph_ids = {}
+            if type3:
+                # Skia's Type3 subsets renumber character codes. The encoding
+                # explicitly retains original hexadecimal glyph IDs as /gHEX;
+                # never treat the subset character code as an original glyph.
+                code = 0
+                for value in font["/Encoding"]["/Differences"]:
+                    if isinstance(value, int):
+                        code = value
+                    else:
+                        glyph = re.fullmatch(r"/g([0-9A-Fa-f]+)", str(value))
+                        if glyph:
+                            glyph_ids[code] = int(glyph.group(1), 16)
+                        code += 1
             cmap = font["/ToUnicode"].get_object()
             original = cmap.get_data().decode("ascii")
 
@@ -42,7 +58,9 @@ def finalize(file):
                 nonlocal repaired
                 cid, output = match.groups()
                 if output == "0000":
-                    glyph = mapping["fonts"][name].get(str(int(cid, 16)))
+                    code = int(cid, 16)
+                    glyph_id = glyph_ids.get(code) if type3 else code
+                    glyph = mapping["fonts"][name].get(str(glyph_id))
                     assert glyph, f"Unmapped composite glyph {name}/{cid}"
                     repaired += 1
                     return f"<{cid}> <{glyph}>"

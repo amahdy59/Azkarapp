@@ -1,0 +1,13 @@
+{
+  "purpose": "PUBLIC SYNTHETIC TEST KEY ONLY. Never accepted by production builds.",
+  "public": {
+    "keyId": "49291563211e525747e4c487e72d1b759ad8e74a5f46fee0e0e11b84257a6718",
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "cPHm0u0GCpOdhKboMd5gctZ5u8OwhiGzw9UebEk7tvI",
+      "y": "1qBNkApJtIpVAZL0wo6b1FT7_TFEY8dFNMFSsJDi1ik"
+    }
+  },
+  "privateKeyB64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgCp1ppWcijvcmVGhe5XW1FpgioM37EualfyRmFct7L+ShRANCAARw8ebS7QYKk52Epugx3mBy1nm7w7CGIbPD1R5sSTu28tagTZAKSbSKVQGS9MKOm9RU+/0xRGPHRTTBUrCQ4tYp"
+}

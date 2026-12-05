@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AudioController } from "../audio/AudioProvider";
 import type { AppLanguage } from "../types";
 import { normalizeSearchText } from "../content/searchNormalization";
@@ -11,13 +11,16 @@ export function ListeningQueueContent({
   controller,
   language,
   onSelect,
+  active = true,
 }: {
   controller: AudioController;
   language: AppLanguage;
   onSelect: () => void;
+  active?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const current = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const navigation = controller.surahNavigation;
   const selected = navigation?.index ?? controller.state.entryIndex;
   const tracks = useMemo(
@@ -33,9 +36,15 @@ export function ListeningQueueContent({
       ? [{ track, index }]
       : [],
   );
-  useEffect(() => {
-    current.current?.scrollIntoView?.({ block: "nearest" });
-  }, [selected]);
+  useLayoutEffect(() => {
+    if (!active || query.trim() || !current.current || !list.current) return;
+    const item = current.current.getBoundingClientRect();
+    const viewport = list.current.getBoundingClientRect();
+    // Scroll only this list: opening a hidden tab must not move the player or
+    // reading canvas, and clearing a search must not move keyboard focus.
+    if (item.top < viewport.top || item.height > viewport.height) list.current.scrollTop += item.top - viewport.top;
+    else if (item.bottom > viewport.bottom) list.current.scrollTop += item.bottom - viewport.bottom;
+  }, [active, query, selected]);
   return (
     <>
       <input
@@ -46,7 +55,7 @@ export function ListeningQueueContent({
         placeholder={t(language, "audioPlayer.searchTracks")}
         className="audio-queue-search min-h-11 rounded-xl border border-border bg-background px-3 text-sm"
       />
-      <ol className="audio-unified-queue" data-testid="audio-queue-sheet">
+      <ol ref={list} className="audio-unified-queue" data-testid="audio-queue-sheet">
         {filtered.map(({ track, index }) => (
           <li key={index}>
             <button

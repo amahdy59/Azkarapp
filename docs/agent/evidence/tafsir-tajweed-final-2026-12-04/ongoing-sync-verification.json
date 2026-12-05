@@ -1,0 +1,13 @@
+{
+  "pages": 1,
+  "changes": 0,
+  "checkedAt": "2026-12-04T14:03:57.725Z",
+  "resources": ["mushafs:4", "mushafs:19", "quran_core:1"],
+  "mode": "incremental",
+  "resourceRows": {
+    "mushafs:4": 84270,
+    "mushafs:19": 84270,
+    "quran_core:1": 90345
+  },
+  "publication": "local only; no upload, deployment, public data or token output"
+}

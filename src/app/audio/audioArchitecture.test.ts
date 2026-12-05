@@ -162,6 +162,7 @@ describe("explicit audio content architecture", () => {
       "s-hm-106-subhanallah",
       "s-hm-107",
       "s-hm-108",
+      "s-hm-109",
       "s-hm-109a",
       "s-hm-110a",
       "s-hm-110b",
@@ -423,16 +424,12 @@ describe("explicit audio content architecture", () => {
     }
   });
 
-  it("checks every morning recording, including the explicitly suspended corrected formula", () => {
+  it("checks every morning recording, including the accepted corrected-formula replacement", () => {
     const morningAzkar = getAzkarForMode("morning", "complete");
     expect(morningAzkar.length).toBeGreaterThan(0);
 
     for (const zikr of morningAzkar) {
       const resolution = resolveAudioAsset(zikr, { baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev" });
-      if (zikr.id === "m-hm-85") {
-        expect(resolution).toEqual({ available: false, reason: "unassigned" });
-        continue;
-      }
       expect(resolution.available, `Expected audio for ${zikr.id} to be available, but got: ${resolution.reason}`).toBe(
         true,
       );
@@ -442,13 +439,13 @@ describe("explicit audio content architecture", () => {
     }
   });
 
-  it("checks all 47 comprehensive-dua recordings and their three explicit source-review suspensions", () => {
+  it("checks all 47 comprehensive-dua recordings and the two remaining source-review suspensions", () => {
     const duas = COMPREHENSIVE_DUAS.filter((item) => !item.isCollectionIntroduction);
     expect(duas).toHaveLength(47);
 
     for (const dua of duas) {
       const resolution = resolveAudioAsset(dua, { baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev" });
-      if (["friday-dua-13", "friday-dua-18", "friday-dua-31"].includes(dua.id)) {
+      if (["friday-dua-13", "friday-dua-31"].includes(dua.id)) {
         expect(resolution).toEqual({ available: false, reason: "unassigned" });
         continue;
       }

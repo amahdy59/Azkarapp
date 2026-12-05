@@ -349,6 +349,13 @@ for (const sample of [
       document.documentElement.style.fontSize = "100%";
     });
     const resource = sourceEnglish.resources.find((item: { id: string }) => item.id === sample.id);
+    if (sample.id === "dalil-al-mutamir-full") {
+      const current = JSON.parse(fs.readFileSync("docs/learning/source-editions/umrah-current-pdfs.json", "utf8"));
+      for (const appearance of ["light", "dark", "navy"]) {
+        const [sha256, bytes, ext] = current.en[appearance];
+        resource.pdfs[appearance] = { sha256, bytes, path: `${sha256}.${ext}` };
+      }
+    }
     await page.route(`**/__learning-assets__/${resource.pack.path}`, (route) => route.abort());
     await page.reload();
     await expect(content).toContainText(sample.phrase);

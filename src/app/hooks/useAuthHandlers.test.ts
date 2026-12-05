@@ -1,7 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_APP_STATE } from "../state";
+import { DEFAULT_APP_STATE, normalizeAppState } from "../state";
 
 const authMocks = vi.hoisted(() => ({
   signOutSupabase: vi.fn(),
@@ -17,7 +17,12 @@ vi.mock("../../lib/supabase", async (importOriginal) => {
   return { ...original, isSupabaseConfigured: true };
 });
 
-import { getSafeAuthErrorMessage, prepareAuthenticatedState, useAuthHandlers } from "./useAuthHandlers";
+import {
+  getSafeAuthErrorMessage,
+  hasPrivateProgress,
+  prepareAuthenticatedState,
+  useAuthHandlers,
+} from "./useAuthHandlers";
 
 function session(userId = "account-a") {
   return {
@@ -73,6 +78,26 @@ describe("prepareAuthenticatedState", () => {
     expect(result?.sessions).toEqual([]);
     expect(result?.dailyCompletions).toEqual([]);
     expect(result?.savedZikrIds).toEqual([]);
+  });
+
+  it.each([
+    { prayerTracking: [{ dayKey: "2026-12-03", prayer: "fajr", mosque: true, adhkar: false }] },
+    { wirdHistory: { "2026-12-03": [1, 2] } },
+    { partialZikrCounts: { "m-hm-75": 4 } },
+    { mushafBookmarks: [32] },
+    { mushafVerseBookmarks: [{ verseKey: "2:1", page: 2 }] },
+    { khatmahPage: 30 },
+    { dailyHabits: [{ dayKey: "2026-12-03", habit: "active", timeZone: "Africa/Cairo" }] },
+  ])("asks before migrating isolated private progress: %j", async (progress) => {
+    const guest = normalizeAppState(progress);
+    const decision = vi.fn(async () => "cancel" as const);
+    expect(hasPrivateProgress(guest)).toBe(true);
+    expect(await prepareAuthenticatedState(session(), guest, decision)).toBeNull();
+    expect(decision).toHaveBeenCalledOnce();
+  });
+
+  it("does not ask a new guest with only device preferences to migrate progress", () => {
+    expect(hasPrivateProgress(normalizeAppState({ settings: { themeMode: "light" } }))).toBe(false);
   });
 
   it("signs out and remains a guest for the cancel choice", async () => {

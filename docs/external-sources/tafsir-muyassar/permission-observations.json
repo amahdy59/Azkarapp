@@ -1,0 +1,37 @@
+{
+  "observedDate": "2026-12-04",
+  "sourceKey": "arabic_moyassar",
+  "version": "1.0.1",
+  "observations": [
+    {
+      "file": "home.txt",
+      "bytes": 1520447,
+      "sha256": "8c9d2d1651c61d930b1a650a86a9803553d69820669388ec7ab8b8b3e88e0b6b"
+    },
+    {
+      "file": "terms.txt",
+      "bytes": 329699,
+      "sha256": "6d5ee7a8b2ad9bf073c5d74190da821ee07b2b17e06d34bd4f82d2b8992935b3"
+    },
+    {
+      "file": "about.txt",
+      "bytes": 303576,
+      "sha256": "71d1bcfa197eb323c0352336cce14224b853dbd15ab4304918a442ffd9ae7c46"
+    },
+    {
+      "file": "current.txt",
+      "bytes": 294217,
+      "sha256": "525430c5c1361a09a5556aaba0d071549d2dac8c1b897ee7fe6c36ed1b6a2bab"
+    },
+    {
+      "file": "page.txt",
+      "bytes": 1051867,
+      "sha256": "a4f8f87b2962ce95ce091135f45224a26ac982adbd34ea37400f9859475370f3"
+    },
+    {
+      "file": "home-after.txt",
+      "bytes": 1520447,
+      "sha256": "f013e9efd936b281edd082a4a412b67262db12461637048f6d47d6f621083050"
+    }
+  ]
+}

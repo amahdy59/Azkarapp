@@ -46,7 +46,7 @@ export function HelpPanel({ language, onBack }: { language: AppLanguage; onBack:
         <div className="overflow-hidden rounded-3xl border border-border/40 bg-card shadow-raised">
           {FAQ_ITEMS.map(({ question, answer, icon: Icon, ...item }) => (
             <details className="group border-b border-border last:border-b-0" key={question}>
-              <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring">
                 <Icon size={19} className="shrink-0 text-primary" aria-hidden="true" />
                 <span className="flex-1 text-start text-sm font-semibold leading-5 text-foreground">
                   {t(language, question)}

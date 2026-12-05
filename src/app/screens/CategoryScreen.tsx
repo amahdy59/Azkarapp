@@ -190,7 +190,7 @@ export function CategoryScreen({
             <button
               type="button"
               onClick={() => onRoutineModeChange?.("complete")}
-              className="mt-4 flex min-h-12 w-full items-center justify-between rounded-2xl border border-success/30 bg-success/10 px-4 text-start text-success focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring dark:text-success"
+              className="mt-4 flex min-h-11 w-full items-center justify-between rounded-2xl border border-success/30 bg-success/10 px-4 text-start text-success focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring dark:text-success"
             >
               <span className="font-extrabold">{t(language, "category.coreCompleted")}</span>
               <span className="text-xs font-bold">

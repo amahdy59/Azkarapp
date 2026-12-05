@@ -70,6 +70,14 @@ export function AudioVolumeControl({
             step={0.05}
             value={level}
             onChange={(event) => controller.setVolume(Number(event.currentTarget.value))}
+            onKeyDown={(event) => {
+              // Keep native range endpoints consistent for vertical RTL tracks
+              // across engines, without passing these keys to reader shortcuts.
+              if (event.key !== "Home" && event.key !== "End") return;
+              event.preventDefault();
+              event.stopPropagation();
+              controller.setVolume(event.key === "Home" ? 0 : 1);
+            }}
             aria-label={volumeLabel}
             aria-orientation="vertical"
             aria-valuetext={`${formatNumerals(percentage, language)}%`}

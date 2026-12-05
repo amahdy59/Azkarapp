@@ -1,0 +1,183 @@
+{
+  "scopedUnitTests": {
+    "files": 13,
+    "passed": 220,
+    "failed": 0
+  },
+  "mainBrowserTests": {
+    "engine": "Chromium",
+    "passed": 22,
+    "failed": 0
+  },
+  "scrollAndControlTests": {
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "passed": 18,
+    "failed": 0
+  },
+  "ayahTests": {
+    "engines": ["Chromium", "Firefox", "WebKit"],
+    "passed": 12,
+    "failed": 0
+  },
+  "typecheckExitCode": 0,
+  "lintExitCode": 0,
+  "scopedFormatExitCode": 0,
+  "integratedCheck": {
+    "passedUnitTests": 3404,
+    "failedUnitTests": 12,
+    "failedStages": ["lint (corrected afterward)", "format", "unit tests", "bundle budget"]
+  },
+  "pagesBuild": {
+    "artifactBuilt": true,
+    "budgetPassed": false,
+    "actualBytes": 12588036,
+    "ceilingBytes": 12582912,
+    "excessBytes": 5124
+  },
+  "sources": [
+    {
+      "file": "e2e/desktop-scroll-access.spec.ts",
+      "sha256": "876f31c8551600d46104545670d06e4925705d405ae70f41fab0abcc53ede055"
+    },
+    {
+      "file": "src/styles/theme/surfaces.css",
+      "sha256": "997b5c0937f7966468be05fda550ac497aa37cc397f5216697ba06f3abff4aec"
+    },
+    {
+      "file": "src/app/components/MushafNavigationModal.tsx",
+      "sha256": "4aa67a7cf0815c0a35673029709c49fbef075ac482e5bd83bb912f79cc95a595"
+    },
+    {
+      "file": "src/app/components/EvidenceSheet.tsx",
+      "sha256": "2f9ae5aaee7163e025220567e3c39d6cd74c3cced18f82b8855f5998b0c2a150"
+    },
+    {
+      "file": "src/app/hooks/useAyahActivation.ts",
+      "sha256": "e9aca1a79b132102878dc326d98728bb3b7b5279fcd468ca9bf6ccbcc013042d"
+    },
+    {
+      "file": "src/app/hooks/useAyahActivation.test.tsx",
+      "sha256": "274c40ebd9a86a5a482665fb77ed69b444f77970429a3d1b91ddf8c88e6c8829"
+    },
+    {
+      "file": "src/app/components/MushafPageViewer.tsx",
+      "sha256": "346082a843ed9ff487eae2828c21544be0068e0e31ffd129ea9fd965648f0cfb"
+    },
+    {
+      "file": "src/app/components/MushafPageViewer.test.tsx",
+      "sha256": "9664a9c43c0d8e8866829ac91e87727e8de1b70d5c0df323fe4afe8e759c39c1"
+    },
+    {
+      "file": "src/app/hooks/useSwipeGestures.ts",
+      "sha256": "99aae5b4e5589159fbc4b9ac9d8341f7b33234af9f670ac704e3643ef3dfaa24"
+    },
+    {
+      "file": "src/app/hooks/useSwipeGestures.test.tsx",
+      "sha256": "315bd6aa556ead287084fe84e185219095c4e1492fbea36e78d463e4b1726e6f"
+    },
+    {
+      "file": "src/app/components/MushafImmersiveReader.tsx",
+      "sha256": "bfb0bb449f486e25adaee78719807b8c8cc22394b32bb8fa968fd541c8b31882"
+    },
+    {
+      "file": "src/app/components/AyahInteractionSheet.tsx",
+      "sha256": "07dbcb2d0afef1ee8227321250495969714047e8daca4fe27a9a0080835bab1a"
+    },
+    {
+      "file": "src/app/components/AyahInteractionSheet.test.tsx",
+      "sha256": "2ab6198660d69eefe070dc01060645a080efac7fdcd8b7bef617a5301e3312fd"
+    },
+    {
+      "file": "src/app/screens/ReaderScreen.tsx",
+      "sha256": "9c31205eab0d4738c60bbce3ad4b76a401982c2ba66564d9778c2609505972be"
+    },
+    {
+      "file": "src/app/App.tsx",
+      "sha256": "20a35ca885b7289beae3ff35a7dd4ef83c11d9bf1d4091e0a51919ba1ff7a680"
+    },
+    {
+      "file": "src/app/i18n/ar.ts",
+      "sha256": "f2005c9a981d88156dfab6a148008c128f370d49cc403246341ae19d2740f2ef"
+    },
+    {
+      "file": "src/app/i18n/en.ts",
+      "sha256": "ff5f6a2cc93ff338039e54a26fb9ef04e34b29896d99d65df44482b4d4bafadb"
+    },
+    {
+      "file": "e2e/ayah-interactions.spec.ts",
+      "sha256": "505ac1900c580c26a32189ea3d31aea4da9920b936f6922e4f8bb2477bc71222"
+    },
+    {
+      "file": "docs/agent/phases/AYAH_INTERACTIONS_1B_2026_12_03.md",
+      "sha256": "1d1bd78f864eeb39687818b453ca8e08f31bdc0066d97df12910aacfbc63953a"
+    },
+    {
+      "file": "src/app/components/ui/button.tsx",
+      "sha256": "c76aa4ced494219fc0945a2b78f07e628b44a62895aff0c510076e0bf2edd9b2"
+    },
+    {
+      "file": "src/app/screens/SearchScreen.tsx",
+      "sha256": "d58b8fc540999e971a85cf637e43060b764fda0a43d0557c05c4cc6453233363"
+    },
+    {
+      "file": "src/app/screens/AzkarLibraryScreen.tsx",
+      "sha256": "9f68ab365a4118a4bb6066f04318c186c652f2e582aa39f7dc28c8ef208177f5"
+    },
+    {
+      "file": "src/app/screens/auth/RevampedAuthScreens.tsx",
+      "sha256": "93114026c6e309fe0d3c45408d418d242ad7ab61f2d059ff8cbe179a554b198f"
+    },
+    {
+      "file": "src/app/components/MushafSettingsSheet.tsx",
+      "sha256": "25b7c4f7e4567aa08fd8fba9b8837da5a41262ea91bba4e0af50e084a9fe6423"
+    },
+    {
+      "file": "src/app/screens/FridayModeScreen.tsx",
+      "sha256": "9f51df1694dd5029ef18b551b5463df666873ed54eb5b74af936fc363800a59f"
+    },
+    {
+      "file": "src/app/screens/CategoryScreen.tsx",
+      "sha256": "454086429dbc3d14428899dc5d6f88edb3701358f59e8b1d534deae13788a2e4"
+    },
+    {
+      "file": "src/app/screens/onboarding/LanguageScreen.tsx",
+      "sha256": "acd2d9a3df80245705fb93407675ee04ca32f507fc3369c5d1e7ca23799753db"
+    },
+    {
+      "file": "src/app/screens/onboarding/first-use-setup.css",
+      "sha256": "bded1837054e4669c14f773f1cdbade3e6faf2e93e31ea0a62023f09d0701186"
+    },
+    {
+      "file": "src/app/screens/settings/DownloadsPanel.tsx",
+      "sha256": "d2ed2f4bc2dc737f474755d516c7c5cf1cd3d4620a246a1406081f50a3055ec4"
+    },
+    {
+      "file": "src/app/screens/settings/HelpPanel.tsx",
+      "sha256": "57ca6df538f9509359d493a94ca08078df99155c8cbfdec89bffb96fd4194f6e"
+    },
+    {
+      "file": "src/app/screens/QuranWirdScreen.tsx",
+      "sha256": "54c29e19cc6da127977c77590b243d0e8851a3cb02772063a81fdda99a1e62bf"
+    },
+    {
+      "file": "e2e/ordinary-controls.spec.ts",
+      "sha256": "b72956e006ebd8ae85d73bd4c2e8f789cc36b27944d553a792b0cd0b1c469e67"
+    },
+    {
+      "file": "docs/agent/INDEX.md",
+      "sha256": "56d7377a31b7383b021e26208dc2042d81e3cf4ceae21e753ff95d7cea428a1f"
+    },
+    {
+      "file": "docs/agent/DECISION_LOG.md",
+      "sha256": "6e8d7f98f1df7a56ef632a1922aba84add32ba59b1b304b4901c7c1cba5ff2ac"
+    },
+    {
+      "file": "docs/DESIGN_SYSTEM.md",
+      "sha256": "ce4811a2fd189f513ea0a3517cd3ad3757d84df2c010c2b5a4c8d8f87adef5d2"
+    },
+    {
+      "file": "e2e/navigation.spec.ts",
+      "sha256": "811b9b19ccff1118ddda8d542c3ed67bf616e87d4a90035ab5b61c3a66c7d5b2"
+    }
+  ]
+}

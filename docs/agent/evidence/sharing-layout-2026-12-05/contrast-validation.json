@@ -1,0 +1,218 @@
+[
+  {
+    "theme": "ivory",
+    "foreground": "text",
+    "surface": "background",
+    "ratio": 11.4062,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "secondary",
+    "surface": "background",
+    "ratio": 7.3849,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "accent",
+    "surface": "background",
+    "ratio": 5.2241,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "text",
+    "surface": "surface",
+    "ratio": 12.4253,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "secondary",
+    "surface": "surface",
+    "ratio": 8.0447,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "accent",
+    "surface": "surface",
+    "ratio": 5.6909,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "text",
+    "surface": "pillSurface",
+    "ratio": 10.2684,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "secondary",
+    "surface": "pillSurface",
+    "ratio": 6.6482,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "ivory",
+    "foreground": "accent",
+    "surface": "pillSurface",
+    "ratio": 4.703,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "text",
+    "surface": "background",
+    "ratio": 13.3547,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "secondary",
+    "surface": "background",
+    "ratio": 10.8684,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "accent",
+    "surface": "background",
+    "ratio": 8.7107,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "text",
+    "surface": "surface",
+    "ratio": 11.6008,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "secondary",
+    "surface": "surface",
+    "ratio": 9.4411,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "accent",
+    "surface": "surface",
+    "ratio": 7.5667,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "text",
+    "surface": "pillSurface",
+    "ratio": 9.5699,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "secondary",
+    "surface": "pillSurface",
+    "ratio": 7.7882,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "emerald",
+    "foreground": "accent",
+    "surface": "pillSurface",
+    "ratio": 6.242,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "text",
+    "surface": "background",
+    "ratio": 16.2165,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "secondary",
+    "surface": "background",
+    "ratio": 11.7448,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "accent",
+    "surface": "background",
+    "ratio": 10.5773,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "text",
+    "surface": "surface",
+    "ratio": 14.4405,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "secondary",
+    "surface": "surface",
+    "ratio": 10.4585,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "accent",
+    "surface": "surface",
+    "ratio": 9.4189,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "text",
+    "surface": "pillSurface",
+    "ratio": 13.1892,
+    "required": 7,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "secondary",
+    "surface": "pillSurface",
+    "ratio": 9.5523,
+    "required": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "midnight",
+    "foreground": "accent",
+    "surface": "pillSurface",
+    "ratio": 8.6028,
+    "required": 4.5,
+    "passed": true
+  }
+]

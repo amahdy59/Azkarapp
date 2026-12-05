@@ -1,0 +1,25 @@
+Phase 1A verification — 3 December 2026
+
+node output/tafsir-source-2026-12-03/probe.mjs
+Final exit 0. 16 requests; 9 ayah samples; 7 Al-Fatihah entries; 2 endpoint comparisons; 2 malformed requests rejected by canonical/requested-key checks.
+All 604 existing local Mushaf files read; all 6,236 unique keys checked against 114 chapter counts.
+Full upstream corpus validation: not executed.
+
+node output/tafsir-source-2026-12-03/verify.mjs
+Exit 0. All 16 response hashes/lengths, 9 sample record hashes/keys, 7 Fatihah keys, 2 endpoint comparisons and 2 negative-request assertions pass.
+
+node --check docs/agent/evidence/tafsir-source-contract-2026-12-03/probe.mjs
+Exit 0.
+
+pnpm exec eslint docs/agent/evidence/tafsir-source-contract-2026-12-03/probe.mjs
+Final exit 0.
+
+pnpm exec prettier --check docs/agent/phases/TAFSIR_SOURCE_CONTRACT_2026_12_03.md docs/external-sources/TAFSIR_MUKHTASAR_RESOURCE_CONTRACT_2026_12_03.md docs/external-sources/tafsir-mukhtasar-2026-12-03-evidence.json docs/agent/evidence/tafsir-source-contract-2026-12-03/README.md docs/agent/evidence/tafsir-source-contract-2026-12-03/probe.mjs docs/agent/reports/TAFSIR_SOURCE_CONTRACT_2026_12_03_REPORT.md docs/agent/INDEX.md docs/agent/DECISION_LOG.md
+Final exit 0; all 8 matched files pass. An earlier warning was solely CRLF line endings in the touched decision log; line endings were normalized without changing its other text.
+
+git diff --check -- docs/agent/INDEX.md docs/agent/DECISION_LOG.md
+Exit 0.
+
+Nine relative links in the phase, resource contract, evidence guide and report resolved before adding this verification-record link.
+
+Initial unsuccessful discovery assumptions and lint findings are described in the phase report. No assertion accepts a substituted ayah. No runtime tests/build/browser checks were rerun for this documentation-only milestone. No production-readiness or scholarly acceptance is claimed.

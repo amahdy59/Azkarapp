@@ -1,4 +1,12 @@
+## Approved player review — 2026-12-03
+
+The compact title/reciter now expands; a separate options action opens the existing protected panel. Expanded metadata is passive beside the options icon. Both sizes expose real preparation/buffering and requested-surah failure with Retry/Keep listening, plus token-invalidating cancellation without changing the current recording. Stop is visually distinct from Hide. The existing one-controller/native/web, frozen context and exact-timing boundaries remain intact. Word appearance is a visit-local Subtle/High visibility choice shared with ordinary Mushaf playback until the player unmounts; it does not change the timing data or displayed text. See agent/phases/AUDIO_EXPERIENCE_2026_12_03.md for the current contract; older compact passive-waveform/clickable-options-title descriptions below are historical.
+
 # Audio architecture
+
+## Accepted corrected recordings — local 2026-12-04
+
+Owner listening acceptance binds four exact v2 recordings for `friday-dua-18` and the shared `m-hm-85` / `e-hm-85` / `s-hm-109` wording. New logical assets and immutable paths preserve old v1 objects, existing reading IDs, source text and counts. Arabic/English share the corrected asset's transcript boundary; each voice retains its own checksum/duration. Explicit assignments restore these four appearances without heuristic matching. The existing download planner deduplicates the three shared instances to one selected-voice file. New waveforms are generated from the accepted bytes; old word timings never transfer across the changed hashes. Local/hosted metadata and exact media checks pass before installation. Application commit/push/deployment remain held. See [acceptance](accepted-restoration-2026-12-04.json).
 
 ## Android background media session — local 2026-11-30
 
@@ -179,3 +187,9 @@ The owner-confirmed three recitations in the comprehensive-dua-42 Arabic recordi
 The owner's screenshot review supersedes the icon divider, bright blue/white summary outlines, next-prayer interval bar and 28% overlay tint. Prayer summaries use quieter boundaries and a text countdown, without vertical dividers or a progress bar. Keep current/next initial visibility, native free scrolling, recorded-state descriptions, full-card targets and stable name/time geometry through collapse. Expanded actions precede supporting evidence on phone; desktop retains separate evidence and tracking columns. Reviewed sources and tracking/calculation behavior are unchanged.
 
 Text-over-text overlays require a denser material than cards: dialogs, menus, listboxes and expanded audio use 80% navy with stationary 28px/135% frost. Ordinary cards and reading tint retain their existing values. Expanded AudioPlayerSurface visually hides its covered main-canvas siblings using a reversible attribute, in addition to inert/aria-hidden, and restores them on collapse. The shared shell scene remains visible; transparent backgrounds cannot reveal duplicate Reader text. Native focus, Escape, touch lock, Solid/high-contrast/forced-color recovery and offline state remain. See docs/agent/phases/CALM_PRAYER_AND_OVERLAY_SEPARATION_2026_10_17.md.
+
+## Local overlay and text-alignment repair — 2026-12-04
+
+The owner restores centered fitting devotional passages between the header and transport; overflowing passages remain top-first and independently scrollable. The ordinary passage selector uses symmetric padding and flex auto margins; canonical Quran pages are excluded. No content, cue, playback, persistence or recurring-motion behavior changes. Opening options retains the passage's geometry.
+
+Overlay primitives share the same installed Radix focus-scope/dismissable-layer modules. Popover is pinned to the compatible existing family, avoiding independent focus/layer registries for nested portals. Volume retains its native vertical range and adds explicit Home/End endpoints (0/1) for consistent keyboard behavior on vertical RTL tracks, consuming those keys before reader shortcuts. Controller state remains the only volume owner; actual iOS still uses hardware volume.

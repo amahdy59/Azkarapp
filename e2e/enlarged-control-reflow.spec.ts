@@ -117,7 +117,7 @@ for (const language of ["ar", "en"] as const) {
     ];
     for (const [route, selector] of routes) {
       await page.goto(`/#${route}`);
-      const controls = page.locator("#main-content").locator(selector);
+      const controls = page.locator("#main-content").locator(selector!);
       await expect(controls.first()).toBeVisible();
       await page.locator("html").evaluate((node) => {
         node.style.fontSize = "200%";
@@ -128,7 +128,7 @@ for (const language of ["ar", "en"] as const) {
         await expectTextInside(control, control);
         expect((await control.boundingBox())!.height).toBeLessThan(160);
       }
-      await page.screenshot({ path: info.outputPath(`${route.replaceAll("/", "-")}-${language}.png`) });
+      await page.screenshot({ path: info.outputPath(`${route!.replaceAll("/", "-")}-${language}.png`) });
     }
   });
 }
@@ -146,7 +146,7 @@ for (const language of ["ar", "en"] as const) {
       ["settings/location", '[data-testid="prayer-location-name"]'],
     ]) {
       await page.goto(`/#/${route}`);
-      const heading = page.locator(selector).last();
+      const heading = page.locator(selector!).last();
       await expect(heading).toBeVisible();
       await page.locator("html").evaluate((node) => (node.style.fontSize = "200%"));
       await page.evaluate(() => document.fonts.ready);
@@ -162,7 +162,7 @@ for (const language of ["ar", "en"] as const) {
           .map((match) => match[0]);
       });
       expect(brokenWords).toEqual([]);
-      await page.screenshot({ path: info.outputPath(`${route.replace("/", "-")}-${language}.png`) });
+      await page.screenshot({ path: info.outputPath(`${route!.replace("/", "-")}-${language}.png`) });
     }
   });
 }

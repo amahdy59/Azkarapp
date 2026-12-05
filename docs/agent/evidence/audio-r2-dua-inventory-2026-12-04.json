@@ -1,0 +1,1455 @@
+{
+  "observedOn": "2026-12-04",
+  "bucket": "azkar-audio",
+  "prefix": "dua/",
+  "objects": [
+    {
+      "key": "dua/ap-ref-1/english-george/v1/ap-ref-1.mp3",
+      "size": 74440
+    },
+    {
+      "key": "dua/ap-ref-10/english-george/v1/ap-ref-10.mp3",
+      "size": 81128
+    },
+    {
+      "key": "dua/ap-ref-2/english-george/v1/ap-ref-2.mp3",
+      "size": 119162
+    },
+    {
+      "key": "dua/ap-ref-3/english-george/v1/ap-ref-3.mp3",
+      "size": 156360
+    },
+    {
+      "key": "dua/ap-ref-4/english-george/v1/ap-ref-4.mp3",
+      "size": 134208
+    },
+    {
+      "key": "dua/ap-ref-6/english-george/v1/ap-ref-6.mp3",
+      "size": 63573
+    },
+    {
+      "key": "dua/ap-ref-7/english-george/v1/ap-ref-7.mp3",
+      "size": 165973
+    },
+    {
+      "key": "dua/ap-ref-8/english-george/v1/ap-ref-8.mp3",
+      "size": 106623
+    },
+    {
+      "key": "dua/ap-tasbeeh-alhamdulillah/english-george/v1/ap-tasbeeh-alhamdulillah.mp3",
+      "size": 30973
+    },
+    {
+      "key": "dua/ap-tasbeeh-allahuakbar/english-george/v1/ap-tasbeeh-allahuakbar.mp3",
+      "size": 24703
+    },
+    {
+      "key": "dua/ap-tasbeeh-subhanallah-wa-bihamdih-subhanallah-al-azeem/abdullah-muhammad/v1/ap-tasbeeh-subhanallah-wa-bihamdih-subhanallah-al-azeem.mp3",
+      "size": 880320
+    },
+    {
+      "key": "dua/ap-tasbeeh-subhanallah/english-george/v1/ap-tasbeeh-subhanallah.mp3",
+      "size": 22613
+    },
+    {
+      "key": "dua/ap-tasbeeh-tawhid/abdullah-muhammad/v1/ap-tasbeeh-tawhid.mp3",
+      "size": 533760
+    },
+    {
+      "key": "dua/clo-ref-1/english-george/v1/clo-ref-1.mp3",
+      "size": 104533
+    },
+    {
+      "key": "dua/clo-ref-2/english-george/v1/clo-ref-2.mp3",
+      "size": 216546
+    },
+    {
+      "key": "dua/clo-ref-3/english-george/v1/clo-ref-3.mp3",
+      "size": 35988
+    },
+    {
+      "key": "dua/clo-ref-4/english-george/v1/clo-ref-4.mp3",
+      "size": 20524
+    },
+    {
+      "key": "dua/comprehensive-dua-36/abdullah-muhammad/v1/comprehensive-dua-36.mp3",
+      "size": 311040
+    },
+    {
+      "key": "dua/comprehensive-dua-36/english-george/v1/comprehensive-dua-36.mp3",
+      "size": 94084
+    },
+    {
+      "key": "dua/comprehensive-dua-37/abdullah-muhammad/v1/comprehensive-dua-37.mp3",
+      "size": 544320
+    },
+    {
+      "key": "dua/comprehensive-dua-37/english-george/v1/comprehensive-dua-37.mp3",
+      "size": 218636
+    },
+    {
+      "key": "dua/comprehensive-dua-38/abdullah-muhammad/v1/comprehensive-dua-38.mp3",
+      "size": 779520
+    },
+    {
+      "key": "dua/comprehensive-dua-38/english-george/v1/comprehensive-dua-38.mp3",
+      "size": 265030
+    },
+    {
+      "key": "dua/comprehensive-dua-39/abdullah-muhammad/v1/comprehensive-dua-39.mp3",
+      "size": 956160
+    },
+    {
+      "key": "dua/comprehensive-dua-40/abdullah-muhammad/v1/comprehensive-dua-40.mp3",
+      "size": 292800
+    },
+    {
+      "key": "dua/comprehensive-dua-40/english-george/v1/comprehensive-dua-40.mp3",
+      "size": 93248
+    },
+    {
+      "key": "dua/comprehensive-dua-41/abdullah-muhammad/v1/comprehensive-dua-41.mp3",
+      "size": 902400
+    },
+    {
+      "key": "dua/comprehensive-dua-41/english-george/v1/comprehensive-dua-41.mp3",
+      "size": 183110
+    },
+    {
+      "key": "dua/comprehensive-dua-42/abdullah-muhammad/v1/comprehensive-dua-42.mp3",
+      "size": 957120
+    },
+    {
+      "key": "dua/comprehensive-dua-42/english-george/v1/comprehensive-dua-42.mp3",
+      "size": 119998
+    },
+    {
+      "key": "dua/comprehensive-dua-43/abdullah-muhammad/v1/comprehensive-dua-43.mp3",
+      "size": 1259520
+    },
+    {
+      "key": "dua/comprehensive-dua-43/english-george/v1/comprehensive-dua-43.mp3",
+      "size": 369519
+    },
+    {
+      "key": "dua/comprehensive-dua-45/abdullah-muhammad/v1/comprehensive-dua-45.mp3",
+      "size": 393600
+    },
+    {
+      "key": "dua/comprehensive-dua-45/english-george/v1/comprehensive-dua-45.mp3",
+      "size": 103697
+    },
+    {
+      "key": "dua/comprehensive-dua-46/abdullah-muhammad/v1/comprehensive-dua-46.mp3",
+      "size": 445440
+    },
+    {
+      "key": "dua/comprehensive-dua-46/english-george/v1/comprehensive-dua-46.mp3",
+      "size": 114146
+    },
+    {
+      "key": "dua/comprehensive-dua-47/abdullah-muhammad/v1/comprehensive-dua-47.mp3",
+      "size": 456960
+    },
+    {
+      "key": "dua/comprehensive-dua-47/english-george/v1/comprehensive-dua-47.mp3",
+      "size": 142986
+    },
+    {
+      "key": "dua/da-ref-2/english-george/v1/da-ref-2.mp3",
+      "size": 122924
+    },
+    {
+      "key": "dua/da-ref-3/english-george/v1/da-ref-3.mp3",
+      "size": 51453
+    },
+    {
+      "key": "dua/da-ref-4/english-george/v1/da-ref-4.mp3",
+      "size": 158032
+    },
+    {
+      "key": "dua/da-ref-5/english-george/v1/da-ref-5.mp3",
+      "size": 125849
+    },
+    {
+      "key": "dua/da-ref-6/english-george/v1/da-ref-6.mp3",
+      "size": 509954
+    },
+    {
+      "key": "dua/e-hm-75a/english-george/v1/e-hm-75a.mp3",
+      "size": 101190
+    },
+    {
+      "key": "dua/e-hm-77e/abdullah-muhammad/v1/e-hm-77e.mp3",
+      "size": 2195520
+    },
+    {
+      "key": "dua/e-hm-77e/english-george/v1/e-hm-77e.mp3",
+      "size": 560527
+    },
+    {
+      "key": "dua/e-hm-78e/abdullah-muhammad/v1/e-hm-78e.mp3",
+      "size": 1007040
+    },
+    {
+      "key": "dua/e-hm-78e/english-george/v1/e-hm-78e.mp3",
+      "size": 137970
+    },
+    {
+      "key": "dua/e-hm-79/english-george/v1/e-hm-79.mp3",
+      "size": 339844
+    },
+    {
+      "key": "dua/e-hm-80e/abdullah-muhammad/v1/e-hm-80e.mp3",
+      "size": 1171200
+    },
+    {
+      "key": "dua/e-hm-80e/english-george/v1/e-hm-80e.mp3",
+      "size": 236608
+    },
+    {
+      "key": "dua/e-hm-81e/abdullah-muhammad/v1/e-hm-81e.mp3",
+      "size": 519360
+    },
+    {
+      "key": "dua/e-hm-81e/english-george/v1/e-hm-81e.mp3",
+      "size": 164719
+    },
+    {
+      "key": "dua/e-hm-82/english-george/v1/e-hm-82.mp3",
+      "size": 324380
+    },
+    {
+      "key": "dua/e-hm-83/english-george/v1/e-hm-83.mp3",
+      "size": 131701
+    },
+    {
+      "key": "dua/e-hm-84/english-george/v1/e-hm-84.mp3",
+      "size": 391253
+    },
+    {
+      "key": "dua/e-hm-85/english-george/v1/e-hm-85.mp3",
+      "size": 354891
+    },
+    {
+      "key": "dua/e-hm-86/english-george/v1/e-hm-86.mp3",
+      "size": 105787
+    },
+    {
+      "key": "dua/e-hm-87/english-george/v1/e-hm-87.mp3",
+      "size": 91159
+    },
+    {
+      "key": "dua/e-hm-88/english-george/v1/e-hm-88.mp3",
+      "size": 158032
+    },
+    {
+      "key": "dua/e-hm-89e/abdullah-muhammad/v1/e-hm-89e.mp3",
+      "size": 1056960
+    },
+    {
+      "key": "dua/e-hm-89e/english-george/v1/e-hm-89e.mp3",
+      "size": 258342
+    },
+    {
+      "key": "dua/e-hm-90e/abdullah-muhammad/v1/e-hm-90e.mp3",
+      "size": 702720
+    },
+    {
+      "key": "dua/e-hm-90e/english-george/v1/e-hm-90e.mp3",
+      "size": 207769
+    },
+    {
+      "key": "dua/e-hm-91/english-george/v1/e-hm-91.mp3",
+      "size": 30137
+    },
+    {
+      "key": "dua/e-hm-92/english-george/v1/e-hm-92.mp3",
+      "size": 120834
+    },
+    {
+      "key": "dua/e-hm-96/english-george/v1/e-hm-96.mp3",
+      "size": 41839
+    },
+    {
+      "key": "dua/e-hm-97/english-george/v1/e-hm-97.mp3",
+      "size": 78202
+    },
+    {
+      "key": "dua/e-hm-98/english-george/v1/e-hm-98.mp3",
+      "size": 56050
+    },
+    {
+      "key": "dua/fd-ref-1/english-george/v1/fd-ref-1.mp3",
+      "size": 23449
+    },
+    {
+      "key": "dua/fd-ref-2/english-george/v1/fd-ref-2.mp3",
+      "size": 53124
+    },
+    {
+      "key": "dua/fd-ref-3/english-george/v1/fd-ref-3.mp3",
+      "size": 73186
+    },
+    {
+      "key": "dua/fd-ref-4/english-george/v1/fd-ref-4.mp3",
+      "size": 145911
+    },
+    {
+      "key": "dua/friday-dua-01/abdullah-muhammad/v1/friday-dua-01.mp3",
+      "size": 1375680
+    },
+    {
+      "key": "dua/friday-dua-01/english-george/v1/friday-dua-01.mp3",
+      "size": 307244
+    },
+    {
+      "key": "dua/friday-dua-03/abdullah-muhammad/v1/friday-dua-03.mp3",
+      "size": 823680
+    },
+    {
+      "key": "dua/friday-dua-03/english-george/v1/friday-dua-03.mp3",
+      "size": 203172
+    },
+    {
+      "key": "dua/friday-dua-04/abdullah-muhammad/v1/friday-dua-04.mp3",
+      "size": 526080
+    },
+    {
+      "key": "dua/friday-dua-04/english-george/v1/friday-dua-04.mp3",
+      "size": 114146
+    },
+    {
+      "key": "dua/friday-dua-05/abdullah-muhammad/v1/friday-dua-05.mp3",
+      "size": 309120
+    },
+    {
+      "key": "dua/friday-dua-05/english-george/v1/friday-dua-05.mp3",
+      "size": 121252
+    },
+    {
+      "key": "dua/friday-dua-06/abdullah-muhammad/v1/friday-dua-06.mp3",
+      "size": 295680
+    },
+    {
+      "key": "dua/friday-dua-07/abdullah-muhammad/v1/friday-dua-07.mp3",
+      "size": 286080
+    },
+    {
+      "key": "dua/friday-dua-07/english-george/v1/friday-dua-07.mp3",
+      "size": 57722
+    },
+    {
+      "key": "dua/friday-dua-08/abdullah-muhammad/v2/friday-dua-08.mp3",
+      "size": 293760
+    },
+    {
+      "key": "dua/friday-dua-08/english-george/v1/friday-dua-08.mp3",
+      "size": 64409
+    },
+    {
+      "key": "dua/friday-dua-09/abdullah-muhammad/v1/friday-dua-09.mp3",
+      "size": 1631040
+    },
+    {
+      "key": "dua/friday-dua-09/english-george/v1/friday-dua-09.mp3",
+      "size": 492399
+    },
+    {
+      "key": "dua/friday-dua-10/abdullah-muhammad/v1/friday-dua-10.mp3",
+      "size": 1126080
+    },
+    {
+      "key": "dua/friday-dua-10/english-george/v1/friday-dua-10.mp3",
+      "size": 300556
+    },
+    {
+      "key": "dua/friday-dua-11/abdullah-muhammad/v1/friday-dua-11.mp3",
+      "size": 1579200
+    },
+    {
+      "key": "dua/friday-dua-11/english-george/v1/friday-dua-11.mp3",
+      "size": 411315
+    },
+    {
+      "key": "dua/friday-dua-12/abdullah-muhammad/v1/friday-dua-12.mp3",
+      "size": 605760
+    },
+    {
+      "key": "dua/friday-dua-13/abdullah-muhammad/v1/friday-dua-13.mp3",
+      "size": 603840
+    },
+    {
+      "key": "dua/friday-dua-13/english-george/v1/friday-dua-13.mp3",
+      "size": 170571
+    },
+    {
+      "key": "dua/friday-dua-14/abdullah-muhammad/v1/friday-dua-14.mp3",
+      "size": 526080
+    },
+    {
+      "key": "dua/friday-dua-14/english-george/v1/friday-dua-14.mp3",
+      "size": 186035
+    },
+    {
+      "key": "dua/friday-dua-15/abdullah-muhammad/v1/friday-dua-15.mp3",
+      "size": 671040
+    },
+    {
+      "key": "dua/friday-dua-15/english-george/v1/friday-dua-15.mp3",
+      "size": 168063
+    },
+    {
+      "key": "dua/friday-dua-16/abdullah-muhammad/v1/friday-dua-16.mp3",
+      "size": 2190720
+    },
+    {
+      "key": "dua/friday-dua-16/english-george/v1/friday-dua-16.mp3",
+      "size": 613190
+    },
+    {
+      "key": "dua/friday-dua-17/abdullah-muhammad/v1/friday-dua-17.mp3",
+      "size": 2750400
+    },
+    {
+      "key": "dua/friday-dua-17/english-george/v1/friday-dua-17.mp3",
+      "size": 646626
+    },
+    {
+      "key": "dua/friday-dua-18/abdullah-muhammad/v1/friday-dua-18.mp3",
+      "size": 1344000
+    },
+    {
+      "key": "dua/friday-dua-18/english-george/v1/friday-dua-18.mp3",
+      "size": 411315
+    },
+    {
+      "key": "dua/friday-dua-19/abdullah-muhammad/v1/friday-dua-19.mp3",
+      "size": 312000
+    },
+    {
+      "key": "dua/friday-dua-19/english-george/v1/friday-dua-19.mp3",
+      "size": 77784
+    },
+    {
+      "key": "dua/friday-dua-20/abdullah-muhammad/v1/friday-dua-20.mp3",
+      "size": 839040
+    },
+    {
+      "key": "dua/friday-dua-21/abdullah-muhammad/v1/friday-dua-21.mp3",
+      "size": 1760640
+    },
+    {
+      "key": "dua/friday-dua-21/english-george/v1/friday-dua-21.mp3",
+      "size": 472755
+    },
+    {
+      "key": "dua/friday-dua-22/abdullah-muhammad/v1/friday-dua-22.mp3",
+      "size": 583680
+    },
+    {
+      "key": "dua/friday-dua-22/english-george/v1/friday-dua-22.mp3",
+      "size": 111639
+    },
+    {
+      "key": "dua/friday-dua-23/abdullah-muhammad/v1/friday-dua-23.mp3",
+      "size": 814080
+    },
+    {
+      "key": "dua/friday-dua-23/english-george/v1/friday-dua-23.mp3",
+      "size": 194813
+    },
+    {
+      "key": "dua/friday-dua-24/abdullah-muhammad/v1/friday-dua-24.mp3",
+      "size": 2059200
+    },
+    {
+      "key": "dua/friday-dua-24/english-george/v1/friday-dua-24.mp3",
+      "size": 519149
+    },
+    {
+      "key": "dua/friday-dua-25/abdullah-muhammad/v1/friday-dua-25.mp3",
+      "size": 956160
+    },
+    {
+      "key": "dua/friday-dua-25/english-george/v1/friday-dua-25.mp3",
+      "size": 223234
+    },
+    {
+      "key": "dua/friday-dua-26/abdullah-muhammad/v1/friday-dua-26.mp3",
+      "size": 382080
+    },
+    {
+      "key": "dua/friday-dua-26/english-george/v1/friday-dua-26.mp3",
+      "size": 126685
+    },
+    {
+      "key": "dua/friday-dua-27/abdullah-muhammad/v1/friday-dua-27.mp3",
+      "size": 286080
+    },
+    {
+      "key": "dua/friday-dua-27/english-george/v1/friday-dua-27.mp3",
+      "size": 347368
+    },
+    {
+      "key": "dua/friday-dua-28/abdullah-muhammad/v1/friday-dua-28.mp3",
+      "size": 1387200
+    },
+    {
+      "key": "dua/friday-dua-28/english-george/v1/friday-dua-28.mp3",
+      "size": 348204
+    },
+    {
+      "key": "dua/friday-dua-29/abdullah-muhammad/v1/friday-dua-29.mp3",
+      "size": 770880
+    },
+    {
+      "key": "dua/friday-dua-29/english-george/v1/friday-dua-29.mp3",
+      "size": 217382
+    },
+    {
+      "key": "dua/friday-dua-30/abdullah-muhammad/v1/friday-dua-30.mp3",
+      "size": 1552320
+    },
+    {
+      "key": "dua/friday-dua-30/english-george/v1/friday-dua-30.mp3",
+      "size": 262522
+    },
+    {
+      "key": "dua/friday-dua-31/abdullah-muhammad/v1/friday-dua-31.mp3",
+      "size": 1260480
+    },
+    {
+      "key": "dua/friday-dua-31/english-george/v1/friday-dua-31.mp3",
+      "size": 345278
+    },
+    {
+      "key": "dua/friday-dua-33/abdullah-muhammad/v1/friday-dua-33.mp3",
+      "size": 407040
+    },
+    {
+      "key": "dua/friday-dua-33/english-george/v1/friday-dua-33.mp3",
+      "size": 154271
+    },
+    {
+      "key": "dua/friday-dua-34/abdullah-muhammad/v1/friday-dua-34.mp3",
+      "size": 2157120
+    },
+    {
+      "key": "dua/friday-dua-34/english-george/v1/friday-dua-34.mp3",
+      "size": 647462
+    },
+    {
+      "key": "dua/friday-dua-35/abdullah-muhammad/v1/friday-dua-35.mp3",
+      "size": 280320
+    },
+    {
+      "key": "dua/friday-dua-35/english-george/v1/friday-dua-35.mp3",
+      "size": 87397
+    },
+    {
+      "key": "dua/home-hm-16/english-george/v1/home-hm-16.mp3",
+      "size": 85725
+    },
+    {
+      "key": "dua/ir-ref-1/english-george/v1/ir-ref-1.mp3",
+      "size": 80710
+    },
+    {
+      "key": "dua/ir-ref-2/english-george/v1/ir-ref-2.mp3",
+      "size": 123759
+    },
+    {
+      "key": "dua/ir-ref-3/english-george/v1/ir-ref-3.mp3",
+      "size": 144657
+    },
+    {
+      "key": "dua/ir-ref-4/english-george/v1/ir-ref-4.mp3",
+      "size": 76112
+    },
+    {
+      "key": "dua/m-hm-75a/english-george/v1/m-hm-75a.mp3",
+      "size": 104533
+    },
+    {
+      "key": "dua/m-hm-77m/abdullah-muhammad/v1/m-hm-77m.mp3",
+      "size": 2092800
+    },
+    {
+      "key": "dua/m-hm-77m/english-george/v1/m-hm-77m.mp3",
+      "size": 558437
+    },
+    {
+      "key": "dua/m-hm-78m/abdullah-muhammad/v1/m-hm-78m.mp3",
+      "size": 487680
+    },
+    {
+      "key": "dua/m-hm-78m/english-george/v1/m-hm-78m.mp3",
+      "size": 131701
+    },
+    {
+      "key": "dua/m-hm-79/abdullah-muhammad/v1/m-hm-79.mp3",
+      "size": 2195520
+    },
+    {
+      "key": "dua/m-hm-80m/abdullah-muhammad/v1/m-hm-80m.mp3",
+      "size": 999360
+    },
+    {
+      "key": "dua/m-hm-80m/english-george/v1/m-hm-80m.mp3",
+      "size": 236608
+    },
+    {
+      "key": "dua/m-hm-81m/abdullah-muhammad/v1/m-hm-81m.mp3",
+      "size": 580800
+    },
+    {
+      "key": "dua/m-hm-81m/english-george/v1/m-hm-81m.mp3",
+      "size": 154688
+    },
+    {
+      "key": "dua/m-hm-82/abdullah-muhammad/v1/m-hm-82.mp3",
+      "size": 1509120
+    },
+    {
+      "key": "dua/m-hm-82/english-george/v1/m-hm-82.mp3",
+      "size": 313931
+    },
+    {
+      "key": "dua/m-hm-83/abdullah-muhammad/v1/m-hm-83.mp3",
+      "size": 702720
+    },
+    {
+      "key": "dua/m-hm-83/english-george/v1/m-hm-83.mp3",
+      "size": 122088
+    },
+    {
+      "key": "dua/m-hm-84/abdullah-muhammad/v1/m-hm-84.mp3",
+      "size": 519360
+    },
+    {
+      "key": "dua/m-hm-84/english-george/v1/m-hm-84.mp3",
+      "size": 416331
+    },
+    {
+      "key": "dua/m-hm-85/abdullah-muhammad/v1/m-hm-85.mp3",
+      "size": 1007040
+    },
+    {
+      "key": "dua/m-hm-85/english-george/v1/m-hm-85.mp3",
+      "size": 348622
+    },
+    {
+      "key": "dua/m-hm-86/abdullah-muhammad/v1/m-hm-86.mp3",
+      "size": 1147200
+    },
+    {
+      "key": "dua/m-hm-86/english-george/v1/m-hm-86.mp3",
+      "size": 118326
+    },
+    {
+      "key": "dua/m-hm-87/abdullah-muhammad/v1/m-hm-87.mp3",
+      "size": 1713600
+    },
+    {
+      "key": "dua/m-hm-87/english-george/v1/m-hm-87.mp3",
+      "size": 97846
+    },
+    {
+      "key": "dua/m-hm-88/abdullah-muhammad/v1/m-hm-88.mp3",
+      "size": 562560
+    },
+    {
+      "key": "dua/m-hm-88/english-george/v1/m-hm-88.mp3",
+      "size": 144657
+    },
+    {
+      "key": "dua/m-hm-89/abdullah-muhammad/v1/m-hm-89.mp3",
+      "size": 657600
+    },
+    {
+      "key": "dua/m-hm-89m/abdullah-muhammad/v1/m-hm-89m.mp3",
+      "size": 1033920
+    },
+    {
+      "key": "dua/m-hm-89m/english-george/v1/m-hm-89m.mp3",
+      "size": 263358
+    },
+    {
+      "key": "dua/m-hm-90/abdullah-muhammad/v1/m-hm-90.mp3",
+      "size": 465600
+    },
+    {
+      "key": "dua/m-hm-90m/abdullah-muhammad/v1/m-hm-90m.mp3",
+      "size": 975360
+    },
+    {
+      "key": "dua/m-hm-90m/english-george/v1/m-hm-90m.mp3",
+      "size": 197320
+    },
+    {
+      "key": "dua/m-hm-91/abdullah-muhammad/v1/m-hm-91.mp3",
+      "size": 259200
+    },
+    {
+      "key": "dua/m-hm-91/abdullah-muhammad/v2/m-hm-91.wav",
+      "size": 458924
+    },
+    {
+      "key": "dua/m-hm-91/english-george/v1/m-hm-91.mp3",
+      "size": 33898
+    },
+    {
+      "key": "dua/m-hm-92/abdullah-muhammad/v1/m-hm-92.mp3",
+      "size": 519360
+    },
+    {
+      "key": "dua/m-hm-93/abdullah-muhammad/v1/m-hm-93.mp3",
+      "size": 1355520
+    },
+    {
+      "key": "dua/m-hm-93/english-george/v1/m-hm-93.mp3",
+      "size": 129611
+    },
+    {
+      "key": "dua/m-hm-94/abdullah-muhammad/v1/m-hm-94.mp3",
+      "size": 622080
+    },
+    {
+      "key": "dua/m-hm-94/english-george/v1/m-hm-94.mp3",
+      "size": 129611
+    },
+    {
+      "key": "dua/m-hm-95/abdullah-muhammad/v1/m-hm-95.mp3",
+      "size": 467520
+    },
+    {
+      "key": "dua/m-hm-95/english-george/v1/m-hm-95.mp3",
+      "size": 79038
+    },
+    {
+      "key": "dua/m-hm-96/abdullah-muhammad/v1/m-hm-96.mp3",
+      "size": 1056960
+    },
+    {
+      "key": "dua/m-hm-96/abdullah-muhammad/v2/m-hm-96.wav",
+      "size": 501164
+    },
+    {
+      "key": "dua/m-hm-96/english-george/v1/m-hm-96.mp3",
+      "size": 44765
+    },
+    {
+      "key": "dua/m-hm-97/abdullah-muhammad/v1/m-hm-97.mp3",
+      "size": 1171200
+    },
+    {
+      "key": "dua/m-hm-97/english-george/v1/m-hm-97.mp3",
+      "size": 78202
+    },
+    {
+      "key": "dua/m-hm-98/abdullah-muhammad/v1/m-hm-98.mp3",
+      "size": 340800
+    },
+    {
+      "key": "dua/m-hm-98/english-george/v1/m-hm-98.mp3",
+      "size": 55214
+    },
+    {
+      "key": "dua/misc-ref-1/abdullah-muhammad/v1/misc-ref-1.mp3",
+      "size": 216960
+    },
+    {
+      "key": "dua/misc-ref-1/english-george/v1/misc-ref-1.mp3",
+      "size": 37660
+    },
+    {
+      "key": "dua/misc-ref-2/english-george/v1/misc-ref-2.mp3",
+      "size": 122924
+    },
+    {
+      "key": "dua/misc-ref-3/english-george/v1/misc-ref-3.mp3",
+      "size": 64409
+    },
+    {
+      "key": "dua/misc-ref-4/english-george/v1/misc-ref-4.mp3",
+      "size": 79874
+    },
+    {
+      "key": "dua/misc-ref-5/english-george/v1/misc-ref-5.mp3",
+      "size": 73186
+    },
+    {
+      "key": "dua/misc-ref-6/english-george/v1/misc-ref-6.mp3",
+      "size": 47273
+    },
+    {
+      "key": "dua/misc-ref-7/english-george/v1/misc-ref-7.mp3",
+      "size": 73186
+    },
+    {
+      "key": "dua/misc-ref-8/english-george/v1/misc-ref-8.mp3",
+      "size": 336919
+    },
+    {
+      "key": "dua/misc-ref-9/english-george/v1/misc-ref-9.mp3",
+      "size": 112475
+    },
+    {
+      "key": "dua/msq-hm-20/english-george/v1/msq-hm-20.mp3",
+      "size": 238280
+    },
+    {
+      "key": "dua/msq-hm-21/english-george/v1/msq-hm-21.mp3",
+      "size": 150509
+    },
+    {
+      "key": "dua/ne-ref-1/english-george/v1/ne-ref-1.mp3",
+      "size": 103697
+    },
+    {
+      "key": "dua/ne-ref-2/english-george/v1/ne-ref-2.mp3",
+      "size": 36824
+    },
+    {
+      "key": "dua/ne-ref-3/english-george/v1/ne-ref-3.mp3",
+      "size": 53960
+    },
+    {
+      "key": "dua/ne-ref-4/english-george/v1/ne-ref-4.mp3",
+      "size": 94084
+    },
+    {
+      "key": "dua/ne-ref-5/english-george/v1/ne-ref-5.mp3",
+      "size": 131283
+    },
+    {
+      "key": "dua/ne-ref-6/english-george/v1/ne-ref-6.mp3",
+      "size": 70261
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-001.mp3",
+      "size": 160952
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-002.mp3",
+      "size": 494312
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-003.mp3",
+      "size": 130472
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-009.mp3",
+      "size": 23432
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-011.mp3",
+      "size": 17432
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-012.mp3",
+      "size": 21512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-013.mp3",
+      "size": 192392
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-015.mp3",
+      "size": 169112
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-016.mp3",
+      "size": 136952
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-017.mp3",
+      "size": 182792
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-020.mp3",
+      "size": 315272
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-021.mp3",
+      "size": 227192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-022.mp3",
+      "size": 59192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-028.mp3",
+      "size": 161192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-033.mp3",
+      "size": 39032
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-034.mp3",
+      "size": 104072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-035.mp3",
+      "size": 75512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-037.mp3",
+      "size": 141272
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-039.mp3",
+      "size": 114152
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-041.mp3",
+      "size": 37352
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-042.mp3",
+      "size": 104072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-043.mp3",
+      "size": 75512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-044.mp3",
+      "size": 292952
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-045.mp3",
+      "size": 140552
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-046.mp3",
+      "size": 138872
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-047.mp3",
+      "size": 233672
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-048.mp3",
+      "size": 37832
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-050.mp3",
+      "size": 253352
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-052.mp3",
+      "size": 431912
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-057.mp3",
+      "size": 234632
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-058.mp3",
+      "size": 287432
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-059.mp3",
+      "size": 97112
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-061.mp3",
+      "size": 120632
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-072.mp3",
+      "size": 233192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-073.mp3",
+      "size": 183992
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-077-1.mp3",
+      "size": 781594
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-077-2.mp3",
+      "size": 833434
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-078-1.mp3",
+      "size": 190714
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-078-2.mp3",
+      "size": 215194
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-079.mp3",
+      "size": 497432
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-080-1.mp3",
+      "size": 417754
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-080-2.mp3",
+      "size": 470074
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-081-1.mp3",
+      "size": 226474
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-081-2.mp3",
+      "size": 198394
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-082.mp3",
+      "size": 532232
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-083.mp3",
+      "size": 140072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-084.mp3",
+      "size": 721112
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-086.mp3",
+      "size": 162872
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-087.mp3",
+      "size": 171752
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-088.mp3",
+      "size": 242552
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-089-1.mp3",
+      "size": 377194
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-089-2.mp3",
+      "size": 361834
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-090-1.mp3",
+      "size": 466954
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-090-2.mp3",
+      "size": 462634
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-091.mp3",
+      "size": 35912
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-092.mp3",
+      "size": 182072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-093.mp3",
+      "size": 182072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-094.mp3",
+      "size": 179432
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-095.mp3",
+      "size": 183992
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-096.mp3",
+      "size": 65192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-097.mp3",
+      "size": 87992
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-098.mp3",
+      "size": 92792
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-102.mp3",
+      "size": 263192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-104.mp3",
+      "size": 64472
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-105.mp3",
+      "size": 57992
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-108.mp3",
+      "size": 178952
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-111.mp3",
+      "size": 381032
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-117.mp3",
+      "size": 242552
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-120.mp3",
+      "size": 623192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-123.mp3",
+      "size": 199352
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-124.mp3",
+      "size": 140072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-125.mp3",
+      "size": 93752
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-136.mp3",
+      "size": 145112
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-138.mp3",
+      "size": 55592
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-148.mp3",
+      "size": 55085
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-153.mp3",
+      "size": 56072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-154.mp3",
+      "size": 199832
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-167.mp3",
+      "size": 210872
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-168.mp3",
+      "size": 106232
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-172.mp3",
+      "size": 52232
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-173.mp3",
+      "size": 49112
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-174.mp3",
+      "size": 227192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-176.mp3",
+      "size": 138632
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-178-1.mp3",
+      "size": 20047
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-178-2.mp3",
+      "size": 43327
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-179-1.mp3",
+      "size": 104074
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-179-2.mp3",
+      "size": 83674
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-181.mp3",
+      "size": 218072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-183.mp3",
+      "size": 106712
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-184.mp3",
+      "size": 186392
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-188-1.mp3",
+      "size": 24847
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-188-2.mp3",
+      "size": 29887
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-188-3.mp3",
+      "size": 49807
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-189.mp3",
+      "size": 49832
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-190.mp3",
+      "size": 106712
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-192.mp3",
+      "size": 159512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-193.mp3",
+      "size": 56792
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-194.mp3",
+      "size": 168152
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-196.mp3",
+      "size": 179192
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-198.mp3",
+      "size": 32792
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-203.mp3",
+      "size": 153512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-207-1.mp3",
+      "size": 784714
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-209.mp3",
+      "size": 301832
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-210.mp3",
+      "size": 18392
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-211.mp3",
+      "size": 67592
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-212.mp3",
+      "size": 87512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-215.mp3",
+      "size": 235112
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-216.mp3",
+      "size": 87992
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-235.mp3",
+      "size": 144392
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-237.mp3",
+      "size": 166232
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-240.mp3",
+      "size": 25352
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-241.mp3",
+      "size": 19352
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-245.mp3",
+      "size": 46472
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-254.mp3",
+      "size": 35912
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-255.mp3",
+      "size": 182072
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-256.mp3",
+      "size": 75512
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-260.mp3",
+      "size": 56312
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-262-2.mp3",
+      "size": 84634
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-263.mp3",
+      "size": 92312
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-264-1.mp3",
+      "size": 28714
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-264-2.mp3",
+      "size": 56074
+    },
+    {
+      "key": "dua/pur-ref-1/english-george/v1/pur-ref-1.mp3",
+      "size": 22613
+    },
+    {
+      "key": "dua/pur-ref-2/english-george/v1/pur-ref-2.mp3",
+      "size": 77784
+    },
+    {
+      "key": "dua/pur-ref-3/english-george/v1/pur-ref-3.mp3",
+      "size": 65663
+    },
+    {
+      "key": "dua/pur-ref-4/english-george/v1/pur-ref-4.mp3",
+      "size": 25539
+    },
+    {
+      "key": "dua/pur-ref-5/english-george/v1/pur-ref-5.mp3",
+      "size": 120834
+    },
+    {
+      "key": "dua/pur-ref-6/english-george/v1/pur-ref-6.mp3",
+      "size": 145911
+    },
+    {
+      "key": "dua/s-hm-102/english-george/v1/s-hm-102.mp3",
+      "size": 181438
+    },
+    {
+      "key": "dua/s-hm-104/english-george/v1/s-hm-104.mp3",
+      "size": 74440
+    },
+    {
+      "key": "dua/s-hm-105/english-george/v1/s-hm-105.mp3",
+      "size": 45601
+    },
+    {
+      "key": "dua/s-hm-106-alhamdulillah/abdullah-muhammad/v1/s-hm-106-alhamdulillah.mp3",
+      "size": 501120
+    },
+    {
+      "key": "dua/s-hm-106-alhamdulillah/english-george/v1/s-hm-106-alhamdulillah.mp3",
+      "size": 31391
+    },
+    {
+      "key": "dua/s-hm-106-allahu-akbar/abdullah-muhammad/v1/s-hm-106-allahu-akbar.mp3",
+      "size": 427200
+    },
+    {
+      "key": "dua/s-hm-106-allahu-akbar/english-george/v1/s-hm-106-allahu-akbar.mp3",
+      "size": 25539
+    },
+    {
+      "key": "dua/s-hm-106-subhanallah/abdullah-muhammad/v1/s-hm-106-subhanallah.mp3",
+      "size": 449280
+    },
+    {
+      "key": "dua/s-hm-106-subhanallah/english-george/v1/s-hm-106-subhanallah.mp3",
+      "size": 24703
+    },
+    {
+      "key": "dua/s-hm-107/english-george/v1/s-hm-107.mp3",
+      "size": 517477
+    },
+    {
+      "key": "dua/s-hm-108/english-george/v1/s-hm-108.mp3",
+      "size": 128775
+    },
+    {
+      "key": "dua/s-hm-109/english-george/v1/s-hm-109.mp3",
+      "size": 337755
+    },
+    {
+      "key": "dua/s-hm-111/english-george/v1/s-hm-111.mp3",
+      "size": 284256
+    },
+    {
+      "key": "dua/sc-ref-1/english-george/v1/sc-ref-1.mp3",
+      "size": 51035
+    },
+    {
+      "key": "dua/sc-ref-2/english-george/v1/sc-ref-2.mp3",
+      "size": 52288
+    },
+    {
+      "key": "dua/sc-ref-3/english-george/v1/sc-ref-3.mp3",
+      "size": 76112
+    },
+    {
+      "key": "dua/sc-ref-4/english-george/v1/sc-ref-4.mp3",
+      "size": 40586
+    },
+    {
+      "key": "dua/sc-ref-5/english-george/v1/sc-ref-5.mp3",
+      "size": 30973
+    },
+    {
+      "key": "dua/sc-ref-6/english-george/v1/sc-ref-6.mp3",
+      "size": 22613
+    },
+    {
+      "key": "dua/sc-ref-7/english-george/v1/sc-ref-7.mp3",
+      "size": 76948
+    },
+    {
+      "key": "dua/sc-ref-8/english-george/v1/sc-ref-8.mp3",
+      "size": 132537
+    },
+    {
+      "key": "dua/sc-ref-9/english-george/v1/sc-ref-9.mp3",
+      "size": 110385
+    },
+    {
+      "key": "dua/tr-ref-1/english-george/v1/tr-ref-1.mp3",
+      "size": 559273
+    },
+    {
+      "key": "dua/tr-ref-4/english-george/v1/tr-ref-4.mp3",
+      "size": 200246
+    },
+    {
+      "key": "dua/tr-ref-6/english-george/v1/tr-ref-6.mp3",
+      "size": 362832
+    },
+    {
+      "key": "dua/wu-hm-1/english-george/v1/wu-hm-1.mp3",
+      "size": 99100
+    },
+    {
+      "key": "dua/wu-hm-2/abdullah-muhammad/v1/wu-hm-2.mp3",
+      "size": 1357440
+    },
+    {
+      "key": "dua/wu-hm-2/english-george/v1/wu-hm-2.mp3",
+      "size": 351965
+    },
+    {
+      "key": "dua/wu-hm-3/abdullah-muhammad/v1/wu-hm-3.mp3",
+      "size": 519360
+    }
+  ]
+}

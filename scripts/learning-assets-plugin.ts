@@ -1,13 +1,96 @@
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { stat, readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Plugin, Connect } from "vite";
+import { quranContentResponse, POINTER_KEY, type QuranContentBucket } from "../cloudflare/quranContent.mjs";
 
 /** Local serving only. Optional publications never become installation assets. */
 export function learningAssetsPlugin(): Plugin {
   const directory = path.resolve("docs/learning/assets");
   const timingDirectory = path.resolve("docs/audio/timing-assets");
   const middleware: Connect.NextHandleFunction = (request, response, next) => {
+    if (request.url?.startsWith("/__tajweed-pages__")) {
+      const privateRoot = path.resolve("output/tajweed-phase4/private-pages");
+      const bucket: QuranContentBucket = {
+        async get(key) {
+          const match = key.match(/^quran-v4\/pages\/([a-f0-9]{64})\/(\d{1,3})\.json$/);
+          const page = match?.[2];
+          if (key !== POINTER_KEY && (!page || Number(page) < 1 || Number(page) > 604)) return null;
+          const file = path.join(privateRoot, key === POINTER_KEY ? "current.json" : `${match![1]}/${page}.json`);
+          try {
+            const info = await stat(file);
+            if (info.size > 500000) return { size: info.size, json: async () => null };
+            const bytes = await readFile(file);
+            return {
+              size: bytes.length,
+              body: new Response(bytes).body!,
+              json: async () => JSON.parse(bytes.toString("utf8")),
+            };
+          } catch {
+            return null;
+          }
+        },
+      };
+      const target = new URL(request.url.replace(/^\/__tajweed-pages__/, "/v1/mushaf-tajweed"), "http://127.0.0.1");
+      void quranContentResponse(new Request(target, { method: request.method }), bucket)
+        .then(async (result) => {
+          if (!result) {
+            response.statusCode = 404;
+            response.end();
+            return;
+          }
+          response.statusCode = result.status;
+          result.headers.forEach((value, key) => response.setHeader(key, value));
+          response.end(Buffer.from(await result.arrayBuffer()));
+        })
+        .catch(() => {
+          response.statusCode = 503;
+          response.end();
+        });
+      return;
+    }
+    const study = request.url
+      ?.split("?")[0]
+      ?.match(/^\/__tajweed-assets__\/(study-2-[a-f0-9]{16})\/(manifest\.json|[1-9]\d{0,2}\.json\.gz)$/);
+    if (study && (request.method === "GET" || request.method === "HEAD")) {
+      const file = path.resolve("docs/external-sources/tajweed-study", study[1]!, study[2]!);
+      void stat(file)
+        .then((info) => {
+          response.setHeader("Content-Length", info.size);
+          response.setHeader("Content-Type", study[2] === "manifest.json" ? "application/json" : "application/gzip");
+          if (request.method === "HEAD") response.end();
+          else
+            createReadStream(file)
+              .on("error", () => response.destroy())
+              .pipe(response);
+        })
+        .catch(() => {
+          response.statusCode = 404;
+          response.end();
+        });
+      return;
+    }
+    const tafsir = request.url
+      ?.split("?")[0]
+      ?.match(/^\/__tafsir-assets__\/(muyassar-1\.0\.1-[a-f0-9]{16})\/(manifest\.json|[1-9]\d{0,2}\.json\.gz)$/);
+    if (tafsir && (request.method === "GET" || request.method === "HEAD")) {
+      const file = path.resolve("docs/external-sources/tafsir-muyassar", tafsir[1]!, tafsir[2]!);
+      void stat(file)
+        .then((info) => {
+          response.setHeader("Content-Length", info.size);
+          response.setHeader("Content-Type", tafsir[2] === "manifest.json" ? "application/json" : "application/gzip");
+          if (request.method === "HEAD") response.end();
+          else
+            createReadStream(file)
+              .on("error", () => response.destroy())
+              .pipe(response);
+        })
+        .catch(() => {
+          response.statusCode = 404;
+          response.end();
+        });
+      return;
+    }
     const match = request.url
       ?.split("?")[0]
       ?.match(/^\/__(learning|timing)-assets__\/([a-f0-9]{64}\.(?:bin|pdf|jpeg|png|webp))$/);

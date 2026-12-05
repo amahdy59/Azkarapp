@@ -7,6 +7,9 @@
   "vars": {
     "APP_ORIGIN": "https://wa-zaker.com",
   },
+  // Private Content Sync storage. Provision only after the publication hold is lifted.
+  // Never enable r2.dev or attach a public bucket domain.
+  "r2_buckets": [{ "binding": "QURAN_CONTENT", "bucket_name": "azkar-quran-content" }],
   "d1_databases": [
     {
       "binding": "DB",

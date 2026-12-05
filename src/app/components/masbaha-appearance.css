@@ -1,0 +1,117 @@
+/* Design changes shape and artwork only. The application owns every colour. */
+.masbaha-counter-frame {
+  position: relative;
+  width: min(100%, 20rem);
+  margin: 0 auto 48px;
+}
+.masbaha-screen .masbaha-ring::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background-color: var(--card);
+  background-image: linear-gradient(155deg, color-mix(in srgb, var(--foreground) 3%, transparent), transparent 65%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.masbaha-screen .masbaha-ring > svg,
+.masbaha-screen .masbaha-ring-value {
+  z-index: 1;
+}
+.masbaha-screen .masbaha-main {
+  position: relative;
+  z-index: 0;
+}
+.masbaha-screen .masbaha-header > button {
+  background-color: var(--card);
+}
+.masbaha-ornament {
+  width: 100%;
+  height: 32px;
+}
+.masbaha-rosette {
+  display: block;
+  width: min(100%, 18rem);
+  height: 32px;
+  margin-inline: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+.masbaha-look-beads .masbaha-counter {
+  width: 90%;
+}
+.masbaha-beads {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.masbaha-beads img {
+  position: absolute;
+  width: 8%;
+  left: var(--bead-x);
+  top: var(--bead-y);
+  transform: translate(-50%, -50%);
+}
+.masbaha-tassel {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 44px;
+  width: auto;
+  pointer-events: none;
+}
+.masbaha-scenery {
+  position: absolute;
+  inset: auto 0 clamp(100px, 14vh, 160px);
+  height: clamp(100px, 20vh, 180px);
+  z-index: -1;
+  opacity: 0.6;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 20%, black 65%, transparent);
+  pointer-events: none;
+}
+.masbaha-scenery img {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+}
+.masbaha-scenery .masbaha-mosque {
+  width: 58%;
+  right: auto;
+}
+.masbaha-screen .masbaha-actions button {
+  background-color: var(--card);
+}
+.high-contrast :is(.masbaha-ornament, .masbaha-beads, .masbaha-tassel, .masbaha-scenery),
+.reduce-transparency :is(.masbaha-ornament, .masbaha-beads, .masbaha-tassel, .masbaha-scenery) {
+  visibility: hidden;
+}
+.reduce-transparency .masbaha-screen .masbaha-ring::before,
+.high-contrast .masbaha-screen .masbaha-ring::before {
+  background-image: none;
+  box-shadow: none;
+}
+@media (max-height: 650px) {
+  .masbaha-counter-frame {
+    max-width: 16rem;
+    margin-bottom: 20px;
+  }
+  .masbaha-scenery,
+  .masbaha-tassel,
+  .masbaha-ornament {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .masbaha-rosette,
+  .masbaha-beads,
+  .masbaha-tassel,
+  .masbaha-scenery {
+    visibility: hidden;
+  }
+  .masbaha-screen .masbaha-ring::before {
+    background: Canvas;
+    box-shadow: none;
+  }
+}

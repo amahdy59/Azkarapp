@@ -1,0 +1,108 @@
+# Testing and deployment guide
+
+## Local readiness implementation — 2026-12-05
+
+The owner authorizes implementing the review recommendations while publication stays held and independent sharing/Masbaha work continues. [The readiness phase](agent/phases/RELEASE_READINESS_LOCAL_2026_12_05.md) supersedes planning-only restrictions below for this bounded implementation. Historical audit/version observations remain dated evidence.
+
+- `pnpm typecheck:e2e` checks all browser tests, helpers and configurations under strict TypeScript; it also belongs to `pnpm check`. Fixture DOM types, known bounded positions, UTF-8 decoding and supported assertion/context options are explicit. No strictness or assertion is reduced.
+- Local E2E/fast/capture/feature commands use `scripts/run-browser-tests.mjs`. Independent runs allocate separate loopback ports, build snapshots and `output/browser-runs/<run>/` reports/traces. `E2E_PORT`, `E2E_BASE_URL`, `E2E_REPORT_PATH` and `E2E_OUTPUT_DIR` remain overrides. CI retains its complete inventory and artifact paths. Strict startup fails if a port is claimed between allocation and preview startup; it never reuses an unrelated server.
+- Learning selection includes book/artwork/Umrah/source/worship families. Quran/offline selections include independent Tafsir/Tajweed coverage. These remain development aids, not substitutes for full CI.
+- `pnpm smoke:production <directory-or-base-url> <40-character-SHA>` exercises the ordinary Pages artifact before upload and the deployed app after existing HTTP/SHA checks. Disposable Arabic/English guest contexts block account/API writes and check settings/bookmark reload plus offline Reader/Settings recovery. It does not activate pending content or certify physical devices.
+- Eligible security resolutions and compatible tooling updates retain the seven-day rule, frozen graph, complete coverage/source checks and unchanged bundle ceilings. Exact results and any explicit exceptions belong in the readiness report. Playwright, axe and Prettier are kept aligned with the existing browser/format baseline.
+
+Receipts bind exact inputs and expire. Ongoing visual edits invalidate earlier results: run final hooks against the finished integrated snapshot when publication resumes. Never treat a concurrent/interrupted run or a mocked service as a complete release pass.
+
+## Current publication state — 2026-12-04
+
+The owner is still implementing changes and has deferred publication. Continue local development and review; do not commit, push, rerun release workflows or deploy this pending batch until the owner resumes publication. The earlier book commits `466f71df` and `9e91d14a` were already pushed before this instruction. Quality run [47338065683](https://github.com/amahdy59/Azkarapp/actions/runs/47338065683) was cancelled at the owner's hold; the resulting Pages workflow was skipped. Those commits must not be described as successfully deployed.
+
+This guide separates the existing release contract from proposed improvements. The [dated audit report](agent/reports/TESTING_DEPLOYMENT_AUDIT_2026_12_04_REPORT.md) records the inspected snapshot and limitations. Historical phase reports remain historical evidence.
+
+## Existing checks to preserve
+
+| Stage            | Existing contract                                                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Development      | Relevant Vitest files and explicit browser specs against a fresh production-like preview; targeted engine/layout/offline checks as appropriate.                                                    |
+| Pre-push         | Release-note freshness/archive, pinned toolchain, frozen installation, `pnpm check`, `pnpm test:e2e:fast`, `pnpm build:pages`. The hook owns these checks.                                         |
+| Quality CI       | Fresh complete non-browser checks and coverage, live hosted-audio verification, complete browser inventory and all nine shards, Pages build, production dependency audit and Android verification. |
+| Aggregate        | `Quality / verify` requires every dependency and every expected test identity; a missing/cancelled shard is not success.                                                                           |
+| Publication      | Exact-current-main SHA must have successful Quality before Pages build/deploy; production metadata, HTTP, manifest, assets and base-path checks follow.                                            |
+| Human acceptance | Relevant physical devices, keyboard/screen reader, ritual/source/language and print acceptance remain distinct from automated results.                                                             |
+
+Use the repository's Node 24.x and exact pnpm 11.19.0 pins. A quality receipt is reusable for at most 24 hours only when every bound input, installed graph, environment and toolchain matches. Never hand-edit receipts or bypass hooks. Keep all coverage thresholds, bundle ceilings, source/Unicode assertions and offline-state boundaries.
+
+## Efficient local work
+
+Finish the coherent code/test/doc slice before its final quality pass. While other chats change the shared checkout, use an isolated snapshot for final evidence and identify its SHA or input fingerprint. A passing result against an older preview is not evidence for the new working tree.
+
+```powershell
+pnpm test:run <affected-test-file>
+pnpm test:e2e:feature audio --list --project=desktop-chromium
+pnpm test:e2e <affected-spec> --project=desktop-chromium
+pnpm test:timings output/<separate-results>.json
+```
+
+Give independent browser sessions different `E2E_PORT` and `E2E_REPORT_PATH` values. Prefer one heavy local run at a time. Default preview creation already isolates build directories and refuses silent server reuse. When using `E2E_BASE_URL`, record which fixed build it serves; that override does not rebuild source.
+
+Focused commands are development aids. **The current `learning` selection is incomplete for books and worship.** Until it is repaired, explicitly include the affected `book-*`, `books-*`, `umrah-*`, `wird-*`, `worship-*`, `reader-artwork*` and `overlay-book-options` specs. New Tafsir/Tajweed tests also need explicit feature ownership. Full CI remains authoritative; focused selection never replaces its inventory proof.
+
+Use semantic locators and web-first assertions for real readiness. Await bundled fonts before comparing text/scroll geometry; await actual saved/verified state before reload or disconnect. Seed completion through its token-bound tab/session contract. Distinguish an iPhone's system-volume behavior from an ordinary desktop merely resized to the same width. Keep real storage/service-worker recovery cases separate from mocked-controller tests and live-host availability checks. [Playwright best practices](https://playwright.dev/docs/best-practices), [emulation](https://playwright.dev/docs/emulation).
+
+Routine tests write captures to `testInfo.outputPath(...)`. Deliberately selected review captures may be copied to dated documentation evidence with their source scenario. Do not let concurrent test jobs overwrite historical PNGs in `docs/`.
+
+## Prioritized testing improvements — proposed
+
+| Priority | Change                                                                                                                                                                                                        | Acceptance evidence                                                                                                                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0       | Add a maintained browser-test TypeScript configuration, explicit Node typings and a test-code check to the existing gate. Current `tsconfig.json` excludes E2E; Playwright transpilation does not type-check. | Undefined test identifiers fail before browsers launch. Fix existing test/helper diagnostics without suppressions or exclusions; include browser callbacks and fixtures.                                |
+| P0       | Repair feature ownership for books/worship and new optional Quran resources.                                                                                                                                  | Regression tests compare each owned real spec with the selected patterns; `--list` proves non-empty selection and exact intended identities. No full-CI tests are removed.                              |
+| P1       | Refresh Linux timing weights after a complete successful exact-commit run; split independent long journeys where traces justify it.                                                                           | All nine reports, retries and provenance retained; `pnpm test:e2e:inventory` proves a disjoint complete union. Preserve serial/shared setup groups. Compare elapsed time and runner minutes separately. |
+| P1       | Benchmark tracing, report duplication, browser setup and worker count.                                                                                                                                        | Same input and complete identity set; compare 1/2/3 workers on representative CI hardware, setup time, peak memory, test duration and artifact bytes. Preserve original failure diagnostics.            |
+| P1       | Make retries visible in a concise per-shard/aggregate summary and maintain named flake ownership.                                                                                                             | First-attempt pass rate, failed/flaky/skipped counts, every attempt duration, input SHA, links to traces and explicit follow-up. A passing retry does not close a defect.                               |
+| P2       | Profile Vitest projects before changing pools/isolation; introduce measured performance budgets for the test harness.                                                                                         | Per-project import/setup/environment/test costs and repeat runs; identical assertions and coverage. Retain the current isolated mock/cache-sensitive suites.                                            |
+
+Playwright recommends independently type-checking tests. Its current sharding supports individual-test balancing with `fullyParallel`; our custom scheduler deliberately keeps project/files together to preserve hooks and serial fixtures. Refresh weights first; migrating scheduling needs inventory and fixture-equivalence proof. [TypeScript guidance](https://playwright.dev/docs/test-typescript), [sharding](https://playwright.dev/docs/test-sharding).
+
+The installed Playwright already supports `--fail-on-flaky-tests` and first-failure trace modes. Evaluate a strict, non-publishing stability lane after existing retries have owners. Do not silently change the release policy or quarantine failing tests. Likewise, default advice to trace only the first retry is not permission to discard this repository's first-failure evidence. Benchmark `retain-on-first-failure` or equivalent retention separately before changing the current `retain-on-failure` setting. [Configuration](https://playwright.dev/docs/api/class-testconfig#test-config-fail-on-flaky-tests), [trace guidance](https://playwright.dev/docs/trace-viewer).
+
+Browser caching is not automatically faster: Linux system dependencies still need installation. Compare the existing engine-scoped cache with a pinned, version-matched Playwright image before changing it; do not assume an Ubuntu browser image proves Android/JDK compatibility. Keep package/browser versions aligned and account for PulseAudio in real-media cases. [Playwright CI guidance](https://playwright.dev/docs/ci#caching-browsers).
+
+Vitest already uses Node tooling tests and separate shared/isolated DOM projects. Do not globally disable isolation or remove coverage to improve a timing number. Profile the pinned version first; newer diagnostic commands documented upstream may require a later version. [Vitest performance guidance](https://vitest.dev/guide/improving-performance).
+
+## Dependency maintenance — proposed, no upgrades installed
+
+Registry snapshot checked on 2026-12-04; these are available versions, not validated upgrade targets:
+
+| Package                         | Installed | Registry latest | Handling                                                                                                                          |
+| ------------------------------- | --------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Playwright / `@playwright/test` | 1.61.1    | 1.65.2          | Upgrade together with their browser binaries after quarantine; run engine/offline/update checks. Latest was published December 1. |
+| Vitest / `@vitest/coverage-v8`  | 4.1.9     | 5.1.2           | Keep paired; separate major migration with coverage/mock/project comparisons.                                                     |
+| `@axe-core/playwright`          | 4.12.1    | 4.14.1          | Upgrade with compatible axe-core; triage newly detected violations rather than disabling rules.                                   |
+| Testing Library React           | 16.3.2    | 16.3.3          | Small separate candidate, with semantics/focus regressions.                                                                       |
+| Testing Library user-event      | 14.6.3    | 14.6.14         | Latest was published December 2; wait for quarantine and verify real interactions.                                                |
+| TypeScript                      | 5.9.3     | 7.0.2           | Separate major migration; retain strictness and production/test checks.                                                           |
+| Vite                            | 6.3.5     | 8.4.1           | Separate build migration with PWA/plugin/Android/bundle evidence; latest is inside quarantine.                                    |
+| jsdom                           | 29.1.1    | 31.0.1          | Separate DOM-environment migration; browser behavior remains independently checked.                                               |
+| pnpm                            | 11.19.0   | 12.26.0         | Keep the exact current pin; a package-manager major is not an incidental testing upgrade.                                         |
+
+The dated [registry evidence](agent/evidence/testing-deployment-audit-2026-12-04/environment-and-gaps.json) records publication timestamps and engine metadata. Re-query before implementation. Preserve `minimumReleaseAge: 10080`; do not manually bypass a frozen install or rewrite the lockfile with another package manager. Update compatible minor/patch groups first; defer majors to separate verified changes.
+
+Dependabot currently checks GitHub Actions monthly, with no configured npm version-update group. Propose weekly testing-only npm maintenance, paired Playwright and Vitest groups, separate majors, and a cooldown compatible with the seven-day policy. Verify the bot's pnpm lockfile support and resulting frozen installation. Cooldown configuration does not automatically establish that security updates obey the repository's quarantine rules. [Dependabot reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
+
+## Deployment verification improvements — proposed
+
+1. Add a small **ordinary-production** browser smoke suite after deploy: fresh context, expected metadata SHA, app hydration, Arabic/English book opening, source disclosure, settings persistence, one saved-reading reload/offline recovery, and a clean PWA update scenario. Use disposable browser storage and no account writes. Keep HTTP/asset/manifest checks; a 200 response alone cannot prove working JavaScript, runtime routes or the new service worker.
+2. Connect build provenance to the bytes deployed. Current CI builds review-mode browser previews and separately checks Pages; deploy builds again with production variables. Record the tested artifact's digest/environment and the deployment artifact's digest. Prefer testing the exact deployable artifact; if rebuilding is necessary, verify the resulting production candidate before publishing. Do not assume equal source SHA means equal build bytes.
+3. Add a read-only contract smoke for selected immutable optional-resource manifests, checksums and references. Existing live audio checks remain. External outages need named diagnosis; mocked tests and production-network checks answer different questions.
+4. Pin action revisions to reviewed full commit SHAs and keep updates automated. Scope `pages: write`/`id-token: write` to jobs that need them, retain the `github-pages` environment/current-main restriction and exact Quality gate, and verify artifact digests. Attest the released archive/native bundle when useful and supported, then verify the attestation; it does not replace tests. [GitHub secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use), [Pages workflow requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations).
+5. Document cancellation and rollback as release operations. Cancel superseded Quality runs, inspect all completed failed-job logs and preserve available evidence; a cancelled run is incomplete. Use force-cancel only for the identified stuck superseded run. Never bypass `Quality / verify`, publish a stale SHA, force-push or use arbitrary commits to trigger deployment. Re-release a verified fix/revert under the normal gates when required.
+
+## Before the owner resumes publication
+
+- Freeze the intended integrated snapshot and reconcile concurrent source/test/document changes, including the earlier `9e91d14a` remote commit. The audit did not move the shared checkout's HEAD or overwrite divergent files.
+- Resolve the screenshot fixture error and remaining whole-checkout blockers; finish the test-code and feature-selection improvements before spending another complete CI matrix on avoidable harness failures.
+- Run affected tests/engines, frozen installation, intact quality/coverage, core smoke, Pages build and audit. Reuse only an exact valid receipt.
+- Rewrite release notes for the actual last-deployed-to-candidate range, including every feature now being shipped; do not reuse the narrow book-only notes for a broader batch.
+- Obtain complete exact-commit CI success, then Pages build/deploy success and observed production behavior. Record evidence and remaining human acceptance limits in the phase report.
+
+No fixed speedup or complete compliance is promised by this audit. Proposed timing targets should be set after a stable baseline; all automated checks supplement the product's manual accessibility and religious-source review contracts.

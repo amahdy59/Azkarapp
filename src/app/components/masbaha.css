@@ -1,5 +1,7 @@
 .masbaha-screen {
   overflow: hidden;
+  position: relative;
+  --paper-grain: none;
 }
 .masbaha-main {
   display: flex;
@@ -36,29 +38,31 @@
   min-height: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
+  justify-content: center;
   width: 100%;
   max-width: 34rem;
   margin-inline: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 .masbaha-stage::after {
   content: "";
-  flex: 0 0 max(16px, var(--app-safe-area-bottom));
+  flex: 0 0 calc(max(16px, var(--app-safe-area-bottom)) + var(--floating-audio-clearance, 0px));
   width: 1px;
 }
 .masbaha-dhikr {
   display: grid;
   place-items: center;
-  flex: 1 0 auto;
-  min-height: 7rem;
+  flex: 0 0 auto;
   width: 100%;
-  padding-block: 12px;
+  padding-block: 8px;
   text-align: center;
 }
 .masbaha-counter-area {
   width: 100%;
   max-width: 24rem;
   flex-shrink: 0;
+  text-align: center;
 }
 .masbaha-actions {
   display: grid;
@@ -66,7 +70,7 @@
   align-items: stretch;
   gap: 8px;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 .masbaha-actions button {
   min-width: 0;
@@ -92,6 +96,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 12px;
+}
+.masbaha-completion button {
+  border-radius: 9999px;
 }
 .masbaha-completion > p {
   grid-column: 1 / -1;
@@ -231,12 +238,6 @@
 @media (max-height: 600px) {
   .masbaha-stage {
     gap: 12px;
-  }
-  .masbaha-dhikr {
-    min-height: 4rem;
-  }
-  .masbaha-ring {
-    max-width: 10rem;
   }
 }
 @media (forced-colors: active) {

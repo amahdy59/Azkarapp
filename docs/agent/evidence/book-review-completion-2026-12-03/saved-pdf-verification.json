@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-03",
+  "arabic": {
+    "status": "pass",
+    "editions": [
+      {
+        "resourceId": "al-mukhtar",
+        "theme": "light",
+        "pages": 113,
+        "correctedReadings": 166,
+        "sourceUrls": 98,
+        "sha256": "6d440c4f70bd0dc9d34afab2a59ee4f441fc7ccd08a305a8bffaa4f1f399b841"
+      },
+      {
+        "resourceId": "al-mukhtar",
+        "theme": "dark",
+        "pages": 113,
+        "correctedReadings": 166,
+        "sourceUrls": 98,
+        "sha256": "a961df3dcbd27cd7a5045e1c6b0f28152eb0ac80f0b57994289202719054bbd8"
+      },
+      {
+        "resourceId": "al-mukhtar",
+        "theme": "navy",
+        "pages": 113,
+        "correctedReadings": 166,
+        "sourceUrls": 98,
+        "sha256": "ba3cc7b44ddf76a3b9214dcdd5b7d403c1067513cf0238c8ef9ab9e4ac44acb9"
+      },
+      {
+        "resourceId": "dalil-al-mutamir",
+        "theme": "light",
+        "pages": 28,
+        "correctedReadings": 4,
+        "sourceUrls": 3,
+        "sha256": "cbd947dac265f3121e0adf5c18e90b2fd6f6f581a50cccba0da93a26bf0d2c06"
+      },
+      {
+        "resourceId": "dalil-al-mutamir",
+        "theme": "dark",
+        "pages": 28,
+        "correctedReadings": 4,
+        "sourceUrls": 3,
+        "sha256": "e50e39fe0b1734a7f1d407d936267b1230cc05b45dae4c8e4284d95a01b1d13d"
+      },
+      {
+        "resourceId": "dalil-al-mutamir",
+        "theme": "navy",
+        "pages": 28,
+        "correctedReadings": 4,
+        "sourceUrls": 3,
+        "sha256": "15deacaab8412374285f7bc4e02d56daa23d1c30f0fa9edac4cca7d1d8b59449"
+      },
+      {
+        "resourceId": "al-wird-an-nabawi",
+        "theme": "light",
+        "pages": 144,
+        "correctedReadings": 26,
+        "sourceUrls": 30,
+        "sha256": "3d3784389688799f4f4dad0feafe0c17a0ba7025535bf3ff8e38735e3ae08895"
+      },
+      {
+        "resourceId": "al-wird-an-nabawi",
+        "theme": "dark",
+        "pages": 144,
+        "correctedReadings": 26,
+        "sourceUrls": 30,
+        "sha256": "1191994f472eb38fed1ef8ce49e196b05bba06aa6678191802a70c60f7020705"
+      },
+      {
+        "resourceId": "al-wird-an-nabawi",
+        "theme": "navy",
+        "pages": 144,
+        "correctedReadings": 26,
+        "sourceUrls": 30,
+        "sha256": "48d843f1f63d4f44626ac779ecc32ec7a29b0d056b693f4bc348f8a32f8f100c"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "light",
+        "pages": 230,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "70473cf5afa915a8d70ddebad209e4d0590d41da1b3f0d8e0bc1f56ff39ca69e"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "dark",
+        "pages": 230,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "7b6e935fca18aea5f105f58cf5404ce254002465b78f6c54d27e826d47b817da"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "navy",
+        "pages": 230,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "1a73178705b390d2883534f6f3b5d06dea124091e099db310e1bb8239edd7074"
+      }
+    ]
+  },
+  "english": {
+    "status": "pass",
+    "editions": [
+      {
+        "id": "al-mukhtar",
+        "appearance": "light",
+        "pages": 137,
+        "originalPages": 64,
+        "englishPhrases": 1037,
+        "sourceUrls": 97,
+        "sha256": "12d306c098f4b001ae800a638ce73c6d1244ff09d66cdc188a4d0c4ddff018ab"
+      },
+      {
+        "id": "al-mukhtar",
+        "appearance": "dark",
+        "pages": 137,
+        "originalPages": 64,
+        "englishPhrases": 1037,
+        "sourceUrls": 97,
+        "sha256": "7813fd329463729a2229378cffed19555ce81f3407417304bff188655444767c"
+      },
+      {
+        "id": "al-mukhtar",
+        "appearance": "navy",
+        "pages": 137,
+        "originalPages": 64,
+        "englishPhrases": 1037,
+        "sourceUrls": 97,
+        "sha256": "2f401cc6382b4ee88e850849f3c4e7d8fcdaeb46c26a3fd09f9700f561dd4858"
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "appearance": "light",
+        "pages": 174,
+        "originalPages": 137,
+        "englishPhrases": 911,
+        "sourceUrls": 26,
+        "sha256": "5330cda6a39a885b1b5ab6a437eace7bb4e63c94e39c2c2c749d995adca6ff9a"
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "appearance": "dark",
+        "pages": 174,
+        "originalPages": 137,
+        "englishPhrases": 911,
+        "sourceUrls": 26,
+        "sha256": "42eba6c00e86086ab9b9048d7f25bbf4ac5f334a8df963e552f05b2e10f4c9ae"
+      },
+      {
+        "id": "al-wird-an-nabawi",
+        "appearance": "navy",
+        "pages": 174,
+        "originalPages": 137,
+        "englishPhrases": 911,
+        "sourceUrls": 26,
+        "sha256": "628aec19535aa11719bd9b5fe48f68c36e0e7203b6256fdca6db0dda1fe626a0"
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "appearance": "light",
+        "pages": 279,
+        "originalPages": 138,
+        "englishPhrases": 1768,
+        "sourceUrls": 42,
+        "sha256": "7db30dd474a4a789fa49f324a188d1da4659270a836d9375f67d01044749ad7c"
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "appearance": "dark",
+        "pages": 279,
+        "originalPages": 138,
+        "englishPhrases": 1768,
+        "sourceUrls": 42,
+        "sha256": "b96eba8f90ad0b1265fc8608fb5377450741d5c726bb27ae82351ab7020b6ebe"
+      },
+      {
+        "id": "dalil-al-mutamir-full",
+        "appearance": "navy",
+        "pages": 279,
+        "originalPages": 138,
+        "englishPhrases": 1768,
+        "sourceUrls": 42,
+        "sha256": "d65b7f0d406d5422d49bea418e79a1b96bccf57e0c6e0c20f7b825b4e5de8e98"
+      }
+    ]
+  },
+  "umrah": {
+    "schema": 1,
+    "status": "verified-local-umrah-editions",
+    "inputs": {
+      "scripts/build-umrah-final-pdfs.mjs": "696b488bca17a8f299ef259cc8d465febdb0159c655d3862e9a7502d04f9c0d8",
+      "scripts/build-corrected-arabic-pdfs.mjs": "d2cc1627bf41f1a70aab28bcb41058dd12182d67c1ee1ce090a4f06f168580e3",
+      "docs/external-sources/finalize-book-pdf.py": "4aefb8cb812fd936d6aeda9732c74a7a304003b9c26f2e3067fc351665635551",
+      "scripts/source-english-editions.mjs": "35050db3c74e29033a50babe3a4513329a2ee3d4ad5401ea3195fabeb703d35b",
+      "src/app/learning/readingCorrections.json": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90",
+      "src/app/learning/sourceNotes.json": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d",
+      "src/app/learning/umrahReaderReferences.json": "782205deda5329dfe32846d7db286b7b6d88b694aa6347ef22e46d9e9fc2c4b1",
+      "docs/learning/source-editions/english-reading-corrections.json": "b2879e5c88321943990936c7a1f51ae591cf6678ed9a311dd1c42f90a5e77e3a",
+      "docs/learning/source-editions/umrah-full-source.ar.json": "a67ba86a27770fd6d8cb083b25373e5e4b312f649faa72bada7af11785ebffaa",
+      "src/app/components/UmrahReaderGuide.tsx": "a081c0f8606f3afaf2b2fb5592dc4026ff084aeb075c26af54df2f38b96cf6fc",
+      "src/app/components/LearningDiagram.tsx": "9caec97e1f245b40adf3a665b5b08ea0ad50ae523893b901f3fa887d3e0be40a",
+      "src/app/components/UmrahSourceDiagram.tsx": "ae48743a8bd497218d22dd3d6c518f632639e0970e1decb4748ab6eca71bbadb",
+      "src/app/learning/umrahReader.ts": "e2e5151ae0a18df3d4b80f6be8c2b5436f0e89b97642b31b3ce9c4f2338691df",
+      "src/app/i18n/learning.ts": "414140b789b0d9b3cb4e844de1db62ed484535938d136c200adb1b655de64d3a",
+      "src/app/components/umrah-learning.css": "3c21e17c52f65fe472b9437a016adc5caf1cd0b456c2119e7ad6480423ca7a05",
+      "docs/external-sources/corrected-publication.css": "576b72804a9a564ef7cfff519896d739b7f99f92c9b17bca61b3a12064fea8f4",
+      "docs/external-sources/fonts_base64.json": "26d6b52e0bb3c622263539bd9cbe00c4557825596c9d2e67115b7a2d20816fb3"
+    },
+    "editions": [
+      {
+        "language": "ar",
+        "theme": "light",
+        "pages": 211,
+        "sourceLinks": 308,
+        "sha256": "02688863957110c9928f4386c945abb40749b6aa8f485e932e7f0805b9ce93d1",
+        "tagged": true
+      },
+      {
+        "language": "ar",
+        "theme": "dark",
+        "pages": 211,
+        "sourceLinks": 308,
+        "sha256": "91979fc45cbf6eb6743472b4caba598abce399e21ebc0e452a51b3590e742fb7",
+        "tagged": true
+      },
+      {
+        "language": "ar",
+        "theme": "navy",
+        "pages": 211,
+        "sourceLinks": 308,
+        "sha256": "74edcea3a7b9fad8c55426be2a3c1699756c3db89e7c29f98ce850b8e8b50d42",
+        "tagged": true
+      },
+      {
+        "language": "en",
+        "theme": "light",
+        "pages": 244,
+        "sourceLinks": 308,
+        "sha256": "17ff1380f98d38b5ba8f9e3490f4913cb5a532b839f7d34a73c56125befeff9f",
+        "tagged": true
+      },
+      {
+        "language": "en",
+        "theme": "dark",
+        "pages": 244,
+        "sourceLinks": 308,
+        "sha256": "6728e1f49c3832e3701594d3743fd946cba1b988586a6673a67d4260e1713a97",
+        "tagged": true
+      },
+      {
+        "language": "en",
+        "theme": "navy",
+        "pages": 244,
+        "sourceLinks": 308,
+        "sha256": "e2e245c0d93a22feee6a6358ea33a897f410b760a6f69808dfa3095259c3976e",
+        "tagged": true
+      }
+    ],
+    "correctedReadings": [
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "light",
+        "pages": 211,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "02688863957110c9928f4386c945abb40749b6aa8f485e932e7f0805b9ce93d1"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "dark",
+        "pages": 211,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "91979fc45cbf6eb6743472b4caba598abce399e21ebc0e452a51b3590e742fb7"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "navy",
+        "pages": 211,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "74edcea3a7b9fad8c55426be2a3c1699756c3db89e7c29f98ce850b8e8b50d42"
+      }
+    ],
+    "readerManifestSha256": "a63845ddd1a40897369593d52c9fb135330538d2362116653494de8eac0017df"
+  },
+  "umrahCorrections": {
+    "status": "pass",
+    "editions": [
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "light",
+        "pages": 211,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "02688863957110c9928f4386c945abb40749b6aa8f485e932e7f0805b9ce93d1"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "dark",
+        "pages": 211,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "91979fc45cbf6eb6743472b4caba598abce399e21ebc0e452a51b3590e742fb7"
+      },
+      {
+        "resourceId": "dalil-al-mutamir-full",
+        "theme": "navy",
+        "pages": 211,
+        "correctedReadings": 56,
+        "sourceUrls": 42,
+        "sha256": "74edcea3a7b9fad8c55426be2a3c1699756c3db89e7c29f98ce850b8e8b50d42"
+      }
+    ]
+  }
+}

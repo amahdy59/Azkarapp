@@ -77,6 +77,3 @@
   display: grid;
   gap: 8px;
 }
-.first-use-actions > [data-variant="default"] {
-  min-block-size: 52px;
-}

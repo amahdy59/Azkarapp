@@ -110,7 +110,7 @@ async function openSurahScenario(page: Page, scenario: (typeof scenarios)[number
     await page.getByTestId("mushaf-quick-audio").click();
   }
   const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
-  await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await expect(
     player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true }),
   ).toBeDisabled();
@@ -123,7 +123,7 @@ async function openSurahScenario(page: Page, scenario: (typeof scenarios)[number
     .toContain(variant.sha256);
   await expect(page.getByTestId("listening-timing-status")).toHaveText(t(language, "quranListening.estimatedWords"));
   const annotationSha = evidence.evidence.find((entry) => entry.audioSha256 === variant.sha256)!.annotationSha256;
-  const data = JSON.parse(gunzipSync(readFileSync(`docs/audio/timing-assets/${annotationSha}.bin`)));
+  const data = JSON.parse(gunzipSync(readFileSync(`docs/audio/timing-assets/${annotationSha}.bin`)).toString("utf8"));
   const word = data.annotation.wordOccurrences.find((word: { verseKey: string }) => word.verseKey === "2:6");
   await setClock(page, (word.startMs + 1) / 1000);
   const reader = player.getByRole("region", { name: t(language, "quranListening.reader"), exact: true });
@@ -226,7 +226,7 @@ for (const scenario of scenarios) {
             (entry) => entry.audioSha256 === recording.sha256,
           )!.annotationSha256;
           const annotation = JSON.parse(
-            gunzipSync(readFileSync(`docs/audio/timing-assets/${annotationSha}.bin`)),
+            gunzipSync(readFileSync(`docs/audio/timing-assets/${annotationSha}.bin`)).toString("utf8"),
           ).annotation;
           const event = annotation.wordOccurrences.find((word: { verseKey: string }) => word.verseKey === "2:6");
           await expect(page.getByTestId("listening-timing-status")).toHaveText(

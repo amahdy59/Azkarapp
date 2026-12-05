@@ -1,7 +1,7 @@
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
 
 const QCF_FONT_ROOT = "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/";
-const AUDIO_ORIGIN = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/";
+const DEFAULT_AUDIO_ORIGIN = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev";
 const AUDIO_RANGE_BYTES = 1024 * 1024;
 
 function isNativeAndroid() {
@@ -13,7 +13,8 @@ function isQcfFontUrl(url: string) {
 }
 
 function isAudioUrl(url: string) {
-  return url.startsWith(AUDIO_ORIGIN);
+  const configured = import.meta.env.VITE_AUDIO_BASE_URL?.trim().replace(/\/+$/, "");
+  return (Boolean(configured) && url.startsWith(`${configured}/`)) || url.startsWith(`${DEFAULT_AUDIO_ORIGIN}/`);
 }
 
 function audioContentType(url: string) {

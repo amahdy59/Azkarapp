@@ -1,0 +1,130 @@
+{
+  "acceptedOn": "2026-12-04",
+  "acceptedBy": "Ahmed Mahdy",
+  "decision": "Accept all four review recordings",
+  "policy": "Owner-accepted exact-hash v2 assets installed locally after hosted verification. Original v1 assets and reviewed source text remain unchanged. Application commit/push/deployment remain held; publication will include the matching optional waveform pack.",
+  "candidateLedgerSha256": "1aab5dcacd452f7a497f1e7b1092c9716c7dc89696fcea0ead24e3ab654415ad",
+  "assets": {
+    "friday-dua-18-v2": {
+      "id": "friday-dua-18-v2",
+      "titleArabic": "الثبات والعزيمة والقلب السليم\n• العزيمة على الرشد: الإرادة الجادة لاتباع الصواب.\n• قلب سليم: قلب سليم من الشرك والحقد والفساد.\n• علام الغيوب: العليم بكل ما غاب عن الخلق.",
+      "titleEnglish": "A request for steadfastness, sound resolve, gratitude, sincere worship, a sound heart, and a truthful tongue.",
+      "contentKind": "dua",
+      "kind": "single",
+      "canonicalArabicText": "اللهم إني أسألك الثبات في الأمر، والعزيمة على الرشد، وأسألك شكر نعمتك، وحسن عبادتك، وأسألك قلبًا سليمًا، ولسانًا صادقًا، وأسألك من خير ما تعلم، وأعوذ بك من شر ما تعلم، وأستغفرك لما تعلم.",
+      "normalizedTextHash": "arabic-v1-5a5e5d9814e80f90",
+      "segments": [
+        {
+          "id": "friday-dua-18-v2-1",
+          "order": 1,
+          "transcriptArabic": "اللهم إني أسألك الثبات في الأمر، والعزيمة على الرشد، وأسألك شكر نعمتك، وحسن عبادتك، وأسألك قلبًا سليمًا، ولسانًا صادقًا، وأسألك من خير ما تعلم، وأعوذ بك من شر ما تعلم، وأستغفرك لما تعلم.",
+          "normalizedTranscriptHash": "arabic-v1-5a5e5d9814e80f90",
+          "variants": [
+            {
+              "id": "friday-dua-18-abdullah-muhammad-v2",
+              "voiceId": "abdullah-muhammad",
+              "voiceName": "عبد الله محمد",
+              "relativePath": "dua/friday-dua-18/abdullah-muhammad/v2/friday-dua-18.mp3",
+              "mimeType": "audio/mpeg",
+              "durationMs": 28150,
+              "byteSize": 338444,
+              "sha256": "ba1fbd3f3442eea87d1a76ebe8271cdefb425c008a38d3e42a87d37219460f9d",
+              "sourceId": "internal-upload-abdullah-muhammad",
+              "reviewStatus": "approved",
+              "embeddedRepetitions": 1,
+              "reviewedBy": "Ahmed Mahdy (owner listening acceptance)",
+              "reviewedAt": "2026-12-04",
+              "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply."
+            },
+            {
+              "id": "friday-dua-18-english-george-v2",
+              "voiceId": "english-george",
+              "voiceName": "جورج (الترجمة الإنجليزية)",
+              "relativePath": "dua/friday-dua-18/english-george/v2/friday-dua-18.mp3",
+              "mimeType": "audio/mpeg",
+              "durationMs": 22100,
+              "byteSize": 265868,
+              "sha256": "eba18b0ef6d6dbc6acd451894e0a488743f21f551f494341e2c4a476e0dbba18",
+              "sourceId": "english-george-recordings",
+              "reviewStatus": "approved",
+              "embeddedRepetitions": 1,
+              "reviewedBy": "Ahmed Mahdy (owner listening acceptance)",
+              "reviewedAt": "2026-12-04",
+              "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply."
+            }
+          ]
+        }
+      ],
+      "defaultVoiceId": "abdullah-muhammad",
+      "reviewStatus": "approved",
+      "reviewedBy": "Ahmed Mahdy (owner listening acceptance)",
+      "reviewedAt": "2026-12-04",
+      "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply.",
+      "version": 2
+    },
+    "m-hm-85-v2": {
+      "id": "m-hm-85-v2",
+      "titleArabic": "أذكار مشتركة",
+      "titleEnglish": "Shared Dhikr",
+      "contentKind": "dua",
+      "kind": "single",
+      "canonicalArabicText": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.",
+      "normalizedTextHash": "arabic-v1-458cebfa996e05c0",
+      "segments": [
+        {
+          "id": "m-hm-85-v2-1",
+          "order": 1,
+          "transcriptArabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.",
+          "normalizedTranscriptHash": "arabic-v1-458cebfa996e05c0",
+          "variants": [
+            {
+              "id": "m-hm-85-abdullah-muhammad-v2",
+              "voiceId": "abdullah-muhammad",
+              "voiceName": "عبد الله محمد",
+              "relativePath": "dua/m-hm-85/abdullah-muhammad/v2/m-hm-85.mp3",
+              "mimeType": "audio/mpeg",
+              "durationMs": 25100,
+              "byteSize": 301868,
+              "sha256": "c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2",
+              "sourceId": "internal-upload-abdullah-muhammad",
+              "reviewStatus": "approved",
+              "embeddedRepetitions": 1,
+              "reviewedBy": "Ahmed Mahdy (owner listening acceptance)",
+              "reviewedAt": "2026-12-04",
+              "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply."
+            },
+            {
+              "id": "m-hm-85-english-george-v2",
+              "voiceId": "english-george",
+              "voiceName": "جورج (الترجمة الإنجليزية)",
+              "relativePath": "dua/m-hm-85/english-george/v2/m-hm-85.mp3",
+              "mimeType": "audio/mpeg",
+              "durationMs": 15300,
+              "byteSize": 184364,
+              "sha256": "54b3f658fc7556a5f02b54c5c67bcdbeaf4214a678e041c3cd9c99633deb5d46",
+              "sourceId": "english-george-recordings",
+              "reviewStatus": "approved",
+              "embeddedRepetitions": 1,
+              "reviewedBy": "Ahmed Mahdy (owner listening acceptance)",
+              "reviewedAt": "2026-12-04",
+              "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply."
+            }
+          ]
+        }
+      ],
+      "defaultVoiceId": "abdullah-muhammad",
+      "reviewStatus": "approved",
+      "reviewedBy": "Ahmed Mahdy (owner listening acceptance)",
+      "reviewedAt": "2026-12-04",
+      "reviewNotes": "Owner explicitly accepted this exact trimmed recording and complete ending. No independent scholarly certification is claimed; old-file word timings do not apply.",
+      "version": 2
+    }
+  },
+  "assignments": {
+    "friday-dua-18": "friday-dua-18-v2",
+    "m-hm-85": "m-hm-85-v2",
+    "e-hm-85": "m-hm-85-v2",
+    "s-hm-109": "m-hm-85-v2"
+  },
+  "installedLocallyOn": "2026-12-04"
+}

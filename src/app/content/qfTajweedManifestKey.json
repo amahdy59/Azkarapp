@@ -1,0 +1,9 @@
+{
+  "keyId": "406bd2aa1aa90bdda91c03f40f408edb1b9d360cac4c122b37981d93b8e35d3f",
+  "jwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "tg1A0HN5YpNZRhRL9Tm18NpBta4ZN_WWhNwgJjDRHKY",
+    "y": "HVekMCZFAkGkc5EiLAFtX5cUsNOpvoZ_gMQ4ho0TLb8"
+  }
+}

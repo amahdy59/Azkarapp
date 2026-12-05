@@ -33,7 +33,7 @@ async function openListening(page: import("@playwright/test").Page, scenario: (t
   await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${scenario.theme}`));
   await page.getByTestId("reader-audio-dock-button").click();
   const ar = scenario.language === "ar";
-  await page.getByRole("button", { name: ar ? "توسيع المشغل" : "Expand player", exact: true }).click();
+  await page.getByTestId("reader-audio-expand").click();
   if (scenario.enlarged)
     await page.locator("html").evaluate((el) => {
       el.style.fontSize = "32px";
@@ -69,7 +69,7 @@ for (const scenario of scenarios) {
     const expectContainedThumb = async () => {
       const geometry = await toggle.evaluate((track) => {
         const outer = track.getBoundingClientRect(),
-          thumb = track.querySelector(".audio-option-check")!.getBoundingClientRect();
+          thumb = track.querySelector(".settings-toggle-track")!.getBoundingClientRect();
         return {
           fits:
             thumb.left >= outer.left &&

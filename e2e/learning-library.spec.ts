@@ -90,7 +90,13 @@ for (const sample of [
         if (sample.image) {
           const image = figure.locator("img");
           await expect(image).toHaveAttribute("alt", /.+/);
-          await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
+          await expect
+            .poll(() =>
+              image.evaluate(
+                (element) => (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth > 0,
+              ),
+            )
+            .toBe(true);
           const ratio = await image.evaluate((element) => element.clientWidth / element.clientHeight);
           expect(ratio).toBeCloseTo(1.5, 1);
         } else {
@@ -668,7 +674,9 @@ test("@cross-browser Learn reaches the last book on a short Arabic viewport", as
       .toBe(true);
   }
   await expect(action).toBeInViewport();
-  await expect.poll(() => lastBook.locator("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect
+    .poll(() => lastBook.locator("img").evaluate((image) => (image as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
 
   await expect.poll(() => surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { ALL_AZKAR } from "./azkar";
 import { applyContentReview } from "./contentReview";
 import { FRIDAY_KAHF } from "./fridayKahf";
@@ -6,6 +7,7 @@ import {
   buildQuranTextSegments,
   getQuranSurahNumber,
   getQuranWordMeaningEntry,
+  getAyahWordMeanings,
   getQuranWordMeanings,
   loadSurahWordMeanings,
   __resetWordMeaningsCacheForTesting,
@@ -70,6 +72,87 @@ describe("Quran difficult-word meanings", () => {
 
     const segmentsBaqarah = buildQuranTextSegments(lastTwoBaqarah.arabicText, meaningsBaqarah);
     expect(segmentsBaqarah.map((s) => s.text).join("")).toBe(lastTwoBaqarah.arabicText);
+  });
+
+  it("keeps the selected Mushaf word's exact marks instead of the normalized glossary key", () => {
+    const page = JSON.parse(readFileSync("public/data/mushaf/295.json", "utf8"));
+    const canonical = page.find((ayah: { k: string }) => ayah.k === "18:17").w[11][3];
+    expect(canonical).toBe("تَّقْرِضُهُمْ");
+    const entry = getQuranWordMeaningEntry("18:17", canonical)!;
+    expect(entry.word).toBe(canonical);
+    expect(entry.explanationArabic).toBe("تَتْرُكُهم وتتجاوَزُهم.");
+    // Keep the source identity and source data unchanged for all-meanings views.
+    expect(getQuranWordMeanings(fridaySurah).find((item) => item.word === "تَقۡرِضُهُمۡ")?.explanationArabic).toBe(
+      entry.explanationArabic,
+    );
+  });
+
+  it("uses exact passage marks for a tapped flowing-text gloss without altering the passage or source", () => {
+    const source = getQuranWordMeanings(fridaySurah).find((item) => item.word === "تَقۡرِضُهُمۡ")!;
+    const text = "تَّقْرِضُهُمْ ﴿١٧﴾";
+    const segments = buildQuranTextSegments(text, [source]);
+    expect(segments.map((segment) => segment.text).join("")).toBe(text);
+    expect(segments.flatMap((segment) => segment.meanings ?? [])).toEqual([{ ...source, word: "تَّقْرِضُهُمْ" }]);
+    expect(source.word).toBe("تَقۡرِضُهُمۡ");
+  });
+
+  it("keeps different explanations for the repeated divorce phrases bound to their exact positions", () => {
+    expect(getQuranWordMeaningEntry("2:230", "طَلَّقَهَا", 2)?.explanationArabic).toBe("أي: الطَّلْقَةَ الثالثةَ.");
+    expect(getQuranWordMeaningEntry("2:230", "طَلَّقَهَا", 13)?.explanationArabic).toBe("أي: الزوجُ الثاني.");
+    const all = getAyahWordMeanings("2:230");
+    expect(all.filter((item) => item.word === "فَإِن طَلَّقَهَا")).toHaveLength(2);
+    expect(new Set(all.map((item) => item.id)).size).toBe(all.length);
+    expect(getQuranWordMeaningEntry("2:230", "different text", 2)).toBeUndefined();
+    expect(getQuranWordMeaningEntry("2:230", "فَإِن طَلَّقَهَا")).toBeUndefined();
+  });
+
+  it("does not confuse the two normalized bi-ma'ruf occurrences or guess without position", () => {
+    const entries = getAyahWordMeanings("65:2");
+    expect(getQuranWordMeaningEntry("65:2", "بِمَعْرُوفٍ", 5)?.explanationArabic).toBe(entries[2].explanationArabic);
+    expect(getQuranWordMeaningEntry("65:2", "بِمَعْرُوفٍۢ", 8)?.explanationArabic).toBe(entries[4].explanationArabic);
+    expect(entries[2].explanationArabic).not.toBe(entries[4].explanationArabic);
+  });
+
+  it("preserves exact canonical marks for every available tapped word across all 604 Mushaf pages", async () => {
+    const chapters = new Map<number, unknown>();
+    for (let surah = 1; surah <= 114; surah++) {
+      chapters.set(surah, JSON.parse(readFileSync(`public/data/word-meanings/${surah}.json`, "utf8")));
+    }
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => ({
+        ok: true,
+        json: async () => chapters.get(Number(/\/(\d+)\.json$/.exec(url)?.[1])),
+      })),
+    );
+    try {
+      await Promise.all([...chapters.keys()].map(loadSurahWordMeanings));
+      let matched = 0;
+      let repeated = 0;
+      for (let page = 1; page <= 604; page++) {
+        const ayahs = JSON.parse(readFileSync(`public/data/mushaf/${page}.json`, "utf8")) as Array<{
+          k: string;
+          w: Array<[number, number, number, string, string]>;
+        }>;
+        for (const ayah of ayahs) {
+          const definitions = new Set(getAyahWordMeanings(ayah.k).map((item) => item.explanationArabic));
+          for (const [position, , isEnd, text] of ayah.w) {
+            if (isEnd) continue;
+            const entry = getQuranWordMeaningEntry(ayah.k, text, position);
+            if (!entry) continue;
+            matched++;
+            expect(entry.word, `${ayah.k}:${position}`).toBe(text);
+            expect(definitions.has(entry.explanationArabic), `${ayah.k}:${position}`).toBe(true);
+            if (entry.id.includes(":occurrence:")) repeated++;
+          }
+        }
+      }
+      expect(matched).toBeGreaterThan(6000);
+      expect(repeated).toBe(20);
+      expect(getQuranWordMeaningEntry("65:2", "بِمَعْرُوفٍ")).toBeUndefined();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("loads the complete Mushaf chapter when only reviewed passages were bundled", async () => {

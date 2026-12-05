@@ -11,6 +11,7 @@ export interface QuranGlyphRendering {
   text: string;
   fontFamily: string;
   sourceOffsets?: number[];
+  verseEndGlyphs?: string[];
 }
 
 /** Image-only drawing data. The original text remains the export/copy payload. */
@@ -74,7 +75,15 @@ export async function prepareQuranGlyphs(
         ...Array.from({ length: code.length }, (_, i) => sourceOffsets[i === code.length - 1 ? end : start]!),
       );
     }
-    return { text: drawing, fontFamily: `"${getQcfFontFamily(range.page)}", "Amiri Quran", serif`, sourceOffsets };
+    return {
+      text: drawing,
+      fontFamily: `"${getQcfFontFamily(range.page)}", "Amiri Quran", serif`,
+      sourceOffsets,
+      verseEndGlyphs: selected
+        .flat()
+        .filter((word) => word.isEnd)
+        .map((word) => word.qcfCode!),
+    };
   } catch {
     return undefined;
   }

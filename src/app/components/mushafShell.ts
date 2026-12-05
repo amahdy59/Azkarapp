@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from "react";
 import type { MushafTheme, ThemeMode } from "../types";
+import { MUSHAF_RAIL_WIDTH } from "./mushafRailMetrics";
 
 /** The three standard visual themes cycled sequentially via reading shortcuts. */
 export const MUSHAF_THEME_CYCLE: readonly ThemeMode[] = ["light", "midnight", "dark"] as const;
@@ -34,7 +35,11 @@ export function getNextMushafTheme(
  * narrower than a single page is now, which trades legibility for novelty.
  */
 export function fitsTwoPages(width: number, height: number) {
-  const railWidth = fitsToolRail(width, height) ? (width < 1200 ? 60 : 72) : 0;
+  const railWidth = fitsToolRail(width, height)
+    ? width < 1200
+      ? MUSHAF_RAIL_WIDTH.compact
+      : MUSHAF_RAIL_WIDTH.regular
+    : 0;
   return width >= 1024 && (width - railWidth) / height >= 1.4;
 }
 
@@ -73,7 +78,9 @@ export function measureShell() {
   const spreadRoom = fitsTwoPages(width, height);
   // What one page actually gets: the viewport less whichever chrome is showing,
   // halved when two pages share the width.
-  const pageWidth = (width - (rail ? (width < 1200 ? 60 : 72) : 0)) / (spreadRoom ? 2 : 1);
+  const pageWidth =
+    (width - (rail ? (width < 1200 ? MUSHAF_RAIL_WIDTH.compact : MUSHAF_RAIL_WIDTH.regular) : 0)) /
+    (spreadRoom ? 2 : 1);
   const pageHeight = Math.max(1, height - (rail ? 0 : BARS_HEIGHT));
   return {
     spreadRoom,

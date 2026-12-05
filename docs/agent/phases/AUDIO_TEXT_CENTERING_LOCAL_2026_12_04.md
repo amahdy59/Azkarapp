@@ -1,0 +1,5 @@
+# Local expanded zikr centering — 4 December 2026
+
+The owner points to the local screenshot and requests middle/center alignment. This updates the prior top-led short-passage presentation: center fitting devotional passages horizontally and vertically within the reading viewport between the header and transport. Long/enlarged passages retain top-first native scroll access. Options remain overlays and do not reflow the reading canvas. Preserve canonical Quran layout, content, controller, saved state and the concurrent overlay repair. Keep all work local.
+
+Inspection finds that `.audio-expanded-text` already provides a flex-column scroll viewport and horizontal centering, but the passage's former auto margins were replaced by zero margins. Plan before editing: restore block auto margins for fitting ordinary passages with symmetric reading/passage padding; leave canonical Quran outside that selector; add actual geometry and first/last overflow-access checks, verify popup opening leaves the text in place, and capture actual centered screenshots in both languages. Run focused unit/browser/static/build checks and record remaining integrated-gate limits.

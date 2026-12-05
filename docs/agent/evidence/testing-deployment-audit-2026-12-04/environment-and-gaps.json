@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-04",
+  "scope": "Read-only audit of a concurrently changing local checkout; no dependency installation or full release validation",
+  "head": "494da587b33691beb3b79160d144ededcd331f85",
+  "packages": [
+    {
+      "name": "@playwright/test",
+      "declared": "^1.61.1",
+      "installed": "1.61.1",
+      "latest": "1.65.2",
+      "published": "2026-12-01T17:55:19.157Z",
+      "engines": {
+        "node": ">=20"
+      },
+      "reference": "https://www.npmjs.com/package/@playwright/test"
+    },
+    {
+      "name": "playwright",
+      "declared": "^1.61.1",
+      "installed": "1.61.1",
+      "latest": "1.65.2",
+      "published": "2026-12-01T17:53:45.463Z",
+      "engines": {
+        "node": ">=20"
+      },
+      "reference": "https://www.npmjs.com/package/playwright"
+    },
+    {
+      "name": "vitest",
+      "declared": "^4.1.9",
+      "installed": "4.1.9",
+      "latest": "5.1.2",
+      "published": "2026-11-25T11:52:10.118Z",
+      "engines": {
+        "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+      },
+      "reference": "https://www.npmjs.com/package/vitest"
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "declared": "4.1.9",
+      "installed": "4.1.9",
+      "latest": "5.1.2",
+      "published": "2026-11-25T11:50:54.136Z",
+      "engines": {},
+      "reference": "https://www.npmjs.com/package/@vitest/coverage-v8"
+    },
+    {
+      "name": "@axe-core/playwright",
+      "declared": "^4.12.1",
+      "installed": "4.12.1",
+      "latest": "4.14.1",
+      "published": "2026-11-24T15:59:38.852Z",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "reference": "https://www.npmjs.com/package/@axe-core/playwright"
+    },
+    {
+      "name": "@testing-library/react",
+      "declared": "^16.3.2",
+      "installed": "16.3.2",
+      "latest": "16.3.3",
+      "published": "2026-08-27T17:41:18.735Z",
+      "engines": {
+        "node": ">=18"
+      },
+      "reference": "https://www.npmjs.com/package/@testing-library/react"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "declared": "14.6.3",
+      "installed": "14.6.3",
+      "latest": "14.6.14",
+      "published": "2026-12-02T03:04:57.204Z",
+      "engines": {
+        "npm": ">=6",
+        "node": ">=12"
+      },
+      "reference": "https://www.npmjs.com/package/@testing-library/user-event"
+    },
+    {
+      "name": "typescript",
+      "declared": "5.9.3",
+      "installed": "5.9.3",
+      "latest": "7.0.2",
+      "published": "2026-07-08T15:55:18.431Z",
+      "engines": {
+        "node": ">=16.20.0"
+      },
+      "reference": "https://www.npmjs.com/package/typescript"
+    },
+    {
+      "name": "vite",
+      "declared": "6.3.5",
+      "installed": "6.3.5",
+      "latest": "8.4.1",
+      "published": "2026-12-02T03:26:07.850Z",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "reference": "https://www.npmjs.com/package/vite"
+    },
+    {
+      "name": "jsdom",
+      "declared": "^29.1.1",
+      "installed": "29.1.1",
+      "latest": "31.0.1",
+      "published": "2026-11-13T06:36:48.104Z",
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      },
+      "reference": "https://www.npmjs.com/package/jsdom"
+    },
+    {
+      "name": "pnpm",
+      "declared": "pnpm@11.19.0",
+      "installed": "11.19.0",
+      "latest": "12.26.0",
+      "published": "2026-12-02T00:39:58.908Z",
+      "engines": {
+        "node": ">=18"
+      },
+      "reference": "https://www.npmjs.com/package/pnpm"
+    }
+  ],
+  "inventory": {
+    "specFiles": 259,
+    "baselineCommit": "4b6203165d99dd07bd4929a50e7ccd720389e10f",
+    "baselineRun": 41335950799,
+    "baselineTests": 2675,
+    "baselineProjectFiles": 395
+  },
+  "featureSelection": {
+    "learningSelected": [
+      "books-audio-responsive.spec.ts",
+      "learning-library.spec.ts",
+      "learning-production.spec.ts",
+      "worship-learning.spec.ts"
+    ],
+    "learningMissing": [
+      "book-layout.spec.ts",
+      "book-navigation-targets.spec.ts",
+      "book-paged-view.spec.ts",
+      "book-reader-toolbar.spec.ts",
+      "book-reading-polish.spec.ts",
+      "book-reference-review.spec.ts",
+      "book-review-release.spec.ts",
+      "book-source-notes.spec.ts",
+      "book-source-order.spec.ts",
+      "books-worship-recommendations.spec.ts",
+      "overlay-book-options.spec.ts",
+      "reader-artwork-coverage.spec.ts",
+      "reader-artwork-curation.spec.ts",
+      "reader-artwork-part2.spec.ts",
+      "reader-artwork.spec.ts",
+      "umrah-full-reader.spec.ts",
+      "umrah-mobile-guide.spec.ts",
+      "umrah-reader-completion.spec.ts",
+      "wird-evidence-sharing.spec.ts",
+      "wird-remaining-source.spec.ts",
+      "wird-source-continuation.spec.ts",
+      "worship-curriculum.spec.ts",
+      "worship-instruction-first.spec.ts",
+      "worship-native-maps.spec.ts",
+      "worship-sticky-navigation.spec.ts"
+    ],
+    "knownFeatures": [
+      "learning",
+      "home",
+      "reminders",
+      "reader",
+      "quran",
+      "audio",
+      "progress",
+      "controls",
+      "settings",
+      "sharing",
+      "offline",
+      "persistence"
+    ]
+  }
+}

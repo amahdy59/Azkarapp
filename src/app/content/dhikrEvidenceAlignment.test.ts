@@ -8,6 +8,7 @@ import { getLocalizedZikrBenefit, getLocalizedSourceReference } from "./localize
 import { APPROVED_AUDIO_ASSIGNMENTS } from "../audio/audioAssignments";
 import { AUDIO_CATALOG } from "../audio/audioManifest";
 import review from "../../../docs/agent/evidence/dhikr-source-review-2026-11-24.json";
+import restoration from "../../../docs/audio/accepted-restoration-2026-12-04.json";
 
 const corpus = [...ALL_AZKAR, ...COMPREHENSIVE_DUAS, ...FRIDAY_KAHF];
 const byId = new Map(corpus.map((item) => [item.id, item]));
@@ -21,6 +22,13 @@ describe("source-specific dhikr evidence alignment", () => {
       const effective = Object.fromEntries(review.fields.map((key) => [key, item[key as keyof typeof item] ?? null]));
       effective.benefitArabic = getLocalizedZikrBenefit(item, "ar");
       effective.sourceReferenceArabic = getLocalizedSourceReference(item, "ar");
+      const restored = restoration.assignments[row.id as keyof typeof restoration.assignments];
+      if (restored) {
+        // Preserve November's full content digest, including its deliberate
+        // suspended mapping. December acceptance changes only that mapping.
+        expect(item.audioAssetId, row.id).toBe(restored);
+        effective.audioAssetId = null;
+      }
       expect(createHash("sha256").update(JSON.stringify(effective)).digest("hex"), row.id).toBe(row.sha256);
     }
     expect(review.masbaha.map((entry) => entry.id).sort()).toEqual(
@@ -79,11 +87,21 @@ describe("source-specific dhikr evidence alignment", () => {
       expect(current, id).not.toBe(previous);
       if (current) {
         expect(byId.get(id)!.audioAssetId).toBe(current);
-        expect(
-          AUDIO_CATALOG.assets[current]!.segments.every((segment) =>
-            segment.variants.every((variant) => variant.sourceId === "opendua-muhammad-jumah"),
-          ),
-        ).toBe(true);
+        const acceptedAssetId = restoration.assignments[id as keyof typeof restoration.assignments];
+        if (acceptedAssetId) {
+          expect(current, id).toBe(acceptedAssetId);
+          const accepted = restoration.assets[acceptedAssetId as keyof typeof restoration.assets];
+          expect(AUDIO_CATALOG.assets[current].canonicalArabicText).toBe(byId.get(id)!.arabicText);
+          expect(AUDIO_CATALOG.assets[current].segments[0].variants.map((variant) => variant.sha256)).toEqual(
+            accepted.segments[0].variants.map((variant) => variant.sha256),
+          );
+        } else {
+          expect(
+            AUDIO_CATALOG.assets[current]!.segments.every((segment) =>
+              segment.variants.every((variant) => variant.sourceId === "opendua-muhammad-jumah"),
+            ),
+          ).toBe(true);
+        }
       } else expect(byId.get(id)!.audioAssetId, id).toBeUndefined();
     }
     expect(byId.get("m-hm-93")!.audioAssetId).toBe("ap-tasbeeh-tawhid");

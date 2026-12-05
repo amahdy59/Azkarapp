@@ -1,0 +1,2958 @@
+{
+  "observedOn": "2026-12-04",
+  "bucket": "azkar-audio",
+  "prefixes": {
+    "azkar/": [
+      {
+        "key": "azkar/before_sleep/",
+        "size": 0
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/",
+        "size": 0
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-102.mp3",
+        "size": 762240
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-104.mp3",
+        "size": 259200
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-105.mp3",
+        "size": 216000
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-106-alhamdulillah.mp3",
+        "size": 501120
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-106-allahu-akbar.mp3",
+        "size": 427200
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-106-subhanallah.mp3",
+        "size": 449280
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-107.mp3",
+        "size": 2435520
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-108.mp3",
+        "size": 576960
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-109a.mp3",
+        "size": 1507200
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-110a.mp3",
+        "size": 21105600
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-110b.mp3",
+        "size": 17170560
+      },
+      {
+        "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-111.mp3",
+        "size": 1480320
+      },
+      {
+        "key": "azkar/before_sleep/v1/",
+        "size": 0
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-75a.wav",
+        "size": 7002476
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-76a.wav",
+        "size": 1744556
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-76b.wav",
+        "size": 2715884
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-76c.wav",
+        "size": 3555884
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-77e.wav",
+        "size": 5262764
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-78e.wav",
+        "size": 1236524
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-79.wav",
+        "size": 3615404
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-80e.wav",
+        "size": 2408876
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-81e.wav",
+        "size": 1677164
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-82.wav",
+        "size": 2747564
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-83.wav",
+        "size": 1108844
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-84.wav",
+        "size": 4106924
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-85.wav",
+        "size": 3247724
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-86.wav",
+        "size": 1340396
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-87.wav",
+        "size": 1236716
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-88.wav",
+        "size": 1568684
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-89e.wav",
+        "size": 2801324
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-90e.wav",
+        "size": 2530604
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-91.wav",
+        "size": 458924
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-92.wav",
+        "size": 1299884
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-96.wav",
+        "size": 501164
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-97.wav",
+        "size": 808364
+      },
+      {
+        "key": "azkar/evening/abdullah-muhammad/v1/e-hm-98.wav",
+        "size": 614444
+      }
+    ],
+    "quran/": [
+      {
+        "key": "quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+        "size": 273038727
+      },
+      {
+        "key": "quran/01-bakarah/",
+        "size": 0
+      },
+      {
+        "key": "quran/067/mp3quran-al-hussary/v1/067.mp3",
+        "size": 10795979
+      },
+      {
+        "key": "quran/067/mp3quran-al-minshawi/v1/067.mp3",
+        "size": 6673458
+      },
+      {
+        "key": "quran/067/mp3quran-yasser-al-dosari/v1/067.mp3",
+        "size": 6131875
+      },
+      {
+        "key": "quran/friday-kahf/muhammad-alshara/v1/friday-kahf.mp3",
+        "size": 77256100
+      },
+      {
+        "key": "quran/m-hm-75/abdullah-muhammad/v1/m-hm-75.mp3",
+        "size": 2920320
+      },
+      {
+        "key": "quran/m-hm-75/english-george/v1/m-hm-75.mp3",
+        "size": 491564
+      },
+      {
+        "key": "quran/m-hm-76a/abdullah-muhammad/v1/m-hm-76a.mp3",
+        "size": 730560
+      },
+      {
+        "key": "quran/m-hm-76a/english-george/v1/m-hm-76a.mp3",
+        "size": 158032
+      },
+      {
+        "key": "quran/m-hm-76b/abdullah-muhammad/v1/m-hm-76b.mp3",
+        "size": 1133760
+      },
+      {
+        "key": "quran/m-hm-76b/english-george/v1/m-hm-76b.mp3",
+        "size": 229921
+      },
+      {
+        "key": "quran/m-hm-76c/abdullah-muhammad/v1/m-hm-76c.mp3",
+        "size": 1484160
+      },
+      {
+        "key": "quran/m-hm-76c/english-george/v1/m-hm-76c.mp3",
+        "size": 228249
+      },
+      {
+        "key": "quran/m-hm-83/abdullah-muhammad/v1/m-hm-83.mp3",
+        "size": 465600
+      },
+      {
+        "key": "quran/mp3quran/112/r1/001.mp3",
+        "size": 840426
+      },
+      {
+        "key": "quran/mp3quran/112/r1/002.mp3",
+        "size": 131473974
+      },
+      {
+        "key": "quran/mp3quran/112/r1/003.mp3",
+        "size": 83325503
+      },
+      {
+        "key": "quran/mp3quran/112/r1/004.mp3",
+        "size": 82724895
+      },
+      {
+        "key": "quran/mp3quran/112/r1/005.mp3",
+        "size": 64577947
+      },
+      {
+        "key": "quran/mp3quran/112/r1/006.mp3",
+        "size": 64035432
+      },
+      {
+        "key": "quran/mp3quran/112/r1/007.mp3",
+        "size": 69929911
+      },
+      {
+        "key": "quran/mp3quran/112/r1/008.mp3",
+        "size": 28529382
+      },
+      {
+        "key": "quran/mp3quran/112/r1/010.mp3",
+        "size": 41665833
+      },
+      {
+        "key": "quran/mp3quran/112/r1/011.mp3",
+        "size": 46037684
+      },
+      {
+        "key": "quran/mp3quran/112/r1/012.mp3",
+        "size": 43226075
+      },
+      {
+        "key": "quran/mp3quran/112/r1/013.mp3",
+        "size": 18473700
+      },
+      {
+        "key": "quran/mp3quran/112/r1/014.mp3",
+        "size": 17897334
+      },
+      {
+        "key": "quran/mp3quran/112/r1/015.mp3",
+        "size": 13727773
+      },
+      {
+        "key": "quran/mp3quran/112/r1/016.mp3",
+        "size": 35682751
+      },
+      {
+        "key": "quran/mp3quran/112/r1/017.mp3",
+        "size": 30735368
+      },
+      {
+        "key": "quran/mp3quran/112/r1/018.mp3",
+        "size": 33646454
+      },
+      {
+        "key": "quran/mp3quran/112/r1/019.mp3",
+        "size": 20252532
+      },
+      {
+        "key": "quran/mp3quran/112/r1/020.mp3",
+        "size": 26035413
+      },
+      {
+        "key": "quran/mp3quran/112/r1/021.mp3",
+        "size": 27530463
+      },
+      {
+        "key": "quran/mp3quran/112/r1/022.mp3",
+        "size": 26544492
+      },
+      {
+        "key": "quran/mp3quran/112/r1/023.mp3",
+        "size": 22634074
+      },
+      {
+        "key": "quran/mp3quran/112/r1/024.mp3",
+        "size": 28033260
+      },
+      {
+        "key": "quran/mp3quran/112/r1/025.mp3",
+        "size": 17313449
+      },
+      {
+        "key": "quran/mp3quran/112/r1/026.mp3",
+        "size": 25874513
+      },
+      {
+        "key": "quran/mp3quran/112/r1/027.mp3",
+        "size": 23499241
+      },
+      {
+        "key": "quran/mp3quran/112/r1/028.mp3",
+        "size": 28401486
+      },
+      {
+        "key": "quran/mp3quran/112/r1/029.mp3",
+        "size": 19915667
+      },
+      {
+        "key": "quran/mp3quran/112/r1/030.mp3",
+        "size": 16540639
+      },
+      {
+        "key": "quran/mp3quran/112/r1/031.mp3",
+        "size": 10147533
+      },
+      {
+        "key": "quran/mp3quran/112/r1/032.mp3",
+        "size": 7180865
+      },
+      {
+        "key": "quran/mp3quran/112/r1/033.mp3",
+        "size": 26528193
+      },
+      {
+        "key": "quran/mp3quran/112/r1/034.mp3",
+        "size": 17280840
+      },
+      {
+        "key": "quran/mp3quran/112/r1/035.mp3",
+        "size": 16005229
+      },
+      {
+        "key": "quran/mp3quran/112/r1/036.mp3",
+        "size": 15251650
+      },
+      {
+        "key": "quran/mp3quran/112/r1/037.mp3",
+        "size": 20070308
+      },
+      {
+        "key": "quran/mp3quran/112/r1/038.mp3",
+        "size": 15996030
+      },
+      {
+        "key": "quran/mp3quran/112/r1/039.mp3",
+        "size": 24110299
+      },
+      {
+        "key": "quran/mp3quran/112/r1/040.mp3",
+        "size": 23012735
+      },
+      {
+        "key": "quran/mp3quran/112/r1/041.mp3",
+        "size": 15537539
+      },
+      {
+        "key": "quran/mp3quran/112/r1/042.mp3",
+        "size": 16217978
+      },
+      {
+        "key": "quran/mp3quran/112/r1/043.mp3",
+        "size": 16391015
+      },
+      {
+        "key": "quran/mp3quran/112/r1/044.mp3",
+        "size": 6905430
+      },
+      {
+        "key": "quran/mp3quran/112/r1/045.mp3",
+        "size": 9323325
+      },
+      {
+        "key": "quran/mp3quran/112/r1/046.mp3",
+        "size": 11563583
+      },
+      {
+        "key": "quran/mp3quran/112/r1/047.mp3",
+        "size": 10336037
+      },
+      {
+        "key": "quran/mp3quran/112/r1/048.mp3",
+        "size": 11577791
+      },
+      {
+        "key": "quran/mp3quran/112/r1/049.mp3",
+        "size": 7510218
+      },
+      {
+        "key": "quran/mp3quran/112/r1/050.mp3",
+        "size": 7139893
+      },
+      {
+        "key": "quran/mp3quran/112/r1/051.mp3",
+        "size": 7016191
+      },
+      {
+        "key": "quran/mp3quran/112/r1/053.mp3",
+        "size": 10005641
+      },
+      {
+        "key": "quran/mp3quran/112/r1/054.mp3",
+        "size": 7258591
+      },
+      {
+        "key": "quran/mp3quran/112/r1/055.mp3",
+        "size": 8522920
+      },
+      {
+        "key": "quran/mp3quran/112/r1/056.mp3",
+        "size": 10043875
+      },
+      {
+        "key": "quran/mp3quran/112/r1/057.mp3",
+        "size": 13671757
+      },
+      {
+        "key": "quran/mp3quran/112/r1/058.mp3",
+        "size": 9535235
+      },
+      {
+        "key": "quran/mp3quran/112/r1/059.mp3",
+        "size": 9143599
+      },
+      {
+        "key": "quran/mp3quran/112/r1/060.mp3",
+        "size": 7531958
+      },
+      {
+        "key": "quran/mp3quran/112/r1/061.mp3",
+        "size": 4259744
+      },
+      {
+        "key": "quran/mp3quran/112/r1/062.mp3",
+        "size": 3354868
+      },
+      {
+        "key": "quran/mp3quran/112/r1/063.mp3",
+        "size": 3651205
+      },
+      {
+        "key": "quran/mp3quran/112/r1/064.mp3",
+        "size": 4587432
+      },
+      {
+        "key": "quran/mp3quran/112/r1/065.mp3",
+        "size": 6005561
+      },
+      {
+        "key": "quran/mp3quran/112/r1/066.mp3",
+        "size": 5879758
+      },
+      {
+        "key": "quran/mp3quran/112/r1/067.mp3",
+        "size": 6673458
+      },
+      {
+        "key": "quran/mp3quran/112/r1/068.mp3",
+        "size": 6851929
+      },
+      {
+        "key": "quran/mp3quran/112/r1/069.mp3",
+        "size": 6305240
+      },
+      {
+        "key": "quran/mp3quran/112/r1/070.mp3",
+        "size": 5293781
+      },
+      {
+        "key": "quran/mp3quran/112/r1/071.mp3",
+        "size": 5323444
+      },
+      {
+        "key": "quran/mp3quran/112/r1/072.mp3",
+        "size": 6033145
+      },
+      {
+        "key": "quran/mp3quran/112/r1/073.mp3",
+        "size": 4355885
+      },
+      {
+        "key": "quran/mp3quran/112/r1/074.mp3",
+        "size": 6000140
+      },
+      {
+        "key": "quran/mp3quran/112/r1/075.mp3",
+        "size": 3773245
+      },
+      {
+        "key": "quran/mp3quran/112/r1/076.mp3",
+        "size": 6388412
+      },
+      {
+        "key": "quran/mp3quran/112/r1/077.mp3",
+        "size": 5058890
+      },
+      {
+        "key": "quran/mp3quran/112/r1/078.mp3",
+        "size": 5057630
+      },
+      {
+        "key": "quran/mp3quran/112/r1/079.mp3",
+        "size": 4757539
+      },
+      {
+        "key": "quran/mp3quran/112/r1/080.mp3",
+        "size": 3789120
+      },
+      {
+        "key": "quran/mp3quran/112/r1/081.mp3",
+        "size": 2649351
+      },
+      {
+        "key": "quran/mp3quran/112/r1/082.mp3",
+        "size": 2072152
+      },
+      {
+        "key": "quran/mp3quran/112/r1/083.mp3",
+        "size": 4553999
+      },
+      {
+        "key": "quran/mp3quran/112/r1/084.mp3",
+        "size": 2853319
+      },
+      {
+        "key": "quran/mp3quran/112/r1/085.mp3",
+        "size": 2878809
+      },
+      {
+        "key": "quran/mp3quran/112/r1/086.mp3",
+        "size": 1689715
+      },
+      {
+        "key": "quran/mp3quran/112/r1/087.mp3",
+        "size": 1868181
+      },
+      {
+        "key": "quran/mp3quran/112/r1/088.mp3",
+        "size": 2417390
+      },
+      {
+        "key": "quran/mp3quran/112/r1/089.mp3",
+        "size": 3654121
+      },
+      {
+        "key": "quran/mp3quran/112/r1/090.mp3",
+        "size": 2108092
+      },
+      {
+        "key": "quran/mp3quran/112/r1/091.mp3",
+        "size": 1594840
+      },
+      {
+        "key": "quran/mp3quran/112/r1/092.mp3",
+        "size": 2060443
+      },
+      {
+        "key": "quran/mp3quran/112/r1/093.mp3",
+        "size": 1127976
+      },
+      {
+        "key": "quran/mp3quran/112/r1/094.mp3",
+        "size": 720470
+      },
+      {
+        "key": "quran/mp3quran/112/r1/095.mp3",
+        "size": 912307
+      },
+      {
+        "key": "quran/mp3quran/112/r1/096.mp3",
+        "size": 1808415
+      },
+      {
+        "key": "quran/mp3quran/112/r1/097.mp3",
+        "size": 790683
+      },
+      {
+        "key": "quran/mp3quran/112/r1/098.mp3",
+        "size": 2475902
+      },
+      {
+        "key": "quran/mp3quran/112/r1/099.mp3",
+        "size": 1008865
+      },
+      {
+        "key": "quran/mp3quran/112/r1/100.mp3",
+        "size": 1070721
+      },
+      {
+        "key": "quran/mp3quran/112/r1/101.mp3",
+        "size": 1022238
+      },
+      {
+        "key": "quran/mp3quran/112/r1/102.mp3",
+        "size": 807409
+      },
+      {
+        "key": "quran/mp3quran/112/r1/103.mp3",
+        "size": 447538
+      },
+      {
+        "key": "quran/mp3quran/112/r1/104.mp3",
+        "size": 909807
+      },
+      {
+        "key": "quran/mp3quran/112/r1/105.mp3",
+        "size": 615138
+      },
+      {
+        "key": "quran/mp3quran/112/r1/106.mp3",
+        "size": 551192
+      },
+      {
+        "key": "quran/mp3quran/112/r1/107.mp3",
+        "size": 682851
+      },
+      {
+        "key": "quran/mp3quran/112/r1/108.mp3",
+        "size": 350160
+      },
+      {
+        "key": "quran/mp3quran/112/r1/109.mp3",
+        "size": 742205
+      },
+      {
+        "key": "quran/mp3quran/112/r1/110.mp3",
+        "size": 541997
+      },
+      {
+        "key": "quran/mp3quran/112/r1/111.mp3",
+        "size": 587139
+      },
+      {
+        "key": "quran/mp3quran/112/r1/112.mp3",
+        "size": 311705
+      },
+      {
+        "key": "quran/mp3quran/112/r1/113.mp3",
+        "size": 488500
+      },
+      {
+        "key": "quran/mp3quran/112/r1/114.mp3",
+        "size": 624333
+      },
+      {
+        "key": "quran/mp3quran/118/r1/002.mp3",
+        "size": 191343486
+      },
+      {
+        "key": "quran/mp3quran/118/r1/003.mp3",
+        "size": 110238502
+      },
+      {
+        "key": "quran/mp3quran/118/r1/004.mp3",
+        "size": 110449989
+      },
+      {
+        "key": "quran/mp3quran/118/r1/005.mp3",
+        "size": 88944322
+      },
+      {
+        "key": "quran/mp3quran/118/r1/006.mp3",
+        "size": 100446136
+      },
+      {
+        "key": "quran/mp3quran/118/r1/007.mp3",
+        "size": 103644778
+      },
+      {
+        "key": "quran/mp3quran/118/r1/008.mp3",
+        "size": 40040585
+      },
+      {
+        "key": "quran/mp3quran/118/r1/009.mp3",
+        "size": 82992581
+      },
+      {
+        "key": "quran/mp3quran/118/r1/010.mp3",
+        "size": 57096240
+      },
+      {
+        "key": "quran/mp3quran/118/r1/011.mp3",
+        "size": 52869834
+      },
+      {
+        "key": "quran/mp3quran/118/r1/012.mp3",
+        "size": 54904462
+      },
+      {
+        "key": "quran/mp3quran/118/r1/013.mp3",
+        "size": 26161831
+      },
+      {
+        "key": "quran/mp3quran/118/r1/014.mp3",
+        "size": 26516678
+      },
+      {
+        "key": "quran/mp3quran/118/r1/015.mp3",
+        "size": 21807114
+      },
+      {
+        "key": "quran/mp3quran/118/r1/016.mp3",
+        "size": 55998265
+      },
+      {
+        "key": "quran/mp3quran/118/r1/017.mp3",
+        "size": 48360479
+      },
+      {
+        "key": "quran/mp3quran/118/r1/018.mp3",
+        "size": 45935480
+      },
+      {
+        "key": "quran/mp3quran/118/r1/019.mp3",
+        "size": 23789492
+      },
+      {
+        "key": "quran/mp3quran/118/r1/020.mp3",
+        "size": 36903378
+      },
+      {
+        "key": "quran/mp3quran/118/r1/022.mp3",
+        "size": 40564704
+      },
+      {
+        "key": "quran/mp3quran/118/r1/023.mp3",
+        "size": 34081329
+      },
+      {
+        "key": "quran/mp3quran/118/r1/024.mp3",
+        "size": 42893153
+      },
+      {
+        "key": "quran/mp3quran/118/r1/025.mp3",
+        "size": 28169711
+      },
+      {
+        "key": "quran/mp3quran/118/r1/026.mp3",
+        "size": 47661243
+      },
+      {
+        "key": "quran/mp3quran/118/r1/027.mp3",
+        "size": 41008159
+      },
+      {
+        "key": "quran/mp3quran/118/r1/028.mp3",
+        "size": 50449859
+      },
+      {
+        "key": "quran/mp3quran/118/r1/029.mp3",
+        "size": 32734665
+      },
+      {
+        "key": "quran/mp3quran/118/r1/030.mp3",
+        "size": 27651437
+      },
+      {
+        "key": "quran/mp3quran/118/r1/031.mp3",
+        "size": 18462183
+      },
+      {
+        "key": "quran/mp3quran/118/r1/032.mp3",
+        "size": 13254837
+      },
+      {
+        "key": "quran/mp3quran/118/r1/033.mp3",
+        "size": 38910842
+      },
+      {
+        "key": "quran/mp3quran/118/r1/034.mp3",
+        "size": 23646548
+      },
+      {
+        "key": "quran/mp3quran/118/r1/035.mp3",
+        "size": 22874160
+      },
+      {
+        "key": "quran/mp3quran/118/r1/036.mp3",
+        "size": 22915958
+      },
+      {
+        "key": "quran/mp3quran/118/r1/037.mp3",
+        "size": 33069864
+      },
+      {
+        "key": "quran/mp3quran/118/r1/038.mp3",
+        "size": 24343700
+      },
+      {
+        "key": "quran/mp3quran/118/r1/039.mp3",
+        "size": 37183834
+      },
+      {
+        "key": "quran/mp3quran/118/r1/040.mp3",
+        "size": 37586743
+      },
+      {
+        "key": "quran/mp3quran/118/r1/041.mp3",
+        "size": 23868073
+      },
+      {
+        "key": "quran/mp3quran/118/r1/042.mp3",
+        "size": 27488855
+      },
+      {
+        "key": "quran/mp3quran/118/r1/043.mp3",
+        "size": 30033393
+      },
+      {
+        "key": "quran/mp3quran/118/r1/044.mp3",
+        "size": 13466742
+      },
+      {
+        "key": "quran/mp3quran/118/r1/045.mp3",
+        "size": 17183655
+      },
+      {
+        "key": "quran/mp3quran/118/r1/046.mp3",
+        "size": 18493536
+      },
+      {
+        "key": "quran/mp3quran/118/r1/047.mp3",
+        "size": 17497121
+      },
+      {
+        "key": "quran/mp3quran/118/r1/048.mp3",
+        "size": 16448041
+      },
+      {
+        "key": "quran/mp3quran/118/r1/049.mp3",
+        "size": 12482869
+      },
+      {
+        "key": "quran/mp3quran/118/r1/050.mp3",
+        "size": 12682221
+      },
+      {
+        "key": "quran/mp3quran/118/r1/051.mp3",
+        "size": 11025027
+      },
+      {
+        "key": "quran/mp3quran/118/r1/052.mp3",
+        "size": 9592255
+      },
+      {
+        "key": "quran/mp3quran/118/r1/053.mp3",
+        "size": 10999525
+      },
+      {
+        "key": "quran/mp3quran/118/r1/054.mp3",
+        "size": 11738061
+      },
+      {
+        "key": "quran/mp3quran/118/r1/055.mp3",
+        "size": 16500290
+      },
+      {
+        "key": "quran/mp3quran/118/r1/056.mp3",
+        "size": 15954855
+      },
+      {
+        "key": "quran/mp3quran/118/r1/057.mp3",
+        "size": 17768794
+      },
+      {
+        "key": "quran/mp3quran/118/r1/058.mp3",
+        "size": 16023823
+      },
+      {
+        "key": "quran/mp3quran/118/r1/059.mp3",
+        "size": 13495580
+      },
+      {
+        "key": "quran/mp3quran/118/r1/060.mp3",
+        "size": 9720164
+      },
+      {
+        "key": "quran/mp3quran/118/r1/061.mp3",
+        "size": 6787333
+      },
+      {
+        "key": "quran/mp3quran/118/r1/062.mp3",
+        "size": 5278088
+      },
+      {
+        "key": "quran/mp3quran/118/r1/063.mp3",
+        "size": 6271999
+      },
+      {
+        "key": "quran/mp3quran/118/r1/064.mp3",
+        "size": 8133169
+      },
+      {
+        "key": "quran/mp3quran/118/r1/065.mp3",
+        "size": 8710783
+      },
+      {
+        "key": "quran/mp3quran/118/r1/066.mp3",
+        "size": 9289658
+      },
+      {
+        "key": "quran/mp3quran/118/r1/067.mp3",
+        "size": 10795979
+      },
+      {
+        "key": "quran/mp3quran/118/r1/068.mp3",
+        "size": 10910084
+      },
+      {
+        "key": "quran/mp3quran/118/r1/069.mp3",
+        "size": 7698906
+      },
+      {
+        "key": "quran/mp3quran/118/r1/070.mp3",
+        "size": 6962464
+      },
+      {
+        "key": "quran/mp3quran/118/r1/071.mp3",
+        "size": 6740097
+      },
+      {
+        "key": "quran/mp3quran/118/r1/072.mp3",
+        "size": 8259385
+      },
+      {
+        "key": "quran/mp3quran/118/r1/073.mp3",
+        "size": 6172525
+      },
+      {
+        "key": "quran/mp3quran/118/r1/074.mp3",
+        "size": 7125058
+      },
+      {
+        "key": "quran/mp3quran/118/r1/075.mp3",
+        "size": 4881863
+      },
+      {
+        "key": "quran/mp3quran/118/r1/076.mp3",
+        "size": 8429914
+      },
+      {
+        "key": "quran/mp3quran/118/r1/077.mp3",
+        "size": 7177297
+      },
+      {
+        "key": "quran/mp3quran/118/r1/078.mp3",
+        "size": 6496017
+      },
+      {
+        "key": "quran/mp3quran/118/r1/079.mp3",
+        "size": 6442940
+      },
+      {
+        "key": "quran/mp3quran/118/r1/080.mp3",
+        "size": 4555429
+      },
+      {
+        "key": "quran/mp3quran/118/r1/081.mp3",
+        "size": 3464143
+      },
+      {
+        "key": "quran/mp3quran/118/r1/082.mp3",
+        "size": 2907424
+      },
+      {
+        "key": "quran/mp3quran/118/r1/083.mp3",
+        "size": 6541167
+      },
+      {
+        "key": "quran/mp3quran/118/r1/084.mp3",
+        "size": 3783468
+      },
+      {
+        "key": "quran/mp3quran/118/r1/085.mp3",
+        "size": 3890878
+      },
+      {
+        "key": "quran/mp3quran/118/r1/086.mp3",
+        "size": 2223638
+      },
+      {
+        "key": "quran/mp3quran/118/r1/087.mp3",
+        "size": 2623205
+      },
+      {
+        "key": "quran/mp3quran/118/r1/088.mp3",
+        "size": 3546487
+      },
+      {
+        "key": "quran/mp3quran/118/r1/089.mp3",
+        "size": 5219568
+      },
+      {
+        "key": "quran/mp3quran/118/r1/090.mp3",
+        "size": 2947544
+      },
+      {
+        "key": "quran/mp3quran/118/r1/091.mp3",
+        "size": 2048098
+      },
+      {
+        "key": "quran/mp3quran/118/r1/092.mp3",
+        "size": 2687989
+      },
+      {
+        "key": "quran/mp3quran/118/r1/093.mp3",
+        "size": 1534422
+      },
+      {
+        "key": "quran/mp3quran/118/r1/094.mp3",
+        "size": 1034547
+      },
+      {
+        "key": "quran/mp3quran/118/r1/095.mp3",
+        "size": 1372252
+      },
+      {
+        "key": "quran/mp3quran/118/r1/096.mp3",
+        "size": 2526659
+      },
+      {
+        "key": "quran/mp3quran/118/r1/097.mp3",
+        "size": 1094729
+      },
+      {
+        "key": "quran/mp3quran/118/r1/098.mp3",
+        "size": 3031142
+      },
+      {
+        "key": "quran/mp3quran/118/r1/099.mp3",
+        "size": 1454182
+      },
+      {
+        "key": "quran/mp3quran/118/r1/100.mp3",
+        "size": 1539861
+      },
+      {
+        "key": "quran/mp3quran/118/r1/101.mp3",
+        "size": 1465882
+      },
+      {
+        "key": "quran/mp3quran/118/r1/102.mp3",
+        "size": 1199644
+      },
+      {
+        "key": "quran/mp3quran/118/r1/103.mp3",
+        "size": 660469
+      },
+      {
+        "key": "quran/mp3quran/118/r1/104.mp3",
+        "size": 1282816
+      },
+      {
+        "key": "quran/mp3quran/118/r1/105.mp3",
+        "size": 954292
+      },
+      {
+        "key": "quran/mp3quran/118/r1/106.mp3",
+        "size": 828907
+      },
+      {
+        "key": "quran/mp3quran/118/r1/107.mp3",
+        "size": 1115629
+      },
+      {
+        "key": "quran/mp3quran/118/r1/108.mp3",
+        "size": 546372
+      },
+      {
+        "key": "quran/mp3quran/118/r1/109.mp3",
+        "size": 1067985
+      },
+      {
+        "key": "quran/mp3quran/118/r1/110.mp3",
+        "size": 809263
+      },
+      {
+        "key": "quran/mp3quran/118/r1/111.mp3",
+        "size": 894528
+      },
+      {
+        "key": "quran/mp3quran/118/r1/112.mp3",
+        "size": 581061
+      },
+      {
+        "key": "quran/mp3quran/118/r1/113.mp3",
+        "size": 796726
+      },
+      {
+        "key": "quran/mp3quran/118/r1/114.mp3",
+        "size": 934230
+      },
+      {
+        "key": "quran/mp3quran/92/r1/001.mp3",
+        "size": 774896
+      },
+      {
+        "key": "quran/mp3quran/92/r1/002.mp3",
+        "size": 115965282
+      },
+      {
+        "key": "quran/mp3quran/92/r1/003.mp3",
+        "size": 69994368
+      },
+      {
+        "key": "quran/mp3quran/92/r1/004.mp3",
+        "size": 15037694
+      },
+      {
+        "key": "quran/mp3quran/92/r1/005.mp3",
+        "size": 54726739
+      },
+      {
+        "key": "quran/mp3quran/92/r1/006.mp3",
+        "size": 57970100
+      },
+      {
+        "key": "quran/mp3quran/92/r1/007.mp3",
+        "size": 68172066
+      },
+      {
+        "key": "quran/mp3quran/92/r1/008.mp3",
+        "size": 31253149
+      },
+      {
+        "key": "quran/mp3quran/92/r1/009.mp3",
+        "size": 49953644
+      },
+      {
+        "key": "quran/mp3quran/92/r1/010.mp3",
+        "size": 34865731
+      },
+      {
+        "key": "quran/mp3quran/92/r1/011.mp3",
+        "size": 37805237
+      },
+      {
+        "key": "quran/mp3quran/92/r1/012.mp3",
+        "size": 34117584
+      },
+      {
+        "key": "quran/mp3quran/92/r1/013.mp3",
+        "size": 15491653
+      },
+      {
+        "key": "quran/mp3quran/92/r1/014.mp3",
+        "size": 17369544
+      },
+      {
+        "key": "quran/mp3quran/92/r1/015.mp3",
+        "size": 13077521
+      },
+      {
+        "key": "quran/mp3quran/92/r1/016.mp3",
+        "size": 33612692
+      },
+      {
+        "key": "quran/mp3quran/92/r1/017.mp3",
+        "size": 28832075
+      },
+      {
+        "key": "quran/mp3quran/92/r1/018.mp3",
+        "size": 27902951
+      },
+      {
+        "key": "quran/mp3quran/92/r1/019.mp3",
+        "size": 18222180
+      },
+      {
+        "key": "quran/mp3quran/92/r1/020.mp3",
+        "size": 23291699
+      },
+      {
+        "key": "quran/mp3quran/92/r1/021.mp3",
+        "size": 22697273
+      },
+      {
+        "key": "quran/mp3quran/92/r1/022.mp3",
+        "size": 23438729
+      },
+      {
+        "key": "quran/mp3quran/92/r1/023.mp3",
+        "size": 20097568
+      },
+      {
+        "key": "quran/mp3quran/92/r1/024.mp3",
+        "size": 25006075
+      },
+      {
+        "key": "quran/mp3quran/92/r1/025.mp3",
+        "size": 16688272
+      },
+      {
+        "key": "quran/mp3quran/92/r1/026.mp3",
+        "size": 24725213
+      },
+      {
+        "key": "quran/mp3quran/92/r1/027.mp3",
+        "size": 22334899
+      },
+      {
+        "key": "quran/mp3quran/92/r1/028.mp3",
+        "size": 25647227
+      },
+      {
+        "key": "quran/mp3quran/92/r1/029.mp3",
+        "size": 18826972
+      },
+      {
+        "key": "quran/mp3quran/92/r1/030.mp3",
+        "size": 15321543
+      },
+      {
+        "key": "quran/mp3quran/92/r1/031.mp3",
+        "size": 9871773
+      },
+      {
+        "key": "quran/mp3quran/92/r1/032.mp3",
+        "size": 7921996
+      },
+      {
+        "key": "quran/mp3quran/92/r1/033.mp3",
+        "size": 24446011
+      },
+      {
+        "key": "quran/mp3quran/92/r1/034.mp3",
+        "size": 16766009
+      },
+      {
+        "key": "quran/mp3quran/92/r1/035.mp3",
+        "size": 15822257
+      },
+      {
+        "key": "quran/mp3quran/92/r1/036.mp3",
+        "size": 14662002
+      },
+      {
+        "key": "quran/mp3quran/92/r1/037.mp3",
+        "size": 16395283
+      },
+      {
+        "key": "quran/mp3quran/92/r1/038.mp3",
+        "size": 13594951
+      },
+      {
+        "key": "quran/mp3quran/92/r1/039.mp3",
+        "size": 22162359
+      },
+      {
+        "key": "quran/mp3quran/92/r1/040.mp3",
+        "size": 23020769
+      },
+      {
+        "key": "quran/mp3quran/92/r1/041.mp3",
+        "size": 15298139
+      },
+      {
+        "key": "quran/mp3quran/92/r1/042.mp3",
+        "size": 15571486
+      },
+      {
+        "key": "quran/mp3quran/92/r1/043.mp3",
+        "size": 15776287
+      },
+      {
+        "key": "quran/mp3quran/92/r1/044.mp3",
+        "size": 6830705
+      },
+      {
+        "key": "quran/mp3quran/92/r1/045.mp3",
+        "size": 9868433
+      },
+      {
+        "key": "quran/mp3quran/92/r1/046.mp3",
+        "size": 12084869
+      },
+      {
+        "key": "quran/mp3quran/92/r1/047.mp3",
+        "size": 10697245
+      },
+      {
+        "key": "quran/mp3quran/92/r1/048.mp3",
+        "size": 10499549
+      },
+      {
+        "key": "quran/mp3quran/92/r1/049.mp3",
+        "size": 5167556
+      },
+      {
+        "key": "quran/mp3quran/92/r1/050.mp3",
+        "size": 7745714
+      },
+      {
+        "key": "quran/mp3quran/92/r1/051.mp3",
+        "size": 6569482
+      },
+      {
+        "key": "quran/mp3quran/92/r1/052.mp3",
+        "size": 5774937
+      },
+      {
+        "key": "quran/mp3quran/92/r1/053.mp3",
+        "size": 6191644
+      },
+      {
+        "key": "quran/mp3quran/92/r1/054.mp3",
+        "size": 6451197
+      },
+      {
+        "key": "quran/mp3quran/92/r1/055.mp3",
+        "size": 8487077
+      },
+      {
+        "key": "quran/mp3quran/92/r1/056.mp3",
+        "size": 8528456
+      },
+      {
+        "key": "quran/mp3quran/92/r1/057.mp3",
+        "size": 11567018
+      },
+      {
+        "key": "quran/mp3quran/92/r1/058.mp3",
+        "size": 8675998
+      },
+      {
+        "key": "quran/mp3quran/92/r1/059.mp3",
+        "size": 9009943
+      },
+      {
+        "key": "quran/mp3quran/92/r1/060.mp3",
+        "size": 6934363
+      },
+      {
+        "key": "quran/mp3quran/92/r1/061.mp3",
+        "size": 4064649
+      },
+      {
+        "key": "quran/mp3quran/92/r1/062.mp3",
+        "size": 3151829
+      },
+      {
+        "key": "quran/mp3quran/92/r1/063.mp3",
+        "size": 3385889
+      },
+      {
+        "key": "quran/mp3quran/92/r1/064.mp3",
+        "size": 4717923
+      },
+      {
+        "key": "quran/mp3quran/92/r1/065.mp3",
+        "size": 5602740
+      },
+      {
+        "key": "quran/mp3quran/92/r1/066.mp3",
+        "size": 4918960
+      },
+      {
+        "key": "quran/mp3quran/92/r1/067.mp3",
+        "size": 6131875
+      },
+      {
+        "key": "quran/mp3quran/92/r1/068.mp3",
+        "size": 5458126
+      },
+      {
+        "key": "quran/mp3quran/92/r1/069.mp3",
+        "size": 6637608
+      },
+      {
+        "key": "quran/mp3quran/92/r1/070.mp3",
+        "size": 4735477
+      },
+      {
+        "key": "quran/mp3quran/92/r1/071.mp3",
+        "size": 4254400
+      },
+      {
+        "key": "quran/mp3quran/92/r1/072.mp3",
+        "size": 4829933
+      },
+      {
+        "key": "quran/mp3quran/92/r1/073.mp3",
+        "size": 3596958
+      },
+      {
+        "key": "quran/mp3quran/92/r1/074.mp3",
+        "size": 4639768
+      },
+      {
+        "key": "quran/mp3quran/92/r1/075.mp3",
+        "size": 3186520
+      },
+      {
+        "key": "quran/mp3quran/92/r1/076.mp3",
+        "size": 5508699
+      },
+      {
+        "key": "quran/mp3quran/92/r1/077.mp3",
+        "size": 3839373
+      },
+      {
+        "key": "quran/mp3quran/92/r1/078.mp3",
+        "size": 4085130
+      },
+      {
+        "key": "quran/mp3quran/92/r1/079.mp3",
+        "size": 3546383
+      },
+      {
+        "key": "quran/mp3quran/92/r1/080.mp3",
+        "size": 2940338
+      },
+      {
+        "key": "quran/mp3quran/92/r1/081.mp3",
+        "size": 1989484
+      },
+      {
+        "key": "quran/mp3quran/92/r1/082.mp3",
+        "size": 2030863
+      },
+      {
+        "key": "quran/mp3quran/92/r1/083.mp3",
+        "size": 3131770
+      },
+      {
+        "key": "quran/mp3quran/92/r1/084.mp3",
+        "size": 1910492
+      },
+      {
+        "key": "quran/mp3quran/92/r1/085.mp3",
+        "size": 2036712
+      },
+      {
+        "key": "quran/mp3quran/92/r1/086.mp3",
+        "size": 1137682
+      },
+      {
+        "key": "quran/mp3quran/92/r1/087.mp3",
+        "size": 1235901
+      },
+      {
+        "key": "quran/mp3quran/92/r1/088.mp3",
+        "size": 1710290
+      },
+      {
+        "key": "quran/mp3quran/92/r1/089.mp3",
+        "size": 2729688
+      },
+      {
+        "key": "quran/mp3quran/92/r1/090.mp3",
+        "size": 1418133
+      },
+      {
+        "key": "quran/mp3quran/92/r1/091.mp3",
+        "size": 969246
+      },
+      {
+        "key": "quran/mp3quran/92/r1/092.mp3",
+        "size": 1422311
+      },
+      {
+        "key": "quran/mp3quran/92/r1/093.mp3",
+        "size": 759846
+      },
+      {
+        "key": "quran/mp3quran/92/r1/094.mp3",
+        "size": 434676
+      },
+      {
+        "key": "quran/mp3quran/92/r1/095.mp3",
+        "size": 590989
+      },
+      {
+        "key": "quran/mp3quran/92/r1/096.mp3",
+        "size": 1118038
+      },
+      {
+        "key": "quran/mp3quran/92/r1/097.mp3",
+        "size": 774893
+      },
+      {
+        "key": "quran/mp3quran/92/r1/098.mp3",
+        "size": 1951452
+      },
+      {
+        "key": "quran/mp3quran/92/r1/099.mp3",
+        "size": 914495
+      },
+      {
+        "key": "quran/mp3quran/92/r1/100.mp3",
+        "size": 779493
+      },
+      {
+        "key": "quran/mp3quran/92/r1/101.mp3",
+        "size": 794540
+      },
+      {
+        "key": "quran/mp3quran/92/r1/102.mp3",
+        "size": 677512
+      },
+      {
+        "key": "quran/mp3quran/92/r1/103.mp3",
+        "size": 280447
+      },
+      {
+        "key": "quran/mp3quran/92/r1/104.mp3",
+        "size": 669988
+      },
+      {
+        "key": "quran/mp3quran/92/r1/105.mp3",
+        "size": 397056
+      },
+      {
+        "key": "quran/mp3quran/92/r1/106.mp3",
+        "size": 329766
+      },
+      {
+        "key": "quran/mp3quran/92/r1/107.mp3",
+        "size": 433003
+      },
+      {
+        "key": "quran/mp3quran/92/r1/108.mp3",
+        "size": 208561
+      },
+      {
+        "key": "quran/mp3quran/92/r1/109.mp3",
+        "size": 576783
+      },
+      {
+        "key": "quran/mp3quran/92/r1/110.mp3",
+        "size": 330184
+      },
+      {
+        "key": "quran/mp3quran/92/r1/111.mp3",
+        "size": 395805
+      },
+      {
+        "key": "quran/mp3quran/92/r1/112.mp3",
+        "size": 189334
+      },
+      {
+        "key": "quran/mp3quran/92/r1/113.mp3",
+        "size": 338962
+      },
+      {
+        "key": "quran/mp3quran/92/r1/114.mp3",
+        "size": 578451
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/00558798b39d0daa7b946e1649a227922f8d7bd623d00105bc9fcc896547249b.mp3",
+        "size": 1008323
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/033edf24bea0eeb5d7bf525f28367c60f491895c3ea1362735272e3ec668c70b.mp3",
+        "size": 704485
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/05fecf6e334919085cb98d935dde7b6c7b93cecd7db381e35980b35be4846d9f.mp3",
+        "size": 5279071
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/0722110adf343d76d8892681213fd60de0a48f6c3a265dd66694b2c48664aaa2.mp3",
+        "size": 12759973
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/0971f00a819116bfd059e598f88e369462066ec8e2262124e76ff734a79cd7cb.mp3",
+        "size": 9824383
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/0a0469f09bf4a7c58f506b505972e57a8286f52420efc397f9025816dfe372d4.mp3",
+        "size": 4995397
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/0ab8d93866b9e15d1dbea91f8a95df47cd5b3fa4018994f168e45e8fc48efc33.mp3",
+        "size": 18016925
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/0bbdb419f9a90c19123160619dda86e93069e2399431dad64c9122a7f19eee63.mp3",
+        "size": 3640451
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/0f91bb278f7b6e78ec5d978b6d3c57424f508af5e6a87bdd4832906254c42550.mp3",
+        "size": 389601
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/1013868b0a18707f8a7a37af5786cb98859a57bd8f000e239abe14c45837ef87.mp3",
+        "size": 14449126
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/103a3e4517066692bf571a2af469fa6f063e4817f1be1bd64d5bced2890c7488.mp3",
+        "size": 5176823
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/131c09e6db57d2df9d6d43b9839e84938a6ee38752a807ab7adef3a909f66370.mp3",
+        "size": 1384159
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/13913bd374c2d0dd8268ee4f8f954ffe7b5c49ec3c6be9f40210ecbeabfaf9af.mp3",
+        "size": 19912265
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/15246c72c8918a11187f9d0079f995b73c8661410342f1b76121c141d6fdef58.mp3",
+        "size": 3153543
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/15c427f738ea994ae54085c9944c8897d48248f6a251622a5b4ab658bb44141c.mp3",
+        "size": 4822015
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/18de44e8fb0f7a66d34d317fd268f116dda0ebdd26cd88258c86a5528af9c3a1.mp3",
+        "size": 503167
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/19139044a3ca543a1051e40cbfef3a43d283b1c1226754dc9bf6cfdfe8c47cf4.mp3",
+        "size": 25249083
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/1a36a9f95895adf09a1af30bee0f4216efbab9542489f8e7fa120a3042b7a8b3.mp3",
+        "size": 408227
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/1caccbf0b47d4e0d1f816f828304f74711b5e14bfc3bba132ff7b6c96a8778cc.mp3",
+        "size": 7335017
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/1d3e1c4f78f73bdda01369b21bc4253aec67cef248b512806d3c4c1d012901f7.mp3",
+        "size": 95427205
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/1f80484be00b95874caa69910376d666669a9617230bf6b2e79db1ca560e66c8.mp3",
+        "size": 14209571
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/20be68521258561265a3ed5498fbedb0c63e3854cedac1c5ec6e7e291423bdd8.mp3",
+        "size": 19841313
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/240a157011b141121f506388b06499566c3ef5bd893332a22f79669bc1c809fb.mp3",
+        "size": 46368901
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/24867fa1397ee986f608b6eb4f348ee81d25c0393413cd3b0ee22a0cd4a2fb16.mp3",
+        "size": 7235457
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/2bc5fac013f30044b0622ef51bcceae2a39509da26038d20a651aa8d72aadf27.mp3",
+        "size": 1235941
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/2f0af3f39341b8a43f632cbe170bbe244e895321ab49fc87a06b71ca646a45a7.mp3",
+        "size": 377793
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/2fb83c8b40419e2a0b6e6719bf447ad3ff621b616df891060ec2644ae087a015.mp3",
+        "size": 3801357
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/312a9cfbbb31221ccfec61c19d76df4f4785b58be067a4d1d7a7fd05a5a430f8.mp3",
+        "size": 744037
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/319b9924245e32897395ff64b3c494636e4c1d2af377d5828adf46590d7df320.mp3",
+        "size": 8294529
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/32cb26feff15ccd7ac9318b5ffcedcbd1dbeb0cdd89b2c82f2c5d94d10ac0e71.mp3",
+        "size": 2817349
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/36597f2de529581842ee0e23427db2732e7dcd41ee51c7be097123d4b775080a.mp3",
+        "size": 768895
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/384129f4e465512b1ae5346cdcfb8ac08d96463b34e38f77061baaa7d50da9d4.mp3",
+        "size": 10489079
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/38901c046bbeed3d940ea15dae5ca782dee83f0bfcd08c43274f78d02f37194d.mp3",
+        "size": 3224487
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/38fc692aec1e1dd4fecc8a74be0590c9b908ad011fe0498229fe5609319eb233.mp3",
+        "size": 1665927
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/3a8d6406ade2fd741fb3eb3c3c3ab8d5737b10b2d3b07ea173111663671b4085.mp3",
+        "size": 2452651
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/3ea1f75e7bafc127089f95055cac6052afcfa3b33999cc8e664a9721f471cf0b.mp3",
+        "size": 4163457
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/40b16eec0e1e9e7adbb53612ac5da4813e59b550a751315c2c91e07264ee1e83.mp3",
+        "size": 4948355
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/488426046d50d27d7868287a94d41258a12a53d9c3ddf86c99000b9413121c6b.mp3",
+        "size": 1637121
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/4dd409e0932ed0b7dc514216e4ca0c9aba3782589bd8efcba4795548ac4f39a4.mp3",
+        "size": 4063615
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/4e74a4420e9f8924467d5a9ec740c16549991752247f375ee4ccd042e026cf4b.mp3",
+        "size": 8229055
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/5079587af204e3002041860f04a4d2b0b3bdf6fcc8ea62b0887c384151e68dc9.mp3",
+        "size": 2350789
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/5277cbca718a3f75763e74774f69e78363af7ba186bea77b8b109178d3007f01.mp3",
+        "size": 19853595
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/569113d2bab3925a9dc5e14c750624148e0c2adba2a0f40659d4058656ae2619.mp3",
+        "size": 376927
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/59f0d7315e2e3c4fe5a8f96bf43b3f506fd73534d757c38ed5ebbb1dc1ad0735.mp3",
+        "size": 24994303
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/5b7ff59cf4d6651ad6d82e1a486812414ea30e817bd928611fcf2f7a64030b21.mp3",
+        "size": 43470657
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/5d2be5443c0068d56ad1adb3d9c055d47db2aeec388c99c3fc2a3bed281949cf.mp3",
+        "size": 8309985
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/5fae45ba814406f0e42430f1f8da2e4bd994d86c838e624948320dafab7895ef.mp3",
+        "size": 3768793
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/61775fe2a3d6872ed4338c23b274dd0eaf278bc086e427c8008e0133aa39871f.mp3",
+        "size": 3960901
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/6607e0d57b0da8f13127769c595445d9b898b063563a4717af39959cab3fd2e5.mp3",
+        "size": 2952513
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/67a91176113ee01020deac14f42f36f923955b45924e5178b8a21362b9197eb7.mp3",
+        "size": 1235167
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/6a3d712c63b7567cf25bd523e4b1612363343a0bbb3c7b549742910e4d2b326d.mp3",
+        "size": 50207169
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/6bfe1b2dd263bebef6f15b2269e440bf4b192719be438c75d3d46d9b6a5228f4.mp3",
+        "size": 452477
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/6e2810085ab07310a20678ed0a1c8420338225ba33a89f584a28fbd9e648f813.mp3",
+        "size": 5520417
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/777ca83e09c15934c48e73f9eeb9bfaee60c7c20b42a27ffd07d6d01d170782d.mp3",
+        "size": 9203073
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/7b414a3acd49b05d2cf4802c318eac26d7730319252b616448979c9d71618ced.mp3",
+        "size": 21693921
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/7d8a9242cd96709fa5702bc495f4f91fbd979eee04d0f3a1028a2a4dc1c39ecc.mp3",
+        "size": 2280223
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/7dd7b0d1f0856394d0021e2b2f12a86342bc8798bd516a3c307b955c689a5e38.mp3",
+        "size": 1753385
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/7f32460233d1a3e6a8739f00823913581e10952ac4ce4087918e26bf976a30a2.mp3",
+        "size": 20492001
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/7fa991954ac27d2f30ed8ded3a76e98b2b213429d4e86c4b8dbca8abd147401d.mp3",
+        "size": 4899101
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/80dab3b896ab494b7f745bb1105e49cfd641c798dea19e0b1e87160c096d4880.mp3",
+        "size": 20722207
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/837ef655c40f3451d2e1c336c03e3fd4b1f7973a7276a0f51c29b25632741764.mp3",
+        "size": 16800415
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/87ca88b87fe2bb66aa960f429bddee920064c8b0b337a440e3cea223280b6a38.mp3",
+        "size": 4702501
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/87fd2102600f737b16db7e32705b3afd0308bbdabb3db94491e968a56a0d85b2.mp3",
+        "size": 5818507
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/881f6b6a516b4529f0c9109b5c923348ea76582131f545c819690ae964df1cc8.mp3",
+        "size": 20350975
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/90d9013f10266c720093ba9144b79fa8da34d2a9fdcbe069b416c9e8f4df9e4b.mp3",
+        "size": 5352035
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/9182a148d7cb1fd95043f3f2c802732374eea948cae7c009bcea1a8c6fcff6d4.mp3",
+        "size": 13360547
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/92ebac8e830bb7c0614ad21391f1ae986eec3a8f47e3865db22fb782a1609c38.mp3",
+        "size": 224195
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/9394fce0486f0c7236e123dd92ff1ed8cad65f219a9c36147e9b11bff155692e.mp3",
+        "size": 2466569
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/940329c279bfb7d4246290e380255dfa8f0d5018696e1ddf328ac616d4206e6d.mp3",
+        "size": 310015
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/9407d6908256486b6fb5e437945a452587fe188668616fa133cfe1b7a52b1653.mp3",
+        "size": 6312323
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/95a7a87ce66fb45dcd350f6af9af067a18d3b86d10683e2d4d621b0e7736cfc3.mp3",
+        "size": 597341
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/9ad3f948722acf9a0e6b88315b58ce8632f6e8e8f4882514caba9ed64035c2ce.mp3",
+        "size": 12742689
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/9d743de2be95824cc3693bde6286095a1b0fbe8c03a64d58fffd00af0ceebde8.mp3",
+        "size": 16646437
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/a104ac555a05a5537ac8dc24913bd705f4f34340ca8aeeab594a9225e61a11d9.mp3",
+        "size": 17271873
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/a125ab40f320535a24de75ef9d38be4f0d66e50bc56db296a5f626a36c3f5479.mp3",
+        "size": 38059331
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/a162511ede0936dc6a88c3e7aa8c7f2fff21896336647ace743578ed382ef1ed.mp3",
+        "size": 11979103
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/a279982f9497061eaeb60ecf0196cc73a2c2ddbb6442e226a72b9f83d9b76656.mp3",
+        "size": 15364743
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/a7bdc7c6e8127cafffd357854b8de3518b2319d7cbed39d70e0200d0b20f9aa9.mp3",
+        "size": 350623
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/a86285ddacb9f22f02bd035baa9e8ec4f01fcd8c9f22e46a8ed69784f960ca7d.mp3",
+        "size": 611079
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/ae6c9ffa39db9d66ce167a6ae51c3762418075008c7f72e664a416ceb39e76b5.mp3",
+        "size": 215461
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/af72cfdf2f5bf394eca298126961e21683079062e7d222d97815add12adc5b41.mp3",
+        "size": 12640731
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/af7bf5f43c9174b6c48ebf11c984dc4eb7f2d7e13a9a6c751ff7a7b7fca79127.mp3",
+        "size": 20085247
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/b01ec8e74956cece548764876ca2f0526a305d925468097ede54c7cc43b219f7.mp3",
+        "size": 1340001
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/ba4c0428e85f45a1552eb4486d7ca9f6cd9c6d678d2d4d1c72f80d872508de4d.mp3",
+        "size": 16378023
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/bbc00d81dbaed20b73530c16669d27d6eba64c332f1a8ab07f2ff122a75f3baa.mp3",
+        "size": 581413
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/bfe377bf2f48f3694934118cf11d7b31f4dd975654e65ab39123618548d2a0ba.mp3",
+        "size": 64883361
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/bff3a792908918e3509d1fa76b5032e8ec6778e59db12c65476c3f1baf9a03a1.mp3",
+        "size": 3848287
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/c0a2dc09999e2e40be6f4e05463e36b0b7320d38417d758460aee6f9890c7782.mp3",
+        "size": 4710081
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/c0de7ffbe40ae16e608a2b9f47aa74023719bfb6539a2454a7cb62f7086d2d16.mp3",
+        "size": 2191813
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/ca16e3ac3e11bcd71ae91355d25a103c1964b5e0ba576cea0792095156692f6e.mp3",
+        "size": 13221051
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/cb9abf07341a029198093647ee0b994e07d5be25a7a96e289bf6ed5d3c1a022e.mp3",
+        "size": 6628357
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/ceccb8991b99c7d9a05c125a86d2eb2755375f10d3d638ef800972d8d7b41fb8.mp3",
+        "size": 664165
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/ced3445d4fa3b38e33efbe0998590c5447314fff523dbbf1fdb3937ebd353581.mp3",
+        "size": 389125
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/cf95349748c75be0adc5d70504d803de1accf3a9e912025e17ebda1bd531fb0b.mp3",
+        "size": 4080993
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/d3fe9f463ba35aeae7cd7c1417fed5d673a608e29dd779aa3bfab20d93310e42.mp3",
+        "size": 13305535
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/d43458fa075b4ae75172d26dbb89e2ab55f1512835b3be743f1049c98ef6e027.mp3",
+        "size": 1023585
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/d4d501f4b259bbed6f2e77379863ffac2f1a235a441d874b643c84103445fefb.mp3",
+        "size": 25735803
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/dae4b0120025515199a6a47be3d8ab21d8521bdbdb83d77366087d518219393c.mp3",
+        "size": 11430557
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/dafe493c333571af397300fc713993e2e1fb6b99ad46e5ef6eb7386feb20d160.mp3",
+        "size": 1506563
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/de48b0d537feec2b77b831653983e85c3569ed6f27d8ee20a10a95d93154071a.mp3",
+        "size": 27101497
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/de8e62a8d0bfd09a07444ea4389ce260331217d5c7c7f8eee71abc8dcd09c75d.mp3",
+        "size": 20684957
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e15aa64201f327679f13ff2ff0a4a2f221ac69fccb1e7ff5006d567fe2718348.mp3",
+        "size": 1122657
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e37f25b4f8345584059d51170ec4372c0fd93be4d277afb11a2108b298c26ec8.mp3",
+        "size": 10203103
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e6e507e133cb03cee3cd8a64d24fbcc04ddb32ea6997d1fc161357f5ffa9f1df.mp3",
+        "size": 3129833
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e82635a4ef4419564ccba095b4b07ab03ac59902b4e00656980b6525bce96e82.mp3",
+        "size": 655623
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e82862a70e8b6cde9a16e214ccc12d13b150c0ae9b220a4b91ea599b69a7dfb8.mp3",
+        "size": 13187267
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e8396f8d13a078cafa9efc8583818969dc2dd4308bc8325dcd14667ac33337fb.mp3",
+        "size": 2394173
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/e8c2cbbe8be0f7cad51fb61a0b052c35492f9a0ef78b403ffd1379c500e42116.mp3",
+        "size": 5122211
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/eaa37f741dfaa167d255a06a262a220664f61e64d94edd4f2ddce5029e1c7983.mp3",
+        "size": 7612157
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/eb70a06c3dff05fdeb666cf5f4daf50a9957edbb8decfabd1b0b9aa0903b7a88.mp3",
+        "size": 1575303
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/eef736b95844ba43d24a9dc6db8578631b097dbd422be72858ac94b51351d7e2.mp3",
+        "size": 55032513
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/f239d5cd730ac98064c895c9a0ab6c213ea78ebca8b3fbe0a147ee40a69fc2a7.mp3",
+        "size": 467457
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/f731a938ca9c482ede5bb2b80605e70d41d2265de54968d29f1a566aff4d076d.mp3",
+        "size": 6286789
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-abdullah-al-juhani/fb9576b731451565842fa31970acb27aecbbdd7216062d036eb33529e0431ca8.mp3",
+        "size": 448829
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/0138a0508c678d1fd4592769e6908bf1437d8bab23ac2600ac7bc65db4929a7f.mp3",
+        "size": 3083122
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/038093ee59727a9bfacc331d3d13c9ba38b757a361a0e9a880ed476b9fe438c4.mp3",
+        "size": 922690
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/03f4f0fd8808df96e6094cd17de76b893652f34a4e2ba5fbf1a813acc130d9d1.mp3",
+        "size": 3994687
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/07475ec5bacce793a52ffbf19c3b2eacfca1770b51a257e4828bcf4add34aced.mp3",
+        "size": 30898510
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/08b447356e7b502e9dc8bfdfea098c8509af0f617676953e753486c768fe582d.mp3",
+        "size": 51754883
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/0c1f66a4f948f0cf48b6414de4af983a1fe56b2db629940b6d5183171134a108.mp3",
+        "size": 72082748
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/0c868ff35ceeda5f0f4511eda52ece892df6d1e19b93e3ad65d29429e81c35be.mp3",
+        "size": 53962960
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/0e69fbd5b4ca6d47bd8053dc2525a82a6b9018a01170f44bbe414bd4f5601301.mp3",
+        "size": 1186632
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/0e931fed1defbeae86092b0049f6255e9631dcab0534ed45c9ef9190c3818758.mp3",
+        "size": 2818555
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/14134a7bd5a0da70aee2b267d144b9e490e5d72afdf6f1aaf85ce4ffd3e4021c.mp3",
+        "size": 24315029
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/180fb38eaff068daddb4978098a832b97f9f36b07612e34637cebce5a1d9a3b7.mp3",
+        "size": 5890554
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/1a0a9c8e166997a875577f127fd9c8f5cba0bd6238d3a449d05414c803782897.mp3",
+        "size": 34667040
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255.mp3",
+        "size": 8962550
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/1d0d61b3c4b590c95af5f509a6427c5e2bf753b9ce1c084d93addf9e9afb96b4.mp3",
+        "size": 6442890
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/20663dbe28490c903fa2b76283ba97048d6ad3aa337c58b411de9324880b88cc.mp3",
+        "size": 1834885
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/2285c4712d6b5da5e24bd412e7e3ad2efebc1e63e4f97cfffcefc800183e11ef.mp3",
+        "size": 34403098
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/2595d5754c11b8a6eef510bc02e624287361bc8cafe3b02057159c1226020b77.mp3",
+        "size": 11866534
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/2a64a04e965dd26f4d1cd2713467fcf19127be0f3c5a824e73d02c958ac2d991.mp3",
+        "size": 5794626
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/2cc83a9081774a2991e6c62b1fd9f04ed9c720ec2a0e48487e5b5b4dd28f43a5.mp3",
+        "size": 875044
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/31696e25d6ae695f1ed7899a0a9b4df23a2232f163a00688b043399157d72057.mp3",
+        "size": 106186963
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144.mp3",
+        "size": 9491063
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/35ef3ca61d247c500f18716542a684ea9b0c2786940f9528c599194635ea65e5.mp3",
+        "size": 26410882
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3631e506306c95b1295b60217beafa0d359fdd86abbb81092e48e74761ed3707.mp3",
+        "size": 6610907
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/36483131fab020c7d9955d9149fddac10ebc25ac36bbe4d5b2cd06c65fdc8bfa.mp3",
+        "size": 2315121
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/370b0b0d91c085dd1b3e8a55eaad77c3cf0ff080cbfce27eb83dfcfc9d65a881.mp3",
+        "size": 22547061
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/38c4c8866df6ca21b70659dd49629c787c3c78f9592d073e376940f3a4b4245f.mp3",
+        "size": 14531020
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/39f0efd3157a93648c6a7f01214019d50fb34f0e45ebe7bba7b34d09983a62cc.mp3",
+        "size": 6802746
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3a227bf287f67142307d614fc11773dbf37a0eae8235d2d862ac034028b43bdd.mp3",
+        "size": 9634631
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3a59c3928cbf65e20f690d695f1ac5762bd52b276b49e31897cfc1cfaa2aa8f0.mp3",
+        "size": 910671
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3abd4754bf544fa15d2a4d43c1ce16fdaf0e2eecc3e48c4db0f23268c10e6f48.mp3",
+        "size": 7008741
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3c75aee3be1434fe3d9fab1ba96837d72271648a92f8d089a4b4970da49aa303.mp3",
+        "size": 78162591
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3d4bf9999d32e08584339d1fee3c7a0665ef7a861cda0dbe78a2361c5e5dc7b8.mp3",
+        "size": 26794574
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3d62e7bfec04f222c540ffee18ec8045c0756bd5352b616f366809f1f32970ed.mp3",
+        "size": 9227114
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/3d64f63bbd16e01e40dd7dfc784d27af97ee9a1a07b805d8ff20388bf73af6a8.mp3",
+        "size": 3058670
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/40859c86ce057f2292311962199dd29c692c33d3b02d882cc0123d883ade8918.mp3",
+        "size": 7210885
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/42f426d36924d9f1aaaa3ec9f670ebd0de71593e259bb2827fda20d7939d867e.mp3",
+        "size": 826766
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/430fa42ca849ab9b31526781fb80c3a886f091769f4e690016f55c63258e0538.mp3",
+        "size": 8219002
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/44ebacd0184a7c3d9e467034d512b901043640f0e499672d134e18608c0cae99.mp3",
+        "size": 8123080
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/460517089c4f3fd1b6e4de85e14fd8984685e70073d0f4b160becf72020e5f2c.mp3",
+        "size": 24442923
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/4a7ab1de62e1a656c187c495c2f7f579c35de70bbd304fb5e2ecf117d023fcbd.mp3",
+        "size": 16186767
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee.mp3",
+        "size": 249129842
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/53bfa8fde02e281a1fa86f1060bb8c49ddd2fe2b2756a9d6b062d1a330ffb109.mp3",
+        "size": 33370535
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/53d4e58f49011a9838fc491ffeea4c08f3781e2d7a1e05a26553add2a72e1f3a.mp3",
+        "size": 3011022
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/58029f405b02e5da4600f17e712d301a27a5f81e6276c62eca8059c40df5542b.mp3",
+        "size": 539001
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/5a956c0df4fb8e27ef2a3ba0c860ead89ab80cf5fd268458577d94f7c5a280dc.mp3",
+        "size": 41890629
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/5d27027b4c02dc541e2fb0c5d3d5e83d921e69c0a75dc4ff235e4f39dae1ed4b.mp3",
+        "size": 30298532
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/5ef61408a37df4cd16e5f0a16938f03bfcaec1cfbdea0572360e8c5b5525a8eb.mp3",
+        "size": 34690866
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/6034c832cbac02b97178f4df4da5a0b880bdf9982ebbfe574256a480591adacc.mp3",
+        "size": 33970514
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/60a64bfdb75e625221d5a6031f9afae0a0b3b55128858f181ebc3cf7b4114f21.mp3",
+        "size": 21970905
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/6655170d721cc7518537fcfcf3c0f7f537dfb2c77f28e50a18d0e58d76506414.mp3",
+        "size": 730843
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/66df2bae13b3e921512d6f29ab28ee0bfc4521d0e10c0652d6b8039565e94a1b.mp3",
+        "size": 730845
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/6ba472742adf8074690a3e7209a870daf5a8df0720a0f58d76e2865fcc8e2105.mp3",
+        "size": 658746
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/6bb23e981271a053e0a003b60f550a110d9ae16ddcf56bbc4cfa1a18018d7b49.mp3",
+        "size": 78298847
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/6d019c3f4c3f836cda56531ad6f38f4a245a694bb07fad12860c48f4dc834cf0.mp3",
+        "size": 10186965
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/6d9501ff6b882622716ceb797aa6d6c3a1d9597d89f91563bc9342b5438481e2.mp3",
+        "size": 6178945
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/7762f62519538ee1993374e7cab454dbbd7599146b8d68a9ec473efd65af9e39.mp3",
+        "size": 9586984
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/79748dd5bd60440b5e2612203dd206682670f20a255170f129dd0cda8c1c1239.mp3",
+        "size": 10477820
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/79b0a6efcba6b4659d327c7834449aca27a0c150e0d99eccae5661cb8d4c67bd.mp3",
+        "size": 24058609
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/837c33e56e8ed9601301519bda0b85e468c01b33cc2acbc84447de014dfb4141.mp3",
+        "size": 1762786
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/8b77b05509b969a64af75fe25c122ca69418237c941cda1e992c864132deeecd.mp3",
+        "size": 1979079
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/8c1b2b0785775a1edcb2ec55a6d5f1876f90b04417e235383f9f4bf779eff038.mp3",
+        "size": 2362767
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/8e71594f87298af43099934129898fa4b602348938f0f62fa85bc4fa12fdd3d7.mp3",
+        "size": 14435099
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/8fff16d4c6aced6f82fecec829ded678e64f526145c44d7379e554449e865c7d.mp3",
+        "size": 37656641
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/900c2dec2a385132e16238cfc4c14d114533236407eb172e0ebc683ef95fb728.mp3",
+        "size": 9480760
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/92712ceb065f52c0d20e25c15fc0e2958b461549ce40c142a401f180ecaf9c38.mp3",
+        "size": 12418869
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/9685cea7cade03040193c6f69b51503106b3574a542197ece8a62fed90ed4e90.mp3",
+        "size": 50674666
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/96c40c22eadf8a524ca1c71a8012575cb86a28b76743411ea259cb1f909a9b87.mp3",
+        "size": 6442884
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/9778b37c88cdc3e49f60c7d8aa1a2f49c318fd9e89ed5532283cc7d1b360d76b.mp3",
+        "size": 970965
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/977a3d567ce8c036aa30e414142b4b991933455d937bc870a6c924902fd47be5.mp3",
+        "size": 5122556
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/9b191e512c8a7ac34f2e3b6408d6d285e27452593646be65cb0c7942c5441314.mp3",
+        "size": 23242965
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/a161b62d7b8aec328f3bc0b22ff9e739c0e7f7a9ca167b980e6506330007374a.mp3",
+        "size": 18178546
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/a505de02e1b3994f9d8f843595d49c07de98b11a85e9fa6c1774bcae1a162ef7.mp3",
+        "size": 1307001
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/ac3b8ee33d138212c0a62467e8a0e12ece649358026be316683822e9281bf631.mp3",
+        "size": 20818591
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/acf103695dad4c28d2101ea97e243223514e68fbc29bcbe70fd6c4232faec23c.mp3",
+        "size": 18715210
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/ad3c94a99ad1ff689abb6e41d804ed92e916a2e6d19d5828187196087ed46361.mp3",
+        "size": 9730551
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/aeeb16d7e7070571c9fbd4c628a8b0803e38364542a2b485f58512b4897c17a9.mp3",
+        "size": 53626920
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/b3e95985f18ac6f054c31bd9717157068aed174bc9f1cffee5ea41a66cc34269.mp3",
+        "size": 1906982
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/b4dd12585fac1cbd5d5a8081308b95606c28c31a1f9185689eceeff98581c138.mp3",
+        "size": 11578767
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/b804b0b007a8abcac2a33797cc903fb67d12bc7ad8946555ae06471d5901f2f6.mp3",
+        "size": 12250847
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/b8e7b8c5d745619ab0c7742fc6cbd3498c5cc3bf627889f69e254986c7245f84.mp3",
+        "size": 9466615
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/b93b3b077f2ad96dc9302c3f297e06a20647e7973a6cc96898738b3af90c38ee.mp3",
+        "size": 6034746
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0.mp3",
+        "size": 41770883
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/be8cd56f9d4c0a3ed0cad8853b4a052a6ca9ae9ce36cab75e3a5aacfc78a2c68.mp3",
+        "size": 682570
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/bebdc45f12dd09ae1e9895bb01a18368b128dac763554b380a9f3c6b071dfae4.mp3",
+        "size": 38794806
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/bef33ee067a491e778988d6e7678feb16e8af5eb864fe4e1c44e0149a6555493.mp3",
+        "size": 2170923
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/bf2635bdf0a1ef14045d9a1991627760866f30f224a7e88e33be2b30f3d21f2e.mp3",
+        "size": 22306940
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/c0a9e6fb07f000b58f89f6789f854c42fb273d0b2160e77518e897690118f33d.mp3",
+        "size": 12874650
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/c0ef7864333195396a4a7b157924a521a4744a1e3eb484fd80c0d776ebb4e89a.mp3",
+        "size": 8866628
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/c2b5eca43793c75655584703bddb0f61139653c1ed458a8895a6beed13a61e23.mp3",
+        "size": 14267080
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/c3a3a57b7e9906bed93d9141c8b7359962140402e6257b0250472892c3aca34d.mp3",
+        "size": 1018608
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/c3eda457c31b165d03323895a192f661064872ff91091757164c5e6bc767ad34.mp3",
+        "size": 7691120
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/c798bb4e0aeb9a1f712bf67e13b86676f004c8b32c83dc9577b71e4984a62e02.mp3",
+        "size": 1066887
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/cd62d38c218fd415a9ac3884a70084abd2f0c7bb0927faeace894564b32f5cc2.mp3",
+        "size": 1114534
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/cd959960c87ca48a21acd0c04952d188d8b0eec6b6b91b8829a13a02dcc7cb0e.mp3",
+        "size": 111106551
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/ce5b4c59b19917da98e4a5656a806431054d705bd971be422280be7474bce44d.mp3",
+        "size": 1379102
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/cfb5a8c76efeb36889887b719e48cb60e16cac34a0440b0bb309aed9192579aa.mp3",
+        "size": 779120
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/d0f1f555b4689902a4b1eed09cb22e5747758e87df10488b67437996f8240a4f.mp3",
+        "size": 5026632
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922.mp3",
+        "size": 390837
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/d72148f88618a50bb575e9b168f3495101df8fd415d0c4ce0e23e8e3029b1782.mp3",
+        "size": 4522569
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/d9600f61e20cae5a32d588c8fe358f0b0544e1d79f5f657bd69ade96463e2380.mp3",
+        "size": 5602790
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/dce70fe73b5832bb4be0289bf4f47465c4dfce764e09f1ff20f0993415833582.mp3",
+        "size": 21179077
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/de47a74385da7f82c8949f2ee62b9670d680a9b86b0d8b3d2d0ed022234c7439.mp3",
+        "size": 707022
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/e1c530dc68f993bfde8912054d9071915441faf749c15d8221235631dfa744fb.mp3",
+        "size": 443082
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/e3c4839aa3a5876972aef498ae3c60ddd1f0543927f31e4985331d83249924d2.mp3",
+        "size": 37522751
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/e52c89a7e78545285d06fffaf7cd4dd6e49a704d7371847eb829d15135443a55.mp3",
+        "size": 5842906
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/e75cb6cace0f643348f54c01feb28e01b55bc12ca1a308aca80c35e678c598dc.mp3",
+        "size": 5170830
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/e766ec7b4133d2d25c966bbc70537a734c23d9cf086d766dfc2b3dfad62873f6.mp3",
+        "size": 4488449
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/f54179dfdc9825d30cde69ea90d46a5e4beeca24bfd80d1ce8050f1db9506332.mp3",
+        "size": 20314531
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/f6e24ff7b0d47c10f9ae3d09bc115bd92e2111b2c1251bfe70b5568b15a67c38.mp3",
+        "size": 875041
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/f88106749216e4177a6503af60ec1661634231f653ef5f1c337f09d7cfc9d6fb.mp3",
+        "size": 36442532
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/f8e86a4da438c7ff45852e0954278c9b38edb89ca2d47c907235a846c4fd947e.mp3",
+        "size": 33874590
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/f9889cd9e4fb1daa8cd94e5244a0b546e394c70573235d61b48e3164636af4e4.mp3",
+        "size": 85859100
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/fa2e6fa9e46d0b17ec341f0a5ea91ecf98b5addf89063ed00a5152d56ba74bac.mp3",
+        "size": 2362770
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-ali-jaber/fcd343e8307f6f95d2da40d526d4134546606ed25679c7932c565101d68b2461.mp3",
+        "size": 25258572
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/009057d5f65cb3ecf9327e1762df485978a4d2a6d924e4e3e0dd1d41a57ff648.mp3",
+        "size": 691893
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/01bb3389551ec7c157e903ba4985942b7153f4a705b02e6705603e865a9d36a0.mp3",
+        "size": 9078863
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/04c0a4fbeda415259841d7276fbaad21fbdc91934177388b1ffe751ae757bbf7.mp3",
+        "size": 1269513
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/07a2650a7340533115ddb4f1cc9a9c4b2e7d226618d11925f32011257f170fef.mp3",
+        "size": 390132
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552.mp3",
+        "size": 12998482
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/0ce3ae95a52f8499c25377ddeb8de758a6e227f2495d75333addc94408208794.mp3",
+        "size": 17483604
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/101755b84515e1b9caf81e93d4a62a5bfecca60cc5077ad0cc764d94e28c9a93.mp3",
+        "size": 26302123
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/11a67b47081bb8010e3e5b93e6c47274f57435a84fc32ed4f3b6ac91bdf13e50.mp3",
+        "size": 53172944
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/1324410fbf1b5559914556876c296d6d226c69a50cf235c6c0823777fd5b7587.mp3",
+        "size": 19920942
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8.mp3",
+        "size": 202544646
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/1b49de001496c0ff6ba66135c153285297b2554c887df7a06f3d5d9b3ac054bb.mp3",
+        "size": 36062113
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/1bb69388564642cac82139b4f82f008b4e50619a80a42e7bf8558a3312526ec9.mp3",
+        "size": 888760
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/1eab90eea08bfcdc4c5b2a3d1bf9a6f3154b0ae03300df5f740def55658b29a8.mp3",
+        "size": 20930516
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/20e13513d9a89ccdc090c6c01eb36df0b6406819e4b8511b13d9c88021cac0b1.mp3",
+        "size": 23379145
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/26b1035d108b1f0dd9161708a1f4dbcb8d326c0cb9da2664a8d1e64ed3733650.mp3",
+        "size": 3373102
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/27ef742648d68dc7063754d7e94d63d963fa6a7f41225088bfae8585e88dadc2.mp3",
+        "size": 619168
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/2b97a0117981d45973f58e1bb559c8f01ca146887f244a3fe0d0a8533eb9dce4.mp3",
+        "size": 1639410
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/2cb73379046ac0fbd6429aacd945d5c9fc4ed1dda686bf866c7ad0c1017d450d.mp3",
+        "size": 619588
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/33f5a10ecaa017edcab7cca7867527aa2f900c89edb35b99c963737e09d5da2d.mp3",
+        "size": 12032162
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/4c25dc7f7f8578b355b48f16c7029c7a8d2e54ad1fc2ad2375d44a4ce85564bc.mp3",
+        "size": 31216703
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/4dc1fe91524070178715ddea9d739403b22b390c60b09b483f3edf3c34bcbd18.mp3",
+        "size": 9495149
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/4dce218f1d13eae2fa8139ade942eb8f7cea0630d5d6970699d60526746e1096.mp3",
+        "size": 2240023
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/4f67adcab4178045205cd44e4d7eda790690f8bfcdf2675eac57b6ad7d37ab12.mp3",
+        "size": 7870542
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/50c2ca0404d62ea9b7eb9244bda23830790b8854c1365c50a3bf65c23c2e6345.mp3",
+        "size": 4270241
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/513c48972dd4792f18d824507ad331622412881e0f8d2fadfcba5908b6ca09cd.mp3",
+        "size": 35130255
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/567a419cba7671a2fa5eb597e65bb1a4a9e59858b428c57f081a8f88fb9aebd5.mp3",
+        "size": 6382830
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/5b2872722390a533b5f4f9fa3fb44878553f8eaa51b45ed613b48ad3ea6af099.mp3",
+        "size": 36201702
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/5d6e101ff4d399d2ba1b3803addd80e76751c5cf203e37210dde5bf8cfbf12bf.mp3",
+        "size": 2094993
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a.mp3",
+        "size": 7355199
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/5eddc397ca60b653c8d99882fa3b353b0619b9df92f3333ff514048cf92b5b9c.mp3",
+        "size": 46608479
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6049122b98248b8200c731aabf1ab9fd90f07afaec95efc528786a887482a379.mp3",
+        "size": 6742889
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/66aea6295ad9ddd2f36bccf8781007c64960a1de41010465c13d0ebee1013707.mp3",
+        "size": 6538928
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/671f3b9fcd0bf4ee93ee1e10a083c1a6bcb16f47318d39693d019d47f637b8a7.mp3",
+        "size": 23001720
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/67965636fa7a03b82d5cd8a8a3d2771e33ddd32784d4a26c11caa55d7e2ef61a.mp3",
+        "size": 520112
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6949057bcd29661e65c83bf7f9c030b4c7dfdf100f67b98f6cc97701e84d632c.mp3",
+        "size": 4591465
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/694bde5ab7d6e77d1975ad6e987c80fc381a1bbe83d451f35a9bea1c6b4c910a.mp3",
+        "size": 587402
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6b80e0f20f010e69b987d72e279a6c9a688a7d8edbe6271a9aa3d27e0795a4e6.mp3",
+        "size": 808927
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6c16d6dca0504ab7de944785b29ffa584bd958ba237f317c6c5796852824bebb.mp3",
+        "size": 11477110
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6c4a04a603015f2508444982c02345db87b791cac650856f635b51b0ea14097b.mp3",
+        "size": 18971956
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6f458608691ed3a310558f920301d48c8fb97bd87bf4f7f753f8eed1e71b1ba4.mp3",
+        "size": 11182875
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6f82600e062098e5fa46da07bdab646946a9b31bfa2967e3f8f63df53c1a15c6.mp3",
+        "size": 4454567
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/6fbdbc3c08909b2e213ccb1686cc3e0299e685ecf678157d1d67f95ffe14f8a3.mp3",
+        "size": 933061
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/7129e09bb17d273350dacfdf4dc5efaf655617349875081e9b55bb82f747df90.mp3",
+        "size": 10081968
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/7139c21458a02af9c1f9b343ce08ca45bc670bb6dc66825fff05c26da566cf55.mp3",
+        "size": 6587408
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/71e8a1d3bb6eb12e3b4a8ac28fb975d0df7de47cf4eb7b52b1de0e5f14bb8672.mp3",
+        "size": 6619588
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/7a1ef2ee0cd8c89dd008b15722de246c4866a867a51b2efaebb31c5a2fc35c5c.mp3",
+        "size": 1315689
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/7c765b67945aa5f2f1dcde86130c2e160c27fc3955d5468b948f3717eb210cb7.mp3",
+        "size": 54918954
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/8125155f7fae34f4b11d3e42520f83ad4b47aae93abf8e608b436a94699e8dd3.mp3",
+        "size": 7425417
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/8464ce77edadd3b4841fa3ea62ed8f73045d402dcd5e153fb82857eb8cec44d9.mp3",
+        "size": 3751135
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/84a7d87acedc2f202f0a8e5c15330c0613911a214566766512283d0bd012bff0.mp3",
+        "size": 1905647
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/853773df37c35e358824673db7198c2f6192435264517b700fdafb5cfd78442d.mp3",
+        "size": 2145562
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/878fe300c61243d2fd9dd030a8c4117c23c81d409d353eedaad927fe55263f31.mp3",
+        "size": 760857
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/893022beeff7e7e00cb4ffc62b92dabfa4aa906ca9c4be6372ada1af54e5a579.mp3",
+        "size": 3102043
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/8a247ebd3de20d0554bae524834252d5937ef50e4ea3d70e48b88059c22d6afd.mp3",
+        "size": 8128000
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/8aae3e6a42a87cbb56db579a9ce8f356b20940ec22abd292fde7a93c87ddc35d.mp3",
+        "size": 2212438
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0.mp3",
+        "size": 23234940
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/92a118c50f4f181c04b5b68273c44b3c8df73ba4873bfc5a81977c11d949c765.mp3",
+        "size": 1015401
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/9cced2ea069b0c7cae37ad2082695e2d013bf0936c81cf3bff205854605321fe.mp3",
+        "size": 6449898
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/9d165608f5b83fc9b1b50b4747257ab240426a72bfecde6540cb5c4f4af4f11d.mp3",
+        "size": 13511547
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/9d2cc81a4ef0c53c2b0c363c580e072c9c937406e2d5c7ac332a401f3ab44259.mp3",
+        "size": 13744341
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/9d5990ca9a0fd635ed4a73b81bb000d3035dc442a41aaafd5ce3512789ea6442.mp3",
+        "size": 3022019
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/9fa2851995b76495854440c097a1e3f1834ea40d58b3bb09e982b13fa09ea6f5.mp3",
+        "size": 15187755
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a0edc40082e3481c2d61e6c60216105384966ddec169c4147837d0c89534f092.mp3",
+        "size": 513008
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a313ffac817484d0d15d5608da88140425dfe26ee6450ad3d65eed1f9a0116a4.mp3",
+        "size": 25721158
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a37500f172d35417bff4833e4d062bd7e0afdde4bff7ec8374c4a18c7259c54a.mp3",
+        "size": 10722277
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a4d4b152363b0715773551542a741cf6c1fb11dc4a67db69a53e9c5f66901e26.mp3",
+        "size": 1881406
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a6c8877b05a97f830baa1de37fc411ad26ce5aa81ae11ff4245c3b728e06777f.mp3",
+        "size": 13062431
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a8e9885b31462172988c872c4a54cecde7dc6eda457a7a7ee274751288b7b2b6.mp3",
+        "size": 8568534
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a98a8b5c60416b1a8b7e6565b66c79479c22bb27850ce536614772abac346706.mp3",
+        "size": 17576184
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/a9aa0aeebbd940449dcfcd69e9c878087db8d38ff6dae8a3cf2507beee0b9639.mp3",
+        "size": 18236990
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/ad49b3dd5dc5a6fb205c15f575fecd80f6a1ccd8cbf89c121a56da5611f3272a.mp3",
+        "size": 695657
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/af3209159e5e97eb97909f532728f3e5d2d8ea56c9513bc6fa95edc047a4e1ad.mp3",
+        "size": 26395548
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b038e8b1389835efd1bd34dc0713ba4dc6f5a4b7e39a20753c2cce7c171e9db3.mp3",
+        "size": 66510019
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b050a0624a630a9620a288add39bd6f5ec9e21fb17f88cedac5f7ae0568cd3c4.mp3",
+        "size": 425654
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b153733d4ae2ccb4edf5e0e34746d7964fc1c2809172afe2f724731dec7ac654.mp3",
+        "size": 57419409
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b19eacd48e7026f0fa1a6896fcd7e56ec261329e03899fed569150407d46d6cd.mp3",
+        "size": 9475925
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b1ad8dbe9bfc7cdaf7fafc33ac084915673ea57a447f55c448f4711b4daf5e6f.mp3",
+        "size": 921352
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b233fc329f6fedf5b22553fea9d3e5f21b381f38acc94502bf98c862bd4d52b0.mp3",
+        "size": 9271963
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b591ab949c8378bf7d239d3e8f3cc2cdce94fae49a65d7039cbf33fae0c30eb1.mp3",
+        "size": 58977981
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/b902818f6ac0f237eedd4c795e1619444f16d05e18b4649af859d4d5115d6047.mp3",
+        "size": 8323188
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/ba36c8c64e80b896bbeb445ffc6b658001bcd541b812448d9a6afac6d17ef787.mp3",
+        "size": 1243601
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/babc1e79af9f12023f2adde37068af4028c87d719db99dc283c056a8564434ef.mp3",
+        "size": 28953321
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/c1ad3bd7577699a4003ab5863223e77f91891ba9676888b4349e4f0245757caf.mp3",
+        "size": 5318486
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/c1b6c1eb7c6150bfc9e0d3a6bba898780919cee35929b1a7271df82b26033607.mp3",
+        "size": 27238576
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/c72f0eaec848b8f3f99699ce45f657278e9a5d9ed19ee84d89b977fe4835acaf.mp3",
+        "size": 6271430
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/c8cbfef9385e03386e3a0308d5fbe9cb61a2563309cf703fc78cfed759421008.mp3",
+        "size": 48743190
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/c90fefbb634dbf4ccd68123a00cfcf7120d8d7f70146085eaa08c66971024434.mp3",
+        "size": 1745153
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/cc13bcc52d04d7197812e52f4b706bb02713bc349298d72231b6d510b594ac9c.mp3",
+        "size": 1425832
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/cc7b6ac3e04d63f7eaee6d73d994d635dd0262b3d29a9ee188821768b1ff7666.mp3",
+        "size": 6133923
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/d269a36e5501d7da973d9b6389edf6247ec72636d331bbefa98892ed05272764.mp3",
+        "size": 1009133
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/d5331b58980d4b55ac3bccd576952ccdebf5e12f8b395fe829bbb205c888f5d2.mp3",
+        "size": 3703908
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/d697397205e84a5c5eafa4a1201a75483bf677695331fb8172d52f70ecf4464c.mp3",
+        "size": 42340690
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/dbae70691b26273c6423ce58e60a7f04404f5536f3342a1b67717a22a1e4bded.mp3",
+        "size": 19398081
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/dbda4a94b4fbc7ff610ca6884f05c0a6e6d1ae79f7c3a6f6a03f1dc7ee8f95a5.mp3",
+        "size": 27129265
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/e049755b8075128e5b53174d844919fcb545e53877114ceb5dec0bde7bdbb166.mp3",
+        "size": 52683930
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/e0e26a0cc72f7f0d998d4edf774086026892d04ebf8b0789e8dacf5f932cbb87.mp3",
+        "size": 744565
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/e3e2a9a35701e1e350fadb1c1ad4f3d9b68b4b17949e9cbc7336ed88e7805323.mp3",
+        "size": 7186568
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b.mp3",
+        "size": 326603
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/e5a78c9c0b8b547341314a7c085fabb7b1c0c4dbfc845c6e4a1de0e9430a00eb.mp3",
+        "size": 17712226
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/e68d7090f9328558226e4e522ce346b7cfaceed8b921d38999bb2a67a0053e25.mp3",
+        "size": 12983437
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/eaaee06b759915bee81dea3913a3e4eeb9ce8f0f38ed7896087da95c9040b725.mp3",
+        "size": 31623373
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/eb793f0b107e1ee1a530607dcdf6e78f8d3b4d2c98967a4e3981f0050d95ceb7.mp3",
+        "size": 12494007
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/efd2f610802e6146e83d862b387b9171ccb5b2d2afd154f176b17ced7c969474.mp3",
+        "size": 19042814
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/f0004d2161089dbc93de557f2b61e4540d034f9331d139950634741a62ad711c.mp3",
+        "size": 10308498
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/f0101bca4b2e999e947d19daa8b5894ce4b056fae5e8d0c54cf0e5fadd4773ce.mp3",
+        "size": 7614145
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/f21da54c88b2c545b47ecf6b4bf1d40ef110d8222dafe4a789349404a7aeeee5.mp3",
+        "size": 13793437
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/f76ba0bf91588665f5d54afd0849236895b319f46664a27d7ed1085564b8a075.mp3",
+        "size": 1089800
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/f992ff831e6c2551db4513dbe25a8c333d31353eac778f4802df10aac96985ac.mp3",
+        "size": 8351616
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/facfdea17a2e58af8acfa6cd023f2cda0ec00f6b1e5cbd6cb84488e0f5c0cfbe.mp3",
+        "size": 16996261
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/fb98a3a99fb60d395c55b11a7e516b870792a8c1dbea5a38a3c3daad0125847f.mp3",
+        "size": 37192465
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/fc243f2caea92941738d64b603bc684071d83b9a2e176f5d75583e4ce043bc00.mp3",
+        "size": 52187171
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/fdae86ec36cdbda95d06f888faeb01a21988e1047666fccce84314270c2c47dd.mp3",
+        "size": 2729033
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/fe93e668ab77dab3adfc65b15e154c5bcf8a46acea0e6d5eb9a6d56668b2b005.mp3",
+        "size": 22042705
+      },
+      {
+        "key": "quran/mp3quran/mp3quran-bandar-baleela/ff36aa8e3f29014a851b0422a5855cf752bfe6435e95dd73e6f603c41c8f7238.mp3",
+        "size": 3415097
+      },
+      {
+        "key": "quran/s-hm-101/abdullah-muhammad/v1/s-hm-101.mp3",
+        "size": 3984000
+      },
+      {
+        "key": "quran/s-hm-101/english-george/v1/s-hm-101.mp3",
+        "size": 858532
+      },
+      {
+        "key": "quran/s-hm-110a/abdullah-muhammad/v1/s-hm-110a.mp3",
+        "size": 21105600
+      },
+      {
+        "key": "quran/wu-hm-4/abdullah-muhammad/v1/wu-hm-4.mp3",
+        "size": 11297280
+      }
+    ]
+  }
+}

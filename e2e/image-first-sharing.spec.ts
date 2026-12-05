@@ -53,7 +53,7 @@ for (const language of ["ar", "en"] as const) {
           return copy.textContent?.replace(/\s+/gu, " ").trim();
         }),
       )
-      .toBe(WIRD_EVIDENCE_BY_SECTION.quran[0].text.ar);
+      .toBe(WIRD_EVIDENCE_BY_SECTION.quran[0]!.text.ar);
     const download = page.waitForEvent("download");
     await modal
       .getByTestId("sharing-actions")

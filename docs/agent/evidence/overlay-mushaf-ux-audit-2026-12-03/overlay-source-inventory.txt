@@ -1,0 +1,155 @@
+src/app\screens\CategoryScreen.tsx:219:                <DropdownMenuContent align="start" className="min-w-[14rem]">
+src/app\App.tsx:761:  const [pendingConfirm, setPendingConfirm] = useState<ConfirmDialogOptions | null>(null);
+src/app\screens\CompletionScreen.tsx:5:import { Modal, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\CompletionScreen.tsx:200:        <Modal
+src/app\screens\CompletionScreen.tsx:237:      <Modal
+src/app\screens\AudioContentReviewScreen.tsx:12:import { Modal } from "../components/ResponsiveSheet";
+src/app\screens\AudioContentReviewScreen.tsx:77:    <Modal
+src/app\screens\FridaySalawatScreen.tsx:24:import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\FridaySalawatScreen.tsx:229:        !document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"]')
+src/app\screens\FridaySalawatScreen.tsx:336:                    <DropdownMenuContent align="end">
+src/app\screens\FridaySalawatScreen.tsx:495:        <ResponsiveSheet
+src/app\screens\FridaySalawatScreen.tsx:562:        </ResponsiveSheet>
+src/app\screens\FridaySalawatScreen.tsx:566:        <ResponsiveSheet
+src/app\screens\FridaySalawatScreen.tsx:601:        </ResponsiveSheet>
+src/app\screens\CustomCounterScreen.tsx:28:import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\CustomCounterScreen.tsx:378:        !document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"]')
+src/app\screens\CustomCounterScreen.tsx:739:        <ResponsiveSheet
+src/app\screens\CustomCounterScreen.tsx:782:        </ResponsiveSheet>
+src/app\screens\CustomCounterScreen.tsx:786:        <ResponsiveSheet
+src/app\screens\CustomCounterScreen.tsx:827:        </ResponsiveSheet>
+src/app\screens\CustomCounterScreen.tsx:831:        <ResponsiveSheet
+src/app\screens\CustomCounterScreen.tsx:894:        </ResponsiveSheet>
+src/app\screens\HomeScreen.tsx:29:import { Modal, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\HomeScreen.tsx:1070:        <Modal
+src/app\screens\LearningReaderScreen.tsx:6:import { Modal, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\LearningReaderScreen.tsx:605:      <Modal
+src/app\components\AccessibleCombobox.tsx:217:        <Popover.Portal container={triggerRef.current?.closest<HTMLElement>('[role="dialog"]') ?? undefined}>
+src/app\components\AccessibleCombobox.tsx:218:          <Popover.Content
+src/app\components\AccessibleCombobox.tsx:228:            collisionPadding={triggerRef.current?.closest('[role="dialog"]') ? 8 : safePadding}
+src/app\components\AccessibleCombobox.tsx:229:            collisionBoundary={triggerRef.current?.closest<HTMLElement>('[role="dialog"]') ?? undefined}
+src/app\components\AppearanceMenu.tsx:45:      <DropdownMenuContent
+src/app\screens\onboarding\FirstUseSetup.tsx:2:import { ResponsiveSheet, SheetHeader } from "../../components/ResponsiveSheet";
+src/app\screens\onboarding\FirstUseSetup.tsx:134:    <ResponsiveSheet
+src/app\screens\onboarding\FirstUseSetup.tsx:347:    </ResponsiveSheet>
+src/app\screens\ProgressScreen.tsx:14:import { Modal, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\ProgressScreen.tsx:326:            <Modal
+src/app\components\AppModalHost.tsx:70:        <ConfirmDialog
+src/app\components\AppModalHost.tsx:84:        <ConfirmDialog
+src/app\screens\QiblaScreen.tsx:5:import { Modal, ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\QiblaScreen.tsx:382:      <Modal
+src/app\screens\QiblaScreen.tsx:422:      <ResponsiveSheet
+src/app\screens\QiblaScreen.tsx:498:      </ResponsiveSheet>
+src/app\screens\QuranWirdScreen.tsx:1:import { Modal, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\QuranWirdScreen.tsx:621:          <Modal
+src/app\screens\ReaderScreen.tsx:25:import { SidePanel } from "../components/ResponsiveSheet";
+src/app\screens\ReaderScreen.tsx:705:      if (e.key === "Escape" && focusMode && !document.querySelector('[role="dialog"], [role="alertdialog"]')) {
+src/app\screens\ReaderScreen.tsx:1190:                <DropdownMenuContent align={direction === "rtl" ? "end" : "start"} className="w-48">
+src/app\screens\ReaderScreen.tsx:1774:                      <DropdownMenuContent
+src/app\screens\ReaderScreen.tsx:1973:                      <DropdownMenuContent
+src/app\screens\ReaderScreen.tsx:2154:        <SidePanel
+src/app\components\AudioControlLock.tsx:2:import { Modal } from "./ResponsiveSheet";
+src/app\components\AudioControlLock.tsx:64:    <Modal
+src/app\components\AppShareSheet.tsx:6:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\AppShareSheet.tsx:64:    <ResponsiveSheet
+src/app\components\AppShareSheet.tsx:141:    </ResponsiveSheet>
+src/app\components\AudioOptionsSurface.tsx:57:      <Popover.Content
+src/app\components\AudioPlayerSurface.tsx:61:        document.querySelector('[role="listbox"], [role="menu"], [role="dialog"], .audio-options-sidebar')
+src/app\components\AudioQueueSheet.tsx:4:import { SheetHeader } from "./ResponsiveSheet";
+src/app\components\AudioQueueSheet.tsx:54:      <Popover.Content
+src/app\components\AudioVolumeControl.tsx:49:        <Popover.Content
+src/app\components\AuthenticZikrPicker.tsx:53:        <DropdownMenuContent
+src/app\components\AyahInteractionSheet.tsx:4:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\AyahInteractionSheet.tsx:141:    <ResponsiveSheet
+src/app\components\AyahInteractionSheet.tsx:336:    </ResponsiveSheet>
+src/app\screens\WorshipGuideScreen.tsx:5:import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\WorshipGuideScreen.tsx:247:        <ResponsiveSheet
+src/app\screens\WorshipGuideScreen.tsx:280:        </ResponsiveSheet>
+src/app\screens\WorshipCurriculumScreen.tsx:6:import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+src/app\screens\WorshipCurriculumScreen.tsx:409:        <ResponsiveSheet
+src/app\screens\WorshipCurriculumScreen.tsx:441:        </ResponsiveSheet>
+src/app\screens\settings\DataExportMenu.tsx:9:import { ResponsiveSheet, SheetHeader } from "../../components/ResponsiveSheet";
+src/app\screens\settings\DataExportMenu.tsx:33:    <ResponsiveSheet
+src/app\screens\settings\DataExportMenu.tsx:118:    </ResponsiveSheet>
+src/app\screens\settings\PrayerLocationPanel.tsx:5:import { Modal, ResponsiveSheet, SheetHeader } from "../../components/ResponsiveSheet";
+src/app\screens\settings\PrayerLocationPanel.tsx:307:      <ResponsiveSheet
+src/app\screens\settings\PrayerLocationPanel.tsx:342:      </ResponsiveSheet>
+src/app\screens\settings\PrayerLocationPanel.tsx:343:      <Modal
+src/app\components\CounterTargetPicker.tsx:8:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\CounterTargetPicker.tsx:82:        <DropdownMenuContent align="start" collisionPadding={16} className="counter-selection-menu">
+src/app\components\CounterTargetPicker.tsx:117:        <ResponsiveSheet
+src/app\components\CounterTargetPicker.tsx:182:        </ResponsiveSheet>
+src/app\components\CollectionShareModal.tsx:3:import { Modal } from "./ResponsiveSheet";
+src/app\components\CollectionShareModal.tsx:620:    <Modal
+src/app\components\CounterKeyboardHelp.tsx:10:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\CounterKeyboardHelp.tsx:78:      <ResponsiveSheet
+src/app\components\CounterKeyboardHelp.tsx:153:      </ResponsiveSheet>
+src/app\components\EnlargedReadingToolbar.tsx:58:  const owner = trigger.current?.closest<HTMLElement>('[role="dialog"], [data-quran-inline-zoom]');
+src/app\components\EnlargedReadingToolbar.tsx:79:          <Popover.Content
+src/app\components\FloatingAudioPlayer.tsx:8:import { Modal } from "./ResponsiveSheet";
+src/app\components\FloatingAudioPlayer.tsx:1136:        <Modal
+src/app\components\EvidenceSheet.tsx:1:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\EvidenceSheet.tsx:18:    <ResponsiveSheet
+src/app\components\EvidenceSheet.tsx:54:    </ResponsiveSheet>
+src/app\components\LearningSourceNotes.tsx:3:import { Modal, SheetHeader } from "./ResponsiveSheet";
+src/app\components\LearningSourceNotes.tsx:32:      <Modal
+src/app\components\MasbahaDhikrSheet.tsx:7:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\MasbahaDhikrSheet.tsx:47:    <ResponsiveSheet
+src/app\components\MasbahaDhikrSheet.tsx:151:    </ResponsiveSheet>
+src/app\components\MasbahaSettingsSheet.tsx:6:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\MasbahaSettingsSheet.tsx:53:    <ResponsiveSheet
+src/app\components\MasbahaSettingsSheet.tsx:192:    </ResponsiveSheet>
+src/app\components\MushafImmersiveReader.tsx:23:import { ResponsiveSheet } from "./ResponsiveSheet";
+src/app\components\MushafImmersiveReader.tsx:1017:      <ResponsiveSheet
+src/app\components\MushafImmersiveReader.tsx:1025:        {/* ResponsiveSheet's own title is `sr-only` in this presentation, so a
+src/app\components\MushafImmersiveReader.tsx:1035:      </ResponsiveSheet>
+src/app\components\MushafQuickMenu.tsx:3:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\MushafQuickMenu.tsx:246:    <ResponsiveSheet
+src/app\components\MushafQuickMenu.tsx:548:    </ResponsiveSheet>
+src/app\components\MushafSettingsSheet.tsx:3:import { ResponsiveSheet, SheetHeader, SidePanel } from "./ResponsiveSheet";
+src/app\components\MushafSettingsSheet.tsx:354:      <SidePanel
+src/app\components\MushafSettingsSheet.tsx:370:    <ResponsiveSheet
+src/app\components\MushafSettingsSheet.tsx:385:    </ResponsiveSheet>
+src/app\components\PrayerActionsCard.tsx:5:import { Modal, SheetHeader } from "./ResponsiveSheet";
+src/app\components\PrayerActionsCard.tsx:271:        <Modal
+src/app\components\PrayerCalculationPicker.tsx:8:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\PrayerCalculationPicker.tsx:88:      <ResponsiveSheet
+src/app\components\PrayerCalculationPicker.tsx:141:      </ResponsiveSheet>
+src/app\components\PrayerVirtueModal.tsx:2:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\PrayerVirtueModal.tsx:12: * Built on ResponsiveSheet and SheetHeader to match the standard
+src/app\components\PrayerVirtueModal.tsx:35:    <ResponsiveSheet
+src/app\components\PrayerVirtueModal.tsx:123:    </ResponsiveSheet>
+src/app\components\PrayerTrackingDialog.tsx:3:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\PrayerTrackingDialog.tsx:20:    <ResponsiveSheet
+src/app\components\PrayerTrackingDialog.tsx:50:    </ResponsiveSheet>
+src/app\components\ProgressHeatmap.tsx:19:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\ProgressHeatmap.tsx:358:        <ResponsiveSheet
+src/app\components\ProgressHeatmap.tsx:373:        </ResponsiveSheet>
+src/app\components\ProgressRangeToolbar.tsx:13:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\ProgressRangeToolbar.tsx:76:      <ResponsiveSheet
+src/app\components\ProgressRangeToolbar.tsx:153:      </ResponsiveSheet>
+src/app\components\QuranReadingZoom.tsx:11:import { Modal } from "./ResponsiveSheet";
+src/app\components\QuranReadingZoom.tsx:76:      if (target?.closest('[role="dialog"], [data-dropdown-surface], [data-toolbar-panel]')) return;
+src/app\components\QuranReadingZoom.tsx:127:      if (target?.closest('[role="dialog"]') || (gestureSelector && !target?.closest(gestureSelector))) return;
+src/app\components\QuranReadingZoom.tsx:151:        !(event.target instanceof Element && event.target.closest('[role="dialog"]'))
+src/app\components\QuranReadingZoom.tsx:161:        event.target.closest('[role="dialog"]')
+src/app\components\QuranReadingZoom.tsx:456:    <Modal
+src/app\components\QuranWordPopover.tsx:160:      role="dialog"
+src/app\components\QuranWordMeaningSheet.tsx:11:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\QuranWordMeaningSheet.tsx:215:    <ResponsiveSheet
+src/app\components\QuranWordMeaningSheet.tsx:232:    </ResponsiveSheet>
+src/app\components\ReaderReferenceSheet.tsx:6:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\ReaderReferenceSheet.tsx:122:    <ResponsiveSheet
+src/app\components\ReaderReferenceSheet.tsx:133:    </ResponsiveSheet>
+src/app\components\ResponsiveFilters.tsx:6:import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
+src/app\components\ResponsiveFilters.tsx:84:            <ResponsiveSheet
+src/app\components\ResponsiveFilters.tsx:116:            </ResponsiveSheet>
+src/app\components\ResponsiveSheet.tsx:212: * locking. The hand-rolled `role="dialog"` overlays this replaces had none of
+src/app\components\ResponsiveSheet.tsx:320:export interface SidePanelProps extends Omit<ModalProps, "maxWidthClassName"> {
+src/app\components\ResponsiveSheet.tsx:403:export interface ResponsiveSheetProps extends Omit<ModalProps, "className"> {
+src/app\components\ResponsiveSheet.tsx:419:export function ResponsiveSheet({
+src/app\components\ResponsiveSheet.tsx:440:}: ResponsiveSheetProps) {
+src/app\components\ResponsiveSheet.tsx:492:      <Modal
+src/app\components\SalawatFormulaPicker.tsx:83:        <DropdownMenuContent
+src/app\components\TodaysPathSheet.tsx:1:import { Modal, SheetHeader } from "./ResponsiveSheet";
+src/app\components\TodaysPathSheet.tsx:57:    <Modal

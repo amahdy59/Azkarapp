@@ -1,0 +1,21 @@
+.mushaf-tool-rail {
+  padding: 12px 8px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+.mushaf-rail-cell {
+  min-height: 64px;
+  padding: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.mushaf-rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mushaf-rail-band {
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}

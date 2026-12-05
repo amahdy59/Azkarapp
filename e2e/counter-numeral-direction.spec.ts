@@ -19,7 +19,7 @@ for (const language of ["ar", "en"] as const) {
       ["friday/salawat", "salawat-counter"],
     ]) {
       await page.goto(`/#/${route}`);
-      const counter = page.getByTestId(id);
+      const counter = page.getByTestId(id!);
       await expect(counter).toBeVisible();
       await counter.click();
       const masbaha = id === "custom-counter-surface";

@@ -148,7 +148,7 @@ for (const language of ["ar", "en"] as const) {
           expect(target.height).toBeGreaterThanOrEqual(44);
           expect(target.fits).toBe(true);
         }
-        expect(dimensions.targets[1].width).toBe(44);
+        expect(dimensions.targets[1]!.width).toBe(44);
         await expect(location.getByRole("button")).toHaveCount(2);
         await expect(location.getByRole("combobox")).toHaveCount(0);
 

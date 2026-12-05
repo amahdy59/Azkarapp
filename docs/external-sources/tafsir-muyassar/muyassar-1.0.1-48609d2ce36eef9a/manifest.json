@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "resourceId": "arabic_moyassar",
+  "releaseId": "muyassar-1.0.1-48609d2ce36eef9a",
+  "source": {
+    "key": "arabic_moyassar",
+    "title": "التفسير الميسر",
+    "titleEnglish": "Al-Tafsir Al-Muyassar",
+    "issuer": "مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة",
+    "issuerEnglish": "King Fahd Complex for Printing the Holy Quran in Madinah",
+    "provider": "QuranEnc.com",
+    "version": "1.0.1",
+    "date": "2026-11-09",
+    "url": "https://quranenc.com/en/browse/arabic_moyassar",
+    "termsUrl": "https://quranenc.com/en/home/api/",
+    "permissionUrl": "https://quranenc.com/ar/home/about",
+    "versionUrl": "https://quranenc.com/en/check/arabic_moyassar/v1.0.1-csv.1"
+  },
+  "chapters": [
+    {
+      "surah": 1,
+      "count": 7,
+      "path": "1.json.gz",
+      "bytes": 1941,
+      "decodedBytes": 4727,
+      "sha256": "1c3c54e3708d7af2eedd51b8835f24b4b889f93d8251c03868c3951f9805583c"
+    },
+    {
+      "surah": 2,
+      "count": 286,
+      "path": "2.json.gz",
+      "bytes": 45940,
+      "decodedBytes": 160097,
+      "sha256": "91fa80f095e2aa3fd8a95a0be12376d33364f531c5dfbdc1960f7e07a0002692"
+    },
+    {
+      "surah": 3,
+      "count": 200,
+      "path": "3.json.gz",
+      "bytes": 26230,
+      "decodedBytes": 90520,
+      "sha256": "a9a011905973be6dcc4858dadbd944e9afd33f08a718b69d75e1221abc2fb7a7"
+    },
+    {
+      "surah": 4,
+      "count": 176,
+      "path": "4.json.gz",
+      "bytes": 25542,
+      "decodedBytes": 90076,
+      "sha256": "78a3dd5f92f255329a98a273707d60cd694e40b6ae89d3c340ac88a46078ad7b"
+    },
+    {
+      "surah": 5,
+      "count": 120,
+      "path": "5.json.gz",
+      "bytes": 20608,
+      "decodedBytes": 68960,
+      "sha256": "18d5f80832eccae19641355ecd5785926f146a3ca6fbb6f67fdd31f6a38159bb"
+    },
+    {
+      "surah": 6,
+      "count": 165,
+      "path": "6.json.gz",
+      "bytes": 23672,
+      "decodedBytes": 82152,
+      "sha256": "3437988e95c03b7e8655868645de2eba1cabead0310a6546d161a2a1484aca59"
+    },
+    {
+      "surah": 7,
+      "count": 206,
+      "path": "7.json.gz",
+      "bytes": 27127,
+      "decodedBytes": 91422,
+      "sha256": "d818d0ec36ef9ed8d2b8143f4384ae1ad33c0e6177bf5acf639e854dd4b25419"
+    },
+    {
+      "surah": 8,
+      "count": 75,
+      "path": "8.json.gz",
+      "bytes": 10483,
+      "decodedBytes": 34679,
+      "sha256": "85d08b721c331bf21a7b33948e12008f5fce5eb9c9a922c49324887b5664818c"
+    },
+    {
+      "surah": 9,
+      "count": 129,
+      "path": "9.json.gz",
+      "bytes": 18062,
+      "decodedBytes": 62973,
+      "sha256": "99939fbd64e910e05d2d9e4eb2de78a01c6c6eaf91942abbb292421e42bbf226"
+    },
+    {
+      "surah": 10,
+      "count": 109,
+      "path": "10.json.gz",
+      "bytes": 14654,
+      "decodedBytes": 47860,
+      "sha256": "ed73f935439c45e245f74de3819d9dc66069443c1b223c55181c5a56fa719b39"
+    },
+    {
+      "surah": 11,
+      "count": 123,
+      "path": "11.json.gz",
+      "bytes": 15037,
+      "decodedBytes": 50411,
+      "sha256": "a0f08a1bcf59a50b749c4c2d8b5f8bc55a909926b43f3b8b1817c468b9d21f33"
+    },
+    {
+      "surah": 12,
+      "count": 111,
+      "path": "12.json.gz",
+      "bytes": 13705,
+      "decodedBytes": 42019,
+      "sha256": "c941f12b679c3497ffd9012eb94c39a4e6eb0cca4f9ffa741e93f20c645d0d41"
+    },
+    {
+      "surah": 13,
+      "count": 43,
+      "path": "13.json.gz",
+      "bytes": 7454,
+      "decodedBytes": 21968,
+      "sha256": "9d847ff7997368383378bac7bb112a33a7ec43db66fc60000b12c62cb2fb9618"
+    },
+    {
+      "surah": 14,
+      "count": 52,
+      "path": "14.json.gz",
+      "bytes": 7591,
+      "decodedBytes": 23060,
+      "sha256": "bb6701cf0047f9956ba06ff2e0a1c75299985a246ab725b1120ce16589b520c5"
+    },
+    {
+      "surah": 15,
+      "count": 99,
+      "path": "15.json.gz",
+      "bytes": 7638,
+      "decodedBytes": 31900,
+      "sha256": "ed6344bdd892080ddf04ee5ad1b8bfca65037de4179837998eec82cd12e8e546"
+    },
+    {
+      "surah": 16,
+      "count": 128,
+      "path": "16.json.gz",
+      "bytes": 15566,
+      "decodedBytes": 54859,
+      "sha256": "8daddc82398386b8bb4d377f396a6064019105b63655bd7accbd4c5a4c1e6f95"
+    },
+    {
+      "surah": 17,
+      "count": 111,
+      "path": "17.json.gz",
+      "bytes": 13865,
+      "decodedBytes": 44158,
+      "sha256": "a7768db970b76f9a2878468cc23811832dcd71f96048955aeec65318513ce43d"
+    },
+    {
+      "surah": 18,
+      "count": 110,
+      "path": "18.json.gz",
+      "bytes": 12902,
+      "decodedBytes": 41135,
+      "sha256": "86141ae8fc6f06589bb8311efc9fcc8270df7807d8b517fdadaf10fdfe7345a5"
+    },
+    {
+      "surah": 19,
+      "count": 98,
+      "path": "19.json.gz",
+      "bytes": 8437,
+      "decodedBytes": 25243,
+      "sha256": "2d6fd36bd11dcae168fd7539d00d1ff20ac1839d38483b587f4db974a5a2a251"
+    },
+    {
+      "surah": 20,
+      "count": 135,
+      "path": "20.json.gz",
+      "bytes": 11350,
+      "decodedBytes": 43468,
+      "sha256": "baf6e30b49bb7504804124ccee3b926d7b51a8721f21e7b96e03ac346575628e"
+    },
+    {
+      "surah": 21,
+      "count": 112,
+      "path": "21.json.gz",
+      "bytes": 11277,
+      "decodedBytes": 36296,
+      "sha256": "6e551d867ceb2df353b2aff45eccbf732b33c7490e907020cf78cfdeea9ca6d8"
+    },
+    {
+      "surah": 22,
+      "count": 78,
+      "path": "22.json.gz",
+      "bytes": 11648,
+      "decodedBytes": 45747,
+      "sha256": "447e50e89908fe3d3c9b9527bf28c3468c974e683cf3994f5f66a3c72a4b3409"
+    },
+    {
+      "surah": 23,
+      "count": 118,
+      "path": "23.json.gz",
+      "bytes": 9520,
+      "decodedBytes": 29619,
+      "sha256": "1478e9b4d2ae73934260a1dc7165d4d7fb31d82ff21db7b79f330f2a234ef1ec"
+    },
+    {
+      "surah": 24,
+      "count": 64,
+      "path": "24.json.gz",
+      "bytes": 10050,
+      "decodedBytes": 32680,
+      "sha256": "8af43a1b1c3f1595fcaee4ac51264fa67b357d04d57180f2aa446645d278f2b0"
+    },
+    {
+      "surah": 25,
+      "count": 77,
+      "path": "25.json.gz",
+      "bytes": 8616,
+      "decodedBytes": 33832,
+      "sha256": "c9ae09758fabc7531557059f29cbf84b70a78abbc6aee77284d215248b631adb"
+    },
+    {
+      "surah": 26,
+      "count": 227,
+      "path": "26.json.gz",
+      "bytes": 13928,
+      "decodedBytes": 86250,
+      "sha256": "0f78de96a16397aa991f8261d84bd05db34aceab34b5b4aba1c78c09bb191685"
+    },
+    {
+      "surah": 27,
+      "count": 93,
+      "path": "27.json.gz",
+      "bytes": 10751,
+      "decodedBytes": 44214,
+      "sha256": "c1278450cb2151df432a7424056339b55de27b752fd0ed31c0dbebd46644ad10"
+    },
+    {
+      "surah": 28,
+      "count": 88,
+      "path": "28.json.gz",
+      "bytes": 10435,
+      "decodedBytes": 34461,
+      "sha256": "e3143296aaed7c0aeaf558da09493a0b487eb0404434a85f4ab81add850cdbb8"
+    },
+    {
+      "surah": 29,
+      "count": 69,
+      "path": "29.json.gz",
+      "bytes": 8811,
+      "decodedBytes": 28302,
+      "sha256": "b57b99f8434047ae7cc7c957160404d5d0adb61b8ee6f7e7036a6f8d800d1d32"
+    },
+    {
+      "surah": 30,
+      "count": 60,
+      "path": "30.json.gz",
+      "bytes": 7525,
+      "decodedBytes": 25792,
+      "sha256": "8dee847ad00e7ed386f744cbc9c8cfffac11b134d9a2e90e1ed916f9d1fc2402"
+    },
+    {
+      "surah": 31,
+      "count": 34,
+      "path": "31.json.gz",
+      "bytes": 4987,
+      "decodedBytes": 13700,
+      "sha256": "3e1d826ad2b4c093ece90f13470c1187f0fdaa9b74c48241eea2a766291565c3"
+    },
+    {
+      "surah": 32,
+      "count": 30,
+      "path": "32.json.gz",
+      "bytes": 4286,
+      "decodedBytes": 11450,
+      "sha256": "32de62d6b4aedf197d4e31d2745dcd733d449cb15e221dfbbe2197954bc7ff4f"
+    },
+    {
+      "surah": 33,
+      "count": 73,
+      "path": "33.json.gz",
+      "bytes": 11184,
+      "decodedBytes": 38549,
+      "sha256": "9539f715deb830676469f7bd01d6a4a07fd0bca5bc18e2a88bee101fd80dc2a1"
+    },
+    {
+      "surah": 34,
+      "count": 54,
+      "path": "34.json.gz",
+      "bytes": 7657,
+      "decodedBytes": 23853,
+      "sha256": "1ecda9d35e1e3c31f5a46564ae8e09746a982f9d6530ddbbeb36e5185b5c830f"
+    },
+    {
+      "surah": 35,
+      "count": 45,
+      "path": "35.json.gz",
+      "bytes": 6629,
+      "decodedBytes": 25858,
+      "sha256": "a11e36a040aa58f2a5245e6c6edfaef03464868c5727f965144a3272fe63b6bd"
+    },
+    {
+      "surah": 36,
+      "count": 83,
+      "path": "36.json.gz",
+      "bytes": 7459,
+      "decodedBytes": 25449,
+      "sha256": "79567335e9b40b8d472a9a9b6565f0c590ab407a48520995dcd5682f7da8a424"
+    },
+    {
+      "surah": 37,
+      "count": 182,
+      "path": "37.json.gz",
+      "bytes": 9732,
+      "decodedBytes": 50353,
+      "sha256": "0f5172689426ba726d906d64f1afe6a190c584ff78b17f4f5284544b32c7df6a"
+    },
+    {
+      "surah": 38,
+      "count": 88,
+      "path": "38.json.gz",
+      "bytes": 7170,
+      "decodedBytes": 29585,
+      "sha256": "c46c836a974b83ee59d5dbd0c0efaf311ce3019ca8dfe102b51f7f473efe93fb"
+    },
+    {
+      "surah": 39,
+      "count": 75,
+      "path": "39.json.gz",
+      "bytes": 10197,
+      "decodedBytes": 35203,
+      "sha256": "eb82637fb7d51b6152a766d83015f7ebd9931f1bbe99e56b8a478fa360e43a41"
+    },
+    {
+      "surah": 40,
+      "count": 85,
+      "path": "40.json.gz",
+      "bytes": 10760,
+      "decodedBytes": 36228,
+      "sha256": "a0f19a0ae6d61f5ae70d5edc140648846b4c5e5b6d1b405e693bfd3d418db35c"
+    },
+    {
+      "surah": 41,
+      "count": 54,
+      "path": "41.json.gz",
+      "bytes": 7340,
+      "decodedBytes": 24879,
+      "sha256": "c9760fdcfa450f2066dbb1be0ee1c1eb4a18aaa6456383390d8e1091908094d4"
+    },
+    {
+      "surah": 42,
+      "count": 53,
+      "path": "42.json.gz",
+      "bytes": 7481,
+      "decodedBytes": 25387,
+      "sha256": "5a2ae62ab9edb5e053b9d514516a4dcf1489b423bda6ea79b2494a3d601f4f36"
+    },
+    {
+      "surah": 43,
+      "count": 89,
+      "path": "43.json.gz",
+      "bytes": 9272,
+      "decodedBytes": 34923,
+      "sha256": "dd0588ea0a6ecbbf5552c761d6cca3605b22d7c8bee0c2db1a4a6a22b9aa5e4d"
+    },
+    {
+      "surah": 44,
+      "count": 59,
+      "path": "44.json.gz",
+      "bytes": 4659,
+      "decodedBytes": 26450,
+      "sha256": "22123f02a9c9d6d5d175d3eea27c343ef5f56112204339f89a349800d9f4fb70"
+    },
+    {
+      "surah": 45,
+      "count": 37,
+      "path": "45.json.gz",
+      "bytes": 4951,
+      "decodedBytes": 14253,
+      "sha256": "e2495afcf085c711f521f5082589fb3ac0a9b3302a3e76d2a35a072daaa70b73"
+    },
+    {
+      "surah": 46,
+      "count": 35,
+      "path": "46.json.gz",
+      "bytes": 5330,
+      "decodedBytes": 14973,
+      "sha256": "00a0cb45b58ad2f34bf89374d7dac0f69d424ebdceef58616c7f75911fa00304"
+    },
+    {
+      "surah": 47,
+      "count": 38,
+      "path": "47.json.gz",
+      "bytes": 5077,
+      "decodedBytes": 19300,
+      "sha256": "bdf0ae27dd97ec2d0273291ca15547863c06cc2fc61ea102f5571f490a2fdb3f"
+    },
+    {
+      "surah": 48,
+      "count": 29,
+      "path": "48.json.gz",
+      "bytes": 5427,
+      "decodedBytes": 20078,
+      "sha256": "1e313be4f9a08b07cad0afc10da232c0bab97c95d10abb7391392bdccf1245a8"
+    },
+    {
+      "surah": 49,
+      "count": 18,
+      "path": "49.json.gz",
+      "bytes": 3239,
+      "decodedBytes": 8933,
+      "sha256": "9dd3e6754d87e59541f4e5e8d6eda680155c79082389720c5328699a7b657310"
+    },
+    {
+      "surah": 50,
+      "count": 45,
+      "path": "50.json.gz",
+      "bytes": 4297,
+      "decodedBytes": 14145,
+      "sha256": "8b60b4b248f3a98119ba0273cebd4fbc3d6e308fb51a94176e29105dc65a6b84"
+    },
+    {
+      "surah": 51,
+      "count": 60,
+      "path": "51.json.gz",
+      "bytes": 4524,
+      "decodedBytes": 20031,
+      "sha256": "b93c26ec16de10e8906540707c8d030c2ccac5d2bfe7884a4c1b44134beec8f1"
+    },
+    {
+      "surah": 52,
+      "count": 49,
+      "path": "52.json.gz",
+      "bytes": 4081,
+      "decodedBytes": 18904,
+      "sha256": "d9178c4b0ba865855e1b4c693c37be424493a7c8cbd2f430cb472b7a1df6f151"
+    },
+    {
+      "surah": 53,
+      "count": 62,
+      "path": "53.json.gz",
+      "bytes": 4385,
+      "decodedBytes": 30141,
+      "sha256": "9c73fa413bb6b657e7be67b14ee17a29a100dd4f4442cdc0b88e6a56269cd90c"
+    },
+    {
+      "surah": 54,
+      "count": 55,
+      "path": "54.json.gz",
+      "bytes": 4329,
+      "decodedBytes": 15394,
+      "sha256": "45e45863cd84d6e8b46610a2b7fc6f6f58ce476bf9b86c62953d1aa9d1a24f80"
+    },
+    {
+      "surah": 55,
+      "count": 78,
+      "path": "55.json.gz",
+      "bytes": 3779,
+      "decodedBytes": 15714,
+      "sha256": "ac9721372eef8bc003fe810226b7a912a236dfdc460574f3371d8f2028cc8c57"
+    },
+    {
+      "surah": 56,
+      "count": 96,
+      "path": "56.json.gz",
+      "bytes": 4540,
+      "decodedBytes": 28177,
+      "sha256": "c31b77b662dc91bb095af9684b5ea6875420b1162584361f8bdcaed6e81c2a76"
+    },
+    {
+      "surah": 57,
+      "count": 29,
+      "path": "57.json.gz",
+      "bytes": 4679,
+      "decodedBytes": 14048,
+      "sha256": "2f78ef81259e274248607bc4585febfccec1c6c73d93a5980f3595fd1fe19049"
+    },
+    {
+      "surah": 58,
+      "count": 22,
+      "path": "58.json.gz",
+      "bytes": 4253,
+      "decodedBytes": 12332,
+      "sha256": "7684758dc7c5ba594e2d6ad35589e66bee3df43b173227e74e40502a0a2c3921"
+    },
+    {
+      "surah": 59,
+      "count": 24,
+      "path": "59.json.gz",
+      "bytes": 4430,
+      "decodedBytes": 12375,
+      "sha256": "fad6a6a126c4cf1ac79d0d89cedc538f7a0df6f06532fbbc12c03420db2c3631"
+    },
+    {
+      "surah": 60,
+      "count": 13,
+      "path": "60.json.gz",
+      "bytes": 3087,
+      "decodedBytes": 8657,
+      "sha256": "ca0c6cabe7112c070cd04ad8bf011334b8bef4edcaf46886238283af9dfe4550"
+    },
+    {
+      "surah": 61,
+      "count": 14,
+      "path": "61.json.gz",
+      "bytes": 2341,
+      "decodedBytes": 6272,
+      "sha256": "86f1e5b77b4c7d3a45564df89d99a98e853a6106b090d029f72393e0f645d906"
+    },
+    {
+      "surah": 62,
+      "count": 11,
+      "path": "62.json.gz",
+      "bytes": 2136,
+      "decodedBytes": 5737,
+      "sha256": "f7ceccee913ee175e230dc60f0c6fe3cb80acfffbcc20d09e2e0ff50dca2a1ee"
+    },
+    {
+      "surah": 63,
+      "count": 11,
+      "path": "63.json.gz",
+      "bytes": 2218,
+      "decodedBytes": 5824,
+      "sha256": "80a72532b251db627cafafb23b2b37a5cffddea8879b56ee8f509cdf5ac5faaf"
+    },
+    {
+      "surah": 64,
+      "count": 18,
+      "path": "64.json.gz",
+      "bytes": 2806,
+      "decodedBytes": 7251,
+      "sha256": "acd901c654f11244b7be4ad1254695d990ece90463ab069cd53dda4ac7ff8015"
+    },
+    {
+      "surah": 65,
+      "count": 12,
+      "path": "65.json.gz",
+      "bytes": 2767,
+      "decodedBytes": 9529,
+      "sha256": "8f045bbb3b5a4d24c07381319596f36e54ef203619a4f11ea84bcb3bf7f9dab9"
+    },
+    {
+      "surah": 66,
+      "count": 12,
+      "path": "66.json.gz",
+      "bytes": 2758,
+      "decodedBytes": 6955,
+      "sha256": "b304eb2d8b9811d9faa22f9449c5331263ed1ff8cc0e1c0d2bc274a1ef206d2e"
+    },
+    {
+      "surah": 67,
+      "count": 30,
+      "path": "67.json.gz",
+      "bytes": 3753,
+      "decodedBytes": 13082,
+      "sha256": "478cb0baf64857ce2ec2ba6be480502d437ebe7660afab7999e6b1c802a09d6d"
+    },
+    {
+      "surah": 68,
+      "count": 52,
+      "path": "68.json.gz",
+      "bytes": 4538,
+      "decodedBytes": 33081,
+      "sha256": "50e54a377c7db1af93e9f658e0eac2e44e861c450e56607dd00debe90b12ef31"
+    },
+    {
+      "surah": 69,
+      "count": 52,
+      "path": "69.json.gz",
+      "bytes": 3448,
+      "decodedBytes": 28326,
+      "sha256": "6e4f069d16afd50bf795e64a570cc08e964dd267ae074a7f9c2e8f858e6a056e"
+    },
+    {
+      "surah": 70,
+      "count": 44,
+      "path": "70.json.gz",
+      "bytes": 3128,
+      "decodedBytes": 28735,
+      "sha256": "5f86127804047f794ecee4f35508f7e9e1d901c935dc833e628f0eb5af41df12"
+    },
+    {
+      "surah": 71,
+      "count": 28,
+      "path": "71.json.gz",
+      "bytes": 3003,
+      "decodedBytes": 28319,
+      "sha256": "c52abea357095cc870e598c0f1450b4ded65b5ddd9f76b6d33e8ac2bdc50e521"
+    },
+    {
+      "surah": 72,
+      "count": 28,
+      "path": "72.json.gz",
+      "bytes": 3189,
+      "decodedBytes": 13705,
+      "sha256": "c286c913b0b235d5bc938bbb7ebc432719ad4a102846599053ddb87895faa340"
+    },
+    {
+      "surah": 73,
+      "count": 20,
+      "path": "73.json.gz",
+      "bytes": 2548,
+      "decodedBytes": 8158,
+      "sha256": "89ef596475d3ad29008519eb43c7e51a7314496f976507cfedee7374837c860a"
+    },
+    {
+      "surah": 74,
+      "count": 56,
+      "path": "74.json.gz",
+      "bytes": 3729,
+      "decodedBytes": 36313,
+      "sha256": "b860d5a328f26b188630c5200706ba8542872e70d2dd3619405de6f2bdb04a76"
+    },
+    {
+      "surah": 75,
+      "count": 40,
+      "path": "75.json.gz",
+      "bytes": 2628,
+      "decodedBytes": 17284,
+      "sha256": "9990b0ba796c8bf9c2da32f11ae607af883a50f5eca6d95dc15d9a7b679911bf"
+    },
+    {
+      "surah": 76,
+      "count": 31,
+      "path": "76.json.gz",
+      "bytes": 3183,
+      "decodedBytes": 17946,
+      "sha256": "32b664cdacb5d18a2db3611d0c9d759ca16f25de5a7562e69b9e46d394bee342"
+    },
+    {
+      "surah": 77,
+      "count": 50,
+      "path": "77.json.gz",
+      "bytes": 3097,
+      "decodedBytes": 25615,
+      "sha256": "1ac158d551b397216db2fd970512a6b4cbcfa54e4743d7619278e667cc5b5e03"
+    },
+    {
+      "surah": 78,
+      "count": 40,
+      "path": "78.json.gz",
+      "bytes": 2635,
+      "decodedBytes": 15082,
+      "sha256": "0bc718333cb14fc2849e984f2acb7c34f59f917256b381f39e068724b38ed473"
+    },
+    {
+      "surah": 79,
+      "count": 46,
+      "path": "79.json.gz",
+      "bytes": 2744,
+      "decodedBytes": 22201,
+      "sha256": "3f4b8db7dc387063265f8f80c31fd531df857dc0cfea09316d6208f84674a22e"
+    },
+    {
+      "surah": 80,
+      "count": 42,
+      "path": "80.json.gz",
+      "bytes": 2272,
+      "decodedBytes": 20684,
+      "sha256": "edd84f465803e9379f805e84fb1d0b51f0d4b5ec5cfdfa6d6a1ec7c51aaf4f57"
+    },
+    {
+      "surah": 81,
+      "count": 29,
+      "path": "81.json.gz",
+      "bytes": 1954,
+      "decodedBytes": 24039,
+      "sha256": "e8698ddc3618d900e56e3466f9be7c00ed2d4f0bf89cea8c4e1dbbe6b01cd9b0"
+    },
+    {
+      "surah": 82,
+      "count": 19,
+      "path": "82.json.gz",
+      "bytes": 1400,
+      "decodedBytes": 7439,
+      "sha256": "f016b913a87c113ea67572423a76433a195b1f8ce0b55c28dcbcc0ff5e44e7ee"
+    },
+    {
+      "surah": 83,
+      "count": 36,
+      "path": "83.json.gz",
+      "bytes": 2479,
+      "decodedBytes": 21739,
+      "sha256": "071a81b1325e14d7e21393eba0909a9190add5b0a210061a0db38ee7370832aa"
+    },
+    {
+      "surah": 84,
+      "count": 25,
+      "path": "84.json.gz",
+      "bytes": 1867,
+      "decodedBytes": 13426,
+      "sha256": "982f33b90da36f89860a74a9797484c2a19c52c5e3af1fd8c8581489a46398b6"
+    },
+    {
+      "surah": 85,
+      "count": 22,
+      "path": "85.json.gz",
+      "bytes": 1835,
+      "decodedBytes": 17907,
+      "sha256": "95d3ed39a18af81e3f007e25ed66bae9a5b76fecc61a0ff315ffd55c0411353e"
+    },
+    {
+      "surah": 86,
+      "count": 17,
+      "path": "86.json.gz",
+      "bytes": 1448,
+      "decodedBytes": 7420,
+      "sha256": "d1c947b372ae4df64606b5aaa6af809ff1dcbec093d18ecc67bc6e5ee7488dd7"
+    },
+    {
+      "surah": 87,
+      "count": 19,
+      "path": "87.json.gz",
+      "bytes": 1617,
+      "decodedBytes": 8049,
+      "sha256": "c501a256c48ba4c3342c676f359f235e346850d6b2f4263cb6cd369285222db1"
+    },
+    {
+      "surah": 88,
+      "count": 26,
+      "path": "88.json.gz",
+      "bytes": 1563,
+      "decodedBytes": 10735,
+      "sha256": "fd045e7454b2736326103f20716d0013d9720e19dd297575b9d200e4c41bf57b"
+    },
+    {
+      "surah": 89,
+      "count": 30,
+      "path": "89.json.gz",
+      "bytes": 2143,
+      "decodedBytes": 10912,
+      "sha256": "2768b3fe324a603fd3dae563c04f9700936ea35e934ee70f06748f8e146e751d"
+    },
+    {
+      "surah": 90,
+      "count": 20,
+      "path": "90.json.gz",
+      "bytes": 1547,
+      "decodedBytes": 5938,
+      "sha256": "d7cd9d062cda9d837b7ed42ea2649d9b5d14985bac68be99558ac65bf6eb2e0a"
+    },
+    {
+      "surah": 91,
+      "count": 15,
+      "path": "91.json.gz",
+      "bytes": 1296,
+      "decodedBytes": 11478,
+      "sha256": "9805594519aee16e7e71125590f6d9738a3ff4761c5b2a645583b3e055bd4999"
+    },
+    {
+      "surah": 92,
+      "count": 21,
+      "path": "92.json.gz",
+      "bytes": 1406,
+      "decodedBytes": 6614,
+      "sha256": "943126220a6230f501b2765c7e6dcdfa0de8bdd7c8694cbd9955ddb5a6f20793"
+    },
+    {
+      "surah": 93,
+      "count": 11,
+      "path": "93.json.gz",
+      "bytes": 1127,
+      "decodedBytes": 4401,
+      "sha256": "4abd39549beeab0aad615d4ef366817668a90d2917fc829ff8d06e7afa585c62"
+    },
+    {
+      "surah": 94,
+      "count": 8,
+      "path": "94.json.gz",
+      "bytes": 833,
+      "decodedBytes": 2109,
+      "sha256": "44c74d457d99d930417de1c42173f114b5f554022369937a99d81111f4b11336"
+    },
+    {
+      "surah": 95,
+      "count": 8,
+      "path": "95.json.gz",
+      "bytes": 1054,
+      "decodedBytes": 4847,
+      "sha256": "2a3e0c6b1c6b535e6449566d5196d966c39978482fcbd4d6a8996b0a6a9e11a1"
+    },
+    {
+      "surah": 96,
+      "count": 19,
+      "path": "96.json.gz",
+      "bytes": 1505,
+      "decodedBytes": 11989,
+      "sha256": "d517182df39e7c64232031fa444ae5c7e50a51c5b4cdda2a28ed4e41959b67f1"
+    },
+    {
+      "surah": 97,
+      "count": 5,
+      "path": "97.json.gz",
+      "bytes": 795,
+      "decodedBytes": 1432,
+      "sha256": "7d32fd6a4aa31400b4a98ea5ca3c9797bf9bb492b3eb5b7c28cb86e888bd57b2"
+    },
+    {
+      "surah": 98,
+      "count": 8,
+      "path": "98.json.gz",
+      "bytes": 1322,
+      "decodedBytes": 2853,
+      "sha256": "9f20ada384be4df51410a5b67ccdc42c165c01940774ce061b523ea9bef01fb6"
+    },
+    {
+      "surah": 99,
+      "count": 8,
+      "path": "99.json.gz",
+      "bytes": 848,
+      "decodedBytes": 2355,
+      "sha256": "809640e734d7fd4a673ef24d352900787489f24297ddc47d3da0131c90b6a620"
+    },
+    {
+      "surah": 100,
+      "count": 11,
+      "path": "100.json.gz",
+      "bytes": 1024,
+      "decodedBytes": 2228,
+      "sha256": "cfd1cc59ccefd7342938345bc9e8e9047846378fdd60eaec25fe40544de5b5d5"
+    },
+    {
+      "surah": 101,
+      "count": 11,
+      "path": "101.json.gz",
+      "bytes": 907,
+      "decodedBytes": 1945,
+      "sha256": "7a068656e7338a2b06c1e37086cc5e4ef0f43042d52ec077154cbb17d6c29744"
+    },
+    {
+      "surah": 102,
+      "count": 8,
+      "path": "102.json.gz",
+      "bytes": 866,
+      "decodedBytes": 2722,
+      "sha256": "275a4575afe51c0a3be1945635e5f2669b19aea0b8643d2311af99f2f9c1bf00"
+    },
+    {
+      "surah": 103,
+      "count": 3,
+      "path": "103.json.gz",
+      "bytes": 721,
+      "decodedBytes": 1511,
+      "sha256": "938b53f033f3ef5f4b50f6aab979e504a1840f19df28417ac2b4954adf0cd504"
+    },
+    {
+      "surah": 104,
+      "count": 9,
+      "path": "104.json.gz",
+      "bytes": 890,
+      "decodedBytes": 1885,
+      "sha256": "d873fc932d5012c2347e0a9e9a3e8666f92860aecd3c5a24137f6d9d3bead73a"
+    },
+    {
+      "surah": 105,
+      "count": 5,
+      "path": "105.json.gz",
+      "bytes": 765,
+      "decodedBytes": 1426,
+      "sha256": "bb11d6cb835d09ad092eb95977ee2c785f030584de6b4005d9c06fa718e0d054"
+    },
+    {
+      "surah": 106,
+      "count": 4,
+      "path": "106.json.gz",
+      "bytes": 776,
+      "decodedBytes": 1598,
+      "sha256": "99861c754ebe38f450f26a2fb4c6465e3378b20f09a604d06087c91625e7ddae"
+    },
+    {
+      "surah": 107,
+      "count": 7,
+      "path": "107.json.gz",
+      "bytes": 893,
+      "decodedBytes": 1801,
+      "sha256": "7e73ab17c0ca7027827ca4164c2f7b9a2d051a5b03d65341c552c8a3c52929fd"
+    },
+    {
+      "surah": 108,
+      "count": 3,
+      "path": "108.json.gz",
+      "bytes": 718,
+      "decodedBytes": 1225,
+      "sha256": "2dac043dccff1ea21e6f930e438f455c1765b13871b8fcbb4bfec640ba5a9011"
+    },
+    {
+      "surah": 109,
+      "count": 6,
+      "path": "109.json.gz",
+      "bytes": 817,
+      "decodedBytes": 1569,
+      "sha256": "5b1cc045bb262dd25b8b6b721d9bc27b67d1e1d3eabba09f4a80d4f85aa82567"
+    },
+    {
+      "surah": 110,
+      "count": 3,
+      "path": "110.json.gz",
+      "bytes": 722,
+      "decodedBytes": 1246,
+      "sha256": "c649678015bd304271173845cc67951b72f5c9d5ff8f5c8a7db495b3f429097d"
+    },
+    {
+      "surah": 111,
+      "count": 5,
+      "path": "111.json.gz",
+      "bytes": 826,
+      "decodedBytes": 1592,
+      "sha256": "0677db4ac78c9358a5996b362c41a9f7886110f9e2b47d9389267d9d894f1112"
+    },
+    {
+      "surah": 112,
+      "count": 4,
+      "path": "112.json.gz",
+      "bytes": 752,
+      "decodedBytes": 1354,
+      "sha256": "ca504c866670efc32e12be45d5ee9a6b7bd95fcba41ecf62ee674a02094286b9"
+    },
+    {
+      "surah": 113,
+      "count": 5,
+      "path": "113.json.gz",
+      "bytes": 757,
+      "decodedBytes": 1337,
+      "sha256": "218c621dcc1a922e426321a9ce7c7b4f1b0f26b6f1c636eb2a0d97f359f31e8c"
+    },
+    {
+      "surah": 114,
+      "count": 6,
+      "path": "114.json.gz",
+      "bytes": 730,
+      "decodedBytes": 1305,
+      "sha256": "128ad3cea1300d26a05ddd3fa54e3c7c945710182dea8bf27a856e00b5e4571e"
+    }
+  ]
+}

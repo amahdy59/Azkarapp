@@ -52,3 +52,13 @@ export function verifyMushafSurahText(record: MushafAudioRecord, pages: readonly
   if (createArabicTextFingerprint(text) !== record.textHash) throw new Error("Mushaf audio transcript mismatch");
   return text;
 }
+
+export function selectApprovedMushafDefaultVoiceId(
+  variants: readonly AudioVariant[],
+  isSourceAllowed: (sourceId: string) => boolean = () => true,
+): string | null {
+  return (
+    variants.find((variant) => variant.reviewStatus === "approved" && isSourceAllowed(variant.sourceId))?.voiceId ??
+    null
+  );
+}

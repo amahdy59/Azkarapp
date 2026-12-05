@@ -1,4 +1,8 @@
 import type { CapacitorConfig } from "@capacitor/cli";
+import { nativeLiveUpdatePublicKey } from "./scripts/live-update-signing.mjs";
+
+// Opt in only for a coordinated signed release; existing binaries keep working.
+const liveUpdatePublicKey = nativeLiveUpdatePublicKey();
 
 const config: CapacitorConfig = {
   appId: "m.azkar.com",
@@ -16,6 +20,7 @@ const config: CapacitorConfig = {
       iconColor: "#F4E5C6",
     },
     LiveUpdate: {
+      ...(liveUpdatePublicKey ? { publicKey: liveUpdatePublicKey } : {}),
       autoBlockRolledBackBundles: true,
       autoDeleteBundles: true,
       readyTimeout: 15_000,

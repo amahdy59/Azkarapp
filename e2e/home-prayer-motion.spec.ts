@@ -38,7 +38,7 @@ for (const [language, width] of [
           .getByTestId("time-of-day-scene-window")
           .last()
           .locator("img")
-          .evaluate((image) => image.complete && image.naturalWidth > 0),
+          .evaluate((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0),
       )
       .toBe(true);
     const capture = async (state: string) =>
@@ -62,8 +62,8 @@ for (const [language, width] of [
       .toBe(0);
     const scrolled = await assertPrayerOverview(page);
     for (const [index, cell] of scrolled.entries()) {
-      expect(cell.width).toBeCloseTo(expanded[index].width, 0);
-      expect(cell.height).toBeCloseTo(expanded[index].height, 0);
+      expect(cell.width).toBeCloseTo(expanded[index]!.width, 0);
+      expect(cell.height).toBeCloseTo(expanded[index]!.height, 0);
     }
     await expect(page.getByTestId("home-all-prayers-row")).toHaveCSS("animation-name", "none");
     await expect(sticky).toHaveCSS("backdrop-filter", "blur(32px) saturate(1.35)");

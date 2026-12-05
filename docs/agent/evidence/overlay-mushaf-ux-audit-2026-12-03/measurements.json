@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "target": "http://127.0.0.1:5173",
+  "baselineHead": "494da587",
+  "checkout": "Includes existing uncommitted work; local development UI, not production certification",
+  "confirmationAtEnlargedText": {
+    "route": "#/azkar/morning/1",
+    "action": "Reader options > Reset progress; no reset was submitted",
+    "language": "ar",
+    "viewport": { "width": 320, "height": 568 },
+    "rootFontSize": "200%",
+    "dialog": { "x": 32, "y": 16, "width": 256, "height": 536, "overflowY": "visible" },
+    "cancelButton": { "top": 889, "bottom": 977 },
+    "resetButton": { "top": 785, "bottom": 873 }
+  },
+  "mushafQuickMenuAtEnlargedText": {
+    "viewport": { "width": 320, "height": 568 },
+    "rootFontSize": "200%",
+    "panel": { "x": 0, "y": 111.59375, "width": 320, "height": 391.21875 },
+    "scrollRegion": { "clientHeight": 262, "scrollHeight": 1819 },
+    "documentHorizontalOverflow": 0,
+    "focusAfterSettingsEscape": "mushaf-more-actions"
+  },
+  "readingModeRadioArrow": {
+    "language": "en",
+    "focusedBefore": "quick-mode-mushaf",
+    "key": "ArrowRight",
+    "focusedAfter": "quick-mode-mushaf",
+    "bilingualAriaCheckedAfter": "false",
+    "result": "No arrow navigation or selection change; pointer and Enter/Space selection remain available"
+  },
+  "desktopEnglishRail": {
+    "viewport": { "width": 1440, "height": 900 },
+    "buttonClientWidth": 58,
+    "bookmarkCaption": { "clientWidth": 54, "scrollWidth": 58, "overflow": "hidden" },
+    "meaningsCaption": { "clientWidth": 54, "scrollWidth": 55, "overflow": "hidden" }
+  },
+  "desktopEnglishSpread": {
+    "viewport": { "width": 1440, "height": 900 },
+    "pages": [41, 42],
+    "pageWidth": 509.328125,
+    "pageHeight": 764
+  },
+  "axeSpotCheck": {
+    "scope": "Mushaf settings surface, English desktop session",
+    "tags": ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+    "violations": 0,
+    "limitation": "One scoped scan; does not establish full accessibility or detect the observed radio interaction and geometric failures"
+  },
+  "existingUnitTests": { "filesPassed": 5, "testsPassed": 46, "failed": 0, "durationSeconds": 6.61 }
+}

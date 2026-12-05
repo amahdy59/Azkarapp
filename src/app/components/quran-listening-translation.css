@@ -273,3 +273,16 @@
     scrollbar-gutter: stable;
   }
 }
+
+/* Page meanings are functional reading, sharing the chosen Mushaf paper. */
+html .quran-page-meaning {
+  background-color: var(--mushaf-paper, var(--background)) !important;
+  background-image: none !important;
+  color: var(--mushaf-ink, var(--foreground));
+}
+html .quran-page-meaning :is(.text-foreground, .text-muted-foreground) {
+  color: inherit;
+}
+html .quran-page-meaning .quran-meaning-text p[aria-current="true"] {
+  background-color: color-mix(in srgb, var(--primary) 12%, var(--mushaf-paper, var(--background)));
+}

@@ -131,7 +131,7 @@ for (const item of listeningCases) {
     await page.setViewportSize({ width: 1440, height: 1100 });
     await expect(page.getByTestId("reader-sidebar-toggle")).toHaveAttribute("aria-expanded", "false");
     if ((await player.getAttribute("data-variant")) === "compact") {
-      await player.getByRole("button", { name: t("en", "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
     }
     const translation = player.getByTestId("quran-page-translation");
     await expect(translation).toHaveAttribute("open", "");
@@ -236,7 +236,7 @@ test("Enlarged paired Mushaf stays inside a keyboard-scrollable Arabic pane @cro
   await page.setViewportSize({ width: 1440, height: 1100 });
   await expect(page.getByTestId("reader-sidebar-toggle")).toHaveAttribute("aria-expanded", "false");
   if ((await player.getAttribute("data-variant")) === "compact") {
-    await player.getByRole("button", { name: t("en", "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
   }
   await player.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true }).click();
   await revealAudioReadingOptions(page);

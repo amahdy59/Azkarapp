@@ -1,0 +1,98 @@
+[
+  {
+    "theme": "theme-light reduce-motion",
+    "material": "solid",
+    "thumb": "rgb(63, 58, 98)",
+    "track": "rgb(242, 238, 233)",
+    "actual": "rgb(63, 58, 98) rgb(242, 238, 233)",
+    "width": "auto",
+    "overflow": 4215,
+    "gutter": 15,
+    "background": "rgb(255, 255, 255)",
+    "select": {
+      "width": "auto",
+      "overflow": 0,
+      "color": "rgb(63, 58, 98) rgb(242, 238, 233)"
+    }
+  },
+  {
+    "theme": "theme-light reduce-motion",
+    "material": "glass",
+    "thumb": "rgba(255, 255, 255, 0.9)",
+    "track": "rgba(255, 255, 255, 0.12)",
+    "actual": "rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.12)",
+    "width": "auto",
+    "overflow": 4215,
+    "gutter": 15,
+    "background": "rgb(15, 23, 42)",
+    "select": {
+      "width": "auto",
+      "overflow": 0,
+      "color": "rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.12)"
+    }
+  },
+  {
+    "theme": "theme-dark dark reduce-motion",
+    "material": "solid",
+    "thumb": "rgb(176, 174, 208)",
+    "track": "rgb(34, 34, 34)",
+    "actual": "rgb(176, 174, 208) rgb(34, 34, 34)",
+    "width": "auto",
+    "overflow": 4215,
+    "gutter": 15,
+    "background": "rgb(23, 23, 23)",
+    "select": {
+      "width": "auto",
+      "overflow": 0,
+      "color": "rgb(176, 174, 208) rgb(34, 34, 34)"
+    }
+  },
+  {
+    "theme": "theme-dark dark reduce-motion",
+    "material": "glass",
+    "thumb": "rgba(255, 255, 255, 0.9)",
+    "track": "rgba(255, 255, 255, 0.12)",
+    "actual": "rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.12)",
+    "width": "auto",
+    "overflow": 4215,
+    "gutter": 15,
+    "background": "rgb(15, 23, 42)",
+    "select": {
+      "width": "auto",
+      "overflow": 0,
+      "color": "rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.12)"
+    }
+  },
+  {
+    "theme": "theme-midnight dark reduce-motion",
+    "material": "solid",
+    "thumb": "rgb(203, 213, 225)",
+    "track": "rgb(29, 44, 75)",
+    "actual": "rgb(203, 213, 225) rgb(29, 44, 75)",
+    "width": "auto",
+    "overflow": 4215,
+    "gutter": 15,
+    "background": "rgb(17, 27, 53)",
+    "select": {
+      "width": "auto",
+      "overflow": 0,
+      "color": "rgb(203, 213, 225) rgb(29, 44, 75)"
+    }
+  },
+  {
+    "theme": "theme-midnight dark reduce-motion",
+    "material": "glass",
+    "thumb": "rgba(255, 255, 255, 0.9)",
+    "track": "rgba(255, 255, 255, 0.12)",
+    "actual": "rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.12)",
+    "width": "auto",
+    "overflow": 4215,
+    "gutter": 15,
+    "background": "rgb(15, 23, 42)",
+    "select": {
+      "width": "auto",
+      "overflow": 0,
+      "color": "rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.12)"
+    }
+  }
+]

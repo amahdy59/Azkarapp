@@ -53,9 +53,11 @@ for (const scenario of [
     const sheet = page.getByTestId("mushaf-settings-sheet");
     return { paper, sheet, openSettings };
   }
-  test(`reading colours persist ${scenario.owner}/${scenario.width} @cross-browser`, async ({ page }, info) => {
-    const { paper, sheet, openSettings } = await openReader(page);
-    const advanced = sheet.locator(".mushaf-advanced-display");
+  test(`reading colours and accessible geometry ${scenario.owner}/${scenario.width} @cross-browser`, async ({
+    page,
+  }, info) => {
+    const { sheet } = await openReader(page);
+    const advanced = sheet.getByTestId("mushaf-advanced-display");
     await expect(advanced).not.toHaveAttribute("open");
     await expect(sheet.getByRole("slider")).toBeHidden();
     const follow = sheet.getByRole("switch", { name: t(scenario.language, "mushaf.themeFollowApp"), exact: true });
@@ -87,7 +89,27 @@ for (const scenario of [
       };
     });
     expect(geometry).toEqual({ inside: true, opaque: true, overflow: 0, targets: true, labels: true });
+    if (scenario.language === "en") {
+      expect(
+        await sheet.getByTestId("sheet-header-title").evaluate((node) => {
+          const text = node.firstChild!;
+          let offset = 0;
+          return node.textContent!.split(" ").every((word) => {
+            const range = document.createRange();
+            range.setStart(text, offset);
+            range.setEnd(text, offset + word.length);
+            offset += word.length + 1;
+            return range.getClientRects().length === 1;
+          });
+        }),
+      ).toBe(true);
+    }
     await page.screenshot({ path: info.outputPath(`settings-${scenario.owner}-${scenario.width}.png`) });
+  });
+  test(`chosen reading colour survives reload ${scenario.owner}/${scenario.width} @cross-browser`, async ({ page }) => {
+    const { paper, sheet, openSettings } = await openReader(page);
+    await sheet.getByTestId("mushaf-theme-option-dark").click();
+    await expect(sheet.getByTestId("mushaf-theme-option-dark")).toHaveAttribute("aria-checked", "true");
     await page.reload();
     if (scenario.owner === "surah") await page.getByTestId("reader-mushaf-button").click();
     await expect(paper.locator("[data-mushaf-line-content]").first()).toBeVisible();
@@ -98,7 +120,7 @@ for (const scenario of [
     page,
   }, info) => {
     const { paper, sheet } = await openReader(page);
-    const advanced = sheet.locator(".mushaf-advanced-display");
+    const advanced = sheet.getByTestId("mushaf-advanced-display");
     await advanced.locator("summary").click();
     const slider = sheet.getByRole("slider", { name: t(scenario.language, "mushaf.magnification"), exact: true });
     await page.screenshot({ path: info.outputPath(`advanced-${scenario.owner}-${scenario.width}.png`) });

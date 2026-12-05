@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "pinnedCommit": "1ce3f8194b161e2760eaf6b23235627e1a4ca9fb",
+  "pinnedSha1": "561c89c3451ac9e71255a52b493c17db54450da5",
+  "independentTree": "c349ee2cc28e113a160cfa3efea311886dfc63b4",
+  "independentUrl": "https://github.com/engsaleh/Al-Muyassar-f-Ghar-b-al-Quran",
+  "itqanMaintainerReview": "https://community.itqan.dev/d/1020",
+  "sources": [
+    {
+      "file": "pinned.json.gz",
+      "rawSha256": "fcbb8ebef0359f18337c9f301e80e0035e0fbf73cdb33bd1cd3c25f7eb88bdb6",
+      "rawBytes": 1338900
+    },
+    {
+      "file": "MuyassarGhareeb.txt.gz",
+      "rawSha256": "7f45d8ad04b9098e790015c3af49eb1180f5b387eb84afbe9bbb345376805066",
+      "rawBytes": 1116917
+    },
+    {
+      "file": "independent-entries.json.gz",
+      "rawSha256": "bbe72ec1aa56697d9915a21c194a3c5d6c2b50094fa142801b3daaba95dd3943",
+      "rawBytes": 1396990
+    }
+  ],
+  "pinnedUrl": "https://raw.githubusercontent.com/Quran-Summer-of-Code/Learn-Quran-App/1ce3f8194b161e2760eaf6b23235627e1a4ca9fb/Quran/surasMaany.json",
+  "originalTextUrl": "https://raw.githubusercontent.com/Quran-Summer-of-Code/Learn-Quran-App/1ce3f8194b161e2760eaf6b23235627e1a4ca9fb/Quran/MuyassarGhareeb.txt",
+  "independentDataUrl": "https://github.com/engsaleh/Al-Muyassar-f-Ghar-b-al-Quran/blob/c349ee2cc28e113a160cfa3efea311886dfc63b4/source-data/muyassar-of-ghareeb-al-quran-11.csv",
+  "independentStatus": "Independent parser/transcription comparison, derived from the same publisher Word source; not an independent scholarly edition.",
+  "publisherComparisons": [
+    {
+      "localReviewFile": "output/word-meaning-audit-2026-12-04/publisher-first-edition.pdf",
+      "url": "https://archive.org/download/WAQ142929/142929.pdf",
+      "pages": 611,
+      "bytes": 24971564,
+      "sha256": "0ef91621aebcaba8d1763e16610e2d6c23a1b9457a3b7793d6b98bdae1b208b3",
+      "note": "Original printed pages preserved in a 2013 scan; no extractable Unicode text."
+    },
+    {
+      "localReviewFile": "output/word-meaning-audit-2026-12-04/publisher-second-edition.pdf",
+      "url": "https://d1.islamhouse.com/data/ar/ih_books/single-03/ar-Almaysir-fi-ghurayb-Alquran.pdf",
+      "pages": 629,
+      "bytes": 238876586,
+      "sha256": "cb5816fd8ffdcd3ce7d5cc9c4fbf5a0dccb188c76bc4003dab0799713da0bb28",
+      "note": "2021 second edition distributed by Islamhouse with publisher metadata; printed Quran page n is PDF page n+21. No extractable Unicode text. Definition revisions in this edition are not adopted wholesale."
+    }
+  ],
+  "legacyOfficialUrls": [
+    {
+      "url": "https://qurancomplex.gov.sa/kfgqpc-books-muyassarghareeb/",
+      "observedStatus": 404
+    },
+    {
+      "url": "https://qurancomplex.gov.sa/en/techquran/dev/",
+      "observedStatus": 404
+    }
+  ],
+  "maintainerAsset": {
+    "url": "https://api.cms.itqan.dev/cms-api/assets/145/",
+    "observedLicense": "CC-BY-NC-ND",
+    "scope": "Read-only comparison; no wholesale new resource adoption or media upload. Current reviewer corrections remain explicitly separated from immutable source archives."
+  }
+}

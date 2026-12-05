@@ -1,0 +1,341 @@
+[
+  {
+    "theme": "light",
+    "groups": [
+      {
+        "index": 1,
+        "name": "Silent letter",
+        "light": "#A5A5A5",
+        "dark": "#999999",
+        "original": "#A5A5A5",
+        "adjusted": "#737373",
+        "ratio": 4.6643495709457925
+      },
+      {
+        "index": 5,
+        "name": "Normal madd",
+        "light": "#CE9E00",
+        "dark": "#FFC1E0",
+        "original": "#CE9E00",
+        "adjusted": "#916F00",
+        "ratio": 4.613409180043032
+      },
+      {
+        "index": 4,
+        "name": "Separated madd",
+        "light": "#FF7B00",
+        "dark": "#FF8E3B",
+        "original": "#FF7B00",
+        "adjusted": "#B85900",
+        "ratio": 4.624463341918494
+      },
+      {
+        "index": 9,
+        "name": "Connected madd",
+        "light": "#F40000",
+        "dark": "#FF5E8E",
+        "original": "#F40000",
+        "adjusted": "#E90000",
+        "ratio": 4.62683858874084
+      },
+      {
+        "index": 3,
+        "name": "Necessary madd",
+        "light": "#B50000",
+        "dark": "#E30000",
+        "original": "#B50000",
+        "adjusted": "#B50000",
+        "ratio": 6.967725538885317
+      },
+      {
+        "index": 6,
+        "name": "Ghunna / ikhfa",
+        "light": "#09B000",
+        "dark": "#26B55D",
+        "original": "#09B000",
+        "adjusted": "#078700",
+        "ratio": 4.616606233580804
+      },
+      {
+        "index": 8,
+        "name": "Qalqala",
+        "light": "#2FADFF",
+        "dark": "#00DEFF",
+        "original": "#2FADFF",
+        "adjusted": "#2179B3",
+        "ratio": 4.641577647034131
+      },
+      {
+        "index": 7,
+        "name": "Tafkhim",
+        "light": "#3F48E6",
+        "dark": "#3C84D5",
+        "original": "#3F48E6",
+        "adjusted": "#3F48E6",
+        "ratio": 6.2962509119938
+      }
+    ],
+    "samples": [
+      {
+        "index": 1,
+        "colour": "rgb(115, 115, 115)"
+      },
+      {
+        "index": 5,
+        "colour": "rgb(145, 111, 0)"
+      },
+      {
+        "index": 4,
+        "colour": "rgb(184, 89, 0)"
+      },
+      {
+        "index": 9,
+        "colour": "rgb(233, 0, 0)"
+      },
+      {
+        "index": 3,
+        "colour": "rgb(181, 0, 0)"
+      },
+      {
+        "index": 6,
+        "colour": "rgb(7, 135, 0)"
+      },
+      {
+        "index": 8,
+        "colour": "rgb(33, 121, 179)"
+      },
+      {
+        "index": 7,
+        "colour": "rgb(63, 72, 230)"
+      }
+    ],
+    "wordsUnchanged": true,
+    "geometryUnchanged": true
+  },
+  {
+    "theme": "dark",
+    "groups": [
+      {
+        "index": 1,
+        "name": "Silent letter",
+        "light": "#A5A5A5",
+        "dark": "#999999",
+        "original": "#999999",
+        "adjusted": "#999999",
+        "ratio": 4.8739327444502125
+      },
+      {
+        "index": 5,
+        "name": "Normal madd",
+        "light": "#CE9E00",
+        "dark": "#FFC1E0",
+        "original": "#FFC1E0",
+        "adjusted": "#FFC1E0",
+        "ratio": 9.228449708916076
+      },
+      {
+        "index": 4,
+        "name": "Separated madd",
+        "light": "#FF7B00",
+        "dark": "#FF8E3B",
+        "original": "#FF8E3B",
+        "adjusted": "#FF8E3B",
+        "ratio": 6.073031336287477
+      },
+      {
+        "index": 9,
+        "name": "Connected madd",
+        "light": "#F40000",
+        "dark": "#FF5E8E",
+        "original": "#FF5E8E",
+        "adjusted": "#FF5E8E",
+        "ratio": 4.789786873108965
+      },
+      {
+        "index": 3,
+        "name": "Necessary madd",
+        "light": "#B50000",
+        "dark": "#E30000",
+        "original": "#E30000",
+        "adjusted": "#EF6B6B",
+        "ratio": 4.6190883714537945
+      },
+      {
+        "index": 6,
+        "name": "Ghunna / ikhfa",
+        "light": "#09B000",
+        "dark": "#26B55D",
+        "original": "#26B55D",
+        "adjusted": "#26B55D",
+        "ratio": 5.190724842710965
+      },
+      {
+        "index": 8,
+        "name": "Qalqala",
+        "light": "#2FADFF",
+        "dark": "#00DEFF",
+        "original": "#00DEFF",
+        "adjusted": "#00DEFF",
+        "ratio": 8.525000414377422
+      },
+      {
+        "index": 7,
+        "name": "Tafkhim",
+        "light": "#3F48E6",
+        "dark": "#3C84D5",
+        "original": "#3C84D5",
+        "adjusted": "#5B98DC",
+        "ratio": 4.608545215437181
+      }
+    ],
+    "samples": [
+      {
+        "index": 1,
+        "colour": "rgb(153, 153, 153)"
+      },
+      {
+        "index": 5,
+        "colour": "rgb(255, 193, 224)"
+      },
+      {
+        "index": 4,
+        "colour": "rgb(255, 142, 59)"
+      },
+      {
+        "index": 9,
+        "colour": "rgb(255, 94, 142)"
+      },
+      {
+        "index": 3,
+        "colour": "rgb(239, 107, 107)"
+      },
+      {
+        "index": 6,
+        "colour": "rgb(38, 181, 93)"
+      },
+      {
+        "index": 8,
+        "colour": "rgb(0, 222, 255)"
+      },
+      {
+        "index": 7,
+        "colour": "rgb(91, 152, 220)"
+      }
+    ],
+    "wordsUnchanged": true,
+    "geometryUnchanged": true
+  },
+  {
+    "theme": "midnight",
+    "groups": [
+      {
+        "index": 1,
+        "name": "Silent letter",
+        "light": "#A5A5A5",
+        "dark": "#999999",
+        "original": "#999999",
+        "adjusted": "#999999",
+        "ratio": 6.426051223340291
+      },
+      {
+        "index": 5,
+        "name": "Normal madd",
+        "light": "#CE9E00",
+        "dark": "#FFC1E0",
+        "original": "#FFC1E0",
+        "adjusted": "#FFC1E0",
+        "ratio": 12.167277156017448
+      },
+      {
+        "index": 4,
+        "name": "Separated madd",
+        "light": "#FF7B00",
+        "dark": "#FF8E3B",
+        "original": "#FF8E3B",
+        "adjusted": "#FF8E3B",
+        "ratio": 8.007006352800262
+      },
+      {
+        "index": 9,
+        "name": "Connected madd",
+        "light": "#F40000",
+        "dark": "#FF5E8E",
+        "original": "#FF5E8E",
+        "adjusted": "#FF5E8E",
+        "ratio": 6.3151088472709525
+      },
+      {
+        "index": 3,
+        "name": "Necessary madd",
+        "light": "#B50000",
+        "dark": "#E30000",
+        "original": "#E30000",
+        "adjusted": "#EA3F3F",
+        "ratio": 4.60425584857577
+      },
+      {
+        "index": 6,
+        "name": "Ghunna / ikhfa",
+        "light": "#09B000",
+        "dark": "#26B55D",
+        "original": "#26B55D",
+        "adjusted": "#26B55D",
+        "ratio": 6.843726714018955
+      },
+      {
+        "index": 8,
+        "name": "Qalqala",
+        "light": "#2FADFF",
+        "dark": "#00DEFF",
+        "original": "#00DEFF",
+        "adjusted": "#00DEFF",
+        "ratio": 11.239812326947902
+      },
+      {
+        "index": 7,
+        "name": "Tafkhim",
+        "light": "#3F48E6",
+        "dark": "#3C84D5",
+        "original": "#3C84D5",
+        "adjusted": "#3C84D5",
+        "ratio": 4.754375005019612
+      }
+    ],
+    "samples": [
+      {
+        "index": 1,
+        "colour": "rgb(153, 153, 153)"
+      },
+      {
+        "index": 5,
+        "colour": "rgb(255, 193, 224)"
+      },
+      {
+        "index": 4,
+        "colour": "rgb(255, 142, 59)"
+      },
+      {
+        "index": 9,
+        "colour": "rgb(255, 94, 142)"
+      },
+      {
+        "index": 3,
+        "colour": "rgb(234, 63, 63)"
+      },
+      {
+        "index": 6,
+        "colour": "rgb(38, 181, 93)"
+      },
+      {
+        "index": 8,
+        "colour": "rgb(0, 222, 255)"
+      },
+      {
+        "index": 7,
+        "colour": "rgb(60, 132, 213)"
+      }
+    ],
+    "wordsUnchanged": true,
+    "geometryUnchanged": true
+  }
+]

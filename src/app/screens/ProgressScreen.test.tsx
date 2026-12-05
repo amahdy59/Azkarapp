@@ -8,7 +8,7 @@ import type { DailyCollectionCompletion } from "../types";
 
 async function choosePeriod(period: string) {
   fireEvent.click(screen.getByTestId("progress-filters-toggle"));
-  await chooseProgressOption(screen.getAllByRole("combobox")[0]!, period);
+  fireEvent.click(screen.getByRole("button", { name: period === "custom" ? "Custom dates" : "Month", exact: true }));
 }
 
 describe("ProgressScreen", () => {
@@ -34,7 +34,9 @@ describe("ProgressScreen", () => {
       } else if (action === "Close") {
         fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
       } else {
-        await chooseProgressOption(within(dialog).getByRole("combobox"), action === "custom" ? "custom" : "week");
+        fireEvent.click(
+          within(dialog).getByRole("button", { name: action === "custom" ? "Custom dates" : "Week", exact: true }),
+        );
         if (action === "custom") fireEvent.click(screen.getByRole("button", { name: "Apply", exact: true }));
         expect(opener).toHaveAttribute("data-progress-value", action === "custom" ? "custom" : "week");
       }

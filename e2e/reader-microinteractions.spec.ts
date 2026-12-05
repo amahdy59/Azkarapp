@@ -296,7 +296,7 @@ test("the Reader counter keeps one rectangular shape across phone, tablet, and d
           const columns = style.gridTemplateColumns.split(" ").map(parseFloat);
           return {
             grid: style.display === "grid",
-            expectedWidth: columns[1] + columns[2] + parseFloat(style.columnGap),
+            expectedWidth: columns[1]! + columns[2]! + parseFloat(style.columnGap),
           };
         });
         if (layout.grid) expect(Math.abs(box.width - layout.expectedWidth)).toBeLessThanOrEqual(1);
@@ -1079,8 +1079,8 @@ test("the reader's text-size control resizes the zikr and never goes below the f
   }
 
   expect(measured.small, "smallest step must stay legible").toBeGreaterThanOrEqual(21.3);
-  expect(measured.medium).toBeGreaterThan(measured.small);
-  expect(measured.large).toBeGreaterThan(measured.medium);
+  expect(measured.medium).toBeGreaterThan(measured.small!);
+  expect(measured.large).toBeGreaterThan(measured.medium!);
   const large = page.getByTestId("reader-display-text-size-large");
   if (!(await large.isVisible())) await page.getByTestId("reader-settings-button").click();
   await large.focus();

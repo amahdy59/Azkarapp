@@ -1,0 +1,14 @@
+/* Coloured source ink retains its verified paper contrast during selection.
+   Shape/underline emphasis conveys following without painting over rule hues. */
+[data-qcf-edition="v4-tajweed"] [data-ayah-key] {
+  background: transparent !important;
+}
+[data-qcf-edition="v4-tajweed"] [data-playback-word="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--mushaf-ink);
+  text-underline-offset: 0.2em;
+}
+[data-qcf-edition="v4-tajweed"] [data-word-active="true"] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

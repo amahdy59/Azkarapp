@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "total": 6007,
+    "projects": {
+      "desktop-chromium": 2229,
+      "mobile-chromium": 79,
+      "tablet-chromium": 79,
+      "desktop-firefox-smoke": 1810,
+      "mobile-webkit-smoke": 1810
+    },
+    "learningSelected": 156,
+    "learningFamily": 628
+  },
+  "schedule": [
+    {
+      "name": "chromium-1",
+      "tests": 755,
+      "predictedSeconds": 5905
+    },
+    {
+      "name": "chromium-2",
+      "tests": 739,
+      "predictedSeconds": 5905
+    },
+    {
+      "name": "chromium-3",
+      "tests": 735,
+      "predictedSeconds": 5905
+    },
+    {
+      "name": "firefox-1",
+      "tests": 906,
+      "predictedSeconds": 8685
+    },
+    {
+      "name": "firefox-2",
+      "tests": 904,
+      "predictedSeconds": 8690
+    },
+    {
+      "name": "webkit-1",
+      "tests": 644,
+      "predictedSeconds": 11794
+    },
+    {
+      "name": "webkit-2",
+      "tests": 596,
+      "predictedSeconds": 11789
+    },
+    {
+      "name": "webkit-3",
+      "tests": 570,
+      "predictedSeconds": 11794
+    },
+    {
+      "name": "responsive",
+      "tests": 158,
+      "predictedSeconds": 800
+    }
+  ],
+  "missingLearningSpecs": 25
+}

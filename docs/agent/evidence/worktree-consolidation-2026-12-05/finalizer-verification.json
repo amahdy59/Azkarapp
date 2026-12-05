@@ -1,0 +1,35 @@
+[
+  {
+    "theme": "light",
+    "asset": "bb2c5a5ab42416452785a6293cafe0a4e9d805857f9d246ef25f0bc1e4095c6e.pdf",
+    "pages": 243,
+    "repairedMappings": 0,
+    "paintedPagesIdentical": true,
+    "pageStreamsIdentical": true,
+    "extractedTextIdentical": true,
+    "normalizedTextIdentical": true,
+    "copySha256": "7c8dfca75408f10e0df80ec78f076ad25034e50466c42604be0ee5849389db6c"
+  },
+  {
+    "theme": "dark",
+    "asset": "f95bd90d7a037e70c065174ffcdc4f3f0f655776c52b04bdb4d2a8f4347353c4.pdf",
+    "pages": 243,
+    "repairedMappings": 0,
+    "paintedPagesIdentical": true,
+    "pageStreamsIdentical": true,
+    "extractedTextIdentical": true,
+    "normalizedTextIdentical": true,
+    "copySha256": "86aa77c3d3d55219c07894191747dc53f3058a15b4fd2515298806b8eea5ed7f"
+  },
+  {
+    "theme": "navy",
+    "asset": "4536f10ec048d20f9a2858b18df8a8c0ed306ac24a5d28b29d26b795834e2620.pdf",
+    "pages": 243,
+    "repairedMappings": 0,
+    "paintedPagesIdentical": true,
+    "pageStreamsIdentical": true,
+    "extractedTextIdentical": true,
+    "normalizedTextIdentical": true,
+    "copySha256": "7ed2835b855014b0569324cf6862877ea3825ea478889ecf03fc9ee6c0d71440"
+  }
+]

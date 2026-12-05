@@ -141,7 +141,7 @@ for (const profile of [
           await playEnglishTranslation(page);
         }
         const player = page.getByRole("region", { name: t(profile.language, "audioPlayer.region"), exact: true });
-        await player.getByRole("button", { name: t(profile.language, "audioPlayer.expand") }).click();
+        await player.getByTestId("reader-audio-expand").click();
         await player.getByRole("button", { name: t(profile.language, "audioPlayer.options"), exact: true }).click();
         const toggle = page.getByTestId("audio-focus-toggle");
         const pauses = () => page.evaluate(() => (window as unknown as { __focusPauses: number }).__focusPauses);

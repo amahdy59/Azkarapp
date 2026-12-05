@@ -37,6 +37,7 @@ it("uses the exact Mushaf page font and leaves Unicode source intact", async () 
   const text = "قُلْ هُوَ";
   expect(await prepareAyahMushafRendering(text, "112:1", 604)).toEqual({
     text: "A B C",
+    verseEndGlyphs: ["C"],
     fontFamily: '"qcf-v2-page-604", "Amiri Quran", serif',
   });
   expect(text).toBe("قُلْ هُوَ");

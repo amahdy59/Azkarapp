@@ -1,0 +1,196 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { installTajweedFixture } from "./helpers/tajweed-page-fixture";
+import { tajweedPagesText } from "../src/app/i18n/tajweedPages";
+import { t } from "../src/app/i18n";
+import { startOutageOrigin } from "./helpers/outage-origin";
+test.use({ isMobile: false, hasTouch: false, deviceScaleFactor: 1 });
+async function enter(page: Page, language: "ar" | "en" = "en", storage?: "denied" | "quota", origin = "") {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.addInitScript(
+    ({ language, storage }) => {
+      if (storage === "denied")
+        Object.defineProperty(window, "indexedDB", {
+          get() {
+            throw new DOMException("Denied", "SecurityError");
+          },
+        });
+      if (storage === "quota") {
+        const put = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function (...args) {
+          if (this.transaction.db.name === "azkar-tajweed-pages-v1")
+            throw new DOMException("Quota", "QuotaExceededError");
+          return put.apply(this, args);
+        };
+      }
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      if (!localStorage.getItem("azkarapp.state.v1"))
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({
+            settings: { language, themeMode: "light", appMaterial: "solid", reduceMotion: true },
+            profile: { isGuest: true },
+            mushafLayout: "single",
+          }),
+        );
+    },
+    { language, storage },
+  );
+  await page.goto(`${origin}/#/quran/42`);
+  await expect(page.locator(".mushaf-page-canvas").first()).toBeVisible();
+}
+async function options(page: Page, language: "ar" | "en" = "en") {
+  const direct = page.getByTestId("mushaf-settings-trigger");
+  if (await direct.isVisible()) await direct.click();
+  else {
+    await page
+      .locator(
+        '[data-testid="mushaf-more-actions"], [data-testid="mushaf-rail-more"], [data-testid="mushaf-immersive-more"]',
+      )
+      .click();
+    await page.getByTestId("mushaf-quick-settings").click();
+  }
+  const panel = page.getByTestId("mushaf-tajweed-options");
+  await expect(panel).toBeVisible();
+  return { panel, toggle: panel.getByRole("switch", { name: tajweedPagesText(language).title }) };
+}
+for (const language of ["ar", "en"] as const)
+  test(`optional signed colour page survives resource outage and removes separately ${language} @cross-browser`, async ({
+    page,
+  }, info) => {
+    const control = await installTajweedFixture(page);
+    await enter(page, language);
+    expect(control.requests).toBe(0);
+    let { panel, toggle } = await options(page, language);
+    await toggle.click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText(language).saved);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
+    await panel.locator("summary").click();
+    await expect(panel.getByTestId("tajweed-source-word-groups")).toContainText(tajweedPagesText(language).groups[5]!);
+    expect(
+      (await new AxeBuilder({ page }).include('[data-testid="mushaf-settings-sheet"]').analyze()).violations,
+    ).toEqual([]);
+    await page.screenshot({ path: info.outputPath(`tajweed-settings-${language}.png`) });
+    control.offline = true;
+    await page.reload();
+    ({ panel, toggle } = await options(page, language));
+    await toggle.click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText(language).saved);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
+    await panel.getByRole("button", { name: tajweedPagesText(language).remove }).click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText(language).removed);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+    await expect(page.locator(".mushaf-page-canvas").first()).toBeVisible();
+  });
+for (const storage of ["denied", "quota"] as const)
+  test(`storage ${storage} retains verified visit reading @cross-browser`, async ({ page }) => {
+    await installTajweedFixture(page);
+    await enter(page, "en", storage);
+    const { panel, toggle } = await options(page);
+    await toggle.click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").visit);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
+  });
+test("signed corrections replace saved pages and withdrawal prevents old-copy reuse @cross-browser", async ({
+  page,
+}) => {
+  const control = await installTajweedFixture(page);
+  await enter(page);
+  const { panel, toggle } = await options(page);
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  control.version = 2;
+  await toggle.click();
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  await panel.locator("summary").click();
+  await expect(panel.getByRole("combobox")).toContainText("Corrected fixture word");
+  control.withdrawn = true;
+  await toggle.click();
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").error);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+  control.offline = true;
+  await panel.getByRole("button", { name: tajweedPagesText("en").retry }).click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").error);
+});
+test("narrow enlarged options recover and source font works across themes @cross-browser", async ({ page }, info) => {
+  await installTajweedFixture(page);
+  await enter(page);
+  const { panel, toggle } = await options(page);
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  for (const theme of ["dark", "midnight", "light"] as const) {
+    await page.getByTestId(`mushaf-theme-option-${theme}`).click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"] [data-mushaf-column]').first()).toHaveCSS(
+      "font-palette",
+      /--qcf-v4-42/,
+    );
+  }
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await expect(panel).toBeVisible();
+  await panel.getByRole("switch").scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
+  await page.screenshot({ path: info.outputPath("tajweed-options-320-200.png") });
+  await page
+    .getByTestId("mushaf-settings-sheet")
+    .getByRole("button", { name: t("en", "common.close"), exact: true })
+    .last()
+    .click();
+});
+test("saved colour page reopens through the service worker with the app origin stopped @cross-browser", async ({
+  page,
+  baseURL,
+}) => {
+  const origin = await startOutageOrigin(baseURL!);
+  try {
+    const control = await installTajweedFixture(page);
+    await enter(page, "en", undefined, origin.url);
+    let ui = await options(page);
+    await ui.toggle.click();
+    await expect(ui.panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+    control.offline = true;
+    await origin.stop();
+    await expect(fetch(origin.url)).rejects.toThrow();
+    const response = await page.reload();
+    expect(response?.fromServiceWorker()).toBe(true);
+    ui = await options(page);
+    await ui.toggle.click();
+    await expect(ui.panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
+  } finally {
+    await origin.stop();
+  }
+});
+for (const failure of ["corrupt", "forged"] as const)
+  test(`rejects ${failure} source resources and recovers explicitly @cross-browser`, async ({ page }) => {
+    const control = await installTajweedFixture(page);
+    control[failure] = true;
+    await enter(page);
+    const { panel, toggle } = await options(page);
+    await toggle.click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").error);
+    await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+    control[failure] = false;
+    await panel.getByRole("button", { name: tajweedPagesText("en").retry }).click();
+    await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
+  });
+test("system contrast keeps standard reading and requests no optional resource @cross-browser", async ({ page }) => {
+  const control = await installTajweedFixture(page);
+  await page.emulateMedia({ forcedColors: "active" });
+  await enter(page);
+  const { panel, toggle } = await options(page);
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").system);
+  expect(control.requests).toBe(0);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+  // Returning from system contrast must not load a renderer the reader turned off.
+  await toggle.click();
+  await page.emulateMedia({ forcedColors: "none" });
+  expect(control.requests).toBe(0);
+});

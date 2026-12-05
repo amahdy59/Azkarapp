@@ -108,3 +108,9 @@
     color: HighlightText;
   }
 }
+/* Decorative chrome yields to complete title words on narrow/enlarged screens. */
+@media (max-width: 30rem) {
+  .mushaf-settings-header [data-sheet-icon] {
+    display: none;
+  }
+}

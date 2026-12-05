@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "scope": "Read-only observations of existing upstream issues; no outbound issue/comment/contact was sent",
+  "comments": [
+    {
+      "issue": 1001,
+      "observations": []
+    },
+    {
+      "issue": 1163,
+      "observations": [
+        {
+          "author": "github-actions[bot]",
+          "association": "NONE",
+          "date": "2026-12-03T13:03:17Z",
+          "body": "<!-- issue-triage:licence-request -->\nJazak Allah Khairan for getting in touch. A maintainer will review this and reply here.\n\nIf we need to confirm permission privately, we'll ask you for a way to reach you. Please don't post private contact details in this issue. For copyright concerns or removal requests, email [naveed.ahmad@tarteel.ai](mailto:naveed.ahmad@tarteel.ai).\n",
+          "url": "https://github.com/TarteelAI/quranic-universal-library/issues/1163#issuecomment-7379244173"
+        }
+      ]
+    }
+  ]
+}

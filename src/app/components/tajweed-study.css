@@ -1,0 +1,36 @@
+.tajweed-study {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.tajweed-study :is(button, select, summary, a):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.tajweed-rule {
+  display: grid;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--border);
+}
+.tajweed-study-word {
+  font-family: var(--font-quran, "Amiri Quran", serif);
+  font-size: var(--text-2xl);
+  line-height: 2.2;
+  text-align: center;
+}
+.tajweed-study-word mark {
+  color: inherit;
+  background: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+@media (forced-colors: active) {
+  .tajweed-study-word mark {
+    color: HighlightText;
+    background: Highlight;
+    text-decoration-color: HighlightText;
+  }
+}

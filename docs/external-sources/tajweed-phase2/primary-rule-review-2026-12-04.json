@@ -1,0 +1,5408 @@
+{
+  "schemaVersion": 1,
+  "kind": "agent-primary-reference-comparison",
+  "candidateCommit": "b8e45f4e0a10fc72ffb31568db0e0309d5195c05",
+  "editionSha256": "b5d29736bb3ef49d9d331c4e60a59d83fe899b921e9e8dc35911bd4a18ce55f3",
+  "corpusVersion": "0.4.2",
+  "runtimeApproved": false,
+  "ownerReview": "deferred-by-owner",
+  "scholarlyCertification": false,
+  "attribution": "Candidate hierarchy/rule identifiers: Tajweed Rule Corpus, Quranpedia — https://github.com/quranpedia/tajweed-engine — CC BY 4.0. Added reference/review metadata by Azkarapp; no upstream matching rule is modified.",
+  "categoriesWithoutRules": ["letter-relations-misc", "izhar-mutlaq-annexed"],
+  "counts": {
+    "categories": 28,
+    "categoriesWithRules": 26,
+    "hukums": 59,
+    "rules": 186,
+    "inventoriedSpans": 153809,
+    "flaggedRules": 18,
+    "selectedNecessaryCheckedSpans": 10911,
+    "necessaryCheckIssues": 0
+  },
+  "ruleReviews": [
+    {
+      "ruleId": "tafkheem-rank-1-jazari.1",
+      "hukumId": "tafkheem-rank-1-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مفتوحا وبعده حرف ألف",
+      "hukumLabelAr": "مرتبة التفخيم الأولى (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 2516,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-1-jazari.2",
+      "hukumId": "tafkheem-rank-1-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مفتوحا ومشددا وبعده حرف ألف",
+      "hukumLabelAr": "مرتبة التفخيم الأولى (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 291,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-1-jazari.3",
+      "hukumId": "tafkheem-rank-1-jazari",
+      "ruleLabelAr": "عند الوقف على الكلمة المنتهية بحرف استعلاء (خ ص ض غ ط ق ظ) وتنوين فتح",
+      "hukumLabelAr": "مرتبة التفخيم الأولى (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 178,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-2-jazari.1",
+      "hukumId": "tafkheem-rank-2-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مفتوحا وليس بعده ألف",
+      "hukumLabelAr": "مرتبة التفخيم الثانية (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-2-jazari.2",
+      "hukumId": "tafkheem-rank-2-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مفتوحا ومشددا وليس بعده ألف",
+      "hukumLabelAr": "مرتبة التفخيم الثانية (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-3-jazari.1",
+      "hukumId": "tafkheem-rank-3-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مضموما",
+      "hukumLabelAr": "مرتبة التفخيم الثالثة (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 2793,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-3-jazari.2",
+      "hukumId": "tafkheem-rank-3-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مضموما ومشددا",
+      "hukumLabelAr": "مرتبة التفخيم الثالثة (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 176,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-4-jazari.1",
+      "hukumId": "tafkheem-rank-4-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) ساكنا",
+      "hukumLabelAr": "مرتبة التفخيم الرابعة (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 2281,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-5-relative-jazari.1",
+      "hukumId": "tafkheem-rank-5-relative-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مكسورا",
+      "hukumLabelAr": "مرتبة التفخيم الخامسة - التفخيم النسبي (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 2900,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-5-relative-jazari.2",
+      "hukumId": "tafkheem-rank-5-relative-jazari",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مكسورا ومشددا",
+      "hukumLabelAr": "مرتبة التفخيم الخامسة - التفخيم النسبي (ابن الجزري)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 188,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-1-tahhan.1",
+      "hukumId": "tafkheem-rank-1-tahhan",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مفتوحا",
+      "hukumLabelAr": "مرتبة التفخيم الأولى (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 8149,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-1-tahhan.2",
+      "hukumId": "tafkheem-rank-1-tahhan",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مفتوحا ومشددا",
+      "hukumLabelAr": "مرتبة التفخيم الأولى (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 695,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-1-tahhan.3",
+      "hukumId": "tafkheem-rank-1-tahhan",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) ساكنا بعد مفتوح",
+      "hukumLabelAr": "مرتبة التفخيم الأولى (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-2-tahhan.1",
+      "hukumId": "tafkheem-rank-2-tahhan",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مضموماً",
+      "hukumLabelAr": "مرتبة التفخيم الثانية (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 2793,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-2-tahhan.2",
+      "hukumId": "tafkheem-rank-2-tahhan",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مضموماً ومشددا",
+      "hukumLabelAr": "مرتبة التفخيم الثانية (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 176,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-2-tahhan.3",
+      "hukumId": "tafkheem-rank-2-tahhan",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) ساكناً بعد ضم",
+      "hukumLabelAr": "مرتبة التفخيم الثانية (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-3-relative-tahhan.1",
+      "hukumId": "tafkheem-rank-3-relative-tahhan",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مكسورا",
+      "hukumLabelAr": "مرتبة التفخيم الثالثة -التفخيم النسبي (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 2900,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-3-relative-tahhan.2",
+      "hukumId": "tafkheem-rank-3-relative-tahhan",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) مكسورا ومشددا",
+      "hukumLabelAr": "مرتبة التفخيم الثالثة -التفخيم النسبي (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 188,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "tafkheem-rank-3-relative-tahhan.3",
+      "hukumId": "tafkheem-rank-3-relative-tahhan",
+      "ruleLabelAr": "إذا جاء حرف الاستعلاء (خ ص ض غ ط ق ظ) ساكنا بعد كسر",
+      "hukumLabelAr": "مرتبة التفخيم الثالثة -التفخيم النسبي (ابن الطحان الأندلسي)",
+      "categoryId": "tafkheem-ranks",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "always-tarqeeq.1",
+      "hukumId": "always-tarqeeq",
+      "ruleLabelAr": "حروف الاستفال عدا الألف والراء ولام لفظ الجلالة",
+      "hukumLabelAr": "الحروف المرققة دائما",
+      "categoryId": "always-tarqeeq-letters",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الترقيق"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tarqeeq.1",
+      "hukumId": "ikhfa-ghunnah-tarqeeq",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإخفاء الحقيقي المستفلة (ذ ث ك ج ش س د ز ف ت )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المرققة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 3168,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tarqeeq.2",
+      "hukumId": "ikhfa-ghunnah-tarqeeq",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإخفاء الحقيقي المستفلة (ذ ث ك ج ش س د ز ف ت )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المرققة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 515,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tarqeeq.3",
+      "hukumId": "ikhfa-ghunnah-tarqeeq",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإخفاء الحقيقي المستفلة (ذ ث ك ج ش س د ز ف ت )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المرققة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 284,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tarqeeq.4",
+      "hukumId": "ikhfa-ghunnah-tarqeeq",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإخفاء الحقيقي المستفلة (ذ ث ك ج ش س د ز ف ت )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المرققة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 422,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tafkheem.1",
+      "hukumId": "ikhfa-ghunnah-tafkheem",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإخفاء الحقيقي المستعلية (ص ق ط ض ظ )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المفخمة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 612,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tafkheem.2",
+      "hukumId": "ikhfa-ghunnah-tafkheem",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإخفاء الحقيقي المستعلية (ص ق ط ض ظ )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المفخمة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 113,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tafkheem.3",
+      "hukumId": "ikhfa-ghunnah-tafkheem",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإخفاء الحقيقي المستعلية (ص ق ط ض ظ )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المفخمة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 49,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-ghunnah-tafkheem.4",
+      "hukumId": "ikhfa-ghunnah-tafkheem",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإخفاء الحقيقي المستعلية (ص ق ط ض ظ )",
+      "hukumLabelAr": "غنة الإخفاء الحقيقي المفخمة",
+      "categoryId": "ikhfa-ghunnah-quality",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 94,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "lam-jalalah-tafkheem.1",
+      "hukumId": "lam-jalalah-tafkheem",
+      "ruleLabelAr": "إذا جاء قبل لفظ الجلالة (الله أو اللهم) فتحة أو ضمة",
+      "hukumLabelAr": "لام لفظ الجلالة المفخمة",
+      "categoryId": "lam-jalalah",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وفخم اللام من اسم الله"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "lam-jalalah-tarqeeq.1",
+      "hukumId": "lam-jalalah-tarqeeq",
+      "ruleLabelAr": "إذا جاء قبل لفظ الجلالة (الله أو اللهم) كسرة أو تنوين",
+      "hukumLabelAr": "لام لفظ الجلالة المرققة",
+      "categoryId": "lam-jalalah",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وفخم اللام من اسم الله"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tafkheem.1",
+      "hukumId": "raa-tafkheem",
+      "ruleLabelAr": "إذا كانت الراء مفتوحة أو مضمومة",
+      "hukumLabelAr": "تفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 6986,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tafkheem.2",
+      "hukumId": "raa-tafkheem",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها مفتوح أو مضموم",
+      "hukumLabelAr": "تفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 1196,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tafkheem.3",
+      "hukumId": "raa-tafkheem",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها ساكن غير الياء وقبله مفتوح أو مضموم",
+      "hukumLabelAr": "تفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tafkheem.4",
+      "hukumId": "raa-tafkheem",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها همزة وصل",
+      "hukumLabelAr": "تفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tafkheem.5",
+      "hukumId": "raa-tafkheem",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها كسرة وبعدها حرف استعلاء",
+      "hukumLabelAr": "تفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tarqeeq.1",
+      "hukumId": "raa-tarqeeq",
+      "ruleLabelAr": "إذا كانت الراء مكسورة",
+      "hukumLabelAr": "ترقيق الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 2278,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tarqeeq.2",
+      "hukumId": "raa-tarqeeq",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها كسرة وليس بعدها حرف استعلاء",
+      "hukumLabelAr": "ترقيق الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 25,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tarqeeq.3",
+      "hukumId": "raa-tarqeeq",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها ياء ساكنة",
+      "hukumLabelAr": "ترقيق الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-tarqeeq.4",
+      "hukumId": "raa-tarqeeq",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها ساكن غير الياء وحروف الاستعلاء وقبله مكسور",
+      "hukumLabelAr": "ترقيق الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-either-permissible.1",
+      "hukumId": "raa-either-permissible",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها كسرة وبعدها حرف استعلاء ضعيف",
+      "hukumLabelAr": "جواز ترقيق وتفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-either-permissible.2",
+      "hukumId": "raa-either-permissible",
+      "ruleLabelAr": "إذا كانت الراء ساكنة وقبلها كسرة وبعدها حرف استعلاء مكسور (كلمة فرق)",
+      "hukumLabelAr": "جواز ترقيق وتفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "alef-tafkheem.1",
+      "hukumId": "alef-tafkheem",
+      "ruleLabelAr": "إذا جاءت الألف بعد أي حرف حكمه التفخيم حسب جميع القواعد السابقة",
+      "hukumLabelAr": "الألف المفخمة",
+      "categoryId": "alef-quality",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الترقيق; باب اللامات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "alef-tarqeeq.1",
+      "hukumId": "alef-tarqeeq",
+      "ruleLabelAr": "إذا جاءت الألف بعد أي حرف حكمه الترقيق حسب جميع القواعد السابقة",
+      "hukumLabelAr": "الألف المرققة",
+      "categoryId": "alef-quality",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الترقيق; باب اللامات"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.1",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت همزة ساكنة وبعدها همزة",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.2",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت باء ساكنة وبعدها باء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 7,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.3",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت تاء ساكنة وبعدها تاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 8,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.4",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت ثاء ساكنة وبعدها ثاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.5",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت جيم ساكنة وبعدها جيم",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.6",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت حاء ساكنة وبعدها حاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.7",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت خاء ساكنة وبعدها خاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.8",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت دال ساكنة وبعدها دال",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.9",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت ذال ساكنة وبعدها ذال",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.10",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت راء ساكنة وبعدها راء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 3,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.11",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت زاي ساكنة وبعدها زاي",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.12",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت سين ساكنة وبعدها سين",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.13",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت شين ساكنة وبعدها شين",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.14",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت صاد ساكنة وبعدها صاد",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.15",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت ضاد ساكنة وبعدها ضاد",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.16",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت طاء ساكنة وبعدها طاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.17",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت ظاء ساكنة وبعدها ظاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.18",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت عين ساكنة وبعدها عين",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 2,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.19",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت غين ساكنة وبعدها غين",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.20",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت فاء ساكنة وبعدها فاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.21",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت قاف ساكنة وبعدها قاف",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.22",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت كاف ساكنة وبعدها كاف",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.23",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت لام ساكنة وبعدها لام",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 2672,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.24",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت ميم ساكنة وبعدها ميم",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 832,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.25",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت نون ساكنة وبعدها نون",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 150,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.26",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاء تنوين فتح بعده نون",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 29,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.27",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاء تنوين ضم بعده نون",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 9,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.28",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاء تنوين كسر بعده نون",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 15,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.29",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "إذا جاءت هاء ساكنة وبعدها هاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 2,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.30",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت واو ساكنة وقبلها فتحة وبعدها واو",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.31",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت ياء ساكنة وقبلها فتحة وبعدها ياء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.1",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت واو ساكنة وقبلها ضمة وبعدها واو",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.2",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ياء ساكنة وقبلها كسرة وبعدها ياء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.32",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت دال ساكنة بعدها تاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 45,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.33",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت ذال ساكنة بعدها ظاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 2,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.34",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت تاء ساكنة بعدها طاء",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 7,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.35",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت تاء ساكنة بعدها دال",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 2,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.36",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت باء ساكنة بعدها ميم",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-idgham-kamil.37",
+      "hukumId": "mutamathilain-idgham-kamil",
+      "ruleLabelAr": "اذا جاءت ثاء ساكنة بعدها ذال",
+      "hukumLabelAr": "الإدغام الكامل",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutajanisain-idgham-naqis.1",
+      "hukumId": "mutajanisain-idgham-naqis",
+      "ruleLabelAr": "اذا جاءت طاء ساكنة بعدها تاء",
+      "hukumLabelAr": "الإدغام الناقص",
+      "categoryId": "mutajanisain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وبين الاطباق"
+        }
+      ],
+      "occurrenceCount": 4,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutajanisain-ikhfa-shafawi.1",
+      "hukumId": "mutajanisain-ikhfa-shafawi",
+      "ruleLabelAr": "اذا جاءت ميم ساكنة بعدها باء",
+      "hukumLabelAr": "الاخفاء الشفوي",
+      "categoryId": "mutajanisain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وبين الاطباق"
+        }
+      ],
+      "occurrenceCount": 496,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.3",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت همزة ساكنة بعدها هاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 5,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.4",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت هاء ساكنة بعدها همزة",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.5",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت حاء ساكنة بعدها عين",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.6",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت عين ساكنة بعدها حاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.7",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت غين ساكنة بعدها خاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.8",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت خاء ساكنة بعدها غين",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.9",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت جيم ساكنة بعدها شين",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.10",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت جيم ساكنة بعدها ياء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.11",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ياء ساكنة بعدها شين",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.12",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ياء ساكنة بعدها جيم",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.13",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت شين ساكنة بعدها ياء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 15,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.14",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت شين ساكنة بعدها جيم",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.15",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت دال ساكنة بعدها طاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.16",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت طاء ساكنة بعدها دال",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.17",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت سين ساكنة بعدها زاي",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.18",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت سين ساكنة بعدها صاد",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.19",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت زاي ساكنة بعدها سين",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.20",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت زاي ساكنة بعدها صاد",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.21",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت صاد ساكنة بعدها زاي",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.22",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت صاد ساكنة بعدها سين",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.23",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ذال ساكنة بعدها ثاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.24",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ثاء ساكنة بعدها ظاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.25",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ظاء ساكنة بعدها ذال",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.26",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ظاء ساكنة بعدها ثاء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.27",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت واو ساكنة بعدها ميم",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 863,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.28",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت واو ساكنة بعدها باء",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 28,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.29",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت ميم ساكنة بعدها واو",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 1089,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "mutamathilain-izhar.30",
+      "hukumId": "mutamathilain-izhar",
+      "ruleLabelAr": "اذا جاءت باء ساكنة بعدها واو",
+      "hukumLabelAr": "الإظهار",
+      "categoryId": "mutamathilain-sagheer",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "occurrenceCount": 19,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-halqi-noon.1",
+      "hukumId": "izhar-halqi-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإظهار الستة (ء هـ ح خ ع غ)",
+      "hukumLabelAr": "إظهار النون",
+      "categoryId": "izhar-halqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 1590,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-halqi-tanween.1",
+      "hukumId": "izhar-halqi-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإظهار الستة (ء هـ ح خ ع غ)",
+      "hukumLabelAr": "إظهار التنوين",
+      "categoryId": "izhar-halqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 489,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-halqi-tanween.2",
+      "hukumId": "izhar-halqi-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإظهار الستة (ء هـ ح خ ع غ)",
+      "hukumLabelAr": "إظهار التنوين",
+      "categoryId": "izhar-halqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 419,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-halqi-tanween.3",
+      "hukumId": "izhar-halqi-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإظهار الستة (ء هـ ح خ ع غ)",
+      "hukumLabelAr": "إظهار التنوين",
+      "categoryId": "izhar-halqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 475,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bi-ghunnah-noon.1",
+      "hukumId": "idgham-bi-ghunnah-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإدغام بغنة (ي ن م و)",
+      "hukumLabelAr": "إدغام النون بغنة",
+      "categoryId": "idgham-bi-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 1022,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bi-ghunnah-tanween.1",
+      "hukumId": "idgham-bi-ghunnah-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإدغام بغنة (ي ن م و)",
+      "hukumLabelAr": "إدغام التنوين بغنة",
+      "categoryId": "idgham-bi-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 1138,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bi-ghunnah-tanween.2",
+      "hukumId": "idgham-bi-ghunnah-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإدغام بغنة (ي ن م و )",
+      "hukumLabelAr": "إدغام التنوين بغنة",
+      "categoryId": "idgham-bi-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 774,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bi-ghunnah-tanween.3",
+      "hukumId": "idgham-bi-ghunnah-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإدغام بغنة (ي ن م و)",
+      "hukumLabelAr": "إدغام التنوين بغنة",
+      "categoryId": "idgham-bi-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 913,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bila-ghunnah-noon.1",
+      "hukumId": "idgham-bila-ghunnah-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإدغام بغير غنة (ل ر)",
+      "hukumLabelAr": "إدغام النون بغير غنة",
+      "categoryId": "idgham-bila-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 338,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bila-ghunnah-tanween.1",
+      "hukumId": "idgham-bila-ghunnah-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإدغام بغير غنة (ل ر)",
+      "hukumLabelAr": "إدغام التنوين بغير غنة",
+      "categoryId": "idgham-bila-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 283,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bila-ghunnah-tanween.2",
+      "hukumId": "idgham-bila-ghunnah-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإدغام بغير غنة (ل ر)",
+      "hukumLabelAr": "إدغام التنوين بغير غنة",
+      "categoryId": "idgham-bila-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 239,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-bila-ghunnah-tanween.3",
+      "hukumId": "idgham-bila-ghunnah-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإدغام بغير غنة (ل ر)",
+      "hukumLabelAr": "إدغام التنوين بغير غنة",
+      "categoryId": "idgham-bila-ghunnah",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 152,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-kamil-noon.1",
+      "hukumId": "idgham-kamil-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإدغام الكامل (ن ر م ل )",
+      "hukumLabelAr": "إدغام النون الكامل",
+      "categoryId": "idgham-kamil",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 624,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-kamil-tanween.1",
+      "hukumId": "idgham-kamil-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإدغام الكامل (ن ر م ل)",
+      "hukumLabelAr": "إدغام التنوين الكامل",
+      "categoryId": "idgham-kamil",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 646,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-kamil-tanween.2",
+      "hukumId": "idgham-kamil-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإدغام الكامل (ن ر م ل)",
+      "hukumLabelAr": "إدغام التنوين الكامل",
+      "categoryId": "idgham-kamil",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 648,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-kamil-tanween.3",
+      "hukumId": "idgham-kamil-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإدغام الكامل (ن ر م ل)",
+      "hukumLabelAr": "إدغام التنوين الكامل",
+      "categoryId": "idgham-kamil",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 577,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-naqis-noon.1",
+      "hukumId": "idgham-naqis-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإدغام الناقص (ي و ) بين كلمتين فقط (لا يقع في كلمة واحدة)",
+      "hukumLabelAr": "إدغام النون الناقص",
+      "categoryId": "idgham-naqis",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 736,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-naqis-tanween.1",
+      "hukumId": "idgham-naqis-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإدغام الناقص(ي و )",
+      "hukumLabelAr": "إدغام التنوين الناقص",
+      "categoryId": "idgham-naqis",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 775,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-naqis-tanween.2",
+      "hukumId": "idgham-naqis-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإدغام الناقص(ي و)",
+      "hukumLabelAr": "إدغام التنوين الناقص",
+      "categoryId": "idgham-naqis",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 365,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-naqis-tanween.3",
+      "hukumId": "idgham-naqis-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإدغام الناقص(ي و)",
+      "hukumLabelAr": "إدغام التنوين الناقص",
+      "categoryId": "idgham-naqis",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 488,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "iqlab-noon.1",
+      "hukumId": "iqlab-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة حرف الميم",
+      "hukumLabelAr": "قلب النون الساكنة",
+      "categoryId": "iqlab",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 270,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "iqlab-tanween.1",
+      "hukumId": "iqlab-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح حرف الباء",
+      "hukumLabelAr": "قلب التنوين",
+      "categoryId": "iqlab",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 82,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "iqlab-tanween.2",
+      "hukumId": "iqlab-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم حرف الباء",
+      "hukumLabelAr": "قلب التنوين",
+      "categoryId": "iqlab",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 120,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "iqlab-tanween.3",
+      "hukumId": "iqlab-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر حرف الباء",
+      "hukumLabelAr": "قلب التنوين",
+      "categoryId": "iqlab",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 83,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-haqiqi-noon.1",
+      "hukumId": "ikhfa-haqiqi-noon",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإخفاء الحقيقي (ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ)",
+      "hukumLabelAr": "الإخفاء الحقيقي للنون",
+      "categoryId": "ikhfa-haqiqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 3780,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-haqiqi-tanween.1",
+      "hukumId": "ikhfa-haqiqi-tanween",
+      "ruleLabelAr": "الحالة الأولى: إذا جاء بعد تنوين الفتح أحد أحرف الإخفاء الحقيقي (ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ)",
+      "hukumLabelAr": "الإخفاء الحقيقي للتنوين",
+      "categoryId": "ikhfa-haqiqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 633,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-haqiqi-tanween.2",
+      "hukumId": "ikhfa-haqiqi-tanween",
+      "ruleLabelAr": "الحالة الثانية: إذا جاء بعد تنوين الضم أحد أحرف الإخفاء الحقيقي (ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ)",
+      "hukumLabelAr": "الإخفاء الحقيقي للتنوين",
+      "categoryId": "ikhfa-haqiqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 333,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-haqiqi-tanween.3",
+      "hukumId": "ikhfa-haqiqi-tanween",
+      "ruleLabelAr": "الحالة الثالثة: إذا جاء بعد تنوين الكسر أحد أحرف الإخفاء الحقيقي (ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ)",
+      "hukumLabelAr": "الإخفاء الحقيقي للتنوين",
+      "categoryId": "ikhfa-haqiqi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 511,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-mutlaq.1",
+      "hukumId": "izhar-mutlaq",
+      "ruleLabelAr": "إذا جاء بعد النون الساكنة أحد أحرف الإدغام بغنة (ي ن م و)",
+      "hukumLabelAr": "الإظهار المطلق",
+      "categoryId": "izhar-mutlaq",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 125,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-mutlaq.2",
+      "hukumId": "izhar-mutlaq",
+      "ruleLabelAr": "إذا التقت النون السكنة في آخر الحروف المقطعة بحرف الواو",
+      "hukumLabelAr": "الإظهار المطلق",
+      "categoryId": "izhar-mutlaq",
+      "upstreamStatus": "disabled",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "idgham-shafawi-meem.1",
+      "hukumId": "idgham-shafawi-meem",
+      "ruleLabelAr": "إذا جاء بعد الميم الساكنة حرف الميم",
+      "hukumLabelAr": "إدغام الميم الساكنة",
+      "categoryId": "idgham-shafawi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم الساكنة"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأخفين الميم إن تسكن"
+        }
+      ],
+      "occurrenceCount": 832,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "ikhfa-shafawi-meem.1",
+      "hukumId": "ikhfa-shafawi-meem",
+      "ruleLabelAr": "إذا جاء بعد الميم الساكنة حرف الباء",
+      "hukumLabelAr": "إخفاء الميم الساكنة",
+      "categoryId": "ikhfa-shafawi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم الساكنة"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأخفين الميم إن تسكن"
+        }
+      ],
+      "occurrenceCount": 496,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "izhar-shafawi-meem.1",
+      "hukumId": "izhar-shafawi-meem",
+      "ruleLabelAr": "إذا جاء بعد الميم الساكنة أي حرف ما عدا الباء والميم",
+      "hukumLabelAr": "إظهار الميم الساكنة",
+      "categoryId": "izhar-shafawi",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم الساكنة"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأخفين الميم إن تسكن"
+        }
+      ],
+      "occurrenceCount": 6154,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "noon-mushaddadah.1",
+      "hukumId": "noon-mushaddadah",
+      "ruleLabelAr": "إذا جاءت النون مشددة",
+      "hukumLabelAr": "النون المشددة",
+      "categoryId": "mushaddadatan",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم والنون المشددتين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأظهر الغنة من نون"
+        }
+      ],
+      "occurrenceCount": 4098,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "meem-mushaddadah.1",
+      "hukumId": "meem-mushaddadah",
+      "ruleLabelAr": "إذا جاءت الميم مشددة",
+      "hukumLabelAr": "الميم المشددة",
+      "categoryId": "mushaddadatan",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم والنون المشددتين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأظهر الغنة من نون"
+        }
+      ],
+      "occurrenceCount": 3244,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-tabee-kalimi.1",
+      "hukumId": "madd-tabee-kalimi",
+      "ruleLabelAr": "الألف الساكنة المسبوقة بحرف مفتوح (باستثناء الهمزة المفتوحة)",
+      "hukumLabelAr": "المد الطبيعي الكلمي",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 26937,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-tabee-kalimi.2",
+      "hukumId": "madd-tabee-kalimi",
+      "ruleLabelAr": "الواو الساكنة المسبوقة بحرف مضموم (باستثناء الهمزة المضمومة)",
+      "hukumLabelAr": "المد الطبيعي الكلمي",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 9532,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-tabee-kalimi.3",
+      "hukumId": "madd-tabee-kalimi",
+      "ruleLabelAr": "الياء الساكنة المسبوقة بحرف مكسور (باستثناء الهمزة المكسورة)",
+      "hukumLabelAr": "المد الطبيعي الكلمي",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 9668,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "leen-waw.1",
+      "hukumId": "leen-waw",
+      "ruleLabelAr": "الواو الساكنة المسبوقة بحرف مفتوح",
+      "hukumLabelAr": "الواو اللينة",
+      "categoryId": "leen-letters",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد, واللين منها"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "صفات الحروف, واللين واو وياء"
+        }
+      ],
+      "occurrenceCount": 2630,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "leen-yaa.1",
+      "hukumId": "leen-yaa",
+      "ruleLabelAr": "الياء الساكنة المسبوقة بحرف مفتوح",
+      "hukumLabelAr": "الياء اللينة",
+      "categoryId": "leen-letters",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد, واللين منها"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "صفات الحروف, واللين واو وياء"
+        }
+      ],
+      "occurrenceCount": 3285,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-iwad.1",
+      "hukumId": "madd-iwad",
+      "ruleLabelAr": "تنوين الفتح عند الوقف عليه باستثناء تنوين الفتح على التاء المربوطة",
+      "hukumLabelAr": "مد العوض",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 2895,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-silah-sughra.1",
+      "hukumId": "madd-silah-sughra",
+      "ruleLabelAr": "الهاء في آخر الكلمة متبوعة بالواو الصغيرة في حال الوصل فقط",
+      "hukumLabelAr": "مد الصلة الصغرى",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1228,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-silah-sughra.2",
+      "hukumId": "madd-silah-sughra",
+      "ruleLabelAr": "الهاء في آخر الكلمة متبوعة بالياء الصغيرة المعقوصة في حال الوصل فقط",
+      "hukumLabelAr": "مد الصلة الصغرى",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 935,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs.1",
+      "hukumId": "seven-alefs",
+      "ruleLabelAr": "كلمة \"لكنا\" في الكهف 38",
+      "hukumLabelAr": "الألفات السبع",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs.2",
+      "hukumId": "seven-alefs",
+      "ruleLabelAr": "كلمة \"قواريرا\" في الإنسان 15",
+      "hukumLabelAr": "الألفات السبع",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs.3",
+      "hukumId": "seven-alefs",
+      "ruleLabelAr": "كلمة \"الظنونا\" في الأحزاب 10",
+      "hukumLabelAr": "الألفات السبع",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs.4",
+      "hukumId": "seven-alefs",
+      "ruleLabelAr": "كلمة \"الرسولا\" في الأحزاب 66",
+      "hukumLabelAr": "الألفات السبع",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs.5",
+      "hukumId": "seven-alefs",
+      "ruleLabelAr": "كلمة \"السبيلا\" في الأحزاب 67",
+      "hukumLabelAr": "الألفات السبع",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs.6",
+      "hukumId": "seven-alefs",
+      "ruleLabelAr": "كلمة \"أنا\" حيثما وردت بشرط أن لا يأتي بعدها همز وصل",
+      "hukumLabelAr": "الألفات السبع",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 61,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "seven-alefs-khulf.1",
+      "hukumId": "seven-alefs-khulf",
+      "ruleLabelAr": "كلمة \"سلاسلا\" في الإنسان 4",
+      "hukumLabelAr": "الألفات السبع بخلف",
+      "categoryId": "madd-tabee",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-badal.1",
+      "hukumId": "madd-badal",
+      "ruleLabelAr": "الألف الساكنة المسبوقة بهمزة مفتوحة",
+      "hukumLabelAr": "مد البدل وشبيهه",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1586,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-badal.2",
+      "hukumId": "madd-badal",
+      "ruleLabelAr": "الواو الساكنة المسبوقة بهمزة مضمومة",
+      "hukumLabelAr": "مد البدل وشبيهه",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 222,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-badal.3",
+      "hukumId": "madd-badal",
+      "ruleLabelAr": "الياء الساكنة المسبوقة بهمزة مكسورة",
+      "hukumLabelAr": "مد البدل وشبيهه",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 68,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-muttasil.1",
+      "hukumId": "madd-muttasil",
+      "ruleLabelAr": "الألف الساكنة المسبوقة بحرف مفتوح والمتبوعة بهمزة في نفس الكلمة",
+      "hukumLabelAr": "المد الواجب المتصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 2094,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-muttasil.2",
+      "hukumId": "madd-muttasil",
+      "ruleLabelAr": "الواو الساكنة المسبوقة بحرف مضموم والمتبوعة بهمزة في نفس الكلمة",
+      "hukumLabelAr": "المد الواجب المتصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 54,
+      "selectedNecessaryChecks": {
+        "focus": [1608],
+        "after": [1569, 1571, 1573, 1572, 1574, 1620, 1621],
+        "separator": false
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:49",
+          "span": [59, 64, 148, 61, 63]
+        },
+        {
+          "key": "2:169",
+          "span": [25, 31, 148, 28, 30]
+        },
+        {
+          "key": "2:228",
+          "span": [59, 64, 148, 61, 63]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-muttasil.3",
+      "hukumId": "madd-muttasil",
+      "ruleLabelAr": "الياء الساكنة المسبوقة بحرف مكسور والمتبوعة بهمزة في نفس الكلمة",
+      "hukumLabelAr": "المد الواجب المتصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 28,
+      "selectedNecessaryChecks": {
+        "focus": [1610],
+        "after": [1569, 1571, 1573, 1572, 1574, 1620, 1621],
+        "separator": false
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:81",
+          "span": [49, 55, 149, 51, 53]
+        },
+        {
+          "key": "4:4",
+          "span": [107, 113, 149, 109, 111]
+        },
+        {
+          "key": "4:4",
+          "span": [119, 125, 149, 121, 123]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-munfasil.1",
+      "hukumId": "madd-munfasil",
+      "ruleLabelAr": "الألف الساكنة المسبوقة بحرف مفتوح في نهاية الكلمة والمتبوعة بهمزة في بداية الكلمة التالية",
+      "hukumLabelAr": "المد الجائز المنفصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1359,
+      "selectedNecessaryChecks": {
+        "focus": [1575, 1609, 1648],
+        "after": [1569, 1571, 1573, 1572, 1574, 1620, 1621],
+        "separator": true
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:4",
+          "span": [26, 32, 150, 28, 30]
+        },
+        {
+          "key": "2:4",
+          "span": [50, 56, 150, 52, 54]
+        },
+        {
+          "key": "2:9",
+          "span": [64, 71, 150, 67, 69]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-munfasil.2",
+      "hukumId": "madd-munfasil",
+      "ruleLabelAr": "الواو الساكنة المسبوقة بحرف مضموم في نهاية الكلمة والمتبوعة بهمزة في بداية الكلمة التالية",
+      "hukumLabelAr": "المد الجائز المنفصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 1,
+      "selectedNecessaryChecks": {
+        "focus": [1608],
+        "after": [1569, 1571, 1573, 1572, 1574, 1620, 1621],
+        "separator": true
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "12:16",
+          "span": [6, 12, 151, 8, 10]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-munfasil.3",
+      "hukumId": "madd-munfasil",
+      "ruleLabelAr": "واو الجماعة الساكنة المسبوقة بحرف مضموم والمتبوعة بهمزة في بداية الكلمة التالية (الألف بعد الواو هي ألف التفريق)",
+      "hukumLabelAr": "المد الجائز المنفصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 521,
+      "selectedNecessaryChecks": {
+        "focus": [1608],
+        "after": [1569, 1571, 1573, 1572, 1574, 1620, 1621],
+        "separator": true
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:11",
+          "span": [54, 62, 152, 56, 58]
+        },
+        {
+          "key": "2:13",
+          "span": [59, 67, 152, 61, 63]
+        },
+        {
+          "key": "2:14",
+          "span": [40, 48, 152, 42, 44]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-munfasil.4",
+      "hukumId": "madd-munfasil",
+      "ruleLabelAr": "الياء الساكنة المسبوقة بحرف مكسور في نهاية الكلمة والمتبوعة بهمزة في بداية الكلمة التالية",
+      "hukumLabelAr": "المد الجائز المنفصل",
+      "categoryId": "madd-far-hamz",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "occurrenceCount": 427,
+      "selectedNecessaryChecks": {
+        "focus": [1610],
+        "after": [1569, 1571, 1573, 1572, 1574, 1620, 1621],
+        "separator": true
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:19",
+          "span": [93, 99, 153, 95, 97]
+        },
+        {
+          "key": "2:30",
+          "span": [205, 212, 153, 208, 210]
+        },
+        {
+          "key": "2:33",
+          "span": [117, 124, 153, 120, 122]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-either-permissible.3",
+      "hukumId": "raa-either-permissible",
+      "ruleLabelAr": "إذا كانت الراء ساكنة عند الوقف وقبلها حرف استعلاء ساكن وقبله مكسور",
+      "hukumLabelAr": "جواز ترقيق وتفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 4,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "raa-either-permissible.4",
+      "hukumId": "raa-either-permissible",
+      "ruleLabelAr": "إذا كانت الراء مكسورة في آخر الكلمة وحذفت ياؤها عند الوقف",
+      "hukumLabelAr": "جواز ترقيق وتفخيم الراء",
+      "categoryId": "raa-rules",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": false,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "occurrenceCount": 14,
+      "selectedNecessaryChecks": null,
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "qalqalah-sughra.1",
+      "hukumId": "qalqalah-sughra",
+      "ruleLabelAr": "إذا جاء أحد حروف القلقلة (ق ط ب ج د) ساكنا في وسط الكلمة",
+      "hukumLabelAr": "القلقلة الصغرى",
+      "categoryId": "qalqalah-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب استعمال الحروف, وبينن مقلقلا إن سكنا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.39–40; PDF pp.52–53"
+        }
+      ],
+      "occurrenceCount": 2923,
+      "selectedNecessaryChecks": {
+        "focus": [1602, 1591, 1576, 1580, 1583]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:3",
+          "span": [72, 75, 156, 72, 74]
+        },
+        {
+          "key": "2:4",
+          "span": [69, 72, 156, 69, 71]
+        },
+        {
+          "key": "2:7",
+          "span": [67, 70, 156, 67, 69]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "qalqalah-mutatarrifa.1",
+      "hukumId": "qalqalah-mutatarrifa",
+      "ruleLabelAr": "إذا جاء أحد حروف القلقلة (ق ط ب ج د) ساكنا في آخر الكلمة",
+      "hukumLabelAr": "القلقلة المتطرفة",
+      "categoryId": "qalqalah-ranks",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب استعمال الحروف, وبينن مقلقلا إن سكنا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.39–40; PDF pp.52–53"
+        }
+      ],
+      "occurrenceCount": 494,
+      "selectedNecessaryChecks": {
+        "focus": [1602, 1591, 1576, 1580, 1583]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:60",
+          "span": [129, 131, 157]
+        },
+        {
+          "key": "2:61",
+          "span": [92, 94, 157]
+        },
+        {
+          "key": "2:65",
+          "span": [6, 8, 157]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "qalqalah-kubra.1",
+      "hukumId": "qalqalah-kubra",
+      "ruleLabelAr": "إذا جاء أحد حروف القلقلة (ق ط ب ج د) في آخر الآية",
+      "hukumLabelAr": "القلقلة الكبرى",
+      "categoryId": "qalqalah-ranks",
+      "upstreamStatus": "disputed",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب استعمال الحروف, وبينن مقلقلا إن سكنا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.39–40; PDF pp.52–53"
+        }
+      ],
+      "occurrenceCount": 422,
+      "selectedNecessaryChecks": {
+        "focus": [1602, 1591, 1576, 1580, 1583]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:125",
+          "span": [234, 236, 158, 234, 235]
+        },
+        {
+          "key": "2:165",
+          "span": [264, 266, 158, 264, 265]
+        },
+        {
+          "key": "2:166",
+          "span": [117, 119, 158, 117, 118]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-lazim-kalimi-muthaqqal.1",
+      "hukumId": "madd-lazim-kalimi-muthaqqal",
+      "ruleLabelAr": "إذا جاء بعد الألف المدية حرف مشدد في الكلمة نفسها",
+      "hukumLabelAr": "المد اللازم الكلمي المثقل",
+      "categoryId": "madd-lazim",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم, وعين ذو وجهين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79–81; PDF pp.92–94"
+        }
+      ],
+      "occurrenceCount": 96,
+      "selectedNecessaryChecks": {
+        "focus": [1575, 1609, 1648],
+        "after": [1617],
+        "separator": false
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "1:7",
+          "span": [82, 87, 159, 82, 84]
+        },
+        {
+          "key": "2:76",
+          "span": [162, 167, 159, 162, 164]
+        },
+        {
+          "key": "2:102",
+          "span": [411, 416, 159, 411, 413]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-lazim-kalimi-muthaqqal.2",
+      "hukumId": "madd-lazim-kalimi-muthaqqal",
+      "ruleLabelAr": "إذا جاء بعد الواو المدية حرف مشدد في الكلمة نفسها",
+      "hukumLabelAr": "المد اللازم الكلمي المثقل",
+      "categoryId": "madd-lazim",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم, وعين ذو وجهين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79–81; PDF pp.92–94"
+        }
+      ],
+      "occurrenceCount": 2,
+      "selectedNecessaryChecks": {
+        "focus": [1608],
+        "after": [1617],
+        "separator": false
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "6:80",
+          "span": [41, 46, 160, 41, 43]
+        },
+        {
+          "key": "39:64",
+          "span": [32, 37, 160, 32, 34]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-lazim-kalimi-muthaqqal.3",
+      "hukumId": "madd-lazim-kalimi-muthaqqal",
+      "ruleLabelAr": "إذا جاء بعد الياء المدية حرف مشدد في الكلمة نفسها",
+      "hukumLabelAr": "المد اللازم الكلمي المثقل",
+      "categoryId": "madd-lazim",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم, وعين ذو وجهين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79–81; PDF pp.92–94"
+        }
+      ],
+      "occurrenceCount": 0,
+      "selectedNecessaryChecks": {
+        "focus": [1610],
+        "after": [1617],
+        "separator": false
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-lazim-kalimi-mukhaffaf.1",
+      "hukumId": "madd-lazim-kalimi-mukhaffaf",
+      "ruleLabelAr": "إذا جاء بعد الألف المدية حرف ساكن سكونا أصليا غير مشدد في الكلمة نفسها",
+      "hukumLabelAr": "المد اللازم الكلمي المخفف",
+      "categoryId": "madd-lazim",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم, وعين ذو وجهين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79–81; PDF pp.92–94"
+        }
+      ],
+      "occurrenceCount": 2,
+      "selectedNecessaryChecks": {
+        "focus": [1575, 1609, 1648]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "10:51",
+          "span": [43, 55, 162]
+        },
+        {
+          "key": "10:91",
+          "span": [0, 12, 162]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-lazim-harfi.1",
+      "hukumId": "madd-lazim-harfi",
+      "ruleLabelAr": "إذا جاء في فواتح السور حرف هجاؤه ثلاثة أحرف أوسطها حرف مد (ل م س ص ع ق ك ن)",
+      "hukumLabelAr": "المد اللازم الحرفي",
+      "categoryId": "madd-lazim",
+      "upstreamStatus": "disputed",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم, وعين ذو وجهين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79–81; PDF pp.92–94"
+        }
+      ],
+      "occurrenceCount": 44,
+      "selectedNecessaryChecks": {
+        "focus": [1604, 1605, 1587, 1589, 1593, 1602, 1603, 1606]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:1",
+          "span": [1, 3, 163]
+        },
+        {
+          "key": "2:1",
+          "span": [3, 5, 163]
+        },
+        {
+          "key": "3:1",
+          "span": [1, 3, 163]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-arid-lissukoon.1",
+      "hukumId": "madd-arid-lissukoon",
+      "ruleLabelAr": "إذا جاء بعد الألف المدية حرف هو آخر الآية، فسُكِّن للوقف",
+      "hukumLabelAr": "المد العارض للسكون",
+      "categoryId": "madd-arid",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر, أو عرض السكون وقفا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed p.80; PDF p.93"
+        }
+      ],
+      "occurrenceCount": 344,
+      "selectedNecessaryChecks": {
+        "focus": [1575, 1609, 1648]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:165",
+          "span": [261, 266, 164, 263, 264]
+        },
+        {
+          "key": "2:166",
+          "span": [114, 119, 164, 116, 117]
+        },
+        {
+          "key": "2:167",
+          "span": [199, 205, 164, 202, 203]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-arid-lissukoon.2",
+      "hukumId": "madd-arid-lissukoon",
+      "ruleLabelAr": "إذا جاء بعد الواو المدية حرف هو آخر الآية، فسُكِّن للوقف",
+      "hukumLabelAr": "المد العارض للسكون",
+      "categoryId": "madd-arid",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر, أو عرض السكون وقفا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed p.80; PDF p.93"
+        }
+      ],
+      "occurrenceCount": 1936,
+      "selectedNecessaryChecks": {
+        "focus": [1608]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "2:3",
+          "span": [87, 92, 165, 89, 90]
+        },
+        {
+          "key": "2:4",
+          "span": [102, 107, 165, 104, 105]
+        },
+        {
+          "key": "2:5",
+          "span": [72, 77, 165, 74, 75]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-arid-lissukoon.3",
+      "hukumId": "madd-arid-lissukoon",
+      "ruleLabelAr": "إذا جاء بعد الياء المدية حرف هو آخر الآية، فسُكِّن للوقف",
+      "hukumLabelAr": "المد العارض للسكون",
+      "categoryId": "madd-arid",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر, أو عرض السكون وقفا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed p.80; PDF p.93"
+        }
+      ],
+      "occurrenceCount": 2255,
+      "selectedNecessaryChecks": {
+        "focus": [1610]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "1:1",
+          "span": [33, 38, 166, 35, 36]
+        },
+        {
+          "key": "1:2",
+          "span": [32, 37, 166, 34, 35]
+        },
+        {
+          "key": "1:3",
+          "span": [18, 23, 166, 20, 21]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    },
+    {
+      "ruleId": "madd-arid-lissukoon.4",
+      "hukumId": "madd-arid-lissukoon",
+      "ruleLabelAr": "إذا كُتبت الواو المدية واوا صغيرة (ٱلۡغَاوُۥنَ) وجاء بعدها حرف هو آخر الآية",
+      "hukumLabelAr": "المد العارض للسكون",
+      "categoryId": "madd-arid",
+      "upstreamStatus": "stable",
+      "upstreamNeedsReview": true,
+      "sourceAssessment": "principle-compared",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر, أو عرض السكون وقفا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed p.80; PDF p.93"
+        }
+      ],
+      "occurrenceCount": 3,
+      "selectedNecessaryChecks": {
+        "focus": [1765]
+      },
+      "necessaryCheckIssueCount": 0,
+      "samples": [
+        {
+          "key": "26:94",
+          "span": [34, 39, 167, 36, 37]
+        },
+        {
+          "key": "26:224",
+          "span": [36, 41, 167, 38, 39]
+        },
+        {
+          "key": "32:18",
+          "span": [57, 62, 167, 59, 60]
+        }
+      ],
+      "issueLocations": [],
+      "occurrenceApproval": "not-established",
+      "learnerExplanationApproval": "owner-review-pending",
+      "runtimeApproved": false
+    }
+  ],
+  "matrixSha256": "64d82952ffa48e90497aa625e1b41df7a66f31d5bf30acf329f6a815cc8ef57e"
+}

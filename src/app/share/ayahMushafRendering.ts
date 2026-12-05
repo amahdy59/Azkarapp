@@ -37,6 +37,7 @@ export async function prepareAyahMushafRendering(text: string, verseKey: string,
     return {
       text: matched.lines[0]!.map((word) => word.qcfCode).join(" "),
       fontFamily: `"${getQcfFontFamily(pageNumber)}", "Amiri Quran", serif`,
+      verseEndGlyphs: matched.lines[0]!.filter((word) => word.isEnd).map((word) => word.qcfCode!),
     };
   } catch {
     return undefined;

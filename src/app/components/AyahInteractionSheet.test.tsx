@@ -7,6 +7,57 @@ import { __resetQuranTranslationsCacheForTesting } from "../content/quranTransla
 import { loadSurahWordMeanings } from "../content/quranWordMeanings";
 
 describe("AyahInteractionSheet", () => {
+  it("clears action feedback when panel navigation selects another ayah", async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    });
+    const props = { isOpen: true, onClose: vi.fn(), language: "en" as const, isBookmarked: false, onBookmark: vi.fn() };
+    const { rerender } = render(<AyahInteractionSheet {...props} verseKey="1:1" text="fixture one" />);
+    await user.click(screen.getByRole("button", { name: "Copy ayah" }));
+    expect(await screen.findByText(t("en", "reader.ayahCopied"))).toBeInTheDocument();
+    rerender(<AyahInteractionSheet {...props} verseKey="1:2" text="fixture two" />);
+    expect(screen.queryByText(t("en", "reader.ayahCopied"))).not.toBeInTheDocument();
+  });
+
+  it("uses concise visible labels with matching descriptive accessible names and saved state", () => {
+    render(
+      <AyahInteractionSheet
+        isOpen
+        onClose={vi.fn()}
+        verseKey="1:1"
+        text="fixture"
+        language="en"
+        isBookmarked
+        onBookmark={vi.fn()}
+      />,
+    );
+    const image = screen.getByRole("button", { name: "Share image of this ayah" });
+    const saved = screen.getByRole("button", { name: "Saved — remove ayah bookmark" });
+    expect(image.querySelector(".ayah-action-label-full")).toHaveTextContent(/^Share image$/);
+    expect(saved).toHaveTextContent(/^Saved$/);
+    expect(saved).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("does not announce a saved bookmark when no bookmark owner is available", async () => {
+    const user = userEvent.setup();
+    render(
+      <AyahInteractionSheet
+        isOpen
+        onClose={vi.fn()}
+        verseKey="2:255"
+        text="ٱللَّهُ"
+        language="en"
+        isBookmarked={false}
+      />,
+    );
+    const bookmark = screen.getByRole("button", { name: "Save ayah bookmark" });
+    expect(bookmark).toBeDisabled();
+    await user.click(bookmark);
+    expect(screen.queryByText("Ayah bookmarked.")).not.toBeInTheDocument();
+  });
+
   it("puts the emphasized image action before text sharing while keeping both available", () => {
     render(
       <AyahInteractionSheet
@@ -19,11 +70,14 @@ describe("AyahInteractionSheet", () => {
         onBookmark={vi.fn()}
       />,
     );
-    const image = screen.getByRole("button", { name: t("en", "reader.shareAyahImage"), exact: true });
-    const text = screen.getByRole("button", { name: t("en", "reader.shareAyah"), exact: true });
+    const image = screen.getByRole("button", { name: t("en", "reader.shareAyahImageLabel"), exact: true });
+    const text = screen.getByRole("button", { name: t("en", "reader.shareAyahTextLabel"), exact: true });
     expect(image.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(image.style.backgroundColor).toBe("var(--primary)");
     expect(image.style.color).toBe("var(--primary-foreground)");
+    expect(
+      image.compareDocumentPosition(screen.getByTestId("ayah-sheet-text")) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(image).toBeEnabled();
     expect(text).toBeEnabled();
   });
@@ -52,13 +106,13 @@ describe("AyahInteractionSheet", () => {
 
     await user.click(screen.getByRole("button", { name: "Copy ayah" }));
     expect(writeText).toHaveBeenCalledWith("ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ");
-    expect(screen.getByRole("status")).toHaveTextContent("Ayah copied to clipboard.");
+    expect(screen.getByText("Ayah copied to clipboard.")).toHaveAttribute("role", "status");
 
-    await user.click(screen.getByRole("button", { name: "Bookmark ayah" }));
+    await user.click(screen.getByRole("button", { name: "Save ayah bookmark" }));
     expect(onBookmark).toHaveBeenCalledOnce();
   });
 
-  it("centers the ayah preview and keeps action icon-label pairs at logical start", () => {
+  it("centers the ayah preview and keeps compact actions explicitly named", () => {
     render(
       <AyahInteractionSheet
         isOpen
@@ -76,8 +130,8 @@ describe("AyahInteractionSheet", () => {
     expect(ayah).not.toHaveClass("text-end");
 
     const copy = screen.getByRole("button", { name: "نسخ الآية" });
-    expect(copy).toHaveClass("justify-start");
-    expect(copy.firstElementChild).toHaveClass("rounded-full");
+    expect(copy).toHaveAccessibleName("نسخ الآية");
+    expect(copy.querySelector("[data-action-label]")).toHaveTextContent("نسخ");
   });
 
   it("disables text actions until canonical text has loaded", () => {
@@ -94,7 +148,7 @@ describe("AyahInteractionSheet", () => {
     );
 
     expect(screen.getByRole("button", { name: "Copy ayah" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Share ayah" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Share text of this ayah" })).toBeDisabled();
     expect(screen.getByText("Preparing the canonical Quran text…")).toBeInTheDocument();
   });
 

@@ -87,7 +87,7 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       await options.click();
       await revealAudioReadingOptions(page);
       const preferences = page.getByTestId("quran-listening-preferences");
-      const preferenceLayout = await preferences.getByRole("button").evaluateAll((buttons) =>
+      const preferenceLayout = await preferences.getByRole("switch").evaluateAll((buttons) =>
         buttons.map((button) => {
           const bounds = button.getBoundingClientRect();
           const icon = button.querySelector("svg")?.getBoundingClientRect();
@@ -109,11 +109,11 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
         expect(control.labelGap).toBeLessThanOrEqual(1);
         expect(control.contained).toBe(true);
       }
-      const words = preferences.getByRole("button", {
-        name: t(language, "quranListening.estimatedWords"),
+      const words = preferences.getByRole("switch", {
+        name: t(language, "quranListening.words"),
         exact: true,
       });
-      await expect(words).toHaveAttribute("aria-pressed", "true");
+      await expect(words).toHaveAttribute("aria-checked", "true");
       await page.keyboard.press("Escape");
       await expect(options).toBeFocused();
       const annotation = listeningTiming(item);
@@ -169,7 +169,7 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       await page.keyboard.press("Escape");
       await page.context().setOffline(true);
       await player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true }).click();
-      await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
       await expect(passages).toHaveCount(zikr.mushafPages!.length);
       await expect(player.locator("[data-mushaf-page]")).toHaveCount(zikr.mushafPages!.length);
       await page.context().setOffline(false);
@@ -258,7 +258,7 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
           size.width >= 768 ? "desktop" : "mobile",
         );
         if ((await player.getAttribute("data-variant")) === "compact")
-          await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+          await player.getByTestId("reader-audio-expand").click();
         await expect
           .poll(() => player.evaluate((element) => element.scrollWidth - element.clientWidth))
           .toBeLessThanOrEqual(1)
@@ -297,7 +297,7 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
         element.style.fontSize = "32px";
       });
       if ((await player.getAttribute("data-variant")) === "compact")
-        await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+        await player.getByTestId("reader-audio-expand").click();
       await expect
         .poll(() => player.evaluate((element) => element.scrollWidth - element.clientWidth))
         .toBeLessThanOrEqual(1);

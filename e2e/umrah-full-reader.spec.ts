@@ -155,12 +155,21 @@ test("@cross-browser full Umrah reflows with original source artwork and keyboar
       if (variant.unit === 130) {
         const image = content.locator("img");
         await expect(image).toHaveAttribute("alt", /.+/);
-        await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
+        await expect
+          .poll(() =>
+            image.evaluate(
+              (element) => (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth > 0,
+            ),
+          )
+          .toBe(true);
         const figure = content.locator(".learn-facsimile");
         await expect(figure.locator("figcaption")).toContainText("صفحة المصدر");
         expect(
           await image.evaluate((element) =>
-            Math.abs(element.clientWidth / element.clientHeight - element.naturalWidth / element.naturalHeight),
+            Math.abs(
+              element.clientWidth / element.clientHeight -
+                (element as HTMLImageElement).naturalWidth / (element as HTMLImageElement).naturalHeight,
+            ),
           ),
         ).toBeLessThan(0.02);
       }

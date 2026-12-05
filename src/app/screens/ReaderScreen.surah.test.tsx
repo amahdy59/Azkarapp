@@ -120,7 +120,7 @@ describe("the three surah readings", () => {
     expect(screen.queryByTestId("reader-session-chrome")).not.toBeInTheDocument();
     expect(screen.queryByTestId("reader-settings-button")).not.toBeInTheDocument();
     expect(within(screen.getByTestId("reader-actions")).getByTestId("reader-surah-share-button")).toHaveAccessibleName(
-      "Share this zikr",
+      "Share zikr or collection",
     );
     expect(within(screen.getByTestId("surah-reading-actions")).queryByTestId("reader-surah-share-button")).toBeNull();
     expect(screen.queryByTestId("reader-surah-status")).not.toBeInTheDocument();

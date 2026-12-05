@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-04",
+  "reviewer": "Codex — agent-conducted source comparison; not a named scholar sign-off",
+  "ownerReview": "deferred-by-owner",
+  "runtimeApproved": false,
+  "findings": [
+    {
+      "id": "TJ-01",
+      "title": {
+        "ar": "اسم الحرف في الفواتح ليس الحرف الساكن نفسه",
+        "en": "Opening letter names need phonetic context"
+      },
+      "ruleIds": ["qalqalah-kubra.1"],
+      "locations": ["42:2"],
+      "assessment": "source-supported-inference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب استعمال الحروف: وبينن مقلقلا إن سكنا"
+        },
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم: أو في ثلاثي الحروف وجدا"
+        }
+      ],
+      "reviewNote": {
+        "ar": "التطبيق الآلي يطابق القاف المكتوبة في ٤٢:٢. مراجعة شرط السكون مع هجاء اسم الحرف تدعم حجز هذا التطبيق؛ فالهجاء قاف ينتهي بالفاء. هذا استنتاج موضح من القاعدة، وليس نقلاً لنص خاص بهذه الآية.",
+        "en": "The emitted match addresses written qaf in 42:2. Combining the sukun condition with the spelled letter name supports withholding this application: qaf names a syllable ending in fa. This is an explicit source-based inference, not a quoted verse-specific verdict."
+      },
+      "action": "Hold this occurrence for owner review; do not rewrite upstream rules or infer all other occurrences correct."
+    },
+    {
+      "id": "TJ-02",
+      "title": {
+        "ar": "عين: حفظ الأوجه لا إبطال الحكم بإطلاق",
+        "en": "Ayn requires its accepted alternatives"
+      },
+      "ruleIds": ["madd-lazim-harfi.1"],
+      "locations": ["19:1", "42:2"],
+      "assessment": "conditional-presentation-required",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم: وعين ذو وجهين والطول أخص"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79,81; PDF pp.92,94"
+        }
+      ],
+      "reviewNote": {
+        "ar": "يذكر المرجع التوسط والإشباع لعين في الطريق المعروض، ويذكرها تحت الحرفي المخفف على وجه الإشباع. لذلك فالإبطال المطلق غير دقيق؛ يلزم بيان الوجه والطريق وعدم فرض طول واحد.",
+        "en": "The cited path permits medium/full length for ayn and places it under light letter-based lazim on the full-length face. Blanket invalidation is too strong; state the path/face rather than impose one duration."
+      },
+      "action": "Keep the dispute visible and require conditional wording; no source rule is silently removed."
+    },
+    {
+      "id": "TJ-03",
+      "title": {
+        "ar": "الفاصل بين الآيات لا يثبت أن القارئ وقف",
+        "en": "Ayah boundaries do not prove a stop"
+      },
+      "ruleIds": [
+        "madd-arid-lissukoon.1",
+        "madd-arid-lissukoon.2",
+        "madd-arid-lissukoon.3",
+        "madd-arid-lissukoon.4",
+        "qalqalah-kubra.1"
+      ],
+      "locations": [],
+      "assessment": "context-required",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر: أو عرض السكون وقفا مسجلا; باب استعمال الحروف: وإن يكن في الوقف كان أبينا"
+        }
+      ],
+      "reviewNote": {
+        "ar": "تربط النصوص هذه الصور بالوقف أو بالسكون. يجب أن يصرح العرض بسياق الوقف أو الوصل؛ لا تكفي نهاية الآية وحدها لفرض حكم أداء على القارئ.",
+        "en": "The texts make stopping/sukun relevant. A study label must state stop/join context rather than infer the reader’s action from an ayah boundary alone."
+      },
+      "action": "Require explicit stop/join context in any later study UI; this observation does not choose a recitation duration."
+    },
+    {
+      "id": "TJ-04",
+      "title": {
+        "ar": "نطاق الكلمة لا يساوي تحديد حروف الحكم",
+        "en": "A whole-word focus is not a precise letter focus"
+      },
+      "ruleIds": ["madd-lazim-kalimi-mukhaffaf.1"],
+      "locations": ["10:51", "10:91"],
+      "assessment": "engineering-observation",
+      "referenceLocators": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم: فإن بكلمة سكون اجتمع مع حرف مد"
+        }
+      ],
+      "reviewNote": {
+        "ar": "السجلان بثلاثة أعداد، فيساوي نطاق التركيز نطاق المطابقة كله، وهو ١٢ نقطة ترميز. يصلح ذلك كهوية موضع للمراجعة، ولا يثبت أي الحروف ينبغي تلوينها.",
+        "en": "Both packed records have three numbers, so their default focus equals the complete 12-code-point match. That identifies a review occurrence but does not establish a precise letter-colouring boundary."
+      },
+      "action": "Do not guess a narrower focus or colour the whole word as if all its letters share the same ruling."
+    },
+    {
+      "id": "TJ-05",
+      "title": {
+        "ar": "تمييز المراتب ونسبتها قبل توحيدها",
+        "en": "Keep rank systems and attributions separate"
+      },
+      "ruleIds": [],
+      "hukumIds": [
+        "tafkheem-rank-1-jazari",
+        "tafkheem-rank-2-jazari",
+        "tafkheem-rank-3-jazari",
+        "tafkheem-rank-4-jazari",
+        "tafkheem-rank-5-relative-jazari",
+        "tafkheem-rank-1-tahhan",
+        "tafkheem-rank-2-tahhan",
+        "tafkheem-rank-3-relative-tahhan"
+      ],
+      "locations": [],
+      "assessment": "partial-reference",
+      "referenceLocators": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات: وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "reviewNote": {
+        "ar": "أصل التفخيم موثق، لكن نسبة كل تقسيم تفصيلي إلى صاحبه وتطبيقاته لم تستكمل من أصولها في هذه المراجعة. تبقى النسب منفصلة ولا يتحول تعارض التصنيفات إلى حكم آلي مختار.",
+        "en": "The general principle is sourced; the exact school attributions and detailed applications are not fully established here. Keep the systems distinct and do not select one by flattening overlapping annotations."
+      },
+      "action": "Retain school metadata; complete primary-work attribution review before a unified learner explanation."
+    }
+  ],
+  "scope": "Bilingual review notes, not approved learner explanations or replacement annotations."
+}

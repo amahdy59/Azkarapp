@@ -108,6 +108,75 @@ function createController(): AudioController {
 }
 
 describe("FloatingAudioPlayer", () => {
+  it("reveals a distant current track on opening Queue and clearing search without moving focus or ancestors", () => {
+    const controller = createController();
+    const entries = Array.from({ length: 80 }, (_, i) => ({
+      ...entry,
+      entryId: `track-${i}`,
+      titleEnglish: `Track ${i + 1}`,
+    }));
+    controller.state.plan = { ...plan, entries };
+    controller.state.entryIndex = 60;
+    controller.currentEntry = entries[60];
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const top = this.matches(".audio-unified-queue")
+        ? 100
+        : this.matches(".audio-queue-item[aria-current]")
+          ? 500
+          : 0;
+      const height = this.matches(".audio-unified-queue") ? 200 : 48;
+      return { x: 0, y: top, top, bottom: top + height, left: 0, right: 300, width: 300, height, toJSON: () => ({}) };
+    });
+    render(<FloatingAudioPlayer controller={controller} language="en" />);
+    fireEvent.click(screen.getByTestId("compact-audio-options"));
+    const queue = screen.getByTestId("audio-queue-sheet");
+    expect(queue.scrollTop).toBe(0);
+    fireEvent.click(screen.getByRole("tab", { name: "Queue", exact: true }));
+    expect(queue.scrollTop).toBe(248);
+    const search = screen.getByRole("searchbox", { name: "Search tracks" });
+    search.focus();
+    fireEvent.change(search, { target: { value: "Track 2" } });
+    queue.scrollTop = 0;
+    fireEvent.change(search, { target: { value: "" } });
+    expect(queue.scrollTop).toBe(248);
+    expect(search).toHaveFocus();
+    expect(queue.parentElement?.scrollTop).toBe(0);
+    expect(controller.selectEntry).not.toHaveBeenCalled();
+  });
+
+  it("keeps the complete title in single-line labels, accessible expansion and the wrapping track list", () => {
+    const controller = createController();
+    const title = "A complete recording title that remains available when the narrow header needs an ellipsis";
+    const titledEntry = { ...entry, titleEnglish: title };
+    controller.currentEntry = titledEntry;
+    controller.state.plan = { ...plan, entries: [titledEntry] };
+    render(<FloatingAudioPlayer controller={controller} language="en" />);
+    expect(screen.getByTestId("audio-compact-title")).toHaveClass("audio-track-title");
+    expect(screen.getByTestId("audio-compact-title")).toHaveAttribute("title", title);
+    expect(screen.getByTestId("reader-audio-expand")).toHaveAccessibleName(`Expand player: ${title} · Test reciter`);
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
+    const heading = document.querySelector(".audio-desk-title");
+    expect(heading).toHaveClass("audio-track-title");
+    expect(heading).toHaveTextContent(title);
+    expect(heading).toHaveAttribute("title", title);
+    fireEvent.click(screen.getByRole("button", { name: "Audio options", exact: true }));
+    fireEvent.click(screen.getByRole("tab", { name: "Queue", exact: true }));
+    expect(screen.getByTestId("audio-queue-sheet")).toHaveTextContent(title);
+    expect(screen.getByTestId("audio-queue-sheet").querySelector(".audio-track-title")).toBeNull();
+  });
+
+  it("carries the playback collection palette into the expanded portal and both options bodies", () => {
+    const controller = createController();
+    render(<FloatingAudioPlayer controller={controller} language="en" dockedInReader />);
+    fireEvent.click(screen.getByTestId("compact-audio-options"));
+    expect(document.querySelector(".audio-options-context")).toHaveAttribute("data-reader-category", "morning");
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Audio options" }), { key: "Escape" });
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
+    expect(document.querySelector(".audio-player-surface")).toHaveAttribute("data-reader-category", "morning");
+    fireEvent.click(screen.getByRole("button", { name: "Audio options", exact: true }));
+    expect(document.querySelector(".audio-options-context")).toHaveAttribute("data-reader-category", "morning");
+  });
+
   it("mounts the temporary reading counter only in a compact Reader dock", () => {
     const controller = createController();
     const dockSlots = { counter: <button type="button">Temporary reading count</button> };
@@ -115,7 +184,7 @@ describe("FloatingAudioPlayer", () => {
       <FloatingAudioPlayer controller={controller} language="en" dockedInReader dockSlots={dockSlots} />,
     );
     expect(screen.getByRole("button", { name: "Temporary reading count" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.queryByRole("button", { name: "Temporary reading count" })).not.toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.getByRole("button", { name: "Temporary reading count" })).toBeInTheDocument();
@@ -139,7 +208,7 @@ describe("FloatingAudioPlayer", () => {
     let time = 125.5;
     controller.getPlaybackTime = () => time;
     const view = render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.getByRole("button", { name: "Previous surah" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Next surah" }));
     expect(controller.next).toHaveBeenCalledOnce();
@@ -157,10 +226,10 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     controller.state.status = "buffering";
     render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const player = screen.getByRole("region", { name: "Audio player" });
     expect(player.querySelector(".audio-expanded-reading [role=status]")).toBeNull();
-    expect(player.querySelector("[role=status].sr-only")).toBeInTheDocument();
+    expect(screen.getByTestId("audio-track-notice")).toHaveTextContent("Buffering audio");
   });
 
   it("focuses the current reading without stopping audio and restores the shell and focus on Escape", async () => {
@@ -173,7 +242,7 @@ describe("FloatingAudioPlayer", () => {
     document.body.append(shell);
     const controller = createController();
     const view = render(<FloatingAudioPlayer controller={controller} language="en" />, { container: main });
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     let focus = screen.getByTestId("audio-focus-toggle");
     const text = main.querySelector(".audio-expanded-text");
@@ -231,7 +300,7 @@ describe("FloatingAudioPlayer", () => {
     const { unmount } = render(<FloatingAudioPlayer controller={createController()} language="en" />);
     const clearance = main.style.getPropertyValue("--floating-audio-clearance");
     expect(clearance).not.toBe("");
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(main.style.getPropertyValue("--floating-audio-clearance")).toBe(clearance);
     fireEvent.click(screen.getByRole("button", { name: "Minimize player" }));
     expect(main.style.getPropertyValue("--floating-audio-clearance")).toBe(clearance);
@@ -245,7 +314,7 @@ describe("FloatingAudioPlayer", () => {
     controller.currentEntry = { ...entry, contentKind: "dua", arabicText: arabic, translation: "Allah" };
     const resolver = vi.spyOn(listeningTimings, "resolveListeningTiming").mockReturnValue(null);
     const { container, rerender } = render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     expect(screen.getByTestId("audio-player-arabic-text")).not.toBeVisible();
     resolver.mockReturnValue({
@@ -274,7 +343,7 @@ describe("FloatingAudioPlayer", () => {
         : null,
     );
     const { container, rerender } = render(<FloatingAudioPlayer controller={controller} language="ar" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "خيارات الصوت" }));
     expect(container.querySelector("[data-listening-word]")?.textContent).toBe("Allah");
     expect(container.querySelector("[data-listening-word]")?.closest("p")).toHaveAttribute("lang", "en");
@@ -282,8 +351,8 @@ describe("FloatingAudioPlayer", () => {
     await waitFor(() => expect(screen.getByTestId("audio-player-arabic-text").textContent).toBe("اللَّهُ"), {
       timeout: 2000,
     });
-    const highlight = screen.getByRole("button", { name: "تمييز الكلمات" });
-    expect(highlight).toHaveAttribute("aria-pressed", "true");
+    const highlight = screen.getByRole("switch", { name: "تمييز الكلمات" });
+    expect(highlight).toHaveAttribute("aria-checked", "true");
     fireEvent.click(highlight);
     expect(container.querySelector("[data-listening-word]")).toBeNull();
     fireEvent.click(highlight);
@@ -296,7 +365,7 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     controller.currentEntry = { ...entry, contentKind: "dua", quranText: true, arabicText: "fixture" };
     render(<FloatingAudioPlayer controller={controller} language="ar" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.getByTestId("audio-player-zikr-text")).toHaveStyle({ fontFamily: "var(--font-mushaf)" });
   });
   beforeEach(() => {
@@ -320,7 +389,7 @@ describe("FloatingAudioPlayer", () => {
     render(<FloatingAudioPlayer controller={createController()} language="en" direction="ltr" />);
 
     expect(screen.getByRole("slider", { name: "Seek audio" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     expect(screen.queryByTestId("audio-compact-progress")).not.toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Seek audio" })).toBeInTheDocument();
@@ -329,7 +398,7 @@ describe("FloatingAudioPlayer", () => {
   it("starts the next expanded entry at the top without remounting the reading region", () => {
     const controller = createController();
     const { rerender } = render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const region = screen.getByRole("region", { name: "Now playing" });
     region.scrollTop = 240;
     controller.currentEntry = { ...entry, entryId: "second" };
@@ -341,7 +410,7 @@ describe("FloatingAudioPlayer", () => {
 
   it("scrolls the focused reading region with Home/End without capturing keys from controls", () => {
     render(<FloatingAudioPlayer controller={createController()} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const region = screen.getByRole("region", { name: "Now playing" });
     Object.defineProperty(region, "scrollHeight", { value: 900 });
     region.scrollTo = vi.fn();
@@ -371,7 +440,7 @@ describe("FloatingAudioPlayer", () => {
       "--audio-range-fill": "linear-gradient(to right, var(--primary) 20%, var(--muted-foreground) 20%)",
     });
     expect(screen.getAllByRole("slider")).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.queryByTestId("audio-compact-waveform")).not.toBeInTheDocument();
     expect(screen.getByTestId("audio-seek-waveform")).toBeInTheDocument();
   });
@@ -401,14 +470,14 @@ describe("FloatingAudioPlayer", () => {
     render(<FloatingAudioPlayer controller={controller} language="en" />);
     expect(screen.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
       "Stop audio and close player",
+      "Expand player: Ayat al-Kursi · Test reciter",
       "Audio options",
       "Pause audio",
-      "Expand player",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Pause audio" }));
     expect(controller.pause).toHaveBeenCalledOnce();
     expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-variant", "compact");
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-variant", "expanded");
     expect(screen.getByRole("button", { name: "Minimize player" })).toHaveFocus();
   });
@@ -453,13 +522,13 @@ describe("FloatingAudioPlayer", () => {
     expect(screen.getByRole("button", { name: "Pause audio" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Stop audio and close player" })).toBeEnabled();
     expect(screen.getAllByText("2:00")).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: "Expand player" })).toHaveLength(1);
+    expect(screen.getAllByTestId("reader-audio-expand")).toHaveLength(1);
   });
 
   it("seeks by thirty seconds with Page Up and Page Down", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const timeline = screen.getByRole("slider", { name: "Seek audio" });
     expect(timeline).toHaveAttribute("aria-keyshortcuts", "PageUp PageDown");
@@ -481,7 +550,7 @@ describe("FloatingAudioPlayer", () => {
     expect(compactPlay).toHaveStyle({ borderRadius: "9999px" });
 
     // Expand
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     // Expanded mode: size-16 button with circular radius preserved for fluid scaling
     const expandedPlay = screen.getByRole("button", { name: "Pause audio" });
@@ -493,7 +562,7 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" />);
     expect(screen.queryByRole("button", { name: "Volume" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     const trigger = screen.getByRole("button", { name: "Volume" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -503,6 +572,10 @@ describe("FloatingAudioPlayer", () => {
     expect(slider).toHaveAttribute("aria-orientation", "vertical");
     fireEvent.change(slider, { target: { value: "0.4" } });
     expect(controller.setVolume).toHaveBeenCalledWith(0.4);
+    fireEvent.keyDown(slider, { key: "Home" });
+    expect(controller.setVolume).toHaveBeenLastCalledWith(0);
+    fireEvent.keyDown(slider, { key: "End" });
+    expect(controller.setVolume).toHaveBeenLastCalledWith(1);
     fireEvent.click(screen.getByRole("button", { name: "Mute audio" }));
     expect(controller.toggleMuted).toHaveBeenCalledTimes(1);
     fireEvent.keyDown(slider, { key: "Escape" });
@@ -521,7 +594,7 @@ describe("FloatingAudioPlayer", () => {
       segmentsByVoice: { "abdullah-muhammad": [segment], "english-george": [segment] },
     };
     const { rerender } = render(<FloatingAudioPlayer controller={controller} language="ar" direction="rtl" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "خيارات الصوت" }));
 
     const reciterTrigger = screen.getByTestId("audio-reciter-select");
@@ -545,7 +618,7 @@ describe("FloatingAudioPlayer", () => {
   it("shows only actual Quran recordings and excludes unrelated dua or translation choices", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     expect(screen.getByTestId("audio-reciter-select")).toHaveTextContent("Test reciter");
     for (const name of ["English Translation", "Abdullah Muhammad"]) {
@@ -559,11 +632,13 @@ describe("FloatingAudioPlayer", () => {
   it("keeps native seeking continuous with an exact left-to-right progress fill", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const timeline = screen.getByRole("slider", { name: "Seek audio" });
     expect(timeline).toHaveAttribute("step", "any");
-    expect(timeline.getAttribute("style")).toContain("linear-gradient(to right, var(--primary) 20%, var(--muted) 20%)");
+    expect(timeline.getAttribute("style")).toContain(
+      "linear-gradient(to right, var(--primary) 20%, var(--muted-foreground) 20%)",
+    );
   });
 
   it("applies floating-audio-player--docked class when dockedInReader is set for both compact and expanded states", () => {
@@ -573,7 +648,7 @@ describe("FloatingAudioPlayer", () => {
     const compactRegion = screen.getByRole("region", { name: "Audio player" });
     expect(compactRegion).toHaveClass("floating-audio-player--docked");
 
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     const expandedRegion = screen.getByRole("region", { name: "Audio player" });
     expect(expandedRegion).toHaveClass("floating-audio-player--docked");
@@ -596,14 +671,14 @@ describe("FloatingAudioPlayer", () => {
     controller.currentEntry = repeatableEntry;
 
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     expect(screen.getByTestId("audio-repetition-progress")).toHaveTextContent("1 / 3");
     fireEvent.click(screen.getByTestId("audio-repetition-progress"));
-    const repeatBtn = screen.getByRole("button", { name: "Repeat 3 times" });
+    const repeatBtn = screen.getByRole("switch", { name: "Repeat 3 times" });
     expect(repeatBtn).toBeInTheDocument();
-    expect(repeatBtn).toHaveAttribute("aria-pressed", "true");
+    expect(repeatBtn).toHaveAttribute("aria-checked", "true");
 
     fireEvent.click(repeatBtn);
     expect(controller.setPlaybackMode).toHaveBeenCalledWith("play-once");
@@ -615,7 +690,7 @@ describe("FloatingAudioPlayer", () => {
     controller.state.plan = { ...plan, entries: [controller.currentEntry, entry] };
     controller.state.repetitionIndex = 48;
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     expect(screen.getByTestId("audio-expanded-identity")).not.toHaveTextContent("1 / 2");
     expect(screen.getByTestId("audio-expanded-identity")).not.toHaveTextContent("Track");
@@ -638,7 +713,7 @@ describe("FloatingAudioPlayer", () => {
     controller.state.plan = { ...plan, entries: [controller.currentEntry] };
     controller.state.repetitionIndex = 0; // First audio loop
     const { unmount } = render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     // First loop plays 3 recitations
     expect(screen.getByRole("dialog", { name: "Audio options" })).toHaveTextContent("3 / 33");
@@ -647,7 +722,7 @@ describe("FloatingAudioPlayer", () => {
     // On the 11th (final) loop: repetitionIndex = 10
     controller.state.repetitionIndex = 10;
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     // Final loop reaches exactly the recommended 33
     expect(screen.getByRole("dialog", { name: "Audio options" })).toHaveTextContent("33 / 33");
@@ -657,24 +732,29 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     const quranEntry: PlaybackEntry = {
       ...entry,
+      // This synthetic partial passage exercises the Unicode badge renderer,
+      // not Ayat al-Kursi's separately loaded canonical Mushaf excerpt.
+      canonicalKey: "test-quran-verse-markers",
       arabicText: "﴿تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ ﴿١﴾ الَّذِي خَلَقَ الْمَوْتَ ﴿٢﴾",
     };
     controller.currentEntry = quranEntry;
 
     render(<FloatingAudioPlayer controller={controller} language="ar" direction="rtl" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const zikrText = screen.getByTestId("audio-player-zikr-text");
     await waitFor(() => expect(zikrText).toHaveTextContent("تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ"), { timeout: 2000 });
     expect(zikrText).toHaveTextContent("١");
     expect(zikrText).toHaveTextContent("الَّذِي خَلَقَ الْمَوْتَ");
     expect(zikrText).toHaveTextContent("٢");
+    expect(zikrText.querySelector('[data-quran-ayah="1"]')).not.toBeNull();
+    expect(zikrText.querySelector('[data-quran-ayah="2"]')).not.toBeNull();
   });
 
   it("maintains symmetric transport layout with jump controls around the central play button", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const back10 = screen.getByRole("button", { name: "Rewind 10 seconds" });
     const forward10 = screen.getByRole("button", { name: "Forward 10 seconds" });
@@ -688,7 +768,7 @@ describe("FloatingAudioPlayer", () => {
   it("keeps reciter selection in options and removes the duplicated header identity", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="ar" direction="rtl" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "خيارات الصوت" }));
 
     const reciterSelect = screen.getByTestId("audio-reciter-select");
@@ -715,7 +795,7 @@ describe("FloatingAudioPlayer", () => {
     controller.currentEntry = shortEntry;
 
     render(<FloatingAudioPlayer controller={controller} language="ar" direction="rtl" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const zikrText = screen.getByTestId("audio-player-zikr-text");
     expect(zikrText).toHaveClass("zikr-text");
@@ -727,7 +807,7 @@ describe("FloatingAudioPlayer", () => {
 
   it("shows reciter names without recording attribution in the player", () => {
     render(<FloatingAudioPlayer controller={createController()} language="ar" direction="rtl" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "خيارات الصوت" }));
     expect(screen.queryByTestId("audio-attribution-trigger")).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "خيارات الصوت" })).toBeVisible();
@@ -739,7 +819,7 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     controller.currentEntry = { ...entry, arabicText: "سُبْحَانَ اللَّهِ", translation: "Glory be to Allah." };
     const { rerender } = render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     expect(screen.getByTestId("audio-player-zikr-text")).toHaveTextContent("Glory be to Allah.");
     expect(screen.getByRole("dialog", { name: "Audio options" })).toHaveTextContent("Speed");
@@ -770,7 +850,7 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     controller.currentEntry = { ...entry, arabicText: "سُبْحَانَ اللَّهِ", translation: "Glory be to Allah." };
     const { rerender } = render(<FloatingAudioPlayer controller={controller} language="ar" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.getByTestId("audio-player-zikr-text")).toHaveAttribute("lang", "ar");
     expect(screen.queryByRole("button", { name: "إظهار العربية" })).not.toBeInTheDocument();
     controller.currentEntry = { ...controller.currentEntry, translation: "  " };
@@ -783,7 +863,7 @@ describe("FloatingAudioPlayer", () => {
   it("selects a playback rate directly instead of cycling through intermediate speeds", () => {
     const controller = createController();
     render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     fireEvent.click(screen.getByRole("combobox", { name: "Speed: 1×" }));
     expect(screen.getAllByRole("option")).toHaveLength(6);
@@ -795,7 +875,7 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     controller.currentEntry = { ...entry, arabicText: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ." };
     const { rerender } = render(<FloatingAudioPlayer controller={controller} language="ar" textSize="small" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const text = screen.getByTestId("audio-player-zikr-text");
     expect(text).toHaveStyle({
       fontSize: getReadingFontSizeRem({
@@ -833,7 +913,7 @@ describe("FloatingAudioPlayer", () => {
         </div>
       </div>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.getByTestId("reading-content").closest('[data-testid="reader-card"]')).toHaveAttribute("inert");
     expect(screen.getByTestId("reader-card")).toHaveAttribute("data-audio-covered");
     expect(screen.queryByRole("button", { name: "Reading action" })).not.toBeInTheDocument();
@@ -843,7 +923,7 @@ describe("FloatingAudioPlayer", () => {
     expect(screen.getByTestId("reader-card")).not.toHaveAttribute("data-audio-covered");
     expect(screen.getByTestId("reading-content")).not.toHaveAttribute("inert");
     expect(screen.getByRole("button", { name: "Reading action" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Expand player" })).toHaveFocus();
+    expect(screen.getByTestId("reader-audio-expand")).toHaveFocus();
   });
 
   it("keeps reading Benefit outside the player without duplicate compact navigation actions", () => {
@@ -862,7 +942,7 @@ describe("FloatingAudioPlayer", () => {
     );
 
     expect(screen.queryByRole("button", { name: "السابق" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "توسيع المشغل" })).toBeInTheDocument();
+    expect(screen.getByTestId("reader-audio-expand")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "الفائدة" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "التالي" })).not.toBeInTheDocument();
 
@@ -886,7 +966,7 @@ describe("FloatingAudioPlayer", () => {
       />,
     );
 
-    const expandBtn = screen.getByRole("button", { name: "توسيع المشغل" });
+    const expandBtn = screen.getByTestId("reader-audio-expand");
     fireEvent.click(expandBtn);
 
     // Expanded state
@@ -904,7 +984,7 @@ describe("FloatingAudioPlayer", () => {
     controller.autoAdvance = false;
     controller.state.plan = { ...plan, entries: [entry, { ...entry, entryId: "entry-2" }] };
     render(<FloatingAudioPlayer controller={controller} language="ar" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const next = screen.getByRole("button", { name: "الذكر التالي" });
     expect(next).toBeEnabled();
     fireEvent.click(next);
@@ -932,7 +1012,7 @@ describe("FloatingAudioPlayer", () => {
         configurable: true,
       });
       render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-      fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+      fireEvent.click(screen.getByTestId("reader-audio-expand"));
       expect(screen.queryByRole("slider", { name: "Volume" })).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
       expect(screen.queryByText("Volume", { exact: true })).not.toBeInTheDocument();
@@ -953,7 +1033,7 @@ describe("FloatingAudioPlayer", () => {
       segmentsByVoice: { "muhammad-alshara": [segment] },
     };
     render(<FloatingAudioPlayer controller={controller} language="en" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     fireEvent.click(screen.getByTestId("audio-reciter-select"));
     expect(screen.getByRole("option", { name: "Muhammad Shari" })).not.toHaveAttribute("data-disabled");
@@ -970,7 +1050,7 @@ describe("FloatingAudioPlayer", () => {
     expect(screen.getByRole("slider")).toHaveStyle({
       "--audio-range-fill": "linear-gradient(to left, var(--primary) 20%, var(--muted-foreground) 20%)",
     });
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const timeline = screen.getByRole("slider", { name: "تقديم أو تأخير الصوت" });
     expect(timeline.closest(".audio-seek-row")).toHaveAttribute("dir", "rtl");
     expect(timeline.getAttribute("style")).toContain("linear-gradient(to left");
@@ -997,7 +1077,7 @@ describe("FloatingAudioPlayer", () => {
     expect(screen.getByRole("slider")).toHaveStyle({
       "--audio-range-fill": "linear-gradient(to left, var(--primary) 20%, var(--muted-foreground) 20%)",
     });
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const seekPlayhead = screen.getByTestId("audio-seek-waveform-playhead");
     expect(seekPlayhead).toBeInTheDocument();
     expect(seekPlayhead).toHaveStyle({
@@ -1009,7 +1089,7 @@ describe("FloatingAudioPlayer", () => {
     const controller = createController();
     controller.state.plan = { ...plan, entries: [entry, { ...entry, entryId: "entry-2" }] };
     const { unmount } = render(<FloatingAudioPlayer controller={controller} language="ar" direction="rtl" />);
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const transportRtl = screen.getByRole("button", { name: "الذكر التالي" }).closest(".audio-expanded-transport");
     expect(transportRtl).toHaveAttribute("dir", "rtl");
@@ -1019,7 +1099,7 @@ describe("FloatingAudioPlayer", () => {
     unmount();
 
     render(<FloatingAudioPlayer controller={controller} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const transportLtr = screen.getByRole("button", { name: "Next item" }).closest(".audio-expanded-transport");
     expect(transportLtr).toHaveAttribute("dir", "ltr");
@@ -1027,7 +1107,7 @@ describe("FloatingAudioPlayer", () => {
 
   it("exposes elapsed and total time as text without invalid span labels or live tick announcements", () => {
     render(<FloatingAudioPlayer controller={createController()} language="en" direction="ltr" />);
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const row = screen.getByRole("slider", { name: "Seek audio" }).closest(".audio-seek-row")!;
     expect(row.querySelectorAll("span[aria-label]")).toHaveLength(0);
     expect(row.querySelectorAll(".sr-only")).toHaveLength(2);
@@ -1042,7 +1122,7 @@ it("shows a current queue entry and selects another recording without forcing au
     entries: [entry, { ...entry, entryId: "entry-2", titleEnglish: "Second recording" }],
   };
   render(<FloatingAudioPlayer controller={controller} language="en" />);
-  fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+  fireEvent.click(screen.getByTestId("reader-audio-expand"));
   fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
   const toggle = screen.getByRole("switch", { name: "Auto-play next" });
   expect(toggle).toHaveAttribute("aria-checked", "true");
@@ -1058,4 +1138,70 @@ it("shows a current queue entry and selects another recording without forcing au
   expect(controller.selectEntry).toHaveBeenCalledWith(1);
   await waitFor(() => expect(screen.queryByTestId("audio-queue-sheet")).not.toBeInTheDocument());
   await waitFor(() => expect(queueTrigger).toHaveFocus());
+});
+
+it("keeps compact preparation and recovery actionable without replacing current playback", () => {
+  const controller = createController();
+  controller.surahNavigation = {
+    tracks: SURAHS,
+    index: 66,
+    pendingIndex: 67,
+    errorIndex: null,
+    select: vi.fn(() => true),
+    retry: vi.fn(),
+    dismissError: vi.fn(),
+    cancelPending: vi.fn(),
+  };
+  const view = render(<FloatingAudioPlayer controller={controller} language="en" />);
+  expect(screen.getByTestId("audio-track-notice")).toHaveTextContent("Preparing Al-Qalam");
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(controller.surahNavigation.cancelPending).toHaveBeenCalledOnce();
+  controller.surahNavigation = { ...controller.surahNavigation, pendingIndex: null, errorIndex: 67 };
+  view.rerender(<FloatingAudioPlayer controller={controller} language="en" />);
+  expect(screen.getByRole("status")).toHaveTextContent("Your current track is still available");
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  expect(controller.surahNavigation.retry).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole("button", { name: "Keep listening" }));
+  expect(controller.surahNavigation.dismissError).toHaveBeenCalledOnce();
+  expect(controller.stop).not.toHaveBeenCalled();
+  expect(controller.pause).not.toHaveBeenCalled();
+  expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-variant", "compact");
+});
+
+it("includes visible metadata in the expansion name and keeps non-default state inspectable in both sizes", () => {
+  const controller = createController();
+  controller.state.playbackRate = 1.25;
+  controller.sleepDeadline = Date.now() + 15 * 60_000;
+  render(<FloatingAudioPlayer controller={controller} language="en" />);
+  const expand = screen.getByTestId("reader-audio-expand");
+  expect(expand).toHaveAccessibleName("Expand player: Ayat al-Kursi · Test reciter");
+  expect(screen.getByTestId("audio-active-settings")).toHaveTextContent("1.25×");
+  expect(screen.getByTestId("audio-active-settings")).not.toHaveAttribute("aria-live");
+  fireEvent.click(expand);
+  expect(screen.getByTestId("audio-active-settings")).toHaveTextContent("1.25×");
+  fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
+  fireEvent.click(screen.getByRole("radio", { name: "High visibility" }));
+  expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-word-emphasis", "high");
+  fireEvent.keyDown(window, { key: "Escape" });
+  fireEvent.click(screen.getByRole("button", { name: "Minimize player" }));
+  fireEvent.click(screen.getByTestId("reader-audio-expand"));
+  expect(screen.getByRole("region", { name: "Audio player" })).toHaveAttribute("data-word-emphasis", "high");
+  expect(controller.seek).not.toHaveBeenCalled();
+});
+
+it("returns to the current devotional word after manual browsing without seeking or losing reading focus", () => {
+  const controller = createController();
+  controller.currentEntry = { ...entry, contentKind: "dua", arabicText: "اللَّهُ" };
+  vi.spyOn(listeningTimings, "resolveListeningTiming").mockReturnValue({
+    words: [{ startOffset: 0, endOffset: 7, startMs: 0, endMs: 600000, occurrence: 0 }],
+  } as listeningTimings.ListeningTimingAnnotation);
+  render(<FloatingAudioPlayer controller={controller} language="en" />);
+  fireEvent.click(screen.getByTestId("reader-audio-expand"));
+  const reading = screen.getByRole("region", { name: "Now playing" });
+  fireEvent.wheel(reading);
+  fireEvent.click(screen.getByRole("button", { name: "Return to current word" }));
+  expect(reading).toHaveFocus();
+  expect(screen.queryByRole("button", { name: "Return to current word" })).not.toBeInTheDocument();
+  expect(controller.seek).not.toHaveBeenCalled();
+  expect(controller.play).not.toHaveBeenCalled();
 });

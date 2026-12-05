@@ -52,7 +52,7 @@ for (const config of [
       const image = page.getByTestId("worship-artwork");
       await expect(image).toHaveAttribute(
         "alt",
-        (additions.images[ids[i]] ?? artwork.images[ids[i]]).alt[config.language],
+        (additions.images[ids[i]!] ?? artwork.images[ids[i]!]).alt[config.language],
       );
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
       expect(await image.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
@@ -288,7 +288,7 @@ test("@cross-browser narrow enlarged Arabic views reflow, keep keyboard controls
 
 test("both cover backgrounds retain selectable titles, full source content and offline decoration", async ({
   page,
-}) => {
+}, testInfo) => {
   for (const book of ["al-mukhtar", "al-wird-an-nabawi"]) {
     await enter(page, `${book}/p-1`);
     const content = page.getByTestId("learning-content");
@@ -299,6 +299,6 @@ test("both cover backgrounds retain selectable titles, full source content and o
     expect(await content.innerText()).toBe(text);
     await expect(cover.locator("img")).toHaveAttribute("alt", "");
     expect(await cover.locator("img").evaluate((node) => getComputedStyle(node).objectFit)).toBe("contain");
-    await page.screenshot({ path: `${evidence}/${book}-cover.png`, fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath(`${book}-cover.png`), fullPage: true });
   }
 });

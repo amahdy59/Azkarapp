@@ -213,7 +213,7 @@ for (const voice of voices) {
     const variant = records.find((record) => record.surah === 112)!.variants.find((item) => item.voiceId === voice.id)!;
     const evidence = timingManifest.evidence.find((item) => item.audioSha256 === variant.sha256)!;
     const annotation = JSON.parse(
-      gunzipSync(readFileSync(`docs/audio/timing-assets/${evidence.annotationSha256}.bin`)),
+      gunzipSync(readFileSync(`docs/audio/timing-assets/${evidence.annotationSha256}.bin`)).toString("utf8"),
     ).annotation;
     const word = annotation.wordOccurrences.find((item: { verseKey: string }) => item.verseKey === "112:2");
     await page.setViewportSize({ width: 390, height: 844 });
@@ -273,7 +273,7 @@ for (const voice of voices) {
       await page.getByTestId("mushaf-quick-audio").click();
     }
     const player = page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true });
-    await player.getByRole("button", { name: t("ar", "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(player).toContainText(voice.ar);
     // Page 604 opens An-Nas; select Al-Ikhlas through real same-reciter track navigation.
     for (const surahNumber of [113, 112]) {

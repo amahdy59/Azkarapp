@@ -36,15 +36,22 @@ describe("MushafQuickMenu", () => {
     expect(onEnterFocusMode).toHaveBeenCalledOnce();
   });
 
-  it("keeps Follow app explicit and offers keyboard colour selection independently", async () => {
-    const onSelectTheme = vi.fn();
-    render(<MushafQuickMenu {...defaultProps} theme="follow-app" appTheme="light" onSelectTheme={onSelectTheme} />);
-    const follow = screen.getByTestId("quick-theme-follow-app");
-    expect(follow).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByTestId("quick-theme-light")).toHaveAttribute("aria-checked", "false");
-    await userEvent.setup().type(follow, "{arrowleft}");
-    expect(screen.getByTestId("quick-theme-oled")).toHaveFocus();
-    expect(onSelectTheme).toHaveBeenLastCalledWith("oled");
+  it("keeps appearance in Reading settings rather than duplicating colour pickers", async () => {
+    const onOpenSettings = vi.fn();
+    render(
+      <MushafQuickMenu {...defaultProps} theme="follow-app" onSelectTheme={vi.fn()} onOpenSettings={onOpenSettings} />,
+    );
+    expect(screen.queryByTestId("quick-theme-light")).not.toBeInTheDocument();
+    await userEvent.setup().click(screen.getByTestId("mushaf-quick-settings"));
+    expect(onOpenSettings).toHaveBeenCalledOnce();
+  });
+
+  it("explains the hold gesture and lets the reader dismiss it for the sitting", async () => {
+    render(<MushafQuickMenu {...defaultProps} />);
+    expect(screen.getByTestId("mushaf-gesture-hint")).toHaveTextContent("Hold a word or ayah number");
+    await userEvent.setup().click(screen.getByRole("button", { name: "Hide gesture hint" }));
+    expect(screen.queryByTestId("mushaf-gesture-hint")).not.toBeInTheDocument();
+    expect(screen.getByTestId("mushaf-quick-settings")).toHaveFocus();
   });
 
   it("opens the surah benefit from options when provided", async () => {
@@ -95,14 +102,17 @@ describe("MushafQuickMenu", () => {
     expect(onTogglePageTranslation).toHaveBeenCalledOnce();
   });
 
-  it("allows selecting quick themes", async () => {
-    const user = userEvent.setup();
-    const onSelectTheme = vi.fn();
-
-    render(<MushafQuickMenu {...defaultProps} theme="midnight" onSelectTheme={onSelectTheme} />);
-
-    const lightThemeBtn = screen.getByTestId("quick-theme-light");
-    await user.click(lightThemeBtn);
-    expect(onSelectTheme).toHaveBeenCalledWith("light");
+  it.each(["ltr", "rtl"] as const)("supports %s arrow selection with one tab stop", async (direction) => {
+    const select = vi.fn();
+    render(
+      <MushafQuickMenu {...defaultProps} direction={direction} readingMode="mushaf" onSelectReadingMode={select} />,
+    );
+    const current = screen.getByTestId("quick-mode-mushaf");
+    expect(current).toHaveAttribute("tabindex", "0");
+    expect(screen.getByTestId("quick-mode-bilingual")).toHaveAttribute("tabindex", "-1");
+    current.focus();
+    await userEvent.setup().keyboard(direction === "rtl" ? "{ArrowLeft}" : "{ArrowRight}");
+    expect(select).toHaveBeenCalledExactlyOnceWith("bilingual");
+    expect(screen.getByTestId("quick-mode-bilingual")).toHaveFocus();
   });
 });

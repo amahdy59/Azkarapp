@@ -481,7 +481,6 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
-  border-radius: 999px;
   padding-inline: 0.75rem;
   background-color: var(--card);
   color: var(--foreground);
@@ -490,10 +489,6 @@
   line-height: 1;
   white-space: nowrap;
   box-shadow: var(--shadow-xs);
-}
-.group:is(:hover, :active) > .mushaf-furniture-pill {
-  border-color: var(--primary);
-  background-color: var(--muted);
 }
 
 .mushaf-page-furniture__cartouche {

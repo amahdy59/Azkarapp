@@ -26,9 +26,9 @@ for (const language of ["ar", "en"] as const) {
       [834, 1112, 1],
       [1440, 900, 2],
     ]) {
-      await page.setViewportSize({ width, height });
+      await page.setViewportSize({ width: width!, height: height! });
       await page.locator("html").evaluate((node, scale) => {
-        node.style.fontSize = `${scale * 100}%`;
+        node.style.fontSize = `${scale! * 100}%`;
       }, scale);
       await page.evaluate(() => document.fonts.ready);
       const ink = await counter.locator(".masbaha-ring-value").evaluate((frame) => {
@@ -54,7 +54,7 @@ for (const language of ["ar", "en"] as const) {
         expect(box.width).toBeGreaterThanOrEqual(44);
         expect(box.height).toBeGreaterThanOrEqual(44);
         expect(box.x).toBeGreaterThanOrEqual(0);
-        expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(width! + 1);
         expect(
           box.y + box.height <= title.y + 1 || box.x + box.width <= title.x + 1 || box.x >= title.x + title.width - 1,
         ).toBe(true);
@@ -114,10 +114,62 @@ for (const language of ["ar", "en"] as const) {
       (node as HTMLElement).click();
     });
     await expect(counter).toHaveAttribute("aria-label", before!);
+    const pressVisual = await counter.evaluate((node) => {
+      node.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      const styles = getComputedStyle(node);
+      return {
+        bg: styles.backgroundColor,
+        radius: parseFloat(styles.borderRadius),
+      };
+    });
+    expect(pressVisual.bg).toBe("rgba(0, 0, 0, 0)");
+    expect(pressVisual.radius).toBeGreaterThanOrEqual(100);
+    await expect(counter.locator(".masbaha-ring-endpoint")).toHaveCSS("opacity", "1");
     await counter.click();
     await expect(counter.locator(".counter-number")).toHaveText(formatNumerals(100000, language));
+    await expect(counter.locator(".masbaha-ring-check")).toBeVisible();
+    await expect(counter.locator(".masbaha-ring-endpoint")).toHaveCSS("opacity", "0");
     await expect(page.getByTestId("masbaha-completion")).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath(`quiet-${language}-complete.png`) });
     expect((await new AxeBuilder({ page }).include(".masbaha-screen").analyze()).violations).toEqual([]);
   });
 }
+
+test.describe("masbaha progress with motion enabled", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("masbaha progress ring shows finite tap feedback and reserves floating audio clearance", async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: { language: "ar", themeMode: "midnight", reduceMotion: false },
+          profile: { isGuest: true },
+          masbahaState: { count: 27, target: 100, laps: 0, selectedZikrId: "auth_subhanallah_wabihamdihi" },
+        }),
+      );
+    });
+    await page.goto("/#/counter");
+    const counter = page.getByTestId("custom-counter-surface");
+    await expect(counter.locator(".counter-number")).toHaveText(formatNumerals(27, "ar"));
+    await expect(counter.locator(".masbaha-ring-target")).toContainText(formatNumerals(100, "ar"));
+    await expect(counter.locator(".masbaha-ring-pulse")).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath("masbaha-radar-27.png") });
+    await counter.click();
+    await expect(counter.locator(".counter-number")).toHaveText(formatNumerals(28, "ar"));
+    await expect(counter.locator(".masbaha-ring-pulse")).toHaveCount(1);
+    await page.screenshot({ path: info.outputPath("masbaha-radar-28-pulse.png") });
+    const stageClearance = await page.locator(".masbaha-stage").evaluate((node) => {
+      const main = document.getElementById("main-content");
+      main?.style.setProperty("--floating-audio-clearance", "96px");
+      return getComputedStyle(node, "::after").flexBasis;
+    });
+    expect(parseFloat(stageClearance)).toBeGreaterThanOrEqual(96);
+  });
+});

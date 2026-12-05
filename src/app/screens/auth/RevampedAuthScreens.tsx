@@ -366,7 +366,7 @@ export function ProfileCompletionScreen({
         </label>
         <input
           id="display-name-input"
-          className="h-12 rounded-xl border border-border-control bg-card px-4 text-foreground"
+          className="min-h-11 rounded-xl border border-border-control bg-card px-4 text-foreground"
           value={displayName}
           onChange={(event) => setDisplayName(event.target.value)}
           autoComplete="name"

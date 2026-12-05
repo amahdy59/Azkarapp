@@ -2,6 +2,11 @@ import fs from "node:fs";
 import { probeAudioVariants } from "./probe-audio-variants.mjs";
 import path from "node:path";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+import {
+  inspectAudioCoverage,
+  findAudioCoverageRegressions,
+  validateAudioDeliveryReadiness,
+} from "./audio-coverage-report.mjs";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -61,7 +66,67 @@ const approvedVariants = Object.values(manifest.AUDIO_CATALOG.assets)
 // availability gate as ordinary collection recordings.
 const mushafRecords = JSON.parse(fs.readFileSync(path.join(root, "src/app/audio/mushafAudio.data.json"), "utf8"));
 const { expandLibraryVariant } = loadTypeScriptModule("src/app/audio/libraryVerification.ts");
-approvedVariants.push(...mushafRecords.flatMap((record) => record.variants.map(expandLibraryVariant)));
+const { SURAHS } = loadTypeScriptModule("src/app/content/surahInfo.ts");
+const { getAudioVoices, getAudioVoiceName } = loadTypeScriptModule("src/app/audio/audioVoices.ts");
+const { isAudioSourceAllowed } = loadTypeScriptModule("src/app/audio/platformAudioPolicy.ts");
+const { MUSHAF_AUDIO_PACK, MUSHAF_AUDIO_PACK_SHA } = loadTypeScriptModule("src/app/audio/mushafAudioPack.ts");
+const { AUDIO_WAVEFORM_PACK_SHA } = loadTypeScriptModule("src/app/audio/audioWaveformPack.ts");
+const worshipContent = JSON.parse(fs.readFileSync(path.join(root, "src/app/learning/worshipContent.json"), "utf8"));
+const readPackBytes = (sha) => {
+  const target = path.join(root, "docs/audio/timing-assets", `${sha}.bin`);
+  return fs.existsSync(target) ? fs.readFileSync(target) : null;
+};
+const expandedMushaf = mushafRecords.map((record) => ({
+  ...record,
+  variants: record.variants.map(expandLibraryVariant),
+}));
+approvedVariants.push(
+  ...expandedMushaf.flatMap((record) => record.variants.filter((variant) => variant.reviewStatus === "approved")),
+);
+const { createArabicTextFingerprint } = loadTypeScriptModule("src/app/audio/arabicMatching.ts");
+const baseline = JSON.parse(fs.readFileSync(path.join(root, "scripts/audio-coverage-baseline.json"), "utf8"));
+const allowAndroidSource = (sourceId) => isAudioSourceAllowed(sourceId, true);
+issues.push(
+  ...validateAudioDeliveryReadiness({
+    catalog: manifest.AUDIO_CATALOG,
+    rawMushafRecords: mushafRecords,
+    mushafRecords: expandedMushaf,
+    surahs: SURAHS,
+    getAudioVoices,
+    getAudioVoiceName,
+    isAudioSourceAllowed,
+    mushafPackBase64: MUSHAF_AUDIO_PACK,
+    mushafPackSha: MUSHAF_AUDIO_PACK_SHA,
+    mushafPackBytes: readPackBytes(MUSHAF_AUDIO_PACK_SHA),
+    waveformPackSha: AUDIO_WAVEFORM_PACK_SHA,
+    waveformPackBytes: readPackBytes(AUDIO_WAVEFORM_PACK_SHA),
+    worshipClips: worshipContent.clips,
+    zikrs,
+  }),
+  ...findAudioCoverageRegressions(
+    inspectAudioCoverage({
+      zikrs,
+      catalog: manifest.AUDIO_CATALOG,
+      fingerprint: createArabicTextFingerprint,
+      mushafRecords: expandedMushaf,
+    }),
+    expandedMushaf,
+    baseline,
+  ),
+  ...findAudioCoverageRegressions(
+    inspectAudioCoverage({
+      zikrs,
+      catalog: manifest.AUDIO_CATALOG,
+      fingerprint: createArabicTextFingerprint,
+      mushafRecords: expandedMushaf,
+      isSourceAllowed: allowAndroidSource,
+      android: true,
+    }),
+    expandedMushaf,
+    baseline,
+    { isSourceAllowed: allowAndroidSource, label: "Android" },
+  ),
+);
 const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev").replace(
   /\/+$/,
   "",
@@ -70,7 +135,13 @@ if (approvedVariants.length > 0 && !baseUrl) {
   issues.push({ code: "missing-base-url", message: "VITE_AUDIO_BASE_URL is required when approved assets exist." });
 }
 
-if (!localOnly && baseUrl) issues.push(...(await probeAudioVariants(approvedVariants, baseUrl)));
+if (!localOnly && baseUrl) {
+  issues.push(
+    ...(await probeAudioVariants(approvedVariants, baseUrl, {
+      origins: ["https://amahdy59.github.io", "https://wa-zaker.com", "https://localhost"],
+    })),
+  );
+}
 
 if (issues.length > 0) {
   console.error(`Audio manifest validation failed with ${issues.length} issue(s):`);

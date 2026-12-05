@@ -71,7 +71,7 @@ for (const language of ["ar", "en"] as const) {
         el.style.fontSize = "";
       });
       await page.getByTestId("reader-audio-dock-button").click();
-      await page.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await page.getByTestId("reader-audio-expand").click();
       const excerpt = page.getByTestId("mushaf-excerpt");
       await expect(excerpt).toHaveAttribute("data-mushaf-rendering", "qcf-v2");
       expect(await excerpt.evaluate((el) => getComputedStyle(el).fontFamily)).toContain(`qcf-v2-page-${passage.page}`);

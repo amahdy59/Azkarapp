@@ -68,7 +68,7 @@ for (const language of ["ar", "en"] as const) {
               (label) => label.scrollWidth <= label.clientWidth + 1,
             ),
             symmetry: Math.abs(primary.x + primary.width / 2 - (composition.x + composition.width / 2)),
-            toolsSymmetry: Math.abs((edges[0].x + edges[3].right) / 2 - (composition.x + composition.width / 2)),
+            toolsSymmetry: Math.abs((edges[0]!.x + edges[3]!.right) / 2 - (composition.x + composition.width / 2)),
           };
         });
         expect(row.alignment).toBeLessThanOrEqual(2);
@@ -407,7 +407,7 @@ for (const language of ["ar", "en"] as const) {
           ["friday/salawat", "salawat-counter"],
         ]) {
           await page.goto(`/#/${route}`);
-          const surface = page.getByTestId(testId);
+          const surface = page.getByTestId(testId!);
           await expect(surface).toBeVisible();
           await expect(page.getByTestId("counter-tap-hint")).toHaveCount(0);
           await expect(page.getByTestId("counter-guidance-reopen")).toHaveCount(0);

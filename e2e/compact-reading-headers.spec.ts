@@ -70,7 +70,7 @@ for (const language of ["ar", "en"] as const) {
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.screenshot({
-          path: `output/playwright/compact-reading-headers/${testInfo.project.name}/${language}-${prefix}-${route.split("/")[1] ?? "counter"}-${width}.png`,
+          path: `output/playwright/compact-reading-headers/${testInfo.project.name}/${language}-${prefix}-${route!.split("/")[1] ?? "counter"}-${width}.png`,
         });
       }
       await page.evaluate(() => {

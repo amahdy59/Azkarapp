@@ -1,3 +1,4 @@
+/* eslint jsx-a11y/no-noninteractive-tabindex: ["error", { "roles": ["region"] }] -- Named scroll regions need a keyboard entry point. */
 import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
 import { Button } from "./ui/button";
 import { t } from "../i18n";
@@ -28,7 +29,12 @@ export function EvidenceSheet({
     >
       <div className="flex min-h-0 flex-col overflow-hidden">
         <SheetHeader title={details.title} language={language} onClose={onClose} />
-        <div className="min-h-0 space-y-4 overflow-y-auto p-5">
+        <div
+          role="region"
+          aria-label={details.title}
+          tabIndex={0}
+          className="min-h-0 space-y-4 overflow-y-auto p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        >
           {details.context && <p className="text-sm text-muted-foreground">{details.context}</p>}
           <blockquote
             className="text-lg leading-loose text-foreground"

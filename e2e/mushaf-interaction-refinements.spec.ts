@@ -362,11 +362,12 @@ for (const language of ["ar", "en"] as const) {
     // index; they no longer cover the bottom controls as a viewport sheet.
     await expectReaderPanel(page, quick);
     await expect(quick.getByTestId("modal-close-button")).toBeVisible();
-    await page.getByTestId("quick-theme-follow-app").click();
-    await expect(page.getByTestId("quick-theme-follow-app")).toHaveAttribute("aria-checked", "true");
     await page.getByTestId("mushaf-quick-settings").click();
     const settings = page.getByTestId("mushaf-settings-sheet");
     await expect(settings).toBeVisible();
+    const follow = settings.getByRole("switch", { name: t(language, "mushaf.themeFollowApp"), exact: true });
+    if ((await follow.getAttribute("aria-checked")) !== "true") await follow.click();
+    await expect(follow).toHaveAttribute("aria-checked", "true");
     await expect(quick).toBeHidden();
     await expectReaderPanel(page, settings);
     await expect(settings.getByTestId("modal-close-button")).toBeVisible();

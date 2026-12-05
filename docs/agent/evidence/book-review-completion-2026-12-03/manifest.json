@@ -1,0 +1,103 @@
+[
+  {
+    "resourceId": "al-mukhtar",
+    "language": "ar",
+    "theme": "light",
+    "pagesRendered": 113,
+    "sha256": "6d440c4f70bd0dc9d34afab2a59ee4f441fc7ccd08a305a8bffaa4f1f399b841",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-mukhtar",
+    "language": "ar",
+    "theme": "dark",
+    "pagesRendered": 113,
+    "sha256": "a961df3dcbd27cd7a5045e1c6b0f28152eb0ac80f0b57994289202719054bbd8",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-mukhtar",
+    "language": "ar",
+    "theme": "navy",
+    "pagesRendered": 113,
+    "sha256": "ba3cc7b44ddf76a3b9214dcdd5b7d403c1067513cf0238c8ef9ab9e4ac44acb9",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-wird-an-nabawi",
+    "language": "ar",
+    "theme": "light",
+    "pagesRendered": 144,
+    "sha256": "3d3784389688799f4f4dad0feafe0c17a0ba7025535bf3ff8e38735e3ae08895",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-wird-an-nabawi",
+    "language": "ar",
+    "theme": "dark",
+    "pagesRendered": 144,
+    "sha256": "1191994f472eb38fed1ef8ce49e196b05bba06aa6678191802a70c60f7020705",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-wird-an-nabawi",
+    "language": "ar",
+    "theme": "navy",
+    "pagesRendered": 144,
+    "sha256": "48d843f1f63d4f44626ac779ecc32ec7a29b0d056b693f4bc348f8a32f8f100c",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-mukhtar",
+    "language": "en",
+    "theme": "light",
+    "pagesRendered": 137,
+    "sha256": "12d306c098f4b001ae800a638ce73c6d1244ff09d66cdc188a4d0c4ddff018ab",
+    "spotPages": ["al-mukhtar-en-light-page-134.png"]
+  },
+  {
+    "resourceId": "al-mukhtar",
+    "language": "en",
+    "theme": "dark",
+    "pagesRendered": 137,
+    "sha256": "7813fd329463729a2229378cffed19555ce81f3407417304bff188655444767c",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-mukhtar",
+    "language": "en",
+    "theme": "navy",
+    "pagesRendered": 137,
+    "sha256": "2f401cc6382b4ee88e850849f3c4e7d8fcdaeb46c26a3fd09f9700f561dd4858",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-wird-an-nabawi",
+    "language": "en",
+    "theme": "light",
+    "pagesRendered": 174,
+    "sha256": "5330cda6a39a885b1b5ab6a437eace7bb4e63c94e39c2c2c749d995adca6ff9a",
+    "spotPages": [
+      "al-wird-an-nabawi-en-light-page-044.png",
+      "al-wird-an-nabawi-en-light-page-054.png",
+      "al-wird-an-nabawi-en-light-page-123.png",
+      "al-wird-an-nabawi-en-light-page-166.png"
+    ]
+  },
+  {
+    "resourceId": "al-wird-an-nabawi",
+    "language": "en",
+    "theme": "dark",
+    "pagesRendered": 174,
+    "sha256": "42eba6c00e86086ab9b9048d7f25bbf4ac5f334a8df963e552f05b2e10f4c9ae",
+    "spotPages": []
+  },
+  {
+    "resourceId": "al-wird-an-nabawi",
+    "language": "en",
+    "theme": "navy",
+    "pagesRendered": 174,
+    "sha256": "628aec19535aa11719bd9b5fe48f68c36e0e7203b6256fdca6db0dda1fe626a0",
+    "spotPages": []
+  }
+]

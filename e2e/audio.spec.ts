@@ -94,15 +94,23 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
         .filter((button) => button.getClientRects().length)
         .map((button) => {
           const r = button.getBoundingClientRect();
-          return { x: r.x, right: r.right, width: r.width, height: r.height };
+          return { x: r.x, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
         }),
     );
     for (const button of rowButtons) {
       expect(button.width).toBeGreaterThanOrEqual(44);
       expect(button.height).toBeGreaterThanOrEqual(44);
     }
-    const sorted = rowButtons.sort((a, b) => a.x - b.x);
-    for (let i = 1; i < sorted.length; i++) expect(sorted[i].x - sorted[i - 1].right).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < rowButtons.length; i++) {
+      for (const other of rowButtons.slice(i + 1)) {
+        const button = rowButtons[i]!;
+        if (button.top < other.bottom && other.top < button.bottom) {
+          expect(Math.max(other.x - button.right, button.x - other.right)).toBeGreaterThanOrEqual(4);
+        } else {
+          expect(Math.max(other.top - button.bottom, button.top - other.bottom)).toBeGreaterThanOrEqual(0);
+        }
+      }
+    }
     await player.getByTestId("reader-audio-expand").click();
     const options = page.getByRole("button", {
       name: language === "ar" ? "خيارات الصوت" : "Audio options",
@@ -231,7 +239,7 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
   await expect(page.getByTestId("reader-screen")).toHaveAttribute("data-zikr-id", "m-hm-93");
   await page.getByTestId("reader-audio-dock-button").click();
   const player = page.getByRole("region", { name: "Audio player", exact: true });
-  await player.getByRole("button", { name: "Expand player" }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await page.setViewportSize({ width: 320, height: 844 });
   const optionsTrigger = player.getByRole("button", { name: "Audio options", exact: true });
   await optionsTrigger.click();
@@ -247,19 +255,19 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
       return box.height >= 44 && box.left >= panel.left && box.right <= panel.right;
     }),
   ).toBe(true);
-  await repeatPanel.getByRole("button", { name: "Repeat 100 times", exact: true }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
-    "aria-pressed",
+  await repeatPanel.getByRole("switch", { name: "Repeat 100 times", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("switch", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
+    "aria-checked",
     "true",
   );
-  await page.getByRole("button", { name: "Repeat 100 times", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
-    "aria-pressed",
+  await page.getByRole("switch", { name: "Repeat 100 times", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
+    "aria-checked",
     "false",
   );
-  await page.getByRole("button", { name: "Repeat 100 times", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
-    "aria-pressed",
+  await page.getByRole("switch", { name: "Repeat 100 times", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
+    "aria-checked",
     "true",
   );
   await expect(repeatPanel).toContainText("1 / 100");
@@ -270,10 +278,10 @@ test("100-count tawhid offers prescribed repeat and shows each repetition", asyn
   await player.locator(".audio-seek-row").dispatchEvent("pointerdown", { pointerType: "touch" });
   await expect(repeatPanel).toHaveCount(0);
   await optionsTrigger.click();
-  await repeatPanel.getByRole("button", { name: "Repeat 100 times", exact: true }).scrollIntoViewIfNeeded();
-  await page.getByRole("button", { name: "Repeat 100 times", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
-    "aria-pressed",
+  await repeatPanel.getByRole("switch", { name: "Repeat 100 times", exact: true }).scrollIntoViewIfNeeded();
+  await page.getByRole("switch", { name: "Repeat 100 times", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "Repeat 100 times", exact: true })).toHaveAttribute(
+    "aria-checked",
     "false",
   );
   await page.keyboard.press("Escape");
@@ -413,14 +421,14 @@ test("Al-Kahf queues an intentional listen press while the audio module loads", 
 
   const player = page.getByRole("region", { name: "مشغل الصوت" });
   await expect(player).toHaveAttribute("data-variant", "compact");
-  const compactMinimizeBox = await player.getByRole("button", { name: "توسيع المشغل" }).boundingBox();
+  const compactMinimizeBox = await player.getByTestId("reader-audio-expand").boundingBox();
   const compactCloseBox = await player.getByRole("button", { name: "إيقاف الصوت وإغلاق المشغل" }).boundingBox();
   const compactPlayBox = await player.getByRole("button", { name: /^(تشغيل الصوت|إيقاف الصوت مؤقتًا)$/ }).boundingBox();
   expect(compactPlayBox?.width).toBeGreaterThanOrEqual(44);
   expect(compactPlayBox?.width).toBeLessThanOrEqual(52);
 
   await expect(player.getByRole("slider", { name: "تقديم أو تأخير الصوت" })).toBeVisible();
-  await player.getByRole("button", { name: "توسيع المشغل" }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await expect(player).toHaveAttribute("data-variant", "expanded");
   await expect(player.getByRole("progressbar", { name: "تقدم الاستماع" })).toHaveCount(0);
 
@@ -473,7 +481,7 @@ test("desktop player stays inside the main canvas and reveals vertical volume on
   const player = page.getByRole("region", { name: "مشغل الصوت" });
   await expect(player.getByTestId("audio-compact-progress")).toBeVisible();
   await expect(player.getByRole("slider")).toHaveCount(1);
-  await player.getByRole("button", { name: "توسيع المشغل", exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   const timeline = player.getByRole("slider", { name: "تقديم أو تأخير الصوت" });
   await expect(timeline).toBeVisible();
   await player.getByRole("button", { name: "خيارات الصوت", exact: true }).click();
@@ -546,7 +554,7 @@ test("expanded queue controls stay inside a 320px phone viewport", async ({ page
   }
 
   const player = page.getByRole("region", { name: "Audio player" });
-  await player.getByRole("button", { name: "Expand player" }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await expect(player).toHaveAttribute("data-variant", "expanded");
 
   const geometry = await player.evaluate((element) => {
@@ -579,14 +587,14 @@ test("expanded queue controls stay inside a 320px phone viewport", async ({ page
   await expect(page.getByRole("listbox")).toHaveCount(0);
   for (const button of await player.getByRole("button").all()) {
     const bounds = await button.boundingBox();
-    expect(bounds?.width, await button.getAttribute("aria-label")).toBeGreaterThanOrEqual(44);
+    expect(bounds?.width, (await button.getAttribute("aria-label")) ?? undefined).toBeGreaterThanOrEqual(44);
     expect(bounds?.height).toBeGreaterThanOrEqual(44);
   }
   await page.keyboard.press("Escape");
   await player.screenshot({ path: testInfo.outputPath("audio-expanded-320-en.png") });
   await page.keyboard.press("Escape");
   await expect(player).toHaveAttribute("data-variant", "compact");
-  await expect(player.getByRole("button", { name: "Expand player" })).toBeFocused();
+  await expect(player.getByTestId("reader-audio-expand")).toBeFocused();
 });
 
 test("synchronizes Reader navigation with audio tracks, shows proper track titles, and advances Reader when a track ends", async ({
@@ -685,7 +693,7 @@ test("expanded audio player on home screen stays within the desktop canvas and p
   await expect(player).toHaveAttribute("data-variant", "compact");
 
   // Expand the audio player while on the Home screen
-  await player.getByRole("button", { name: "توسيع المشغل" }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await expect(player).toHaveAttribute("data-variant", "expanded");
 
   // Verify bounding boxes: must stay within the main canvas and not overflow left or right

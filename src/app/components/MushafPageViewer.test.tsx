@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MushafPageViewer, AyahMarker, resolveInkAllowance } from "./MushafPageViewer";
 
 describe("AyahMarker", () => {
@@ -109,7 +110,8 @@ describe("MushafPageViewer", () => {
     expect(screen.getByRole("button", { name: "فتح إجراءات الآية ٦" })).toBeInTheDocument();
   });
 
-  it("ignores unintentional pointer clicks on ayah number but opens actions on hold-press or keyboard", () => {
+  it("opens ayah numbers with desktop clicks and native keyboard activation", async () => {
+    const user = userEvent.setup();
     const onAyahAction = vi.fn();
     render(
       <MushafPageViewer
@@ -125,33 +127,36 @@ describe("MushafPageViewer", () => {
 
     const marker = screen.getByRole("button", { name: "فتح إجراءات الآية ٦" });
 
-    // Pointer click (mouse or tap with detail >= 1) should be ignored
     fireEvent.click(marker, { detail: 1 });
-    expect(onAyahAction).not.toHaveBeenCalled();
-
-    // Context menu / hold-press on marker should trigger ayah actions
-    fireEvent.contextMenu(marker);
     expect(onAyahAction).toHaveBeenCalledWith("2:6", 3);
     onAyahAction.mockClear();
-
-    // Context menu / hold-press on a word of the ayah should trigger ayah actions
-    const word = screen.getByText("إِنَّ");
-    fireEvent.contextMenu(word);
-    expect(onAyahAction).toHaveBeenCalledWith("2:6", 3);
+    marker.focus();
+    await user.keyboard("{Enter}");
+    expect(onAyahAction).toHaveBeenCalledExactlyOnceWith("2:6", 3);
     onAyahAction.mockClear();
-
-    // Keyboard activation (Enter / Space) on marker should trigger ayah actions for accessibility
-    fireEvent.keyDown(marker, { key: "Enter" });
-    expect(onAyahAction).toHaveBeenCalledWith("2:6", 3);
+    await user.keyboard(" ");
+    expect(onAyahAction).toHaveBeenCalledExactlyOnceWith("2:6", 3);
     onAyahAction.mockClear();
-
-    fireEvent.keyDown(marker, { key: " " });
-    expect(onAyahAction).toHaveBeenCalledWith("2:6", 3);
-    onAyahAction.mockClear();
-
-    // Synthetic click from keyboard (detail === 0) should trigger ayah actions
     fireEvent.click(marker, { detail: 0 });
-    expect(onAyahAction).toHaveBeenCalledWith("2:6", 3);
+    expect(onAyahAction).toHaveBeenCalledExactlyOnceWith("2:6", 3);
+  });
+
+  it("opens a word's ayah context menu once and focuses its existing marker", () => {
+    const onAyahAction = vi.fn();
+    render(
+      <MushafPageViewer
+        lines={sampleLines}
+        language="ar"
+        pageNumber={3}
+        surahName="البقرة"
+        juzNumber={1}
+        direction="rtl"
+        onAyahAction={onAyahAction}
+      />,
+    );
+    fireEvent.contextMenu(screen.getByText("إِنَّ"));
+    expect(onAyahAction).toHaveBeenCalledExactlyOnceWith("2:6", 3);
+    expect(screen.getByRole("button", { name: "فتح إجراءات الآية ٦" })).toHaveFocus();
   });
 
   it("exposes reviewed difficult words only when the reader turns meanings on", () => {

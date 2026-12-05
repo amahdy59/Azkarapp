@@ -120,8 +120,8 @@ async function assertSummary(page: Page, singleLine = false) {
     }
   }
   if (singleLine) {
-    expect(geometry[0].labelTop).toBeCloseTo(geometry[1].labelTop, 0);
-    expect(geometry[0].nameTop).toBeCloseTo(geometry[1].nameTop, 0);
+    expect(geometry[0]!.labelTop).toBeCloseTo(geometry[1]!.labelTop, 0);
+    expect(geometry[0]!.nameTop).toBeCloseTo(geometry[1]!.nameTop, 0);
   }
   const shade = summary.locator(".home-prayer-interval-shade");
   const initial = await shade.getAttribute("style");

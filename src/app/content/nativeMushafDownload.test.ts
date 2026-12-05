@@ -20,6 +20,7 @@ import type { AudioVariant } from "../audio/audioTypes";
 
 beforeEach(() => vi.clearAllMocks());
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -92,6 +93,25 @@ describe("native Mushaf downloads", () => {
       connectTimeout: 30_000,
       readTimeout: 30_000,
     });
+  });
+
+  it("routes custom VITE_AUDIO_BASE_URL hosts through native range requests on Android", async () => {
+    vi.stubEnv("VITE_AUDIO_BASE_URL", "https://audio.wa-zaker.com/cdn/");
+    native.isNativePlatform.mockReturnValue(true);
+    native.getPlatform.mockReturnValue("android");
+    native.get.mockResolvedValue({
+      status: 206,
+      headers: { "content-type": "audio/mpeg", "content-range": "bytes 0-3/4" },
+      data: btoa("custom".slice(0, 4)),
+    });
+
+    const response = await fetchMushafResource(
+      "https://audio.wa-zaker.com/cdn/dua/friday-dua-01/abdullah-muhammad/v1/friday-dua-01.mp3?sha256=test",
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.arrayBuffer()).resolves.toEqual(new TextEncoder().encode("cust").buffer);
+    expect(native.get).toHaveBeenCalledOnce();
   });
 
   it("preserves the native recording MIME for WAV Azkar downloads", async () => {

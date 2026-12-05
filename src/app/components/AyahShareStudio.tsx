@@ -10,6 +10,7 @@ import { formatNumerals } from "../formatting";
 import { loadAyahEnglishTranslation } from "../content/quranTranslations";
 import { QURAN_WORD_MEANING_SOURCE, type QuranWordMeaning } from "../content/quranWordMeanings";
 import { generateAyahCards, type AyahCardInput } from "../share/ayahShareCard";
+import { ShareFitError } from "../share/shareLayout";
 import { canShareMultipleFiles, downloadFile, shareMultipleFiles } from "../share/shareDispatcher";
 import { createShareArchive } from "../share/shareArchive";
 import { reportError } from "../../lib/observability";
@@ -145,7 +146,10 @@ export default function AyahShareStudio({
       continuation: t(language, "reader.ayahCardPart"),
       translation:
         includeTranslation && translation
-          ? { text: translation, label: `${t(language, "quranListening.translation")} · Saheeh International` }
+          ? {
+              text: translation,
+              label: `${t(language, "shareStudio.englishTranslationHeading")} · Saheeh International`,
+            }
           : undefined,
       meanings:
         includeMeanings && meanings.length
@@ -207,7 +211,7 @@ export default function AyahShareStudio({
             setGenerating(false);
             setError(true);
             setGenerationFailed(true);
-            setStatus(t(language, "reader.shareCardError"));
+            setStatus(t(language, cause instanceof ShareFitError ? "shareStudio.fitError" : "reader.shareCardError"));
           }
         });
     }, 100);

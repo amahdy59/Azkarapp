@@ -1,8 +1,46 @@
+## Source-specific V4 integration — local 2026-12-04
+
+The selected full-page source is authenticated production Quran Foundation Content Sync: `quran_core:1`, `mushafs:4`, `mushafs:19`. The public repository contains source observations/hashes and code, never snapshots, word projections, full font metadata, font binaries or private signing material. App-private page projections preserve original glyph strings, Unicode words, full canonical ayah text and exact word IDs. They are obtained/refreshed through Content Sync, never a build-time scripture bundle or ordinary-API offline copy. Original V2 data stays unchanged; source differences do not permit fuzzy reanchoring of accepted Phase 2 study.
+
+Original V4 font files are unchanged. A named-palette override experiment and private modified-font experiment are excluded from runtime. The integrated approach uses only the source base palette plus CSS foreground filters; source marker paint stays intact. Source colour-group names are identified as provider colour groups, with unclassified grey retained separately. Colour descriptions do not invent religious rules or expand the accepted study subset. Credits/terms are accessible in Reading settings. Full religious/AT/device certification is not inferred from cmap, contrast arithmetic, owner acceptance or browser tests.
+
+## Word-meaning source and diacritic review — local 2026-12-04
+
+`scripts/audit-quran-word-meanings.mjs` audits the entire public and bundled inventory against hash-verified original and independent-transcription archives in `docs/external-sources/word-meaning-audit-2026-12-04/`. `corrections.json` records exact before/after extraction repairs and individually reviewed duplicated/misplaced marks; generation rejects stale before-values. Never add guessed tashkeel or replace definitions through lookup normalization. Preserve Al-Baqarah's seven separately reviewed paraphrases and the reviewed Al-Imran subset when regenerating the bundle.
+
+Printed first/second-edition comparisons corroborate flagged cases; the second edition's revised definitions are not adopted wholesale. The two repeated-phrase verses (2:230 and 65:2) have exact canonical-word/position bindings in `quranWordMeaningOccurrences.data.json`; distinct explanations must not collapse through normalized lookup. Every available tapped heading retains the canonical word byte-for-byte. The inventory reports original-source comparison, explicit mark repair, canonical alignment and source limitations separately. A complete inventory/source audit is not independent scholarly certification of every printed vocalization.
+
+## Owner-accepted Tajweed study projection — 2026-12-04
+
+The owner explicitly accepts the primary-reference comparison and requests incorporation/continuation. This supersedes immediate reviewer-wait/runtime-off language for the controlled [word-study implementation](agent/phases/TAJWEED_WORD_LEARNING_2_2026_12_04.md). Keep historical source/audit records unchanged; activation identifies the accepted subset, source commit/hashes, exclusions, owner/date and attribution. Package only exact app-word/context projections and complete source Arabic conditions. Localized names/principles are presentation derived from the accepted comparison, not a new annotation engine or a claim of external certification. Preserve stop/join and ayn alternatives; exclude the identified qaf application, ambiguous whole-word focus and partial-reference families. Missing exact matches remain unavailable coverage. New source bytes/edition or broadened coverage requires renewed exact projection/evidence; no automatic normalization or reanchoring.
+
+## Tajweed comparative review and deferred owner review — 2026-12-04
+
+The owner requests agent review against authentic sources now and will review it later. [The source comparison](agent/reports/TAJWEED_PRIMARY_REVIEW_2026_12_04_REPORT.md) records exact references and distinguishes compared principles, partial references, selected necessary conditions and all-occurrence accuracy. Keep those assessment levels separate. Agent research is attributed as agent research, with owner review deferred; it is not scholar certification. Retain alternative/path/stop context and precise source/focus identities. This authorizes the concrete review work without another immediate reviewer-input gate; exact text/provenance, content licences and runtime acceptance remain explicit.
+
 ## Worship and book recommendation application — 2026-12-04
 
 The eighteenth recitation card is the exact source-extracted Abu Dawud 832 remembrance, accompanied by its inability context, explanatory English meaning and named Hasan assessment. Its Arabic/provenance are checked against the archived manuscript primary source; it has no audio assignment. P-L and A-07 scope it to their inability instructions. P-A adds attributed official midpoint commentary without changing prayer calculations. The full-Umrah English p16 referent clarification binds the original Arabic block/PDF/page-image hashes; it changes the derived reading only. See [implementation dispositions](learning/BOOKS_WORSHIP_IMPROVEMENTS_2026_12_04.md).
 
+## Word-level Tajweed acceptance — 2026-12-04
+
+Tajweed annotation offsets require exact source text, immutable edition identity and explicit word/focus/context mapping. Never use the word-meaning normalizer, remove marks, transfer offsets between visually similar editions or regenerate religious rules to make a source fit. Platform permission and software `stable` status do not establish a reviewed occurrence or explanation. Keep disputed/pending material and coverage gaps explicit. Require source-specific rights/provenance, a qualified review record and reviewed Arabic/English explanations before runtime activation. The current [source review and reviewer handoff](external-sources/TAJWEED_WORD_SOURCE_REVIEW_2026_12_04.md) is research-only and records why no candidate is enabled. Existing Quran text, sharing payloads and QCF v2 rendering remain authoritative.
+
+## Concise Tafsir source fidelity — 2026-12-04
+
+The owner selects a clearly permitted replacement for Al-Mukhtasar. Use QuranEnc's official `arabic_moyassar` digital edition, currently 1.0.1 / 9 November 2026, under its explicit Tafsir copying/republication statement and conditions. [The source contract](external-sources/TAFSIR_MUYASSAR_RESOURCE_CONTRACT_2026_12_04.md) records the issuer/provider, metadata, exact permission observations, source/byte identities and maintainer update process. This does not clear historical Al-Mukhtasar questions or certify a new interpretation.
+
+Preserve complete Tafsir and footnotes verbatim. The packer rejects unexpected transcript fields, missing/substituted/duplicate keys, source-ID changes, empty entries and unsupported markup. It archives original responses losslessly and emits per-surah resources with attribution. `scripts/tafsir-resources.test.mjs` compares every projected string against those archives. Before resource publication, `verify-tafsir-source.mjs` independently checks all 114 live responses, rendered samples and the source's current-edition page. Changed bytes/version require review, a new immutable application release identity and retained approved trust history; expressly withdrawn identities must not remain trusted. No blind Arabic-catalogue updater or live fallback is added. Existing canonical Quran wording/fonts and religious-source reviews remain independent.
+
 # Content authoring guide
+
+## Book review qualifications — 2026-12-03
+
+An English list correction binds an explicit zero-based `item` within the exact source-page/block list, its untouched text/hash and matching Arabic correction. It changes only that item; neighbouring formulas, counts and original authoring remain unchanged. Invalid types, indices and duplicate block targets fail closed. Al-Wird p96 attributes the tenfold wording to Bukhari 6329 and distinguishes Muslim 595a–b's different counts.
+
+The owner approves retaining Al-Wird p32's practical recommendation while explicitly distinguishing the compiler's choice of formulas from Muslim 2702a–b's hundredfold repentance/seeking-forgiveness reports. Preserve every formula, its order, the count and the p32–33 continuation. English annotations follow the completed reading.
+
+Attribution-only qualifications may preserve an existing quoted reading with `preservedTextSha256` and a separately exact `sourceExcerpt`. The validator requires the unchanged original quotation (including marks), its hash, ordered quotation position and an exact identified primary excerpt. This records a source comparison without silently changing an already printed vocalization or claiming that normalized word matching verifies its marks. New or changed quotations still require the existing exact-primary-reading rule. The funeral comparison preserves al-Hakim's narrator identity and Abu Hatim's differently named route and attributes each assessment.
 
 ## Native worship curriculum review — 2026-12-02
 

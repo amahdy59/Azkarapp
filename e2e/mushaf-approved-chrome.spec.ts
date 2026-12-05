@@ -97,7 +97,7 @@ for (const scenario of [
           x: Math.abs(
             (Math.min(...pages.map((p) => p.left)) + Math.max(...pages.map((p) => p.right)) - r.left - r.right) / 2,
           ),
-          y: Math.abs((pages[0].top + pages[0].bottom - r.top - r.bottom) / 2),
+          y: Math.abs((pages[0]!.top + pages[0]!.bottom - r.top - r.bottom) / 2),
         };
       });
       expect(position.x).toBeLessThanOrEqual(2);

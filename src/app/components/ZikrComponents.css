@@ -384,7 +384,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .counter-progress-fill,
-  .adaptive-counter-nav {
+  .adaptive-counter-nav,
+  .masbaha-ring-progress,
+  .masbaha-ring-arm {
     transition-duration: 0.01ms;
   }
   .counter-number,
@@ -392,7 +394,8 @@
   .adaptive-counter-surface.just-completed::after,
   .counter-complete-cue,
   .counter-face-swap,
-  .counter-complete-cue .counter-check-mark svg path {
+  .counter-complete-cue .counter-check-mark svg path,
+  .masbaha-ring-pulse {
     animation: none;
   }
   .counter-number,
@@ -400,6 +403,9 @@
   .counter-face-swap {
     opacity: 1;
     transform: none;
+  }
+  .masbaha-ring-pulse {
+    opacity: 0;
   }
 }
 
@@ -409,19 +415,36 @@
 .masbaha-counter.adaptive-counter-surface {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  min-width: 0;
   height: auto;
-  padding: 12px;
-  max-width: none;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  padding: 0;
   border: 0;
-  border-radius: var(--ds-radius-card);
+  border-radius: 9999px;
   background: transparent;
   --paper-grain: none;
   box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.masbaha-counter.adaptive-counter-surface:hover:not(:focus-visible) {
+.masbaha-counter.adaptive-counter-surface:hover:not(:focus-visible),
+.masbaha-counter.adaptive-counter-surface.is-pressed,
+.masbaha-counter.adaptive-counter-surface:active:not(:disabled, [aria-disabled="true"]),
+.masbaha-counter.adaptive-counter-surface.is-complete {
+  color: var(--foreground);
+  background: transparent;
   box-shadow: none;
+}
+.masbaha-counter.adaptive-counter-surface.is-pressed,
+.masbaha-counter.adaptive-counter-surface:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(0.985);
+}
+.masbaha-counter.adaptive-counter-surface:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .masbaha-counter.counter-ring-ready::after {
   content: none;
@@ -431,35 +454,76 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 16rem);
+  width: 100%;
+  height: 100%;
+  flex: 1 0 auto;
   aspect-ratio: 1;
   container-type: inline-size;
 }
 .masbaha-ring > svg {
   width: 100%;
-  height: auto;
+  height: 100%;
+  display: block;
+}
+.masbaha-ring-track {
+  stroke: var(--masbaha-track, var(--muted-foreground));
+}
+.masbaha-ring-pulse {
+  transform-origin: center;
+  animation: masbaha-radar-pulse 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes masbaha-radar-pulse {
+  from {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+}
+.reduce-motion .masbaha-ring-pulse {
+  animation: none;
+  opacity: 0;
+}
+.reduce-motion .masbaha-ring-progress,
+.reduce-motion .masbaha-ring-endpoint {
+  transition-duration: 0.01ms;
 }
 .masbaha-ring-value {
   position: absolute;
-  inset: 12%;
+  inset: 14%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
 }
 .masbaha-ring-value .counter-number {
-  font-size: min(3rem, 24cqi);
-  line-height: 1.2;
+  font-size: min(5rem, 28cqi);
+  line-height: 1.3;
+}
+.masbaha-ring-target {
+  font-size: min(1.25rem, 8cqi);
+  line-height: 1.5;
+}
+.masbaha-ring-check {
+  width: min(1.25rem, 10cqi);
+  height: min(1.25rem, 10cqi);
+  flex-shrink: 0;
 }
 .masbaha-ring[data-long-count="true"] .counter-number {
-  font-size: min(3rem, 15cqi);
+  font-size: min(3rem, 16cqi);
 }
 @media (forced-colors: active) {
-  .masbaha-ring circle {
+  .masbaha-ring-track {
     stroke: CanvasText;
   }
-  .masbaha-ring circle + circle {
+  .masbaha-ring-progress {
     stroke: Highlight;
+  }
+  .masbaha-ring-beacon {
+    fill: Highlight;
+    stroke: Canvas;
   }
 }

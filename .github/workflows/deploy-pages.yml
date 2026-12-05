@@ -70,11 +70,13 @@ jobs:
           VITE_EMAIL_AUTH_ENABLED: ${{ vars.VITE_EMAIL_AUTH_ENABLED }}
           VITE_APPLE_AUTH_ENABLED: ${{ vars.VITE_APPLE_AUTH_ENABLED }}
           VITE_AUDIO_BASE_URL: ${{ vars.VITE_AUDIO_BASE_URL }}
+          VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
       - name: Build self-hosted Android live update bundle
         run: pnpm build:live-update
         env:
           VITE_NATIVE_LIVE_UPDATE_BASE_URL: https://amahdy59.github.io/Azkarapp
+          VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
       - name: Generate deployment metadata
         run: |
@@ -100,6 +102,14 @@ jobs:
         timeout-minutes: 5
         uses: actions/configure-pages@v6
 
+      - name: Verify the ordinary production artifact in a real browser
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm smoke:production dist "$VERIFIED_SHA"
+        env:
+          VERIFIED_SHA: ${{ steps.candidate.outputs.sha }}
+          PRODUCTION_SMOKE_OUTPUT: output/production-candidate-smoke
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -122,11 +132,11 @@ jobs:
           timeout: 1200000
 
   verify-production:
-    timeout-minutes: 10
+    timeout-minutes: 20
     needs: [build, deploy]
     runs-on: ubuntu-latest
     permissions:
-      contents: none
+      contents: read
     steps:
       - name: Verify production deployment
         run: |
@@ -262,3 +272,31 @@ jobs:
 
           verify();
           "
+
+      - name: Checkout the verified release for browser verification
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.verified_sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - name: Install the pinned browser verification runtime
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm exec playwright install --with-deps chromium
+      - name: Verify the deployed application in a real browser
+        run: pnpm smoke:production "$PRODUCTION_URL" "$VERIFIED_SHA"
+        env:
+          PRODUCTION_URL: ${{ needs.deploy.outputs.page_url }}
+          VERIFIED_SHA: ${{ needs.build.outputs.verified_sha }}
+      - name: Preserve production browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: production-browser-smoke
+          path: output/production-browser-smoke/
+          if-no-files-found: warn
+          retention-days: 7

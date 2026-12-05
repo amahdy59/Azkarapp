@@ -36,7 +36,13 @@ for (const [language, width] of [
     for (const route of ["home", "azkar", "progress", "settings/appearance"]) {
       await page.goto("/#/" + (route === "progress" ? "progress/day" : route));
       const scene = page.getByTestId("time-of-day-scene-window").last().locator("img");
-      await expect.poll(() => scene.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+      await expect
+        .poll(() =>
+          scene.evaluate(
+            (image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
       await expect(scene).toHaveCSS("opacity", "1");
       await capture(route.replaceAll("/", "-"));
       if (route === "home" || route === "progress") {

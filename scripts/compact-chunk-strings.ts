@@ -91,17 +91,30 @@ export function compactChunkStringsPlugin(): Plugin {
         // Keep source maps authoritative for diagnostic builds.
         if (options.sourcemap) return;
         const fragments = compactStringFragments(code);
-        const compacted = compactChunkStrings(fragments ?? code) ?? fragments;
-        if (!compacted) return;
-        return transformWithEsbuild(compacted, "chunk.js", {
-          minify: true,
-          charset: "utf8",
-          target: "es2020",
-          legalComments: "inline",
-          sourcemap: false,
-        }).then((result) =>
-          Buffer.byteLength(result.code) < Buffer.byteLength(code) ? { code: result.code, map: null } : undefined,
+        const candidates = new Set(
+          [compactChunkStrings(code), fragments && (compactChunkStrings(fragments) ?? fragments)].filter(
+            (candidate): candidate is string => Boolean(candidate),
+          ),
         );
+        if (!candidates.size) return;
+        // Fragment sharing and whole-literal pooling have different minifier
+        // costs. Compare both final encodings instead of assuming their order.
+        return Promise.all(
+          [...candidates].map((candidate) =>
+            transformWithEsbuild(candidate, "chunk.js", {
+              minify: true,
+              charset: "utf8",
+              target: "es2020",
+              legalComments: "inline",
+              sourcemap: false,
+            }),
+          ),
+        ).then((results) => {
+          const result = results.sort((a, b) => Buffer.byteLength(a.code) - Buffer.byteLength(b.code))[0]!;
+          return Buffer.byteLength(result.code) < Buffer.byteLength(code)
+            ? { code: result.code, map: null }
+            : undefined;
+        });
       },
     },
   };

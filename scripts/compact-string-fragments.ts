@@ -12,7 +12,9 @@ export function compactStringFragments(code: string): string | undefined {
   const visit = (node: ts.Node) => {
     if (ts.isIdentifier(node)) identifiers.add(node.text);
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "eval") unsafe = true;
-    if (ts.isStringLiteral(node) && node.text.length >= 80) {
+    // Short localized controls also repeat useful UTF-8 fragments. Keep the
+    // same expression-only contexts and final-byte acceptance guard.
+    if (ts.isStringLiteral(node) && node.text.length >= 24) {
       const parent = node.parent;
       if (
         (ts.isPropertyAssignment(parent) && parent.initializer === node) ||
@@ -28,7 +30,7 @@ export function compactStringFragments(code: string): string | undefined {
   const candidates = new Map<string, Set<number>>();
   literals.forEach((literal, index) => {
     const words = [...literal.text.matchAll(/\S+\s*/gu)];
-    for (const width of [2, 4, 8, 12])
+    for (const width of [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24])
       for (let i = 0; i + width <= words.length; i++) {
         const start = words[i]!.index,
           end = words[i + width - 1]!.index + words[i + width - 1]![0].length;

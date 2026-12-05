@@ -3,7 +3,12 @@ import { SURAHS } from "../content/surahInfo";
 import { loadMushafPage } from "../content/qcfMushaf";
 import { AUDIO_CATALOG } from "./audioManifest";
 import { buildPlaybackPlan } from "./buildPlaybackPlan";
-import { verifyMushafSurahText, type MushafAudioRecord } from "./mushafAudioIntegrity";
+import {
+  selectApprovedMushafDefaultVoiceId,
+  verifyMushafSurahText,
+  type MushafAudioRecord,
+} from "./mushafAudioIntegrity";
+import { isAudioSourceAllowed } from "./platformAudioPolicy";
 import type { AudioAsset, AudioCatalog, AudioPreferences } from "./audioTypes";
 import type { Zikr } from "../types";
 import { expandLibraryVariant } from "./libraryVerification";
@@ -43,7 +48,8 @@ export const mushafAudioId = (surah: number) => `mushaf-surah-${surah}`;
 export async function buildMushafSurahPlan(surah: number, preferences: AudioPreferences) {
   const record = (await loadMushafAudioRecords()).find((item) => item.surah === surah);
   const metadata = SURAHS.find((item) => item.number === surah);
-  if (!record || !metadata || record.verseCount !== metadata.versesCount || !record.variants.length)
+  const defaultVoiceId = record ? selectApprovedMushafDefaultVoiceId(record.variants, isAudioSourceAllowed) : null;
+  if (!record || !metadata || record.verseCount !== metadata.versesCount || !defaultVoiceId)
     throw new Error("Surah recording unavailable");
   const pages = await Promise.all(record.pages.map((range) => loadMushafPage(range.page)));
   const text = verifyMushafSurahText(record, pages);
@@ -67,7 +73,7 @@ export async function buildMushafSurahPlan(surah: number, preferences: AudioPref
         variants: record.variants,
       },
     ],
-    defaultVoiceId: record.variants[0]!.voiceId,
+    defaultVoiceId,
     reviewStatus: "approved",
     version: 1,
     reviewedBy: "Automated source/range/byte verification under owner release authority",

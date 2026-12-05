@@ -52,7 +52,7 @@ for (const scenario of [
         scenario.width >= 768 ? "desktop" : "mobile",
       );
       if ((await player.getAttribute("data-variant")) === "compact")
-        await player.getByRole("button", { name: t(scenario.language, "audioPlayer.expand"), exact: true }).click();
+        await player.getByTestId("reader-audio-expand").click();
       if (scenario.enlarged)
         await page.locator("html").evaluate((node) => {
           node.style.fontSize = "32px";
@@ -189,7 +189,7 @@ test("exact Mushaf glyphs retain word geometry and clear neighboring ayah ink @c
   const geometry = await word.boundingBox();
   await player.getByRole("button", { name: t("ar", "audioPlayer.options"), exact: true }).click();
   await revealAudioReadingOptions(page);
-  const toggle = page.getByRole("button", { name: t("ar", "quranListening.estimatedWords"), exact: true });
+  const toggle = page.getByRole("switch", { name: t("ar", "quranListening.words"), exact: true });
   await toggle.click();
   await expect(word).toHaveCount(0);
   await expect(marker).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");

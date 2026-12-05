@@ -111,8 +111,8 @@ test("Friday artwork fills its frame at phone and desktop sizes and has a visibl
       return {
         photo: { width: photo.width, height: photo.height },
         frame: { width: frame.width, height: frame.height },
-        width: node.naturalWidth,
-        loading: node.loading,
+        width: (node as HTMLImageElement).naturalWidth,
+        loading: (node as HTMLImageElement).loading,
       };
     });
     expect(geometry.width).toBeGreaterThan(0);

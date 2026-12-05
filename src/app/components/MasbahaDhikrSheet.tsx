@@ -45,6 +45,7 @@ export function MasbahaDhikrSheet({
   const selected = filtered.find((item) => item.id === candidate);
   return (
     <ResponsiveSheet
+      protectedSurface
       open
       onClose={onClose}
       title={t(language, "counter.chooseDhikr")}

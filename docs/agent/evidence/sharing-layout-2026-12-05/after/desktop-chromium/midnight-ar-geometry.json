@@ -1,0 +1,137 @@
+[
+  {
+    "left": 240.59521484375,
+    "right": 846.788818359375,
+    "bottom": 492,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 141.3392333984375,
+    "right": 943.6015625,
+    "bottom": 619,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 173.95523071289062,
+    "right": 909.9839782714844,
+    "bottom": 740,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 240.59521484375,
+    "right": 846.788818359375,
+    "bottom": 492,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 141.3392333984375,
+    "right": 943.6015625,
+    "bottom": 619,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 173.95523071289062,
+    "right": 909.9839782714844,
+    "bottom": 740,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 106,
+    "right": 958.1036376953125,
+    "bottom": 1015,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif",
+    "headingGap": 31
+  },
+  {
+    "left": 107,
+    "right": 945.711669921875,
+    "bottom": 1087,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 105,
+    "right": 908.015625,
+    "bottom": 1159,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 105,
+    "right": 818.3516845703125,
+    "bottom": 1220,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 106,
+    "right": 723.6957397460938,
+    "bottom": 1303,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 240.59521484375,
+    "right": 846.788818359375,
+    "bottom": 492,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 141.3392333984375,
+    "right": 943.6015625,
+    "bottom": 619,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 173.95523071289062,
+    "right": 909.9839782714844,
+    "bottom": 740,
+    "direction": "rtl",
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
+  },
+  {
+    "left": 106,
+    "right": 958.1036376953125,
+    "bottom": 1015,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif",
+    "headingGap": 31
+  },
+  {
+    "left": 107,
+    "right": 945.711669921875,
+    "bottom": 1087,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 105,
+    "right": 908.015625,
+    "bottom": 1159,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 105,
+    "right": 818.3516845703125,
+    "bottom": 1220,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  },
+  {
+    "left": 106,
+    "right": 723.6957397460938,
+    "bottom": 1303,
+    "direction": "ltr",
+    "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
+  }
+]

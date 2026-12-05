@@ -66,7 +66,7 @@ for (const language of ["ar", "en"] as const) {
         data: { url: expect.stringContaining("#/prayer/asr") },
       },
     });
-    expect((await captures())[0].options.body).not.toMatch(/555|574/);
+    expect((await captures())[0]!.options.body).not.toMatch(/555|574/);
     await page.evaluate(() => {
       window.dispatchEvent(new Event("focus"));
       window.dispatchEvent(new Event("focus"));
@@ -79,7 +79,7 @@ for (const language of ["ar", "en"] as const) {
     });
     await page.evaluate(() => {
       const captures = (window as unknown as { notificationCaptures: { onclick: () => void }[] }).notificationCaptures;
-      captures[0].onclick();
+      captures[0]!.onclick();
     });
     await expect(page).toHaveURL(/#\/prayer\/asr$/);
     await expect(page.getByTestId("prayer-moment-screen")).toHaveAttribute("data-prayer", "asr");

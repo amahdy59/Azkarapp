@@ -21,6 +21,9 @@ import {
   SlidersHorizontal,
 } from "./icons";
 import type { AudioStatus } from "../audio/audioTypes";
+import { MUSHAF_RAIL_WIDTH } from "./mushafRailMetrics";
+export { MUSHAF_RAIL_WIDTH } from "./mushafRailMetrics";
+import "./mushaf-tool-rail.css";
 
 /**
  * The surah's recitation, as the Mushaf needs to see it.
@@ -44,7 +47,7 @@ export interface SurahAudioControl {
  *
  * On a landscape screen the scarce dimension is height, and the two horizontal
  * chrome bars spent 112px of it on controls that need no width at all. Standing
- * them in a 60–72px rail returns that height to the page — the reading surface
+ * them in a bounded rail returns that height to the page — the reading surface
  * is the point of the screen, and it should be the largest thing on it.
  *
  * The rail is not a second toolbar: where it is shown, it is the only one.
@@ -54,7 +57,7 @@ export interface MushafToolRailAction {
   id: string;
   /** The full action name — the accessible name and the tooltip. */
   label: string;
-  /** The caption printed under the icon, abbreviated to fit a 60px rail. */
+  /** The concise caption under the icon; enlarged labels may wrap. */
   caption?: string;
   /**
    * Appended to the tooltip only, never to the accessible name.
@@ -75,21 +78,12 @@ export interface MushafToolRailAction {
   testId?: string;
 }
 
-/**
- * The rail's own width, in pixels.
- *
- * Kept alongside the `w-15` / `w-18` classes below because a surface that docks
- * against the rail — the reading settings panel — has to know how far in to
- * start, and a Tailwind class cannot tell it. Change both together.
- */
-export const MUSHAF_RAIL_WIDTH = { regular: 72, compact: 60 } as const;
-
 /** Rail controls share one anatomy; only the label's size steps down. */
 const RAIL_CELL =
-  "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
+  "mushaf-rail-cell flex flex-col items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
 /** Arabic ink reaches well past a 1.15 line box, so a clamped caption would
  *  crop its own descenders. */
-const RAIL_LABEL = "line-clamp-2 max-w-full text-center text-micro font-extrabold leading-[1.6]";
+const RAIL_LABEL = "max-w-full whitespace-normal break-words text-center text-micro font-extrabold leading-[1.6]";
 
 function RailButton({ action, highlight }: { action: MushafToolRailAction; highlight?: boolean }) {
   const isToggle = action.pressed !== undefined;
@@ -109,12 +103,13 @@ function RailButton({ action, highlight }: { action: MushafToolRailAction; highl
         highlight
           ? "bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-sm"
           : action.pressed
-            ? "bg-primary/15 text-primary"
+            ? "bg-primary text-primary-foreground"
             : "hover:bg-current/10"
       }`}
     >
-      <span className="flex items-center justify-center" aria-hidden="true">
+      <span className="mushaf-state-icon flex items-center justify-center" aria-hidden="true">
         {action.icon}
+        {isToggle && action.pressed && <CheckCircle2 className="mushaf-selected-cue" size={12} />}
       </span>
       <span className={RAIL_LABEL} aria-hidden="true">
         {action.caption ?? action.label}
@@ -272,7 +267,7 @@ export function MushafToolRail({
         {
           id: "more",
           label: t(language, "mushaf.moreActions"),
-          caption: t(language, "mushaf.moreActions"),
+          caption: t(language, "common.more"),
           icon: <MoreVertical size={iconSize} />,
           onClick: onOpenMore,
           testId: "mushaf-rail-more",
@@ -308,7 +303,16 @@ export function MushafToolRail({
   ];
 
   const helpTools: MushafToolRailAction[] = onOpenMore
-    ? []
+    ? [
+        {
+          id: "settings",
+          label: t(language, "mushaf.readingSettings"),
+          caption: t(language, "mushaf.railSettings"),
+          icon: <SlidersHorizontal size={iconSize} />,
+          onClick: onOpenSettings,
+          testId: "mushaf-settings-trigger",
+        },
+      ]
     : [
         ...(onOpenBenefit
           ? [
@@ -363,8 +367,7 @@ export function MushafToolRail({
     { id: "audio", label: t(language, "mushaf.groupAudio"), actions: audioTools },
     { id: "reading", label: t(language, "mushaf.groupReading"), actions: readingTools },
     { id: "display", label: t(language, "mushaf.groupDisplay"), actions: displayTools },
-    { id: "help", label: t(language, "mushaf.groupSettings"), actions: helpTools },
-    { id: "more", label: t(language, "mushaf.groupSettings"), actions: moreTools },
+    { id: "help", label: t(language, "mushaf.groupSettings"), actions: [...helpTools, ...moreTools] },
   ].filter((group) => group.actions.length > 0);
 
   return (
@@ -372,9 +375,8 @@ export function MushafToolRail({
       dir={direction}
       data-testid="mushaf-tool-rail"
       data-rail-side={side}
-      className={`flex shrink-0 flex-col items-stretch gap-1 overflow-y-auto overscroll-contain px-1.5 py-2 ${
-        compact ? "w-15" : "w-18"
-      }`}
+      className="mushaf-tool-rail flex shrink-0 flex-col items-stretch overflow-y-auto overscroll-contain"
+      style={{ width: compact ? MUSHAF_RAIL_WIDTH.compact : MUSHAF_RAIL_WIDTH.regular }}
       // Deliberately a group, not a toolbar: `toolbar` promises roving arrow-key
       // focus between its controls, and in this reader the arrow keys turn the
       // page. Claiming the role and then not honouring it is the worse of the
@@ -393,8 +395,6 @@ export function MushafToolRail({
           }}
         />
       )}
-
-      <div className="mx-1 my-1 h-px flex-none bg-current/15" aria-hidden="true" />
 
       {/* The reader's place: which surah, which juz, opened for navigation. */}
       {!navigationInHeader && (
@@ -420,7 +420,7 @@ export function MushafToolRail({
           the swipe, or the footer on a phone. Up and down chevrons here gave
           one action two directional languages, and contradicted the key hint
           printed in the tooltip beside them. */}
-      <nav className="flex flex-col items-stretch gap-0.5" aria-label={t(language, "mushaf.pageNavigation")}>
+      <nav className="mushaf-rail-group" aria-label={t(language, "mushaf.pageNavigation")}>
         <RailButton
           action={{
             id: "previous",
@@ -471,12 +471,11 @@ export function MushafToolRail({
       </nav>
 
       {toolGroups.map((group) => (
-        <div key={group.id} className="contents">
+        <div key={group.id} className="mushaf-rail-band">
           {/* The rule is the band's only visible boundary; the label is for
               assistive tech, which otherwise meets ten sibling buttons with no
               structure. A 60px rail has no room to print four headings. */}
-          <div className="mx-1 my-1 h-px flex-none bg-current/15" aria-hidden="true" />
-          <div className="flex flex-col gap-0.5" role="group" aria-label={group.label}>
+          <div className="mushaf-rail-group" role="group" aria-label={group.label}>
             {group.actions.map((action) => (
               <RailButton key={action.id} action={action} highlight={action.id === "listen" && !action.disabled} />
             ))}

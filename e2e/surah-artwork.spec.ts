@@ -204,8 +204,8 @@ for (const appearance of [
     await expect(page.getByTestId("reader-settings-button")).toHaveCount(0);
     const expectedTitle =
       appearance.language === "ar"
-        ? `سورة ${FRIDAY_KAHF[0].surahNameArabic}`
-        : `Surah ${FRIDAY_KAHF[0].surahNameEnglish}`;
+        ? `سورة ${FRIDAY_KAHF[0]!.surahNameArabic}`
+        : `Surah ${FRIDAY_KAHF[0]!.surahNameEnglish}`;
     await expect(page.getByTestId("reader-zikr-title")).toHaveText(expectedTitle);
     const scan = await new AxeBuilder({ page }).include('[data-testid="reader-screen"]').analyze();
     expect(scan.violations).toEqual([]);

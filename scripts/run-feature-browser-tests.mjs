@@ -1,13 +1,18 @@
 import { spawn } from "node:child_process";
-import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, URL } from "node:url";
 
 // Explicit feature selection is a development aid, never a release gate or
 // an inferred guarantee that unrelated features cannot be affected.
 export const FEATURE_SPECS = {
   learning: [
-    "books-audio-responsive.spec.ts",
+    "book-*.spec.ts",
+    "books-*.spec.ts",
+    "overlay-book-options.spec.ts",
+    "reader-artwork*.spec.ts",
+    "umrah-*.spec.ts",
+    "wird-*.spec.ts",
+    "worship-*.spec.ts",
 
     "worship-learning.spec.ts",
     "home-learning-entry.spec.ts",
@@ -41,6 +46,7 @@ export const FEATURE_SPECS = {
     "reading-reliability.spec.ts",
   ],
   quran: [
+    "word-meaning-source-review.spec.ts",
     "header-zoom-settings.spec.ts",
     "button-family-consistency.spec.ts",
     "adaptive-navigation.spec.ts",
@@ -49,6 +55,8 @@ export const FEATURE_SPECS = {
     "paper-grain.spec.ts",
     "final-touch-quality.spec.ts",
     "quran-*.spec.ts",
+    "tafsir*.spec.ts",
+    "tajweed*.spec.ts",
     "mushaf-*.spec.ts",
     "khatmah-reader.spec.ts",
     "reader-mushaf-lettering.spec.ts",
@@ -126,7 +134,15 @@ export const FEATURE_SPECS = {
     "sharing-*.spec.ts",
     "ayah-*.spec.ts",
   ],
-  offline: ["offline-*.spec.ts", "pwa-*.spec.ts", "reader-mushaf-lettering.spec.ts"],
+  offline: [
+    "offline-*.spec.ts",
+    "pwa-*.spec.ts",
+    "reader-mushaf-lettering.spec.ts",
+    "tafsir-offline.spec.ts",
+    "tafsir-storage.spec.ts",
+    "tajweed-page-storage.spec.ts",
+    "tajweed-study-recovery.spec.ts",
+  ],
   persistence: ["audio-integrity.spec.ts", "reading-reliability.spec.ts", "offline-core.spec.ts"],
 };
 
@@ -139,8 +155,7 @@ export function featureBrowserArguments(feature, extraArgs = []) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = featureBrowserArguments(process.argv[2], process.argv.slice(3));
-    const require = createRequire(import.meta.url);
-    const cli = path.join(path.dirname(require.resolve("@playwright/test/package.json")), "cli.js");
+    const cli = fileURLToPath(new URL("./run-browser-tests.mjs", import.meta.url));
     const child = spawn(process.execPath, [cli, ...args], { stdio: "inherit" });
     const interrupt = () => child.kill("SIGINT");
     const terminate = () => child.kill("SIGTERM");

@@ -4,7 +4,8 @@ import { SegmentedControl } from "../../components/SegmentedControl";
 import { LANGUAGES_LIST } from "../../languageOptions";
 import { formatNumerals } from "../../formatting";
 import { t } from "../../i18n";
-import type { AppLanguage, ThemeMode } from "../../types";
+import type { AppLanguage, MasbahaAppearance, ThemeMode } from "../../types";
+import { MasbahaAppearanceChoices } from "../../components/MasbahaAppearanceChoices";
 import { SettingsSection, SettingsToggleRow, SubHeader } from "./SettingsPrimitives";
 import { ThemeModeSelector } from "./ThemeModeSelector";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -17,6 +18,8 @@ export interface AppearancePanelProps {
   homeWirdImages?: boolean;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
+  masbahaAppearance?: MasbahaAppearance;
+  onMasbahaAppearanceChange?: (value: MasbahaAppearance) => void;
   appMaterial?: "system" | "glass" | "solid";
   onAppMaterialChange?: (value: "system" | "glass" | "solid") => void;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
@@ -41,6 +44,8 @@ export function AppearancePanel({
   homeWirdImages = false,
   paperTexture = true,
   onPaperTextureChange,
+  masbahaAppearance = "landscape",
+  onMasbahaAppearanceChange,
   appMaterial = "solid",
   onAppMaterialChange,
   homeMaterial = "inherit",
@@ -70,7 +75,7 @@ export function AppearancePanel({
         {" "}
         {/* ── 1. Preferences: Appearance & Regional Locale ── */}
         <SettingsSection label={t(language, "settings.preferences")} variant="content">
-          <div className="mb-3 flex items-center gap-3">
+          <div className="mb-3 flex flex-wrap items-center gap-3">
             <span
               className="flex size-10 shrink-0 items-center justify-center rounded-xl"
               style={{ background: iconBackground }}
@@ -78,7 +83,9 @@ export function AppearancePanel({
             >
               <Moon size={20} className="text-primary" />
             </span>
-            <h3 className="text-base font-semibold text-foreground">{t(language, "settings.displayTheme")}</h3>
+            <h3 className="max-w-full text-base font-semibold text-foreground [overflow-wrap:anywhere]">
+              {t(language, "settings.displayTheme")}
+            </h3>
           </div>
           <ThemeModeSelector language={language} direction={direction} value={themeMode} onChange={onThemeModeChange} />
           {highContrast && (
@@ -93,6 +100,16 @@ export function AppearancePanel({
             </aside>
           )}
         </SettingsSection>
+        {onMasbahaAppearanceChange && (
+          <SettingsSection label={t(language, "counter.appearance")} className="mt-3" variant="content">
+            <MasbahaAppearanceChoices
+              value={masbahaAppearance}
+              onChange={onMasbahaAppearanceChange}
+              language={language}
+              direction={direction}
+            />
+          </SettingsSection>
+        )}
         {(onAppMaterialChange || onHomeMaterialChange || onHomeWirdImagesChange || onPaperTextureChange) && (
           <SettingsSection label={t(language, "settings.appMaterial")} className="mt-3">
             {/* 1. Entire app appearance */}

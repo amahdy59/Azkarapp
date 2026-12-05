@@ -1,0 +1,207 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 4376,
+    "sha256": "ccf42822127c7c7db6712a4269df2df351360a5152f2b36b438a29ac69a03cce"
+  },
+  {
+    "file": "compatibility-final.log",
+    "bytes": 11427,
+    "sha256": "5c30158836a2abcb123845fdfa59849587dab11d8560d10d6584d55ed9994259"
+  },
+  {
+    "file": "controls-ar-44px.png",
+    "bytes": 735778,
+    "sha256": "ff2df85ffb4bb78aa187d450de517818351e0288d34cdbfb1b7623d5d9c7f358"
+  },
+  {
+    "file": "controls-ar-enlarged.png",
+    "bytes": 143789,
+    "sha256": "7739a490f61f4ceefd6b0453f36b9c029c4c000b33d238d171d0337d35abf159"
+  },
+  {
+    "file": "controls-en-44px.png",
+    "bytes": 741755,
+    "sha256": "fe5b0c86bca30fcb036e2b3d494363f7c1e2f5c16cebefebfd5fd62ebbb44240"
+  },
+  {
+    "file": "controls-en-enlarged.png",
+    "bytes": 149762,
+    "sha256": "592f5cdf4f3a2c4f2cbe6698a4ff819725564a5cf1e4e0e7e635a0177d603193"
+  },
+  {
+    "file": "desktop-ar-book-index.png",
+    "bytes": 59864,
+    "sha256": "ec94bee13f44e80f80904d7d5d7f850d6a556139eb94e3430d3becd9428c1a4f"
+  },
+  {
+    "file": "desktop-ar-bookmark-list.png",
+    "bytes": 506253,
+    "sha256": "a1c1d54326a74a206c5a587d6493692f1397a07c2172c78cc272a5a6f6f08efa"
+  },
+  {
+    "file": "desktop-ar-bookmark.png",
+    "bytes": 307013,
+    "sha256": "8f03f069e2f2542674ab242fbf183e6ba0770a15dad3b64d72a024d5b772274e"
+  },
+  {
+    "file": "desktop-ar-mushaf-context.png",
+    "bytes": 375578,
+    "sha256": "3df9a1350c6803f747f9c3fa1cf3efaf70dbdcee984e9108fac3e096653fd0f5"
+  },
+  {
+    "file": "desktop-ar-mushaf-index.png",
+    "bytes": 86418,
+    "sha256": "40df38f12a4e4f2d9b443876e301cb4bd9c3369ceb26ccb6e88b3d645d5a4107"
+  },
+  {
+    "file": "desktop-ar-settings-200pct.png",
+    "bytes": 382513,
+    "sha256": "1f7347b1628153ca276edded35281c1b0f4eb11627c79a890746859664012f58"
+  },
+  {
+    "file": "desktop-dhikr-picker.png",
+    "bytes": 419696,
+    "sha256": "533da480966a82beeee22486e99fd35b4fad1216b4bf2c061a8c75527ae99aad"
+  },
+  {
+    "file": "desktop-en-book-index.png",
+    "bytes": 63215,
+    "sha256": "d65382f514dcbe70d17969367973f1fa9a99d4ca057abae4f8bc8a8723011c68"
+  },
+  {
+    "file": "desktop-en-mushaf-context.png",
+    "bytes": 482342,
+    "sha256": "0939eaa5084cd89fb504d3d3ae8f8c00cf54ce25062da19ff029183076364f04"
+  },
+  {
+    "file": "desktop-en-mushaf-index.png",
+    "bytes": 90024,
+    "sha256": "ed518fecc5b59b222fea050b92e6c1e09a3082d8a40e7e2d32d4bff2f0e72dde"
+  },
+  {
+    "file": "desktop-en-settings-200pct.png",
+    "bytes": 806516,
+    "sha256": "952eacd84adf70a608dd5528bd2bdfe41dba5a57244d0bd002c45fe2e38cb8f0"
+  },
+  {
+    "file": "desktop-prayer-picker-short.png",
+    "bytes": 368839,
+    "sha256": "65db97c0849577c283226612b642ba6a6bb63ae26289b598a1c636f7855813b1"
+  },
+  {
+    "file": "final-pages-build.log",
+    "bytes": 24794,
+    "sha256": "2f661b5ffb9aba086babbbcac437e689e2c16bd8c7dcf41b57caef2ab1f103a5"
+  },
+  {
+    "file": "final-scoped-format.log",
+    "bytes": 68,
+    "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+  },
+  {
+    "file": "integrated-check.log",
+    "bytes": 63222,
+    "sha256": "260b3164d6be20a3f3f657cdd6592599be526f2d972192425759e3ac11fa1b2b"
+  },
+  {
+    "file": "main-browser.log",
+    "bytes": 9793,
+    "sha256": "721672d09a7543cb7934ae3ea94f5c16a1c977afef043e021747367a1527cdde"
+  },
+  {
+    "file": "main-desktop-ar-book-reader.png",
+    "bytes": 267203,
+    "sha256": "9bd8d7872ac3c29713fb0f6821013fa2538c3c400d45b56bcf07aea98b0fe233"
+  },
+  {
+    "file": "main-desktop-en-book-reader.png",
+    "bytes": 478532,
+    "sha256": "d2d08ec421ac6a0017d37fca29adc9f21a824af367c756a8f45a80cb29395415"
+  },
+  {
+    "file": "main-final-lint.log",
+    "bytes": 29,
+    "sha256": "9f55fa4f442193f038d9ed374e8109193ef8f404f0e87c8a57c77a8f64a3aa40"
+  },
+  {
+    "file": "main-final-unit.log",
+    "bytes": 281,
+    "sha256": "f45df32ea9d848e18838a641bf754755be622789bbbe1c088cfe9b24ddf2d418"
+  },
+  {
+    "file": "main-typecheck.log",
+    "bytes": 16,
+    "sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+  },
+  {
+    "file": "navigation-corrected.log",
+    "bytes": 680,
+    "sha256": "603d1259bebfdfaf6fdbd9130f1a1000fe91f2ad934663ef13564dead08447fc"
+  },
+  {
+    "file": "phase1b-final.log",
+    "bytes": 11997,
+    "sha256": "47687f506de98683c72dff4fea4fb771626550a9724615cde614814e550a0eb1"
+  },
+  {
+    "file": "phone-ar-held-ayah.png",
+    "bytes": 230520,
+    "sha256": "331f855187eb7be3d080461aaf1fc7e1cfff3baa20b97f16d8114c0233bfc609"
+  },
+  {
+    "file": "phone-en-200pct.png",
+    "bytes": 131677,
+    "sha256": "824c9350056b874a1683550ec2c5f5fcfd6a28c73305f05cb5f4425452a23706"
+  },
+  {
+    "file": "picker-metrics.json",
+    "bytes": 290,
+    "sha256": "72df837f7430f3c0cf616755dc5093d984b9dea8781e46959d558eef85b46429"
+  },
+  {
+    "file": "scroll-controls-final-green.log",
+    "bytes": 4618,
+    "sha256": "515b98a47ca5d1a82089948179beb4d60ea0016b6394f1eb75cb2e4eaf494e90"
+  },
+  {
+    "file": "theme-dark-glass-index.png",
+    "bytes": 195344,
+    "sha256": "8a7e51bb56d213a1c773f923dace0d9433fc91081a13fc48ead03130f6856e22"
+  },
+  {
+    "file": "theme-dark-solid-index.png",
+    "bytes": 115577,
+    "sha256": "f991987ac5a826f1ad7500a866a05dfdeef69356dedbdae708f6fb75d59cd5ce"
+  },
+  {
+    "file": "theme-light-glass-index.png",
+    "bytes": 198105,
+    "sha256": "6eb5b44bcff257cfeccecc82a0218e210da7f8fb376c24a3cd47cba0ce357241"
+  },
+  {
+    "file": "theme-light-solid-index.png",
+    "bytes": 116134,
+    "sha256": "b75b900265c66a6c6ecba2f56ee2f70da19d4597febb296089c9fc09c2255f0e"
+  },
+  {
+    "file": "theme-metrics.json",
+    "bytes": 2640,
+    "sha256": "1bc4921d40948aafea091e35acbeacd1e5ebb10920418d9779994ee8aea15951"
+  },
+  {
+    "file": "theme-midnight-glass-index.png",
+    "bytes": 195653,
+    "sha256": "c29e4555c21cd6a34e10750df344ba22aa678bb2afe24d8a1281b150331c012c"
+  },
+  {
+    "file": "theme-midnight-solid-index.png",
+    "bytes": 117937,
+    "sha256": "2a1d20d77062c5232265a165fd195e2c9c6c36bd254c10ffc14da1d52ecd655c"
+  },
+  {
+    "file": "verification.json",
+    "bytes": 6183,
+    "sha256": "1f5f9f32975a768ffe360625336a82f28d9c76014080732b4998f8ce0eb5cf01"
+  }
+]

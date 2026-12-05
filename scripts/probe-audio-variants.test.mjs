@@ -1,10 +1,15 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { probeAudioVariants } from "./probe-audio-variants.mjs";
 
-const variant = (id) => ({ id, relativePath: `/${id}.mp3`, mimeType: "audio/mpeg" });
+const variant = (id) => ({ id, relativePath: `/${id}.mp3`, mimeType: "audio/mpeg", byteSize: 10 });
 const response = (status = 206, mimeType = "audio/mpeg; charset=binary") => ({
   status,
-  headers: new Map([["content-type", mimeType]]),
+  headers: new Map([
+    ["content-type", mimeType],
+    ["content-range", "bytes 0-0/10"],
+    ["content-length", "1"],
+    ["access-control-allow-origin", "https://amahdy59.github.io"],
+  ]),
   body: { cancel: vi.fn(async () => {}) },
 });
 afterEach(() => vi.useRealTimers());
@@ -44,6 +49,7 @@ test("checks every recording while bounding requests and releasing response bodi
   let peak = 0;
   const fetchImpl = vi.fn(async (_url, options) => {
     expect(options.headers.Range).toBe("bytes=0-0");
+    expect(options.headers.Origin).toBe("https://amahdy59.github.io");
     active++;
     peak = Math.max(peak, active);
     await new Promise((resolve) => pending.push(resolve));
@@ -96,7 +102,7 @@ test("retries transient network failures with the existing backoff and fails aft
 
 test("a successful retry retains validation and clears its request timer", async () => {
   vi.useFakeTimers();
-  const reply = response(200);
+  const reply = response(206);
   const fetchImpl = vi.fn().mockRejectedValueOnce(new Error("temporary")).mockResolvedValue(reply);
   expect(await probeAudioVariants([variant("a")], "https://audio.test", { fetchImpl, sleep: async () => {} })).toEqual(
     [],
@@ -145,4 +151,69 @@ test("probes shared URLs once per run while checking each variant's expected MIM
   expect(reply.body.cancel).toHaveBeenCalledOnce();
   await probeAudioVariants(variants.slice(0, 2), "https://audio.test", { fetchImpl });
   expect(fetchImpl).toHaveBeenCalledTimes(2);
+});
+
+test.each([
+  ["content-range", "bytes 0-0/11", "Size 11, manifest 10"],
+  ["content-range", "bytes 1-1/10", "Invalid byte-range response"],
+  ["content-range", "bytes 0-0/*", "Invalid byte-range response"],
+  ["content-length", "10", "Invalid byte-range response"],
+  ["access-control-allow-origin", "https://other.test", "CORS unavailable for https://amahdy59.github.io"],
+  ["access-control-allow-origin", null, "CORS unavailable for https://amahdy59.github.io"],
+])("rejects invalid hosted %s metadata (%s)", async (header, value, problem) => {
+  const reply = response();
+  if (value === null) reply.headers.delete(header);
+  else reply.headers.set(header, value);
+  expect(await probeAudioVariants([variant("a")], "https://audio.test", { fetchImpl: async () => reply })).toEqual([
+    { code: "unavailable-url", message: `a: ${problem}` },
+  ]);
+  expect(reply.body.cancel).toHaveBeenCalledOnce();
+});
+
+test("rejects ignored range requests and cancels the full response", async () => {
+  const reply = response(200);
+  expect(await probeAudioVariants([variant("a")], "https://audio.test", { fetchImpl: async () => reply })).toEqual([
+    { code: "unavailable-url", message: "a: Byte range ignored; seeking cannot be verified" },
+  ]);
+  expect(reply.body.cancel).toHaveBeenCalledOnce();
+});
+
+test("checks shared recording sizes separately and supports an explicit native origin", async () => {
+  const reply = response();
+  reply.headers.set("access-control-allow-origin", "https://localhost");
+  const fetchImpl = vi.fn(async () => reply);
+  expect(
+    await probeAudioVariants(
+      [variant("a"), { ...variant("alias"), relativePath: "/a.mp3", byteSize: 11 }],
+      "https://audio.test",
+      {
+        fetchImpl,
+        origin: "https://localhost",
+      },
+    ),
+  ).toEqual([{ code: "unavailable-url", message: "alias: Size 10, manifest 11" }]);
+  expect(fetchImpl).toHaveBeenCalledOnce();
+  expect(fetchImpl.mock.calls[0][1].headers.Origin).toBe("https://localhost");
+});
+
+test("verifies all required application origins without multiplying full-catalogue requests", async () => {
+  const origins = ["https://amahdy59.github.io", "https://wa-zaker.com", "https://localhost"];
+  const fetchImpl = vi.fn(async (_url, options) => {
+    const reply = response();
+    if (options.headers.Origin === "https://localhost") reply.headers.delete("access-control-allow-origin");
+    else reply.headers.set("access-control-allow-origin", options.headers.Origin);
+    return reply;
+  });
+  expect(
+    await probeAudioVariants([variant("a"), variant("b")], "https://audio.test", {
+      fetchImpl,
+      origins,
+    }),
+  ).toEqual([{ code: "unavailable-url", message: "a: CORS unavailable for https://localhost" }]);
+  expect(fetchImpl.mock.calls.map(([url, options]) => [url, options.headers.Origin])).toEqual([
+    ["https://audio.test/a.mp3", "https://amahdy59.github.io"],
+    ["https://audio.test/b.mp3", "https://amahdy59.github.io"],
+    ["https://audio.test/a.mp3", "https://wa-zaker.com"],
+    ["https://audio.test/a.mp3", "https://localhost"],
+  ]);
 });

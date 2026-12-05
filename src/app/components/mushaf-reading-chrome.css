@@ -1,6 +1,17 @@
 .mushaf-reader-viewer {
   --mushaf-control-radius: 14px;
 }
+/* Printed-page controls share the reader's pointer capability boundary. */
+@media (hover: hover) and (pointer: fine) {
+  .group:where(:hover):not(:focus-visible) > .mushaf-furniture-pill {
+    border-color: var(--primary);
+    background-color: var(--muted);
+  }
+}
+.group:active > .mushaf-furniture-pill {
+  border-color: var(--primary);
+  background-color: var(--muted);
+}
 .mushaf-chrome-action {
   --mushaf-control-fill: color-mix(in srgb, var(--foreground) 5%, var(--mushaf-paper, var(--background)));
   --mushaf-control-border: color-mix(in srgb, var(--foreground) 18%, transparent);
@@ -15,10 +26,6 @@
   border-radius: var(--mushaf-control-radius, 14px);
   color: inherit;
   cursor: pointer;
-}
-.mushaf-chrome-action:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: -2px;
 }
 .mushaf-chrome-action .mushaf-furniture-pill {
   border-radius: var(--mushaf-control-radius, 14px);
@@ -42,11 +49,14 @@
     background-color var(--motion-duration-fast) var(--motion-ease-standard),
     border-color var(--motion-duration-fast) var(--motion-ease-standard);
 }
-.mushaf-chrome-action:not(:disabled):is(:hover, :focus-visible) .mushaf-furniture-pill {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 9%, var(--mushaf-paper, var(--background)));
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-chrome-action:where(:not(:disabled, :focus-visible):hover) .mushaf-furniture-pill {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, var(--mushaf-paper, var(--background)));
+  }
 }
-.mushaf-chrome-action:not(:disabled):active .mushaf-furniture-pill {
+
+.mushaf-chrome-action:where(:not(:disabled):active) .mushaf-furniture-pill {
   background: color-mix(in srgb, var(--primary) 17%, var(--mushaf-paper, var(--background)));
 }
 .mushaf-chrome-action:is([aria-checked="true"], [aria-pressed="true"], .mushaf-complete-action) .mushaf-furniture-pill {
@@ -54,13 +64,16 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
-.mushaf-chrome-action:is([aria-checked="true"], [aria-pressed="true"], .mushaf-complete-action):not(:disabled):is(
-    :hover,
-    :focus-visible
-  )
-  .mushaf-furniture-pill {
-  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-chrome-action:is([aria-checked="true"], [aria-pressed="true"], .mushaf-complete-action):not(
+      :disabled,
+      :focus-visible
+    ):hover
+    .mushaf-furniture-pill {
+    background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+  }
 }
+
 .mushaf-chrome-action:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -335,11 +348,14 @@
   color: var(--foreground);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 7%, transparent);
 }
-.mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button:not(:disabled):is(:hover, :focus-visible),
-.mushaf-tablet-turns button:not(:disabled):is(:hover, :focus-visible) {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 9%, var(--mushaf-paper, var(--background)));
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button:where(:not(:disabled, :focus-visible):hover),
+  .mushaf-tablet-turns button:where(:not(:disabled, :focus-visible):hover) {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, var(--mushaf-paper, var(--background)));
+  }
 }
+
 .mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button:is([aria-checked="true"], [data-primary="true"]) {
   border-color: var(--primary);
   background: var(--primary);
@@ -436,5 +452,38 @@
 @media (prefers-reduced-motion: reduce) {
   .mushaf-chrome-action .mushaf-furniture-pill {
     transition: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-reader-viewer
+    [data-testid="mushaf-tool-rail"]
+    button:is([aria-checked="true"], [data-primary="true"]):where(:not(:disabled, :focus-visible):hover) {
+    background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+  }
+}
+
+/* Two-tone focus: paper separates the selected fill from the ink outline. */
+.mushaf-reader-viewer :is(.mushaf-chrome-action, .mushaf-rail-cell, .mushaf-tablet-turns button):focus-visible {
+  outline: 3px solid var(--foreground) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--mushaf-paper, var(--background)) !important;
+}
+.mushaf-state-icon,
+.mushaf-chrome-action .mushaf-furniture-pill {
+  position: relative;
+}
+.mushaf-selected-cue {
+  position: absolute;
+  inset-inline-end: -6px;
+  inset-block-start: -5px;
+}
+.mushaf-chrome-action .mushaf-selected-cue {
+  inset-inline-end: 1px;
+  inset-block-start: 1px;
+}
+@media (forced-colors: active) {
+  .mushaf-reader-viewer :is(.mushaf-chrome-action, .mushaf-rail-cell, .mushaf-tablet-turns button):focus-visible {
+    outline-color: Highlight !important;
+    box-shadow: none !important;
   }
 }

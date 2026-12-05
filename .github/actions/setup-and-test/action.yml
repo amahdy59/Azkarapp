@@ -55,6 +55,7 @@ runs:
       shell: bash
       env:
         VITE_AUDIO_BASE_URL: ${{ inputs.vite-audio-base-url }}
+        VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
     - name: Verify every hosted audio recording
       if: inputs.scope != 'browser'

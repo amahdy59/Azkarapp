@@ -1,0 +1,52 @@
+{
+  "provider": "Quran Foundation / Quran.com",
+  "edition": "Hafs QCF v2",
+  "purpose": "Exact real page fonts for isolated browser source/diacritic review; no runtime asset changes.",
+  "date": "2026-12-04",
+  "credit": "https://quran.foundation",
+  "terms": "https://api-docs.quran.com/legal/developer-terms/",
+  "fonts": [
+    {
+      "page": 295,
+      "url": "https://static.quran.com/fonts/quran/hafs/v2/woff2/p295.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p295.woff2",
+      "bytes": 185304,
+      "sha256": "fbae401cffd22fb61ccbe7616f2256641037a050f98071c64d53ef54479fe51e"
+    },
+    {
+      "page": 36,
+      "url": "https://static.quran.com/fonts/quran/hafs/v2/woff2/p36.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p36.woff2",
+      "bytes": 143116,
+      "sha256": "b27e62652548d333395d7ad7964226da4363269f3ba8eda094d05d0995e73435"
+    },
+    {
+      "page": 354,
+      "url": "https://static.quran.com/fonts/quran/hafs/v2/woff2/p354.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p354.woff2",
+      "bytes": 205548,
+      "sha256": "4c1b500836a099ab6b7ab532b775501e52eeb4b572d1b224f88857ffa645d57f"
+    },
+    {
+      "page": 558,
+      "url": "https://static.quran.com/fonts/quran/hafs/v2/woff2/p558.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p558.woff2",
+      "bytes": 186252,
+      "sha256": "545d890042f7c304002f48d1ba70a1c9a5b14b3de1c603f44d448df4cc3cf012"
+    },
+    {
+      "page": 598,
+      "url": "https://static.quran.com/fonts/quran/hafs/v2/woff2/p598.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p598.woff2",
+      "bytes": 150284,
+      "sha256": "3e47fce10f754f583efd95764776ac6216a727d1cb02f8060706ff5916bcf972"
+    },
+    {
+      "page": 488,
+      "url": "https://static.quran.com/fonts/quran/hafs/v2/woff2/p488.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p488.woff2",
+      "bytes": 189664,
+      "sha256": "ed80805db857d74327621d174a5cec9760f8381c9defe8e1409d1760a63f894b"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-03",
+  "readings": [
+    {
+      "resourceId": "al-mukhtar",
+      "measurements": [
+        {
+          "theme": "light",
+          "completeReadings": 216,
+          "visibleReadingSurfaces": 212,
+          "plainReadingGroups": 4,
+          "unboxedSupportingNotes": 118,
+          "fontFamily": "CorrectedArabic, serif",
+          "allReadingsFitPrintedPage": true
+        },
+        {
+          "theme": "dark",
+          "completeReadings": 216,
+          "visibleReadingSurfaces": 212,
+          "plainReadingGroups": 4,
+          "unboxedSupportingNotes": 118,
+          "fontFamily": "CorrectedArabic, serif",
+          "allReadingsFitPrintedPage": true
+        },
+        {
+          "theme": "navy",
+          "completeReadings": 216,
+          "visibleReadingSurfaces": 212,
+          "plainReadingGroups": 4,
+          "unboxedSupportingNotes": 118,
+          "fontFamily": "CorrectedArabic, serif",
+          "allReadingsFitPrintedPage": true
+        }
+      ]
+    },
+    {
+      "resourceId": "al-wird-an-nabawi",
+      "measurements": [
+        {
+          "theme": "light",
+          "completeReadings": 166,
+          "visibleReadingSurfaces": 149,
+          "plainReadingGroups": 17,
+          "unboxedSupportingNotes": 129,
+          "fontFamily": "CorrectedArabic, serif",
+          "allReadingsFitPrintedPage": true
+        },
+        {
+          "theme": "dark",
+          "completeReadings": 166,
+          "visibleReadingSurfaces": 149,
+          "plainReadingGroups": 17,
+          "unboxedSupportingNotes": 129,
+          "fontFamily": "CorrectedArabic, serif",
+          "allReadingsFitPrintedPage": true
+        },
+        {
+          "theme": "navy",
+          "completeReadings": 166,
+          "visibleReadingSurfaces": 149,
+          "plainReadingGroups": 17,
+          "unboxedSupportingNotes": 129,
+          "fontFamily": "CorrectedArabic, serif",
+          "allReadingsFitPrintedPage": true
+        }
+      ]
+    }
+  ],
+  "spots": [
+    {
+      "id": "al-wird-an-nabawi",
+      "theme": "light",
+      "physical": 135,
+      "file": "wird-funeral-light.png",
+      "pdf": "3d3784389688799f4f4dad0feafe0c17a0ba7025535bf3ff8e38735e3ae08895.pdf",
+      "sha256": "3d3784389688799f4f4dad0feafe0c17a0ba7025535bf3ff8e38735e3ae08895"
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "theme": "dark",
+      "physical": 135,
+      "file": "wird-funeral-dark.png",
+      "pdf": "1191994f472eb38fed1ef8ce49e196b05bba06aa6678191802a70c60f7020705.pdf",
+      "sha256": "1191994f472eb38fed1ef8ce49e196b05bba06aa6678191802a70c60f7020705"
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "theme": "navy",
+      "physical": 135,
+      "file": "wird-funeral-navy.png",
+      "pdf": "48d843f1f63d4f44626ac779ecc32ec7a29b0d056b693f4bc348f8a32f8f100c.pdf",
+      "sha256": "48d843f1f63d4f44626ac779ecc32ec7a29b0d056b693f4bc348f8a32f8f100c"
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "theme": "light",
+      "physical": 36,
+      "file": "wird-forgiveness-light.png",
+      "pdf": "3d3784389688799f4f4dad0feafe0c17a0ba7025535bf3ff8e38735e3ae08895.pdf",
+      "sha256": "3d3784389688799f4f4dad0feafe0c17a0ba7025535bf3ff8e38735e3ae08895"
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "theme": "dark",
+      "physical": 36,
+      "file": "wird-forgiveness-dark.png",
+      "pdf": "1191994f472eb38fed1ef8ce49e196b05bba06aa6678191802a70c60f7020705.pdf",
+      "sha256": "1191994f472eb38fed1ef8ce49e196b05bba06aa6678191802a70c60f7020705"
+    },
+    {
+      "id": "al-wird-an-nabawi",
+      "theme": "navy",
+      "physical": 36,
+      "file": "wird-forgiveness-navy.png",
+      "pdf": "48d843f1f63d4f44626ac779ecc32ec7a29b0d056b693f4bc348f8a32f8f100c.pdf",
+      "sha256": "48d843f1f63d4f44626ac779ecc32ec7a29b0d056b693f4bc348f8a32f8f100c"
+    },
+    {
+      "id": "al-mukhtar",
+      "theme": "light",
+      "physical": 87,
+      "file": "mukhtar-istikhara-light.png",
+      "pdf": "6d440c4f70bd0dc9d34afab2a59ee4f441fc7ccd08a305a8bffaa4f1f399b841.pdf",
+      "sha256": "6d440c4f70bd0dc9d34afab2a59ee4f441fc7ccd08a305a8bffaa4f1f399b841"
+    },
+    {
+      "id": "al-mukhtar",
+      "theme": "dark",
+      "physical": 87,
+      "file": "mukhtar-istikhara-dark.png",
+      "pdf": "a961df3dcbd27cd7a5045e1c6b0f28152eb0ac80f0b57994289202719054bbd8.pdf",
+      "sha256": "a961df3dcbd27cd7a5045e1c6b0f28152eb0ac80f0b57994289202719054bbd8"
+    },
+    {
+      "id": "al-mukhtar",
+      "theme": "navy",
+      "physical": 87,
+      "file": "mukhtar-istikhara-navy.png",
+      "pdf": "ba3cc7b44ddf76a3b9214dcdd5b7d403c1067513cf0238c8ef9ab9e4ac44acb9.pdf",
+      "sha256": "ba3cc7b44ddf76a3b9214dcdd5b7d403c1067513cf0238c8ef9ab9e4ac44acb9"
+    }
+  ]
+}

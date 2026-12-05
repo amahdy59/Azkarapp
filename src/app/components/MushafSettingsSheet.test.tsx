@@ -1,8 +1,39 @@
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MushafSettingsSheet } from "./MushafSettingsSheet";
 
 describe("MushafSettingsSheet", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("withholds the unprovisioned colour-page switch until its delivery service is explicitly enabled", () => {
+    const props = {
+      open: true,
+      onClose: vi.fn(),
+      language: "en" as const,
+      direction: "ltr" as const,
+      theme: "light" as const,
+      onSelectTheme: vi.fn(),
+      mushafLayout: "auto" as const,
+      toolbarSide: "right" as const,
+      pageNumber: 42,
+      surahName: "Al-Baqarah",
+      tajweed: {
+        language: "en" as const,
+        enabled: false,
+        onSelect: vi.fn(),
+        status: "off" as const,
+        onRetry: vi.fn(),
+        onRemove: vi.fn(async () => undefined),
+        words: [],
+      },
+    };
+    vi.stubGlobal("__TAJWEED_PAGES_ENABLED__", false);
+    const view = render(<MushafSettingsSheet {...props} />);
+    expect(screen.queryByRole("switch", { name: "Tajweed colours" })).not.toBeInTheDocument();
+    vi.stubGlobal("__TAJWEED_PAGES_ENABLED__", true);
+    view.rerender(<MushafSettingsSheet {...props} />);
+    expect(screen.getByRole("switch", { name: "Tajweed colours" })).toHaveAttribute("aria-checked", "false");
+  });
   it("offers optional colour swipes and a reversible gesture guide without closing settings", () => {
     const onSelectColorGestures = vi.fn();
     const onClose = vi.fn();

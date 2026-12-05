@@ -1,3 +1,15 @@
+## Local readiness implementation — 2026-12-05
+
+The owner authorizes the bounded [readiness implementation](phases/RELEASE_READINESS_LOCAL_2026_12_05.md), preserving ongoing sharing/Masbaha designs and the publication hold. Browser-code type checking belongs to `pnpm check`; owning selections include book/artwork/worship and Tafsir/Tajweed coverage. Local commands isolate ports/builds/reports; CI's full inventory and artifacts remain. Ordinary-production browser smoke is prepared before upload and after deployment. See [the runbook](../TESTING_AND_DEPLOYMENT.md); dated proposals below remain historical where superseded. Final exact-input and exact-commit evidence follows the finished concurrent changes.
+
+## Current testing audit and publication hold — 2026-12-04
+
+The owner is implementing concurrent changes and defers publication. Keep this batch local; do not resume automatic commit/push/deployment under historical release authority. The [testing and deployment guide](../TESTING_AND_DEPLOYMENT.md) separates implemented gates from proposed upgrades, and the [dated audit](reports/TESTING_DEPLOYMENT_AUDIT_2026_12_04_REPORT.md) records measured gaps and current package guidance.
+
+Current priorities are browser-test type checking, complete focused feature ownership, refreshed successful-run Linux timing weights, smaller failure artifacts with first-failure evidence preserved, and an actual ordinary-production browser smoke after deployment. The current `learning` selector misses book/worship specs; use explicit affected files until repaired. Package upgrades and workflow changes are proposals, not installed changes or a claim of improved runtime.
+
+The audit collected 6,007 test identities from a changing local snapshot; collection is not execution. Timing weights still describe 2,675 tests. Preserve all existing engine/device/assertion/coverage gates. A cancelled or partly green CI run is incomplete, and evidence for the earlier isolated book release does not verify new Tafsir/Tajweed/audio/persistence work.
+
 ## Local completion evidence — 2026-11-02
 
 reader-focus-intent covers real Tab/Space and pointer/menu journeys in the three counting flows, with browser-simulated volume keys and Forced Colors. enlarged-control-reflow checks 320px/200% title/label/tally geometry, contained navigation, category copy and account/notification controls in Arabic/English. The controls selector includes both; reader's existing reader-* pattern includes focus intent. Preserve source snapshot provenance for full quality, affected cross-engine features, core smoke, Pages, audit and browser inventory. Keep owner visual and physical hardware/AT acceptance distinct.
