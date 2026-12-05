@@ -1,3 +1,7 @@
+## Focused Mushaf index scrolling — release repair 2026-12-05
+
+The existing focusable index tabpanel owns unmodified Home/End scrolling when the panel itself holds focus. A native listener is registered only while the index is open and resolves the current portalled/inline panel at input time; it is removed on close/unmount. Child controls and Alt/Ctrl/Meta/Shift combinations retain their native behavior. Both edges are explicit across native browser platforms. This changes no page selection, source text, persisted state or overlay ownership.
+
 ## Masbaha design and theme boundaries — 2026-12-05
 
 Masbaha keeps one counting owner in App and the existing normalized snapshot. The optional device-only `settings.masbahaAppearance` selects Landscape, Minimal or Beads; legacy preview palette names normalize to these designs. Remote snapshots omit and reject this field. Both global Appearance and the transactional Masbaha quick sheet reuse `MasbahaAppearanceChoices`. Global theme/material tokens own all colors. Reusable presentation performs no storage or network operations. Decorative kit SVGs are losslessly packed at build time, decoded once, recolored only on theme changes and excluded from counting semantics.

@@ -1,5 +1,15 @@
 # Browser retry and flake ownership
 
+## 2026-12-05 — Resumed release retry intake
+
+The completed exact-commit inventory records 6,639 initial passes, 27 consistent failures and eight successful retries, with no skipped identities or run errors. WebKit-2 job `145716764360` accounts for 26 failures at the same focus-visible setup assertion; its helper is corrected using a real in-page Tab between two temporary text inputs. Keep this harness correction separate from application focus compliance and ordinary sequential-navigation coverage. Both failed browser job logs and verify job `145737371896` are retained and inspected.
+
+Exact candidate `4c9565f4c5f786ff88991fa03500c3bdb83bdc25`, Quality `47533098558`. WebKit-3 job `145716764386` consistently failed `desktop-scroll-access.spec.ts`, English Mushaf index, at the End-key endpoint assertion on all three attempts. Remaining distances were 1,316, 1,241 and 1,262px. This is a confirmed cross-platform keyboard defect; explicit focused-panel Home/End handling is the bounded repair. The unchanged Windows WebKit diagnostic passed independently (18.4s). Complete subsequent CI is still required.
+
+Three Chromium first-attempt incidents passed their single CI retry and two unchanged local reproductions each (six cases, 48.6s): audio-options-library Arabic/390 compact volume pointer input remained at 1; cold offline Progress timed out waiting for Trends; English/light-solid Tajweed geometry timed out waiting for the word select. WebKit-3 additionally retried English/320 audio queue Escape and enlarged English ayah-sharing checkbox input, both passing their retry. Firefox also retried the same sharing checkbox case; WebKit additionally retried prayer-dialog focus recovery and a verified older offline book. The full eight incidents and their attempt durations remain in the merged report. Causes remain unproven, with no assertion, retry policy or timeout changed. Owner: consolidated release follow-up.
+
+Exact attempt durations, errors, job/project/test identities, trace references and reproduction outcomes are preserved in `output/resumed-ci-artifacts/`, `output/resumed-ci-retry-reproduction.log` and the structured `output/resumed-release-report.json`. Original artifacts remain attached to the exact Actions run. Keep these investigations open separately from the reproducible End-key repair; do not describe a green retry as a diagnosed fix.
+
 ## 2026-12-05 — Local readiness concurrency checkpoint
 
 The first readiness `pnpm check` ran while sharing sources and supporting inputs changed. Preserve `output/readiness-2026-12-05/check.log`: formatting, bundle size, one 45-second full-range Mushaf-cache timeout and two changing sharing assertions failed. The focused cache/brand/Quran-direction rerun passed 23 tests across three files without changing the cache assertions or time budget. That does not prove a runtime performance repair or relabel the failed aggregate command. The complete final rerun belongs to the [readiness report](reports/RELEASE_READINESS_LOCAL_2026_12_05_REPORT.md).

@@ -113,6 +113,19 @@ export function MushafNavigationModal({
   }, [isOpen, filteredSurahs]);
 
   const tabContentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const scrollToEdge = (event: KeyboardEvent) => {
+      const panel = tabContentRef.current;
+      if (!panel || event.target !== panel || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "Home" && event.key !== "End") return;
+      // Native WebKit End can stop partway through a nested scroll region.
+      event.preventDefault();
+      panel.scrollTop = event.key === "Home" ? 0 : panel.scrollHeight;
+    };
+    document.addEventListener("keydown", scrollToEdge);
+    return () => document.removeEventListener("keydown", scrollToEdge);
+  }, [isOpen]);
   const inlineIndexRef = useRef<HTMLElement>(null);
   const replaced = useToolbarPanel(inline && isOpen, inlineIndexRef, onClose);
   const retained = useOverlayPresence(inline && isOpen);

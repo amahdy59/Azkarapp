@@ -4,6 +4,37 @@ import { MushafNavigationModal } from "./MushafNavigationModal";
 import { getSurahMeta } from "../content/surahInfo";
 
 describe("MushafNavigationModal", () => {
+  it.each(["ar", "en"] as const)(
+    "keeps focused index Home/End local without intercepting child controls in %s",
+    (language) => {
+      render(
+        <MushafNavigationModal
+          isOpen
+          onClose={vi.fn()}
+          currentPage={42}
+          onSelectPage={vi.fn()}
+          language={language}
+          direction={language === "ar" ? "rtl" : "ltr"}
+        />,
+      );
+      const panel = screen.getByRole("tabpanel");
+      Object.defineProperty(panel, "scrollHeight", { configurable: true, value: 2000 });
+      panel.focus();
+      expect(fireEvent.keyDown(panel, { key: "End" })).toBe(false);
+      expect(panel.scrollTop).toBe(2000);
+      expect(fireEvent.keyDown(panel, { key: "Home" })).toBe(false);
+      expect(panel.scrollTop).toBe(0);
+      for (const modifier of ["altKey", "ctrlKey", "metaKey", "shiftKey"]) {
+        expect(fireEvent.keyDown(panel, { key: "End", [modifier]: true })).toBe(true);
+        expect(panel.scrollTop).toBe(0);
+      }
+      const child = panel.querySelector("button")!;
+      expect(fireEvent.keyDown(child, { key: "End" })).toBe(true);
+      expect(panel.scrollTop).toBe(0);
+      expect(child).toHaveAttribute("type", "button");
+    },
+  );
+
   it.each([112, 113, 114])("preserves surah %s when multiple surahs share page 604", (surah) => {
     const onSelectSurah = vi.fn();
     const onSelectPage = vi.fn();

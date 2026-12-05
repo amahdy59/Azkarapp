@@ -55,11 +55,25 @@ async function expectInteractionContrast(page: Page, button: Locator, surface = 
     await page.mouse.move(0, 0);
     await page.mouse.up();
   }
-  // Establish keyboard modality, then inspect this exact control. Safari's
-  // native Tab preference can skip buttons; sequential navigation is tested
-  // separately, while these assertions measure every control's focus paint.
-  await page.keyboard.press("Shift+Tab");
-  await button.focus();
+  // A native Tab between text inputs stays inside the page even when the OS
+  // skips buttons. Transfer that keyboard focus to the exact control under
+  // inspection; separate tests retain ordinary sequential-navigation coverage.
+  await page.evaluate(() => {
+    for (const edge of ["start", "end"]) {
+      const input = document.createElement("input");
+      input.dataset.interactionFocusProbe = edge;
+      input.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+      document.body.append(input);
+      if (edge === "start") input.focus({ preventScroll: true });
+    }
+  });
+  try {
+    await page.keyboard.press("Tab");
+    await expect(page.locator('[data-interaction-focus-probe="end"]')).toBeFocused();
+    await button.focus();
+  } finally {
+    await page.locator("[data-interaction-focus-probe]").evaluateAll((nodes) => nodes.forEach((node) => node.remove()));
+  }
   await expect(button).toBeFocused();
   expect(await button.evaluate((node) => node.matches(":focus-visible"))).toBe(true);
   // Keyboard focus uses its own ring while retaining the resting/selected fill.
