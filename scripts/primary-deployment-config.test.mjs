@@ -10,9 +10,7 @@ test("shared CI actions receive repository configuration through supported input
   expect(action).not.toMatch(/\$\{\{\s*(?:vars|secrets)\./);
   expect(action).toContain("VITE_TAJWEED_PAGES_ENABLED: ${{ inputs.vite-tajweed-pages-enabled }}");
   for (const caller of quality.split("uses: ./.github/actions/setup-and-test").slice(1)) {
-    expect(caller.split(/\n      - /)[0]).toContain(
-      "vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}",
-    );
+    expect(caller.split(/\n {6}- /)[0]).toContain("vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}");
   }
 });
 
