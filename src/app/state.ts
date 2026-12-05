@@ -30,10 +30,12 @@ import {
 import { ALL_STATIC_ZIKR_IDS, CATEGORY_ZIKR_IDS } from "./content/azkarIds";
 import { normalizeZikrHistory, mergeZikrHistory } from "./zikrHistory";
 import { CALCULATION_METHODS, DEFAULT_LOCATION } from "./content/prayerCalculation";
+import { reconcileLocalSnapshot } from "./localSnapshotMerge";
 
 export type { AppLanguage, AppStateSnapshot, CategoryId, StoredSession } from "./types";
 
-const STORAGE_KEY = "azkarapp.state.v1";
+export const APP_STATE_STORAGE_KEY = "azkarapp.state.v1";
+const STORAGE_KEY = APP_STATE_STORAGE_KEY;
 const LEGACY_SAVED_ZIKR_STORAGE_KEY = "azkarapp.saved-zikr.v1";
 export const MAX_STORED_SESSIONS = 500;
 
@@ -1187,15 +1189,58 @@ export function saveAppState(state: AppStateSnapshot): boolean {
 /** Mount-owned fast path for immutable application snapshots. External/imported
  * values still use saveAppState's full normalization. One serialized base is
  * retained; count changes never defer the actual durable single-key write. */
-export function createAppStateWriter() {
+export function createAppStateWriter(
+  initialSnapshot?: AppStateSnapshot,
+  onReconciled?: (snapshot: AppStateSnapshot) => void,
+) {
   let previous: AppStateSnapshot | undefined;
   let previousDay = "";
   let baseJson = "";
+  let lastInput = initialSnapshot;
+  let lastPersisted = initialSnapshot;
+  let storedRaw: string | null | undefined;
+  try {
+    storedRaw = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // The actual write reports storage denial through the existing result.
+  }
   const isBaseKey = (key: string) =>
     key !== "partialZikrCounts" && key !== "masbahaState" && key !== "lastActiveDayKey";
   return (snapshot: AppStateSnapshot): boolean => {
     if (typeof window === "undefined") return false;
     try {
+      const input = snapshot;
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      // Standalone writers receive their initial state on their first call.
+      // Mounted app writers supply it up front so intervening tab edits merge.
+      if (!lastInput) {
+        lastInput = input;
+        lastPersisted = input;
+        storedRaw = raw;
+      }
+      const external = raw !== storedRaw;
+      if (external || lastInput !== lastPersisted) {
+        const stored = external ? normalizeAppState(JSON.parse(raw ?? "{}")) : (lastPersisted ?? lastInput);
+        const sameOwner = (left: AppStateSnapshot, right: AppStateSnapshot) =>
+          left.profile.accountUserId === right.profile.accountUserId && left.profile.isGuest === right.profile.isGuest;
+        // An explicit local authentication transition owns its new snapshot.
+        // A stale tab must instead accept another tab's sign-out, erasure or owner.
+        snapshot = !sameOwner(lastInput, input)
+          ? input
+          : !sameOwner(lastInput, stored) || (external && raw === null)
+            ? stored
+            : normalizeAppState(reconcileLocalSnapshot(lastInput, input, stored));
+        snapshot = normalizeAppState({
+          ...snapshot,
+          lastActiveDayKey: getProgressDayKey(new Date(), snapshot.settings.progressDayStartHour),
+        });
+        const normalizedInput = normalizeAppState({
+          ...input,
+          lastActiveDayKey: getProgressDayKey(new Date(), input.settings.progressDayStartHour),
+        });
+        if (JSON.stringify(snapshot) === JSON.stringify(normalizedInput)) snapshot = input;
+        previous = undefined;
+      }
       const dayKey = getProgressDayKey(new Date(), snapshot.settings.progressDayStartHour);
       const keys = Object.keys(snapshot).filter(isBaseKey) as (keyof AppStateSnapshot)[];
       if (
@@ -1216,7 +1261,12 @@ export function createAppStateWriter() {
         partialZikrCounts: normalizePartialZikrCounts(snapshot.partialZikrCounts),
         masbahaState: normalizeMasbahaState(snapshot.masbahaState),
       });
-      window.localStorage.setItem(STORAGE_KEY, `${baseJson},${counters.slice(1)}`);
+      const serialized = `${baseJson},${counters.slice(1)}`;
+      window.localStorage.setItem(STORAGE_KEY, serialized);
+      storedRaw = serialized;
+      lastInput = input;
+      lastPersisted = snapshot;
+      if (snapshot !== input) onReconciled?.(snapshot);
       return true;
     } catch {
       return false;

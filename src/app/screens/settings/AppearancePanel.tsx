@@ -70,7 +70,7 @@ export function AppearancePanel({
         {" "}
         {/* ── 1. Preferences: Appearance & Regional Locale ── */}
         <SettingsSection label={t(language, "settings.preferences")} variant="content">
-          <div className="mb-3 flex items-center gap-3">
+          <div className="mb-3 flex flex-wrap items-center gap-3">
             <span
               className="flex size-10 shrink-0 items-center justify-center rounded-xl"
               style={{ background: iconBackground }}
@@ -78,7 +78,9 @@ export function AppearancePanel({
             >
               <Moon size={20} className="text-primary" />
             </span>
-            <h3 className="text-base font-semibold text-foreground">{t(language, "settings.displayTheme")}</h3>
+            <h3 className="max-w-full text-base font-semibold text-foreground [overflow-wrap:anywhere]">
+              {t(language, "settings.displayTheme")}
+            </h3>
           </div>
           <ThemeModeSelector language={language} direction={direction} value={themeMode} onChange={onThemeModeChange} />
           {highContrast && (

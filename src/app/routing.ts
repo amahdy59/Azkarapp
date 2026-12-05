@@ -180,7 +180,13 @@ export function parseHash(hash: string): RouteState | null {
     const contentLanguage = contextParams.get("lang");
     if (contentLanguage && contentLanguage !== "ar" && contentLanguage !== "en") return null;
     const sourceReview = import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__);
-    if (contentLanguage === "en" && resourceId !== "dalil-al-mutamir" && !sourceReview) return null;
+    if (
+      contentLanguage === "en" &&
+      resourceId !== "dalil-al-mutamir" &&
+      resourceId !== "dalil-al-mutamir-full" &&
+      !sourceReview
+    )
+      return null;
     return {
       view: "learning_reader",
       learningResourceId: resourceId,

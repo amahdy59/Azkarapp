@@ -93,38 +93,35 @@ describe("native comprehensive worship lessons", () => {
     expect(within(card).getByText(original.meaningEn, { exact: false })).toBeVisible();
     expect(within(card).queryByRole("button", { name: /^Listen/ })).toBeNull();
   });
-  it("keeps every bilingual instruction and practice answer reachable without image or audio dependencies", () => {
-    const view = render(<WorshipCurriculumScreen {...props} />);
-    for (const language of ["ar", "en"] as const)
-      for (const lesson of curriculum.lessons) {
-        localStorage.removeItem(LEARNING_STATE_KEY);
-        view.rerender(
-          <WorshipCurriculumScreen
-            {...props}
-            guide={lesson.guide as "wudu" | "prayer"}
-            stageId={`lesson-${lesson.id}`}
-            language={language}
-            direction={language === "ar" ? "rtl" : "ltr"}
-          />,
+  it.each((["ar", "en"] as const).flatMap((language) => curriculum.lessons.map((lesson) => ({ language, lesson }))))(
+    "keeps every instruction and practice answer reachable for $lesson.id in $language",
+    ({ language, lesson }) => {
+      localStorage.removeItem(LEARNING_STATE_KEY);
+      render(
+        <WorshipCurriculumScreen
+          {...props}
+          guide={lesson.guide as "wudu" | "prayer"}
+          stageId={`lesson-${lesson.id}`}
+          language={language}
+          direction={language === "ar" ? "rtl" : "ltr"}
+        />,
+      );
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(lesson.title[language]);
+      for (let i = 0; i < lesson.steps.length; i++) {
+        expect(document.querySelector(".curriculum-instruction-text")).toHaveTextContent(
+          instructionText(lesson, i, language),
         );
-        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(lesson.title[language]);
-        for (let i = 0; i < lesson.steps.length; i++) {
-          expect(document.querySelector(".curriculum-instruction-text")).toHaveTextContent(
-            instructionText(lesson, i, language),
+        if (i < lesson.steps.length - 1)
+          fireEvent.click(
+            screen.getByRole("button", {
+              name: language === "ar" ? "الخطوة التالية" : "Next instruction",
+              exact: true,
+            }),
           );
-          if (i < lesson.steps.length - 1)
-            fireEvent.click(
-              screen.getByRole("button", {
-                name: language === "ar" ? "الخطوة التالية" : "Next instruction",
-                exact: true,
-              }),
-            );
-        }
-        expect(screen.getByText(lesson.practice.answer[language])).not.toBeVisible();
-        fireEvent.click(
-          screen.getByRole("button", { name: language === "ar" ? "اعرض الشرح" : "Show the explanation" }),
-        );
-        expect(screen.getByText(lesson.practice.answer[language])).toBeVisible();
       }
-  });
+      expect(screen.getByText(lesson.practice.answer[language])).not.toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: language === "ar" ? "اعرض الشرح" : "Show the explanation" }));
+      expect(screen.getByText(lesson.practice.answer[language])).toBeVisible();
+    },
+  );
 });

@@ -186,6 +186,15 @@ test("all Arabic direct links load their publication and preserve bookmarks", as
   expect(requests.length).toBeGreaterThanOrEqual(2);
 });
 
+test("full English Umrah direct links and reloads retain their edition in ordinary production", async ({ page }) => {
+  await page.goto(`${origin}/#/learn/dalil-al-mutamir-full/p-35?lang=en`);
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
+  await page.reload();
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
+});
+
 test("an unsupported English route recovers safely without touching valid saved editions", async ({ page }) => {
   const records = {
     "al-mukhtar": { position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },

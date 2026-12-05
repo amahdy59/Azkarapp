@@ -6,9 +6,15 @@ describe("routeToHash", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
     try {
-      for (const id of ["al-mukhtar", "al-wird-an-nabawi", "dalil-al-mutamir-full"])
-        expect(parseHash(`#/learn/${id}/p-8?lang=en`)).toBeNull();
+      for (const id of ["al-mukhtar", "al-wird-an-nabawi"]) expect(parseHash(`#/learn/${id}/p-8?lang=en`)).toBeNull();
       expect(parseHash("#/learn/dalil-al-mutamir/p-8?lang=en")?.learningLanguage).toBe("en");
+      const full = {
+        view: "learning_reader" as const,
+        learningResourceId: "dalil-al-mutamir-full" as const,
+        learningUnitId: "p-35",
+        learningLanguage: "en" as const,
+      };
+      expect(parseHash(routeToHash(full)!)).toEqual(full);
     } finally {
       vi.unstubAllEnvs();
       vi.unstubAllGlobals();

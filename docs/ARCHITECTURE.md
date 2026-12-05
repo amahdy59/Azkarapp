@@ -1121,3 +1121,11 @@ Completion receives the finished category, prayer, routine mode and frozen start
 A random URL token can recover the most recent entry from the same tab's session storage when an offline Firefox reload drops history state. Token recovery requires an exact match and uses the same validation. Private-data erasure clears the tab copy. No synchronized schema is added.
 
 Prayer-scoped after-prayer completion IDs pass through the same existing normalization boundary as their unscoped counterparts. A scoped ID must contain one known prayer and one known after-prayer item. Unknown/nested identities are rejected. Save, restore and additive merge retain valid scopes without a persisted schema change. Counts dropped by earlier normalization cannot be reconstructed from absent data.
+
+## Concurrent device tabs and account uploads — 2026-12-03
+
+The mount-owned app-state writer compares the latest storage bytes before saving. When another tab changed them, it applies this tab's edits since its previous input to that latest normalized snapshot. This local three-way boundary preserves disjoint progress and explicit deletions/resets; it is separate from the additive remote merge. Keyed records retain their existing session, verse, prayer/day, habit/day and collection/day/subcategory identities. Explicit local scalar edits win concurrent scalar conflicts. A changed stored account or erased primary key supersedes stale private data; deliberate local authentication transitions retain the sanitized authentication boundary. The persisted key and schema remain unchanged.
+
+The persistence hook listens for primary-key storage events and applies reconciled state through App's existing snapshot callback, including counter recovery. Immediate count writes and lifecycle flushing use the same writer. Normalization continues to own daily rollover and malformed input. No reusable visual component accesses storage.
+
+Queued Supabase uploads capture their snapshot owner and authentication generation. Each session lookup/retry must still match that owner and active generation before uploading; stale completion feedback is ignored. Guest-migration consent compares normalized state with the existing private-data-cleared state, so newly supported private progress cannot silently bypass the migration choice. Device preferences alone remain outside that choice.

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AppStateSnapshot } from "../types";
 import { clearPrivateAppData } from "../state";
 import { getCurrentSession, loadRemoteState, subscribeToAuthChanges, syncRemoteState } from "../../lib/auth";
@@ -62,18 +62,27 @@ export function useRemoteAccountSync({
   const guestMigrationDecisionRef = useRef(requestGuestMigrationDecision);
   const syncQueue = useRef(createSerializedTaskQueue());
   const mounted = useRef(true);
+  const syncGeneration = useRef(0);
+  const authOwner = useRef<string | null>(state.profile.accountUserId ?? null);
+  const syncAllowed = useRef(false);
+
+  useLayoutEffect(() => {
+    syncGeneration.current += 1;
+    syncAllowed.current = !isGuest && remoteSyncReady;
+  }, [isGuest, remoteSyncReady, state.profile.accountUserId]);
 
   useEffect(() => {
     latestState.current = state;
     guestMigrationDecisionRef.current = requestGuestMigrationDecision;
   }, [requestGuestMigrationDecision, state]);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
       mounted.current = false;
-    },
-    [],
-  );
+      syncGeneration.current += 1;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isSupabaseConfigured || skipInitialHydration) {
@@ -130,6 +139,11 @@ export function useRemoteAccountSync({
 
     let unsubscribe = () => {};
     void subscribeToAuthChanges((session) => {
+      const owner = session?.user.id ?? null;
+      if (authOwner.current !== owner) {
+        authOwner.current = owner;
+        syncGeneration.current += 1;
+      }
       if (active && !session) {
         if (!latestState.current.profile.isGuest || latestState.current.profile.accountUserId) {
           onRemoteState(clearPrivateAppData(latestState.current));
@@ -165,9 +179,17 @@ export function useRemoteAccountSync({
 
     const enqueueRemoteState = () => {
       const snapshot = latestState.current;
+      const owner = snapshot.profile.accountUserId;
+      const generation = syncGeneration.current;
+      const isCurrent = () =>
+        mounted.current &&
+        syncAllowed.current &&
+        generation === syncGeneration.current &&
+        Boolean(owner) &&
+        latestState.current.profile.accountUserId === owner;
       void syncQueue.current
         .enqueue(async () => {
-          if (!mounted.current) return;
+          if (!isCurrent()) return;
           if (!navigator.onLine) {
             return;
           }
@@ -175,10 +197,11 @@ export function useRemoteAccountSync({
           let lastError: unknown;
           for (let attempt = 0; attempt < 3; attempt += 1) {
             try {
+              if (!isCurrent()) return;
               const session = await getCurrentSession();
-              if (!session) return;
+              if (!isCurrent() || session?.user.id !== owner) return;
               await syncRemoteState(session, snapshot, { currentStreak, longestStreak });
-              if (mounted.current) {
+              if (isCurrent()) {
                 const syncedAt = new Date().toISOString();
                 setLastSuccessfulSyncAt(syncedAt);
                 setSyncError("");
@@ -195,7 +218,7 @@ export function useRemoteAccountSync({
               await wait(500 * 2 ** attempt);
             }
           }
-          if (mounted.current) {
+          if (isCurrent()) {
             reportError(lastError, "account-sync-push");
             setSyncError(t(snapshot.settings.language, "syncStatus.pushError"));
           }

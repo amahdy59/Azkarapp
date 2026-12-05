@@ -30,7 +30,7 @@ export function ThemeModeSelector({
       dir={direction}
       value={value}
       onValueChange={(nextValue) => onChange(nextValue as ThemeMode)}
-      className="grid grid-cols-3 gap-2"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,4.5rem),1fr))] gap-2"
       aria-label={t(language, "appearance.chooseTheme")}
     >
       {THEME_OPTIONS.map(({ mode, icon: Icon, labelKey }) => {
@@ -43,7 +43,9 @@ export function ThemeModeSelector({
             className="min-h-[84px] flex-col gap-2 px-2 py-3"
           >
             <Icon size={20} className={selected ? "text-primary" : "text-muted-foreground"} aria-hidden="true" />
-            <span className="text-xs font-semibold leading-4">{t(language, labelKey)}</span>
+            <span className="max-w-full text-xs font-semibold leading-4 [overflow-wrap:anywhere]">
+              {t(language, labelKey)}
+            </span>
           </ChoiceRadioItem>
         );
       })}
