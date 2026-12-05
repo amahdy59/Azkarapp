@@ -10,6 +10,46 @@ afterEach(() => {
 });
 
 describe("audio transfer recovery", () => {
+  it("streams directly into a durable sink without allocating a complete recording buffer", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => good()),
+    );
+    const chunks: number[] = [];
+    const sink = vi.fn(async (response: Response) => {
+      expect(response.headers.get("content-length")).toBe("4");
+      const reader = response.body!.getReader();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(...value);
+      }
+      reader.releaseLock();
+    });
+    const result = await transferAudio("https://audio.test/file", variant, { onTransfer: vi.fn(), sink });
+    expect(chunks).toEqual([1, 2, 3, 4]);
+    expect(result.buffer.byteLength).toBe(0);
+    expect(sink).toHaveBeenCalledOnce();
+  });
+  it("rejects a truncated stream before a durable sink can report completion", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(new Uint8Array([1, 2]), {
+            headers: { "content-type": "audio/mpeg" },
+          }),
+      ),
+    );
+    await expect(
+      transferAudio("https://audio.test/file", variant, {
+        onTransfer: vi.fn(),
+        sink: async (response) => {
+          await response.arrayBuffer();
+        },
+      }),
+    ).rejects.toMatchObject({ code: "integrity" });
+  });
   it("honors a bounded server Retry-After delay", async () => {
     vi.useFakeTimers();
     const fetch = vi

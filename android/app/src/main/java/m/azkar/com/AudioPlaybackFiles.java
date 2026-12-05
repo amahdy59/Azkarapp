@@ -40,6 +40,10 @@ final class AudioPlaybackFiles {
     }
     static File find(Context context, String sha) {
         validateChecksum(sha);
+        try {
+            File persistent = PersistentAudioFiles.committed(new File(context.getFilesDir(), "audio-downloads"), sha);
+            if (persistent != null) return persistent;
+        } catch (IOException unavailable) { /* Retain older-host derived cache recovery. */ }
         File file = new File(new File(context.getCacheDir(), "audio-playback"), sha);
         return file.isFile() && file.length() > 0 ? file : null;
     }

@@ -51,7 +51,7 @@ export interface AudioSessionPlugin {
   command(options: { token: string; action: string; value?: number }): Promise<NativeAudioSnapshot>;
   snapshot(): Promise<NativeAudioSnapshot>;
   addListener(event: "state", listener: (state: NativeAudioSnapshot) => void): Promise<PluginListenerHandle>;
-  hasFile(options: { sha256: string }): Promise<{ exists: boolean }>;
+  hasFile(options: { sha256: string }): Promise<{ exists: boolean; persistent?: boolean }>;
   beginFile(options: { sha256: string }): Promise<{ transfer: string }>;
   appendFile(options: { transfer: string; data: string }): Promise<void>;
   finishFile(options: { transfer: string }): Promise<void>;
@@ -70,16 +70,21 @@ export async function copyDownloadedAudio(
   plugin: AudioSessionPlugin = AudioSession,
 ) {
   const available = new Set<string>();
-  if (!("caches" in globalThis)) return available;
-  const cache = await caches.open(AUDIO_CACHE_NAME).catch(() => null);
-  if (!cache) return available;
+  const cache = "caches" in globalThis ? await caches.open(AUDIO_CACHE_NAME).catch(() => null) : null;
   const seen = new Set<string>();
   for (const source of sources) {
     signal.throwIfAborted();
     if (!source.sha256 || !/^[a-f0-9]{64}$/.test(source.sha256)) throw new Error("Recording checksum unavailable");
     if (seen.has(source.sha256)) continue;
     seen.add(source.sha256);
-    const response = await cache.match(source.url);
+    if (
+      Capacitor.isPluginAvailable("AzkarAudioFiles") &&
+      (await plugin.hasFile({ sha256: source.sha256 })).persistent
+    ) {
+      available.add(source.sha256);
+      continue;
+    }
+    const response = await cache?.match(source.url);
     if (!response || response.status !== 200 || !response.headers.get("content-type")?.startsWith("audio/")) continue;
     if ((await plugin.hasFile({ sha256: source.sha256 })).exists) {
       available.add(source.sha256);
