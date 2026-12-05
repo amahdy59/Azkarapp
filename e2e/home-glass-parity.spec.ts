@@ -44,7 +44,7 @@ for (const language of ["ar", "en"] as const) {
               .getByTestId("time-of-day-scene-window")
               .last()
               .locator("img")
-              .evaluate((n) => n.complete && n.naturalWidth > 0),
+              .evaluate((n) => (n as HTMLImageElement).complete && (n as HTMLImageElement).naturalWidth > 0),
           )
           .toBe(true);
         await page.screenshot({ path: testInfo.outputPath("home-reference.png"), scale: "css" });
@@ -82,7 +82,7 @@ for (const language of ["ar", "en"] as const) {
                 page
                   .getByTestId("app-scene")
                   .locator("img")
-                  .evaluate((n) => n.complete && n.naturalWidth > 0),
+                  .evaluate((n) => (n as HTMLImageElement).complete && (n as HTMLImageElement).naturalWidth > 0),
               )
               .toBe(true);
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

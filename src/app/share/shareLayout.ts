@@ -6,9 +6,10 @@ import { buildQuranTextSegments, getQuranWordMeanings, QURAN_WORD_MEANING_SOURCE
 import { isQuranPassage } from "../quranTypography";
 import type { QuranGlyphRendering } from "./quranGlyphs";
 import { shareSentenceEnds, shareContinuationEnd, SHARE_CONTINUATION_HEIGHT } from "./shareContinuation";
+import { SHARE_CARD, shareFooterBox, shareHeaderBox, shareFooterAnchor } from "./shareCardLayout";
 
 export type ShareFormat = "story" | "square" | "portrait" | "tall";
-export type ShareAppearance = "olive" | "gold" | "lavender";
+export type ShareAppearance = "ivory" | "emerald" | "midnight";
 export const SHARE_DIMENSIONS: Record<ShareFormat, { width: number; height: number }> = {
   story: { width: 1080, height: 1920 },
   square: { width: 1080, height: 1080 },
@@ -19,7 +20,7 @@ export const SHARE_ARABIC_FONT = '"IBM Plex Sans Arabic", "Noto Sans Arabic Vari
 export const SHARE_UI_FONT = '"Noto Sans Arabic Variable", system-ui, sans-serif';
 export const SHARE_QURAN_FONT = '"Amiri Quran", "IBM Plex Sans Arabic", serif';
 /** Export pixels: protect the reading text's diacritics below the badge. */
-export const SHARE_PILL = { top: 28, height: 50, gap: 16, textTop: 94, bottom: 36 } as const;
+export const SHARE_PILL = { top: 24, height: 48, gap: 16, textTop: 88, bottom: 32 } as const;
 /** Clear space on each side of a divider, measured from visible glyphs. */
 export const SHARE_DIVIDER_CLEARANCE = 20;
 export const SHARE_SECTION_GAP = SHARE_DIVIDER_CLEARANCE * 2;
@@ -27,7 +28,7 @@ export const SHARE_COMPACT = {
   top: 24,
   bottom: 24,
   sectionGap: SHARE_SECTION_GAP,
-  panelGap: 20,
+  panelGap: 24,
   metadataGap: 32,
 } as const;
 
@@ -164,25 +165,27 @@ export interface ShareGeometry {
   textWidth: number;
 }
 
-export function shareGeometry(format: ShareFormat, qr = false, single = false, subtitle = false): ShareGeometry {
+export function shareGeometry(format: ShareFormat, _qr = false, single = false, subtitle = false): ShareGeometry {
   const height = SHARE_DIMENSIONS[format].height;
-  const story = format === "story" || format === "tall";
+  const footer = shareFooterAnchor(format, height);
+  const header = shareHeaderBox(format);
+  // Keep all Story exports clear of status chrome; Tall is a chat reading format.
   return {
-    top: story ? (single ? 210 : subtitle ? 270 : 230) : single ? 130 : subtitle ? 220 : 180,
-    bottom: height - (story ? (qr ? 300 : 170) : qr ? 260 : single ? 130 : 150),
-    footer: height - (story ? 110 : 80),
-    titleY: story ? (single || subtitle ? 165 : 150) : 116,
-    titleSize: story ? 54 : 46,
-    width: 952,
-    textWidth: 848,
+    top: single ? header.titleTop - SHARE_PILL.top : header.titleTop + 64 + (subtitle ? 56 : 0),
+    bottom: shareFooterBox(footer).y - SHARE_CARD.footerClearance,
+    footer,
+    titleY: header.titleTop,
+    titleSize: 40,
+    width: SHARE_CARD.panelWidth,
+    textWidth: SHARE_CARD.textWidth,
   };
 }
 
 export function defaultShareAppearance(category?: string, theme?: ThemeMode): ShareAppearance {
-  if (category === "morning") return "olive";
-  if (category === "before_sleep") return "lavender";
-  if (category === "evening") return "gold";
-  return theme === "midnight" || theme === "dark" ? "gold" : "olive";
+  if (category === "morning") return "ivory";
+  if (category === "before_sleep") return "midnight";
+  if (category === "evening") return "emerald";
+  return theme === "midnight" || theme === "dark" ? "emerald" : "ivory";
 }
 
 export function getShareSections(item: ShareItem, options: ShareContentOptions = {}): ShareSection[] {
@@ -192,7 +195,7 @@ export function getShareSections(item: ShareItem, options: ShareContentOptions =
         {
           key: "arabic",
           text: item.arabicText,
-          direction: item.textDirection ?? "rtl",
+          direction: item.quranText ? "rtl" : (item.textDirection ?? "rtl"),
           ...(item.quranText ? { quranText: true, quranRendering: item.quranRendering } : {}),
         },
       ];
@@ -252,10 +255,23 @@ export function getShareItemRepetitionLabel(item: ShareItem, language: AppLangua
 
 /** Each raw run includes its whitespace; joining runs exactly reproduces the input.
  * Grapheme boundaries keep Arabic marks attached when an unusually long token wraps. */
-export function wrapShareText(text: string, measure: (value: string) => number, maxWidth: number): string[] {
+export function wrapShareText(
+  text: string,
+  measure: (value: string) => number,
+  maxWidth: number,
+  verseEndGlyphs: readonly string[] = [],
+): string[] {
   const lines: string[] = [];
   let current = "";
-  const tokens = text.match(/\s+|[^\s]+/gu) ?? [];
+  const tokens: string[] = [];
+  for (const token of text.match(/\s+|[^\s]+/gu) ?? []) {
+    const verseEnd = /^(?:﴿[0-9٠-٩]+﴾|۝[0-9٠-٩]+)$/u.test(token) || verseEndGlyphs.includes(token);
+    if (verseEnd && tokens.length >= 2 && /^\s+$/u.test(tokens.at(-1)!) && !/[\r\n]/u.test(tokens.at(-1)!)) {
+      const whitespace = tokens.pop()!;
+      const previous = tokens.pop()!;
+      tokens.push(previous + whitespace + token);
+    } else tokens.push(token);
+  }
   const add = (token: string) => {
     if (current && measure((current + token).trim()) > maxWidth) {
       lines.push(current);
@@ -289,13 +305,26 @@ export function measureShareSection(
   compact = false,
 ): MeasuredSection {
   const fontSize =
-    section.key === "arabic" ? (single ? (compact ? 52 : 64) : 52) : primary ? 52 : section.key === "source" ? 34 : 36;
+    section.key === "arabic"
+      ? single
+        ? compact
+          ? 52
+          : 64
+        : 52
+      : primary
+        ? 52
+        : section.key === "source"
+          ? 34
+          : section.direction === "ltr"
+            ? 48
+            : 36;
   ctx.font = getShareSectionFont(section, fontSize);
   ctx.textBaseline = "alphabetic";
   const lines = wrapShareText(
     section.quranRendering?.text ?? section.text,
     (value) => ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en")).width,
     section.quranText ? width - 16 : width,
+    section.quranRendering?.verseEndGlyphs,
   );
   // Keep the final reference together when it fits on the next line. The
   // joined reviewed payload stays identical, including its whitespace.
@@ -311,7 +340,7 @@ export function measureShareSection(
       lines[lines.length - 1] = reference;
     }
   }
-  const labelHeight = section.key === "arabic" || section.key === "source" ? 0 : 44;
+  const labelHeight = section.key === "arabic" || section.key === "source" ? 0 : SHARE_CARD.sectionLabelHeight;
   // drawInkTop positions actual ink at the row top. Arabic marks can extend
   // beyond nominal leading; reserve their real height before the next row.
   const inkHeight = Math.max(
@@ -396,13 +425,13 @@ export function layoutSharePages(
     let heading: ShareFragment["heading"];
     if (item.title?.trim()) {
       const direction = /[\u0600-\u06ff]/u.test(item.title) ? "rtl" : "ltr";
-      ctx.font = `600 40px ${direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
+      ctx.font = `500 36px ${direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
       const lines = wrapShareText(
         item.title,
         (value) => ctx.measureText(shareDisplayDigits(value, item.language ?? "ar")).width,
         geometry.textWidth,
       );
-      heading = { text: item.title, direction, lines, fontSize: 40, lineHeight: 66, height: lines.length * 66 + 16 };
+      heading = { text: item.title, direction, lines, fontSize: 36, lineHeight: 56, height: lines.length * 56 + 16 };
     }
     let measured = getShareSections(item, content).map((section) =>
       section.key === "source"
@@ -443,7 +472,9 @@ export function layoutSharePages(
         Math.max(0, sections.length - 1) * sectionGap +
         (sections.length ? sectionGap : 0) +
         metadataHeight!;
-    const itemCapacity = item.reminder ? shareGeometry(format, true).bottom - geometry.top : capacity;
+    const itemCapacity = item.reminder
+      ? shareGeometry(format, true, single, content.subtitle).bottom - geometry.top
+      : capacity;
     if (single && !item.reminder && height > itemCapacity) {
       const compactMeasured = getShareSections(item, content).map((section) =>
         section.key === "source"
@@ -472,7 +503,9 @@ export function layoutSharePages(
       }
     }
     if (height > itemCapacity) {
-      const partLabelHeight = 66;
+      // Page identity already appears in the shared footer; keep only the
+      // original title and the explicit continued-before/after cues here.
+      const partLabelHeight = 0;
       const overhead = single
         ? textTop +
           SHARE_PILL.bottom +
@@ -491,7 +524,7 @@ export function layoutSharePages(
       let chunk: MeasuredSection[] = [];
       let used = 0;
       for (const section of sections) {
-        const label = section.key === "arabic" ? 0 : 44;
+        const label = section.key === "arabic" ? 0 : SHARE_CARD.sectionLabelHeight;
         let offset = 0;
         const drawing = section.quranRendering?.text ?? section.text;
         const offsets = section.quranRendering?.sourceOffsets;
@@ -502,6 +535,7 @@ export function layoutSharePages(
             drawing.slice(offset),
             (value) => ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en")).width,
             geometry.textWidth - (section.quranText ? 16 : 0),
+            section.quranRendering?.verseEndGlyphs,
           );
           const gap = chunk.length ? sectionGap : 0;
           const count = Math.min(remaining.length, Math.floor((available - used - gap - label) / section.lineHeight));
@@ -537,6 +571,7 @@ export function layoutSharePages(
             drawing.slice(offset, end),
             (value) => ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en")).width,
             geometry.textWidth - (section.quranText ? 16 : 0),
+            section.quranRendering?.verseEndGlyphs,
           );
           const text = section.text.slice(offsets?.[offset] ?? offset, offsets?.[end] ?? end);
           const piece = { ...section, text, lines, height: lines.length * section.lineHeight + label };
@@ -547,18 +582,6 @@ export function layoutSharePages(
       }
       if (chunk.length) chunks.push(chunk);
       chunks.forEach((sections, index) => {
-        const label = t(item.language ?? "ar", "shareStudio.continuation", {
-          current: formatShareNumber(index + 1, item.language),
-          total: formatShareNumber(chunks.length, item.language),
-        });
-        const continuedHeading = {
-          text: [heading?.text, label].filter(Boolean).join("\n"),
-          direction: (item.language === "en" ? "ltr" : "rtl") as "ltr" | "rtl",
-          lines: [...(heading?.lines ?? []), label],
-          fontSize: 40,
-          lineHeight: 66,
-          height: (heading?.height ?? 0) + partLabelHeight,
-        };
         fragments.push({
           item,
           sections,
@@ -569,7 +592,7 @@ export function layoutSharePages(
             sections.reduce((sum, section) => sum + section.height, 0) +
             Math.max(0, sections.length - 1) * sectionGap,
           citation,
-          heading: continuedHeading,
+          heading,
           metadataWidth,
           metadataHeight,
         });

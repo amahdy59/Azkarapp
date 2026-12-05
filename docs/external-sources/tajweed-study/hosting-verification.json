@@ -1,0 +1,812 @@
+{
+  "release": "study-2-8460e95b8f9a12d0",
+  "checkedAt": "2026-12-04T11:37:52.194Z",
+  "verifiedOrigins": ["https://amahdy59.github.io", "https://wa-zaker.com", "https://localhost"],
+  "results": [
+    {
+      "path": "1.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/1.json.gz",
+      "status": "uploaded",
+      "bytes": 1391,
+      "sha256": "8a251e6a95d2dc7a26eda56a8a41fb9997b74932ee2da7880f52199c4ff12647"
+    },
+    {
+      "path": "10.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/10.json.gz",
+      "status": "uploaded",
+      "bytes": 12700,
+      "sha256": "2d97c48a80e06f31fcba270bb512a3239a755d4f4987e63a16c4921c56bafac0"
+    },
+    {
+      "path": "100.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/100.json.gz",
+      "status": "uploaded",
+      "bytes": 1329,
+      "sha256": "045ed580f31329fecccb145fcabe4c0401fa32ed5e5a84be220f9b1e7a247752"
+    },
+    {
+      "path": "101.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/101.json.gz",
+      "status": "uploaded",
+      "bytes": 683,
+      "sha256": "fa835faf717dd9c6ac67e56201d727c46e0ea1fed70d389d8d72e209c81039eb"
+    },
+    {
+      "path": "102.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/102.json.gz",
+      "status": "uploaded",
+      "bytes": 1099,
+      "sha256": "c7bf2c6cdd2e245eee2bb78dea2802783de042091abe82fb6f50a78bf3dc4107"
+    },
+    {
+      "path": "103.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/103.json.gz",
+      "status": "uploaded",
+      "bytes": 477,
+      "sha256": "28b7038152809e372f993e6c36b7df6f8737ed931173acbfc962a45e19db359d"
+    },
+    {
+      "path": "104.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/104.json.gz",
+      "status": "uploaded",
+      "bytes": 1066,
+      "sha256": "c8222a0bf731e87cc0909288c64fddc7365bc8bb2d163408fbef01fca26aedfc"
+    },
+    {
+      "path": "105.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/105.json.gz",
+      "status": "uploaded",
+      "bytes": 981,
+      "sha256": "81c08fe8ad746814ae2cd4402f9e06cd1645e3914600ade7a1dd8e0372ad3f17"
+    },
+    {
+      "path": "106.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/106.json.gz",
+      "status": "uploaded",
+      "bytes": 978,
+      "sha256": "826a14cd2227aba325b50e4464c67835736a78b7126308410aa489c77ebc3b1a"
+    },
+    {
+      "path": "107.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/107.json.gz",
+      "status": "uploaded",
+      "bytes": 939,
+      "sha256": "016f375e1941234fe8b9f1a43276ebafb6bdf9bc9efd74a6fbab8137f2aa0c95"
+    },
+    {
+      "path": "108.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/108.json.gz",
+      "status": "uploaded",
+      "bytes": 647,
+      "sha256": "814d8aaea8fdb094061bc5e86b23f980cfe306787c6b548d5ef3d18591877f60"
+    },
+    {
+      "path": "109.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/109.json.gz",
+      "status": "uploaded",
+      "bytes": 1040,
+      "sha256": "7cfb86893ac2b7cf4005146fe2d7b77bf30a7c56ff61708645c9767ca8489479"
+    },
+    {
+      "path": "11.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/11.json.gz",
+      "status": "uploaded",
+      "bytes": 12196,
+      "sha256": "2aaa9487c1724ba9ca982da2015e21c8e3eb0064db5790d84b6076a8b9cf0758"
+    },
+    {
+      "path": "110.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/110.json.gz",
+      "status": "uploaded",
+      "bytes": 1124,
+      "sha256": "cb81089aa22762ca5ab87fa7f3412e67678e509e2c195887b385d06007340262"
+    },
+    {
+      "path": "111.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/111.json.gz",
+      "status": "uploaded",
+      "bytes": 893,
+      "sha256": "584b05041fc8d20f34f2c96475d662c58b6bf5cb70c3a563804c65de92ee0019"
+    },
+    {
+      "path": "112.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/112.json.gz",
+      "status": "uploaded",
+      "bytes": 893,
+      "sha256": "0fe06ec47df96c8c68d816d9a27aea707275293a259c02175ecb93975adc7d0d"
+    },
+    {
+      "path": "113.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/113.json.gz",
+      "status": "uploaded",
+      "bytes": 1241,
+      "sha256": "eac10f45448487a96e356bbca8eacc0db098d2f0a6d432a61e79fead016b9cae"
+    },
+    {
+      "path": "114.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/114.json.gz",
+      "status": "uploaded",
+      "bytes": 1337,
+      "sha256": "5f8291221ac56ae9b60049e1db5fd5794f47878b90a9de772a843705121237ee"
+    },
+    {
+      "path": "12.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/12.json.gz",
+      "status": "uploaded",
+      "bytes": 10619,
+      "sha256": "d255153f4e723a4ac1a87327d515d3d9f4dc9a2f91c5d57837e5a72c7fe54002"
+    },
+    {
+      "path": "13.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/13.json.gz",
+      "status": "uploaded",
+      "bytes": 7336,
+      "sha256": "36ddaa440162e9fe2a7978ae0297fd4e0f16e30b9615c92999cbd8bc6e08106f"
+    },
+    {
+      "path": "14.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/14.json.gz",
+      "status": "uploaded",
+      "bytes": 7082,
+      "sha256": "d1e01cab269e8737ed1263c2db18ea83ac5453f6409aeb86b914061a9c37318f"
+    },
+    {
+      "path": "15.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/15.json.gz",
+      "status": "uploaded",
+      "bytes": 5429,
+      "sha256": "b88aecc5916ddf0e2edfe98e4ad39f742c227aea8fb11491fdd333733ab9f8da"
+    },
+    {
+      "path": "16.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/16.json.gz",
+      "status": "uploaded",
+      "bytes": 11560,
+      "sha256": "37d798b755e91adfd0f4a39fe20110844db4fb6493c69ca1e5afaa4760e2f4bb"
+    },
+    {
+      "path": "17.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/17.json.gz",
+      "status": "uploaded",
+      "bytes": 8512,
+      "sha256": "541967481246d55420f565135b3672c073be6045b728eeeefd5824aff16eab06"
+    },
+    {
+      "path": "18.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/18.json.gz",
+      "status": "uploaded",
+      "bytes": 9867,
+      "sha256": "c43e5d1c5082717cc01bc9b98895838336761af8cf08d2790d6fee0a8b1dd837"
+    },
+    {
+      "path": "19.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/19.json.gz",
+      "status": "uploaded",
+      "bytes": 7398,
+      "sha256": "973461028d94f650307014899dde0e0bed545967fdaf5cbe4046cc49f0c32c69"
+    },
+    {
+      "path": "2.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/2.json.gz",
+      "status": "uploaded",
+      "bytes": 31518,
+      "sha256": "7d1225ced1b064fbe85ada72752af036fe96f4db0ba48aebc119bf2715f575d8"
+    },
+    {
+      "path": "20.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/20.json.gz",
+      "status": "uploaded",
+      "bytes": 8545,
+      "sha256": "6fb3a45e4df50191250aa2fb067df9ffea1988f0b29b597318ec8cc3364cdd43"
+    },
+    {
+      "path": "21.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/21.json.gz",
+      "status": "uploaded",
+      "bytes": 7816,
+      "sha256": "8f1a4c9fbe52147acd3716a4ee5d2187deaf91b4bcaef99890b73a243a898d13"
+    },
+    {
+      "path": "22.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/22.json.gz",
+      "status": "uploaded",
+      "bytes": 9857,
+      "sha256": "261cc7a5d995347c2b2829c83858d3340e229c3499914f1b814b759d6a42c8a6"
+    },
+    {
+      "path": "23.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/23.json.gz",
+      "status": "uploaded",
+      "bytes": 8950,
+      "sha256": "612d4dff8605e96a10de5610a78fc174a8e5b82a73f9f0e051877bce02d43331"
+    },
+    {
+      "path": "24.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/24.json.gz",
+      "status": "uploaded",
+      "bytes": 8005,
+      "sha256": "8e07c7d823394cbb7b732334105677e04c896cf76dc41e320e8918aa4c77e103"
+    },
+    {
+      "path": "25.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/25.json.gz",
+      "status": "uploaded",
+      "bytes": 5535,
+      "sha256": "3842e389a728a7ea79e603c5e139b449de160c11f8e7a5af824e18e237ab592e"
+    },
+    {
+      "path": "26.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/26.json.gz",
+      "status": "uploaded",
+      "bytes": 10660,
+      "sha256": "56868e92128362cf7fab87fb7317414e08c92a38877c36d0c4d58731165c02c4"
+    },
+    {
+      "path": "27.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/27.json.gz",
+      "status": "uploaded",
+      "bytes": 9313,
+      "sha256": "aa39fc31ed3954f13c8a58073afd21b36964d4622f832be743a89d06440b12f6"
+    },
+    {
+      "path": "28.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/28.json.gz",
+      "status": "uploaded",
+      "bytes": 10189,
+      "sha256": "97f693db2bf2084e5d18c3750e5c3f67fcb390cdcf891140ffad411ea6abb210"
+    },
+    {
+      "path": "29.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/29.json.gz",
+      "status": "uploaded",
+      "bytes": 7281,
+      "sha256": "46e870b3042e1e606828461fb8d1ca7c95657d93b2e1e319dcc59f45d9eb19b4"
+    },
+    {
+      "path": "3.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/3.json.gz",
+      "status": "uploaded",
+      "bytes": 19395,
+      "sha256": "ac46ede7fd0c11c43df3d20b11a4969bb7c191b052aeaabc8c62c61f5babe494"
+    },
+    {
+      "path": "30.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/30.json.gz",
+      "status": "uploaded",
+      "bytes": 6112,
+      "sha256": "00ce9a16ab665088965d7b2d10968d8639364b0eaa61465fa53996a8985b5808"
+    },
+    {
+      "path": "31.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/31.json.gz",
+      "status": "uploaded",
+      "bytes": 5345,
+      "sha256": "83ae6a6294e2c22f0c90f885217037641e1ca4c6f71b099ff99e2ce88abe8851"
+    },
+    {
+      "path": "32.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/32.json.gz",
+      "status": "uploaded",
+      "bytes": 4860,
+      "sha256": "a6555c6cb721453decfde47b0a9e7861022fd9e6a2f9477de573a9f699bc9b61"
+    },
+    {
+      "path": "33.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/33.json.gz",
+      "status": "uploaded",
+      "bytes": 8317,
+      "sha256": "42998c73f7ebbe46964d9a362d2d5acbe8beada39abb2940ec0a2383da21b918"
+    },
+    {
+      "path": "34.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/34.json.gz",
+      "status": "uploaded",
+      "bytes": 5778,
+      "sha256": "747f7c9a9688f73bb16c17096f3d3604403d2b09b3328057ee1cab153e72e149"
+    },
+    {
+      "path": "35.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/35.json.gz",
+      "status": "uploaded",
+      "bytes": 7858,
+      "sha256": "c09a4cc58b078db9ebe53b34251fcb10e4f9407400feb4ebcf4a7deea5279ada"
+    },
+    {
+      "path": "36.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/36.json.gz",
+      "status": "uploaded",
+      "bytes": 6285,
+      "sha256": "9064ac3a08b1187c0ed5df7bedb9e22dd4f6b7771ec5a202cce99fcfd32c35c8"
+    },
+    {
+      "path": "37.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/37.json.gz",
+      "status": "uploaded",
+      "bytes": 8039,
+      "sha256": "c1dde99b2c6f8916890862ed91a63055055ea543bf330289661ecc1f00b9a727"
+    },
+    {
+      "path": "38.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/38.json.gz",
+      "status": "uploaded",
+      "bytes": 6507,
+      "sha256": "e07afe45fb97946ed34f808a130229cdabefe35e109bf1b4d517277190cb68c4"
+    },
+    {
+      "path": "39.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/39.json.gz",
+      "status": "uploaded",
+      "bytes": 9022,
+      "sha256": "5d9925cf8eac3b5e20bf19758ceadbc870f699604042af4005345c8ae33cb101"
+    },
+    {
+      "path": "4.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/4.json.gz",
+      "status": "uploaded",
+      "bytes": 17838,
+      "sha256": "49574edab31e6db81c5931c5fa443a893ebac53f14d1aad9bc5ca9d82fa034fa"
+    },
+    {
+      "path": "40.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/40.json.gz",
+      "status": "uploaded",
+      "bytes": 9865,
+      "sha256": "e861b7319dbea27029de3de5744deac2b851508be793e1725b61e606722c92a6"
+    },
+    {
+      "path": "41.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/41.json.gz",
+      "status": "uploaded",
+      "bytes": 7625,
+      "sha256": "68a9730658d909e7e5153b11765ba4f524a716ee4e37b0a1fee6d0a6a436bd27"
+    },
+    {
+      "path": "42.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/42.json.gz",
+      "status": "uploaded",
+      "bytes": 7444,
+      "sha256": "393c3b3ec031dc5b93c50109e21f5374c3cd793bd1cf59af8c1e67e91b476fb3"
+    },
+    {
+      "path": "43.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/43.json.gz",
+      "status": "uploaded",
+      "bytes": 7483,
+      "sha256": "0523294700b83fcac1a2df95d6a3518463673cb0da8feef84418838c1349f913"
+    },
+    {
+      "path": "44.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/44.json.gz",
+      "status": "uploaded",
+      "bytes": 4331,
+      "sha256": "ccc26c91b6e2118fae143ca80b26343b1efd5c9bfacb32e3ad4f09e4b719b3e3"
+    },
+    {
+      "path": "45.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/45.json.gz",
+      "status": "uploaded",
+      "bytes": 5006,
+      "sha256": "f6ab08e0967b84cc121ff293aa5f793de71dd6c105f56f7a50aad1d01dde18bd"
+    },
+    {
+      "path": "46.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/46.json.gz",
+      "status": "uploaded",
+      "bytes": 4767,
+      "sha256": "5d64ea6575428db71f1f14c7954cf85cee76bd8920c3f281acc9764204ddc92c"
+    },
+    {
+      "path": "47.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/47.json.gz",
+      "status": "uploaded",
+      "bytes": 4502,
+      "sha256": "aee6ff6b7e315a891db79c7526d2836c3b9a3382ec0a27e300b142350c50b83a"
+    },
+    {
+      "path": "48.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/48.json.gz",
+      "status": "uploaded",
+      "bytes": 4788,
+      "sha256": "d98a3c2d506add258cd8b8429b9d0bfde8150b2eace12b42701bd40aa65ccc9d"
+    },
+    {
+      "path": "49.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/49.json.gz",
+      "status": "uploaded",
+      "bytes": 3089,
+      "sha256": "beab6ffec2d72f5de2021f18d7b6a0a337535dff3276538f66d116799b872ad8"
+    },
+    {
+      "path": "5.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/5.json.gz",
+      "status": "uploaded",
+      "bytes": 16180,
+      "sha256": "308718eb0e2203d981cf77583710d4a43464e3b93e080763b43deab9559da04c"
+    },
+    {
+      "path": "50.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/50.json.gz",
+      "status": "uploaded",
+      "bytes": 4163,
+      "sha256": "dee6df6b9ee55a820fc3cb5b277c14ccde78ecf86d47eb644b529fdf5cbea08c"
+    },
+    {
+      "path": "51.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/51.json.gz",
+      "status": "uploaded",
+      "bytes": 4533,
+      "sha256": "14d10175350094c49fa2ab5d49acf3dbf80dd56e45bdf003e15d449260e2d980"
+    },
+    {
+      "path": "52.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/52.json.gz",
+      "status": "uploaded",
+      "bytes": 3972,
+      "sha256": "7379ac85418b1fdffeb9742c3fb3ec3cca869973ea7453ae6668e5e42aad8476"
+    },
+    {
+      "path": "53.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/53.json.gz",
+      "status": "uploaded",
+      "bytes": 4156,
+      "sha256": "6326a36043d30355b792847692f91fa646769ba7688cdae9c220b4473044e5e6"
+    },
+    {
+      "path": "54.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/54.json.gz",
+      "status": "uploaded",
+      "bytes": 3294,
+      "sha256": "5992f9fc7265cf354f790e4f9920ca6900e959f7dec2a6656aa4cf42e0cf7e57"
+    },
+    {
+      "path": "55.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/55.json.gz",
+      "status": "uploaded",
+      "bytes": 3336,
+      "sha256": "d0b66f0baccea11328ad137631dd348c9e889e2f797837e20f2b2770c97823b7"
+    },
+    {
+      "path": "56.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/56.json.gz",
+      "status": "uploaded",
+      "bytes": 4399,
+      "sha256": "e32f112e3231a8016e14c5962bd1175e70967782292bdbf78a3409ea13610939"
+    },
+    {
+      "path": "57.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/57.json.gz",
+      "status": "uploaded",
+      "bytes": 4798,
+      "sha256": "571045339f2af28254b199740dd3fadf738e038d02094de9e68fe588831c5284"
+    },
+    {
+      "path": "58.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/58.json.gz",
+      "status": "uploaded",
+      "bytes": 4455,
+      "sha256": "bb98d97f68895e346fe34c7250de5c51143e9336f7934876d07ac36c161f139b"
+    },
+    {
+      "path": "59.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/59.json.gz",
+      "status": "uploaded",
+      "bytes": 4475,
+      "sha256": "487b8ec861aeb86dbd42f817b690aee03b6c291ca81c2bbd22070d178770596b"
+    },
+    {
+      "path": "6.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/6.json.gz",
+      "status": "uploaded",
+      "bytes": 17256,
+      "sha256": "31263c432671a344115c15cceb2733ceae0a35846823184abf33c5dd0266cf11"
+    },
+    {
+      "path": "60.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/60.json.gz",
+      "status": "uploaded",
+      "bytes": 3405,
+      "sha256": "10cd7ed69fec0f012dda44f36fd9d3377063e394214131827493088d142455d9"
+    },
+    {
+      "path": "61.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/61.json.gz",
+      "status": "uploaded",
+      "bytes": 2730,
+      "sha256": "470e71ea2d0778456fc2aadc860e9a7d04e53c47da06fddd25cd0708d74204cb"
+    },
+    {
+      "path": "62.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/62.json.gz",
+      "status": "uploaded",
+      "bytes": 2572,
+      "sha256": "c98ecda6f309211c09d7b24d5bea8d9104d31b1cefbbd380a01012df87bf5e2b"
+    },
+    {
+      "path": "63.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/63.json.gz",
+      "status": "uploaded",
+      "bytes": 2403,
+      "sha256": "5fb96146e573971ef6c8c0e0647e44dee71c5c8c2c53b6145d734d50ecac9216"
+    },
+    {
+      "path": "64.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/64.json.gz",
+      "status": "uploaded",
+      "bytes": 3052,
+      "sha256": "05f362a70a3bfad6c9c8ec1e98ae5007748394b1cc631dda0b89d18dd34720fd"
+    },
+    {
+      "path": "65.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/65.json.gz",
+      "status": "uploaded",
+      "bytes": 3541,
+      "sha256": "9649e532f298d48510bd89a4108cc7c3f31dee4304ce5bd4d0912a90be1ff8f1"
+    },
+    {
+      "path": "66.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/66.json.gz",
+      "status": "uploaded",
+      "bytes": 3336,
+      "sha256": "31d19d2f210f7de64b05c8b6f3de75b8c97aafe74d2a1a7d82e7dc46e6041298"
+    },
+    {
+      "path": "67.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/67.json.gz",
+      "status": "uploaded",
+      "bytes": 3958,
+      "sha256": "dbdad512f6a3b07fcd272fdf9e532c21ef2125167654d6023b10be4a6789b25d"
+    },
+    {
+      "path": "68.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/68.json.gz",
+      "status": "uploaded",
+      "bytes": 4262,
+      "sha256": "4c6b2db5338a6f4bfb412108d05d9b8dfe173c7d7806b716faf973d2f27e9e82"
+    },
+    {
+      "path": "69.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/69.json.gz",
+      "status": "uploaded",
+      "bytes": 3174,
+      "sha256": "a08acb312f852d558bd537d6ece302d8c92e1f24be89160ff3c386d33b1c622b"
+    },
+    {
+      "path": "7.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/7.json.gz",
+      "status": "uploaded",
+      "bytes": 17737,
+      "sha256": "e644d61cb60c5886539f9ea619b967945602d3cfceeb3e514bca44992f173040"
+    },
+    {
+      "path": "70.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/70.json.gz",
+      "status": "uploaded",
+      "bytes": 2877,
+      "sha256": "d090d0e80740d882fef032264d22cee017793dfb008394a8578f65022742d323"
+    },
+    {
+      "path": "71.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/71.json.gz",
+      "status": "uploaded",
+      "bytes": 2708,
+      "sha256": "acc46f674b37f573a49d246eee01bb0057fe78ed07918076cbd2d26a259e350f"
+    },
+    {
+      "path": "72.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/72.json.gz",
+      "status": "uploaded",
+      "bytes": 3570,
+      "sha256": "17cb2501e0589987ca3bdaad6890343bbc0332c095b9f030e4bef6d2fc306ac1"
+    },
+    {
+      "path": "73.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/73.json.gz",
+      "status": "uploaded",
+      "bytes": 1666,
+      "sha256": "5be6dd0d447e14e0bb33293823a2dad9aef7efa71db1eeac079819b61b30f323"
+    },
+    {
+      "path": "74.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/74.json.gz",
+      "status": "uploaded",
+      "bytes": 3720,
+      "sha256": "994c8bfc886adb25dd8aa69448c29681ed182914592cf6d64ba8e8354d567ed4"
+    },
+    {
+      "path": "75.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/75.json.gz",
+      "status": "uploaded",
+      "bytes": 2414,
+      "sha256": "1ee9e02dba212f7b38579d0223649339677d9945c4939af5edcdf17cfb978c0a"
+    },
+    {
+      "path": "76.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/76.json.gz",
+      "status": "uploaded",
+      "bytes": 3330,
+      "sha256": "7b250e450339f75b78ca10f95c32cef784faac64cbf20f4e9651307d628f4089"
+    },
+    {
+      "path": "77.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/77.json.gz",
+      "status": "uploaded",
+      "bytes": 2563,
+      "sha256": "687b6e73dbbf4e2a0bcd6d92b7991b7cc563e129500908e7bc29d9ec062dc171"
+    },
+    {
+      "path": "78.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/78.json.gz",
+      "status": "uploaded",
+      "bytes": 2591,
+      "sha256": "2376e08c46f15b6b219e419f08cb2164ef7432849460cf79bf27c933576053b8"
+    },
+    {
+      "path": "79.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/79.json.gz",
+      "status": "uploaded",
+      "bytes": 3434,
+      "sha256": "1a99cce8d65568a61e20bd3478dc0881ec24a20bfa21b8a05b3f4f86d8acae33"
+    },
+    {
+      "path": "8.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/8.json.gz",
+      "status": "uploaded",
+      "bytes": 7730,
+      "sha256": "ed90f6ee8e6fe77175b5f6c3fba6fb5c627d79b0e2586231c71831ac7c0c3143"
+    },
+    {
+      "path": "80.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/80.json.gz",
+      "status": "uploaded",
+      "bytes": 2908,
+      "sha256": "f6360ae3efa435b1715196d8ca22df80a643903de9cc3aa56ca7eaa1bd6d32af"
+    },
+    {
+      "path": "81.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/81.json.gz",
+      "status": "uploaded",
+      "bytes": 2050,
+      "sha256": "9e3c83994cf00cce74020a80584d4378ca72713464e9b1a4aac2b266fc3f1304"
+    },
+    {
+      "path": "82.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/82.json.gz",
+      "status": "uploaded",
+      "bytes": 1582,
+      "sha256": "b2324400938f525743466ff21fccef0006bdb741800f83941a798b609ab91610"
+    },
+    {
+      "path": "83.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/83.json.gz",
+      "status": "uploaded",
+      "bytes": 2816,
+      "sha256": "688960c73e0582370be1ce36c22483539b2661223926189c18a00554154b4136"
+    },
+    {
+      "path": "84.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/84.json.gz",
+      "status": "uploaded",
+      "bytes": 2563,
+      "sha256": "a324ae0a4002a59864be221155febb75e63aa6a5b67fba54b7230293aa021578"
+    },
+    {
+      "path": "85.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/85.json.gz",
+      "status": "uploaded",
+      "bytes": 2364,
+      "sha256": "a65daf9a17d775d44ee993958bec6f7057cc36afb02451eaa07f40371c73c1b4"
+    },
+    {
+      "path": "86.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/86.json.gz",
+      "status": "uploaded",
+      "bytes": 1839,
+      "sha256": "ed708272c4f7e4e1e96a8189a933a4d1e6fc54219ec354541d0109fba33dab7e"
+    },
+    {
+      "path": "87.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/87.json.gz",
+      "status": "uploaded",
+      "bytes": 1817,
+      "sha256": "4bd0788a9f4d3e29eeb846c52e9e51d310ede87e10cbbfa9503cf2c3483b170a"
+    },
+    {
+      "path": "88.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/88.json.gz",
+      "status": "uploaded",
+      "bytes": 1802,
+      "sha256": "5c68dcfeaca8d1310f9808a627dae0d9a83b034930d9bfceea3b45c8de8e24a4"
+    },
+    {
+      "path": "89.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/89.json.gz",
+      "status": "uploaded",
+      "bytes": 2124,
+      "sha256": "7f5c22fee13910fc00dd6462c7375366f3540ae4e67975b89c1f9a7db562fc6c"
+    },
+    {
+      "path": "9.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/9.json.gz",
+      "status": "uploaded",
+      "bytes": 13943,
+      "sha256": "9064cfeca431b7baf3a91a6545635e746580a803f2b30f9a2e7f04586e9e9dde"
+    },
+    {
+      "path": "90.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/90.json.gz",
+      "status": "uploaded",
+      "bytes": 1303,
+      "sha256": "3c8ee707f8109dba526846a43c9d30abfb43f1e9ed7b0395bd59d58827cdefd4"
+    },
+    {
+      "path": "91.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/91.json.gz",
+      "status": "uploaded",
+      "bytes": 1685,
+      "sha256": "c2d6221ff0775ffcac9c179d9431504c054c568213c892df1cbe4b536516986e"
+    },
+    {
+      "path": "92.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/92.json.gz",
+      "status": "uploaded",
+      "bytes": 1555,
+      "sha256": "488fe7916c0e5a59ef76dbd9cf4d8de099ea0c5f338e7476339a0f582b54eb91"
+    },
+    {
+      "path": "93.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/93.json.gz",
+      "status": "uploaded",
+      "bytes": 1103,
+      "sha256": "634eb6039eb90d1f659e4bb7a0e7e05cdb276c307a47521750e67d50cd26eb4c"
+    },
+    {
+      "path": "94.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/94.json.gz",
+      "status": "uploaded",
+      "bytes": 972,
+      "sha256": "9246156775a10d92a92feade81f7388395fd8ea505560140338b8df4ac41ffb4"
+    },
+    {
+      "path": "95.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/95.json.gz",
+      "status": "uploaded",
+      "bytes": 1164,
+      "sha256": "2cb2480fa10e98d1c8dd30c47fa0e9a9520d680bd614e8af6ae2cb2ecf4d25b0"
+    },
+    {
+      "path": "96.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/96.json.gz",
+      "status": "uploaded",
+      "bytes": 2174,
+      "sha256": "a5f8df03db7171546c88e3626c2884a0c711fb8e82e40b87deebc8b5420be1bc"
+    },
+    {
+      "path": "97.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/97.json.gz",
+      "status": "uploaded",
+      "bytes": 1015,
+      "sha256": "8222b375858c13f9cddf8ea0933139fc4f52440843cd01ea7991b460b2413993"
+    },
+    {
+      "path": "98.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/98.json.gz",
+      "status": "uploaded",
+      "bytes": 1910,
+      "sha256": "6b80b797319c3bb13f1c9729f3fad420e05dbeb41296d5a23635a6fb9e4d6ae8"
+    },
+    {
+      "path": "99.json.gz",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/99.json.gz",
+      "status": "uploaded",
+      "bytes": 834,
+      "sha256": "8fd1c7e6d680eb2e2c027e2a26cee8e288e3520cef76f3bec55e222ac9783316"
+    },
+    {
+      "path": "manifest.json",
+      "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/study-2-8460e95b8f9a12d0/manifest.json",
+      "status": "uploaded",
+      "bytes": 22317,
+      "sha256": "eebd307aebb86de7720845efa1e86c16589cd34e516a88a29b406f4c3f1e46fb"
+    }
+  ]
+}

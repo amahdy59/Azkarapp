@@ -5,6 +5,11 @@ import { readFileSync } from "node:fs";
 test.use({ serviceWorkers: "block" });
 
 test.beforeEach(async ({ page }) => {
+  // WebKit can miss a cache seeded on the preceding document. Keep the real
+  // font response deterministic too, without changing the app's font loader.
+  await page.route("https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p295.woff2", (route) =>
+    route.fulfill({ contentType: "font/woff2", body: readFileSync("e2e/fixtures/fonts/p295.woff2") }),
+  );
   // Seed the real offline cache before app startup. Cold-font fallback is
   // covered separately; this suite inspects the canonical page's meaning card.
   await page.route("**/__meaning-font-setup", (route) =>
@@ -21,6 +26,51 @@ test.beforeEach(async ({ page }) => {
     },
     [...readFileSync("public/fonts/qcf-v2/2026-10-11/p42.woff2")],
   );
+  await page.evaluate(
+    async (bytes) => {
+      const cache = await caches.open("azkar-qcf-fonts-v1");
+      await cache.put(
+        "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p295.woff2",
+        new Response(new Uint8Array(bytes), { headers: { "Content-Type": "font/woff2" } }),
+      );
+    },
+    [...readFileSync("e2e/fixtures/fonts/p295.woff2")],
+  );
+});
+
+test("compact meaning preserves the pictured Kahf word's canonical tashkeel @cross-browser", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({
+        profile: { isGuest: true },
+        settings: {
+          language: "ar",
+          themeMode: "light",
+          mushafTheme: "light",
+          mushafLayout: "single",
+          reduceMotion: true,
+        },
+      }),
+    );
+  });
+  await page.goto("/#/quran/295");
+  await expect(page.locator('[data-mushaf-rendering="qcf-v2"]')).toBeVisible();
+  await page.getByTestId("mushaf-difficult-words-switch").click();
+  const canonical = "تَّقْرِضُهُمْ";
+  const word = page.locator('.mushaf-paper [role="button"][aria-pressed]').filter({ hasText: canonical });
+  await word.click();
+  const card = page.getByTestId("quran-word-popover");
+  await expect(card.locator(".quran-word-popover-word")).toHaveText(canonical);
+  await expect(card.locator(".quran-word-popover-explanation")).toHaveText("تَتْرُكُهم وتتجاوَزُهم.");
+  const box = (await card.boundingBox())!;
+  expect(box.width).toBeLessThan(224);
+  expect(box.height).toBeLessThanOrEqual(80);
+  await page.screenshot({ path: info.outputPath("kahf-compact-meaning.png") });
+  await page.keyboard.press("Escape");
+  await expect(word).toBeFocused();
 });
 
 const scenarios = [
@@ -121,7 +171,20 @@ for (const scenario of scenarios) {
         definitionWeight: getComputedStyle(explanation).fontWeight,
         gap: parseFloat(getComputedStyle(node.querySelector(".quran-word-popover-content")!).marginTop),
         rootSize: parseFloat(getComputedStyle(document.documentElement).fontSize),
+        paddingStart: parseFloat(getComputedStyle(node).paddingInlineStart),
+        paddingEnd: parseFloat(getComputedStyle(node).paddingInlineEnd),
         explanationSize: parseFloat(getComputedStyle(explanation).fontSize),
+        wordSize: parseFloat(getComputedStyle(word).fontSize),
+        wordLeading: parseFloat(getComputedStyle(word).lineHeight),
+        explanationLeading: parseFloat(getComputedStyle(explanation).lineHeight),
+        width: box.width,
+        fullWidthBody:
+          Math.abs(
+            explanationBox.width -
+              (node.clientWidth -
+                parseFloat(getComputedStyle(node).paddingLeft) -
+                parseFloat(getComputedStyle(node).paddingRight)),
+          ) <= 1,
         opaque: /^(?:rgb|color)\([^/]+\)$/.test(getComputedStyle(node).backgroundColor),
       };
     });
@@ -133,14 +196,21 @@ for (const scenario of scenarios) {
       closeHit: true,
       target: true,
       opaque: true,
+      fullWidthBody: true,
       wordWeight: "700",
       definitionWeight: "400",
     });
     expect(geometry.font.split(",")[0]).toContain(expectedFamily);
-    expect(geometry.gap).toBeCloseTo(geometry.rootSize * 0.25, 1);
+    expect(geometry.gap).toBe(0);
+    expect(geometry.paddingStart).toBeCloseTo(14 * scenario.scale, 1);
+    expect(geometry.paddingEnd).toBeCloseTo(6 * scenario.scale, 1);
     expect(geometry.wordFont).toBe(geometry.font);
     await expect(card.locator(".quran-word-popover-ayah")).toHaveCSS("font-family", geometry.font);
-    expect(geometry.explanationSize).toBeGreaterThanOrEqual(20 * scenario.scale);
+    expect(geometry.explanationSize).toBeCloseTo(16 * scenario.scale, 1);
+    expect(geometry.wordSize).toBeCloseTo(18 * scenario.scale, 1);
+    expect(geometry.wordLeading).toBeCloseTo(18 * scenario.scale * 1.6, 1);
+    expect(geometry.explanationLeading).toBeCloseTo(16 * scenario.scale * 1.5, 1);
+    expect(geometry.width).toBeLessThanOrEqual(288 * scenario.scale + 1);
     expect((await new AxeBuilder({ page }).include('[data-testid="quran-word-popover"]').analyze()).violations).toEqual(
       [],
     );

@@ -91,7 +91,7 @@ test("actual touch scrolling of overflowing devotional text never increments the
 }) => {
   test.skip(browserName !== "chromium", "CDP sends physical touch input");
   const items = getAzkarForMode("morning", "complete");
-  const longest = items.reduce((best, z, i) => (z.arabicText.length > items[best].arabicText.length ? i : best), 0);
+  const longest = items.reduce((best, z, i) => (z.arabicText.length > items[best]!.arabicText.length ? i : best), 0);
   await page.setViewportSize({ width: 320, height: 700 });
   await page.addInitScript(() => {
     localStorage.setItem("azkarapp.onboarding-complete.v1", "true");

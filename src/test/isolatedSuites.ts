@@ -11,6 +11,7 @@
  * fails until the suite is listed here.
  */
 export const ISOLATED_SUITES = [
+  "src/app/hooks/useTajweedMaintenance.test.tsx",
   "src/app/learning/readerArtworkPart2.test.ts",
   "src/app/hooks/useReaderImage.test.tsx",
   "src/app/components/WorshipLessonScene.test.tsx",

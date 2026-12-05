@@ -1,0 +1,363 @@
+{
+  "version": "1.0",
+  "licenseNote": "Original vector ornaments created for this request; no fonts, third-party logos or Quran text included.",
+  "themes": {
+    "midnight": {
+      "colors": {
+        "bg": "#0B182A",
+        "gold": "#E3C47E",
+        "muted": "#759FA0",
+        "leaf": "#467C7D",
+        "near": "#132D47",
+        "far": "#37536C",
+        "glow": "#E7B879",
+        "ink": "#2A4258"
+      },
+      "assets": {
+        "crescent-star": {
+          "svg": "midnight/svg/crescent-star.svg",
+          "png": "midnight/png/crescent-star.png",
+          "viewBox": [0, 0, 192, 192],
+          "pngSize": [384, 384],
+          "usage": "Small header accent; keep actual app logo separate."
+        },
+        "rosette": {
+          "svg": "midnight/svg/rosette.svg",
+          "png": "midnight/png/rosette.png",
+          "viewBox": [0, 0, 160, 160],
+          "pngSize": [320, 320],
+          "usage": "Geometric central ornament or divider emblem."
+        },
+        "ornamental-divider": {
+          "svg": "midnight/svg/ornamental-divider.svg",
+          "png": "midnight/png/ornamental-divider.png",
+          "viewBox": [0, 0, 960, 80],
+          "pngSize": [960, 80],
+          "usage": "Divider between header and verse or between content sections."
+        },
+        "minimal-divider": {
+          "svg": "midnight/svg/minimal-divider.svg",
+          "png": "midnight/png/minimal-divider.png",
+          "viewBox": [0, 0, 960, 24],
+          "pngSize": [960, 24],
+          "usage": "Subtle section divider."
+        },
+        "geometric-pattern-tile": {
+          "svg": "midnight/svg/geometric-pattern-tile.svg",
+          "png": "midnight/png/geometric-pattern-tile.png",
+          "viewBox": [0, 0, 240, 240],
+          "pngSize": [480, 480],
+          "usage": "Seamless repeat tile; apply at 5\u201310% opacity behind empty space only."
+        },
+        "geometric-corner": {
+          "svg": "midnight/svg/geometric-corner.svg",
+          "png": "midnight/png/geometric-corner.png",
+          "viewBox": [0, 0, 360, 360],
+          "pngSize": [720, 720],
+          "usage": "Top-left corner; mirror or rotate for remaining corners."
+        },
+        "pointed-arch-frame": {
+          "svg": "midnight/svg/pointed-arch-frame.svg",
+          "png": "midnight/png/pointed-arch-frame.png",
+          "viewBox": [0, 0, 1000, 1180],
+          "pngSize": [1000, 1180],
+          "usage": "Open-bottom architectural frame for the hero verse section; place outside text bounds."
+        },
+        "ornamental-content-frame": {
+          "svg": "midnight/svg/ornamental-content-frame.svg",
+          "png": "midnight/png/ornamental-content-frame.png",
+          "viewBox": [0, 0, 1000, 710],
+          "pngSize": [1000, 710],
+          "usage": "Optional closed verse frame. Preserve aspect ratio; use CSS for variable-height long text."
+        },
+        "botanical-sprig": {
+          "svg": "midnight/svg/botanical-sprig.svg",
+          "png": "midnight/png/botanical-sprig.png",
+          "viewBox": [0, 0, 380, 330],
+          "pngSize": [760, 660],
+          "usage": "Botanical corner accent; mirror for opposite corner; avoid behind text."
+        },
+        "mosque-silhouette": {
+          "svg": "midnight/svg/mosque-silhouette.svg",
+          "png": "midnight/png/mosque-silhouette.png",
+          "viewBox": [0, 0, 1080, 320],
+          "pngSize": [1080, 320],
+          "usage": "Single mosque silhouette with transparent surrounding area; place near bottom."
+        },
+        "layered-hills": {
+          "svg": "midnight/svg/layered-hills.svg",
+          "png": "midnight/png/layered-hills.png",
+          "viewBox": [0, 0, 1080, 320],
+          "pngSize": [1080, 320],
+          "usage": "Wide bottom landscape layer. Combine with mosque or sun, or use alone."
+        },
+        "sun-glow": {
+          "svg": "midnight/svg/sun-glow.svg",
+          "png": "midnight/png/sun-glow.png",
+          "viewBox": [0, 0, 1080, 350],
+          "pngSize": [1080, 350],
+          "usage": "Optional warm dawn glow, behind hills; crop using the card container."
+        },
+        "hanging-lantern": {
+          "svg": "midnight/svg/hanging-lantern.svg",
+          "png": "midnight/png/hanging-lantern.png",
+          "viewBox": [0, 0, 200, 320],
+          "pngSize": [400, 640],
+          "usage": "Occasional decorative accent; do not pair with multiple busy elements."
+        },
+        "footer-outline": {
+          "svg": "midnight/svg/footer-outline.svg",
+          "png": "midnight/png/footer-outline.png",
+          "viewBox": [0, 0, 960, 156],
+          "pngSize": [960, 156],
+          "usage": "Optional CTA border. Actual QR and text must be generated separately."
+        },
+        "starfield": {
+          "svg": "midnight/svg/starfield.svg",
+          "png": "midnight/png/starfield.png",
+          "viewBox": [0, 0, 1080, 160],
+          "pngSize": [1080, 160],
+          "usage": "Sparse decorative stars for empty header space only."
+        }
+      }
+    },
+    "ivory": {
+      "colors": {
+        "bg": "#F7F3EA",
+        "gold": "#896329",
+        "muted": "#BCA57D",
+        "leaf": "#71856F",
+        "near": "#A58B61",
+        "far": "#D6C6A5",
+        "glow": "#D1A765",
+        "ink": "#806743"
+      },
+      "assets": {
+        "crescent-star": {
+          "svg": "ivory/svg/crescent-star.svg",
+          "png": "ivory/png/crescent-star.png",
+          "viewBox": [0, 0, 192, 192],
+          "pngSize": [384, 384],
+          "usage": "Small header accent; keep actual app logo separate."
+        },
+        "rosette": {
+          "svg": "ivory/svg/rosette.svg",
+          "png": "ivory/png/rosette.png",
+          "viewBox": [0, 0, 160, 160],
+          "pngSize": [320, 320],
+          "usage": "Geometric central ornament or divider emblem."
+        },
+        "ornamental-divider": {
+          "svg": "ivory/svg/ornamental-divider.svg",
+          "png": "ivory/png/ornamental-divider.png",
+          "viewBox": [0, 0, 960, 80],
+          "pngSize": [960, 80],
+          "usage": "Divider between header and verse or between content sections."
+        },
+        "minimal-divider": {
+          "svg": "ivory/svg/minimal-divider.svg",
+          "png": "ivory/png/minimal-divider.png",
+          "viewBox": [0, 0, 960, 24],
+          "pngSize": [960, 24],
+          "usage": "Subtle section divider."
+        },
+        "geometric-pattern-tile": {
+          "svg": "ivory/svg/geometric-pattern-tile.svg",
+          "png": "ivory/png/geometric-pattern-tile.png",
+          "viewBox": [0, 0, 240, 240],
+          "pngSize": [480, 480],
+          "usage": "Seamless repeat tile; apply at 5\u201310% opacity behind empty space only."
+        },
+        "geometric-corner": {
+          "svg": "ivory/svg/geometric-corner.svg",
+          "png": "ivory/png/geometric-corner.png",
+          "viewBox": [0, 0, 360, 360],
+          "pngSize": [720, 720],
+          "usage": "Top-left corner; mirror or rotate for remaining corners."
+        },
+        "pointed-arch-frame": {
+          "svg": "ivory/svg/pointed-arch-frame.svg",
+          "png": "ivory/png/pointed-arch-frame.png",
+          "viewBox": [0, 0, 1000, 1180],
+          "pngSize": [1000, 1180],
+          "usage": "Open-bottom architectural frame for the hero verse section; place outside text bounds."
+        },
+        "ornamental-content-frame": {
+          "svg": "ivory/svg/ornamental-content-frame.svg",
+          "png": "ivory/png/ornamental-content-frame.png",
+          "viewBox": [0, 0, 1000, 710],
+          "pngSize": [1000, 710],
+          "usage": "Optional closed verse frame. Preserve aspect ratio; use CSS for variable-height long text."
+        },
+        "botanical-sprig": {
+          "svg": "ivory/svg/botanical-sprig.svg",
+          "png": "ivory/png/botanical-sprig.png",
+          "viewBox": [0, 0, 380, 330],
+          "pngSize": [760, 660],
+          "usage": "Botanical corner accent; mirror for opposite corner; avoid behind text."
+        },
+        "mosque-silhouette": {
+          "svg": "ivory/svg/mosque-silhouette.svg",
+          "png": "ivory/png/mosque-silhouette.png",
+          "viewBox": [0, 0, 1080, 320],
+          "pngSize": [1080, 320],
+          "usage": "Single mosque silhouette with transparent surrounding area; place near bottom."
+        },
+        "layered-hills": {
+          "svg": "ivory/svg/layered-hills.svg",
+          "png": "ivory/png/layered-hills.png",
+          "viewBox": [0, 0, 1080, 320],
+          "pngSize": [1080, 320],
+          "usage": "Wide bottom landscape layer. Combine with mosque or sun, or use alone."
+        },
+        "sun-glow": {
+          "svg": "ivory/svg/sun-glow.svg",
+          "png": "ivory/png/sun-glow.png",
+          "viewBox": [0, 0, 1080, 350],
+          "pngSize": [1080, 350],
+          "usage": "Optional warm dawn glow, behind hills; crop using the card container."
+        },
+        "hanging-lantern": {
+          "svg": "ivory/svg/hanging-lantern.svg",
+          "png": "ivory/png/hanging-lantern.png",
+          "viewBox": [0, 0, 200, 320],
+          "pngSize": [400, 640],
+          "usage": "Occasional decorative accent; do not pair with multiple busy elements."
+        },
+        "footer-outline": {
+          "svg": "ivory/svg/footer-outline.svg",
+          "png": "ivory/png/footer-outline.png",
+          "viewBox": [0, 0, 960, 156],
+          "pngSize": [960, 156],
+          "usage": "Optional CTA border. Actual QR and text must be generated separately."
+        },
+        "starfield": {
+          "svg": "ivory/svg/starfield.svg",
+          "png": "ivory/png/starfield.png",
+          "viewBox": [0, 0, 1080, 160],
+          "pngSize": [1080, 160],
+          "usage": "Sparse decorative stars for empty header space only."
+        }
+      }
+    },
+    "emerald": {
+      "colors": {
+        "bg": "#102D2A",
+        "gold": "#E3C47E",
+        "muted": "#77A18C",
+        "leaf": "#4E8D73",
+        "near": "#173F37",
+        "far": "#386458",
+        "glow": "#E4BC78",
+        "ink": "#31584D"
+      },
+      "assets": {
+        "crescent-star": {
+          "svg": "emerald/svg/crescent-star.svg",
+          "png": "emerald/png/crescent-star.png",
+          "viewBox": [0, 0, 192, 192],
+          "pngSize": [384, 384],
+          "usage": "Small header accent; keep actual app logo separate."
+        },
+        "rosette": {
+          "svg": "emerald/svg/rosette.svg",
+          "png": "emerald/png/rosette.png",
+          "viewBox": [0, 0, 160, 160],
+          "pngSize": [320, 320],
+          "usage": "Geometric central ornament or divider emblem."
+        },
+        "ornamental-divider": {
+          "svg": "emerald/svg/ornamental-divider.svg",
+          "png": "emerald/png/ornamental-divider.png",
+          "viewBox": [0, 0, 960, 80],
+          "pngSize": [960, 80],
+          "usage": "Divider between header and verse or between content sections."
+        },
+        "minimal-divider": {
+          "svg": "emerald/svg/minimal-divider.svg",
+          "png": "emerald/png/minimal-divider.png",
+          "viewBox": [0, 0, 960, 24],
+          "pngSize": [960, 24],
+          "usage": "Subtle section divider."
+        },
+        "geometric-pattern-tile": {
+          "svg": "emerald/svg/geometric-pattern-tile.svg",
+          "png": "emerald/png/geometric-pattern-tile.png",
+          "viewBox": [0, 0, 240, 240],
+          "pngSize": [480, 480],
+          "usage": "Seamless repeat tile; apply at 5\u201310% opacity behind empty space only."
+        },
+        "geometric-corner": {
+          "svg": "emerald/svg/geometric-corner.svg",
+          "png": "emerald/png/geometric-corner.png",
+          "viewBox": [0, 0, 360, 360],
+          "pngSize": [720, 720],
+          "usage": "Top-left corner; mirror or rotate for remaining corners."
+        },
+        "pointed-arch-frame": {
+          "svg": "emerald/svg/pointed-arch-frame.svg",
+          "png": "emerald/png/pointed-arch-frame.png",
+          "viewBox": [0, 0, 1000, 1180],
+          "pngSize": [1000, 1180],
+          "usage": "Open-bottom architectural frame for the hero verse section; place outside text bounds."
+        },
+        "ornamental-content-frame": {
+          "svg": "emerald/svg/ornamental-content-frame.svg",
+          "png": "emerald/png/ornamental-content-frame.png",
+          "viewBox": [0, 0, 1000, 710],
+          "pngSize": [1000, 710],
+          "usage": "Optional closed verse frame. Preserve aspect ratio; use CSS for variable-height long text."
+        },
+        "botanical-sprig": {
+          "svg": "emerald/svg/botanical-sprig.svg",
+          "png": "emerald/png/botanical-sprig.png",
+          "viewBox": [0, 0, 380, 330],
+          "pngSize": [760, 660],
+          "usage": "Botanical corner accent; mirror for opposite corner; avoid behind text."
+        },
+        "mosque-silhouette": {
+          "svg": "emerald/svg/mosque-silhouette.svg",
+          "png": "emerald/png/mosque-silhouette.png",
+          "viewBox": [0, 0, 1080, 320],
+          "pngSize": [1080, 320],
+          "usage": "Single mosque silhouette with transparent surrounding area; place near bottom."
+        },
+        "layered-hills": {
+          "svg": "emerald/svg/layered-hills.svg",
+          "png": "emerald/png/layered-hills.png",
+          "viewBox": [0, 0, 1080, 320],
+          "pngSize": [1080, 320],
+          "usage": "Wide bottom landscape layer. Combine with mosque or sun, or use alone."
+        },
+        "sun-glow": {
+          "svg": "emerald/svg/sun-glow.svg",
+          "png": "emerald/png/sun-glow.png",
+          "viewBox": [0, 0, 1080, 350],
+          "pngSize": [1080, 350],
+          "usage": "Optional warm dawn glow, behind hills; crop using the card container."
+        },
+        "hanging-lantern": {
+          "svg": "emerald/svg/hanging-lantern.svg",
+          "png": "emerald/png/hanging-lantern.png",
+          "viewBox": [0, 0, 200, 320],
+          "pngSize": [400, 640],
+          "usage": "Occasional decorative accent; do not pair with multiple busy elements."
+        },
+        "footer-outline": {
+          "svg": "emerald/svg/footer-outline.svg",
+          "png": "emerald/png/footer-outline.png",
+          "viewBox": [0, 0, 960, 156],
+          "pngSize": [960, 156],
+          "usage": "Optional CTA border. Actual QR and text must be generated separately."
+        },
+        "starfield": {
+          "svg": "emerald/svg/starfield.svg",
+          "png": "emerald/png/starfield.png",
+          "viewBox": [0, 0, 1080, 160],
+          "pngSize": [1080, 160],
+          "usage": "Sparse decorative stars for empty header space only."
+        }
+      }
+    }
+  }
+}

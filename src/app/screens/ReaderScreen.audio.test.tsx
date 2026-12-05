@@ -352,7 +352,7 @@ describe("ReaderScreen audio identity", () => {
     expect(within(headerActions).queryByRole("button", { name: "Benefit" })).not.toBeInTheDocument();
     expect(within(headerActions).getByRole("button", { name: "Reader options" })).toBeInTheDocument();
     expect(screen.getByTestId("reader-benefit-dock-button")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Share this zikr" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Share zikr or collection" })).toBeVisible();
     for (const name of ["Save zikr", "Counter sound"]) {
       expect(screen.queryByRole("button", { name })).toBeNull();
     }

@@ -1,0 +1,567 @@
+{
+  "source": "pinned.json.gz",
+  "patches": [
+    {
+      "kind": "replace",
+      "verse": "35:10",
+      "word": "يَمۡكُرُونَ ٱلسَّيِّـَٔاتِ",
+      "before": "أي: يَمْكُرُونَ المكَراتِ السَّيِّئاتِ، وهي مَذْكُورةٌ في قوله تعالى:",
+      "after": "أي: يَمْكُرُونَ المكَراتِ السَّيِّئاتِ، وهي مَذْكُورةٌ في قوله تعالى: ﴿وَإِذۡ يَمۡكُرُ بِكَ ٱلَّذِينَ كَفَرُواْ لِيُثۡبِتُوكَ أَوۡ يَقۡتُلُوكَ أَوۡ يُخۡرِجُوكَ﴾ [الأنفال: 30].",
+      "reason": "Restore the complete original explanation, including its Quranic quotation."
+    },
+    {
+      "kind": "replace",
+      "verse": "40:6",
+      "word": "كَلِمَتُ رَبِّكَ",
+      "before": "كَلِمَةُ العذابِ وهي قولُه تَعالى:",
+      "after": "كَلِمَةُ العذابِ وهي قولُه تَعالى: ﴿لَأَمۡلَأَنَّ جَهَنَّمَ مِنكَ وَمِمَّن تَبِعَكَ مِنۡهُمۡ أَجۡمَعِينَ﴾ [صٓ: 85].",
+      "reason": "Restore the complete original explanation, including its Quranic quotation."
+    },
+    {
+      "kind": "replace",
+      "verse": "46:28",
+      "word": "قُرۡبَانًا",
+      "before": "لِأَجْلِ التَّقَرُّبِ بِهِم إلى اللهِ، وهو مُعْتَرِضٌ بَيْنَ:",
+      "after": "لِأَجْلِ التَّقَرُّبِ بِهِم إلى اللهِ، وهو مُعْتَرِضٌ بَيْنَ: ﴿ٱتَّخَذُواْ﴾ ومَفْعُولِهِ: ﴿ءَالِهَةَۢ﴾.",
+      "reason": "Restore the complete original explanation, including its Quranic quotation."
+    },
+    {
+      "kind": "replace",
+      "verse": "53:18",
+      "word": "ءَايَٰتِ رَبِّهِ",
+      "before": "دَلَائلِ عَظَمةِ اللهِ. (20،19)",
+      "after": "دَلَائلِ عَظَمةِ اللهِ.",
+      "reason": "Remove an ayah-range label incorrectly appended by extraction."
+    },
+    {
+      "kind": "replace",
+      "verse": "73:18",
+      "word": "ٱلسَّمَآءُ مُنفَطِرُۢ بِهِۦ",
+      "before": "السَّماءُ مُتَصَدِّعَةٌ في ذَلِكَ اليَوْمِ؛ لِشِدَّةِ هَوْلِهِ. وقيل:",
+      "after": "السَّماءُ مُتَصَدِّعَةٌ في ذَلِكَ اليَوْمِ؛ لِشِدَّةِ هَوْلِهِ. وقيل: ﴿بِهِۦ﴾: أي: باللهِ، وهو نَظِيرُ قَوْلِهِ تَعَالى: ﴿وَيَوۡمَ تَشَقَّقُ ٱلسَّمَآءُ بِٱلۡغَمَٰمِ﴾ [الفرقان: 25].",
+      "reason": "Restore the complete original explanation, including its Quranic quotation."
+    },
+    {
+      "kind": "replace",
+      "verse": "87:18",
+      "word": "هَٰذَا",
+      "before": "ما ذُكِرَ مِن قولِه تعالى:",
+      "after": "ما ذُكِرَ مِن قولِه تعالى: ﴿قَدۡ أَفۡلَحَ مَن تَزَكَّىٰ﴾ إِلى تَمامِ أَرْبَعِ آياتٍ.",
+      "reason": "Restore the complete original explanation, including its Quranic quotation."
+    },
+    {
+      "kind": "move",
+      "verse": "30:49",
+      "target": "30:50",
+      "word": "بَعۡدَ مَوۡتِهَآ",
+      "before": "بَعْدَ جَدْبِها وجَفافِها.",
+      "reason": "Align the original gloss with its exact canonical phrase in 30:50."
+    },
+    {
+      "kind": "move",
+      "verse": "53:18",
+      "target": "53:19",
+      "word": "ٱللَّٰتَ وَٱلۡعُزَّىٰ ۞ وَمَنَوٰةَ",
+      "before": "هي أصْنَامٌ اتَّخَذَها العَربُ آلِهَةً.",
+      "reason": "Align the original gloss with its exact canonical ayah; cross-ayah source phrase begins at 53:19."
+    },
+    {
+      "kind": "move",
+      "verse": "53:18",
+      "target": "53:20",
+      "word": "ٱلثَّالِثَةَ ٱلۡأُخۡرَىٰٓ",
+      "before": "صِفَتا تأكيدٍ لمناةٍ.",
+      "reason": "Align the original gloss with its exact canonical phrase in 53:20."
+    },
+    {
+      "kind": "remove",
+      "verse": "73:18",
+      "word": "بِهِۦ",
+      "before": "أي: باللهِ، وهو نَظِيرُ قَوْلِهِ تَعَالى:",
+      "reason": "This is a cited alternative inside the restored complete explanation, not a separate truncated gloss."
+    },
+    {
+      "kind": "add",
+      "verse": "2:170",
+      "word": "أَوَلَوۡ كَانَ ءَابَآؤُهُمۡ لَا يَعۡقِلُونَ",
+      "after": "أي: يَتَّبِعُونهم؟",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "2:262",
+      "word": "أَذٗى",
+      "after": "التطاولَ على المُعْطَى.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "2:275",
+      "word": "لَا يَقُومُونَ",
+      "after": "أي: في الآخرةِ حينَ يُبْعَثُون مِنْ قُبورِهم.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "6:105",
+      "word": "وَلِيَقُولُواْ دَرَسۡتَ",
+      "after": "أي: لتقومَ الحُجَّةُ عليهم، وليقولوا: تَعَلَّمْتَ من أهلِ الكتابِ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "16:94",
+      "word": "فَتَزِلَّ قَدَمُۢ",
+      "after": "فتنحَرِفَ أقدامُكم عن محَجَّةِ الحقِّ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "19:12",
+      "word": "ٱلۡكِتَٰبَ",
+      "after": "أي: التَّوْرَاةَ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "19:61",
+      "word": "جَنَّٰتِ عَدۡنٍ",
+      "after": "جناتِ خُلْدٍ وإقامَةٍ دَائِمةٍ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "22:65",
+      "word": "سَخَّرَ",
+      "after": "ذَلَّلَ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "23:93",
+      "word": "مَا يُوعَدُونَ",
+      "after": "أي: مِنَ العَذَابِ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "25:53",
+      "word": "وَحِجۡرٗا مَّحۡجُورٗا",
+      "after": "أي: مانِعاً حَصِيناً.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "26:7",
+      "word": "زَوۡجٖ كَرِيمٍ",
+      "after": "صِنْفٍ حَسَنٍ كَثِيرِ النَّفْعِ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "27:44",
+      "word": "مُمَرَّدٞ",
+      "after": "أمْلَسُ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "39:50",
+      "word": "فَمَآ أَغۡنَىٰ عَنۡهُم",
+      "after": "ما دَفَعَ عَنْهُمُ العَذَابَ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "42:1",
+      "word": "حمٓ عٓسٓقٓ",
+      "after": "سَبَقَ الكَلامُ عَلَى الحُرُوفِ المُقَطَّعةِ في أوَّلِ سُورَةِ البَقَرةِ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "52:29",
+      "word": "بِنِعۡمَتِ رَبِّكَ",
+      "after": "بمَنِّهِ وَلُطْفِهِ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "add",
+      "verse": "57:20",
+      "word": "مَتَٰعُ ٱلۡغُرُورِ",
+      "after": "تَمتُّعٌ يَنْخَدِعُ بِهِ أَهْلُهُ.",
+      "reason": "Restore an original source gloss omitted by the previous punctuation/ayah-range parser."
+    },
+    {
+      "kind": "rekey",
+      "verse": "11:13",
+      "word": "ٱفۡتَرَىٰهُ",
+      "before": "أتى به مِنْ عندِ نفسِه.",
+      "afterWord": "افْتَرَاهُ",
+      "reason": "Use exact canonical spelling for this verified orthographic lookup gap; definition unchanged."
+    },
+    {
+      "kind": "rekey",
+      "verse": "17:7",
+      "word": "لِيَسُـُٔواْ وُجُوهَكُمۡ",
+      "before": "ليجعَلُوا آثارَ الإهانةِ والمَذَلَّةِ باديةً فيها.",
+      "afterWord": "لِيَسُـۥٓـُٔوا۟ وُجُوهَكُمْ",
+      "reason": "Use exact canonical spelling for this verified orthographic lookup gap; definition unchanged."
+    },
+    {
+      "kind": "replace",
+      "verse": "3:70",
+      "word": "لِمَ تَكۡفُرُونَ بِـَٔايَٰتِ ٱللَّهِ",
+      "before": "لِمََ تَجْحَدُون بآياتِ اللهِ التي أنزلها على رُسُلهِ في كُتُبِكم؟",
+      "after": "لِمَ تَجْحَدُون بآياتِ اللهِ التي أنزلها على رُسُلهِ في كُتُبِكم؟",
+      "reason": "Remove an accidentally duplicated identical diacritic; base letters and the remaining mark are unchanged."
+    },
+    {
+      "kind": "replace",
+      "verse": "16:112",
+      "word": "رَغَدٗا",
+      "before": "واسعاً كثيراً، أو هنيئاًً سهلاً.",
+      "after": "واسعاً كثيراً، أو هنيئاً سهلاً.",
+      "reason": "Remove an accidentally duplicated identical diacritic; base letters and the remaining mark are unchanged."
+    },
+    {
+      "kind": "replace",
+      "verse": "75:28",
+      "word": "وَظَنَّ",
+      "before": "وََأَيقَنَ المُحْتَضِرُ.",
+      "after": "وَأَيقَنَ المُحْتَضِرُ.",
+      "reason": "Remove an accidentally duplicated identical diacritic; base letters and the remaining mark are unchanged."
+    },
+    {
+      "kind": "replace",
+      "verse": "109:3",
+      "word": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+      "before": "وما أنتُم عابِدُونَ في المسْتَقْبَلِ ما أَعْبُدُ مِنْ إلهٍٍ واحدٍ، هُوَ اللهُ رَبُّ العالَمينَ المُسْتَحِقُّ وَحْدَهُ لِلعِبادةِ.",
+      "after": "وما أنتُم عابِدُونَ في المسْتَقْبَلِ ما أَعْبُدُ مِنْ إلهٍ واحدٍ، هُوَ اللهُ رَبُّ العالَمينَ المُسْتَحِقُّ وَحْدَهُ لِلعِبادةِ.",
+      "reason": "Remove an accidentally duplicated identical diacritic; base letters and the remaining mark are unchanged."
+    },
+    {
+      "kind": "replace",
+      "verse": "2:258",
+      "word": "أَنۡ ءَاتَىٰهُ ٱللَّهُ ٱلۡمُلۡكَ",
+      "before": "لِأنْ أعطاه الُملْكَ فتَجَبَّر.",
+      "after": "لِأنْ أعطاه المُلْكَ فتَجَبَّر.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 43,
+      "tokenBefore": "الُملْكَ",
+      "tokenAfter": "المُلْكَ"
+    },
+    {
+      "kind": "replace",
+      "verse": "19:31",
+      "word": "مَا دُمۡتُ حَيّٗا",
+      "before": "ما بَقِيِتُ حَيّاً.",
+      "after": "ما بَقِيتُ حَيّاً.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 307,
+      "tokenBefore": "بَقِيِتُ",
+      "tokenAfter": "بَقِيتُ"
+    },
+    {
+      "kind": "replace",
+      "verse": "21:28",
+      "word": "وَمَا خَلۡفَهُمۡ",
+      "before": "وما هم عامِلُونَ في الُمسْتَقْبَل.",
+      "after": "وما هم عامِلُونَ في المُسْتَقْبَل.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 324,
+      "tokenBefore": "الُمسْتَقْبَل.",
+      "tokenAfter": "المُسْتَقْبَل."
+    },
+    {
+      "kind": "replace",
+      "verse": "21:74",
+      "word": "ٱلۡخَبَٰٓئِثَ",
+      "before": "هي أفعالُهم الُمنْكَرَةُ من إتيانِهم الرِّجالَ، وقَطْعِ السبيلِ وغيرِ ذلك.",
+      "after": "هي أفعالُهم المُنْكَرَةُ من إتيانِهم الرِّجالَ، وقَطْعِ السبيلِ وغيرِ ذلك.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 328,
+      "tokenBefore": "الُمنْكَرَةُ",
+      "tokenAfter": "المُنْكَرَةُ"
+    },
+    {
+      "kind": "replace",
+      "verse": "22:28",
+      "word": "عَلَىٰ مَا رَزَقَهُم مِّنۢ بَهِيمَةِ ٱلۡأَنۡعَٰمِ",
+      "before": "أي: على ذَبْحِ ما رَزَقَهُم مِن بهِيَمَةِ الأنعامِ، وهي: الإبِلُ، والَبَقرُ، والغَنَمُ.",
+      "after": "أي: على ذَبْحِ ما رَزَقَهُم مِن بهِيمَةِ الأنعامِ، وهي: الإبِلُ، والبَقرُ، والغَنَمُ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation. Remove the misplaced fatha on the long ya in بهيمة too; printed page 335.",
+      "printedPage": 335,
+      "tokenBefore": "والَبَقرُ،",
+      "tokenAfter": "والبَقرُ،"
+    },
+    {
+      "kind": "replace",
+      "verse": "24:35",
+      "word": "كَمِشۡكَوٰةٖ",
+      "before": "الِمشْكاةُ: الكَوَّة في الحائِطِ غيرُ النَّافِذَةِ.",
+      "after": "المِشْكاةُ: الكَوَّة في الحائِطِ غيرُ النَّافِذَةِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 354,
+      "tokenBefore": "الِمشْكاةُ:",
+      "tokenAfter": "المِشْكاةُ:"
+    },
+    {
+      "kind": "replace",
+      "verse": "29:31",
+      "word": "رُسُلُنَآ",
+      "before": "أي: مِنَ الَملاَئِكَةِ.",
+      "after": "أي: مِنَ المَلَائِكَةِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 400,
+      "tokenBefore": "الَملاَئِكَةِ.",
+      "tokenAfter": "المَلَائِكَةِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "32:21",
+      "word": "ٱلۡعَذَابِ ٱلۡأَدۡنَىٰ",
+      "before": "وهو ما يُصِيبُهُم في الدُّنيا مِنَ البَلاءِ والِمحَنِ.",
+      "after": "وهو ما يُصِيبُهُم في الدُّنيا مِنَ البَلاءِ والمِحَنِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 417,
+      "tokenBefore": "والِمحَنِ.",
+      "tokenAfter": "والمِحَنِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "36:18",
+      "word": "لَنَرۡجُمَنَّكُمۡ",
+      "before": "لَنَقْتُلَنَّكُم رَمْياً بالِحجارَةِ.",
+      "after": "لَنَقْتُلَنَّكُم رَمْياً بالحِجارَةِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 441,
+      "tokenBefore": "بالِحجارَةِ.",
+      "tokenAfter": "بالحِجارَةِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "38:75",
+      "word": "أَمۡ كُنتَ مِنَ ٱلۡعَالِينَ",
+      "before": "أم كُنْتَ مِنَ الُمتَكَبِّرِينَ عَلى رَبِّكَ مِن قَبْلُ.",
+      "after": "أم كُنْتَ مِنَ المُتَكَبِّرِينَ عَلى رَبِّكَ مِن قَبْلُ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 457,
+      "tokenBefore": "الُمتَكَبِّرِينَ",
+      "tokenAfter": "المُتَكَبِّرِينَ"
+    },
+    {
+      "kind": "replace",
+      "verse": "51:48",
+      "word": "ٱلۡمَٰهِدُونَ",
+      "before": "المُوطِّئُونَ الَمُهَيِّئُونَ.",
+      "after": "المُوطِّئُونَ المُهَيِّئُونَ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 522,
+      "tokenBefore": "الَمُهَيِّئُونَ.",
+      "tokenAfter": "المُهَيِّئُونَ."
+    },
+    {
+      "kind": "replace",
+      "verse": "62:6",
+      "word": "هَادُوٓاْ",
+      "before": "تَمَسَّكُوا بالِملَّةِ اليهُودِيَّةِ.",
+      "after": "تَمَسَّكُوا بالمِلَّةِ اليهُودِيَّةِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 553,
+      "tokenBefore": "بالِملَّةِ",
+      "tokenAfter": "بالمِلَّةِ"
+    },
+    {
+      "kind": "replace",
+      "verse": "62:11",
+      "word": "قَآئِمٗا",
+      "before": "أي: عَلَى الِمنْبَرِ.",
+      "after": "أي: عَلَى المِنْبَرِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 554,
+      "tokenBefore": "الِمنْبَرِ.",
+      "tokenAfter": "المِنْبَرِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "72:7",
+      "word": "ظَنُّواْ كَمَا ظَنَنتُمۡ",
+      "before": "حَسِبُوا كما حَسِبْتُم يا مَعْشرَ الِجنِّ.",
+      "after": "حَسِبُوا كما حَسِبْتُم يا مَعْشرَ الجِنِّ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 572,
+      "tokenBefore": "الِجنِّ.",
+      "tokenAfter": "الجِنِّ."
+    },
+    {
+      "kind": "replace",
+      "verse": "72:16",
+      "word": "وَأَلَّوِ ٱسۡتَقَٰمُواْ عَلَى ٱلطَّرِيقَةِ",
+      "before": "لَو سارَ الكُفَّارُ مِنَ الإِنْسِ والِجنِّ على طَرِيقَةِ الإِسْلامِ.",
+      "after": "لَو سارَ الكُفَّارُ مِنَ الإِنْسِ والجِنِّ على طَرِيقَةِ الإِسْلامِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 573,
+      "tokenBefore": "والِجنِّ",
+      "tokenAfter": "والجِنِّ"
+    },
+    {
+      "kind": "replace",
+      "verse": "72:27",
+      "word": "يَسۡلُكُ مِنۢ بَيۡنِ يَدَيۡهِ وَمِنۡ خَلۡفِهِۦ رَصَدٗا",
+      "before": "يُرْسِلُ مِنْ أمامِ الرَّسُولِ ومِنْ خَلْفِهِ ملائِكَةً يحفَظُونَهُ مِنَ الِجنِّ؛ لِئلَّا يَسْتَرِقُوهُ وَيَهْمِسُوا بِهِ إلى الكَهَنَةِ.",
+      "after": "يُرْسِلُ مِنْ أمامِ الرَّسُولِ ومِنْ خَلْفِهِ ملائِكَةً يحفَظُونَهُ مِنَ الجِنِّ؛ لِئلَّا يَسْتَرِقُوهُ وَيَهْمِسُوا بِهِ إلى الكَهَنَةِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 573,
+      "tokenBefore": "الِجنِّ؛",
+      "tokenAfter": "الجِنِّ؛"
+    },
+    {
+      "kind": "replace",
+      "verse": "82:9",
+      "word": "بِٱلدِّينِ",
+      "before": "بِيومِ الِحسابِ.",
+      "after": "بِيومِ الحِسابِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 587,
+      "tokenBefore": "الِحسابِ.",
+      "tokenAfter": "الحِسابِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "83:1",
+      "word": "لِلۡمُطَفِّفِينَ",
+      "before": "وَهُمُ الَّذِينَ يَبْخَسُونَ المِكْيالَ والِميزانَ.",
+      "after": "وَهُمُ الَّذِينَ يَبْخَسُونَ المِكْيالَ والمِيزانَ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 587,
+      "tokenBefore": "والِميزانَ.",
+      "tokenAfter": "والمِيزانَ."
+    },
+    {
+      "kind": "replace",
+      "verse": "83:3",
+      "word": "يُخۡسِرُونَ",
+      "before": "يَنْقُصُونَ في المِكيالِ والِميزانِ.",
+      "after": "يَنْقُصُونَ في المِكيالِ والمِيزانِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 587,
+      "tokenBefore": "والِميزانِ.",
+      "tokenAfter": "والمِيزانِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "89:19",
+      "word": "ٱلتُّرَاثَ",
+      "before": "حُقُوقَ الآخرِينَ في الِميراثِ.",
+      "after": "حُقُوقَ الآخرِينَ في المِيراثِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 593,
+      "tokenBefore": "الِميراثِ.",
+      "tokenAfter": "المِيراثِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "94:7",
+      "word": "فَٱنصَبۡ",
+      "before": "فَجِدَّ في الِعبادةِ.",
+      "after": "فَجِدَّ في العِبادةِ.",
+      "reason": "Repair misplaced vowel in this explicitly reviewed word; base letters and explanation meaning unchanged. Compared with the printed publisher edition; this is an editorial mark repair, not a new interpretation.",
+      "printedPage": 597,
+      "tokenBefore": "الِعبادةِ.",
+      "tokenAfter": "العِبادةِ."
+    },
+    {
+      "kind": "replace",
+      "verse": "2:60",
+      "word": "ٱسۡتَسۡقَىٰ",
+      "before": "سألَ اللهَ أنَ يَسْقِيَ قومَه.",
+      "after": "سألَ اللهَ أنْ يَسْقِيَ قومَه.",
+      "reason": "Repair misplaced vowel or shadda in this explicitly reviewed function word; base wording unchanged. Confirmed against the publisher second-edition page.",
+      "printedPage": 9,
+      "secondEditionPdfPage": 30,
+      "tokenBefore": "أنَ",
+      "tokenAfter": "أنْ"
+    },
+    {
+      "kind": "replace",
+      "verse": "5:44",
+      "word": "وَٱلرَّبَّٰنِيُّونَ",
+      "before": "والعُلَماءُ الحُكَماءُ الذِّين يُرَبُّون النّاس أَحْسَن تَرْبية.",
+      "after": "والعُلَماءُ الحُكَماءُ الَّذِين يُرَبُّون النّاس أَحْسَن تَرْبية.",
+      "reason": "Repair misplaced vowel or shadda in this explicitly reviewed function word; base wording unchanged. Confirmed against the publisher second-edition page.",
+      "printedPage": 115,
+      "secondEditionPdfPage": 136,
+      "tokenBefore": "الذِّين",
+      "tokenAfter": "الَّذِين"
+    },
+    {
+      "kind": "replace",
+      "verse": "96:19",
+      "word": "كَلَّا",
+      "before": "لَيس الأمرُ على ما يَظُنُّ. إنُّه لَن يَنالَكَ -أيُّها الرَّسُولُ- بِسُوءٍ.",
+      "after": "لَيس الأمرُ على ما يَظُنُّ. إنَّه لَن يَنالَكَ -أيُّها الرَّسُولُ- بِسُوءٍ.",
+      "reason": "Repair misplaced vowel or shadda in this explicitly reviewed function word; base wording unchanged. Confirmed against the publisher second-edition page.",
+      "printedPage": 598,
+      "secondEditionPdfPage": 619,
+      "tokenBefore": "إنُّه",
+      "tokenAfter": "إنَّه"
+    },
+    {
+      "kind": "replace",
+      "verse": "24:11",
+      "word": "تَوَلَّىٰ كِبۡرَهُۥ",
+      "before": "تَحَمَّلَ مُعْظَمَ الإِفْكِ، وهو عبدُ اللهِ بنُ أُبيِّ بنِ سَلُولٍ كبيرُ المنافِقِيِنَ.",
+      "after": "تَحَمَّلَ مُعْظَمَ الإِفْكِ، وهو عبدُ اللهِ بنُ أُبيِّ بنِ سَلُولٍ كبيرُ المنافِقِينَ.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 351."
+    },
+    {
+      "kind": "replace",
+      "verse": "40:21",
+      "word": "وَءَاثَارٗا فِي ٱلۡأَرۡضِ",
+      "before": "وَأبْقَى آثَارَاً مِنْهُم في الأَرْضِ يُسْتَدَلُّ بِها عَلَى قُوَّتِهِم.",
+      "after": "وَأبْقَى آثَاراً مِنْهُم في الأَرْضِ يُسْتَدَلُّ بِها عَلَى قُوَّتِهِم.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 469."
+    },
+    {
+      "kind": "replace",
+      "verse": "42:48",
+      "word": "سَيِّئَةُۢ",
+      "before": "مُصِيَبةٌ تَسُوءُهُم في أجْسَادِهِم، أَوْ نُفُوسِهِم.",
+      "after": "مُصِيبَةٌ تَسُوءُهُم في أجْسَادِهِم، أَوْ نُفُوسِهِم.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 488."
+    },
+    {
+      "kind": "replace",
+      "verse": "44:23",
+      "word": "فَأَسۡرِ",
+      "before": "اجْعَلْهُم يَسِيُرونَ لَيلاً.",
+      "after": "اجْعَلْهُم يَسِيرُونَ لَيلاً.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 497."
+    },
+    {
+      "kind": "replace",
+      "verse": "58:11",
+      "word": "دَرَجَٰتٖ",
+      "before": "مَراتِبَ رَفِيَعةً في دِينِهِم.",
+      "after": "مَراتِبَ رَفِيعَةً في دِينِهِم.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 543."
+    },
+    {
+      "kind": "replace",
+      "verse": "59:10",
+      "word": "غِلّٗا",
+      "before": "حَسَداً وحِقْدَاً.",
+      "after": "حَسَداً وحِقْداً.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 547."
+    },
+    {
+      "kind": "replace",
+      "verse": "80:40",
+      "word": "وَوُجُوهٞ",
+      "before": "وُوُجُوُه أَهْلِ الجَحيمِ.",
+      "after": "وَوُجُوه أَهْلِ الجَحيمِ.",
+      "reason": "Repair misplaced vowel on a long-vowel letter or its adjacent consonant; retain base wording, corroborated by publisher printed page 585."
+    }
+  ]
+}

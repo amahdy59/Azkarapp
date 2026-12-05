@@ -14,7 +14,7 @@ import {
   verifyEmailOtp,
 } from "../../lib/auth";
 import { isSupabaseConfigured } from "../../lib/supabase";
-import { clearPrivateAppData, clearPrivateStoredAppData } from "../state";
+import { clearPrivateAppData, clearPrivateStoredAppData, normalizeAppState } from "../state";
 import { t } from "../i18n";
 import { reportError } from "../../lib/observability";
 
@@ -53,12 +53,11 @@ export function getSafeAuthErrorMessage(error: unknown, language: AppLanguage, f
 }
 
 export function hasPrivateProgress(state: AppStateSnapshot) {
-  return (
-    state.sessions.length > 0 ||
-    (state.zikrHistory?.length ?? 0) > 0 ||
-    state.dailyCompletions.length > 0 ||
-    state.savedZikrIds.length > 0 ||
-    Object.values(state.completed).some((items) => items.length > 0)
+  const normalized = normalizeAppState(state);
+  const cleared = clearPrivateAppData(normalized);
+  // Keep consent aligned with the private-data boundary as progress fields grow.
+  return (Object.keys(cleared) as (keyof AppStateSnapshot)[]).some(
+    (key) => key !== "profile" && JSON.stringify(normalized[key]) !== JSON.stringify(cleared[key]),
   );
 }
 

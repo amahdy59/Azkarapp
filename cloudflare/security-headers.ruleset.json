@@ -1,0 +1,22 @@
+{
+  "name": "Azkarapp response security headers",
+  "kind": "zone",
+  "phase": "http_response_headers_transform",
+  "rules": [
+    {
+      "ref": "azkarapp_response_security_headers",
+      "description": "Protect the application document without changing its meta CSP or cache rules",
+      "enabled": true,
+      "expression": "http.host in {\"wa-zaker.com\" \"www.wa-zaker.com\"}",
+      "action": "rewrite",
+      "action_parameters": {
+        "headers": {
+          "content-security-policy": { "operation": "set", "value": "frame-ancestors 'none'" },
+          "x-frame-options": { "operation": "set", "value": "DENY" },
+          "x-content-type-options": { "operation": "set", "value": "nosniff" },
+          "referrer-policy": { "operation": "set", "value": "strict-origin-when-cross-origin" }
+        }
+      }
+    }
+  ]
+}

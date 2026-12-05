@@ -108,7 +108,7 @@ test("Arabic search matches undiacritized typing against vocalized content", asy
   // Compare on a normalized key: asserting the exact vocalized string is
   // brittle because diacritics can differ by Unicode byte sequence.
   const matched = await results.evaluate((el) =>
-    el.innerText
+    (el as HTMLElement).innerText
       .normalize("NFC")
       .replace(/[ً-ْٰـ]/g, "")
       .includes("باسمك اللهم"),

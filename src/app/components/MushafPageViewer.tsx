@@ -1,4 +1,5 @@
 import { retainQcfFonts } from "../content/qcfMushaf";
+import { useAyahActivation } from "../hooks/useAyahActivation";
 import "../../styles/theme/wordPopover.css";
 import { QURAN_TEXT_STYLE, getQuranReadingSize } from "../quranTypography";
 import { AyahMarker } from "./AyahMarker";
@@ -30,6 +31,7 @@ import { MushafBismillahArt } from "./MushafBismillahArt";
 import { SURAH_PLACEMENTS } from "../content/mushafSurahPlacements";
 import { QuranReadingZoom } from "./QuranReadingZoom";
 import { readingWordsFromMushaf } from "./quranReadingPortions";
+import "./mushaf-tajweed.css";
 
 export interface MushafWordToken {
   verseKey: string;
@@ -37,6 +39,11 @@ export interface MushafWordToken {
   isEnd: number;
   text: string;
   qcfCode?: string;
+  /** Optional source-matched V4 presentation; never inferred from V2 glyphs. */
+  qcfFont?: string;
+  qcfInkHeight?: number;
+  qcfPalette?: string;
+  qcfFilter?: string;
   /** Required when an excerpt spans multiple page-specific fonts. */
   pageNumber?: number;
 }
@@ -199,12 +206,14 @@ const MushafTextLine = memo(function MushafTextLine({
   onActiveWordChange: (word: ActiveWord | null) => void;
   onAyahAction?: (verseKey: string) => void;
 }) {
+  const activation = useAyahActivation(readOnly ? undefined : onAyahAction);
   return (
     // The slot deliberately does not clip: the fitter already guarantees the
     // line fits the page width, and Arabic diacritics reach into the space
     // between lines exactly as they do in print.
     <div
       data-mushaf-line=""
+      {...activation}
       className={`flex h-full w-full min-w-0 items-center justify-center ${readOnly ? "relative" : ""}`}
     >
       {/* QCF glyph advances preserve printed spacing; the canvas never stretches word gaps. */}
@@ -241,6 +250,7 @@ const MushafTextLine = memo(function MushafTextLine({
               <button
                 key={key}
                 type="button"
+                data-ayah-key={w.verseKey}
                 className="inline-block shrink-0 select-none rounded-full border-0 bg-transparent p-0 [font:inherit] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                 aria-current={highlightedVerseKey === w.verseKey ? "true" : undefined}
                 data-current-ayah-marker={highlightedVerseKey === w.verseKey ? "true" : undefined}
@@ -249,23 +259,8 @@ const MushafTextLine = memo(function MushafTextLine({
                   ayah: formatNumerals(w.verseKey.split(":")[1] || w.text, language),
                 })}
                 onClick={(event) => {
-                  event.currentTarget.focus();
-                  // Pointer/mouse/touch clicks are ignored to prevent unintentional opening
-                  // while scrolling or reading. Readers can hold-press (long press) any word
-                  // or the marker to open actions. Keyboard Enter/Space (detail === 0) is preserved.
-                  if (event.detail === 0) {
-                    onAyahAction?.(w.verseKey);
-                  }
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onAyahAction?.(w.verseKey);
-                  }
-                }}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  e.currentTarget.focus();
+                  event.stopPropagation();
+                  event.currentTarget.focus({ preventScroll: true });
                   onAyahAction?.(w.verseKey);
                 }}
               >
@@ -281,7 +276,7 @@ const MushafTextLine = memo(function MushafTextLine({
           const wordContent =
             useQcfGlyphs && w.qcfCode ? (
               <>
-                <span aria-hidden="true" className="select-none">
+                <span aria-hidden="true" className="select-none" style={{ filter: w.qcfFilter }}>
                   {w.qcfCode}
                 </span>
                 <span className="sr-only">{w.text}</span>
@@ -296,6 +291,7 @@ const MushafTextLine = memo(function MushafTextLine({
             return (
               <span
                 key={key}
+                data-ayah-key={w.verseKey}
                 role="button"
                 tabIndex={0}
                 data-word-active={isOpen ? "true" : undefined}
@@ -319,10 +315,6 @@ const MushafTextLine = memo(function MushafTextLine({
                         : { verseKey: w.verseKey, wordPosition: w.position, meaning, anchor: e.currentTarget },
                     );
                   }
-                }}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  onAyahAction?.(w.verseKey);
                 }}
                 className={`relative inline shrink-0 cursor-pointer appearance-none rounded-sm border-0 p-0 underline underline-offset-4 transition-colors [font:inherit] hover:bg-primary/10 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                   isOpen ? "bg-primary/15 text-foreground" : "text-foreground"
@@ -353,16 +345,13 @@ const MushafTextLine = memo(function MushafTextLine({
           return (
             <span
               key={key}
+              data-ayah-key={w.verseKey}
               data-playback-verse={isVerseActive ? w.verseKey : undefined}
               data-listening-verse={readOnly ? w.verseKey : undefined}
               data-playback-word={isWordHighlighted ? "true" : undefined}
               data-listening-word={isWordHighlighted ? "" : undefined}
               className="shrink-0 rounded-sm"
               aria-hidden={!showWordMeanings}
-              onContextMenu={(e) => {
-                e.preventDefault();
-                onAyahAction?.(w.verseKey);
-              }}
             >
               {wordContent}
             </span>
@@ -430,7 +419,7 @@ export function resolveInkAllowance(useQcfGlyphs: boolean, textScale: MushafText
   return Math.min(base * TEXT_SCALE_FACTOR[textScale], MAX_INK_ALLOWANCE);
 }
 
-function useLineFitter(dependencyKey: string, inkAllowance: number) {
+function useLineFitter(dependencyKey: string, inkAllowance: number, minimumFit = 0.6) {
   const canvasRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
@@ -533,7 +522,7 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
       const baseAvailable = available / magnification;
       const verticalScale = baseLineHeight > 0 ? (baseSlotHeight * inkAllowance) / baseLineHeight : 1;
       const measure = Math.min(baseWidest * verticalScale, baseAvailable);
-      const scale = Math.min(Math.max(baseWidest > 0 ? measure / baseWidest : 1, 0.6), 2.4);
+      const scale = Math.min(Math.max(baseWidest > 0 ? measure / baseWidest : 1, minimumFit), 2.4);
 
       // Single write pass: apply calculated scale and transforms
       page.style.setProperty("--mushaf-measure", `${Math.round(measure * magnification)}px`);
@@ -603,7 +592,7 @@ function useLineFitter(dependencyKey: string, inkAllowance: number) {
       observer.disconnect();
       document.fonts?.removeEventListener("loadingdone", schedule);
     };
-  }, [dependencyKey, inkAllowance]);
+  }, [dependencyKey, inkAllowance, minimumFit]);
 
   return canvasRef;
 }
@@ -868,6 +857,9 @@ function MushafPageCanvas({
   onlySurah?: number;
 }) {
   const isFloating = isFloatingLayout ?? false;
+  const sourceWord = lines.flat().find((word) => word.qcfFont);
+  const pageFont = sourceWord?.qcfFont ?? `qcf-v2-page-${pageNumber}`;
+  const sourceLineHeight = sourceWord?.qcfInkHeight ? sourceWord.qcfInkHeight + 0.08 : undefined;
   const showPageFurnitureHead = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const showPageFurnitureFoot = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const [activeWord, setActiveWord] = useState<ActiveWord | null>(null);
@@ -887,7 +879,7 @@ function MushafPageCanvas({
     for (const words of lines) {
       for (const word of words) {
         if (word.isEnd) continue;
-        const meaning = getQuranWordMeaningEntry(word.verseKey, word.text);
+        const meaning = getQuranWordMeaningEntry(word.verseKey, word.text, word.position);
         if (meaning) found.set(`${word.verseKey}:${word.position}`, meaning);
       }
     }
@@ -912,8 +904,9 @@ function MushafPageCanvas({
   const canvasRef = useLineFitter(
     // Retain the normal-page fit across enlargement. Restarting the fitter
     // measures its previously fitted frame and cancels part of the zoom.
-    `${pageNumber}:${useQcfGlyphs}:${lines.length}:${textScale}`,
+    `${pageNumber}:${useQcfGlyphs}:${pageFont}:${lines.length}:${textScale}`,
     resolveInkAllowance(useQcfGlyphs, textScale),
+    sourceWord ? 0.1 : 0.6,
   );
 
   /* Each page names itself, so a spread is not two anonymous columns under one
@@ -946,6 +939,12 @@ function MushafPageCanvas({
       style={{ containerType: "size", ...listeningGeometry }}
       data-mushaf-rendering={useQcfGlyphs ? "qcf-v2" : "unicode-fallback"}
       data-mushaf-page={pageNumber}
+      data-qcf-edition={sourceWord ? "v4-tajweed" : undefined}
+      tabIndex={readOnly ? undefined : -1}
+      role={readOnly ? undefined : "group"}
+      aria-label={
+        readOnly ? undefined : t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })
+      }
     >
       {isOpening ? (
         <div
@@ -972,13 +971,15 @@ function MushafPageCanvas({
               className="grid h-[60%] min-h-0 w-full self-center my-auto"
               style={{
                 gridTemplateRows: "repeat(8, minmax(0, 1fr))",
-                fontFamily: useQcfGlyphs ? `qcf-v2-page-${pageNumber}, var(--font-mushaf)` : "var(--font-mushaf)",
+                fontFamily: useQcfGlyphs ? `${pageFont}, var(--font-mushaf)` : "var(--font-mushaf)",
+                lineHeight: sourceLineHeight,
+                fontPalette: sourceWord?.qcfPalette,
                 fontSize: useQcfGlyphs
                   ? "calc(min(4.6cqi, 4.6cqh) * var(--mushaf-fit, 1))"
                   : "calc(min(3.6cqi, 4.1cqh) * var(--mushaf-fit, 1))",
                 fontWeight: 400,
                 fontSynthesis: "none",
-                WebkitTextStrokeWidth: useQcfGlyphs ? inkStroke : "0px",
+                WebkitTextStrokeWidth: useQcfGlyphs && !sourceWord ? inkStroke : "0px",
                 WebkitTextStrokeColor: "currentColor",
               }}
             >
@@ -1045,13 +1046,15 @@ function MushafPageCanvas({
             data-mushaf-column=""
             className="flex min-h-0 w-full flex-1 flex-col"
             style={{
-              fontFamily: useQcfGlyphs ? `qcf-v2-page-${pageNumber}, var(--font-mushaf)` : "var(--font-mushaf)",
+              fontFamily: useQcfGlyphs ? `${pageFont}, var(--font-mushaf)` : "var(--font-mushaf)",
+              lineHeight: sourceLineHeight,
+              fontPalette: sourceWord?.qcfPalette,
               fontSize: useQcfGlyphs
                 ? "calc(min(4.6cqi, 4.6cqh) * var(--mushaf-fit, 1))"
                 : "calc(min(3.6cqi, 4.1cqh) * var(--mushaf-fit, 1))",
               fontWeight: 400,
               fontSynthesis: "none",
-              WebkitTextStrokeWidth: useQcfGlyphs ? inkStroke : "0px",
+              WebkitTextStrokeWidth: useQcfGlyphs && !sourceWord ? inkStroke : "0px",
               WebkitTextStrokeColor: "currentColor",
             }}
           >
@@ -1373,6 +1376,7 @@ export function MushafPageViewer({
       const start = paperTap.current;
       paperTap.current = null;
       if (
+        e.defaultPrevented ||
         !start ||
         start.id !== e.pointerId ||
         start.moved ||

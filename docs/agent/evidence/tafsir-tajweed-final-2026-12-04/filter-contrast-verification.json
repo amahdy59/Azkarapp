@@ -1,0 +1,30 @@
+{
+  "pages": 604,
+  "fontBytesUnchanged": true,
+  "ordinaryPaintMinimum": {
+    "light": {
+      "ratio": 5.90986989554363,
+      "page": 1,
+      "paletteIndex": 1,
+      "colour": [99, 99, 99]
+    },
+    "dark": {
+      "ratio": 4.836451839988569,
+      "page": 1,
+      "paletteIndex": 3,
+      "colour": [243, 111, 111]
+    },
+    "midnight": {
+      "ratio": 6.376634412605284,
+      "page": 1,
+      "paletteIndex": 3,
+      "colour": [243, 111, 111]
+    }
+  },
+  "unfilteredMarkerNumeralMinimum": {
+    "light": 16.56692490861066,
+    "dark": 8.409416613895791,
+    "midnight": 8.409416613895791
+  },
+  "scope": "WCAG colour arithmetic for audited paints, not full accessibility certification or per-occurrence religious verification"
+}

@@ -95,6 +95,32 @@ describe("CustomCounterScreen", () => {
     expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("12 / 100"));
     expect(screen.queryByRole("button", { name: "Read guided after-prayer azkar" })).not.toBeInTheDocument();
   });
+  it("changes appearance without changing the session and keeps target editing outside the counter", async () => {
+    const change = vi.fn();
+    const props = {
+      isArabic: false,
+      direction: "ltr" as const,
+      onBack: vi.fn(),
+      onAppearanceChange: change,
+      initialMasbahaState: { count: 27, target: 100, laps: 2 },
+    };
+    const { rerender } = render(<CustomCounterScreen {...props} appearance="landscape" />);
+    const user = userEvent.setup();
+    const counter = screen.getByTestId("custom-counter-surface");
+    const shortcut = screen.getByTestId("masbaha-settings-trigger");
+    expect(counter).not.toContainElement(shortcut);
+    await user.click(shortcut);
+    await user.click(screen.getByRole("radio", { name: "Beads" }));
+    await user.click(screen.getByRole("button", { name: "Save", exact: true }));
+    expect(change).toHaveBeenCalledWith("beads");
+    rerender(<CustomCounterScreen {...props} appearance="beads" />);
+    expect(counter).toHaveAccessibleName(expect.stringContaining("27 / 100"));
+    await user.click(screen.getByTestId("reader-tools-toggle"));
+    expect(counter).toHaveAccessibleName(expect.stringContaining("27 / 100"));
+    await user.click(screen.getByTestId("reader-tools-toggle"));
+    await user.click(screen.getByRole("button", { name: "Undo one count" }));
+    expect(counter).toHaveAccessibleName(expect.stringContaining("26 / 100"));
+  });
   it("increments, undoes precisely one count, saves the corrected tally and disables Undo at zero", async () => {
     const user = userEvent.setup(),
       save = vi.fn();
@@ -218,12 +244,12 @@ describe("CustomCounterScreen", () => {
     render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} onSaveMasbahaState={save} />);
     fireEvent.click(screen.getByTestId("custom-counter-surface"));
     await options(user, true);
-    await user.click(screen.getByRole("button", { name: "Reset Counter", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Reset this zikr’s count", exact: true }));
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     await user.click(screen.getByRole("button", { name: "Cancel", exact: true }));
     expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("1 / 100"));
     await options(user, true);
-    await user.click(screen.getByRole("button", { name: "Reset Counter", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Reset this zikr’s count", exact: true }));
     await user.click(screen.getByRole("button", { name: "Reset Counter to 0", exact: true }));
     expect(save).toHaveBeenLastCalledWith(expect.objectContaining({ count: 0, items: undefined }));
   });

@@ -1,0 +1,33 @@
+name: Refresh private Quran content
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 3 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: private-quran-content-sync
+  cancel-in-progress: false
+jobs:
+  refresh:
+    # Provision and enable only after owner publication approval. Default is off.
+    if: vars.QF_CONTENT_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Refresh the application-private Content Sync copy
+        env:
+          QF_CLIENT_ID: ${{ secrets.QF_CLIENT_ID }}
+          QF_CLIENT_SECRET: ${{ secrets.QF_CLIENT_SECRET }}
+          QF_CONTENT_SCOPE: content.sync.read
+          QF_ENV: production
+          QF_MANIFEST_SIGNING_KEY_B64: ${{ secrets.QF_MANIFEST_SIGNING_KEY_B64 }}
+          QF_R2_ACCESS_KEY_ID: ${{ secrets.QF_R2_ACCESS_KEY_ID }}
+          QF_R2_SECRET_ACCESS_KEY: ${{ secrets.QF_R2_SECRET_ACCESS_KEY }}
+          QF_R2_ENDPOINT: ${{ secrets.QF_R2_ENDPOINT }}
+          QF_PUBLISH_APPROVED: "true"
+        run: node scripts/tajweed-rendering/maintain-private-content.mjs --publish-private

@@ -36,12 +36,12 @@ async function backgroundAlpha(locator: Locator): Promise<number> {
 
   const slashAlpha = /\/\s*([\d.]+)(%?)\s*\)/.exec(color);
   if (slashAlpha) {
-    const value = Number.parseFloat(slashAlpha[1]);
+    const value = Number.parseFloat(slashAlpha[1]!);
     return slashAlpha[2] === "%" ? value / 100 : value;
   }
 
   const legacyAlpha = /rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)/.exec(color);
-  return legacyAlpha ? Number.parseFloat(legacyAlpha[1]) : 1;
+  return legacyAlpha ? Number.parseFloat(legacyAlpha[1]!) : 1;
 }
 
 test("the destructive-action confirm dialog is centred behind a dimming scrim", async ({ page }) => {

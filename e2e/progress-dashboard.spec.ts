@@ -50,20 +50,12 @@ async function seed(page: Page, language: "ar" | "en", theme = "midnight", glass
     { language, theme, glass },
   );
 }
-async function openDateEditor(page: Page, language: "ar" | "en") {
-  const dateButton = page.getByRole("combobox", {
-    name: language === "ar" ? "نطاق التاريخ" : "Date range",
-    exact: true,
-    includeHidden: true,
-  });
-  if (!(await dateButton.isVisible())) await page.getByTestId("progress-filters-toggle").click();
-  const current = await dateButton.getAttribute("data-progress-value");
-  await dateButton.click();
-  await page
-    .getByRole("option")
-    .and(page.locator(`[data-progress-value="${current === "custom" ? "editDates" : "custom"}"]`))
-    .click();
-  return dateButton;
+async function openDateEditor(page: Page, _language: "ar" | "en") {
+  const opener = page.getByTestId("progress-filters-toggle");
+  if (!(await page.getByTestId("progress-filter-sheet").isVisible())) await opener.click();
+  await page.locator('[data-progress-preset="custom"]').click();
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+  return opener;
 }
 
 for (const language of ["ar", "en"] as const) {
@@ -85,15 +77,21 @@ for (const language of ["ar", "en"] as const) {
     });
     const openDates = () => openDateEditor(page, language);
     await openDates();
-    // Compact sheets initially focus their named scroll container, avoiding
-    // automatic mobile keyboard activation; Close remains the first Tab stop.
-    await expect(page.getByTestId("progress-date-sheet")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.getByTestId("progress-date-sheet").getByTestId("modal-close-button")).toBeFocused();
+    // Explicit Custom opens its first field in the same dialog; Shift+Tab
+    // reaches the unchanged parent close action.
+    await expect(page.getByTestId("progress-inline-dates").locator("input").first()).toBeFocused();
+    // Native date fields can have multiple keyboard segments in Firefox.
+    // Require the parent Close action to be reachable without leaving the dialog.
+    const closeDates = page.getByTestId("progress-filter-sheet").getByTestId("modal-close-button");
+    for (let step = 0; step < 8; step++) {
+      if (await closeDates.evaluate((node) => node === document.activeElement)) break;
+      await page.keyboard.press("Shift+Tab");
+    }
+    await expect(closeDates).toBeFocused();
     await page.getByLabel(ar ? "تاريخ البداية" : "Start date", { exact: true }).fill("2026-10-03");
     await page.getByLabel(ar ? "تاريخ النهاية" : "End date", { exact: true }).fill("2026-10-03");
     await page.getByRole("button", { name: ar ? "تطبيق" : "Apply", exact: true }).click();
-    await expect(page.getByTestId("progress-date-sheet")).not.toBeVisible();
+    await expect(page.getByTestId("progress-filter-sheet")).not.toBeVisible();
     await expect(page.getByTestId("progress-metric-pages")).toContainText(ar ? "٢" : "2");
     await expect(page.getByTestId("progress-filters-toggle")).toBeFocused();
     await expect(dateButton).toBeHidden();
@@ -157,11 +155,11 @@ for (const language of ["ar", "en"] as const) {
     // Establish the same applied Custom range without consuming this scenario's
     // budget on the independent metric, detail and export journeys above.
     const dateButton = await openDateEditor(page, language);
-    await expect(page.getByTestId("progress-date-sheet")).toBeFocused();
+    await expect(page.getByTestId("progress-inline-dates").locator("input").first()).toBeFocused();
     await page.getByLabel(ar ? "تاريخ البداية" : "Start date", { exact: true }).fill("2026-10-02");
     await page.getByLabel(ar ? "تاريخ النهاية" : "End date", { exact: true }).fill("2026-10-08");
     await page.getByRole("button", { name: ar ? "تطبيق" : "Apply", exact: true }).click();
-    await expect(page.getByTestId("progress-date-sheet")).not.toBeVisible();
+    await expect(page.getByTestId("progress-filter-sheet")).not.toBeVisible();
     await expect(page.getByTestId("progress-filters-toggle")).toHaveAttribute("data-progress-value", "custom");
     await expect(page.getByTestId("progress-filters-toggle")).toBeFocused();
     await page.setViewportSize({ width: 320, height: 700 });
@@ -169,9 +167,15 @@ for (const language of ["ar", "en"] as const) {
       document.documentElement.style.fontSize = "200%";
     });
     await openDateEditor(page, language);
-    await expect(page.getByTestId("progress-date-sheet")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.getByTestId("progress-date-sheet").getByTestId("modal-close-button")).toBeFocused();
+    await expect(page.getByTestId("progress-inline-dates").locator("input").first()).toBeFocused();
+    // Native date fields can have multiple keyboard segments in Firefox.
+    // Require the parent Close action to be reachable without leaving the dialog.
+    const closeDates = page.getByTestId("progress-filter-sheet").getByTestId("modal-close-button");
+    for (let step = 0; step < 8; step++) {
+      if (await closeDates.evaluate((node) => node === document.activeElement)) break;
+      await page.keyboard.press("Shift+Tab");
+    }
+    await expect(closeDates).toBeFocused();
     const enlargedDate = page.getByLabel(ar ? "تاريخ البداية" : "Start date", { exact: true });
     await enlargedDate.click();
     await enlargedDate.fill("2026-10-06");
@@ -182,7 +186,7 @@ for (const language of ["ar", "en"] as const) {
       (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations,
     ).toEqual([]);
     await enlargedDate.press("Escape");
-    await expect(page.getByTestId("progress-date-sheet")).not.toBeVisible();
+    await expect(page.getByTestId("progress-filter-sheet")).not.toBeVisible();
     await expect(dateButton).toBeFocused();
   });
   test(`Progress cards open their own trend and preserve the range across keyboard tabs in ${language} @cross-browser`, async ({
@@ -401,72 +405,37 @@ for (const language of ["ar", "en"] as const) {
       if (width === 320) await page.locator("html").evaluate((root) => (root.style.fontSize = "200%"));
       await page.getByTestId("progress-filters-toggle").click();
       const fields = page.locator(".progress-range-toolbar");
-      await expect(fields.getByRole("combobox")).toHaveCount(1);
+      await expect(fields.getByRole("combobox")).toHaveCount(0);
+      const choices = fields.locator("[data-progress-preset]");
+      await expect(choices).toHaveCount(6);
+      await expect(fields.locator('[data-progress-preset="month"]')).toHaveAttribute("aria-pressed", "true");
       expect(await fields.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
-      const period = page.getByRole("combobox", {
-        name: ar ? "نطاق التاريخ" : "Date range",
-        exact: true,
-        includeHidden: true,
-      });
-      await period.focus();
-      const trigger = (await period.boundingBox())!;
-      await page.keyboard.press("Enter");
-      const menu = page.getByRole("listbox");
-      await expect(menu).toBeVisible();
-      await expect(menu).toHaveAttribute("dir", ar ? "rtl" : "ltr");
-      await expect(page.getByRole("option", { selected: true })).toHaveText(ar ? "شهر" : "Month");
-      await expect.poll(async () => Math.abs((await menu.boundingBox())!.width - trigger.width)).toBeLessThan(2);
-      await expect
-        .poll(async () => {
-          const bounds = (await menu.boundingBox())!;
-          return (
-            bounds.x >= 11 && bounds.y >= 11 && bounds.x + bounds.width <= width - 11 && bounds.y + bounds.height <= 689
-          );
-        })
-        .toBe(true);
-      const box = (await menu.boundingBox())!;
-      expect(box.x).toBeGreaterThanOrEqual(11);
-      expect(box.x + box.width).toBeLessThanOrEqual(width - 11);
-      expect(box.y).toBeGreaterThanOrEqual(11);
-      expect(box.y + box.height).toBeLessThanOrEqual(689);
-      expect(
-        await menu.getByRole("option").evaluateAll((nodes) =>
-          nodes.every((node) => {
-            const text = node.querySelector("[data-radix-select-item-text]") ?? node.querySelector("span > span");
-            const range = document.createRange();
-            if (text) range.selectNodeContents(text);
-            const bounds = node.getBoundingClientRect();
-            const fits = Array.from(range.getClientRects()).every(
-              (rect) =>
-                rect.left >= bounds.left - 1 &&
-                rect.right <= bounds.right + 1 &&
-                rect.top >= bounds.top - 1 &&
-                rect.bottom <= bounds.bottom + 1,
-            );
-            return node.clientHeight >= 44 && node.scrollWidth <= node.clientWidth && (!text || fits);
-          }),
-        ),
-      ).toBe(true);
-      await page.keyboard.press("End");
-      await expect(page.getByRole("option").last()).toBeFocused();
+      for (const choice of await choices.all()) {
+        await choice.focus();
+        await expect(choice).toBeInViewport();
+        const box = (await choice.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.x).toBeGreaterThanOrEqual(11);
+        expect(box.x + box.width).toBeLessThanOrEqual(width - 11);
+        expect(await choice.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+      }
       await page.screenshot({
-        path: testInfo.outputPath(`progress-${language}-${width}-period-menu.png`),
+        path: testInfo.outputPath(`progress-${language}-${width}-period-choices.png`),
         scale: "css",
       });
       expect(
         (
           await new AxeBuilder({ page })
-            .include(".progress-select-content")
+            .include('[data-testid="progress-filter-sheet"]')
             .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
             .analyze()
         ).violations,
       ).toEqual([]);
       await page.keyboard.press("Escape");
-      await expect(menu).toHaveCount(0);
-      await expect(period).toBeFocused();
-      await expect(period).toHaveAttribute("data-progress-value", "month");
-      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("progress-filter-sheet")).toBeHidden();
+      await expect(page.getByTestId("progress-filters-toggle")).toHaveAttribute("data-progress-value", "month");
       await expect(page.getByTestId("progress-filters-toggle")).toBeFocused();
+      const menu = page.getByRole("listbox");
       await page.getByTestId("progress-tab-trends").click();
       const metric = page.getByRole("combobox", { name: ar ? "عرض اتجاه" : "Show trend for", exact: true });
       await metric.focus();

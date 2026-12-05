@@ -347,6 +347,7 @@ export function ProgressScreen({
               />
               <div id={filterId} className="progress-date-filter min-h-0 overflow-y-auto p-3">
                 <ProgressRangeToolbar
+                  inline
                   dateTestId="progress-filter-date"
                   period={customRange ? "custom" : activeTab}
                   range={selectedRange}

@@ -111,3 +111,24 @@ it("rejects invalid boundaries and partial passages and permits cancelling a pen
   await act(async () => resolve(target));
   expect(hook.load).not.toHaveBeenCalled();
 });
+
+it("explicit cancellation rejects a late prepared source without replacing the current recording", async () => {
+  let finish!: (value: PlaybackPlan) => void;
+  vi.mocked(buildMushafSurahPlan).mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  );
+  const hook = setup();
+  act(() => {
+    hook.result.current?.select(67);
+  });
+  await waitFor(() => expect(buildMushafSurahPlan).toHaveBeenCalledOnce());
+  expect(hook.result.current?.pendingIndex).toBe(67);
+  act(() => hook.result.current?.cancelPending?.());
+  expect(hook.result.current?.pendingIndex).toBeNull();
+  await act(async () => finish(target));
+  expect(hook.load).not.toHaveBeenCalled();
+  expect(hook.result.current?.errorIndex).toBeNull();
+});

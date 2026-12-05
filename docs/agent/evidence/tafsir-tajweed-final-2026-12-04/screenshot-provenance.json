@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-04",
+  "kind": "actual local app browser captures; no generated mockups",
+  "captures": [
+    {
+      "screenshot": "source-p1-320-enlarged.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-0ddc8-and-enlarged-narrow-reading-chromium/source-p1-320-enlarged.png",
+      "sha256": "dbc8eb107ff2dbc77fd8b4f440251057c228a581f19256bd64928ac04b27e29e"
+    },
+    {
+      "screenshot": "source-p42-dark.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-2274c-etry-in-every-reading-theme-chromium/source-p42-dark.png",
+      "sha256": "5259fe53f91e73fc9760a16610691c84235c9f8d64cbc0cb163ca187bcb2e310"
+    },
+    {
+      "screenshot": "source-p42-light.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-2274c-etry-in-every-reading-theme-chromium/source-p42-light.png",
+      "sha256": "4a43792ea2138c62014bdc04cca2218d60184a586cd71f3992148f6b462210ae"
+    },
+    {
+      "screenshot": "source-p42-midnight.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-2274c-etry-in-every-reading-theme-chromium/source-p42-midnight.png",
+      "sha256": "86138ebf0d8a7a5761cc70883a7a86ff15e76ea09d5f5bb35b6364572201eb84"
+    },
+    {
+      "screenshot": "source-p585-320-enlarged.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-82cba-and-enlarged-narrow-reading-chromium/source-p585-320-enlarged.png",
+      "sha256": "138ab6c5f89d04121054e7944db278ee8e3987cdd3cefbdad07c51dbeae57bc4"
+    },
+    {
+      "screenshot": "source-p117-320-enlarged.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-b2832-and-enlarged-narrow-reading-chromium/source-p117-320-enlarged.png",
+      "sha256": "8433ef2dd026a962c1be480bbba0ea8878c04a498dba2fbef755ec529d4fcf54"
+    },
+    {
+      "screenshot": "source-p475-320-enlarged.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-b4c17-and-enlarged-narrow-reading-chromium/source-p475-320-enlarged.png",
+      "sha256": "d5110badc41626e60e8c9e3873eb4529a020caadca314c6425e60a42be6724eb"
+    },
+    {
+      "screenshot": "source-p475-dark.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-d40c0-etry-in-every-reading-theme-chromium/source-p475-dark.png",
+      "sha256": "3f78d9d87a0e6d0e5b584c16f286ff0764079eaf8f13f2da4136184fc16ce8b5"
+    },
+    {
+      "screenshot": "source-p475-light.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-d40c0-etry-in-every-reading-theme-chromium/source-p475-light.png",
+      "sha256": "a043423fe669f705bdf6fe62ba810372a5455c696ea5b016a2a51391da44ae1a"
+    },
+    {
+      "screenshot": "source-p475-midnight.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-d40c0-etry-in-every-reading-theme-chromium/source-p475-midnight.png",
+      "sha256": "41b28ab6a6918a319e06f59d2de068f3dc2a86d10ba7cf3a0b87934c996c2bd8"
+    },
+    {
+      "screenshot": "source-p223-dark.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-d94d0-etry-in-every-reading-theme-chromium/source-p223-dark.png",
+      "sha256": "d07dd1f2740337327397bf3b1819f0b48157ea76311f003f6e971a8769c4395d"
+    },
+    {
+      "screenshot": "source-p223-light.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-d94d0-etry-in-every-reading-theme-chromium/source-p223-light.png",
+      "sha256": "56612a5688d3873ffddb68ff28014d55284af1605e14aaaac723a85838d06e5a"
+    },
+    {
+      "screenshot": "source-p223-midnight.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-d94d0-etry-in-every-reading-theme-chromium/source-p223-midnight.png",
+      "sha256": "3899cae10ae02a972ff47dc5ba5bc56f8e52b1cb27ec8c1b7dfcbf734830f71a"
+    },
+    {
+      "screenshot": "source-p117-dark.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-e6eb3-etry-in-every-reading-theme-chromium/source-p117-dark.png",
+      "sha256": "f1f07a61069b20a37ed1e0797a6a2f8b573fbeadbf99e212d5d0357d10925dbe"
+    },
+    {
+      "screenshot": "source-p117-light.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-e6eb3-etry-in-every-reading-theme-chromium/source-p117-light.png",
+      "sha256": "b3411831e2d0c55726ed13d2827ac70a9e17d6fd9c9bfedb1105b2b9fc9ef5b5"
+    },
+    {
+      "screenshot": "source-p117-midnight.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-e6eb3-etry-in-every-reading-theme-chromium/source-p117-midnight.png",
+      "sha256": "ef621216b4aaef866ff98a34a8203ac5869836ce0399c65567e5bcb5649bd4c8"
+    },
+    {
+      "screenshot": "source-p1-dark.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-e8845-etry-in-every-reading-theme-chromium/source-p1-dark.png",
+      "sha256": "a2376b83b6db270239ee258677b3bf93db74371e4467d70b5697f64307589ff7"
+    },
+    {
+      "screenshot": "source-p1-light.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-e8845-etry-in-every-reading-theme-chromium/source-p1-light.png",
+      "sha256": "c1d7f7a35737b1857627c8dc2fc9d06592220c4bcef3f8cb6ab78692f4baa748"
+    },
+    {
+      "screenshot": "source-p1-midnight.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-e8845-etry-in-every-reading-theme-chromium/source-p1-midnight.png",
+      "sha256": "b8cbbcb7f0bcecc79a736673b48e779c9ca24a5e33fa161740cfb68920a8447e"
+    },
+    {
+      "screenshot": "source-p223-320-enlarged.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-eae71-and-enlarged-narrow-reading-chromium/source-p223-320-enlarged.png",
+      "sha256": "5c172102ace1e62375d5aa356d38f8d6a417446aa84d9502f5e2af3c3be1aee5"
+    },
+    {
+      "screenshot": "source-p585-dark.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-fd623-etry-in-every-reading-theme-chromium/source-p585-dark.png",
+      "sha256": "758e53482af01af1c37a9e274b98f76d1efc81301c0ab89e83c0c8bf0f7f9277"
+    },
+    {
+      "screenshot": "source-p585-light.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-fd623-etry-in-every-reading-theme-chromium/source-p585-light.png",
+      "sha256": "6f43ebadaa761eacfc1037e84ee8668a6ba260bd7def5fab53289a9cd3dcb515"
+    },
+    {
+      "screenshot": "source-p585-midnight.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-final/app-source.browser.mjs-act-fd623-etry-in-every-reading-theme-chromium/source-p585-midnight.png",
+      "sha256": "ffbc9d20ff9dec84604b305e53c2f5f17cbc54babb5ecab605eeecd213df6a2a"
+    },
+    {
+      "screenshot": "desktop-rail-ar-1440-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-47c7c-ble-ar-1440-1-cross-browser-desktop-chromium/desktop-rail-ar-1440-1.png",
+      "sha256": "b9de89284a94bdc306900bf9d423eaa33a76baf6c6eb16298d180ab98bfc764c"
+    },
+    {
+      "screenshot": "rail-detail-ar-1440-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-47c7c-ble-ar-1440-1-cross-browser-desktop-chromium/rail-detail-ar-1440-1.png",
+      "sha256": "021724fcf3a807c1a0b37be36e4afce012c9549c1e2cc909363570ea3b481e48"
+    },
+    {
+      "screenshot": "desktop-rail-en-1280-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-77268-ble-en-1280-1-cross-browser-desktop-chromium/desktop-rail-en-1280-1.png",
+      "sha256": "3e1dbad0893f7fb3a46e9b1d980ae34f8769ff9c46ee684242789389ec2fc86f"
+    },
+    {
+      "screenshot": "rail-detail-en-1280-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-77268-ble-en-1280-1-cross-browser-desktop-chromium/rail-detail-en-1280-1.png",
+      "sha256": "70ddce826a9209d41b428b1b1bf54c2e0d9e34c074a31a8057ccf90e4ba9f220"
+    },
+    {
+      "screenshot": "desktop-rail-ar-1280-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-7a1b6-ble-ar-1280-1-cross-browser-desktop-chromium/desktop-rail-ar-1280-1.png",
+      "sha256": "f754340ce28c99386fd7082d1a4da334bc870f11edfdd68b020e91a3d4dc50ae"
+    },
+    {
+      "screenshot": "rail-detail-ar-1280-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-7a1b6-ble-ar-1280-1-cross-browser-desktop-chromium/rail-detail-ar-1280-1.png",
+      "sha256": "f9edab779c5743f64df46b16dc60a8ad9174a5dc75de52fd785a0a49edfcad37"
+    },
+    {
+      "screenshot": "desktop-rail-en-1440-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-806de-ble-en-1440-1-cross-browser-desktop-chromium/desktop-rail-en-1440-1.png",
+      "sha256": "47aeff45061e6c610e1707277d92cb6279bcba120f4dd9b4a6f4aa7e8d7f0248"
+    },
+    {
+      "screenshot": "rail-detail-en-1440-1.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-806de-ble-en-1440-1-cross-browser-desktop-chromium/rail-detail-en-1440-1.png",
+      "sha256": "bfd00abb253ede4a79ead5572fdf24c3690b22d7945214a394d6d76c7f21d49e"
+    },
+    {
+      "screenshot": "desktop-rail-en-1024-2.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-b5d66-ble-en-1024-2-cross-browser-desktop-chromium/desktop-rail-en-1024-2.png",
+      "sha256": "c68d6f5f2905c5f71511e181873003eaa76f21fa3ef399e33b169fbee9e6aaa8"
+    },
+    {
+      "screenshot": "rail-detail-en-1024-2.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-b5d66-ble-en-1024-2-cross-browser-desktop-chromium/rail-detail-en-1024-2.png",
+      "sha256": "cc35a0a09f6b21d8eb386a39a3c0f22ff3baa82abfbecc935a27d3ad56cdc148"
+    },
+    {
+      "screenshot": "desktop-rail-ar-1024-2.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-ceef3-ble-ar-1024-2-cross-browser-desktop-chromium/desktop-rail-ar-1024-2.png",
+      "sha256": "f935f05ca274150ccf357344b768cb6073937256374e592e9928501bb87976ff"
+    },
+    {
+      "screenshot": "rail-detail-ar-1024-2.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/tajweed-rail-review/mushaf-desktop-rail-deskto-ceef3-ble-ar-1024-2-cross-browser-desktop-chromium/rail-detail-ar-1024-2.png",
+      "sha256": "cc7ca6f72eececf0c31eade4d706121965a5ecb7658507c16ac769332b9ffa20"
+    },
+    {
+      "screenshot": "source-p42-320-enlarged.png",
+      "engine": "chromium",
+      "origin": "output/playwright/tajweed-source-narrow-final/app-source.browser.mjs-act-5a927-and-enlarged-narrow-reading-chromium/source-p42-320-enlarged.png",
+      "sha256": "b606242194958011bc4b48be09acf00899d7231752dfbb20a4361bce2dede950",
+      "note": "Recaptured after the narrow header decoration fix; whole-word title assertion passes in all three engines"
+    },
+    {
+      "screenshot": "tafsir-en-200pct.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tafsir-attributed-tafsir-n-182c2-ct-actions-en-cross-browser-desktop-chromium/tafsir-en-200pct.png",
+      "sha256": "55473fc84a24d8ed6ba764951096119815ef2b36169429e52603da32a9eb3a65",
+      "note": "Recaptured after ConfirmDialog and AyahTafsir 320px/200% layout fixes"
+    },
+    {
+      "screenshot": "tafsir-ar-200pct.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tafsir-attributed-tafsir-n-c2013-ct-actions-ar-cross-browser-desktop-chromium/tafsir-ar-200pct.png",
+      "sha256": "9e7e29df72cb08a5f9c7d644017ce352f23e28edce76a1d21cd81014fdad894e",
+      "note": "Recaptured after ConfirmDialog and AyahTafsir 320px/200% layout fixes"
+    },
+    {
+      "screenshot": "en-light-solid-320-text200.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tafsir-overlay-geometry-ne-4aa56-ion-geometry-en-light-solid-desktop-chromium/en-light-solid-320-text200.png",
+      "sha256": "1e935dbbff70f8666975b759e41c4bd021ceab88bf3360feb23c2905eb21a638",
+      "note": "Recaptured after ConfirmDialog and AyahTafsir 320px/200% layout fixes"
+    },
+    {
+      "screenshot": "tajweed-confirm-en-light-solid.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tajweed-study-word-study-a-a04b3-val-geometry-en-light-solid-desktop-chromium/tajweed-confirm-en-light-solid.png",
+      "sha256": "9fede49ee3021507f30d75833dfce8eee53d864b8f6be17740535678b3855490",
+      "note": "Recaptured after ConfirmDialog and AyahTafsir 320px/200% layout fixes"
+    },
+    {
+      "screenshot": "tajweed-confirm-ar-light-solid.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tajweed-study-word-study-a-ee450-val-geometry-ar-light-solid-desktop-chromium/tajweed-confirm-ar-light-solid.png",
+      "sha256": "b01e8ff9b87d98fbb2be6e69b7be0ae7b9ca7a7454258ce7ecf08364a64a8469",
+      "note": "Recaptured after ConfirmDialog and AyahTafsir 320px/200% layout fixes"
+    },
+    {
+      "screenshot": "tajweed-settings-en.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tajweed-pages-optional-sig-869c6-separately-en-cross-browser-desktop-chromium/tajweed-settings-en.png",
+      "sha256": "a33151da75963d9e2fd8fd97863a70d8afbef2e53d4bbfd92f91366c68fac8a2",
+      "note": "Captured in desktop-chromium UI inspection pass"
+    },
+    {
+      "screenshot": "tajweed-options-320-200.png",
+      "engine": "desktop-chromium",
+      "origin": "output/playwright/ui-inspection-final/tajweed-pages-narrow-enlar-714e2-across-themes-cross-browser-desktop-chromium/tajweed-options-320-200.png",
+      "sha256": "b606242194958011bc4b48be09acf00899d7231752dfbb20a4361bce2dede950",
+      "note": "Captured in desktop-chromium UI inspection pass"
+    }
+  ]
+}

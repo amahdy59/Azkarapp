@@ -69,7 +69,8 @@ describe("complete share layouts", () => {
         .join(""),
     ).toBe(text);
     for (const fragment of fragments) expect(fragment.sections.at(-1)!.text.trim()).toMatch(/\.$/u);
-    expect(fragments[0]!.heading!.text).toContain(language === "en" ? "Part 1" : "الجزء ١");
+    expect(fragments[0]!.part).toBe(1);
+    expect(fragments[0]!.parts).toBe(fragments.length);
   });
   it("continues Quran glyphs with exact semantic source slices", () => {
     const word = "اللَّهُمَّ ";
@@ -168,7 +169,7 @@ describe("complete share layouts", () => {
   });
   it("uses the approved readable fallback only when needed, preserving every character", () => {
     const short = { id: "short", arabicText: "سبحان الله" };
-    const dense = { id: "dense", arabicText: "سبحان الله ".repeat(18) };
+    const dense = { id: "dense", arabicText: "سبحان الله ".repeat(10) };
     const shortSection = layoutSharePages(context(), [short], "square", {}, true)[0]!.fragments[0]!.sections[0]!;
     const denseSection = layoutSharePages(context(), [dense], "square", {}, true)[0]!.fragments[0]!.sections[0]!;
     expect(shortSection.fontSize).toBe(64);
@@ -211,10 +212,12 @@ describe("complete share layouts", () => {
       arabic.wordMeanings,
     );
   });
-  it("uses daylight for Morning and natural repetition labels", () => {
-    expect(defaultShareAppearance("morning", "midnight")).toBe("olive");
-    expect(defaultShareAppearance("evening")).toBe("gold");
-    expect(defaultShareAppearance("before_sleep")).toBe("lavender");
+  it("uses ivory daylight default, dark emerald alternative, midnight sleep, and natural repetition labels", () => {
+    expect(defaultShareAppearance("morning", "midnight")).toBe("ivory");
+    expect(defaultShareAppearance("evening")).toBe("emerald");
+    expect(defaultShareAppearance("before_sleep")).toBe("midnight");
+    expect(defaultShareAppearance(undefined, "light")).toBe("ivory");
+    expect(defaultShareAppearance(undefined, "midnight")).toBe("emerald");
     expect(getShareRepetitionLabel(1, "ar")).toBe("مرة واحدة");
     expect(getShareRepetitionLabel(2, "ar")).toBe("مرتان");
     expect(getShareRepetitionLabel(3, "ar")).toBe("٣ مرات");
@@ -228,7 +231,7 @@ describe("complete share layouts", () => {
     expect(titled.heading!.lines.length).toBeGreaterThan(1);
     expect(titled.heading!.lines.join("")).toBe(title);
     expect(titled.height - untitled.height).toBe(titled.heading!.height);
-    expect(titled.heading!.fontSize).toBe(40);
+    expect(titled.heading!.fontSize).toBe(36);
   });
   it("preserves whitespace and Arabic combining marks byte-for-byte", () => {
     const text = "  اللَّهُمَّ  اغْفِرْ\nلَنَا\r\n" + "اللَّهُمَّ".repeat(12);
@@ -350,7 +353,7 @@ describe("complete share layouts", () => {
     expect(pages[1]!.fragments[0]!.item.reminder).toBe(true);
     for (const format of Object.keys(SHARE_DIMENSIONS) as ShareFormat[]) {
       const geometry = shareGeometry(format, true);
-      expect(geometry.bottom).toBeLessThan(shareGeometry(format).bottom);
+      expect(geometry.bottom).toBeLessThanOrEqual(shareGeometry(format).bottom);
       expect(geometry.bottom).toBeLessThan(geometry.footer - 100);
     }
   });
@@ -403,4 +406,44 @@ it("includes an identical reading/source link only once in complete share text",
   const url = "https://quran.com/2/255";
   const value = getShareText([{ id: "verse", arabicText: "نص", readingUrl: url }], "en", {}, "Reading", url);
   expect(value.split(url)).toHaveLength(2);
+});
+
+it.each(["story", "portrait", "square", "tall"] as const)(
+  "keeps large bilingual %s exports complete within their measured reading area",
+  (format) => {
+    const item = {
+      id: "bilingual-readable",
+      arabicText: "رَبِّ اغْفِرْ لِي ".repeat(65),
+      translation: "Complete English wording stays readable. ".repeat(65),
+      sourceReference: "Reviewed source 123",
+      hideRepetition: true,
+    };
+    const pages = layoutSharePages(context(), [item], format, { meaning: true, qr: true }, true);
+    expect(pages.length).toBeGreaterThan(1);
+    const fragments = pages.flatMap((page) => page.fragments);
+    for (const [key, original] of [
+      ["arabic", item.arabicText],
+      ["translation", item.translation],
+    ]) {
+      const sections = fragments.flatMap((fragment) => fragment.sections).filter((section) => section.key === key);
+      expect(sections.map((section) => section.text).join("")).toBe(original);
+      if (key === "translation") expect(sections.every((section) => section.fontSize >= 48)).toBe(true);
+    }
+    const geometry = shareGeometry(format, true, true);
+    expect((1080 - geometry.textWidth) / 2).toBe(104);
+    for (const fragment of fragments) {
+      expect(fragment.height).toBeLessThanOrEqual(geometry.bottom - geometry.top);
+      expect(fragment.citation?.text).toBe(item.sourceReference);
+    }
+  },
+);
+
+it("reserves Story chrome space without using chat geometry", () => {
+  for (const single of [true, false]) {
+    const story = shareGeometry("story", true, single);
+    expect(story.top).toBeGreaterThanOrEqual(312);
+    expect(story.bottom).toBeLessThanOrEqual(1500);
+    expect(story.footer).toBeLessThanOrEqual(1700);
+    expect(shareGeometry("tall", true, single).top).toBeLessThan(story.top);
+  }
 });

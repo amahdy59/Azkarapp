@@ -54,7 +54,7 @@ for (const scenario of [
         return {
           oneRow: Math.abs(contentHeight - Math.max(...buttons.map((box) => box.height))) <= 1,
           aligned: buttons.every(
-            (box) => Math.abs(box.y + box.height / 2 - (buttons[0].y + buttons[0].height / 2)) <= 1,
+            (box) => Math.abs(box.y + box.height / 2 - (buttons[0]!.y + buttons[0]!.height / 2)) <= 1,
           ),
         };
       });
@@ -123,7 +123,7 @@ for (const scenario of [
           .map((button) => button.getBoundingClientRect())
           .sort((a, b) => a.left - b.left);
         return {
-          clear: buttons.every((box, index) => index === 0 || buttons[index - 1].right <= box.left + 1),
+          clear: buttons.every((box, index) => index === 0 || buttons[index - 1]!.right <= box.left + 1),
           boxes: buttons.map((box) => ({ left: box.left, right: box.right, width: box.width })),
         };
       });
@@ -178,7 +178,7 @@ for (const scenario of [
     }
     const player = page.getByRole("region", { name: t(scenario.language, "audioPlayer.region"), exact: true });
     await expect(player).toHaveAttribute("data-variant", "compact");
-    await player.getByRole("button", { name: t(scenario.language, "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(player).toHaveAttribute("data-variant", "expanded");
     await expect(player.getByTestId("audio-options-sidebar")).toHaveCount(0);
     const reading = player.locator(".audio-expanded-reading");

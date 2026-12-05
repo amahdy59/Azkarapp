@@ -245,7 +245,7 @@ for (const language of ["ar", "en"] as const) {
             const cardGaps = await page.getByTestId("home-all-prayers-row").evaluate((row) => {
               const cards = [...row.querySelectorAll<HTMLElement>("article")];
               const gaps = cards.slice(1).map((card, index) => {
-                const previous = cards[index].getBoundingClientRect();
+                const previous = cards[index]!.getBoundingClientRect();
                 const current = card.getBoundingClientRect();
                 return Math.abs(current.top - previous.top) < 1
                   ? Math.max(current.left - previous.right, previous.left - current.right)
@@ -325,12 +325,12 @@ for (const language of ["ar", "en"] as const) {
     ]),
   ]) {
     const { views } = scenario;
-    test(`compact prayer panels reflow across ${language} ${views[0][0]} view${scenario.suffix} @cross-browser`, async ({
+    test(`compact prayer panels reflow across ${language} ${views[0]![0]} view${scenario.suffix} @cross-browser`, async ({
       page,
     }, testInfo) => {
       await openHome(page, language);
       for (const [width, height] of views) {
-        await page.setViewportSize({ width, height });
+        await page.setViewportSize({ width: width!, height: height! });
         for (const prayer of scenario.prayers) {
           const time = getEstimatedPrayerTimes(new Date("2026-09-05T12:00:00+03:00"))[prayer];
           const instant = new Date(`2026-09-05T${time}:00+03:00`);
@@ -368,7 +368,7 @@ for (const language of ["ar", "en"] as const) {
           );
           // The grouped rail uses the approved 13px label step below its
           // 22rem content breakpoint; larger phone rows retain 14px timings.
-          const expectedTimeSize = width >= 1440 ? 36 : width >= 820 ? 28 : width === 320 ? 13 : 14;
+          const expectedTimeSize = width! >= 1440 ? 36 : width! >= 820 ? 28 : width === 320 ? 13 : 14;
           expect(
             timeStyles.every((time) => parseFloat(time.size) === expectedTimeSize && Number(time.weight) >= 600),
           ).toBe(true);

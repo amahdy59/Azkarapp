@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "ownerRequest": "Agent source comparison now; owner review later.",
+  "candidateCommit": "b8e45f4e0a10fc72ffb31568db0e0309d5195c05",
+  "references": [
+    {
+      "id": "tuhfa",
+      "title": "تحفة الأطفال",
+      "author": "سليمان الجمزوري",
+      "kind": "classical-primary-text-transcription",
+      "url": "https://ar.wikisource.org/w/index.php?oldid=647566&title=تحفة_الأطفال",
+      "revision": "647566",
+      "capturedSha256": "2d3ea7fbf5de8e654db857e1e3d145544e9d83f1d963a59d8597ac24db2f8ccf",
+      "scope": "Public-domain classical poem; use named sections/anchors, not unstable modern verse numbering."
+    },
+    {
+      "id": "jazariyya",
+      "title": "المقدمة الجزرية",
+      "author": "محمد بن الجزري",
+      "kind": "classical-primary-text-transcription",
+      "url": "https://ar.wikisource.org/w/index.php?oldid=498822&title=الجزرية",
+      "revision": "498822",
+      "capturedSha256": "1181fad4a78085967b7df0ed45761802222f56ec1630e69686eb7e278aa0548b",
+      "scope": "Public-domain classical poem; selected clauses corroborated in the identified printed QPC book."
+    },
+    {
+      "id": "qpc-muyassar",
+      "title": "التجويد الميسر",
+      "publisher": "مجمع الملك فهد لطباعة المصحف الشريف",
+      "edition": "Fourth, expanded and revised, 1442 AH / 2020 CE",
+      "isbn": "978-603-8311-00-4",
+      "reviewLead": "علي بن عبد الرحمن الحذيفي",
+      "url": "https://d1.islamhouse.com/data/ar/ih_books/single-03/ar-altajwid-almaysir.pdf",
+      "catalogueUrl": "https://islamhouse.com/ar/books/253178/",
+      "sha256": "e070549b0efe83493144b2854cd0e630dd0d2721d452a159ab45213a477e7215",
+      "bytes": 2242548,
+      "pdfPages": 174,
+      "pagination": "Numbered body pages use printed page + 13 = one-based PDF page; front matter has its own numbering. Verify each cited page visually.",
+      "visuallyInspectedPdfPages": [1, 2, 52, 53, 73, 74, 92, 93, 94],
+      "rights": "Reference/research copy only; no whole-book redistribution or runtime explanation licence inferred."
+    }
+  ],
+  "categoryReviews": {
+    "tafkheem-ranks": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وحرف الاستعلاء فخم"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.60–61; PDF pp.73–74"
+        }
+      ],
+      "reviewNote": "Five-rank table located; the corpus’s three-rank attribution needs a separate primary-work comparison. Do not merge school labels."
+    },
+    "always-tarqeeq-letters": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الترقيق"
+        }
+      ],
+      "reviewNote": "General principle compared; exceptions and individual matcher cases remain separate."
+    },
+    "ikhfa-ghunnah-quality": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "General nasalization context supported; heavy/light subclassification is not established by the cited matn clause."
+    },
+    "lam-jalalah": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وفخم اللام من اسم الله"
+        }
+      ],
+      "reviewNote": "Retain preceding-vowel and beginning/continuation context; no blanket approval of matcher cases."
+    },
+    "raa-rules": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الراءات"
+        }
+      ],
+      "reviewNote": "The primary text preserves exceptions and disagreement; individual word/path cases still need matching review."
+    },
+    "alef-quality": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب الترقيق; باب اللامات"
+        }
+      ],
+      "reviewNote": "General letter-quality references located; dependent alif classification is not occurrence-certified."
+    },
+    "mutamathilain-sagheer": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأولي مثل وجنس"
+        }
+      ],
+      "reviewNote": "General relationship/sukun principle compared; exceptions cannot be inferred from a family name."
+    },
+    "letter-relations-misc": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        }
+      ],
+      "reviewNote": "Classification located; unsupported/disabled matcher cases remain open."
+    },
+    "mutajanisain-sagheer": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "المثلين والمتقاربين والمتجانسين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب اللامات, وبين الاطباق"
+        }
+      ],
+      "reviewNote": "General relationship compared; full/partial assimilation and named examples need their own case assessment."
+    },
+    "izhar-halqi": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "Principle and throat-letter group compared; engine occurrences are not certified."
+    },
+    "idgham-bi-ghunnah": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "The matn includes the within-word exception; preserve word boundaries."
+    },
+    "idgham-bila-ghunnah": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "General letter group compared; preserve joining context."
+    },
+    "idgham-kamil": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "General assimilation source located; the complete/incomplete split needs additional case review."
+    },
+    "idgham-naqis": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "General assimilation source located; the complete/incomplete split needs additional case review."
+    },
+    "iqlab": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "The primary text supports the general following-letter condition; occurrence precision remains separate."
+    },
+    "ikhfa-haqiqi": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "General group and context compared; not an all-occurrence approval."
+    },
+    "izhar-mutlaq": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "The matn states the within-word non-assimilation exception."
+    },
+    "izhar-mutlaq-annexed": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "النون الساكنة والتنوين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب النون الساكنة والتنوين"
+        }
+      ],
+      "reviewNote": "General exception principle located; annexed special cases are not established by that clause."
+    },
+    "idgham-shafawi": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم الساكنة"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأخفين الميم إن تسكن"
+        }
+      ],
+      "reviewNote": "General same-letter condition compared; preserve joining context."
+    },
+    "ikhfa-shafawi": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم الساكنة"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأخفين الميم إن تسكن"
+        }
+      ],
+      "reviewNote": "General following-letter condition compared; preserve joining context."
+    },
+    "izhar-shafawi": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم الساكنة"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأخفين الميم إن تسكن"
+        }
+      ],
+      "reviewNote": "General remaining-letter condition compared; do not silently omit nasalization context."
+    },
+    "mushaddadatan": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "الميم والنون المشددتين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "clause beginning وأظهر الغنة من نون"
+        }
+      ],
+      "reviewNote": "General doubled-letter principle compared; no invented learner explanation is published."
+    },
+    "madd-tabee": {
+      "assessment": "partial-reference",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "reviewNote": "Natural-madd principle compared; subsidiary stop/orthography/pronoun cases need separate references below."
+    },
+    "leen-letters": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد, واللين منها"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "صفات الحروف, واللين واو وياء"
+        }
+      ],
+      "reviewNote": "The primary texts distinguish the letter/vowel condition."
+    },
+    "madd-far-hamz": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد; أحكام المد"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        }
+      ],
+      "reviewNote": "Same-word versus separate-word distinction compared. Do not mix recitation paths or select a duration from the match alone."
+    },
+    "qalqalah-ranks": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب استعمال الحروف, وبينن مقلقلا إن سكنا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.39–40; PDF pp.52–53"
+        }
+      ],
+      "reviewNote": "Necessary letter identity is checked; stopping, assimilation and spelled opening-letter names need context."
+    },
+    "madd-lazim": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "tuhfa",
+          "locator": "أقسام المد اللازم, وعين ذو وجهين"
+        },
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed pp.79–81; PDF pp.92–94"
+        }
+      ],
+      "reviewNote": "Preserve the ayn alternative and spelling/stop context. See reviewed findings; a source family label is not a precise focus mapping."
+    },
+    "madd-arid": {
+      "assessment": "principle-compared",
+      "references": [
+        {
+          "source": "jazariyya",
+          "locator": "باب المد والقصر, أو عرض السكون وقفا"
+        },
+        {
+          "source": "qpc-muyassar",
+          "locator": "printed p.80; PDF p.93"
+        }
+      ],
+      "reviewNote": "Requires explicit stop context; an ayah boundary alone does not determine the reader’s action."
+    }
+  },
+  "hukumOverrides": {
+    "madd-iwad": {
+      "assessment": "partial-reference",
+      "note": "Detailed stop-on-tanween conditions not certified by general natural-madd citations."
+    },
+    "madd-silah-sughra": {
+      "assessment": "partial-reference",
+      "note": "A separate pronoun/exception review remains open; a natural-madd family citation is insufficient."
+    },
+    "seven-alefs": {
+      "assessment": "partial-reference",
+      "note": "Orthography/stop/join occurrence list requires separate source checking."
+    },
+    "seven-alefs-khulf": {
+      "assessment": "partial-reference",
+      "note": "Path-dependent alternatives and exact word list require separate source checking."
+    }
+  },
+  "limits": [
+    "Every family/rule is inventoried, not every occurrence religiously validated.",
+    "Principle comparison does not establish licence/provenance of the candidate reference text.",
+    "No exact local-text alignment or new runtime annotation is generated.",
+    "English notes are editorial review notes, not approved learner explanations."
+  ],
+  "attribution": "Candidate hierarchy/rule identifiers: Tajweed Rule Corpus, Quranpedia — https://github.com/quranpedia/tajweed-engine — CC BY 4.0. Added reference/review metadata by Azkarapp; no upstream matching rule is modified."
+}

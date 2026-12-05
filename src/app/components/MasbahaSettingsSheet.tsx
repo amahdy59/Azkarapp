@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import * as RadioGroup from "@radix-ui/react-radio-group";
-import type { AppLanguage, TextSizeOption } from "../types";
+import type { AppLanguage, MasbahaAppearance, TextSizeOption } from "../types";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
@@ -9,6 +9,7 @@ import { ChoiceRadioItem } from "./ChoiceRadioItem";
 import { FormField } from "./FormField";
 import { ToggleTrack } from "./SettingsRow";
 import { parseMasbahaTarget } from "./masbahaControls";
+import { MasbahaAppearanceChoices } from "./MasbahaAppearanceChoices";
 import "./masbaha.css";
 
 const GOAL_PRESETS = [10, 33, 100, 1000];
@@ -27,14 +28,16 @@ export function MasbahaSettingsSheet({
   feedback,
   textSize,
   actions,
+  appearance = "landscape",
 }: {
   target: number;
   language: AppLanguage;
   direction: "rtl" | "ltr";
-  onApply: (target: number, feedback: MasbahaFeedback, textSize: TextSizeOption) => void;
+  onApply: (target: number, feedback: MasbahaFeedback, textSize: TextSizeOption, appearance: MasbahaAppearance) => void;
   onClose: () => void;
   feedback: MasbahaFeedback & { vibrationAvailable: boolean };
   textSize: TextSizeOption;
+  appearance?: MasbahaAppearance;
   actions?: {
     label: string;
     icon: ReactNode;
@@ -48,9 +51,11 @@ export function MasbahaSettingsSheet({
   const [touched, setTouched] = useState(false);
   const [draftFeedback, setDraftFeedback] = useState(feedback);
   const [draftTextSize, setDraftTextSize] = useState(textSize);
+  const [draftAppearance, setDraftAppearance] = useState(appearance);
   const value = parseMasbahaTarget(draftTarget);
   return (
     <ResponsiveSheet
+      protectedSurface
       open
       onClose={onClose}
       title={t(language, "counter.settings")}
@@ -74,10 +79,19 @@ export function MasbahaSettingsSheet({
         onSubmit={(event) => {
           event.preventDefault();
           setTouched(true);
-          if (value !== null) onApply(value, draftFeedback, draftTextSize);
+          if (value !== null) onApply(value, draftFeedback, draftTextSize, draftAppearance);
         }}
       >
         <div className="masbaha-sheet-body space-y-5">
+          <section className="space-y-3" aria-label={t(language, "counter.appearance")}>
+            <h3 className="text-sm font-semibold">{t(language, "counter.appearance")}</h3>
+            <MasbahaAppearanceChoices
+              value={draftAppearance}
+              onChange={setDraftAppearance}
+              language={language}
+              direction={direction}
+            />
+          </section>
           <section className="space-y-3" aria-label={t(language, "counter.targetLabel")}>
             <RadioGroup.Root
               value={value !== null && GOAL_PRESETS.includes(value) ? String(value) : ""}

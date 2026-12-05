@@ -22,6 +22,32 @@ function renderPanel() {
 }
 
 describe("AppearancePanel", () => {
+  it("changes Masbaha design independently of the app's color theme", () => {
+    const look = vi.fn(),
+      theme = vi.fn();
+    render(
+      <AppearancePanel
+        language="en"
+        direction="ltr"
+        themeMode="light"
+        highContrast={false}
+        masbahaAppearance="beads"
+        onMasbahaAppearanceChange={look}
+        onThemeModeChange={theme}
+        onDisableHighContrast={vi.fn()}
+        onLanguageChange={vi.fn()}
+        onBack={vi.fn()}
+      />,
+    );
+    const group = screen.getByRole("radiogroup", { name: "Masbaha design" });
+    expect(within(group).getByRole("radio", { name: "Beads" })).toBeChecked();
+    fireEvent.click(within(group).getByRole("radio", { name: "Minimal" }));
+    expect(look).toHaveBeenCalledWith("minimal");
+    expect(theme).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId("theme-option-dark"));
+    expect(theme).toHaveBeenCalledWith("dark");
+    expect(look).toHaveBeenCalledTimes(1);
+  });
   it("offers the saved paper texture switch with clear accessibility precedence", () => {
     const change = vi.fn();
     const props = {

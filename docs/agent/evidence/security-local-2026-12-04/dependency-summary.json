@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "scope": "Local security preparation; no publication",
+  "runtimeAudit": "No known vulnerabilities found",
+  "allDependencies": {
+    "info": 0,
+    "low": 9,
+    "moderate": 39,
+    "high": 55,
+    "critical": 2
+  },
+  "criticalAdvisories": [
+    {
+      "module": "tar",
+      "title": "node-tar: Decompression/parse DoS via unlimited input",
+      "url": "https://github.com/advisories/GHSA-23hp-3jrh-7fpw",
+      "paths": [".>@capacitor/cli>tar", ".>@tailwindcss/vite>@tailwindcss/oxide>tar"],
+      "patchedVersions": ">=7.5.19"
+    },
+    {
+      "module": "cross-spawn",
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+      "paths": [
+        ".>@capacitor/cli>@ionic/utils-subprocess>cross-spawn",
+        ".>@eslint/js>eslint>cross-spawn",
+        ".>eslint>cross-spawn",
+        ".>eslint-plugin-jsx-a11y>eslint>cross-spawn",
+        ".>eslint-plugin-react-hooks>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/parser>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/eslint-plugin>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/parser>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/utils>@eslint-community/eslint-utils>eslint>cross-spawn",
+        ".>typescript-eslint>@typescript-eslint/utils>eslint>cross-spawn",
+        ".>typescript-eslint>eslint>cross-spawn",
+        ".>vite-plugin-pwa>workbox-build>glob>foreground-child>cross-spawn"
+      ],
+      "patchedVersions": ">=7.1.0"
+    }
+  ],
+  "note": "Advisory counts are not confirmed exploitable application findings. Package declarations and lockfile were already dirty; this phase did not change them."
+}

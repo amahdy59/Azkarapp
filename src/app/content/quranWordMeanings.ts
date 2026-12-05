@@ -1,4 +1,5 @@
 import wordMeaningData from "./quranWordMeanings.data.json";
+import reviewedOccurrenceData from "./quranWordMeaningOccurrences.data.json";
 import type { Zikr } from "../types";
 
 type WordMeaningData = Record<string, Record<string, Record<string, string>>>;
@@ -29,6 +30,13 @@ interface NormalizedText {
 }
 
 const MEANINGS = wordMeaningData as WordMeaningData;
+// These two verses contain distinct explanations for repeated, identically
+// normalized words. Their source-reviewed positions prevent a first-match
+// lookup from assigning one occurrence's meaning to another occurrence.
+const REVIEWED_OCCURRENCES = reviewedOccurrenceData as Record<
+  string,
+  Array<{ first: number; last: number; word: string; explanationArabic: string; canonicalWords: string[] }>
+>;
 const VERSE_MARKER = /﴿([٠-٩۰-۹0-9]+)﴾/gu;
 const COMBINING_MARK = /\p{Mark}/u;
 const LETTER_OR_NUMBER = /[\p{Letter}\p{Number}]/u;
@@ -164,7 +172,10 @@ export function buildQuranTextSegments(text: string, meanings: readonly QuranWor
         if (!COMBINING_MARK.test(nextCharacter) && nextCharacter !== "ـ") break;
         end += nextCharacter.length;
       }
-      matches.push({ start, end, meaning });
+      // Lookup normalization locates the gloss; the selected passage owns its
+      // displayed spelling and marks. Never substitute the glossary key's
+      // orthography for the exact words the reader selected.
+      matches.push({ start, end, meaning: { ...meaning, word: text.slice(start, end) } });
       cursor = normalizedStart + phrase.length;
     }
   }
@@ -267,12 +278,35 @@ export function getQuranWordMeaning(verseKey: string, wordText: string): string 
   return getQuranWordMeaningEntry(verseKey, wordText)?.explanationArabic;
 }
 
-export function getQuranWordMeaningEntry(verseKey: string, wordText: string): QuranWordMeaning | undefined {
+export function getQuranWordMeaningEntry(
+  verseKey: string,
+  wordText: string,
+  wordPosition?: number,
+): QuranWordMeaning | undefined {
   const parts = verseKey.split(":");
   if (parts.length < 2) return undefined;
   const surah = parts[0];
   const ayah = parts[1];
   if (!surah || !ayah) return undefined;
+  if (wordPosition === undefined && REVIEWED_OCCURRENCES[verseKey]) {
+    const candidates = REVIEWED_OCCURRENCES[verseKey].filter(
+      (entry) => normalizeArabic(entry.word).value === normalizeArabic(wordText).value,
+    );
+    if (new Set(candidates.map((entry) => entry.explanationArabic)).size > 1) return undefined;
+  }
+  const occurrence = REVIEWED_OCCURRENCES[verseKey]?.find(
+    (entry) => wordPosition !== undefined && wordPosition >= entry.first && wordPosition <= entry.last,
+  );
+  if (occurrence) {
+    if (occurrence.canonicalWords[wordPosition! - occurrence.first] !== wordText) return undefined;
+    return {
+      id: `${verseKey}:occurrence:${occurrence.first}`,
+      surahNumber: Number(surah),
+      ayahNumber: Number(ayah),
+      word: wordText,
+      explanationArabic: occurrence.explanationArabic,
+    };
+  }
   // Reviewed glosses win word-for-word, while the complete lazy chapter fills
   // every other verse. Choosing one chapter map with `??` made Al-Baqarah's
   // three bundled passages hide the other 283 ayahs after they had loaded.
@@ -280,6 +314,11 @@ export function getQuranWordMeaningEntry(verseKey: string, wordText: string): Qu
   const sourced = lazyChapters.get(surah)?.[ayah];
   const ayahMeanings = reviewed || sourced ? { ...sourced, ...reviewed } : undefined;
   if (!ayahMeanings) return undefined;
+  const normalizedWord = normalizeArabic(wordText).value;
+  const normalizedMatches = Object.entries(ayahMeanings).filter(
+    ([key]) => normalizeArabic(key).value === normalizedWord,
+  );
+  if (new Set(normalizedMatches.map(([, meaning]) => meaning)).size > 1) return undefined;
 
   // Direct match
   if (ayahMeanings[wordText]) {
@@ -293,14 +332,13 @@ export function getQuranWordMeaningEntry(verseKey: string, wordText: string): Qu
   }
 
   // Normalized match
-  const normalizedWord = normalizeArabic(wordText).value;
   for (const [key, meaning] of Object.entries(ayahMeanings)) {
     if (normalizeArabic(key).value === normalizedWord) {
       return {
         id: `${surah}:${ayah}:${key}`,
         surahNumber: Number(surah),
         ayahNumber: Number(ayah),
-        word: key,
+        word: wordText,
         explanationArabic: meaning as string,
       };
     }
@@ -315,6 +353,16 @@ export function getAyahWordMeanings(verseKey: string): QuranWordMeaning[] {
   const surah = parts[0];
   const ayah = parts[1];
   if (!surah || !ayah) return [];
+  const occurrences = REVIEWED_OCCURRENCES[verseKey];
+  if (occurrences) {
+    return occurrences.map((entry) => ({
+      id: `${verseKey}:occurrence:${entry.first}`,
+      surahNumber: Number(surah),
+      ayahNumber: Number(ayah),
+      word: entry.canonicalWords.join(" "),
+      explanationArabic: entry.explanationArabic,
+    }));
+  }
   const reviewed = MEANINGS[surah]?.[ayah];
   const sourced = lazyChapters.get(surah)?.[ayah];
   const ayahMeanings = reviewed || sourced ? { ...sourced, ...reviewed } : undefined;

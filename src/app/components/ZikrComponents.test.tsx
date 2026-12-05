@@ -157,4 +157,63 @@ describe("ZikrCounterSurface", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("renders one accurate progress ring, natural target copy, and finite tap feedback", () => {
+    const { container, rerender } = render(
+      <ZikrCounterSurface presentation="masbaha" count={27} total={100} onTap={() => undefined} language="en" />,
+    );
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("masbaha-counter");
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    expect(container.querySelector(".masbaha-ring-track")).not.toBeNull();
+    expect(container.querySelectorAll(".masbaha-ring-guide")).toHaveLength(0);
+    expect(container.querySelector(".masbaha-ring-arm")).toBeNull();
+    expect(container.querySelector(".masbaha-ring-endpoint")).toHaveStyle({ opacity: "1" });
+    const arc = container.querySelector(".masbaha-ring-progress")!;
+    expect(Number(arc.getAttribute("stroke-dashoffset")) / Number(arc.getAttribute("stroke-dasharray"))).toBeCloseTo(
+      0.73,
+    );
+    expect(container.querySelector(".masbaha-ring-pulse")).toBeNull();
+    const ringValue = container.querySelector(".masbaha-ring-value")!;
+    expect(ringValue.querySelectorAll("span")).toHaveLength(1);
+    expect(ringValue.querySelector(".masbaha-ring-target")).toHaveTextContent("of 100");
+    expect(ringValue.querySelector(".masbaha-ring-check")).toBeNull();
+
+    // Incrementing triggers a single finite pulse ring.
+    rerender(
+      <ZikrCounterSurface presentation="masbaha" count={28} total={100} onTap={() => undefined} language="en" />,
+    );
+    expect(container.querySelectorAll(".masbaha-ring-pulse")).toHaveLength(1);
+
+    // Reducing motion or undoing does not emit a new tap pulse.
+    rerender(
+      <ZikrCounterSurface
+        presentation="masbaha"
+        count={27}
+        total={100}
+        onTap={() => undefined}
+        language="en"
+        reduceMotion={false}
+      />,
+    );
+    expect(container.querySelectorAll(".masbaha-ring-pulse")).toHaveLength(1);
+
+    // Completion hides the progress beacon and shows an inline check badge inside the ring.
+    rerender(
+      <ZikrCounterSurface
+        presentation="masbaha"
+        count={100}
+        total={100}
+        complete
+        onTap={() => undefined}
+        language="ar"
+        reduceMotion
+      />,
+    );
+    expect(container.querySelector(".masbaha-ring-pulse")).toBeNull();
+    expect(container.querySelector(".masbaha-ring-endpoint")).toHaveStyle({ opacity: "0" });
+    expect(container.querySelector(".masbaha-ring-check")).not.toBeNull();
+    expect(container.querySelector(".masbaha-ring-value")?.querySelectorAll("span")).toHaveLength(1);
+    expect(container.querySelector(".masbaha-ring-target")).toHaveTextContent("من ١٠٠");
+  });
 });

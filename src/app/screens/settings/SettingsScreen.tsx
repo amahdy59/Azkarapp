@@ -60,6 +60,8 @@ export function SettingsScreen({
   homeWirdImages = false,
   paperTexture = true,
   onPaperTextureChange,
+  masbahaAppearance,
+  onMasbahaAppearanceChange,
   appMaterial = "solid",
   onAppMaterialChange,
   homeMaterial = "inherit",
@@ -293,6 +295,8 @@ export function SettingsScreen({
             homeWirdImages={homeWirdImages}
             paperTexture={paperTexture}
             onPaperTextureChange={onPaperTextureChange}
+            masbahaAppearance={masbahaAppearance}
+            onMasbahaAppearanceChange={onMasbahaAppearanceChange}
             onHomeWirdImagesChange={onHomeWirdImagesChange}
             reduceTransparency={reduceTransparency}
             onReduceTransparencyChange={onReduceTransparencyChange}

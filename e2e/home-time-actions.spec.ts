@@ -73,8 +73,8 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
       const scrolled = await assertPrayerOverview(page);
       for (const [index, card] of scrolled.entries()) {
-        expect(card.width).toBeCloseTo(expanded[index].width, 1);
-        expect(card.height).toBeCloseTo(expanded[index].height, 1);
+        expect(card.width).toBeCloseTo(expanded[index]!.width, 1);
+        expect(card.height).toBeCloseTo(expanded[index]!.height, 1);
       }
       await page.screenshot({ path: info.outputPath(`scrolled-${language}-${width}.png`), scale: "css" });
       if (width === 320) {

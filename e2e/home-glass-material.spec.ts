@@ -133,7 +133,7 @@ for (const width of [390, 834, 1440]) {
       await expect(photo).toHaveCSS("opacity", "1");
       await expect(photo).toHaveJSProperty("complete", true);
       await expect(photo).toHaveAttribute("src", new RegExp(`/${scene}/`));
-      if (scene.startsWith("friday")) {
+      if (scene!.startsWith("friday")) {
         const noon = page.getByTestId("prayer-card-dhuhr");
         await expect(noon.getByRole("heading")).toHaveText("الجمعة");
         await expect(noon.getByRole("button")).toHaveAccessibleName("فتح صلاة الجمعة");

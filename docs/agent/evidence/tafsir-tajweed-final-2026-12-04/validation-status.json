@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-04",
+  "publication": "held; no commit, push, upload, workflow dispatch or deployment by this chat",
+  "phaseStatus": {
+    "1A": "permitted source complete",
+    "1B": "local complete",
+    "1C": "local complete",
+    "1D": "local complete; stopped-origin reload verified",
+    "2": "accepted exact subset complete",
+    "3": "comparison complete",
+    "4": "implemented and browser verified locally",
+    "5": "local review complete; release gate remains open"
+  },
+  "unit": {
+    "files": 523,
+    "tests": 3713,
+    "passed": true,
+    "coverageThresholdsUnchanged": true,
+    "coveragePercent": {
+      "statements": 77.5,
+      "branches": 76.72,
+      "functions": 76.44,
+      "lines": 79.52
+    }
+  },
+  "browserCommands": {
+    "actualSource": 36,
+    "sourceNarrowFollowup": 3,
+    "signedResourceStorage": 30,
+    "additionalSignedCorruptForcedColour": 9,
+    "desktopRailCombinedAcrossEngines": 18,
+    "settingsGeometryAndPersistence": 16,
+    "tafsirStoppedOriginReload": 6,
+    "sourceFilterStatic": 33,
+    "countsOverlap": true
+  },
+  "gates": {
+    "typecheck": "pass",
+    "fullLint": "pass",
+    "unitWithCoverageSerial": "pass (765.9s)",
+    "pagesBuildPreConcurrentShareAssets": "pass (12571776 bytes total; 541221 gzip startup)",
+    "bundleAndCssLimits": "css utilities pass; dist total 12615541 exceeds 12582912 after concurrent share-card asset edits",
+    "productionAudit": "no known vulnerabilities at recorded checkpoint",
+    "workerDryRun": "pass; not deployed",
+    "format": "failed on concurrent src/app/share/shareCardArtwork.ts (books JSON and docs formatted)",
+    "completeGreenCheckReceipt": false
+  },
+  "remaining": [
+    "Concurrent sharing-track formatting (src/app/share/shareCardArtwork.ts) and dist total output ceiling (12615541 > 12582912 bytes)",
+    "Private production Content Sync provisioning, secrets, enabled scheduled maintenance and source delivery remain held",
+    "Exact-commit CI, publication and production smoke remain held",
+    "Physical-device/assistive-technology acceptance and independent scholarly certification are not claimed"
+  ]
+}

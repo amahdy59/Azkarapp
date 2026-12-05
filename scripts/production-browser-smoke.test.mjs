@@ -1,0 +1,20 @@
+import { expect, test } from "vitest";
+import { validateSmokeTarget, verifyDeploymentIdentity } from "./production-browser-smoke.mjs";
+
+const sha = "a".repeat(40);
+test("production smoke requires a protected origin and an exact release identity", () => {
+  expect(validateSmokeTarget("https://example.test/app", sha).href).toBe("https://example.test/app/");
+  expect(validateSmokeTarget("http://127.0.0.1:5432/", sha).hostname).toBe("127.0.0.1");
+  for (const url of [
+    "http://example.test/",
+    "https://user:pass@example.test/",
+    "https://example.test/#/",
+    "https://example.test/?preview=1",
+  ])
+    expect(() => validateSmokeTarget(url, sha)).toThrow();
+  expect(() => validateSmokeTarget("https://example.test/", "main")).toThrow("exact expected commit SHA");
+  expect(() => verifyDeploymentIdentity({ sha: "b".repeat(40) }, sha)).toThrow("not the verified release");
+  expect(() => verifyDeploymentIdentity({ sha }, sha)).not.toThrow();
+  expect(() => verifyDeploymentIdentity({ sha, localReview: true }, sha)).toThrow("local review artifact");
+  expect(() => verifyDeploymentIdentity({ sha, localReview: true }, sha, { allowLocalReview: true })).not.toThrow();
+});

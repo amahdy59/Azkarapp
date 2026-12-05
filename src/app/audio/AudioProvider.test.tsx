@@ -438,7 +438,7 @@ describe("AudioProvider integration", () => {
       </AudioProvider>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Start 100 repetitions" }));
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     for (let count = 1; count < 100; count++) {
       FakeAudio.latest!.dispatchEvent(new Event("ended"));
     }
@@ -508,11 +508,11 @@ describe("AudioProvider integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start" }));
     expect(await screen.findByRole("region", { name: "Audio player" })).toBeInTheDocument();
 
-    expect(screen.getByRole("button", { name: "Expand player" })).toBeInTheDocument();
+    expect(screen.getByTestId("reader-audio-expand")).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Seek audio" })).toHaveValue("0");
 
     // Playback starts compact so it does not obscure the screen.
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(screen.getByRole("button", { name: "Minimize player" })).toBeInTheDocument();
     expect(screen.queryByTestId("audio-compact-progress")).not.toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Seek audio" })).toBeInTheDocument();
@@ -520,7 +520,7 @@ describe("AudioProvider integration", () => {
     expect(screen.getByRole("button", { name: "Rewind 10 seconds" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Minimize player" }));
-    expect(screen.getByRole("button", { name: "Expand player" })).toBeInTheDocument();
+    expect(screen.getByTestId("reader-audio-expand")).toBeInTheDocument();
   });
 
   it("puts relevant speed and repeat options on the expanded surface", async () => {
@@ -532,7 +532,7 @@ describe("AudioProvider integration", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Start repeat" }));
     expect(await screen.findByRole("region", { name: "Audio player" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     // Where the reader is in a prescribed repetition, said once.
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
@@ -547,10 +547,10 @@ describe("AudioProvider integration", () => {
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     fireEvent.click(screen.getByTestId("audio-repetition-progress"));
-    const repeat = screen.getByRole("button", { name: "Repeat 3 times" });
-    expect(repeat).toHaveAttribute("aria-pressed", "true");
+    const repeat = screen.getByRole("switch", { name: "Repeat 3 times" });
+    expect(repeat).toHaveAttribute("aria-checked", "true");
     fireEvent.click(repeat);
-    expect(screen.getByRole("button", { name: "Repeat 3 times" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("switch", { name: "Repeat 3 times" })).toHaveAttribute("aria-checked", "false");
 
     expect(screen.queryByRole("button", { name: /Replay/ })).not.toBeInTheDocument();
   });
@@ -563,7 +563,7 @@ describe("AudioProvider integration", () => {
       </AudioProvider>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Start" }));
-    fireEvent.click(screen.getByRole("button", { name: "Expand player" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     fireEvent.click(screen.getByRole("button", { name: "Audio options" }));
     fireEvent.click(screen.getByRole("button", { name: "Volume" }));
@@ -584,7 +584,7 @@ describe("AudioProvider integration", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Start" }));
 
-    fireEvent.click(screen.getByRole("button", { name: "توسيع المشغل" }));
+    fireEvent.click(screen.getByTestId("reader-audio-expand"));
     const timeline = await screen.findByRole("slider", { name: "تقديم أو تأخير الصوت" });
     expect(timeline.getAttribute("style")).toContain("to left");
     expect(timeline).toHaveValue("0");

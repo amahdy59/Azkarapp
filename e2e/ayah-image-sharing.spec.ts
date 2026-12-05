@@ -21,7 +21,7 @@ async function openStudio(page: Page, language: "ar" | "en") {
   });
   await expect(trigger).toBeVisible();
   await trigger.click({ button: "right" });
-  const imageAction = page.getByRole("button", { name: t(language, "reader.shareAyahImage"), exact: true });
+  const imageAction = page.getByRole("button", { name: t(language, "reader.shareAyahImageLabel"), exact: true });
   await imageAction.click();
   const studio = page.getByTestId("ayah-share-studio");
   return { trigger, imageAction, studio };

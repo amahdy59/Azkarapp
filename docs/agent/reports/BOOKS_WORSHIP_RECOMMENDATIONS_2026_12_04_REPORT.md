@@ -49,15 +49,11 @@ Exact instruction reconstruction and rinsing/face sequence boundaries; scoped 2/
 | `pnpm audit:prod`                             | No known vulnerabilities found.                                                                                                                                        |
 | Saved-document checks                         | 24 active identities/structures; 12 generic Arabic exports; nine generic English exports; six current full-Umrah exports passed their stated validators.               |
 
+## Visual/manual evidence
+
 The release commit is `466f71df6b8a443710efeafd088f6c231cef43e5`. Its intact pre-push hook passed frozen installation, the complete quality gate (186.3s), all 28 core browser tests and the Pages build. Final enforced coverage was 79.18% statements, 77.32% branches, 78.13% functions and 81.17% lines. All ten ordinary-production book tests passed, including current PDF byte/hash checks and withholding unaccepted guides. All 68 newly staged content-addressed artifacts matched their names and saved bytes.
 
-The [initial exact-commit Quality run](https://github.com/amahdy59/Azkarapp/actions/runs/47325637569) passed its complete non-browser checks, production audit, Android verification, two Chromium shards (723 and 715 tests) and responsive shard (158 tests). Other browser shards exposed release blockers. It did not authorize a Pages deployment.
-
-The scoped remediation makes the continuous book-end message present before reaching the final source unit, avoiding a late change to End-key scroll geometry; gives the lesson-title action a complete 44px container; and assigns separate React keys to separately named source collections sharing a URL. Fixtures now inspect the real edition disclosure, exact source labels/URLs, catalogue actions before the following courses, iOS system-volume behavior and token-bound completion recovery. Motion settling requires five consecutive idle frames after its first stable sample, with the existing duration, geometry and no-running-effect assertions preserved. Home measurements wait for bundled fonts, and artwork target scans explicitly verify the choices are clear of sticky chrome after source-sheet focus recovery. Historical screenshots are no longer overwritten by routine artwork tests.
-
-Targeted remediation results include 26 Chromium cases, 51 Firefox/WebKit book and source cases, three short-library engine cases, fourteen completion/audio/offline/Home cases, four final enlarged-artwork/motion cases and four source-note unit tests. An early diagnostic fixture error was repaired and rerun; these counts describe passing observations and overlap. The final remediation hook, complete CI matrix and production outcomes remain pending.
-
-## Visual/manual evidence
+The [exact-commit Quality run](https://github.com/amahdy59/Azkarapp/actions/runs/47325637569) has passed its complete non-browser checks, production audit and Android verification. The full browser matrix and deployment are still pending; this paragraph does not claim their success.
 
 The [dated gallery and register](../evidence/books-worship-implementation-2026-12-04/README.md) include actual native screens and saved PDF samples across light/dark/navy. The final Mukhtar item boundaries and full-Umrah p16 referent are inspected separately. These are representative visual checks, not a claim of manual inspection of every exported page.
 

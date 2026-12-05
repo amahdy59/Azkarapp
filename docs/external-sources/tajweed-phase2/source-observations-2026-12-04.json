@@ -1,0 +1,128 @@
+{
+  "observedOn": "2026-12-04",
+  "repository": "https://github.com/quran-ws/quran-tajweed",
+  "commit": "b8e45f4e0a10fc72ffb31568db0e0309d5195c05",
+  "runtimeApproved": false,
+  "observations": [
+    {
+      "url": "https://qul.tarteel.ai/faq",
+      "finding": "QUL requires checking each resource licence; its general platform permission is not an asset-specific licence."
+    },
+    {
+      "url": "https://qul.tarteel.ai/tajweed_words/1:2:4",
+      "finding": "The preview explicitly warns that automatic annotation may contain errors or missing rules; no complete qualified review is established."
+    },
+    {
+      "url": "https://qul.tarteel.ai/docs/quran-script",
+      "finding": "QPC v2 and v4 are separate matching glyph/font resources. No font replacement is part of Phase 2."
+    },
+    {
+      "url": "https://github.com/quran-ws/quran-tajweed/blob/b8e45f4e0a10fc72ffb31568db0e0309d5195c05/packages/annotations/LICENSE",
+      "finding": "Offsets and rule corpus carry CC BY 4.0 with Quranpedia attribution and change indication. This does not clear their unverified reference text."
+    },
+    {
+      "url": "https://github.com/quran-ws/quran-tajweed/blob/b8e45f4e0a10fc72ffb31568db0e0309d5195c05/editions/uthmani-hafs.json",
+      "finding": "Source block explicitly records verified:false and says provenance before the earlier application export was not recorded."
+    },
+    {
+      "url": "https://quran.ws/docs/reference/quran-tajweed/",
+      "finding": "Upstream documentation distinguishes stable, disabled, disputed and needsReview; published counts and earlier README counts differ from current pinned payloads. This audit uses current payloads, not headline counts."
+    },
+    {
+      "url": "https://qul.tarteel.ai/resources/font/qpc-v4-tajweed-font",
+      "finding": "The public resource page reports an unconfirmed licence; download requires a free account. No font is downloaded or integrated."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cpfair/quran-tajweed/master/README.md",
+      "finding": "The README marks the project unmaintained, licences annotation offsets CC BY 4.0 and binds them to approximately April-2017 Tanzil text; no complete qualified review or bilingual explanation catalogue is established."
+    }
+  ],
+  "localResearchFiles": [
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2882,
+      "sha256": "7a5fe2535906252282d7801e2ff92441f4653a9d1cbd08c436600a68105a8fe1"
+    },
+    {
+      "path": "docs__coverage.md",
+      "bytes": 6089,
+      "sha256": "fbf87da3b4cfb60e3f3a508b27c192bbf9b7eaa8f5f9b64df5ddce1592cdb1bf"
+    },
+    {
+      "path": "docs__editions.md",
+      "bytes": 4055,
+      "sha256": "9cb64e204ed49bea8257151679fb92cf3640f7b70dd974480465329482119516"
+    },
+    {
+      "path": "docs__text-source.md",
+      "bytes": 9094,
+      "sha256": "ffab118b82c242256a9e2f15a82db68a6180f3d7b55c0034b8eed4b805d45902"
+    },
+    {
+      "path": "editions__hafs-quran-text.json",
+      "bytes": 1439119,
+      "sha256": "3ebf9109af9716ca0ab56dd1177f75cb3c744ef1b5ba4684c1889fe9e1cf69ac"
+    },
+    {
+      "path": "editions__uthmani-hafs.json",
+      "bytes": 1457842,
+      "sha256": "a37f715634cc1dfec295814b20cb4a6caa9c864b686376afe76011484de237cc"
+    },
+    {
+      "path": "latest-release.json",
+      "bytes": 16023,
+      "sha256": "26280fe66e0e687a1e49aa2d397ecb56625cc6b73489552e5b7281023c71d4d1"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11240,
+      "sha256": "368e144e0116d2607f9382d0d6d9101ecff6b02419183928142a3ad84434e0e0"
+    },
+    {
+      "path": "packages__annotations__LICENSE",
+      "bytes": 1077,
+      "sha256": "4ab1ebadc00ed0697169ffda09bb3fc9132e0cde9639a657400150ac7a15f233"
+    },
+    {
+      "path": "packages__annotations__README.md",
+      "bytes": 3732,
+      "sha256": "dc6171ce6c84edbd28d07167bf48074037a2695dd2a0734586737cf23f84a72b"
+    },
+    {
+      "path": "packages__annotations__uthmani-hafs.json",
+      "bytes": 2507643,
+      "sha256": "c4f97c933bd56e7ead7402276776d36396d87561f53202fdd38a4b2027e246fa"
+    },
+    {
+      "path": "packages__rules__LICENSE",
+      "bytes": 1071,
+      "sha256": "abd8d6c0e58fba305c3cc4146f7ccf80dc28b214ba5886c41248adc28bc5865d"
+    },
+    {
+      "path": "packages__rules__README.md",
+      "bytes": 5023,
+      "sha256": "19dc24fc6aed83402976b14df52b1b0962839b049c08dc68247448fd0284ab9f"
+    },
+    {
+      "path": "packages__rules__rules.json",
+      "bytes": 114220,
+      "sha256": "6e420fcdbf1dddeaeae3eba6c4dd711b41c9a6f5b87a921f2bd5d5275bb51e95"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2819,
+      "sha256": "9c9696b992b4f26d3719c55c5f55065784ef4e1eb85e73cc9c2047c78cd0f21f"
+    },
+    {
+      "path": "repository.json",
+      "bytes": 6367,
+      "sha256": "26023e72bc28569db99723195ec7bf672db864e83ec07adadaea87e9995cec06"
+    },
+    {
+      "path": "tree.json",
+      "bytes": 30465,
+      "sha256": "0c0849bb1da9f9b47f2ceab984b6041a6e078ad816dc3839320f23c13ae09e15"
+    }
+  ],
+  "publicationBoundary": "No reference Quran text, annotations, explanations or font was added to runtime, public assets, R2 or a delivery cache. Ignored research output is not a redistributable corpus."
+}

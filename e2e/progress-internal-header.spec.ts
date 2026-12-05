@@ -91,7 +91,11 @@ for (const language of ["ar", "en"] as const) {
       node.scrollTop = 0;
     });
     const scene = page.getByTestId("time-of-day-scene-window").last().locator("img");
-    await expect.poll(() => scene.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await expect
+      .poll(() =>
+        scene.evaluate((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0),
+      )
+      .toBe(true);
     await expect(controls).not.toHaveAttribute("data-scrolled", "true");
     const resolvedGlass = (await page.locator("html").getAttribute("data-app-material-resolved")) === "glass";
     if (resolvedGlass) {

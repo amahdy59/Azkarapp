@@ -1,0 +1,353 @@
+[
+  {
+    "engine": "chromium",
+    "scope": "Local loopback, unthrottled sample page 1; not device/network benchmark",
+    "cold": {
+      "elapsedMs": 108,
+      "page": 1,
+      "mode": "v4",
+      "theme": "light",
+      "ready": "true",
+      "status": "Ready for this visit",
+      "error": "",
+      "resources": [
+        {
+          "url": "manifest.json",
+          "duration": 1.800000011920929,
+          "transfer": 7596
+        },
+        {
+          "url": "p1.json",
+          "duration": 1.600000023841858,
+          "transfer": 9891
+        },
+        {
+          "url": "p1-v2.woff2",
+          "duration": 1.800000011920929,
+          "transfer": 41256
+        },
+        {
+          "url": "p1-v4.woff2",
+          "duration": 1.800000011920929,
+          "transfer": 27732
+        }
+      ],
+      "panes": [
+        {
+          "id": "control",
+          "paint": "glyph",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 74,
+            "y": 664.09375,
+            "width": 544,
+            "height": 816,
+            "top": 664.09375,
+            "right": 618,
+            "bottom": 1480.09375,
+            "left": 74
+          },
+          "overflow": false
+        },
+        {
+          "id": "candidate",
+          "paint": "colour",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 662,
+            "y": 664.09375,
+            "width": 544,
+            "height": 816,
+            "top": 664.09375,
+            "right": 1206,
+            "bottom": 1480.09375,
+            "left": 662
+          },
+          "overflow": false
+        }
+      ]
+    },
+    "warm": {
+      "elapsedMs": 80,
+      "page": 1,
+      "mode": "v4",
+      "theme": "light",
+      "ready": "true",
+      "status": "Saved resources verified",
+      "error": "",
+      "resources": [],
+      "panes": [
+        {
+          "id": "control",
+          "paint": "glyph",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 74,
+            "y": 664.09375,
+            "width": 544,
+            "height": 816,
+            "top": 664.09375,
+            "right": 618,
+            "bottom": 1480.09375,
+            "left": 74
+          },
+          "overflow": false
+        },
+        {
+          "id": "candidate",
+          "paint": "colour",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 662,
+            "y": 664.09375,
+            "width": 544,
+            "height": 816,
+            "top": 664.09375,
+            "right": 1206,
+            "bottom": 1480.09375,
+            "left": 662
+          },
+          "overflow": false
+        }
+      ]
+    }
+  },
+  {
+    "engine": "firefox",
+    "scope": "Local loopback, unthrottled sample page 1; not device/network benchmark",
+    "cold": {
+      "elapsedMs": 624,
+      "page": 1,
+      "mode": "v4",
+      "theme": "light",
+      "ready": "true",
+      "status": "Ready for this visit",
+      "error": "",
+      "resources": [
+        {
+          "url": "manifest.json",
+          "duration": 53,
+          "transfer": 7596
+        },
+        {
+          "url": "p1.json",
+          "duration": 28,
+          "transfer": 9891
+        },
+        {
+          "url": "p1-v2.woff2",
+          "duration": 11,
+          "transfer": 41256
+        },
+        {
+          "url": "p1-v4.woff2",
+          "duration": 50,
+          "transfer": 27732
+        }
+      ],
+      "panes": [
+        {
+          "id": "control",
+          "paint": "glyph",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 74,
+            "y": 664.13330078125,
+            "width": 544,
+            "height": 816.0833129882812,
+            "top": 664.13330078125,
+            "right": 618,
+            "bottom": 1480.2166137695312,
+            "left": 74
+          },
+          "overflow": false
+        },
+        {
+          "id": "candidate",
+          "paint": "colour",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 662,
+            "y": 664.13330078125,
+            "width": 544,
+            "height": 816.0833129882812,
+            "top": 664.13330078125,
+            "right": 1206,
+            "bottom": 1480.2166137695312,
+            "left": 662
+          },
+          "overflow": false
+        }
+      ]
+    },
+    "warm": {
+      "elapsedMs": 399,
+      "page": 1,
+      "mode": "v4",
+      "theme": "light",
+      "ready": "true",
+      "status": "Saved resources verified",
+      "error": "",
+      "resources": [],
+      "panes": [
+        {
+          "id": "control",
+          "paint": "glyph",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 74,
+            "y": 664.13330078125,
+            "width": 544,
+            "height": 816.0833129882812,
+            "top": 664.13330078125,
+            "right": 618,
+            "bottom": 1480.2166137695312,
+            "left": 74
+          },
+          "overflow": false
+        },
+        {
+          "id": "candidate",
+          "paint": "colour",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 662,
+            "y": 664.13330078125,
+            "width": 544,
+            "height": 816.0833129882812,
+            "top": 664.13330078125,
+            "right": 1206,
+            "bottom": 1480.2166137695312,
+            "left": 662
+          },
+          "overflow": false
+        }
+      ]
+    }
+  },
+  {
+    "engine": "webkit",
+    "scope": "Local loopback, unthrottled sample page 1; not device/network benchmark",
+    "cold": {
+      "elapsedMs": 371,
+      "page": 1,
+      "mode": "v4",
+      "theme": "light",
+      "ready": "true",
+      "status": "Ready for this visit",
+      "error": "",
+      "resources": [
+        {
+          "url": "manifest.json",
+          "duration": 2,
+          "transfer": 7596
+        },
+        {
+          "url": "p1.json",
+          "duration": 2,
+          "transfer": 9891
+        },
+        {
+          "url": "p1-v2.woff2",
+          "duration": 3,
+          "transfer": 41256
+        },
+        {
+          "url": "p1-v4.woff2",
+          "duration": 2,
+          "transfer": 27732
+        }
+      ],
+      "panes": [
+        {
+          "id": "control",
+          "paint": "glyph",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 74,
+            "y": 674.09375,
+            "width": 544,
+            "height": 816,
+            "top": 674.09375,
+            "right": 618,
+            "bottom": 1490.09375,
+            "left": 74
+          },
+          "overflow": false
+        },
+        {
+          "id": "candidate",
+          "paint": "colour",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 662,
+            "y": 674.09375,
+            "width": 544,
+            "height": 816,
+            "top": 674.09375,
+            "right": 1206,
+            "bottom": 1490.09375,
+            "left": 662
+          },
+          "overflow": false
+        }
+      ]
+    },
+    "warm": {
+      "elapsedMs": 311,
+      "page": 1,
+      "mode": "v4",
+      "theme": "light",
+      "ready": "true",
+      "status": "Saved resources verified",
+      "error": "",
+      "resources": [],
+      "panes": [
+        {
+          "id": "control",
+          "paint": "glyph",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 74,
+            "y": 674.09375,
+            "width": 544,
+            "height": 816,
+            "top": 674.09375,
+            "right": 618,
+            "bottom": 1490.09375,
+            "left": 74
+          },
+          "overflow": false
+        },
+        {
+          "id": "candidate",
+          "paint": "colour",
+          "slots": 15,
+          "words": 36,
+          "bounds": {
+            "x": 662,
+            "y": 674.09375,
+            "width": 544,
+            "height": 816,
+            "top": 674.09375,
+            "right": 1206,
+            "bottom": 1490.09375,
+            "left": 662
+          },
+          "overflow": false
+        }
+      ]
+    }
+  }
+]

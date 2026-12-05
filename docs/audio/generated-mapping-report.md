@@ -1,19 +1,96 @@
 # Generated audio mapping report
 
-Generated: 2026-10-16T14:37:36.417Z
+Generated: 2026-12-04T16:57:23.717Z
 
-| Metric                    | Count |
-| ------------------------- | ----: |
-| Zikr instances            |   256 |
-| Total canonical zikrs     |   198 |
-| Approved audio mappings   |   199 |
-| Pending assets            |     0 |
-| Unmatched zikrs           |    57 |
-| Duplicate asset paths     |     7 |
-| Shared canonical groups   |    34 |
-| Qur'anic range errors     |     0 |
-| Licence metadata warnings |     0 |
-| Unavailable URLs          |     0 |
+| Metric                    |                                              Count |
+| ------------------------- | -------------------------------------------------: |
+| Zikr instances            |                                                257 |
+| Total canonical zikrs     |                                                199 |
+| Approved audio mappings   |                                                227 |
+| Pending assets            |                                                  0 |
+| Unmatched zikrs           |                                                 30 |
+| Duplicate asset paths     |                                                 20 |
+| Shared canonical groups   |                                                 34 |
+| Qur'anic range errors     |                                                  0 |
+| Licence metadata warnings |                                                  0 |
+| Local validation issues   |                                                  0 |
+| Hosted URLs               | Not probed by this report; run pnpm validate:audio |
+
+## Coverage by voice
+
+These are current explicit, exact-text, complete-segment metadata assignments, not a live playback or platform-policy guarantee. Collections can share one recording. Recording counts include approved unassigned assets and deduplicate path/checksum across the collection and Mushaf registries. English Translation is narration of meanings, not Quran recitation.
+
+| Voice                         | Collection instances | Main Mushaf surahs | Unique approved recordings |
+| ----------------------------- | -------------------: | -----------------: | -------------------------: |
+| `abdullah-muhammad`           |                  142 |                  0 |                        109 |
+| `english-george`              |                  189 |                  0 |                        138 |
+| `mp3quran-abdullah-al-juhani` |                    4 |                114 |                        114 |
+| `mp3quran-al-hussary`         |                    4 |                112 |                        113 |
+| `mp3quran-al-minshawi`        |                    4 |                112 |                        113 |
+| `mp3quran-ali-jaber`          |                    4 |                114 |                        114 |
+| `mp3quran-bandar-baleela`     |                    4 |                114 |                        114 |
+| `mp3quran-yasser-al-dosari`   |                    4 |                114 |                        115 |
+| `muhammad-alshara`            |                    2 |                  0 |                          2 |
+| `opendua-muhammad-jumah`      |                  138 |                  0 |                        102 |
+
+## Previously suspended assignments
+
+The 24 November ledger is historical evidence. A later exact replacement can restore an entry; old uploaded files alone do not establish current eligibility. Never infer a recording's words from its filename.
+
+| Instance        | Current status              | Historical asset   | Current voices                    |
+| --------------- | --------------------------- | ------------------ | --------------------------------- |
+| `m-hm-85`       | available                   | `m-hm-85`          | abdullah-muhammad, english-george |
+| `e-hm-85`       | available                   | `m-hm-85`          | abdullah-muhammad, english-george |
+| `s-hm-109`      | available                   | `m-hm-85`          | abdullah-muhammad, english-george |
+| `ne-ref-1`      | available                   | `ne-ref-1-english` | opendua-muhammad-jumah            |
+| `ne-ref-5`      | suspended-after-text-review | `ne-ref-5-english` | None                              |
+| `friday-dua-13` | suspended-after-text-review | `friday-dua-13`    | None                              |
+| `friday-dua-18` | available                   | `friday-dua-18`    | abdullah-muhammad, english-george |
+| `friday-dua-31` | suspended-after-text-review | `friday-dua-31`    | None                              |
+
+## Exact matching assets missing an assignment
+
+Diagnostic candidates still require explicit mapping/review; this report never activates audio.
+
+- None
+
+## Approved assets without current collection assignments
+
+These include historical recordings retained for review. Their presence is not a missing-file error or permission to restore playback.
+
+- `evening-e-hm-76a`
+- `evening-e-hm-76b`
+- `evening-e-hm-76c`
+- `evening-e-hm-79`
+- `evening-e-hm-82`
+- `evening-e-hm-83`
+- `evening-e-hm-84`
+- `evening-e-hm-85`
+- `evening-e-hm-86`
+- `evening-e-hm-87`
+- `evening-e-hm-88`
+- `evening-e-hm-91`
+- `evening-e-hm-92`
+- `evening-e-hm-96`
+- `evening-e-hm-97`
+- `evening-e-hm-98`
+- `m-hm-85`
+- `da-ref-4-english`
+- `ne-ref-1-english`
+- `ne-ref-5-english`
+- `friday-dua-03-english`
+- `friday-dua-07-english`
+- `friday-dua-13-english`
+- `comprehensive-dua-37-english`
+- `comprehensive-dua-42-english`
+- `comprehensive-dua-47-english`
+- `friday-dua-18`
+- `friday-dua-31`
+- `friday-dua-13`
+
+## Local validation findings
+
+- None
 
 ## Shared asset reuse
 
@@ -56,7 +133,7 @@ Generated: 2026-10-16T14:37:36.417Z
 
 Record one file per canonical row, not one file per screen instance. The filename and object key below match the current `prepare:audio` convention. Replace `<voice-id>` with `abdullah-muhammad`, `muhammad-alshara`, or `muhammad-moataz`.
 
-| Canonical content                                    | Asset ID                                  | Recording filename                            | Supabase `audio` bucket object key                                                                      | App instance IDs                                                    |
+| Canonical content                                    | Suggested asset ID                        | Recording filename                            | R2 object key template (not a playback URL)                                                             | App instance IDs                                                    |
 | ---------------------------------------------------- | ----------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `zikr:collection-opening`                            | `m-hm-75a`                                | `m-hm-75a.mp3`                                | `dua/m-hm-75a/<voice-id>/v1/m-hm-75a.mp3`                                                               | `m-hm-75a`, `e-hm-75a`                                              |
 | `quran-002-255`                                      | `m-hm-75`                                 | `m-hm-75.mp3`                                 | `quran/m-hm-75/<voice-id>/v1/m-hm-75.mp3`                                                               | `m-hm-75`, `e-hm-75`, `s-hm-100`, `ap-ref-9`                        |
@@ -256,63 +333,37 @@ Record one file per canonical row, not one file per screen instance. The filenam
 | `zikr:comprehensive-dua-45`                          | `comprehensive-dua-45`                    | `comprehensive-dua-45.mp3`                    | `dua/comprehensive-dua-45/<voice-id>/v1/comprehensive-dua-45.mp3`                                       | `comprehensive-dua-45`                                              |
 | `zikr:comprehensive-dua-46`                          | `comprehensive-dua-46`                    | `comprehensive-dua-46.mp3`                    | `dua/comprehensive-dua-46/<voice-id>/v1/comprehensive-dua-46.mp3`                                       | `comprehensive-dua-46`                                              |
 | `zikr:comprehensive-dua-47`                          | `comprehensive-dua-47`                    | `comprehensive-dua-47.mp3`                    | `dua/comprehensive-dua-47/<voice-id>/v1/comprehensive-dua-47.mp3`                                       | `comprehensive-dua-47`                                              |
+| `quran-018`                                          | `friday-kahf`                             | `friday-kahf.mp3`                             | `quran/friday-kahf/<voice-id>/v1/friday-kahf.mp3`                                                       | `friday-kahf`                                                       |
 
 ## Unmatched zikrs
 
-- `home-hm-15` — `zikr:home-hm-15`
 - `home-hm-17` — `zikr:home-hm-17`
-- `home-hm-18` — `zikr:home-hm-18`
 - `msq-hm-22` — `zikr:msq-hm-22`
 - `msq-hm-23` — `zikr:msq-hm-23`
 - `in-prayer-introduction` — `zikr:in-prayer-introduction`
 - `in-prayer-opening-forgiveness` — `zikr:in-prayer-opening-forgiveness`
-- `in-prayer-opening-praise` — `zikr:in-prayer-opening-praise`
-- `in-prayer-ruku-tasbih` — `zikr:in-prayer-ruku-tasbih`
 - `in-prayer-ruku-submission` — `zikr:in-prayer-ruku-submission`
-- `in-prayer-ruku-sujud-forgiveness` — `zikr:in-prayer-ruku-sujud-forgiveness`
-- `in-prayer-ruku-sujud-holy` — `zikr:in-prayer-ruku-sujud-holy`
-- `in-prayer-ruku-sujud-majesty` — `zikr:in-prayer-ruku-sujud-majesty`
 - `in-prayer-rising-praise` — `zikr:in-prayer-rising-praise`
-- `in-prayer-rising-abundant-praise` — `zikr:in-prayer-rising-abundant-praise`
-- `in-prayer-sujud-tasbih` — `zikr:in-prayer-sujud-tasbih`
-- `in-prayer-sujud-submission` — `zikr:in-prayer-sujud-submission`
 - `in-prayer-sujud-refuge` — `zikr:in-prayer-sujud-refuge`
-- `in-prayer-sujud-tilawah` — `zikr:in-prayer-sujud-tilawah`
 - `in-prayer-between-prostrations` — `zikr:in-prayer-between-prostrations`
-- `in-prayer-between-prostrations-brief` — `zikr:in-prayer-between-prostrations-brief`
-- `in-prayer-tashahhud` — `zikr:in-prayer-tashahhud`
 - `in-prayer-ibrahimiyyah` — `zikr:in-prayer-ibrahimiyyah`
 - `in-prayer-before-salam-refuge` — `zikr:in-prayer-before-salam-refuge`
 - `in-prayer-before-salam-comprehensive` — `zikr:in-prayer-before-salam-comprehensive`
-- `in-prayer-before-salam-forgiveness` — `zikr:in-prayer-before-salam-forgiveness`
 - `in-prayer-witr-qunut` — `zikr:in-prayer-witr-qunut`
 - `fasting-introduction` — `zikr:fasting-introduction`
 - `fasting-suhur-blessing` — `zikr:fasting-suhur-blessing`
-- `fasting-iftar-supplication` — `zikr:fasting-iftar-supplication`
 - `fasting-affront-response` — `zikr:fasting-affront-response`
 - `fasting-witr-completion` — `zikr:fasting-witr-completion`
-- `fasting-iftar-host` — `zikr:fd-ref-7`
-- `fd-ref-5` — `zikr:fd-ref-5`
-- `fd-ref-6` — `zikr:fd-ref-6`
-- `fd-ref-7` — `zikr:fd-ref-7`
-- `fd-ref-8` — `zikr:fd-ref-8`
 - `fd-ref-9` — `zikr:fd-ref-9`
 - `tr-ref-2` — `zikr:tr-ref-2`
-- `tr-ref-3` — `zikr:tr-ref-3`
-- `tr-ref-5` — `zikr:tr-ref-5`
-- `tr-ref-8` — `zikr:tr-ref-8`
 - `tr-ref-9` — `zikr:tr-ref-9`
 - `da-ref-1` — `zikr:da-ref-1`
 - `da-ref-8` — `zikr:da-ref-8`
 - `ir-ref-6` — `zikr:ir-ref-6`
-- `ir-ref-7` — `zikr:ir-ref-7`
-- `sc-ref-11` — `zikr:sc-ref-11`
 - `sc-ref-12` — `zikr:sc-ref-12`
-- `sc-ref-13` — `zikr:sc-ref-13`
 - `sc-ref-14` — `zikr:sc-ref-14`
-- `ne-ref-7` — `zikr:ne-ref-7`
+- `ne-ref-5` — `zikr:ne-ref-5`
 - `misc-ref-10` — `zikr:misc-ref-10`
-- `misc-ref-11` — `zikr:misc-ref-11`
-- `misc-ref-12` — `zikr:misc-ref-12`
-- `misc-ref-14` — `zikr:misc-ref-14`
 - `comprehensive-duas-introduction` — `zikr:comprehensive-duas-introduction`
+- `friday-dua-13` — `zikr:friday-dua-13`
+- `friday-dua-31` — `zikr:friday-dua-31`

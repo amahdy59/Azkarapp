@@ -1,10 +1,10 @@
-interface Env {
-  DB: D1Database;
-  APP_ORIGIN: string;
+// Bindings are generated from wrangler.jsonc. Secrets stay outside configuration.
+type Env = CloudflareEnv & {
   VISITOR_SALT: string;
-}
+};
 
 import qrcode from "qrcode-generator";
+import { quranContentResponse } from "./quranContent.mjs";
 
 const VISITOR_ACTIVE_WINDOW_MS = 90_000;
 const VISITOR_RETENTION_MS = 24 * 60 * 60_000;
@@ -70,6 +70,11 @@ async function createDevice(env: Env, accountId?: string) {
 async function handle(request: Request, env: Env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/, "");
+
+  if (request.method !== "OPTIONS") {
+    const content = await quranContentResponse(request, env.QURAN_CONTENT, cors(request, env));
+    if (content) return content;
+  }
 
   if (request.method === "OPTIONS") {
     return new Response(null, {

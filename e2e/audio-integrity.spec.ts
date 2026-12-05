@@ -2,6 +2,7 @@ import { playEnglishTranslation } from "./reader-options";
 import { expect, test, type Page } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import { COMPREHENSIVE_DUAS } from "../src/app/content/comprehensiveDuas";
+import { t } from "../src/app/i18n";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { OWNER_TIMING_PACK_SHA, expandOwnerTiming, type OwnerTimingPack } from "../src/app/audio/ownerTimingPreviews";
@@ -29,10 +30,10 @@ test("complete Al-Imran reading offers its exact recording without stale word cu
   expect(new URL(source).searchParams.get("sha256")).toBe(
     "f4ba5b49fef6bb91d693276907cb6d6bdfac22118b768fe13ebb1625516d4607",
   );
-  await player.getByRole("button", { name: "Expand player", exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await page.evaluate(() => {
     const audio = (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio;
-    audio.duration = 282.432;
+    Object.defineProperty(audio, "duration", { configurable: true, value: 282.432 });
     audio.currentTime = 220;
     audio.dispatchEvent(new Event("loadedmetadata"));
     audio.dispatchEvent(new Event("timeupdate"));
@@ -109,24 +110,74 @@ test("Aa reader settings retain keyboard focus, persisted text sizing and access
   await expect(trigger).toBeFocused();
 });
 
-test("corrected Friday dua keeps reading available while its old recording is suspended @cross-browser", async ({
-  page,
-}) => {
-  await prepareAudio(page);
-  const collection = COMPREHENSIVE_DUAS.filter((zikr) => !zikr.isCollectionIntroduction);
-  const index = collection.findIndex((zikr) => zikr.id === "friday-dua-18");
-  expect(index).toBeGreaterThanOrEqual(0);
-  await page.goto(`/#/azkar/comprehensive-duas/${index + 1}?mode=complete`);
-  await expect(page.getByTestId("reader-screen")).toHaveAttribute("data-zikr-id", "friday-dua-18");
-  await expect(page.getByTestId("zikr-text")).toContainText("الثبات");
-  await expect(page.getByTestId("reader-audio-dock-button")).toBeDisabled();
-  await expect(page.getByRole("region", { name: "Audio player", exact: true })).toHaveCount(0);
-  await expect(page.locator("[data-listening-word]")).toHaveCount(0);
-  await page.getByTestId("reader-benefit-dock-button").click();
-  await expect(page.getByTestId("reference-source")).toContainText("1304");
-  await page.keyboard.press("Escape");
-  await expect(page.getByTestId("reader-benefit-dock-button")).toBeFocused();
-});
+for (const audioLanguage of ["ar", "en"] as const)
+  test(`corrected Friday dua plays its accepted ${audioLanguage} replacement @cross-browser`, async ({ page }) => {
+    await prepareAudio(page);
+    await page.addInitScript((language) => {
+      const state = JSON.parse(localStorage.getItem("azkarapp.state.v1")!);
+      state.settings.language = language;
+      localStorage.setItem("azkarapp.state.v1", JSON.stringify(state));
+    }, audioLanguage);
+    const collection = COMPREHENSIVE_DUAS.filter((zikr) => !zikr.isCollectionIntroduction);
+    const index = collection.findIndex((zikr) => zikr.id === "friday-dua-18");
+    expect(index).toBeGreaterThanOrEqual(0);
+    await page.goto(`/#/azkar/comprehensive-duas/${index + 1}?mode=complete`);
+    await expect(page.getByTestId("reader-screen")).toHaveAttribute("data-zikr-id", "friday-dua-18");
+    await expect(page.getByTestId("zikr-text")).toContainText("الثبات");
+    await expect(page.getByTestId("reader-audio-dock-button")).toBeEnabled();
+    if (audioLanguage === "en") await playEnglishTranslation(page);
+    else await page.getByTestId("reader-audio-dock-button").click();
+    const source = await page.evaluate(
+      () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
+    );
+    expect(source).toContain(
+      `/dua/friday-dua-18/${audioLanguage === "ar" ? "abdullah-muhammad" : "english-george"}/v2/friday-dua-18.mp3`,
+    );
+    expect(new URL(source).searchParams.get("sha256")).toBe(
+      audioLanguage === "ar"
+        ? "ba1fbd3f3442eea87d1a76ebe8271cdefb425c008a38d3e42a87d37219460f9d"
+        : "eba18b0ef6d6dbc6acd451894e0a488743f21f551f494341e2c4a476e0dbba18",
+    );
+    await page.getByRole("button", { name: t(audioLanguage, "audioPlayer.stop"), exact: true }).click();
+    await expect(page.locator("[data-listening-word]")).toHaveCount(0);
+    await page.getByTestId("reader-benefit-dock-button").click();
+    await expect(page.getByTestId("reference-source")).toContainText(audioLanguage === "ar" ? "١٣٠٤" : "1304");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("reader-benefit-dock-button")).toBeFocused();
+  });
+
+for (const category of ["morning", "evening", "before_sleep"] as const)
+  for (const audioLanguage of ["ar", "en"] as const)
+    test(`accepted shared formula plays from ${category} in ${audioLanguage} @cross-browser`, async ({ page }) => {
+      await prepareAudio(page);
+      await page.addInitScript((language) => {
+        const state = JSON.parse(localStorage.getItem("azkarapp.state.v1")!);
+        state.settings.language = language;
+        localStorage.setItem("azkarapp.state.v1", JSON.stringify(state));
+      }, audioLanguage);
+      const id = category === "morning" ? "m-hm-85" : category === "evening" ? "e-hm-85" : "s-hm-109";
+      const collection = getAzkarForMode(category, "complete").filter((zikr) => !zikr.isCollectionIntroduction);
+      const index = collection.findIndex((zikr) => zikr.id === id);
+      expect(index).toBeGreaterThanOrEqual(0);
+      await page.goto(`/#/azkar/${category.replaceAll("_", "-")}/${index + 1}?mode=complete`);
+      await expect(page.getByTestId("reader-screen")).toHaveAttribute("data-zikr-id", id);
+      await expect(page.getByTestId("reader-audio-dock-button")).toBeEnabled();
+      if (audioLanguage === "en") await playEnglishTranslation(page);
+      else await page.getByTestId("reader-audio-dock-button").click();
+      const source = await page.evaluate(
+        () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
+      );
+      expect(source).toContain(
+        `/dua/m-hm-85/${audioLanguage === "ar" ? "abdullah-muhammad" : "english-george"}/v2/m-hm-85.mp3`,
+      );
+      expect(new URL(source).searchParams.get("sha256")).toBe(
+        audioLanguage === "ar"
+          ? "c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2"
+          : "54b3f658fc7556a5f02b54c5c67bcdbeaf4214a678e041c3cd9c99633deb5d46",
+      );
+      await page.getByRole("button", { name: t(audioLanguage, "audioPlayer.stop"), exact: true }).click();
+      await expect(page.getByTestId("counter-surface")).toBeFocused();
+    });
 
 test("English narrated words retain readable contrast in light and dark travel palettes @cross-browser", async ({
   page,
@@ -148,7 +199,7 @@ test("English narrated words retain readable contrast in light and dark travel p
     await page.getByRole("button", { name: "Reader options", exact: true }).click();
     await playEnglishTranslation(page);
     const player = page.getByRole("region", { name: "Audio player", exact: true });
-    await player.getByRole("button", { name: "Expand player", exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     const source = await page.evaluate(
       () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
     );
@@ -245,7 +296,7 @@ for (const id of ["m-hm-91", "e-hm-91", "misc-ref-3", "m-hm-96", "e-hm-96", "fri
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src))
       .toContain("/english-george/");
-    await player.getByRole("button", { name: "Expand player", exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await player.getByRole("button", { name: "Audio options", exact: true }).click();
     const options = page.getByRole("dialog", { name: "Audio options", exact: true });
     await expect(options.getByTestId("audio-reciter-select")).toContainText("English Translation");
@@ -312,7 +363,7 @@ test("Al-Kahf retains its default alongside verified Quran reciters and Escape p
   await page.goto("/#/azkar/friday-kahf/1");
   await page.getByRole("button", { name: "Listen to surah", exact: true }).click();
   const player = page.getByRole("region", { name: "Audio player", exact: true });
-  await player.getByRole("button", { name: "Expand player", exact: true }).click();
+  await player.getByTestId("reader-audio-expand").click();
   await player.getByRole("button", { name: "Audio options", exact: true }).click();
   const options = page.getByRole("dialog", { name: "Audio options", exact: true });
   await expect(options.getByTestId("audio-reciter-select")).toContainText("Muhammad Shari");

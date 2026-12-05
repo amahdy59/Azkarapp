@@ -152,8 +152,8 @@ for (const [language, width] of [
       card.getByText(t(language, "mushaf.continueFromPage", { page: formatNumerals(7, language) }), { exact: true }),
     ).toBeVisible();
     const [resume, undo] = await card.getByRole("button").all();
-    const resumeBox = (await resume.boundingBox())!;
-    const undoBox = (await undo.boundingBox())!;
+    const resumeBox = (await resume!.boundingBox())!;
+    const undoBox = (await undo!.boundingBox())!;
     expect(undoBox.y - resumeBox.y - resumeBox.height).toBeCloseTo(8, 0);
     expect(undoBox.height).toBeGreaterThanOrEqual(44);
     await page.screenshot({ path: info.outputPath("completed-wird.png"), scale: "css" });

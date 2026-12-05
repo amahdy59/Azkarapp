@@ -6,7 +6,7 @@ test("includes the new release regressions in their owning feature selections", 
     learning: ["books-audio-responsive.spec.ts"],
     audio: ["additional-timing-follow.spec.ts", "books-audio-responsive.spec.ts", "quran-inline-player.spec.ts"],
     reader: ["quiet-reading-toolbar.spec.ts"],
-    quran: ["header-zoom-settings.spec.ts"],
+    quran: ["header-zoom-settings.spec.ts", "word-meaning-source-review.spec.ts"],
     controls: ["android-safe-areas.spec.ts", "modal-safe-sizing.spec.ts"],
     sharing: ["home-app-sharing.spec.ts", "image-first-sharing.spec.ts", "mobile-sharing-filters.spec.ts"],
   };
@@ -15,6 +15,39 @@ test("includes the new release regressions in their owning feature selections", 
       .slice(1)
       .map((pattern) => new RegExp(pattern));
     for (const file of files) expect(patterns.some((pattern) => pattern.test(`e2e/${file}`))).toBe(true);
+  }
+});
+
+test("learning owns the entire book, curriculum, source and artwork regression families", () => {
+  const patterns = featureBrowserArguments("learning")
+    .slice(1)
+    .map((pattern) => new RegExp(pattern));
+  for (const file of [
+    "book-paged-view.spec.ts",
+    "book-source-notes.spec.ts",
+    "books-worship-recommendations.spec.ts",
+    "overlay-book-options.spec.ts",
+    "reader-artwork-curation.spec.ts",
+    "umrah-full-reader.spec.ts",
+    "wird-source-continuation.spec.ts",
+    "worship-native-maps.spec.ts",
+    "worship-instruction-first.spec.ts",
+  ])
+    expect(patterns.some((pattern) => pattern.test(`e2e/${file}`))).toBe(true);
+});
+
+test("Quran and offline selections cover the independent Tafsir and Tajweed services", () => {
+  for (const feature of ["quran", "offline"]) {
+    const patterns = featureBrowserArguments(feature)
+      .slice(1)
+      .map((pattern) => new RegExp(pattern));
+    for (const file of [
+      "tafsir-offline.spec.ts",
+      "tafsir-storage.spec.ts",
+      "tajweed-page-storage.spec.ts",
+      "tajweed-study-recovery.spec.ts",
+    ])
+      expect(patterns.some((pattern) => pattern.test(`e2e/${file}`))).toBe(true);
   }
 });
 

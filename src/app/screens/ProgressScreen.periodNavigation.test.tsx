@@ -1,4 +1,3 @@
-import { chooseProgressOption } from "../../test/progressSelect";
 import { useState } from "react";
 import type { ProgressPreset } from "../progressDashboard";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -25,7 +24,7 @@ function RoutedProgress() {
 }
 async function selectRange(start: string, end: string) {
   fireEvent.click(screen.getByTestId("progress-filters-toggle"));
-  await chooseProgressOption(screen.getByRole("combobox", { name: "Date range" }), "custom");
+  fireEvent.click(screen.getByRole("button", { name: "Custom dates", exact: true }));
   fireEvent.change(screen.getByLabelText("Start date"), { target: { value: start } });
   fireEvent.change(screen.getByLabelText("End date"), { target: { value: end } });
   fireEvent.click(screen.getByRole("button", { name: "Apply" }));
@@ -60,7 +59,7 @@ describe("Progress period navigation", () => {
     expect(screen.getByTestId("progress-main-trend")).toBeVisible();
     expect(screen.getByTestId("progress-filters-toggle")).toHaveAttribute("data-progress-value", "custom");
     fireEvent.click(screen.getByTestId("progress-filters-toggle"));
-    await chooseProgressOption(screen.getByRole("combobox", { name: "Date range" }), "month");
+    fireEvent.click(screen.getByRole("button", { name: "Month", exact: true }));
     expect(screen.getByTestId("garden-view-date")).toHaveTextContent("1 – 31 Oct 2026");
     await selectRange("2026-09-01", "2026-09-30");
     expect(screen.getByTestId("garden-view-date")).toHaveTextContent("1 – 30 Sept 2026");

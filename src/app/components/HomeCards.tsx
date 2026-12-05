@@ -725,7 +725,7 @@ function DailyEvidenceCardContent({
             dialogTitle={reminderText(language, "home.shareEvidence")}
             shareItems={[reminderToShareItem(sharingEvidence, language)]}
             shareUrl={sharingEvidence.sourceUrl}
-            initialFormat="portrait"
+            initialFormat="story"
           />
         </Suspense>
       )}

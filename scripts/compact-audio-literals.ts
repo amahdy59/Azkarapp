@@ -5,7 +5,7 @@ import { Buffer } from "node:buffer";
 /** Repeated draft field names need not be shipped once for every devotional item. */
 export function compactAzkarRows(code: string, id: string): string {
   if (
-    !/\/src\/app\/content\/(azkarCore|fastingRamadan|comprehensiveDuas|inPrayerSupplications)\.ts$/.test(
+    !/\/src\/app\/content\/(azkarCore|fastingRamadan|comprehensiveDuas|inPrayerSupplications|authenticAzkar)\.ts$/.test(
       id.replaceAll("\\", "/"),
     )
   )
@@ -28,7 +28,9 @@ export function compactAzkarRows(code: string, id: string): string {
       ts.isVariableStatement(node.parent.parent) &&
       ts.isSourceFile(node.parent.parent.parent) &&
       ts.isIdentifier(node.name) &&
-      (node.name.text.endsWith("_AZKAR") || node.name.text === "COMPREHENSIVE_DUA_DRAFTS") &&
+      (node.name.text.endsWith("_AZKAR") ||
+        node.name.text === "COMPREHENSIVE_DUA_DRAFTS" ||
+        node.name.text === "AUTHENTIC_AZKAR_COLLECTION") &&
       node.initializer &&
       ts.isArrayLiteralExpression(node.initializer) &&
       node.initializer.elements.length > 1
@@ -74,7 +76,12 @@ export function compactAzkarRows(code: string, id: string): string {
   if (!edits.length) return code;
   for (const edit of edits.sort((a, b) => b.start - a.start))
     code = code.slice(0, edit.start) + edit.value + code.slice(edit.end);
-  return `const ${helper}Keys=${JSON.stringify(shapes)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[key,values[index]]));}\n${code}`;
+  const plain = `const ${helper}Keys=${JSON.stringify(shapes)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[key,values[index]]));}\n${code}`;
+  // Different property orders can share field names without changing own-key order.
+  const fields = [...new Set(shapes.flat())];
+  const orders = shapes.map((shape) => shape.map((key) => fields.indexOf(key)));
+  const indexed = `const ${helper}Fields=${JSON.stringify(fields)},${helper}Keys=${JSON.stringify(orders)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[${helper}Fields[key],values[index]]));}\n${code}`;
+  return Buffer.byteLength(indexed) < Buffer.byteLength(plain) ? indexed : plain;
 }
 
 /** Keep authored surah/juz records intact; omit repeated keys only in builds. */
@@ -139,7 +146,7 @@ export function compactAudioLiterals(): Plugin {
       code = compactAzkarRows(code, id);
       if (id.replaceAll("\\", "/").endsWith("/src/app/content/surahInfo.ts")) return compactSurahMetadata(code, id);
       if (
-        !/\/src\/app\/(?:audio\/audioAssets(?:Core|Duas)|content\/(?:azkarCore|fastingRamadan|comprehensiveDuas|inPrayerSupplications)|i18n\/(?:ar|en))\.ts$/.test(
+        !/\/src\/app\/(?:audio\/audioAssets(?:Core|Duas)|content\/(?:azkarCore|fastingRamadan|comprehensiveDuas|inPrayerSupplications|authenticAzkar)|i18n\/(?:ar|en))\.ts$/.test(
           id.replaceAll("\\", "/"),
         )
       )

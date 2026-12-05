@@ -1,6 +1,7 @@
 import type { FridayCycleProgress } from "./fridayProgress";
 
 export type AppLanguage = "en" | "ar";
+export type MasbahaAppearance = "landscape" | "minimal" | "beads";
 
 /** The five daily prayers. Canonical here so persisted records and the prayer
  *  time helpers cannot drift apart. */
@@ -298,6 +299,8 @@ export interface UserSettingsState {
   reduceTransparency: boolean;
   /** Device-only decorative paper texture; absent legacy values default to enabled. */
   paperTexture?: boolean;
+  /** Device-only Masbaha style; independent of app theme and counting progress. */
+  masbahaAppearance?: MasbahaAppearance;
   appMaterial?: "system" | "glass" | "solid";
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   /** Optional Home daily-wird photography; independent of transparency. */

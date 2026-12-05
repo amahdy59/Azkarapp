@@ -95,15 +95,11 @@ export function TodaysPathSheet({
           </div>
         </section>
 
-        <dl className="grid gap-2" aria-label={t(language, "dailyPath.recordedToday")}>
+        <dl className="grid divide-y divide-border/60" aria-label={t(language, "dailyPath.recordedToday")}>
           {rows.map(({ Icon, ...row }) => (
-            <div
-              key={row.title}
-              className="paper-surface relative rounded-2xl border border-border bg-card p-3"
-              data-testid={"path-pillar-" + row.title}
-            >
+            <div key={row.title} className="relative py-3" data-testid={"path-pillar-" + row.title}>
               <dt className="flex min-w-0 items-center gap-3 ps-11 text-label font-bold">
-                <span className="absolute start-3 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <span className="absolute start-0 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">{row.title}</span>

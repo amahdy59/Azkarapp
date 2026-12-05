@@ -14,6 +14,8 @@ import { learningAssetsPlugin } from "./scripts/learning-assets-plugin";
 import { compactChunkStringsPlugin } from "./scripts/compact-chunk-strings";
 import { compactUmrahReferences } from "./scripts/compact-umrah-references";
 import { compactRecordingMetadata } from "./scripts/compact-recording-metadata";
+import { packShareArtworkPlugin } from "./scripts/pack-share-artwork";
+import { packMasbahaArtworkPlugin } from "./scripts/pack-masbaha-artwork";
 
 /**
  * The release this build is, stamped in at build time.
@@ -216,7 +218,7 @@ function contentSecurityPolicy(audioBaseUrl?: string, cloudflareApiUrl?: string,
     ["style-src", ["'self'", "'unsafe-inline'"]],
     // `blob:` covers the generated share card; `data:` the inlined icons.
     ["img-src", ["'self'", "data:", "blob:", imageOrigin]],
-    ["font-src", ["'self'", ...quranFonts]],
+    ["font-src", ["'self'", "blob:", ...quranFonts]],
     [
       "connect-src",
       [
@@ -285,6 +287,29 @@ export default defineConfig(({ mode, command }) => {
           ? "/__learning-assets__/"
           : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/",
       ),
+      __TAFSIR_ASSET_BASE__: JSON.stringify(
+        command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
+          ? "/__tafsir-assets__/"
+          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tafsir/",
+      ),
+      __TAJWEED_ASSET_BASE__: JSON.stringify(
+        command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
+          ? "/__tajweed-assets__/"
+          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/",
+      ),
+      __TAJWEED_PAGES_ENABLED__: JSON.stringify(
+        command === "serve" ||
+          mode === "qf-source-review" ||
+          process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api") ||
+          process.env.VITE_TAJWEED_PAGES_ENABLED === "true",
+      ),
+      __TAJWEED_PAGE_BASE__: JSON.stringify(
+        command === "serve" ||
+          mode === "qf-source-review" ||
+          process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
+          ? "/__tajweed-pages__"
+          : `${process.env.VITE_CLOUDFLARE_API_URL || "https://azkarapp-api.amahdy59.workers.dev"}/v1/mushaf-tajweed`,
+      ),
       __TIMING_ASSET_BASE__: JSON.stringify(
         command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
           ? "/__timing-assets__/"
@@ -306,6 +331,8 @@ export default defineConfig(({ mode, command }) => {
       compactLearningCatalogue(),
       compactUmrahReferences(),
       compactRecordingMetadata(),
+      packShareArtworkPlugin(),
+      packMasbahaArtworkPlugin(),
       compactBuildManifest(),
       contentSecurityPolicy(audioBaseUrl, cloudflareApiUrl, liveUpdateManifestUrl),
       VitePWA({
@@ -463,6 +490,9 @@ export default defineConfig(({ mode, command }) => {
     },
     resolve: {
       alias: {
+        ...(process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
+          ? { "./qfTajweedManifestKey.json": path.resolve("e2e/fixtures/tajweed-manifest-test-public.json") }
+          : {}),
         "@azkar/native-services": path.resolve(
           isBrowserBuild ? "src/app/hooks/useNativeServices.browser.ts" : "src/app/hooks/useNativeServices.ts",
         ),
@@ -516,6 +546,10 @@ export default defineConfig(({ mode, command }) => {
     assetsInclude: ["**/*.svg", "**/*.csv"],
     build: {
       manifest: true,
+      // Vite's supported production minifier recovers headroom without
+      // changing source content, public property names or bundle ceilings.
+      minify: "terser",
+      terserOptions: { maxWorkers: 2, ecma: 2020, compress: { passes: 3 }, format: { wrap_func_args: false } },
       modulePreload: {
         // Vite's default preloads every async chunk it can see from the
         // entry, including ones only ever reached through `loadAudioModule()`

@@ -7,7 +7,7 @@ type EntryWindow = Window & { entryFrames: EntryFrame[]; entryObserver: Mutation
 
 async function recordEntry(page: Page) {
   await page.evaluate(() => {
-    const view = window as EntryWindow;
+    const view = window as unknown as EntryWindow;
     view.entryObserver?.disconnect();
     view.entryFrames = [];
     view.entryObserver = new MutationObserver(() => {
@@ -102,7 +102,7 @@ test("warm Mushaf spread returns with both ready faces from its first commit, in
       location.hash = "#/quran/75";
     });
     await expect(canvases).toHaveCount(2);
-    const frames = await page.evaluate(() => (window as EntryWindow).entryFrames);
+    const frames = await page.evaluate(() => (window as unknown as EntryWindow).entryFrames);
     expect(frames.length).toBeGreaterThan(0);
     expect(
       frames.every(
@@ -138,7 +138,7 @@ test("warm Quran zikr never replaces its ready lettering with fallback on return
   }, route);
   await expect(glyphs.first()).toBeVisible();
   const frames = await page.evaluate(() =>
-    (window as EntryWindow).entryFrames.filter((frame) => frame.zikr === "m-hm-76a"),
+    (window as unknown as EntryWindow).entryFrames.filter((frame) => frame.zikr === "m-hm-76a"),
   );
   expect(frames.length).toBeGreaterThan(0);
   expect(frames.every((frame) => frame.glyphs > 0)).toBe(true);
@@ -202,7 +202,7 @@ test("category intent warms Quran lettering before its first reading visit @cros
   }, position);
   await expect(page.getByTestId("zikr-text").locator("[data-quran-glyph]").first()).toBeVisible();
   const frames = await page.evaluate(() =>
-    (window as EntryWindow).entryFrames.filter((frame) => frame.zikr === "m-hm-76a"),
+    (window as unknown as EntryWindow).entryFrames.filter((frame) => frame.zikr === "m-hm-76a"),
   );
   expect(frames.length).toBeGreaterThan(0);
   expect(frames.every((frame) => frame.glyphs > 0)).toBe(true);

@@ -134,7 +134,7 @@ export function CollectionShareModal({
   const layoutMode = useLayoutMode();
   const wide = layoutMode === "expanded" || layoutMode === "large";
   const [appearance, setAppearance] = useState<ShareAppearance>(() => defaultShareAppearance(categoryId, themeMode));
-  const [format, setFormat] = useState<ShareFormat>(() => initialFormat ?? (reminderOnly ? "portrait" : "story"));
+  const [format, setFormat] = useState<ShareFormat>(() => initialFormat ?? "story");
   const [meaning, setMeaning] = useState(false);
   const [wordMeanings, setWordMeanings] = useState(false);
   const [exportLanguage, setExportLanguage] = useState<AppLanguage>(language);
@@ -160,7 +160,7 @@ export function CollectionShareModal({
   const [curatedUnavailable, setCuratedUnavailable] = useState(false);
   const [inspect, setInspect] = useState(false);
   const [step, setStep] = useState<SharingStep>("content");
-  const surface = useRef<HTMLDivElement>(null);
+  const [surface, setSurface] = useState<HTMLDivElement | null>(null);
   const [scrollWhole, setScrollWhole] = useState(false);
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const [pages, setPages] = useState<GeneratedCollectionStoryCard[]>([]);
@@ -567,7 +567,7 @@ export function CollectionShareModal({
   };
 
   useEffect(() => {
-    const root = surface.current;
+    const root = surface;
     if (!open || !root || typeof ResizeObserver === "undefined") return;
     const fixed = Array.from(root.children).filter((child) => !child.hasAttribute("data-sharing-body"));
     const observer = new ResizeObserver(() => {
@@ -576,7 +576,7 @@ export function CollectionShareModal({
     });
     [root, ...fixed].forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [open]);
+  }, [open, surface, currentStep, imageSource, wholeCollection]);
 
   const selectClass = "flex min-w-0 flex-col gap-2";
   const additions = [
@@ -629,7 +629,7 @@ export function CollectionShareModal({
       className={`sharing-studio-dialog gap-0 ${isCuratedActive ? "sharing-studio-dialog--prepared" : ""}`}
     >
       <div
-        ref={surface}
+        ref={setSurface}
         className="sharing-surface sharing-collection"
         data-curated={isCuratedActive || undefined}
         data-scroll-whole={scrollWhole || undefined}
@@ -645,6 +645,33 @@ export function CollectionShareModal({
             <p className="text-sm text-muted-foreground break-words">{collectionTitle}</p>
           </div>
         </div>
+        {initialSingle && collection && collection.items.length > 1 && (
+          <fieldset className="space-y-2 shrink-0 px-4 py-2" disabled={busy}>
+            <legend className="text-sm font-semibold">{t(language, "shareStudio.sharingContent")}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {([false, true] as const).map((whole) => (
+                <label key={String(whole)} className="sharing-choice text-sm">
+                  <input
+                    type="radio"
+                    name={`${scopeId}-content`}
+                    checked={wholeCollection === whole}
+                    onChange={() => {
+                      setWholeCollection(whole);
+                      setScope(whole ? "all" : "current");
+                      setSelected([]);
+                      setActive(0);
+                      setImageSource(whole && getCuratedRoutinePack(categoryId) ? "curated" : "generated");
+                      setMode("image");
+                      changeStep("content", false);
+                    }}
+                  />
+                  {t(language, whole ? "shareStudio.entireCollection" : "shareStudio.thisZikr")}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
         {curatedPack && (
           <fieldset className="sharing-source-tabs shrink-0 px-4 py-2" disabled={busy}>
             <legend className="sr-only">{t(language, "shareStudio.artworkSource")}</legend>
@@ -671,7 +698,22 @@ export function CollectionShareModal({
             <SharingSteps steps={steps} step={currentStep} onChange={changeStep} language={language} disabled={busy} />
           </div>
         )}
-        <div data-testid="sharing-scroll" data-sharing-body className="min-h-0 flex-1 overflow-y-auto scroll-py-4">
+        <div
+          data-testid="sharing-scroll"
+          data-sharing-body
+          className="min-h-0 flex-1 overflow-y-auto scroll-py-4"
+          onFocusCapture={(event) => {
+            if (!event.currentTarget.contains(event.target)) return;
+            // Native focus scrolling can leave a wrapped selector under the
+            // footer in Firefox. Reveal its complete target in the active scroller.
+            const scroller = scrollWhole ? surface : event.currentTarget;
+            if (!scroller) return;
+            const bounds = scroller.getBoundingClientRect();
+            const target = event.target.getBoundingClientRect();
+            if (target.bottom > bounds.bottom - 12) scroller.scrollTop += target.bottom - bounds.bottom + 12;
+            else if (target.top < bounds.top + 12) scroller.scrollTop += target.top - bounds.top - 12;
+          }}
+        >
           <div className="px-[16px] pb-[8px] space-y-4">
             <div
               className={`sharing-layout ${mode === "image" ? "grid gap-4" : "space-y-4"}`}
@@ -1018,30 +1060,6 @@ export function CollectionShareModal({
                     <p className="mt-1 text-xs text-muted-foreground">{t(language, "shareStudio.designOptional")}</p>
                   )}
                 </div>
-                {currentStep === "content" && initialSingle && collection && collection.items.length > 1 && (
-                  <fieldset className="space-y-2" disabled={busy}>
-                    <legend className="text-sm font-semibold">{t(language, "shareStudio.sharingContent")}</legend>
-                    <div className="grid grid-cols-2 gap-2">
-                      {([false, true] as const).map((whole) => (
-                        <label key={String(whole)} className="sharing-choice text-sm">
-                          <input
-                            type="radio"
-                            name={`${scopeId}-content`}
-                            checked={wholeCollection === whole}
-                            onChange={() => {
-                              setWholeCollection(whole);
-                              setScope(whole ? "all" : "current");
-                              setSelected([]);
-                              setActive(0);
-                              setImageSource("generated");
-                            }}
-                          />
-                          {t(language, whole ? "shareStudio.entireCollection" : "shareStudio.thisZikr")}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                )}
                 {curatedUnavailable && (
                   <div className="space-y-2" role="status">
                     <p>{t(language, "shareStudio.preparedUnavailable")}</p>
@@ -1277,7 +1295,7 @@ export function CollectionShareModal({
                             {t(language, "shareStoryPack.themeLabel")}
                           </legend>
                           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,4rem),1fr))] gap-2">
-                            {(["olive", "gold", "lavender"] as const).map((value) => (
+                            {(["ivory", "emerald", "midnight"] as const).map((value) => (
                               <Button
                                 key={value}
                                 variant="outline"

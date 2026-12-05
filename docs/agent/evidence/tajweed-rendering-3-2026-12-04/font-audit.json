@@ -1,0 +1,2606 @@
+{
+  "date": "2026-12-04",
+  "scope": "11 sample pages, exact unmodified font files; not a source-rights or full content certification",
+  "fonts": [
+    {
+      "page": 1,
+      "variant": "v2",
+      "sha256": "3974e22f3eb1b73b9f7c4e118d9a91bdc3c6b5e8bbc4c501bb2b40d717ff5c6a",
+      "bytes": 40956,
+      "cmapCodesChecked": 36,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 1,
+      "variant": "v4",
+      "sha256": "3ced9c0f79a08a533ca30c226d5d0eff470645b12dcad53091ce2e36575df62c",
+      "bytes": 27432,
+      "cmapCodesChecked": 36,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "7": 6.296,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "7": 3.606,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "7": 4.754,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "variant": "colrv1",
+      "sha256": "c0d299a59a396aa961bf7bd451afb535ea166ee5239fd5efe4fb7ef7dc0bfb99",
+      "bytes": 27436,
+      "cmapCodesChecked": 36,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;December 7, 2024;FontCreator 15.0.0.3009 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.423,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "7": 6.296,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "15": 2.423
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.874,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "7": 3.606,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "15": 4.874
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.426,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "7": 4.754,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "15": 6.426
+          }
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "variant": "svgLight",
+      "sha256": "07f26c7e824d03d8bd4bc5dcfd5182afc7bc45ce815f91a70008e46b40c41629",
+      "bytes": 101008,
+      "cmapCodesChecked": 36,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 1,
+      "variant": "svgDark",
+      "sha256": "1bdd2314b046c235bc6147bcac0267e1f6b3bf00cae358779bf7f258de8e3440",
+      "bytes": 102696,
+      "cmapCodesChecked": 36,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 2,
+      "variant": "v2",
+      "sha256": "8de491df1e7d6e1f01e98ca96010bba644d9d796b254fca1a454cfa0c1270816",
+      "bytes": 43028,
+      "cmapCodesChecked": 44,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 2,
+      "variant": "v4",
+      "sha256": "0027dddae5515ecdd1ff8cd44472ef79c75b8fa59ad7817b83085077279179c8",
+      "bytes": 33100,
+      "cmapCodesChecked": 44,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "variant": "colrv1",
+      "sha256": "0027dddae5515ecdd1ff8cd44472ef79c75b8fa59ad7817b83085077279179c8",
+      "bytes": 33100,
+      "cmapCodesChecked": 44,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "variant": "svgLight",
+      "sha256": "10a637e7c25f78a71a3e030c1e2f9cfdbf206106ce7c0cf22114853189f61022",
+      "bytes": 116924,
+      "cmapCodesChecked": 44,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 2,
+      "variant": "svgDark",
+      "sha256": "e7fb56a410e5ff97d21a5e28ab9ddc60f3c671df8af17207828253f0becfd23c",
+      "bytes": 116808,
+      "cmapCodesChecked": 44,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 3,
+      "variant": "v2",
+      "sha256": "647f37bb1129c3afc1fbd69ff6becb6559c7b07628f8198336cfc6306ad5c98c",
+      "bytes": 150620,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 3,
+      "variant": "v4",
+      "sha256": "596c505845d545019c4b9e6b9cfceb9a5293e23b04874ebacafc9472a441eeb3",
+      "bytes": 98904,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "variant": "colrv1",
+      "sha256": "596c505845d545019c4b9e6b9cfceb9a5293e23b04874ebacafc9472a441eeb3",
+      "bytes": 98904,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "variant": "svgLight",
+      "sha256": "b55c09ef322e2cad373e9aafa2fb15c88837580fcae948fe140f8c6452bbb8a2",
+      "bytes": 372396,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 3,
+      "variant": "svgDark",
+      "sha256": "34e9120cb3246e7ebb939a2ab95be4a3cc05627a576751ae0e8302e71b9de0b5",
+      "bytes": 373624,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 42,
+      "variant": "v2",
+      "sha256": "16e0693b74ec839694debcfddae70d1eeae9721c2fa8d7a1f5874ccd9eb51c6c",
+      "bytes": 131572,
+      "cmapCodesChecked": 169,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 42,
+      "variant": "v4",
+      "sha256": "ca4acca9d38809723fb1c578bca992473f70c75568502d316f10718ec864c186",
+      "bytes": 101960,
+      "cmapCodesChecked": 169,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;September 27, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "variant": "colrv1",
+      "sha256": "66bce54fded3f0b06b6575e6a50cd1a87fb68b90584b654b4c3ec582c8926780",
+      "bytes": 101964,
+      "cmapCodesChecked": 169,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;May 16, 2026;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 42,
+      "variant": "svgLight",
+      "sha256": "49d0bf337d98760356e3dc3ae69908b16b1fea8ef813ff2267279ea24f0da09a",
+      "bytes": 376772,
+      "cmapCodesChecked": 169,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;May 16, 2026;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 42,
+      "variant": "svgDark",
+      "sha256": "5023de2281cca8a54151b9b40fdb601496b6cc71a0398581c97ad8862e158d7a",
+      "bytes": 376316,
+      "cmapCodesChecked": 169,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;May 17, 2026;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 106,
+      "variant": "v2",
+      "sha256": "ff37cf90c7028536a44759b355aed96918af378d42d43d09bed9f2b1fbb9f671",
+      "bytes": 120044,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 106,
+      "variant": "v4",
+      "sha256": "baa3ad4e37a547120a6e346f14c6f355cc8ab49a01ff5769e1e91219bce1e5e2",
+      "bytes": 80804,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 106,
+      "variant": "colrv1",
+      "sha256": "4292cd99073637b361600abe4eed09a0da0720ed329b2aa78826f6535003637a",
+      "bytes": 80828,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;May 16, 2026;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 106,
+      "variant": "svgLight",
+      "sha256": "0cbff193760ab2e409fa51f952c55e921446513eb3adf29fa57c32d484f8593d",
+      "bytes": 313584,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;May 16, 2026;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 106,
+      "variant": "svgDark",
+      "sha256": "79fb28fa3332c04f8988c9c7f41d00c3f1606e612ad021bd908fee7d61901a20",
+      "bytes": 313080,
+      "cmapCodesChecked": 142,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;May 17, 2026;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 120,
+      "variant": "v2",
+      "sha256": "adf254bfbc041014912278739ce8e8c2067691f61b4cfb135502dd237a7a9acf",
+      "bytes": 135960,
+      "cmapCodesChecked": 166,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 120,
+      "variant": "v4",
+      "sha256": "68591ee05d25f5846201911e441f51f0938545de46bfee23871dbfa8407f7ed0",
+      "bytes": 92696,
+      "cmapCodesChecked": 166,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 120,
+      "variant": "colrv1",
+      "sha256": "68591ee05d25f5846201911e441f51f0938545de46bfee23871dbfa8407f7ed0",
+      "bytes": 92696,
+      "cmapCodesChecked": 166,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 120,
+      "variant": "svgLight",
+      "sha256": "4068da943e600060113acccb2b5b39f31f1a065172cfa55d4038293e907e36ee",
+      "bytes": 363284,
+      "cmapCodesChecked": 166,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 120,
+      "variant": "svgDark",
+      "sha256": "049b0717059e1951470d3ffc489132dc1d82c6379f43a115be6ea62228eca951",
+      "bytes": 363248,
+      "cmapCodesChecked": 166,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 18, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 121,
+      "variant": "v2",
+      "sha256": "14c5ca9c3a52701ba1b1f5df26009101f90fd571f46baeb733de4cba844defb1",
+      "bytes": 114388,
+      "cmapCodesChecked": 121,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 121,
+      "variant": "v4",
+      "sha256": "40515a12c42f041a35dd5fc5d8905417cd9423474190f64fe2f7e705d676e94c",
+      "bytes": 73436,
+      "cmapCodesChecked": 121,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 121,
+      "variant": "colrv1",
+      "sha256": "40515a12c42f041a35dd5fc5d8905417cd9423474190f64fe2f7e705d676e94c",
+      "bytes": 73436,
+      "cmapCodesChecked": 121,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 121,
+      "variant": "svgLight",
+      "sha256": "5aa3b2a0b88cd3d9729a780c86622beb6d37d6754e6f40c656b8e0661c6aa469",
+      "bytes": 283076,
+      "cmapCodesChecked": 121,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 17, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 121,
+      "variant": "svgDark",
+      "sha256": "88f9a057358a5c8562bd27cad265d9affd9a4d147edaed1f9de8750089d8e771",
+      "bytes": 285116,
+      "cmapCodesChecked": 121,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 18, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 293,
+      "variant": "v2",
+      "sha256": "4f61c098bf345db8c77f505071eb98648fcbc8e33fa82d1640fffcb3a48ace7f",
+      "bytes": 176904,
+      "cmapCodesChecked": 148,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 293,
+      "variant": "v4",
+      "sha256": "cb3cfa108fab6d51b4018d6e8bb5eefae3f6290c14b05afba5606d0b33934492",
+      "bytes": 79788,
+      "cmapCodesChecked": 148,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;November 25, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 293,
+      "variant": "colrv1",
+      "sha256": "cb3cfa108fab6d51b4018d6e8bb5eefae3f6290c14b05afba5606d0b33934492",
+      "bytes": 79788,
+      "cmapCodesChecked": 148,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;November 25, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 293,
+      "variant": "svgLight",
+      "sha256": "350e3be4059f4bb54ba94d5cd19f7d680e2580954b238717891c2c71a6721ecd",
+      "bytes": 325948,
+      "cmapCodesChecked": 148,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;November 26, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 293,
+      "variant": "svgDark",
+      "sha256": "a7effc0158bda661fbd3ec4b2430bf94690f5f18d8e9282d3e8396e22a338cee",
+      "bytes": 325724,
+      "cmapCodesChecked": 148,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;November 26, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 477,
+      "variant": "v2",
+      "sha256": "b5e9130c196088ba0731849537cf63f170aad36385cb6761106585dcfb24b09d",
+      "bytes": 170508,
+      "cmapCodesChecked": 128,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 477,
+      "variant": "v4",
+      "sha256": "1e9ab90422d4ff5f3a4b8afe40d8314adc1d1f82c8d6f45044991cdcfeb2cecf",
+      "bytes": 79076,
+      "cmapCodesChecked": 128,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 477,
+      "variant": "colrv1",
+      "sha256": "1e9ab90422d4ff5f3a4b8afe40d8314adc1d1f82c8d6f45044991cdcfeb2cecf",
+      "bytes": 79076,
+      "cmapCodesChecked": 128,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;June 6, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "3": 6.968,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "3": 2.821,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "3": 3.719,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 477,
+      "variant": "svgLight",
+      "sha256": "5004f1f702c41ffa88e094d0f9c38ae3c8420f26a8f482321d31698dbb528666",
+      "bytes": 309128,
+      "cmapCodesChecked": 128,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 20, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 477,
+      "variant": "svgDark",
+      "sha256": "36f16982643ce8c99c38e015b1bd5bec21f1db2b17b42bfc25cf5d67e85b4473",
+      "bytes": 309236,
+      "cmapCodesChecked": 128,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;July 20, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 603,
+      "variant": "v2",
+      "sha256": "02842d594c06d8a5aee166a35eb6f577535c08d3ac14ae8d44b22b576382b777",
+      "bytes": 64896,
+      "cmapCodesChecked": 83,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 603,
+      "variant": "v4",
+      "sha256": "84af7342c429b836a28bc30c33fcd69c333a1e369f1000090da2c3c5c2258b19",
+      "bytes": 41140,
+      "cmapCodesChecked": 83,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 21, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 603,
+      "variant": "colrv1",
+      "sha256": "84af7342c429b836a28bc30c33fcd69c333a1e369f1000090da2c3c5c2258b19",
+      "bytes": 41140,
+      "cmapCodesChecked": 83,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 21, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "9": 4.262,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "14": 20.551,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "9": 4.79,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "14": 13.787,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "9": 6.315,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "14": 18.177,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 603,
+      "variant": "svgLight",
+      "sha256": "e6e87369b1063810816df90729f2fc523ab629764f1dc848b0dadc5a98042ef9",
+      "bytes": 163696,
+      "cmapCodesChecked": 83,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 22, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 603,
+      "variant": "svgDark",
+      "sha256": "0d1e5ff721a0cb332201f50f8d5d0484d3e2f8fc92e8c104672c640a6e33036d",
+      "bytes": 161268,
+      "cmapCodesChecked": 83,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 22, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 604,
+      "variant": "v2",
+      "sha256": "66c3b04ae7a5313dbe1a4a31125df3f6dd0f3bd7b729ea0e8814330e893600bd",
+      "bytes": 53340,
+      "cmapCodesChecked": 73,
+      "missing": [],
+      "colrVersion": null,
+      "svg": false,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "Test Font, KFGQPC"
+        },
+        {
+          "id": 5,
+          "text": "KFGQPC TEST"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 604,
+      "variant": "v4",
+      "sha256": "33ba8151d80062825e7a26e9885aaaa410b73125441c6ac3112918a03411cdf5",
+      "bytes": 34636,
+      "cmapCodesChecked": 73,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 21, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 604,
+      "variant": "colrv1",
+      "sha256": "33ba8151d80062825e7a26e9885aaaa410b73125441c6ac3112918a03411cdf5",
+      "bytes": 34636,
+      "cmapCodesChecked": 73,
+      "missing": [],
+      "colrVersion": 0,
+      "svg": false,
+      "paletteCount": 6,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 21, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": [
+        {
+          "theme": "light",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 20.658,
+            "1": 2.423,
+            "2": 2.435,
+            "4": 2.555,
+            "5": 2.426,
+            "6": 2.86,
+            "7": 6.296,
+            "8": 2.418,
+            "10": 2.949,
+            "11": 3.713,
+            "12": 1.247,
+            "13": 20.658,
+            "15": 2.459
+          }
+        },
+        {
+          "theme": "dark",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 13.886,
+            "1": 4.926,
+            "2": 4.874,
+            "4": 6.073,
+            "5": 9.228,
+            "6": 5.191,
+            "7": 3.606,
+            "8": 8.525,
+            "10": 3.894,
+            "11": 4.206,
+            "12": 1.651,
+            "13": 13.886,
+            "15": 4.774
+          }
+        },
+        {
+          "theme": "midnight",
+          "usedIndices": [0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15],
+          "contrast": {
+            "0": 18.308,
+            "1": 6.495,
+            "2": 6.426,
+            "4": 8.007,
+            "5": 12.167,
+            "6": 6.844,
+            "7": 4.754,
+            "8": 11.24,
+            "10": 5.134,
+            "11": 5.546,
+            "12": 2.177,
+            "13": 18.308,
+            "15": 6.295
+          }
+        }
+      ]
+    },
+    {
+      "page": 604,
+      "variant": "svgLight",
+      "sha256": "8fad473b1865aa290264450fce66427e06a567d97e4ae232f9506e966c42b3e5",
+      "bytes": 136392,
+      "cmapCodesChecked": 73,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 22, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    },
+    {
+      "page": 604,
+      "variant": "svgDark",
+      "sha256": "bc51f6d53590e71048fff5c18f0b8f688256a139497e593f53b0bf9d758981ef",
+      "bytes": 136116,
+      "cmapCodesChecked": 73,
+      "missing": [],
+      "colrVersion": null,
+      "svg": true,
+      "paletteCount": 0,
+      "notices": [
+        {
+          "id": 0,
+          "text": "King Fahad Complex, All rights reserved."
+        },
+        {
+          "id": 5,
+          "text": "Version 1.000;August 22, 2025;FontCreator 15.0.0.3019 64-bit"
+        }
+      ],
+      "colourObservations": []
+    }
+  ]
+}

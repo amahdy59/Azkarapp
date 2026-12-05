@@ -17,6 +17,7 @@
 /* global fetch, URL */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { applyMeaningCorrections, readMeaningCorrections } from "./quran-word-meaning-review.mjs";
 
 const SOURCE_URL =
   "https://raw.githubusercontent.com/Quran-Summer-of-Code/Learn-Quran-App/1ce3f8194b161e2760eaf6b23235627e1a4ca9fb/Quran/surasMaany.json";
@@ -35,8 +36,10 @@ const SOURCED_SURAHS = [18, 32, 67, 109, 112, 113, 114];
  * this script's list, so a re-run silently replaced reviewed text with the
  * source's. They are carried across from the existing output untouched: a
  * generator may add to reviewed content, never overwrite it (AGENTS.md §8).
+ * Al-Imran's reviewed 190–200 subset is likewise preserved, rather than
+ * silently removed when this generator rewrites the bundled object.
  */
-const PRESERVED_SURAHS = ["2"];
+const PRESERVED_SURAHS = ["2", "3"];
 
 const OUTPUT_PATH = new URL("../src/app/content/quranWordMeanings.data.json", import.meta.url);
 const PAGE_OUTPUT_DIRECTORY = new URL("../public/data/word-meanings/", import.meta.url);
@@ -55,7 +58,7 @@ if (actualSha1 !== SOURCE_SHA1) {
   throw new Error(`Quran word-meaning source checksum mismatch: ${actualSha1}`);
 }
 
-const chapters = JSON.parse(source);
+const chapters = applyMeaningCorrections(JSON.parse(source), await readMeaningCorrections());
 if (chapters.length !== 114) throw new Error(`Expected 114 chapters, found ${chapters.length}`);
 
 const existing = JSON.parse(await readFile(OUTPUT_PATH, "utf8"));

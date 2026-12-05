@@ -2,7 +2,18 @@ import { forwardRef, type ComponentPropsWithoutRef } from "react";
 import type { AppLanguage, MushafToolbarSide } from "../types";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
-import { ArrowLeft, ArrowRight, ChevronDown, ExpandCorners, Eye, Keyboard, Maximize, Minimize, Search } from "./icons";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ExpandCorners,
+  Eye,
+  Keyboard,
+  Maximize,
+  Minimize,
+  Search,
+} from "./icons";
 import "./mushaf-reading-chrome.css";
 
 /** Presentation only: native semantics, events and focus stay with the reader. */
@@ -18,7 +29,12 @@ export const MushafChromeButton = forwardRef<
       className={`mushaf-chrome-action ${className}`}
       data-mushaf-control={appearance}
     >
-      <span className="mushaf-furniture-pill">{children}</span>
+      <span className="mushaf-furniture-pill">
+        {children}
+        {(props["aria-checked"] === true || props["aria-pressed"] === true) && (
+          <CheckCircle2 className="mushaf-selected-cue" size={12} aria-hidden="true" />
+        )}
+      </span>
     </button>
   );
 });

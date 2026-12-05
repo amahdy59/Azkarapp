@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as quranGlyphs from "./quranGlyphs";
+import { shareGeometry } from "./shareLayout";
 import {
   COLLECTION_STORY_HEIGHT,
   COLLECTION_STORY_WIDTH,
@@ -201,7 +202,7 @@ describe("collectionShareCard", () => {
       }
     });
   }
-  it("balances short single readings without changing measured text, panel size or footer", () => {
+  it("balances short edge-to-edge readings without changing text or footer", () => {
     const { canvas, context } = createMockCanvas();
     const originalCreateElement = document.createElement.bind(document);
     vi.spyOn(document, "createElement").mockImplementation(((tagName: string) =>
@@ -213,16 +214,16 @@ describe("collectionShareCard", () => {
       items: [{ id: "record", arabicText: "Recorded practice", textDirection: "ltr" as const, hideRepetition: true }],
     };
     renderCollectionStoryPage({ ...input, contentAlignment: "start" });
-    const normalPanel = vi.mocked(context.roundRect).mock.calls.find((call) => call[2] === 952)!;
+    const normalInk = vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "Recorded practice")!;
     const normalText = vi.mocked(context.fillText).mock.calls.map((call) => call[0]);
     const normalFooter = vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "wa-zaker.com")!;
     vi.mocked(context.roundRect).mockClear();
     vi.mocked(context.fillText).mockClear();
-    renderCollectionStoryPage(input);
-    const summaryPanel = vi.mocked(context.roundRect).mock.calls.find((call) => call[2] === 952)!;
-    expect(summaryPanel[1]).toBeGreaterThan(normalPanel[1] + 100);
-    expect(summaryPanel[2]).toBe(normalPanel[2]);
-    expect(summaryPanel[3]).toBe(normalPanel[3]);
+    renderCollectionStoryPage({ ...input, contentAlignment: "center" });
+    const summaryInk = vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "Recorded practice")!;
+    expect(summaryInk[2]).toBeGreaterThan(normalInk[2] + 100);
+    expect(context.fillRect).toHaveBeenCalledWith(0, 0, 1080, 1080);
+    expect(vi.mocked(context.roundRect).mock.calls.every((call) => call[2] < 900)).toBe(true);
     expect(vi.mocked(context.fillText).mock.calls.map((call) => call[0])).toEqual(normalText);
     expect(vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "wa-zaker.com")).toEqual(normalFooter);
   });
@@ -239,7 +240,9 @@ describe("collectionShareCard", () => {
       renderCollectionStoryPage({ ...SAMPLE_PAGE, language, totalPages: 13, items });
       const text = vi.mocked(context.fillText).mock.calls.map((call) => call[0]);
       expect(text).toContain(language === "ar" ? "بطاقة ١ من ١٣" : "Card 1 of 13");
-      expect(text.some((line) => line.includes("٢٠٨٨/٤"))).toBe(true);
+      // Direction-safe references may use several adjacent canvas draw calls.
+      // Verify their complete ordered payload, independent of draw granularity.
+      expect(text.join("")).toContain("مسلم ٢٠٨٨/٤");
       const labels = text.filter((line) => /^(?:Card |بطاقة |Repeat |[٠-٩]+ مرة)/u.test(line));
       expect(labels.every((line) => !(language === "ar" ? /[0-9۰-۹]/u : /[٠-٩۰-۹]/u).test(line))).toBe(true);
       expect(text).not.toContain("المصدر");
@@ -252,7 +255,7 @@ describe("collectionShareCard", () => {
     });
   }
   for (const qr of [false, true]) {
-    it(`puts the single zikr title inside its panel and keeps the website centered (QR ${qr})`, () => {
+    it(`keeps a single zikr title above its reading without an inset panel (QR ${qr})`, () => {
       const { canvas, context } = createMockCanvas();
       const originalCreateElement = document.createElement.bind(document);
       vi.spyOn(document, "createElement").mockImplementation(((tagName: string) =>
@@ -264,14 +267,17 @@ describe("collectionShareCard", () => {
         qr,
         items: [{ id: "short", title: "عنوان الذكر", arabicText: "سبحان الله" }],
       });
-      const panel = vi.mocked(context.roundRect).mock.calls.find((call) => call[2] === 952)!;
+      const geometry = shareGeometry("story", qr, true);
+      const reading = vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "سبحان الله")!;
       const heading = vi.mocked(context.fillText).mock.calls.filter((call) => call[0] === "عنوان الذكر");
       expect(heading).toHaveLength(1);
       expect(heading[0]![1]).toBe(540);
-      expect(heading[0]![2]).toBeGreaterThan(panel[1] + 28);
-      expect(heading[0]![2]).toBeLessThan(panel[1] + 110);
-      expect(vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "wa-zaker.com")![1]).toBe(540);
-      expect(vi.mocked(context.fillText).mock.calls.some((call) => /امسح|Scan/u.test(call[0]))).toBe(false);
+      expect(heading[0]![2]).toBeGreaterThan(geometry.top);
+      expect(heading[0]![2]).toBeLessThan(reading[2]);
+      expect(reading[2]).toBeLessThan(geometry.bottom);
+      expect(vi.mocked(context.roundRect).mock.calls.every((call) => call[2] < 900)).toBe(true);
+      expect(vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "wa-zaker.com")![1]).toBe(952);
+      expect(vi.mocked(context.fillText).mock.calls.some((call) => /حمّل|Get the/u.test(call[0]))).toBe(true);
       expect(context.scale).toHaveBeenCalledWith(64 / 56, 64 / 56);
     });
   }
@@ -293,7 +299,7 @@ describe("collectionShareCard", () => {
     const rectangles = vi.mocked(context.fillRect).mock.calls;
     expect(rectangles.length).toBeGreaterThan(10);
     for (const [, y, , height] of rectangles) expect(y + height).toBeLessThanOrEqual(canvas.height);
-    expect(context.fillText).toHaveBeenCalledWith("wa-zaker.com", 540, expect.any(Number));
+    expect(context.fillText).toHaveBeenCalledWith("wa-zaker.com", 952, expect.any(Number));
   });
 
   it("always embeds the exact Mushaf QR in a long-surah reminder", async () => {
@@ -322,7 +328,10 @@ describe("collectionShareCard", () => {
       ],
     });
     const fills = vi.mocked(context.fillRect).mock.calls;
-    const moduleFills = fills.filter((call) => call[2] === 3 && call[3] === 3);
+    const qrBox = fills.find((call) => call[2] === call[3] && call[2] >= 100 && call[2] < 205)!;
+    expect(qrBox).toBeDefined();
+    const unit = qrBox[2] / (expected.getModuleCount() + 8);
+    const moduleFills = fills.filter((call) => call[2] === unit && call[3] === unit);
     expect(moduleFills).toHaveLength(
       Array.from({ length: expected.getModuleCount() }, (_, row) =>
         Array.from({ length: expected.getModuleCount() }, (_, col) => Number(expected.isDark(row, col))).reduce(
@@ -331,7 +340,14 @@ describe("collectionShareCard", () => {
         ),
       ).reduce((sum, count) => sum + count, 0),
     );
-    expect(moduleFills.every((call) => call[1] >= 1510)).toBe(true);
+    const exactModules = [];
+    for (let row = 0; row < expected.getModuleCount(); row++)
+      for (let col = 0; col < expected.getModuleCount(); col++)
+        if (expected.isDark(row, col))
+          exactModules.push([qrBox[0] + (col + 4) * unit, qrBox[1] + (row + 4) * unit, unit, unit]);
+    expect(moduleFills).toEqual(exactModules);
+    expect(qrBox[1]).toBeGreaterThanOrEqual(1464);
+    expect(qrBox[1] + qrBox[3]).toBeLessThanOrEqual(1720);
   });
   it("releases progressive preview URLs when generation is cancelled", async () => {
     const { canvas } = createMockCanvas();
@@ -457,5 +473,66 @@ describe("collectionShareCard", () => {
     expect(pages.map((p) => p.pageNumber)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(pages.every((p) => p.totalPages === 7)).toBe(true);
     expect(pages.every((page) => page.layout.fragments.length <= 4)).toBe(true);
+  });
+
+  it.each(["ar", "en"] as const)("keeps bilingual reading and its English heading aligned in %s cards", (language) => {
+    const { canvas, context } = createMockCanvas();
+    const drawImage = vi.fn();
+    const clip = vi.fn();
+    const rect = vi.fn();
+    Object.assign(context, { drawImage, clip, rect });
+    const originalCreateElement = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tagName: string) =>
+      tagName === "canvas" ? canvas : originalCreateElement(tagName)) as typeof document.createElement);
+    const fakeSvg = { width: 100, height: 100 } as unknown as CanvasImageSource;
+    const artwork = {
+      crescentStar: fakeSvg,
+      geometricCorner: fakeSvg,
+      pointedArchFrame: fakeSvg,
+      ornamentalContentFrame: null,
+      ornamentalDivider: fakeSvg,
+      minimalDivider: fakeSvg,
+      rosette: fakeSvg,
+      layeredHills: fakeSvg,
+      mosqueSilhouette: fakeSvg,
+      sunGlow: fakeSvg,
+      starfield: null,
+      botanicalSprig: fakeSvg,
+    };
+    const alignments: Record<string, string> = {};
+    const directions: Record<string, string> = {};
+    const fillTextMock = vi.mocked(context.fillText);
+    fillTextMock.mockImplementation((text) => {
+      alignments[String(text)] = context.textAlign;
+      directions[String(text)] = context.direction;
+    });
+    renderCollectionStoryPage({
+      ...SAMPLE_PAGE,
+      language,
+      single: true,
+      appearance: "ivory",
+      format: "story",
+      contentAlignment: "center",
+      content: { meaning: true, source: true },
+      items: [
+        {
+          id: "single-bilingual",
+          arabicText: "فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ\nوَحِينَ تُصْبِحُونَ\nوَلَهُ الْحَمْدُ فِي السَّمَاوَاتِ",
+          quranText: true,
+          translation: "So glory be to Allah when you reach the evening.",
+          sourceReference: "سورة الروم · الآيات ١٧-١٨",
+          hideRepetition: true,
+        },
+      ],
+      artwork,
+    });
+    expect(clip).toHaveBeenCalled();
+    expect(drawImage).toHaveBeenCalledWith(fakeSvg, 104, expect.any(Number), 872, 24);
+    expect(drawImage).toHaveBeenCalledWith(fakeSvg, 0, expect.any(Number), 1080, expect.any(Number));
+    expect(alignments["فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ"]).toBe("center");
+    expect(alignments["So glory be to Allah when you reach the evening."]).toBe("left");
+    expect(alignments["English Translation"]).toBe("left");
+    expect(directions["English Translation"]).toBe("ltr");
+    expect(context.fillText).toHaveBeenCalledWith("English Translation", 104, expect.any(Number));
   });
 });

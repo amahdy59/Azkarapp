@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04",
+  "provider": "Quran Foundation",
+  "source": "production Content Sync snapshots",
+  "ongoingSyncIntegrationVerified": false,
+  "resources": [
+    {
+      "group": "quran_core",
+      "id": 1,
+      "records": 90345,
+      "syncSequence": 550382,
+      "sha256": "505fae9f8a371ab7940ccd08b8bba5ce56f5903d5a8d664d4067a53f5873fbfd",
+      "bytes": 35248477
+    },
+    {
+      "group": "mushafs",
+      "id": 4,
+      "records": 84270,
+      "syncSequence": 550382,
+      "sha256": "6260bf13a2d15e5cda14cce04eccce39e8bbcb91027b1488882c0734cf59c0c2",
+      "bytes": 24259233
+    },
+    {
+      "group": "mushafs",
+      "id": 19,
+      "records": 84270,
+      "syncSequence": 550382,
+      "sha256": "dafec9e6dd7f8182023e7c1688bc99477d1669981b09caf978ccd20e9f7b6eae",
+      "bytes": 23380986
+    }
+  ]
+}

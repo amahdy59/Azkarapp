@@ -31,6 +31,7 @@ export default defineConfig({
   testDir: "./e2e",
   testIgnore: ["**/.*", "**/*-temp.spec.ts", "**/evidence-capture.spec.ts", "**/baseline-capture.spec.ts"],
   fullyParallel: true,
+  outputDir: process.env.E2E_OUTPUT_DIR ?? "test-results",
   /**
    * Three in CI, two locally on developer machines.
    *
@@ -48,7 +49,7 @@ export default defineConfig({
   use: {
     baseURL: externalBaseUrl ?? previewUrl,
     trace: "retain-on-failure",
-    reducedMotion: "reduce",
+    contextOptions: { reducedMotion: "reduce" },
     timezoneId: "Africa/Cairo",
   },
   timeout: 90_000,

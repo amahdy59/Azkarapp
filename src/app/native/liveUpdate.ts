@@ -14,7 +14,8 @@ let preparedBundleId: string | undefined;
 export interface NativeLiveUpdateManifest {
   bundleId: string;
   url: string;
-  checksum?: string;
+  checksum: string;
+  signature?: string;
   minVersionCode?: string;
 }
 
@@ -25,28 +26,47 @@ export function liveUpdateManifestUrl() {
 export function parseLiveUpdateManifest(value: unknown): NativeLiveUpdateManifest | null {
   if (!value || typeof value !== "object") return null;
   const candidate = value as Record<string, unknown>;
-  if (typeof candidate.bundleId !== "string" || !candidate.bundleId || typeof candidate.url !== "string") return null;
+  // Bundle IDs become native directory names; the publisher emits a sibling ZIP.
+  if (
+    typeof candidate.bundleId !== "string" ||
+    !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(candidate.bundleId) ||
+    typeof candidate.url !== "string"
+  )
+    return null;
   try {
-    if (new URL(candidate.url).protocol !== "https:") return null;
+    const manifestUrl = new URL(liveUpdateManifestUrl());
+    if (manifestUrl.protocol !== "https:" || manifestUrl.username || manifestUrl.password || manifestUrl.hash)
+      return null;
+    const expectedUrl = new URL(`${candidate.bundleId}.zip`, new URL(".", manifestUrl));
+    if (candidate.url !== expectedUrl.href) return null;
   } catch {
     return null;
   }
-  if (
-    candidate.checksum !== undefined &&
-    (typeof candidate.checksum !== "string" || !/^[a-f0-9]{64}$/i.test(candidate.checksum))
-  ) {
+  if (typeof candidate.checksum !== "string" || !/^[a-f0-9]{64}$/i.test(candidate.checksum)) {
     return null;
   }
   if (
+    candidate.signature !== undefined &&
+    (typeof candidate.signature !== "string" ||
+      candidate.signature.length < 344 ||
+      candidate.signature.length > 2048 ||
+      !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(candidate.signature))
+  )
+    return null;
+  if (
     candidate.minVersionCode !== undefined &&
-    (typeof candidate.minVersionCode !== "string" || !/^\d+$/.test(candidate.minVersionCode))
+    (typeof candidate.minVersionCode !== "string" ||
+      !/^\d{1,10}$/.test(candidate.minVersionCode) ||
+      Number(candidate.minVersionCode) < 1 ||
+      Number(candidate.minVersionCode) > 2_147_483_647)
   ) {
     return null;
   }
   return {
     bundleId: candidate.bundleId,
     url: candidate.url,
-    ...(candidate.checksum ? { checksum: candidate.checksum } : {}),
+    checksum: candidate.checksum.toLowerCase(),
+    ...(candidate.signature ? { signature: candidate.signature } : {}),
     ...(candidate.minVersionCode ? { minVersionCode: candidate.minVersionCode } : {}),
   };
 }
@@ -55,8 +75,12 @@ async function fetchManifest(): Promise<NativeLiveUpdateManifest | null> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const response = await fetch(`${liveUpdateManifestUrl()}?v=${Date.now()}`, {
+    const url = new URL(liveUpdateManifestUrl());
+    if (url.protocol !== "https:" || url.username || url.password || url.hash) return null;
+    url.searchParams.set("v", String(Date.now()));
+    const response = await fetch(url.href, {
       cache: "no-store",
+      redirect: "error",
       signal: controller.signal,
     });
     if (!response.ok) return null;
@@ -82,7 +106,8 @@ export async function checkForNativeLiveUpdate(): Promise<boolean> {
     artifactType: "zip",
     bundleId: manifest.bundleId,
     url: manifest.url,
-    ...(manifest.checksum ? { checksum: manifest.checksum } : {}),
+    checksum: manifest.checksum,
+    ...(manifest.signature ? { signature: manifest.signature } : {}),
   });
   preparedBundleId = manifest.bundleId;
   window.dispatchEvent(new Event("azkar-update-available"));

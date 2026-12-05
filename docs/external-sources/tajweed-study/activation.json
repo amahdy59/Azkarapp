@@ -1,0 +1,23 @@
+{
+  "release": "study-2-8460e95b8f9a12d0",
+  "manifestSha256": "eebd307aebb86de7720845efa1e86c16589cd34e516a88a29b406f4c3f1e46fb",
+  "candidateFiles": {
+    "packages/annotations/uthmani-hafs.json": "c4f97c933bd56e7ead7402276776d36396d87561f53202fdd38a4b2027e246fa",
+    "packages/rules/rules.json": "6e420fcdbf1dddeaeae3eba6c4dd711b41c9a6f5b87a921f2bd5d5275bb51e95",
+    "editions/uthmani-hafs.json": "a37f715634cc1dfec295814b20cb4a6caa9c864b686376afe76011484de237cc"
+  },
+  "localPageHashesSha256": "ed6114319fff5446592e587b72855f9c3ec5c4eb522c26064f682e72f5892789",
+  "words": 12241,
+  "occurrences": 13780,
+  "compressedBytes": 602055,
+  "acceptedBy": "owner",
+  "acceptedOn": "2026-12-04",
+  "projection": "equal token counts; exact position and all context-word text; relative code-point focus; no normalization",
+  "exclusions": [
+    "partial-reference families",
+    "cross-word focus",
+    "42:2 qalqalah-kubra.1",
+    "ambiguous whole-word lazim mukhaffaf focus"
+  ],
+  "attribution": "Tajweed Rule Corpus, Quranpedia — https://github.com/quranpedia/tajweed-engine — CC BY 4.0. Azkarapp adds exact app-word projection, accepted exclusions, localized study names and context presentation. Source rules and flags are unchanged."
+}

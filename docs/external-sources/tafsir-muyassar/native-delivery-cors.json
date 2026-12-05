@@ -1,0 +1,99 @@
+{
+  "changedAtClientDate": "2026-12-04",
+  "reason": "Capacitor Android HTTPS localhost resource reads",
+  "before": {
+    "rules": [
+      {
+        "allowed": {
+          "origins": [
+            "https://amahdy59.github.io",
+            "http://localhost:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://127.0.0.1:4173",
+            "https://wa-zaker.com",
+            "http://127.0.0.1:4897"
+          ],
+          "methods": ["GET", "HEAD"],
+          "headers": ["Range"]
+        },
+        "exposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
+        "maxAgeSeconds": 3600
+      }
+    ]
+  },
+  "after": {
+    "rules": [
+      {
+        "allowed": {
+          "origins": [
+            "https://amahdy59.github.io",
+            "http://localhost:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://127.0.0.1:4173",
+            "https://wa-zaker.com",
+            "http://127.0.0.1:4897"
+          ],
+          "methods": ["GET", "HEAD"],
+          "headers": ["Range"]
+        },
+        "exposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
+        "maxAgeSeconds": 3600
+      },
+      {
+        "id": "Azkar Android read-only resources",
+        "allowed": {
+          "origins": ["https://localhost"],
+          "methods": ["GET", "HEAD"]
+        },
+        "exposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
+        "maxAgeSeconds": 3600
+      }
+    ]
+  },
+  "verification": [
+    {
+      "origin": "https://localhost",
+      "path": "manifest.json",
+      "status": 200,
+      "allowOrigin": "https://localhost",
+      "sha256": "2bd22a980c663067698493256148cf493328a7350005b70b6404c43c54adcf60"
+    },
+    {
+      "origin": "https://localhost",
+      "path": "1.json.gz",
+      "status": 200,
+      "allowOrigin": "https://localhost",
+      "sha256": "1c3c54e3708d7af2eedd51b8835f24b4b889f93d8251c03868c3951f9805583c"
+    },
+    {
+      "origin": "https://amahdy59.github.io",
+      "path": "manifest.json",
+      "status": 200,
+      "allowOrigin": "https://amahdy59.github.io",
+      "sha256": "2bd22a980c663067698493256148cf493328a7350005b70b6404c43c54adcf60"
+    },
+    {
+      "origin": "https://amahdy59.github.io",
+      "path": "1.json.gz",
+      "status": 200,
+      "allowOrigin": "https://amahdy59.github.io",
+      "sha256": "1c3c54e3708d7af2eedd51b8835f24b4b889f93d8251c03868c3951f9805583c"
+    },
+    {
+      "origin": "https://wa-zaker.com",
+      "path": "manifest.json",
+      "status": 200,
+      "allowOrigin": "https://wa-zaker.com",
+      "sha256": "2bd22a980c663067698493256148cf493328a7350005b70b6404c43c54adcf60"
+    },
+    {
+      "origin": "https://wa-zaker.com",
+      "path": "1.json.gz",
+      "status": 200,
+      "allowOrigin": "https://wa-zaker.com",
+      "sha256": "1c3c54e3708d7af2eedd51b8835f24b4b889f93d8251c03868c3951f9805583c"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import type { AudioController } from "../../audio/AudioProvider";
 import type {
   AppLanguage,
+  MasbahaAppearance,
   ColorBlindSupport,
   DailyCollectionCompletion,
   LocationSettings,
@@ -42,6 +43,8 @@ export interface SettingsScreenProps {
   homeWirdImages?: boolean;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
+  masbahaAppearance?: MasbahaAppearance;
+  onMasbahaAppearanceChange?: (value: MasbahaAppearance) => void;
   appMaterial?: "system" | "glass" | "solid";
   onAppMaterialChange?: (value: "system" | "glass" | "solid") => void;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";

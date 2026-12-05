@@ -303,7 +303,7 @@ export function AzkarLibraryScreen({
                       <label htmlFor={searchInputId} className={`mb-1.5 block ${FIELD_LABEL_CLASS}`}>
                         {t(language, "library.search")}
                       </label>
-                      <div className="field-shell flex h-12 min-w-0 items-center gap-3 rounded-2xl border border-border-control bg-card px-4 shadow-raised transition-colors focus-within:border-primary">
+                      <div className="field-shell flex min-h-11 min-w-0 items-center gap-3 rounded-2xl border border-border-control bg-card px-4 shadow-raised transition-colors focus-within:border-primary">
                         <Search size={19} className="shrink-0 text-primary" aria-hidden="true" />
                         <input
                           id={searchInputId}

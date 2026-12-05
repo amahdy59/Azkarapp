@@ -1,0 +1,1410 @@
+[
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Canonical word copied",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 664.13330078125,
+          "width": 544,
+          "height": 816.0833129882812,
+          "top": 664.13330078125,
+          "right": 698,
+          "bottom": 1480.2166137695312,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 664.13330078125,
+          "width": 544,
+          "height": 816.0833129882812,
+          "top": 664.13330078125,
+          "right": 1286,
+          "bottom": 1480.2166137695312,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Canonical word copied",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 24.600006103515625,
+          "y": 439.73333740234375,
+          "width": 373.3999938964844,
+          "height": 560.1500244140625,
+          "top": 439.73333740234375,
+          "right": 398,
+          "bottom": 999.8833618164062,
+          "left": 24.600006103515625
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 422,
+          "y": 439.73333740234375,
+          "width": 373.3999938964844,
+          "height": 560.1500244140625,
+          "top": 439.73333740234375,
+          "right": 795.3999938964844,
+          "bottom": 999.8833618164062,
+          "left": 422
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Canonical word copied",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 9,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 10,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 23,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 12,
+          "y": 586.7333374023438,
+          "width": 366,
+          "height": 549,
+          "top": 586.7333374023438,
+          "right": 378,
+          "bottom": 1135.7333374023438,
+          "left": 12
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 12,
+          "y": 1256.2666015625,
+          "width": 366,
+          "height": 549,
+          "top": 1256.2666015625,
+          "right": 378,
+          "bottom": 1805.2666015625,
+          "left": 12
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Canonical word copied",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 9,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 10,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 23,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 12,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 24,
+          "y": 739.2833251953125,
+          "width": 272,
+          "height": 408.04998779296875,
+          "top": 739.2833251953125,
+          "right": 296,
+          "bottom": 1147.3333129882812,
+          "left": 24
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 24,
+          "y": 1484.4166259765625,
+          "width": 272,
+          "height": 408.04998779296875,
+          "top": 1484.4166259765625,
+          "right": 296,
+          "bottom": 1892.4666137695312,
+          "left": 24
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "تم نسخ الكلمة القرآنية",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 9,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 10,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 23,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 12,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 14,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 14,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 40,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 664.13330078125,
+          "width": 544,
+          "height": 816.0833129882812,
+          "top": 664.13330078125,
+          "right": 1286,
+          "bottom": 1480.2166137695312,
+          "left": 742
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 664.13330078125,
+          "width": 544,
+          "height": 816.0833129882812,
+          "top": 664.13330078125,
+          "right": 698,
+          "bottom": 1480.2166137695312,
+          "left": 154
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "تم نسخ الكلمة القرآنية",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 9,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 10,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 23,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 12,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 14,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 14,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 40,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 11,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 13,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 18,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 18,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 422,
+          "y": 439.73333740234375,
+          "width": 373.3999938964844,
+          "height": 560.1500244140625,
+          "top": 439.73333740234375,
+          "right": 795.3999938964844,
+          "bottom": 999.8833618164062,
+          "left": 422
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 24.600006103515625,
+          "y": 439.73333740234375,
+          "width": 373.3999938964844,
+          "height": 560.1500244140625,
+          "top": 439.73333740234375,
+          "right": 398,
+          "bottom": 999.8833618164062,
+          "left": 24.600006103515625
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "تم نسخ الكلمة القرآنية",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 9,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 10,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 23,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 12,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 14,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 14,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 40,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 11,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 13,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 18,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 18,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 34,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 14,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 12,
+          "y": 586.7333374023438,
+          "width": 366,
+          "height": 549,
+          "top": 586.7333374023438,
+          "right": 378,
+          "bottom": 1135.7333374023438,
+          "left": 12
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 12,
+          "y": 1256.2666015625,
+          "width": 366,
+          "height": 549,
+          "top": 1256.2666015625,
+          "right": 378,
+          "bottom": 1805.2666015625,
+          "left": 12
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "تم نسخ الكلمة القرآنية",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 16,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 25,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 33,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 29,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 8,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 10,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 10,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 20,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 11,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 11,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 12,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 9,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 10,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 23,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 12,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 12,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 14,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 14,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 40,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 11,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 11,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 13,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 18,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 18,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 10,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 12,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 34,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 14,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 15,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 13,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 27,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 13,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 24,
+          "y": 1019.2833251953125,
+          "width": 272,
+          "height": 408.04998779296875,
+          "top": 1019.2833251953125,
+          "right": 296,
+          "bottom": 1427.3333129882812,
+          "left": 24
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 24,
+          "y": 1764.4166259765625,
+          "width": 272,
+          "height": 408.04998779296875,
+          "top": 1764.4166259765625,
+          "right": 296,
+          "bottom": 2172.4666137695312,
+          "left": 24
+        },
+        "overflow": false
+      }
+    ]
+  }
+]

@@ -98,6 +98,7 @@ import { mergeZikrHistory, isTrackedRoutine } from "./zikrHistory";
 import { collectBackgroundCompletions } from "./audio/backgroundCompletions";
 import { usePwaLifecycle } from "./hooks/usePwaLifecycle";
 import { useAppStatePersistence } from "./hooks/useAppStatePersistence";
+import { useTajweedMaintenance } from "./hooks/useTajweedMaintenance";
 import {
   getPalmStreakSummary,
   SITUATIONAL_SESSION_CATEGORY_IDS,
@@ -251,6 +252,7 @@ function AppContent({
   getAudioCoverage: AudioModule["getAudioCoverage"] | null;
   onAudioLanguageChange?: (language: AppLanguage) => void;
 }) {
+  useTajweedMaintenance();
   const [initialState] = useState(loadStartupState ?? loadAppState);
   const [isNewInstallation] = useState(() => {
     try {
@@ -434,6 +436,7 @@ function AppContent({
   const resolvedHomeMaterial = homeMaterial === "inherit" ? appMaterial : homeMaterial;
   const [reduceTransparency, setReduceTransparency] = useState(initialState.settings.reduceTransparency);
   const [paperTexture, setPaperTexture] = useState(initialState.settings.paperTexture ?? true);
+  const [masbahaAppearance, setMasbahaAppearance] = useState(initialState.settings.masbahaAppearance ?? "landscape");
   const [homeWirdImages, setHomeWirdImages] = useState(initialState.settings.homeWirdImages);
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
@@ -817,6 +820,7 @@ function AppContent({
         readerToolLabels,
         readerMeaningOnly,
         paperTexture,
+        masbahaAppearance,
         reduceTransparency,
         homeWirdImages,
         appMaterial,
@@ -876,6 +880,7 @@ function AppContent({
       isGuest,
       homeWirdImages,
       paperTexture,
+      masbahaAppearance,
       appMaterial,
       homeMaterial,
       phone,
@@ -1285,6 +1290,7 @@ function AppContent({
     setHomeMaterial(state.settings.homeMaterial ?? "inherit");
     setHomeWirdImages(state.settings.homeWirdImages);
     setPaperTexture(state.settings.paperTexture ?? true);
+    setMasbahaAppearance(state.settings.masbahaAppearance ?? "landscape");
     setHapticFeedback(state.settings.hapticFeedback);
     setForceRtl(state.settings.forceRtl);
     setColorBlindSupport(state.settings.colorBlindSupport);
@@ -1519,7 +1525,14 @@ function AppContent({
     if (saved) setPersistenceNoticeDismissed(false);
   }, []);
   const handleSavePending = useCallback(() => setLocalSaveStatus("pending"), []);
-  useAppStatePersistence(appStateSnapshot, handlePersistenceResult, handleSavePending);
+  const applyOtherTabState = useCallback(
+    (state: AppStateSnapshot) => {
+      applyStateSnapshot(state);
+      setCounterResetVersion((version) => version + 1);
+    },
+    [applyStateSnapshot],
+  );
+  useAppStatePersistence(appStateSnapshot, handlePersistenceResult, handleSavePending, applyOtherTabState);
   /**
    * The Mushaf is a reading surface, not a screen with a menu bar.
    *
@@ -2622,6 +2635,14 @@ function AppContent({
                   audioController={audioController}
                   mushafTextScale={mushafTextScale}
                   mushafBookmarks={mushafBookmarks}
+                  mushafVerseBookmarks={mushafVerseBookmarks}
+                  onToggleMushafVerseBookmark={(verseKey, page) =>
+                    setMushafVerseBookmarks((previous) =>
+                      previous.some((bookmark) => bookmark.verseKey === verseKey)
+                        ? previous.filter((bookmark) => bookmark.verseKey !== verseKey)
+                        : [...previous, { verseKey, page }],
+                    )
+                  }
                   surahReadingPages={surahReadingPages}
                   onSurahPageChange={rememberSurahPage}
                   partialZikrCounts={partialZikrCounts}
@@ -2813,6 +2834,8 @@ function AppContent({
                   onHomeWirdImagesChange={setHomeWirdImages}
                   paperTexture={paperTexture}
                   onPaperTextureChange={setPaperTexture}
+                  masbahaAppearance={masbahaAppearance}
+                  onMasbahaAppearanceChange={setMasbahaAppearance}
                   onHapticFeedbackChange={setHapticFeedback}
                   onForceRtlChange={setForceRtl}
                   onColorBlindSupportChange={setColorBlindSupport}
@@ -2956,6 +2979,8 @@ function AppContent({
                   textSize={textSize}
                   onTextSizeChange={setTextSize}
                   initialMasbahaState={masbahaState}
+                  appearance={masbahaAppearance}
+                  onAppearanceChange={setMasbahaAppearance}
                   onSaveMasbahaState={saveMasbaha}
                   progressDayStartHour={progressDayStartHour}
                 />

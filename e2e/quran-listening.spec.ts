@@ -1,7 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
-import { FRIDAY_KAHF } from "../src/app/content/fridayKahf";
 import { t } from "../src/app/i18n";
 import { splitMushafPages } from "../src/app/content/mushafPages";
 import { listeningCases, listeningTiming, openListeningPage } from "./helpers/quran-listening";
@@ -28,7 +27,7 @@ for (const scenario of [
       scenario.width >= 768 ? "desktop" : "mobile",
     );
     if ((await player.getAttribute("data-variant")) === "compact") {
-      await player.getByRole("button", { name: t(scenario.language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
     }
     const header = player.locator(".audio-expanded-header");
     await expect(header.locator("[data-listening-controls]")).toHaveCount(0);
@@ -93,10 +92,10 @@ for (const scenario of [
     await expect(
       header.getByRole("button", { name: t(scenario.language, "quranListening.information"), exact: true }),
     ).toHaveCount(0);
-    const alignment = await options.evaluate((element) => {
-      const options = element.getBoundingClientRect();
+    const alignment = await player.locator(".audio-header-names").evaluate((element) => {
+      const names = element.getBoundingClientRect();
       const header = element.closest(".audio-expanded-header")!.getBoundingClientRect();
-      return options.left + options.width / 2 - header.left - header.width / 2;
+      return names.left + names.width / 2 - header.left - header.width / 2;
     });
     expect(Math.abs(alignment)).toBeLessThanOrEqual(2);
     await options.focus();
@@ -212,13 +211,13 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await revealAudioReadingOptions(page);
       const explanation = page.getByTestId("quran-listening-preferences");
       await expect(explanation).toBeVisible();
-      await expect(explanation.locator("p")).toHaveText(t(language, "quranListening.browseHint"));
+      await expect(explanation.locator(":scope > p")).toHaveText(t(language, "quranListening.browseHint"));
       await expect(
-        explanation.getByRole("button", { name: t(language, "quranListening.follow"), exact: true }),
-      ).toHaveAttribute("aria-pressed", "true");
+        explanation.getByRole("switch", { name: t(language, "quranListening.follow"), exact: true }),
+      ).toHaveAttribute("aria-checked", "true");
       await expect(
-        explanation.getByRole("button", { name: t(language, "quranListening.estimatedWords"), exact: true }),
-      ).toHaveAttribute("aria-pressed", "true");
+        explanation.getByRole("switch", { name: t(language, "quranListening.words"), exact: true }),
+      ).toHaveAttribute("aria-checked", "true");
       expect(
         (await new AxeBuilder({ page }).include('[data-testid="quran-listening-preferences"]').analyze()).violations,
       ).toEqual([]);
@@ -261,13 +260,9 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       expect(metrics.visible).toBe(true);
       await information.click();
       await revealAudioReadingOptions(page);
-      await explanation
-        .getByRole("button", { name: t(language, "quranListening.estimatedWords"), exact: true })
-        .click();
+      await explanation.getByRole("switch", { name: t(language, "quranListening.words"), exact: true }).click();
       await expect(active).toHaveCount(0);
-      await explanation
-        .getByRole("button", { name: t(language, "quranListening.estimatedWords"), exact: true })
-        .click();
+      await explanation.getByRole("switch", { name: t(language, "quranListening.words"), exact: true }).click();
       await expect(active).toHaveCount(1);
       const restored = await active.evaluate((word) => ({
         width: word.getBoundingClientRect().width,
@@ -276,11 +271,8 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       }));
       expect(restored).toEqual({ width: metrics.width, height: metrics.height, font: metrics.font });
       await page.keyboard.press("Escape");
-      const firstRange = (
-        item.id === "friday-kahf"
-          ? FRIDAY_KAHF[0]!
-          : getAzkarForMode(item.category, "complete").find((zikr) => zikr.id === item.id)!
-      ).mushafPages![0]!;
+      const firstRange = getAzkarForMode(item.category, "complete").find((zikr) => zikr.id === item.id)!
+        .mushafPages![0]!;
       const lastVerse = annotation.verses
         .filter((verse) => Number(verse.verseKey.split(":")[1]) <= firstRange.endAyah && verse.words?.length)
         .at(-1)!;
@@ -314,10 +306,10 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
         .evaluate((viewport) => viewport.dispatchEvent(new WheelEvent("wheel", { bubbles: true })));
       await information.click();
       await revealAudioReadingOptions(page);
-      const following = explanation.getByRole("button", { name: t(language, "quranListening.follow"), exact: true });
-      await expect(following).toHaveAttribute("aria-pressed", "false");
+      const following = explanation.getByRole("switch", { name: t(language, "quranListening.follow"), exact: true });
+      await expect(following).toHaveAttribute("aria-checked", "false");
       await following.click();
-      await expect(following).toHaveAttribute("aria-pressed", "true");
+      await expect(following).toHaveAttribute("aria-checked", "true");
       await page.keyboard.press("Escape");
       const headerTop = (await header.boundingBox())!.y;
       for (const offset of [0, 120, 240]) {
@@ -370,10 +362,7 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       }
       await expect(next).toBeFocused();
       // A not-yet-cached page must retain the reviewed text while offline.
-      const zikr =
-        item.id === "friday-kahf"
-          ? FRIDAY_KAHF[0]!
-          : getAzkarForMode(item.category, "complete").find((value) => value.id === item.id)!;
+      const zikr = getAzkarForMode(item.category, "complete").find((value) => value.id === item.id)!;
       await page.context().setOffline(true);
       await next.selectOption({ value: "10" });
       await expect(player.getByTestId("audio-quran-fallback-text")).toHaveText(
@@ -401,7 +390,7 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       expect(state.count).toBe(1);
       expect(state.paused).toBe(false);
       await player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true }).click();
-      await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
       await expect(player.locator(`[data-mushaf-page="${item.first}"]`)).toBeVisible();
       expect(
         await page.evaluate(
@@ -421,7 +410,7 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await expect(player).toHaveAttribute("data-variant", "compact");
       await page.setViewportSize({ width: 1440, height: 1100 });
       await expect(page.getByTestId("reader-sidebar-toggle")).toHaveAttribute("aria-expanded", "false");
-      await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
       await expect
         .poll(() => player.locator(".audio-listening-page").evaluate((el) => el.clientHeight))
         .toBeGreaterThan(576);

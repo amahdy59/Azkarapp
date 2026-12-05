@@ -10,6 +10,23 @@ import {
 } from "./MushafReadingChrome";
 
 describe("Mushaf reading chrome", () => {
+  it("marks selected switches and pressed actions without adding to their accessible names", () => {
+    const { rerender } = render(
+      <MushafChromeButton aria-pressed aria-label="Save page">
+        Save
+      </MushafChromeButton>,
+    );
+    expect(screen.getByRole("button", { name: "Save page" }).querySelector(".mushaf-selected-cue")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    rerender(
+      <MushafChromeButton aria-pressed={false} aria-label="Save page">
+        Save
+      </MushafChromeButton>,
+    );
+    expect(screen.getByRole("button", { name: "Save page" }).querySelector(".mushaf-selected-cue")).toBeNull();
+  });
   it("forwards native focus and suppresses disabled activation without submitting a surrounding form", () => {
     const ref = createRef<HTMLButtonElement>();
     const click = vi.fn(),

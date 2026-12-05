@@ -1,3 +1,4 @@
+import { toMushafLines } from "../content/mushafLines";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import {
   MushafChromeButton,
@@ -29,6 +30,7 @@ import type {
   MushafTextScale,
   MushafTheme,
   MushafToolbarSide,
+  QuranVerseBookmark,
   ThemeMode,
   Zikr,
 } from "../types";
@@ -57,25 +59,8 @@ import { reportError } from "../../lib/observability";
 import type { AudioController } from "../audio/AudioProvider";
 import { useMushafPlayback } from "../hooks/useMushafPlayback";
 import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
+import { useTajweedPages } from "../hooks/useTajweedPages";
 export type { SurahAudioControl } from "./MushafToolRail";
-
-function toMushafLines(pageData: MushafVerseData[] | null) {
-  if (!pageData) return [];
-  const lineMap = new Map<
-    number,
-    { verseKey: string; position: number; isEnd: number; text: string; qcfCode?: string }[]
-  >();
-  for (const verse of pageData) {
-    for (const w of verse.w) {
-      const [position, lineNumber, isEnd, text, qcfCode] = w;
-      if (!lineMap.has(lineNumber)) lineMap.set(lineNumber, []);
-      lineMap.get(lineNumber)!.push({ verseKey: verse.k, position, isEnd, text, qcfCode });
-    }
-  }
-  const result = [];
-  for (let i = 1; i <= 15; i++) result.push(lineMap.get(i) || []);
-  return result;
-}
 
 interface ResolvedPage {
   page: number;
@@ -113,6 +98,8 @@ export function MushafImmersiveReader({
   textScale = "medium",
   bookmarkedPages = [],
   onTogglePageBookmark,
+  verseBookmarks = [],
+  onToggleVerseBookmark,
   mushafSettings,
   surahAudio,
   audioController,
@@ -140,6 +127,8 @@ export function MushafImmersiveReader({
   /** Pages the reader has marked, so the rail can show and toggle the state. */
   bookmarkedPages?: readonly number[];
   onTogglePageBookmark?: (page: number) => void;
+  verseBookmarks?: readonly QuranVerseBookmark[];
+  onToggleVerseBookmark?: (verseKey: string, page: number) => void;
   /** The Mushaf-wide reading preferences, so this view can change them too. */
   mushafSettings?: MushafSurahSettings;
   /** The surah's recitation, driven by the app's one audio controller. */
@@ -190,6 +179,12 @@ export function MushafImmersiveReader({
   const [activeAyah, setActiveAyah] = useState<{ verseKey: string; text: string | null; pageNumber: number } | null>(
     null,
   );
+  const [selectedVerseKey, setSelectedVerseKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (!selectedVerseKey) return;
+    const timer = window.setTimeout(() => setSelectedVerseKey(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [selectedVerseKey]);
   const [localTheme, setLocalTheme] = useState<MushafPageTheme>(theme ?? "midnight");
   const [themeHud, setThemeHud] = useState<ThemeMode | null>(null);
   const themeHudTimer = useRef<number | null>(null);
@@ -227,6 +222,7 @@ export function MushafImmersiveReader({
   }, []);
 
   const ayahRequestId = useRef(0);
+  const tajweedAyahs = useRef<Record<string, string>>({});
   const paperRef = useRef<HTMLDivElement>(null);
   /**
    * Read by the key handler instead of closing over the prop.
@@ -303,6 +299,12 @@ export function MushafImmersiveReader({
       : null;
   const hasSpread = leftNumber !== null;
   const facingNumber = hasSpread ? (currentPage === rightNumber ? leftNumber : rightNumber) : null;
+  const [tajweedEnabled, setTajweedEnabled] = useState(false);
+  const forcedColors = useMediaQuery("(forced-colors: active)");
+  const tajweed = useTajweedPages(tajweedEnabled && !forcedColors, currentPage, facingNumber, resolvedTheme);
+  const rightTajweed = tajweed.pages.find((page) => page.page === rightNumber);
+  const leftTajweed = tajweed.pages.find((page) => page.page === leftNumber);
+  tajweedAyahs.current = { ...rightTajweed?.ayahTexts, ...leftTajweed?.ayahTexts };
 
   const [facing, setFacing] = useState<ResolvedPage | null>(() =>
     facingNumber === null ? null : getReadyMushafPage(facingNumber),
@@ -310,12 +312,14 @@ export function MushafImmersiveReader({
 
   const [resolved, setResolved] = useState<ResolvedPage | null>(() => getReadyMushafPage(currentPage));
 
-  const rightResolved = resolved?.page === rightNumber ? resolved : facing?.page === rightNumber ? facing : null;
-  const leftResolved = resolved?.page === leftNumber ? resolved : facing?.page === leftNumber ? facing : null;
+  const rightResolved =
+    rightTajweed ?? (resolved?.page === rightNumber ? resolved : facing?.page === rightNumber ? facing : null);
+  const leftResolved =
+    leftTajweed ?? (resolved?.page === leftNumber ? resolved : facing?.page === leftNumber ? facing : null);
 
   const displayPage = rightResolved?.page ?? (hasSpread ? rightNumber : (resolved?.page ?? currentPage));
   const pageData = rightResolved?.data ?? resolved?.data ?? null;
-  const wordMeaningsReady = useMushafMeaningsReady(pageData, facing?.data, showWordMeanings);
+  const wordMeaningsReady = useMushafMeaningsReady(pageData, leftResolved?.data ?? facing?.data, showWordMeanings);
   const useQcfGlyphs = rightResolved?.qcf ?? resolved?.qcf ?? false;
   const spreadQcf =
     hasSpread && rightResolved && leftResolved
@@ -480,6 +484,11 @@ export function MushafImmersiveReader({
 
   const handleAyahAction = useCallback((verseKey: string, pageNum: number) => {
     const requestId = ++ayahRequestId.current;
+    const sourceText = tajweedAyahs.current[verseKey];
+    if (sourceText) {
+      setActiveAyah({ verseKey, text: sourceText, pageNumber: pageNum });
+      return;
+    }
     setActiveAyah({ verseKey, text: null, pageNumber: pageNum });
     void loadCanonicalAyahText(verseKey, pageNum)
       .then((text) => {
@@ -508,7 +517,7 @@ export function MushafImmersiveReader({
     return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
 
-  const lines = useMemo(() => toMushafLines(pageData), [pageData]);
+  const lines = useMemo(() => toMushafLines(pageData, rightTajweed), [pageData, rightTajweed]);
 
   const { surahName, shortSurahName, juzNumber } = useMemo(() => {
     const juz = getJuzNumberForPage(displayPage);
@@ -651,6 +660,15 @@ export function MushafImmersiveReader({
       language={language}
       direction={direction}
       bookmarks={[...bookmarkedPages]}
+      verseBookmarks={[...verseBookmarks]}
+      onSelectVerseBookmark={(bookmark) => {
+        const index = pageNumbers.indexOf(bookmark.page);
+        if (index < 0) return;
+        playback.pauseFollowing();
+        setPageTuple([index, 0]);
+        setSelectedVerseKey(bookmark.verseKey);
+        setIsIndexOpen(false);
+      }}
       initialTab={indexTab}
       // The span is the whole difference from the Mushaf's own index.
       pageRange={{ first: pageNumbers[0]!, last: pageNumbers[pageNumbers.length - 1]! }}
@@ -867,7 +885,7 @@ export function MushafImmersiveReader({
             isBookmarked={isPageBookmarked}
             useQcfGlyphs={spreadQcf}
             showWordMeanings={wordMeaningsReady}
-            highlightedVerseKey={playback.cue.verseKey}
+            highlightedVerseKey={selectedVerseKey ?? playback.cue.verseKey}
             highlightedWord={playback.cue.word}
             {...(shell.rail && !isFocusMode ? { railContent: toolRail, railSide: toolbarSide } : {})}
             topLeftControl={mobileTopLeft}
@@ -934,7 +952,7 @@ export function MushafImmersiveReader({
               hasSpread && leftResolved && leftNumber !== null
                 ? {
                     pageNumber: leftResolved.page,
-                    lines: toMushafLines(leftResolved.data),
+                    lines: toMushafLines(leftResolved.data, leftTajweed),
                     useQcfGlyphs: spreadQcf,
                   }
                 : undefined
@@ -982,6 +1000,20 @@ export function MushafImmersiveReader({
 
       {mushafSettings && (
         <MushafSettingsSheet
+          tajweed={{
+            language,
+            enabled: tajweedEnabled,
+            onSelect: setTajweedEnabled,
+            status: tajweed.status,
+            forcedColors,
+            onRetry: tajweed.retry,
+            words: [...(rightTajweed?.studyWords ?? []), ...(leftTajweed?.studyWords ?? [])],
+            onRemove: async () => {
+              setTajweedEnabled(false);
+              const service = await import("../content/tajweedPages");
+              await service.clearTajweedPages();
+            },
+          }}
           open={isSettingsOpen}
           onClose={() => setIsSettingsOpen(false)}
           language={language}
@@ -1035,6 +1067,11 @@ export function MushafImmersiveReader({
       </ResponsiveSheet>
 
       <AyahInteractionSheet
+        sourceWords={
+          activeAyah
+            ? (rightTajweed?.ayahWords[activeAyah.verseKey] ?? leftTajweed?.ayahWords[activeAyah.verseKey])
+            : undefined
+        }
         isOpen={activeAyah !== null}
         onClose={() => {
           ayahRequestId.current += 1;
@@ -1042,9 +1079,15 @@ export function MushafImmersiveReader({
         }}
         verseKey={activeAyah?.verseKey ?? null}
         text={activeAyah?.text ?? null}
+        pageNumber={activeAyah?.pageNumber}
+        onNavigateAyah={handleAyahAction}
         language={language}
-        isBookmarked={false}
-        onBookmark={() => undefined}
+        isBookmarked={verseBookmarks.some((bookmark) => bookmark.verseKey === activeAyah?.verseKey)}
+        onBookmark={
+          onToggleVerseBookmark && activeAyah
+            ? () => onToggleVerseBookmark(activeAyah.verseKey, activeAyah.pageNumber)
+            : undefined
+        }
       />
     </section>
   );

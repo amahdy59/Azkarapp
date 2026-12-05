@@ -11,7 +11,7 @@ Object.assign(process.env, browserTestEnvironment(port));
 await build({
   configFile: path.resolve("vite.config.ts"),
   mode: "production",
-  define: { __LEARNING_REVIEW__: "false" },
+  define: { __LEARNING_REVIEW__: "false", __TAJWEED_PAGES_ENABLED__: "false" },
   build: { outDir: directory, emptyOutDir: true },
   logLevel: "warn",
 });

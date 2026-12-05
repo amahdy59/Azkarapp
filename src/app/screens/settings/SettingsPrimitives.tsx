@@ -41,7 +41,17 @@ export function SubHeader({
   useEffect(() => {
     // Panels may mount after the outgoing animation has finished. Focus the
     // heading owned by the mounted panel, rather than querying the old panel.
-    const frame = requestAnimationFrame(() => headingRef.current?.focus());
+    const previousFocus = document.activeElement;
+    const frame = requestAnimationFrame(() => {
+      // A delayed frame must not take focus back from an action the reader
+      // has already reached (including a download's progress/cancel control).
+      if (
+        document.activeElement === previousFocus ||
+        document.activeElement === document.body ||
+        document.activeElement === document.documentElement
+      )
+        headingRef.current?.focus();
+    });
     return () => cancelAnimationFrame(frame);
   }, [isTwoPane, title]);
 

@@ -1,0 +1,19 @@
+.tafsir-section {
+  margin-inline: clamp(14px, 4vw, 20px);
+}
+.tafsir-nav-region {
+  container: tafsir-nav / inline-size;
+}
+.tafsir-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.tafsir-nav-btn {
+  padding-inline: clamp(12px, 3vw, 16px);
+}
+@container tafsir-nav (max-width: 15rem) {
+  .tafsir-nav-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

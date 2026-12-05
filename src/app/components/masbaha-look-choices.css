@@ -1,0 +1,15 @@
+.masbaha-appearance-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.masbaha-appearance-choice {
+  flex-direction: column;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.masbaha-style-preview {
+  width: 56px;
+  height: 56px;
+  color: var(--primary);
+}

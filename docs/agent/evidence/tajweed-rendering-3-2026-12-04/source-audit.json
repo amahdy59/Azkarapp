@@ -1,0 +1,643 @@
+{
+  "date": "2026-12-04",
+  "scope": "Local research samples only; no redistribution clearance",
+  "canonicalSha256": "5a48f1bdc9721637a626bdf1817d04e1fae47e90ed4289d636cd1a7db2dab586",
+  "pages": [
+    {
+      "page": 1,
+      "v2Words": 36,
+      "v4Words": 36,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 0,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 2,
+      "v2Words": 41,
+      "v4Words": 41,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 3,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 3,
+      "v2Words": 138,
+      "v4Words": 138,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 4,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 42,
+      "v2Words": 151,
+      "v4Words": 151,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 18,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 106,
+      "v2Words": 128,
+      "v4Words": 128,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 14,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 120,
+      "v2Words": 156,
+      "v4Words": 156,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 10,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": ["5:77"]
+    },
+    {
+      "page": 121,
+      "v2Words": 114,
+      "v4Words": 114,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 7,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": ["5:83"]
+    },
+    {
+      "page": 293,
+      "v2Words": 138,
+      "v4Words": 138,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 1,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 10,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [
+        {
+          "key": "18:1:12",
+          "qulLine": 12,
+          "apiLine": 13
+        }
+      ],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 477,
+      "v2Words": 125,
+      "v4Words": 125,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 2,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 3,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [
+        {
+          "key": "41:5:8",
+          "qulLine": 5,
+          "apiLine": 6
+        },
+        {
+          "key": "41:5:18",
+          "qulLine": 6,
+          "apiLine": 7
+        }
+      ],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 603,
+      "v2Words": 82,
+      "v4Words": 82,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 1,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    },
+    {
+      "page": 604,
+      "v2Words": 73,
+      "v4Words": 73,
+      "incoming": [],
+      "outgoing": [],
+      "lineChanges": 0,
+      "glyphChanges": 0,
+      "multipleGlyphWords": 0,
+      "previewGlyphsMatch": true,
+      "layoutDifferences": [],
+      "missingFromPageResponse": []
+    }
+  ],
+  "records": [
+    {
+      "file": "research/p1-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/1?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 12776,
+      "sha256": "1181179900b06b14dcc2d0b22c9e1474dcbb108feeea0df9d6ee18bd915b4a15"
+    },
+    {
+      "file": "research/p1-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=1&view_type=preview",
+      "bytes": 78129,
+      "sha256": "7918b3b31706f505e7b1072081e41cbbab64d9f652c09f7babb9ca0b83ac45f1"
+    },
+    {
+      "file": "research/p1-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p1.woff2",
+      "bytes": 40956,
+      "sha256": "3974e22f3eb1b73b9f7c4e118d9a91bdc3c6b5e8bbc4c501bb2b40d717ff5c6a"
+    },
+    {
+      "file": "research/p1-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p1.woff2",
+      "bytes": 27432,
+      "sha256": "3ced9c0f79a08a533ca30c226d5d0eff470645b12dcad53091ce2e36575df62c"
+    },
+    {
+      "file": "research/p1-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p1.woff2",
+      "bytes": 27436,
+      "sha256": "c0d299a59a396aa961bf7bd451afb535ea166ee5239fd5efe4fb7ef7dc0bfb99"
+    },
+    {
+      "file": "research/p1-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p1.woff2",
+      "bytes": 101008,
+      "sha256": "07f26c7e824d03d8bd4bc5dcfd5182afc7bc45ce815f91a70008e46b40c41629"
+    },
+    {
+      "file": "research/p1-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p1.woff2",
+      "bytes": 102696,
+      "sha256": "1bdd2314b046c235bc6147bcac0267e1f6b3bf00cae358779bf7f258de8e3440"
+    },
+    {
+      "file": "research/p2-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/2?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 13989,
+      "sha256": "5709c4d2cf5f31fdab1ea056ccfd699df833629912c7f7c5da37775c912a9337"
+    },
+    {
+      "file": "research/p2-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=2&view_type=preview",
+      "bytes": 80608,
+      "sha256": "16179a21ab8774f1b266f072dea8baa3181deb9ec959cafc4450314b7747a735"
+    },
+    {
+      "file": "research/p2-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p2.woff2",
+      "bytes": 43028,
+      "sha256": "8de491df1e7d6e1f01e98ca96010bba644d9d796b254fca1a454cfa0c1270816"
+    },
+    {
+      "file": "research/p2-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p2.woff2",
+      "bytes": 33100,
+      "sha256": "0027dddae5515ecdd1ff8cd44472ef79c75b8fa59ad7817b83085077279179c8"
+    },
+    {
+      "file": "research/p2-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p2.woff2",
+      "bytes": 33100,
+      "sha256": "0027dddae5515ecdd1ff8cd44472ef79c75b8fa59ad7817b83085077279179c8"
+    },
+    {
+      "file": "research/p2-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p2.woff2",
+      "bytes": 116924,
+      "sha256": "10a637e7c25f78a71a3e030c1e2f9cfdbf206106ce7c0cf22114853189f61022"
+    },
+    {
+      "file": "research/p2-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p2.woff2",
+      "bytes": 116808,
+      "sha256": "e7fb56a410e5ff97d21a5e28ab9ddc60f3c671df8af17207828253f0becfd23c"
+    },
+    {
+      "file": "research/p3-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/3?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 46109,
+      "sha256": "f704fd2db4a8760b89a96f7a74d1aac2fe810a4641cdac2a35f4525bae1c92d0"
+    },
+    {
+      "file": "research/p3-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=3&view_type=preview",
+      "bytes": 131951,
+      "sha256": "47e7fe99508a6be102a3a4687598d1d6e3e89550ddcb530829b3c6303f327815"
+    },
+    {
+      "file": "research/p3-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p3.woff2",
+      "bytes": 150620,
+      "sha256": "647f37bb1129c3afc1fbd69ff6becb6559c7b07628f8198336cfc6306ad5c98c"
+    },
+    {
+      "file": "research/p3-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p3.woff2",
+      "bytes": 98904,
+      "sha256": "596c505845d545019c4b9e6b9cfceb9a5293e23b04874ebacafc9472a441eeb3"
+    },
+    {
+      "file": "research/p3-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p3.woff2",
+      "bytes": 98904,
+      "sha256": "596c505845d545019c4b9e6b9cfceb9a5293e23b04874ebacafc9472a441eeb3"
+    },
+    {
+      "file": "research/p3-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p3.woff2",
+      "bytes": 372396,
+      "sha256": "b55c09ef322e2cad373e9aafa2fb15c88837580fcae948fe140f8c6452bbb8a2"
+    },
+    {
+      "file": "research/p3-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p3.woff2",
+      "bytes": 373624,
+      "sha256": "34e9120cb3246e7ebb939a2ab95be4a3cc05627a576751ae0e8302e71b9de0b5"
+    },
+    {
+      "file": "research/p42-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/42?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 49491,
+      "sha256": "37d440e8832acf98c28d3652eff3fc566cb4664898b12dad2d1da4df89f76469"
+    },
+    {
+      "file": "research/p42-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=42&view_type=preview",
+      "bytes": 138347,
+      "sha256": "16f55019a93b30f2182ab753f2955e3c6c19e1adee44578de7c2d0bd97012e03"
+    },
+    {
+      "file": "research/p42-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p42.woff2",
+      "bytes": 131572,
+      "sha256": "16e0693b74ec839694debcfddae70d1eeae9721c2fa8d7a1f5874ccd9eb51c6c"
+    },
+    {
+      "file": "research/p42-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p42.woff2",
+      "bytes": 101960,
+      "sha256": "ca4acca9d38809723fb1c578bca992473f70c75568502d316f10718ec864c186"
+    },
+    {
+      "file": "research/p42-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p42.woff2",
+      "bytes": 101964,
+      "sha256": "66bce54fded3f0b06b6575e6a50cd1a87fb68b90584b654b4c3ec582c8926780"
+    },
+    {
+      "file": "research/p42-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p42.woff2",
+      "bytes": 376772,
+      "sha256": "49d0bf337d98760356e3dc3ae69908b16b1fea8ef813ff2267279ea24f0da09a"
+    },
+    {
+      "file": "research/p42-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p42.woff2",
+      "bytes": 376316,
+      "sha256": "5023de2281cca8a54151b9b40fdb601496b6cc71a0398581c97ad8862e158d7a"
+    },
+    {
+      "file": "research/p106-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/106?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 42039,
+      "sha256": "29ff9d542f8e6c7f2812986ecab10f1e8f5ca86ee2e3fad54b11eccdc737e165"
+    },
+    {
+      "file": "research/p106-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=106&view_type=preview",
+      "bytes": 125943,
+      "sha256": "bcc03f7d1561c6710178348f325441d05d202670bd95cab6201166e5d113edb7"
+    },
+    {
+      "file": "research/p106-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p106.woff2",
+      "bytes": 120044,
+      "sha256": "ff37cf90c7028536a44759b355aed96918af378d42d43d09bed9f2b1fbb9f671"
+    },
+    {
+      "file": "research/p106-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p106.woff2",
+      "bytes": 80804,
+      "sha256": "baa3ad4e37a547120a6e346f14c6f355cc8ab49a01ff5769e1e91219bce1e5e2"
+    },
+    {
+      "file": "research/p106-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p106.woff2",
+      "bytes": 80828,
+      "sha256": "4292cd99073637b361600abe4eed09a0da0720ed329b2aa78826f6535003637a"
+    },
+    {
+      "file": "research/p106-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p106.woff2",
+      "bytes": 313584,
+      "sha256": "0cbff193760ab2e409fa51f952c55e921446513eb3adf29fa57c32d484f8593d"
+    },
+    {
+      "file": "research/p106-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p106.woff2",
+      "bytes": 313080,
+      "sha256": "79fb28fa3332c04f8988c9c7f41d00c3f1606e612ad021bd908fee7d61901a20"
+    },
+    {
+      "file": "research/p120-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/120?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 43657,
+      "sha256": "776ec34fdc60a6037373b153d2b4f424e018c23c5ac1b238d434828cb77ce490"
+    },
+    {
+      "file": "research/p120-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=120&view_type=preview",
+      "bytes": 140566,
+      "sha256": "6fbd4a48ed27199e0e57548434a6aaf8e5617fa8fead93644c58fd91ae39b362"
+    },
+    {
+      "file": "research/p120-missing-5-77.json",
+      "url": "https://api.quran.com/api/v4/verses/by_key/5:77?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number",
+      "bytes": 7875,
+      "sha256": "668a729e07e96e812ebac34a0d3bddd68ec27610db1e645c39eb4005b71db53e"
+    },
+    {
+      "file": "research/p120-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p120.woff2",
+      "bytes": 135960,
+      "sha256": "adf254bfbc041014912278739ce8e8c2067691f61b4cfb135502dd237a7a9acf"
+    },
+    {
+      "file": "research/p120-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p120.woff2",
+      "bytes": 92696,
+      "sha256": "68591ee05d25f5846201911e441f51f0938545de46bfee23871dbfa8407f7ed0"
+    },
+    {
+      "file": "research/p120-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p120.woff2",
+      "bytes": 92696,
+      "sha256": "68591ee05d25f5846201911e441f51f0938545de46bfee23871dbfa8407f7ed0"
+    },
+    {
+      "file": "research/p120-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p120.woff2",
+      "bytes": 363284,
+      "sha256": "4068da943e600060113acccb2b5b39f31f1a065172cfa55d4038293e907e36ee"
+    },
+    {
+      "file": "research/p120-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p120.woff2",
+      "bytes": 363248,
+      "sha256": "049b0717059e1951470d3ffc489132dc1d82c6379f43a115be6ea62228eca951"
+    },
+    {
+      "file": "research/p121-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/121?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 38697,
+      "sha256": "918a7812e20cab3f63ed6707feb0180098fd61de440fcd6445e463fabe9cc3eb"
+    },
+    {
+      "file": "research/p121-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=121&view_type=preview",
+      "bytes": 119388,
+      "sha256": "1c7191c26203acaf0ecde34da718cfb1ae2c055d0dfcf6480e9dedb9ec3787eb"
+    },
+    {
+      "file": "research/p121-missing-5-83.json",
+      "url": "https://api.quran.com/api/v4/verses/by_key/5:83?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number",
+      "bytes": 7276,
+      "sha256": "264350eaf7e5e165ce0770d39beba710a98026d947879d690165dabddf7f787a"
+    },
+    {
+      "file": "research/p121-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p121.woff2",
+      "bytes": 114388,
+      "sha256": "14c5ca9c3a52701ba1b1f5df26009101f90fd571f46baeb733de4cba844defb1"
+    },
+    {
+      "file": "research/p121-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p121.woff2",
+      "bytes": 73436,
+      "sha256": "40515a12c42f041a35dd5fc5d8905417cd9423474190f64fe2f7e705d676e94c"
+    },
+    {
+      "file": "research/p121-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p121.woff2",
+      "bytes": 73436,
+      "sha256": "40515a12c42f041a35dd5fc5d8905417cd9423474190f64fe2f7e705d676e94c"
+    },
+    {
+      "file": "research/p121-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p121.woff2",
+      "bytes": 283076,
+      "sha256": "5aa3b2a0b88cd3d9729a780c86622beb6d37d6754e6f40c656b8e0661c6aa469"
+    },
+    {
+      "file": "research/p121-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p121.woff2",
+      "bytes": 285116,
+      "sha256": "88f9a057358a5c8562bd27cad265d9affd9a4d147edaed1f9de8750089d8e771"
+    },
+    {
+      "file": "research/p293-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/293?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 46544,
+      "sha256": "1b83a7861fa7660b88f190a6217e54533de4ffe650c7fe109b3ffa5d12f69626"
+    },
+    {
+      "file": "research/p293-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=293&view_type=preview",
+      "bytes": 132053,
+      "sha256": "970df6037e05be45c396b015a6f56ff076880a3dcfd49ebe5c2b487b14874993"
+    },
+    {
+      "file": "research/p293-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p293.woff2",
+      "bytes": 176904,
+      "sha256": "4f61c098bf345db8c77f505071eb98648fcbc8e33fa82d1640fffcb3a48ace7f"
+    },
+    {
+      "file": "research/p293-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p293.woff2",
+      "bytes": 79788,
+      "sha256": "cb3cfa108fab6d51b4018d6e8bb5eefae3f6290c14b05afba5606d0b33934492"
+    },
+    {
+      "file": "research/p293-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p293.woff2",
+      "bytes": 79788,
+      "sha256": "cb3cfa108fab6d51b4018d6e8bb5eefae3f6290c14b05afba5606d0b33934492"
+    },
+    {
+      "file": "research/p293-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p293.woff2",
+      "bytes": 325948,
+      "sha256": "350e3be4059f4bb54ba94d5cd19f7d680e2580954b238717891c2c71a6721ecd"
+    },
+    {
+      "file": "research/p293-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p293.woff2",
+      "bytes": 325724,
+      "sha256": "a7effc0158bda661fbd3ec4b2430bf94690f5f18d8e9282d3e8396e22a338cee"
+    },
+    {
+      "file": "research/p477-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/477?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 42350,
+      "sha256": "e66e2516c0a13ac8b344a5f66dfd1354b4ade120229b964959b2a705ce9a7618"
+    },
+    {
+      "file": "research/p477-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=477&view_type=preview",
+      "bytes": 125655,
+      "sha256": "0b7610e52e33fa0637cdf66aff0456a0055baea1193cbfc5ac8f9dedba0dd638"
+    },
+    {
+      "file": "research/p477-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p477.woff2",
+      "bytes": 170508,
+      "sha256": "b5e9130c196088ba0731849537cf63f170aad36385cb6761106585dcfb24b09d"
+    },
+    {
+      "file": "research/p477-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p477.woff2",
+      "bytes": 79076,
+      "sha256": "1e9ab90422d4ff5f3a4b8afe40d8314adc1d1f82c8d6f45044991cdcfeb2cecf"
+    },
+    {
+      "file": "research/p477-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p477.woff2",
+      "bytes": 79076,
+      "sha256": "1e9ab90422d4ff5f3a4b8afe40d8314adc1d1f82c8d6f45044991cdcfeb2cecf"
+    },
+    {
+      "file": "research/p477-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p477.woff2",
+      "bytes": 309128,
+      "sha256": "5004f1f702c41ffa88e094d0f9c38ae3c8420f26a8f482321d31698dbb528666"
+    },
+    {
+      "file": "research/p477-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p477.woff2",
+      "bytes": 309236,
+      "sha256": "36f16982643ce8c99c38e015b1bd5bec21f1db2b17b42bfc25cf5d67e85b4473"
+    },
+    {
+      "file": "research/p603-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/603?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 28416,
+      "sha256": "5a34261efbc2747a4a59eaa0497c43967992eff016a622e294b268fb7c7d7a4f"
+    },
+    {
+      "file": "research/p603-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=603&view_type=preview",
+      "bytes": 103627,
+      "sha256": "7fcb90841b026783df5ba364b8371b8a8c38e670ca19df43032c1f162a7e5cc5"
+    },
+    {
+      "file": "research/p603-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p603.woff2",
+      "bytes": 64896,
+      "sha256": "02842d594c06d8a5aee166a35eb6f577535c08d3ac14ae8d44b22b576382b777"
+    },
+    {
+      "file": "research/p603-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p603.woff2",
+      "bytes": 41140,
+      "sha256": "84af7342c429b836a28bc30c33fcd69c333a1e369f1000090da2c3c5c2258b19"
+    },
+    {
+      "file": "research/p603-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p603.woff2",
+      "bytes": 41140,
+      "sha256": "84af7342c429b836a28bc30c33fcd69c333a1e369f1000090da2c3c5c2258b19"
+    },
+    {
+      "file": "research/p603-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p603.woff2",
+      "bytes": 163696,
+      "sha256": "e6e87369b1063810816df90729f2fc523ab629764f1dc848b0dadc5a98042ef9"
+    },
+    {
+      "file": "research/p603-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p603.woff2",
+      "bytes": 161268,
+      "sha256": "0d1e5ff721a0cb332201f50f8d5d0484d3e2f8fc92e8c104672c640a6e33036d"
+    },
+    {
+      "file": "research/p604-api-1.json",
+      "url": "https://api.quran.com/api/v4/verses/by_page/604?mushaf=19&words=true&word_fields=code_v2,text_uthmani,page_number,line_number&per_page=50&page=1",
+      "bytes": 25518,
+      "sha256": "fdda67ef50e1c08db48605d6c16d38c995523fa7a1610963eb69b63ce230f29a"
+    },
+    {
+      "file": "research/p604-preview.html",
+      "url": "https://qul.tarteel.ai/mushaf_layouts/19?page_number=604&view_type=preview",
+      "bytes": 99374,
+      "sha256": "498a9d829de646359d7873ec7a20aec6e8f55736e9b5151853da255374916be6"
+    },
+    {
+      "file": "research/p604-v2.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p604.woff2",
+      "bytes": 53340,
+      "sha256": "66c3b04ae7a5313dbe1a4a31125df3f6dd0f3bd7b729ea0e8814330e893600bd"
+    },
+    {
+      "file": "research/p604-v4.woff2",
+      "url": "https://static-cdn.tarteel.ai/qul/fonts/quran_fonts/v4-tajweed/woff2/p604.woff2",
+      "bytes": 34636,
+      "sha256": "33ba8151d80062825e7a26e9885aaaa410b73125441c6ac3112918a03411cdf5"
+    },
+    {
+      "file": "research/p604-colrv1.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p604.woff2",
+      "bytes": 34636,
+      "sha256": "33ba8151d80062825e7a26e9885aaaa410b73125441c6ac3112918a03411cdf5"
+    },
+    {
+      "file": "research/p604-svgLight.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/light/woff2/p604.woff2",
+      "bytes": 136392,
+      "sha256": "8fad473b1865aa290264450fce66427e06a567d97e4ae232f9506e966c42b3e5"
+    },
+    {
+      "file": "research/p604-svgDark.woff2",
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v4/ot-svg/dark/woff2/p604.woff2",
+      "bytes": 136116,
+      "sha256": "bc51f6d53590e71048fff5c18f0b8f688256a139497e593f53b0bf9d758981ef"
+    }
+  ]
+}

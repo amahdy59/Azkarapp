@@ -56,7 +56,7 @@ for (const language of ["ar", "en"] as const) {
       expect(reading.family).toContain("Amiri Quran");
       expect(reading.weight).toBe("400");
       await page.getByTestId("reader-audio-dock-button").click();
-      await page.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await page.getByTestId("reader-audio-expand").click();
       const excerpt = page.getByTestId("mushaf-excerpt");
       const revealArabic = async () => {
         if (language !== "en" || (await excerpt.isVisible())) return;
@@ -75,7 +75,7 @@ for (const language of ["ar", "en"] as const) {
           "data-reader-layout",
           width >= 768 ? "desktop" : "mobile",
         );
-        const expand = page.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true });
+        const expand = page.getByTestId("reader-audio-expand");
         await expect
           .poll(async () => {
             if (await expand.isVisible()) await expand.click();
@@ -94,7 +94,7 @@ for (const language of ["ar", "en"] as const) {
       }
       await page.setViewportSize({ width: 390, height: 844 });
       await expect(page.getByTestId("reader-screen")).toHaveAttribute("data-reader-layout", "mobile");
-      const expand = page.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true });
+      const expand = page.getByTestId("reader-audio-expand");
       await expect
         .poll(async () => {
           if (await expand.isVisible()) await expand.click();

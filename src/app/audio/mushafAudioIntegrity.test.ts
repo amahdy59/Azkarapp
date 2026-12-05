@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { collectMushafSurahText, verifyMushafSurahText } from "./mushafAudioIntegrity";
+import {
+  collectMushafSurahText,
+  selectApprovedMushafDefaultVoiceId,
+  verifyMushafSurahText,
+} from "./mushafAudioIntegrity";
 import { createArabicTextFingerprint } from "./arabicMatching";
+import type { AudioVariant } from "./audioTypes";
 import type { MushafVerseData } from "../content/qcfMushaf";
 
 const page: MushafVerseData[] = [
@@ -46,5 +51,22 @@ describe("Mushaf audio semantic boundary", () => {
     expect(() =>
       verifyMushafSurahText({ surah: 112, verseCount: 1, textHash: "wrong", pages: [], variants: [] }, [page]),
     ).toThrow("transcript mismatch");
+  });
+
+  it("selects the first approved allowed Mushaf voice instead of a rejected first variant", () => {
+    const makeVariant = (voiceId: string, reviewStatus: AudioVariant["reviewStatus"], sourceId = "mp3quran") =>
+      ({ id: voiceId, voiceId, reviewStatus, sourceId }) as AudioVariant;
+
+    expect(
+      selectApprovedMushafDefaultVoiceId(
+        [
+          makeVariant("rejected-first", "rejected"),
+          makeVariant("blocked-source", "approved", "unapproved-source"),
+          makeVariant("valid-reciter", "approved", "mp3quran"),
+        ],
+        (sourceId) => sourceId === "mp3quran",
+      ),
+    ).toBe("valid-reciter");
+    expect(selectApprovedMushafDefaultVoiceId([makeVariant("rejected-only", "rejected")])).toBeNull();
   });
 });

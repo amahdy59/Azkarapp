@@ -41,6 +41,7 @@ const CONCURRENT = [
   },
   { name: "build", command: `vite build --outDir ${buildDirectory}` },
   { name: "typecheck", command: "tsc --noEmit" },
+  { name: "browser test types", command: "tsc --noEmit -p tsconfig.e2e.json" },
   { name: "lint", command: "eslint . --max-warnings 0" },
   { name: "format", command: "prettier --check ." },
   { name: "audio manifest", command: "node scripts/validate-audio-manifest.mjs --local" },

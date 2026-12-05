@@ -1,7 +1,7 @@
-import { MushafMaterialHint } from "./MushafMaterialHint";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
 import { ToolbarPanel } from "./ToolbarPanel";
+import { ToggleTrack } from "./SettingsRow";
 import { handleRadioNavigation } from "./radioNavigation";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
@@ -21,6 +21,7 @@ import {
   Play,
   SlidersHorizontal,
   Translate,
+  X,
 } from "./icons";
 
 interface QuickMenuItem {
@@ -71,25 +72,6 @@ export interface MushafQuickMenuProps {
   onSelectTheme?: (theme: MushafTheme) => void;
 }
 
-const THEME_OPTIONS: readonly {
-  id: MushafTheme;
-  nameKey: string;
-  swatchBg: string;
-  swatchBorder: string;
-  swatchAccent: string;
-}[] = [
-  {
-    id: "midnight",
-    nameKey: "mushaf.themeMidnight",
-    swatchBg: "#0b1220",
-    swatchBorder: "#1e293b",
-    swatchAccent: "#d4af37",
-  },
-  { id: "light", nameKey: "mushaf.themeLight", swatchBg: "#fdfbf7", swatchBorder: "#e5e0d8", swatchAccent: "#b45309" },
-  { id: "dark", nameKey: "mushaf.themeDark", swatchBg: "#18181b", swatchBorder: "#27272a", swatchAccent: "#a1a1aa" },
-  { id: "oled", nameKey: "mushaf.themeOled", swatchBg: "#000000", swatchBorder: "#333333", swatchAccent: "#ffffff" },
-];
-
 export function MushafQuickMenu({
   open,
   onClose,
@@ -120,11 +102,10 @@ export function MushafQuickMenu({
   showLayoutOptions = false,
   showPageTranslation = false,
   onTogglePageTranslation,
-  theme,
-  appTheme = "midnight",
-  onSelectTheme,
 }: MushafQuickMenuProps) {
   const focusOnClose = useRef(false);
+  const settingsTrigger = useRef<HTMLButtonElement>(null);
+  const [showGestureHint, setShowGestureHint] = useState(true);
   const items: QuickMenuItem[] = [
     ...(onEnterFocusMode
       ? [
@@ -274,6 +255,7 @@ export function MushafQuickMenu({
           direction={direction}
         />
         <div className="flex flex-col gap-4 p-4 overflow-y-auto min-h-0 flex-1">
+          <p className="text-xs leading-relaxed text-muted-foreground">{t(language, "mushaf.appliesImmediately")}</p>
           {/* Section 1: Reading Mode (Mushaf Page vs Bilingual Stream) */}
           {onSelectReadingMode && (
             <section aria-labelledby="quick-reading-mode-heading" className="flex flex-col gap-2">
@@ -286,16 +268,19 @@ export function MushafQuickMenu({
               <div
                 role="radiogroup"
                 aria-labelledby="quick-reading-mode-heading"
+                dir={direction}
                 className="grid grid-cols-2 gap-2 rounded-xl border border-border/60 bg-muted/40 p-1"
               >
                 <button
                   type="button"
                   role="radio"
                   aria-checked={readingMode === "mushaf"}
+                  tabIndex={readingMode === "mushaf" ? 0 : -1}
+                  onKeyDown={handleRadioNavigation}
                   data-testid="quick-mode-mushaf"
                   onClick={() => {
-                    onSelectReadingMode("mushaf");
                     onClose();
+                    onSelectReadingMode("mushaf");
                   }}
                   className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                     readingMode === "mushaf"
@@ -310,10 +295,12 @@ export function MushafQuickMenu({
                   type="button"
                   role="radio"
                   aria-checked={readingMode === "bilingual"}
+                  tabIndex={readingMode === "bilingual" ? 0 : -1}
+                  onKeyDown={handleRadioNavigation}
                   data-testid="quick-mode-bilingual"
                   onClick={() => {
-                    onSelectReadingMode("bilingual");
                     onClose();
+                    onSelectReadingMode("bilingual");
                   }}
                   className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
                     readingMode === "bilingual"
@@ -340,12 +327,15 @@ export function MushafQuickMenu({
               <div
                 role="radiogroup"
                 aria-labelledby="quick-layout-heading"
+                dir={direction}
                 className="grid grid-cols-2 gap-2 rounded-xl border border-border/60 bg-muted/40 p-1"
               >
                 <button
                   type="button"
                   role="radio"
                   aria-checked={mushafLayout === "single"}
+                  tabIndex={mushafLayout === "single" || mushafLayout === "auto" ? 0 : -1}
+                  onKeyDown={handleRadioNavigation}
                   data-testid="quick-layout-single"
                   onClick={() => onSelectLayout("single")}
                   className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
@@ -360,6 +350,8 @@ export function MushafQuickMenu({
                   type="button"
                   role="radio"
                   aria-checked={mushafLayout === "spread"}
+                  tabIndex={mushafLayout === "spread" ? 0 : -1}
+                  onKeyDown={handleRadioNavigation}
                   data-testid="quick-layout-spread"
                   onClick={() => onSelectLayout("spread")}
                   className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
@@ -404,13 +396,7 @@ export function MushafQuickMenu({
                     </span>
                   </div>
                 </div>
-                {showPageTranslation ? (
-                  <div className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <Check size={13} strokeWidth={3} aria-hidden="true" />
-                  </div>
-                ) : (
-                  <div className="size-5 shrink-0 rounded-full border border-border" />
-                )}
+                <ToggleTrack checked={showPageTranslation} />
               </button>
             </div>
           )}
@@ -450,83 +436,18 @@ export function MushafQuickMenu({
                       </span>
                     )}
                   </span>
+                  {isToggle && <ToggleTrack checked={Boolean(item.pressed)} />}
                   {item.opensSurface && <Chevron size={16} className="shrink-0 opacity-40" aria-hidden="true" />}
                 </button>
               );
             })}
           </div>
 
-          {/* Section 5: Appearance / Quick Themes */}
-          {onSelectTheme && (
-            <section
-              aria-labelledby="quick-appearance-heading"
-              className="flex flex-col gap-2 pt-2 border-t border-border/40"
-            >
-              <h3
-                id="quick-appearance-heading"
-                className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
-              >
-                {t(language, "mushaf.pageColor")}
-              </h3>
-              <MushafMaterialHint language={language} />
-              <p className="text-xs leading-relaxed text-muted-foreground">{t(language, "mushaf.pageColorHint")}</p>
-              <div
-                role="radiogroup"
-                dir={direction}
-                aria-labelledby="quick-appearance-heading"
-                className="grid grid-cols-4 gap-2"
-              >
-                {THEME_OPTIONS.map((opt) => {
-                  const isSelected = theme === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      tabIndex={isSelected ? 0 : -1}
-                      onKeyDown={handleRadioNavigation}
-                      title={t(language, opt.nameKey)}
-                      aria-label={t(language, opt.nameKey)}
-                      data-testid={`quick-theme-${opt.id}`}
-                      onClick={() => onSelectTheme(opt.id)}
-                      className={`flex h-11 flex-col items-center justify-center rounded-xl border p-1 transition-[color,background-color,border-color,box-shadow,opacity,transform] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
-                        isSelected
-                          ? "border-primary ring-2 ring-primary/40 shadow-xs"
-                          : "border-border/60 hover:border-border"
-                      }`}
-                      style={{ backgroundColor: opt.swatchBg }}
-                    >
-                      <div className="h-1.5 w-6 rounded-full" style={{ backgroundColor: opt.swatchAccent }} />
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={theme === "follow-app"}
-                  tabIndex={theme === "follow-app" || !theme ? 0 : -1}
-                  onKeyDown={handleRadioNavigation}
-                  onClick={() => onSelectTheme("follow-app")}
-                  data-testid="quick-theme-follow-app"
-                  className="col-span-4 flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-control px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="size-4 shrink-0 rounded-full border border-border"
-                    style={{ backgroundColor: THEME_OPTIONS.find((option) => option.id === appTheme)?.swatchBg }}
-                  />
-                  {t(language, "mushaf.themeFollowApp")}
-                  {theme === "follow-app" && <Check size={16} aria-hidden="true" />}
-                </button>
-              </div>
-            </section>
-          )}
-
-          {/* Section 6: More Settings */}
+          {/* Appearance has one owner in Reading settings. */}
           <div className="pt-2 border-t border-border/40">
             <button
               type="button"
+              ref={settingsTrigger}
               data-testid="mushaf-quick-settings"
               onClick={() => {
                 onClose();
@@ -538,11 +459,29 @@ export function MushafQuickMenu({
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                   <SlidersHorizontal size={18} aria-hidden="true" />
                 </span>
-                <span className="text-sm font-bold">{t(language, "mushaf.moreSettings")}</span>
+                <span className="text-sm font-bold">{t(language, "mushaf.readingSettings")}</span>
               </div>
               <Chevron size={16} className="shrink-0 opacity-40" aria-hidden="true" />
             </button>
           </div>
+          {showGestureHint && (
+            <div className="flex items-start gap-2 border-t border-border/40 pt-2" data-testid="mushaf-gesture-hint">
+              <p className="flex-1 py-2 text-xs leading-relaxed text-muted-foreground">
+                {t(language, "mushaf.ayahActionsHint")}
+              </p>
+              <button
+                type="button"
+                aria-label={t(language, "mushaf.dismissGestureHint")}
+                className="flex size-11 shrink-0 items-center justify-center rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring"
+                onClick={() => {
+                  setShowGestureHint(false);
+                  settingsTrigger.current?.focus({ preventScroll: true });
+                }}
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </ResponsiveSheet>

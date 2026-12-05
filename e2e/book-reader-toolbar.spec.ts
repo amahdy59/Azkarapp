@@ -33,7 +33,7 @@ for (const variant of [
     const appearance = (button: Locator) =>
       button.evaluate((element) => {
         const style = getComputedStyle(element),
-          label = getComputedStyle(element.querySelector("span"));
+          label = getComputedStyle(element.querySelector("span")!);
         return {
           background: style.backgroundColor,
           color: style.color,

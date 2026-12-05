@@ -64,9 +64,16 @@ export const AUDIO_SOURCES: Readonly<Record<string, AudioSourceRecord>> = Object
   },
 });
 
+const originalAudioAssets = { ...CORE_AUDIO_ASSETS, ...DUA_AUDIO_ASSETS };
+type LibraryAssetWithSharedTitles = Omit<LibraryAsset, "titleArabic" | "titleEnglish"> & {
+  titleArabic?: string;
+  titleEnglish?: string;
+  titlesFrom?: string;
+};
+
 export const AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.freeze({
   ...Object.fromEntries(
-    Object.entries({ ...CORE_AUDIO_ASSETS, ...DUA_AUDIO_ASSETS }).map(([id, asset]) => [
+    Object.entries(originalAudioAssets).map(([id, asset]) => [
       id,
       {
         ...asset,
@@ -83,10 +90,15 @@ export const AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.freeze(
     ]),
   ),
   ...Object.fromEntries(
-    Object.entries(additional.assets as Record<string, LibraryAsset>).map(([id, asset]) => [
-      id,
-      expandLibraryAsset(asset),
-    ]),
+    Object.entries(additional.assets as Record<string, LibraryAssetWithSharedTitles>).map(([id, asset]) => {
+      const { titlesFrom, ...record } = asset;
+      const original = titlesFrom ? originalAudioAssets[titlesFrom] : record;
+      if (!original?.titleArabic || !original.titleEnglish) throw new Error(`Missing recording titles: ${id}`);
+      return [
+        id,
+        expandLibraryAsset({ ...record, titleArabic: original.titleArabic, titleEnglish: original.titleEnglish }),
+      ];
+    }),
   ),
 });
 export const AUDIO_CATALOG: AudioCatalog = Object.freeze({

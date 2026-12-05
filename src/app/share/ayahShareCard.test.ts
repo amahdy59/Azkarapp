@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AYAH_MUSHAF_FONT, generateAyahCards, layoutAyahCards, type AyahCardInput } from "./ayahShareCard";
+import {
+  AYAH_MUSHAF_FONT,
+  generateAyahCards,
+  layoutAyahCards,
+  renderAyahCard,
+  type AyahCardInput,
+} from "./ayahShareCard";
 
 function context() {
   return {
@@ -16,9 +22,20 @@ function context() {
 }
 describe("complete ayah image cards", () => {
   afterEach(() => vi.restoreAllMocks());
+  it("rejects an impossible header/reading combination so the studio can offer another shape", () => {
+    const input: AyahCardInput = {
+      text: "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      verseKey: "112:1",
+      title: "Long context heading ".repeat(100),
+      format: "square",
+      continuation: "Part",
+    };
+    expect(() => layoutAyahCards(context(), input)).toThrow("The complete item does not fit");
+    expect(input.text).toBe("قُلْ هُوَ ٱللَّهُ أَحَدٌ");
+  });
   it.each(["portrait", "square"] as const)("keeps a fitting %s ayah together within readable size limits", (format) => {
     const input: AyahCardInput = {
-      text: "رَبِّ العالمين ".repeat(17),
+      text: "رَبِّ العالمين ".repeat(8),
       verseKey: "2:255",
       title: "Ayah",
       format,
@@ -42,7 +59,7 @@ describe("complete ayah image cards", () => {
     const small = layoutAyahCards(context(), { ...input, textScale: 0.01 });
     expect(small[0]!.rows[0]!.font).toContain("48px");
     expect(small.flatMap((page) => page.rows).find((row) => row.direction === "ltr" && !row.label)!.font).toContain(
-      "36px",
+      "48px",
     );
   });
   it.each(["story", "portrait", "square", "tall"] as const)(
@@ -86,9 +103,9 @@ describe("complete ayah image cards", () => {
         expect(page.rows.at(-1)?.label).not.toBe(true);
         for (const row of page.rows) {
           ctx.font = row.font;
-          expect(ctx.measureText(row.text.trim()).width).toBeLessThanOrEqual(848);
+          expect(ctx.measureText(row.text.trim()).width).toBeLessThanOrEqual(936);
           if (row.font.includes(AYAH_MUSHAF_FONT)) expect(row.font).toContain("64px");
-          if (row.direction === "ltr" && !row.label) expect(row.font).toContain("46px");
+          if (row.direction === "ltr" && !row.label) expect(row.font).toContain("48px");
         }
       }
     },
@@ -154,5 +171,47 @@ describe("complete ayah image cards", () => {
     expect(pages[0]!.rows).toHaveLength(1);
     expect(pages[0]!.rows[0]!.height).toBeGreaterThanOrEqual(147);
     expect(pages[0]!.rows[0]!.direction).toBe("rtl");
+  });
+  it("renders Ivory cards with left-aligned English translation rows", () => {
+    const fills: string[] = [];
+    const alignments: Record<string, string> = {};
+    const ctx = new Proxy(context(), {
+      get(target, key) {
+        if (key in target) return target[key as keyof CanvasRenderingContext2D];
+        if (key === "fillRect")
+          return (...args: unknown[]) => {
+            void args;
+            fills.push(String(ctx.fillStyle));
+          };
+        if (key === "fillText")
+          return (text: string, x: number) => {
+            alignments[text] = `${ctx.textAlign}:${x}`;
+          };
+        if (key === "createLinearGradient") return () => ({ addColorStop: vi.fn() });
+        return vi.fn();
+      },
+    });
+    const fakeCanvas = {
+      width: 0,
+      height: 0,
+      getContext: () => ctx,
+    } as unknown as HTMLCanvasElement;
+    const origCreate = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? fakeCanvas : origCreate(tag)) as typeof document.createElement);
+    const input: AyahCardInput = {
+      text: "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      verseKey: "112:1",
+      title: "Al-Ikhlas",
+      format: "story",
+      continuation: "Part",
+      translation: { text: "Say, He is Allah, the One.", label: "English" },
+    };
+    const page = layoutAyahCards(ctx, input)[0]!;
+    renderAyahCard(input, page, 0, 1);
+    expect(fills[0]).toBe("#F7F3EA");
+    expect(alignments["قُلْ هُوَ ٱللَّهُ أَحَدٌ"]).toBe("center:540");
+    expect(alignments["English"]).toBe("left:104");
+    expect(alignments["Say, He is Allah, the One."]).toBe("left:104");
   });
 });

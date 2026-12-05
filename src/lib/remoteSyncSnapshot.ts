@@ -3,7 +3,7 @@ import { recentDayKeys } from "../app/syncMerge";
 import { normalizeZikrHistory } from "../app/zikrHistory";
 
 export type RemoteSyncSnapshot = Omit<AppStateSnapshot, "settings" | "profile"> & {
-  settings: Omit<UserSettingsState, "location" | "readerMeaningOnly">;
+  settings: Omit<UserSettingsState, "location" | "readerMeaningOnly" | "masbahaAppearance">;
   profile?: {
     displayName: string;
   };
@@ -18,6 +18,7 @@ export const FORBIDDEN_SYNC_KEYS = new Set([
   "accountUserId",
   "avatarUrl",
   "readerMeaningOnly",
+  "masbahaAppearance",
 ]);
 
 /**
@@ -52,7 +53,7 @@ export function assertNoForbiddenSyncFields(data: unknown, path = ""): void {
  * Bounds session history to the newest 100 entries.
  */
 export function buildRemoteSyncSnapshot(state: AppStateSnapshot): RemoteSyncSnapshot {
-  const safeSettings: Omit<UserSettingsState, "location" | "readerMeaningOnly"> = {
+  const safeSettings: RemoteSyncSnapshot["settings"] = {
     language: state.settings.language,
     darkMode: state.settings.darkMode,
     themeMode: state.settings.themeMode,

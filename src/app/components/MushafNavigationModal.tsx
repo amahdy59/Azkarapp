@@ -318,7 +318,7 @@ export function MushafNavigationModal({
       <div
         ref={tabContentRef}
         {...tabPanelProps("mushaf-index", activeTab)}
-        className="mushaf-index-panel min-h-0 flex-1 overflow-y-auto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/40"
+        className="mushaf-index-panel min-h-0 flex-1 overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         {/* Surahs Tab - 2 Columns Grid */}
         {activeTab === "surahs" && (
@@ -550,8 +550,10 @@ export function MushafNavigationModal({
             </form>
 
             {/* Direct Page Selection Grid */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold text-muted-foreground">{t(language, "mushaf.quickJump")}</span>
+            <details className="group" data-testid="mushaf-quick-pages">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:ring-[3px] focus-visible:ring-ring">
+                {t(language, "mushaf.quickJump")}
+              </summary>
               <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
                 {quickPages.map((p) => {
                   const isCurrentPage = p === currentPage;
@@ -574,7 +576,7 @@ export function MushafNavigationModal({
                   );
                 })}
               </div>
-            </div>
+            </details>
           </div>
         )}
 

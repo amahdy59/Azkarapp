@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { progressFillStyle } from "./progressFillStyle";
 import "./ZikrComponents.css";
 import { Check, Plus } from "./icons";
@@ -22,10 +22,29 @@ export function RepBadge({ label, done, language }: { label: string; done: boole
   );
 }
 
-export function CounterRing({ count, total, size = 160 }: { count: number; total: number; size?: number }) {
-  const r = size / 2 - 10;
+export function CounterRing({
+  count,
+  total,
+  size = 200,
+  reduceMotion = false,
+  tapSequence = 0,
+}: {
+  count: number;
+  total: number;
+  size?: number;
+  reduceMotion?: boolean;
+  tapSequence?: number;
+}) {
+  const half = size / 2;
+  const r = half - 14;
   const circ = 2 * Math.PI * r;
-  const pct = total > 0 ? count / total : 0;
+  const pct = total > 0 ? Math.max(0, Math.min(1, count / total)) : 0;
+  const inProgress = pct > 0 && pct < 1;
+  const complete = pct >= 1;
+  const calm = shouldReduceMotion(reduceMotion);
+  const arcTransition = calm
+    ? "none"
+    : "stroke-dashoffset 180ms cubic-bezier(0.22, 1, 0.36, 1), stroke-width 180ms ease, opacity 180ms";
 
   return (
     <svg
@@ -35,20 +54,53 @@ export function CounterRing({ count, total, size = 160 }: { count: number; total
       style={{ transform: "rotate(-90deg)" }}
       aria-hidden="true"
     >
-      <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--muted)" strokeWidth="10" fill="none" />
+      {complete && (
+        <circle className="masbaha-ring-aura" cx={half} cy={half} r={r} fill="var(--primary)" fillOpacity="0.06" />
+      )}
+      <circle className="masbaha-ring-track" cx={half} cy={half} r={r} strokeWidth="4" fill="none" />
+      {tapSequence > 0 && !calm && (
+        <circle
+          key={tapSequence}
+          className="masbaha-ring-pulse"
+          cx={half}
+          cy={half}
+          r={r}
+          fill="none"
+          stroke="var(--primary)"
+          strokeWidth="2.5"
+        />
+      )}
       <circle
-        cx={size / 2}
-        cy={size / 2}
+        className="masbaha-ring-progress"
+        cx={half}
+        cy={half}
         r={r}
         stroke="var(--primary)"
-        strokeWidth="10"
+        strokeWidth="4.5"
         fill="none"
-        strokeLinecap={count === 0 ? "butt" : "round"}
+        strokeLinecap={pct === 0 ? "butt" : "round"}
         strokeDasharray={circ}
         strokeDashoffset={circ * (1 - pct)}
-        opacity={count === 0 ? 0 : 1}
-        style={{ transition: "stroke-dashoffset 180ms cubic-bezier(0.4,0,0.2,1), opacity 180ms" }}
+        style={{ opacity: pct === 0 ? 0 : 1, transition: arcTransition }}
       />
+      <g
+        className="masbaha-ring-endpoint"
+        style={{
+          opacity: inProgress ? 1 : 0,
+          transformOrigin: `${half}px ${half}px`,
+          transform: `rotate(${(pct * 360).toFixed(2)}deg)`,
+        }}
+      >
+        <circle
+          className="masbaha-ring-beacon"
+          cx={half + r}
+          cy={half}
+          r="3.5"
+          fill="var(--primary)"
+          stroke="var(--background)"
+          strokeWidth="1.5"
+        />
+      </g>
     </svg>
   );
 }
@@ -117,6 +169,20 @@ export function ZikrCounterSurface({
   const isSingleAction = total === 1;
   const isArabic = language === "ar";
   const [isPressed, setIsPressed] = useState(false);
+  const prevCountRef = useRef(count);
+  const [tapSequence, setTapSequence] = useState(0);
+  useEffect(() => {
+    const previous = prevCountRef.current;
+    prevCountRef.current = count;
+    if (count > previous && !shouldReduceMotion(reduceMotion)) {
+      setTapSequence((seq) => seq + 1);
+    } else if (count === 0) {
+      setTapSequence(0);
+    }
+  }, [count, reduceMotion]);
+  const [targetPrefix, targetSuffix = ""] = t(language, "counter.ofTarget", { target: "__MASBAHA_TARGET__" }).split(
+    "__MASBAHA_TARGET__",
+  );
   const defaultInstruction = t(language, "reader.tapToCount");
   const activeInstruction = instructionText || defaultInstruction;
 
@@ -191,14 +257,27 @@ export function ZikrCounterSurface({
       {presentation === "masbaha" ? (
         <>
           <span className="masbaha-ring" data-long-count={count >= 10000}>
-            <CounterRing count={Math.min(count, total)} total={total} size={200} />
+            <CounterRing
+              count={Math.min(count, total)}
+              total={total}
+              size={200}
+              reduceMotion={reduceMotion}
+              tapSequence={tapSequence}
+            />
             <span className="masbaha-ring-value">
               <bdi className="counter-number" dir="ltr" style={{ fontFamily: counterNumeralFontFamily(language) }}>
                 {localizedCount}
               </bdi>
-              <span className="text-base text-muted-foreground" dir="ltr">
-                / <bdi dir="ltr">{localizedTotal}</bdi>
+              <span className="masbaha-ring-target text-muted-foreground" dir={language === "ar" ? "rtl" : "ltr"}>
+                {targetPrefix}
+                <bdi dir="ltr" style={{ fontFamily: counterNumeralFontFamily(language) }}>
+                  {localizedTotal}
+                </bdi>
+                {targetSuffix}
               </span>
+              {complete && (
+                <Check size={18} strokeWidth={2.5} aria-hidden="true" className="masbaha-ring-check text-primary" />
+              )}
             </span>
           </span>
         </>

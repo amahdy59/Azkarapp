@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Tajweed rendering comparison</title>
+    <link rel="stylesheet" href="/lab.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p id="eyebrow">Azkarapp · Phase 3</p>
+        <h1 id="title">Tajweed rendering comparison</h1>
+        <p id="notice">
+          Local research only. Font and layout rights are unresolved; this does not enable a reading edition.
+        </p>
+      </header>
+      <form id="controls">
+        <label
+          ><span data-copy="language">Language</span
+          ><select id="language">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select></label
+        ><label
+          ><span data-copy="page">Page</span
+          ><select id="page"></select></label
+        ><label
+          ><span data-copy="mode">Candidate</span
+          ><select id="mode">
+            <option value="v4">V4 · QUL COLR</option>
+            <option value="colrv1">V4 · QF COLR</option>
+            <option value="svg">V4 · QF OT-SVG</option>
+            <option value="unicode">Unicode</option>
+          </select></label
+        ><label
+          ><span data-copy="theme">Theme</span
+          ><select id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="midnight">Midnight</option>
+          </select></label
+        >
+      </form>
+      <div class="actions">
+        <button id="save" type="button">Save this comparison offline</button
+        ><button id="remove" type="button">Remove lab downloads</button><button id="retry" type="button">Retry</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="error" role="alert"></p>
+      <label class="word-control"
+        ><span data-copy="word">Inspect a word</span
+        ><select id="word"></select
+      ></label>
+      <p id="selection" lang="ar" dir="rtl"></p>
+      <button id="copy" type="button">Copy selected word</button>
+      <div class="comparison">
+        <section>
+          <h2 id="control-title">Current V2 · control</h2>
+          <p id="control-info"></p>
+          <div id="control" class="paper" aria-hidden="true"></div>
+        </section>
+        <section>
+          <h2 id="candidate-title">Candidate · matching V4 layout</h2>
+          <p id="candidate-info"></p>
+          <div id="candidate" class="paper" aria-hidden="true"></div>
+        </section>
+      </div>
+      <details id="transcript">
+        <summary id="transcript-title">Selectable canonical text</summary>
+        <div id="semantic" lang="ar" dir="rtl"></div>
+      </details>
+      <details>
+        <summary id="sources-title">Sources and limits</summary>
+        <p id="limit">
+          Source colours are not rule explanations. Word selection and the canonical transcript provide an independent
+          text path. Coloured palettes require separate contrast and source review.
+        </p>
+        <p>
+          <a href="https://qul.tarteel.ai/resources/font/qpc-v4-tajweed-font">QUL V4 font</a> ·
+          <a href="https://qul.tarteel.ai/mushaf_layouts/19">QUL layout preview</a> ·
+          <a href="https://api-docs.quran.com/docs/tutorials/fonts/font-rendering/">Quran Foundation rendering guide</a>
+        </p>
+      </details>
+    </main>
+    <script type="module" src="/lab.mjs"></script>
+  </body>
+</html>

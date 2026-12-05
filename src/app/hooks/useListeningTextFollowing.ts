@@ -1,14 +1,19 @@
 import { useEffect, useState, type RefObject } from "react";
 
 /** Follow only outside the viewport; user scroll gestures pause without moving focus. */
-export function useListeningTextFollowing(root: RefObject<HTMLElement | null>, cue: unknown, identity: unknown) {
+export function useListeningTextFollowing(
+  root: RefObject<HTMLElement | null>,
+  cue: unknown,
+  identity: unknown,
+  visible = true,
+) {
   const [follow, setFollow] = useState(true);
   useEffect(() => {
     setFollow(true);
   }, [identity]);
   useEffect(() => {
     const viewport = root.current;
-    if (!viewport) return;
+    if (!viewport || !visible) return;
     const pause = () => setFollow(false);
     const key = (event: KeyboardEvent) => {
       if (
@@ -26,11 +31,11 @@ export function useListeningTextFollowing(root: RefObject<HTMLElement | null>, c
       viewport.removeEventListener("touchmove", pause);
       viewport.removeEventListener("keydown", key);
     };
-  }, [root, identity]);
+  }, [root, identity, visible]);
   useEffect(() => {
     const viewport = root.current,
       word = viewport?.querySelector<HTMLElement>("[data-listening-word]");
-    if (!follow || !cue || !viewport || !word) return;
+    if (!visible || !follow || !cue || !viewport || !word) return;
     const view = viewport.getBoundingClientRect(),
       target = word.getBoundingClientRect();
     const toolbarHeight = viewport.querySelector("[data-listening-controls]")?.getBoundingClientRect().height ?? 0;
@@ -38,6 +43,6 @@ export function useListeningTextFollowing(root: RefObject<HTMLElement | null>, c
     const delta =
       target.top < top ? target.top - top : target.bottom > view.bottom - 12 ? target.bottom - view.bottom + 12 : 0;
     if (delta) viewport.scrollTo?.({ top: Math.max(0, viewport.scrollTop + delta), behavior: "instant" });
-  }, [root, follow, cue, identity]);
+  }, [root, follow, cue, identity, visible]);
   return [follow, setFollow] as const;
 }

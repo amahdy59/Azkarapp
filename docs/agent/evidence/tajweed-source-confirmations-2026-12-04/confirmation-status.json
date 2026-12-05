@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-04",
+  "phase": 4,
+  "status": "local-integration-implemented; publication-held; integrated-gates-pending",
+  "account": {
+    "activeAccountConfirmedByOwner": true,
+    "credentialPairLocated": true,
+    "localSearch": {
+      "configurationCandidates": 128,
+      "expandedFilenameCandidates": 495,
+      "cloudFileReadErrors": 47,
+      "scope": "Accessible home/profile configurations and targeted text files; no browser/password-store extraction",
+      "secretValuesPrinted": false
+    },
+    "credentialPairAuthenticated": true,
+    "credentialValuesPublished": false
+  },
+  "fontPermission": {
+    "provider": "Quran Foundation",
+    "documentedCdnFontsConditionalGrant": true,
+    "attributionRequired": true,
+    "integratedApplicationUseOnly": true,
+    "source": "https://api-docs.quran.foundation/legal/developer-terms/#storage-and-offline-copies"
+  },
+  "offlineLayout": {
+    "source": "Content Sync",
+    "credentialsRequired": true,
+    "captureCompleted": true,
+    "refreshDaysWhenConnectivityPermits": 7,
+    "canContinuePreviouslySyncedDuringOutage": true,
+    "regularApiBundleAccepted": false,
+    "ongoingSyncImplemented": true,
+    "ongoingSyncDeployed": false
+  },
+  "fontEngineering": {
+    "pages": 604,
+    "wordsAndMarkers": 83665,
+    "missingCmapWords": 0,
+    "fontBytes": 50877992,
+    "paletteVariants": 2,
+    "completeSyncedLayoutConfirmed": true,
+    "syncedLayoutCompared": true,
+    "sourceDifferences": {
+      "semantic": 3,
+      "page": 0,
+      "line": 3583,
+      "glyph": 2,
+      "marker": 0
+    }
+  },
+  "colour": {
+    "cssPresentationAdjustmentPermittedByProvider": true,
+    "documentedRuleGroups": 8,
+    "proposalTargetContrast": 4.6,
+    "allSourceLayersCertified": false,
+    "chromiumTransitionAccepted": true,
+    "presentation": "unchanged source font; stable base palette and ordinary-word CSS filters",
+    "auditedMinimums": {
+      "light": 5.90986989554363,
+      "dark": 4.836451839988569,
+      "midnight": 6.376634412605284
+    },
+    "namedPaletteOverrideAccepted": false
+  },
+  "runtimeActivated": false,
+  "deployed": false,
+  "localRuntimeImplemented": true,
+  "runtimeActivatedScope": "production deployment; local activation verified separately",
+  "localRuntimeActivationVerified": true
+}

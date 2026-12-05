@@ -147,7 +147,7 @@ for (const [language, mode, width] of [
           },
           { language, mode },
         );
-        const evidence = [];
+        const evidence: unknown[] = [];
         await test.step(route, async () => {
           // A route-specific query creates one fresh document directly. A
           // hash-only goto followed by reload starts the intermediate route's
@@ -209,7 +209,7 @@ for (const [language, mode, width] of [
           for (const animation of observed.values()) {
             expect(Number.isFinite(animation.iterations), JSON.stringify(animation)).toBe(true);
             expect(
-              animation.delay + animation.duration * animation.iterations,
+              animation.delay + animation.duration * animation.iterations!,
               JSON.stringify(animation),
             ).toBeLessThanOrEqual(mode === "default" ? 5000 : 100.1);
           }

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio restoration — actual screenshots</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #0b1224;
+        color: #f4f3ed;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1440px;
+        padding: 32px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(24px, 4vw, 40px);
+      }
+      p {
+        max-width: 900px;
+        line-height: 1.6;
+        color: #c9d2e4;
+      }
+      a {
+        color: #f1cf79;
+      }
+      .notice {
+        padding: 14px 18px;
+        border: 1px solid #776027;
+        border-radius: 12px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 28px;
+      }
+      figure {
+        margin: 0;
+        padding: 16px;
+        background: #131e36;
+        border: 1px solid #31425e;
+        border-radius: 16px;
+      }
+      figure.wide {
+        grid-column: 1 / -1;
+      }
+      figure img {
+        display: block;
+        max-width: 100%;
+        max-height: 760px;
+        width: auto;
+        height: auto;
+        margin: auto;
+        border-radius: 8px;
+      }
+      figure.wide img {
+        width: 100%;
+        max-height: none;
+      }
+      figcaption {
+        margin-top: 16px;
+        line-height: 1.5;
+      }
+      figcaption span {
+        display: block;
+        margin-top: 6px;
+        color: #b7c6e0;
+        font-size: 14px;
+      }
+      a:focus-visible {
+        outline: 3px solid #f1cf79;
+        outline-offset: 5px;
+      }
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        body {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Restored audio: actual app evidence</h1>
+      <p>
+        4 December 2026. Local production-like application, real accepted R2 recordings, native browser playback muted
+        for capture. Open any image at its original size.
+      </p>
+      <p class="notice">Application changes remain local. No commit, push or deployment.</p>
+      <p>
+        <a href="capture-receipts.json">Exact playback and source receipts</a> ·
+        <a href="README.md">Evidence scope and limitations</a>
+      </p>
+    </header>
+    <main>
+      <figure class="wide">
+        <a href="desktop-ar-restored-dua.png"
+          ><img
+            src="desktop-ar-restored-dua.png"
+            alt="Arabic desktop restored screenshot dua with active playback controls"
+        /></a>
+        <figcaption>
+          Originally reported dua — Arabic playback restored<span
+            >1294 × 929. Abdullah Muhammad, accepted v2 ending, active playback.</span
+          >
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="phone-ar-restored-listen-button.png"
+          ><img
+            src="phone-ar-restored-listen-button.png"
+            alt="Arabic phone reading with the Listen headphone action enabled"
+        /></a>
+        <figcaption>
+          Listen action available<span>390 × 844. The originally reported reading before playback.</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="phone-en-restored-dua.png"
+          ><img
+            src="phone-en-restored-dua.png"
+            alt="English phone playback of the restored dua with English Translation selected"
+        /></a>
+        <figcaption>
+          English playback restored<span>390 × 844. Explicit English Translation voice, 22-second accepted file.</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="phone-ar-shared-morning.png"
+          ><img
+            src="phone-ar-shared-morning.png"
+            alt="Morning formula in Arabic with the compact audio player playing its shared recording"
+        /></a>
+        <figcaption>
+          Shared recording — Morning<span>390 × 844. Compact Arabic playback of the shared v2 file.</span>
+        </figcaption>
+      </figure>
+      <figure class="wide">
+        <a href="desktop-ar-shared-evening.png"
+          ><img
+            src="desktop-ar-shared-evening.png"
+            alt="Evening shared formula in Arabic with expanded active playback"
+        /></a>
+        <figcaption>
+          Shared recording — Evening<span
+            >1294 × 929. The same accepted Arabic recording serves the exact matching Evening text.</span
+          >
+        </figcaption>
+      </figure>
+      <figure>
+        <a href="phone-en-shared-before-sleep.png"
+          ><img
+            src="phone-en-shared-before-sleep.png"
+            alt="Before-sleep shared formula with English Translation voice playing"
+        /></a>
+        <figcaption>
+          Shared recording — Before sleep<span
+            >390 × 844. Explicit English Translation voice for the shared sleep appearance.</span
+          >
+        </figcaption>
+      </figure>
+    </main>
+  </body>
+</html>

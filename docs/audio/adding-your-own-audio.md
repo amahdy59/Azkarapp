@@ -2,6 +2,10 @@
 
 This is the owner runbook for recording, reviewing, publishing, and activating audio in Azkarapp. Follow it for every new recording and every replacement. The system intentionally keeps an item unavailable until its exact transcript, media metadata, rights, hosting, and human approval are complete.
 
+Before recording or uploading again, inspect current shared assignments with `pnpm report:audio -- --write` and the R2 inventory. A reusable exact approved recording may already exist under another group's asset ID. Conversely, a file can remain uploaded after a source correction withdraws its assignment. See [availability troubleshooting](troubleshooting.md). Existing owner-authorized automatic-source verification is documented separately in [expanded-library](expanded-library/README.md); it does not approve arbitrary or edited recordings.
+
+After activation, add the accepted entry/voice or surah to `scripts/audio-coverage-baseline.json`, regenerate the report and run both local and hosted validators. Register every new voice label in `src/app/audio/audioVoices.ts` (keeping active `dua` voices enabled) and add authorized `sourceId` entries to `ANDROID_ALLOWED_AUDIO_SOURCES` in `src/app/audio/platformAudioPolicy.ts` so Android builds retain parity. Keep optional compressed packs (`MUSHAF_AUDIO_PACK_SHA` and `AUDIO_WAVEFORM_PACK_SHA` under `docs/audio/timing-assets/`) within `optionalAudioResource.ts` bounds (250,000 bytes compressed, 2,000,000 bytes decoded). For an intentional removal, document the reason, affected shared entries/languages and restoration plan before adjusting that baseline. A trimmed recording is new media: keep its untouched master, obtain exact listening acceptance, use a new immutable path/checksum/duration, regenerate waveform data and invalidate any old-file timing linkage.
+
 ## The release rule
 
 An audio item may play in production only when all of these are true:
@@ -285,7 +289,7 @@ npx wrangler r2 object put azkar-audio/dua/morning-asbahna/muhammad-moataz/v1/mo
 
 Keep the R2 CORS policy aligned with the app origins. At minimum, preserve local development and permit production `GET` and `HEAD` requests with the `Range` header. Run the verification commands in the previous section against a real uploaded object before marking anything `approved`, then download the full public object and compare its byte size and SHA-256 checksum with the reviewed local file.
 
-The production custom origin is `https://wa-zaker.com`; retain `https://amahdy59.github.io` and existing local origins too. Omitting the custom origin returns an otherwise valid HTTP 200 recording without `Access-Control-Allow-Origin`, so browsers cannot download it. The corrected policy is recorded in [r2-cors.json](r2-cors.json). Before reapplying it, inspect the current bucket policy and preserve any newly added origins or rules. Apply with `npx wrangler r2 bucket cors set azkar-audio --file docs/audio/r2-cors.json`, then verify a full GET, HEAD and range request with the actual production `Origin` header. The live policy was repaired on 2026-10-12 without an application deployment.
+The production custom origin is `https://wa-zaker.com`; retain `https://amahdy59.github.io`, `https://localhost` (Capacitor Android WebView), and existing local origins too, all with `"headers": ["Range"]` so both direct range requests and CORS `OPTIONS` preflights succeed. Omitting any app origin returns an otherwise valid recording without `Access-Control-Allow-Origin` (or HTTP 403 on `Range` preflight), breaking browser/WebView fetches. The unified policy is recorded in [r2-cors.json](r2-cors.json). Before reapplying it, inspect the current bucket policy and preserve any newly added origins or rules. Apply with `npx wrangler r2 bucket cors set azkar-audio --file docs/audio/r2-cors.json`, then verify a full GET, HEAD, `OPTIONS` preflight, and range request across `https://amahdy59.github.io`, `https://wa-zaker.com`, and `https://localhost`.
 
 The current `r2.dev` origin is Cloudflare's rate-limited public development URL. Migrate `VITE_AUDIO_BASE_URL` to an R2 custom domain before traffic requires production-grade caching and rate limits; do not change object keys during that migration.
 
@@ -464,7 +468,7 @@ pnpm check
 pnpm test:e2e
 ```
 
-With approved assets, `pnpm validate:audio` also probes every approved URL using `VITE_AUDIO_BASE_URL`. It verifies HTTP status, MIME type, and the presence of a CORS header. The app's explicit downloader performs the stronger full-file byte-size and SHA-256 verification.
+With approved assets, `pnpm validate:audio` probes every approved collection and Mushaf URL using `VITE_AUDIO_BASE_URL`. It verifies HTTP `206 Partial Content` on `Range: bytes=0-0`, exact `Content-Range` byte totals matching `byteSize`, MIME type, and `Access-Control-Allow-Origin` across `https://amahdy59.github.io`, `https://wa-zaker.com`, and `https://localhost`. Local and hosted runs also verify Mushaf registry completeness, cross-registry path/checksum parity, voice/Android policy registration, worship-clip text bindings, and optional runtime pack limits. The app's explicit downloader performs full-file byte-size and SHA-256 verification.
 
 Review the generated report rather than only its exit code. Confirm:
 

@@ -93,15 +93,13 @@ export function ShareFormatSelect({
           ))}
         </SelectContent>
       </Select>
+      <PlatformTags format={value} language={language} />
       <details className="sharing-size-guide">
         <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-sm text-muted-foreground">
           {t(language, "shareStudio.sizeGuide")}
           <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
         </summary>
-        <div className="text-xs text-muted-foreground">
-          {dimensions(value)}
-          <PlatformTags format={value} language={language} />
-        </div>
+        <div className="text-xs text-muted-foreground">{dimensions(value)}</div>
         <p id={hintId} className={`text-sm ${unavailable ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
           {t(language, unavailable ? "shareStudio.compatibilityHint" : "shareStudio.sizeHint")}
         </p>

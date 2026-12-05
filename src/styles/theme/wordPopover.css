@@ -4,12 +4,15 @@
 
 .quran-word-popover {
   position: fixed;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "heading close" "content content";
+  column-gap: 0.375rem;
   z-index: 60;
   width: max-content;
-  min-inline-size: min(17.5rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
-  max-width: min(20rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
+  min-inline-size: 0;
+  max-width: min(18rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
   max-block-size: calc(100dvh - var(--app-safe-area-top) - var(--app-safe-area-bottom) - 2rem);
   /* Keeps the box off the screen edge when it is clamped. Without it the
      browser parks it flush against the edge on a phone, which reads as
@@ -22,9 +25,14 @@
   box-shadow:
     0 2px 4px rgb(0 0 0 / 0.04),
     0 8px 20px -8px rgb(0 0 0 / 0.2);
-  padding: 0.75rem 1rem 1rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.875rem 0.375rem;
   transform-origin: var(--caret-x, 50%) 0;
   animation: quran-word-popover-in var(--motion-duration-fast) var(--motion-ease-enter) both;
+}
+.quran-word-popover[dir="ltr"] {
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "close heading" "content content";
 }
 /* The paper's own theme follows the portal; Glass never makes a gloss
    translucent or changes a light page's explanation to a navy surface. */
@@ -35,19 +43,18 @@ html [data-dropdown-surface].quran-word-popover {
   backdrop-filter: none;
 }
 .quran-word-popover-heading {
-  display: flex;
-  flex: none;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
+  /* Header text and Close share a row; the explanation uses the full width. */
+  display: contents;
 }
 .quran-word-popover-content {
+  grid-area: content;
   min-block-size: 0;
-  margin-block-start: 0.25rem;
+  margin-block-start: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .quran-word-popover-reference {
+  grid-area: heading;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -58,9 +65,9 @@ html [data-dropdown-surface].quran-word-popover {
 }
 .quran-word-popover-word {
   font-family: var(--font-zikr);
-  font-size: var(--text-2xl);
+  font-size: var(--text-lg);
   font-weight: 700;
-  line-height: 1.8;
+  line-height: 1.6;
   color: var(--primary);
 }
 .quran-word-popover-ayah {
@@ -70,6 +77,10 @@ html [data-dropdown-surface].quran-word-popover {
   color: var(--muted-foreground);
 }
 .quran-word-popover-close {
+  grid-area: close;
+  align-self: start;
+  margin-block-start: -0.375rem;
+  margin-inline-end: -0.375rem;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -86,9 +97,9 @@ html [data-dropdown-surface].quran-word-popover {
 .quran-word-popover-explanation {
   margin: 0;
   font-family: var(--font-zikr);
-  font-size: var(--text-xl);
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.5;
   text-align: start;
   overflow-wrap: anywhere;
 }

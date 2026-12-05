@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "phase": "1A-source-contract-only",
+  "observedAt": "2026-12-03T13:27:30.003Z",
+  "source": {
+    "key": "arabic_mokhtasar",
+    "title": "المختصر في تفسير القرآن الكريم",
+    "publisher": "مركز تفسير للدراسات القرآنية",
+    "version": "1.0.0",
+    "displayedDate": "15/02/2017",
+    "metadataSource": "https://quranenc.com/ar/home",
+    "apiCatalogueEntry": null,
+    "arabicCatalogueEntry": null,
+    "allCatalogueCount": 77,
+    "arabicCatalogueCount": 0
+  },
+  "canonicalMapping": {
+    "chapterCount": 114,
+    "verseKeyCount": 6236,
+    "pageCount": 604,
+    "chapterMetadataSha256": "15f249217fe54000fcaf6b06def0122f967dada5bde0359687e8838963e574ac",
+    "fullLocalKeyCoveragePassed": true,
+    "upstreamFullCorpusVerified": false
+  },
+  "sampledAyahs": [
+    {
+      "key": "1:1",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 351,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "bec84ccebe540740e880d4edcad5951ec3a2b4d093d5859e67c73eaa9d8f6f40",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 772,
+      "gzipRecordBytes": 410
+    },
+    {
+      "key": "1:7",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 256,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "a04b9bd018272a42a0f13f1d5b5f6824243c80329f2a97df69b712b9da155a6d",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 726,
+      "gzipRecordBytes": 405
+    },
+    {
+      "key": "2:1",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 343,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "cdd859d9553ca892aed2bfb00e2989cb1ee0e886dfb783d797160f1d2289700d",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 708,
+      "gzipRecordBytes": 420
+    },
+    {
+      "key": "2:282",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 1416,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "118b9319ca43c58f8313237334c4bca174eb2a4976fc3dc6f8f71e4f82de377e",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 4917,
+      "gzipRecordBytes": 1850
+    },
+    {
+      "key": "2:286",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 520,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "05267ef368af1449dd81c3647be49e7a1d5a4c6de8c1c3ea73b15f0a65f3178a",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 1796,
+      "gzipRecordBytes": 815
+    },
+    {
+      "key": "9:1",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 111,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "2ec91553a35c5c6e832f0242a10f7ac7a16166fe0ceea8701282ef7126d279fa",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 449,
+      "gzipRecordBytes": 310
+    },
+    {
+      "key": "27:30",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 69,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "7e9010d2c786867e40a137d4003228d50022b2e891c141c67010fa4fcbc5639a",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 354,
+      "gzipRecordBytes": 253
+    },
+    {
+      "key": "18:110",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 194,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "bc0f5c15601c4fcc656360a3379de9620bbedcbff8f6832750aa690c011f1f17",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 836,
+      "gzipRecordBytes": 489
+    },
+    {
+      "key": "114:6",
+      "fields": ["arabic_text", "aya", "footnotes", "id", "sura", "translation"],
+      "canonicalKeyExists": true,
+      "tafsirCharacters": 35,
+      "footnotesType": "null",
+      "footnoteCharacters": null,
+      "tafsirSha256": "82337a239704034a78ac8bc570aa63da542330c8dfcc7907d4eea26828482201",
+      "footnotesSha256": null,
+      "markupTags": [],
+      "serializedRecordBytes": 199,
+      "gzipRecordBytes": 174
+    }
+  ],
+  "surahSample": {
+    "chapter": 1,
+    "recordCount": 7,
+    "completeChapterKeyCheckPassed": true,
+    "endpointParityKeys": ["1:1", "1:7"],
+    "serializedBytes": 3352,
+    "gzipBytes": 1283
+  },
+  "invalidAyahs": [
+    {
+      "key": "1:8",
+      "status": 404,
+      "bytes": 2,
+      "resultType": "undefined",
+      "hasContent": false,
+      "returnedKey": null,
+      "acceptedByProposedMappingGate": false
+    },
+    {
+      "key": "9:0",
+      "status": 200,
+      "bytes": 1128,
+      "resultType": "object",
+      "hasContent": true,
+      "returnedKey": "9:1",
+      "acceptedByProposedMappingGate": false
+    }
+  ],
+  "calls": [
+    {
+      "url": "https://quranenc.com/api/v1/translations/list",
+      "observedAt": "2026-12-03T13:27:25.435Z",
+      "status": 200,
+      "bytes": 93108,
+      "sha256": "bf6fd5f5af536b4e4ae09d80c223c9af09a7b16c81de36ee45ab019d77f00e48",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translations/list/ar?localization=ar",
+      "observedAt": "2026-12-03T13:27:25.656Z",
+      "status": 200,
+      "bytes": 19,
+      "sha256": "d0305b6cafd7c4b172fdeac50e7db7b8f0a6d229659eafd8fa4582cfc4a6b919",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/ar/home",
+      "observedAt": "2026-12-03T13:27:26.085Z",
+      "status": 200,
+      "bytes": 1550974,
+      "sha256": "f33ce2b6c2a320c98b81c7d4bc965496d40cbb96361ad87b12b6384ca2427168",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/en/home/api/",
+      "observedAt": "2026-12-03T13:27:26.452Z",
+      "status": 200,
+      "bytes": 329699,
+      "sha256": "eda449fa2ab24cc32d38e079859315f1552d1655738e73bdfc92572a1b123f84",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/1/1",
+      "observedAt": "2026-12-03T13:27:27.329Z",
+      "status": 200,
+      "bytes": 1987,
+      "sha256": "f8cb1e47d9d28fabf42d59278ca36081b6bec32d0677ab7a8b752e69814248ce",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/1/7",
+      "observedAt": "2026-12-03T13:27:27.544Z",
+      "status": 200,
+      "bytes": 1929,
+      "sha256": "e5c676b5354992982fc9738beef5196c1281e989a7575689f4bb2bf476edc6c8",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/2/1",
+      "observedAt": "2026-12-03T13:27:27.751Z",
+      "status": 200,
+      "bytes": 1831,
+      "sha256": "cf91a7d32ee4b8679ab89c24130e9b0b371bc4acf4ef0f17c76f73423d99749e",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/2/282",
+      "observedAt": "2026-12-03T13:27:27.946Z",
+      "status": 200,
+      "bytes": 13836,
+      "sha256": "e98b77da273ebe58c2b94e7b0706db32e3bbdf83657f2f2fa807ca04918b71d1",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/2/286",
+      "observedAt": "2026-12-03T13:27:28.165Z",
+      "status": 200,
+      "bytes": 4927,
+      "sha256": "a26a09acf422c055561debe500787e4853c1915ec3ff84e5523013e6ba971247",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/9/1",
+      "observedAt": "2026-12-03T13:27:28.368Z",
+      "status": 200,
+      "bytes": 1128,
+      "sha256": "ea347c0ec7ff8f9ab58e7af7a36820619b107efb843b164e349bae687a932601",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/27/30",
+      "observedAt": "2026-12-03T13:27:28.570Z",
+      "status": 200,
+      "bytes": 861,
+      "sha256": "f47b54402f92821d2bdb5386867c89bb9619e03fa2a3fecf63ca2b8a9e0a54ca",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/18/110",
+      "observedAt": "2026-12-03T13:27:28.807Z",
+      "status": 200,
+      "bytes": 2215,
+      "sha256": "564ac3681e312df1790125d05e051ea9d0072d86c03ed8d47e0d696ca0a25921",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/114/6",
+      "observedAt": "2026-12-03T13:27:29.324Z",
+      "status": 200,
+      "bytes": 414,
+      "sha256": "2a19814d5371a523e2fdb3b7c292a601ce3f40191d31103d1b8d83794091380c",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/sura/arabic_mokhtasar/1",
+      "observedAt": "2026-12-03T13:27:29.526Z",
+      "status": 200,
+      "bytes": 8367,
+      "sha256": "a879df5f0862cdf3ea474578a6a51f895db370b48d8533f8435c7db81dfab81e",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/1/8",
+      "observedAt": "2026-12-03T13:27:29.738Z",
+      "status": 404,
+      "bytes": 2,
+      "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    },
+    {
+      "url": "https://quranenc.com/api/v1/translation/aya/arabic_mokhtasar/9/0",
+      "observedAt": "2026-12-03T13:27:30.003Z",
+      "status": 200,
+      "bytes": 1128,
+      "sha256": "ea347c0ec7ff8f9ab58e7af7a36820619b107efb843b164e349bae687a932601",
+      "contentType": "application/json; charset=utf-8",
+      "etag": null,
+      "lastModified": null
+    }
+  ],
+  "limitations": [
+    "No full upstream corpus downloaded or validated",
+    "Displayed version is HTML metadata, not a machine-readable release identity",
+    "Raw upstream responses are kept only in ignored local evidence",
+    "No publication permission beyond published site terms is inferred",
+    "Sample sizes do not estimate a complete tafsir pack",
+    "Ayah keys were compared; Arabic orthography was not normalized or replaced"
+  ]
+}

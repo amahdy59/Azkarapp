@@ -1,0 +1,891 @@
+{
+  "decoder": "zxing-cpp 3.2.1",
+  "transformations": ["original PNG", "360px Lanczos PNG", "360px JPEG quality 75"],
+  "checks": 126,
+  "passed": 126,
+  "failures": [],
+  "results": [
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\ivory-ar.png",
+      "artifact": "before/ivory-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\ivory-ar.png",
+      "artifact": "phone-360/before-ivory-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\ivory-ar.png",
+      "artifact": "phone-360/before-ivory-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\ivory-en.png",
+      "artifact": "before/ivory-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\ivory-en.png",
+      "artifact": "phone-360/before-ivory-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\ivory-en.png",
+      "artifact": "phone-360/before-ivory-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\emerald-ar.png",
+      "artifact": "before/emerald-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\emerald-ar.png",
+      "artifact": "phone-360/before-emerald-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\emerald-ar.png",
+      "artifact": "phone-360/before-emerald-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\emerald-en.png",
+      "artifact": "before/emerald-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\emerald-en.png",
+      "artifact": "phone-360/before-emerald-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\emerald-en.png",
+      "artifact": "phone-360/before-emerald-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\midnight-ar.png",
+      "artifact": "before/midnight-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\midnight-ar.png",
+      "artifact": "phone-360/before-midnight-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\midnight-ar.png",
+      "artifact": "phone-360/before-midnight-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\midnight-en.png",
+      "artifact": "before/midnight-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\midnight-en.png",
+      "artifact": "phone-360/before-midnight-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\before\\midnight-en.png",
+      "artifact": "phone-360/before-midnight-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-ar.png",
+      "artifact": "after/desktop-chromium/ivory-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-ar.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-ar.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-ar-reading-qr.png",
+      "artifact": "after/desktop-chromium/ivory-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-en.png",
+      "artifact": "after/desktop-chromium/ivory-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-en.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-en.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-en-reading-qr.png",
+      "artifact": "after/desktop-chromium/ivory-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\ivory-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-ivory-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-ar.png",
+      "artifact": "after/desktop-chromium/emerald-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-ar.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-ar.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-ar-reading-qr.png",
+      "artifact": "after/desktop-chromium/emerald-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-en.png",
+      "artifact": "after/desktop-chromium/emerald-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-en.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-en.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-en-reading-qr.png",
+      "artifact": "after/desktop-chromium/emerald-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\emerald-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-emerald-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-ar.png",
+      "artifact": "after/desktop-chromium/midnight-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-ar.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-ar.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-ar-reading-qr.png",
+      "artifact": "after/desktop-chromium/midnight-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-en.png",
+      "artifact": "after/desktop-chromium/midnight-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-en.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-en.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-en-reading-qr.png",
+      "artifact": "after/desktop-chromium/midnight-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-chromium\\midnight-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-chromium-midnight-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-ar.png",
+      "artifact": "after/desktop-firefox-smoke/ivory-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-ar.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-ar.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-ar-reading-qr.png",
+      "artifact": "after/desktop-firefox-smoke/ivory-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-en.png",
+      "artifact": "after/desktop-firefox-smoke/ivory-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-en.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-en.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-en-reading-qr.png",
+      "artifact": "after/desktop-firefox-smoke/ivory-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\ivory-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-ivory-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-ar.png",
+      "artifact": "after/desktop-firefox-smoke/emerald-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-ar.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-ar.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-ar-reading-qr.png",
+      "artifact": "after/desktop-firefox-smoke/emerald-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-en.png",
+      "artifact": "after/desktop-firefox-smoke/emerald-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-en.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-en.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-en-reading-qr.png",
+      "artifact": "after/desktop-firefox-smoke/emerald-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\emerald-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-emerald-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-ar.png",
+      "artifact": "after/desktop-firefox-smoke/midnight-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-ar.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-ar.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-ar-reading-qr.png",
+      "artifact": "after/desktop-firefox-smoke/midnight-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-ar-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-en.png",
+      "artifact": "after/desktop-firefox-smoke/midnight-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-en.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-en.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-en-reading-qr.png",
+      "artifact": "after/desktop-firefox-smoke/midnight-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\desktop-firefox-smoke\\midnight-en-reading-qr.png",
+      "artifact": "phone-360/after-desktop-firefox-smoke-midnight-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-ar.png",
+      "artifact": "after/mobile-webkit-smoke/ivory-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-ar.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-ar.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-ar-reading-qr.png",
+      "artifact": "after/mobile-webkit-smoke/ivory-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-ar-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-ar-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-en.png",
+      "artifact": "after/mobile-webkit-smoke/ivory-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-en.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-en.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-en-reading-qr.png",
+      "artifact": "after/mobile-webkit-smoke/ivory-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-en-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\ivory-en-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-ivory-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-ar.png",
+      "artifact": "after/mobile-webkit-smoke/emerald-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-ar.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-ar.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-ar-reading-qr.png",
+      "artifact": "after/mobile-webkit-smoke/emerald-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-ar-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-ar-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-en.png",
+      "artifact": "after/mobile-webkit-smoke/emerald-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-en.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-en.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-en-reading-qr.png",
+      "artifact": "after/mobile-webkit-smoke/emerald-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-en-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\emerald-en-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-emerald-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-ar.png",
+      "artifact": "after/mobile-webkit-smoke/midnight-ar.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-ar.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-ar.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-ar.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-ar-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-ar-reading-qr.png",
+      "artifact": "after/mobile-webkit-smoke/midnight-ar-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-ar-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-ar-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-ar-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-ar-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-en.png",
+      "artifact": "after/mobile-webkit-smoke/midnight-en.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-en.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-en.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-en.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-en-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-en-reading-qr.png",
+      "artifact": "after/mobile-webkit-smoke/midnight-en-reading-qr.png",
+      "variant": "original",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-en-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-en-reading-qr.png",
+      "variant": "360px-png",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    },
+    {
+      "source": "docs\\agent\\evidence\\sharing-layout-2026-12-05\\after\\mobile-webkit-smoke\\midnight-en-reading-qr.png",
+      "artifact": "phone-360/after-mobile-webkit-smoke-midnight-en-reading-qr-q75.jpg",
+      "variant": "360px-jpeg-q75",
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com", "https://quran.com/30/17-18"],
+      "passed": true
+    }
+  ]
+}

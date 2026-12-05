@@ -122,7 +122,7 @@ for (const width of [390, 1440]) {
             .getByTestId("time-of-day-scene-window")
             .last()
             .locator("img")
-            .evaluate((image) => image.complete && image.naturalWidth > 0),
+            .evaluate((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0),
         )
         .toBe(true);
       await page.evaluate(() => document.fonts.ready);

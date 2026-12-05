@@ -148,11 +148,24 @@ export function InlineQuranReading({
         data-testid="quran-enlarged-text"
         data-layout-ready="true"
         translate="no"
-        style={{ ...QURAN_TEXT_STYLE, fontSize: "var(--quran-inline-size)", lineHeight: 1.85 } as CSSProperties}
+        style={
+          {
+            ...QURAN_TEXT_STYLE,
+            fontSize: "var(--quran-inline-size)",
+            lineHeight: Math.max(1.85, ...words.map((word) => (word.inkHeight ?? 0) + 0.15)),
+          } as CSSProperties
+        }
       >
         {words.map((word) => (
           <span key={word.id}>
-            <span data-zoom-word={word.id} style={{ fontFamily: word.glyph ? word.fontFamily : undefined }}>
+            <span
+              data-zoom-word={word.id}
+              style={{
+                fontFamily: word.glyph ? word.fontFamily : undefined,
+                fontPalette: word.glyph ? word.fontPalette : undefined,
+                filter: word.glyph ? word.filter : undefined,
+              }}
+            >
               {word.glyph ? (
                 <>
                   <span aria-hidden="true">{word.glyph}</span>

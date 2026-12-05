@@ -21,6 +21,29 @@ async function edit() {
 }
 const date = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 describe("ProgressRangeToolbar", () => {
+  it("edits dates in the parent surface without another dialog and cancels without applying", async () => {
+    const onCustom = vi.fn();
+    render(
+      <ProgressRangeToolbar
+        inline
+        period="month"
+        range={{ startKey: "2026-10-01", endKey: "2026-10-20" }}
+        today="2026-10-20"
+        language="en"
+        calendar="gregorian"
+        onPeriod={vi.fn()}
+        onCustom={onCustom}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Custom dates", exact: true }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Start date")).toHaveFocus();
+    date("Start date", "2026-10-04");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel", exact: true }));
+    expect(onCustom).not.toHaveBeenCalled();
+    expect(screen.queryByLabelText("Start date")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Custom dates", exact: true })).toHaveFocus());
+  });
   it("shows one date-range dropdown without local calendar or navigation controls", () => {
     setup();
     expect(screen.getAllByRole("combobox")).toHaveLength(1);

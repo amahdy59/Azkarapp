@@ -24,6 +24,8 @@ interface ConfirmDialogProps {
   destructive?: boolean;
   /** Optional extra content rendered inside the dialog body */
   children?: ReactNode;
+  /** Nested overlays stay inside their owning protected surface. */
+  portalContainer?: HTMLElement | null;
 }
 
 /**
@@ -47,6 +49,7 @@ export function ConfirmDialog({
   onSecondary,
   destructive = false,
   children,
+  portalContainer,
 }: ConfirmDialogProps) {
   const appShell = typeof document === "undefined" ? undefined : document.querySelector<HTMLElement>(".app-shell");
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -80,7 +83,7 @@ export function ConfirmDialog({
       }}
     >
       <AlertDialogContent
-        portalContainer={appShell}
+        portalContainer={portalContainer ?? appShell}
         onOpenAutoFocus={() => {
           const active = document.activeElement;
           returnFocusRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
@@ -96,11 +99,14 @@ export function ConfirmDialog({
           event.preventDefault();
           recoveryTarget.focus({ preventScroll: true });
         }}
-        className="rounded-2xl border border-border bg-background p-6 shadow-overlay"
+        data-scoped={portalContainer ? "true" : undefined}
+        className="confirm-dialog-surface min-w-0 grid-cols-[minmax(0,1fr)] rounded-2xl border border-border bg-background shadow-overlay"
       >
-        <AlertDialogHeader>
-          <AlertDialogTitle className="text-title font-bold text-foreground">{title}</AlertDialogTitle>
-          <AlertDialogDescription className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <AlertDialogHeader className="min-w-0">
+          <AlertDialogTitle className="min-w-0 break-words text-title font-bold text-foreground">
+            {title}
+          </AlertDialogTitle>
+          <AlertDialogDescription className="mt-2 min-w-0 break-words text-sm leading-relaxed text-muted-foreground">
             {description}
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -113,22 +119,22 @@ export function ConfirmDialog({
             {errorMessage}
           </p>
         )}
-        <AlertDialogFooter className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <AlertDialogFooter className="mt-4 sm:mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
           <AlertDialogCancel
             onClick={onCancel}
             disabled={isConfirming}
-            className="h-11 rounded-xl border border-border-control bg-background px-5 text-subtitle font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="confirm-dialog-btn h-auto min-h-11 whitespace-normal break-words py-2 rounded-xl border border-border-control bg-background text-subtitle font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
           >
-            {cancelLabel}
+            <span className="min-w-0 break-words">{cancelLabel}</span>
           </AlertDialogCancel>
           {secondaryLabel && onSecondary && (
             <button
               type="button"
               onClick={onSecondary}
               disabled={isConfirming}
-              className="h-11 rounded-xl border border-border-control bg-muted px-5 text-subtitle font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              className="confirm-dialog-btn h-auto min-h-11 whitespace-normal break-words py-2 rounded-xl border border-border-control bg-muted text-subtitle font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
             >
-              {secondaryLabel}
+              <span className="min-w-0 break-words">{secondaryLabel}</span>
             </button>
           )}
           <AlertDialogAction
@@ -138,13 +144,13 @@ export function ConfirmDialog({
             }}
             disabled={isConfirming}
             aria-busy={isConfirming || undefined}
-            className={`h-11 rounded-xl px-5 text-subtitle font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+            className={`confirm-dialog-btn h-auto min-h-11 whitespace-normal break-words py-2 rounded-xl text-subtitle font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
               destructive
                 ? "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive"
                 : "bg-primary text-primary-foreground hover:bg-primary/90"
             }`}
           >
-            {confirmLabel}
+            <span className="min-w-0 break-words">{confirmLabel}</span>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

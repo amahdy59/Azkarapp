@@ -59,7 +59,7 @@ for (const language of ["en", "ar"] as const) {
     await expect(overview).toContainText(
       t(language, "downloads.receivingFile", { file: language === "ar" ? "١" : "1", total: "" }).split(
         language === "ar" ? " من " : " of ",
-      )[0],
+      )[0]!,
     );
     await expect(overview).toContainText(
       language === "ar" ? "للتشغيل دون اتصال" : "saved on this device for offline playback",

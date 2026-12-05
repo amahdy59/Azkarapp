@@ -1,4 +1,14 @@
 dist
+# Generated/private verification output is not authoring input. Keep these in
+# step with the existing ESLint and Git exclusions; source checks stay intact.
+output/
+coverage/
+test-results/
+playwright-report/
+.playwright-dist/
+.playwright-update/
+.wrangler/
+.wrangler-dry-run/
 android/**/build/**
 android/.gradle/**
 android/app/src/main/assets/**

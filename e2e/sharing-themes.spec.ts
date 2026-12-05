@@ -17,7 +17,7 @@ for (const themeMode of ["light", "midnight", "dark"] as const) {
     await expect(modal.getByRole("img").first()).toBeVisible();
     await expect(modal.getByText("جارٍ تجهيز بقية البطاقات…")).toHaveCount(0);
     await sharingStep(modal, "design");
-    const selected = modal.getByRole("button", { name: "زيتوني · نهاري", exact: true });
+    const selected = modal.getByRole("button", { name: "عاجي · كريمي", exact: true });
     await expect(selected).toHaveAttribute("aria-pressed", "true");
     await expect(selected.locator('svg[aria-hidden="true"]')).toHaveCount(1);
     await modal.getByRole("combobox", { name: "مقاس الصورة" }).click();

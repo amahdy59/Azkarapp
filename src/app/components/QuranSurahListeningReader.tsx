@@ -1,3 +1,4 @@
+import { ListeningTimingDetails } from "./ListeningTimingDetails";
 import { ListeningResumeButton } from "./ListeningResumeButton";
 import { AudioOptionToggle } from "./AudioOptionToggle";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
@@ -263,11 +264,13 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
       dir={language === "ar" ? "rtl" : "ltr"}
     >
       <p className="text-sm">{t(language, timing ? "quranListening.browseHint" : "quranListening.unavailable")}</p>
-      {!timing && !timingLoading && segment && (
-        <button type="button" className={actionClass} onClick={retryTimings}>
-          {t(language, "quranListening.retryTimings")}
-        </button>
-      )}
+      <ListeningTimingDetails
+        language={language}
+        available={Boolean(timing)}
+        loading={timingLoading}
+        estimated={timing?.reviewStatus === "owner-preview"}
+        onRetry={segment ? retryTimings : undefined}
+      />
       {timing && (
         <AudioOptionToggle
           label={t(language, "quranListening.follow")}
@@ -279,10 +282,7 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
       )}
       {Boolean(timing?.wordOccurrences?.length || timing?.verses.some((verse) => verse.words?.length)) && (
         <AudioOptionToggle
-          label={t(
-            language,
-            timing?.reviewStatus === "owner-preview" ? "quranListening.estimatedWords" : "quranListening.words",
-          )}
+          label={t(language, "quranListening.words")}
           checked={words}
           onChange={() => setWords((value) => !value)}
         />

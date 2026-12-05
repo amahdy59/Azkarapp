@@ -1,3 +1,11 @@
+## Security preparation — local 2026-12-04
+
+Native OTA validation now requires a SHA-256 checksum, a safe bounded bundle ID and the exact sibling ZIP beside the configured HTTPS manifest. Manifest requests refuse redirects. Consent, packaged offline recovery and plugin rollback remain intact. Optional signing uses the installed plugin's RSA/SHA-256 verifier: `AZKAR_LIVE_UPDATE_PUBLIC_KEY_FILE` embeds only an SPKI public key during a native build; publishing needs that file and `AZKAR_LIVE_UPDATE_PRIVATE_KEY_FILE` together. No production key is provisioned or signature enforcement activated in this local phase. Coordinate signed publication before releasing a rebuilt enforcing binary. See [security assurance and rollout](SECURITY.md); RSA support is not PQC and browser tests are not physical-device evidence.
+
+## Concise Tafsir native delivery — local 2026-12-04
+
+The new optional Tafsir resources use the existing public R2 origin and a separate WebView IndexedDB resource database. The installed Capacitor SDK defaults to the HTTPS localhost origin; `capacitor.config.ts` does not override it. Delivery checks exposed missing CORS permission for that origin. One read-only GET/HEAD rule was added for `https://localhost`, preserving every existing bucket rule, origin, method and header. Exact before/after policy and checksum/CORS verification are in `external-sources/tafsir-muyassar/native-delivery-cors.json`. No native code, permission, app-state schema or SDK change is made. Real-device WebView storage/eviction, offline relaunch and TalkBack acceptance remain separate; HTTP verification does not certify a device.
+
 ## Local live update consent refinement
 
 The app downloads and validates a candidate ZIP in the background. It records the candidate in memory and calls the plugin's next-bundle selection only when the reader accepts the update, immediately before requesting reload. Later leaves the currently selected bundle active. Mocked adapter tests cover this boundary. Physical relaunch and rollback remain device acceptance checks.

@@ -155,6 +155,12 @@ export function useSwipeGestures({
   const onPointerMove = useCallback(
     (event: PointerEvent<HTMLElement>) => {
       if (pointer.current.id !== event.pointerId) return;
+      if (event.defaultPrevented) {
+        pointer.current.id = -1;
+        axis.current = "undecided";
+        setDragOffset(0);
+        return;
+      }
       const dx = event.clientX - pointer.current.x;
       const dy = event.clientY - pointer.current.y;
 
@@ -176,7 +182,7 @@ export function useSwipeGestures({
       const start = pointer.current;
       const lockedAxis = axis.current;
       const dx = event.clientX - start.x;
-      const cancelled = event.type === "pointercancel";
+      const cancelled = event.type === "pointercancel" || event.defaultPrevented;
       setCommitted(!cancelled && lockedAxis === "horizontal" && Math.abs(dx) > threshold);
       setDragOffset(0);
       pointer.current = { id: -1, x: 0, y: 0 };

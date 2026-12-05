@@ -121,6 +121,7 @@ export function SheetHeader({
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {icon && (
           <div
+            data-sheet-icon=""
             style={{ width: 40, height: 40 }}
             className={`flex size-10 shrink-0 items-center justify-center rounded-2xl ${
               onGlass ? "border border-white/20 bg-white/10 text-white" : "bg-primary/10 text-primary"

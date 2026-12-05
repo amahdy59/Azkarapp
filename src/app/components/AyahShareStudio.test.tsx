@@ -13,6 +13,7 @@ vi.mock("../share/ayahShareCard", () => ({ generateAyahCards }));
 vi.mock("../content/quranTranslations", () => ({ loadAyahEnglishTranslation }));
 vi.mock("../share/shareDispatcher", () => ({ shareMultipleFiles, downloadFile, canShareMultipleFiles }));
 import AyahShareStudio from "./AyahShareStudio";
+import { ShareFitError } from "../share/shareLayout";
 const props = {
   verseKey: "112:1",
   text: "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
@@ -28,6 +29,15 @@ function goStep(step: "content" | "design" | "share") {
 }
 
 describe("AyahShareStudio", () => {
+  it("explains an incompatible image shape while retaining the format recovery control", async () => {
+    generateAyahCards.mockRejectedValue(new ShareFitError("112:1", "square"));
+    render(<AyahShareStudio {...props} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("choose another shape");
+    goStep("design");
+    expect(screen.getByRole("combobox", { name: "Image size" })).toBeEnabled();
+    goStep("share");
+    expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
+  });
   it("skips optional design without regenerating or resetting the selected format", async () => {
     render(
       <AyahShareStudio {...props} options={{ format: "square", includeTranslation: false, includeMeanings: false }} />,
@@ -121,6 +131,17 @@ describe("AyahShareStudio", () => {
     shareMultipleFiles.mockResolvedValue({ method: "cancelled", fileCount: 1 });
   });
   afterEach(() => vi.unstubAllGlobals());
+  it.each(["ar", "en"] as const)("names the exported English translation in English in %s", async (language) => {
+    render(<AyahShareStudio {...props} language={language} options={{ includeTranslation: true }} />);
+    await waitFor(() =>
+      expect(generateAyahCards.mock.lastCall![0]).toMatchObject({
+        translation: {
+          text: "Say: He is Allah, the One!",
+          label: "English Translation · Saheeh International",
+        },
+      }),
+    );
+  });
   it("uses opt-in content, regenerates format, shares and cleans up previews", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<AyahShareStudio {...props} />);
@@ -144,7 +165,7 @@ describe("AyahShareStudio", () => {
         format: "square",
         translation: {
           text: "Say: He is Allah, the One!",
-          label: "English translation · Saheeh International",
+          label: "English Translation · Saheeh International",
         },
         meanings: { text: "أَحَدٌ: واحد" },
       }),

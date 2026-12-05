@@ -7,7 +7,7 @@ import { installStableLayoutAudio } from "./helpers/stable-layout-audio";
 
 const entries = getAzkarForMode("evening", "complete");
 const index = entries.findIndex((zikr) => zikr.repetitionCount >= 10 && zikr.audioAssetId);
-const current = entries[index];
+const current = entries[index]!;
 const scenarios = [
   { width: 390, height: 844, themeMode: "midnight", appMaterial: "glass", enlarged: false },
   { width: 320, height: 800, themeMode: "dark", appMaterial: "glass", enlarged: true },
@@ -40,7 +40,7 @@ for (const language of ["ar", "en"] as const) {
     const otherIndex = morning.findIndex(
       (zikr) => zikr.repetitionCount >= 10 && zikr.canonicalKey !== current.canonicalKey,
     );
-    const other = morning[otherIndex];
+    const other = morning[otherIndex]!;
     await page.evaluate(
       (hash) => {
         location.hash = hash;
@@ -84,7 +84,7 @@ for (const language of ["ar", "en"] as const) {
       scale: "css",
       animations: "disabled",
     });
-    await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+    await player.getByTestId("reader-audio-expand").click();
     await expect(temporary).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(temporary).toBeVisible();
@@ -190,7 +190,7 @@ for (const language of ["ar", "en"] as const) {
       });
       await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
       await expect(temporary).toBeVisible();
-      await player.getByRole("button", { name: t(language, "audioPlayer.expand"), exact: true }).click();
+      await player.getByTestId("reader-audio-expand").click();
       await expect(temporary).toHaveCount(0);
       await page.keyboard.press("Escape");
       await expect(temporary).toHaveAccessibleName(`${t(language, "counter.countDisplayedDhikr")} ${ratio(4)}`);

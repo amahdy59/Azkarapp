@@ -42,7 +42,7 @@ async function expectNoWcagViolations(page: import("@playwright/test").Page) {
       _ctx.fillStyle = s;
       _ctx.fillRect(0, 0, 1, 1);
       const data = _ctx.getImageData(0, 0, 1, 1).data;
-      return [data[0], data[1], data[2], data[3] / 255];
+      return [data[0]!, data[1]!, data[2]!, data[3]! / 255];
     }
     function blend(fg: [number, number, number, number], bg: [number, number, number]): [number, number, number] {
       const a = fg[3];
@@ -58,7 +58,7 @@ async function expectNoWcagViolations(page: import("@playwright/test").Page) {
           const s = c / 255;
           return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
         })
-        .reduce((a, v, i) => a + [0.2126, 0.7152, 0.0722][i] * v, 0);
+        .reduce((a, v, i) => a + [0.2126, 0.7152, 0.0722][i]! * v, 0);
     }
     function cr(fg: [number, number, number], bg: [number, number, number]) {
       const [l1, l2] = [lum(...fg), lum(...bg)];
@@ -234,7 +234,9 @@ test("Progress tabs expose a logical level-two heading in every view", async ({ 
   const period = page.getByRole("combobox", { name: "Date range", exact: true, includeHidden: true });
   for (const value of ["day", "week", "month", "year"] as const) {
     await chooseProgressOption(period, value);
-    await expect(page.getByTestId("progress-primary-heading")).toHaveRole("heading", { level: 2 });
+    await expect(page.getByTestId("progress-primary-heading").and(page.getByRole("heading", { level: 2 }))).toHaveRole(
+      "heading",
+    );
   }
 });
 

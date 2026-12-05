@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { isAudioControlLocked } from "../audioControlLock";
-import type { MushafPageTheme } from "../types";
+import type { CategoryId, MushafPageTheme } from "../types";
 
 /** Expanded listening owns the main canvas, including the session header. */
 export function AudioPlayerSurface({
@@ -9,12 +9,14 @@ export function AudioPlayerSurface({
   onCollapse,
   fullScreen = false,
   readingTheme,
+  category,
   children,
 }: {
   dockedInReader: boolean;
   onCollapse: () => void;
   fullScreen?: boolean;
   readingTheme?: MushafPageTheme;
+  category?: CategoryId;
   children: ReactNode;
 }) {
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -133,6 +135,7 @@ export function AudioPlayerSurface({
       ref={surfaceRef}
       data-full-screen={fullScreen || undefined}
       data-listening-canvas={readingTheme ? "" : undefined}
+      data-reader-category={readingTheme ? undefined : category}
       style={
         readingTheme
           ? ({

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-04",
+  "qfDocsCommit": "74c4dddb05776a78e9a29057182f934727c67735",
+  "records": [
+    {
+      "url": "https://dm.qurancomplex.gov.sa/copyright-2/",
+      "localResearchFile": "output/tajweed-phase4/research/rights.html",
+      "bytes": 66224,
+      "sha256": "d4f4cc2981bb7d6a03ed00ee25f428e290830d78b3670b064002eedd9c4f80f4"
+    },
+    {
+      "url": "https://fonts.qurancomplex.gov.sa/",
+      "localResearchFile": "output/tajweed-phase4/research/fonts.html",
+      "bytes": 279990,
+      "sha256": "5f15e45f03ed7a3db79db55284250a153a4670e1ab38ff706891bb25e14495c4"
+    },
+    {
+      "url": "https://api-docs.quran.foundation/legal/developer-terms/",
+      "localResearchFile": "output/tajweed-phase4/research/qfTerms.html",
+      "bytes": 39229,
+      "sha256": "717582367d7275be7ca33b54eea4cc06c2bbbc7eacd5399fa66215f9d1125e8d"
+    },
+    {
+      "url": "https://api-docs.quran.foundation/docs/tutorials/content-sync/getting-started/",
+      "localResearchFile": "output/tajweed-phase4/research/syncGuide.html",
+      "bytes": 79871,
+      "sha256": "0496e56625d020f9beea38edb86d3d292c0c473d5514cbbd9eff7ec389063392"
+    },
+    {
+      "url": "https://api-docs.quran.com/docs/tutorials/fonts/font-rendering/",
+      "localResearchFile": "output/tajweed-phase4/research/fontGuide.html",
+      "bytes": 882673,
+      "sha256": "6afc5474251c5ac6cde9f5674529fc8d42949f58f4b534ffee7e7f90843268de"
+    },
+    {
+      "url": "https://api-docs.quran.com/docs/tutorials/fonts/page-layout/",
+      "localResearchFile": "output/tajweed-phase4/research/layoutGuide.html",
+      "bytes": 186313,
+      "sha256": "9c1402c35a7d6b5a1b6d062012ea40c7bd0c0aa122c2133167f55326c04792b5"
+    },
+    {
+      "url": "https://qurancomplex.gov.sa/mushaf-printing",
+      "localResearchFile": "output/tajweed-phase4/research/publisher.html",
+      "bytes": 120949,
+      "sha256": "f8fcc76ea477b31ad416c3f13335169f081d6271e6a4aad18e6aadf79f7e83e8"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "localResearchFile": "output/tajweed-phase4/research/contrast.html",
+      "bytes": 80584,
+      "sha256": "7ad88f30dd7283aa7e364acb8c0b44c694fddfaeb1f1b38516f89d9ab822fe7f"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "localResearchFile": "output/tajweed-phase4/research/useColor.html",
+      "bytes": 43819,
+      "sha256": "d5d3ac4019d19b1ab8c892568c0479b758e5a45f2c1059ac6ab7f9a7ec0f5d3a"
+    }
+  ]
+}

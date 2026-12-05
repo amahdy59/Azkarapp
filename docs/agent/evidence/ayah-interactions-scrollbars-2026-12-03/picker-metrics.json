@@ -1,0 +1,15 @@
+{
+  "dhikr": {
+    "height": 255,
+    "scrollHeight": 255,
+    "width": "auto",
+    "color": "rgb(203, 213, 225) rgb(29, 44, 75)"
+  },
+  "select": {
+    "height": 252,
+    "scrollHeight": 252,
+    "scrollTop": 0,
+    "width": "auto",
+    "color": "rgb(203, 213, 225) rgb(29, 44, 75)"
+  }
+}

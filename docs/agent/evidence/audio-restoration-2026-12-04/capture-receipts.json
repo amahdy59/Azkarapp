@@ -1,0 +1,129 @@
+{
+  "observedOn": "2026-12-04",
+  "scope": "Actual local production-like build, native browser HTMLAudioElement, real hosted accepted v2 bytes, muted playback. No media clock/source/network mocking. App backend is the isolated browser-test namespace. No app publication.",
+  "screenshots": [
+    {
+      "name": "desktop-ar-restored-dua",
+      "language": "ar",
+      "category": "comprehensive_duas",
+      "id": "friday-dua-18",
+      "width": 1294,
+      "height": 929,
+      "expanded": true,
+      "theme": "midnight",
+      "filename": "desktop-ar-restored-dua.png",
+      "listenEnabled": true,
+      "media": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/friday-dua-18/abdullah-muhammad/v2/friday-dua-18.mp3?sha256=ba1fbd3f3442eea87d1a76ebe8271cdefb425c008a38d3e42a87d37219460f9d",
+        "currentTime": 0.358195,
+        "duration": 28.15,
+        "paused": false,
+        "readyState": 4,
+        "error": null,
+        "muted": true
+      },
+      "route": "http://127.0.0.1:4940/#/azkar/comprehensive-duas/18?mode=complete"
+    },
+    {
+      "name": "phone-ar-restored-listen-button",
+      "language": "ar",
+      "category": "comprehensive_duas",
+      "id": "friday-dua-18",
+      "width": 390,
+      "height": 844,
+      "beforePlayback": true,
+      "theme": "midnight",
+      "filename": "phone-ar-restored-listen-button.png",
+      "listenEnabled": true,
+      "media": null,
+      "route": "http://127.0.0.1:4940/#/azkar/comprehensive-duas/18?mode=complete"
+    },
+    {
+      "name": "desktop-ar-shared-evening",
+      "language": "ar",
+      "category": "evening",
+      "id": "e-hm-85",
+      "width": 1294,
+      "height": 929,
+      "expanded": true,
+      "theme": "midnight",
+      "filename": "desktop-ar-shared-evening.png",
+      "listenEnabled": true,
+      "media": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/m-hm-85/abdullah-muhammad/v2/m-hm-85.mp3?sha256=c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2",
+        "currentTime": 0.286518,
+        "duration": 25.1,
+        "paused": false,
+        "readyState": 4,
+        "error": null,
+        "muted": true
+      },
+      "route": "http://127.0.0.1:4940/#/azkar/evening/12?mode=complete"
+    },
+    {
+      "name": "phone-ar-shared-morning",
+      "language": "ar",
+      "category": "morning",
+      "id": "m-hm-85",
+      "width": 390,
+      "height": 844,
+      "theme": "midnight",
+      "filename": "phone-ar-shared-morning.png",
+      "listenEnabled": true,
+      "media": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/m-hm-85/abdullah-muhammad/v2/m-hm-85.mp3?sha256=c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2",
+        "currentTime": 0.114142,
+        "duration": 25.1,
+        "paused": false,
+        "readyState": 4,
+        "error": null,
+        "muted": true
+      },
+      "route": "http://127.0.0.1:4940/#/azkar/morning/11?mode=complete"
+    },
+    {
+      "name": "phone-en-restored-dua",
+      "language": "en",
+      "category": "comprehensive_duas",
+      "id": "friday-dua-18",
+      "width": 390,
+      "height": 844,
+      "expanded": true,
+      "theme": "light",
+      "filename": "phone-en-restored-dua.png",
+      "listenEnabled": true,
+      "media": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/friday-dua-18/english-george/v2/friday-dua-18.mp3?sha256=eba18b0ef6d6dbc6acd451894e0a488743f21f551f494341e2c4a476e0dbba18",
+        "currentTime": 0.276198,
+        "duration": 22.1,
+        "paused": false,
+        "readyState": 4,
+        "error": null,
+        "muted": true
+      },
+      "route": "http://127.0.0.1:4940/#/azkar/comprehensive-duas/18?mode=complete"
+    },
+    {
+      "name": "phone-en-shared-before-sleep",
+      "language": "en",
+      "category": "before_sleep",
+      "id": "s-hm-109",
+      "width": 390,
+      "height": 844,
+      "expanded": true,
+      "theme": "light",
+      "filename": "phone-en-shared-before-sleep.png",
+      "listenEnabled": true,
+      "media": {
+        "url": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/m-hm-85/english-george/v2/m-hm-85.mp3?sha256=54b3f658fc7556a5f02b54c5c67bcdbeaf4214a678e041c3cd9c99633deb5d46",
+        "currentTime": 0.057237,
+        "duration": 15.3,
+        "paused": false,
+        "readyState": 4,
+        "error": null,
+        "muted": true
+      },
+      "route": "http://127.0.0.1:4940/#/azkar/before-sleep/14?mode=complete"
+    }
+  ]
+}

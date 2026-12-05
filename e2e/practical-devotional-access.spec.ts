@@ -46,7 +46,7 @@ test("keyboard instructions follow the shared breakpoint on every counter @cross
       [844, 390],
       [1440, 900],
     ]) {
-      await page.setViewportSize({ width, height });
+      await page.setViewportSize({ width: width!, height: height! });
       await expect(help).not.toBeVisible();
       const more = page.getByRole("button", {
         name: route.includes("/azkar/")
@@ -62,8 +62,8 @@ test("keyboard instructions follow the shared breakpoint on every counter @cross
         name: "Keyboard shortcuts",
         exact: true,
       });
-      const shortTouch = height <= 600 && (await page.evaluate(() => matchMedia("(pointer: coarse)").matches));
-      if (width < 768 || shortTouch) await expect(shortcutItem).toHaveCount(0);
+      const shortTouch = height! <= 600 && (await page.evaluate(() => matchMedia("(pointer: coarse)").matches));
+      if (width! < 768 || shortTouch) await expect(shortcutItem).toHaveCount(0);
       else await expect(shortcutItem).toBeVisible();
       await page.keyboard.press("Escape");
     }

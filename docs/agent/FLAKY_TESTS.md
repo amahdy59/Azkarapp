@@ -1,5 +1,17 @@
 # Browser retry and flake ownership
 
+## 2026-12-05 — Local readiness concurrency checkpoint
+
+The first readiness `pnpm check` ran while sharing sources and supporting inputs changed. Preserve `output/readiness-2026-12-05/check.log`: formatting, bundle size, one 45-second full-range Mushaf-cache timeout and two changing sharing assertions failed. The focused cache/brand/Quran-direction rerun passed 23 tests across three files without changing the cache assertions or time budget. That does not prove a runtime performance repair or relabel the failed aggregate command. The complete final rerun belongs to the [readiness report](reports/RELEASE_READINESS_LOCAL_2026_12_05_REPORT.md).
+
+Direction-safe source painting now uses multiple ordered canvas calls; its source-number regression asserts the complete joined reference rather than assuming one draw call. All source characters, footer-digit and unchanged-input assertions remain. Current Story exports pass six Arabic/English cases across Chromium/Firefox/WebKit; this is distinct from final design, physical-device and complete CI acceptance.
+
+## 2026-12-04 — Browser harness findings and publication hold
+
+Quality 47338065683 at `9e91d14a` passed non-browser checks, Android, responsive and two Chromium shards before the owner's publication hold cancelled the remaining work. Its Chromium-3 job failed one case: `reader-artwork.spec.ts`, “both cover backgrounds retain selectable titles, full source content and offline decoration”, used an undefined `evidence` identifier at its screenshot call. This is a deterministic agent-introduced harness defect, not an unexplained flake. The local correction uses `testInfo.outputPath` and retains all content/image/offline assertions. A pending local fix is not a green CI run.
+
+The [testing audit](reports/TESTING_DEPLOYMENT_AUDIT_2026_12_04_REPORT.md) also records that application-only type checking missed the test identifier, the focused learning selector misses 25 related specs, and scheduling weights predate the current inventory. Repair these before treating retries or longer timeouts as the remedy. Historical unresolved incidents below remain open unless their own dated evidence closes them. No full result exists for cancelled shards.
+
 A product defect is a reproducible behavior failure. A flake is an inconsistent result on the same exact candidate and environment; a passing retry does not establish its cause. Keep both in release evidence, and never skip, weaken or remove an assertion to silence either.
 
 For each incident record: exact commit, Quality run/job, project/test, every attempt and duration, trace/screenshot, reproduction command, suspected cause, owner and follow-up status. Do not label an uninvestigated failure “flaky”. Confirmed product regressions belong in the active phase’s defect list; unresolved intermittent failures remain here even when CI retries pass.

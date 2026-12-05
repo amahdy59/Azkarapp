@@ -9,20 +9,25 @@ export async function probeAudioVariants(
     fetchImpl = fetch,
     sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
     timeoutMs = 20_000,
+    origin = "https://amahdy59.github.io",
+    origins,
   } = {},
 ) {
   if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error("Concurrency must be a positive integer.");
+  const requiredOrigins = Array.isArray(origins) && origins.length > 0 ? origins : [origin];
+  const primaryOrigin = requiredOrigins[0];
   const issues = new Array(variants.length);
+  const extraIssues = [];
   const probes = new Map();
   let next = 0;
-  async function fetchMetadata(url) {
+  async function fetchMetadata(url, requestOrigin = primaryOrigin) {
     let response;
     for (let attempt = 1; attempt <= 3; attempt++) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         response = await fetchImpl(url, {
-          headers: { Range: "bytes=0-0" },
+          headers: { Range: "bytes=0-0", Origin: requestOrigin },
           signal: controller.signal,
         });
         if (response.status !== 429 || attempt === 3) break;
@@ -44,20 +49,37 @@ export async function probeAudioVariants(
       }
     }
     try {
-      return { status: response.status, mimeType: response.headers.get("content-type")?.split(";")[0] };
+      return {
+        status: response.status,
+        mimeType: response.headers.get("content-type")?.split(";")[0],
+        range: response.headers.get("content-range"),
+        length: response.headers.get("content-length"),
+        allowedOrigin: response.headers.get("access-control-allow-origin"),
+      };
     } finally {
       // A server ignoring Range must not leave a full recording downloading.
       await response.body?.cancel();
+    }
+  }
+  function assertProbeMetadata(variant, { status, mimeType, range, length, allowedOrigin }, expectedOrigin) {
+    if (![200, 206].includes(status)) throw new Error(`HTTP ${status}`);
+    if (mimeType !== variant.mimeType) throw new Error(`MIME ${mimeType ?? "missing"}`);
+    if (status !== 206) throw new Error("Byte range ignored; seeking cannot be verified");
+    const match = /^bytes 0-0\/(\d+)$/.exec(range ?? "");
+    if (!match || Number(match[1]) <= 0 || length !== "1") throw new Error("Invalid byte-range response");
+    if (Number(match[1]) !== variant.byteSize) {
+      throw new Error(`Size ${match[1]}, manifest ${variant.byteSize}`);
+    }
+    if (allowedOrigin !== "*" && allowedOrigin !== expectedOrigin) {
+      throw new Error(`CORS unavailable for ${expectedOrigin}`);
     }
   }
   async function probe(variant) {
     const url = `${baseUrl}/${variant.relativePath.replace(/^\/+/, "")}`;
     // Reused recordings need one request per run, but every variant still
     // compares the response against its own manifest metadata.
-    if (!probes.has(url)) probes.set(url, fetchMetadata(url));
-    const { status, mimeType } = await probes.get(url);
-    if (![200, 206].includes(status)) throw new Error(`HTTP ${status}`);
-    if (mimeType !== variant.mimeType) throw new Error(`MIME ${mimeType ?? "missing"}`);
+    if (!probes.has(url)) probes.set(url, fetchMetadata(url, primaryOrigin));
+    assertProbeMetadata(variant, await probes.get(url), primaryOrigin);
   }
   await Promise.all(
     Array.from({ length: Math.min(concurrency, variants.length) }, async () => {
@@ -75,5 +97,19 @@ export async function probeAudioVariants(
       }
     }),
   );
-  return issues.filter(Boolean);
+  if (variants.length > 0 && requiredOrigins.length > 1) {
+    const representative = variants[0];
+    const url = `${baseUrl}/${representative.relativePath.replace(/^\/+/, "")}`;
+    for (const secondaryOrigin of requiredOrigins.slice(1)) {
+      try {
+        assertProbeMetadata(representative, await fetchMetadata(url, secondaryOrigin), secondaryOrigin);
+      } catch (error) {
+        extraIssues.push({
+          code: "unavailable-url",
+          message: `${representative.id}: ${error instanceof Error ? error.message : String(error)}`,
+        });
+      }
+    }
+  }
+  return [...issues.filter(Boolean), ...extraIssues];
 }

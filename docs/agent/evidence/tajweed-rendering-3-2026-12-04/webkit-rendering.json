@@ -1,0 +1,8780 @@
+[
+  {
+    "page": 1,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 36,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 36,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 41,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 41,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 138,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 138,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 106,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 128,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 128,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 120,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 156,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 156,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 121,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 114,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 114,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 293,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 138,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 138,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 477,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 125,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 125,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 603,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 82,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 82,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 604,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 73,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 73,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 698,
+          "bottom": 1490.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 674.09375,
+          "width": 544,
+          "height": 816,
+          "top": 674.09375,
+          "right": 1286,
+          "bottom": 1490.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "dark",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 1049.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "v4",
+    "theme": "midnight",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 1049.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "colrv1",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 1049.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "colrv1",
+    "theme": "dark",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 1049.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "colrv1",
+    "theme": "midnight",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "colour",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 1049.09375,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "svg",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 18,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 8,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 7,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 1,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 3,
+        "transfer": 377072
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "unicode-recovery",
+        "slots": 0,
+        "words": 0,
+        "bounds": {
+          "x": 742,
+          "y": 258.6875,
+          "width": 544,
+          "height": 765.03125,
+          "top": 258.6875,
+          "right": 1286,
+          "bottom": 1023.71875,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "svg",
+    "theme": "dark",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 18,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 8,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 7,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 1,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 3,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 4,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 5,
+        "transfer": 376616
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "unicode-recovery",
+        "slots": 0,
+        "words": 0,
+        "bounds": {
+          "x": 742,
+          "y": 258.6875,
+          "width": 544,
+          "height": 765.03125,
+          "top": 258.6875,
+          "right": 1286,
+          "bottom": 1023.71875,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "svg",
+    "theme": "midnight",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 18,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 8,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 7,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 1,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 3,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 4,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 5,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 4,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 3,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 4,
+        "transfer": 376616
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "unicode-recovery",
+        "slots": 0,
+        "words": 0,
+        "bounds": {
+          "x": 742,
+          "y": 258.6875,
+          "width": 544,
+          "height": 765.03125,
+          "top": 258.6875,
+          "right": 1286,
+          "bottom": 1023.71875,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "unicode",
+    "theme": "light",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 18,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 8,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 7,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 1,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 3,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 4,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 5,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 4,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 3,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 4,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "unicode",
+        "slots": 0,
+        "words": 0,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 765.03125,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 998.125,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "unicode",
+    "theme": "dark",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 18,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 8,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 7,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 1,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 3,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 4,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 5,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 4,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 3,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 4,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 5,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 4,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "unicode",
+        "slots": 0,
+        "words": 0,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 765.03125,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 998.125,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "mode": "unicode",
+    "theme": "midnight",
+    "ready": "true",
+    "status": "Ready for this visit",
+    "error": "",
+    "resources": [
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 2,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p1.json",
+        "duration": 1,
+        "transfer": 9891
+      },
+      {
+        "url": "p1-v2.woff2",
+        "duration": 2,
+        "transfer": 41256
+      },
+      {
+        "url": "p1-v4.woff2",
+        "duration": 3,
+        "transfer": 27732
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p2.json",
+        "duration": 2,
+        "transfer": 11323
+      },
+      {
+        "url": "p2-v2.woff2",
+        "duration": 4,
+        "transfer": 43328
+      },
+      {
+        "url": "p2-v4.woff2",
+        "duration": 3,
+        "transfer": 33400
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p3.json",
+        "duration": 2,
+        "transfer": 38034
+      },
+      {
+        "url": "p3-v2.woff2",
+        "duration": 3,
+        "transfer": 150920
+      },
+      {
+        "url": "p3-v4.woff2",
+        "duration": 4,
+        "transfer": 99204
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p106.json",
+        "duration": 2,
+        "transfer": 36312
+      },
+      {
+        "url": "p106-v2.woff2",
+        "duration": 2,
+        "transfer": 120344
+      },
+      {
+        "url": "p106-v4.woff2",
+        "duration": 2,
+        "transfer": 81104
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p120.json",
+        "duration": 2,
+        "transfer": 43887
+      },
+      {
+        "url": "p120-v2.woff2",
+        "duration": 3,
+        "transfer": 136260
+      },
+      {
+        "url": "p120-v4.woff2",
+        "duration": 3,
+        "transfer": 92996
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p121.json",
+        "duration": 2,
+        "transfer": 32406
+      },
+      {
+        "url": "p121-v2.woff2",
+        "duration": 2,
+        "transfer": 114688
+      },
+      {
+        "url": "p121-v4.woff2",
+        "duration": 2,
+        "transfer": 73736
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p293.json",
+        "duration": 3,
+        "transfer": 39566
+      },
+      {
+        "url": "p293-v2.woff2",
+        "duration": 3,
+        "transfer": 177204
+      },
+      {
+        "url": "p293-v4.woff2",
+        "duration": 2,
+        "transfer": 80088
+      },
+      {
+        "url": "manifest.json",
+        "duration": 1,
+        "transfer": 7596
+      },
+      {
+        "url": "p477.json",
+        "duration": 2,
+        "transfer": 35349
+      },
+      {
+        "url": "p477-v2.woff2",
+        "duration": 2,
+        "transfer": 170808
+      },
+      {
+        "url": "p477-v4.woff2",
+        "duration": 2,
+        "transfer": 79376
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p603.json",
+        "duration": 2,
+        "transfer": 22778
+      },
+      {
+        "url": "p603-v2.woff2",
+        "duration": 2,
+        "transfer": 65196
+      },
+      {
+        "url": "p603-v4.woff2",
+        "duration": 3,
+        "transfer": 41440
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p604.json",
+        "duration": 3,
+        "transfer": 20003
+      },
+      {
+        "url": "p604-v2.woff2",
+        "duration": 3,
+        "transfer": 53640
+      },
+      {
+        "url": "p604-v4.woff2",
+        "duration": 2,
+        "transfer": 34936
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 2,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-v4.woff2",
+        "duration": 3,
+        "transfer": 102260
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 2,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-colrv1.woff2",
+        "duration": 3,
+        "transfer": 102264
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 18,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 8,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 7,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 1,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 3,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgLight.woff2",
+        "duration": 4,
+        "transfer": 377072
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 5,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 4,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 3,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      },
+      {
+        "url": "p42-svgDark.woff2",
+        "duration": 4,
+        "transfer": 376616
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 3,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 4,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 5,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 4,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 2,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 3,
+        "transfer": 131872
+      },
+      {
+        "url": "manifest.json",
+        "duration": 3,
+        "transfer": 7596
+      },
+      {
+        "url": "p42.json",
+        "duration": 2,
+        "transfer": 43066
+      },
+      {
+        "url": "p42-v2.woff2",
+        "duration": 2,
+        "transfer": 131872
+      }
+    ],
+    "panes": [
+      {
+        "id": "control",
+        "paint": "glyph",
+        "slots": 15,
+        "words": 151,
+        "bounds": {
+          "x": 154,
+          "y": 233.09375,
+          "width": 544,
+          "height": 816,
+          "top": 233.09375,
+          "right": 698,
+          "bottom": 1049.09375,
+          "left": 154
+        },
+        "overflow": false
+      },
+      {
+        "id": "candidate",
+        "paint": "unicode",
+        "slots": 0,
+        "words": 0,
+        "bounds": {
+          "x": 742,
+          "y": 233.09375,
+          "width": 544,
+          "height": 765.03125,
+          "top": 233.09375,
+          "right": 1286,
+          "bottom": 998.125,
+          "left": 742
+        },
+        "overflow": false
+      }
+    ]
+  }
+]

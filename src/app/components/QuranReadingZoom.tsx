@@ -283,7 +283,11 @@ function EnlargedQuran({
       key={word.id}
       data-zoom-word={word.id}
       data-measure-word={measuring ? index : undefined}
-      style={{ fontFamily: word.glyph ? word.fontFamily : undefined }}
+      style={{
+        fontFamily: word.glyph ? word.fontFamily : undefined,
+        fontPalette: word.glyph ? word.fontPalette : undefined,
+        filter: word.glyph ? word.filter : undefined,
+      }}
     >
       {word.glyph ? (
         <>
@@ -419,7 +423,11 @@ function EnlargedQuran({
       <div
         ref={viewport}
         className="quran-enlarged-viewport"
-        style={{ ...QURAN_TEXT_STYLE, fontSize: font, lineHeight: 1.85 }}
+        style={{
+          ...QURAN_TEXT_STYLE,
+          fontSize: font,
+          lineHeight: Math.max(1.85, ...words.map((word) => (word.inkHeight ?? 0) + 0.15)),
+        }}
       >
         <div ref={measure} className="quran-enlarged-measure" aria-hidden="true" dir="rtl" lang="ar">
           {words.map((word, index) => (

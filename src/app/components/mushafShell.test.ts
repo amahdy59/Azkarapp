@@ -11,7 +11,8 @@ describe("Mushaf spread fit", () => {
   });
   it("reserves toolbar width before offering two pages on a landscape tablet", () => {
     expect(fitsTwoPages(1024, 720)).toBe(false);
-    expect(fitsTwoPages(1024, 680)).toBe(true);
+    expect(fitsTwoPages(1024, 680)).toBe(false);
+    expect(fitsTwoPages(1040, 680)).toBe(true);
   });
   it("keeps wide desktop spreads and portrait single pages", () => {
     expect(fitsTwoPages(1600, 834)).toBe(true);

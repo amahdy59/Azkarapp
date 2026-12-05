@@ -5,6 +5,9 @@ export interface QuranReadingWord {
   endAyah?: string;
   glyph?: string;
   fontFamily?: string;
+  fontPalette?: string;
+  filter?: string;
+  inkHeight?: number;
 }
 
 /** Half-open ranges preserve every reviewed word exactly once, including markers. */
@@ -44,6 +47,10 @@ export function readingWordsFromMushaf(
     text: string;
     isEnd: number;
     qcfCode?: string;
+    qcfFont?: string;
+    qcfPalette?: string;
+    qcfFilter?: string;
+    qcfInkHeight?: number;
     pageNumber?: number;
   }[],
   page: number,
@@ -55,6 +62,9 @@ export function readingWordsFromMushaf(
     verseKey: word.verseKey,
     endAyah: word.isEnd ? word.verseKey.split(":")[1] : undefined,
     glyph: glyphs ? word.qcfCode : undefined,
-    fontFamily: `qcf-v2-page-${word.pageNumber ?? page}`,
+    fontFamily: word.qcfFont ?? `qcf-v2-page-${word.pageNumber ?? page}`,
+    fontPalette: word.qcfPalette,
+    filter: word.isEnd ? undefined : word.qcfFilter,
+    inkHeight: word.qcfInkHeight,
   }));
 }

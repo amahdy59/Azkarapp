@@ -10,6 +10,7 @@ import { getAzkarForMode } from "../src/app/content/azkar";
 import { t } from "../src/app/i18n";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { shareFooterAnchor, shareFooterBox } from "../src/app/share/shareCardLayout";
 
 async function expectDividerClearance(page: Page) {
   const ink = await page.evaluate(
@@ -121,7 +122,11 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
           if (text === "wa-zaker.com" || /^(?:Card |بطاقة )/u.test(text))
             artworkChecks.push({ kind: "footer", clearance: y - bounds.actualBoundingBoxAscent - state.panelBottom });
           artwork.set(this, state);
-          if (state.panelTop !== undefined && text !== "wa-zaker.com" && !/^(?:Card |بطاقة )/u.test(text)) {
+          if (
+            state.panelTop !== undefined &&
+            text !== "wa-zaker.com" &&
+            !/^(?:Card |بطاقة |Scan to get the app|امسح لتنزيل التطبيق)/u.test(text)
+          ) {
             cardInk.push({
               text,
               left: x - bounds.actualBoundingBoxLeft,
@@ -206,10 +211,10 @@ for (const language of ["ar", "en"] as const) {
         )
         .toBe(width >= 900 ? 2 : 1);
       await revealImageSettings(modal);
-      for (const name of language === "ar" ? ["بنفسجي · ليلي"] : ["Lavender · Night"]) {
+      for (const name of language === "ar" ? ["ليلي · سماء الليل"] : ["Midnight · Night sky"]) {
         if (/^(Image|صورة)$/u.test(name)) await sharingStep(modal, "content");
         if (/^(This card|هذه البطاقة)$/u.test(name)) await sharingStep(modal, "share");
-        else if (/Lavender|بنفسجي/u.test(name)) await sharingStep(modal, "design");
+        else if (/Midnight|ليلي/u.test(name)) await sharingStep(modal, "design");
         const choice = modal.getByRole("button", { name, exact: true });
         await choice.scrollIntoViewIfNeeded();
         const marker = (await choice.locator('svg[aria-hidden="true"]').boundingBox())!;
@@ -305,7 +310,7 @@ test("sharing preview supports readable Arabic, sources and accessible controls 
   const imageDownload = page.waitForEvent("download");
   await sharingStep(modal, "share");
   await modal.getByRole("button", { name: "حفظ", exact: true }).click();
-  await (await imageDownload).saveAs(testInfo.outputPath("olive-collection.png"));
+  await (await imageDownload).saveAs(testInfo.outputPath("ivory-collection.png"));
   await sharingStep(modal, "share");
   await modal.getByText("قراءة نص هذه البطاقة", { exact: true }).click();
   await expect(modal.locator('[lang="ar"][dir="rtl"]')).not.toHaveCount(0);
@@ -458,7 +463,7 @@ test("sharing works offline with English meaning and exact text/link alternative
   await revealImageSettings(modal);
   await modal.getByRole("combobox", { name: "Image size" }).click();
   await expect(page.getByRole("option", { name: "Square · 1:1", exact: true })).toBeEnabled();
-  await page.getByRole("option", { name: "Tall reading image", exact: true }).click();
+  await page.getByRole("option", { name: "Long chat image", exact: true }).click();
   await expect(modal.getByRole("img").first()).toHaveAttribute("height", "2920");
   await expect(modal.getByText("Preparing the remaining cards…")).toHaveCount(0);
   await sharingContent(modal);
@@ -561,9 +566,9 @@ test("complete cards, compatible formats and ZIP saving are usable on a narrow s
   await page.setViewportSize({ width: 320, height: 700 });
   const modal = await openSharing(page, "ar", "before-sleep", true);
   await revealImageSettings(modal);
-  await expect(modal.getByRole("button", { name: "بنفسجي · ليلي" })).toHaveAttribute("aria-pressed", "true");
+  await expect(modal.getByRole("button", { name: "ليلي · سماء الليل" })).toHaveAttribute("aria-pressed", "true");
   for (const [option, height] of [
-    ["صورة قراءة طويلة", 2920],
+    ["صورة طويلة للمحادثات", 2920],
     ["حالة · ٩:١٦", 1920],
   ] as const) {
     await modal.getByRole("combobox", { name: "مقاس الصورة" }).click();
@@ -577,7 +582,7 @@ test("complete cards, compatible formats and ZIP saving are usable on a narrow s
   const imageDownload = page.waitForEvent("download");
   await sharingStep(modal, "share");
   await modal.getByRole("button", { name: "حفظ", exact: true }).click();
-  await (await imageDownload).saveAs(testInfo.outputPath("lavender-collection.png"));
+  await (await imageDownload).saveAs(testInfo.outputPath("midnight-collection.png"));
   await expectDividerClearance(page);
   const download = page.waitForEvent("download");
   await sharingStep(modal, "share");
@@ -593,12 +598,12 @@ test("complete cards, compatible formats and ZIP saving are usable on a narrow s
   await page.screenshot({ path: testInfo.outputPath("sharing-narrow.png") });
 });
 
-test("gold cards support QR, keyboard navigation and enlarged text", async ({ page }, testInfo) => {
+test("emerald cards support QR, keyboard navigation and enlarged text", async ({ page }, testInfo) => {
   const modal = await openSharing(page, "en", "evening");
   await expect(modal.getByText("Preparing the remaining cards…")).toHaveCount(0);
   await sharingContent(modal);
   const previousImage = await modal.getByRole("img").first().getAttribute("src");
-  await modal.getByRole("checkbox", { name: "Add a QR link" }).check();
+  await modal.getByRole("checkbox", { name: "Add a reading-link QR" }).check();
   await expect(modal.getByRole("img").first()).not.toHaveAttribute("src", previousImage!);
   await expect(modal.getByText("Preparing the remaining cards…")).toHaveCount(0);
   const preview = modal.getByRole("button", { name: "Enlarge preview" }).first();
@@ -608,27 +613,38 @@ test("gold cards support QR, keyboard navigation and enlarged text", async ({ pa
   await page.keyboard.press("Home");
   await expect(modal.getByRole("button", { name: "Previous card" })).toBeDisabled();
   // A valid PNG can still lose font glyphs if their exact face is not ready.
+  const footerBands = Object.fromEntries(
+    (
+      [
+        ["story", 1920],
+        ["portrait", 1350],
+        ["square", 1080],
+        ["tall", 2920],
+      ] as const
+    ).map(([format, height]) => [height, shareFooterBox(shareFooterAnchor(format, height))]),
+  );
   const websiteInk = await modal
     .getByRole("img")
     .first()
-    .evaluate((element) => {
+    .evaluate((element, footerBands) => {
       const image = element as HTMLImageElement;
       const canvas = document.createElement("canvas");
       canvas.width = image.naturalWidth;
       canvas.height = image.naturalHeight;
       const ctx = canvas.getContext("2d")!;
       ctx.drawImage(image, 0, 0);
-      const pixels = ctx.getImageData(400, canvas.height - 125, 280, 30).data;
+      const footer = footerBands[canvas.height]!;
+      const pixels = ctx.getImageData(footer.x + 24, footer.y + footer.height - 112, 280, 88).data;
       let ink = 0;
       for (let i = 0; i < pixels.length; i += 4)
         if (pixels[i]! > 180 && pixels[i + 1]! > 150 && pixels[i + 2]! < 180) ink++;
       return ink;
-    });
+    }, footerBands);
   expect(websiteInk).toBeGreaterThan(100);
   const imageDownload = page.waitForEvent("download");
   await sharingStep(modal, "share");
   await modal.getByRole("button", { name: "Save", exact: true }).click();
-  await (await imageDownload).saveAs(testInfo.outputPath("gold-collection-qr.png"));
+  await (await imageDownload).saveAs(testInfo.outputPath("emerald-collection-qr.png"));
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
@@ -657,7 +673,7 @@ test("long surahs share sourced reminders with exact Mushaf links", async ({ pag
     await page.getByTestId("reader-surah-share-button").click();
     const modal = page.getByTestId("collection-share-modal");
     await expect(modal.getByRole("img").first()).toBeVisible();
-    await expect(modal.getByRole("img").first()).toHaveJSProperty("naturalHeight", 1350);
+    await expect(modal.getByRole("img").first()).toHaveJSProperty("naturalHeight", 1920);
     await sharingStep(modal, "share");
     await modal.getByText("Read the text on this card", { exact: true }).click();
     await expect(modal.getByRole("heading", { name: item.surahNameEnglish, exact: true })).toBeVisible();
@@ -683,7 +699,7 @@ test("selection, theme changes and persistent actions preserve user control @cro
   await modal.getByRole("button", { name: "Next card", exact: true }).click();
   const previousAlt = await modal.getByRole("img").first().getAttribute("alt");
   await revealImageSettings(modal);
-  await modal.getByRole("button", { name: "Olive · Daylight", exact: true }).click();
+  await modal.getByRole("button", { name: "Ivory · Cream", exact: true }).click();
   await expect(modal.getByText("Preparing the remaining cards…")).toHaveCount(0);
   await expect(modal.getByRole("img").first()).toHaveAttribute("alt", previousAlt!);
   await sharingStep(modal, "share");

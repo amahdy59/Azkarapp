@@ -1,0 +1,95 @@
+{
+  "observedOn": "2026-12-04",
+  "scope": "Local hashes, complete FFmpeg decode, encoded stream metadata, current shared-text consistency and reported cut windows. Cut word timestamps/silence measurements are inherited candidate authoring evidence, not independently listened approval. No production assignment or hosting change.",
+  "candidateLedgerSha256": "1aab5dcacd452f7a497f1e7b1092c9716c7dc89696fcea0ead24e3ab654415ad",
+  "results": [
+    {
+      "variantId": "friday-dua-18-abdullah-muhammad-v2",
+      "checks": {
+        "candidateSha256": true,
+        "candidateByteSize": true,
+        "originalSha256": true,
+        "completeDecode": true,
+        "codec": true,
+        "channels": true,
+        "sampleRate": true,
+        "encodedDurationNearCut": true,
+        "sharedTextConsistent": true,
+        "afterLastKeptWord": true,
+        "beforeRemovedWord": true,
+        "insideReportedSilence": true,
+        "inactive": true
+      },
+      "encodedDurationMs": 28150,
+      "expectedArabicText": "اللهم إني أسألك الثبات في الأمر، والعزيمة على الرشد، وأسألك شكر نعمتك، وحسن عبادتك، وأسألك قلبًا سليمًا، ولسانًا صادقًا، وأسألك من خير ما تعلم، وأعوذ بك من شر ما تعلم، وأستغفرك لما تعلم.",
+      "expectedArabicFingerprint": "arabic-v1-5a5e5d9814e80f90",
+      "expectedEnglishMeaning": "O Allah, I ask You for steadfastness in all matters and firm resolve to follow what is right. I ask You to enable me to thank You for Your blessings and worship You well. Grant me a sound heart and a truthful tongue. I ask You for the good that You know, seek refuge in You from the evil that You know, and ask Your forgiveness for what You know."
+    },
+    {
+      "variantId": "friday-dua-18-english-george-v2",
+      "checks": {
+        "candidateSha256": true,
+        "candidateByteSize": true,
+        "originalSha256": true,
+        "completeDecode": true,
+        "codec": true,
+        "channels": true,
+        "sampleRate": true,
+        "encodedDurationNearCut": true,
+        "sharedTextConsistent": true,
+        "afterLastKeptWord": true,
+        "beforeRemovedWord": true,
+        "insideReportedSilence": true,
+        "inactive": true
+      },
+      "encodedDurationMs": 22100,
+      "expectedArabicText": "اللهم إني أسألك الثبات في الأمر، والعزيمة على الرشد، وأسألك شكر نعمتك، وحسن عبادتك، وأسألك قلبًا سليمًا، ولسانًا صادقًا، وأسألك من خير ما تعلم، وأعوذ بك من شر ما تعلم، وأستغفرك لما تعلم.",
+      "expectedArabicFingerprint": "arabic-v1-5a5e5d9814e80f90",
+      "expectedEnglishMeaning": "O Allah, I ask You for steadfastness in all matters and firm resolve to follow what is right. I ask You to enable me to thank You for Your blessings and worship You well. Grant me a sound heart and a truthful tongue. I ask You for the good that You know, seek refuge in You from the evil that You know, and ask Your forgiveness for what You know."
+    },
+    {
+      "variantId": "m-hm-85-abdullah-muhammad-v2",
+      "checks": {
+        "candidateSha256": true,
+        "candidateByteSize": true,
+        "originalSha256": true,
+        "completeDecode": true,
+        "codec": true,
+        "channels": true,
+        "sampleRate": true,
+        "encodedDurationNearCut": true,
+        "sharedTextConsistent": true,
+        "afterLastKeptWord": true,
+        "beforeRemovedWord": true,
+        "insideReportedSilence": true,
+        "inactive": true
+      },
+      "encodedDurationMs": 25100,
+      "expectedArabicText": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.",
+      "expectedArabicFingerprint": "arabic-v1-458cebfa996e05c0",
+      "expectedEnglishMeaning": "O Allah, Knower of the unseen and the witnessed, Creator of the heavens and earth, Lord and Sovereign of everything, I testify that none is worthy of worship but You. I seek refuge in You from the evil of myself and from the evil of Satan and his shirk."
+    },
+    {
+      "variantId": "m-hm-85-english-george-v2",
+      "checks": {
+        "candidateSha256": true,
+        "candidateByteSize": true,
+        "originalSha256": true,
+        "completeDecode": true,
+        "codec": true,
+        "channels": true,
+        "sampleRate": true,
+        "encodedDurationNearCut": true,
+        "sharedTextConsistent": true,
+        "afterLastKeptWord": true,
+        "beforeRemovedWord": true,
+        "insideReportedSilence": true,
+        "inactive": true
+      },
+      "encodedDurationMs": 15300,
+      "expectedArabicText": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ.",
+      "expectedArabicFingerprint": "arabic-v1-458cebfa996e05c0",
+      "expectedEnglishMeaning": "O Allah, Knower of the unseen and the witnessed, Creator of the heavens and earth, Lord and Sovereign of everything, I testify that none is worthy of worship but You. I seek refuge in You from the evil of myself and from the evil of Satan and his shirk."
+    }
+  ]
+}

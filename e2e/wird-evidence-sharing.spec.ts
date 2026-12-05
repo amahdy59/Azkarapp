@@ -29,7 +29,7 @@ for (const language of ["ar", "en"] as const) {
       await page.goto("/#/quran-wird/benefits");
       await expect(page.getByRole("heading", { name: t(language, "garden.explanationLabel") })).toHaveCount(0);
       await page.getByRole("tab", { name: t(language, `wirdBenefits.${section}`), exact: true }).click();
-      const item = WIRD_EVIDENCE_BY_SECTION[section][0];
+      const item = WIRD_EVIDENCE_BY_SECTION[section][0]!;
       const opener = page.getByTestId("wird-benefits-list").locator("article").first().getByRole("button");
       await expect(opener).toHaveAttribute("aria-haspopup", "dialog");
       await opener.click();

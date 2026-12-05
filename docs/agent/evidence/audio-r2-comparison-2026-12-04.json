@@ -1,0 +1,526 @@
+{
+  "observedOn": "2026-12-04",
+  "scope": "All MP3/WAV/Ogg keys in the paginated dua/, azkar/ and quran/ R2 inventories. Full-byte SHA-256 comparison for unregistered objects and the screenshot recording only; other files use inventory metadata and the separate live range probe. Bytes are not speech-transcribed or independently listened to.",
+  "registeredVariants": 1072,
+  "uniqueRegisteredPaths": 1031,
+  "listedAudioObjects": 1095,
+  "missingRegisteredPaths": [],
+  "registeredSizeMismatches": [],
+  "mushafVoiceGaps": [
+    {
+      "voice": "mp3quran-al-minshawi",
+      "missingSurahs": [9, 52]
+    },
+    {
+      "voice": "mp3quran-al-hussary",
+      "missingSurahs": [1, 21]
+    }
+  ],
+  "unregisteredObjects": 64,
+  "fullByteResults": [
+    {
+      "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-106-alhamdulillah.mp3",
+      "size": 501120,
+      "downloadedBytes": 501120,
+      "sha256": "ccbdaeaeab307a9293f416f6ffc9081381541665b196f8e6d1b59cfe4613d1f2",
+      "sameBytes": [
+        {
+          "id": "s-hm-106-alhamdulillah-abdullah-muhammad-v1",
+          "path": "dua/s-hm-106-alhamdulillah/abdullah-muhammad/v1/s-hm-106-alhamdulillah.mp3",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-106-allahu-akbar.mp3",
+      "size": 427200,
+      "downloadedBytes": 427200,
+      "sha256": "17171b84b34e8c60631d6e1ddd481dea71ee49da58339f88440d423756c13976",
+      "sameBytes": [
+        {
+          "id": "s-hm-106-allahu-akbar-abdullah-muhammad-v1",
+          "path": "dua/s-hm-106-allahu-akbar/abdullah-muhammad/v1/s-hm-106-allahu-akbar.mp3",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "key": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-106-subhanallah.mp3",
+      "size": 449280,
+      "downloadedBytes": 449280,
+      "sha256": "594893c784164a5d3efbca0071f37122ddb8c278da09a5d26a330ed47d486215",
+      "sameBytes": [
+        {
+          "id": "s-hm-106-subhanallah-abdullah-muhammad-v1",
+          "path": "dua/s-hm-106-subhanallah/abdullah-muhammad/v1/s-hm-106-subhanallah.mp3",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "key": "dua/ap-tasbeeh-subhanallah-wa-bihamdih-subhanallah-al-azeem/abdullah-muhammad/v1/ap-tasbeeh-subhanallah-wa-bihamdih-subhanallah-al-azeem.mp3",
+      "size": 880320,
+      "downloadedBytes": 880320,
+      "sha256": "521cdc1f60fd63d1ab4570c99fc7b99515a025af299f5d056f49e740463ee53b",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/da-ref-5/english-george/v1/da-ref-5.mp3",
+      "size": 125849,
+      "downloadedBytes": 125849,
+      "sha256": "619af5e6d9d66380a370ac741b7002d33112fc0e99f0470cdcf61464eb283a3a",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-77e/abdullah-muhammad/v1/e-hm-77e.mp3",
+      "size": 2195520,
+      "downloadedBytes": 2195520,
+      "sha256": "8fe2d88358987ec59dd5f8d90da5c57a5b41a3061cdd39dc80a15cef4e6b9b23",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-78e/abdullah-muhammad/v1/e-hm-78e.mp3",
+      "size": 1007040,
+      "downloadedBytes": 1007040,
+      "sha256": "fec1237fd351780b1bdca7f38c3073f0e8df493b51befddd0ff436d550b95524",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-80e/abdullah-muhammad/v1/e-hm-80e.mp3",
+      "size": 1171200,
+      "downloadedBytes": 1171200,
+      "sha256": "2cf554d70e8338ea3d48666e83b46f175ae3a6e1acdbb380037c87893ffa41b4",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-81e/abdullah-muhammad/v1/e-hm-81e.mp3",
+      "size": 519360,
+      "downloadedBytes": 519360,
+      "sha256": "f1c4513ad086b7b00733b19ad8539907a9f33403d50fd06d7b12fac6b1664b1c",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-83/english-george/v1/e-hm-83.mp3",
+      "size": 131701,
+      "downloadedBytes": 131701,
+      "sha256": "a4dcee0216d1316e5f989adaf836a5679c3f8922604d54d7a6570fc21dd8eb1b",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-89e/abdullah-muhammad/v1/e-hm-89e.mp3",
+      "size": 1056960,
+      "downloadedBytes": 1056960,
+      "sha256": "b7e1876e988399d9f9a9b0b40dcaa312ebaef408085672288399ae9704801f51",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-90e/abdullah-muhammad/v1/e-hm-90e.mp3",
+      "size": 702720,
+      "downloadedBytes": 702720,
+      "sha256": "cbfbaa8d54170931e81882190b087cd7ffa91e205b17bd599de4b26ff162ab37",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-92/english-george/v1/e-hm-92.mp3",
+      "size": 120834,
+      "downloadedBytes": 120834,
+      "sha256": "4bf4590f7bf5de4ace38ac0426035ec489b4da0ef085221580f4a2ba770ba916",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/e-hm-98/english-george/v1/e-hm-98.mp3",
+      "size": 56050,
+      "downloadedBytes": 56050,
+      "sha256": "33c830aa98e1ba1c6e6ec8a725825cc47eee93c0d787f39bce9a4773559d833a",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/fd-ref-1/english-george/v1/fd-ref-1.mp3",
+      "size": 23449,
+      "downloadedBytes": 23449,
+      "sha256": "8542471ae98c14904bc6c17fc655667c8ac5a123d89308ec0c6c00044e2de0df",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/friday-dua-18/abdullah-muhammad/v1/friday-dua-18.mp3",
+      "size": 1344000,
+      "downloadedBytes": 1344000,
+      "sha256": "e8c8075b87cc1293c566116ca1a4933fbde5fe00add8dde687b58f27d984bf26",
+      "sameBytes": [
+        {
+          "id": "friday-dua-18-abdullah-muhammad-v1",
+          "path": "dua/friday-dua-18/abdullah-muhammad/v1/friday-dua-18.mp3",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "key": "dua/friday-dua-18/english-george/v1/friday-dua-18.mp3",
+      "size": 411315,
+      "downloadedBytes": 411315,
+      "sha256": "77212a97607739a5dca04599b7adeb04af5a1790e3f414ee50092e50ae560575",
+      "sameBytes": [
+        {
+          "id": "friday-dua-18-english-george-v1",
+          "path": "dua/friday-dua-18/english-george/v1/friday-dua-18.mp3",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "key": "dua/m-hm-75a/english-george/v1/m-hm-75a.mp3",
+      "size": 104533,
+      "downloadedBytes": 104533,
+      "sha256": "1cb0844cdbd5b3058163dbbbc71f3017c4e54225f2ebd3f410cd49043da79e13",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-79/abdullah-muhammad/v1/m-hm-79.mp3",
+      "size": 2195520,
+      "downloadedBytes": 2195520,
+      "sha256": "8fe2d88358987ec59dd5f8d90da5c57a5b41a3061cdd39dc80a15cef4e6b9b23",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-82/english-george/v1/m-hm-82.mp3",
+      "size": 313931,
+      "downloadedBytes": 313931,
+      "sha256": "f94e554d66ed123fb7288b84ca7fa9662463df875904bcb4f35e8cb1951b059e",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-83/abdullah-muhammad/v1/m-hm-83.mp3",
+      "size": 702720,
+      "downloadedBytes": 702720,
+      "sha256": "cbfbaa8d54170931e81882190b087cd7ffa91e205b17bd599de4b26ff162ab37",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-84/abdullah-muhammad/v1/m-hm-84.mp3",
+      "size": 519360,
+      "downloadedBytes": 519360,
+      "sha256": "f1c4513ad086b7b00733b19ad8539907a9f33403d50fd06d7b12fac6b1664b1c",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-84/english-george/v1/m-hm-84.mp3",
+      "size": 416331,
+      "downloadedBytes": 416331,
+      "sha256": "1f57c2f8871eb87464140551eb726e01826419ade44e2cbe76a8146e56fa6936",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-85/abdullah-muhammad/v1/m-hm-85.mp3",
+      "size": 1007040,
+      "downloadedBytes": 1007040,
+      "sha256": "fec1237fd351780b1bdca7f38c3073f0e8df493b51befddd0ff436d550b95524",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-85/english-george/v1/m-hm-85.mp3",
+      "size": 348622,
+      "downloadedBytes": 348622,
+      "sha256": "7649a8fc80065fdd1e8c8a5e75c328283e925abfbe5df1cd0b490f2c40d48702",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-86/english-george/v1/m-hm-86.mp3",
+      "size": 118326,
+      "downloadedBytes": 118326,
+      "sha256": "d594a868094d80abad34017c7a5ecf1cdfe1146131e6bc285c3e265fd68cae88",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-87/english-george/v1/m-hm-87.mp3",
+      "size": 97846,
+      "downloadedBytes": 97846,
+      "sha256": "7dea8bbbe7e190797c23ac137d190a769ee013922350ba336c991113861ce3c0",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-88/english-george/v1/m-hm-88.mp3",
+      "size": 144657,
+      "downloadedBytes": 144657,
+      "sha256": "8297d2ad59e6f1828b86694a6e553c32e9064808c7b2e73341b8bc36ae7ab1c5",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-90/abdullah-muhammad/v1/m-hm-90.mp3",
+      "size": 465600,
+      "downloadedBytes": 465600,
+      "sha256": "2d1a672636fe05de9613cbf7bc351a0a2433fb55b1d73864fdfc6279d5e9eb10",
+      "sameBytes": [
+        {
+          "id": "m-hm-83-abdullah-muhammad-v1",
+          "path": "quran/m-hm-83/abdullah-muhammad/v1/m-hm-83.mp3",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "key": "dua/m-hm-91/english-george/v1/m-hm-91.mp3",
+      "size": 33898,
+      "downloadedBytes": 33898,
+      "sha256": "5aa7f51dca26e23cc25f1b10f474d187aa4f57d43b9eae6f30ce008a0ab2341b",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-93/english-george/v1/m-hm-93.mp3",
+      "size": 129611,
+      "downloadedBytes": 129611,
+      "sha256": "7091623a2c31a40a7b6f14ce9f2fd3efd0a5f702e397292d9ee0866035a86b48",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-95/english-george/v1/m-hm-95.mp3",
+      "size": 79038,
+      "downloadedBytes": 79038,
+      "sha256": "5475600468fd8466aad414dd8527af01cb3dd1a91629d7b202b032ae749f5359",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-96/abdullah-muhammad/v1/m-hm-96.mp3",
+      "size": 1056960,
+      "downloadedBytes": 1056960,
+      "sha256": "b7e1876e988399d9f9a9b0b40dcaa312ebaef408085672288399ae9704801f51",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-96/english-george/v1/m-hm-96.mp3",
+      "size": 44765,
+      "downloadedBytes": 44765,
+      "sha256": "17d32f6f306925d4ad7b60b0d33bc4df3f9d6f413dbe61e9929a8405913ca64f",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-97/abdullah-muhammad/v1/m-hm-97.mp3",
+      "size": 1171200,
+      "downloadedBytes": 1171200,
+      "sha256": "2cf554d70e8338ea3d48666e83b46f175ae3a6e1acdbb380037c87893ffa41b4",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/m-hm-97/english-george/v1/m-hm-97.mp3",
+      "size": 78202,
+      "downloadedBytes": 78202,
+      "sha256": "1213b2665b833c34a5d3359cdd74b6f84c5d4ec6c76c679cb58292306d0ae82b",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/misc-ref-1/abdullah-muhammad/v1/misc-ref-1.mp3",
+      "size": 216960,
+      "downloadedBytes": 216960,
+      "sha256": "4dff4d9210edec42f6598f5bda6c182408aad1bd488e93c5dc1b913f19771766",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/misc-ref-2/english-george/v1/misc-ref-2.mp3",
+      "size": 122924,
+      "downloadedBytes": 122924,
+      "sha256": "2000bcc80397bc69a9bce0fc126c1e361437468976f37392442ef9e09991e7bc",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/misc-ref-3/english-george/v1/misc-ref-3.mp3",
+      "size": 64409,
+      "downloadedBytes": 64409,
+      "sha256": "e5024bcc94db5bee35325a3e39f7ed163d336b3a6bdf23330b3b6087db0b0f29",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/misc-ref-8/english-george/v1/misc-ref-8.mp3",
+      "size": 336919,
+      "downloadedBytes": 336919,
+      "sha256": "1c25d608d89233da38f4c1e0fa68dd97de9abbb94cd120d4143cc473a616d392",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/misc-ref-9/english-george/v1/misc-ref-9.mp3",
+      "size": 112475,
+      "downloadedBytes": 112475,
+      "sha256": "88b254a2f058174b8a87e92cb6bc7588786edbf007ed393653cb296e64ba24c6",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-012.mp3",
+      "size": 21512,
+      "downloadedBytes": 21512,
+      "sha256": "6731734b68acf267d46841f60f062e0034b360b5a81b9248e2bf729af7fbb609",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-042.mp3",
+      "size": 104072,
+      "downloadedBytes": 104072,
+      "sha256": "3969a6c2fb09cfdbed70b3265d6a11c834440200abd6b949b89650d2ee843262",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-043.mp3",
+      "size": 75512,
+      "downloadedBytes": 75512,
+      "sha256": "53d1ed9a2b48630d483ebd1e6b17817b6fa3de72b2173d0a42cf63815e1763cf",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-045.mp3",
+      "size": 140552,
+      "downloadedBytes": 140552,
+      "sha256": "912235736c5a842793f53b0f85115bbee145d21c87671f0669e546c65d75d28e",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-093.mp3",
+      "size": 182072,
+      "downloadedBytes": 182072,
+      "sha256": "6ac4bfb1d8b1ce382ff865c5d6b2c295b064605f6ba78821c25720945f579ac1",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-095.mp3",
+      "size": 183992,
+      "downloadedBytes": 183992,
+      "sha256": "caf399ae2ce1f8b207edfa50de9ad907e02f1422e826f109836ff8d5321b749c",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-117.mp3",
+      "size": 242552,
+      "downloadedBytes": 242552,
+      "sha256": "d346092cbb3434a29c549bbeeccf1cb7bd6d05d511d2128038ff9f6b447367d3",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-178-1.mp3",
+      "size": 20047,
+      "downloadedBytes": 20047,
+      "sha256": "def1066a7c32202cc71e8d508b07fa9cfcbdec3abbbfed0915104bcdd87cd9d3",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-189.mp3",
+      "size": 49832,
+      "downloadedBytes": 49832,
+      "sha256": "1dbb900b172f268bfde5bcf59377fbf190d327fc2a8cc97485ec08086d3b116a",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-193.mp3",
+      "size": 56792,
+      "downloadedBytes": 56792,
+      "sha256": "835144308d23c0707da53afcaf1fbe593f00b36be7c5b01c21b61d44a25b8969",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-196.mp3",
+      "size": 179192,
+      "downloadedBytes": 179192,
+      "sha256": "9858ce6e91a624f9c572643921c87d1ac6afaf6d6efba2151c54e640fa6c901c",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-210.mp3",
+      "size": 18392,
+      "downloadedBytes": 18392,
+      "sha256": "cd4e9cf2ba17e631d056be6ebd9f8f6199dfef9ce7d7c31e36da13264c939b92",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-216.mp3",
+      "size": 87992,
+      "downloadedBytes": 87992,
+      "sha256": "6705b55a862065488459eb9a67a613ffdedab4f4e976f6cd5151a78bcf3ea0fa",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-237.mp3",
+      "size": 166232,
+      "downloadedBytes": 166232,
+      "sha256": "6498a019f5504b5d7c51a9e88aefd9e796674ec8a55f96a367f109e9dac06f9b",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-245.mp3",
+      "size": 46472,
+      "downloadedBytes": 46472,
+      "sha256": "b2ba829e248d42583c84be17e7dc9fe7caf6de33db89227612f82beb41417803",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-255.mp3",
+      "size": 182072,
+      "downloadedBytes": 182072,
+      "sha256": "a4b1a48eab4d1a871e7adf5114d026db6e528af2e4254b872e59ce7eb9632f66",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-260.mp3",
+      "size": 56312,
+      "downloadedBytes": 56312,
+      "sha256": "1801096c2775136d95c35c4e661dfea8e1528fe372b615cfafa967879571854c",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-264-1.mp3",
+      "size": 28714,
+      "downloadedBytes": 28714,
+      "sha256": "8ad213e0722a01b97eacb2ad5cd8c0dbe8c3b16068860b3b9a800921d5899284",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/opendua/muhammad-jumah/v0.0.2/OD-264-2.mp3",
+      "size": 56074,
+      "downloadedBytes": 56074,
+      "sha256": "3a1110d068a517256cf9235e4d81f842980d1fdb483c2b346c667561cab1f5b2",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/pur-ref-1/english-george/v1/pur-ref-1.mp3",
+      "size": 22613,
+      "downloadedBytes": 22613,
+      "sha256": "f8e3c0543e2b559a038d0d06c354e8263e535f9a13f918ddf9adc6558b6d9091",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/s-hm-106-alhamdulillah/english-george/v1/s-hm-106-alhamdulillah.mp3",
+      "size": 31391,
+      "downloadedBytes": 31391,
+      "sha256": "90154ada3e9bec562e92fcedeb0f146d739c0d5a58379ccea5686ecce9997375",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/s-hm-106-allahu-akbar/english-george/v1/s-hm-106-allahu-akbar.mp3",
+      "size": 25539,
+      "downloadedBytes": 25539,
+      "sha256": "798f7ce375f60a74c2d9d6f15a1ec9cda0d72042e4a22c655957f1f7af5849c0",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/s-hm-106-subhanallah/english-george/v1/s-hm-106-subhanallah.mp3",
+      "size": 24703,
+      "downloadedBytes": 24703,
+      "sha256": "e2ca7ada8c05b8ff01be47b2476d67b97ebeb48f1fbd877492793c7d3b406ce5",
+      "sameBytes": []
+    },
+    {
+      "key": "dua/s-hm-109/english-george/v1/s-hm-109.mp3",
+      "size": 337755,
+      "downloadedBytes": 337755,
+      "sha256": "ba2c3d1f01b5db257893f0378e77e6010af06f5ea0c11f4ff62f55844a4b8511",
+      "sameBytes": []
+    },
+    {
+      "key": "quran/s-hm-110a/abdullah-muhammad/v1/s-hm-110a.mp3",
+      "size": 21105600,
+      "downloadedBytes": 21105600,
+      "sha256": "4841c555aa82e13d974cb01051341bb00b4aec13aa672a8724fdf95a0e082a90",
+      "sameBytes": [
+        {
+          "id": "s-hm-110a-abdullah-muhammad-v1",
+          "path": "azkar/before_sleep/abdullah-muhammad/v1/s-hm-110a.mp3",
+          "status": "approved"
+        }
+      ]
+    }
+  ]
+}

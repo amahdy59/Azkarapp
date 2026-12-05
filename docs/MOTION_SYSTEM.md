@@ -1,3 +1,7 @@
+## Audio review follow-up — 2026-12-03
+
+The approved audio refinement adds no recurring clock, animated text geometry or ambient effect. Existing compact/expanded transitions and switch motion retain app/OS still alternatives. Active sleep information shows the actual deadline rather than a ticking recap. Optional high-visibility word cues change paint/underline only; existing exact-media-time sampling, hidden-document cancellation and immediate seek reconciliation remain. Cancelled navigation invalidates its request token, and Return recovery performs immediate minimal native scrolling without moving focus until the reader explicitly requests Return.
+
 ## Cinematic prayer and ablution images — 2026-11-27, isolated review
 
 The owner accepts the generated stylized-realistic sample and replaces the rejected clay renderer. Images are still and paint at a stable 3:2 ratio. Full image is the initial view; an explicit Detail action applies one bounded 220ms scale change around an authored focus point. App and OS Reduce Motion remove that transition while retaining immediate detail/full controls. No background loop, WebGL context, animation timer, fictitious camera or simulated physical movement remains. Images never mirror with RTL. Instruction text, controls and captions stay stationary; failure recovery retains the complete approved text. The former renderer note below is historical and superseded.
