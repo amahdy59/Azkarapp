@@ -146,6 +146,9 @@ const MoreScreen = retryableScreen(() =>
 const LearnScreen = retryableScreen(() =>
   import("./screens/LearnScreen").then((module) => ({ default: module.LearnScreen })),
 );
+const WorshipGuideScreen = retryableScreen(() =>
+  import("./screens/WorshipGuideScreen").then((module) => ({ default: module.WorshipGuideScreen })),
+);
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );
@@ -286,6 +289,10 @@ function AppContent({
     navigateLibrarySection,
     learningResourceId,
     learningUnitId,
+    guideId,
+    guideStageId,
+    navigateWorshipGuide,
+    navigateWorshipStage,
     navigateLearningResource,
     navigateLearningUnit,
     learningLanguage,
@@ -1149,7 +1156,7 @@ function AppContent({
   useEffect(() => {
     const zikrId = audioController?.state.completedEntryId;
     const context = audioController?.state.plan?.context;
-    if (!zikrId || !context) return;
+    if (!zikrId || !context || context.purpose === "learning") return;
 
     const planAzkar =
       context.category === "after_prayer" && isPrayerName(context.subCategory)
@@ -2195,6 +2202,21 @@ function AppContent({
                   direction={layoutDirection}
                   onBack={() => push("more")}
                   onOpenResource={navigateLearningResource}
+                  onOpenGuide={navigateWorshipGuide}
+                />
+              )}
+              {view === "learning_guide" && guideId && (
+                <WorshipGuideScreen
+                  key={guideId}
+                  guide={guideId}
+                  stageId={guideStageId}
+                  language={selectedLang}
+                  direction={layoutDirection}
+                  reduceMotion={reduceMotion}
+                  onStageChange={navigateWorshipStage}
+                  onBack={backLearningResource}
+                  audioController={audioController}
+                  requestAudioModule={requestAudioModule}
                 />
               )}
               {view === "learning_reader" && learningResourceId && (

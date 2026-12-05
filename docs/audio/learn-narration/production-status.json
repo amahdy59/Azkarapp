@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-27",
+  "provider": "heygen",
+  "voice": {
+    "id": "24c7556125674f17bc2c4904074827e5",
+    "name": "Bilal - Smart & Engaging",
+    "language": "ar",
+    "status": "ACTIVE"
+  },
+  "authentication": "All three owner-supplied keys authenticated; credentials were retained only in tool memory",
+  "paidBalance": "All three accounts reported USD 0",
+  "attempts": [
+    {
+      "model": "server-default",
+      "clipId": "w00-explain",
+      "httpStatus": 402,
+      "code": "insufficient_credit",
+      "requestId": "4637ee1a3141476095cdec114a31fc97"
+    },
+    {
+      "model": "heygen-voice-1-turbo-free",
+      "clipId": "w00-explain",
+      "httpStatus": 429,
+      "code": "rate_limit_exceeded",
+      "requestId": "424da70376c744649b5bcd7e6efc9f9c",
+      "reason": "Workspace has exhausted its 2000 free requests for the day"
+    }
+  ],
+  "generatedFiles": 0,
+  "uploadedObjects": 0,
+  "status": "waiting-for-provider-credit-or-free-quota-reset",
+  "automaticRetry": false
+}

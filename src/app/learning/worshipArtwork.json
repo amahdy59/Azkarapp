@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "style": "owner-overviews-2026-11-30",
+  "images": {
+    "owner-standing": {
+      "path": "d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a.webp",
+      "sha256": "d3cf32b0f9ea6d140a391aa9fa146f44ad1ade67ba5a59eeae16e80e1947b28a",
+      "bytes": 98490,
+      "width": 1086,
+      "height": 1448,
+      "alt": {
+        "ar": "نظرة عامة إلى الوقوف مع وضع اليدين أمام الجسم؛ تفاصيل القبضة محجوبة جزئيًا.",
+        "en": "Standing overview with hands overlapping in front of the body; exact grip is partly hidden."
+      },
+      "detail": {
+        "ar": "نظرة عامة إلى الوقوف مع وضع اليدين أمام الجسم؛ تفاصيل القبضة محجوبة جزئيًا.",
+        "en": "Standing overview with hands overlapping in front of the body; exact grip is partly hidden."
+      },
+      "focus": {
+        "x": 50,
+        "y": 40,
+        "scale": 1.4
+      }
+    },
+    "owner-raised-hands": {
+      "path": "5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204.webp",
+      "sha256": "5f6d595212e3fb35b2bfc770b4510b7b494a8a910fb2e87445ef45cdf99af204",
+      "bytes": 92272,
+      "width": 1086,
+      "height": 1448,
+      "alt": {
+        "ar": "نظرة عامة إلى رفع اليدين أثناء الوقوف؛ الصورة لا تثبت توقيت الحركة.",
+        "en": "Overview of raised hands while standing; the still does not establish movement timing."
+      },
+      "detail": {
+        "ar": "نظرة عامة إلى رفع اليدين أثناء الوقوف؛ الصورة لا تثبت توقيت الحركة.",
+        "en": "Overview of raised hands while standing; the still does not establish movement timing."
+      },
+      "focus": {
+        "x": 50,
+        "y": 40,
+        "scale": 1.4
+      }
+    }
+  }
+}

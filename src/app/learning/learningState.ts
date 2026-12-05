@@ -1,4 +1,7 @@
 import type { LearningEditionId, LearningLanguage } from "./types";
+import { isWorshipStage } from "./worshipIdentity";
+
+export type LearningStateId = LearningEditionId | "guide-wudu" | "guide-prayer";
 
 export const LEARNING_STATE_KEY = "azkar.learning.v1";
 export interface LearningReadingState {
@@ -7,9 +10,17 @@ export interface LearningReadingState {
   position?: { unitId: string; offset: number };
   bookmarks: string[];
   contentLanguage?: LearningLanguage;
+  audience?: "adult" | "child";
 }
-export type LearningState = Partial<Record<LearningEditionId, LearningReadingState>>;
-const ids: LearningEditionId[] = ["al-mukhtar", "dalil-al-mutamir", "al-wird-an-nabawi", "dalil-al-mutamir:en"];
+export type LearningState = Partial<Record<LearningStateId, LearningReadingState>>;
+const ids: LearningStateId[] = [
+  "al-mukhtar",
+  "dalil-al-mutamir",
+  "al-wird-an-nabawi",
+  "dalil-al-mutamir:en",
+  "guide-wudu",
+  "guide-prayer",
+];
 const validUnit = (id: unknown): id is string => typeof id === "string" && /^p-[1-9]\d{0,3}$/.test(id);
 
 export function normalizeLearningState(value: unknown): LearningState {
@@ -18,14 +29,18 @@ export function normalizeLearningState(value: unknown): LearningState {
   for (const id of ids) {
     const raw = (value as Record<string, unknown>)[id];
     if (!raw || typeof raw !== "object") continue;
-    const { bookmarks, position, contentLanguage, lastReadAt } = raw as Partial<LearningReadingState>;
+    const { bookmarks, position, contentLanguage, lastReadAt, audience } = raw as Partial<LearningReadingState>;
+    const guide = id === "guide-wudu" ? "wudu" : id === "guide-prayer" ? "prayer" : undefined;
+    const validPosition = (value: unknown): value is string =>
+      guide ? isWorshipStage(guide, value) : validUnit(value);
     result[id] = {
-      bookmarks: Array.isArray(bookmarks) ? [...new Set(bookmarks.filter(validUnit))].slice(0, 1000) : [],
+      bookmarks: Array.isArray(bookmarks) ? [...new Set(bookmarks.filter(validPosition))].slice(0, 1000) : [],
+      ...(guide && (audience === "adult" || audience === "child") ? { audience } : {}),
       ...(typeof lastReadAt === "number" && Number.isSafeInteger(lastReadAt) && lastReadAt > 0 ? { lastReadAt } : {}),
       ...(id === "dalil-al-mutamir" && (contentLanguage === "ar" || contentLanguage === "en")
         ? { contentLanguage }
         : {}),
-      ...(position && validUnit(position.unitId) && Number.isFinite(position.offset)
+      ...(position && validPosition(position.unitId) && Number.isFinite(position.offset)
         ? { position: { unitId: position.unitId, offset: Math.max(0, Math.min(1, position.offset)) } }
         : {}),
     };
@@ -79,7 +94,7 @@ export function subscribeLearningState(listener: () => void) {
 
 /** This device-only boundary deliberately never enters daily progress or account sync. */
 export function updateLearningState(
-  id: LearningEditionId,
+  id: LearningStateId,
   change: (previous: LearningReadingState) => LearningReadingState,
 ): boolean {
   state = normalizeLearningState({

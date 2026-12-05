@@ -10,6 +10,7 @@ import { isAudioControlLocked } from "../audioControlLock";
 import { isNativeAndroid } from "../native/platform";
 import { dismissTopOverlay } from "./useOverlayBack";
 import type { LearningResourceId } from "../learning/types";
+import type { WorshipGuideId } from "../learning/worshipIdentity";
 
 function categoryFromShortcutUrl(): CategoryId | null {
   const category = new URLSearchParams(window.location.search).get("category");
@@ -80,6 +81,8 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
   const [settingsPanel, setSettingsPanel] = useState<SettingsRoutePanel>(initialRoute?.settingsPanel ?? "root");
   const [learningResourceId, setLearningResourceId] = useState(initialRoute?.learningResourceId);
   const [learningUnitId, setLearningUnitId] = useState(initialRoute?.learningUnitId);
+  const [guideId, setGuideId] = useState(initialRoute?.guideId);
+  const [guideStageId, setGuideStageId] = useState(initialRoute?.guideStageId);
   const [learningLanguage, setLearningLanguage] = useState<"ar" | "en">(initialRoute?.learningLanguage ?? "ar");
 
   const [routeContentLoading, setRouteContentLoading] = useState(
@@ -203,6 +206,8 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       learningResourceId,
       learningUnitId,
       learningLanguage,
+      guideId,
+      guideStageId,
       routineMode: sharedRoutineMode,
       subCategory: activeCat === "after_prayer" ? (activeSubCategory as PrayerName | undefined) : undefined,
     });
@@ -226,6 +231,8 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     learningResourceId,
     learningUnitId,
     learningLanguage,
+    guideId,
+    guideStageId,
     sharedRoutineMode,
     activeSubCategory,
   ]);
@@ -277,6 +284,10 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
             setLearningResourceId(route.learningResourceId);
             setLearningUnitId(route.learningUnitId);
             setLearningLanguage(route.learningLanguage ?? "ar");
+          }
+          if (route.view === "learning_guide") {
+            setGuideId(route.guideId);
+            setGuideStageId(route.guideStageId);
           }
           setActiveTab(tabForView(route.view));
         });
@@ -396,6 +407,23 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       ),
     [pushRouteState],
   );
+
+  const navigateWorshipGuide = useCallback(
+    (id: WorshipGuideId, stageId?: string) =>
+      pushRouteState(
+        { view: "learning_guide", guideId: id, guideStageId: stageId },
+        () => {
+          setGuideId(id);
+          setGuideStageId(stageId);
+          setView("learning_guide");
+        },
+        false,
+      ),
+    [pushRouteState],
+  );
+  const navigateWorshipStage = useCallback((stageId: string) => {
+    if (!isAudioControlLocked()) setGuideStageId(stageId);
+  }, []);
 
   // Section changes replace the reader's entry, so Back returns to its catalogue.
   const navigateLearningUnit = useCallback((unitId: string) => {
@@ -563,6 +591,10 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
     learningResourceId,
     learningUnitId,
     navigateLearningResource,
+    guideId,
+    guideStageId,
+    navigateWorshipGuide,
+    navigateWorshipStage,
     navigateLearningUnit,
     learningLanguage,
     navigateLearningLanguage,

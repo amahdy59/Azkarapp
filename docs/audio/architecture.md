@@ -1,5 +1,9 @@
 # Audio architecture
 
+## Worship learning candidate — 2026-11-27
+
+The development-only guides keep explanation and devotional words separate. Owner-approved explanation transcripts await HeyGen synthesis; 402/429 production attempts created no media. Exact-byte canonical texts can reuse existing explicit registry assignments, while complete Al-Fatiha/Al-Ikhlas use the existing Mushaf builder. A source-specific opening-dua variant cannot inherit a recording for different wording. All starts use the existing single controller, play once and add `context.purpose: learning`; App excludes those completions from devotional progress. Navigation invalidates pending starts and pauses only learning-owned audio. No synthetic Quran, browser speech, fake timings or alternate audio element is introduced. See `learn-narration/approval.json` and `production-status.json` for the separate text approval and provider state.
+
 ## Automatically verified Mushaf/dua expansion — 2026-11-26
 
 The owner authorizes this phase's publication without a human-review gate. Explicit source evidence and whole-file decoding bind additive dua segments to unchanged displayed text. Main Mushaf audio assembles complete canonical semantic words from existing offline-capable pages, rejects missing/conflicting words or verses and verifies the generated transcript fingerprint before passing an explicit asset/assignment to the existing playback-plan builder and single controller. Route changes cancel pending starts; saved listening rebuilds from current metadata and exact checksums. Existing Al-Baqarah/default paths remain. Provider timings are coverage evidence only and never become word highlights.

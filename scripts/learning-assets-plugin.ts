@@ -18,7 +18,17 @@ export function learningAssetsPlugin(): Plugin {
     void stat(file)
       .then((info) => {
         response.setHeader("Content-Length", info.size);
-        response.setHeader("Content-Type", name.endsWith(".pdf") ? "application/pdf" : "application/octet-stream");
+        const imageType = name.endsWith(".webp")
+          ? "image/webp"
+          : name.endsWith(".png")
+            ? "image/png"
+            : name.endsWith(".jpeg")
+              ? "image/jpeg"
+              : undefined;
+        response.setHeader(
+          "Content-Type",
+          imageType ?? (name.endsWith(".pdf") ? "application/pdf" : "application/octet-stream"),
+        );
         if (request.method === "HEAD") response.end();
         else
           createReadStream(file)

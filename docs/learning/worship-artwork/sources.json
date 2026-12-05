@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "style": "cinematic-linen-2026-11-27",
+  "approvedReference": "design-sources/worship-learning/accepted-style.png",
+  "generatedWith": "built-in image_gen",
+  "delivery": "sharp-cli 6.1.0; proportional resize to 1200px; WebP quality 84; no crop, mirror or semantic edits in code",
+  "inspectionNote": "Agent visual checks cover visible eyes, modest clothing, cropping and obvious anatomy only. Independent scholarly/pose review remains pending. Forearm and foot identities are assigned from the rendered anatomical side, not the requested filename.",
+  "rejectedCandidates": [
+    {
+      "id": "wudu-ear",
+      "reason": "Cap inconsistent with the preceding head-wiping step."
+    },
+    {
+      "id": "prayer-sujud",
+      "reason": "Side framing exposed the eye area; replaced with a rear view."
+    }
+  ],
+  "images": [
+    {
+      "id": "wudu-hands",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Close-up of both complete hands being washed with a small controlled stream of clear water over the same limestone basin and brass tap. Both wrists and all fingers visible, sleeves rolled up, clear skin/water texture. Crop all head/face out. Frame from upper forearms to below basin rim. Hands occupy the central 60%.",
+      "reference": "accepted-style.png",
+      "original": "wudu-hands.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "يدان مبتلّتان تُغسلان فوق حوض حجري، مع ظهور الأصابع والرسغين.",
+        "en": "Wet hands being washed above a stone basin, with fingers and wrists visible."
+      },
+      "detail": {
+        "ar": "تفصيل اليدين والرسغين.",
+        "en": "Detail of the hands and wrists."
+      },
+      "focus": {
+        "x": 62,
+        "y": 57,
+        "scale": 1.6
+      },
+      "originalSha256": "ffd3c919fac707dacf61efd93d32d64c1846f87ef3d3961b2c484280a65fa12a"
+    },
+    {
+      "id": "wudu-left-arm",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Anatomically unambiguous washing of the man's RIGHT hand and forearm through AND INCLUDING his exposed right ELBOW. View from his front-right shoulder down, head entirely out of frame. The right arm extends diagonally toward the LOWER LEFT of image, show its complete hand at left and exposed elbow at upper right inside frame; the LEFT hand gently rubs the right forearm near the elbow. Right sleeve rolled ABOVE elbow. Clear drops of water. Include the whole target arm. Do not accidentally show a left-arm wash.",
+      "reference": "accepted-style.png",
+      "original": "wudu-left-arm.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "غسل الذراع اليسرى مع ظهور اليد والمرفق.",
+        "en": "Washing the left forearm, with the hand and elbow in view."
+      },
+      "detail": {
+        "ar": "تفصيل المرفق والجزء المجاور له من الذراع.",
+        "en": "Detail of the elbow and adjoining forearm."
+      },
+      "focus": {
+        "x": 65,
+        "y": 38,
+        "scale": 1.5
+      },
+      "originalSha256": "520c1e0c05b798a8d6fd21ce62aaebb67a570e33f78b43b7285d38dfb0a0a51b"
+    },
+    {
+      "id": "prayer-standing",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Full-body man in standing prayer, camera exactly behind him, slightly to his left by only 10 degrees. He faces away from camera; back of capped head only. Hands folded in front of torso, naturally straight relaxed knees, both bare feet on sage mat, opaque modest ivory long shirt and loose teal trousers. Same wall, daylight, plant and mat as accepted sample. Full figure large in frame with safe margin around feet and cap. NO visible face/eyes. Hands need not be visible from this rear framing.",
+      "reference": "accepted-style.png",
+      "original": "prayer-standing.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "القيام في الصلاة على السجادة، في لقطة من الخلف.",
+        "en": "Standing on the prayer mat, seen from behind."
+      },
+      "detail": {
+        "ar": "تفصيل هيئة القيام؛ اقرأ الشرح لمعرفة موضع اليدين.",
+        "en": "Closer view of standing; read the instruction for hand placement."
+      },
+      "focus": {
+        "x": 50,
+        "y": 45,
+        "scale": 1.3
+      },
+      "originalSha256": "2b8ac7df778ab156cc3b81a1fbc4e5d2d787093c82d0ddfd6081c2654f86739e"
+    },
+    {
+      "id": "prayer-ruku",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Full-body clear RUKU bowing posture, photographed from rear-left SIDE, man faces to image RIGHT, camera sufficiently behind head that NO face or eyes is visible. IMPORTANT change from the incorrect bent-over sample: TORSO/BACK and neck form an almost HORIZONTAL STRAIGHT LINE PARALLEL TO THE FLOOR, head naturally aligned to spine, hips higher than shoulders only very slightly. Both knees naturally straight, both hands grip/rest on their respective knees, wrists above knees, feet planted. He hinges 90 degrees at hips, NOT rounded-back slouch, NOT a 45-degree bow. Loose tunic drapes naturally without hiding that back is level. Natural adult proportions. Full body, mat and hands/knees inside frame. Same actor, materials and light.",
+      "reference": "accepted-style.png",
+      "original": "prayer-ruku.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "الركوع واليدان عند الركبتين، في لقطة جانبية من الخلف.",
+        "en": "Bowing with the hands at the knees, seen from the rear side."
+      },
+      "detail": {
+        "ar": "تفصيل الظهر واليدين عند الركبتين.",
+        "en": "Closer view of the back and hands at the knees."
+      },
+      "focus": {
+        "x": 50,
+        "y": 48,
+        "scale": 1.45
+      },
+      "originalSha256": "813003ab07c3aa2bdefaaae6a9bf5101e84548d55dc87afbdc381767847ebf64"
+    },
+    {
+      "id": "wudu-face",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Close instructional view of the man's head and both hands washing his FACE. Short dark hair and short beard, cap removed. Both open palms gently cover the ENTIRE area of BOTH EYES naturally while washing; NO eyes, eyelids or closed-eye marks visible. Forehead/hairline above hands and chin below remain visible, side cheeks and ears reveal face extent. Hands are genuinely washing the face, not a frightened pose. Camera at side-front 40 degrees so hands fully hide eyes. Every finger and both wet hands inside frame, natural anatomy. No visible face reflected anywhere. Same sunlit wash room.",
+      "reference": "accepted-style.png",
+      "original": "wudu-face.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "غسل الوجه بيدين مبتلّتين تحجبان العينين.",
+        "en": "Washing the face with wet hands covering the eyes."
+      },
+      "detail": {
+        "ar": "تفصيل اليدين والوجه أثناء الغسل.",
+        "en": "Detail of the hands and face during washing."
+      },
+      "focus": {
+        "x": 58,
+        "y": 40,
+        "scale": 1.4
+      },
+      "originalSha256": "91ef47a0b07a1a3fafb5eeef52879d0cd2b55bde59b6d7c679a4c59066dfb29f"
+    },
+    {
+      "id": "wudu-head",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Close-up from DIRECTLY BEHIND man's head wiping short dark hair with BOTH wet hands. NO cap during ablution. Both palms rest on top of head, fingers point backward following scalp, natural five-finger anatomy. ONLY BACK OF HEAD and ears visible, NO face/eyes. Crop from above entire head to shoulder blades; both full hands and wrists fit. Ivory sleeves rolled as reference. Same limestone wash area, damp hair and skin natural.",
+      "reference": "accepted-style.png",
+      "original": "wudu-head.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "مسح الشعر بيدين مبتلّتين، في لقطة من الخلف.",
+        "en": "Wiping the hair with wet hands, seen from behind."
+      },
+      "detail": {
+        "ar": "تفصيل اليدين على الرأس.",
+        "en": "Detail of the hands on the head."
+      },
+      "focus": {
+        "x": 50,
+        "y": 28,
+        "scale": 1.5
+      },
+      "originalSha256": "3af3f7479024893d9fd6bfebb866a1123df95695964bc4027ed3fadbca9a9562"
+    },
+    {
+      "id": "prayer-takbir",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. FULL BODY at opening takbir, DIRECTLY REAR camera. Both hands raised beside shoulders/ears, fingers naturally separated, palms facing FORWARD AWAY from camera toward prayer direction. Elbows gently bent. Back of capped head only, NO face/eyes. Same cap, opaque long ivory linen shirt, teal trousers and sage mat. Entire hands, cap and feet inside frame. Keep background faucet OFF, no running water during prayer.",
+      "reference": "accepted-style.png",
+      "original": "prayer-takbir.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "رفع اليدين عند التكبير، في لقطة من الخلف.",
+        "en": "Raising the hands for takbir, seen from behind."
+      },
+      "detail": {
+        "ar": "تفصيل اليدين عند التكبير.",
+        "en": "Closer view of the raised hands."
+      },
+      "focus": {
+        "x": 50,
+        "y": 25,
+        "scale": 1.65
+      },
+      "originalSha256": "b31581b6f5d328a785cf85de020f1a65a2c3732dc6aeab403469ce57d74b6744"
+    },
+    {
+      "id": "wudu-right-arm",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Front view crop of the man's torso and both forearms, head OUT OF FRAME. He washes his anatomical RIGHT arm: RIGHT elbow emerges from sleeve on VIEWER'S LEFT, extends diagonally from UPPER LEFT toward LOWER RIGHT, and its complete right hand is at LOWER RIGHT. LEFT hand enters from VIEWER'S RIGHT and gently washes RIGHT arm near its exposed elbow. Both full hands, right forearm and elbow completely visible. No eyes/face. Note the accepted reference shows a LEFT-arm wash; this new frame must show the OPPOSITE arm. Same basin and water/linen detail, genuine anatomy.",
+      "reference": "accepted-style.png",
+      "original": "wudu-right-arm.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "غسل الذراع اليمنى مع ظهور اليد والمرفق.",
+        "en": "Washing the right forearm, with the hand and elbow in view."
+      },
+      "detail": {
+        "ar": "تفصيل المرفق والجزء المجاور له من الذراع.",
+        "en": "Detail of the elbow and adjoining forearm."
+      },
+      "focus": {
+        "x": 37,
+        "y": 39,
+        "scale": 1.5
+      },
+      "originalSha256": "1aea2cb02e98a7e2414a0811f5773e9663d68132b3725c476303c7650a4d81ac"
+    },
+    {
+      "id": "wudu-mouth",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. EXTREME instructional close-up ONLY of LOWER FACE, beard/chin and RIGHT cupped hand bringing a little water to the LIPS for mouth rinsing. Top of frame cuts through lower nose well BELOW THE EYES, so BOTH EYES AND EYELIDS ENTIRELY OUTSIDE IMAGE. No full head. Natural profile mouth gently closed around small water, not drinking from tap, no open strange teeth. Right hand with natural five-finger anatomy, entire cupped hand and wrist inside frame. Matching man and ivory sleeve, blurred warm limestone basin below. Show appropriate calm small amount of water.",
+      "reference": "accepted-style.png",
+      "original": "wudu-mouth.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "تقريب ماء قليل إلى الفم باليد، والعينان خارج الصورة.",
+        "en": "Bringing a small amount of water to the mouth; the eyes are outside the frame."
+      },
+      "detail": {
+        "ar": "تفصيل الماء واليد عند الفم.",
+        "en": "Detail of the water and hand at the mouth."
+      },
+      "focus": {
+        "x": 57,
+        "y": 36,
+        "scale": 1.35
+      },
+      "originalSha256": "1857ccf3bfb195fae35dc2fa4f123e4c49e718b4ec30640705e666e637495b61"
+    },
+    {
+      "id": "wudu-nose",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. EXTREME close-up ONLY of the LOWER NOSE, mouth/chin and anatomical RIGHT cupped hand bringing a small amount of clean water up just beneath nostrils for gentle nose rinsing. Top edge CUTS THROUGH MID-BRIDGE OF NOSE BELOW EYES: no eye, eyelid, closed-eye mark or eyebrow is visible at all. No head/body beyond crop. Nose and hand large clear instructional focus, natural pores and droplets, no exaggerated force/splash, no pinching nostrils. Entire right hand and wrist in frame. Matching ivory sleeve and same softly blurred warm limestone wash room.",
+      "reference": "accepted-style.png",
+      "original": "wudu-nose.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "تقريب ماء قليل إلى الأنف باليد، والعينان خارج الصورة.",
+        "en": "Bringing a small amount of water to the nose; the eyes are outside the frame."
+      },
+      "detail": {
+        "ar": "تفصيل الأنف واليد.",
+        "en": "Detail of the nose and hand."
+      },
+      "focus": {
+        "x": 53,
+        "y": 40,
+        "scale": 1.35
+      },
+      "originalSha256": "20a3ce3b01b61576f3a12feed4434672b24e892f85aa2da3346b61dcfebbf5e1"
+    },
+    {
+      "id": "prayer-rising",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Same man full body standing UPRIGHT after bowing, both arms relaxed along sides with hands open beside thighs. Camera DIRECTLY BEHIND, face entirely facing away, back of same capped head only, NO visible eyes or face. Same opaque loose ivory linen shirt, loose teal trousers, bare planted feet on same sage mat. Both whole hands visible alongside torso, full cap and feet inside image. Match reference room light. No open running faucet visible: frame closer or omit basin entirely, plain limestone wall and softly lit plant to side.",
+      "reference": "accepted-style.png",
+      "original": "prayer-rising.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "القيام بعد الركوع، في لقطة من الخلف.",
+        "en": "Standing after bowing, seen from behind."
+      },
+      "detail": {
+        "ar": "تفصيل هيئة الوقوف بعد الركوع.",
+        "en": "Closer view of standing after bowing."
+      },
+      "focus": {
+        "x": 50,
+        "y": 46,
+        "scale": 1.3
+      },
+      "originalSha256": "98cbc4cc4ce9377d2812d6c4232f996f5c51f5dd16371111ee43319f4a18a386"
+    },
+    {
+      "id": "prayer-sitting",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. FULL-BODY sitting in prayer from directly REAR with slight left-side view, face entirely away. Upright relaxed torso, hands on thighs. Show a natural iftirash seated example: LEFT foot laid under seat, RIGHT foot upright with toes bent toward his forward prayer direction. Two anatomically natural feet, knees bent on mat, no contorted ankles. Opaque loose long ivory shirt and dark teal trousers, same cap, mat and actor, view entirely below eye visibility. Keep feet and whole cap inside frame. Same sunlit room, no faucet visible.",
+      "reference": "accepted-style.png",
+      "original": "prayer-sitting.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "الجلوس في الصلاة واليدان على الفخذين، في لقطة من الخلف.",
+        "en": "Sitting in prayer with hands on thighs, seen from behind."
+      },
+      "detail": {
+        "ar": "تفصيل هيئة الجلوس.",
+        "en": "Closer view of the sitting posture."
+      },
+      "focus": {
+        "x": 50,
+        "y": 63,
+        "scale": 1.4
+      },
+      "originalSha256": "fbd0466a7d37260f2994715d554ec21f7ca82063465e6131d2ac0a4ef22614bb"
+    },
+    {
+      "id": "prayer-salam",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. FULL-BODY seated prayer, seen from DIRECTLY BEHIND. Upright torso and hands on thighs, matching sitting outfit. Turn head gently toward his anatomical RIGHT just enough to communicate salam, but camera stays behind so ONLY BACK OF CAP, head and right ear visible; no eye/eyelid or face visible. No eyes drawn or blurred. Same natural sitting, full feet and cap visible, same sage mat and quiet warm limestone room without faucet.",
+      "reference": "accepted-style.png",
+      "original": "prayer-salam.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "التسليم مع التفات الرأس، في لقطة من الخلف لا تُظهر العينين.",
+        "en": "Turning the head for salam, seen from behind with eyes out of view."
+      },
+      "detail": {
+        "ar": "تفصيل التفات الرأس عند التسليم.",
+        "en": "Closer view of the head turning for salam."
+      },
+      "focus": {
+        "x": 52,
+        "y": 35,
+        "scale": 1.45
+      },
+      "originalSha256": "7bb00f5f0bcc123a4c99fe7c72a103877f21d158f99c4f3c440cfb6a7219f1e7"
+    },
+    {
+      "id": "wudu-ear",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Close instructional rear view of BOTH EARS being wiped simultaneously with TWO hands, NO HAT OR CAP anywhere. Short dark damp hair unobstructed like head-wiping reference. Both INDEX fingers rest gently inside ear folds; both THUMBS touch the OUTER BACK surface of ears. Not pinching lobes. Five fingers per hand, both complete hands and ears safely inside frame. Camera directly BEHIND head, absolutely NO face or eyes visible. Same ivory sleeves and warm limestone room. Cap has been removed for ablution; do not add it.",
+      "reference": "accepted-style.png",
+      "original": "wudu-ear.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "مسح الأذن بأصابع مبتلّة، في لقطة من الخلف.",
+        "en": "Wiping the ear with wet fingers, seen from behind."
+      },
+      "detail": {
+        "ar": "تفصيل الأذن والأصابع.",
+        "en": "Detail of the ear and fingers."
+      },
+      "focus": {
+        "x": 52,
+        "y": 45,
+        "scale": 1.5
+      },
+      "originalSha256": "6e5e8c1fca430e4987f250cc750c90ff198309ae98906f6acdaf607cae680db3"
+    },
+    {
+      "id": "wudu-left-foot",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Close-up washing the anatomical RIGHT FOOT and its ankle bones with a small amount of clear water and a hand gently touching ankle. Frame only below knees; loose teal trouser hems rolled just above ankles, modest coverage. Camera looks DOWN along the man's legs toward toes; right foot in image RIGHT foreground, big toe on its INNER LEFT edge, left foot behind toward image LEFT. Five natural toes per foot, entire right foot, heel, all toes and ankle visible. Low pale stone wash basin/drain, same warm sunlit stone room, ivory sleeve at washing hand. Do not crop feet. No head or face anywhere.",
+      "reference": "accepted-style.png",
+      "original": "wudu-left-foot.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "غسل القدم اليسرى مع ظهور أصابعها والكعب.",
+        "en": "Washing the left foot, including the toes and ankle."
+      },
+      "detail": {
+        "ar": "تفصيل الكعب وأصابع القدم.",
+        "en": "Detail of the ankle and toes."
+      },
+      "focus": {
+        "x": 53,
+        "y": 61,
+        "scale": 1.45
+      },
+      "originalSha256": "45fb61d3b8d7e6e6183ca212508350a3068460b8d5a5db5086d3069bb2c04c74"
+    },
+    {
+      "id": "wudu-right-foot",
+      "prompt": "Use the attached accepted contact sheet ONLY as the identity, art style, materials, lighting and palette reference, not as a layout to copy. Generate ONE SINGLE 3:2 LANDSCAPE FRAME, no grid, no text, no borders, no logos. Match its beautiful warm cinematic stylized realism EXACTLY: richly textured ivory linen, brown natural skin, sage/dark teal loose trousers, cream limestone, small brass faucet, woven sage prayer mat, late-morning golden window light and soft green reflected shadows. Same adult man as reference, natural adult proportions, average build, modest fully opaque loose ivory long shirt, loose teal trousers, simple cream cap for prayer. Inviting, tasteful slightly illustrated photographic realism, not clay, toys, plastic or flat diagrams. Avoid busy backgrounds, extra people, symbols and decoration. No visible eyes anywhere: no closed-eye arcs, no eye marks, no reflections of a face, no painted/censored/blank mannequin face; control camera/crop and hands so the eyes are physically out of view. Natural correct fingers and limbs. Keep ALL teaching anatomy comfortably inside the frame with generous safe margins for a responsive image; no cropped hands, elbow, knees, forehead-contact or feet where they are the subject. Image is visual instructional review material, not a claim of certified posture correctness. Close-up washing the anatomical LEFT FOOT and ankle bones with a small controlled stream of clear water and hand rubbing near ankle. Only below knees visible, loose teal trouser hems rolled above ankles. Camera looks DOWN along his legs toward toes; LEFT foot in image LEFT foreground, big toe on its INNER RIGHT edge; right foot rests behind on image RIGHT. Five natural toes per foot, whole left foot including heel and ankle comfortably inside frame. Same low limestone wash basin/drain, warm sunlit stone, ivory sleeve. No head or face anywhere.",
+      "reference": "accepted-style.png",
+      "original": "wudu-right-foot.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "غسل القدم اليمنى مع ظهور أصابعها والكعب.",
+        "en": "Washing the right foot, including the toes and ankle."
+      },
+      "detail": {
+        "ar": "تفصيل الكعب وأصابع القدم.",
+        "en": "Detail of the ankle and toes."
+      },
+      "focus": {
+        "x": 53,
+        "y": 61,
+        "scale": 1.45
+      },
+      "originalSha256": "dd9a74cce10342f18a188c4bc4bd045b13ee6409be5784ad14893b8165dddd47"
+    },
+    {
+      "id": "prayer-sujud",
+      "prompt": "Edit this generated prostration image for an Islamic educational lesson. Preserve the same man, modest ivory linen tunic, dark teal loose trousers, cap, mat, warm sunlit limestone room and premium stylized-realistic materials. Preserve a natural full-body sujud with knees, palms, forehead/nose and toes contacting mat, elbows and forearms raised off the mat. CHANGE THE CAMERA POSITION: move it WELL BEHIND the person, looking from the FEET toward the BACK OF THE HEAD at a rear three-quarter elevated angle. It must show ONLY the BACK of his capped HEAD and back of neck, and absolutely NO PART of his face, no eye, no eyelid, no closed-eye arc, no eyebrow. The original side view exposes too much face and must not be kept. Do not cover/censor or erase an eye; hide the complete face naturally with this new rear camera angle. All body parts, both feet and hands stay inside frame, natural adult anatomy and loose opaque clothing. Clean composition readable on a small phone, exactly same color grading and lighting, 3:2 landscape single frame, no text or logo. Retain authentic posture detail; this is a review illustration.",
+      "reference": "rejected-sujud-side.png",
+      "original": "prayer-sujud.png",
+      "review": {
+        "noVisibleEyes": true,
+        "modestClothing": true,
+        "visualInspection": "agent",
+        "independentPoseReview": false
+      },
+      "alt": {
+        "ar": "السجود على السجادة، في لقطة جانبية من الخلف.",
+        "en": "Prostrating on the mat, seen from the rear side."
+      },
+      "detail": {
+        "ar": "تفصيل مواضع اليدين والرأس والركبتين؛ اقرأ الشرح كاملًا.",
+        "en": "Closer view of hands, head and knees; read the complete instruction."
+      },
+      "focus": {
+        "x": 54,
+        "y": 70,
+        "scale": 1.35
+      },
+      "originalSha256": "f403efb76ede110271b38983df0ae6bea63cdff6406c946645def2d62e5e4f8a"
+    }
+  ],
+  "referenceSha256": "ffb41470aaea7f61c8c5485538a5681ecc8c9ced4a27640181c73ba9bce78ab7"
+}
