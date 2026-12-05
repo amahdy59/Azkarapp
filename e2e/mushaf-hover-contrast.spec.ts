@@ -55,11 +55,11 @@ async function expectInteractionContrast(page: Page, button: Locator, surface = 
     await page.mouse.move(0, 0);
     await page.mouse.up();
   }
-  await button.focus();
-  // Step backwards first: the final control's forward Tab can leave the page
-  // for browser chrome in Firefox, outside Playwright's page keyboard scope.
+  // Establish keyboard modality, then inspect this exact control. Safari's
+  // native Tab preference can skip buttons; sequential navigation is tested
+  // separately, while these assertions measure every control's focus paint.
   await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
+  await button.focus();
   await expect(button).toBeFocused();
   expect(await button.evaluate((node) => node.matches(":focus-visible"))).toBe(true);
   // Keyboard focus uses its own ring while retaining the resting/selected fill.

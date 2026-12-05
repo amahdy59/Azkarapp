@@ -366,13 +366,6 @@
   border-color: var(--primary);
 }
 @media (forced-colors: active) {
-  .mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button,
-  .mushaf-tablet-turns button {
-    border-color: ButtonText;
-    box-shadow: none;
-  }
-}
-@media (forced-colors: active) {
   .mushaf-keycaps kbd,
   .mushaf-rail-focus,
   .mushaf-chrome-action .mushaf-furniture-pill {
@@ -482,6 +475,27 @@
   inset-block-start: 1px;
 }
 @media (forced-colors: active) {
+  /* Canvas pairs remain legible across native browser palettes; selected
+     controls invert the same pair and retain their non-color state cue. */
+  .mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button,
+  .mushaf-tablet-turns button {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button:is([aria-checked="true"], [data-primary="true"]) {
+    border-color: Highlight;
+    background: CanvasText;
+    color: Canvas;
+  }
+  .mushaf-reader-viewer [data-testid="mushaf-tool-rail"] button:disabled,
+  .mushaf-tablet-turns button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
   .mushaf-reader-viewer :is(.mushaf-chrome-action, .mushaf-rail-cell, .mushaf-tablet-turns button):focus-visible {
     outline-color: Highlight !important;
     box-shadow: none !important;
