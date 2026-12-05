@@ -18,3 +18,12 @@ test("production smoke requires a protected origin and an exact release identity
   expect(() => verifyDeploymentIdentity({ sha, localReview: true }, sha)).toThrow("local review artifact");
   expect(() => verifyDeploymentIdentity({ sha, localReview: true }, sha, { allowLocalReview: true })).not.toThrow();
 });
+
+test("serves root and repository-path artifacts without accepting remote or ambiguous bases", async () => {
+  const { validateArtifactBase } = await import("./production-browser-smoke.mjs");
+  expect(validateArtifactBase()).toBe("/Azkarapp/");
+  expect(validateArtifactBase("/")).toBe("/");
+  expect(validateArtifactBase("/Azkarapp/")).toBe("/Azkarapp/");
+  for (const value of ["https://wa-zaker.com/", "//example.com/", "/../", "/path?value/", "relative/"])
+    expect(() => validateArtifactBase(value)).toThrow(/artifact base/);
+});

@@ -1,6 +1,6 @@
 ## Owner-authorized Masbaha completion and all-worktree release — 2026-12-05
 
-[The coordinated release](phases/CONSOLIDATED_RELEASE_2026_12_05.md) supersedes the publication holds below for the owner's complete pending batch, expressly including every worktree. Masbaha designs now follow global app colours; both global Appearance and quick settings expose the design choice. Only the exact cross-spawn/minimatch age exceptions are approved. Complete local/CI/production verification and the worktree audit remain required; earlier reports retain their original snapshot limits.
+[The coordinated release](phases/CONSOLIDATED_RELEASE_2026_12_05.md) and [implementation/verification report](reports/CONSOLIDATED_RELEASE_2026_12_05_REPORT.md) supersedes the publication holds below for the owner's complete pending batch, expressly including every worktree. Masbaha designs now follow global app colours; both global Appearance and quick settings expose the design choice. Only the exact cross-spawn/minimatch age exceptions are approved. The [primary-site release contract](../PRIMARY_SITE_DEPLOYMENT.md) also closes the discovered Cloudflare automatic-publication bypass. Complete local/CI/production verification and the worktree audit remain required; earlier reports retain their original snapshot limits.
 
 ## Text-only sharing brand and held push preparation — local 2026-12-05
 

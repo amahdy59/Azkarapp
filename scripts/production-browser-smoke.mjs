@@ -5,6 +5,12 @@ import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { chromium, expect } from "@playwright/test";
 
+/** Match the artifact's deployed base: root on Cloudflare, repository path on GitHub Pages. */
+export function validateArtifactBase(value = "/Azkarapp/") {
+  assert(/^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(value), "Use a local absolute artifact base path");
+  return value;
+}
+
 export function validateSmokeTarget(rawUrl, expectedSha) {
   const url = new URL(rawUrl);
   const local = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
@@ -118,12 +124,13 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   let server;
   try {
-    const [, , urlOrDirectory, expectedSha] = process.argv;
+    const [, , urlOrDirectory, expectedSha, artifactBase] = process.argv;
     let baseUrl = urlOrDirectory;
     if (urlOrDirectory && !/^https?:/.test(urlOrDirectory)) {
       const { preview } = await import("vite");
       server = await preview({
-        mode: "github-pages",
+        mode: "production",
+        base: validateArtifactBase(artifactBase),
         build: { outDir: path.resolve(urlOrDirectory) },
         preview: { host: "127.0.0.1", port: 0, strictPort: false },
       });

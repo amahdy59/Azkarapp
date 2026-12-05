@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-security-policy": "frame-ancestors 'none'",
+    "x-frame-options": "DENY",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin"
+  },
+  "frameRefused": true,
+  "messages": [
+    "Framing 'https://wa-zaker.com/' violates the following Content Security Policy directive: \"frame-ancestors 'none'\". The request has been blocked.\n"
+  ]
+}

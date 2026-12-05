@@ -20,3 +20,7 @@ After an explanation of the seven-day package quarantine, the owner explicitly a
 ## Acceptance
 
 No hidden failing gate, stale release note, forced history, weakened assertion, religious-source rewrite or fabricated screenshot. Production identity must match the pushed SHA. Real-device and assistive-technology acceptance remains distinct from browser/build success; successful deployment is not a claim of universal defect freedom.
+
+## Deployed pipeline finding
+
+The primary domain is a separate Cloudflare Pages Git integration that publishes main immediately without waiting for Quality and without SHA metadata. The owner's release-remediation authority covers closing this gap: production Git auto-deploy is disabled, previews remain enabled, and a verified-Quality workflow builds/smokes/stamps/publishes the root artifact and checks the live primary domain. The existing shared candidate verifier and smoke engine are reused; GitHub Pages keeps its repository-path artifact. Both origins must prove the final SHA.
