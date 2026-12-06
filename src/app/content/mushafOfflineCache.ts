@@ -124,7 +124,15 @@ async function validCachedResource(
 ) {
   const response = await cache.match(url);
   if (!response) return false;
-  const validated = await read(response);
+  let validated: ArrayBuffer | null;
+  try {
+    validated = await read(response);
+  } finally {
+    // Validators consume a clone. Cache.match already returns an independent
+    // response; release its unused branch after validation to avoid retaining
+    // streams and MessagePorts across a complete 604-page status scan.
+    await response.body?.cancel().catch(() => undefined);
+  }
   if (validated) return validated.byteLength;
   await cache.delete(url);
   return false;

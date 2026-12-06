@@ -2,7 +2,7 @@ import { runInNewContext } from "node:vm";
 import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compactChunkStrings, compactChunkStringsPlugin } from "./compact-chunk-strings.ts";
+import { compactChunkStrings, compactChunkStringsPlugin, compactMultibyteStrings } from "./compact-chunk-strings.ts";
 
 describe("emitted string compaction", () => {
   it("shares frequent four-character UI values while preserving exact output and rejecting growth", async () => {
@@ -136,4 +136,33 @@ it("minifies generated getters while preserving their values", async () => {
   runInNewContext(result.code, context);
   expect(Array.from(context.result)).toEqual(Array(30).fill("same-label"));
   expect(Buffer.byteLength(result.code)).toBeLessThan(Buffer.byteLength(code));
+});
+
+it("compacts multi-byte UTF-8 Arabic passages on non-entry chunks while preserving exact strings, emojis and import cycles", async () => {
+  const azkarCorpus = readFileSync("src/app/content/inPrayerSupplications.ts", "utf8");
+  const arabicSnippets = [...azkarCorpus.matchAll(/"([^"]*[\u0600-\u06FF]{8,}[^"]*)"/g)]
+    .slice(0, 30)
+    .map((match) => JSON.parse(match[0]))
+    .join(" · ");
+  const passage = `${arabicSnippets} 🌙 السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ وَبَرَكَاتُهُ`;
+  const code = `"use strict";function early(){return ${JSON.stringify(passage)}}const $u0="taken";result=[early(),$u0];`;
+  const compacted = compactMultibyteStrings(code);
+  expect(compacted).toBeDefined();
+  expect(Buffer.byteLength(compacted)).toBeLessThan(Buffer.byteLength(code) - 1000);
+  const originalCtx = { result: null };
+  const compactCtx = { result: null };
+  runInNewContext(`earlyValue=early();${code}`, originalCtx);
+  runInNewContext(`earlyValue=early();${compacted}`, compactCtx);
+  expect(compactCtx.earlyValue).toBe(originalCtx.earlyValue);
+  expect(compactCtx.result).toEqual(originalCtx.result);
+
+  const nonEntry = await compactChunkStringsPlugin().renderChunk.handler(code, { isEntry: false }, {});
+  expect(nonEntry).toBeDefined();
+  expect(Buffer.byteLength(nonEntry.code)).toBeLessThan(Buffer.byteLength(code) - 1000);
+  const pluginCtx = { result: null };
+  runInNewContext(nonEntry.code, pluginCtx);
+  expect(pluginCtx.result).toEqual(originalCtx.result);
+
+  // Entry chunks skip multibyte table decoding so startup remains unchanged.
+  expect(compactChunkStringsPlugin().renderChunk.handler(code, { isEntry: true }, {})).toBeUndefined();
 });

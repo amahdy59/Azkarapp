@@ -50,6 +50,26 @@ afterEach(() => {
 });
 
 describe("mushafOfflineCache", () => {
+  it("releases validation response branches while preserving reusable cached bytes", async () => {
+    const { open } = installCaches();
+    const pages = await open(MUSHAF_CACHE_NAME);
+    const fonts = await open(FONT_CACHE_NAME);
+    await pages.put(getMushafPageUrl(1), new Response(pageBytes));
+    await fonts.put(getQcfFontUrl(1), new Response(fontBytes));
+    const pageResponse = await pages.match(getMushafPageUrl(1));
+    const fontResponse = await fonts.match(getQcfFontUrl(1));
+    vi.stubGlobal("caches", {
+      open: async (name: string) => {
+        const cache = name === MUSHAF_CACHE_NAME ? pages : fonts;
+        return { ...cache, match: async () => (name === MUSHAF_CACHE_NAME ? pageResponse : fontResponse) };
+      },
+    });
+    await expect(getMushafDownloadStatus()).resolves.toMatchObject({ downloadedPages: 1, downloadedFonts: 1 });
+    expect(pageResponse!.bodyUsed).toBe(true);
+    expect(fontResponse!.bodyUsed).toBe(true);
+    expect(await (await pages.match(getMushafPageUrl(1)))!.text()).toBe(pageBytes);
+    expect(new Uint8Array(await (await fonts.match(getQcfFontUrl(1)))!.arrayBuffer())).toEqual(fontBytes);
+  });
   it("models consumed cache writes and independent, repeatable cache reads", async () => {
     const { open } = installCaches();
     const cache = await open(MUSHAF_CACHE_NAME);

@@ -4,14 +4,49 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { Buffer } from "node:buffer";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { privateR2 } from "./private-r2.mjs";
-import { authenticatedReader, readJson } from "./verify-content-sync.mjs";
+import { authenticatedReader, readBytes, readJson } from "./verify-content-sync.mjs";
 import { syncContent } from "./sync-engine.mjs";
 import { projectSyncedPages } from "./project-synced-pages.mjs";
 import { signManifest } from "./sign-manifest.mjs";
 import { FULL_OUT } from "./confirm-edition.mjs";
 import trust from "../../docs/external-sources/QF_V4_FONT_METADATA_2026_12_04.json" with { type: "json" };
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const MAX_STATE_BYTES = 120000000;
+/** Private transport only. Preserve every source row while bounding recovery. */
+export function encodePrivateState(state) {
+  const bytes = Buffer.from(JSON.stringify(state));
+  if (bytes.length > MAX_STATE_BYTES) throw Error("QF_STATE_OVERSIZED");
+  return JSON.stringify({
+    encoding: "gzip-base64-v1",
+    bytes: bytes.length,
+    sha256: sha(bytes),
+    data: gzipSync(bytes).toString("base64"),
+  });
+}
+export function decodePrivateState(value) {
+  if (value?.encoding === undefined) return value;
+  if (
+    value.encoding !== "gzip-base64-v1" ||
+    !Number.isSafeInteger(value.bytes) ||
+    value.bytes < 1 ||
+    value.bytes > MAX_STATE_BYTES ||
+    !/^[a-f0-9]{64}$/.test(value.sha256) ||
+    typeof value.data !== "string" ||
+    value.data.length > MAX_STATE_BYTES
+  )
+    throw Error("QF_STATE_ENCODING_INVALID");
+  try {
+    const compressed = Buffer.from(value.data, "base64");
+    if (compressed.toString("base64") !== value.data) throw Error("Invalid private state");
+    const bytes = gunzipSync(compressed, { maxOutputLength: value.bytes });
+    if (bytes.length !== value.bytes || sha(bytes) !== value.sha256) throw Error("Invalid private state");
+    return JSON.parse(bytes.toString("utf8"));
+  } catch {
+    throw Error("QF_STATE_ENCODING_INVALID");
+  }
+}
 export async function prepareMaintainedCopy(read, previous, metadata, env) {
   if (metadata.length !== trust.bytes || sha(metadata) !== trust.sha256) throw Error("QF_FONT_METADATA_UNTRUSTED");
   let result;
@@ -90,7 +125,21 @@ export async function commitMaintainedCopy(copy, storage) {
       );
   }
   await storage("PUT", "quran-v4/private-cleanup.json", "[]");
-  await storage("PUT", "quran-v4/private-state.json", JSON.stringify(copy.state));
+  const checkpoint = encodePrivateState(copy.state);
+  try {
+    await storage("PUT", "quran-v4/private-state.json", checkpoint);
+  } catch (error) {
+    if (error.message !== "QF_PRIVATE_TRANSPORT_FAILED") throw error;
+    // A response can be lost after R2 commits a large request. Accept only an
+    // exact bounded readback; a previous checkpoint never proves this write.
+    try {
+      const response = await storage("GET", "quran-v4/private-state.json");
+      if (response && (await readBytes(response, MAX_STATE_BYTES)).equals(Buffer.from(checkpoint))) return;
+    } catch {
+      // Retain the original sanitized transfer failure when readback fails.
+    }
+    throw error;
+  }
 }
 async function main() {
   const publish = process.argv.includes("--publish-private");
@@ -102,11 +151,11 @@ async function main() {
       storage("GET", "quran-v4/private-state.json"),
       storage("GET", "quran-v4/private-font-metadata.json"),
     ]);
-    previous = state ? await readJson(state, 120000000) : undefined;
+    previous = state ? decodePrivateState(await readJson(state, MAX_STATE_BYTES)) : undefined;
     if (!meta) throw Error("QF_FONT_METADATA_NOT_PROVISIONED");
-    const value = await readJson(meta, trust.bytes);
-    // Metadata is canonical JSON plus a single newline, exactly as verified.
-    metadata = Buffer.from(JSON.stringify(value) + "\n");
+    // Hash the original reviewed bytes. JSON parse/stringify can round numbers
+    // and must not transform a checksum-bound metadata object before verification.
+    metadata = await readBytes(meta, trust.bytes);
   } else {
     previous = JSON.parse(await readFile(path.join(FULL_OUT, "private-sync/state.json"), "utf8"));
     metadata = await readFile(path.join(FULL_OUT, "private-font-metadata.json"));

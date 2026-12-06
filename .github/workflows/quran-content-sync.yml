@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    # Provision and enable only after owner publication approval. Default is off.
-    if: vars.QF_CONTENT_SYNC_ENABLED == 'true'
+    # An authorized manual run proves provisioning before enabling the schedule.
+    if: github.event_name == 'workflow_dispatch' || vars.QF_CONTENT_SYNC_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

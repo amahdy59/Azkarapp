@@ -38,7 +38,7 @@ export function validateSnapshot(value, group, id) {
     throw Error("QF_SNAPSHOT_INVALID");
   return value;
 }
-export async function readJson(response, limit) {
+export async function readBytes(response, limit) {
   if (!response.ok) throw Error(`QF_HTTP_${response.status}`);
   if (Number(response.headers.get("content-length")) > limit) {
     await response.body?.cancel();
@@ -51,8 +51,12 @@ export async function readJson(response, limit) {
     if (size > limit) throw Error("QF_RESPONSE_OVERSIZED");
     chunks.push(Buffer.from(chunk));
   }
+  return Buffer.concat(chunks);
+}
+export async function readJson(response, limit) {
+  const bytes = await readBytes(response, limit);
   try {
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    return JSON.parse(bytes.toString("utf8"));
   } catch {
     throw Error("QF_JSON_INVALID");
   }

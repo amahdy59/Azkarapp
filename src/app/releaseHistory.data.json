@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-06",
+    "ar": [
+      "قراءة صفحات المصحف بألوان التجويد من إعدادات القراءة.",
+      "حفظ صفحات التجويد المختارة للقراءة دون اتصال، وإزالتها عند الحاجة.",
+      "استمرار القراءة المعتادة عند تعذّر تحميل صفحات التجويد، مع تحديث النسخة المتاحة تلقائيًا."
+    ],
+    "en": [
+      "Read Quran pages with Tajweed colours from reading settings.",
+      "Save selected Tajweed pages for offline reading and remove them when needed.",
+      "Keep standard reading available when Tajweed pages cannot load, with automatic updates to the available edition."
+    ]
+  },
+  {
     "release": "2026-12-05.6",
     "ar": [
       "ثلاثة تصاميم للمسبحة بألوان التطبيق، مع حفظ العدّ.",

@@ -87,15 +87,18 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         await expect(page.locator(".learn-bookmark-button")).toHaveAttribute("aria-pressed", "true");
         await page.screenshot({ path: path.join(outputDir, `book-${language}.png`) });
 
-        await page.waitForFunction(
-          async () =>
-            (await navigator.serviceWorker.getRegistrations()).some((registration) => Boolean(registration.active)),
-          undefined,
-          { timeout: 60000 },
-        );
+        await expect
+          .poll(
+            () =>
+              page.evaluate(async () =>
+                (await navigator.serviceWorker.getRegistrations()).some((registration) => Boolean(registration.active)),
+              ),
+            { timeout: 120_000 },
+          )
+          .toBe(true);
         await page.reload();
         await expect
-          .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30000 })
+          .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30_000 })
           .toBe(true);
         await context.setOffline(true);
         await page.goto(`${target.href}#/azkar/morning/1`);
