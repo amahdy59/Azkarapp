@@ -26,6 +26,7 @@ test("browser execution starts independently but the release requires every gate
 
 test("shards use a verified shared build and preserve original failure traces without passing captures", () => {
   expect(quality).toContain("run: node scripts/prepare-browser-build.mjs");
+  expect(quality).toMatch(/name: browser-build\s+path: output\/browser-build\/\s+include-hidden-files: true/);
   expect(quality).toContain("E2E_PREBUILT_DIR: output/browser-build");
   expect(quality).toContain("test-results/**/error-context.md");
   expect(quality).toContain("test-results/**/test-failed-*.png");

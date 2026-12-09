@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.view.View;
 import android.widget.RemoteViews;
+import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
 import com.capacitorjs.plugins.localnotifications.LocalNotification;
 import com.capacitorjs.plugins.localnotifications.LocalNotificationManager;
@@ -95,6 +96,7 @@ final class ReminderNotifications {
         return "default";
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private static void ensureChannel(Context context, NotificationManager manager, String id, String audio, String language, int leadMinutes) {
         if (manager.getNotificationChannel(id) != null) return;
         String name = "default".equals(id) ? context.getString(R.string.app_name)
