@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://verses.quran.foundation/**", (route) => route.abort());
   await page.route("**/fonts/qcf-v2/**", (route) => route.abort());
   await page.addInitScript(() => {
+    if (window.localStorage.getItem("azkarapp.state.v1")) return;
     window.localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
     window.localStorage.setItem(
       "azkarapp.state.v1",
@@ -44,7 +45,7 @@ test("aligns the reading cards and makes plan editing visible", async ({ page })
   await page.setViewportSize({ width: 320, height: 700 });
   await expect(edit).toBeVisible();
   await edit.click();
-  await expect(page.getByRole("combobox", { name: "خطة القراءة", exact: true })).toBeVisible();
+  await expect(page.getByRole("radiogroup", { name: "خطة القراءة", exact: true })).toBeVisible();
 });
 
 test("keeps progress in the Wird overview and turns one semantic page by swipe, key, or button", async ({ page }) => {
@@ -162,7 +163,7 @@ test("keeps progress in the Wird overview and turns one semantic page by swipe, 
 
   // QCF draws private-use glyphs, so ayah actions must expose the canonical
   // Unicode text rather than relying on selection-copy from the paper.
-  await page.getByRole("button", { name: "فتح إجراءات الآية ٢٥٥" }).click({ button: "right" });
+  await page.locator('button[data-ayah-key="2:255"]').click({ button: "right" });
   const ayahSheet = page.getByTestId("ayah-interaction-sheet");
   await expect(ayahSheet).toBeVisible();
   if ((await page.viewportSize())!.width < 768) {
@@ -231,47 +232,21 @@ test("offers clear RTL reading choices and free reading without progress trackin
     .getByRole("radiogroup", { name: "مظهر التطبيق", exact: true })
     .getByRole("radio", { name: "زجاجي", exact: true })
     .click();
-  await page.getByTestId("nav-quran").click();
-  await page.getByRole("button", { name: "تعديل" }).click();
+  await page.goto("/#/quran-wird");
+  await page.getByTestId("wird-edit-plan").click();
 
-  const planSelect = page.getByRole("combobox", { name: "خطة القراءة", exact: true });
-  await expect(page.getByRole("radio")).toHaveCount(0);
-  await expect(page.getByRole("combobox")).toHaveCount(1);
-  await expect(planSelect).toContainText("صفحات كل يوم");
-  expect((await planSelect.boundingBox())!.height).toBeGreaterThanOrEqual(48);
-  await planSelect.click();
-  const options = page.getByRole("option");
-  await expect(options).toHaveCount(4);
-  const optionState = await options.evaluateAll((elements) =>
-    elements.map((option) => {
-      const styles = getComputedStyle(option);
-      return {
-        direction: styles.direction,
-        textAlign:
-          getComputedStyle(option.querySelector("span")!).textAlign === "start"
-            ? styles.direction === "rtl"
-              ? "right"
-              : "left"
-            : getComputedStyle(option.querySelector("span")!).textAlign,
-        minHeight: option.getBoundingClientRect().height,
-        backgroundColor: styles.backgroundColor,
-        selected: option.getAttribute("aria-selected"),
-        check: option.querySelectorAll("svg").length,
-      };
-    }),
-  );
-  expect(
-    optionState.every(
-      ({ direction, textAlign, minHeight }) => direction === "rtl" && textAlign === "right" && minHeight >= 44,
-    ),
-    JSON.stringify(optionState),
-  ).toBe(true);
-  expect(optionState[0]?.selected).toBe("true");
-  expect(optionState[0]?.check).toBe(1);
-  expect(optionState[1]?.check).toBe(0);
-  expect(optionState[0]?.backgroundColor).not.toBe(optionState[1]?.backgroundColor);
-  await page.keyboard.press("Escape");
-  await expect(planSelect).toBeFocused();
+  const choices = page.getByRole("radiogroup", { name: "خطة القراءة", exact: true });
+  const radios = choices.getByRole("radio");
+  await expect(radios).toHaveCount(4);
+  await expect(choices.getByRole("radio", { name: "صفحات كل يوم", exact: true })).toBeChecked();
+  for (const radio of await radios.all()) {
+    await expect(radio).toBeVisible();
+    expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(radio).toHaveCSS("direction", "rtl");
+  }
+  await chooseWirdOption(page, "ar", "plan", "free");
+  await page.keyboard.press("ArrowLeft");
+  await expect(choices.getByRole("radio", { name: "صفحات كل يوم", exact: true })).toBeChecked();
 
   const accessibility = await new AxeBuilder({ page })
     .include('[data-testid="quran-wird-content"]')
@@ -291,7 +266,7 @@ test("offers clear RTL reading choices and free reading without progress trackin
   await page.getByRole("button", { name: "تعديل" }).click();
   await chooseWirdOption(page, "ar", "plan", "free");
   await expect(page.getByText(/سيُحفظ موضعك/)).toBeVisible();
-  await page.getByRole("button", { name: "حفظ الخطة" }).click();
+  await page.getByRole("button", { name: "قراءة حرة", exact: true }).click();
   await expect(page.getByText("القراءة الحرة مفعّلة")).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   await expect(page.getByRole("region", { name: "هذا الأسبوع" })).toHaveCount(0);
@@ -354,6 +329,13 @@ test("fits a two-page desktop spread with a focused rail and returns to one page
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 720 });
+  // Auto keeps a single page at this aspect ratio. Exercise the explicit
+  // spread preference, including its portrait fit protection.
+  await page.addInitScript(() => {
+    const state = JSON.parse(localStorage.getItem("azkarapp.state.v1") ?? "{}");
+    localStorage.setItem("azkarapp.state.v1", JSON.stringify({ ...state, mushafLayout: "spread" }));
+  });
+  await page.reload();
   await page.getByRole("button", { name: "متابعة القراءة" }).click();
 
   const article = page.locator("article[data-mushaf-chrome-mode='rail']");
@@ -452,9 +434,9 @@ test("fits a two-page desktop spread with a focused rail and returns to one page
   expect(desktopGeometry.paperScrollHeight).toBeLessThanOrEqual(desktopGeometry.paperClientHeight);
 
   await page.getByTestId("mushaf-rail-index").click();
-  await page.getByRole("tab", { name: "صفحة" }).click();
+  await page.getByRole("tab", { name: "انتقال", exact: true }).click();
   await page.getByLabel("أدخل رقم الصفحة (١-٦٠٤)").fill("21");
-  await page.getByRole("button", { name: "انتقال" }).click();
+  await page.getByRole("button", { name: "انتقال إلى الصفحة المدخلة", exact: true }).click();
   await expect(page.getByRole("article", { name: /٢١/ })).toBeVisible();
 
   const meanings = page.getByRole("switch", { name: "معاني الكلمات" });

@@ -85,6 +85,16 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 2
+      - name: Download uploaded browser build for verification
+        uses: actions/download-artifact@v8
+        with:
+          name: browser-build
+          path: output/browser-upload-check
+      - name: Verify uploaded browser build before scheduling shards
+        run: node scripts/verify-browser-upload.mjs output/browser-upload-check
+        env:
+          VITE_AUDIO_BASE_URL: ${{ vars.VITE_AUDIO_BASE_URL }}
+          VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
   browser:
     needs: prepare-browser

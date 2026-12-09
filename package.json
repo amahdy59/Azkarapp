@@ -35,6 +35,7 @@
     "test:run": "vitest run",
     "budget": "node scripts/check-bundle-budget.mjs",
     "check:release-notes": "node scripts/check-release-notes.mjs",
+    "review:staged-assets": "node scripts/report-staged-assets.mjs",
     "archive:release-notes": "node scripts/archive-release-notes.mjs",
     "typecheck": "tsc --noEmit",
     "pack:home-reminders": "node scripts/pack-home-reminder-readings.mjs",
