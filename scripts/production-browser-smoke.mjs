@@ -26,6 +26,12 @@ export function verifyDeploymentIdentity(metadata, expectedSha, { allowLocalRevi
   assert(!metadata.localReview || allowLocalReview, "A local review artifact cannot identify a production release");
 }
 
+// An active worker can still be activating. Reload only once the worker for
+// this document is ready to control the next navigation.
+export async function hasActivatedWorker(container = navigator.serviceWorker) {
+  return (await container.getRegistration())?.active?.state === "activated";
+}
+
 /** Fresh disposable guest contexts; never writes an account or production API. */
 export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }) {
   const target = validateSmokeTarget(baseUrl, expectedSha);
@@ -87,15 +93,7 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         await expect(page.locator(".learn-bookmark-button")).toHaveAttribute("aria-pressed", "true");
         await page.screenshot({ path: path.join(outputDir, `book-${language}.png`) });
 
-        await expect
-          .poll(
-            () =>
-              page.evaluate(async () =>
-                (await navigator.serviceWorker.getRegistrations()).some((registration) => Boolean(registration.active)),
-              ),
-            { timeout: 120_000 },
-          )
-          .toBe(true);
+        await expect.poll(() => page.evaluate(hasActivatedWorker), { timeout: 120_000 }).toBe(true);
         await page.reload();
         await expect
           .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30_000 })

@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import { validateSmokeTarget, verifyDeploymentIdentity } from "./production-browser-smoke.mjs";
+import { hasActivatedWorker, validateSmokeTarget, verifyDeploymentIdentity } from "./production-browser-smoke.mjs";
+
+test("waits for the current document's worker to finish activation before reloading", async () => {
+  for (const state of [undefined, "installing", "activating", "activated", "redundant"]) {
+    const getRegistration = async () => (state ? { active: { state } } : undefined);
+    expect(await hasActivatedWorker({ getRegistration })).toBe(state === "activated");
+  }
+});
 
 const sha = "a".repeat(40);
 test("production smoke requires a protected origin and an exact release identity", () => {
