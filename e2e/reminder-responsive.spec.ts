@@ -78,7 +78,7 @@ for (const language of ["ar", "en"] as const) {
       await meaning.locator("summary").focus();
       await page.keyboard.press("Enter");
       await expect(meaning).toHaveAttribute("open");
-      await expect(meaning.locator("p")).not.toBeEmpty();
+      await expect(meaning.locator("p").first()).not.toBeEmpty();
       await card.getByTestId("daily-evidence-refresh").click();
       await expect(card).not.toHaveAttribute("data-evidence-id", identity!);
     });

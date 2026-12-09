@@ -188,3 +188,44 @@ it("keeps the last devotional location while reviewing endnotes", async () => {
   view.unmount();
   expect(JSON.parse(localStorage.getItem("azkar.learning.v1")!)[resource.id].position.unitId).toBe("p-1");
 });
+
+it("keeps source-unit identity stable in paged mode while saving the exact reading page hint", async () => {
+  const changed = vi.fn();
+  const sha = "a".repeat(64);
+  function PagedReader() {
+    const ref = useRef<HTMLDivElement>(null);
+    const active = useLearningFlowPosition(resource, "p-2", ref, noop, changed, false, {
+      key: "p-1",
+      readingPage: "p-1",
+      packSha256: sha,
+    });
+    return (
+      <div ref={ref} data-testid="paged-region" data-active={active}>
+        <article data-learning-unit="p-1" data-source-units="p-1,p-2">
+          <div className="learn-panel">
+            <p className="learn-text">First unit</p>
+          </div>
+        </article>
+        <article data-learning-unit="p-2" data-source-units="p-1,p-2">
+          <div className="learn-panel">
+            <p className="learn-text">Second unit on same reading page</p>
+          </div>
+        </article>
+      </div>
+    );
+  }
+  const view = render(<PagedReader />);
+  const region = view.getByTestId("paged-region");
+  geometry(region);
+  await settle();
+  region.scrollTop = 250;
+  fireEvent.scroll(region);
+  await settle();
+  expect(changed).not.toHaveBeenCalled();
+  view.unmount();
+  expect(JSON.parse(localStorage.getItem("azkar.learning.v1")!)[resource.id].position).toMatchObject({
+    unitId: "p-2",
+    readingPage: "p-1",
+    packSha256: sha,
+  });
+});

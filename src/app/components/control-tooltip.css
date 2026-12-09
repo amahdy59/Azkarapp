@@ -1,0 +1,32 @@
+.control-tooltip {
+  z-index: 130;
+  inline-size: max-content;
+  max-inline-size: min(20rem, var(--radix-popover-content-available-width));
+  max-block-size: var(--radix-popover-content-available-height);
+  overflow: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--border-control);
+  border-radius: 12px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-overlay);
+}
+
+/* Local reading help must retain its paper/ink pair across the portal, including Glass. */
+html [data-dropdown-surface].control-tooltip[data-reading-palette][role="tooltip"] {
+  background: var(--popover) !important;
+  color: var(--popover-foreground);
+  border-color: var(--border-control);
+  backdrop-filter: none;
+}
+@media (forced-colors: active) {
+  html [data-dropdown-surface].control-tooltip[data-reading-palette][role="tooltip"] {
+    background: Canvas !important;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+}

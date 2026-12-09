@@ -23,8 +23,6 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    outputs:
-      browser_matrix: ${{ steps.partitions.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
       - name: Setup and Test
@@ -34,6 +32,30 @@ jobs:
           vite-audio-base-url: ${{ vars.VITE_AUDIO_BASE_URL }}
           vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
 
+      - name: Verify GitHub Pages build
+        run: pnpm build:pages
+        env:
+          VITE_AUDIO_BASE_URL: ${{ vars.VITE_AUDIO_BASE_URL }}
+          VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
+
+      - name: Audit production dependencies
+        run: pnpm audit:prod
+
+  prepare-browser:
+    # Browser execution need not wait for coverage, hosted audio or Android.
+    # Publication still requires every independent gate in verify.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      browser_matrix: ${{ steps.partitions.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile && pnpm verify:toolchain
       - name: Prove every browser test belongs to exactly one shard
         run: pnpm test:e2e:inventory
       - name: Preserve the complete required inventory
@@ -50,23 +72,28 @@ jobs:
         run: |
           node --input-type=module -e "import { BROWSER_PARTITIONS } from './scripts/browser-partitions.mjs'; console.log('matrix=' + JSON.stringify({include:BROWSER_PARTITIONS}));" >> "$GITHUB_OUTPUT"
 
-      - name: Verify GitHub Pages build
-        run: pnpm build:pages
+      - name: Build one immutable browser fixture
+        run: node scripts/prepare-browser-build.mjs
         env:
           VITE_AUDIO_BASE_URL: ${{ vars.VITE_AUDIO_BASE_URL }}
-
-      - name: Audit production dependencies
-        run: pnpm audit:prod
+          VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
+      - name: Preserve exact-commit browser build
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-build
+          path: output/browser-build/
+          if-no-files-found: error
+          retention-days: 2
 
   browser:
-    needs: checks
+    needs: prepare-browser
     runs-on: ubuntu-latest
     # Ubuntu's mirror took 52 minutes to install the WebKit runtime in run 42193494627.
     timeout-minutes: 105
     strategy:
       # Diagnose every shard even when another fails; never drop coverage.
       fail-fast: false
-      matrix: ${{ fromJSON(needs.checks.outputs.browser_matrix) }}
+      matrix: ${{ fromJSON(needs.prepare-browser.outputs.browser_matrix) }}
     steps:
       - uses: actions/checkout@v7
       - name: Download the verified duration-balanced schedule
@@ -74,6 +101,11 @@ jobs:
         with:
           name: browser-inventory
           path: output
+      - name: Download exact-commit browser build
+        uses: actions/download-artifact@v8
+        with:
+          name: browser-build
+          path: output/browser-build
       - name: Setup and test complete browser shard
         uses: ./.github/actions/setup-and-test
         with:
@@ -82,6 +114,12 @@ jobs:
           browser-projects: ${{ matrix.projects }}
           vite-audio-base-url: ${{ vars.VITE_AUDIO_BASE_URL }}
           vite-tajweed-pages-enabled: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
+        env:
+          E2E_PREBUILT_DIR: output/browser-build
+
+      - name: Summarize browser attempts and failures
+        if: always()
+        run: pnpm test:timings
 
       - name: Preserve mergeable browser report
         if: always()
@@ -91,14 +129,18 @@ jobs:
           path: blob-report/
           if-no-files-found: error
           retention-days: 7
+          compression-level: 0
 
       - name: Preserve browser failure evidence
-        # A successful retry must not discard the failed attempt's trace.
+        # First-failure and retry traces live in the mergeable blob artifact.
+        # Do not upload gigabytes of unrelated passing review captures.
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: browser-failure-evidence-${{ matrix.name }}
-          path: test-results/
+          path: |
+            test-results/**/error-context.md
+            test-results/**/test-failed-*.png
           if-no-files-found: ignore
           retention-days: 7
 
@@ -146,7 +188,7 @@ jobs:
     # Preserve the release gate's identity. A missing/failed/cancelled shard
     # must fail this job even if its partial merged report looks successful.
     if: always() && !cancelled()
-    needs: [checks, browser, android]
+    needs: [checks, prepare-browser, browser, android]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -179,15 +221,18 @@ jobs:
       - name: Report browser timings and failures
         run: pnpm test:timings
       - name: Require the merged results to cover every test exactly once
+        if: ${{ !cancelled() }}
         run: node scripts/verify-browser-shards.mjs browser-inventory/browser-inventory/0.json output/e2e-results.json
       - name: Require all quality and browser jobs to succeed
         if: always()
         env:
           CHECKS_RESULT: ${{ needs.checks.result }}
+          PREPARE_RESULT: ${{ needs.prepare-browser.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           ANDROID_RESULT: ${{ needs.android.result }}
         run: |
           test "$CHECKS_RESULT" = success
+          test "$PREPARE_RESULT" = success
           test "$BROWSER_RESULT" = success
           test "$ANDROID_RESULT" = success
       - name: Preserve complete browser timings

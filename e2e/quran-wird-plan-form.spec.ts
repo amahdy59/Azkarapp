@@ -38,33 +38,32 @@ for (const language of ["ar", "en"] as const) {
       const edit = page.getByRole("button", { name: t(language, "mushaf.editPlan"), exact: true });
       await edit.click();
       const form = page.getByRole("form", { name: t(language, "mushaf.readingPlanLabel") });
-      const plan = form.getByRole("combobox", { name: t(language, "mushaf.readingPlanLabel"), exact: true });
-      await expect(plan).toBeFocused();
-      await expect(form.getByRole("combobox")).toHaveCount(1);
+      const plan = form.getByRole("radiogroup", { name: t(language, "mushaf.readingPlanLabel"), exact: true });
+      const daily = plan.getByRole("radio", { name: t(language, "mushaf.planPagesPerDay"), exact: true });
+      await expect(daily).toBeFocused();
+      await expect(form.getByRole("combobox")).toHaveCount(0);
+      await expect(plan.getByRole("radio")).toHaveCount(4);
       for (const width of [320, 390, 834, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         await form.scrollIntoViewIfNeeded();
         const box = (await form.boundingBox())!;
         const control = (await plan.boundingBox())!;
         expect(Math.abs(control.width - box.width)).toBeLessThanOrEqual(1);
-        expect(control.height).toBeGreaterThanOrEqual(48);
-        expect(box.height).toBeLessThanOrEqual(390);
+        for (const radio of await plan.getByRole("radio").all()) {
+          expect((await radio.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+        }
+        expect(box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
         expect(await form.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
         await page.screenshot({ path: testInfo.outputPath(`wird-plan-${language}-${width}.png`) });
       }
-      await plan.focus();
-      await page.keyboard.press("Enter");
-      await expect(page.getByRole("option")).toHaveCount(4);
-      await expect(
-        page.getByRole("option", { name: t(language, "mushaf.planPagesPerDay"), exact: true }),
-      ).toBeFocused();
+      await daily.focus();
       await page.keyboard.press("ArrowDown");
       await expect(
-        page.getByRole("option", { name: t(language, "mushaf.planRepeatChoice"), exact: true }),
+        plan.getByRole("radio", { name: t(language, "mushaf.planRepeatChoice"), exact: true }),
       ).toBeFocused();
-      await page.keyboard.press("Enter");
-      await expect(plan).toHaveText(t(language, "mushaf.planRepeatChoice"));
-      await expect(plan).toBeFocused();
+      await expect(
+        plan.getByRole("radio", { name: t(language, "mushaf.planRepeatChoice"), exact: true }),
+      ).toBeChecked();
       await expect(form.getByRole("spinbutton")).toHaveCount(0);
       await page.setViewportSize({ width: 320, height: 700 });
       await page.evaluate(() => {
@@ -108,7 +107,26 @@ for (const language of ["ar", "en"] as const) {
       await expect(form).toHaveCount(0);
       await expect(edit).toBeFocused();
       await edit.click();
-      await expect(plan).toContainText(t(language, "mushaf.planPagesPerDay"));
+      await expect(daily).toBeChecked();
+    });
+
+    test(`Mushaf navigation and Home open the saved page directly in ${language} @cross-browser`, async ({ page }) => {
+      await page.goto("/#/home");
+      const nav = page.getByTestId("nav-quran");
+      await expect(nav).toHaveAttribute("href", "#/quran");
+      await nav.click();
+      await expect(page.locator('.mushaf-reader-viewer [data-mushaf-page="42"]').first()).toBeVisible();
+      await expect(page.getByTestId("quran-wird-content")).toHaveCount(0);
+      await page.goBack();
+      await expect(page).toHaveURL(/#\/home$/);
+      await page
+        .getByTestId("wird-category-card")
+        .filter({ hasText: t(language, "mushaf.wirdTitle") })
+        .click();
+      await expect(page.locator('.mushaf-reader-viewer [data-mushaf-page="42"]').first()).toBeVisible();
+      await expect(page.getByTestId("quran-wird-content")).toHaveCount(0);
+      await page.reload();
+      await expect(page.locator('.mushaf-reader-viewer [data-mushaf-page="42"]').first()).toBeVisible();
     });
 
     test(`all six saved wird kinds survive the compact form and reload in ${language} @cross-browser`, async ({
@@ -146,7 +164,12 @@ for (const language of ["ar", "en"] as const) {
           await pages.fill("8");
           await pages.press("Enter");
         } else {
-          await form.getByRole("button", { name: t(language, "mushaf.savePlan"), exact: true }).click();
+          await form
+            .getByRole("button", {
+              name: t(language, kind === "free" ? "mushaf.planFreeReading" : "mushaf.savePlan"),
+              exact: true,
+            })
+            .click();
         }
         await expect
           .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).quranWirdPlan.kind))

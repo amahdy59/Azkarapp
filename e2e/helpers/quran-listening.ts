@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { getAzkarForMode } from "../../src/app/content/azkar";
 import { t } from "../../src/app/i18n";
 import { readFileSync } from "node:fs";
@@ -37,17 +37,25 @@ export async function openListeningPage(
   page: Page,
   item: ListeningCase,
   language: "en" | "ar",
-  appearance: { themeMode?: "light" | "midnight"; appMaterial?: "glass" | "solid"; reduceMotion?: boolean } = {},
+  appearance: {
+    themeMode?: "light" | "midnight";
+    appMaterial?: "glass" | "solid";
+    reduceMotion?: boolean;
+    mushafTheme?: "light" | "dark" | "midnight" | "oled" | "follow-app";
+  } = {},
+  viewport = { width: 390, height: 844 },
 ) {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize(viewport);
   await page.route("https://verses.quran.foundation/fonts/**", (route) => route.abort());
   await page.addInitScript(
     ({ language, appearance }) => {
+      const { mushafTheme, ...settings } = appearance;
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
       localStorage.setItem(
         "azkarapp.state.v1",
         JSON.stringify({
-          settings: { language, routineMode: "complete", reduceMotion: true, ...appearance },
+          settings: { language, routineMode: "complete", reduceMotion: true, ...settings },
+          ...(mushafTheme ? { mushafTheme } : {}),
           routineMode: "complete",
           profile: { isGuest: true },
           khatmahPage: 42,
@@ -99,9 +107,10 @@ export async function openListeningPage(
   );
   const index =
     item.id === "friday-kahf" ? 0 : getAzkarForMode(item.category, "complete").findIndex((zikr) => zikr.id === item.id);
-  await page.goto(`/#/azkar/${item.route}/${index + 1}`);
+  await page.goto(`./#/azkar/${item.route}/${index + 1}`);
   await page.getByRole("button", { name: t(language, "reader.listenToSurah"), exact: true }).click();
   const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
   await player.getByTestId("reader-audio-expand").click();
+  await expect(player).toHaveAttribute("data-variant", "expanded");
   return player;
 }

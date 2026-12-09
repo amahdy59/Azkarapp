@@ -1,9 +1,9 @@
 import { memo, useEffect, useLayoutEffect, useRef } from "react";
-import type { TextSizeOption } from "../types";
+import type { AppLanguage, TextSizeOption } from "../types";
 import type { QuranTranslationVerse } from "../content/quranTranslation";
 import "./quran-listening-translation.css";
 
-const FONT_SIZES: Record<TextSizeOption, string> = {
+export const TRANSLATION_FONT_SIZES: Record<TextSizeOption, string> = {
   small: "1.125rem",
   medium: "1.25rem",
   large: "1.5rem",
@@ -20,6 +20,9 @@ export const QuranTranslationText = memo(function QuranTranslationText({
   label,
   className = "",
   onManualBrowse,
+  onSelectVerse,
+  referenceLabel,
+  language = "en",
 }: {
   verses: readonly QuranTranslationVerse[];
   activeVerseKey: string | null;
@@ -30,8 +33,13 @@ export const QuranTranslationText = memo(function QuranTranslationText({
   label: string;
   className?: string;
   onManualBrowse?: () => void;
+  onSelectVerse?: (key: string) => void;
+  referenceLabel?: (key: string) => string;
+  language?: AppLanguage;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
+  const selectable = Boolean(onSelectVerse);
+  const lastStudyReveal = useRef<string | null>(null);
   // Bind before the asynchronously loaded region becomes available to keyboard readers.
   useLayoutEffect(() => {
     const region = viewport.current;
@@ -44,6 +52,21 @@ export const QuranTranslationText = memo(function QuranTranslationText({
   useEffect(() => {
     if (viewport.current) viewport.current.scrollTop = 0;
   }, [pageNumber]);
+  // An explicit study selection reveals its verse once. Manual scrolling is
+  // subsequently left alone; playback following uses the separate observer below.
+  useEffect(() => {
+    if (!selectable || !activeVerseKey) return;
+    const identity = `${pageNumber}:${activeVerseKey}`;
+    if (lastStudyReveal.current === identity) return;
+    const region = viewport.current;
+    const active = region?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!region || !active) return;
+    lastStudyReveal.current = identity;
+    if (follow) return;
+    const bounds = active.getBoundingClientRect();
+    const view = region.getBoundingClientRect();
+    if (bounds.top < view.top || bounds.bottom > view.bottom) region.scrollTop += bounds.top - view.top;
+  }, [activeVerseKey, follow, pageNumber, selectable, verses]);
   useEffect(() => {
     const region = viewport.current;
     const active = region?.querySelector<HTMLElement>('[aria-current="true"]');
@@ -68,10 +91,10 @@ export const QuranTranslationText = memo(function QuranTranslationText({
       role="region"
       aria-label={label}
       dir="ltr"
-      lang="en"
+      lang={language}
       data-translation-variant={variant}
       className={`quran-meaning-text ${className} focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring`}
-      style={{ fontSize: FONT_SIZES[textSize] }}
+      style={{ fontSize: TRANSLATION_FONT_SIZES[textSize] }}
       onWheel={onManualBrowse}
       onTouchMove={onManualBrowse}
       onPointerDown={onManualBrowse}
@@ -82,8 +105,24 @@ export const QuranTranslationText = memo(function QuranTranslationText({
           data-translation-verse={verse.verseKey}
           aria-current={activeVerseKey === verse.verseKey ? "true" : undefined}
         >
-          <span className="audio-translation-marker">{verse.marker}</span>
-          <span className="quran-meaning-verse-text min-w-0">{verse.text}</span>
+          {onSelectVerse ? (
+            <button
+              type="button"
+              className="tafsir-page-reference"
+              aria-label={referenceLabel?.(verse.verseKey) ?? verse.verseKey}
+              aria-pressed={activeVerseKey === verse.verseKey}
+              onClick={() => onSelectVerse(verse.verseKey)}
+            >
+              <bdi lang="en" dir="ltr">
+                {verse.verseKey.split(":")[1]}
+              </bdi>
+            </button>
+          ) : (
+            <span className="audio-translation-marker">{verse.marker}</span>
+          )}{" "}
+          <span lang="en" dir="ltr" className="quran-meaning-verse-text min-w-0">
+            {verse.text}
+          </span>
         </p>
       ))}
     </div>

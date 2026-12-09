@@ -58,6 +58,28 @@ class Type3UnicodeTests(unittest.TestCase):
                 module.finalize(file)
             self.assertEqual(file.read_bytes(), before)
 
+    def test_prunes_placeholder_and_duplicate_outlines_preserving_valid_bookmarks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "outlines.pdf"
+            writer = PdfWriter()
+            p1 = writer.add_blank_page(420, 595)
+            p2 = writer.add_blank_page(420, 595)
+            root_b = writer.add_outline_item("الورد النبوي", 0)
+            writer.add_outline_item("المقدمة", 0, parent=root_b)
+            writer.add_outline_item("صفحة فاصلة", 0, parent=root_b)
+            writer.add_outline_item("ورد النوم", 1, parent=root_b)
+            writer.add_outline_item("ورد النوم", 1, parent=root_b)
+            writer.add_outline_item("توثيق الطبعة الرقمية · هامش", 1, parent=root_b)
+            writer.write(file)
+            module.finalize(file)
+            titles = []
+            for item in PdfReader(file).outline:
+                if isinstance(item, list):
+                    titles.extend(str(sub["/Title"]) for sub in item)
+                else:
+                    titles.append(str(item["/Title"]))
+            self.assertEqual(titles, ["الورد النبوي", "المقدمة", "ورد النوم"])
+
 
 if __name__ == "__main__":
     unittest.main()

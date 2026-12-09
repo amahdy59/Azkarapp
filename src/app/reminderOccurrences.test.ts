@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "./test/reminderFixtures";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APP_STATE } from "./state";
 import { reminderOccurrences } from "./reminderOccurrences";
@@ -12,6 +13,7 @@ describe("dated reminder occurrences", () => {
     "uses %s prayer dates across month and DST boundaries",
     (timeZone) => {
       const state = structuredClone(DEFAULT_APP_STATE);
+      state.settings.reminders = structuredClone(REMINDERS_OFF);
       state.settings.location = { ...state.settings.location!, timeZone };
       state.settings.reminders.prayer = { enabled: true, leadMinutes: 10, prayers: ["asr"] };
       const now = new Date("2026-10-31T20:00:00Z");
@@ -33,6 +35,7 @@ describe("dated reminder occurrences", () => {
 
   it("expires prayer leads and pre-Fajr messages before their relevant window ends", () => {
     const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.reminders = structuredClone(REMINDERS_OFF);
     state.settings.reminders.prayer = { enabled: true, leadMinutes: 5, prayers: ["fajr"] };
     state.settings.reminders.beforeFajrDua = { enabled: true };
     const now = new Date("2026-11-05T00:00:00Z");
@@ -52,6 +55,7 @@ describe("dated reminder occurrences", () => {
 
   it("keeps simultaneous selected events distinct and routes routine slugs correctly", () => {
     const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.reminders = structuredClone(REMINDERS_OFF);
     state.settings.reminders.before_sleep = { enabled: true, time: "22:00" };
     state.settings.reminders.after_prayer = { enabled: true, time: "22:00" };
     const now = new Date(2026, 10, 5, 21);

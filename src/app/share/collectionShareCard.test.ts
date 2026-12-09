@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as quranGlyphs from "./quranGlyphs";
-import { shareGeometry } from "./shareLayout";
+import * as shareLayout from "./shareLayout";
+import { SHARE_PALETTES } from "./shareCardLayout";
 import {
   COLLECTION_STORY_HEIGHT,
   COLLECTION_STORY_WIDTH,
@@ -42,6 +43,8 @@ function createMockCanvas() {
     beginPath: vi.fn(),
     bezierCurveTo: vi.fn(),
     closePath: vi.fn(),
+    clip: vi.fn(),
+    rect: vi.fn(),
     createLinearGradient: vi.fn(() => gradient),
     createRadialGradient: vi.fn(() => gradient),
     fill: vi.fn(),
@@ -79,6 +82,48 @@ beforeEach(() => {
 });
 
 describe("collectionShareCard", () => {
+  it.each(["ar", "en"] as const)("puts both QR destinations only on the final continuation in %s", async (language) => {
+    const { canvas, context } = createMockCanvas();
+    const original = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? canvas : original(tag)) as typeof document.createElement);
+    const footers: number[] = [];
+    const qrCounts: number[] = [];
+    const text = "سبحان الله والحمد لله ".repeat(100);
+    const pages = await generateAllCollectionStoryPages({
+      collectionTitle: "Continuation test",
+      allItems: [{ id: "long", arabicText: text }],
+      single: true,
+      language,
+      format: "square",
+      artwork: null,
+      qr: true,
+      url: "https://example.com/#/azkar/morning/1",
+      onPage: (page) => {
+        if (vi.mocked(context.fillText).mock.calls.some(([text]) => text === "wa-zaker.com"))
+          footers.push(page.pageNumber);
+        qrCounts.push(
+          vi
+            .mocked(context.fillRect)
+            .mock.calls.filter(([, , width, height]) => width === height && width >= 100 && width < 205).length,
+        );
+        vi.mocked(context.fillText).mockClear();
+        vi.mocked(context.fillRect).mockClear();
+      },
+    });
+    expect(pages.length).toBeGreaterThan(2);
+    expect(footers).toEqual([pages.length]);
+    expect(qrCounts).toEqual(pages.map((_, index) => (index === pages.length - 1 ? 2 : 0)));
+    expect(
+      pages
+        .flatMap((page) =>
+          page.layout.fragments.flatMap((fragment) =>
+            fragment.sections.filter((section) => section.key === "arabic").flatMap((section) => section.lines),
+          ),
+        )
+        .join(""),
+    ).toBe(text);
+  });
   it("reuses exact glyph preparation across format checking and image generation only within one request", async () => {
     const { canvas } = createMockCanvas();
     const original = document.createElement.bind(document);
@@ -223,7 +268,12 @@ describe("collectionShareCard", () => {
     const summaryInk = vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "Recorded practice")!;
     expect(summaryInk[2]).toBeGreaterThan(normalInk[2] + 100);
     expect(context.fillRect).toHaveBeenCalledWith(0, 0, 1080, 1080);
-    expect(vi.mocked(context.roundRect).mock.calls.every((call) => call[2] < 900)).toBe(true);
+    expect(
+      vi
+        .mocked(context.roundRect)
+        .mock.calls.filter((call) => call[2] >= 900)
+        .every((call) => call[0] <= 28),
+    ).toBe(true);
     expect(vi.mocked(context.fillText).mock.calls.map((call) => call[0])).toEqual(normalText);
     expect(vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "wa-zaker.com")).toEqual(normalFooter);
   });
@@ -263,11 +313,12 @@ describe("collectionShareCard", () => {
       renderCollectionStoryPage({
         ...SAMPLE_PAGE,
         collectionTitle: "عنوان الذكر",
+        totalPages: 1,
         single: true,
         qr,
         items: [{ id: "short", title: "عنوان الذكر", arabicText: "سبحان الله" }],
       });
-      const geometry = shareGeometry("story", qr, true);
+      const geometry = shareLayout.shareGeometry("story", qr, true);
       const reading = vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "سبحان الله")!;
       const heading = vi.mocked(context.fillText).mock.calls.filter((call) => call[0] === "عنوان الذكر");
       expect(heading).toHaveLength(1);
@@ -275,10 +326,15 @@ describe("collectionShareCard", () => {
       expect(heading[0]![2]).toBeGreaterThan(geometry.top);
       expect(heading[0]![2]).toBeLessThan(reading[2]);
       expect(reading[2]).toBeLessThan(geometry.bottom);
-      expect(vi.mocked(context.roundRect).mock.calls.every((call) => call[2] < 900)).toBe(true);
+      expect(
+        vi
+          .mocked(context.roundRect)
+          .mock.calls.filter((call) => call[2] >= 900)
+          .every((call) => call[0] <= 28),
+      ).toBe(true);
       expect(vi.mocked(context.fillText).mock.calls.find((call) => call[0] === "wa-zaker.com")![1]).toBe(952);
       expect(vi.mocked(context.fillText).mock.calls.some((call) => /حمّل|Get the/u.test(call[0]))).toBe(true);
-      expect(context.scale).toHaveBeenCalledWith(64 / 56, 64 / 56);
+      expect(context.scale).toHaveBeenCalledWith(1.75, 1.75);
     });
   }
   it("keeps an independent QR inside the content-fitted tall canvas", async () => {
@@ -290,6 +346,7 @@ describe("collectionShareCard", () => {
     await generateCollectionStoryPage({
       ...SAMPLE_PAGE,
       format: "tall",
+      totalPages: 1,
       single: true,
       qr: true,
       url: "https://example.com/#/azkar/morning/1",
@@ -313,6 +370,7 @@ describe("collectionShareCard", () => {
     expected.make();
     await generateCollectionStoryPage({
       ...SAMPLE_PAGE,
+      totalPages: 1,
       qr: false,
       items: [
         {
@@ -328,10 +386,18 @@ describe("collectionShareCard", () => {
       ],
     });
     const fills = vi.mocked(context.fillRect).mock.calls;
-    const qrBox = fills.find((call) => call[2] === call[3] && call[2] >= 100 && call[2] < 205)!;
+    const qrBox = fills.findLast((call) => call[2] === call[3] && call[2] >= 100 && call[2] < 205)!;
     expect(qrBox).toBeDefined();
     const unit = qrBox[2] / (expected.getModuleCount() + 8);
-    const moduleFills = fills.filter((call) => call[2] === unit && call[3] === unit);
+    const moduleFills = fills.filter(
+      (call) =>
+        call[2] === unit &&
+        call[3] === unit &&
+        call[0] >= qrBox[0] &&
+        call[0] < qrBox[0] + qrBox[2] &&
+        call[1] >= qrBox[1] &&
+        call[1] < qrBox[1] + qrBox[3],
+    );
     expect(moduleFills).toHaveLength(
       Array.from({ length: expected.getModuleCount() }, (_, row) =>
         Array.from({ length: expected.getModuleCount() }, (_, col) => Number(expected.isDark(row, col))).reduce(
@@ -527,12 +593,134 @@ describe("collectionShareCard", () => {
       artwork,
     });
     expect(clip).toHaveBeenCalled();
-    expect(drawImage).toHaveBeenCalledWith(fakeSvg, 104, expect.any(Number), 872, 24);
+    expect(drawImage).not.toHaveBeenCalledWith(fakeSvg, 492, expect.any(Number), 96, 24);
     expect(drawImage).toHaveBeenCalledWith(fakeSvg, 0, expect.any(Number), 1080, expect.any(Number));
     expect(alignments["فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ"]).toBe("center");
-    expect(alignments["So glory be to Allah when you reach the evening."]).toBe("left");
-    expect(alignments["English Translation"]).toBe("left");
+    expect(alignments["So glory be to Allah when you reach the evening."]).toBe("center");
+    expect(alignments["English Translation"]).toBe("center");
     expect(directions["English Translation"]).toBe("ltr");
-    expect(context.fillText).toHaveBeenCalledWith("English Translation", 104, expect.any(Number));
+    expect(context.fillText).toHaveBeenCalledWith("English Translation", 540, expect.any(Number));
+  });
+
+  it("reuses precomputed layouts across appearance changes without repeating glyph prep or pagination", async () => {
+    const { canvas } = createMockCanvas();
+    const original = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? canvas : original(tag)) as typeof document.createElement);
+    const prepare = vi.spyOn(quranGlyphs, "prepareQuranGlyphs").mockResolvedValue(undefined);
+    const paginate = vi.spyOn(shareLayout, "layoutSharePages");
+    const items = [
+      {
+        id: "h17",
+        arabicText: "«مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ».",
+        attribution: "قال رسول الله صلى الله عليه وسلم:",
+        canonicalKey: "h17-sample",
+        quranText: true,
+        hideRepetition: true,
+      },
+    ];
+
+    const initialPages = await generateAllCollectionStoryPages({
+      collectionTitle: "تذكير لك الآن",
+      allItems: items,
+      single: true,
+      appearance: "ivory",
+      format: "portrait",
+    });
+
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(paginate).toHaveBeenCalledTimes(1);
+
+    const recoloredPages = await generateAllCollectionStoryPages({
+      collectionTitle: "تذكير لك الآن",
+      allItems: items,
+      single: true,
+      appearance: "emerald",
+      format: "portrait",
+      layouts: initialPages.map((page) => page.layout),
+    });
+
+    expect(recoloredPages).toHaveLength(initialPages.length);
+    expect(recoloredPages[0]?.layout).toBe(initialPages[0]?.layout);
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(paginate).toHaveBeenCalledTimes(1);
+  });
+
+  it("balances short single quotations vertically while separating narrator attribution and quotation ink", () => {
+    const { canvas, context } = createMockCanvas();
+    const originalCreateElement = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tagName: string) =>
+      tagName === "canvas" ? canvas : originalCreateElement(tagName)) as typeof document.createElement);
+
+    const drawnColors = new Map<string, string>();
+    const fillTextMock = vi.mocked(context.fillText);
+    fillTextMock.mockImplementation((text) => {
+      drawnColors.set(String(text), String(context.fillStyle));
+    });
+
+    const input: CollectionStoryPageInput = {
+      ...SAMPLE_PAGE,
+      collectionTitle: "تذكير لك الآن",
+      single: true,
+      appearance: "ivory",
+      format: "story",
+      totalPages: 1,
+      items: [
+        {
+          id: "h17",
+          title: "تذكير لك الآن",
+          attribution: "قال رسول الله صلى الله عليه وسلم:",
+          arabicText: "«مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ».",
+          sourceReference: "صحيح البخاري ٥٠٠٩ · وصحيح مسلم",
+          hideRepetition: true,
+        },
+      ],
+    };
+
+    renderCollectionStoryPage({ ...input, contentAlignment: "start" });
+    const startQuoteY = fillTextMock.mock.calls.find((call) => String(call[0]).includes("مَنْ قَرَأَ"))![2];
+
+    fillTextMock.mockClear();
+    drawnColors.clear();
+    renderCollectionStoryPage({ ...input, contentAlignment: "balanced" });
+    const balancedQuoteY = fillTextMock.mock.calls.find((call) => String(call[0]).includes("مَنْ قَرَأَ"))![2];
+    const attributionCall = fillTextMock.mock.calls.find((call) => String(call[0]).includes("قال رسول الله"))!;
+
+    expect(balancedQuoteY).toBeGreaterThan(startQuoteY + 80);
+    expect(String(attributionCall[0])).not.toMatch(/^\s*وسلم/u);
+    expect(drawnColors.get(String(attributionCall[0]))).toBe(SHARE_PALETTES.ivory.secondary);
+    expect(
+      drawnColors.get(fillTextMock.mock.calls.find((call) => String(call[0]).includes("مَنْ قَرَأَ"))![0] as string),
+    ).toBe(SHARE_PALETTES.ivory.text);
+  });
+
+  it("keeps the source pill plaque consistent across multi-page single-item continuations", async () => {
+    const { canvas, context } = createMockCanvas();
+    const original = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? canvas : original(tag)) as typeof document.createElement);
+    const pillDraws: number[] = [];
+    const pages = await generateAllCollectionStoryPages({
+      collectionTitle: "سورة البقرة",
+      allItems: [
+        {
+          id: "long-source",
+          arabicText: "سبحان الله وبحمده ".repeat(110),
+          sourceReference: "سورة البقرة · ٢:٢٥٥",
+          hideRepetition: true,
+        },
+      ],
+      single: true,
+      language: "ar",
+      appearance: "midnight",
+      format: "square",
+      artwork: null,
+      onPage: (page) => {
+        if (vi.mocked(context.quadraticCurveTo).mock.calls.length > 4) pillDraws.push(page.pageNumber);
+        vi.mocked(context.quadraticCurveTo).mockClear();
+      },
+    });
+    expect(pages.length).toBeGreaterThan(1);
+    expect(pillDraws.length).toBe(pages.length);
   });
 });

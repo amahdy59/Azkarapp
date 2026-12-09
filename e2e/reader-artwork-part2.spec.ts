@@ -49,7 +49,10 @@ for (const config of [
     await page.evaluate((scale) => {
       document.documentElement.style.fontSize = scale;
     }, config.scale);
-    const next = page.getByRole("button", { name: config.language === "ar" ? "التالي" : "Next", exact: true });
+    const next = page.getByRole("button", {
+      name: config.language === "ar" ? "الخطوة التالية" : "Next step",
+      exact: true,
+    });
     for (const [lessonId, placements] of Object.entries(manifest.lessons)) {
       const lesson = curriculum.lessons.find((entry) => entry.id === lessonId)!;
       await page.goto(`/#/learn/guides/${lesson.guide}/lesson-${lessonId}`);
@@ -128,7 +131,7 @@ test("@cross-browser ghusl images and saved instruction reopen with the origin s
   const origin = await startOutageOrigin(baseURL!, { localScriptsOnly: true });
   try {
     await enter(page, "en", "light", origin.url);
-    const next = page.getByRole("button", { name: "Next", exact: true });
+    const next = page.getByRole("button", { name: "Next step", exact: true });
     await next.click();
     await decodedImage(page, "ghusl-hair-roots", "en");
     await next.click();
@@ -143,7 +146,7 @@ test("@cross-browser ghusl images and saved instruction reopen with the origin s
     page = await context.newPage();
     const reopened = await enter(page, "en", "light", origin.url);
     expect(reopened?.fromServiceWorker()).toBe(true);
-    await expect(page.getByRole("heading", { name: "Instruction 3 of 4" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Step 3 of 4/ })).toBeVisible();
     await decodedImage(page, "ghusl-private-setting", "en");
     await page.getByRole("button", { name: "Previous", exact: true }).click();
     await decodedImage(page, "ghusl-hair-roots", "en");

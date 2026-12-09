@@ -9,6 +9,7 @@ import { CATEGORY_IDS, type CategoryId } from "../types";
 import { HomeScreen } from "./HomeScreen";
 import { ActiveVisitorPresence } from "../components/VisitorCount";
 import * as cloudflare from "../../lib/cloudflareSync";
+import * as mediaQuery from "../hooks/useMediaQuery";
 
 function emptyProgress() {
   return Object.fromEntries(CATEGORY_IDS.map((id) => [id, new Set<string>()])) as Record<CategoryId, Set<string>>;
@@ -22,6 +23,33 @@ const routineModes = {
 } as const;
 
 describe("HomeScreen quick access", () => {
+  it("mounts one location card beside the wide status and recovers its focus across the phone boundary", () => {
+    let wide = true;
+    vi.spyOn(mediaQuery, "useMediaQuery").mockImplementation((query) => query === "(min-width: 600px)" && wide);
+    const props = {
+      completed: emptyProgress(),
+      dailyCompletions: [],
+      quietProgressEnabled: false,
+      progressDayStartHour: 4,
+      language: "en" as const,
+      direction: "ltr" as const,
+      onResume: vi.fn(),
+      onOpenLocation: vi.fn(),
+      routineModes,
+    };
+    const view = render(<HomeScreen {...props} />);
+    const row = screen.getByTestId("home-prayer-header-row");
+    expect(row).toContainElement(screen.getByTestId("home-location"));
+    expect(screen.getAllByTestId("home-location")).toHaveLength(1);
+    const change = screen.getByRole("button", { name: /Choose.*location|Change.*location/i });
+    change.focus();
+    wide = false;
+    view.rerender(<HomeScreen {...props} />);
+    expect(screen.getByTestId("home-prayer-interval")).toContainElement(screen.getByTestId("home-location"));
+    expect(screen.getByTestId("home-prayer-interval")).toHaveAttribute("data-mobile-compact", "true");
+    expect(screen.getAllByTestId("home-location")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /Choose.*location|Change.*location/i })).toHaveFocus();
+  });
   it("keeps application sharing on the resolved Home material and returns to solid when scenery is disabled", () => {
     const props = {
       completed: emptyProgress(),
@@ -34,11 +62,12 @@ describe("HomeScreen quick access", () => {
       routineModes,
     };
     const view = render(<HomeScreen {...props} homeVisualEffects />);
-    const action = within(screen.getByTestId("home-app-sharing")).getByRole("button");
-    expect(action).toHaveClass("hero-glass", "home-glass-surface");
+    const card = screen.getByTestId("home-app-sharing");
+    const action = within(card).getByRole("button", { name: "Share app" });
+    expect(card).toHaveClass("hero-glass", "home-glass-surface");
     view.rerender(<HomeScreen {...props} homeVisualEffects={false} />);
-    expect(action).not.toHaveClass("hero-glass");
-    expect(action).toBe(within(screen.getByTestId("home-app-sharing")).getByRole("button"));
+    expect(card).not.toHaveClass("hero-glass");
+    expect(action).toBe(within(card).getByRole("button", { name: "Share app" }));
   });
 
   afterEach(() => {
@@ -408,10 +437,16 @@ describe("HomeScreen document outline", () => {
       />,
     );
 
-    const qiblaBtn = screen.getByTestId("home-tool-qibla");
+    const qiblaBtn = screen.getByTestId("home-qibla-control");
     expect(qiblaBtn).toBeInTheDocument();
-    expect(qiblaBtn).toHaveClass("hero-glass", "home-glass-surface", "text-on-media");
+    expect(screen.queryByTestId("home-tool-qibla")).toBeNull();
+    expect(screen.getByTestId("home-prayer-interval")).toContainElement(qiblaBtn);
+    expect(screen.getByTestId("home-prayer-interval")).toHaveClass("hero-glass", "home-glass-surface");
+    expect(qiblaBtn).not.toHaveClass("hero-glass");
+    expect(qiblaBtn).not.toHaveAttribute("data-qibla-state", "initial");
     expect(screen.getByText("القبلة")).toBeInTheDocument();
+
+    // Compact Qiblah is active automatically; clicking opens the full Qiblah page directly.
     fireEvent.click(qiblaBtn);
     expect(onOpenQibla).toHaveBeenCalledTimes(1);
 
@@ -423,9 +458,77 @@ describe("HomeScreen document outline", () => {
     expect(onOpenMasbaha).toHaveBeenCalledTimes(1);
   });
 
-  it("renders devotional tools as solid cards when homeVisualEffects is false", () => {
+  it("renders devotional tools as solid cards and updates live Home Qiblah without tapping", () => {
     const onOpenQibla = vi.fn();
     const onOpenMasbaha = vi.fn();
+    const originalOrientation = window.DeviceOrientationEvent;
+    const originalSecureContext = window.isSecureContext;
+    Object.defineProperty(window, "isSecureContext", { value: true, configurable: true });
+    Object.defineProperty(window, "DeviceOrientationEvent", {
+      value: function DeviceOrientationEvent() {},
+      configurable: true,
+    });
+
+    try {
+      render(
+        <HomeScreen
+          completed={emptyProgress()}
+          routineModes={routineModes}
+          onResume={vi.fn()}
+          language="ar"
+          direction="rtl"
+          dailyCompletions={[]}
+          prayerTracking={[]}
+          homeVisualEffects={false}
+          onOpenQibla={onOpenQibla}
+          onOpenMasbaha={onOpenMasbaha}
+          locationSettings={{
+            latitude: 30.0444,
+            longitude: 31.2357,
+            cityName: "Cairo",
+            countryName: "Egypt",
+            calculationMethod: "Egypt",
+            madhab: "Shafi",
+            higherLatitudes: "None",
+            timeZone: "Africa/Cairo",
+          }}
+        />,
+      );
+
+      const qiblaBtn = screen.getByTestId("home-qibla-control");
+      expect(qiblaBtn).not.toHaveClass("hero-glass");
+      expect(qiblaBtn).toHaveAttribute("data-qibla-state", "waiting");
+
+      // Emitting a heading event without tapping updates the Home dial immediately.
+      act(() => {
+        const event = new Event("deviceorientation") as Event & {
+          webkitCompassHeading?: number;
+          webkitCompassAccuracy?: number;
+        };
+        event.webkitCompassHeading = 100;
+        event.webkitCompassAccuracy = 4;
+        window.dispatchEvent(event);
+      });
+      expect(qiblaBtn).toHaveAttribute("data-qibla-state", "live");
+      expect(qiblaBtn).toHaveTextContent("يمينًا");
+
+      // Collapsing prayer timings leaves the location and live compact Qiblah row visible.
+      fireEvent.click(screen.getByTestId("home-prayer-disclosure"));
+      expect(screen.getByTestId("home-prayer-utility-row")).toBeVisible();
+      expect(qiblaBtn).toBeVisible();
+
+      const masbahaBtn = screen.getByTestId("home-tool-masbaha");
+      expect(masbahaBtn).toHaveClass("bg-card", "text-foreground");
+      expect(masbahaBtn).not.toHaveClass("hero-glass");
+    } finally {
+      Object.defineProperty(window, "DeviceOrientationEvent", { value: originalOrientation, configurable: true });
+      Object.defineProperty(window, "isSecureContext", { value: originalSecureContext, configurable: true });
+    }
+  });
+
+  it("routes directly to full Qiblah setup without starting sensors when coordinates are missing", () => {
+    const onOpenQibla = vi.fn();
+    const addSpy = vi.spyOn(window, "addEventListener");
 
     render(
       <HomeScreen
@@ -438,27 +541,19 @@ describe("HomeScreen document outline", () => {
         prayerTracking={[]}
         homeVisualEffects={false}
         onOpenQibla={onOpenQibla}
-        onOpenMasbaha={onOpenMasbaha}
-        locationSettings={{
-          latitude: 30.0444,
-          longitude: 31.2357,
-          cityName: "Cairo",
-          countryName: "Egypt",
-          calculationMethod: "Egypt",
-          madhab: "Shafi",
-          higherLatitudes: "None",
-          timeZone: "Africa/Cairo",
-        }}
+        locationSettings={{ calculationMethod: 5 }}
       />,
     );
 
-    const qiblaBtn = screen.getByTestId("home-tool-qibla");
-    expect(qiblaBtn).toHaveClass("bg-card", "text-foreground");
-    expect(qiblaBtn).not.toHaveClass("hero-glass");
-
-    const masbahaBtn = screen.getByTestId("home-tool-masbaha");
-    expect(masbahaBtn).toHaveClass("bg-card", "text-foreground");
-    expect(masbahaBtn).not.toHaveClass("hero-glass");
+    expect(
+      addSpy.mock.calls.some(([type]) => type === "deviceorientation" || type === "deviceorientationabsolute"),
+    ).toBe(false);
+    const qiblaBtn = screen.getByTestId("home-qibla-control");
+    expect(qiblaBtn).toHaveAttribute("data-qibla-state", "missingCoordinates");
+    expect(qiblaBtn).toHaveTextContent("حدّد الموقع");
+    expect(qiblaBtn).toHaveAccessibleName(/يلزم تحديد الموقع/);
+    fireEvent.click(qiblaBtn);
+    expect(onOpenQibla).toHaveBeenCalledTimes(1);
   });
 
   it("cycles evidence with incremented offset when clicking the reminder refresh button", async () => {

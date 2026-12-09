@@ -17,3 +17,53 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.tafsir-end-matter {
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--mushaf-ink, var(--foreground)) 78%,
+    var(--mushaf-paper, var(--background))
+  );
+  margin-block-start: 20px;
+  border-block-start: 1px solid var(--border);
+}
+.tafsir-resource-row + .tafsir-resource-row {
+  border-block-start: 1px solid var(--border);
+}
+.tafsir-resource-row > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  list-style: none;
+  font-weight: 400;
+}
+.tafsir-resource-row > summary::-webkit-details-marker {
+  display: none;
+}
+.tafsir-resource-row > summary::marker {
+  content: "";
+}
+.tafsir-resource-row > summary > svg {
+  flex: none;
+}
+.tafsir-resource-label {
+  min-width: 0;
+}
+.tafsir-resource-status {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.tafsir-resource-row .tafsir-detail-chevron {
+  margin-inline-start: auto;
+}
+.tafsir-resource-row[open] > summary .tafsir-detail-chevron {
+  transform: rotate(180deg);
+}
+.tafsir-resource-row > div,
+.tafsir-resource-row > p {
+  padding-block-end: 8px;
+}

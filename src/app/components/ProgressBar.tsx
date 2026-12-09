@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { progressFillStyle } from "./progressFillStyle";
+import { shouldReduceMotion } from "../motionPreferences";
 
 export function ProgressBar({
   value,
@@ -30,12 +31,13 @@ export function ProgressBar({
   // After that first paint `pct` drives it directly, and the transform
   // transition carries every later change — so counting up mid-session still
   // animates from wherever the bar already was, not from zero.
-  const [hasEntered, setHasEntered] = useState(!animateOnMount);
+  const still = shouldReduceMotion();
+  const [hasEntered, setHasEntered] = useState(!animateOnMount || still);
   useEffect(() => {
-    if (!animateOnMount) return;
+    if (!animateOnMount || still) return;
     const frame = requestAnimationFrame(() => setHasEntered(true));
     return () => cancelAnimationFrame(frame);
-  }, [animateOnMount]);
+  }, [animateOnMount, still]);
 
   return (
     <div

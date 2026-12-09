@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-07",
+  "publication": "Local only: no commit, push or deployment",
+  "browserReport": "output/browser-runs/45108-56aad2aa/report.json",
+  "stats": {
+    "startTime": "2026-12-07T10:09:34.042Z",
+    "duration": 274178.064,
+    "expected": 36,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "engines": {
+    "desktop-chromium": {
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    "desktop-firefox-smoke": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mobile-webkit-smoke": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "paletteCaptures": 40,
+  "minimumTextContrast": 4.927492638474163,
+  "minimumControlBoundaryContrast": 3.129490688817022,
+  "allOpaque": true,
+  "allPaletteMatches": true,
+  "maximumHorizontalOverflow": 0,
+  "geometryCaptures": 20,
+  "minimumTargetWidth": 44,
+  "minimumTargetHeight": 44,
+  "allVisibleTargetsHitTest": true,
+  "desktopMidnight": {
+    "width": 992,
+    "height": 564.1875
+  },
+  "limitations": [
+    "Selected local browser coverage; complete CI not run.",
+    "Prior whole-checkout quality gate failed unrelated unit/format/bundle stages.",
+    "Physical-device and assistive-technology acceptance remains manual."
+  ]
+}

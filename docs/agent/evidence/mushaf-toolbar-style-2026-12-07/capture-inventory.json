@@ -1,0 +1,72 @@
+[
+  {
+    "image": "desktop-ar-options.png",
+    "source": "output\\browser-runs\\8072-d5a1f75b\\tests\\mushaf-reader-options-read-96376--wird-ar-1440-cross-browser-desktop-chromium\\options.png",
+    "sha256": "1feb851511ac592cb736340cdee50d3b8d7f545085049bb293f2f1f9194a52b6"
+  },
+  {
+    "image": "desktop-en-options.png",
+    "source": "output\\browser-runs\\8072-d5a1f75b\\tests\\mushaf-reader-options-read-b21fd--wird-en-1280-cross-browser-desktop-chromium\\options.png",
+    "sha256": "560c01387f253d4a04837a713cfd3c4161164a90a3a9505bcb57b05aaa4de0e7"
+  },
+  {
+    "image": "phone-ar-options.png",
+    "source": "output\\browser-runs\\8072-d5a1f75b\\tests\\mushaf-reader-options-read-9c974-s-wird-ar-390-cross-browser-desktop-chromium\\options.png",
+    "sha256": "9ed9c71599e25ef4da5ca1afa8231131abf87aad2ecdb3cc2f19f001a2df7ab2"
+  },
+  {
+    "image": "tool-1fc1f-k-solid-false-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-1fc1f-k-solid-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "34027a58b8d854f4feb86b1b8294f6b48b30aa245b863c5f31e70c7796d45596"
+  },
+  {
+    "image": "tool-3c89f-t-glass-false-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-3c89f-t-glass-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "a0dffda85d93245e97f884ddb8d784d43c40bc24605db4bf7e057d5a61239481"
+  },
+  {
+    "image": "tool-83ee3-ht-solid-true-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-83ee3-ht-solid-true-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "6eb5c4005bd025a92521cf11a8aa51c1310e90f38523a746391ceee8948772c8"
+  },
+  {
+    "image": "tool-9f62f-t-solid-false-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-9f62f-t-solid-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "8991287857d0d891bf9a5af3e5029f557de42df1139098c754b194c45ddc07ae"
+  },
+  {
+    "image": "tool-a7bbb-t-solid-false-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-a7bbb-t-solid-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "7faf425e323700c4d263f5e8ef75a655157db4e963efa2883e69e5a9b3749c9b"
+  },
+  {
+    "image": "tool-a97fe-t-glass-false-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-a97fe-t-glass-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "60083736049c7a9a85683a0800bdd081df9394314a7d1a0aed5e0034842331cd"
+  },
+  {
+    "image": "tool-e0caf-d-solid-false-cross-browser-desktop-chromium.png",
+    "source": "output\\browser-runs\\13280-42d29ba3\\tests\\mushaf-toolbar-themes-tool-e0caf-d-solid-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "9d6e0386e64a73b73db187bdefaddb58e583ea85815070819607f439542796a3"
+  },
+  {
+    "image": "tafsir-header-ar.png",
+    "source": "output\\browser-runs\\22932-c5de5cab\\tests\\mushaf-reader-options-read-9704a-surah-ar-1440-cross-browser-desktop-chromium\\resource-header.png",
+    "sha256": "e118238a1acca5d17b54c4ce173285bcb1811a434b8d9616ee4a708a4e80604d"
+  },
+  {
+    "image": "translation-header-en.png",
+    "source": "output\\browser-runs\\22932-c5de5cab\\tests\\mushaf-reader-options-read-e9813-surah-en-1024-cross-browser-desktop-chromium\\resource-header.png",
+    "sha256": "28178402e5e2025fd5fcea236b6a2954143e47c6da370b63bf224ac64b59065f"
+  },
+  {
+    "image": "collapsed-ar.png",
+    "source": "output\\browser-runs\\22932-c5de5cab\\tests\\mushaf-reader-options-tool-47ea0-d-movement-ar-cross-browser-desktop-chromium\\collapsed-ar.png",
+    "sha256": "9f2daea55be0e00c4bbdeb6da531bddbea4871d0b328cf888fc9ed66e3fdfc30"
+  },
+  {
+    "image": "native-forced-colours.png",
+    "source": "output\\browser-runs\\61600-319a1bfa\\tests\\mushaf-toolbar-themes-tool-3fbb0-e-solid-false-cross-browser-desktop-chromium\\theme-toolbar.png",
+    "sha256": "396484137b21e6da56e60f7a5c4a59eb6ee7937fde4c1fe954a573da387502cc"
+  }
+]

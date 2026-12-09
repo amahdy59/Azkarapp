@@ -1,20 +1,46 @@
 import { describe, expect, it } from "vitest";
 import {
+  activeSegmentForArtwork,
   curriculum,
   curriculumCard,
   curriculumLessons,
   curriculumSourceLabel,
+  curriculumSourceGroups,
+  groupCurriculumSources,
   hasCurriculumAudio,
+  instructionClauseKind,
   recitationsForInstruction,
   instructionSegments,
 } from "./worshipCurriculum";
 import { isCurriculumStage, lessonStageId, WORSHIP_LESSON_IDS } from "./worshipCurriculumIdentity";
+import { stepMetaFor, WORSHIP_STEP_META } from "./worshipStepMeta";
 import { normalizeLearningState } from "./learningState";
 import { parseHash, routeToHash } from "../routing";
 import presentation from "./worshipPresentation.json";
 import { instructionText } from "./worshipCurriculum";
 
 describe("curriculum links, sources and learning isolation", () => {
+  it("prioritizes current-step sources and removes only identical displayed destinations", () => {
+    const source = { id: "one", url: "https://example.com/source", title: "First attribution" };
+    const alias = { ...source, id: "alias" };
+    const differentLabel = { ...source, id: "different", title: "Second attribution" };
+    const differentPassage = { ...source, id: "passage", url: `${source.url}#passage` };
+    const remaining = [alias, differentLabel, differentPassage];
+    const groups = groupCurriculumSources([source, alias], remaining, "en");
+    expect(groups.stepSources).toEqual([source]);
+    expect(groups.otherSources).toEqual([differentLabel, differentPassage]);
+    expect(remaining).toEqual([alias, differentLabel, differentPassage]);
+    const lesson = curriculum.lessons.find((lesson) => lesson.id === "P-00")!;
+    for (const language of ["ar", "en"] as const) {
+      const { stepSources, otherSources } = curriculumSourceGroups(lesson, 0, language);
+      const displayed = [...stepSources, ...otherSources].map(
+        (entry) => `${entry.url}|${curriculumSourceLabel(entry, language)}`,
+      );
+      expect(new Set(displayed).size).toBe(displayed.length);
+      expect(displayed.filter((entry) => entry.includes("sunnah.com/muslim:498"))).toHaveLength(1);
+      expect(stepSources.some((entry) => entry.url.includes("bukhari:6251"))).toBe(true);
+    }
+  });
   it("keeps the exact instruction text when presenting beginner action groups", () => {
     for (const lesson of curriculum.lessons.filter((lesson) => ["W-00", "P-00"].includes(lesson.id)))
       for (let index = 0; index < lesson.steps.length; index++)
@@ -137,5 +163,33 @@ describe("curriculum links, sources and learning isolation", () => {
       curriculumSourceLabel({ id: "f", url: "https://binbaz.org.sa/fatwas/4022/example", title: "العنوان" }, "en"),
     ).toBe("Ibn Baz · 4022");
     expect(curriculumSourceLabel({ id: "q", url: "https://quran.com/5/6", title: "المائدة" }, "ar")).toBe("المائدة");
+  });
+  it("classifies boundary cautions and synchronizes illustration views to clauses without mutating text", () => {
+    expect(instructionClauseKind("Wash the right hand and arm including the elbow,")).toBe("action");
+    expect(instructionClauseKind("Include the hands; do not start at the wrists and leave them dry.")).toBe("caution");
+    expect(instructionClauseKind("أتوقف للتعلم خارج الصلاة؛ لا أستعمل أزرار التطبيق حركات زائدة أثناءها.")).toBe(
+      "caution",
+    );
+    expect(activeSegmentForArtwork("W-00", 1, "face")).toBe(1);
+    expect(activeSegmentForArtwork("W-00", 1, "left-arm")).toBe(3);
+    expect(activeSegmentForArtwork("P-00", 2, "standing-upright")).toBe(2);
+    expect(activeSegmentForArtwork("P-00", 4, "prostration-side")).toBe(1);
+  });
+  it("provides meaningful bilingual short and full titles for all 37 lessons and 139 steps", () => {
+    let totalSteps = 0;
+    for (const lesson of curriculum.lessons) {
+      expect(WORSHIP_STEP_META[lesson.id]).toHaveLength(lesson.steps.length);
+      for (let i = 0; i < lesson.steps.length; i++) {
+        totalSteps += 1;
+        const meta = stepMetaFor(lesson, i);
+        expect(meta.short.ar.trim().length).toBeGreaterThan(1);
+        expect(meta.short.en.trim().length).toBeGreaterThan(1);
+        expect(meta.title.ar.trim().length).toBeGreaterThan(2);
+        expect(meta.title.en.trim().length).toBeGreaterThan(2);
+        expect(meta.title.en).not.toMatch(/^Step \d+$/);
+        expect(meta.title.ar).not.toMatch(/^الخطوة \d+$/);
+      }
+    }
+    expect(totalSteps).toBe(139);
   });
 });

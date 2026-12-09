@@ -43,20 +43,18 @@ for (const language of ["ar", "en"] as const) {
     const modal = page.getByTestId("collection-share-modal");
     const preview = modal.getByTestId("sharing-preview").getByRole("img");
     await expect(preview).toBeVisible();
+    const initial = await preview.getAttribute("src");
     await sharingSingleContent(modal);
     await expect(modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true })).toHaveCount(0);
     const preset = modal.getByRole("combobox", { name: t(language, "shareStudio.preset"), exact: true });
     // Explicit custom content uses the approved bounded scrolling frame.
     // Every field must be reachable above its fixed actions, including keyboard entry.
     await expectSettingsReachable(modal);
-    const initial = await preview.getAttribute("src");
     await preset.press("Enter");
     await page.getByRole("option", { name: t(language, "shareStudio.presettranslated"), exact: true }).click();
+    await sharingStep(modal, "share");
     await expect(preview).not.toHaveAttribute("src", initial!);
-    await modal.getByRole("button", { name: t(language, "shareStudio.nextStep"), exact: true }).click();
-    await expect(
-      modal.getByRole("heading", { name: t(language, "shareStudio.stepdesign"), exact: true }),
-    ).toBeFocused();
+    await sharingStep(modal, "design");
     await expectSettingsReachable(modal);
     const format = modal.getByRole("combobox", { name: t(language, "shareStudio.format"), exact: true });
     await expect(format).toHaveAttribute("aria-haspopup", "listbox");
@@ -80,9 +78,12 @@ for (const language of ["ar", "en"] as const) {
     );
     await page.getByRole("option", { name: t(language, "shareStudio.square"), exact: true }).click();
     await expect(format).toBeFocused();
-    await expect(preview).toHaveAttribute("height", "1080");
     await page.screenshot({ path: testInfo.outputPath(`sharing-design-${language}.png`) });
-    await modal.getByRole("button", { name: t(language, "shareStudio.previousStep"), exact: true }).click();
+    await expect(preset).toContainText(t(language, "shareStudio.presettranslated"));
+    await sharingStep(modal, "share");
+    await expect(preview).toHaveAttribute("height", "1080");
+    await expect(preset).toHaveCount(0);
+    await sharingStep(modal, "content");
     await expect(preset).toContainText(t(language, "shareStudio.presettranslated"));
     await sharingStep(modal, "share");
     const save = modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true });

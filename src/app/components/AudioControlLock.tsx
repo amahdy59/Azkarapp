@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useId, type RefObject } from "react";
 import { Modal } from "./ResponsiveSheet";
 import { Lock } from "./icons";
 import { t } from "../i18n";
+import { shouldReduceMotion } from "../motionPreferences";
 import type { AppLanguage } from "../types";
 import { acquireAudioControlLock } from "../audioControlLock";
 
@@ -87,7 +88,6 @@ export function AudioControlLock({
         width: "min(18rem, calc(100% - 1.5rem))",
         transform: "none",
         translate: "none",
-        animation: "none",
       }}
     >
       <div className="p-2">
@@ -143,8 +143,12 @@ export function AudioControlLock({
                 r="15"
                 stroke="currentColor"
                 strokeWidth="3"
+                strokeLinecap="round"
                 strokeDasharray="94.248"
                 strokeDashoffset={94.248 * (1 - progress / 100)}
+                style={{
+                  transition: shouldReduceMotion() ? "none" : "stroke-dashoffset 100ms linear",
+                }}
               />
             </svg>
             <Lock size={18} />

@@ -12,7 +12,8 @@ export async function prepareQuickRoutineShare(categoryId: string, language: App
 }
 export async function shareQuickRoutinePack(pack: Awaited<ReturnType<typeof prepareQuickRoutineShare>>) {
   if (canShareMultipleFiles(pack.files)) {
-    return (await shareMultipleFiles(pack.files, { title: pack.title, downloadFallback: false })).method;
+    return (await shareMultipleFiles(pack.files, { title: pack.title, text: SHARED_APP_URL, downloadFallback: false }))
+      .method;
   }
   const archive = await createFileArchive(
     [

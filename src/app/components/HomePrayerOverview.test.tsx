@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { buildPrayerCardModels } from "../prayerCardModels";
 import { DEFAULT_LOCATION } from "../content/prayerCalculation";
@@ -79,6 +79,7 @@ describe("Home prayer overview", () => {
       expect(within(card).getByRole("button")).toHaveAccessibleDescription(/Not yet due/);
     }
     expect(screen.getByRole("button", { name: "Open Dhuhr" })).toHaveAccessibleDescription(/Now.*Not recorded/);
+    expect(screen.getByTestId("prayer-card-dhuhr").querySelector(".home-prayer-status-badge")).toBeNull();
     expect(screen.getByRole("button", { name: "Open Asr" })).toHaveAccessibleDescription(/Next/);
     expect(container.querySelector(".home-prayer-desktop-status")).toBeNull();
     expect(container.querySelector("[aria-live]")).toBeNull();
@@ -86,21 +87,128 @@ describe("Home prayer overview", () => {
 });
 
 describe("Persistent prayer summary", () => {
-  it("keeps Now/Next and countdown with one labelled disclosure and no live timer", () => {
+  it("updates the desktop countdown from its dated deadline and resynchronizes after visibility returns", () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2026-11-24T12:30:00+02:00"));
+      const deadline = Date.now() + 65_000;
+      const { container, unmount } = render(
+        <HomePrayerSummary
+          {...props}
+          elapsedPercent={60}
+          nextPrayerAt={deadline}
+          expanded
+          onToggleExpanded={vi.fn()}
+        />,
+      );
+      const countdown = container.querySelector("#home-prayer-countdown");
+      expect(countdown).toHaveTextContent("00:01:05");
+      expect(countdown).toHaveAccessibleName(/Time remaining until Asr: 00:01:05/);
+      expect(container.querySelector("[aria-live]")).toBeNull();
+      act(() => vi.advanceTimersByTime(2000));
+      expect(countdown).toHaveTextContent("00:01:03");
+      Object.defineProperty(document, "hidden", { configurable: true, value: true });
+      act(() => document.dispatchEvent(new Event("visibilitychange")));
+      act(() => vi.advanceTimersByTime(10_000));
+      Object.defineProperty(document, "hidden", { configurable: true, value: false });
+      act(() => document.dispatchEvent(new Event("visibilitychange")));
+      expect(countdown).toHaveTextContent("00:00:53");
+      unmount();
+    } finally {
+      Object.defineProperty(document, "hidden", { configurable: true, value: false });
+      vi.useRealTimers();
+    }
+  });
+  it("keeps mobile countdown, Qiblah and city in semantic order without repeating prayer identity", () => {
+    const toggle = vi.fn();
+    render(
+      <HomePrayerSummary
+        {...props}
+        compactMobile
+        elapsedPercent={60}
+        expanded
+        onToggleExpanded={toggle}
+        qibla={<button>Qiblah guidance</button>}
+        location={<button>Change city</button>}
+      />,
+    );
+    const summary = screen.getByTestId("home-prayer-interval");
+    const disclosure = screen.getByRole("button", { name: "Hide timings" });
+    const qibla = screen.getByRole("button", { name: "Qiblah guidance" });
+    const city = screen.getByRole("button", { name: "Change city" });
+    expect(summary.querySelector(".home-prayer-identity")).toBeNull();
+    expect(summary.querySelector(".home-prayer-summary-time")).toBeNull();
+    expect(disclosure).not.toContainElement(summary.querySelector("#home-prayer-countdown"));
+    expect(summary.querySelector(".home-prayer-summary-context")).not.toContainElement(disclosure);
+    expect(disclosure).toHaveAccessibleDescription(models.find((model) => model.state === "next")!.countdownCompact!);
+    expect(city.compareDocumentPosition(disclosure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(qibla.compareDocumentPosition(city) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(summary.querySelectorAll("[role=progressbar]")).toHaveLength(1);
+    fireEvent.click(disclosure);
+    expect(toggle).toHaveBeenCalledOnce();
+  });
+
+  it("keeps next prayer, its time/icon and full accessible countdown with one labelled disclosure", () => {
     const toggle = vi.fn();
     render(<HomePrayerSummary {...props} elapsedPercent={60} expanded={false} onToggleExpanded={toggle} />);
     const summary = screen.getByTestId("home-prayer-interval");
     const next = summary.querySelector('[data-prayer-summary-state="next"]') as HTMLElement;
-    expect(within(next).getByText("Next")).toBeVisible();
-    expect(next).toHaveTextContent(models.find((model) => model.state === "next")!.countdown!);
+    const nextModel = models.find((model) => model.state === "next")!;
+    expect(within(next).getByText("Next prayer")).toHaveClass("sr-only");
+    expect(next.querySelector('[data-summary-prayer-icon="asr"]')).not.toBeNull();
+    const iconFrame = next.querySelector(".home-prayer-summary-icon-frame");
+    expect(iconFrame).toHaveAttribute("aria-hidden", "true");
+    expect(iconFrame).toContainElement(next.querySelector('[data-summary-prayer-icon="asr"]'));
+    expect(summary.querySelector("#home-prayer-countdown")).toHaveAccessibleName(nextModel.countdown);
+    expect(summary.querySelector("#home-prayer-countdown")).toHaveTextContent(nextModel.countdownCompact!);
+    expect(next.querySelector(".home-prayer-summary-time")).toHaveTextContent(/PM/);
     expect(summary.closest("[aria-live]")).toBeNull();
-    expect(summary.querySelector("[style]")).toHaveStyle({ "--interval-elapsed": "60%" });
+    const progress = screen.getByRole("progressbar", { name: "Time remaining until Asr" });
+    expect(progress).toHaveAttribute("aria-valuenow", "40");
+    expect(progress).toHaveAttribute("aria-valuetext", nextModel.countdown);
+    expect(summary).toContainElement(progress);
+    expect(progress.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(summary.querySelectorAll("[role=progressbar]")).toHaveLength(1);
     const button = screen.getByRole("button", { name: "Show timings" });
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(button).toHaveAttribute("aria-controls", "home-prayer-timings");
     fireEvent.click(button);
     expect(toggle).toHaveBeenCalledOnce();
   });
+  it.each([-10, 0, 100, 120, Number.NaN])("bounds the remaining-time progress for elapsed %s", (elapsedPercent) => {
+    render(<HomePrayerSummary {...props} elapsedPercent={elapsedPercent} expanded onToggleExpanded={vi.fn()} />);
+    const expected = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, 100 - elapsedPercent)) : 0;
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(expected));
+  });
+  it("mounts compact Qiblah once inside the strip only when the host supplies it", () => {
+    const { rerender } = render(
+      <HomePrayerSummary
+        {...props}
+        elapsedPercent={20}
+        expanded
+        onToggleExpanded={vi.fn()}
+        qibla={<button>Qiblah guidance</button>}
+      />,
+    );
+    expect(screen.getByTestId("home-prayer-interval")).toContainElement(
+      screen.getByRole("button", { name: "Qiblah guidance" }),
+    );
+    rerender(<HomePrayerSummary {...props} elapsedPercent={20} expanded onToggleExpanded={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: "Qiblah guidance" })).toBeNull();
+  });
+  it.each(["fajr", "dhuhr", "asr", "maghrib", "isha"] as const)(
+    "uses the existing %s graphic for the displayed prayer",
+    (prayer) => {
+      const nextModels = models.map((model) => ({
+        ...model,
+        state: model.prayer === prayer ? ("next" as const) : ("past" as const),
+      }));
+      const { container } = render(
+        <HomePrayerSummary {...props} models={nextModels} elapsedPercent={20} expanded onToggleExpanded={vi.fn()} />,
+      );
+      expect(container.querySelector(`[data-summary-prayer-icon="${prayer}"]`)).toHaveAttribute("aria-hidden", "true");
+    },
+  );
   it("holds the disclosure while location recovery needs its opener", () => {
     const toggle = vi.fn();
     render(<HomePrayerSummary {...props} elapsedPercent={60} expanded disclosureDisabled onToggleExpanded={toggle} />);

@@ -1,0 +1,67 @@
+{
+  "scope": "Initial measured failures, intermediate source-folio correction, final source-folio and physical-left help checks. Details in the phase report.",
+  "browserRuns": [
+    {
+      "run": "27200-f47b7ff3",
+      "stats": {
+        "startTime": "2026-12-07T14:38:14.704Z",
+        "duration": 61570.549000000006,
+        "expected": 0,
+        "skipped": 14,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "41512-4cdcaa4a",
+      "stats": {
+        "startTime": "2026-12-07T14:39:14.162Z",
+        "duration": 98307.33499999999,
+        "expected": 0,
+        "skipped": 5,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "55028-069f79a2",
+      "stats": {
+        "startTime": "2026-12-07T14:40:42.020Z",
+        "duration": 139273.557,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "10340-274debf7",
+      "stats": {
+        "startTime": "2026-12-07T14:43:42.338Z",
+        "duration": 235336.53399999999,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "58564-0d9f3ed3",
+      "stats": {
+        "startTime": "2026-12-07T14:43:50.045Z",
+        "duration": 285946.15599999996,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "unitTests": {
+    "files": 3,
+    "passed": 45
+  },
+  "typecheck": "pass",
+  "typecheckE2e": "pass",
+  "focusedEslint": "pass"
+}

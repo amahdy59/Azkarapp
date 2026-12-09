@@ -23,6 +23,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -37,7 +38,13 @@ public class NativeSharingPlugin extends Plugin {
             JSONArray files = call.getData().optJSONArray("files");
             List<Uri> uris = new ArrayList<>();
             List<String> mimeTypes = new ArrayList<>();
-            File shareDirectory = new File(getContext().getCacheDir(), "shared-exports");
+            File exportRoot = new File(getContext().getCacheDir(), "shared-exports");
+            if (!exportRoot.exists() && !exportRoot.mkdirs()) {
+                call.reject("Could not prepare the shared file.");
+                return;
+            }
+            pruneExpiredShares(exportRoot, System.currentTimeMillis() - 60L * 60L * 1000L);
+            File shareDirectory = new File(exportRoot, UUID.randomUUID().toString());
             if (!shareDirectory.exists() && !shareDirectory.mkdirs()) {
                 call.reject("Could not prepare the shared file.");
                 return;
@@ -163,6 +170,26 @@ public class NativeSharingPlugin extends Plugin {
 
     private byte[] decode(String encoded) {
         return Base64.decode(encoded, Base64.DEFAULT);
+    }
+
+    private void pruneExpiredShares(File directory, long cutoffMs) {
+        File[] children = directory.listFiles();
+        if (children == null) return;
+        for (File child : children) {
+            if (child.lastModified() < cutoffMs) {
+                deleteRecursively(child);
+            }
+        }
+    }
+
+    private void deleteRecursively(File target) {
+        File[] children = target.listFiles();
+        if (children != null) {
+            for (File child : children) {
+                deleteRecursively(child);
+            }
+        }
+        target.delete();
     }
 
     private String safeFileName(String name) {

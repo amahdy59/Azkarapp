@@ -213,3 +213,91 @@ for (const look of ["landscape", "minimal", "beads"]) {
     await page.screenshot({ path: info.outputPath(`${look}-global-settings.png`) });
   });
 }
+
+test("@cross-browser desktop landscape scenery spans full screen width with centered edge-faded mosque", async ({
+  page,
+}, info) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  for (const [language, themeMode, appMaterial, width, height] of [
+    ["ar", "midnight", "solid", 1440, 900],
+    ["en", "midnight", "solid", 1280, 720],
+    ["ar", "midnight", "solid", 1680, 988],
+    ["ar", "light", "solid", 1440, 900],
+    ["en", "dark", "solid", 1440, 900],
+    ["ar", "midnight", "glass", 1440, 900],
+    ["en", "midnight", "solid", 639, 900],
+    ["en", "midnight", "solid", 640, 900],
+    ["ar", "midnight", "solid", 768, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(
+      ({ language, themeMode, appMaterial }) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({
+            settings: { language, themeMode, appMaterial, masbahaAppearance: "landscape" },
+            profile: { isGuest: true },
+            masbahaState: { count: 27, target: 100, laps: 2, selectedZikrId: "auth_subhanallah_wabihamdihi" },
+          }),
+        );
+      },
+      { language, themeMode, appMaterial },
+    );
+    await page.goto(`/?desktop-scenery=${language}-${themeMode}-${appMaterial}-${width}#/counter`, {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.locator("[data-masbaha-appearance]")).toHaveAttribute("data-masbaha-appearance", "landscape");
+    await expect
+      .poll(() =>
+        page
+          .locator(".masbaha-main img")
+          .evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0)),
+      )
+      .toBe(true);
+
+    const geometry = await page.evaluate(() => {
+      const screen = document.querySelector(".masbaha-screen")!.getBoundingClientRect();
+      const scenery = document.querySelector(".masbaha-scenery")!.getBoundingClientRect();
+      const hills = document.querySelector(".masbaha-hills")!.getBoundingClientRect();
+      const mosque = document.querySelector(".masbaha-mosque")!.getBoundingClientRect();
+      const reading = document.querySelector(".masbaha-reading")!;
+      const actionHits = Array.from(document.querySelectorAll(".masbaha-actions button")).every((node) => {
+        const b = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+      });
+      return {
+        screenWidth: screen.width,
+        sceneryLeftDelta: Math.abs(scenery.left - screen.left),
+        sceneryRightDelta: Math.abs(scenery.right - screen.right),
+        hillsWidthDelta: Math.abs(hills.width - scenery.width),
+        hillsTopClipped: scenery.top - hills.top,
+        mosqueCenterDelta: Math.abs(mosque.left + mosque.width / 2 - (scenery.left + scenery.width / 2)),
+        mosqueTopClipped: scenery.top - mosque.top,
+        mosqueAspectDelta: Math.abs(mosque.width / mosque.height - 900 / 260),
+        mosqueMask: getComputedStyle(document.querySelector(".masbaha-mosque")!).maskImage,
+        sceneryMask: getComputedStyle(document.querySelector(".masbaha-scenery")!).maskImage,
+        actionHits,
+        horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
+        verticalOverflow: reading.scrollHeight - reading.clientHeight,
+      };
+    });
+
+    expect(geometry.sceneryLeftDelta).toBeLessThanOrEqual(1);
+    expect(geometry.sceneryRightDelta).toBeLessThanOrEqual(1);
+    expect(geometry.hillsWidthDelta).toBeLessThanOrEqual(1);
+    expect(geometry.hillsTopClipped).toBeLessThanOrEqual(1);
+    expect(geometry.mosqueCenterDelta).toBeLessThanOrEqual(1.5);
+    expect(geometry.mosqueTopClipped).toBeLessThanOrEqual(1);
+    expect(geometry.mosqueAspectDelta).toBeLessThan(0.05);
+    expect(geometry.mosqueMask).toContain("gradient");
+    expect(geometry.sceneryMask).toContain("gradient");
+    expect(geometry.actionHits).toBe(true);
+    expect(geometry.horizontalOverflow).toBeLessThanOrEqual(1);
+    expect(geometry.verticalOverflow).toBeLessThanOrEqual(1);
+
+    if ([1440, 1680, 1280, 640, 639].includes(width)) {
+      await page.screenshot({ path: info.outputPath(`desktop-${language}-${themeMode}-${appMaterial}-${width}.png`) });
+    }
+  }
+});

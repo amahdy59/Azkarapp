@@ -95,6 +95,7 @@ describe("dated prayer interval", () => {
     const fajr = models.find((model) => model.prayer === "fajr")!;
     expect(fajr.state).toBe("next");
     expect(fajr.countdown).toMatch(/^\d+h \d+m remaining$/);
+    expect(fajr.countdownCompact).toMatch(/^\d{2}:\d{2}$/);
     expect(models.filter((model) => model.countdown)).toHaveLength(1);
   });
 
@@ -106,6 +107,7 @@ describe("dated prayer interval", () => {
     const nextModel = (now: number) =>
       buildPrayerCardModels(new Date(now), language, DEFAULT_LOCATION).find((model) => model.prayer === next.prayer);
     expect(nextModel(next.at - 59_000)?.countdown).toBe(label);
+    expect(nextModel(next.at - 59_000)?.countdownCompact).toBe(label);
     expect(nextModel(next.at - 60_000)?.countdown).not.toBe(label);
     expect(nextModel(next.at)?.state).toBe("current");
   });
@@ -116,6 +118,13 @@ describe("dated prayer interval", () => {
       (model) => model.prayer === next.prayer,
     );
     expect(nextModel?.countdown).toBe("2m remaining");
+    expect(nextModel?.countdownCompact).toBe("00:02");
+  });
+  it("localizes compact countdown digits without adding a seconds clock", () => {
+    const { next } = getPrayerTimeline(new Date("2026-10-14T23:00:00+03:00"), DEFAULT_LOCATION);
+    const models = buildPrayerCardModels(new Date(next.at - 3_750_000), "ar", DEFAULT_LOCATION);
+    expect(models.find((model) => model.state === "next")?.countdownCompact).toBe("٠١:٠٢");
+    expect(models.filter((model) => model.countdownCompact)).toHaveLength(1);
   });
 
   it("recovers invalid timezone input without losing the timing overview", () => {

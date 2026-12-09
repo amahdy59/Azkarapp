@@ -1,0 +1,85 @@
+import { test, expect } from "@playwright/test";
+import { studyText } from "../src/app/i18n/mushafStudy";
+import { t } from "../src/app/i18n";
+import { formatNumerals } from "../src/app/formatting";
+
+for (const scenario of [
+  { host: "wird", language: "ar", width: 1440, theme: "midnight", material: "solid" },
+  { host: "surah", language: "en", width: 1440, theme: "light", material: "solid" },
+  { host: "wird", language: "ar", width: 390, theme: "midnight", material: "glass" },
+  { host: "surah", language: "en", width: 834, theme: "light", material: "glass" },
+  { host: "wird", language: "en", width: 320, theme: "midnight", material: "solid" },
+  { host: "wird", language: "ar", width: 320, theme: "light", material: "glass" },
+] as const) {
+  test(`unified share menu ${scenario.host}-${scenario.language}-${scenario.width} @cross-browser`, async ({
+    page,
+  }, info) => {
+    const { language, width } = scenario;
+    await page.setViewportSize({ width, height: 1000 });
+    await page.addInitScript(({ language, theme, material }) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: { language, themeMode: theme, mushafTheme: theme, appMaterial: material, reduceMotion: true },
+          profile: { isGuest: true },
+          mushafLayout: "single",
+          khatmahPage: 293,
+        }),
+      );
+    }, scenario);
+    await page.goto(scenario.host === "wird" ? "/#/quran/293" : "/#/azkar/friday-kahf/1");
+    if (scenario.host === "surah") await page.getByTestId("reader-mushaf-button").click();
+    await page.evaluate(() => document.fonts.ready);
+    const reader = page.locator(".mushaf-reader-viewer");
+    const word = reader.locator('[data-mushaf-page] span[data-ayah-key]:not([role="button"])').nth(1);
+    await expect(word).toBeVisible();
+    const key = (await word.getAttribute("data-ayah-key"))!;
+    await word.click();
+    if (width === 320) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const row = page.getByTestId("mushaf-ayah-selection");
+    const trigger = row.getByRole("button", { name: studyText(language, "shareOptions"), exact: true });
+    await expect(row.getByRole("button")).toHaveCount(1);
+    const bounds = (await trigger.boundingBox())!;
+    expect(bounds.width).toBeGreaterThanOrEqual(44);
+    expect(bounds.height).toBeGreaterThanOrEqual(44);
+    const footer = reader
+      .locator(".mushaf-desktop-footer, .mushaf-control-band--bottom")
+      .filter({ visible: true })
+      .first();
+    const before = await footer.boundingBox();
+    await trigger.click();
+    const menu = page.getByRole("menu");
+    await expect(menu).toHaveAttribute("data-dropdown-surface", "");
+    const share = menu.getByRole("menuitem", {
+      name: studyText(language, "shareAyah", { reference: formatNumerals(key, language) }),
+      exact: true,
+    });
+    await expect(share).toBeVisible();
+    await expect(menu.getByRole("menuitem", { name: t(language, "reader.copyAyah"), exact: true })).toBeVisible();
+    await expect(menu.getByRole("menuitem", { name: studyText(language, "ayahDetails"), exact: true })).toBeVisible();
+    expect(
+      await menu.evaluate((node) => {
+        const r = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return {
+          opaque: /^rgb\(/.test(getComputedStyle(node).backgroundColor),
+          inside: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight,
+          hit: !!hit && node.contains(hit),
+        };
+      }),
+    ).toEqual({ opaque: true, inside: true, hit: true });
+    expect(await footer.boundingBox()).toEqual(before);
+    await page.screenshot({ path: info.outputPath("unified-share-menu.png"), scale: "css" });
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press("Enter");
+    await share.click();
+    const studio = page.getByTestId("ayah-share-studio");
+    await expect(studio).toBeVisible();
+    await studio.getByRole("button", { name: t(language, "common.close"), exact: true }).click();
+    await expect(studio).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(reader.locator('[data-study-selected="true"]').first()).toHaveAttribute("data-ayah-key", key);
+  });
+}

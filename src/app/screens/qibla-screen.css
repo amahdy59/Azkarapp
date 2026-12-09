@@ -18,13 +18,13 @@
 }
 
 .qibla-location-row {
-  min-block-size: 4rem;
+  min-block-size: 3.75rem;
 }
 
 .qibla-mode {
   display: grid;
   align-items: center;
-  min-block-size: 2.5rem;
+  min-block-size: 2.25rem;
   margin: 0;
 }
 
@@ -40,24 +40,26 @@
 .qibla-direction {
   display: grid;
   align-content: center;
-  min-block-size: 5rem;
+  min-block-size: 5.5rem;
 }
 
 .qibla-actions {
   display: grid;
   align-items: center;
-  min-block-size: 3rem;
+  min-block-size: 2.75rem;
 }
 
 /* Ordinary phone states share the same slots. Enlarged/narrow content keeps
    intrinsic rows and the screen's existing vertical-scroll recovery. */
 @container qibla-screen (min-width: 18rem) {
-  .qibla-mode,
+  .qibla-mode {
+    block-size: 2.5rem;
+  }
   .qibla-actions {
-    block-size: 3rem;
+    block-size: 2.75rem;
   }
   .qibla-direction {
-    block-size: 5rem;
+    block-size: 5.75rem;
   }
 }
 
@@ -126,11 +128,39 @@
     stroke: CanvasText;
     stroke-width: 1;
   }
+  .qibla-guidance-arc path:first-child,
+  .qibla-static-arc path:first-child {
+    stroke: Highlight;
+  }
+  .qibla-guidance-arc path:last-child,
+  .qibla-static-arc path:last-child {
+    fill: Highlight;
+  }
 }
 
 @container qibla-screen (max-width: 18rem) {
   .qibla-details-label {
     display: none;
+  }
+}
+
+.qibla-kaaba-halo {
+  transform-origin: 160px 46px;
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-ease-enter),
+    transform var(--motion-duration-standard) var(--motion-ease-enter);
+}
+
+.qibla-kaaba-halo[data-reduce-motion="true"],
+.reduce-motion .qibla-kaaba-halo {
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qibla-kaaba-halo {
+    transition: none;
+    transform: none;
   }
 }
 

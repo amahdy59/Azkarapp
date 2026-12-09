@@ -15,6 +15,7 @@ const notifications = vi.hoisted(() => ({
   getPending: vi.fn(),
   cancel: vi.fn(),
   schedule: vi.fn(),
+  createChannel: vi.fn(),
   addListener: vi.fn(),
 }));
 vi.mock("@capacitor/local-notifications", () => ({ LocalNotifications: notifications }));
@@ -31,6 +32,7 @@ beforeEach(() => {
   notifications.getPending.mockResolvedValue({ notifications: [{ id: 9999 }, { id: 10_001 }] });
   notifications.cancel.mockResolvedValue(undefined);
   notifications.schedule.mockResolvedValue(undefined);
+  notifications.createChannel.mockResolvedValue(undefined);
   notifications.addListener.mockResolvedValue({ remove: vi.fn() });
 });
 
@@ -42,32 +44,22 @@ describe("native reminder queue", () => {
     expect(nativeNotificationPermission()).toBe("denied");
   });
 
-  it("requests notification permission on the first native launch and only refreshes it later", async () => {
+  it("checks permissions on launch without opening system prompts", async () => {
     const { initializeNativeNotifications } = await import("./reminders");
     await initializeNativeNotifications();
-    expect(notifications.requestPermissions).toHaveBeenCalledOnce();
-
-    notifications.requestPermissions.mockClear();
-    await initializeNativeNotifications();
     expect(notifications.requestPermissions).not.toHaveBeenCalled();
+    expect(notifications.changeExactNotificationSetting).not.toHaveBeenCalled();
     expect(notifications.checkPermissions).toHaveBeenCalled();
+    expect(notifications.checkExactNotificationSetting).toHaveBeenCalled();
   });
 
-  it("requests exact-alarm access on the first native launch and refreshes it later", async () => {
+  it("requests exact-alarm access only through the explicit request boundary", async () => {
     expect(await refreshNativeExactAlarmPermission()).toBe("granted");
     expect(notifications.changeExactNotificationSetting).not.toHaveBeenCalled();
     expect(await refreshNativeExactAlarmPermission(true)).toBe("granted");
     expect(nativeExactAlarmPermission()).toBe("granted");
 
-    const { initializeNativeNotifications } = await import("./reminders");
-    notifications.changeExactNotificationSetting.mockClear();
-    await initializeNativeNotifications();
     expect(notifications.changeExactNotificationSetting).toHaveBeenCalledOnce();
-
-    notifications.changeExactNotificationSetting.mockClear();
-    await initializeNativeNotifications();
-    expect(notifications.changeExactNotificationSetting).not.toHaveBeenCalled();
-    expect(notifications.checkExactNotificationSetting).toHaveBeenCalled();
   });
 
   it("replaces only owned pending alarms and retains internal click routes", async () => {
@@ -82,18 +74,43 @@ describe("native reminder queue", () => {
     expect(notifications.cancel).toHaveBeenCalledWith({ notifications: [{ id: 10_001 }] });
     expect(notifications.schedule).toHaveBeenCalledWith({
       notifications: [
-        {
+        expect.objectContaining({
           id: 10_000,
           title: "Fajr",
           body: "Reminder",
           largeBody: "Reminder",
+          channelId: "azkar-reminder-silent-v1",
           schedule: { at: new Date(reminder.at), allowWhileIdle: true },
-          extra: { route: reminder.route, azkarappAt: reminder.at, azkarappExact: "granted", azkarLanguage: "en" },
-        },
+          extra: expect.objectContaining({
+            route: reminder.route,
+            azkarappAt: reminder.at,
+            azkarappExact: "granted",
+            azkarLanguage: "en",
+          }),
+        }),
       ],
     });
     await replaceNativeReminders([]);
     expect(notifications.schedule).toHaveBeenCalledTimes(1);
+  });
+  it("routes spoken prayer reminders to the selected language and timing channel", async () => {
+    const reminder = {
+      id: 10_000,
+      title: "Fajr",
+      body: "Reminder",
+      at: Date.now() + 60_000,
+      route: "#/prayer/fajr",
+      language: "ar" as const,
+      audio: "spoken" as const,
+      leadMinutes: 15,
+    };
+    await replaceNativeReminders([reminder]);
+    expect(notifications.createChannel).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "azkar-prayer-ar-soon-v1", sound: "prayer_soon_ar.mp3" }),
+    );
+    expect(notifications.schedule).toHaveBeenCalledWith({
+      notifications: [expect.objectContaining({ channelId: "azkar-prayer-ar-soon-v1" })],
+    });
   });
   it("retains unchanged alarms and updates changed time, wording, route or exact access", async () => {
     const reminder = {
@@ -105,7 +122,17 @@ describe("native reminder queue", () => {
     };
     notifications.getPending.mockResolvedValue({
       notifications: [
-        { ...reminder, extra: { route: reminder.route, azkarappAt: reminder.at, azkarappExact: "granted" } },
+        {
+          ...reminder,
+          extra: {
+            route: reminder.route,
+            azkarappAt: reminder.at,
+            azkarappExact: "granted",
+            azkarappAudio: undefined,
+            azkarappLead: undefined,
+            azkarLanguage: undefined,
+          },
+        },
       ],
     });
 
@@ -129,7 +156,17 @@ describe("native reminder queue", () => {
     const reminder = { id: 10_000, title: "Fajr", body: "Reminder", at: Date.now() + 60_000, route: "#/prayer/fajr" };
     notifications.getPending.mockResolvedValue({
       notifications: [
-        { ...reminder, extra: { route: reminder.route, azkarappAt: reminder.at, azkarappExact: "granted" } },
+        {
+          ...reminder,
+          extra: {
+            route: reminder.route,
+            azkarappAt: reminder.at,
+            azkarappExact: "granted",
+            azkarappAudio: undefined,
+            azkarappLead: undefined,
+            azkarLanguage: undefined,
+          },
+        },
       ],
     });
     await Promise.all([replaceNativeReminders([reminder], true), replaceNativeReminders([reminder])]);

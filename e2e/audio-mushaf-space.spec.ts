@@ -121,7 +121,7 @@ for (const scenario of [
       const spacing = await player.evaluate((element) => {
         const view = element.querySelector(".audio-expanded-text")!;
         const tools = element.querySelector(".audio-focus-actions")!.getBoundingClientRect();
-        const paper = element.querySelector(".audio-listening-stream");
+        const paper = element.querySelector(".audio-listening-page");
         return {
           overlap: view.getBoundingClientRect().bottom - tools.top,
           padding: paper ? getComputedStyle(paper).paddingBottom : "0px",

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { reminderAttribution, reminderToShareItem } from "./reminderSharing";
+import { formatReminderSourceReference, reminderAttribution, reminderToShareItem } from "./reminderSharing";
 import type { DailyEvidence } from "../dailyEvidence";
 
 const evidence: DailyEvidence = {
@@ -19,16 +19,36 @@ it("exposes the existing reviewed English narration as an optional addition to a
   expect(translated.translation).toBeUndefined();
 });
 
-it("attributes bare prophetic quotations in the displayed language and shared payload without altering them", () => {
+it("attributes bare prophetic quotations separately from the quotation without altering them", () => {
   expect(reminderAttribution(evidence)).toBe("قال رسول الله صلى الله عليه وسلم:");
   const shared = reminderToShareItem(evidence, "ar");
-  expect(shared.arabicText).toBe(`قال رسول الله صلى الله عليه وسلم:\n${evidence.hadith}`);
+  expect(shared.attribution).toBe("قال رسول الله صلى الله عليه وسلم:");
+  expect(shared.arabicText).toBe(evidence.hadith);
   expect(shared.hideRepetition).toBe(true);
   expect(shared.sourceReference).toContain(evidence.authenticity);
   expect(shared.readingUrl).toBe(evidence.sourceUrl);
   expect(reminderAttribution({ ...evidence, hadithInArabic: false, hadith: "A bare saying" })).toBe(
     "The Messenger of Allah ﷺ said:",
   );
+});
+
+it("deduplicates repeated collection names in H17 citations while preserving secondary collections", () => {
+  expect(
+    formatReminderSourceReference({
+      ...evidence,
+      authenticity: "صحيح البخاري وصحيح مسلم",
+      sourceReference: "صحيح البخاري ٥٠٠٩",
+      hadithInArabic: true,
+    }),
+  ).toBe("صحيح البخاري ٥٠٠٩ · وصحيح مسلم");
+  expect(
+    formatReminderSourceReference({
+      ...evidence,
+      authenticity: "صحيح مسلم ٨٠٧",
+      sourceReference: "صحيح مسلم ٨٠٧",
+      hadithInArabic: true,
+    }),
+  ).toBe("صحيح مسلم ٨٠٧");
 });
 
 it("keeps Quran, Companion reports, reported actions and existing attribution distinct", () => {

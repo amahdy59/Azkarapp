@@ -73,9 +73,14 @@ jobs:
           NODE
         env:
           VERIFIED_SHA: ${{ steps.candidate.outputs.sha }}
+      - name: Cache Playwright Chromium browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-browsers-v3-${{ runner.os }}-${{ env.ImageOS }}-chromium-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Verify primary artifact in a real browser
         run: |
-          pnpm exec playwright install --with-deps chromium
+          timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install --with-deps chromium
           pnpm smoke:production dist "$VERIFIED_SHA" /
         env:
           VERIFIED_SHA: ${{ steps.candidate.outputs.sha }}
@@ -91,6 +96,10 @@ jobs:
           VERIFIED_SHA: ${{ steps.candidate.outputs.sha }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify primary HTTP identity and required assets
+        run: node scripts/verify-production-http.mjs https://wa-zaker.com/ "$VERIFIED_SHA"
+        env:
+          VERIFIED_SHA: ${{ steps.candidate.outputs.sha }}
       - name: Verify live primary site
         run: pnpm smoke:production https://wa-zaker.com/ "$VERIFIED_SHA"
         env:

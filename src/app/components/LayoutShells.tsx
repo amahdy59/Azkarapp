@@ -82,7 +82,7 @@ function getNavTabs(language: AppLanguage) {
 
 const NAV_HREF: Record<NavTab | UtilityTab, string> = {
   home: "#/home",
-  quran: "#/quran-wird",
+  quran: "#/quran",
   azkar: "#/azkar",
   progress: "#/progress",
   settings: "#/settings",

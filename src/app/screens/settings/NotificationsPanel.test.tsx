@@ -1,3 +1,4 @@
+import { REMINDERS_OFF as disabledReminders } from "../../test/reminderFixtures";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -27,13 +28,61 @@ describe("NotificationsPanel", () => {
     }
   });
 
+  it("selects every reminder with permission while retaining timing and sound", () => {
+    Object.defineProperty(window, "Notification", { configurable: true, value: { permission: "granted" } });
+    const onChange = vi.fn();
+    const initial = {
+      ...disabledReminders,
+      audio: "chime" as const,
+      morning: { enabled: false, time: "07:45" },
+    };
+    const { rerender } = render(
+      <NotificationsPanel language="en" reminders={initial} onRemindersChange={onChange} onBack={vi.fn()} />,
+    );
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Select all reminders" }));
+    const selected = onChange.mock.calls[0][0];
+    for (const kind of [
+      "prayer",
+      "morning",
+      "evening",
+      "before_sleep",
+      "after_prayer",
+      "friday",
+      "fridayDua",
+      "beforeFajrDua",
+      "fridaySalawat",
+      "fastingPreparation",
+    ])
+      expect(selected[kind].enabled).toBe(true);
+    expect(selected.morning.time).toBe("07:45");
+    expect(selected.audio).toBe("chime");
+    rerender(<NotificationsPanel language="en" reminders={selected} onRemindersChange={onChange} onBack={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Deselect all" }));
+    const cleared = onChange.mock.calls[1][0];
+    expect(cleared.beforeFajrDua.enabled).toBe(false);
+    expect(cleared.prayer.enabled).toBe(false);
+    expect(cleared.audio).toBe("chime");
+    expect(cleared.morning.time).toBe("07:45");
+  });
+
+  it.each(["denied", "unsupported"])("requires permission before selecting all when %s", (permission) => {
+    Object.defineProperty(window, "Notification", { configurable: true, value: { permission } });
+    const onChange = vi.fn();
+    render(
+      <NotificationsPanel language="en" reminders={disabledReminders} onRemindersChange={onChange} onBack={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Select all reminders" }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it("groups next configured time, selected timezone and the existing test action without promising closed-browser delivery", () => {
     Object.defineProperty(window, "Notification", { configurable: true, value: { permission: "granted" } });
     const onOpenLocation = vi.fn();
     render(
       <NotificationsPanel
         language="en"
-        reminders={DEFAULT_APP_STATE.settings.reminders}
+        reminders={disabledReminders}
         onRemindersChange={vi.fn()}
         onBack={vi.fn()}
         onOpenLocation={onOpenLocation}
@@ -57,7 +106,7 @@ describe("NotificationsPanel", () => {
     render(
       <NotificationsPanel
         language="en"
-        reminders={DEFAULT_APP_STATE.settings.reminders}
+        reminders={disabledReminders}
         onRemindersChange={onRemindersChange}
         onBack={vi.fn()}
       />,
@@ -85,12 +134,7 @@ describe("NotificationsPanel", () => {
       value: { getRegistration, ready: new Promise(() => {}) },
     });
     render(
-      <NotificationsPanel
-        language="en"
-        reminders={DEFAULT_APP_STATE.settings.reminders}
-        onRemindersChange={vi.fn()}
-        onBack={vi.fn()}
-      />,
+      <NotificationsPanel language="en" reminders={disabledReminders} onRemindersChange={vi.fn()} onBack={vi.fn()} />,
     );
     openReadiness();
     const button = screen.getByRole("button", { name: "Send a test notification" });
@@ -112,7 +156,7 @@ describe("NotificationsPanel", () => {
     render(
       <NotificationsPanel
         language="en"
-        reminders={DEFAULT_APP_STATE.settings.reminders}
+        reminders={disabledReminders}
         onRemindersChange={onRemindersChange}
         onBack={vi.fn()}
       />,
@@ -134,7 +178,7 @@ describe("NotificationsPanel", () => {
       render(
         <NotificationsPanel
           language="en"
-          reminders={DEFAULT_APP_STATE.settings.reminders}
+          reminders={disabledReminders}
           onRemindersChange={onRemindersChange}
           onBack={vi.fn()}
         />,
@@ -159,12 +203,13 @@ describe("NotificationsPanel", () => {
     const { rerender } = render(
       <NotificationsPanel
         language="en"
-        reminders={DEFAULT_APP_STATE.settings.reminders}
+        reminders={disabledReminders}
         onRemindersChange={onRemindersChange}
         onBack={vi.fn()}
       />,
     );
 
+    fireEvent.click(screen.getByRole("button", { name: "Customize" }));
     expect(screen.getByRole("combobox", { name: "Reminder time" })).toBeDisabled();
     fireEvent.click(screen.getByRole("switch", { name: "Prayer-time reminders" }));
     expect(onRemindersChange).toHaveBeenLastCalledWith(

@@ -53,6 +53,7 @@ export function useQiblaCompass(declination: number | null, autoStart = false) {
   const permissionRequired = useRef(false);
   const accessGranted = useRef(false);
   const requestingAccess = useRef(false);
+  const prevAutoStart = useRef(false);
   useEffect(() => {
     mounted.current = true;
     requestId.current++;
@@ -62,7 +63,17 @@ export function useQiblaCompass(declination: number | null, autoStart = false) {
   }, []);
 
   useEffect(() => {
-    if (!autoStart) return;
+    const wasAutoStarted = prevAutoStart.current;
+    prevAutoStart.current = autoStart;
+    if (!autoStart) {
+      if (wasAutoStarted) {
+        requestId.current++;
+        setEnabled(false);
+        setReading(null);
+        setStatus("off");
+      }
+      return;
+    }
     if (declination === null) {
       setEnabled(false);
       setReading(null);

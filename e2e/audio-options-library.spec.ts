@@ -95,6 +95,10 @@ for (const language of ["ar", "en"] as const)
         const popup = page.getByTestId("audio-volume-popover");
         const slider = popup.getByRole("slider");
         await expect(slider).toBeVisible();
+        await slider.evaluate((node) =>
+          Promise.all(node.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+        );
+        await popup.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)));
         // Real pointer input catches focus/layer conflicts that range.fill() misses.
         const bounds = (await slider.boundingBox())!;
         await slider.click({ position: { x: bounds.width / 2, y: bounds.height * 0.65 } });
@@ -208,9 +212,7 @@ for (const language of ["ar", "en"] as const)
       await expect(panel).toBeVisible();
       await reading.locator(":scope > summary").click();
       await expect(reading).toHaveAttribute("open", "");
-      await expect(
-        reading.getByRole("slider", { name: t(language, "mushaf.magnification"), exact: true }),
-      ).toBeVisible();
+      await expect(reading.getByRole("slider", { name: t(language, "quranZoom.size"), exact: true })).toBeVisible();
       await page.screenshot({ path: info.outputPath(`options-${language}-${scenario.width}.png`) });
       expect((await new AxeBuilder({ page }).include(".audio-options-menu").analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

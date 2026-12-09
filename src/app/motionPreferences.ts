@@ -13,9 +13,10 @@
 
 import { triggerNativeHaptics } from "./native/haptics";
 
-/** True when either the OS or the in-app setting asks for reduced motion. */
+/** True when either the OS, the root reduced-motion class, or the in-app setting asks for reduced motion. */
 export function shouldReduceMotion(appReduceMotion = false): boolean {
   if (appReduceMotion) return true;
+  if (typeof document !== "undefined" && document.documentElement.classList.contains("reduce-motion")) return true;
   if (typeof window === "undefined") return false;
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }

@@ -361,7 +361,7 @@ test("Light Home keeps Qibla and Masbaha copy on the on-media palette", async ({
     .click();
   await page.goto("/#/home");
 
-  for (const testId of ["home-tool-qibla", "home-tool-masbaha"]) {
+  for (const testId of ["home-qibla-control", "home-tool-masbaha"]) {
     const tool = page.getByTestId(testId);
     await expect(tool).toBeVisible();
     await expect(tool).toHaveClass(/home-glass-surface/);

@@ -4,7 +4,7 @@
 .mushaf-settings-body > section + section,
 .mushaf-advanced-display {
   border-block-start: 1px solid var(--border);
-  padding-block-start: 12px;
+  padding-block-start: 8px;
 }
 .mushaf-follow-app {
   display: flex;
@@ -18,7 +18,7 @@
 .mushaf-color-options {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 4px;
 }
 .mushaf-color-option {
   display: flex;
@@ -38,9 +38,9 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 6px;
-  inline-size: min(100%, 4rem);
-  block-size: 3.5rem;
+  gap: 4px;
+  inline-size: min(100%, 3rem);
+  block-size: 2.25rem;
   border: 1px solid;
   border-radius: var(--ds-radius-control);
 }

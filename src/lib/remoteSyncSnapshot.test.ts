@@ -4,6 +4,14 @@ import type { AppStateSnapshot, StoredSession } from "../app/types";
 import { assertNoForbiddenSyncFields, buildRemoteSyncSnapshot, FORBIDDEN_SYNC_KEYS } from "./remoteSyncSnapshot";
 
 describe("remoteSyncSnapshot privacy boundary", () => {
+  it("omits and rejects the device-only wird progress style", () => {
+    const snapshot = buildRemoteSyncSnapshot({
+      ...DEFAULT_APP_STATE,
+      settings: { ...DEFAULT_APP_STATE.settings, wirdProgressStyle: "line" },
+    });
+    expect(snapshot.settings).not.toHaveProperty("wirdProgressStyle");
+    expect(() => assertNoForbiddenSyncFields({ settings: { wirdProgressStyle: "line" } })).toThrow();
+  });
   it("omits the device-only main reading language", () => {
     const snapshot = buildRemoteSyncSnapshot({
       ...DEFAULT_APP_STATE,

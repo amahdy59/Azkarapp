@@ -1,0 +1,53 @@
+[
+  {
+    "sample": {
+      "name": "phone-ar",
+      "language": "ar",
+      "width": 390,
+      "height": 844
+    },
+    "header": 53.5,
+    "reading": 667,
+    "paper": 658.5,
+    "transport": 3,
+    "pageArrows": 0,
+    "pageFoot": 0,
+    "centerError": 0,
+    "leftGap": 55,
+    "rightGap": 55
+  },
+  {
+    "sample": {
+      "name": "phone-en",
+      "language": "en",
+      "width": 390,
+      "height": 844
+    },
+    "header": 53.5,
+    "reading": 667,
+    "paper": 658.5,
+    "transport": 3,
+    "pageArrows": 0,
+    "pageFoot": 0,
+    "centerError": 0,
+    "leftGap": 55,
+    "rightGap": 55
+  },
+  {
+    "sample": {
+      "name": "desktop-ar",
+      "language": "ar",
+      "width": 1440,
+      "height": 1000
+    },
+    "header": 53.5,
+    "reading": 807,
+    "paper": 798.5,
+    "transport": 3,
+    "pageArrows": 0,
+    "pageFoot": 0,
+    "centerError": 0,
+    "leftGap": 55,
+    "rightGap": 55
+  }
+]

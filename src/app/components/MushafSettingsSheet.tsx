@@ -12,6 +12,7 @@ import { handleRadioNavigation } from "./radioNavigation";
 import "./mushaf-reading-settings.css";
 import { MushafTajweedOptions, type MushafTajweedOptionsProps } from "./MushafTajweedOptions";
 import { fullPageTajweedAvailable } from "../content/tajweedPageAvailability";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 export interface MushafSettingsSheetProps {
   tajweed?: MushafTajweedOptionsProps;
@@ -89,6 +90,85 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
   },
 ];
 
+/** Shared appearance controls; state and optional-resource ownership stay with the reader. */
+export function MushafAppearanceOptions({
+  theme,
+  appTheme = "midnight",
+  onSelectTheme,
+  tajweed,
+  language,
+}: Pick<MushafSettingsSheetProps, "theme" | "appTheme" | "onSelectTheme" | "tajweed" | "language">) {
+  const resolvedTheme = theme === "follow-app" ? appTheme : theme;
+  const direction = language === "ar" ? "rtl" : "ltr";
+  return (
+    <>
+      {/* Section: Themes (Clean Swatches + App Theme Badge) */}
+      <section aria-labelledby="mushaf-theme-heading" className="flex flex-col gap-2.5">
+        <h3 id="mushaf-theme-heading" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          {t(language, "mushaf.pageColor")}
+        </h3>
+        <p className="text-xs leading-relaxed text-muted-foreground" data-testid="mushaf-page-color-hint">
+          {t(language, "mushaf.pageColorHint")}
+        </p>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={theme === "follow-app"}
+          aria-label={t(language, "mushaf.themeFollowApp")}
+          onClick={() => onSelectTheme(theme === "follow-app" ? resolvedTheme : "follow-app")}
+          className="mushaf-follow-app"
+        >
+          <span>
+            <span className="block text-sm font-semibold">{t(language, "mushaf.themeFollowApp")}</span>
+            <span className="block text-xs text-muted-foreground">
+              {t(language, theme === "follow-app" ? "mushaf.colorAutomatic" : "mushaf.colorManual")}
+            </span>
+          </span>
+          <ToggleTrack checked={theme === "follow-app"} />
+        </button>
+        <MushafMaterialHint language={language} />
+        <div role="radiogroup" aria-labelledby="mushaf-theme-heading" className="mushaf-color-options" dir={direction}>
+          {THEME_OPTIONS.map((opt) => {
+            const isSelected = theme === opt.id || (theme === "follow-app" && opt.id === appTheme);
+            const label = t(language, opt.nameKey);
+
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
+                data-testid={`mushaf-theme-option-${opt.id}`}
+                onClick={() => onSelectTheme(opt.id)}
+                tabIndex={isSelected ? 0 : -1}
+                onKeyDown={handleRadioNavigation}
+                className="mushaf-color-option"
+              >
+                <span
+                  className="mushaf-color-preview"
+                  style={{ backgroundColor: opt.swatchBg, borderColor: opt.swatchBorder }}
+                  aria-hidden="true"
+                >
+                  <span style={{ backgroundColor: opt.swatchAccent }} />
+                  <span style={{ backgroundColor: opt.swatchAccent }} />
+                  <span style={{ backgroundColor: opt.swatchAccent }} />
+                  {isSelected && (
+                    <span className="mushaf-color-check">
+                      <Check size={14} aria-hidden="true" />
+                    </span>
+                  )}
+                </span>
+                <span className="text-xs font-semibold">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+      {tajweed && fullPageTajweedAvailable() && <MushafTajweedOptions {...tajweed} />}
+    </>
+  );
+}
+
 export function MushafSettingsSheet({
   tajweed,
   open,
@@ -114,6 +194,7 @@ export function MushafSettingsSheet({
   pageNumber,
   surahName,
 }: MushafSettingsSheetProps) {
+  const touchInput = useMediaQuery("(pointer: coarse)");
   const resolvedTheme = theme === "follow-app" ? appTheme : theme;
   const sheetSurfaceClass =
     resolvedTheme === "oled"
@@ -151,76 +232,25 @@ export function MushafSettingsSheet({
         direction={direction}
       />
 
-      <div className="mushaf-settings-body flex flex-col gap-5 p-5 sm:p-6 overflow-y-auto min-h-0 flex-1">
-        <p className="text-xs leading-relaxed text-muted-foreground">{t(language, "mushaf.appliesImmediately")}</p>
-        {/* Section: Themes (Clean Swatches + App Theme Badge) */}
-        <section aria-labelledby="mushaf-theme-heading" className="flex flex-col gap-2.5">
-          <h3 id="mushaf-theme-heading" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            {t(language, "mushaf.pageColor")}
-          </h3>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={theme === "follow-app"}
-            aria-label={t(language, "mushaf.themeFollowApp")}
-            onClick={() => onSelectTheme(theme === "follow-app" ? resolvedTheme : "follow-app")}
-            className="mushaf-follow-app"
-          >
-            <span>
-              <span className="block text-sm font-semibold">{t(language, "mushaf.themeFollowApp")}</span>
-              <span className="block text-xs text-muted-foreground">
-                {t(language, theme === "follow-app" ? "mushaf.colorAutomatic" : "mushaf.colorManual")}
-              </span>
-            </span>
-            <ToggleTrack checked={theme === "follow-app"} />
-          </button>
-          <MushafMaterialHint language={language} />
-          <div
-            role="radiogroup"
-            aria-labelledby="mushaf-theme-heading"
-            className="mushaf-color-options"
-            dir={direction}
-          >
-            {THEME_OPTIONS.map((opt) => {
-              const isSelected = theme === opt.id || (theme === "follow-app" && opt.id === appTheme);
-              const label = t(language, opt.nameKey);
+      <div className="mushaf-settings-body flex flex-col gap-2 p-4 overflow-y-auto min-h-0 flex-1">
+        <MushafAppearanceOptions
+          theme={theme}
+          appTheme={appTheme}
+          onSelectTheme={onSelectTheme}
+          tajweed={tajweed}
+          language={language}
+        />
 
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  data-testid={`mushaf-theme-option-${opt.id}`}
-                  onClick={() => onSelectTheme(opt.id)}
-                  tabIndex={isSelected ? 0 : -1}
-                  onKeyDown={handleRadioNavigation}
-                  className="mushaf-color-option"
-                >
-                  <span
-                    className="mushaf-color-preview"
-                    style={{ backgroundColor: opt.swatchBg, borderColor: opt.swatchBorder }}
-                    aria-hidden="true"
-                  >
-                    <span style={{ backgroundColor: opt.swatchAccent }} />
-                    <span style={{ backgroundColor: opt.swatchAccent }} />
-                    <span style={{ backgroundColor: opt.swatchAccent }} />
-                    {isSelected && (
-                      <span className="mushaf-color-check">
-                        <Check size={14} aria-hidden="true" />
-                      </span>
-                    )}
-                  </span>
-                  <span className="text-xs font-semibold">{label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+        {onSelectMagnification && (
+          <MushafMagnificationControl
+            reading
+            language={language}
+            value={magnification}
+            onChange={onSelectMagnification}
+          />
+        )}
 
-        {tajweed && fullPageTajweedAvailable() && <MushafTajweedOptions {...tajweed} />}
-
-        {onSelectColorGestures && (
+        {touchInput && onSelectColorGestures && (
           <section className="flex flex-col gap-2">
             <button
               type="button"
@@ -243,21 +273,13 @@ export function MushafSettingsSheet({
           </section>
         )}
 
-        {(onSelectMagnification || (autoSpreadRoom && onSelectLayout) || (showToolbarSide && onSelectToolbarSide)) && (
+        {((autoSpreadRoom && onSelectLayout) || (showToolbarSide && onSelectToolbarSide)) && (
           <details className="mushaf-advanced-display" data-testid="mushaf-advanced-display">
             <summary>
               <span>{t(language, "mushaf.advancedDisplay")}</span>
               <ChevronDown size={18} aria-hidden="true" />
             </summary>
             <div className="flex flex-col gap-5 pt-4">
-              {onSelectMagnification && (
-                <MushafMagnificationControl
-                  language={language}
-                  value={magnification}
-                  onChange={onSelectMagnification}
-                />
-              )}
-
               {autoSpreadRoom && onSelectLayout && (
                 <section aria-labelledby="mushaf-layout-heading" className="flex flex-col gap-2.5">
                   <h3
@@ -351,8 +373,8 @@ export function MushafSettingsSheet({
         {/* DEC-097 put the arrow-key behaviour in the footer; the rail replaced
           that footer and has no room for a list. It belongs where a desktop
           reader goes looking for it. */}
-        {showKeyboardHelp && (
-          <details className="mushaf-advanced-display border-t border-border/40 pt-4">
+        {showKeyboardHelp && !touchInput && (
+          <details className="mushaf-advanced-display">
             <summary>{t(language, "mushaf.keyboardTitle")}</summary>
             <div className="pt-3">
               <MushafKeyboardShortcutList language={language} />

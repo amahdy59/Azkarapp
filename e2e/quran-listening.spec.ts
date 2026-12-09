@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import { t } from "../src/app/i18n";
+import { formatNumerals } from "../src/app/formatting";
 import { splitMushafPages } from "../src/app/content/mushafPages";
 import { listeningCases, listeningTiming, openListeningPage } from "./helpers/quran-listening";
 import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
@@ -211,7 +212,7 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await revealAudioReadingOptions(page);
       const explanation = page.getByTestId("quran-listening-preferences");
       await expect(explanation).toBeVisible();
-      await expect(explanation.locator(":scope > p")).toHaveText(t(language, "quranListening.browseHint"));
+      await expect(explanation.getByText(t(language, "quranListening.browseHint"), { exact: true })).toBeVisible();
       await expect(
         explanation.getByRole("switch", { name: t(language, "quranListening.follow"), exact: true }),
       ).toHaveAttribute("aria-checked", "true");
@@ -237,7 +238,7 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       const active = player.locator('[data-playback-word="true"]');
       await expect(active).toHaveCount(1);
       await expect(active).toHaveCSS("outline-style", "none");
-      await expect(active).toHaveCSS("text-decoration-line", "none");
+      await expect(active).toHaveCSS("text-decoration-line", "underline");
       await expect(active).toHaveCSS("animation-name", "none");
       await expect(active).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       await expect(player.locator("[data-quran-ayah][data-playback-word]")).toHaveCount(0);
@@ -335,6 +336,7 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       const next = page
         .getByTestId("quran-listening-preferences")
         .getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
+      await next.scrollIntoViewIfNeeded();
       expect(
         await next.evaluate((button) => {
           const bounds = button.getBoundingClientRect();
@@ -346,7 +348,8 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
         }),
       ).toBe(true);
       await next.focus();
-      await next.selectOption({ value: "1" });
+      await next.click();
+      await page.getByRole("option", { name: formatNumerals(item.next, language), exact: true }).click();
       await expect(player.locator(`[data-mushaf-page="${item.next}"]`)).toBeVisible();
       if (language === "en") {
         const nextKeys = await player
@@ -364,7 +367,10 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       // A not-yet-cached page must retain the reviewed text while offline.
       const zikr = getAzkarForMode(item.category, "complete").find((value) => value.id === item.id)!;
       await page.context().setOffline(true);
-      await next.selectOption({ value: "10" });
+      await next.click();
+      await page
+        .getByRole("option", { name: formatNumerals(zikr.mushafPages![10]!.page, language), exact: true })
+        .click();
       await expect(player.getByTestId("audio-quran-fallback-text")).toHaveText(
         splitMushafPages(zikr.arabicText, zikr.mushafPages!)[10]!.text,
       );

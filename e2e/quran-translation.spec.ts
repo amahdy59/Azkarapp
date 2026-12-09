@@ -1,3 +1,4 @@
+import { openMushafResource } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
@@ -29,9 +30,8 @@ test("Main Mushaf follows audio beside readable English and yields to manual bro
     window.location.hash = "/quran/3";
   });
   await expect(page.locator('.mushaf-paper [data-mushaf-page="3"]')).toBeVisible();
-  await page.getByTestId("mushaf-rail-more").click();
-  await page.getByTestId("quick-page-translation-switch").click();
-  await expect(page.getByTestId("mushaf-quick-menu")).toBeHidden();
+  await openMushafResource(page, "translation");
+  await expect(page.getByTestId("mushaf-settings-sheet")).toBeHidden();
   const meaning = page.locator(".quran-page-meaning");
   await expect(meaning.locator('[aria-current="true"]')).toHaveAttribute("data-translation-verse", "2:6");
   await expect(page.locator('.mushaf-paper [data-playback-verse="2:6"]').first()).toBeVisible();
@@ -67,12 +67,13 @@ test("Main Mushaf follows audio beside readable English and yields to manual bro
       rightPadding: parseFloat(pane.paddingRight),
     };
   });
-  expect(verseGeometry.absolute).toBe("absolute");
+  expect(verseGeometry.absolute).toBe("static");
   expect(verseGeometry.paragraphLeft).toBe(verseGeometry.paragraphRight);
   expect(verseGeometry.paragraphLeft).toBeGreaterThanOrEqual(14);
-  expect(verseGeometry.paddingDifference).toBe(2);
-  expect(verseGeometry.right).toBeGreaterThanOrEqual(8);
-  expect(verseGeometry.right).toBeLessThanOrEqual(24);
+  expect(verseGeometry.paddingDifference).toBe(8);
+  const reference = meaning.locator('[aria-current="true"] .audio-translation-marker');
+  await expect(reference).toHaveText("2:6");
+  await expect(reference).toHaveAttribute("aria-pressed", "true");
   expect(verseGeometry.leftPadding).toBeGreaterThanOrEqual(12);
   expect(verseGeometry.rightPadding).toBeGreaterThanOrEqual(12);
   await expect(page.locator("[data-playback-line]")).toHaveCount(0);
@@ -124,9 +125,7 @@ test("Main Mushaf follows audio beside readable English and yields to manual bro
 for (const item of listeningCases) {
   test(`Paired translation ${item.id} follows hidden audio and reflows @cross-browser`, async ({ page }, testInfo) => {
     const player = await openListeningPage(page, item, "en");
-    const continuous = item.id !== "ir-baqarah";
-    const passage = (pageNumber: number) =>
-      player.locator(`[${continuous ? "data-listening-passage" : "data-mushaf-page"}="${pageNumber}"]`);
+    const passage = (pageNumber: number) => player.locator(`[data-mushaf-page="${pageNumber}"]`);
     await expect(passage(item.first)).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 1100 });
     await expect(page.getByTestId("reader-sidebar-toggle")).toHaveAttribute("aria-expanded", "false");
@@ -135,12 +134,10 @@ for (const item of listeningCases) {
     }
     const translation = player.getByTestId("quran-page-translation");
     await expect(translation).toHaveAttribute("open", "");
-    const layout = await player.evaluate((element, continuous) => {
+    const layout = await player.evaluate((element) => {
       // A paged passage now has an enlargement action before its printed page.
       // Compare the actual reading surfaces, rather than that control's wrapper.
-      const paper = element
-        .querySelector(continuous ? ".audio-listening-arabic" : ".audio-listening-page")!
-        .getBoundingClientRect();
+      const paper = element.querySelector(".audio-listening-page")!.getBoundingClientRect();
       const translation = element.querySelector(".audio-listening-translation")!.getBoundingClientRect();
       const text = element.querySelector(".audio-listening-translation-text")!.getBoundingClientRect();
       return {
@@ -148,7 +145,7 @@ for (const item of listeningCases) {
         topGap: Math.abs(translation.top - paper.top),
         width: text.width,
       };
-    }, continuous);
+    });
     expect(layout.beside).toBe(true);
     expect(layout.topGap).toBeLessThanOrEqual(1);
     expect(layout.width).toBeLessThan(650);
@@ -198,7 +195,7 @@ for (const item of listeningCases) {
       (nextPlayingVerse.words![0]!.startMs + 1) / 1000,
     );
     await expect(passage(item.next)).toBeVisible();
-    if (continuous) await expect(passage(item.next).locator('[data-playback-word="true"]')).toHaveCount(1);
+    await expect(passage(item.next).locator('[data-playback-word="true"]')).toHaveCount(1);
     await expect(translation.locator('[aria-current="true"]')).toHaveAttribute(
       "data-translation-verse",
       nextPlayingVerse.verseKey,
@@ -228,9 +225,7 @@ for (const item of listeningCases) {
   });
 }
 
-test("Enlarged paired Mushaf stays inside a keyboard-scrollable Arabic pane @cross-browser", async ({
-  page,
-}, testInfo) => {
+test("Enlarged paired Mushaf fits portions without Arabic panning @cross-browser", async ({ page }, testInfo) => {
   const player = await openListeningPage(page, listeningCases[0], "en");
   await expect(player.locator('[data-mushaf-page="2"]')).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 1100 });
@@ -240,52 +235,23 @@ test("Enlarged paired Mushaf stays inside a keyboard-scrollable Arabic pane @cro
   }
   await player.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true }).click();
   await revealAudioReadingOptions(page);
-  const magnification = page.getByRole("slider", { name: t("en", "mushaf.magnification"), exact: true });
+  const magnification = page.getByRole("slider", { name: t("en", "quranZoom.size"), exact: true });
   await magnification.focus();
   await page.keyboard.press("End");
   await expect(magnification).toHaveValue("200");
   await page.keyboard.press("Escape");
-  const arabic = player.locator(".audio-listening-arabic");
+  const arabic = player.getByRole("region", { name: t("en", "quranZoom.title"), exact: true });
   await expect(arabic).toHaveAttribute("tabindex", "0");
+  await expect(arabic.getByTestId("quran-enlarged-text")).toHaveAttribute("data-layout-ready", "true");
   await expect(player.locator(".audio-listening-body")).toHaveAttribute("data-listening-magnified", "true");
   expect(
-    await player.evaluate((element) => {
-      const arabic = element.querySelector(".audio-listening-arabic")!.getBoundingClientRect();
-      const translation = element.querySelector(".audio-listening-translation")!.getBoundingClientRect();
-      const canvas = element.querySelector(".audio-expanded-text")!.getBoundingClientRect();
-      return translation.top >= arabic.bottom - 1 && arabic.left >= canvas.left && arabic.right <= canvas.right;
-    }),
+    await arabic.evaluate(
+      (region) => region.scrollWidth <= region.clientWidth + 1 && region.scrollHeight <= region.clientHeight + 1,
+    ),
   ).toBe(true);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await expect
-    .poll(() =>
-      arabic.evaluate((region) => {
-        const view = region.getBoundingClientRect();
-        const heading = region.querySelector('[data-mushaf-surah-number="2"]')!.getBoundingClientRect();
-        const first = region.querySelector('[data-listening-verse="2:1"]')!.getBoundingClientRect();
-        return (
-          heading.top >= view.top - 1 &&
-          heading.top <= view.top + 16 &&
-          first.top >= view.top &&
-          first.bottom <= view.bottom
-        );
-      }),
-    )
-    .toBe(true);
-  // Proportional enlargement intentionally requires horizontal panning;
-  // fitting the entire canonical line here would cancel the requested zoom.
-  expect(await arabic.evaluate((region) => region.scrollWidth > region.clientWidth)).toBe(true);
-  const originalLines = await arabic.locator("[data-mushaf-column]").allTextContents();
-  const horizontal = await arabic.evaluate((region) => {
-    const start = region.scrollLeft;
-    region.scrollLeft = start === 0 ? region.scrollWidth : 0;
-    if (region.scrollLeft === start) region.scrollLeft = -region.scrollWidth;
-    return region.scrollLeft !== start;
-  });
-  expect(horizontal).toBe(true);
-  expect(await arabic.locator("[data-mushaf-column]").allTextContents()).toEqual(originalLines);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await arabic.focus();
-  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("PageDown");
   await expect(arabic).toBeFocused();
   expect(
     (await new AxeBuilder({ page }).include('[data-variant="expanded"][role="region"]').analyze()).violations,

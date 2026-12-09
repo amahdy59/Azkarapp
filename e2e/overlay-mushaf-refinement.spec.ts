@@ -1,3 +1,5 @@
+import { studyText } from "../src/app/i18n/mushafStudy";
+import { openMushafOptions } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { t } from "../src/app/i18n";
@@ -69,20 +71,20 @@ for (const language of ["ar", "en"] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/#/quran/42");
     await page.getByTestId("mushaf-more-actions").click();
-    const menu = page.getByTestId("mushaf-quick-menu");
+    const menu = page.getByTestId("mushaf-settings-sheet");
     await expect(menu.locator('[data-testid^="quick-theme-"]')).toHaveCount(0);
     const mode = page.getByTestId("quick-mode-mushaf");
     await mode.focus();
     await page.keyboard.press(language === "ar" ? "ArrowLeft" : "ArrowRight");
     await expect(menu).toBeHidden();
-    await page.getByRole("button", { name: t(language, "mushaf.moreActions"), exact: true }).click();
+    await page.getByTestId("bilingual-more-button").click();
     await expect(page.getByTestId("quick-mode-bilingual")).toHaveAttribute("aria-checked", "true");
     await page.getByTestId("quick-mode-bilingual").focus();
     await page.keyboard.press(language === "ar" ? "ArrowRight" : "ArrowLeft");
     await expect(menu).toBeHidden();
     await page.getByTestId("mushaf-more-actions").click();
     await expect(mode).toHaveAttribute("aria-checked", "true");
-    await page.getByTestId("mushaf-quick-settings").click();
+    await openMushafOptions(page, "appearance");
     const settings = page.getByTestId("mushaf-settings-sheet");
     await expect(settings.getByTestId("mushaf-theme-option-light")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -94,11 +96,19 @@ for (const language of ["ar", "en"] as const) {
     await expect(jumps.getByRole("button").first()).toBeVisible();
     await page.keyboard.press("Escape");
     const marker = page.getByRole("button", {
-      name: t(language, "reader.openAyahActions", { ayah: language === "ar" ? "٢٥٥" : "255" }),
+      name: studyText(language, "select", { reference: language === "ar" ? "٢:٢٥٥" : "2:255" }),
       exact: true,
     });
     await marker.focus();
     await page.keyboard.press("Enter");
+    await expect(page.getByTestId("ayah-sheet-actions")).toHaveCount(0);
+    await page
+      .getByTestId("mushaf-ayah-selection")
+      .getByRole("button", { name: language === "ar" ? "خيارات الآية المحددة" : "Selected ayah options" })
+      .click();
+    await page
+      .getByRole("menuitem", { name: language === "ar" ? "تفاصيل الآية" : "Ayah details", exact: true })
+      .click();
     const actions = page.getByTestId("ayah-sheet-actions");
     await expect(actions).toBeVisible();
     await expect(actions.getByRole("button").last()).toBeInViewport();

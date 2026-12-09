@@ -14,28 +14,40 @@ export function learningPageTarget(pack: LearningPack, value: string) {
   return pack.units.find((unit) => unit.sourcePage === Number(digits));
 }
 
+/** Normalize heading titles while ignoring trailing punctuation like ":" in source headings. */
+export function normalizeLearningHeadingKey(value: string) {
+  return normalizeSearchText(value)
+    .replace(/[:：.،]+$/u, "")
+    .trim();
+}
+
 export function learningHeadingTarget(pack: LearningPack, entry: LearningPack["contents"][number]) {
   const headings: string[] = [];
+  const primaryHeadings: string[] = [];
   const text = (node: LearningNode): string => (typeof node === "string" ? node : node.children.map(text).join(""));
   const visit = (node: LearningNode) => {
     if (typeof node === "string") return;
-    if (node.tag === "h2") headings.push(text(node));
-    else node.children.forEach(visit);
+    if (/^h[2-6]$/.test(node.tag)) {
+      const heading = text(node);
+      headings.push(heading);
+      if (node.tag === "h2") primaryHeadings.push(heading);
+    } else node.children.forEach(visit);
   };
   pack.units.find((unit) => unit.id === entry.unitId)?.nodes.forEach(visit);
-  const exact = headings.find((heading) => normalizeSearchText(heading) === normalizeSearchText(entry.title));
+  const targetKey = normalizeLearningHeadingKey(entry.title);
+  const exact = headings.find((heading) => normalizeLearningHeadingKey(heading) === targetKey);
   if (exact) return exact;
   // Printed contents and body headings may use different wording. Only map by
   // source order when both complete sets have the same cardinality; never fuzzy
   // match religious text or guess among unrelated subheadings.
   const siblings = pack.contents.filter((candidate) => candidate.unitId === entry.unitId);
-  return headings.length === siblings.length ? headings[siblings.indexOf(entry)] : undefined;
+  return primaryHeadings.length === siblings.length ? primaryHeadings[siblings.indexOf(entry)] : undefined;
 }
 
 export function findLearningReadingTarget(article: HTMLElement, target: LearningReadingTarget) {
   if (target.kind === "page") return article;
   if (target.kind === "passage") return findLearningPassageStart(article);
-  const key = normalizeSearchText(target.text);
+  const key = target.kind === "heading" ? normalizeLearningHeadingKey(target.text) : normalizeSearchText(target.text);
   if (!key) return undefined;
   const headings = "h2,h3,h4,h5,h6";
   const elements = [
@@ -44,8 +56,10 @@ export function findLearningReadingTarget(article: HTMLElement, target: Learning
     ),
   ];
   const matches = (element: HTMLElement) => {
-    const value = normalizeSearchText(element.textContent || "");
-    return target.kind === "heading" ? value === key : value.includes(key);
+    if (target.kind === "heading") {
+      return normalizeLearningHeadingKey(element.textContent || "") === key;
+    }
+    return normalizeSearchText(element.textContent || "").includes(key);
   };
   // Prefer the most specific complete paragraph, rather than a whole list item
   // containing that paragraph. Text and Arabic shaping remain untouched.
@@ -59,7 +73,7 @@ export function findLearningReadingTarget(article: HTMLElement, target: Learning
 export function adjacentLearningReading(region: HTMLElement, direction: -1 | 1): HTMLElement | undefined {
   const candidates = [
     ...region.querySelectorAll<HTMLElement>(
-      ".learn-prose h2,.learn-prose h3,.learn-prose .learn-panel,.learn-prose .learn-recitation,.learn-prose > section",
+      ".learn-prose h2:not(.learn-page-boundary),.learn-prose h3,.learn-prose .learn-panel,.learn-prose .learn-recitation,.learn-prose > section",
     ),
   ].filter((element) => {
     if (/^H[23]$/u.test(element.tagName) || element.classList.contains("learn-recitation")) return true;

@@ -1,0 +1,588 @@
+{
+  "scope": "Local browser checkpoints. Mixed/failed runs retain their actual outcomes; passing follow-ups do not erase prior failures. Unit and whole-checkout gates are in the phase report.",
+  "runs": [
+    {
+      "run": "27456-3607a2bd",
+      "stats": {
+        "startTime": "2026-12-07T14:12:01.057Z",
+        "duration": 148626.309,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "connected study wird-en-1440 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1440 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-ar-1440 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1920 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-1280 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1024 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-390 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-320 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in light Glass @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in dark Glass @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in midnight Glass @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in oled Glass @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study accessibility fallback highContrast",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study accessibility fallback reduceTransparency",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study accessibility fallback forcedColors",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        }
+      ]
+    },
+    {
+      "run": "44840-edc0457a",
+      "stats": {
+        "startTime": "2026-12-07T10:55:44.174Z",
+        "duration": 690149.482,
+        "expected": 12,
+        "skipped": 11,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "connected study wird-en-1440 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1440 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-ar-1440 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1920 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-1280 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1024 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-390 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-320 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in light Glass @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in dark Glass @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in midnight Glass @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in oled Glass @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-en-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "unexpected",
+          "attempts": ["timedOut"]
+        },
+        {
+          "title": "connected study wird-ar-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "connected study surah-ar-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "connected study wird-ar-1920 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "connected study surah-en-1280 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "connected study wird-ar-1024 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "connected study surah-en-390 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "connected study wird-ar-320 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "study options stay opaque and readable in light Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "study options stay opaque and readable in dark Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "study options stay opaque and readable in midnight Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "study options stay opaque and readable in oled Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "skipped",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "run": "38976-98deb2d0",
+      "stats": {
+        "startTime": "2026-12-07T14:06:34.356Z",
+        "duration": 582294.847,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "connected study wird-en-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-ar-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1920 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-1280 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-1024 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-390 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-320 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in light Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in dark Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in midnight Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "study options stay opaque and readable in oled Glass @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        }
+      ]
+    },
+    {
+      "run": "52848-6d2a5e3e",
+      "stats": {
+        "startTime": "2026-12-07T13:57:40.465Z",
+        "duration": 367191.501,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "Main Mushaf follows audio beside readable English and yields to manual browsing @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Paired translation ir-baqarah follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Paired translation friday-kahf follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Paired translation s-hm-110a follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Paired translation s-hm-110b follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Enlarged paired Mushaf fits portions without Arabic panning @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        }
+      ]
+    },
+    {
+      "run": "59256-0206888d",
+      "stats": {
+        "startTime": "2026-12-07T13:50:50.904Z",
+        "duration": 309684.025,
+        "expected": 14,
+        "skipped": 5,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "Independent geometry and keyboard reading @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Translation header and footer share comfortable responsive insets @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Three-digit ayah chips remain on one line at the beginning of each verse @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact enlarged text and short windows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact translation replaces controls and restores reading space 320 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact translation replaces controls and restores reading space 390 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact translation replaces controls and restores reading space 430 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Independent geometry and keyboard reading @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Translation header and footer share comfortable responsive insets @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Three-digit ayah chips remain on one line at the beginning of each verse @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact enlarged text and short windows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact translation replaces controls and restores reading space 320 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact translation replaces controls and restores reading space 390 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Compact translation replaces controls and restores reading space 430 @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "Main Mushaf follows audio beside readable English and yields to manual browsing @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "unexpected",
+          "attempts": ["failed"]
+        },
+        {
+          "title": "Paired translation ir-baqarah follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "Paired translation friday-kahf follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "Paired translation s-hm-110a follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "Paired translation s-hm-110b follows hidden audio and reflows @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "skipped",
+          "attempts": []
+        },
+        {
+          "title": "Enlarged paired Mushaf fits portions without Arabic panning @cross-browser",
+          "project": "desktop-chromium",
+          "outcome": "skipped",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "run": "42572-1f59e954",
+      "stats": {
+        "startTime": "2026-12-07T13:55:41.864Z",
+        "duration": 310408.49799999996,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "connected study wird-en-1440 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "unexpected",
+          "attempts": ["timedOut"]
+        }
+      ]
+    },
+    {
+      "run": "16764-03963019",
+      "stats": {
+        "startTime": "2026-12-07T14:14:38.527Z",
+        "duration": 148477.80500000002,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "connected study surah-en-390 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-320 @cross-browser",
+          "project": "desktop-firefox-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study surah-en-390 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        },
+        {
+          "title": "connected study wird-ar-320 @cross-browser",
+          "project": "mobile-webkit-smoke",
+          "outcome": "expected",
+          "attempts": ["passed"]
+        }
+      ]
+    }
+  ]
+}

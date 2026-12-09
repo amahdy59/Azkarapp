@@ -15,6 +15,7 @@
 
 import { spawn } from "node:child_process";
 import os from "node:os";
+import { pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
 import { qualityFingerprint, recordQualityPass, invalidateQualityPass } from "./quality-receipt.mjs";
 
 /**
@@ -31,13 +32,14 @@ const MAX_CONCURRENT_STAGES = serial ? 1 : Math.max(2, Math.min(3, Math.floor(os
 
 const TOOLCHAIN = { name: "toolchain", command: "node scripts/verify-toolchain.mjs" };
 const buildDirectory = `output/check-build-${process.pid}`;
+const coverageDirectory = `coverage/check-${process.pid}`;
 
 const CONCURRENT = [
   // Longest first, so the pool is never left holding only the slow one.
   // Concurrent local checks must not share Vitest's transient coverage files.
   {
     name: "unit tests",
-    command: `vitest run --coverage ${serial ? "--maxWorkers=1 --no-file-parallelism " : ""}--coverage.reportsDirectory=coverage/check-${process.pid}`,
+    command: `vitest run --coverage ${serial ? "--maxWorkers=1 --no-file-parallelism " : ""}--coverage.reportsDirectory=${coverageDirectory}`,
   },
   { name: "build", command: `vite build --outDir ${buildDirectory}` },
   { name: "typecheck", command: "tsc --noEmit" },
@@ -85,40 +87,45 @@ const started = Date.now();
 await invalidateQualityPass();
 const testedFingerprint = process.env.CI ? undefined : await qualityFingerprint();
 const results = [];
+try {
+  const toolchain = await run(TOOLCHAIN);
+  report(toolchain);
+  results.push(toolchain);
 
-const toolchain = await run(TOOLCHAIN);
-report(toolchain);
-results.push(toolchain);
+  async function runPool(stages, limit) {
+    const queue = [...stages];
+    const collected = [];
+    const workers = Array.from({ length: Math.min(limit, queue.length) }, async () => {
+      while (queue.length > 0) {
+        const stage = queue.shift();
+        const result = await run(stage);
+        report(result);
+        collected.push(result);
+      }
+    });
+    await Promise.all(workers);
+    return collected;
+  }
 
-async function runPool(stages, limit) {
-  const queue = [...stages];
-  const collected = [];
-  const workers = Array.from({ length: Math.min(limit, queue.length) }, async () => {
-    while (queue.length > 0) {
-      const stage = queue.shift();
-      const result = await run(stage);
-      report(result);
-      collected.push(result);
+  if (toolchain.code === 0) {
+    const concurrent = await runPool(CONCURRENT, MAX_CONCURRENT_STAGES);
+    results.push(...concurrent);
+
+    const build = concurrent.find((result) => result.name === "build");
+    if (build?.code === 0) {
+      for (const stage of AFTER_BUILD) {
+        const result = await run(stage);
+        report(result);
+        results.push(result);
+      }
+    } else {
+      console.log("\n──── SKIP  bundle budget, css utilities  (the build did not produce dist/)\n");
+      results.push({ name: "bundle budget", code: 1, output: "", seconds: "0.0" });
     }
-  });
-  await Promise.all(workers);
-  return collected;
-}
-
-if (toolchain.code === 0) {
-  const concurrent = await runPool(CONCURRENT, MAX_CONCURRENT_STAGES);
-  results.push(...concurrent);
-
-  const build = concurrent.find((result) => result.name === "build");
-  if (build?.code === 0) {
-    for (const stage of AFTER_BUILD) {
-      const result = await run(stage);
-      report(result);
-      results.push(result);
-    }
-  } else {
-    console.log("\n──── SKIP  bundle budget, css utilities  (the build did not produce dist/)\n");
-    results.push({ name: "bundle budget", code: 1, output: "", seconds: "0.0" });
+  }
+} finally {
+  if (!process.env.VITEST) {
+    await pruneStaleArtifacts({ include: [buildDirectory, coverageDirectory] });
   }
 }
 

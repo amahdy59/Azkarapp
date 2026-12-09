@@ -1,10 +1,11 @@
+import { REMINDERS_OFF } from "../../test/reminderFixtures";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_AUDIO_PREFERENCES } from "../../audio/audioPreferences";
 import { DEFAULT_APP_STATE } from "../../state";
 import { getSettingsSummaries } from "./settingsSummaries";
 import type { DownloadReadiness } from "../../downloads/downloadSession";
 
-const reminders = DEFAULT_APP_STATE.settings.reminders;
+const reminders = REMINDERS_OFF;
 const checked: DownloadReadiness = {
   status: "checked",
   readyGroups: 2,
@@ -14,6 +15,12 @@ const checked: DownloadReadiness = {
   quranReciterId: DEFAULT_AUDIO_PREFERENCES.quranReciterId,
 };
 describe("Settings summaries", () => {
+  it("describes the enabled default settings", () => {
+    expect(
+      getSettingsSummaries("en", DEFAULT_AUDIO_PREFERENCES, checked, DEFAULT_APP_STATE.settings.reminders, true, 4)
+        .reminders,
+    ).toBe("Reminders selected");
+  });
   it("localizes saved audio, checked download groups, origin usage, reminders and the weekly goal", () => {
     expect(getSettingsSummaries("en", DEFAULT_AUDIO_PREFERENCES, checked, reminders, true, 4)).toEqual({
       audio: "Abdullah Muhammad · 1×",

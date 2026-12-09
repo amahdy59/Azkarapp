@@ -5,11 +5,20 @@
   "inputs": {
     "src/app/learning/readingCorrections.json": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90",
     "src/app/learning/editorialData.runtime.bin": "cff4176790bc4c652e148bbe334e8ad5704f278d5de19a8467e5cf31c907859e",
-    "scripts/build-corrected-arabic-pdfs.mjs": "9dee834fc6718f75f0c180e4cf322c3ac556a01e099cb3628c091434df638c0c",
+    "scripts/build-corrected-arabic-pdfs.mjs": "a6f3e05eca672494e226143d6aaf9b3035ea787c85a443fa1de700a777023a83",
+    "scripts/coalesce-print-passages.mjs": "166cf8d2525a90ee86ee1ef8847afd840aae26f0ea282b785398650c9cb8a206",
     "src/app/learning/readingCallouts.ts": "6dac0b426c809a9e5b3904365e3d561a93b783a7bb11489195f50ba0a188d3d4",
     "scripts/pack-learning-books.mjs": "65d0c74214df86e14d74876b342e4cdd5e642cc10763f67c932ecccc07f355e0",
     "scripts/pack-umrah-source-edition.mjs": "1ea60c3260ee96712bd7214a7f3f7392f76a378ee95fe721e4aaefde67fab8e1",
-    "docs/external-sources/corrected-publication.css": "7f2894258e8865cdc3982c27e3d458c1315a522607fce7fa1ad8dee3857220c2",
+    "docs/external-sources/book-presentation.css": "65452bd618c0411e640bff42dcfc0441b4d70623f8dac86512d52007a969a197",
+    "docs/external-sources/book-presentation.mjs": "03a7990f6ebbcb70103ef62188c99300ab57ae267df475f5139d4ee2a186fd53",
+    "docs/external-sources/corrected-publication.css": "a069dc859f3208923be71924762725a161fb0376a58ae386d76eb96b4df9f273",
+    "scripts/pdf-editorial-graphics.mjs": "85c03b8ab8eed4c6f4c73902b74808ac0291abf00e41de7a34a79e3a94d0dd2f",
+    "docs/external-sources/editorial-art/prompts.json": "359540cdc4285c89a1de1395e815ec7e4f92ce28f4f43d85f20620e0b5800ef7",
+    "docs/external-sources/editorial-art/dawn-courtyard.webp": "d5f11dfc3b6cad468070396a090b2c8775af63fbaada119e7846646ee1c7e311",
+    "docs/external-sources/editorial-art/twilight-lantern.webp": "7d3a054c9ed66914de2d4baff525f42a41a9bbd027eed0ff950473f59ca9d9f3",
+    "docs/external-sources/editorial-art/calm-courtyard-alcove.webp": "0150c7d5204901235124d372fcfc885ca2665a32cf3c116f8917cc057f74b7c9",
+    "docs/external-sources/editorial-art/sanctuary-archway.webp": "77f17ea060239ea515a286cf28ea40c5ca65a3dc88647286eb1bf000e9a4baf8",
     "docs/external-sources/fonts_base64.json": "26d6b52e0bb3c622263539bd9cbe00c4557825596c9d2e67115b7a2d20816fb3",
     "docs/external-sources/assets/font-unicode-map.json": "45a298a2ee79d18028bf328f820ba058db11a6942b6588157611bae9f7bce4b8"
   },
@@ -293,27 +302,27 @@
         "mukhtar-safa-three-remembrances"
       ],
       "coverLegibility": [
-        { "theme": "light", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
-        { "theme": "dark", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
-        { "theme": "navy", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 }
+        { "theme": "light", "minimumContrast": 13.547909601857762, "minimumFontSizePx": 13.6 },
+        { "theme": "dark", "minimumContrast": 13.922129481146213, "minimumFontSizePx": 13.6 },
+        { "theme": "navy", "minimumContrast": 13.547909601857762, "minimumFontSizePx": 13.6 }
       ],
       "pdfs": {
         "light": {
-          "path": "6c155c0b7ef56506a8d34b20b4ddd8ae1113100e4ea0f0540f667f65e32a22ae.pdf",
-          "sha256": "6c155c0b7ef56506a8d34b20b4ddd8ae1113100e4ea0f0540f667f65e32a22ae",
-          "bytes": 4724187,
+          "path": "1aa61aa0260fd040c48f0b5a64049f80aad40b0394b4453cf8446f967a557bae.pdf",
+          "sha256": "1aa61aa0260fd040c48f0b5a64049f80aad40b0394b4453cf8446f967a557bae",
+          "bytes": 5031810,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "b9fbb04afe1d51bb4ee680c6f2efc1ec9c0a5ef16e8cfb2c0c7c974f67cf52d1.pdf",
-          "sha256": "b9fbb04afe1d51bb4ee680c6f2efc1ec9c0a5ef16e8cfb2c0c7c974f67cf52d1",
-          "bytes": 4725274,
+          "path": "ba88dfe8f0ce02f05fa0d4a575d378f9425f7782a8656dcd32d30da30b04c038.pdf",
+          "sha256": "ba88dfe8f0ce02f05fa0d4a575d378f9425f7782a8656dcd32d30da30b04c038",
+          "bytes": 5031845,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "d381c2e826c814d9c4c5b9a8b26b4cb918bc1e87d93b211c4490013f273584c5.pdf",
-          "sha256": "d381c2e826c814d9c4c5b9a8b26b4cb918bc1e87d93b211c4490013f273584c5",
-          "bytes": 4725113,
+          "path": "d0ee132c45f6171d4470a4cfdaf6db3954db41170aaf07d54761ad34b4542ee9.pdf",
+          "sha256": "d0ee132c45f6171d4470a4cfdaf6db3954db41170aaf07d54761ad34b4542ee9",
+          "bytes": 5031509,
           "mime": "application/pdf"
         }
       }
@@ -339,21 +348,21 @@
       ],
       "pdfs": {
         "light": {
-          "path": "061579e83561af59cb6294d2bf4f26f96e81cdf5c4892dc958861e5a7673256a.pdf",
-          "sha256": "061579e83561af59cb6294d2bf4f26f96e81cdf5c4892dc958861e5a7673256a",
-          "bytes": 1538438,
+          "path": "8e5a3e511101afcfbe26d615748d782b4673ddc1b108a19633d7be9cf2b233df.pdf",
+          "sha256": "8e5a3e511101afcfbe26d615748d782b4673ddc1b108a19633d7be9cf2b233df",
+          "bytes": 2038107,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "d16ca6dc3a80326bc9896ac9c529def42b476833a97e672ec1e3e88a155e30ed.pdf",
-          "sha256": "d16ca6dc3a80326bc9896ac9c529def42b476833a97e672ec1e3e88a155e30ed",
-          "bytes": 1538626,
+          "path": "1ef43041d3bcf4fc1684a9a25a8f41a98cde69f412021ac25021249a34a24a9e.pdf",
+          "sha256": "1ef43041d3bcf4fc1684a9a25a8f41a98cde69f412021ac25021249a34a24a9e",
+          "bytes": 2038161,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "53940312b953ef2882e0de97343865285abb5166d706b52067b46695331788cb.pdf",
-          "sha256": "53940312b953ef2882e0de97343865285abb5166d706b52067b46695331788cb",
-          "bytes": 1538567,
+          "path": "f074b12434743186f8cc601b7c3b1398c685351aa62020780054bd61e3eae1f7.pdf",
+          "sha256": "f074b12434743186f8cc601b7c3b1398c685351aa62020780054bd61e3eae1f7",
+          "bytes": 2038120,
           "mime": "application/pdf"
         }
       }
@@ -422,27 +431,27 @@
         "wird-tenfold-bukhari-wording"
       ],
       "coverLegibility": [
-        { "theme": "light", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
-        { "theme": "dark", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 },
-        { "theme": "navy", "minimumContrast": 15.252486982744072, "minimumFontSizePx": 13.3333 }
+        { "theme": "light", "minimumContrast": 13.547909601857762, "minimumFontSizePx": 13.6 },
+        { "theme": "dark", "minimumContrast": 13.922129481146213, "minimumFontSizePx": 13.6 },
+        { "theme": "navy", "minimumContrast": 13.547909601857762, "minimumFontSizePx": 13.6 }
       ],
       "pdfs": {
         "light": {
-          "path": "3607bb67546753e2ac70bfc664235396fa1309b1cff2364981ee64e8d128dd70.pdf",
-          "sha256": "3607bb67546753e2ac70bfc664235396fa1309b1cff2364981ee64e8d128dd70",
-          "bytes": 3730875,
+          "path": "5514cf089168a81c05c6ea99cb35af2a5c19f351b2c25d74d241833a1c66bded.pdf",
+          "sha256": "5514cf089168a81c05c6ea99cb35af2a5c19f351b2c25d74d241833a1c66bded",
+          "bytes": 4830955,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "366ac28ae24fcd8e731d73a4e32fbb90b3478a87934de34bab2fd06936f3662d.pdf",
-          "sha256": "366ac28ae24fcd8e731d73a4e32fbb90b3478a87934de34bab2fd06936f3662d",
-          "bytes": 3731595,
+          "path": "29345b9399e69bcbc6e465792b203cdd3cf371436d15bcf2660c46bcbd5c67d1.pdf",
+          "sha256": "29345b9399e69bcbc6e465792b203cdd3cf371436d15bcf2660c46bcbd5c67d1",
+          "bytes": 4831040,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "c7c684b2faba92dc5c4459b9347f9e2cb1a3fee154d97fe5afae24a97a01f1fd.pdf",
-          "sha256": "c7c684b2faba92dc5c4459b9347f9e2cb1a3fee154d97fe5afae24a97a01f1fd",
-          "bytes": 3731626,
+          "path": "1780b58cfa9479f379186e42c9500ad22969b8bcc9f540ac547dee41c90996b1.pdf",
+          "sha256": "1780b58cfa9479f379186e42c9500ad22969b8bcc9f540ac547dee41c90996b1",
+          "bytes": 4830862,
           "mime": "application/pdf"
         }
       }
@@ -549,21 +558,21 @@
       ],
       "pdfs": {
         "light": {
-          "path": "bb2c5a5ab42416452785a6293cafe0a4e9d805857f9d246ef25f0bc1e4095c6e.pdf",
-          "sha256": "bb2c5a5ab42416452785a6293cafe0a4e9d805857f9d246ef25f0bc1e4095c6e",
-          "bytes": 9722061,
+          "path": "847566e058b4d25e920863429d5670ab9ea7fc3c5352ba197971a52a0107338b.pdf",
+          "sha256": "847566e058b4d25e920863429d5670ab9ea7fc3c5352ba197971a52a0107338b",
+          "bytes": 10380304,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "f95bd90d7a037e70c065174ffcdc4f3f0f655776c52b04bdb4d2a8f4347353c4.pdf",
-          "sha256": "f95bd90d7a037e70c065174ffcdc4f3f0f655776c52b04bdb4d2a8f4347353c4",
-          "bytes": 9724009,
+          "path": "ff51b5b1522cf9b24b1f274b78089986cea846f0b383d28c29bc96eccefd27f7.pdf",
+          "sha256": "ff51b5b1522cf9b24b1f274b78089986cea846f0b383d28c29bc96eccefd27f7",
+          "bytes": 10383245,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "4536f10ec048d20f9a2858b18df8a8c0ed306ac24a5d28b29d26b795834e2620.pdf",
-          "sha256": "4536f10ec048d20f9a2858b18df8a8c0ed306ac24a5d28b29d26b795834e2620",
-          "bytes": 9723693,
+          "path": "a160cdd09c189032c3b1e342703cda5f7cc225cd8bb9f36631a45da4ec9b369c.pdf",
+          "sha256": "a160cdd09c189032c3b1e342703cda5f7cc225cd8bb9f36631a45da4ec9b369c",
+          "bytes": 10382693,
           "mime": "application/pdf"
         }
       }

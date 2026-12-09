@@ -1,23 +1,62 @@
-.teaching-diagram {
+.teaching-diagram,
+.editorial-vector-figure {
   break-inside: avoid;
-  margin: 4mm 0;
-  padding: 3mm;
-  border: 1px solid var(--book-line);
-  border-radius: 3mm;
-  background: var(--book-card);
+  page-break-inside: avoid;
+  margin: 2.5mm 0 3mm;
+  padding: 2.5mm 3.5mm;
+  border: 0;
+  border-block: 0.75px solid var(--book-line);
+  border-radius: 0;
+  background: var(--book-soft);
   color: var(--book-ink);
 }
-.teaching-diagram svg {
+.teaching-diagram svg,
+.editorial-vector-figure svg {
   display: block;
   width: 100%;
   height: auto;
   color: var(--book-accent);
   direction: ltr;
 }
-.teaching-diagram text {
+.editorial-vector-figure svg {
+  max-height: 27mm;
+}
+.editorial-diagram-title {
+  margin: 0 0 1.2mm;
+  color: var(--book-accent);
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 8.8pt;
+  font-weight: 700;
+  text-align: center;
+}
+.teaching-diagram text,
+.editorial-vector-figure text {
   fill: var(--book-ink);
   font:
     14px "IBM Plex Arabic",
+    sans-serif;
+}
+.editorial-vector-figure .diagram-step-ring {
+  fill: var(--book-card);
+  stroke: var(--book-accent);
+  stroke-width: 1.3;
+}
+.editorial-vector-figure .diagram-step-num {
+  fill: var(--book-accent);
+  font:
+    700 12px "IBM Plex Arabic",
+    sans-serif;
+}
+.editorial-vector-figure .diagram-step-title {
+  fill: var(--book-ink);
+  font:
+    700 10.5px "IBM Plex Arabic",
+    sans-serif;
+}
+.editorial-vector-figure .diagram-step-sub {
+  fill: var(--book-muted);
+  font:
+    400 8.2px "IBM Plex Arabic",
     sans-serif;
 }
 .teaching-diagram .diagram-route,
@@ -34,9 +73,21 @@
 .teaching-diagram .diagram-point {
   fill: var(--book-ink);
 }
-.teaching-diagram figcaption {
-  font-size: 0.8em;
-  line-height: 1.7;
+.teaching-diagram figcaption,
+.editorial-vector-figure figcaption {
+  margin-block-start: 1.4mm;
+  color: var(--book-muted);
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 7.8pt;
+  line-height: 1.6;
+  text-align: center;
+}
+.teaching-diagram figcaption a,
+.editorial-vector-figure figcaption a {
+  color: var(--book-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .book-context-figure {
   break-inside: avoid;
@@ -57,38 +108,38 @@
   line-height: 1.65;
 }
 :root {
-  --book-bg: #fbf9f5;
+  --book-bg: #fcfaf6;
   --book-card: #ffffff;
-  --book-ink: #231f19;
-  --book-muted: #625b51;
-  --book-accent: #785514;
-  --book-soft: #f3ecde;
-  --book-line: #d9cbb2;
-  --book-green: #136b48;
+  --book-ink: #221d17;
+  --book-muted: #5d5549;
+  --book-accent: #7a5818;
+  --book-soft: #f5efe3;
+  --book-line: rgba(122, 88, 24, 0.22);
+  --book-green: #146947;
   --book-red: #ab2345;
-  --book-cover-gold: #e5c981;
+  --book-cover-gold: #e8ce8a;
   --book-size: 1;
 }
 html[data-edition="dark"] {
-  --book-bg: #100f0e;
-  --book-card: #1b1916;
-  --book-ink: #f5f0e8;
-  --book-muted: #c0b7a8;
-  --book-accent: #e0be62;
-  --book-soft: #2a241a;
-  --book-line: #544632;
-  --book-green: #69d4ab;
+  --book-bg: #11100f;
+  --book-card: #191714;
+  --book-ink: #f4efe6;
+  --book-muted: #c2b9aa;
+  --book-accent: #dfc176;
+  --book-soft: #1d1a16;
+  --book-line: rgba(223, 193, 118, 0.22);
+  --book-green: #72d6ab;
   --book-red: #ff96ae;
 }
 html[data-edition="navy"] {
-  --book-bg: #0a1124;
+  --book-bg: #0b1326;
   --book-card: #101b36;
-  --book-ink: #f5f0e8;
-  --book-muted: #bcc7dc;
-  --book-accent: #edc967;
-  --book-soft: #19284a;
-  --book-line: #3f5173;
-  --book-green: #73dfb3;
+  --book-ink: #f4efe4;
+  --book-muted: #b8c5db;
+  --book-accent: #e8ce8a;
+  --book-soft: #13203d;
+  --book-line: rgba(232, 206, 138, 0.24);
+  --book-green: #7adbb0;
   --book-red: #ffa8bd;
 }
 * {
@@ -100,11 +151,15 @@ body {
   color: var(--book-ink);
 }
 .page {
-  padding: 9mm 10mm 8mm;
-  gap: 3mm;
+  padding: 12mm 13mm 10.5mm;
+  gap: 2.8mm;
   background: var(--book-bg) !important;
   color: var(--book-ink) !important;
   justify-content: flex-start;
+}
+.page:not(.book-cover) .page-frame-outer,
+.page:not(.book-cover) .page-frame-inner {
+  display: none !important;
 }
 .page-frame-outer {
   border-color: var(--book-line);
@@ -119,17 +174,20 @@ body {
   color: var(--book-muted);
   border-color: var(--book-line);
   background: var(--book-bg);
-  font-size: 8pt;
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 7.5pt;
   line-height: 1.5;
   gap: 3mm;
 }
 .page-header {
-  margin-bottom: 0;
-  padding-bottom: 2mm;
+  margin-bottom: 0.5mm;
+  padding-bottom: 1.6mm;
+  border-bottom: 0.5px solid var(--book-line);
 }
 .page-footer {
   margin-top: auto;
-  padding-top: 2mm;
+  padding-top: 1.6mm;
+  border-top: 0.5px solid var(--book-line);
   font-size: 7.5pt;
 }
 .page-footer > :first-child {
@@ -141,16 +199,16 @@ body {
 .page-footer > span {
   overflow-wrap: anywhere;
 }
-.header-book-title,
+.header-book-title {
+  color: var(--book-muted) !important;
+  gap: 1.5mm;
+  font-size: 7.5pt;
+  font-weight: 500;
+}
 .header-chapter {
   color: var(--book-accent) !important;
-}
-.header-book-title {
-  gap: 1.5mm;
-  font-size: 8pt;
-}
-.header-chapter {
-  font-size: 8pt;
+  font-size: 7.5pt;
+  font-weight: 600;
 }
 .header-book-title svg,
 .book-icon {
@@ -160,29 +218,56 @@ body {
   vertical-align: middle;
 }
 .footer-page-pill {
-  color: var(--book-accent);
-  background: var(--book-soft);
-  border-color: var(--book-line);
+  color: var(--book-accent) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
   white-space: nowrap;
-  font-size: 8pt;
+  font-size: 8.5pt;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .chapter-banner {
-  margin: 0 !important;
+  margin: 0 0 1.5mm !important;
   padding: 0 0 2mm;
   flex-shrink: 0;
+  text-align: center;
+  position: relative;
+}
+.chapter-banner::after {
+  content: "";
+  display: block;
+  width: 24mm;
+  height: 0.5px;
+  margin: 2mm auto 0;
+  background: var(--book-accent);
+  opacity: 0.55;
+}
+.chapter-banner:has(.editorial-divider-svg)::after {
+  display: none;
+}
+.editorial-divider-svg {
+  display: block;
+  width: 42mm;
+  height: 3.8mm;
+  margin: 1.4mm auto 0;
+  color: var(--book-accent);
 }
 .chapter-title {
   color: var(--book-ink) !important;
   font-family: "IBM Plex Arabic", sans-serif !important;
-  font-size: 15pt !important;
-  line-height: 1.65 !important;
+  font-size: 14.5pt !important;
+  line-height: 1.55 !important;
+  font-weight: 700 !important;
 }
 .chapter-badge {
-  color: var(--book-accent);
-  background: var(--book-soft);
-  border: none;
-  font-size: 8pt;
-  padding: 0.7mm 2.5mm;
+  color: var(--book-accent) !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 7.8pt;
+  letter-spacing: 0.02em;
+  padding: 0 !important;
   margin-bottom: 1mm;
 }
 .devotional-flow,
@@ -196,7 +281,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start !important;
-  gap: 3mm !important;
+  gap: 2.8mm !important;
   overflow: visible;
   padding: 0;
 }
@@ -211,22 +296,56 @@ body {
 .conclusion-card {
   flex: 0 0 auto !important;
   justify-content: flex-start !important;
-  background: var(--book-card);
-  border: 1px solid var(--book-line);
-  border-inline-start: 2px solid var(--book-accent);
-  border-radius: 6px;
-  padding: 3.5mm 4mm !important;
+  background: transparent;
+  border: 0;
+  border-inline-start: 1.5px solid var(--book-accent);
+  border-radius: 0;
+  padding: 1.2mm 0 2mm 0 !important;
+  padding-inline-start: 3.5mm !important;
   box-shadow: none;
   gap: 1.5mm;
 }
-.hadith-flow {
-  border: 0;
+.hadith-flow,
+.hadith-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   padding: 0 !important;
-  background: transparent;
 }
 .hadith-card {
   min-height: 0 !important;
   height: auto !important;
+}
+.hadith-text > .source-passage-start,
+.hadith-text > h3.section-title {
+  margin-block-start: 3.5mm;
+  padding-block-start: 2.8mm;
+  border-block-start: 0.5px solid var(--book-line);
+}
+.hadith-text > :first-child.source-passage-start,
+.hadith-text > :first-child.section-title {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+.section-box,
+.mistake-card,
+.intro-card-luxury,
+.adab-card,
+.advisory-card,
+.conclusion-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-block-end: 0.5px solid var(--book-line) !important;
+  border-radius: 0 !important;
+  padding: 1.5mm 0 2.6mm !important;
+}
+.book-flow > .section-box:last-child,
+.book-flow > .intro-card-luxury:last-child,
+.book-flow > .adab-card:last-child,
+.book-flow > .advisory-card:last-child,
+.book-flow > .conclusion-card:last-child {
+  border-block-end: 0 !important;
 }
 .devotional-flow[class] .dua-text,
 .devotional-body .hadith-text,
@@ -235,25 +354,51 @@ body {
 .page .body-text,
 .page .advisory-body,
 .page .intro-body-p {
+  font-family: "Amiri Quran", "IBM Plex Arabic", sans-serif !important;
   color: var(--book-ink);
   font-size: 12pt;
-  line-height: 1.85;
-  font-weight: 400;
-  text-align: start;
+  line-height: 2.02;
+  font-weight: 400 !important;
+  text-align: justify;
+  text-align-last: right;
   margin: 0;
 }
+.page .dua-matn-center,
+.source-closing-page .body-text,
+.source-cover .body-text {
+  text-align: center !important;
+  text-align-last: center !important;
+}
 .devotional-body .hadith-text {
-  font-size: 13pt;
-  line-height: 1.95;
+  font-size: 12pt;
+  line-height: 2.04;
+}
+.devotional-body .hadith-text .body-text + .body-text {
+  margin-block-start: 1.5mm;
 }
 .devotional-flow[class] .dua-card {
-  padding: 3mm 4mm !important;
+  padding: 1.5mm 0 2.6mm !important;
+  border: 0 !important;
+  border-block-end: 0.5px solid var(--book-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.devotional-flow[class] .dua-card:has(+ .corrected-source-references) {
+  padding-block-end: 1.2mm !important;
+  border-block-end: 0 !important;
+}
+.book-flow > .dua-card:last-child {
+  border-block-end: 0 !important;
+}
+.devotional-flow[class] .dua-card + .corrected-source-references {
+  margin-block-end: 1.5mm;
+  padding-block-end: 2.5mm;
 }
 .dua-card-header {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 1.3mm 3mm;
-  margin-bottom: 0.8mm;
+  margin-bottom: 1mm;
 }
 .dua-card-meta-right {
   flex-wrap: wrap;
@@ -263,9 +408,12 @@ body {
 .adab-num-pill {
   color: var(--book-accent);
   background: var(--book-soft);
-  border-color: var(--book-line);
-  font-size: 8.5pt;
-  line-height: 1.5;
+  border: 0.5px solid var(--book-line);
+  border-radius: 999px;
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 1.4;
   padding: 0.3mm 2mm;
 }
 .devotional-flow[class] .takhrij-inline,
@@ -274,16 +422,24 @@ body {
 .ayah-ref,
 .ayah-ref-inline {
   color: var(--book-muted) !important;
-  background: var(--book-soft) !important;
-  border-color: var(--book-line) !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: "IBM Plex Arabic", sans-serif;
   font-size: 8.5pt !important;
-  line-height: 1.7;
+  line-height: 1.65;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
+.page .source-note-meta,
 .devotional-flow[class] .narrator-line {
+  font-family: "IBM Plex Arabic", sans-serif;
   color: var(--book-muted);
-  font-size: 9pt;
+  font-size: 8.8pt !important;
+  line-height: 1.7 !important;
+  font-weight: 400 !important;
+  text-align: start !important;
+  text-align-last: auto !important;
+  margin-block: 0.8mm 1.4mm;
 }
 .quran-quote,
 .quran-ayah-text {
@@ -325,27 +481,44 @@ body {
 }
 .section-title {
   color: var(--book-accent) !important;
+  font-family: "IBM Plex Arabic", sans-serif !important;
   font-size: 10pt !important;
+  font-weight: 700 !important;
   line-height: 1.6;
   margin-bottom: 1.5mm !important;
 }
-.vocab-panel {
+.vocab-panel,
+.hadith-text .source-note {
   flex: 0 0 auto;
-  margin: 1mm 0 0;
-  padding: 3mm 4mm;
-  background: var(--book-soft);
-  border-color: var(--book-line);
-  border-inline-start: 2px solid var(--book-accent);
+  margin: 2mm 0 1mm !important;
+  padding: 2mm 3.2mm !important;
+  background: var(--book-soft) !important;
+  border: 0 !important;
+  border-inline-start: 1.5px solid var(--book-accent) !important;
+  border-radius: 0 !important;
+  font-family: "IBM Plex Arabic", sans-serif !important;
+  font-size: 8.6pt !important;
+  line-height: 1.7 !important;
+  color: var(--book-muted) !important;
+  text-align: start !important;
+  text-align-last: auto !important;
+}
+.hadith-text .source-note + .source-note {
+  margin-block-start: -1mm !important;
+  padding-block-start: 0.8mm !important;
 }
 .vocab-title {
-  font-size: 9pt;
+  font-family: "IBM Plex Arabic", sans-serif !important;
+  font-size: 8.6pt;
+  font-weight: 600;
   line-height: 1.7;
   margin: 0 0 1mm;
 }
 .vocab-item {
+  font-family: "IBM Plex Arabic", sans-serif !important;
   color: var(--book-muted);
-  font-size: 9.5pt;
-  line-height: 1.85;
+  font-size: 9pt;
+  line-height: 1.75;
 }
 .adab-list {
   gap: 2.5mm;
@@ -358,24 +531,27 @@ body {
   color: var(--book-muted);
   font-size: 8.5pt;
 }
-.source-note {
-  margin: 1.5mm 0 0;
-  padding: 2mm 3mm;
-  border: 1px solid var(--book-line);
-  border-radius: 4px;
+aside.source-note {
+  margin: 2mm 0 0;
+  padding: 2mm 3.2mm;
+  border: 0;
+  border-inline-start: 1.5px solid var(--book-accent);
+  border-radius: 0;
   background: var(--book-soft);
-  font-size: 9pt;
-  line-height: 1.8;
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.7;
   color: var(--book-ink);
+  text-align: start;
 }
 .source-note-title {
   display: flex;
   align-items: center;
   gap: 1.5mm;
   color: var(--book-accent);
-  font-size: 8.5pt;
+  font-size: 8.2pt;
   font-weight: 600;
-  margin-bottom: 1mm;
+  margin-bottom: 0.8mm;
 }
 .source-note-virtue {
   border-inline-start: 2px solid var(--book-green);
@@ -392,37 +568,49 @@ body {
   gap: 0 !important;
 }
 .contents-flow .chapter-banner {
-  margin-bottom: 3mm !important;
+  margin-bottom: 2.5mm !important;
 }
 .toc-item {
+  display: flex;
+  align-items: baseline;
   color: var(--book-ink);
-  text-decoration: none;
-  align-items: center;
-  font-size: 10pt !important;
-  line-height: 1.8;
-  padding: 1mm 1mm;
-  border-bottom: 1px solid var(--book-line);
-  gap: 2mm;
+  text-decoration: none !important;
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 9.6pt !important;
+  line-height: 1.72;
+  padding: 0.7mm 0 !important;
+  border-bottom: 0 !important;
+  gap: 1.5mm;
 }
 .toc-item-title {
+  flex: 0 1 auto;
   white-space: normal;
   font-weight: 500;
 }
 .toc-item-page {
-  color: var(--book-accent);
-  background: var(--book-soft);
-  font-size: 8.5pt;
   flex-shrink: 0;
+  color: var(--book-accent);
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 9pt;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .toc-item-leader,
 .toc-item-dots {
-  border: 0;
-  margin: 0;
+  flex: 1 1 8mm;
+  min-width: 6mm;
+  height: 0;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--book-line) !important;
+  margin: 0 1.5mm !important;
+  align-self: baseline;
 }
 .toc-section-header {
   color: var(--book-accent);
-  font-size: 10pt;
-  margin: 2mm 0;
+  font-size: 9.8pt;
+  margin: 2mm 0 1mm;
 }
 .contents-list,
 .roadmap-grid {
@@ -545,30 +733,59 @@ body {
   color: var(--book-accent);
 }
 .book-cover {
-  background: #101b2b !important;
-  color: #f5f0e8 !important;
+  background-color: #0b1326 !important;
+  background-image: linear-gradient(155deg, #070e1f 0%, #101d3b 55%, #091124 100%) !important;
+  color: #f4efe4 !important;
   justify-content: space-between;
+  padding: 16mm 15mm 14mm !important;
+}
+html[data-edition="dark"] .book-cover {
+  background-color: #11100f !important;
+  background-image: linear-gradient(155deg, #0b0a09 0%, #191612 55%, #0e0c0a 100%) !important;
 }
 .book-cover [data-cover-gold] {
   color: var(--book-cover-gold) !important;
 }
 .book-cover [data-cover-pill] {
-  color: #101b2b !important;
+  color: #0b1326 !important;
   background: var(--book-cover-gold) !important;
 }
 .book-cover .page-frame-outer {
-  border-color: #9b814d;
+  display: block !important;
+  inset: 5mm !important;
+  border: 0.75px solid rgba(232, 206, 138, 0.5) !important;
+  border-radius: 3px !important;
 }
-.book-cover h1 {
-  font-size: 32pt !important;
-  line-height: 1.7 !important;
+.book-cover .page-frame-inner {
+  display: block !important;
+  inset: 7mm !important;
+  border: 0.5px solid rgba(232, 206, 138, 0.25) !important;
+  border-radius: 2px !important;
+}
+.book-cover h1,
+.source-cover-title {
+  font-family: "Amiri Quran", serif !important;
+  font-weight: 400 !important;
+  font-size: 29pt !important;
+  line-height: 1.55 !important;
+  color: #fcfaf4 !important;
+  margin: 0 !important;
+}
+.source-cover-title::after {
+  content: "";
+  display: block;
+  width: 24mm;
+  height: 0.75px;
+  margin: 2.5mm auto 1mm;
+  background: var(--book-cover-gold);
+  opacity: 0.65;
 }
 .source-cover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4mm;
-  margin-block: 5mm;
+  gap: 3mm;
+  margin-block: 3mm;
 }
 .source-cover .body-text,
 .source-cover .source-note-meta {
@@ -578,25 +795,105 @@ body {
 .cover-page .source-cover {
   flex: 1;
   justify-content: center;
-  gap: 2mm;
-  margin-block: 0 5mm;
+  gap: 2.2mm;
+  margin-block: 0 4mm;
 }
 .source-closing-page .book-flow {
   justify-content: center !important;
-  gap: 5mm !important;
+  gap: 4mm !important;
 }
 .source-closing-page .body-text {
-  text-align: center;
+  text-align: center !important;
+  text-align-last: center !important;
 }
 .book-cover [style*="Amiri"] {
   font-weight: 400 !important;
 }
+.book-cover div[style*="border-radius: 8px"] {
+  border: 0.75px solid rgba(232, 206, 138, 0.35) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border-radius: 3px !important;
+}
+.book-cover [style*="color: #888"] {
+  color: #c4bfb4 !important;
+}
 .book-cover-mark {
-  width: 33mm;
-  height: 33mm;
-  margin: 3mm auto 5mm;
+  width: 24mm;
+  height: 24mm;
+  margin: 4mm auto 3mm;
   color: var(--book-cover-gold);
+  opacity: 0.88;
   display: block;
+}
+html[data-book="3"] #p-2 .page-header {
+  visibility: hidden;
+}
+html[data-book="3"] #p-2 .book-flow {
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+  gap: 3mm !important;
+}
+html[data-book="3"] #p-2 .chapter-title {
+  font-family: "Amiri Quran", serif !important;
+  font-size: 24pt !important;
+  font-weight: 400 !important;
+  margin-bottom: 2mm;
+}
+html[data-book="3"] #p-2 .body-text,
+html[data-book="3"] #p-2 .source-note-meta {
+  text-align: center !important;
+  text-align-last: center !important;
+}
+html[data-book="3"] #p-3 .book-flow {
+  gap: 1.4mm !important;
+  justify-content: center !important;
+}
+html[data-book="3"] #p-3 .chapter-title {
+  font-size: 12.5pt !important;
+  margin-bottom: 2mm !important;
+}
+html[data-book="3"] #p-3 .body-text {
+  font-family: "IBM Plex Arabic", sans-serif !important;
+  font-size: 9.5pt !important;
+  line-height: 1.62 !important;
+  font-weight: 600 !important;
+  text-align: start !important;
+  text-align-last: auto !important;
+  margin: 0 !important;
+}
+html[data-book="3"] #p-3 .source-note-meta {
+  font-size: 8.6pt !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+html[data-book="3"] #p-137 .book-flow {
+  gap: 0.9mm !important;
+}
+html[data-book="3"] #p-137 .chapter-title {
+  font-size: 12.5pt !important;
+  margin-bottom: 0.5mm !important;
+}
+html[data-book="3"] #p-137 .body-text {
+  font-size: 9.8pt !important;
+  line-height: 1.58 !important;
+}
+html[data-book="3"] #p-137 .source-note-meta {
+  font-size: 8pt !important;
+  line-height: 1.48 !important;
+  margin-block: 0.2mm 0.4mm !important;
+}
+html[data-book="3"] #p-137 .corrected-source-references {
+  padding: 1.3mm 2.8mm !important;
+  margin-block: 0.7mm 0 !important;
+}
+html[data-book="3"] #p-137 .corrected-source-references p {
+  font-size: 7.5pt !important;
+  line-height: 1.48 !important;
+}
+html[data-book="3"] #p-137 .corrected-source-references .corrected-source-ref-title {
+  font-size: 7.8pt !important;
+  margin-bottom: 0.2mm !important;
 }
 .book-toolbar,
 .skip-link {
@@ -865,8 +1162,85 @@ body {
     break-after: auto;
     page-break-after: auto;
   }
+  .page-header svg,
+  .page-header .book-icon,
+  .page-header a.header-chapter {
+    display: none !important;
+  }
   .page [data-print-compact] {
     font-size: 8.5pt !important;
+  }
+  .devotional-body .hadith-text {
+    font-size: 11.8pt;
+    line-height: 2.02;
+  }
+  .devotional-body .hadith-text .source-note {
+    font-size: 8.6pt;
+    line-height: 1.65;
+    padding: 1.5mm 3mm;
+    margin-block: 1.2mm;
+  }
+  .dua-card,
+  .hadith-card,
+  .section-box,
+  .mistake-card,
+  .step-item,
+  .intro-card-luxury,
+  .adab-card,
+  .advisory-card,
+  .conclusion-card,
+  .quran-quote,
+  .quran-quote-box,
+  .vocab-panel,
+  .source-note,
+  .corrected-source-references,
+  .editorial-art-figure,
+  .editorial-vector-figure,
+  .callout-box,
+  .contents-list li,
+  a.toc-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .section-box:has(> .step-item),
+  .section-box:has(> .mistake-card) {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .photo-hero-box {
+    height: 22mm !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+    margin: 0 0 1mm !important;
+  }
+  .photo-hero-img {
+    height: 100% !important;
+    object-fit: cover;
+  }
+  #p-9 .section-box,
+  #p-9 .step-list {
+    gap: 1.1mm !important;
+    padding-block: 0.6mm !important;
+  }
+  #p-9 .chapter-banner {
+    margin-bottom: 0.8mm !important;
+    padding-bottom: 1mm !important;
+  }
+  .chapter-banner,
+  .source-heading,
+  .narrator-line,
+  .dua-card-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p,
+  .hadith-text p,
+  .dua-matn,
+  .dua-text {
+    orphans: 3;
+    widows: 3;
   }
 }
 @media (prefers-reduced-motion: reduce) {

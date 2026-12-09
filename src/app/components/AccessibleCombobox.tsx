@@ -231,6 +231,10 @@ export function AccessibleCombobox({
               event.preventDefault();
               (touchOpen.current ? popupRef.current : searchInputRef.current)?.focus({ preventScroll: true });
             }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              triggerRef.current?.focus({ preventScroll: true });
+            }}
             className="accessible-combobox-popup z-[110] flex flex-col overflow-hidden rounded-2xl border border-border-control p-2 text-popover-foreground shadow-overlay"
           >
             {/* Search bar inside dropdown */}

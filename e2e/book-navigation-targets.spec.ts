@@ -17,7 +17,6 @@ for (const variant of [
       localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings }));
     }, variant);
     const openContents = async () => {
-      if (await page.locator(".learn-sidebar").isVisible()) return page.locator(".learn-sidebar");
       await page.locator(".learn-contents-toggle").click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
@@ -48,7 +47,6 @@ for (const variant of [
       await expect(content).toHaveAttribute("lang", ar ? "ar" : "en");
       if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
       await page.evaluate(() => document.fonts.ready);
-      const original = await content.textContent();
       if (book === "al-mukhtar") {
         const contents = await openContents();
         await contents.getByRole("link", { name: ar ? /دعاءُ الاستخارة/ : /seeking guidance in a decision/ }).click();
@@ -62,13 +60,24 @@ for (const variant of [
         );
         if (await page.getByRole("dialog").isVisible()) await page.keyboard.press("Escape");
       }
+      const selectedPage = Number(await page.getByRole("progressbar").getAttribute("aria-valuenow"));
+      await page.locator(".learn-turn-previous").click();
+      await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(selectedPage - 1));
+      await page.locator(".learn-turn-next").click();
+      await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(selectedPage));
+      const original = await content.textContent();
       const phrase = await content.locator("p").evaluateAll((paragraphs) => {
         const paragraph = [...paragraphs].reverse().find((element) => (element.textContent || "").length > 55)!;
         return paragraph.textContent!.trim().split(/\s+/u).slice(0, 4).join(" ");
       });
       const contents = await openContents();
       await contents.getByRole("searchbox").fill(phrase);
-      await contents.locator(`.learn-contents-list a[href*="/p-${sourcePage}"]`).click();
+      await contents
+        .locator(
+          `.learn-contents-list a[href*="/p-${sourcePage}"], .learn-contents-list a[href*="/p-${sourcePage + 1}"]`,
+        )
+        .first()
+        .click();
       await expect(page.getByRole("dialog")).toBeHidden();
       await expect(page.locator('[data-state="closed"][role="dialog"]')).toHaveCount(0);
       await expectLocated(page);
@@ -93,9 +102,17 @@ for (const variant of [
       await expect(page.locator("[data-reading-target]")).toHaveCount(0);
       await expect
         .poll(() =>
-          content.evaluate((element) => {
-            const region = element.closest(".learn-reading-scroll")!.getBoundingClientRect();
-            return Math.abs(element.getBoundingClientRect().top - region.top);
+          page.getByTestId("learning-reading-scroll").evaluate((scroll) => {
+            const element =
+              scroll.querySelector<HTMLElement>('[data-learning-unit="p-18"]') ||
+              [...scroll.querySelectorAll<HTMLElement>("[data-source-units]")].find((node) =>
+                (node.dataset.sourceUnits || "").split(",").includes("p-18"),
+              );
+            if (!element) return Number.POSITIVE_INFINITY;
+            const viewport = scroll.getBoundingClientRect();
+            const desired = scroll.scrollTop + element.getBoundingClientRect().top - viewport.top - 12;
+            const clamped = Math.min(Math.max(0, desired), scroll.scrollHeight - scroll.clientHeight);
+            return Math.abs(scroll.scrollTop - clamped);
           }),
         )
         .toBeLessThan(20);

@@ -68,17 +68,19 @@ export function contextReminderPlan(
   return events.sort((a, b) => a.at - b.at);
 }
 
-/** Applied only when a new reader completes onboarding; never overwrite saved choices. */
+/** Complete selection for new-reader setup or the explicit Select all action. */
 export function recommendedReminders(current: ReminderSettings): ReminderSettings {
   return {
     ...current,
-    prayer: { ...current.prayer, enabled: true },
+    prayer: { ...current.prayer, enabled: true, prayers: ["fajr", "dhuhr", "asr", "maghrib", "isha"] },
     morning: { ...current.morning, enabled: true },
     evening: { ...current.evening, enabled: true },
     before_sleep: { ...current.before_sleep, enabled: true },
     after_prayer: { ...current.after_prayer, enabled: true },
     friday: { enabled: true },
     fridayDua: { enabled: true },
-    beforeFajrDua: { enabled: current.beforeFajrDua?.enabled === true },
+    beforeFajrDua: { enabled: true },
+    fridaySalawat: { enabled: true },
+    fastingPreparation: { enabled: true },
   };
 }

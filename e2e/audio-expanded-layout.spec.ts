@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 import { installStableLayoutAudio } from "./helpers/stable-layout-audio";
+import { expectCenteredAudioHeader } from "./helpers/audio-header-geometry";
 
 const listeningScenarios = [
   { name: "narrow", width: 320, height: 568, language: "en", theme: "midnight" },
@@ -90,6 +91,11 @@ for (const scenario of listeningScenarios) {
           .filter((button) => button.getClientRects().length)
           .map((button) => button.getBoundingClientRect());
         const context = row.querySelector(".audio-compact-context")!.getBoundingClientRect();
+        const header = row.querySelector(".audio-compact-header")!.getBoundingClientRect();
+        const card = row.closest(".audio-compact-card")!;
+        const cardRect = card.getBoundingClientRect();
+        const containerBox = header.width > 0 ? header : cardRect;
+        const transportBox = row.querySelector(".audio-compact-transport")!.getBoundingClientRect();
         const title = row.querySelector('[data-testid="audio-compact-title"]')!.getBoundingClientRect();
         const metadata = row.querySelector(".audio-compact-meta")!.getBoundingClientRect();
         const transportControls = [...row.querySelectorAll(".audio-compact-transport > button")].map((button) =>
@@ -111,10 +117,12 @@ for (const scenario of listeningScenarios) {
               box.bottom > context.y + 1,
           ),
           direction: getComputedStyle(row).direction,
-          closeAtStart: controls[0]!.x < context.x,
-          transportAtEnd: row.querySelector(".audio-compact-transport")!.getBoundingClientRect().x > context.x,
-          transportBelow: row.querySelector(".audio-compact-transport")!.getBoundingClientRect().top >= context.bottom,
-          overflow: row.scrollWidth - row.clientWidth,
+          closeAtStart: controls[0]!.x + controls[0]!.width / 2 < containerBox.x + containerBox.width / 2,
+          horizontalRow: cardRect.width >= 48 * parseFloat(getComputedStyle(document.documentElement).fontSize) - 0.5,
+          transportCenterOffset: Math.abs(transportBox.y + transportBox.height / 2 - (context.y + context.height / 2)),
+          transportAtEnd: transportBox.x > context.x,
+          transportBelow: transportBox.top >= context.bottom,
+          overflow: Math.max(row.scrollWidth - row.clientWidth, card.scrollWidth - card.clientWidth),
         };
       });
       expect(compact.count).toBe(4); // Stop and grouped Previous/Play/Next.
@@ -123,11 +131,12 @@ for (const scenario of listeningScenarios) {
       expect(compact.collision).toBe(false);
       expect(compact.direction).toBe(arabic ? "rtl" : "ltr");
       expect(compact.closeAtStart).toBe(!arabic);
-      const wideDock = await player.evaluate(
-        (node) => node.clientWidth >= 48 * parseFloat(getComputedStyle(document.documentElement).fontSize),
-      );
-      if (wideDock) expect(compact.transportAtEnd).toBe(!arabic);
-      else expect(compact.transportBelow).toBe(true);
+      if (compact.horizontalRow) {
+        expect(compact.transportBelow).toBe(false);
+        expect(compact.transportCenterOffset).toBeLessThanOrEqual(8);
+      } else {
+        expect(compact.transportBelow).toBe(true);
+      }
       expect(compact.overflow).toBeLessThanOrEqual(1);
       const seek = player.getByRole("slider", { name: arabic ? "تقديم أو تأخير الصوت" : "Seek audio" });
       await expect(seek).toBeVisible();
@@ -388,6 +397,7 @@ for (const scenario of listeningScenarios) {
       .getByRole("dialog", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true })
       .or(player.getByTestId("audio-options-sidebar"));
     const header = player.locator(".audio-expanded-header");
+    await expectCenteredAudioHeader(player);
     if (!docked) await expect(header.locator(".audio-header-names")).toBeVisible();
     const headerBounds = (await header.boundingBox())!;
     const optionsBounds = (await player.getByTestId("audio-expanded-identity").boundingBox())!;

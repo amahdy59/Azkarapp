@@ -35,3 +35,19 @@
     transition: none !important;
   }
 }
+
+/* The detail pane can be narrower than the viewport beside desktop navigation. */
+.notification-settings {
+  container-type: inline-size;
+}
+.notification-prayer-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+}
+@container (min-width: 32rem) {
+  .notification-prayer-options {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.notification-settings [data-material-card="dense"] {
+  box-shadow: none;
+}

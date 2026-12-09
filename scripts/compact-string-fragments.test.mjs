@@ -36,3 +36,28 @@ it("round trips every actual core collection string and source field through fra
   runInNewContext(result.code, context);
   expect(Array.from(context.result)).toEqual(values);
 });
+
+it("compacts repeated fragments in JSX/call arguments and ternaries without altering keys, destructuring, or imports", async () => {
+  const repeated = "ذكر الصباح اليومي المكتمل حالياً ";
+  const callLines = Array.from(
+    { length: 40 },
+    (_, i) =>
+      `fn(${i % 2 ? JSON.stringify(repeated + "A " + i) : JSON.stringify(repeated + "B " + i)},{"${repeated}key":${i}})`,
+  ).join(",");
+  const code = `const { "${repeated}destructured": d = ${JSON.stringify(repeated + "default")} } = source; import("${repeated}mod"); result = [${callLines}, d];`;
+  const compacted = compactStringFragments(code);
+  expect(compacted).toBeDefined();
+  const captured = [];
+  const fn = (label, obj) => {
+    captured.push([label, obj]);
+    return label;
+  };
+  const origCtx = { fn, source: {}, result: null };
+  const nextCtx = { fn, source: {}, result: null };
+  // Replace dynamic import(...) with a stub call before evaluating in vm.
+  runInNewContext(code.replace(/import\(/g, "fn("), origCtx);
+  runInNewContext(compacted.replace(/import\(/g, "fn("), nextCtx);
+  expect(compacted).toContain(`{ "${repeated}destructured": d =`);
+  expect(compacted).toContain(`import("${repeated}mod")`);
+  expect(nextCtx.result).toEqual(origCtx.result);
+});

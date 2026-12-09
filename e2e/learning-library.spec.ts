@@ -139,27 +139,29 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
   const card = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true }) });
-  await card.getByRole("radio", { name: "English", exact: true }).focus();
+  await card.getByRole("button", { name: /^Book details:/ }).click();
+  const detailsDialog = page.getByRole("dialog");
+  await detailsDialog.getByRole("radio", { name: "English", exact: true }).focus();
   await page.keyboard.press("Space");
+  await detailsDialog.locator(".learn-book-edition summary").click();
+  await expect(detailsDialog.getByText(/16-page Umrah adaptation/)).toBeVisible();
+  await page.keyboard.press("Escape");
   const english = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "The Umrah Guide", exact: true }) });
-  await english.locator(".learn-book-edition summary").click();
-  await expect(english.getByText(/16-page Umrah adaptation/)).toBeVisible();
-  await expect(english.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
-  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(4);
+  await expect(english).toBeVisible();
   await english.getByRole("button", { name: "Read book", exact: true }).click();
   await expect(page).toHaveURL(/\/p-4\?lang=en$/);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
-  const wideContents = await page.evaluate(() => matchMedia("(min-width: 75rem)").matches);
-  if (!wideContents) await page.getByRole("button", { name: "Contents & search", exact: true }).click();
-  const contents = wideContents ? page.locator(".learn-sidebar") : page.getByRole("dialog");
+  await page.getByRole("button", { name: "Contents & search", exact: true }).click();
+  const contents = page.getByRole("dialog");
   await contents.getByRole("searchbox").fill("anticlockwise");
   await contents.getByRole("link").filter({ hasText: "Tawaf around the Ka'bah" }).click();
   await expect(page).toHaveURL(/\/p-8\?lang=en$/);
   await expect(page.getByTestId("learning-reading-scroll")).toBeFocused();
-  if (wideContents)
-    await expect(contents.locator('a[aria-current="location"]')).toHaveAttribute("href", /\/p-8\?lang=en$/);
+  await page.getByRole("button", { name: "Contents & search", exact: true }).click();
+  await expect(contents.locator('a[aria-current="location"]')).toHaveAttribute("href", /\/p-8\?lang=en$/);
+  await page.keyboard.press("Escape");
   await expect(page.locator('[data-diagram="tawaf"] svg')).toBeVisible();
   await expect(page.locator('.learn-quran [lang="ar"][dir="rtl"]').first()).toBeVisible();
   await expect(page.locator('.learn-quran [lang="en"][dir="ltr"]').first()).toBeVisible();
@@ -167,6 +169,7 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
   await page.reload();
   await expect(page.getByRole("button", { name: "Remove this bookmark", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Reading options", exact: true }).click();
+  await page.getByRole("dialog").getByRole("tab", { name: "About this book", exact: true }).click();
   await page.getByRole("dialog").getByRole("radio", { name: "Arabic", exact: true }).check();
   await expect(page).toHaveURL(/\/p-6$/);
   await page.keyboard.press("Escape");
@@ -177,6 +180,7 @@ test("@cross-browser completed English book is selectable, searchable and keeps 
   expect(records["dalil-al-mutamir"].bookmarks).toEqual(["p-6"]);
   expect(records["dalil-al-mutamir:en"].bookmarks).toEqual(["p-8"]);
   await page.getByRole("button", { name: "Reading options", exact: true }).click();
+  await page.getByRole("dialog").getByRole("tab", { name: "About this book", exact: true }).click();
   await page.getByRole("dialog").getByRole("radio", { name: "English", exact: true }).check();
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/\/p-8\?lang=en$/);
@@ -209,7 +213,9 @@ test("@cross-browser English reading reflows in Arabic UI and downloads matching
   });
   await page.getByRole("button", { name: "خيارات القراءة", exact: true }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByTestId("learning-file-tools").locator("summary").click();
+  await dialog.getByRole("tab", { name: "عن هذا الكتاب", exact: true }).click();
+  await dialog.getByTestId("learning-file-tools").locator("summary").first().click();
+  await dialog.getByText("مظاهر PDF أخرى", { exact: true }).click();
   expect(
     (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations,
   ).toEqual([]);
@@ -223,9 +229,9 @@ test("@cross-browser English reading reflows in Arabic UI and downloads matching
   ]) {
     await dialog.getByRole("radio", { name: label, exact: true }).check();
     const download = page.waitForEvent("download");
-    await dialog.getByRole("button", { name: "تنزيل PDF", exact: true }).click();
+    await dialog.getByRole("button", { name: /^تنزيل PDF \(/ }).click();
     expect((await download).suggestedFilename()).toBe(`dalil-al-mutamir-en-${appearance}.pdf`);
-    await expect(dialog.getByRole("button", { name: "تنزيل PDF", exact: true })).toBeEnabled();
+    await expect(dialog.getByRole("button", { name: /^تنزيل PDF \(/ })).toBeEnabled();
   }
   expect(requests).toBe(3);
 });
@@ -418,8 +424,11 @@ test("saved books reopen offline, report eviction and retain bookmarks after rem
   const book = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true }) });
-  await book.locator(".learn-book-downloads summary").click();
-  await book.getByRole("button", { name: "Save offline", exact: true }).click();
+  await book.getByRole("button", { name: /^Book details:/ }).click();
+  const bookDetails = page.getByRole("dialog");
+  await bookDetails.getByRole("button", { name: "Save offline", exact: true }).click();
+  await expect(bookDetails.getByText("Available offline", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(book.getByText("Available offline", { exact: true })).toBeVisible();
   await book.getByRole("button", { name: "Read book", exact: true }).click();
   await expect(page.getByTestId("learning-content")).toBeVisible();
@@ -466,12 +475,17 @@ test("book failure recovers and optional PDFs download only when requested", asy
     if (request.url().endsWith(".pdf")) pdfRequests++;
   });
   await page.getByRole("button", { name: "Reading options", exact: true }).click();
+  await page.getByRole("dialog").getByText("Reading text size", { exact: true }).click();
   await page.getByRole("dialog").getByRole("radio", { name: "Large", exact: true }).check();
   await expect(page.getByTestId("learning-content")).toHaveAttribute("data-text-size", "large");
   expect(pdfRequests).toBe(0);
-  await page.getByTestId("learning-file-tools").locator("summary").click();
+  await page.getByRole("dialog").getByRole("tab", { name: "About this book", exact: true }).click();
+  await page.getByTestId("learning-file-tools").locator("summary").first().click();
   const download = page.waitForEvent("download");
-  await page.getByRole("dialog").getByRole("button", { name: "Download PDF", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Download PDF \(/ })
+    .click();
   expect((await download).suggestedFilename()).toBe("al-mukhtar-light.pdf");
   expect(pdfRequests).toBe(1);
   await page.reload();
@@ -561,9 +575,11 @@ test("Learn and publication layouts reflow across themes and reading widths", as
     await expect(page.getByTestId("learning-content")).toBeVisible();
     if (example.name === "umrah-desktop-light") {
       const content = await page.getByTestId("learning-content").elementHandle();
-      await page.getByRole("button", { name: /اللغة: العربية/ }).click();
-      await expect(page.getByRole("button", { name: "Reading options", exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "خيارات القراءة", exact: true }).click();
+      await page.getByRole("dialog").getByRole("radio", { name: "ورقي دافئ", exact: true }).check();
+      await page.keyboard.press("Escape");
       expect(await content!.evaluate((element) => element.isConnected)).toBe(true);
+      await expect(page.locator(".learning-reader")).toHaveAttribute("data-reader-theme", "paper");
       await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
     }
     if (example.width === 320)

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { summarizeBrowserTimings } from "./report-browser-timings.mjs";
+import { browserTimingMarkdown, summarizeBrowserTimings } from "./report-browser-timings.mjs";
 
 test("ranks nested tests across projects and counts failed retry attempts", () => {
   const report = {
@@ -40,6 +40,8 @@ test("ranks nested tests across projects and counts failed retry attempts", () =
       status: "flaky",
       durationMs: 6000,
       attempts: 2,
+      firstAttemptPassed: false,
+      retryDurationMs: 2000,
     },
   ]);
   expect(summary).toMatchObject({ unexpected: 1, flaky: 1, skipped: 1 });
@@ -50,6 +52,51 @@ test("ranks nested tests across projects and counts failed retry attempts", () =
   expect(summary.files).toEqual([
     { name: "reader.spec.ts", tests: 3, durationMs: 11000, attempts: 3, retriedTests: 1 },
   ]);
+});
+
+test("summaries expose first-attempt failures, retries and reproduction commands", () => {
+  const summary = summarizeBrowserTimings({
+    stats: { duration: 3000, unexpected: 0, flaky: 1, skipped: 0 },
+    suites: [
+      {
+        file: "reading.spec.ts",
+        specs: [
+          {
+            title: "first pass",
+            tests: [{ projectName: "chromium", status: "expected", results: [{ status: "passed", duration: 1000 }] }],
+          },
+          {
+            title: "retry | <div>",
+            tests: [
+              {
+                projectName: "webkit",
+                status: "flaky",
+                results: [
+                  { status: "failed", duration: 1000 },
+                  { status: "passed", duration: 500 },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  const markdown = browserTimingMarkdown(summary);
+  expect(markdown).toContain("**50.0%** (1/2)");
+  expect(markdown).toContain("**0.5s**");
+  expect(markdown).toContain("pnpm test:e2e reading.spec.ts --project=webkit");
+  expect(markdown).toContain("**flaky**");
+  expect(markdown).not.toContain("<div>");
+  expect(
+    browserTimingMarkdown(
+      summarizeBrowserTimings({
+        suites: [],
+        stats: { duration: 0, unexpected: 0, flaky: 0, skipped: 0 },
+        errors: [{ message: "Preview failed" }],
+      }),
+    ),
+  ).toContain("Runner error: Preview failed");
 });
 
 test("handles an empty run and rejects unrelated JSON instead of reporting success", () => {

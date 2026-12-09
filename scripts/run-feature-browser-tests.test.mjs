@@ -1,5 +1,6 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "vitest";
-import { featureBrowserArguments } from "./run-feature-browser-tests.mjs";
+import { FEATURE_SPECS, featureBrowserArguments } from "./run-feature-browser-tests.mjs";
 
 test("includes the new release regressions in their owning feature selections", () => {
   const cases = {
@@ -84,16 +85,28 @@ test("includes final-touch download/chart/control coverage in each affected feat
   }
 });
 
+test("maps every non-ignored e2e spec to at least one owning feature", () => {
+  const ignored = new Set(["evidence-capture.spec.ts", "baseline-capture.spec.ts"]);
+  const specs = readdirSync("e2e")
+    .filter(
+      (file) =>
+        file.endsWith(".spec.ts") && !ignored.has(file) && !file.endsWith("-temp.spec.ts") && !file.startsWith("."),
+    )
+    .sort();
+  const patterns = Object.values(FEATURE_SPECS)
+    .flat()
+    .map((spec) => new RegExp(`^${spec.replaceAll(".", "\\.").replaceAll("*", ".*")}$`));
+  const orphaned = specs.filter((file) => !patterns.some((pattern) => pattern.test(file)));
+  expect(orphaned).toEqual([]);
+});
+
 test("selects persistence regressions and forwards engine or test filters without shell interpolation", () => {
-  expect(featureBrowserArguments("persistence", ["--project=desktop-firefox-smoke", "--grep", "reload"])).toEqual([
-    "test",
-    "e2e/audio-integrity\\.spec\\.ts",
-    "e2e/reading-reliability\\.spec\\.ts",
-    "e2e/offline-core\\.spec\\.ts",
-    "--project=desktop-firefox-smoke",
-    "--grep",
-    "reload",
-  ]);
+  const args = featureBrowserArguments("persistence", ["--project=desktop-firefox-smoke", "--grep", "reload"]);
+  expect(args[0]).toBe("test");
+  expect(args.slice(-3)).toEqual(["--project=desktop-firefox-smoke", "--grep", "reload"]);
+  for (const spec of ["audio-integrity\\.spec\\.ts", "reading-reliability\\.spec\\.ts", "offline-core\\.spec\\.ts"]) {
+    expect(args).toContain(`e2e/${spec}`);
+  }
 });
 test("maps feature patterns to Playwright file regular expressions", () => {
   const filters = featureBrowserArguments("quran")

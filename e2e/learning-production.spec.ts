@@ -114,18 +114,33 @@ test("ordinary production exposes four Arabic editions and the distinct English 
   );
   await page.goto(`${origin}/#/learn`);
   await expect(page.getByRole("article")).toHaveCount(4);
-  for (const summary of await page.locator(".learn-book-downloads summary, .learn-book-edition summary").all())
-    await summary.click();
-  await expect(page.getByRole("button", { name: "Download PDF", exact: true })).toHaveCount(4);
-  await expect(page.getByText(/Source verification is pending/)).toHaveCount(2);
+  let editionSummaryCount = 0;
+  let pendingSummaryCount = 0;
+  for (const trigger of await page.getByRole("button", { name: /^Book details:/ }).all()) {
+    await trigger.click();
+    const modal = page.getByRole("dialog");
+    await expect(modal.getByRole("button", { name: /^Download PDF \(/ })).toBeVisible();
+    const detailsBox = modal.locator(".learn-book-edition");
+    if (await detailsBox.locator("summary").count()) {
+      await detailsBox.locator("summary").click();
+      editionSummaryCount += 1;
+      if (await detailsBox.filter({ hasText: /Source verification is pending/ }).count()) {
+        pendingSummaryCount += 1;
+      }
+    }
+    await page.keyboard.press("Escape");
+  }
+  expect(editionSummaryCount).toBe(4);
+  expect(pendingSummaryCount).toBe(2);
   await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
   const adaptation = page.getByRole("article").filter({ has: page.locator("#title-dalil-al-mutamir") });
-  await expect(adaptation.getByRole("radio", { name: "English", exact: true })).toBeChecked();
-  await adaptation.getByRole("radio", { name: "Arabic", exact: true }).click();
+  await adaptation.getByRole("button", { name: /^Book details:/ }).click();
+  const modal = page.getByRole("dialog");
+  await expect(modal.getByRole("radio", { name: "English", exact: true })).toBeChecked();
+  await modal.getByRole("radio", { name: "Arabic", exact: true }).click();
+  await expect(modal.locator(".learn-book-edition")).toContainText(/covers 16 source pages/);
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("heading", { name: "دليل المعتمر — المختصر", exact: true })).toBeVisible();
-  await expect(page.getByText(/covers 16 source pages/)).toBeVisible();
-  await expect(adaptation.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
-  await expect(page.getByRole("radio", { name: "English", exact: true })).toHaveCount(2);
   await adaptation.getByRole("button", { name: "Continue reading", exact: true }).click();
   await expect(page).toHaveURL(/\/p-6$/);
   await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "ar");
@@ -307,9 +322,10 @@ test("all four Arabic cards download their exact PDF bytes and reflow at enlarge
     (item: { language: string }) => item.language === "ar",
   )) {
     const card = page.getByRole("article").filter({ has: page.locator(`#title-${resource.id}`) });
-    await card.locator(".learn-book-downloads summary").click();
+    await card.getByRole("button", { name: /^Book details:/ }).click();
+    const modal = page.getByRole("dialog");
     const event = page.waitForEvent("download");
-    await card.getByRole("button", { name: "Download PDF", exact: true }).click();
+    await modal.getByRole("button", { name: /^Download PDF \(/ }).click();
     const download = await event;
     expect(download.suggestedFilename()).toBe(`${resource.id}-light.pdf`);
     const bytes = await readFile((await download.path())!);
@@ -319,7 +335,8 @@ test("all four Arabic cards download their exact PDF bytes and reflow at enlarge
     expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
     expect(bytes.length).toBe(expected.bytes);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(expected.sha256);
-    await expect(card.getByRole("status").filter({ hasText: "PDF sent" })).toBeVisible();
+    await expect(modal.getByRole("status").filter({ hasText: "PDF sent" })).toBeVisible();
+    await page.keyboard.press("Escape");
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });

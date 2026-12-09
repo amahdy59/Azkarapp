@@ -40,11 +40,12 @@ for (const category of ["morning", "evening", "before_sleep"] as const) {
     await expect(image).toHaveAttribute("alt", firstName!);
     const count = category === "morning" ? 3 : 2;
     for (let i = 1; i <= count; i++) {
-      await expect(
-        modal.getByRole("button", { name: t("ar", "shareStudio.shareThisCard"), exact: true }),
-      ).toHaveAttribute("data-variant", "default");
+      await expect(modal.getByRole("button", { name: t("ar", "shareStudio.save"), exact: true })).toHaveAttribute(
+        "data-variant",
+        "default",
+      );
       const download = page.waitForEvent("download");
-      await modal.getByRole("button", { name: t("ar", "shareStudio.downloadImage"), exact: true }).click();
+      await modal.getByRole("button", { name: t("ar", "shareStudio.save"), exact: true }).click();
       const saved = await download;
       expect(saved.suggestedFilename()).toMatch(/\.(png|webp)$/u);
       const bytes = await readFile((await saved.path())!);

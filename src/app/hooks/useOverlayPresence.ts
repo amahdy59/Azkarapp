@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from "react";
+import { shouldReduceMotion } from "../motionPreferences";
 
 /** Keep only the finite inert exit frame; a reversal cancels its removal. */
 export function useOverlayPresence(open: boolean) {
@@ -8,9 +9,7 @@ export function useOverlayPresence(open: boolean) {
       setRetained(true);
       return;
     }
-    const still =
-      document.documentElement.classList.contains("reduce-motion") ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const still = shouldReduceMotion();
     const token = getComputedStyle(document.documentElement).getPropertyValue("--motion-duration-fast").trim();
     const duration = parseFloat(token) * (token.endsWith("ms") ? 1 : 1000) || 150;
     const timer = window.setTimeout(() => setRetained(false), still ? 0 : duration);

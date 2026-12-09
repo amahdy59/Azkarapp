@@ -352,7 +352,7 @@ test("post-prayer summaries show all prayers and preserve actionable tracking", 
   await page.evaluate(() => document.fonts.ready);
   await assertPrayerOverview(page);
   const summary = page.getByTestId("home-prayer-interval");
-  await expect(summary.locator('[data-prayer-summary-state="current"]')).toContainText("Now");
+  await expect(summary.locator('[data-prayer-summary-state="next"]')).toContainText("Next prayer");
   await expect(grid.locator('[aria-current="step"]')).toHaveCount(1);
   // Tracking now belongs to the expanded actionable prayer, rather than five duplicated fieldsets.
   const currentCard = grid.locator('article[data-prayer-state="current"]');

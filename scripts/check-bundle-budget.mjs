@@ -30,6 +30,8 @@ import { gzipSync } from "node:zlib";
  * corpus. Keep existing Mushaf JSON URLs readable by installed older clients.
  * On 2026-10-14 the owner explicitly approved 12 MiB for the supplied sleep
  * sharing cards, offline page 207 font and Home refinement release.
+ * On 2026-12-09 the owner approved 13 MiB for the consolidated release,
+ * subject to reviewing its asset growth and preserving the remaining guards.
  * All per-file, compressed, initial-route and baseline growth guards remain.
  */
 const limits = {
@@ -39,7 +41,7 @@ const limits = {
   javascriptGzip: 140 * 1024,
   cssGzip: 28 * 1024,
   initialGzip: 250 * 1024,
-  totalOutput: 12 * 1024 * 1024,
+  totalOutput: 13 * 1024 * 1024,
   largestFile: 2 * 1024 * 1024,
 };
 /**
@@ -54,8 +56,7 @@ const limits = {
  * So growth is measured against a recorded baseline instead. Creep fails; a
  * deliberate increase is accepted by updating `bundle-baseline.json` in the
  * same change, which puts the number in the diff where a reviewer can see it
- * and ask why. The ceilings stay where they are and are not raised — they still
- * catch the catastrophic case this file was written for.
+ * and ask why. Ceiling changes require an explicit owner decision and review.
  */
 const TOLERANCE = 0.02;
 /** Below this, percentage growth is noise rather than creep. */

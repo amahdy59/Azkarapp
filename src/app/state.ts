@@ -31,6 +31,7 @@ import { ALL_STATIC_ZIKR_IDS, CATEGORY_ZIKR_IDS } from "./content/azkarIds";
 import { normalizeZikrHistory, mergeZikrHistory } from "./zikrHistory";
 import { CALCULATION_METHODS, DEFAULT_LOCATION } from "./content/prayerCalculation";
 import { reconcileLocalSnapshot } from "./localSnapshotMerge";
+import { normalizeMushafShortcuts } from "./mushafDestinations";
 
 export type { AppLanguage, AppStateSnapshot, CategoryId, StoredSession } from "./types";
 
@@ -144,15 +145,22 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     appMaterial: "solid",
     homeMaterial: "inherit",
     homeWirdImages: false,
+    wirdProgressStyle: "ring",
     hapticFeedback: true,
     forceRtl: false,
     colorBlindSupport: "none",
     reminders: {
-      prayer: { enabled: false, leadMinutes: 15, prayers: ["fajr", "dhuhr", "asr", "maghrib", "isha"] },
-      morning: { enabled: false, time: "07:30" },
-      evening: { enabled: false, time: "18:30" },
-      before_sleep: { enabled: false, time: "22:00" },
-      after_prayer: { enabled: false, time: "14:00" },
+      audio: "silent",
+      prayer: { enabled: true, leadMinutes: 15, prayers: ["fajr", "dhuhr", "asr", "maghrib", "isha"] },
+      morning: { enabled: true, time: "07:30" },
+      evening: { enabled: true, time: "18:30" },
+      before_sleep: { enabled: true, time: "22:00" },
+      after_prayer: { enabled: true, time: "14:00" },
+      friday: { enabled: true },
+      fridayDua: { enabled: true },
+      beforeFajrDua: { enabled: true },
+      fridaySalawat: { enabled: true },
+      fastingPreparation: { enabled: true },
       onlyWhenIncomplete: true,
     },
     weeklyGoalDays: 4,
@@ -194,6 +202,7 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
   mushafToolbarSide: "right",
   mushafTextScale: "medium",
   mushafBookmarks: [],
+  mushafQuickShortcuts: normalizeMushafShortcuts(undefined),
   surahReadingPages: {},
   mushafVerseBookmarks: [],
   dailyWirdGoal: 4,
@@ -723,7 +732,7 @@ function normalizeReminders(
   return {
     ...Object.fromEntries(
       (["friday", "fridayDua", "beforeFajrDua", "fridaySalawat", "fastingPreparation"] as const).flatMap((key) =>
-        candidate?.[key] || fallback?.[key]
+        candidate?.[key] || fallback?.[key] || defaultReminders[key]
           ? [
               [
                 key,
@@ -731,13 +740,21 @@ function normalizeReminders(
                   enabled:
                     typeof candidate?.[key]?.enabled === "boolean"
                       ? candidate[key]!.enabled
-                      : fallback?.[key]?.enabled === true,
+                      : typeof fallback?.[key]?.enabled === "boolean"
+                        ? fallback[key]!.enabled
+                        : defaultReminders[key]?.enabled === true,
                 },
               ],
             ]
           : [],
       ),
     ),
+    audio:
+      candidate?.audio === "spoken" || candidate?.audio === "chime" || candidate?.audio === "silent"
+        ? candidate.audio
+        : fallback?.audio === "spoken" || fallback?.audio === "chime" || fallback?.audio === "silent"
+          ? fallback.audio
+          : "silent",
     prayer: {
       enabled: typeof candidate?.prayer?.enabled === "boolean" ? candidate.prayer.enabled : prayerFallback.enabled,
       leadMinutes: [0, 5, 10, 15, 20, 30].includes(candidate?.prayer?.leadMinutes as number)
@@ -977,6 +994,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
       readerMeaningOnly: typeof settings?.readerMeaningOnly === "boolean" ? settings.readerMeaningOnly : false,
       paperTexture: typeof settings?.paperTexture === "boolean" ? settings.paperTexture : true,
       masbahaAppearance: normalizeMasbahaAppearance(settings?.masbahaAppearance),
+      wirdProgressStyle: settings?.wirdProgressStyle === "line" ? "line" : "ring",
       homeWirdImages:
         typeof settings?.homeWirdImages === "boolean"
           ? settings.homeWirdImages
@@ -1066,6 +1084,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
         ? Math.floor(parsed.khatmahPage)
         : 1,
     mushafTheme: normalizeMushafTheme(parsed.mushafTheme),
+    mushafQuickShortcuts: normalizeMushafShortcuts(parsed.mushafQuickShortcuts),
     mushafColorGestures: parsed.mushafColorGestures !== false,
     mushafLayout: parsed.mushafLayout === "single" || parsed.mushafLayout === "spread" ? parsed.mushafLayout : "auto",
     mushafToolbarSide: parsed.mushafToolbarSide === "left" ? "left" : "right",
@@ -1482,6 +1501,7 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
       readerMeaningOnly: safeBase.settings.readerMeaningOnly,
       paperTexture: safeBase.settings.paperTexture,
       masbahaAppearance: safeBase.settings.masbahaAppearance,
+      wirdProgressStyle: safeBase.settings.wirdProgressStyle,
       readerToolLabels:
         typeof incoming.settings?.readerToolLabels === "boolean"
           ? incoming.settings.readerToolLabels
@@ -1584,6 +1604,10 @@ export function mergeAppStates(base: AppStateSnapshot, incoming: Partial<AppStat
     savedZikrIds: dedupeSavedZikrIds([...(safeBase.savedZikrIds ?? []), ...(incoming.savedZikrIds ?? [])]),
     khatmahPage: incoming.khatmahPage ?? safeBase.khatmahPage ?? 1,
     mushafTheme: normalizeMushafTheme(incoming.mushafTheme ?? safeBase.mushafTheme),
+    // This is an ordered preference, not a bookmark union: removals remain removals.
+    mushafQuickShortcuts: normalizeMushafShortcuts(
+      Array.isArray(incoming.mushafQuickShortcuts) ? incoming.mushafQuickShortcuts : safeBase.mushafQuickShortcuts,
+    ),
     mushafColorGestures: safeBase.mushafColorGestures ?? true,
     mushafLayout:
       incoming.mushafLayout === "single" || incoming.mushafLayout === "spread"
@@ -1650,6 +1674,7 @@ export function clearPrivateAppData(state: AppStateSnapshot): AppStateSnapshot {
     savedZikrIds: [],
     khatmahPage: 1,
     mushafBookmarks: [],
+    mushafQuickShortcuts: normalizeMushafShortcuts(undefined),
     surahReadingPages: {},
     mushafVerseBookmarks: [],
     wirdHistory: {},

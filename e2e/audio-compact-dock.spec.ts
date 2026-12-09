@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { t } from "../src/app/i18n";
+import { expectCenteredAudioHeader } from "./helpers/audio-header-geometry";
 
 const scenarios = [
   { name: "phone-ar-light", language: "ar", width: 390, height: 844, theme: "light", material: "solid", scale: 1 },
@@ -90,6 +91,19 @@ for (const scenario of scenarios) {
     }
     const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
     await expect(player).toHaveAttribute("data-variant", "compact");
+    await expect(player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true })).toHaveAttribute(
+      "title",
+      t(language, "audioPlayer.stop"),
+    );
+    await expect(player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true })).toHaveAttribute(
+      "title",
+      t(language, "audioPlayer.pause"),
+    );
+    await expect(player.getByTestId("reader-audio-expand")).toHaveAttribute("title", t(language, "audioPlayer.expand"));
+    await expect(player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true })).toHaveAttribute(
+      "title",
+      t(language, "audioPlayer.options"),
+    );
     await page.evaluate(() => {
       location.hash = "#/";
     });
@@ -118,6 +132,7 @@ for (const scenario of scenarios) {
     if (desktop) {
       await expect(desktopVolume).toBeVisible();
       const volume = desktopVolume.getByRole("button", { name: t(language, "audioPlayer.volume"), exact: true });
+      await expect(volume).toHaveAttribute("title", t(language, "audioPlayer.volume"));
       await volume.click();
       const volumePopover = page.getByTestId("audio-volume-popover");
       await expect(volumePopover.getByRole("slider")).toBeVisible();
@@ -130,12 +145,13 @@ for (const scenario of scenarios) {
     }
     await expect(player.getByRole("slider")).toHaveCount(1);
     await expect(player.locator(".audio-compact-meta")).not.toContainText(/\d/);
-    const chevronGap = await player.locator(".audio-compact-context").evaluate((node) => {
-      const names = node.querySelector(".audio-compact-names")!.getBoundingClientRect();
-      const chevron = node.querySelector(".audio-compact-chevron")!.getBoundingClientRect();
-      return Math.max(chevron.left - names.right, names.left - chevron.right);
-    });
-    expect(chevronGap).toBeLessThanOrEqual(8);
+    expect(await player.getByTestId("audio-compact-title").evaluate((node) => node.closest("button") === null)).toBe(
+      true,
+    );
+    await player.getByTestId("audio-compact-title").click();
+    await expect(player).toHaveAttribute("data-variant", "compact");
+    await expect(player.getByTestId("reader-audio-expand")).toHaveText(t(language, "audioPlayer.openShort"));
+    await expect(player.getByTestId("compact-audio-options")).toHaveText(t(language, "audioPlayer.optionsShort"));
 
     const geometry = await player.evaluate((node) => {
       const row = node.querySelector(".audio-compact-row")!;
@@ -161,12 +177,19 @@ for (const scenario of scenarios) {
         transportY: transport.y + transport.height / 2,
         progressY: progress.y + progress.height / 2,
         height: bounds.height,
-        wide: bounds.width >= 48 * parseFloat(getComputedStyle(document.documentElement).fontSize),
+        stacked: bounds.width <= 22.5 * parseFloat(getComputedStyle(document.documentElement).fontSize) + 0.5,
+        horizontalRow: bounds.width >= 48 * parseFloat(getComputedStyle(document.documentElement).fontSize) - 0.5,
         identityBottom: identity.bottom,
         transportTop: transport.top,
         transportBottom: transport.bottom,
         progressTop: progress.top,
-        overflow: node.scrollWidth - node.clientWidth,
+        overflow: Math.max(node.scrollWidth - node.clientWidth, row.scrollWidth - row.clientWidth),
+        timestampClearance: Array.from(node.querySelectorAll(".audio-compact-progress > span")).every((span) => {
+          const box = span.getBoundingClientRect();
+          const input = node.querySelector(".audio-compact-progress > input")!.getBoundingClientRect();
+          const thumbBottom = input.top + input.height / 2 + 7;
+          return box.top >= thumbBottom - 1 || box.right <= input.left + 1 || box.left >= input.right - 1;
+        }),
       };
     });
     for (const target of geometry.targets) {
@@ -176,13 +199,19 @@ for (const scenario of scenarios) {
       expect(target.hit).toBe(true);
     }
     expect(geometry.overflow).toBeLessThanOrEqual(1);
-    if (geometry.wide) {
-      expect(Math.abs(geometry.identityY - geometry.transportY)).toBeLessThanOrEqual(1);
-      expect(Math.abs(geometry.identityY - geometry.progressY)).toBeLessThanOrEqual(1);
+    expect(geometry.timestampClearance).toBe(true);
+    if (geometry.horizontalRow) {
+      expect(Math.abs(geometry.identityY - geometry.transportY)).toBeLessThanOrEqual(8);
+      expect(Math.abs(geometry.transportY - geometry.progressY)).toBeLessThanOrEqual(8);
+      if (scenario.scale === 1) expect(geometry.height).toBeLessThanOrEqual(92);
     } else {
       expect(geometry.transportTop).toBeGreaterThanOrEqual(geometry.identityBottom);
-      expect(geometry.progressTop).toBeGreaterThanOrEqual(geometry.transportBottom);
-      if (scenario.scale === 1) expect(geometry.height).toBeLessThanOrEqual(184);
+      if (geometry.stacked) {
+        expect(geometry.progressTop).toBeGreaterThanOrEqual(geometry.transportBottom);
+      } else {
+        expect(Math.abs(geometry.transportY - geometry.progressY)).toBeLessThanOrEqual(8);
+        if (scenario.scale === 1) expect(geometry.height).toBeLessThanOrEqual(136);
+      }
     }
     expect(Math.sign((await previous.boundingBox())!.x - (await next.boundingBox())!.x)).toBe(
       language === "ar" ? 1 : -1,
@@ -219,6 +248,7 @@ for (const scenario of scenarios) {
       expect(lines).toBe(1);
     }
     const close = compactOptions.getByRole("button", { name: t(language, "common.close"), exact: true });
+    await expect(close).toHaveAttribute("title", t(language, "common.close"));
     await expect(close).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await expect(compactOptions.locator(":focus")).toBeVisible();
@@ -248,7 +278,9 @@ for (const scenario of scenarios) {
     await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
     await next.click();
     await expect(player.getByTestId("audio-compact-title")).not.toContainText(language === "ar" ? "الملك" : "Al-Mulk");
-    await expect(player.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true })).toBeVisible();
+    const play = player.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true });
+    await expect(play).toBeVisible();
+    await expect(play).toHaveAttribute("title", t(language, "audioPlayer.play"));
     await previous.click();
     await expect(player.getByTestId("audio-compact-title")).toContainText(language === "ar" ? "الملك" : "Al-Mulk");
     const seek = player.getByRole("slider");
@@ -261,11 +293,34 @@ for (const scenario of scenarios) {
     await expand.focus();
     await page.keyboard.press("Enter");
     await expect(player).toHaveAttribute("data-variant", "expanded");
+    await expect(player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true })).toHaveText(
+      t(language, "audioPlayer.minimizeShort"),
+    );
+    await expect(player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true })).toHaveText(
+      t(language, "audioPlayer.optionsShort"),
+    );
+    await info.attach("expanded-header-geometry", {
+      body: JSON.stringify(await expectCenteredAudioHeader(player), null, 2),
+      contentType: "application/json",
+    });
+    if (scenario.width >= 768 && scenario.scale === 1) {
+      // Changing the unequal edge groups must never move the names off-center.
+      const endActions = player.locator(".audio-expanded-end-actions");
+      await endActions.evaluate((node) => {
+        node.style.gap = "24px";
+      });
+      await expectCenteredAudioHeader(player);
+      await endActions.evaluate((node) => {
+        node.style.removeProperty("gap");
+      });
+    }
+    await page.screenshot({ path: info.outputPath(`${scenario.name}-expanded.png`), scale: "css" });
     if (desktop) {
       const footer = player.locator(".audio-expanded-controls");
       await expect(footer.getByRole("combobox")).toHaveCount(0);
       const row = player.locator(".audio-expanded-transport-row");
       const play = row.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true });
+      await expect(play).toHaveAttribute("title", t(language, "audioPlayer.play"));
       const rowBounds = (await row.boundingBox())!;
       const playBounds = (await play.boundingBox())!;
       expect(Math.abs(rowBounds.x + rowBounds.width / 2 - playBounds.x - playBounds.width / 2)).toBeLessThanOrEqual(1);

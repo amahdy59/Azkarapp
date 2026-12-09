@@ -82,6 +82,28 @@ describe("reminder progressive disclosure", () => {
     expect(screen.getByTestId("daily-evidence-hadith")).not.toHaveClass("line-clamp-4");
   });
 
+  it.each([false, true])(
+    "keeps unchanged meaning, source and reflection inside one quiet disclosure (glass %s)",
+    (onGlass) => {
+      render(
+        <ReminderReading
+          evidence={{ ...evidence, takeaway: "An unchanged practical reflection." }}
+          language="en"
+          onGlass={onGlass}
+        />,
+      );
+      const details = screen.getByTestId("daily-evidence-meaning");
+      expect(details).not.toHaveAttribute("open");
+      expect(details.querySelector("summary")).toHaveTextContent("Meaning and source");
+      expect(details.querySelector("summary")).not.toHaveClass("text-primary", "text-on-media-accent", "font-semibold");
+      expect(details).toContainElement(screen.getByText(evidence.meaning!));
+      expect(details).toContainElement(screen.getByText("An unchanged practical reflection."));
+      expect(details.querySelector("a")).toHaveAttribute("href", evidence.meaningSourceUrl);
+      expect(details.querySelector(".border-s-2")).toBeNull();
+      expect(screen.getByTestId("daily-evidence-hadith")).toHaveTextContent(evidence.hadith);
+    },
+  );
+
   it("holds the displayed narration while reading or focused, and allows explicit next", () => {
     const refresh = vi.fn();
     const props = { language: "en" as const, direction: "ltr" as const, onRefresh: refresh };

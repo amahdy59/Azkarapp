@@ -14,10 +14,56 @@ import sys
 import unicodedata
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NameObject, NumberObject
 
 BASE = Path(__file__).resolve().parent
 mapping = json.loads((BASE / "assets/font-unicode-map.json").read_text())
 assert hashlib.sha256((BASE / "fonts_base64.json").read_bytes()).hexdigest() == mapping["sourceSha256"], "Source fonts changed; regenerate and review the glyph map"
+
+
+SKIP_OUTLINE_TITLES = {"صفحة فاصلة", "صفحة خالية في الأصل", "صفحة خالية"}
+
+
+def _clean_outline_level(parent_ref, writer):
+    """Prune blank placeholders, reference titles, and consecutive duplicates."""
+    parent = parent_ref.get_object()
+    was_closed = int(parent.get("/Count", 0)) < 0
+    kept = []
+    node_ref = parent.get("/First")
+    seen = set()
+    while node_ref is not None and id(node_ref.get_object()) not in seen:
+        seen.add(id(node_ref.get_object()))
+        node = node_ref.get_object()
+        next_ref = node.get("/Next")
+        title = re.sub(r"\s+", " ", str(node.get("/Title", ""))).strip()
+        drop = (
+            title in SKIP_OUTLINE_TITLES
+            or "توثيق الطبعة الرقمية" in title
+            or (kept and re.sub(r"\s+", " ", str(kept[-1].get_object().get("/Title", ""))).strip() == title)
+        )
+        if not drop:
+            _clean_outline_level(node_ref, writer)
+            kept.append(node_ref)
+        node_ref = next_ref
+    for key in ("/First", "/Last", "/Count"):
+        parent.pop(NameObject(key), None)
+    if not kept:
+        return 0
+    total = 0
+    for index, ref in enumerate(kept):
+        item = ref.get_object()
+        item.pop(NameObject("/Prev"), None)
+        item.pop(NameObject("/Next"), None)
+        item[NameObject("/Parent")] = parent_ref
+        if index > 0:
+            item[NameObject("/Prev")] = kept[index - 1]
+        if index + 1 < len(kept):
+            item[NameObject("/Next")] = kept[index + 1]
+        total += 1 + max(0, int(item.get("/Count", 0)))
+    parent[NameObject("/First")] = kept[0]
+    parent[NameObject("/Last")] = kept[-1]
+    parent[NameObject("/Count")] = NumberObject(-total if was_closed else total)
+    return 0 if was_closed else total
 
 
 def finalize(file):
@@ -81,6 +127,8 @@ def finalize(file):
                 cmap.set_data(updated.encode("ascii"))
     writer = PdfWriter()
     writer.clone_document_from_reader(reader)
+    if "/Outlines" in writer._root_object:
+        _clean_outline_level(writer._root_object["/Outlines"], writer)
     temporary = file.with_suffix(".pdf.pending")
     with temporary.open("wb") as stream:
         writer.write(stream)

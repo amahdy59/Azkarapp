@@ -24,10 +24,30 @@ test("@cross-browser guide continuation, practice recovery and Back preserve boo
   page,
 }) => {
   await enter(page);
-  await page.getByRole("button", { name: "Basic Arabic step-by-step guide · Prayer" }).click();
+  const prayerCard = page
+    .locator(".worship-guide-card")
+    .filter({ has: page.getByRole("heading", { name: "Prayer", exact: true }) });
+  await prayerCard.getByRole("button", { name: "Basic Arabic step-by-step guide", exact: true }).click();
   await expect(page).toHaveURL(/learn\/guides\/prayer\/p00/);
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("heading", { name: "تكبيرة الإحرام", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "تكبيرة الإحرام", exact: true })).toBeFocused();
+  const instructionFont = await page.locator(".worship-explanation").evaluate((el) => getComputedStyle(el).fontFamily);
+  expect(
+    await page
+      .locator(".worship-sacred")
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontFamily),
+  ).toBe(instructionFont);
+  expect(await page.locator(".worship-stage-title").evaluate((el) => getComputedStyle(el).fontFamily)).toBe(
+    instructionFont,
+  );
+  expect(
+    await page.locator(".worship-stage-title").evaluate((el) => el.getBoundingClientRect().top),
+  ).toBeGreaterThanOrEqual(
+    await page.locator(".worship-navigation").evaluate((el) => el.getBoundingClientRect().bottom),
+  );
+  expect(await page.evaluate(() => document.scrollingElement?.scrollTop ?? 0)).toBe(0);
   await page.reload();
   await expect(page.getByRole("heading", { name: "تكبيرة الإحرام", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Practice", exact: true }).click();
@@ -39,9 +59,9 @@ test("@cross-browser guide continuation, practice recovery and Back preserve boo
   const learned = await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1") || "{}"));
   expect(learned["guide-prayer"].position.unitId).toBe("p05");
   expect(learned["guide-prayer"].completed).toBeUndefined();
-  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await page.getByRole("button", { name: "Back to Learn", exact: true }).click();
   await expect(page).toHaveURL(/#\/learn$/);
-  await expect(page.getByRole("button", { name: "Basic Arabic step-by-step guide · Prayer" })).toBeVisible();
+  await expect(prayerCard.getByRole("button", { name: "Basic Arabic step-by-step guide", exact: true })).toBeVisible();
 });
 
 test("@cross-browser 320px enlarged Arabic, sources focus recovery and images remain accessible", async ({ page }) => {
@@ -52,6 +72,9 @@ test("@cross-browser 320px enlarged Arabic, sources focus recovery and images re
     document.documentElement.style.fontSize = "200%";
   });
   await expect(page.getByRole("heading", { name: "غسل اليد اليمنى إلى المرفق" })).toBeVisible();
+  expect(await page.locator(".worship-explanation").evaluate((el) => getComputedStyle(el).fontFamily)).toBe(
+    await page.locator(".worship-stage-title").evaluate((el) => getComputedStyle(el).fontFamily),
+  );
   expect(
     await page.locator(".worship-instruction").evaluate((node) => {
       const components = getComputedStyle(node)
@@ -102,7 +125,8 @@ test("@cross-browser actual image decoding, concise image choices and reduced mo
   await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1086);
   await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalHeight)).toBe(1448);
   await expect(page.getByRole("button", { name: /Full image|Look at the detail|Show all views/ })).toHaveCount(0);
-  await expect(page.getByRole("group", { name: "Views for this instruction" }).getByRole("button")).toHaveCount(3);
+  await expect(page.getByRole("group", { name: "Views for this instruction" }).getByRole("button")).toHaveCount(2);
+  await expect(page.getByRole("combobox").getByRole("option")).toHaveCount(3);
   await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transform)).toBe("none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transitionDuration)).toBe("0s");

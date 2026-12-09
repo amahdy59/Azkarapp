@@ -1,18 +1,31 @@
+import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
+import { isMushafShortcutBlocked, scrollEnlargedMushaf } from "../components/mushafKeyboard";
 import { toMushafLines } from "../content/mushafLines";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import {
   MushafChromeButton,
   MushafDesktopHeader,
   MushafDesktopFooter,
-  MushafFocusButton,
   MushafLocationLabel,
 } from "../components/MushafReadingChrome";
 import { MushafThemeNotice } from "../components/MushafThemeNotice";
+import { useTransientThemeNotice } from "../hooks/useTransientThemeNotice";
 import { trimMushafPrefetch } from "../content/mushafScheduler";
-import { progressFillStyle } from "../components/progressFillStyle";
+import { MushafDailyProgress } from "../components/MushafDailyProgress";
+import { MushafReadingPlanPanel } from "../components/MushafReadingPlanPanel";
+import { readingPlanText } from "../i18n/mushafReadingPlan";
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { t } from "../i18n";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  Languages as BookOpen,
+  BookOpenText as Translate,
+  SlidersHorizontal,
+} from "../components/mushafToolbarIcons";
+import { readerOptionsText } from "../i18n/mushafReaderOptions";
 import type {
   AppLanguage,
   MushafLayout,
@@ -20,6 +33,7 @@ import type {
   MushafToolbarSide,
   MushafTheme,
   QuranReadingPosition,
+  QuranReadingEvent,
   QuranVerseBookmark,
   QuranWirdPlan,
   ThemeMode,
@@ -29,19 +43,7 @@ import type { AudioController } from "../audio/AudioProvider";
 import { useMushafPlayback } from "../hooks/useMushafPlayback";
 import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
 import { useTajweedPages } from "../hooks/useTajweedPages";
-import {
-  ArrowPrevious,
-  ArrowNext,
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  X,
-  RotateCcw,
-  Bookmark,
-  Translate,
-  MoreVertical,
-} from "../components/icons";
+import { CheckCircle2, ChevronDown, X, RotateCcw } from "../components/icons";
 import {
   MUSHAF_PHONE_QUERY,
   PAPER_ASPECT,
@@ -53,13 +55,19 @@ import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
 import { MushafPageViewer } from "../components/MushafPageViewer";
 import { MushafLoadingPlaceholder } from "../components/MushafLoadingPlaceholder";
 import { MushafNavigationModal } from "../components/MushafNavigationModal";
+import { MushafAyahSelectionBar } from "../components/MushafAyahSelectionBar";
+import { useAyahClipboard } from "../hooks/useAyahClipboard";
 import { AyahInteractionSheet } from "../components/AyahInteractionSheet";
-import { MushafSettingsSheet } from "../components/MushafSettingsSheet";
-import { MUSHAF_RAIL_WIDTH, MushafToolRail, type SurahAudioControl } from "../components/MushafToolRail";
-import { MushafQuickMenu } from "../components/MushafQuickMenu";
+import { MushafReaderOptions } from "../components/MushafReaderOptions";
+import {
+  mushafRailSpace,
+  MushafToolRail,
+  MushafRecitationButton,
+  type SurahAudioControl,
+} from "../components/MushafToolRail";
 import { MushafFocusExit } from "../components/MushafFocusExit";
-import { QuranPageTranslationPanel } from "../components/QuranPageTranslationPanel";
-import { MushafTranslationControls } from "../components/MushafTranslationControls";
+import { useMushafStudy } from "../hooks/useMushafStudy";
+import { MushafStudyPanel, MushafStudySheet, type MushafStudyPanelProps } from "../components/MushafStudyPanel";
 import { QuranBilingualStreamView } from "../components/QuranBilingualStreamView";
 import {
   getSurahDisplayName,
@@ -109,6 +117,8 @@ export function KhatmahReaderScreen({
   selectedSurah,
   onSelectSurah,
   mushafTheme: initialTheme = "follow-app",
+  quickShortcuts,
+  onSaveQuickShortcuts,
   colorGestures = true,
   onSelectColorGestures,
   appTheme = "midnight",
@@ -124,8 +134,15 @@ export function KhatmahReaderScreen({
   mushafVerseBookmarks: initialVerseBookmarks = [],
   setMushafVerseBookmarks: onUpdateVerseBookmarks,
   wirdHistory = {},
+  quranWirdDailyGoals = {},
+  lastReadingEvent,
+  onUndoReadingEvent,
   onRecordPages,
   quranWirdPlan,
+  onOpenReadingPlan,
+  onPlanChange,
+  readingPosition,
+  calendarType = "hijri",
   wirdCompletionAnnouncedDayKey,
   onWirdCompletionAnnounced,
   onReadingPositionChange,
@@ -144,6 +161,8 @@ export function KhatmahReaderScreen({
   selectedSurah?: number;
   onSelectSurah?: (surah: number) => void;
   mushafTheme?: MushafTheme;
+  quickShortcuts?: readonly string[];
+  onSaveQuickShortcuts?: (ids: string[]) => void;
   colorGestures?: boolean;
   onSelectColorGestures?: (enabled: boolean) => void;
   appTheme?: ThemeMode;
@@ -162,8 +181,15 @@ export function KhatmahReaderScreen({
   mushafVerseBookmarks?: QuranVerseBookmark[];
   setMushafVerseBookmarks?: (bookmarks: QuranVerseBookmark[]) => void;
   wirdHistory?: Record<string, number[]>;
+  quranWirdDailyGoals?: Record<string, number>;
+  lastReadingEvent?: QuranReadingEvent;
+  onUndoReadingEvent?: () => void;
   onRecordPages?: (dayKey: string, pages: number[], dailyGoal: number) => void;
   quranWirdPlan?: QuranWirdPlan;
+  onOpenReadingPlan?: () => void;
+  onPlanChange?: (plan: QuranWirdPlan) => void;
+  readingPosition?: QuranReadingPosition;
+  calendarType?: "hijri" | "gregorian";
   /** The day whose completion has already been announced, from stored state. */
   wirdCompletionAnnouncedDayKey?: string;
   onWirdCompletionAnnounced?: (dayKey: string) => void;
@@ -175,8 +201,10 @@ export function KhatmahReaderScreen({
   const currentPage = Math.max(1, Math.min(LAST_PAGE, khatmahPage || 1));
   const playback = useMushafPlayback(audioController, currentPage, setKhatmahPage);
   const { pauseFollowing } = playback;
+  const pendingTurnRef = useRef<{ page: number; direction: "forward" | "backward" } | undefined>(undefined);
   const selectPage = useCallback(
     (page: number) => {
+      pendingTurnRef.current = undefined;
       pauseFollowing();
       setKhatmahPage(page);
     },
@@ -191,8 +219,13 @@ export function KhatmahReaderScreen({
   const [error, setError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
   const [isIndexOpen, setIsIndexOpen] = useState(false);
+  const [isPlanOpen, setIsPlanOpen] = useState(false);
   const isPhone = useMediaQuery(MUSHAF_PHONE_QUERY);
-  const closeIndex = useCallback(() => setIsIndexOpen(false), []);
+  const [jumpPage, setJumpPage] = useState<number>();
+  const closeIndex = useCallback(() => {
+    setIsIndexOpen(false);
+    setJumpPage(undefined);
+  }, []);
   const [isOptionsMenuOpen, setIsOptionsMenuOpen] = useState(false);
   const [showWordMeanings, setShowWordMeanings] = useState(false);
   const [isLoadingWordMeanings, setIsLoadingWordMeanings] = useState(false);
@@ -235,8 +268,15 @@ export function KhatmahReaderScreen({
   }, [highlightedVerseKey]);
 
   const [readingMode, setReadingMode] = useState<"mushaf" | "bilingual">("mushaf");
-  const [showPageTranslation, setShowPageTranslation] = useState(false);
-  const [compactMeaningPane, setCompactMeaningPane] = useState<"arabic" | "english">("arabic");
+  const study = useMushafStudy({
+    initialTranslationSize: textSize,
+    page: currentPage,
+    verses: resolved?.page === currentPage ? resolved.data : null,
+    playbackKey: playback.cue.verseKey,
+    following: playback.follow,
+    onNavigate: selectPage,
+  });
+  const studyWide = useMediaQuery("(min-width: 64rem)");
   const [internalLayout, setInternalLayout] = useState<MushafLayout>(mushafLayout);
 
   useEffect(() => {
@@ -257,7 +297,13 @@ export function KhatmahReaderScreen({
   // the same reading actions in a right-side rail so the page gains vertical
   // room; compact and portrait surfaces retain the four corner actions.
   const [pageMagnification, setPageMagnification] = useState(100);
-  const pairedMeaning = shell.spreadRoom && pageMagnification === 100;
+  const [readingZoomActive, setReadingZoomActive] = useState(false);
+  const pairedMeaning =
+    !readingZoomActive &&
+    studyWide &&
+    pageMagnification === 100 &&
+    shell.spreadRoom &&
+    (internalLayout === "spread" || (internalLayout === "auto" && shell.pageAspect >= 0.78));
   const autoSpreadRoom = shell.spreadRoom && shell.pageAspect >= 0.78;
   /**
    * Whether the reading type size can change anything here.
@@ -270,9 +316,10 @@ export function KhatmahReaderScreen({
   // A stored desktop preference never forces two pages onto a phone or tall
   // tablet. The physical fit gate is authoritative; settings only opt out.
   const spreadRoom =
+    !readingZoomActive &&
     pageMagnification === 100 &&
     shell.spreadRoom &&
-    !showPageTranslation &&
+    !study.mode &&
     (internalLayout === "spread" || (internalLayout === "auto" && autoSpreadRoom));
   const useRail = shell.rail;
   const [other, setOther] = useState<ResolvedPage | null>(() => {
@@ -291,19 +338,7 @@ export function KhatmahReaderScreen({
    * preference honoured.
    */
   const [isFocusMode, setIsFocusMode] = useState(false);
-  const compactTranslation = !isFocusMode && showPageTranslation && !pairedMeaning && readingMode === "mushaf";
-  const togglePageTranslation = () => {
-    if (!showPageTranslation) setCompactMeaningPane("english");
-    setShowPageTranslation(!showPageTranslation);
-    setIsQuickMenuOpen(false);
-  };
-  const exitTranslation = () => {
-    setShowPageTranslation(false);
-    setCompactMeaningPane("arabic");
-    requestAnimationFrame(() =>
-      readerRootRef.current?.querySelector<HTMLButtonElement>('[data-testid="mushaf-top-center-index"]')?.focus(),
-    );
-  };
+  const compactTranslation = false;
   useEffect(() => {
     if (isFocusMode) {
       document.documentElement.dataset.mushafFocus = "true";
@@ -315,7 +350,6 @@ export function KhatmahReaderScreen({
     };
   }, [isFocusMode]);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isQuickMenuOpen, setIsQuickMenuOpen] = useState(false);
   const [indexTab, setIndexTab] = useState<"surahs" | "juzs" | "jump" | "bookmarks">("surahs");
   useEffect(() => {
     const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -393,28 +427,17 @@ export function KhatmahReaderScreen({
     [onUpdateTheme],
   );
 
-  const [themeHud, setThemeHud] = useState<ThemeMode | null>(null);
-  const themeHudTimer = useRef<number | null>(null);
+  const { notice: themeHud, show: showThemeHud } = useTransientThemeNotice();
 
   const cycleTheme = useCallback(
     (step: 1 | -1 = 1) => {
       const nextTheme = getNextMushafTheme(theme, appTheme, step);
       handleSelectTheme(nextTheme);
       vibrateIfEnabled(hapticFeedback, 10);
-      setThemeHud(nextTheme);
-      if (themeHudTimer.current) window.clearTimeout(themeHudTimer.current);
-      themeHudTimer.current = window.setTimeout(() => {
-        setThemeHud(null);
-      }, 1400);
+      showThemeHud(nextTheme);
     },
-    [appTheme, handleSelectTheme, hapticFeedback, theme],
+    [appTheme, handleSelectTheme, hapticFeedback, showThemeHud, theme],
   );
-
-  useEffect(() => {
-    return () => {
-      if (themeHudTimer.current) window.clearTimeout(themeHudTimer.current);
-    };
-  }, []);
 
   useEffect(() => {
     const root = readerRootRef.current;
@@ -424,7 +447,6 @@ export function KhatmahReaderScreen({
 
   const now = useNow();
   const todayKey = getProgressDayKey(now, progressDayStartHour);
-  const _todayPagesRead = useMemo(() => wirdHistory[todayKey] ?? [], [todayKey, wirdHistory]);
 
   // The goal and progress computed by the shared function so the reader,
   // overview, Home card, and Daily Path can never disagree about today's target.
@@ -435,10 +457,6 @@ export function KhatmahReaderScreen({
   const wirdGoal = wirdProgress.goal;
   const wirdRead = Math.min(wirdProgress.read, wirdGoal || wirdProgress.read);
   const wirdComplete = wirdProgress.complete;
-  const wirdLabel = t(language, "mushaf.todayProgress", {
-    read: formatNumerals(wirdRead, language),
-    goal: formatNumerals(wirdGoal, language),
-  });
 
   /**
    * The page never blanks to a spinner mid-turn. `resolved` keeps the paper that
@@ -471,8 +489,14 @@ export function KhatmahReaderScreen({
         setError(t(language, "mushaf.loadFailed"));
         return;
       }
+      const pendingTurn = pendingTurnRef.current;
+      pendingTurnRef.current = undefined;
       setPageTransitionDirection(
-        next.page === settledPage.current ? undefined : next.page > settledPage.current ? "forward" : "backward",
+        next.page === settledPage.current
+          ? undefined
+          : pendingTurn && pendingTurn.page === next.page
+            ? pendingTurn.direction
+            : undefined,
       );
       settledPage.current = next.page;
       setResolved(next);
@@ -686,9 +710,11 @@ export function KhatmahReaderScreen({
       const nextPage = currentPage + delta * pageStep;
       if (nextPage < 1 || nextPage > LAST_PAGE) return;
       if (delta > 0) recordCurrentSpread();
-      selectPage(nextPage);
+      pendingTurnRef.current = { page: nextPage, direction: delta > 0 ? "forward" : "backward" };
+      pauseFollowing();
+      setKhatmahPage(nextPage);
     },
-    [currentPage, pageStep, selectPage, recordCurrentSpread],
+    [currentPage, pageStep, pauseFollowing, setKhatmahPage, recordCurrentSpread],
   );
 
   const activeAudioControl: SurahAudioControl | undefined = useMemo(() => {
@@ -709,16 +735,15 @@ export function KhatmahReaderScreen({
     return undefined;
   }, [baqarahAudio, audioController]);
 
-  /** Physical direction is the product rule: right advances, left goes back.
+  /** Mushaf direction: left advances, right goes back.
    *  Buttons, keys, and swipes all call the same signed paginator. */
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (isIndexOpen || isOptionsMenuOpen || isQuickMenuOpen || activeAyah) return;
-      const target = e.target as HTMLElement | null;
+      if (isIndexOpen || isOptionsMenuOpen || activeAyah) return;
       const root = readerRootRef.current;
-      if (target && target !== document.body && target.id !== "main-content" && !root?.contains(target)) return;
-      if (target?.closest("input, textarea, select, [contenteditable='true'], .quran-meaning-text")) return;
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (isMushafShortcutBlocked(e, root)) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (scrollEnlargedMushaf(e, root)) return;
       if (
         pageMagnification > 100 &&
         target?.closest(".mushaf-paper") &&
@@ -739,6 +764,7 @@ export function KhatmahReaderScreen({
       } else if (e.key === "f" || e.key === "F") {
         setIsFocusMode((prev) => !prev);
       } else if ((e.key === " " || e.key === "l" || e.key === "L") && activeAudioControl?.available) {
+        if (e.key === " " && target?.closest("button, [role=button], a[href]")) return;
         activeAudioControl.onToggle();
       } else handled = false;
       if (handled) e.preventDefault();
@@ -753,7 +779,6 @@ export function KhatmahReaderScreen({
     isFocusMode,
     isIndexOpen,
     isOptionsMenuOpen,
-    isQuickMenuOpen,
     onBack,
     paginate,
     selectPage,
@@ -804,8 +829,12 @@ export function KhatmahReaderScreen({
   );
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) return;
     if (event.button !== 0) return;
-    if (event.target instanceof Element && event.target.closest(".quran-page-meaning, [data-mushaf-inline-index]"))
+    if (
+      event.target instanceof Element &&
+      event.target.closest(".quran-page-meaning, .mushaf-study, [data-mushaf-inline-index]")
+    )
       return;
     if ((event.target as HTMLElement).closest("button, a, input, label, select, textarea, [role='switch']")) return;
     drag.current = {
@@ -859,9 +888,8 @@ export function KhatmahReaderScreen({
       <MushafChromeButton
         appearance="icon"
         onClick={() => {
-          if (inlineIndex && (isIndexOpen || isQuickMenuOpen || isOptionsMenuOpen)) {
+          if (inlineIndex && (isIndexOpen || isOptionsMenuOpen)) {
             closeIndex();
-            setIsQuickMenuOpen(false);
             setIsOptionsMenuOpen(false);
           } else onBack();
         }}
@@ -876,21 +904,28 @@ export function KhatmahReaderScreen({
     (!useRail || compactTranslation) && !isFocusMode ? (
       <MushafChromeButton
         appearance="icon"
-        onClick={() => setIsQuickMenuOpen((value) => !value)}
-        aria-expanded={isQuickMenuOpen}
+        onClick={() => {
+          closeIndex();
+          setIsOptionsMenuOpen((value) => !value);
+        }}
+        aria-expanded={isOptionsMenuOpen}
         data-testid="mushaf-more-actions"
-        aria-label={t(language, "mushaf.moreActions")}
-        title={t(language, "mushaf.moreActions")}
+        aria-label={readerOptionsText(language, "title")}
+        title={readerOptionsText(language, "title")}
       >
-        <MoreVertical size={20} aria-hidden="true" />
+        <SlidersHorizontal size={20} aria-hidden="true" />
       </MushafChromeButton>
     ) : undefined;
 
   const indexPanel = (
     <MushafNavigationModal
+      quickShortcuts={quickShortcuts}
+      onSaveQuickShortcuts={onSaveQuickShortcuts}
+      theme={resolvedTheme}
       isOpen={isIndexOpen}
       inline={inlineIndex}
       initialTab={indexTab}
+      initialJumpPage={jumpPage}
       currentPage={currentPage}
       onClose={closeIndex}
       onSelectPage={selectPage}
@@ -904,18 +939,6 @@ export function KhatmahReaderScreen({
     />
   );
   const focusHandle = <MushafFocusExit language={language} onExit={() => setIsFocusMode(false)} iconOnly={isPhone} />;
-  const phoneFocus = isFocusMode ? (
-    focusHandle
-  ) : (
-    <MushafFocusButton
-      language={language}
-      iconOnly
-      onEnter={() => {
-        closeIndex();
-        setIsFocusMode(true);
-      }}
-    />
-  );
 
   const mobileTopLeft = isRtl ? mobileMore : mobileBack;
   const mobileTopRight = isRtl ? mobileBack : mobileMore;
@@ -993,13 +1016,40 @@ export function KhatmahReaderScreen({
    * The same actions, stood on end. Where the rail is shown it is the only
    * chrome, so every control the bars carry has to be here.
    */
+  const openStudy = () => {
+    closeIndex();
+    setIsOptionsMenuOpen(false);
+    setReadingMode("mushaf");
+    if (study.mode) study.close();
+    else study.open(language === "ar" ? "tafsir" : "translation");
+  };
+  const studyControl = !isFocusMode ? (
+    <MushafChromeButton
+      appearance="icon"
+      data-testid="mushaf-study-trigger"
+      aria-label={readerOptionsText(language, "resources")}
+      title={readerOptionsText(language, "resources")}
+      aria-expanded={study.mode !== null}
+      onClick={(event) => {
+        event.currentTarget.focus({ preventScroll: true });
+        openStudy();
+      }}
+    >
+      <BookOpen size={20} aria-hidden="true" />
+    </MushafChromeButton>
+  ) : undefined;
   const toolRail = (
     <MushafToolRail
+      enlarged={readingZoomActive}
       language={language}
       direction={direction}
       side={mushafToolbarSide}
       compact={shell.railCompact}
       navigationInHeader
+      externalPlayback
+      consolidatedOptions
+      onOpenStudy={openStudy}
+      studyOpen={study.mode !== null}
       surahName={surahShortName}
       juzNumber={juzNumber}
       pageNumber={displayPage}
@@ -1020,9 +1070,7 @@ export function KhatmahReaderScreen({
       onToggleWordMeanings={() => void toggleWordMeanings()}
       onTogglePageBookmark={togglePageBookmark}
       onToggleFullscreen={toggleFullscreen}
-      onEnterFocusMode={() => setIsFocusMode(true)}
       onOpenSettings={() => setIsOptionsMenuOpen(true)}
-      onOpenMore={() => setIsQuickMenuOpen(true)}
       surahAudio={activeAudioControl}
       playbackFollowing={
         playback.available ? { enabled: playback.follow, onToggle: playback.toggleFollowing } : undefined
@@ -1030,23 +1078,89 @@ export function KhatmahReaderScreen({
     />
   );
 
-  const wirdProgressBar =
+  const readingProgress =
     wirdGoal > 0 ? (
-      <div
-        className="pointer-events-none w-full h-1 overflow-hidden bg-foreground/10"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={wirdGoal}
-        aria-valuenow={wirdRead}
-        aria-label={wirdLabel}
-        data-testid="mushaf-wird-progress"
-      >
-        <div
-          className={`progress-fill-transform h-full ${wirdComplete ? "bg-success" : "bg-primary"}`}
-          style={{ ...progressFillStyle(Math.min(100, (wirdRead / wirdGoal) * 100) / 100) }}
-        />
-      </div>
+      <MushafDailyProgress
+        compact
+        language={language}
+        read={wirdRead}
+        goal={wirdGoal}
+        complete={wirdComplete}
+        onOpenPlan={() => setIsPlanOpen(true)}
+      />
     ) : null;
+
+  const studyProps: MushafStudyPanelProps | null =
+    study.mode && pageData
+      ? {
+          mode: study.mode,
+          sizes: study.sizes,
+          theme: resolvedTheme,
+          pageBounds: [1, LAST_PAGE],
+          onSize: study.setSize,
+          language,
+          pageNumber: displayPage,
+          verses: pageData,
+          activeKey: study.activeKey,
+          linked: study.linked,
+          follow: study.following,
+          textSize,
+          onLinked: study.setLinked,
+          onMode: (mode) => study.open(mode),
+          onSelect: (key, page) => {
+            playback.pauseFollowing();
+            study.toggleSelection(key, page);
+          },
+          onNavigate: (key, page) => {
+            playback.pauseFollowing();
+            study.navigate(key, page);
+          },
+          onManualBrowse: () => {
+            study.pauseFollowing();
+            playback.pauseFollowing();
+          },
+          onClose: study.close,
+          onContext: handleAyahAction,
+        }
+      : null;
+
+  const selectedAyah =
+    study.manualSelection &&
+    (study.manualSelection.page === displayPage || (spreadReady && study.manualSelection.page === leftSide?.page))
+      ? study.manualSelection
+      : null;
+  const clipboard = useAyahClipboard(selectedAyah, language);
+  const selectionActions = (variant: "compact" | "share" | "menu" | "menu-items" = "compact") => (
+    <MushafAyahSelectionBar
+      selection={selectedAyah}
+      variant={variant}
+      showShareInMenu={variant === "menu-items" || (variant === "menu" && study.mode === "tafsir")}
+      language={language}
+      theme={resolvedTheme}
+      onShare={() => {
+        if (selectedAyah) handleAyahAction(selectedAyah.key, selectedAyah.page, "share");
+      }}
+      onDetails={() => {
+        if (selectedAyah) handleAyahAction(selectedAyah.key, selectedAyah.page);
+      }}
+      onCopy={() => void clipboard.copy()}
+      copying={clipboard.copying}
+      feedback={clipboard.feedback}
+      isBookmarked={initialVerseBookmarks.some((bookmark) => bookmark.verseKey === selectedAyah?.key)}
+      onBookmark={
+        onUpdateVerseBookmarks && selectedAyah
+          ? () => {
+              const exists = initialVerseBookmarks.some((bookmark) => bookmark.verseKey === selectedAyah.key);
+              onUpdateVerseBookmarks(
+                exists
+                  ? initialVerseBookmarks.filter((bookmark) => bookmark.verseKey !== selectedAyah.key)
+                  : [...initialVerseBookmarks, { verseKey: selectedAyah.key, page: selectedAyah.page }],
+              );
+            }
+          : undefined
+      }
+    />
+  );
 
   return (
     <ScreenContainer
@@ -1094,72 +1208,6 @@ export function KhatmahReaderScreen({
           </div>
         )}
 
-        {pageData && compactTranslation && (
-          <div
-            data-testid="mushaf-translation-toolbar"
-            data-phone-controls={isPhone}
-            dir="ltr"
-            className="mushaf-control-band mushaf-control-band--top mushaf-control-band--translation bg-background"
-          >
-            <div className="flex justify-center">{mobileTopLeft}</div>
-            <MushafTranslationControls
-              language={language}
-              pane={compactMeaningPane}
-              onSelect={setCompactMeaningPane}
-              onExit={exitTranslation}
-            />
-            <div className="flex justify-center">{mobileTopRight}</div>
-          </div>
-        )}
-        {pageData && compactTranslation && (
-          <div
-            hidden={compactMeaningPane !== "english"}
-            style={{
-              display: compactMeaningPane !== "english" ? "none" : undefined,
-            }}
-            className="flex min-h-0 flex-1 flex-col px-2 sm:px-4"
-          >
-            <div className="min-h-0 flex-1">
-              <QuranPageTranslationPanel
-                pageNumber={displayPage}
-                surahName={surahName}
-                verses={pageData}
-                language={language}
-                activeVerseKey={playback.cue.verseKey}
-                follow={playback.follow}
-                textSize={textSize}
-                onManualBrowse={playback.pauseFollowing}
-                onResumeFollowing={playback.available ? playback.toggleFollowing : undefined}
-              />
-            </div>
-            <nav
-              aria-label={t(language, "mushaf.pageNavigation")}
-              className="flex shrink-0 items-center justify-between gap-2 py-1"
-            >
-              <button
-                type="button"
-                disabled={currentPage <= 1}
-                onClick={() => paginate(-1)}
-                aria-label={t(language, "common.previous")}
-                title={t(language, "common.previous")}
-                className="flex size-11 items-center justify-center rounded-lg disabled:opacity-40 focus-visible:ring-[3px] focus-visible:ring-ring"
-              >
-                <ArrowPrevious size={18} aria-hidden="true" />
-              </button>
-              <span className="text-xs tabular-nums">{formatNumerals(displayPage, language)}</span>
-              <button
-                type="button"
-                disabled={currentPage >= LAST_PAGE}
-                onClick={() => paginate(1)}
-                aria-label={t(language, "common.next")}
-                title={t(language, "common.next")}
-                className="flex size-11 items-center justify-center rounded-lg disabled:opacity-40 focus-visible:ring-[3px] focus-visible:ring-ring"
-              >
-                <ArrowNext size={18} aria-hidden="true" />
-              </button>
-            </nav>
-          </div>
-        )}
         {pageData && readingMode === "bilingual" ? (
           <QuranBilingualStreamView
             pageNumber={displayPage}
@@ -1185,16 +1233,18 @@ export function KhatmahReaderScreen({
             theme={theme}
             appTheme={appTheme}
             onBack={onBack}
-            onOpenMore={() => setIsQuickMenuOpen(true)}
+            onOpenMore={() => setIsOptionsMenuOpen(true)}
           />
         ) : pageData ? (
-          <div
-            className="min-h-0 flex-1 w-full"
-            hidden={compactTranslation && compactMeaningPane === "english"}
-            style={{ display: compactTranslation && compactMeaningPane === "english" ? "none" : undefined }}
-          >
+          <div className="min-h-0 flex-1 w-full">
             <MushafPageViewer
-              themeNotice={themeHud ? <MushafThemeNotice theme={themeHud} language={language} /> : undefined}
+              fullscreen={{ active: isFullscreen, onToggle: toggleFullscreen }}
+              zoomToolsContent={toolRail}
+              themeNotice={
+                themeHud ? (
+                  <MushafThemeNotice theme={themeHud.theme} open={themeHud.open} language={language} />
+                ) : undefined
+              }
               desktopHeader={
                 useRail && !isFocusMode ? (
                   <MushafDesktopHeader
@@ -1222,9 +1272,11 @@ export function KhatmahReaderScreen({
                   <MushafDesktopFooter
                     language={language}
                     direction={direction}
+                    selectionActions={!studyProps && selectedAyah ? selectionActions("compact") : undefined}
                     firstPage={spreadReady && rightSide ? rightSide.page : displayPage}
                     secondPage={spreadReady && leftSide ? leftSide.page : undefined}
-                    onJump={() => {
+                    onJump={(page) => {
+                      setJumpPage(page);
                       setIndexTab("jump");
                       setIsIndexOpen(true);
                     }}
@@ -1250,25 +1302,40 @@ export function KhatmahReaderScreen({
                   : undefined
               }
               facingContent={
-                showPageTranslation && pairedMeaning && pageData ? (
-                  <QuranPageTranslationPanel
-                    pageNumber={displayPage}
-                    surahName={surahName}
-                    verses={pageData}
-                    language={language}
-                    direction={direction}
-                    activeVerseKey={playback.cue.verseKey}
-                    follow={playback.follow}
-                    textSize={textSize}
-                    onManualBrowse={playback.pauseFollowing}
-                    onResumeFollowing={playback.available ? playback.toggleFollowing : undefined}
+                studyProps && pairedMeaning && !isFocusMode ? (
+                  <MushafStudyPanel
+                    {...studyProps}
+                    selectionMenu={selectedAyah ? selectionActions("menu-items") : undefined}
                   />
                 ) : undefined
               }
+              selectedVerseKey={study.mode ? (study.linked ? study.activeKey : null) : selectedAyah?.key}
               headerContent={undefined}
               footerContent={undefined}
+              selectionActions={!studyProps && selectedAyah ? selectionActions("compact") : undefined}
+              railProgress={
+                wirdGoal > 0 ? (
+                  <MushafDailyProgress
+                    language={language}
+                    read={wirdRead}
+                    goal={wirdGoal}
+                    complete={wirdComplete}
+                    onOpenPlan={() => setIsPlanOpen(true)}
+                    compact
+                  />
+                ) : null
+              }
               railContent={useRail && !isFocusMode ? toolRail : undefined}
               railSide={mushafToolbarSide}
+              railCompact={shell.railCompact}
+              readingSettingsOpen={isOptionsMenuOpen}
+              onReadingSettings={() => {
+                closeIndex();
+                setIsOptionsMenuOpen(true);
+              }}
+              railPlayback={(compact) => (
+                <MushafRecitationButton language={language} audio={activeAudioControl} compact={compact} />
+              )}
               topLeftControl={compactTranslation ? undefined : mobileTopLeft}
               topRightControl={compactTranslation ? undefined : mobileTopRight}
               topCenterControl={compactTranslation ? undefined : mobileTopCenter}
@@ -1276,21 +1343,23 @@ export function KhatmahReaderScreen({
               inlineIndex={inlineIndex ? indexPanel : undefined}
               inlineIndexOpen={inlineIndex && isIndexOpen}
               phoneControls={isPhone}
-              bottomLeftControl={isPhone ? phoneFocus : mobileBookmark}
+              bottomLeftControl={isPhone ? undefined : mobileBookmark}
               zoomReplacesFocus={isPhone && !isFocusMode}
               bottomCenterControl={
-                isPhone ? (
-                  mobileBottomCenter
-                ) : isFocusMode ? (
+                isFocusMode ? (
                   focusHandle
+                ) : isPhone ? (
+                  mobileBottomCenter
                 ) : !useRail ? (
-                  <div className="mushaf-compact-focus">
-                    {mobileBottomCenter}
-                    <MushafFocusButton language={language} onEnter={() => setIsFocusMode(true)} />
-                  </div>
+                  <div className="mushaf-compact-focus">{mobileBottomCenter}</div>
                 ) : undefined
               }
-              bottomRightControl={mobileBottomRight}
+              bottomRightControl={
+                <>
+                  {mobileBottomRight}
+                  {!useRail && studyControl}
+                </>
+              }
               onSurahClick={() => {
                 setIndexTab("surahs");
                 setIsIndexOpen(true);
@@ -1307,25 +1376,30 @@ export function KhatmahReaderScreen({
                 if (edge === "left") paginate(1);
                 else paginate(-1);
               }}
-              onCenterTap={() => setIsFocusMode((prev) => !prev)}
               onPrevious={() => paginate(-1)}
               onNext={() => paginate(1)}
               onReadingZoomOpen={() => {
-                setPageMagnification(100);
+                setReadingZoomActive(true);
                 setIsOptionsMenuOpen(false);
                 playback.pauseFollowing();
               }}
-              progressBar={wirdProgressBar}
+              onReadingZoomChange={setReadingZoomActive}
+              readingProgress={readingProgress}
               paperRef={paperRef}
               verticalGestures={pageMagnification === 100 && colorGestures}
               magnification={pageMagnification}
+              onMagnificationChange={setPageMagnification}
               showFloatingPageIndicator={!isFocusMode}
               focusMode={isFocusMode}
               pageTransitionDirection={pageTransitionDirection}
               reduceMotion={reduceMotion}
               hapticFeedback={hapticFeedback}
               textScale={mushafTextScale}
-              onAyahAction={handleAyahAction}
+              onAyahContext={handleAyahAction}
+              onAyahAction={(key, page) => {
+                playback.pauseFollowing();
+                study.toggleSelection(key, page);
+              }}
             />
           </div>
         ) : null}
@@ -1345,6 +1419,13 @@ export function KhatmahReaderScreen({
         )}
       </div>
 
+      {studyProps && (
+        <MushafStudySheet
+          {...studyProps}
+
+          open={!pairedMeaning && !readingZoomActive && !isFocusMode}
+        />
+      )}
       <AyahInteractionSheet
         sourceWords={
           activeAyah
@@ -1361,6 +1442,12 @@ export function KhatmahReaderScreen({
         text={activeAyah?.text ?? null}
         pageNumber={activeAyah?.pageNumber}
         onNavigateAyah={handleAyahAction}
+        onStudy={(mode, key, page) => {
+          playback.pauseFollowing();
+          setActiveAyah(null);
+          setReadingMode("mushaf");
+          study.open(mode, key, page);
+        }}
         language={language}
         isBookmarked={
           activeAyah?.verseKey
@@ -1408,7 +1495,19 @@ export function KhatmahReaderScreen({
       )}
 
       {/* Reading Settings Sheet */}
-      <MushafSettingsSheet
+      <MushafReaderOptions
+        enlarged={readingZoomActive}
+        onOpenReadingPlan={() => setIsPlanOpen(true)}
+        onOpenBookmarks={() => {
+          setIndexTab("bookmarks");
+          setIsIndexOpen(true);
+        }}
+        onEnterFocusMode={() => setIsFocusMode(true)}
+        readingMode={readingMode}
+        onSelectReadingMode={setReadingMode}
+        playbackFollowing={
+          playback.available ? { enabled: playback.follow, onToggle: playback.toggleFollowing } : undefined
+        }
         tajweed={{
           language,
           enabled: tajweedEnabled,
@@ -1445,53 +1544,65 @@ export function KhatmahReaderScreen({
         showToolbarSide={useRail}
         showKeyboardHelp={useRail}
         presentation={useRail ? "side-panel" : "sheet"}
-        panelInset={useRail ? (shell.railCompact ? MUSHAF_RAIL_WIDTH.compact : MUSHAF_RAIL_WIDTH.regular) : 0}
+        panelInset={useRail ? mushafRailSpace(shell.railCompact) : 0}
         pageNumber={displayPage}
         surahName={surahName}
       />
 
       {/* Everything a phone has no room for, one tap behind the header. */}
-      <MushafQuickMenu
-        open={isQuickMenuOpen}
-        onClose={() => setIsQuickMenuOpen(false)}
-        language={language}
-        direction={direction}
-        surahName={surahName}
-        juzNumber={juzNumber}
-        pageNumber={displayPage}
-        readingMode={readingMode}
-        playbackFollowing={
-          playback.available ? { enabled: playback.follow, onToggle: playback.toggleFollowing } : undefined
-        }
-        surahAudio={activeAudioControl}
-        onSelectReadingMode={setReadingMode}
-        onEnterFocusMode={() => setIsFocusMode(true)}
-        mushafLayout={internalLayout}
-        onSelectLayout={handleSelectLayout}
-        showLayoutOptions={shell.spreadRoom}
-        showPageTranslation={showPageTranslation}
-        onTogglePageTranslation={togglePageTranslation}
-        theme={theme}
-        appTheme={appTheme}
-        onSelectTheme={handleSelectTheme}
-        showWordMeanings={showWordMeanings}
-        isLoadingWordMeanings={isLoadingWordMeanings}
-        isPageBookmarked={isPageBookmarked}
-        onOpenIndex={() => {
-          setIndexTab("surahs");
-          setIsIndexOpen(true);
-        }}
-        onOpenBookmarks={() => {
-          setIndexTab("bookmarks");
-          setIsIndexOpen(true);
-        }}
-        onToggleWordMeanings={() => void toggleWordMeanings()}
-        onTogglePageBookmark={togglePageBookmark}
-        onOpenSettings={() => setIsOptionsMenuOpen(true)}
-        showPageTools={false}
-        showIndexAction={false}
-      />
 
+      <ResponsiveSheet
+        open={isPlanOpen}
+        onClose={() => setIsPlanOpen(false)}
+        title={readingPlanText(language, "title")}
+        direction={direction}
+        language={language}
+        testId="mushaf-plan-dialog"
+        protectedSurface
+        dialogClassName={`mushaf-protected-overlay theme-${resolvedTheme} bg-card text-card-foreground border-border`}
+        drawerClassName={`mushaf-protected-overlay theme-${resolvedTheme} bg-card text-card-foreground border-border`}
+        maxWidthClassName="max-w-lg"
+      >
+        <SheetHeader
+          title={readingPlanText(language, "title")}
+          onClose={() => setIsPlanOpen(false)}
+          language={language}
+          direction={direction}
+        />
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          {isPlanOpen && quranWirdPlan && (
+            <MushafReadingPlanPanel
+              language={language}
+              direction={direction}
+              plan={quranWirdPlan}
+              position={readingPosition ?? { page: displayPage }}
+              history={wirdHistory}
+              dailyGoals={quranWirdDailyGoals}
+              todayKey={todayKey}
+              now={now}
+              calendarType={calendarType}
+              progressDayStartHour={progressDayStartHour}
+              lastReadingEvent={lastReadingEvent}
+              onUndo={onUndoReadingEvent}
+              onRecordPages={onRecordPages}
+              onPlanChange={onPlanChange}
+              onClose={() => setIsPlanOpen(false)}
+            />
+          )}
+          {!onPlanChange && onOpenReadingPlan && (
+            <button
+              type="button"
+              className="min-h-11 rounded-xl bg-primary px-4 font-bold text-primary-foreground"
+              onClick={() => {
+                setIsPlanOpen(false);
+                onOpenReadingPlan();
+              }}
+            >
+              {readerOptionsText(language, "managePlan")}
+            </button>
+          )}
+        </div>
+      </ResponsiveSheet>
       {/* Index & Navigation Modal */}
       {!inlineIndex && indexPanel}
     </ScreenContainer>

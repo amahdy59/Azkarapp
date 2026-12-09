@@ -24,6 +24,39 @@ describe("QuranBilingualStreamView", () => {
     },
   ];
 
+  it("keeps companion page arrows and their tooltip hints consistent with Mushaf navigation", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false } as Response);
+    const onPaginate = vi.fn();
+    render(
+      <QuranBilingualStreamView
+        pageNumber={42}
+        surahName="Al-Baqarah"
+        juzNumber={3}
+        pageData={samplePageData}
+        language="en"
+        direction="ltr"
+        bookmarkedVerses={[]}
+        onToggleVerseBookmark={vi.fn()}
+        onAyahAction={vi.fn()}
+        showWordMeanings={false}
+        onPaginate={onPaginate}
+        atFirstPage={false}
+        atLastPage={false}
+      />,
+    );
+    const next = screen.getByTestId("bilingual-next-page");
+    const previous = screen.getByTestId("bilingual-prev-page");
+    expect(next.title).toBe("Next — ← key");
+    expect(previous.title).toBe("Previous — → key");
+    expect(next.querySelector("svg path")).toHaveAttribute("d", "m15 18-6-6 6-6");
+    expect(previous.querySelector("svg path")).toHaveAttribute("d", "m9 18 6-6-6-6");
+    await user.click(next);
+    expect(onPaginate).toHaveBeenLastCalledWith(1);
+    await user.click(previous);
+    expect(onPaginate).toHaveBeenLastCalledWith(-1);
+  });
+
   it("renders Arabic text and English translation for verses on the page", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
       if (String(url).includes("1.json")) {

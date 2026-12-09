@@ -11,21 +11,48 @@ export function reminderAttribution(evidence: DailyEvidence): string | undefined
   return reminderText(evidence.hadithInArabic ? "ar" : "en", "home.prophetSaid");
 }
 
+export function formatReminderSourceReference(evidence: DailyEvidence): string {
+  const authenticity = evidence.authenticity.trim().replace(/[.。]+$/u, "");
+  const sourceReference = evidence.sourceReference?.trim().replace(/[.。]+$/u, "");
+  if (!sourceReference) return evidence.authenticity;
+  if (!authenticity || authenticity.includes(sourceReference)) return sourceReference;
+
+  // Avoid repeating the primary collection name when authenticity says e.g.
+  // "Sahih al-Bukhari and Sahih Muslim" alongside "Sahih al-Bukhari 5009".
+  const collectionPrefix = sourceReference.replace(/\s+[0-9٠-٩].*$/u, "").trim();
+  if (collectionPrefix && authenticity.includes(collectionPrefix)) {
+    const remainder = authenticity
+      .replace(collectionPrefix, "")
+      .replace(/^\s*(?:and|و|،|,|·|—|-)+\s*/iu, "")
+      .trim();
+    if (!remainder) return sourceReference;
+    const secondary = /^Muslim|مسلم/iu.test(remainder)
+      ? /^(?:Sahih|صحيح)/u.test(remainder)
+        ? remainder
+        : evidence.hadithInArabic
+          ? `صحيح ${remainder}`
+          : `Sahih ${remainder}`
+      : remainder;
+    return evidence.hadithInArabic ? `${sourceReference} · و${secondary}` : `${sourceReference} · ${secondary}`;
+  }
+
+  return `${sourceReference} · ${authenticity}`;
+}
+
 export function reminderToShareItem(evidence: DailyEvidence, language: AppLanguage): ShareItem {
+  const attribution = [evidence.narrator?.trim(), reminderAttribution(evidence)].filter(Boolean).join(" ") || undefined;
   return {
     id: evidence.evidenceId ?? evidence.zikrId ?? evidence.canonicalKey ?? "home-reminder",
     canonicalKey: evidence.canonicalKey,
-    arabicText: [evidence.narrator, reminderAttribution(evidence), evidence.hadith].filter(Boolean).join("\n"),
+    attribution,
+    arabicText: evidence.hadith,
     textDirection: evidence.hadithInArabic ? "rtl" : "ltr",
     quranText: evidence.isQuran,
     hideRepetition: true,
     title: evidence.title,
     translation: evidence.translationForSharing ?? evidence.translation,
     benefit: evidence.meaning ?? evidence.benefit,
-    sourceReference:
-      evidence.sourceReference && !evidence.authenticity.includes(evidence.sourceReference)
-        ? `${evidence.authenticity} · ${evidence.sourceReference}`
-        : evidence.authenticity,
+    sourceReference: formatReminderSourceReference(evidence),
     readingUrl: evidence.sourceUrl,
     language,
   };

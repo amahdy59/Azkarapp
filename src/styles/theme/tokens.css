@@ -456,7 +456,8 @@ textarea {
   font-size: max(1rem, 16px);
 }
 
-:root[data-color-blind-support="deuteranopia"] {
+:root[data-color-blind-support="deuteranopia"],
+:root[data-color-blind-support="deuteranopia"] :is([data-mushaf-index-theme], [data-dropdown-surface]) {
   --primary: #f4b400;
   --primary-foreground: #10131d;
   --secondary: #56b4e9;
@@ -466,7 +467,8 @@ textarea {
   --ring: #56b4e9;
 }
 
-:root[data-color-blind-support="protanopia"] {
+:root[data-color-blind-support="protanopia"],
+:root[data-color-blind-support="protanopia"] :is([data-mushaf-index-theme], [data-dropdown-surface]) {
   --primary: #2b7fff;
   --primary-foreground: #10131d;
   --secondary: #ffd166;
@@ -476,7 +478,8 @@ textarea {
   --ring: #ffd166;
 }
 
-:root[data-color-blind-support="tritanopia"] {
+:root[data-color-blind-support="tritanopia"],
+:root[data-color-blind-support="tritanopia"] :is([data-mushaf-index-theme], [data-dropdown-surface]) {
   --primary: #e68a00;
   --primary-foreground: #111111;
   --secondary: #00a6a6;
@@ -486,7 +489,8 @@ textarea {
   --ring: #00a6a6;
 }
 
-.high-contrast {
+.high-contrast,
+.high-contrast :is([data-mushaf-index-theme], [data-dropdown-surface]) {
   --background: #02050d;
   /* No lift here: high contrast buys its separation with the rule, not by
      raising the ground the text has to be read against. */

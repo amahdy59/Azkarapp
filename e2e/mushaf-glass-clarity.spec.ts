@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { t } from "../src/app/i18n";
@@ -44,8 +45,8 @@ for (const language of ["ar", "en"] as const) {
     await page.keyboard.press("Escape");
     await expect(gloss).toBeHidden();
     await page.getByTestId("mushaf-more-actions").click();
-    await expect(page.getByTestId("mushaf-quick-menu")).toHaveCSS("background-color", "rgb(16, 27, 58)");
-    await page.getByTestId("mushaf-quick-settings").click();
+    await expect(page.getByTestId("mushaf-settings-sheet")).toHaveAttribute("data-dropdown-surface", "");
+    await openMushafOptions(page, "appearance");
     const hint = page.getByTestId("mushaf-material-hint");
     await expect(hint).toBeVisible();
     await expect(hint).toContainText(t(language, "mushaf.glassActive"));
@@ -70,7 +71,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(hud).toHaveCSS("background-color", "rgb(16, 27, 58)");
     await expect(hud).toHaveCSS("backdrop-filter", "none");
     await page.getByTestId("mushaf-more-actions").click();
-    await page.getByTestId("mushaf-quick-settings").click();
+    await openMushafOptions(page, "appearance");
     // The status disappears when the effective surface is solid or high contrast.
     await page.locator("html").evaluate((root) => {
       root.dataset.appMaterialResolved = "solid";

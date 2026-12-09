@@ -2,8 +2,16 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useAyahActivation } from "./useAyahActivation";
 
-function Fixture({ activate, meaning = vi.fn() }: { activate?: (key: string) => void; meaning?: () => void }) {
-  const events = useAyahActivation(activate);
+function Fixture({
+  activate,
+  context,
+  meaning = vi.fn(),
+}: {
+  activate?: (key: string) => void;
+  context?: (key: string) => void;
+  meaning?: () => void;
+}) {
+  const events = useAyahActivation(activate, context);
   return (
     <div data-mushaf-page="3" role="group" aria-label="Page 3" tabIndex={-1}>
       <div {...events}>
@@ -45,6 +53,36 @@ function pointer(target: EventTarget, type: string, options: Partial<PointerEven
 afterEach(() => vi.useRealTimers());
 
 describe("useAyahActivation", () => {
+  it.each(["touch", "pen"])(
+    "keeps the native %s context event on selection rather than opening details",
+    (pointerType) => {
+      const activate = vi.fn(),
+        context = vi.fn();
+      render(<Fixture activate={activate} context={context} />);
+      const word = screen.getByText("Continuing word");
+      pointer(word, "pointerdown", { pointerType });
+      fireEvent.contextMenu(word);
+      pointer(word, "pointerup", { pointerType });
+      expect(activate).toHaveBeenCalledExactlyOnceWith("2:7");
+      expect(context).not.toHaveBeenCalled();
+    },
+  );
+  it("keeps deliberate right-click details separate from ordinary click and hold selection", () => {
+    vi.useFakeTimers();
+    const activate = vi.fn(),
+      context = vi.fn();
+    render(<Fixture activate={activate} context={context} />);
+    const word = screen.getByText("Continuing word");
+    fireEvent.contextMenu(word);
+    expect(context).toHaveBeenCalledExactlyOnceWith("2:7");
+    expect(activate).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(801));
+    pointer(word, "pointerdown", { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(500));
+    pointer(word, "pointerup", { pointerType: "mouse" });
+    expect(activate).toHaveBeenCalledExactlyOnceWith("2:7");
+    expect(context).toHaveBeenCalledTimes(1);
+  });
   it("opens once on touch hold, restores a marker target, and suppresses context/release meanings", () => {
     vi.useFakeTimers();
     const activate = vi.fn(),
@@ -65,7 +103,7 @@ describe("useAyahActivation", () => {
     expect(meaning).not.toHaveBeenCalled();
   });
 
-  it.each(["touch", "pen"])("keeps short %s word taps for meanings and ignores short marker taps", (pointerType) => {
+  it.each(["touch", "pen"])("keeps short %s word taps for meanings and activates marker taps", (pointerType) => {
     vi.useFakeTimers();
     const activate = vi.fn(),
       meaning = vi.fn();
@@ -77,7 +115,58 @@ describe("useAyahActivation", () => {
     }
     act(() => vi.advanceTimersByTime(1000));
     expect(meaning).toHaveBeenCalledTimes(1);
+    expect(activate).toHaveBeenCalledExactlyOnceWith("2:6");
+  });
+
+  it.each(["mouse", "touch", "pen"])(
+    "selects a plain word on %s click without consuming word meanings",
+    (pointerType) => {
+      const activate = vi.fn();
+      render(<Fixture activate={activate} />);
+      const word = screen.getByText("Continuing word");
+      pointer(word, "pointerdown", { pointerType });
+      pointer(word, "pointerup", { pointerType });
+      fireEvent.click(word, { detail: 1 });
+      expect(activate).toHaveBeenCalledExactlyOnceWith("2:7");
+    },
+  );
+
+  it("supports mouse hold once and cancels mouse drag selection", () => {
+    vi.useFakeTimers();
+    const activate = vi.fn(),
+      meaning = vi.fn();
+    render(<Fixture activate={activate} meaning={meaning} />);
+    const word = screen.getByText("Word");
+    pointer(word, "pointerdown", { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(500));
+    pointer(word, "pointerup", { pointerType: "mouse" });
+    fireEvent.click(word, { detail: 1 });
+    expect(activate).toHaveBeenCalledExactlyOnceWith("2:6");
+    expect(meaning).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(801));
+    pointer(word, "pointerdown", { pointerType: "mouse" });
+    pointer(window, "pointermove", { pointerType: "mouse", clientX: 50 });
+    act(() => vi.advanceTimersByTime(500));
+    expect(activate).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves an existing native text range and its context menu alone", () => {
+    vi.useFakeTimers();
+    const activate = vi.fn();
+    render(<Fixture activate={activate} />);
+    const word = screen.getByText("Continuing word");
+    const range = document.createRange();
+    range.selectNodeContents(word);
+    window.getSelection()!.removeAllRanges();
+    window.getSelection()!.addRange(range);
+    pointer(word, "pointerdown", { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(500));
+    fireEvent.click(word, { detail: 1 });
+    const context = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+    fireEvent(word, context);
+    expect(context.defaultPrevented).toBe(false);
     expect(activate).not.toHaveBeenCalled();
+    window.getSelection()!.removeAllRanges();
   });
 
   it.each(["pointercancel", "scroll", "blur"])("cancels a pending hold on %s", (event) => {

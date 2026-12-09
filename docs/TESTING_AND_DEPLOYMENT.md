@@ -1,5 +1,24 @@
 # Testing and deployment guide
 
+## Current optimized pipeline — 2026-12-05
+
+The owner authorizes the [testing optimization phase](agent/phases/TEST_PIPELINE_OPTIMIZATION_2026_12_05.md), preserving all coverage thresholds, assertions, engine/device projects, bundle ceilings, content checks and local pre-push hooks while keeping publication held locally until explicit confirmation. [Measured results and limitations](agent/reports/TEST_PIPELINE_OPTIMIZATION_2026_12_05_REPORT.md) distinguish local verification from exact-commit CI and publication.
+
+- Non-browser checks, Android and browser preparation start independently. `prepare-browser` collects the complete Playwright inventory with bounded parallel shard verification (`scripts/verify-browser-shards.mjs`), proves a disjoint union of sixteen whole-project/spec partitions and builds one immutable browser fixture (`scripts/prepare-browser-build.mjs`). Every shard validates its commit SHA, Node version, hashed build environment and every output file hash before previewing (`scripts/browser-build.mjs`). Local runs continue building isolated source snapshots and never reuse the CI artifact.
+- Scheduling uses complete successful Linux CI measurements from Quality `47541915819` (6,674 identities, plus per-split mappings), expanding with split rail/motion/theme cases to 6,771 identities. Sixteen balanced shards — `responsive` (`mobile-chromium,tablet-chromium`), three `chromium`, five `firefox`, and seven `webkit` — preserve all five projects, three CI workers, existing retries and deadlines.
+- `scripts/clean-stale-artifacts.mjs` removes owned ephemeral `output/check-build-*`, `coverage/check-*`, and `output/browser-build-*` directories on exit and prunes orphaned ephemeral directories older than two hours without touching reports, traces, failure evidence, or `ci-*` downloads.
+- `pnpm test:e2e:feature` now owns all non-ignored specs in `e2e/` (enforced by unit regression), while remaining a development aid rather than a substitute for full CI.
+- Browser installation and PulseAudio setup use explicit process timeouts (`10m` / `5m`), and deployment workflows cache Playwright Chromium (`~/.cache/ms-playwright`) alongside process bounds.
+- Every shard and `Quality / verify` publish an Actions summary (`pnpm test:timings`) with first-attempt pass rate, retry cost, failures and reproduction commands. `browser-blob-*` uploads uncompressed first-failure and retry traces; `browser-failure-evidence-*` retains failure screenshots and error context without uploading passing captures.
+- `node scripts/verify-production-http.mjs <base-url> <40-character-SHA> [--live-update]` requires HTTP 200, expected MIME types, exact non-review SHA, app root, PWA manifest/start URL, `release-notes.json` validity, optional Android `live-updates/manifest.json` parity, JavaScript, CSS, service worker and deployed base. `scripts/production-browser-smoke.mjs` awaits active service-worker readiness through async polling (`expect.poll`) before reload and offline Reader/Settings verification.
+
+To refresh weights after a successful full run with a different partition count, download its merged JSON and original full inventory, then run:
+
+```powershell
+node scripts/update-browser-timing-baseline.mjs --merged <SHA> <Quality-run-id> <full-inventory.json> <merged-results.json>
+pnpm test:e2e:inventory
+```
+
 ## Local readiness implementation — 2026-12-05
 
 The owner authorizes implementing the review recommendations while publication stays held and independent sharing/Masbaha work continues. [The readiness phase](agent/phases/RELEASE_READINESS_LOCAL_2026_12_05.md) supersedes planning-only restrictions below for this bounded implementation. Historical audit/version observations remain dated evidence.

@@ -11,6 +11,7 @@ import {
   sourceEnglishHash,
   sourceEnglishManifestPath,
 } from "./source-english-editions.mjs";
+import { coalesceArticlePrintUnitsInDocument } from "./coalesce-print-passages.mjs";
 
 export async function buildSourceEnglishEditions() {
   const { chromium } = await import("playwright");
@@ -35,7 +36,9 @@ export async function buildSourceEnglishEditions() {
         fs.writeFileSync(path.join(directory, `${basename}.html`), html);
         const page = await browser.newPage({ viewport: { width: 900, height: 1000 } });
         await page.setContent(html, { waitUntil: "load" });
+        await page.emulateMedia({ media: "print" });
         await page.evaluate(async () => document.fonts.ready);
+        await page.evaluate(coalesceArticlePrintUnitsInDocument);
         const overflow = await page.evaluate(
           () =>
             [...document.querySelectorAll("article,section,figure,img")].filter(
@@ -51,8 +54,8 @@ export async function buildSourceEnglishEditions() {
           tagged: true,
           outline: true,
           displayHeaderFooter: true,
-          headerTemplate: "<div></div>",
-          footerTemplate: `<div style="width:100%;margin:0 11mm;font:11px Arial,sans-serif;color:${appearance === "light" ? "#655024" : "#e7cc91"};text-align:right;-webkit-print-color-adjust:exact">English source edition · Page <span class="pageNumber"></span> / <span class="totalPages"></span></div>`,
+          headerTemplate: `<div style="width:100%;margin:0 12.5mm;padding:0 0 1.4mm;border-bottom:0.5px solid ${appearance === "light" ? "rgba(122,88,24,0.22)" : appearance === "dark" ? "rgba(223,193,118,0.22)" : "rgba(232,206,138,0.24)"};display:flex;justify-content:space-between;font:600 7.2pt 'IBM Plex Sans',Arial,sans-serif;color:${appearance === "light" ? "#5d5549" : appearance === "dark" ? "#c2b9aa" : "#b8c5db"};-webkit-print-color-adjust:exact"><span>${definition.title}</span><span style="color:${appearance === "light" ? "#7a5818" : appearance === "dark" ? "#dfc176" : "#e8ce8a"}">Verified Digital Edition</span></div>`,
+          footerTemplate: `<div style="width:100%;margin:0 12.5mm;padding:1.4mm 0 0;border-top:0.5px solid ${appearance === "light" ? "rgba(122,88,24,0.22)" : appearance === "dark" ? "rgba(223,193,118,0.22)" : "rgba(232,206,138,0.24)"};font:600 7.8pt Georgia,'Liberation Serif',serif;color:${appearance === "light" ? "#7a5818" : appearance === "dark" ? "#dfc176" : "#e8ce8a"};text-align:right;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact">English source edition · Page <span class="pageNumber"></span> / <span class="totalPages"></span></div>`,
         });
         await page.close();
         execFileSync(process.env.BOOK_PYTHON || "python", ["docs/external-sources/finalize-book-pdf.py", file]);
@@ -96,6 +99,14 @@ export async function buildSourceEnglishEditions() {
     "docs/learning/audit/supplementary-primary-sources-2026-11-29.json",
     "docs/learning/audit/original-source-excerpts-2026-11-30.json",
     "scripts/build-source-english-editions.mjs",
+    "scripts/coalesce-print-passages.mjs",
+    "scripts/pdf-editorial-graphics.mjs",
+    "scripts/publication-diagrams.mjs",
+    "docs/external-sources/editorial-art/prompts.json",
+    "docs/external-sources/editorial-art/dawn-courtyard.webp",
+    "docs/external-sources/editorial-art/twilight-lantern.webp",
+    "docs/external-sources/editorial-art/calm-courtyard-alcove.webp",
+    "docs/external-sources/editorial-art/sanctuary-archway.webp",
     "scripts/validate-original-english-drafts.mjs",
     "scripts/validate-full-umrah-english.mjs",
     "docs/learning/audit/original-front-matter-review-2026-11-30.json",

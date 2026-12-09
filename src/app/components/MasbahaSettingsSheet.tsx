@@ -93,6 +93,12 @@ export function MasbahaSettingsSheet({
             />
           </section>
           <section className="space-y-3" aria-label={t(language, "counter.targetLabel")}>
+            <details>
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+                {t(language, "counter.beadHelpTitle")}
+              </summary>
+              <p className="text-sm leading-relaxed text-muted-foreground">{t(language, "counter.beadHelp")}</p>
+            </details>
             <RadioGroup.Root
               value={value !== null && GOAL_PRESETS.includes(value) ? String(value) : ""}
               onValueChange={(next) => {

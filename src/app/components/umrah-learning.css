@@ -242,8 +242,27 @@
   .umrah-key-table thead {
     display: table-header-group;
   }
-  .umrah-key-table tr {
+  .umrah-key-table tr,
+  p,
+  blockquote,
+  ul,
+  ol,
+  li,
+  dl,
+  .source-recitation,
+  .learn-recitation,
+  .source-correction,
+  .source-footnote,
+  .source-description,
+  .source-labels,
+  .umrah-teaching-diagram {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .source-page,
+  .source-unit > header {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 }
 

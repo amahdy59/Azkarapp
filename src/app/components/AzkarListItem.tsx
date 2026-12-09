@@ -1,3 +1,4 @@
+import "./card-action.css";
 import { QuranVerseText } from "./QuranVerseText";
 import { QURAN_TEXT_STYLE } from "../quranTypography";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -152,9 +153,11 @@ export function AzkarListItem({
     <div
       id={`zikr-card-${index}`}
       data-material-card={!isActive || undefined}
+      data-card-action={onClickText ? "true" : undefined}
+      data-zikr-card
       ref={isActive ? activeRef : undefined}
       aria-current={isActive ? "step" : undefined}
-      className={`group relative flex w-full flex-col ${grouped ? "" : "rounded-2xl border"} transition-[background-color,border-color,box-shadow,opacity] duration-200 ${
+      className={`group relative flex w-full flex-col ${onClickText ? "card-hover-surface" : ""} ${grouped ? "" : "rounded-2xl border"} transition-[background-color,border-color,box-shadow,opacity] duration-200 ${
         isActive
           ? "border-primary bg-primary/10 shadow-xs"
           : isCardCompleted

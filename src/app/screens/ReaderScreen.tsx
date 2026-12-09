@@ -21,6 +21,7 @@ import { useCounterClickFeedback } from "../hooks/useCounterClickFeedback";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useCollectionPanelSize } from "../hooks/useCollectionPanelSize";
+import { useOverlayPresence } from "../hooks/useOverlayPresence";
 import { CollectionPanelResizeHandle } from "../components/CollectionPanelResizeHandle";
 import { SidePanel } from "../components/ResponsiveSheet";
 import {
@@ -430,7 +431,7 @@ export function ReaderScreen({
    * reopening put the reader back on page one — the clearest symptom of the two
    * being separate screens rather than one screen in two modes.
    */
-  const [mushafPageTuple, setMushafPageTuple] = useState<readonly [number, number]>([0, 1]);
+  const [mushafPageTuple, setMushafPageTuple] = useState<readonly [number, number]>([0, 0]);
   /**
    * Read when a surah opens rather than depended on.
    *
@@ -548,6 +549,9 @@ export function ReaderScreen({
   useWakeLock(true);
 
   const [undoResetState, setUndoResetState] = useState<{ count: number; wasDone: boolean } | null>(null);
+  const undoToastPresent = useOverlayPresence(Boolean(undoResetState));
+  const lastUndoResetRef = useRef<{ count: number; wasDone: boolean } | null>(null);
+  if (undoResetState) lastUndoResetRef.current = undoResetState;
   const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   /**
@@ -561,7 +565,7 @@ export function ReaderScreen({
     (completedIdx: number) => {
       const firstPage = z?.mushafPages?.[0]?.page;
       if (longSurah && z && firstPage) onSurahPageChange?.(z.id, firstPage);
-      setMushafPageTuple([0, 1]);
+      setMushafPageTuple([0, 0]);
       if (!isDone) onComplete(completedIdx);
     },
     [isDone, longSurah, onComplete, onSurahPageChange, z],
@@ -664,13 +668,13 @@ export function ReaderScreen({
     if (!id) return;
     if (!longSurah) {
       setImmersiveOpen(false);
-      setMushafPageTuple([0, 1]);
+      setMushafPageTuple([0, 0]);
       return;
     }
     const firstPage = z?.mushafPages?.[0]?.page;
     // When revisiting a completed surah, it always starts from the beginning.
     if (isDone) {
-      setMushafPageTuple([0, 1]);
+      setMushafPageTuple([0, 0]);
       if (firstPage) onSurahPageChange?.(id, firstPage);
       return;
     }
@@ -679,7 +683,7 @@ export function ReaderScreen({
     const rememberedIndex = rememberedPage
       ? (z?.mushafPages?.findIndex((entry) => entry.page === rememberedPage) ?? -1)
       : -1;
-    setMushafPageTuple([rememberedIndex > 0 ? rememberedIndex : 0, 1]);
+    setMushafPageTuple([rememberedIndex > 0 ? rememberedIndex : 0, 0]);
   }, [isDone, longSurah, onSurahPageChange, z?.id, z?.mushafPages]);
 
   /** Records the page being read mid-reading, so closing the app does not lose the place. */
@@ -2211,11 +2215,17 @@ export function ReaderScreen({
           setWordMeaningSelection(null);
         }}
       />
-      {undoResetState && (
+      {undoToastPresent && lastUndoResetRef.current && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 rounded-2xl border border-primary/40 bg-card/95 px-4 py-2.5 shadow-lg backdrop-blur-md text-foreground fade-in transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-standard"
+          data-overlay-surface="toast"
+          data-state={undoResetState ? "open" : "closed"}
+          data-dropdown-surface=""
+          {...(undoResetState ? {} : { inert: "" })}
+          className={`undo-reset-toast flex items-center gap-3 rounded-2xl border border-primary/50 bg-popover px-4 py-2.5 shadow-overlay text-popover-foreground ${
+            undoResetState ? "" : "pointer-events-none"
+          }`.trim()}
           dir={direction}
         >
           <span className="text-sm font-medium">{t(language, "reader.resetCounter")}</span>

@@ -29,8 +29,9 @@ for (const language of ["ar", "en"] as const) {
       const card = page.locator('[data-density="summary"][data-prayer-state="next"]');
       const countdown = page.locator("#home-prayer-countdown");
       const wording = language === "ar" ? /متبقٍ.*[٠-٩]+\sد/u : /\d+m remaining/u;
-      await expect(countdown).toHaveCSS("font-size", "12px");
-      await expect(countdown).toHaveText(wording);
+      await expect(countdown).toHaveCSS("font-size", "20px");
+      await expect(countdown).toHaveAccessibleName(wording);
+      await expect(countdown).toHaveText(/^[٠-٩\d]{2}:[٠-٩\d]{2}$/u);
       const fits = (node: HTMLElement) => {
         // Firefox exposes scrollWidth but no clientWidth on inline text.
         // Measure the actual text fragments against their owning line instead.
@@ -50,7 +51,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(countdown).toHaveText(before);
       await page.clock.fastForward(60_000);
       await expect(countdown).not.toHaveText(before);
-      await expect(countdown).toHaveText(wording);
+      await expect(countdown).toHaveAccessibleName(wording);
       await expect(card.locator("[aria-live], [role=timer], [role=progressbar]")).toHaveCount(0);
       await expect(card.locator("button")).toHaveAccessibleDescription(wording);
       const assertFit = async () => {
@@ -75,7 +76,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
       const compact = page.getByTestId("home-prayer-interval");
       await expect(compact).toBeInViewport();
-      await expect(compact).toContainText(wording);
+      await expect(compact.locator("#home-prayer-countdown")).toHaveAccessibleName(wording);
       await expect(compact.locator(".prayer-countdown-seconds, .prayer-countdown-ring")).toHaveCount(0);
       await assertFit();
       await page.evaluate(() => {

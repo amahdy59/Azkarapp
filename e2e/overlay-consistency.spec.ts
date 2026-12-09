@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../src/app/i18n";
@@ -26,30 +27,29 @@ async function seed(page: Page, language: "ar" | "en", still = true) {
   await page.route("**/fonts/qcf-v2/**", (route) => route.abort());
 }
 
-async function insideBars(panel: Locator, top: Locator, bottom: Locator) {
-  const [p, a, b] = await Promise.all([panel.boundingBox(), top.boundingBox(), bottom.boundingBox()]);
-  expect(p).not.toBeNull();
-  expect(a).not.toBeNull();
-  expect(b).not.toBeNull();
-  expect(p!.y).toBeGreaterThanOrEqual(a!.y + a!.height - 1);
-  expect(p!.y + p!.height).toBeLessThanOrEqual(b!.y + 1);
-  expect(p!.height).toBeGreaterThan(150);
-  for (const bar of [top, bottom]) {
-    expect(
-      await bar.evaluate((node) => {
-        const box = node.getBoundingClientRect();
-        return (
-          !node.closest("[inert], [aria-hidden=true]") &&
-          node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
-        );
-      }),
-    ).toBe(true);
-  }
+async function boundedOptions(page: Page, panel: Locator) {
+  await expect(panel).toHaveAttribute("role", "dialog");
+  await expect(panel).toHaveAttribute("data-dropdown-surface", "");
+  expect(
+    await panel.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return (
+        box.left >= 0 &&
+        box.right <= innerWidth + 1 &&
+        box.top >= 0 &&
+        box.bottom <= innerHeight + 1 &&
+        box.height > 150 &&
+        node.contains(document.activeElement)
+      );
+    }),
+  ).toBe(true);
+  await expect(panel.getByTestId("modal-close-button")).toBeInViewport();
+  await expect(panel.getByRole("tablist")).toBeInViewport();
 }
 
 for (const language of ["ar", "en"] as const) {
   for (const owner of ["wird", "surah"] as const) {
-    test(`reader toolbar panels share index bounds and recover focus ${owner} ${language} @cross-browser`, async ({
+    test(`combined options retain bounded geometry and index focus recovery ${owner} ${language} @cross-browser`, async ({
       page,
     }, info) => {
       await seed(page, language);
@@ -60,20 +60,19 @@ for (const language of ["ar", "en"] as const) {
       await expect(canvas).toBeVisible();
       const position = await canvas.getAttribute("data-mushaf-page");
       const more = page.getByTestId(owner === "wird" ? "mushaf-more-actions" : "mushaf-immersive-more");
-      const top = page.locator(".mushaf-control-band--top");
-      const bottom = page.locator(".mushaf-control-band--bottom");
       await more.click();
-      const options = page.getByTestId("mushaf-quick-menu");
-      await expect(options).toHaveAttribute("data-toolbar-panel", "");
+      const options = page.getByTestId("mushaf-settings-sheet");
+      await expect(options).toHaveAttribute("data-overlay-surface", "sheet");
       await expect(options).toHaveAttribute("data-overlay-origin", "top");
-      await expect(options).toBeFocused();
-      await insideBars(options, top, bottom);
+      expect(await options.evaluate((node) => node.contains(document.activeElement))).toBe(true);
+      await boundedOptions(page, options);
       await page.screenshot({ path: info.outputPath(`${owner}-${language}-options.png`) });
-      await options.getByTestId("mushaf-quick-settings").click();
+      await openMushafOptions(page, "appearance");
       const settings = page.getByTestId("mushaf-settings-sheet");
-      await expect(options).toBeHidden();
-      await expect(settings).toHaveAttribute("data-toolbar-panel", "");
-      await insideBars(settings, top, bottom);
+      await expect(
+        settings.getByRole("tab", { name: language === "ar" ? "المظهر" : "Appearance", exact: true }),
+      ).toHaveAttribute("aria-selected", "true");
+      await boundedOptions(page, settings);
       await page.keyboard.press("Escape");
       await expect(settings).toBeHidden();
       await expect(more).toBeFocused();
@@ -94,21 +93,23 @@ for (const language of ["ar", "en"] as const) {
         document.documentElement.style.fontSize = "32px";
       });
       await more.click();
-      await insideBars(options, top, bottom);
+      await boundedOptions(page, options);
       const close = options.getByTestId("modal-close-button");
       await expect(close).toBeVisible();
       expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-      const body = options.locator(".overflow-y-auto");
+      const body = options.locator(".mushaf-options-body");
       expect(await body.evaluate((node) => node.clientHeight)).toBeGreaterThanOrEqual(96);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
       await page.screenshot({ path: info.outputPath(`${owner}-${language}-large-text.png`) });
       const scan = await new AxeBuilder({ page })
-        .include("[data-toolbar-panel]")
+        .include('[data-testid="mushaf-settings-sheet"]')
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
         .analyze();
       expect(scan.violations).toEqual([]);
-      await options.getByTestId("mushaf-quick-settings").scrollIntoViewIfNeeded();
-      await options.getByTestId("mushaf-quick-settings").click();
+      await options
+        .getByRole("tab", { name: language === "ar" ? "المظهر" : "Appearance", exact: true })
+        .scrollIntoViewIfNeeded();
+      await openMushafOptions(page, "appearance");
       await expect(settings).toBeVisible();
       await expect(settings.getByTestId("modal-close-button")).toBeVisible();
     });
@@ -122,7 +123,7 @@ for (const mode of ["normal", "app-still", "system-still"] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/#/quran/42");
     await page.getByTestId("mushaf-more-actions").click();
-    const panel = page.getByTestId("mushaf-quick-menu");
+    const panel = page.getByTestId("mushaf-settings-sheet");
     await expect(panel).toBeVisible();
     const motion = await panel.evaluate((node) => {
       const style = getComputedStyle(node);
@@ -142,20 +143,20 @@ test("an open reader tool adapts through phone, tablet and desktop without losin
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/quran/42");
   await page.getByTestId("mushaf-more-actions").click();
-  const options = page.getByTestId("mushaf-quick-menu");
-  await expect(options).toHaveAttribute("data-toolbar-panel", "");
+  const options = page.getByTestId("mushaf-settings-sheet");
+  await expect(options).toHaveAttribute("data-overlay-surface", "sheet");
   await page.setViewportSize({ width: 834, height: 1112 });
   await expect(options).toHaveAttribute("role", "dialog");
   await expect(options).not.toHaveAttribute("data-toolbar-panel");
   await page.screenshot({ path: info.outputPath("tablet-options.png") });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.keyboard.press("Escape");
-  const rail = page.getByTestId("mushaf-rail-more");
+  const rail = page.getByTestId("mushaf-settings-trigger");
   await expect(rail).toBeFocused();
   await rail.click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(options).toHaveAttribute("data-toolbar-panel", "");
-  await insideBars(options, page.locator(".mushaf-control-band--top"), page.locator(".mushaf-control-band--bottom"));
+  await expect(options).toHaveAttribute("data-overlay-surface", "sheet");
+  await boundedOptions(page, options);
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("mushaf-more-actions")).toBeFocused();
   await expect(page.locator('[data-mushaf-page="42"]')).toBeVisible();

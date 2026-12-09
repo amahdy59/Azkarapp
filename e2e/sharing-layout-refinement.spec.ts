@@ -145,11 +145,13 @@ for (const language of ["ar", "en"] as const) {
       const headingGaps = bounds.flatMap((draw) => (draw.headingGap === undefined ? [] : [draw.headingGap]));
       expect(headingGaps.length).toBeGreaterThan(0);
       expect(Math.min(...headingGaps)).toBeGreaterThanOrEqual(16);
+      const activeHeight = await image.evaluate((node) => (node as HTMLImageElement).naturalHeight);
+      const activeFormat = activeHeight === 1350 ? "portrait" : "story";
       for (const draw of bounds) {
         expect(draw.left).toBeGreaterThanOrEqual(102);
         expect(draw.right).toBeLessThanOrEqual(978);
         expect(draw.bottom).toBeLessThanOrEqual(
-          shareFooterBox(shareFooterAnchor("story", 1920)).y - SHARE_CARD.footerClearance,
+          shareFooterBox(shareFooterAnchor(activeFormat, activeHeight)).y - SHARE_CARD.footerClearance,
         );
         if (/qcf|Amiri/u.test(draw.font)) expect(draw.direction).toBe("rtl");
       }
@@ -157,8 +159,8 @@ for (const language of ["ar", "en"] as const) {
         path.join(directory, `${appearance}-${language}-geometry.json`),
         JSON.stringify(bounds, null, 2) + "\n",
       );
-      await sharingContent(modal);
       const previousQrImage = await image.getAttribute("src");
+      await sharingContent(modal);
       await modal.getByRole("checkbox", { name: t(language, "shareStudio.qr"), exact: true }).check();
       await sharingStep(modal, "share");
       await expect(modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true })).toBeEnabled();

@@ -1,0 +1,126 @@
+.home-app-share {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  inline-size: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card-large);
+  background-color: var(--card);
+  background-image: var(--paper-grain, none);
+  color: var(--foreground);
+  text-align: start;
+}
+.home-app-share::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 1.5rem;
+  inline-size: 32%;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  pointer-events: none;
+}
+.home-app-share.hero-glass {
+  --primary: var(--on-media-accent);
+  --primary-foreground: var(--on-media-surface);
+}
+.home-app-share-copy {
+  min-inline-size: 0;
+}
+.home-app-share-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.home-app-share-heading h2 {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.home-app-share-symbol {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.home-app-share-hint {
+  margin-block-start: 0.25rem;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+.home-app-share-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.625rem;
+  margin-block-start: 0.875rem;
+}
+.home-app-share-actions > button {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+}
+.home-app-share-actions > button > span {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.home-app-share-actions > button[aria-disabled="true"] {
+  cursor: wait;
+  opacity: 0.5;
+}
+.home-app-share-recovery {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+.home-app-share-recovery input {
+  scroll-margin-block: 1rem;
+}
+.home-app-share-qr {
+  display: none;
+}
+@media (min-width: 900px) {
+  .home-app-share {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 1.5rem;
+  }
+  .home-app-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .home-app-share-actions > button {
+    min-inline-size: 8rem;
+  }
+  .home-app-share-qr {
+    display: block;
+    padding-inline-start: 1.5rem;
+    border-inline-start: 1px solid var(--border);
+  }
+  .home-app-share-qr img {
+    display: block;
+    inline-size: 112px;
+    block-size: 112px;
+    background: white;
+  }
+}
+.high-contrast .home-app-share::before,
+.reduce-transparency .home-app-share::before {
+  display: none;
+}
+@media (forced-colors: active) {
+  .home-app-share {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .home-app-share::before {
+    display: none;
+  }
+  .home-app-share-symbol {
+    color: CanvasText;
+  }
+}

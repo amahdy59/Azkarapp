@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-07",
+  "publication": "Local only; no commit, push or deployment",
+  "browserReport": "output/browser-runs/26392-27e26c52/report.json",
+  "browserStats": {
+    "startTime": "2026-12-07T14:05:33.158Z",
+    "duration": 682735.8069999999,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "geometry": [
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/1024-ar-dark-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/1280-en-light-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/1440-ar-midnight-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/320-ar-light-geometry.json",
+      "tabs": 4,
+      "heightRange": [623.21875, 623.21875],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 48,
+      "minTargetHeight": 48,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/390-ar-midnight-geometry.json",
+      "tabs": 4,
+      "heightRange": [724, 724],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 48,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/390-en-light-surah-geometry.json",
+      "tabs": 4,
+      "heightRange": [724, 724],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44.8125,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-chromium",
+      "file": "desktop-chromium/844-en-dark-geometry.json",
+      "tabs": 4,
+      "heightRange": [374, 374],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44.8125,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/1024-ar-dark-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/1280-en-light-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/1440-ar-midnight-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/320-ar-light-geometry.json",
+      "tabs": 4,
+      "heightRange": [623.1999893188477, 623.1999893188477],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 48,
+      "minTargetHeight": 48,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/390-ar-midnight-geometry.json",
+      "tabs": 4,
+      "heightRange": [724, 724],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 48,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/390-en-light-surah-geometry.json",
+      "tabs": 4,
+      "heightRange": [724, 724],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44.80000305175781,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "desktop-firefox-smoke",
+      "file": "desktop-firefox-smoke/844-en-dark-geometry.json",
+      "tabs": 4,
+      "heightRange": [374, 374],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44.80000305175781,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/1024-ar-dark-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/1280-en-light-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/1440-ar-midnight-geometry.json",
+      "tabs": 4,
+      "heightRange": [576, 576],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/320-ar-light-geometry.json",
+      "tabs": 4,
+      "heightRange": [623.21875, 623.21875],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 48,
+      "minTargetHeight": 48,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/390-ar-midnight-geometry.json",
+      "tabs": 4,
+      "heightRange": [723.984375, 723.984375],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 48,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/390-en-light-surah-geometry.json",
+      "tabs": 4,
+      "heightRange": [723.984375, 723.984375],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44.8125,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    },
+    {
+      "engine": "mobile-webkit-smoke",
+      "file": "mobile-webkit-smoke/844-en-dark-geometry.json",
+      "tabs": 4,
+      "heightRange": [374, 374],
+      "maxChromeOverflow": 0,
+      "minTargetWidth": 44.8125,
+      "minTargetHeight": 44,
+      "allVisibleTargetCentersHit": true
+    }
+  ],
+  "limitations": [
+    "Selected browser verification, not complete CI.",
+    "WebKit journeys use native keyboard activation; prior pointer stability timeouts are retained in the phase report.",
+    "Physical-device and assistive-technology acceptance remain separate.",
+    "Whole-checkout quality and bundle failures are recorded in the phase report."
+  ]
+}

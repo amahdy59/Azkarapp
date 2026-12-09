@@ -1,0 +1,42 @@
+[
+  {
+    "image": "desktop-ar-options.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\mushaf-reader-options-read-96376--wird-ar-1440-cross-browser-desktop-chromium\\options.png",
+    "sha256": "80ea4949f98490a59baf2a92585144fd614ffe16070af59c71e6fb42111e6acc"
+  },
+  {
+    "image": "desktop-en-options.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\mushaf-reader-options-read-b21fd--wird-en-1280-cross-browser-desktop-chromium\\options.png",
+    "sha256": "70588c11527d5f3f5c210afc6767a9843641acd056a526d7e12524df3df46ff7"
+  },
+  {
+    "image": "phone-ar-options.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\mushaf-reader-options-read-9c974-s-wird-ar-390-cross-browser-desktop-chromium\\options.png",
+    "sha256": "7339e65a9030f9ade7e926177a985c1f7411d49c17c09560253703dface8c2cf"
+  },
+  {
+    "image": "phone-en-200-options.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\mushaf-reader-options-read-43b86--surah-en-320-cross-browser-desktop-chromium\\options.png",
+    "sha256": "bc2712894463b4dcaebb3aa67d3dc5fd529271b2366467dea9611ecb88485d77"
+  },
+  {
+    "image": "desktop-en-appearance.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\header-zoom-settings-readi-753f1-ry-surah-1440-cross-browser-desktop-chromium\\settings-surah-1440.png",
+    "sha256": "86aaf56cfafe40dd52b4faa5917e09efbf99096c26afbea76255dc269b1a8b53"
+  },
+  {
+    "image": "phone-ar-appearance.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\header-zoom-settings-readi-e0e7a-try-quran-390-cross-browser-desktop-chromium\\settings-quran-390.png",
+    "sha256": "9559edf8f1f1746eeb1151bcad6ec9ef7eb0e5fa9c6a296ea50134b2de422ba1"
+  },
+  {
+    "image": "desktop-en-toolbar.png",
+    "source": "output\\browser-runs\\42660-39a730ff\\tests\\mushaf-desktop-rail-deskto-806de-ble-en-1440-1-cross-browser-desktop-chromium\\desktop-rail-en-1440-1.png",
+    "sha256": "d914ec5c6b463de7b1f828aaf1a846f27aea708285702746fc12ce5899cfe2ce"
+  },
+  {
+    "image": "phone-en-200-appearance.png",
+    "source": "output\\browser-runs\\32304-682dea05\\tests\\header-zoom-settings-readi-0c883-try-quran-320-cross-browser-desktop-chromium\\settings-quran-320.png",
+    "sha256": "f9c8e7a3cd7da3ffdb5085c06167d3d52272b0efa79ffded084214bfa7a71f0b"
+  }
+]

@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "./test/reminderFixtures";
 import { describe, expect, it } from "vitest";
 import { contextReminderPlan, recommendedReminders } from "./contextReminders";
 import { DEFAULT_APP_STATE, normalizeAppState, mergeAppStates } from "./state";
@@ -14,9 +15,10 @@ describe("first-use reminder choices", () => {
     const selected = recommendedReminders(original);
     for (const key of ["prayer", "morning", "evening", "before_sleep", "after_prayer", "friday", "fridayDua"] as const)
       expect(selected[key]?.enabled).toBe(true);
-    expect(original.prayer.enabled).toBe(false);
+    expect(original).toEqual(DEFAULT_APP_STATE.settings.reminders);
     expect(selected.onlyWhenIncomplete).toBe(true);
-    expect(selected.beforeFajrDua?.enabled).toBe(false);
+    expect(selected.beforeFajrDua?.enabled).toBe(true);
+    expect(selected.prayer.prayers).toEqual(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
     expect(recommendedReminders({ ...original, beforeFajrDua: { enabled: true } }).beforeFajrDua?.enabled).toBe(true);
   });
   it("retains existing opt-outs through normalization and merge", () => {
@@ -30,10 +32,10 @@ describe("first-use reminder choices", () => {
     ).toMatchObject({ friday: { enabled: false }, fridayDua: { enabled: true }, beforeFajrDua: { enabled: false } });
     expect(
       normalizeAppState({ settings: { reminders: { prayer: { enabled: false } } } }).settings.reminders.friday,
-    ).toBeUndefined();
+    ).toEqual({ enabled: true });
     expect(
       normalizeAppState({ settings: { reminders: { friday: { enabled: "yes" } } } }).settings.reminders.friday?.enabled,
-    ).toBe(false);
+    ).toBe(DEFAULT_APP_STATE.settings.reminders.friday?.enabled);
   });
 });
 
@@ -73,7 +75,20 @@ describe("Friday and pre-Fajr reminders", () => {
     },
   );
   it("schedules nothing when all contextual choices are absent or off", () => {
-    expect(contextReminderPlan(DEFAULT_APP_STATE.settings.reminders, undefined, new Date())).toEqual([]);
+    expect(
+      contextReminderPlan(
+        {
+          ...DEFAULT_APP_STATE.settings.reminders,
+          friday: { enabled: false },
+          fridayDua: { enabled: false },
+          beforeFajrDua: { enabled: false },
+          fridaySalawat: { enabled: false },
+          fastingPreparation: { enabled: false },
+        },
+        undefined,
+        new Date(),
+      ),
+    ).toEqual([]);
   });
 });
 
@@ -83,15 +98,15 @@ describe("optional Friday Salawat and fasting preparation", () => {
   const zone = location.timeZone!;
   const settings = DEFAULT_APP_STATE.settings;
   const reminders = {
-    ...settings.reminders,
+    ...REMINDERS_OFF,
     fridaySalawat: { enabled: true },
     fastingPreparation: { enabled: true },
   };
 
-  it("keeps optional reminders off on onboarding and preserves explicit choices through persistence", () => {
+  it("selects all contextual reminders on onboarding and preserves explicit choices through persistence", () => {
     const newChoices = recommendedReminders(settings.reminders);
-    expect(newChoices.fridaySalawat?.enabled).toBeFalsy();
-    expect(newChoices.fastingPreparation?.enabled).toBeFalsy();
+    expect(newChoices.fridaySalawat?.enabled).toBe(true);
+    expect(newChoices.fastingPreparation?.enabled).toBe(true);
     const local = normalizeAppState({ settings: { reminders } });
     expect(local.settings.reminders).toMatchObject({
       fridaySalawat: { enabled: true },

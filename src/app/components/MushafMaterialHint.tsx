@@ -5,7 +5,7 @@ import type { AppLanguage } from "../types";
 export function MushafMaterialHint({ language }: { language: AppLanguage }) {
   return (
     <p
-      className="mushaf-material-hint hidden text-sm leading-relaxed text-muted-foreground"
+      className="mushaf-material-hint hidden text-xs leading-relaxed text-muted-foreground"
       data-testid="mushaf-material-hint"
     >
       <strong className="font-semibold text-foreground">{t(language, "mushaf.glassActive")}</strong>{" "}

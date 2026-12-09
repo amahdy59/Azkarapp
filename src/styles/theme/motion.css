@@ -42,13 +42,14 @@
     transform: scale(1);
   }
 }
-@keyframes waveform {
-  0%,
-  100% {
-    transform: scaleY(0.4);
+@keyframes nav-cue-settle {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.94);
   }
-  50% {
-    transform: scaleY(1);
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 @keyframes menu-pop {
@@ -86,7 +87,17 @@
 
 .nav-active-cue {
   display: inline-flex;
-  animation: favorite-pop var(--motion-duration-standard) var(--motion-ease-enter);
+  animation: nav-cue-settle var(--motion-duration-fast) var(--motion-ease-enter) both;
+}
+
+.reduce-motion .nav-active-cue {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-active-cue {
+    animation: none;
+  }
 }
 
 /* Independent scale preserves an icon's existing RTL rotation. */

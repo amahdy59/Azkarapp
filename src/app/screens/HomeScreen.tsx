@@ -12,8 +12,10 @@ import { displayLocationName } from "../content/prayerLocations";
 import { lazy, Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { LearningLanguage, LearningResourceId } from "../learning/types";
 import { scheduleIdleAfterPaint } from "../startupMaintenance";
-import { ArrowNext, Compass, Sparkles, Zap } from "../components/icons";
-import { getQiblaBearing } from "../qibla";
+import { ArrowNext, Sparkles, Zap } from "../components/icons";
+import { getValidCoordinates } from "../qibla";
+import { useQiblaGuidance } from "../hooks/useQiblaGuidance";
+import { HomeQiblaControl } from "../components/HomeQiblaControl";
 import { PalmTreeMark } from "../components/GardenMarks";
 import { HomeWirdSection } from "../components/HomeWirdSection";
 import { HomeAppShareSection } from "./HomeAppShareSection";
@@ -24,6 +26,7 @@ import { DailyEvidenceCard, FridayHomeCard, PrayerRoutineCard } from "../compone
 import { PrayerTrackingDialog } from "../components/PrayerTrackingDialog";
 import { VisitorCount } from "../components/VisitorCount";
 import { useScrollElevation } from "../hooks/useScrollElevation";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { HomePrayerOverview, HomePrayerSummary } from "../components/HomePrayerOverview";
 import { HomeLocationRow } from "../components/HomeLocationRow";
 import { Modal, SheetHeader } from "../components/ResponsiveSheet";
@@ -62,6 +65,7 @@ import type {
   PrayerTrackingRecord,
   QuranReadingPosition,
   QuranWirdPlan,
+  WirdProgressStyle,
 } from "../types";
 
 import { NAVIGATION_FOCUS } from "../components/ui/controlStyles";
@@ -162,8 +166,10 @@ export function HomeScreen({
   quietProgressEnabled,
   homeVisualEffects: requestedHomeVisualEffects = true,
   homeWirdImages = false,
+  wirdProgressStyle = "ring",
   homeMaterial = "system",
   reduceMotion = false,
+  hapticFeedback = false,
   progressDayStartHour,
   language,
   direction,
@@ -209,8 +215,10 @@ export function HomeScreen({
   /** Photograph and translucent Home surfaces; false uses normal theme cards. */
   homeVisualEffects?: boolean;
   homeWirdImages?: boolean;
+  wirdProgressStyle?: WirdProgressStyle;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   reduceMotion?: boolean;
+  hapticFeedback?: boolean;
   progressDayStartHour: number;
   calendarType?: "hijri" | "gregorian";
   hijriDateOffset?: number;
@@ -250,9 +258,44 @@ export function HomeScreen({
   const now = useNow();
   const locationUpdate = useHomeLocation(language, locationSettings, onLocationChange);
   const locationRefreshTrigger = useRef<HTMLButtonElement | null>(null);
+  const alignLocationWithHeader = useMediaQuery("(min-width: 600px)");
+  const compactTabletQibla = useMediaQuery("(max-width: 899px)");
+  const locationHostRef = useRef<HTMLDivElement | null>(null);
+  const locationFocusRecovery = useRef<"change" | "refresh" | null>(null);
+  const attachLocationHost = useCallback((node: HTMLDivElement | null) => {
+    const previous = locationHostRef.current;
+    if (!node && previous?.contains(document.activeElement)) {
+      locationFocusRecovery.current = document.activeElement?.hasAttribute("data-home-location-refresh")
+        ? "refresh"
+        : "change";
+    }
+    locationHostRef.current = node;
+    if (!node) return;
+    locationRefreshTrigger.current = node.querySelector<HTMLButtonElement>("[data-home-location-refresh]");
+    if (locationFocusRecovery.current) {
+      const selector =
+        locationFocusRecovery.current === "refresh"
+          ? "[data-home-location-refresh]:not(:disabled)"
+          : ".home-location-change:not(:disabled)";
+      (
+        node.querySelector<HTMLButtonElement>(selector) ??
+        node.querySelector<HTMLButtonElement>("button:not(:disabled)")
+      )?.focus({ preventScroll: true });
+      locationFocusRecovery.current = null;
+    }
+  }, []);
   const [fridayKahfStarted] = useState(hasStartedFridayKahf);
   const [selectedPrayer, setSelectedPrayer] = useState<PrayerName | null>(null);
   const [prayerTimingsExpanded, setPrayerTimingsExpanded] = useState(true);
+  const [prayerStatusVisible, setPrayerStatusVisible] = useState(true);
+  const prayerStatusRef = useRef<HTMLDivElement>(null);
+  const validLocationCoordinates = useMemo(() => getValidCoordinates(locationSettings), [locationSettings]);
+  const compactQiblaActive = Boolean(onOpenQibla) && Boolean(validLocationCoordinates) && prayerStatusVisible;
+  const qiblaGuidance = useQiblaGuidance({
+    locationSettings,
+    enabled: compactQiblaActive,
+    hapticFeedback,
+  });
 
   /* How each day is judged. Days before the reader's daily path started keep
      the verdict they were lived under — see dailyPath.ts — so this is one
@@ -540,6 +583,22 @@ export function HomeScreen({
     () => 100 - getPrayerTimeline(now, locationSettings).remainingPercent,
     [now, locationSettings],
   );
+  useEffect(() => {
+    const node = prayerStatusRef.current;
+    if (!node) {
+      setPrayerStatusVisible(false);
+      return;
+    }
+    if (typeof IntersectionObserver === "undefined") {
+      setPrayerStatusVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setPrayerStatusVisible(entry.isIntersecting);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [showHeroContent]);
   const homeScrollRef = useRef<HTMLDivElement>(null);
   const homeStickyRef = useRef<HTMLDivElement>(null);
   const hasScrolledHomeContent = useScrollElevation(homeStickyRef);
@@ -606,6 +665,34 @@ export function HomeScreen({
     Object.values(wirdHistory ?? {}).some((pages) => pages.length > 0);
 
   const locationInteractionActive = locationUpdate.locating || Boolean(locationUpdate.message);
+  const locationControl = (
+    <div
+      ref={attachLocationHost}
+      className="home-prayer-utility-row"
+      data-testid="home-prayer-utility-row"
+      data-on-glass={homeVisualEffects ? "true" : undefined}
+    >
+      <div className={`home-prayer-location ${homeVisualEffects ? "hero-glass home-glass-surface" : ""}`}>
+        <HomeLocationRow
+          language={language}
+          name={displayLocationName(locationSettings, language)}
+          compactName={displayLocationName(locationSettings, language, true)}
+          compact={!alignLocationWithHeader}
+          deviceLocation={Boolean(locationSettings?.autoDetect)}
+          locating={locationUpdate.locating}
+          onSelect={onOpenLocation}
+          onRefresh={
+            onLocationChange
+              ? (trigger) => {
+                  locationRefreshTrigger.current = trigger;
+                  void locationUpdate.refresh();
+                }
+              : undefined
+          }
+        />
+      </div>
+    </div>
+  );
   const handlePrayerOpen = (prayer: PrayerName) => setSelectedPrayer(prayer);
   const hasPrimaryContext = showCompletionCard || showRoutineCard;
   const hasContextCompanion = Boolean(dailyEvidence) || !readingCatalogue;
@@ -747,17 +834,50 @@ export function HomeScreen({
             </div>
           </header>
           {showHeroContent && (
-            <div className="home-layout-frame home-prayer-sticky-row pointer-events-auto mx-auto w-full max-w-7xl px-page">
-              <HomePrayerSummary
-                models={prayerCardModels}
-                language={language}
-                dayKey={todayKey}
-                elapsedPercent={elapsedPercent}
-                onGlass={homeVisualEffects}
-                expanded={prayerTimingsExpanded}
-                onToggleExpanded={() => setPrayerTimingsExpanded((value) => !value)}
-                disclosureDisabled={locationInteractionActive}
-              />
+            <div
+              ref={prayerStatusRef}
+              className="home-layout-frame home-prayer-sticky-row pointer-events-auto mx-auto w-full max-w-7xl px-page"
+            >
+              <div
+                className="home-prayer-header-row"
+                data-testid="home-prayer-header-row"
+                data-aligned-location={alignLocationWithHeader || undefined}
+              >
+                <HomePrayerSummary
+                  models={prayerCardModels}
+                  language={language}
+                  dayKey={todayKey}
+                  elapsedPercent={elapsedPercent}
+                  nextPrayerAt={getPrayerTimeline(now, locationSettings).next.at}
+                  onGlass={homeVisualEffects}
+                  expanded={prayerTimingsExpanded}
+                  onToggleExpanded={() => setPrayerTimingsExpanded((value) => !value)}
+                  disclosureDisabled={locationInteractionActive}
+                  compactMobile={!alignLocationWithHeader}
+                  location={!alignLocationWithHeader ? locationControl : undefined}
+                  qibla={
+                    onOpenQibla ? (
+                      <HomeQiblaControl
+                        compact
+                        inline={compactTabletQibla}
+                        language={language}
+                        hasCoordinates={Boolean(qiblaGuidance.coordinates)}
+                        active={compactQiblaActive}
+                        requesting={qiblaGuidance.compass.requesting}
+                        status={qiblaGuidance.status}
+                        turn={qiblaGuidance.turn}
+                        aligned={qiblaGuidance.aligned}
+                        onActivate={() => undefined}
+                        onRequestPermission={() => {
+                          void qiblaGuidance.compass.requestAccess();
+                        }}
+                        onOpenFullQibla={onOpenQibla}
+                      />
+                    ) : undefined
+                  }
+                />
+                {alignLocationWithHeader && locationControl}
+              </div>
             </div>
           )}
         </div>
@@ -782,23 +902,6 @@ export function HomeScreen({
                     onGlass={homeVisualEffects}
                     selectedPrayer={selectedPrayer}
                     records={prayerTracking}
-                    location={
-                      <HomeLocationRow
-                        language={language}
-                        name={displayLocationName(locationSettings, language)}
-                        deviceLocation={Boolean(locationSettings?.autoDetect)}
-                        locating={locationUpdate.locating}
-                        onSelect={onOpenLocation}
-                        onRefresh={
-                          onLocationChange
-                            ? (trigger) => {
-                                locationRefreshTrigger.current = trigger;
-                                void locationUpdate.refresh();
-                              }
-                            : undefined
-                        }
-                      />
-                    }
                   />
                 </section>
               </div>
@@ -814,7 +917,7 @@ export function HomeScreen({
               <div className="relative z-10 mx-auto flex w-full flex-col items-stretch justify-end gap-4 px-page pb-5 sm:pb-6 lg:gap-5 lg:pb-8">
                 <div
                   data-testid="home-context-grid"
-                  className="grid w-full grid-cols-1 items-start gap-x-4 gap-y-2 md:grid-cols-2 md:gap-y-3"
+                  className="grid w-full grid-cols-1 items-start gap-x-4 gap-y-3 md:grid-cols-2"
                   dir={direction}
                 >
                   {hasContextStackContent && (
@@ -911,6 +1014,15 @@ export function HomeScreen({
                         summary={gardenSummary}
                         language={language}
                         onSelectCategory={onResume}
+                        routineProgress={{
+                          morning: getRoutineProgress("morning", routineModes.morning, completed.morning),
+                          evening: getRoutineProgress("evening", routineModes.evening, completed.evening),
+                          before_sleep: getRoutineProgress(
+                            "before_sleep",
+                            routineModes.before_sleep,
+                            completed.before_sleep,
+                          ),
+                        }}
                         onOpenWirdBenefits={onOpenWirdBenefits}
                         quranWird={{
                           progress: dailyPath.quran.progress,
@@ -923,6 +1035,7 @@ export function HomeScreen({
                         }}
                         onGlass={homeVisualEffects}
                         showImages={homeWirdImages}
+                        progressStyle={wirdProgressStyle}
                         recommendedCategoryId={isRoutineHero ? reminderInfo.categoryId : undefined}
                       />
                     </div>
@@ -974,21 +1087,11 @@ export function HomeScreen({
             <SituationalShortcuts language={language} onOpen={onResume} onGlass={homeVisualEffects} />
           </div>
 
-          {/* Devotional Tools: Qiblah & Masbaha */}
-          {(onOpenQibla || onOpenMasbaha) && (
+          {/* Devotional Tools: Masbaha */}
+          {onOpenMasbaha && (
             <div className="px-page mx-auto w-full">
-              <div className={`grid grid-cols-1 gap-3 ${onOpenQibla && onOpenMasbaha ? "sm:grid-cols-2" : ""}`}>
+              <div className="grid grid-cols-1 gap-3">
                 {[
-                  {
-                    id: "qibla",
-                    title: t(language, "qibla.title"),
-                    Icon: Compass,
-                    onClick: onOpenQibla,
-                    description:
-                      locationSettings?.latitude != null && locationSettings?.longitude != null
-                        ? `${displayLocationName(locationSettings, language) || t(language, "qibla.currentLocation")} · ${formatNumerals(Math.round(getQiblaBearing(locationSettings.latitude, locationSettings.longitude)), language)}°`
-                        : t(language, "more.qiblaDescription"),
-                  },
                   {
                     id: "masbaha",
                     title: t(language, "counter.tasbeehTitle"),

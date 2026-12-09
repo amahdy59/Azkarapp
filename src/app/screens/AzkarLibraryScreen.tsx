@@ -618,7 +618,7 @@ export function AzkarLibraryScreen({
                                   onZikr(zikr.category, Math.max(0, itemIndex));
                                 }}
                                 data-card-action
-                                className="interactive-elem flex w-full flex-col items-start gap-2 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised hover:border-primary/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+                                className="card-hover-surface interactive-elem flex w-full flex-col items-start gap-2 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised hover:border-primary/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
                                 aria-label={
                                   isArabic ? zikr.arabicText.slice(0, 60) : zikr.translation.split(".")[0] || zikr.id
                                 }

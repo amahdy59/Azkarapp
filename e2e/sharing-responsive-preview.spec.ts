@@ -28,9 +28,8 @@ for (const language of ["ar", "en"] as const) {
       const frame = modal.locator(".sharing-preview-image");
       const toggle = modal.getByTestId("sharing-preview-toggle");
       await expect(image).toBeVisible();
-      const steps = modal.getByRole("navigation", { name: t(language, "shareStudio.steps") });
-      await expect(steps.locator('[aria-current="step"]')).toHaveCount(1);
-      await expect(steps.getByRole("button")).toHaveCount(3);
+      await expect(modal.getByRole("navigation", { name: t(language, "shareStudio.steps") })).toHaveCount(0);
+      await expect(modal.getByTestId("share-format-bar")).toBeVisible();
       for (const [stateIndex, expanded] of [false, true, false].entries()) {
         if ((await toggle.getAttribute("aria-expanded")) !== String(expanded)) await toggle.click();
         await expect(toggle).toHaveAttribute("aria-expanded", String(expanded));
@@ -42,6 +41,7 @@ for (const language of ["ar", "en"] as const) {
         expect(Math.abs(box.width - picture.width)).toBeLessThanOrEqual(2);
         expect(await modal.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
         if (width < 768) {
+          await modal.getByRole("button", { name: t(language, "shareStudio.customizeButton"), exact: true }).click();
           const fields = modal.locator(".sharing-content-fields");
           const container = (await fields.boundingBox())!;
           const controls = fields.getByRole("combobox");
@@ -51,6 +51,10 @@ for (const language of ["ar", "en"] as const) {
             expect(Math.abs(container.width - bounds.width)).toBeLessThanOrEqual(1);
             expect(bounds.height).toBeGreaterThanOrEqual(48);
           }
+          await modal
+            .getByRole("button", { name: t(language, "shareStudio.backToPreview") })
+            .last()
+            .click();
         }
         if (stateIndex < 2)
           await page.screenshot({ path: testInfo.outputPath(`home-preview-${language}-${width}-${expanded}.png`) });

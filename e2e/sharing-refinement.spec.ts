@@ -280,21 +280,21 @@ for (const language of ["ar", "en"] as const) {
     }
     await sharingStep(modal, "share");
     const method = modal.locator(".sharing-caption");
-    const caption = method.getByRole("checkbox", { name: t(language, "shareStudio.includeCaption"), exact: true });
+    const caption = method.getByRole("switch", { name: t(language, "shareStudio.includeCaption"), exact: true });
     await caption.scrollIntoViewIfNeeded();
     const markerOffset = () =>
-      caption.evaluate((element) => {
+      caption.locator(".settings-toggle-track").evaluate((element) => {
         const label = element.parentElement!.getBoundingClientRect();
         const box = element.getBoundingClientRect();
         return { x: box.x - label.x, y: box.y - label.y };
       });
     const before = await markerOffset();
-    await expect(caption).not.toBeChecked();
-    await caption.check();
+    await expect(caption).toHaveAttribute("aria-checked", "false");
+    await caption.click();
     const after = await markerOffset();
     expect(after.x).toBeCloseTo(before.x, 1);
     expect(after.y).toBeCloseTo(before.y, 1);
-    await expect(caption).toBeChecked();
+    await expect(caption).toHaveAttribute("aria-checked", "true");
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
@@ -651,7 +651,7 @@ test("complete cards, compatible formats and ZIP saving are usable on a narrow s
   await sharingStep(modal, "share");
   await sharingScope(modal, "all");
   await sharingStep(modal, "share");
-  await modal.getByRole("button", { name: "حفظ", exact: true }).click();
+  await modal.locator("[data-sharing-download]").click();
   expect((await download).suggestedFilename()).toBe("azkar-cards.zip");
   const overflow = await modal.evaluate((element) => element.scrollWidth > element.clientWidth + 1);
   expect(overflow).toBe(false);
@@ -767,9 +767,14 @@ test("selection, theme changes and persistent actions preserve user control @cro
   await expect(modal.getByRole("img").first()).toHaveAttribute("alt", previousAlt!);
   await sharingStep(modal, "share");
   await sharingScope(modal, "selected");
-  const actions = modal.getByTestId("sharing-actions");
-  await expect(actions.getByRole("button", { name: "Share", exact: true })).toBeDisabled();
   await modal.getByRole("checkbox", { name: "Select card 2", exact: true }).check();
+  for (const checkbox of await modal.getByRole("checkbox", { name: /^Select card / }).all()) {
+    const label = checkbox.locator("..");
+    expect(await label.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+  }
+  await sharingStep(modal, "share");
+  const actions = modal.getByTestId("sharing-actions");
+  await expect(actions.getByRole("button", { name: "Share image", exact: true })).toBeDisabled();
   const download = page.waitForEvent("download");
   await actions.getByRole("button", { name: "Save", exact: true }).click();
   expect((await download).suggestedFilename()).toMatch(/002-of-/u);
@@ -792,10 +797,6 @@ test("selection, theme changes and persistent actions preserve user control @cro
     expect(geometry!.y).toBeGreaterThanOrEqual(0);
     expect(geometry!.y + geometry!.height).toBeLessThanOrEqual(height);
     expect(await modal.getByTestId("sharing-scroll").evaluate((element) => element.clientHeight)).toBeGreaterThan(0);
-  }
-  for (const checkbox of await modal.getByRole("checkbox", { name: /^Select card / }).all()) {
-    const label = checkbox.locator("..");
-    expect(await label.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
   }
   for (const name of ["Copy text", "Copy reading link"]) {
     const button = modal.getByRole("button", { name, exact: true });
@@ -880,10 +881,10 @@ for (const language of ["ar", "en"] as const) {
     await page.setViewportSize({ width: 320, height: 700 });
     const modal = await openSharing(page, language, "before-sleep", true);
     const actions = modal.getByTestId("sharing-export-actions");
-    const labels = language === "ar" ? ["مشاركة", "حفظ", "نسخ الصورة"] : ["Share", "Save", "Copy image"];
+    const labels = language === "ar" ? ["مشاركة الصورة", "حفظ", "نسخ الصورة"] : ["Share image", "Save", "Copy image"];
     await expect(actions.getByRole("button")).toHaveText(labels);
     await expect(
-      actions.getByRole("button", { name: t(language, "shareStudio.previousStep"), exact: true }),
+      actions.getByRole("button", { name: t(language, "shareStudio.backToPreview"), exact: true }),
     ).toHaveCount(0);
     await expect(
       modal.getByText(language === "ar" ? "خيارات الحفظ والنسخ" : "Save and copy options", { exact: true }),

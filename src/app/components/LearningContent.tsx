@@ -1,4 +1,5 @@
-import { createElement, type ReactNode } from "react";
+import { createElement, Fragment, type ReactNode } from "react";
+import { BookmarkAdd, BookmarkCheck, Copy, Repeat, Share2 } from "./icons";
 import type { LearningNode } from "../learning/types";
 import { UmrahStageArtwork } from "./UmrahStageArtwork";
 import { LearningDiagram } from "./LearningDiagram";
@@ -6,9 +7,71 @@ import { BookSectionOrnament } from "./BookSectionOrnament";
 import { BookCoverBackground } from "./BookCoverBackground";
 import { planReadingCallouts } from "../learning/readingCallouts";
 import { splitInlineReference, type LearningEndnote } from "../learning/readingEndnotes";
+import { extractPassageMeta, type LearningPassageActionItem } from "../learning/readingPassages";
 import { learningT } from "../i18n/learning";
+import { formatNumerals } from "../formatting";
 import type { AppLanguage } from "../types";
 import reviewStyles from "./umrah-learning.css?inline";
+
+function normalizeSearchChar(ch: string): string {
+  return ch
+    .replace(/[\u064b-\u065f]|\u0670|\u0640|[\u06d6-\u06ed]/gu, "")
+    .replace(/[أإآٱ]/gu, "ا")
+    .replace(/ى/gu, "ي")
+    .replace(/ة/gu, "ه")
+    .toLowerCase();
+}
+
+function renderHighlightedText(text: string, rawQuery: string): ReactNode {
+  const qChars = [...rawQuery.trim()].map(normalizeSearchChar).join("");
+  if (qChars.length < 2) return text;
+  const segments: { norm: string; start: number; end: number }[] = [];
+  let i = 0;
+  while (i < text.length) {
+    const code = text.codePointAt(i)!;
+    const len = code > 0xffff ? 2 : 1;
+    let j = i + len;
+    while (j < text.length && /\p{M}/u.test(text[j]!)) j += 1;
+    const norm = normalizeSearchChar(text.slice(i, i + len));
+    if (norm) {
+      segments.push({ norm, start: i, end: j });
+    } else if (segments.length) {
+      segments[segments.length - 1]!.end = j;
+    }
+    i = j;
+  }
+  const normJoined = segments.map((s) => s.norm).join("");
+  if (!normJoined.includes(qChars)) return text;
+
+  // Build mapping from concatenated normJoined char index to segment bounds.
+  const charStart: number[] = [];
+  const charEnd: number[] = [];
+  for (const seg of segments) {
+    for (let k = 0; k < seg.norm.length; k += 1) {
+      charStart.push(seg.start);
+      charEnd.push(seg.end);
+    }
+  }
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  let searchFrom = 0;
+  while (searchFrom <= normJoined.length - qChars.length) {
+    const matchIdx = normJoined.indexOf(qChars, searchFrom);
+    if (matchIdx < 0) break;
+    const origStart = charStart[matchIdx]!;
+    const origEnd = charEnd[matchIdx + qChars.length - 1]!;
+    if (origStart > cursor) parts.push(text.slice(cursor, origStart));
+    parts.push(
+      <mark key={origStart} className="learn-search-match" data-search-match="true">
+        {text.slice(origStart, origEnd)}
+      </mark>,
+    );
+    cursor = origEnd;
+    searchFrom = matchIdx + qChars.length;
+  }
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return parts.length ? <>{parts}</> : text;
+}
 /** Renders validated publication data as native, selectable HTML. */
 export function LearningContent({
   nodes,
@@ -19,8 +82,18 @@ export function LearningContent({
   includeStyles = true,
   endnotes,
   language = "en",
+  bookLanguage = "ar",
   onEndnote,
   repeatedItemLabels,
+  unitId,
+  sourcePage,
+  bookTitle,
+  searchQuery,
+  savedPassageIds,
+  onCopyPassage,
+  onSharePassage,
+  onBookmarkPassage,
+  onCountPassage,
 }: {
   nodes: LearningNode[];
   images: Record<string, string>;
@@ -30,11 +103,22 @@ export function LearningContent({
   includeStyles?: boolean;
   endnotes?: { omitted: ReadonlySet<LearningNode>; after: ReadonlyMap<LearningNode, LearningEndnote[]> };
   language?: AppLanguage;
+  bookLanguage?: "ar" | "en";
   onEndnote?: (number: number) => void;
   repeatedItemLabels?: ReadonlySet<LearningNode>;
+  unitId?: string;
+  sourcePage?: number;
+  bookTitle?: string;
+  searchQuery?: string;
+  savedPassageIds?: ReadonlySet<string>;
+  onCopyPassage?: (passage: LearningPassageActionItem) => void;
+  onSharePassage?: (passage: LearningPassageActionItem) => void;
+  onBookmarkPassage?: (passage: LearningPassageActionItem) => void;
+  onCountPassage?: (passage: LearningPassageActionItem) => void;
 }) {
   const callouts = planReadingCallouts(nodes);
   const moved = new Set(callouts.map(({ note }) => note));
+  let passageOrdinal = 0;
   const embedsMarker = (node: LearningNode) =>
     typeof node !== "string" && !["ol", "ul", "dl", "table", "thead", "tbody", "tfoot", "tr", "a"].includes(node.tag);
   const renderMarker = (node: LearningNode, key?: string) => {
@@ -52,14 +136,19 @@ export function LearningContent({
       </button>
     ) : null;
   };
-  const render = (node: LearningNode, key: number | string): ReactNode => {
+  const render = (node: LearningNode, key: number | string, topLevelPassage = false): ReactNode => {
     if (typeof node === "string") {
       const parts = splitInlineReference(node);
+      const q = searchQuery?.trim() || "";
       return parts.reference ? (
         <span key={key}>
-          {parts.text}
-          <small className="learn-inline-reference">{parts.reference}</small>
+          {q ? renderHighlightedText(parts.text, q) : parts.text}
+          <small className="learn-inline-reference">
+            {q ? renderHighlightedText(parts.reference, q) : parts.reference}
+          </small>
         </span>
+      ) : q ? (
+        <Fragment key={key}>{renderHighlightedText(node, q)}</Fragment>
       ) : (
         node
       );
@@ -110,6 +199,75 @@ export function LearningContent({
       ) : (
         <span key={key}>{children}</span>
       );
+    const passageMeta =
+      topLevelPassage &&
+      !coverBookId &&
+      unitId &&
+      sourcePage &&
+      bookTitle &&
+      (onCopyPassage || onBookmarkPassage || onSharePassage || onCountPassage)
+        ? extractPassageMeta(node, {
+            bookTitle,
+            language: bookLanguage,
+            unitId,
+            sourcePage,
+            ordinal: ++passageOrdinal,
+          })
+        : null;
+    const isSaved = passageMeta ? Boolean(savedPassageIds?.has(passageMeta.id)) : false;
+    const actionBar = passageMeta ? (
+      <div className="learn-passage-actions" role="group" aria-label={passageMeta.title}>
+        {onBookmarkPassage && (
+          <button
+            type="button"
+            className="learn-passage-action"
+            aria-pressed={isSaved}
+            aria-label={learningT(language, isSaved ? "unbookmarkPassage" : "bookmarkPassage")}
+            onClick={() => onBookmarkPassage(passageMeta)}
+          >
+            {isSaved ? <BookmarkCheck size={16} aria-hidden="true" /> : <BookmarkAdd size={16} aria-hidden="true" />}
+            <span>{learningT(language, isSaved ? "unbookmarkPassage" : "bookmarkPassage")}</span>
+          </button>
+        )}
+        {onCopyPassage && (
+          <button
+            type="button"
+            className="learn-passage-action"
+            aria-label={learningT(language, "copyPassage")}
+            onClick={() => onCopyPassage(passageMeta)}
+          >
+            <Copy size={16} aria-hidden="true" />
+            <span>{learningT(language, "copyPassage")}</span>
+          </button>
+        )}
+        {onSharePassage && (
+          <button
+            type="button"
+            className="learn-passage-action"
+            aria-label={learningT(language, "sharePassage")}
+            onClick={() => onSharePassage(passageMeta)}
+          >
+            <Share2 size={16} aria-hidden="true" />
+            <span>{learningT(language, "sharePassage")}</span>
+          </button>
+        )}
+        {onCountPassage && (
+          <button
+            type="button"
+            className="learn-passage-action"
+            aria-label={learningT(language, "countPassage")}
+            onClick={() => onCountPassage(passageMeta)}
+          >
+            <Repeat size={16} aria-hidden="true" />
+            <span>
+              {learningT(language, "countPassage")}
+              {passageMeta.suggestedCount ? ` (${formatNumerals(passageMeta.suggestedCount, language)})` : ""}
+            </span>
+          </button>
+        )}
+      </div>
+    ) : null;
+
     const element = createElement(
       node.tag,
       {
@@ -128,19 +286,30 @@ export function LearningContent({
           <BookSectionOrnament />
           {children}
         </>
+      ) : actionBar ? (
+        <>
+          {children}
+          {node.tag === "dl" ? <dd className="learn-passage-actions-item">{actionBar}</dd> : actionBar}
+        </>
       ) : (
         children
       ),
     );
     return element;
   };
-  const renderGroup = (group: LearningNode[]): ReactNode[] =>
+  const renderGroup = (group: LearningNode[], topLevel = false): ReactNode[] =>
     group.flatMap((node, key) => {
       if (endnotes?.omitted.has(node) || (typeof node !== "string" && moved.has(node))) return [];
       const adjacent = callouts.filter(({ anchor }) => anchor === node);
+      const isStructuralWrapper =
+        typeof node !== "string" && node.tag === "div" && (!node.className || node.className === "text");
       return [
         ...adjacent.filter(({ before }) => before).map(({ note }, index) => render(note, `before-${key}-${index}`)),
-        render(node, key),
+        isStructuralWrapper ? (
+          <Fragment key={key}>{renderGroup(node.children, topLevel)}</Fragment>
+        ) : (
+          render(node, key, topLevel)
+        ),
         ...(!embedsMarker(node) ? [renderMarker(node, `endnote-${key}`)] : []),
         ...adjacent.filter(({ before }) => !before).map(({ note }, index) => render(note, `after-${key}-${index}`)),
       ];
@@ -149,9 +318,9 @@ export function LearningContent({
     <>
       {includeStyles && <style>{reviewStyles}</style>}
       {coverBookId ? (
-        <BookCoverBackground bookId={coverBookId}>{renderGroup(nodes)}</BookCoverBackground>
+        <BookCoverBackground bookId={coverBookId}>{renderGroup(nodes, false)}</BookCoverBackground>
       ) : (
-        renderGroup(nodes)
+        renderGroup(nodes, true)
       )}
     </>
   );

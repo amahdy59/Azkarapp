@@ -43,11 +43,11 @@
     },
     {
       "file": "docs/learning/corrected-arabic-pdf-manifest.json",
-      "sha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+      "sha256": "b86bb8dc35212464f646f1004abac6adfe10a13073ae3fb075419d1ffff8b10d"
     },
     {
       "file": "docs/learning/source-editions/english-source-export-manifest.json",
-      "sha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+      "sha256": "8aacea0ccf17746a62f902f3b0f0ca684d3f100c529db635de7d35351405de00"
     },
     {
       "file": "docs/learning/audit/bilingual-book-reading-review-2026-12-03.json",
@@ -2103,49 +2103,49 @@
     {
       "language": "ar",
       "appearance": "light",
-      "path": "bb4c26b1c17d06f5033c63eb0e50a4659c46390c6722a1c5502573335d832dfd.pdf",
-      "sha256": "bb4c26b1c17d06f5033c63eb0e50a4659c46390c6722a1c5502573335d832dfd",
-      "bytes": 3691463,
+      "path": "855ffb5a591396bf3d640e81efc9c7fe15a32e39dad90c712996d58ef34deb13.pdf",
+      "sha256": "855ffb5a591396bf3d640e81efc9c7fe15a32e39dad90c712996d58ef34deb13",
+      "bytes": 3789364,
       "mime": "application/pdf"
     },
     {
       "language": "ar",
       "appearance": "dark",
-      "path": "1d839924ba2375f8425412888a157435fe3f05eaaf9a75113a7d707d5dc65afa.pdf",
-      "sha256": "1d839924ba2375f8425412888a157435fe3f05eaaf9a75113a7d707d5dc65afa",
-      "bytes": 3692185,
+      "path": "99e9bc068f5e22d79f2dd4001c1a6674e4e1c24cd133ce59fe5eca2f17e585dd.pdf",
+      "sha256": "99e9bc068f5e22d79f2dd4001c1a6674e4e1c24cd133ce59fe5eca2f17e585dd",
+      "bytes": 3790160,
       "mime": "application/pdf"
     },
     {
       "language": "ar",
       "appearance": "navy",
-      "path": "98b99131fe74e6ea331da6aba90af819fe081b8796a1c387c572dcec2434b30b.pdf",
-      "sha256": "98b99131fe74e6ea331da6aba90af819fe081b8796a1c387c572dcec2434b30b",
-      "bytes": 3692214,
+      "path": "17f0d7846072f108676d335630fa510f9d6a5b898774bdbcb8a7b167aaa5eb1e.pdf",
+      "sha256": "17f0d7846072f108676d335630fa510f9d6a5b898774bdbcb8a7b167aaa5eb1e",
+      "bytes": 3790235,
       "mime": "application/pdf"
     },
     {
       "language": "en",
       "appearance": "light",
-      "path": "bfff586c1a3598925444ffc63a315179b07ad2d67bd34c65ab0a1f0b8f3d685e.pdf",
-      "sha256": "bfff586c1a3598925444ffc63a315179b07ad2d67bd34c65ab0a1f0b8f3d685e",
-      "bytes": 1229754,
+      "path": "1b1315554f7bb5806e2cf2989e2657750e135ad07cd0974a389e2c8d31ff1afb.pdf",
+      "sha256": "1b1315554f7bb5806e2cf2989e2657750e135ad07cd0974a389e2c8d31ff1afb",
+      "bytes": 1232601,
       "mime": "application/pdf"
     },
     {
       "language": "en",
       "appearance": "dark",
-      "path": "56e596268cf8f106c8b4cdee22b3c1a9d8fe532960b241dfab032b5a01131c27.pdf",
-      "sha256": "56e596268cf8f106c8b4cdee22b3c1a9d8fe532960b241dfab032b5a01131c27",
-      "bytes": 1232800,
+      "path": "2138ccc11915989d3b0a8bd00a8831bf2433f5dade51153c4c64c495c6512327.pdf",
+      "sha256": "2138ccc11915989d3b0a8bd00a8831bf2433f5dade51153c4c64c495c6512327",
+      "bytes": 1235358,
       "mime": "application/pdf"
     },
     {
       "language": "en",
       "appearance": "navy",
-      "path": "bf92101e3c93ea7d84c4a0b675640b743ea4bde90ce317a4e2ab2a6eeb850565.pdf",
-      "sha256": "bf92101e3c93ea7d84c4a0b675640b743ea4bde90ce317a4e2ab2a6eeb850565",
-      "bytes": 1230877,
+      "path": "509f4c04dc01e8a22a8e531199ca2d317f1ed6ab1c4384155727e18a7b42f4c5.pdf",
+      "sha256": "509f4c04dc01e8a22a8e531199ca2d317f1ed6ab1c4384155727e18a7b42f4c5",
+      "bytes": 1233420,
       "mime": "application/pdf"
     }
   ],

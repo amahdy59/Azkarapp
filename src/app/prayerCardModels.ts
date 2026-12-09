@@ -58,6 +58,13 @@ export function buildPrayerCardModels(
       ...(isNext
         ? {
             countdown,
+            countdownCompact:
+              minutes === 0
+                ? t(language, "prayerTracking.remainingUnderMinute")
+                : formatNumerals(
+                    `${String(hours).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`,
+                    language,
+                  ),
           }
         : {}),
     };

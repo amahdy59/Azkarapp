@@ -8,6 +8,15 @@ const verses = [
 ];
 
 describe("paired English reading", () => {
+  it("presents the compact pane without a second disclosure and hides it accessibly", () => {
+    const props = { verses, activeVerseKey: null, follow: true, pageNumber: 562, textSize: "medium" as const };
+    const { rerender } = render(<QuranListeningTranslation {...props} pane />);
+    expect(screen.getByRole("region", { name: "English translation" })).toBeVisible();
+    expect(screen.getByTestId("quran-page-translation").querySelector("summary")).toBeNull();
+    rerender(<QuranListeningTranslation {...props} pane hidden />);
+    expect(screen.queryByRole("region", { name: "English translation" })).toBeNull();
+  });
+
   afterEach(() => vi.unstubAllGlobals());
   it("scrolls only its own pane to the active verse while preserving keyboard focus and manual control", () => {
     const props = { verses, textSize: "medium" as const, pageNumber: 562, follow: true };

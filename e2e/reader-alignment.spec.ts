@@ -134,7 +134,7 @@ for (const scenario of [
       await page.locator("html").evaluate((node, scale) => {
         node.style.fontSize = `${scale * 100}%`;
       }, scenario.scale);
-      await page.getByTestId("mushaf-rail-more").or(page.getByTestId("mushaf-more-actions")).click();
+      await page.getByTestId("mushaf-settings-trigger").or(page.getByTestId("mushaf-more-actions")).click();
       await page.getByTestId("quick-mode-bilingual").click();
       const view = page.getByTestId("bilingual-stream-view");
       await expect(view).toBeVisible();

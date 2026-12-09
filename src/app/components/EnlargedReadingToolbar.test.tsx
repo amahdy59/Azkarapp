@@ -17,6 +17,37 @@ const defaults = {
 };
 
 describe("enlarged reading controls", () => {
+  it("shows a separate named text-part group in the header only when needed", () => {
+    const previous = vi.fn(),
+      next = vi.fn();
+    const { rerender, container } = render(
+      <EnlargedReadingToolbar
+        {...defaults}
+        inlineParts
+        hideSize
+        total={3}
+        current={1}
+        onPrevious={previous}
+        onNext={next}
+      />,
+    );
+    expect(container.querySelector("footer")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Previous text part" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next text part" }));
+    expect(previous).toHaveBeenCalledOnce();
+    expect(next).toHaveBeenCalledOnce();
+    expect(screen.getByRole("status")).toHaveAccessibleName("Text part 2 of 3");
+    rerender(<EnlargedReadingToolbar {...defaults} inlineParts hideSize />);
+    expect(container).toBeEmptyDOMElement();
+  });
+  it.each(["ar", "en"] as const)("keeps Previous left and Next right in %s", (language) => {
+    render(<EnlargedReadingToolbar {...defaults} language={language} total={3} current={1} />);
+    const previous = screen.getByRole("button", { name: language === "ar" ? "السابق" : "Previous", exact: true });
+    const next = screen.getByRole("button", { name: language === "ar" ? "التالي" : "Next", exact: true });
+    expect(previous.querySelector("svg path")).toHaveAttribute("d", "m15 18-6-6 6-6");
+    expect(next.querySelector("svg path")).toHaveAttribute("d", "m9 18 6-6-6-6");
+  });
+
   it("consumes a nested excerpt Escape before the parent dialog can close", async () => {
     const onClose = vi.fn();
     render(

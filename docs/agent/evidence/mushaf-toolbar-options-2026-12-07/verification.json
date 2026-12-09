@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-07",
+  "scope": "Local toolbar and reading options only. No commit, push or deployment. Shared changing checkout.",
+  "logs": "output/playwright/reader-options-implementation-2026-12-07/",
+  "units": {
+    "broad": 173,
+    "back_rerun": 8,
+    "bilingual_rerun": 3,
+    "note": "Overlapping suites; counts not additive"
+  },
+  "checks": {
+    "typecheck": "pass",
+    "typecheck_e2e": "pass",
+    "lint": "pass",
+    "scoped_format": "pass at checkpoint",
+    "pnpm_check": "fail; full report lists 4092 passes, 5 failures and bundle/format findings",
+    "build_pages": "build succeeds; bundle gate fails"
+  },
+  "browser_runs": {
+    "42660-39a730ff": {
+      "passed": 129,
+      "failed": 3,
+      "note": "Two Translation background assertions; WebKit enlarged swatch failure fixed in follow-up"
+    },
+    "32304-682dea05": {
+      "passed": 9,
+      "failed": 0,
+      "note": "320px/200% across all three engines"
+    },
+    "39112-84d10c58": {
+      "passed": 9,
+      "failed": 6,
+      "note": "Glass palette assertions remained; further scoped correction under verification"
+    },
+    "26388-630979e3": {
+      "passed": 13,
+      "failed": 10,
+      "note": "Failure categories listed in phase report"
+    }
+  },
+  "limitations": [
+    "Not a whole-checkout or exact-commit release receipt",
+    "Panel presentation edited concurrently by another chat; no byte-identical checkout claim",
+    "Human assistive-technology and physical-device acceptance pending"
+  ],
+  "glass_followup": "Six palette assertions failed after attempted correction. Unsuccessful speculative overrides withdrawn; existing shared Glass rules retained. Further review pending."
+}

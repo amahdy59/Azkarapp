@@ -22,6 +22,32 @@ function renderPanel() {
 }
 
 describe("AppearancePanel", () => {
+  it.each(["ar", "en"] as const)("offers independent radio choices for wird progress in %s", (language) => {
+    const change = vi.fn();
+    const theme = vi.fn();
+    const props = {
+      language,
+      direction: language === "ar" ? ("rtl" as const) : ("ltr" as const),
+      themeMode: "midnight" as const,
+      highContrast: false,
+      onThemeModeChange: theme,
+      onDisableHighContrast: vi.fn(),
+      onLanguageChange: vi.fn(),
+      onBack: vi.fn(),
+      onWirdProgressStyleChange: change,
+    };
+    const view = render(<AppearancePanel {...props} />);
+    const ring = screen.getByTestId("wird-progress-style-ring");
+    const line = screen.getByTestId("wird-progress-style-line");
+    expect(ring).toBeChecked();
+    fireEvent.click(line);
+    expect(change).toHaveBeenLastCalledWith("line");
+    expect(theme).not.toHaveBeenCalled();
+    view.rerender(<AppearancePanel {...props} wirdProgressStyle="line" />);
+    expect(line).toBeChecked();
+    fireEvent.click(ring);
+    expect(change).toHaveBeenLastCalledWith("ring");
+  });
   it("changes Masbaha design independently of the app's color theme", () => {
     const look = vi.fn(),
       theme = vi.fn();

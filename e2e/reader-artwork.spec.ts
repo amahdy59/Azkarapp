@@ -31,7 +31,10 @@ for (const config of [
     await page.evaluate((scale) => {
       document.documentElement.style.fontSize = scale;
     }, config.scale);
-    const next = page.getByRole("button", { name: config.language === "ar" ? "التالي" : "Next", exact: true });
+    const next = page.getByRole("button", {
+      name: config.language === "ar" ? "الخطوة التالية" : "Next step",
+      exact: true,
+    });
     await next.click();
     await next.click();
     const choices = page.getByRole("group", {
@@ -124,7 +127,7 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
   try {
     await page.setViewportSize({ width: 390, height: 844 });
     await enter(page, "guides/prayer/lesson-P-00", "en", "light", origin.url);
-    const next = page.getByRole("button", { name: "Next", exact: true });
+    const next = page.getByRole("button", { name: "Next step", exact: true });
     for (let i = 0; i < 3; i++) await next.click();
     await page.getByRole("button", { name: "Prostration: feet" }).click();
     let image = page.getByTestId("worship-artwork");
@@ -157,7 +160,7 @@ test("@cross-browser new prayer details use exact assets and preserve saved inst
     await page.setViewportSize({ width: 390, height: 844 });
     const reopened = await enter(page, "guides/prayer/lesson-P-00", "en", "light", origin.url);
     expect(reopened?.fromServiceWorker()).toBe(true);
-    await expect(page.getByRole("heading", { name: "Instruction 7 of 8" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Step 7 of 8/ })).toBeVisible();
     image = page.getByTestId("worship-artwork");
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
     await page.getByRole("button", { name: "Hand" }).click();

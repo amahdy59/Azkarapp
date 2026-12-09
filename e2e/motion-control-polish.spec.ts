@@ -1,3 +1,4 @@
+import { openMushafOptions, setMushafReadingScale } from "./helpers/mushaf-options";
 import { expect, test } from "@playwright/test";
 import { t } from "../src/app/i18n";
 
@@ -13,6 +14,32 @@ for (const language of ["ar", "en"] as const) {
           JSON.stringify({ settings: { language, reduceMotion: false }, profile: { isGuest: true } }),
         );
       }, language);
+    });
+
+    test(`category cards reveal their icon without moving the reading surface in ${language} @cross-browser`, async ({
+      page,
+    }, info) => {
+      await page.goto("/#/azkar");
+      const card = page.getByTestId("category-card-morning");
+      const icon = card.locator(".control-cue");
+      await expect(card).toBeVisible();
+      const resting = await card.boundingBox();
+      if (await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+        await card.hover();
+        await expect(icon).toHaveCSS("scale", "1.05");
+        expect(await card.boundingBox()).toEqual(resting);
+        await page.screenshot({ path: info.outputPath(`category-hover-${language}.png`) });
+        await page.mouse.move(0, 0);
+      }
+      await page.keyboard.press("Tab");
+      await card.focus();
+      await expect(icon).toHaveCSS("scale", "1.05");
+      expect(await card.boundingBox()).toEqual(resting);
+      await page.evaluate(() => document.documentElement.classList.add("reduce-motion"));
+      await expect(icon).toHaveCSS("scale", "1");
+      await page.evaluate(() => document.documentElement.classList.remove("reduce-motion"));
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(icon).toHaveCSS("scale", "1");
     });
 
     test(`Home cues share keyboard feedback and both still alternatives in ${language} @cross-browser`, async ({
@@ -76,50 +103,46 @@ for (const language of ["ar", "en"] as const) {
       await page.keyboard.up(" ");
     });
 
-    test(`native slider engagement retains immediate values in ${language} @cross-browser`, async ({ page }, info) => {
+    test(`dedicated size buttons retain immediate values in ${language} @cross-browser`, async ({ page }, info) => {
       await page.route("https://verses.quran.foundation/**", (route) => route.abort());
       await page.goto("/#/quran/42");
-      await expect(page.locator(".mushaf-paper")).toBeVisible();
-      const direct = page.getByTestId("mushaf-settings-trigger");
-      if (await direct.isVisible()) await direct.click();
-      else {
-        await page.locator('[data-testid="mushaf-more-actions"], [data-testid="mushaf-rail-more"]').click();
-        await page.getByTestId("mushaf-quick-settings").click();
-      }
-      await page.getByTestId("mushaf-advanced-display").locator("summary").click();
-      const slider = page.getByRole("slider", { name: t(language, "mushaf.magnification"), exact: true });
-      await page.keyboard.press("Tab");
-      await slider.focus();
+      const options = await openMushafOptions(page, "appearance");
+      await expect(options.getByRole("slider")).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      const header = await setMushafReadingScale(page, 150);
+      const larger = header.getByRole("button", { name: t(language, "quranZoom.larger"), exact: true });
+      const smaller = header.getByRole("button", { name: t(language, "quranZoom.smaller"), exact: true });
+      await larger.focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
-      await expect(slider).toBeFocused();
-      await slider.press("Home");
-      await expect(slider).toHaveCSS("outline-style", "solid");
-      await expect(slider).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-      expect(await slider.evaluate((node) => getComputedStyle(node).transitionProperty)).toContain("background-color");
-      await slider.press("ArrowUp");
-      await expect(slider).toHaveValue("125");
-      await expect(slider).toHaveAttribute("aria-valuetext", language === "ar" ? "١٢٥%" : "125%");
-      await expect(slider).not.toHaveAttribute("data-key-pressed");
-      await page.screenshot({ path: info.outputPath(`slider-engaged-${language}.png`) });
+      await expect(larger).toBeFocused();
+      await larger.press("Enter");
+      await expect(header.locator("output")).toHaveText(language === "ar" ? "١٧٥%" : "175%");
+      await expect(larger).toHaveCSS("outline-style", "solid");
+      await page.screenshot({ path: info.outputPath(`size-engaged-${language}.png`) });
       for (const preference of ["app", "os"] as const) {
         if (preference === "app") await page.evaluate(() => document.documentElement.classList.add("reduce-motion"));
         else {
           await page.evaluate(() => document.documentElement.classList.remove("reduce-motion"));
           await page.emulateMedia({ reducedMotion: "reduce" });
         }
-        await slider.press("End");
-        await expect(slider).toHaveValue("200");
-        await expect(slider).toHaveCSS("outline-style", "solid");
-        const duration = await slider.evaluate((node) => parseFloat(getComputedStyle(node).transitionDuration));
+        await setMushafReadingScale(page, 250);
+        await expect(larger).toBeDisabled();
+        await expect(header.locator("output")).toHaveText(language === "ar" ? "٢٥٠%" : "250%");
+        await smaller.focus();
+        await page.keyboard.press("Shift+Tab");
+        await page.keyboard.press("Tab");
+        await expect(smaller).toBeFocused();
+        await expect(smaller).toHaveCSS("outline-style", "solid");
+        const duration = await smaller.evaluate((node) =>
+          Math.max(...getComputedStyle(node).transitionDuration.split(",").map(Number.parseFloat)),
+        );
         expect(duration).toBeLessThanOrEqual(0.1);
-        await slider.press("Home");
-        await expect(slider).toHaveValue("100");
+        await setMushafReadingScale(page, 125);
+        await expect(header.locator("output")).toHaveText(language === "ar" ? "١٢٥%" : "125%");
       }
-      await slider.evaluate((node) => ((node as HTMLInputElement).disabled = true));
-      await page.getByRole("button", { name: t(language, "mushaf.magnificationReset"), exact: true }).focus();
-      await expect(slider).toHaveCSS("box-shadow", "none");
-      await expect(slider).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await header.getByRole("button", { name: t(language, "quranZoom.pageView"), exact: true }).click();
+      await expect(header).toBeHidden();
     });
   });
 }

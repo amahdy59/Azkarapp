@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { MasbahaBeads } from "./MasbahaArtwork";
 import { progressFillStyle } from "./progressFillStyle";
 import "./ZikrComponents.css";
 import { Check, Plus } from "./icons";
@@ -89,6 +90,9 @@ export function CounterRing({
           opacity: inProgress ? 1 : 0,
           transformOrigin: `${half}px ${half}px`,
           transform: `rotate(${(pct * 360).toFixed(2)}deg)`,
+          transition: calm
+            ? "none"
+            : "transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--motion-duration-fast) var(--motion-ease-standard)",
         }}
       >
         <circle
@@ -120,6 +124,7 @@ export function CounterOutlineProgress({ count, total }: { count: number; total:
 
 export interface ZikrCounterSurfaceProps {
   presentation?: "standard" | "masbaha" | "temporary";
+  masbahaProgress?: "ring" | "beads";
   count: number;
   total: number;
   complete?: boolean;
@@ -144,6 +149,7 @@ export interface ZikrCounterSurfaceProps {
 
 export function ZikrCounterSurface({
   presentation = "standard",
+  masbahaProgress = "ring",
   count,
   total,
   complete = false,
@@ -256,7 +262,15 @@ export function ZikrCounterSurface({
     >
       {presentation === "masbaha" ? (
         <>
-          <span className="masbaha-ring" data-long-count={count >= 10000}>
+          <span className="masbaha-ring" data-progress={masbahaProgress} data-long-count={count >= 10000}>
+            {masbahaProgress === "beads" && (
+              <MasbahaBeads
+                count={count}
+                total={total}
+                tapSequence={tapSequence}
+                calm={shouldReduceMotion(reduceMotion)}
+              />
+            )}
             <CounterRing
               count={Math.min(count, total)}
               total={total}
@@ -265,7 +279,14 @@ export function ZikrCounterSurface({
               tapSequence={tapSequence}
             />
             <span className="masbaha-ring-value">
-              <bdi className="counter-number" dir="ltr" style={{ fontFamily: counterNumeralFontFamily(language) }}>
+              <bdi
+                className="counter-number"
+                dir="ltr"
+                style={{
+                  fontFamily: counterNumeralFontFamily(language),
+                  fontVariantNumeric: "tabular-nums lining-nums",
+                }}
+              >
                 {localizedCount}
               </bdi>
               <span className="masbaha-ring-target text-muted-foreground" dir={language === "ar" ? "rtl" : "ltr"}>
@@ -317,7 +338,7 @@ export function ZikrCounterSurface({
                   fontVariantNumeric: "tabular-nums lining-nums",
                 }}
               >
-                <bdi className="counter-number" dir="ltr" key={count}>
+                <bdi className="counter-number" dir="ltr">
                   {localizedCount}
                 </bdi>
                 {total > 0 && (
@@ -338,26 +359,6 @@ export function ZikrCounterSurface({
         </>
       )}
     </button>
-  );
-}
-
-export function WaveformBars({ active }: { active: boolean }) {
-  const heights = [0.35, 0.75, 0.55, 1, 0.6, 0.8, 0.4];
-
-  return (
-    <div className="flex h-5 items-center gap-[2px]" aria-hidden="true">
-      {heights.map((h, i) => (
-        <div
-          key={i}
-          className="h-full w-[3px] rounded-full bg-white/70"
-          style={{
-            transform: `scaleY(${h})`,
-            transformOrigin: "center",
-            animation: active ? `waveform ${0.5 + i * 0.08}s ease-in-out ${i * 0.07}s infinite` : "none",
-          }}
-        />
-      ))}
-    </div>
   );
 }
 

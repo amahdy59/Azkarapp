@@ -1,0 +1,259 @@
+{
+  "geometry": [
+    {
+      "tab": "tabSurahs",
+      "box": {
+        "x": 144,
+        "y": 72,
+        "width": 992,
+        "height": 576
+      },
+      "chrome": [
+        {
+          "selector": ".mushaf-index-header",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 134,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-controls",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 248,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-footer",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 647,
+          "frameBottom": 648
+        }
+      ]
+    },
+    {
+      "tab": "tabJuzs",
+      "box": {
+        "x": 144,
+        "y": 72,
+        "width": 992,
+        "height": 576
+      },
+      "chrome": [
+        {
+          "selector": ".mushaf-index-header",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 134,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-controls",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 196,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-footer",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 647,
+          "frameBottom": 648
+        }
+      ]
+    },
+    {
+      "tab": "tabJump",
+      "box": {
+        "x": 144,
+        "y": 72,
+        "width": 992,
+        "height": 576
+      },
+      "chrome": [
+        {
+          "selector": ".mushaf-index-header",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 134,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-controls",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 196,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-footer",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 647,
+          "frameBottom": 648
+        }
+      ]
+    },
+    {
+      "tab": "tabBookmarks",
+      "box": {
+        "x": 144,
+        "y": 72,
+        "width": 992,
+        "height": 576
+      },
+      "chrome": [
+        {
+          "selector": ".mushaf-index-header",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 134,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-controls",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 196,
+          "frameBottom": 648
+        },
+        {
+          "selector": ".mushaf-index-footer",
+          "displayed": true,
+          "overflow": 0,
+          "bottom": 647,
+          "frameBottom": 648
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 232,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 232,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 232,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 232,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 464.5,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 464.5,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 180.59375,
+      "height": 53,
+      "hit": true
+    },
+    {
+      "width": 96.109375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 181.59375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 181.609375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 181.59375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 181.609375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 181.59375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 181.609375,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "width": 47.390625,
+      "height": 46,
+      "hit": true
+    },
+    {
+      "width": 44.8125,
+      "height": 44,
+      "hit": true
+    }
+  ]
+}

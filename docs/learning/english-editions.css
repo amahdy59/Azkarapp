@@ -431,8 +431,13 @@ summary:focus-visible {
   .edition-steps li {
     break-inside: avoid;
   }
-  .edition-list li {
+  .edition-list li,
+  .edition-unit p,
+  .edition-unit blockquote,
+  .edition-unit figure,
+  .publication-context {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
   .edition-steps a svg {
     width: 32px;

@@ -64,21 +64,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "6c155c0b7ef56506a8d34b20b4ddd8ae1113100e4ea0f0540f667f65e32a22ae.pdf",
-        "sha256": "6c155c0b7ef56506a8d34b20b4ddd8ae1113100e4ea0f0540f667f65e32a22ae",
-        "bytes": 4724187,
+        "path": "1aa61aa0260fd040c48f0b5a64049f80aad40b0394b4453cf8446f967a557bae.pdf",
+        "sha256": "1aa61aa0260fd040c48f0b5a64049f80aad40b0394b4453cf8446f967a557bae",
+        "bytes": 5031810,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "b9fbb04afe1d51bb4ee680c6f2efc1ec9c0a5ef16e8cfb2c0c7c974f67cf52d1.pdf",
-        "sha256": "b9fbb04afe1d51bb4ee680c6f2efc1ec9c0a5ef16e8cfb2c0c7c974f67cf52d1",
-        "bytes": 4725274,
+        "path": "ba88dfe8f0ce02f05fa0d4a575d378f9425f7782a8656dcd32d30da30b04c038.pdf",
+        "sha256": "ba88dfe8f0ce02f05fa0d4a575d378f9425f7782a8656dcd32d30da30b04c038",
+        "bytes": 5031845,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "d381c2e826c814d9c4c5b9a8b26b4cb918bc1e87d93b211c4490013f273584c5.pdf",
-        "sha256": "d381c2e826c814d9c4c5b9a8b26b4cb918bc1e87d93b211c4490013f273584c5",
-        "bytes": 4725113,
+        "path": "d0ee132c45f6171d4470a4cfdaf6db3954db41170aaf07d54761ad34b4542ee9.pdf",
+        "sha256": "d0ee132c45f6171d4470a4cfdaf6db3954db41170aaf07d54761ad34b4542ee9",
+        "bytes": 5031509,
         "mime": "application/pdf"
       }
     }
@@ -129,21 +129,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "061579e83561af59cb6294d2bf4f26f96e81cdf5c4892dc958861e5a7673256a.pdf",
-        "sha256": "061579e83561af59cb6294d2bf4f26f96e81cdf5c4892dc958861e5a7673256a",
-        "bytes": 1538438,
+        "path": "8e5a3e511101afcfbe26d615748d782b4673ddc1b108a19633d7be9cf2b233df.pdf",
+        "sha256": "8e5a3e511101afcfbe26d615748d782b4673ddc1b108a19633d7be9cf2b233df",
+        "bytes": 2038107,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "d16ca6dc3a80326bc9896ac9c529def42b476833a97e672ec1e3e88a155e30ed.pdf",
-        "sha256": "d16ca6dc3a80326bc9896ac9c529def42b476833a97e672ec1e3e88a155e30ed",
-        "bytes": 1538626,
+        "path": "1ef43041d3bcf4fc1684a9a25a8f41a98cde69f412021ac25021249a34a24a9e.pdf",
+        "sha256": "1ef43041d3bcf4fc1684a9a25a8f41a98cde69f412021ac25021249a34a24a9e",
+        "bytes": 2038161,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "53940312b953ef2882e0de97343865285abb5166d706b52067b46695331788cb.pdf",
-        "sha256": "53940312b953ef2882e0de97343865285abb5166d706b52067b46695331788cb",
-        "bytes": 1538567,
+        "path": "f074b12434743186f8cc601b7c3b1398c685351aa62020780054bd61e3eae1f7.pdf",
+        "sha256": "f074b12434743186f8cc601b7c3b1398c685351aa62020780054bd61e3eae1f7",
+        "bytes": 2038120,
         "mime": "application/pdf"
       }
     }
@@ -255,21 +255,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "3607bb67546753e2ac70bfc664235396fa1309b1cff2364981ee64e8d128dd70.pdf",
-        "sha256": "3607bb67546753e2ac70bfc664235396fa1309b1cff2364981ee64e8d128dd70",
-        "bytes": 3730875,
+        "path": "5514cf089168a81c05c6ea99cb35af2a5c19f351b2c25d74d241833a1c66bded.pdf",
+        "sha256": "5514cf089168a81c05c6ea99cb35af2a5c19f351b2c25d74d241833a1c66bded",
+        "bytes": 4830955,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "366ac28ae24fcd8e731d73a4e32fbb90b3478a87934de34bab2fd06936f3662d.pdf",
-        "sha256": "366ac28ae24fcd8e731d73a4e32fbb90b3478a87934de34bab2fd06936f3662d",
-        "bytes": 3731595,
+        "path": "29345b9399e69bcbc6e465792b203cdd3cf371436d15bcf2660c46bcbd5c67d1.pdf",
+        "sha256": "29345b9399e69bcbc6e465792b203cdd3cf371436d15bcf2660c46bcbd5c67d1",
+        "bytes": 4831040,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "c7c684b2faba92dc5c4459b9347f9e2cb1a3fee154d97fe5afae24a97a01f1fd.pdf",
-        "sha256": "c7c684b2faba92dc5c4459b9347f9e2cb1a3fee154d97fe5afae24a97a01f1fd",
-        "bytes": 3731626,
+        "path": "1780b58cfa9479f379186e42c9500ad22969b8bcc9f540ac547dee41c90996b1.pdf",
+        "sha256": "1780b58cfa9479f379186e42c9500ad22969b8bcc9f540ac547dee41c90996b1",
+        "bytes": 4830862,
         "mime": "application/pdf"
       }
     }
@@ -323,21 +323,21 @@
     ],
     "pdfs": {
       "light": {
-        "path": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba.pdf",
-        "sha256": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba",
-        "bytes": 1282200,
+        "path": "aa9a89e8c52d45c819cd09e4594cd9638ba336a7b8543a1e779d018cda8b8ba3.pdf",
+        "sha256": "aa9a89e8c52d45c819cd09e4594cd9638ba336a7b8543a1e779d018cda8b8ba3",
+        "bytes": 1282057,
         "mime": "application/pdf"
       },
       "dark": {
-        "path": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976.pdf",
-        "sha256": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976",
-        "bytes": 1282211,
+        "path": "31b88197270ae8b1e97003354a2d49cca238ef2d6a9e9968d5a78e60569e11ac.pdf",
+        "sha256": "31b88197270ae8b1e97003354a2d49cca238ef2d6a9e9968d5a78e60569e11ac",
+        "bytes": 1282074,
         "mime": "application/pdf"
       },
       "navy": {
-        "path": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0.pdf",
-        "sha256": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0",
-        "bytes": 1282223,
+        "path": "d104f03fbc68acfdb7c8921367e5f1616ff4ef40677890fc3a54ccc8ccf75638.pdf",
+        "sha256": "d104f03fbc68acfdb7c8921367e5f1616ff4ef40677890fc3a54ccc8ccf75638",
+        "bytes": 1282084,
         "mime": "application/pdf"
       }
     }

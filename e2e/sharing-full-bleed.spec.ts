@@ -70,7 +70,7 @@ for (const language of ["ar", "en"] as const) {
         .poll(() =>
           image.evaluate((node) => [(node as HTMLImageElement).naturalWidth, (node as HTMLImageElement).naturalHeight]),
         )
-        .toEqual([1080, 1920]);
+        .toEqual([1080, 1350]);
       await sharingContent(modal);
       const translation = modal.getByRole("checkbox", { name: t(language, "shareStudio.meaning"), exact: true });
       await translation.focus();
@@ -80,9 +80,9 @@ for (const language of ["ar", "en"] as const) {
       if (language === "ar")
         await modal.getByRole("button", { name: t(language, "shareStudio.emerald"), exact: true }).click();
       const format = modal.getByRole("combobox", { name: t(language, "shareStudio.format"), exact: true });
-      await expect(format).toContainText(t(language, "shareStudio.story"));
+      await expect(format).toContainText(t(language, "shareStudio.portrait"));
 
-      if (key !== "story") {
+      if (key !== "portrait") {
         await format.focus();
         await page.keyboard.press("Enter");
         await page.getByRole("listbox").waitFor();

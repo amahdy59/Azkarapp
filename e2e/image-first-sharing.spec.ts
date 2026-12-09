@@ -132,9 +132,8 @@ for (const language of ["ar", "en"] as const) {
     // balanced layout and all-card-scope proof for the completion entry point.
     await modal.getByText(t(language, "shareStudio.generatedTab"), { exact: true }).click();
     await sharingStep(modal, "share");
-    await expect(modal.getByRole("combobox", { name: /^(Cards to share|البطاقات المراد مشاركتها)$/u })).toHaveText(
-      language === "ar" ? "كل البطاقات" : "All cards",
-    );
+    await expect(modal.getByText(language === "ar" ? "كل البطاقات" : "All cards", { exact: true })).toBeVisible();
+    await expect(modal.getByTestId("sharing-select-cards")).toBeVisible();
     // The default now shares the whole collection. Retain the actual single-PNG
     // export proof by explicitly selecting the currently previewed card.
     await sharingScope(modal, "current");

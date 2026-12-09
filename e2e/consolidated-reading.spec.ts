@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { t } from "../src/app/i18n";
@@ -79,10 +80,7 @@ for (const width of [320, 834, 1440]) {
       );
     });
     await page.goto("/#/quran/3");
-    await page
-      .getByRole("button", { name: t("ar", "mushaf.moreActions"), exact: true })
-      .first()
-      .click();
+    await openMushafOptions(page, "view");
     await page.getByTestId("quick-mode-bilingual").click();
     const view = page.getByTestId("bilingual-stream-view");
     await expect(view).toBeVisible();

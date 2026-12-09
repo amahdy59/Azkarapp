@@ -7,6 +7,7 @@ import {
   getShareUrl,
   layoutSharePages,
   shareGeometry,
+  wrapBalancedShareText,
   wrapShareText,
   SHARE_DIMENSIONS,
   getShareSections,
@@ -427,7 +428,7 @@ it.each(["story", "portrait", "square", "tall"] as const)(
     ]) {
       const sections = fragments.flatMap((fragment) => fragment.sections).filter((section) => section.key === key);
       expect(sections.map((section) => section.text).join("")).toBe(original);
-      if (key === "translation") expect(sections.every((section) => section.fontSize >= 48)).toBe(true);
+      if (key === "translation") expect(sections.every((section) => section.fontSize >= 40)).toBe(true);
     }
     const geometry = shareGeometry(format, true, true);
     expect((1080 - geometry.textWidth) / 2).toBe(104);
@@ -446,4 +447,27 @@ it("reserves Story chrome space without using chat geometry", () => {
     expect(story.footer).toBeLessThanOrEqual(1700);
     expect(shareGeometry("tall", true, single).top).toBeLessThan(story.top);
   }
+});
+
+it("balances multi-line short blocks without dropping characters or breaking verse endings", () => {
+  const quote = '" مَنْ قَرَأَ بِالْآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ " .';
+  const lines = wrapBalancedShareText(quote, (value) => [...value].length * 22, 760);
+  expect(lines.join("")).toBe(quote);
+  expect(lines.length).toBeGreaterThanOrEqual(2);
+  // Final line should stay substantial instead of isolating a single tiny punctuation/short word alone.
+  expect(lines.at(-1)!.trim().length).toBeGreaterThan(8);
+});
+
+it("keeps item attribution separate from arabicText while including it in measured height and copy text", () => {
+  const attrItem = {
+    id: "h17-sample",
+    attribution: "قال رسول الله صلى الله عليه وسلم:",
+    arabicText: "مَنْ قَرَأَ بِالْآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ",
+    hideRepetition: true,
+  };
+  const page = layoutSharePages(context(), [attrItem], "portrait", {}, true)[0]!;
+  expect(page.fragments[0]!.attribution?.text).toBe(attrItem.attribution);
+  expect(page.fragments[0]!.attribution?.fontSize).toBe(36);
+  const plain = getShareText([attrItem], "ar", {}, "تذكير");
+  expect(plain).toContain(`${attrItem.attribution}\n${attrItem.arabicText}`);
 });

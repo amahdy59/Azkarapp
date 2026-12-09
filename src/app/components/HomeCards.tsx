@@ -92,7 +92,7 @@ export function PrayerRoutineCard({
       data-testid="home-routine-card"
       className="flex h-full min-w-0 flex-col justify-between transition-colors"
     >
-      <HomeCard onGlass={onGlass} className="flex-1 flex-col gap-5 text-start">
+      <HomeCard onGlass={onGlass} className="home-routine-surface flex-1 flex-col gap-5 text-start">
         {/* Header Row: "It is time for" + Mode Selector */}
         <div className="flex w-full flex-wrap items-center justify-between gap-4">
           <div
@@ -134,7 +134,7 @@ export function PrayerRoutineCard({
         </div>
 
         {/* Titles */}
-        <div className="flex w-full flex-col items-start gap-3 px-1 mt-2">
+        <div className="home-routine-title flex w-full flex-col items-start gap-3 px-1 mt-2">
           <h2
             id="current-zikr-heading"
             className={`block max-w-full truncate whitespace-nowrap text-3xl font-black tracking-tight leading-tight md:text-4xl ${
@@ -157,7 +157,7 @@ export function PrayerRoutineCard({
 
         {/* Progress & CTA */}
         {totalCount > 0 && (
-          <div className="flex w-full flex-col gap-3 mt-4">
+          <div className="home-routine-progress flex w-full flex-col gap-3 mt-4">
             <div
               id={progressId}
               className={`flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm font-bold ${onGlass ? "text-on-media" : "text-foreground"}`}
@@ -200,7 +200,7 @@ export function PrayerRoutineCard({
           </div>
         )}
 
-        <div className="mt-3 flex w-full items-stretch gap-3">
+        <div className="home-routine-actions mt-3 flex w-full items-stretch gap-3">
           <button
             type="button"
             data-testid="home-primary-cta"
@@ -318,7 +318,8 @@ export function SavedZikrCard({
                     category: item.categoryLabel,
                     text: spokenExcerpt,
                   })}
-                  className="interactive-elem flex min-h-14 w-full items-center gap-3 rounded-2xl bg-muted/35 px-3 py-2.5 text-start transition-colors hover:bg-muted/65 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-wait disabled:opacity-70"
+                  data-card-action
+                  className="card-hover-surface interactive-elem flex min-h-14 w-full items-center gap-3 rounded-2xl bg-muted/35 px-3 py-2.5 text-start transition-colors hover:bg-muted/65 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-wait disabled:opacity-70"
                 >
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <SavedSourceIcon source={item.source} />
@@ -725,7 +726,11 @@ function DailyEvidenceCardContent({
             dialogTitle={reminderText(language, "home.shareEvidence")}
             shareItems={[reminderToShareItem(sharingEvidence, language)]}
             shareUrl={sharingEvidence.sourceUrl}
-            initialFormat="story"
+            initialFormat={
+              !reminderToShareItem(sharingEvidence, language).reminder && sharingEvidence.hadith.length <= 280
+                ? "portrait"
+                : "story"
+            }
           />
         </Suspense>
       )}

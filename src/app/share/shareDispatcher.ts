@@ -10,6 +10,7 @@ export { SHARED_APP_URL } from "./shareCaption";
 
 /** Share targets commonly use text as the caption accompanying image files. */
 export function imageShareText(files: readonly File[], text?: string): string | undefined {
+  if (!text?.trim()) return undefined;
   if (!files.some((file) => file.type.startsWith("image/"))) return text;
   return getImageCaption(text);
 }
@@ -81,7 +82,11 @@ export async function shareSingleFile(
 
   if (isNativeAndroid()) {
     options.onStatus?.("sharing");
-    await shareWithAndroid({ title: options.title, text: options.text, files: [file] });
+    await shareWithAndroid({
+      title: options.title,
+      text: imageShareText([file], options.text),
+      files: [file],
+    });
     options.onStatus?.("shared");
     return { method: "shared", fileCount: 1 };
   }
@@ -180,7 +185,11 @@ export async function shareMultipleFiles(
 
   if (isNativeAndroid()) {
     options.onStatus?.("sharing");
-    await shareWithAndroid({ title: options.title, text: options.text, files });
+    await shareWithAndroid({
+      title: options.title,
+      text: imageShareText(files, options.text),
+      files,
+    });
     options.onStatus?.("shared");
     return { method: "shared", fileCount: files.length };
   }

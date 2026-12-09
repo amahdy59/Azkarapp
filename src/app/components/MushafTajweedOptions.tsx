@@ -49,16 +49,17 @@ export function MushafTajweedOptions({
         <span className="text-sm font-semibold">{tt.title}</span>
         <ToggleTrack checked={enabled} />
       </button>
-      <p className="text-xs text-muted-foreground">{tt.hint}</p>
-      <p role="status" className="text-xs" data-testid="tajweed-page-status">
-        {removal === "removed"
-          ? tt.removed
-          : removal === "error"
-            ? tt.removeError
-            : enabled && forcedColors
-              ? tt.system
-              : tt[status]}
-      </p>
+      {(enabled || removal) && (
+        <p role="status" className="text-xs" data-testid="tajweed-page-status">
+          {removal === "removed"
+            ? tt.removed
+            : removal === "error"
+              ? tt.removeError
+              : enabled && forcedColors
+                ? tt.system
+                : tt[status]}
+        </p>
+      )}
       {enabled && status === "error" && (
         <Button variant="outline" onClick={onRetry}>
           {tt.retry}
@@ -69,6 +70,7 @@ export function MushafTajweedOptions({
           {tt.details}
         </summary>
         <div className="space-y-3 pt-2">
+          <p className="text-muted-foreground">{tt.hint}</p>
           <p>{tt.credit}</p>
           <p>{tt.presentation}</p>
           <p>{tt.standard}</p>
@@ -121,24 +123,24 @@ export function MushafTajweedOptions({
             </a>
           </p>
         </div>
+        <Button
+          variant="outline"
+          className="w-full whitespace-normal"
+          disabled={removal === "busy"}
+          onClick={async () => {
+            onSelect(false);
+            setRemoval("busy");
+            try {
+              await onRemove();
+              setRemoval("removed");
+            } catch {
+              setRemoval("error");
+            }
+          }}
+        >
+          {tt.remove}
+        </Button>
       </details>
-      <Button
-        variant="outline"
-        className="w-full whitespace-normal"
-        disabled={removal === "busy"}
-        onClick={async () => {
-          onSelect(false);
-          setRemoval("busy");
-          try {
-            await onRemove();
-            setRemoval("removed");
-          } catch {
-            setRemoval("error");
-          }
-        }}
-      >
-        {tt.remove}
-      </Button>
     </section>
   );
 }

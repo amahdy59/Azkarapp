@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
-import { readLearningState, subscribeLearningState, updateLearningState } from "../learning/learningState";
+import {
+  readLearningReaderPreferences,
+  readLearningState,
+  subscribeLearningReaderPreferences,
+  subscribeLearningState,
+  updateLearningState,
+} from "../learning/learningState";
 import { fetchLearningAsset, learningOfflineStatus, type LearningOfflineStatus } from "../learning/learningAssets";
 import { getLearningDownload, subscribeLearningDownload } from "../learning/learningDownloads";
 import type { LearningResource, PdfEdition } from "../learning/types";
@@ -8,6 +14,8 @@ import { isLearningResourceAvailable } from "../learning/catalogue";
 import { saveFileToDevice } from "../share/shareDispatcher";
 
 export const useLearningState = () => useSyncExternalStore(subscribeLearningState, readLearningState);
+export const useLearningReaderPreferences = () =>
+  useSyncExternalStore(subscribeLearningReaderPreferences, readLearningReaderPreferences);
 export const useLearningDownload = () => useSyncExternalStore(subscribeLearningDownload, getLearningDownload);
 
 export function useLearningOffline(resources: LearningResource[]) {
@@ -40,10 +48,13 @@ export function useLearningOffline(resources: LearningResource[]) {
   return { statuses, refresh, job };
 }
 
-export function useLearningPdf(resource: LearningResource) {
-  const [edition, setEdition] = useState<PdfEdition>("light");
+export function useLearningPdf(resource: LearningResource, defaultEdition: PdfEdition = "light") {
+  const [edition, setEdition] = useState<PdfEdition>(defaultEdition);
   const [phase, setPhase] = useState<"idle" | "busy" | "saved" | "failed">("idle");
   const controller = useRef<AbortController | null>(null);
+  useEffect(() => {
+    setEdition(defaultEdition);
+  }, [defaultEdition]);
   useEffect(() => {
     setPhase("idle");
     return () => {

@@ -1,58 +1,58 @@
 [
   {
-    "left": 237.71209716796875,
-    "right": 841.4078979492188,
-    "bottom": 520.6719970703125,
+    "left": 240.59521484375,
+    "right": 846.788818359375,
+    "bottom": 348,
     "direction": "rtl",
-    "font": "64px \"Amiri Quran\", \"IBM Plex Sans Arabic\", serif"
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
   },
   {
-    "left": 130.0001220703125,
-    "right": 952.83984375,
-    "bottom": 651.0879974365234,
+    "left": 141.3392333984375,
+    "right": 943.6015625,
+    "bottom": 475,
     "direction": "rtl",
-    "font": "64px \"Amiri Quran\", \"IBM Plex Sans Arabic\", serif"
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
   },
   {
-    "left": 139.48812866210938,
-    "right": 945.9118957519531,
-    "bottom": 766.7040100097656,
+    "left": 173.95523071289062,
+    "right": 909.9839782714844,
+    "bottom": 596,
     "direction": "rtl",
-    "font": "64px \"Amiri Quran\", \"IBM Plex Sans Arabic\", serif"
+    "font": "64px qcf-v2-page-406, \"Amiri Quran\", serif"
   },
   {
-    "left": 106,
-    "right": 958.1036376953125,
-    "bottom": 1036,
+    "left": 104,
+    "right": 956.1036376953125,
+    "bottom": 433,
     "direction": "ltr",
     "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif",
     "headingGap": 31
   },
   {
-    "left": 107,
-    "right": 945.711669921875,
-    "bottom": 1108,
+    "left": 104,
+    "right": 942.711669921875,
+    "bottom": 505,
     "direction": "ltr",
     "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
   },
   {
-    "left": 105,
-    "right": 908.015625,
-    "bottom": 1180,
+    "left": 104,
+    "right": 907.015625,
+    "bottom": 577,
     "direction": "ltr",
     "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
   },
   {
-    "left": 105,
-    "right": 818.3516845703125,
-    "bottom": 1241,
+    "left": 104,
+    "right": 817.3516845703125,
+    "bottom": 638,
     "direction": "ltr",
     "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
   },
   {
-    "left": 106,
-    "right": 723.6957397460938,
-    "bottom": 1324,
+    "left": 104,
+    "right": 721.6957397460938,
+    "bottom": 721,
     "direction": "ltr",
     "font": "48px \"Noto Sans Arabic Variable\", system-ui, sans-serif"
   }

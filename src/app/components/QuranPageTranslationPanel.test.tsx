@@ -4,6 +4,31 @@ import { QuranPageTranslationPanel } from "./QuranPageTranslationPanel";
 import { __resetQuranTranslationsCacheForTesting } from "../content/quranTranslations";
 
 describe("QuranPageTranslationPanel", () => {
+  it("provides keyboard-native complete references without repeated location or source in study", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({ "1": "First source verse", "2": "Second source verse" }),
+    } as Response);
+    const select = vi.fn();
+    render(
+      <QuranPageTranslationPanel
+        study
+        pageNumber={1}
+        surahName="Al-Fatihah"
+        verses={[{ k: "1:1" }, { k: "1:2" }]}
+        language="en"
+        activeVerseKey="1:2"
+        onSelectVerse={select}
+      />,
+    );
+    const verse = await screen.findByRole("button", { name: "Select ayah 1:2" });
+    expect(verse).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(verse);
+    expect(select).toHaveBeenCalledExactlyOnceWith("1:2");
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    expect(screen.queryByText("Saheeh International")).not.toBeInTheDocument();
+    expect(screen.queryByText("Page 1")).not.toBeInTheDocument();
+  });
   beforeEach(() => {
     __resetQuranTranslationsCacheForTesting();
     vi.restoreAllMocks();

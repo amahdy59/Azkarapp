@@ -7,7 +7,7 @@ for (const config of [
   { language: "en", width: 1440, theme: "light", material: "solid", scale: "100%" },
   { language: "ar", width: 768, theme: "dark", material: "solid", scale: "100%" },
 ]) {
-  test(`@cross-browser sticky ${config.language} ${config.width} navigation stays single-line and protects content`, async ({
+  test(`@cross-browser sticky ${config.language} ${config.width} navigation keeps readable titles and protects content`, async ({
     page,
   }, info) => {
     await page.setViewportSize({ width: config.width, height: 900 });
@@ -32,7 +32,10 @@ for (const config of [
       await page.evaluate((scale) => {
         document.documentElement.style.fontSize = scale;
       }, config.scale);
-      const viewport = page.locator(".app-screen-surface").filter({ has: nav });
+      const framed = stage !== "lessons";
+      const viewport = framed
+        ? page.locator("[data-worship-scroll]")
+        : page.locator(".app-screen-surface").filter({ has: nav });
       await viewport.evaluate((el) => {
         el.scrollTop = 0;
       });
@@ -75,7 +78,7 @@ for (const config of [
       expect(Math.abs(metrics.left - metrics.parentLeft)).toBeLessThan(2);
       expect(Math.abs(metrics.right - metrics.parentRight)).toBeLessThan(2);
       expect(Math.abs(metrics.height - initialHeight)).toBeLessThan(1);
-      expect(metrics.height).toBeLessThan(65);
+      expect(metrics.height).toBeLessThan(config.scale === "200%" && stage === "lesson-W-00" ? 140 : 65);
       expect(metrics.overflow).toBe(false);
       expect(metrics.color).not.toMatch(/transparent|rgba\([^)]*,\s*0\)/);
       for (const b of metrics.buttons) {
@@ -84,10 +87,28 @@ for (const config of [
         expect(b.hit).toBe(true);
       }
       if (stage === "lesson-W-00") {
-        await expect(nav.locator(".worship-navigation-position > [aria-hidden=true]")).toHaveText("1 / 10");
-        await expect(nav.locator(".worship-navigation-position .sr-only")).toHaveText(
-          config.language === "ar" ? "الدرس 1 من 10" : "Lesson 1 of 10",
-        );
+        await expect(nav.locator(".worship-navigation-position")).toHaveCount(0);
+        const title = nav.locator(".worship-navigation-title-text");
+        const titleInk = await title.evaluate((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const text = range.getBoundingClientRect();
+          const box = el.closest("h1")!.getBoundingClientRect();
+          const nav = el.closest("nav")!.getBoundingClientRect();
+          return {
+            width: el.closest("h1")!.getBoundingClientRect().width,
+            text: { left: text.left, right: text.right, top: text.top, bottom: text.bottom },
+            box: { left: box.left, right: box.right },
+            nav: { top: nav.top, bottom: nav.bottom },
+            contained:
+              text.left >= box.left - 1 &&
+              text.right <= box.right + 1 &&
+              text.top >= nav.top &&
+              text.bottom <= nav.bottom,
+          };
+        });
+        expect(titleInk.width).toBeGreaterThan(140);
+        expect(titleInk.contained, JSON.stringify(titleInk)).toBe(true);
         await expect(page.locator(".curriculum-lesson-heading .curriculum-eyebrow")).toHaveCount(0);
         const mapSummary = page.locator(".curriculum-map-disclosure > summary");
         expect(await mapSummary.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
@@ -95,7 +116,10 @@ for (const config of [
           expect(
             await page.locator(".curriculum-map-disclosure").evaluate((el) => el.getBoundingClientRect().height),
           ).toBeLessThan(65);
-        const next = page.getByRole("button", { name: config.language === "ar" ? "التالي" : "Next", exact: true });
+        const next = page.getByRole("button", {
+          name: config.language === "ar" ? "الخطوة التالية" : "Next step",
+          exact: true,
+        });
         await next.focus();
         await page.keyboard.press("Enter");
         const heading = page.locator("#curriculum-step-heading");

@@ -11,6 +11,11 @@ import { BOOK_SOURCES, extractBook } from "./pack-learning-books.mjs";
 import { extractFullUmrahPack } from "./pack-umrah-source-edition.mjs";
 import { sourceReviewHtml } from "./render-umrah-source-review.mjs";
 import { paginateBookDocument } from "../docs/external-sources/book-presentation.mjs";
+import {
+  coalesceArticlePrintUnitsInDocument,
+  coalesceBookPresentationPagesInDocument,
+} from "./coalesce-print-passages.mjs";
+import { enhanceEditorialPdfDocument } from "./pdf-editorial-graphics.mjs";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
@@ -174,6 +179,11 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
   noteFonts.textContent = `@font-face{font-family:PublicationArabic;src:url(data:font/woff2;base64,${fonts.plex400}) format('woff2');font-weight:400}@font-face{font-family:PublicationArabic;src:url(data:font/woff2;base64,${fonts.plex600}) format('woff2');font-weight:600}`;
   document.head.append(noteFonts);
   document.body.classList.add("pdf-corrected-edition");
+  if (resource.id !== "dalil-al-mutamir-full") {
+    const baseStyle = document.createElement("style");
+    baseStyle.textContent = fs.readFileSync(path.join(root, "docs/external-sources/book-presentation.css"), "utf8");
+    document.head.append(baseStyle);
+  }
   const presentationStyle = document.createElement("style");
   presentationStyle.textContent = fs.readFileSync(
     path.join(root, "docs/external-sources/corrected-publication.css"),
@@ -246,7 +256,7 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
         aside.className = "source-note corrected-source-references";
         aside.setAttribute("data-corrected-unit", unit.id);
         aside.setAttribute("data-source-note", n.id);
-        aside.innerHTML = `<h3>${escape(n.title.ar)} · توثيق الطبعة الرقمية</h3><p>${escape(n.explanation.ar)}</p><p>${n.references.map((r) => `<a href="${escape(r.url)}">${escape(r.collection.ar)} <bdi dir="ltr">${escape(r.number)}</bdi></a>`).join("؛ ")}</p>`;
+        aside.innerHTML = `<p class="corrected-source-ref-title">${escape(n.title.ar)} · توثيق الطبعة الرقمية</p><p>${escape(n.explanation.ar)}</p><p>${n.references.map((r) => `<a href="${escape(r.url)}">${escape(r.collection.ar)} <bdi dir="ltr">${escape(r.number)}</bdi></a>`).join("؛ ")}</p>`;
         if (cards.length) {
           const tail = insertionTails.get(target) ?? target;
           tail.after(aside);
@@ -265,6 +275,7 @@ export async function correctedArabicDocument(resource, theme = "light", overrid
       }
     }
   }
+  enhanceEditorialPdfDocument(document, { resourceId: resource.id, theme });
   for (const script of document.querySelectorAll("script")) script.remove();
   return {
     html: document.documentElement.outerHTML,
@@ -333,22 +344,16 @@ export async function buildCorrectedArabicPdfs() {
           coverLegibility.push({ theme, ...cover });
         }
         if (resource.id !== "dalil-al-mutamir-full") {
-          // Recombine existing continuations before pagination so longer corrected readings flow naturally.
-          await page.evaluate(() => {
-            const groups = new Map();
-            for (const p of document.querySelectorAll(".page")) {
-              const id = p.dataset.sourcePage;
-              if (!groups.has(id)) groups.set(id, p);
-              else {
-                groups
-                  .get(id)
-                  .querySelector(".book-flow")
-                  .append(...p.querySelector(".book-flow").childNodes);
-                p.remove();
-              }
-            }
-          });
+          // Recombine same-source-page parts AND unite split hadiths/duas/verses
+          // across source-page seams before paginating onto A5 print sheets.
+          await page.evaluate(coalesceBookPresentationPagesInDocument);
           await page.evaluate(paginateBookDocument);
+        } else {
+          await page.addStyleTag({
+            content:
+              "@media print{article.source-unit,main>article{break-before:auto;break-after:auto;border:0;margin-block:0 3mm;padding:0}article#p-1,.review-head{break-after:page}.source-unit>header,h2,h3{break-after:avoid}.source-recitation,.source-correction,.source-footnote,.source-description,.source-labels,figure,p,blockquote,ul,ol,li{break-inside:avoid;page-break-inside:avoid}.print-continued-unit{break-before:auto!important}}",
+          });
+          await page.evaluate(coalesceArticlePrintUnitsInDocument);
         }
         const geometry = await page.evaluate(() =>
           [...document.querySelectorAll(".page")]
@@ -364,6 +369,12 @@ export async function buildCorrectedArabicPdfs() {
             .map((p) => p.dataset.sourcePage),
         );
         if (geometry.length) throw Error(`PDF reading overlaps footer: ${resource.id} ${geometry}`);
+        const isFullUmrah = resource.id === "dalil-al-mutamir-full";
+        const chromeColors = {
+          light: { ink: "#5d5549", accent: "#7a5818", line: "rgba(122,88,24,0.22)" },
+          dark: { ink: "#c2b9aa", accent: "#dfc176", line: "rgba(223,193,118,0.22)" },
+          navy: { ink: "#b8c5db", accent: "#e8ce8a", line: "rgba(232,206,138,0.24)" },
+        }[theme];
         await page.pdf({
           path: pdfFile,
           format: "A5",
@@ -371,7 +382,14 @@ export async function buildCorrectedArabicPdfs() {
           preferCSSPageSize: true,
           tagged: true,
           outline: true,
-          ...(resource.id === "dalil-al-mutamir-full" ? {} : { margin: { top: 0, right: 0, bottom: 0, left: 0 } }),
+          ...(isFullUmrah
+            ? {
+                margin: { top: "14mm", right: "12.5mm", bottom: "13.5mm", left: "12.5mm" },
+                displayHeaderFooter: true,
+                headerTemplate: `<div style="width:100%;margin:0 12.5mm;padding:0 0 1.4mm;border-bottom:0.5px solid ${chromeColors.line};display:flex;justify-content:space-between;align-items:baseline;direction:rtl;font:500 7.2pt 'IBM Plex Arabic',sans-serif;color:${chromeColors.ink}"><span>دليل المعتمر — النص الكامل المحقّق</span><span style="color:${chromeColors.accent}">طبعة رقمية موثّقة</span></div>`,
+                footerTemplate: `<div style="width:100%;margin:0 12.5mm;padding:1.4mm 0 0;border-top:0.5px solid ${chromeColors.line};display:flex;justify-content:space-between;align-items:baseline;direction:rtl;font:600 8pt 'IBM Plex Arabic',sans-serif;color:${chromeColors.ink}"><span>دليل المعتمر</span><span style="color:${chromeColors.accent};font-variant-numeric:tabular-nums"><span class="pageNumber"></span> / <span class="totalPages"></span></span><span>النص الكامل</span></div>`,
+              }
+            : { margin: { top: 0, right: 0, bottom: 0, left: 0 } }),
         });
         execFileSync(process.env.BOOK_PYTHON || "python", [
           path.join(root, "docs/external-sources/finalize-book-pdf.py"),
@@ -410,10 +428,19 @@ export async function buildCorrectedArabicPdfs() {
     "src/app/learning/readingCorrections.json",
     "src/app/learning/editorialData.runtime.bin",
     "scripts/build-corrected-arabic-pdfs.mjs",
+    "scripts/coalesce-print-passages.mjs",
     "src/app/learning/readingCallouts.ts",
     "scripts/pack-learning-books.mjs",
     "scripts/pack-umrah-source-edition.mjs",
+    "docs/external-sources/book-presentation.css",
+    "docs/external-sources/book-presentation.mjs",
     "docs/external-sources/corrected-publication.css",
+    "scripts/pdf-editorial-graphics.mjs",
+    "docs/external-sources/editorial-art/prompts.json",
+    "docs/external-sources/editorial-art/dawn-courtyard.webp",
+    "docs/external-sources/editorial-art/twilight-lantern.webp",
+    "docs/external-sources/editorial-art/calm-courtyard-alcove.webp",
+    "docs/external-sources/editorial-art/sanctuary-archway.webp",
     "docs/external-sources/fonts_base64.json",
     "docs/external-sources/assets/font-unicode-map.json",
   ])

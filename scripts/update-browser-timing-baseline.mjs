@@ -3,12 +3,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { summarizeBrowserTimings } from "./report-browser-timings.mjs";
 import { BROWSER_PARTITIONS } from "./browser-partitions.mjs";
+import { verifyBrowserShards } from "./verify-browser-shards.mjs";
 
 /** Scheduling data only. Never use timings to remove tests or accept a release. */
-export function buildBrowserTimingBaseline(reports, { commit, run }) {
+export function buildBrowserTimingBaseline(reports, { commit, run, inventory }) {
   if (!/^[a-f0-9]{40}$/.test(commit) || !Number.isSafeInteger(run) || run <= 0)
     throw new Error("Supply the successful exact commit and numeric Quality run id.");
-  if (reports.length !== BROWSER_PARTITIONS.length) throw new Error("Supply every required browser shard report.");
+  // A merged successful historical run may use a different shard count. Its
+  // original full inventory must still prove every identity exactly once.
+  if (inventory) verifyBrowserShards(inventory, reports);
+  else if (reports.length !== BROWSER_PARTITIONS.length) throw new Error("Supply every required browser shard report.");
   const files = new Map();
   const projects = new Set();
   let tests = 0;
@@ -56,9 +60,13 @@ export function buildBrowserTimingBaseline(reports, { commit, run }) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const [commit, run, ...filenames] = process.argv.slice(2);
+    const args = process.argv.slice(2);
+    const merged = args[0] === "--merged";
+    if (merged) args.shift();
+    const [commit, run, ...filenames] = args;
+    const inventory = merged ? JSON.parse(await readFile(filenames.shift(), "utf8")) : undefined;
     const reports = await Promise.all(filenames.map(async (filename) => JSON.parse(await readFile(filename, "utf8"))));
-    const baseline = buildBrowserTimingBaseline(reports, { commit, run: Number(run) });
+    const baseline = buildBrowserTimingBaseline(reports, { commit, run: Number(run), inventory });
     await writeFile("scripts/browser-timing-baseline.json", JSON.stringify(baseline, null, 2) + "\n");
     console.log(`Refreshed scheduling timings for ${baseline.tests} tests from Quality ${baseline.run}.`);
   } catch (error) {

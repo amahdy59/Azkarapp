@@ -7,8 +7,9 @@ for (const scenario of [
   { width: 320, height: 844, scale: 2, language: "ar", theme: "light" },
   { width: 834, height: 1112, scale: 1, language: "en", theme: "midnight" },
   { width: 1440, height: 900, scale: 1, language: "en", theme: "light" },
+  { width: 1440, height: 900, scale: 1, language: "ar", theme: "midnight" },
 ] as const) {
-  test(`continuous Quran zoom has one header and returns at 100% ${scenario.width}/${scenario.scale} @cross-browser`, async ({
+  test(`scrollable Quran zoom has one size header and returns at 100% ${scenario.width}/${scenario.scale}/${scenario.language} @cross-browser`, async ({
     page,
   }, info) => {
     await page.setViewportSize(scenario);
@@ -21,6 +22,7 @@ for (const scenario of [
             language: scenario.language,
             themeMode: scenario.theme,
             mushafTheme: scenario.theme,
+            appMaterial: scenario.theme === "midnight" ? "glass" : "solid",
             reduceMotion: true,
             mushafLayout: "single",
           },
@@ -49,19 +51,78 @@ for (const scenario of [
     await expect(header).toHaveCount(1);
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.locator(".mushaf-control-band--top")).toHaveCount(0);
-    await expect(page.getByTestId("enlarged-reading-toolbar")).toHaveCount(0);
-    await expect(page.locator(".quran-portion-navigation")).toHaveCount(0);
-    await expect(page.locator(".mushaf-control-band--bottom button")).toHaveCount(1);
+    await expect(page.getByTestId("enlarged-size-trigger")).toHaveCount(0);
+    await expect(header.locator(".quran-portion-navigation")).toHaveCount(0);
+    await expect(page.getByTestId("quran-zoom-location")).toContainText(
+      t(scenario.language, "mushaf.juzLabel", { juz: scenario.language === "ar" ? "٣" : "3" }),
+    );
+    await expect(page.locator(".mushaf-control-band--bottom")).toHaveCount(0);
+    await expect(region.locator("footer")).toHaveCount(0);
     await expect(trigger).toHaveCount(0);
     await page.evaluate((scale) => {
-      document.documentElement.style.fontSize = `${scale * 100}%`;
+      document.documentElement.style.fontSize = scale * 100 + "%";
     }, scenario.scale);
+    const rowBounds = await header.evaluate((node) => {
+      const identity = node.querySelector(".quran-zoom-identity")!.getBoundingClientRect();
+      const location = node.querySelector(".quran-zoom-location")!.getBoundingClientRect();
+      const actions = node.querySelector(".quran-zoom-actions")!.getBoundingClientRect();
+      const icon = node.querySelector(".quran-zoom-actions .mushaf-furniture-pill > svg")!.getBoundingClientRect();
+      return {
+        firstRowTop: identity.top,
+        locationTop: location.top,
+        locationBottom: location.bottom,
+        firstRowBottom: Math.max(identity.bottom, location.bottom),
+        secondRowTop: actions.top,
+        identityCenter: identity.top + identity.height / 2,
+        actionsCenter: actions.top + actions.height / 2,
+        iconWidth: icon.width,
+      };
+    });
+    expect(rowBounds.locationTop).toBeLessThan(rowBounds.firstRowBottom);
+    expect(rowBounds.locationBottom).toBeGreaterThan(rowBounds.firstRowTop);
+    if (scenario.width < 600) {
+      expect(rowBounds.secondRowTop).toBeGreaterThanOrEqual(rowBounds.firstRowBottom);
+    } else {
+      expect(Math.abs(rowBounds.actionsCenter - rowBounds.identityCenter)).toBeLessThanOrEqual(2);
+    }
+    expect(rowBounds.iconWidth).toBeLessThanOrEqual(18);
+    await expect(text).toHaveAttribute("data-layout-ready", "true");
     expect(
       await text
         .locator("[data-zoom-word]")
         .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-zoom-word"))),
     ).toEqual(expected);
-    for (const control of await header.getByRole("button").all()) {
+    expect(
+      await region.evaluate(
+        (node) => node.scrollHeight > node.clientHeight && node.scrollWidth <= node.clientWidth + 1,
+      ),
+    ).toBe(true);
+    expect(
+      await text.evaluate((node) => {
+        const view = node.parentElement!.getBoundingClientRect();
+        return [...node.querySelectorAll("[data-zoom-word]")].every((word) => {
+          const r = word.getBoundingClientRect();
+          return r.left >= view.left - 1 && r.right <= view.right + 1;
+        });
+      }),
+    ).toBe(true);
+    const pageTurns = page.locator(".mushaf-zoom-page-turns");
+    const turnsBefore = await pageTurns.boundingBox();
+    if (scenario.width < 600) {
+      await expect(pageTurns).toBeHidden();
+      const textWidth = (await text.boundingBox())!.width;
+      expect(textWidth).toBeGreaterThan(scenario.width - 40);
+    }
+    await region.press("End");
+    await expect.poll(() => region.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    await expect
+      .poll(() => region.evaluate((node) => node.scrollHeight - node.scrollTop - node.clientHeight))
+      .toBeLessThanOrEqual(2);
+    expect(await pageTurns.boundingBox()).toEqual(turnsBefore);
+    await page.screenshot({ path: info.outputPath("zoom-page-end-" + scenario.width + ".png") });
+    await region.press("Home");
+    await expect.poll(() => region.evaluate((node) => node.scrollTop)).toBe(0);
+    for (const control of await header.getByRole("button").filter({ visible: true }).all()) {
       const box = (await control.boundingBox())!;
       expect(Number(box.width.toFixed(3))).toBeGreaterThanOrEqual(44);
       expect(Number(box.height.toFixed(3))).toBeGreaterThanOrEqual(44);
@@ -77,54 +138,48 @@ for (const scenario of [
     const frame = (await region.boundingBox())!;
     expect(frame.y).toBeGreaterThanOrEqual(area.y - 1);
     expect(frame.y + frame.height).toBeLessThanOrEqual(area.y + area.height + 1);
-    const geometry = await region.evaluate((node) => {
-      node.scrollTop = node.scrollHeight;
-      const bounds = node.getBoundingClientRect();
-      const words = [...node.querySelectorAll("[data-zoom-word]")];
-      const last = words.at(-1)!.getBoundingClientRect();
-      return {
-        overflow: node.scrollWidth - node.clientWidth,
-        scrolls: node.scrollHeight > node.clientHeight,
-        lastReachable: last.bottom <= bounds.bottom && last.top >= bounds.top,
-        ink: words.every((word) => {
-          const box = word.getBoundingClientRect();
-          return box.left >= bounds.left && box.right <= bounds.right;
-        }),
-      };
-    });
-    expect(geometry).toEqual({ overflow: 0, scrolls: true, lastReachable: true, ink: true });
-    await region.evaluate((node) => {
-      node.scrollTop = node.scrollHeight / 3;
-    });
-    const visibleWord = () =>
-      region.evaluate((node) => {
-        const top = node.getBoundingClientRect().top;
-        return [...node.querySelectorAll("[data-zoom-word]")]
-          .find((word) => word.getBoundingClientRect().bottom > top + 8)
-          ?.getAttribute("data-zoom-word");
-      });
+    const visibleWord = () => text.locator("[data-zoom-word]").first().getAttribute("data-zoom-word");
     const anchor = await visibleWord();
     await header.getByRole("button", { name: t(scenario.language, "quranZoom.larger"), exact: true }).click();
-    // Reflow may put earlier words on the same line; the anchored passage
-    // must remain visible within the first line, rather than jumping away.
-    await expect
-      .poll(() =>
-        region.evaluate((node, id) => {
-          const word = [...node.querySelectorAll<HTMLElement>("[data-zoom-word]")].find(
-            (word) => word.dataset.zoomWord === id,
-          )!;
-          const box = word.getBoundingClientRect(),
-            frame = node.getBoundingClientRect();
-          return (
-            box.top >= frame.top - 1 &&
-            box.bottom <= frame.top + parseFloat(getComputedStyle(word.parentElement!.parentElement!).lineHeight) + 16
-          );
-        }, anchor),
-      )
-      .toBe(true);
+    await expect(text).toHaveAttribute("data-layout-ready", "true");
+    await expect(text.locator(`[data-zoom-word="${anchor}"]`)).toBeVisible();
     await expect(page).toHaveURL(/quran\/42$/);
     expect((await new AxeBuilder({ page }).include(".mushaf-reader-viewer").analyze()).violations).toEqual([]);
     await page.screenshot({ path: info.outputPath(`header-zoom-${scenario.width}.png`) });
+    if (scenario.width < 600) await expect(page.getByTestId("mushaf-zoom-fullscreen")).toBeHidden();
+    else await expect(page.getByTestId("mushaf-zoom-fullscreen")).toBeVisible();
+    await expect(header.getByTestId("mushaf-rail-listen")).toBeVisible();
+    if (!(await page.getByTestId("mushaf-zoom-tools-panel").isVisible())) {
+      await page.getByTestId("mushaf-zoom-tools").click();
+    }
+    const tools = page.getByTestId("mushaf-zoom-tools-panel");
+    const presets = tools.getByRole("group", { name: t(scenario.language, "quranZoom.size"), exact: true });
+    await expect(presets.getByRole("button")).toHaveCount(6);
+    await expect(tools).toHaveAttribute("data-dropdown-surface", "");
+    await expect(tools).toHaveCSS("opacity", "1");
+    await expect(tools.getByTestId("mushaf-study-trigger")).toHaveCount(0);
+    await expect(tools.getByTestId("mushaf-difficult-words-switch")).toHaveCount(0);
+    await expect(tools.getByTestId("mushaf-rail-page-bookmark")).toBeVisible();
+    expect(
+      await tools.evaluate((node) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext("2d")!;
+        context.fillStyle = getComputedStyle(node).backgroundColor;
+        context.fillRect(0, 0, 1, 1);
+        return context.getImageData(0, 0, 1, 1).data[3];
+      }),
+    ).toBe(255);
+    const toolsBox = (await tools.boundingBox())!;
+    expect(toolsBox.x).toBeGreaterThanOrEqual(0);
+    expect(toolsBox.x + toolsBox.width).toBeLessThanOrEqual(scenario.width + 1);
+    expect(toolsBox.y + toolsBox.height).toBeLessThanOrEqual(scenario.height + 1);
+    await page.screenshot({ path: info.outputPath(`zoom-tools-${scenario.width}.png`) });
+    await tools.focus();
+    await page.keyboard.press("Escape");
+    await expect(tools).toBeHidden();
+    await expect(region).toBeVisible();
+    await expect(page.getByTestId("mushaf-zoom-tools")).toBeFocused();
     // Page view is the same reset as reducing to 100%.
     await header.getByRole("button", { name: t(scenario.language, "quranZoom.pageView") }).click();
     await expect(region).toHaveCount(0);
@@ -138,6 +193,89 @@ for (const scenario of [
     await expect(trigger).toBeFocused();
     await expect(paper).toHaveAttribute("data-magnified", "false");
     expect(await paper.locator("[data-mushaf-line-content]").allTextContents()).toEqual(original);
+    await trigger.click();
+    if (!(await page.getByTestId("mushaf-zoom-tools-panel").isVisible())) {
+      await page.getByTestId("mushaf-zoom-tools").click();
+    }
+    await region.evaluate((node) => {
+      node.scrollTop = 180;
+    });
+    const scrollBefore = await region.evaluate((node) => node.scrollTop);
+    await page.getByTestId("mushaf-zoom-tools-panel").getByTestId("mushaf-rail-page-bookmark").click();
+    await expect(region).toBeVisible();
+    await expect.poll(() => region.evaluate((node) => node.scrollTop)).toBe(scrollBefore);
+    if (!(await page.getByTestId("mushaf-zoom-tools-panel").isVisible())) {
+      await page.getByTestId("mushaf-zoom-tools").click();
+    }
+    await page.getByTestId("mushaf-zoom-tools-panel").getByTestId("mushaf-settings-trigger").click();
+    await expect(region).toHaveCount(1);
+    const appearance = page.getByTestId("mushaf-settings-sheet");
+    await expect(appearance).toBeVisible();
+    await expect(appearance.getByRole("tab")).toHaveCount(1);
+    const scaleBefore = await header.locator("output").innerText();
+    await appearance.getByTestId("mushaf-theme-option-dark").click();
+    await page.keyboard.press("Escape");
+    await expect(appearance).toBeHidden();
+    await expect(region).toBeVisible();
+    await expect(header.locator("output")).toHaveText(scaleBefore);
+    await expect.poll(() => region.evaluate((node) => node.scrollTop)).toBe(scrollBefore);
+  });
+}
+
+for (const language of ["ar", "en"] as const) {
+  test(`surah enlargement retains fullscreen, bookmark and reading options ${language} @cross-browser`, async ({
+    page,
+    browserName,
+  }, info) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.addInitScript((language) => {
+      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+      localStorage.setItem(
+        "azkarapp.state.v1",
+        JSON.stringify({
+          settings: {
+            language,
+            themeMode: "midnight",
+            mushafTheme: "midnight",
+            appMaterial: "glass",
+            reduceMotion: true,
+          },
+          profile: { isGuest: true },
+        }),
+      );
+    }, language);
+    await page.goto("/#/azkar/friday-kahf/1");
+    await page.getByTestId("reader-mushaf-button").click();
+    await page.getByRole("button", { name: t(language, "quranZoom.open"), exact: true }).click();
+    const region = page.getByTestId("quran-enlarged-reading");
+    await expect(region).toBeVisible();
+    const fullscreen = page.getByTestId("mushaf-zoom-fullscreen");
+    await expect(fullscreen).toBeVisible();
+    if (browserName === "chromium") {
+      await fullscreen.click();
+      await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+      await expect(fullscreen).toHaveAccessibleName(t(language, "mushaf.exitFullscreen"));
+      await fullscreen.click();
+      await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
+      await expect(region).toBeVisible();
+    }
+    await page.screenshot({ path: info.outputPath(`surah-enlarged-${language}.png`) });
+    if (!(await page.getByTestId("mushaf-zoom-tools-panel").isVisible())) {
+      await page.getByTestId("mushaf-zoom-tools").click();
+    }
+    const tools = page.getByTestId("mushaf-zoom-tools-panel");
+    const bookmark = tools.getByTestId("mushaf-rail-page-bookmark");
+    await expect(bookmark).toBeVisible();
+    const wasMarked = await bookmark.getAttribute("aria-checked");
+    await bookmark.click();
+    await expect(region).toBeVisible();
+    if (!(await page.getByTestId("mushaf-zoom-tools-panel").isVisible())) {
+      await page.getByTestId("mushaf-zoom-tools").click();
+    }
+    await expect(bookmark).toHaveAttribute("aria-checked", wasMarked === "true" ? "false" : "true");
+    await tools.getByTestId("mushaf-settings-trigger").click();
+    await expect(region).toBeVisible();
+    await expect(page.getByTestId("mushaf-settings-sheet")).toBeVisible();
   });
 }
 

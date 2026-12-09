@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronDown } from "./icons";
 import { Button } from "./ui/button";
 import { curriculumT } from "../i18n/worshipCurriculum";
 import { worshipT } from "../i18n/worship";
@@ -10,10 +11,13 @@ export function WorshipLessonPractice({ lesson, language }: { lesson: WorshipLes
   const [revealed, setRevealed] = useState(false);
   return (
     <details className="curriculum-panel curriculum-optional curriculum-practice-disclosure">
-      <summary>{curriculumT(language, "practice")}</summary>
+      <summary>
+        {curriculumT(language, "practice")}
+        <ChevronDown className="curriculum-disclosure" aria-hidden="true" />
+      </summary>
       <div className="curriculum-practice curriculum-optional-body">
         <p className="text-sm text-muted-foreground">{curriculumT(language, "practiceHint")}</p>
-        <p>{lesson.practice.question[language]}</p>
+        <p className="curriculum-practice-question">{lesson.practice.question[language]}</p>
         <Button
           variant="outline"
           aria-expanded={revealed}
@@ -22,7 +26,7 @@ export function WorshipLessonPractice({ lesson, language }: { lesson: WorshipLes
         >
           {curriculumT(language, revealed ? "hideAnswer" : "showAnswer")}
         </Button>
-        <div id="curriculum-practice-answer" hidden={!revealed}>
+        <div id="curriculum-practice-answer" className="curriculum-practice-answer" hidden={!revealed}>
           <p className="font-semibold">{curriculumT(language, "answer")}</p>
           <p>{lesson.practice.answer[language]}</p>
         </div>

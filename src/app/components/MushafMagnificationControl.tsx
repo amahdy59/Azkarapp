@@ -6,18 +6,29 @@ export function MushafMagnificationControl({
   language,
   value,
   onChange,
+  reading = false,
 }: {
   language: AppLanguage;
   value: number;
   onChange: (value: number) => void;
+  reading?: boolean;
 }) {
   const controlId = useId();
   const hintId = useId();
   return (
-    <section className="flex flex-col gap-2.5">
-      <label htmlFor={controlId} className="text-sm font-semibold">
-        {t(language, "mushaf.magnification")}
-      </label>
+    <section className="mushaf-size-control flex flex-col gap-1">
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={controlId} className="text-sm font-semibold">
+          {t(language, reading ? "quranZoom.size" : "mushaf.magnification")}
+        </label>
+        <button
+          type="button"
+          onClick={() => onChange(100)}
+          className="min-h-11 rounded-lg px-3 text-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+        >
+          {t(language, "mushaf.magnificationReset")}
+        </button>
+      </div>
       <div className="flex items-center gap-3">
         <input
           id={controlId}
@@ -35,15 +46,8 @@ export function MushafMagnificationControl({
           {formatNumerals(value, language)}%
         </output>
       </div>
-      <button
-        type="button"
-        onClick={() => onChange(100)}
-        className="min-h-11 rounded-lg border border-border px-3 text-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-      >
-        {t(language, "mushaf.magnificationReset")}
-      </button>
-      <p id={hintId} className="text-xs text-muted-foreground">
-        {t(language, "mushaf.magnificationHint")}
+      <p id={hintId} className="sr-only">
+        {t(language, reading ? "quranZoom.hint" : "mushaf.magnificationHint")}
       </p>
     </section>
   );

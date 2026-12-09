@@ -16,7 +16,7 @@ function sourceFiles(directory: string): string[] {
 }
 
 describe("icon design-system contract", () => {
-  it("routes product icons through the Untitled UI adapter", () => {
+  it("routes product icons through the approved central adapters", () => {
     const violations = sourceFiles(appRoot)
       .filter((path) => !path.endsWith(".test.ts") && !path.endsWith(".test.tsx"))
       .flatMap((path) => {
@@ -24,8 +24,11 @@ describe("icon design-system contract", () => {
         const file = relative(process.cwd(), path);
         const problems: string[] = [];
 
-        if (/from\s+["'](?:lucide-react|@mui\/icons-material)/.test(source)) {
-          problems.push(`${file}: non-Untitled icon-library import`);
+        if (
+          /from\s+["']@mui\/icons-material/.test(source) ||
+          (/from\s+["']lucide-react/.test(source) && path !== join(appRoot, "components", "mushafToolbarIcons.tsx"))
+        ) {
+          problems.push(`${file}: bypasses an approved icon adapter`);
         }
 
         if (path !== join(appRoot, "components", "icons.ts") && source.includes("@untitledui/icons")) {

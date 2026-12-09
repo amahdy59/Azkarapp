@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "../../test/reminderFixtures";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FirstUseSetup } from "./FirstUseSetup";
@@ -22,6 +23,7 @@ function setup(permission: NotificationPermission = "default", props = {}) {
       reminders={recommendedReminders(DEFAULT_APP_STATE.settings.reminders)}
       location={DEFAULT_APP_STATE.settings.location}
       onClose={onClose}
+      onRemindersChange={vi.fn()}
       onLocationChange={onLocationChange}
       {...props}
     />,
@@ -30,6 +32,16 @@ function setup(permission: NotificationPermission = "default", props = {}) {
 }
 
 describe("notification-first optional setup", () => {
+  it("lets a new reader turn off the pre-Fajr reminder before permission", () => {
+    const onRemindersChange = vi.fn();
+    const { requestPermission } = setup("default", { onRemindersChange });
+    const choice = screen.getByRole("checkbox", { name: /Dua before Fajr/ });
+    expect(choice).toBeChecked();
+    fireEvent.click(choice);
+    expect(onRemindersChange).toHaveBeenCalledWith(expect.objectContaining({ beforeFajrDua: { enabled: false } }));
+    expect(requestPermission).not.toHaveBeenCalled();
+  });
+
   it("requests only after a gesture, keeps details collapsed and permits reading after refusal", async () => {
     const { requestPermission, onClose } = setup();
     expect(requestPermission).not.toHaveBeenCalled();
@@ -37,7 +49,7 @@ describe("notification-first optional setup", () => {
     expect(screen.getByTestId("first-use-reminders")).not.toHaveAttribute("open");
     fireEvent.click(screen.getByText("View selected reminders"));
     expect(screen.getByText("Morning adhkar", { exact: false })).toBeVisible();
-    expect(screen.queryByText("Dua before Fajr")).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /Dua before Fajr/ })).toBeChecked();
     expect(screen.getByRole("link", { name: "Change reminder choices" })).toHaveAttribute(
       "href",
       "#/settings/notifications",
@@ -140,14 +152,14 @@ describe("notification-first optional setup", () => {
   });
 
   it("does not request location for device-clock routines alone", () => {
-    const reminders = { ...DEFAULT_APP_STATE.settings.reminders, morning: { enabled: true, time: "08:00" } };
+    const reminders = { ...REMINDERS_OFF, morning: { enabled: true, time: "08:00" } };
     const { onClose } = setup("granted", { needsLocation: true, reminders });
     expect(onClose).toHaveBeenCalledOnce();
     expect(screen.queryByRole("button", { name: "Use my location" })).not.toBeInTheDocument();
   });
 
   it("does not ask for notifications with no selected reminders", () => {
-    const { requestPermission } = setup("default", { reminders: DEFAULT_APP_STATE.settings.reminders });
+    const { requestPermission } = setup("default", { reminders: REMINDERS_OFF });
     expect(screen.queryByRole("button", { name: "Enable notifications" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByText("View selected reminders"));
     expect(screen.getByText(/No reminders are selected/)).toBeVisible();

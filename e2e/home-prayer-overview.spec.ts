@@ -86,48 +86,101 @@ async function openHome(page: Page, language: "ar" | "en", material: string, lar
 
 async function assertSummary(page: Page, singleLine = false) {
   const summary = page.getByTestId("home-prayer-interval");
+  const disclosure = page.getByTestId("home-prayer-disclosure");
+  await disclosure.hover();
+  await expect(disclosure).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await page.mouse.move(0, 0);
+  const corner = await summary.evaluate((node) => {
+    const card = node.getBoundingClientRect();
+    const button = node.querySelector<HTMLElement>(".home-prayer-disclosure")!;
+    const control = button.getBoundingClientRect();
+    const content = node.querySelector(".home-prayer-summary-context")!.getBoundingClientRect();
+    const qibla = node.querySelector(".home-qibla-control[data-inline]");
+    const dial = qibla?.querySelector(".home-qibla-glyph")?.getBoundingClientRect();
+    const target = qibla?.closest(".home-qibla-slot")?.getBoundingClientRect();
+    const elements = [...node.querySelectorAll("[data-summary-cell], .home-qibla-glyph, .home-location-caption")];
+    const positions = () =>
+      elements.map((element) => {
+        const rect = element.getBoundingClientRect();
+        return [rect.x, rect.y, rect.width, rect.height];
+      });
+    const withChevron = positions();
+    button.style.display = "none";
+    const withoutChevron = positions();
+    button.style.removeProperty("display");
+    const style = getComputedStyle(node);
+    return {
+      bottom: card.bottom - control.bottom,
+      side:
+        node.hasAttribute("data-mobile-compact") === (getComputedStyle(node).direction === "rtl")
+          ? card.right - control.right
+          : control.left - card.left,
+      width: control.width,
+      height: control.height,
+      symmetry: Math.abs(content.left - card.left - (card.right - content.right)),
+      affectsLayout: JSON.stringify(withChevron) !== JSON.stringify(withoutChevron),
+      verticalPadding: Math.abs(parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)),
+      hit:
+        document
+          .elementFromPoint(control.left + control.width / 2, control.top + control.height / 2)
+          ?.closest("button") === button,
+      qiblaCenter:
+        dial && target
+          ? [
+              Math.abs(dial.left + dial.width / 2 - target.left - target.width / 2),
+              Math.abs(dial.top + dial.height / 2 - target.top - target.height / 2),
+            ]
+          : [],
+    };
+  });
+  expect(corner.bottom).toBeCloseTo(1, 0);
+  expect(corner.side).toBeCloseTo(1, 0);
+  expect(corner.width).toBeGreaterThanOrEqual(44);
+  expect(corner.height).toBeGreaterThanOrEqual(44);
+  expect(corner.symmetry).toBeLessThanOrEqual(1);
+  expect(corner.affectsLayout).toBe(false);
+  expect(corner.verticalPadding).toBeLessThanOrEqual(1);
+  expect(corner.hit).toBe(true);
+  for (const offset of corner.qiblaCenter) expect(offset).toBeLessThanOrEqual(1);
   const geometry = await summary.evaluate((node) => {
-    const side = getComputedStyle(node).direction === "rtl" ? "right" : "left";
-    const groups = [...node.querySelectorAll<HTMLElement>("[data-prayer-summary-state]")];
+    const groups = [...node.querySelectorAll<HTMLElement>("[data-summary-cell]")];
     return groups.map((group) => {
-      const label = group.querySelector(".home-prayer-summary-label")!.getBoundingClientRect();
-      const name = group.querySelector(".home-prayer-summary-name")!.getBoundingClientRect();
       const cell = group.getBoundingClientRect();
-      const value = group.querySelector(".home-prayer-summary-value")!;
-      const countdown = group.querySelector("#home-prayer-countdown")?.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(value);
       return {
-        labelTop: label.top,
-        nameTop: name.top,
-        ordered: side === "right" ? label.left >= name.right - 1 : name.left >= label.right - 1,
-        labelCenter: label.top + label.height / 2,
-        nameCenter: name.top + name.height / 2,
-        countdownOnNameRow: !countdown || countdown.top < name.top + name.height / 2,
-        inkFits: [...range.getClientRects()]
-          .filter((r) => r.width > 0)
-          .every((r) => r.left >= cell.left - 1 && r.right <= cell.right + 1),
+        center: cell.top + cell.height / 2,
+        ink: [...group.querySelectorAll("strong, bdi, .home-prayer-summary-label")].map((text) => {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return {
+            text: text.textContent,
+            cell: { left: cell.left, right: cell.right },
+            rects: [...range.getClientRects()].map((r) => ({ left: r.left, right: r.right })),
+          };
+        }),
+        inkFits: [...group.querySelectorAll("strong, bdi, .home-prayer-summary-label")].every((text) => {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return [...range.getClientRects()]
+            .filter((r) => r.width > 0)
+            .every((r) => r.left >= cell.left - 1 && r.right <= cell.right + 1);
+        }),
       };
     });
   });
-  expect(geometry).toHaveLength(2);
+  const compact = (await summary.getAttribute("data-mobile-compact")) === "true";
+  expect(geometry).toHaveLength(compact ? 1 : 2);
+  if (compact) await expect(summary.locator(".home-prayer-identity")).toHaveCount(0);
   for (const item of geometry) {
     expect(item.inkFits, JSON.stringify(item)).toBe(true);
-    if (singleLine) {
-      expect(item.ordered, JSON.stringify(item)).toBe(true);
-      expect(Math.abs(item.nameCenter - item.labelCenter)).toBeLessThanOrEqual(4);
-      expect(item.countdownOnNameRow).toBe(true);
-    }
   }
-  if (singleLine) {
-    expect(geometry[0]!.labelTop).toBeCloseTo(geometry[1]!.labelTop, 0);
-    expect(geometry[0]!.nameTop).toBeCloseTo(geometry[1]!.nameTop, 0);
+  if (singleLine && !compact) {
+    expect(Math.abs(geometry[0]!.center - geometry[1]!.center)).toBeLessThanOrEqual(4);
   }
-  const shade = summary.locator(".home-prayer-interval-shade");
+  const shade = page.getByTestId("home-prayer-status").locator('[data-slot="progress-fill"]');
   const initial = await shade.getAttribute("style");
   for (const percent of [12, 85]) {
     await shade.evaluate(
-      (node, percent) => (node as HTMLElement).style.setProperty("--interval-elapsed", `${percent}%`),
+      (node, percent) => (node as HTMLElement).style.setProperty("--progress-ratio", String(percent / 100)),
       percent,
     );
     const positions = await summary
@@ -136,7 +189,7 @@ async function assertSummary(page: Page, singleLine = false) {
     const sidePositions = await summary
       .locator(".home-prayer-summary-name")
       .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().x));
-    // The shade is decorative; it cannot change label/name coordinates.
+    // Updating interval progress cannot change label/name coordinates.
     if (percent === 12) {
       await summary.evaluate(
         (node, positions) => node.setAttribute("data-test-label-positions", JSON.stringify(positions)),
@@ -157,7 +210,31 @@ async function assertLocationFooter(page: Page) {
   const change = group.locator(".home-location-change");
   await expect(page.getByTestId("home-header-content").getByTestId("home-location")).toHaveCount(0);
   await expect(group.getByRole("combobox")).toHaveCount(0);
-  await expect(group.locator("svg")).toHaveCount(3);
+  if (page.viewportSize()!.width < 600) {
+    await expect(page.getByTestId("home-prayer-interval").getByTestId("home-location")).toHaveCount(1);
+    await expect(group.getByRole("button")).toHaveCount(1);
+    await expect(group.locator("svg")).toHaveCount(1);
+    await expect(group.locator(".home-location-pin")).toBeVisible();
+    await expect(group.getByTestId("home-location-caption")).toBeVisible();
+    await expect(change).toHaveAccessibleName(/.+/);
+    const disclosure = page.getByTestId("home-prayer-disclosure");
+    await expect(disclosure.locator(".home-prayer-summary-label")).toBeHidden();
+    const arrow = await disclosure.locator(":scope > svg").boundingBox();
+    const digits = await page.locator("#home-prayer-countdown").boundingBox();
+    expect(arrow!.width).toBeGreaterThanOrEqual(16);
+    expect(
+      Math.max(arrow!.x, digits!.x) - Math.min(arrow!.x + arrow!.width, digits!.x + digits!.width),
+    ).toBeGreaterThanOrEqual(7);
+    const geometry = await change.evaluate((node) => {
+      const r = node.getBoundingClientRect();
+      return { width: r.width, height: r.height, overflow: node.scrollWidth - node.clientWidth };
+    });
+    expect(geometry.width).toBeGreaterThanOrEqual(44);
+    expect(geometry.height).toBeGreaterThanOrEqual(44);
+    expect(geometry.overflow).toBeLessThanOrEqual(1);
+    return change;
+  }
+  await expect(group.locator("svg")).toHaveCount(2);
   const geometry = await group.evaluate((node) => {
     const a = node.querySelector(".home-location-change")!.getBoundingClientRect();
     const b = node.querySelector("[data-home-location-refresh]")!.getBoundingClientRect();
@@ -169,6 +246,7 @@ async function assertLocationFooter(page: Page) {
       centers: Math.abs(a.y + a.height / 2 - b.y - b.height / 2),
       targetSizes: [a.width, a.height, b.width, b.height],
       below: footer.top - row.bottom,
+      above: footer.bottom <= row.top,
       compact: footer.width < row.width,
       overflow: node.scrollWidth - node.clientWidth,
     };
@@ -176,7 +254,8 @@ async function assertLocationFooter(page: Page) {
   expect(geometry.gap).toBeCloseTo(geometry.expectedGap, 0);
   expect(geometry.centers).toBeLessThanOrEqual(1);
   expect(geometry.targetSizes.every((size) => size >= 44)).toBe(true);
-  expect(geometry.below).toBeGreaterThanOrEqual(7);
+  if (page.viewportSize()!.width >= 600) expect(geometry.above).toBe(true);
+  else expect(geometry.below).toBeGreaterThanOrEqual(7);
   expect(geometry.overflow).toBeLessThanOrEqual(1);
   return change;
 }
@@ -197,7 +276,7 @@ for (const language of ["ar", "en"] as const) {
         await test.step(`inline summary at ${time}`, async () => {
           await page.clock.setFixedTime(new Date(`2026-11-24T${time}:00+02:00`));
           await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-          await expect(page.locator('[data-prayer-summary-state="current"] strong')).toHaveText(
+          await expect(page.locator('article[data-prayer-state="current"] h3')).toHaveText(
             t(language, `notifications.${prayer}`),
           );
           await assertSummary(page, width >= 390);
@@ -205,7 +284,7 @@ for (const language of ["ar", "en"] as const) {
       }
       await page.clock.setFixedTime(new Date("2026-11-27T12:30:00+02:00"));
       await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-      await expect(page.locator('[data-prayer-summary-state="current"] strong')).toHaveText(
+      await expect(page.locator('article[data-prayer-state="current"] h3')).toHaveText(
         t(language, "prayerTracking.jumuah"),
       );
       await assertSummary(page, width >= 390);
@@ -218,6 +297,32 @@ for (const language of ["ar", "en"] as const) {
     });
   }
 }
+
+test("Home corner disclosure preserves geometry and transparent hover @cross-browser", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 1000 });
+  await openHome(page, "ar", "glass");
+  for (const width of [390, 834, 1440, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    if (width === 320) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const summary = page.getByTestId("home-prayer-interval");
+    if (width < 600) await expect(summary).toHaveAttribute("data-mobile-compact", "true");
+    else await expect(summary).not.toHaveAttribute("data-mobile-compact", "true");
+    await page.evaluate(() => document.fonts.ready);
+    await assertSummary(page);
+    await assertLocationFooter(page);
+    await page.getByTestId("home-prayer-status").screenshot({
+      path: `output/playwright/home-disclosure-final/${info.project.name}-${width}.png`,
+    });
+    const disclosure = page.getByTestId("home-prayer-disclosure");
+    await disclosure.focus();
+    await page.keyboard.press("Enter");
+    await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+    await expect(disclosure).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(disclosure).toHaveAttribute("aria-expanded", "true");
+    await disclosure.evaluate((node) => (node as HTMLButtonElement).blur());
+  }
+});
 
 for (const language of ["ar", "en"] as const) {
   for (const width of [390, 834, 1440, 320]) {
@@ -305,21 +410,22 @@ for (const language of ["ar", "en"] as const) {
       await openHome(page, language, "glass", large, name);
       const group = page.getByTestId("home-location");
       await expect(group.getByTestId("home-location-caption")).toContainText(name);
+      await expect(group.locator(".home-location-change")).toHaveAccessibleName(new RegExp(name));
+      await expect(group.locator(".home-location-pin")).toBeVisible();
       await group.locator(".home-location-change").focus();
-      await group.locator("[data-home-location-refresh]").scrollIntoViewIfNeeded();
+      await group.locator(".home-location-change").scrollIntoViewIfNeeded();
       await assertLocationFooter(page);
       const geometry = await group.evaluate((node) => {
         const select = node.querySelector(".home-location-change")!;
-        const refresh = node.querySelector("[data-home-location-refresh]")!;
         const a = select.getBoundingClientRect();
-        const b = refresh.getBoundingClientRect();
         const caption = node.querySelector('[data-testid="home-location-caption"]')!;
-        const label = caption.getBoundingClientRect();
+        const captionVisible = caption.getClientRects().length > 0;
+        const label = (captionVisible ? caption : select.querySelector(".home-location-pin")!).getBoundingClientRect();
         const bounds = node.getBoundingClientRect();
         const insideChange =
           label.left >= a.left - 1 && label.right <= a.right + 1 && label.top >= a.top && label.bottom <= a.bottom;
         const text = caption.firstChild!;
-        const words = [...(text.textContent ?? "").matchAll(/\S+/g)];
+        const words = captionVisible ? [...(text.textContent ?? "").matchAll(/\S+/g)] : [];
         const wholeWords = words.every((word) => {
           const range = document.createRange();
           range.setStart(text, word.index!);
@@ -332,21 +438,22 @@ for (const language of ["ar", "en"] as const) {
         return {
           insideChange,
           wholeWords,
-          gap: Math.max(a.left, b.left) - Math.min(a.right, b.right),
-          overlapY: Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top),
+          width: a.width,
+          height: a.height,
           clipped:
             label.left < bounds.left - 1 ||
             label.right > bounds.right + 1 ||
             label.top < bounds.top - 1 ||
             label.bottom > bounds.bottom + 1,
           overflow: node.scrollWidth - node.clientWidth,
-          hit: document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest("button") === refresh,
+          hit: document.elementFromPoint(a.x + a.width / 2, a.y + a.height / 2)?.closest("button") === select,
         };
       });
-      expect(geometry.gap).toBeCloseTo(0, 0);
+      await expect(group.locator("[data-home-location-refresh]")).toHaveCount(0);
       expect(geometry.insideChange).toBe(true);
       expect(geometry.wholeWords, JSON.stringify(geometry)).toBe(true);
-      expect(geometry.overlapY).toBeGreaterThanOrEqual(44);
+      expect(geometry.width).toBeGreaterThanOrEqual(44);
+      expect(geometry.height).toBeGreaterThanOrEqual(44);
       expect(geometry.clipped, JSON.stringify(geometry)).toBe(false);
       expect(geometry.overflow).toBeLessThanOrEqual(1);
       expect(geometry.hit).toBe(true);
@@ -361,7 +468,8 @@ for (const language of ["ar", "en"] as const) {
 test("Home location uses the saved prayer boundary and retains it after denied refresh @cross-browser", async ({
   page,
 }, info) => {
-  await page.setViewportSize({ width: 390, height: 900 });
+  // Direct refresh remains on tablet/desktop; phones enter the same location settings through the city.
+  await page.setViewportSize({ width: 834, height: 900 });
   await openHome(page, "en", "solid");
   await page.evaluate(() => {
     Object.defineProperty(navigator, "geolocation", {

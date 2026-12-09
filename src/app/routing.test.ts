@@ -157,6 +157,10 @@ describe("parseHash", () => {
   });
 
   it("round-trips Quran reader page numbers", () => {
+    expect(parseHash("#/quran")).toEqual({ view: "khatmah" });
+    expect(parseHash("#/mushaf")).toEqual({ view: "khatmah" });
+    expect(routeToHash({ view: "khatmah", page: 1 })).toBe("#/quran/1");
+    expect(parseHash("#/quran/1")).toEqual({ view: "khatmah", page: 1 });
     expect(parseHash("#/quran/50")).toEqual({ view: "khatmah", page: 50 });
     expect(parseHash("#/mushaf/100")).toEqual({ view: "khatmah", page: 100 });
   });

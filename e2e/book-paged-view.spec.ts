@@ -20,9 +20,21 @@ for (const language of ["en", "ar"]) {
       await page.goto(`/#/learn/${book}/p-${target}?lang=${language}`);
       const region = page.getByTestId("learning-reading-scroll");
       await expect(region).toBeVisible();
-      await expect(region.locator("[data-learning-unit]")).toHaveCount(1);
-      await expect(region.locator("[data-learning-unit]")).toHaveAttribute("data-learning-unit", `p-${target}`);
-      await expect(region.locator(".learn-page-boundary")).toHaveCount(1);
+      const paged = region.locator(".learn-paged-book");
+      await expect(paged).toHaveCount(1);
+      expect(
+        await paged
+          .locator("[data-source-units]")
+          .evaluateAll((elements) =>
+            elements.flatMap((element) => (element.getAttribute("data-source-units") || "").split(",")),
+          ),
+      ).toContain(`p-${target}`);
+      const initialPage = await paged.getAttribute("data-reading-page");
+      const initialText = await paged.textContent();
+      const initialIndex = Number(await page.getByRole("progressbar").getAttribute("aria-valuenow"));
+      await expect(region.locator(".learn-page-boundary")).toHaveCount(
+        await region.locator("[data-learning-unit]").count(),
+      );
       await expect(page.locator(".learn-edition-badge")).toHaveCount(0);
       if (ar)
         await page.evaluate(() => {
@@ -30,23 +42,28 @@ for (const language of ["en", "ar"]) {
         });
       expect(await region.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
       await page.getByRole("button", { name: ar ? "الصفحة التالية" : "Next page", exact: true }).click();
-      await expect(region.locator("[data-learning-unit]")).toHaveAttribute("data-learning-unit", `p-${target + 1}`);
+      await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(initialIndex + 1));
       await page.getByRole("button", { name: ar ? "الصفحة السابقة" : "Previous page", exact: true }).click();
-      await expect(region.locator("[data-learning-unit]")).toHaveAttribute("data-learning-unit", `p-${target}`);
+      await expect(paged).toHaveAttribute("data-reading-page", initialPage!);
+      await expect.poll(() => paged.textContent()).toBe(initialText);
       const options = page.getByRole("button", { name: ar ? "خيارات القراءة" : "Reading options", exact: true });
       await options.click();
       await page.getByRole("radio", { name: ar ? "تمرير متواصل" : "Continuous scrolling", exact: true }).check();
       await page.keyboard.press("Escape");
       await expect.poll(() => region.locator("[data-learning-unit]").count()).toBeGreaterThan(10);
       await expect(region.locator(".learn-page-boundary").first()).toBeAttached();
+      await page.reload();
+      await expect.poll(() => region.locator("[data-learning-unit]").count()).toBeGreaterThan(10);
       await options.click();
       await page.getByRole("radio", { name: ar ? "صفحة بصفحة" : "Page by page", exact: true }).check();
       await page.keyboard.press("Escape");
-      await expect(region.locator("[data-learning-unit]")).toHaveCount(1);
-      await expect(region.locator("[data-learning-unit]")).toHaveAttribute("data-learning-unit", `p-${target}`);
+      await expect(paged).toHaveCount(1);
+      await expect(paged).toHaveAttribute("data-reading-page", initialPage!);
+      await expect.poll(() => paged.textContent()).toBe(initialText);
       await page.reload();
-      await expect(region.locator("[data-learning-unit]")).toHaveCount(1);
-      await expect(region.locator("[data-learning-unit]")).toHaveAttribute("data-learning-unit", `p-${target}`);
+      await expect(paged).toHaveCount(1);
+      await expect(paged).toHaveAttribute("data-reading-page", initialPage!);
+      await expect.poll(() => paged.textContent()).toBe(initialText);
       if (book === "al-mukhtar") {
         const number = region
           .locator(".learn-panel > [data-item-number], .learn-prose > section > [data-item-number]:not([hidden])")
@@ -55,8 +72,8 @@ for (const language of ["en", "ar"]) {
         expect(await number.evaluate((el) => getComputedStyle(el).cssFloat)).not.toBe("none");
       }
       if (info.project.name === "desktop-chromium") {
-        mkdirSync("docs/agent/evidence/books-paged-2026-12-03", { recursive: true });
-        await page.screenshot({ path: `docs/agent/evidence/books-paged-2026-12-03/${book}-${language}.png` });
+        mkdirSync("output/playwright/immersive-book-pages", { recursive: true });
+        await page.screenshot({ path: `output/playwright/immersive-book-pages/${book}-${language}.png` });
       }
     }
     const axe = await new AxeBuilder({ page }).include(".learning-reader").analyze();

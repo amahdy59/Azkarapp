@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "../test/reminderFixtures";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APP_STATE } from "../state";
 import { getEstimatedPrayerTimes } from "../content/prayerTimes";
@@ -22,7 +23,7 @@ function cairoPrayerInstant(day: 17 | 18, prayer: PrayerName, location?: Locatio
 describe("getDueReminder", () => {
   it("reminds for each prayer at the selected lead time", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       prayer: { enabled: true, leadMinutes: 15 as const },
     };
     const date = new Date(cairoPrayerInstant(17, "asr") - 15 * 60_000 + 30_000);
@@ -37,7 +38,7 @@ describe("getDueReminder", () => {
 
   it("reminds exactly 10 minutes before prayer when 10 min lead is configured", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       prayer: { enabled: true, leadMinutes: 10 as const },
     };
     const at = cairoPrayerInstant(17, "dhuhr") - 10 * 60_000;
@@ -53,7 +54,7 @@ describe("getDueReminder", () => {
 
   it("returns a configured reminder inside its delivery window", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
     };
 
@@ -62,7 +63,7 @@ describe("getDueReminder", () => {
 
   it("skips an already completed collection when the user chooses that preference", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       onlyWhenIncomplete: true,
     };
@@ -79,7 +80,7 @@ describe("getDueReminder", () => {
 
   it("skips evening and sleep reminders when completed today", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       evening: { enabled: true, time: "18:30" },
       before_sleep: { enabled: true, time: "22:00" },
       onlyWhenIncomplete: true,
@@ -95,7 +96,7 @@ describe("getDueReminder", () => {
 
   it("supports a user-chosen before-sleep routine anchor", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       before_sleep: { enabled: true, time: "22:00" },
     };
 
@@ -107,7 +108,7 @@ describe("getDueReminder", () => {
 
   it("moves to another due reminder when the first one was already delivered", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       evening: { enabled: true, time: "07:30" },
     };
@@ -122,7 +123,7 @@ describe("getDueReminder", () => {
 describe("efficient reminder scheduling", () => {
   it("sleeps until the next configured time instead of polling", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
     };
 
@@ -131,7 +132,7 @@ describe("efficient reminder scheduling", () => {
 
   it("schedules directly to the next prayer lead time", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       prayer: { enabled: true, leadMinutes: 15 as const },
     };
     const now = new Date(cairoPrayerInstant(17, "asr") - (15 + 30) * 60_000);
@@ -143,7 +144,7 @@ describe("efficient reminder scheduling", () => {
 describe("location-based reminder schedules", () => {
   it("moves all routine reminders to their prayer anchors without changing opt-in state", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       evening: { enabled: false, time: "18:30" },
       before_sleep: { enabled: true, time: "22:00" },
@@ -199,7 +200,7 @@ describe("native Android reminder schedules", () => {
       timeZone: "Africa/Cairo",
     };
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       evening: { enabled: false, time: "18:30" },
       before_sleep: { enabled: false, time: "22:00" },
@@ -216,7 +217,7 @@ describe("native Android reminder schedules", () => {
 
   it("pre-schedules future reminders in a rolling window with stable OS alarm times", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       evening: { enabled: false, time: "18:30" },
       before_sleep: { enabled: false, time: "22:00" },
@@ -236,7 +237,7 @@ describe("native Android reminder schedules", () => {
 
   it("omits a completed routine for today while retaining later scheduled days", () => {
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       onlyWhenIncomplete: true,
     };
@@ -258,7 +259,7 @@ describe("native Android reminder schedules", () => {
       timeZone: "Africa/Cairo",
     };
     const reminders = {
-      ...DEFAULT_APP_STATE.settings.reminders,
+      ...REMINDERS_OFF,
       morning: { enabled: true, time: "07:30" },
       evening: { enabled: false, time: "18:30" },
       before_sleep: { enabled: false, time: "22:00" },

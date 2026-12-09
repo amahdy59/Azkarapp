@@ -4,6 +4,31 @@ import { t } from "../i18n";
 import { HomeLocationRow } from "./HomeLocationRow";
 
 describe("Home split location control", () => {
+  it("shows only the city on phones, retains the full accessible place and opens the existing location flow", () => {
+    const onSelect = vi.fn();
+    const onRefresh = vi.fn();
+    render(
+      <HomeLocationRow
+        language="en"
+        name="Cairo, Egypt"
+        compactName="Cairo"
+        compact
+        deviceLocation={false}
+        locating={false}
+        onSelect={onSelect}
+        onRefresh={onRefresh}
+      />,
+    );
+    const city = screen.getByRole("button", { name: "Change prayer location: Cairo, Egypt" });
+    expect(city).toHaveTextContent("Cairo");
+    expect(city).not.toHaveTextContent("Egypt");
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(document.querySelector(".home-location-label")).not.toBeInTheDocument();
+    fireEvent.click(city);
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(onRefresh).not.toHaveBeenCalled();
+  });
+
   it.each(["ar", "en"] as const)("keeps city selection and explicit detection independent in %s", (language) => {
     const onSelect = vi.fn();
     const onRefresh = vi.fn();
@@ -12,6 +37,9 @@ describe("Home split location control", () => {
     const city = screen.getByRole("button", { name: `${t(language, "home.chooseLocation")}: ${name}` });
     const detect = screen.getByRole("button", { name: t(language, "qibla.useCurrentLocation") });
     expect(city).toHaveTextContent(name);
+    expect(city.querySelectorAll("svg")).toHaveLength(1);
+    expect(city.querySelector("svg")).toHaveClass("home-location-pin");
+    expect(city.querySelector(".home-location-label")).toHaveTextContent(t(language, "qibla.locationTitle"));
     expect(city).toHaveAccessibleDescription(t(language, "qibla.savedLocation"));
     expect(detect).toHaveAttribute("title", t(language, "qibla.useCurrentLocation"));
     expect(screen.getAllByRole("button")).toHaveLength(2);

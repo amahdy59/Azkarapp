@@ -1,0 +1,5 @@
+# Single-row phone Mushaf header — 9 December 2026
+
+The owner requests surah-only mobile headers without a second line and asks for smarter use of space. Inspect the shared location, corner controls and daily progress owners. Hide the juz and separator only below 600px; preserve full index navigation and tablet/desktop metadata. Allocate corner columns to their actual action widths, let the surah selector shrink with ellipsis, and keep the progress count on the same line. Retain native 44px targets, keyboard/focus recovery, safe areas and the existing enlarged-text recovery row when physically necessary.
+
+Keep this a bounded presentation change through shared Mushaf chrome in both daily and free reading. Preserve scripture/fonts, page fitting, source/state/audio/offline owners and unrelated pending work. Add focused phone/RTL/LTR/free-reading geometry assertions, capture actual browser evidence, run focused component checks and the intact quality gate, and report exact limitations. Existing independent work is not included in a release.

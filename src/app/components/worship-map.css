@@ -7,8 +7,9 @@
 }
 .curriculum-visual-route > li {
   position: relative;
-  display: flex;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
   gap: 0.75rem;
   padding-block: 0.625rem;
   min-inline-size: 0;
@@ -18,21 +19,8 @@
   min-inline-size: 0;
   overflow-wrap: break-word;
 }
-@container worship-course (max-width: 22rem) {
-  .curriculum-visual-route[data-ordered="true"] > li {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-    padding-inline-start: 0.75rem;
-    border-inline-start: 2px solid var(--border);
-  }
-  .curriculum-visual-route[data-ordered="true"] .curriculum-route-number {
-    flex: none;
-    inline-size: 2rem;
-  }
-  .curriculum-visual-route[data-ordered="true"] > li:not(:last-child)::after {
-    display: none;
-  }
+.curriculum-visual-route[data-ordered="false"] > li {
+  grid-template-columns: minmax(0, 1fr);
 }
 .curriculum-route-number {
   display: inline-grid;

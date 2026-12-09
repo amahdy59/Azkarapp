@@ -1,12 +1,15 @@
 import { useId } from "react";
-import { ChevronDown, Locate, MapPin } from "./icons";
+import { Locate, MapPin } from "./icons";
 import { Button } from "./ui/button";
+import { ControlTooltip } from "./ControlTooltip";
 import { t } from "../i18n";
 import type { AppLanguage } from "../types";
 
 export function HomeLocationRow({
   language,
   name,
+  compactName,
+  compact = false,
   deviceLocation,
   locating,
   onSelect,
@@ -14,6 +17,8 @@ export function HomeLocationRow({
 }: {
   language: AppLanguage;
   name?: string;
+  compactName?: string;
+  compact?: boolean;
   deviceLocation: boolean;
   locating: boolean;
   onSelect?: () => void;
@@ -36,25 +41,41 @@ export function HomeLocationRow({
           aria-describedby={descriptionId}
           title={changeLabel}
         >
-          <MapPin size={16} aria-hidden="true" />
-          <span className="home-location-caption" data-testid="home-location-caption">
-            {label}
+          <MapPin className="home-location-pin" size={16} aria-hidden="true" />
+          <span className="home-location-text">
+            {!compact && (
+              <span className="home-location-label" aria-hidden="true">
+                {t(language, "qibla.locationTitle")}
+              </span>
+            )}
+            <span className="home-location-caption" data-testid="home-location-caption">
+              {compact ? compactName?.trim() || label : label}
+            </span>
           </span>
-          <ChevronDown size={14} aria-hidden="true" />
         </Button>
-        <Button
-          size="icon"
-          variant="ghost"
-          className="home-location-detect"
-          disabled={locating || !onRefresh}
-          aria-busy={locating}
-          onClick={(event) => onRefresh?.(event.currentTarget)}
-          data-home-location-refresh
-          aria-label={locateLabel}
-          title={locateLabel}
-        >
-          <Locate size={18} aria-hidden="true" />
-        </Button>
+        {!compact && (
+          <ControlTooltip label={locateLabel} direction={language === "ar" ? "rtl" : "ltr"} side="bottom">
+            {(tooltipProps) => (
+              <Button
+                {...tooltipProps}
+                size="icon"
+                variant="ghost"
+                className="home-location-detect"
+                disabled={locating || !onRefresh}
+                aria-busy={locating}
+                onClick={(event) => {
+                  tooltipProps.onClick?.(event);
+                  onRefresh?.(event.currentTarget);
+                }}
+                data-home-location-refresh
+                aria-label={locateLabel}
+                title={locateLabel}
+              >
+                <Locate size={18} aria-hidden="true" />
+              </Button>
+            )}
+          </ControlTooltip>
+        )}
       </div>
       <span className="sr-only" id={descriptionId}>
         {t(language, deviceLocation ? "home.devicePrayerLocation" : "qibla.savedLocation")}

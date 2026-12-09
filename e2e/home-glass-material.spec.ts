@@ -3,9 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function assertPrayerMaterials(page: Page) {
   const surfaces = page.locator(
-    ".home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-interval.hero-glass",
+    ".home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface, .home-prayer-interval.hero-glass",
   );
-  await expect(surfaces).toHaveCount(page.viewportSize()!.width < 768 ? 3 : 7);
+  const width = page.viewportSize()!.width;
+  await expect(surfaces).toHaveCount((width < 768 ? 1 : 5) + 2);
   for (const surface of await surfaces.all()) {
     await expect(surface).toHaveClass(/hero-glass/);
     await expect(surface).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
@@ -73,8 +74,9 @@ for (const width of [390, 1440]) {
     const next = page.getByTestId("prayer-card-asr");
     const elapsed = () =>
       page
-        .locator(".home-prayer-interval-shade")
-        .evaluate((node) => parseFloat((node as HTMLElement).style.getPropertyValue("--interval-elapsed")));
+        .getByTestId("home-prayer-status")
+        .getByRole("progressbar")
+        .evaluate((node) => 100 - Number(node.getAttribute("aria-valuenow")));
     await expect(current).toHaveAttribute("data-prayer-state", "current");
     const originalTextColors = await next
       .locator("h3, [data-prayer-time]")
@@ -236,7 +238,7 @@ for (const width of [390, 1440]) {
       "home-daily-evidence",
       "home-friday-card",
       "situational-shortcuts",
-      ...(width < 900 ? ["home-tool-qibla"] : []),
+      ...(width < 900 ? ["home-qibla-control"] : []),
       "home-tool-masbaha",
     ]) {
       const card = page.getByTestId(testId).first();
@@ -245,7 +247,8 @@ for (const width of [390, 1440]) {
         await card.evaluate(
           (node) =>
             node.matches(".hero-glass.home-glass-surface") ||
-            Boolean(node.querySelector(".hero-glass.home-glass-surface")),
+            Boolean(node.querySelector(".hero-glass.home-glass-surface")) ||
+            Boolean(node.closest(".hero-glass.home-glass-surface")),
         ),
         `${testId} must use the shared Home material`,
       ).toBe(true);
@@ -359,8 +362,9 @@ for (const themeMode of ["light", "dark", "midnight"]) {
                     document.querySelector(`[data-testid="${id}"].hero-glass.home-glass-surface`),
                   ) &&
                   document.querySelectorAll(
-                    ".home-prayer-interval.hero-glass, .home-prayer-overview-v2 .hero-glass.home-glass-surface",
-                  ).length === (innerWidth < 768 ? 3 : 7),
+                    ".home-prayer-interval.hero-glass, .home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface",
+                  ).length ===
+                    (innerWidth < 768 ? 1 : 5) + (innerWidth < 900 ? 1 : 0) + 2,
                 filters: [...new Set(styles.map((style) => style.backdropFilter))],
                 nonTranslucent: nodes
                   .filter(

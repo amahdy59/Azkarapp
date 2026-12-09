@@ -1,28 +1,35 @@
+import { isMushafShortcutBlocked, scrollEnlargedMushaf } from "./mushafKeyboard";
 import { toMushafLines } from "../content/mushafLines";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import {
   MushafChromeButton,
   MushafDesktopHeader,
   MushafDesktopFooter,
-  MushafFocusButton,
   MushafLocationLabel,
 } from "./MushafReadingChrome";
 import { MushafThemeNotice } from "./MushafThemeNotice";
+import { useTransientThemeNotice } from "../hooks/useTransientThemeNotice";
 import { trimMushafPrefetch } from "../content/mushafScheduler";
 import { progressFillStyle } from "./progressFillStyle";
 import { useCallback, useEffect, useMemo, useRef, useState, startTransition, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ChevronDown, MoreVertical, Translate } from "./icons";
+import { CheckCircle2, ChevronDown } from "./icons";
 import { useSwipeGestures } from "../hooks/useSwipeGestures";
 import { MUSHAF_PHONE_QUERY, PAPER_ASPECT, getNextMushafTheme, spreadStart, useMushafShell } from "./mushafShell";
 import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
-import { MushafToolRail, MUSHAF_RAIL_WIDTH, type SurahAudioControl } from "./MushafToolRail";
+import { MushafToolRail, MushafRecitationButton, mushafRailSpace, type SurahAudioControl } from "./MushafToolRail";
 import { MushafNavigationModal } from "./MushafNavigationModal";
-import { MushafSettingsSheet } from "./MushafSettingsSheet";
-import { MushafKeyboardShortcutList } from "./MushafKeyboardShortcuts";
-import { MushafQuickMenu } from "./MushafQuickMenu";
+import { MushafReaderOptions } from "./MushafReaderOptions";
 import { MushafFocusExit } from "./MushafFocusExit";
-import { ResponsiveSheet } from "./ResponsiveSheet";
 import { t } from "../i18n";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  Languages as BookOpen,
+  BookOpenText as Translate,
+  SlidersHorizontal,
+} from "./mushafToolbarIcons";
+import { readerOptionsText } from "../i18n/mushafReaderOptions";
 import type {
   AppLanguage,
   MushafLayout,
@@ -54,9 +61,13 @@ import { type QuranWordMeaning, type WordMeaningSelection } from "../content/qur
 import { formatNumerals } from "../formatting";
 import { MushafPageViewer } from "./MushafPageViewer";
 import { MushafLoadingPlaceholder } from "./MushafLoadingPlaceholder";
+import { MushafAyahSelectionBar } from "./MushafAyahSelectionBar";
+import { useAyahClipboard } from "../hooks/useAyahClipboard";
 import { AyahInteractionSheet } from "./AyahInteractionSheet";
 import { reportError } from "../../lib/observability";
 import type { AudioController } from "../audio/AudioProvider";
+import { useMushafStudy } from "../hooks/useMushafStudy";
+import { MushafStudyPanel, MushafStudySheet, type MushafStudyPanelProps } from "./MushafStudyPanel";
 import { useMushafPlayback } from "../hooks/useMushafPlayback";
 import { useMushafMeaningsReady } from "../hooks/useMushafMeaningsReady";
 import { useTajweedPages } from "../hooks/useTajweedPages";
@@ -73,6 +84,8 @@ interface ResolvedPage {
  * same settings the Mushaf does rather than keeping a second set of its own.
  */
 export interface MushafSurahSettings {
+  quickShortcuts?: readonly string[];
+  onSaveQuickShortcuts?: (ids: string[]) => void;
   theme: MushafTheme;
   colorGestures?: boolean;
   onSelectColorGestures?: (enabled: boolean) => void;
@@ -169,16 +182,22 @@ export function MushafImmersiveReader({
   const [showWordMeanings, setShowWordMeanings] = useState(false);
   const [isIndexOpen, setIsIndexOpen] = useState(false);
   const isPhone = useMediaQuery(MUSHAF_PHONE_QUERY);
-  const closeIndex = useCallback(() => setIsIndexOpen(false), []);
+  const [jumpPage, setJumpPage] = useState<number>();
+  const closeIndex = useCallback(() => {
+    setIsIndexOpen(false);
+    setJumpPage(undefined);
+  }, []);
   const [indexTab, setIndexTab] = useState<"surahs" | "juzs" | "jump" | "bookmarks">("surahs");
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+  const readerRootRef = useRef<HTMLElement>(null);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isQuickMenuOpen, setIsQuickMenuOpen] = useState(false);
-  const [activeAyah, setActiveAyah] = useState<{ verseKey: string; text: string | null; pageNumber: number } | null>(
-    null,
-  );
+  const [activeAyah, setActiveAyah] = useState<{
+    verseKey: string;
+    text: string | null;
+    pageNumber: number;
+    action?: "details" | "share";
+  } | null>(null);
   const [selectedVerseKey, setSelectedVerseKey] = useState<string | null>(null);
   useEffect(() => {
     if (!selectedVerseKey) return;
@@ -186,8 +205,7 @@ export function MushafImmersiveReader({
     return () => window.clearTimeout(timer);
   }, [selectedVerseKey]);
   const [localTheme, setLocalTheme] = useState<MushafPageTheme>(theme ?? "midnight");
-  const [themeHud, setThemeHud] = useState<ThemeMode | null>(null);
-  const themeHudTimer = useRef<number | null>(null);
+  const { notice: themeHud, show: showThemeHud } = useTransientThemeNotice();
 
   const resolvedTheme: MushafPageTheme = mushafSettings
     ? mushafSettings.theme === "follow-app"
@@ -206,20 +224,10 @@ export function MushafImmersiveReader({
         setLocalTheme(nextTheme);
       }
       vibrateIfEnabled(hapticFeedback, 10);
-      setThemeHud(nextTheme);
-      if (themeHudTimer.current) window.clearTimeout(themeHudTimer.current);
-      themeHudTimer.current = window.setTimeout(() => {
-        setThemeHud(null);
-      }, 1400);
+      showThemeHud(nextTheme);
     },
-    [hapticFeedback, localTheme, mushafSettings],
+    [hapticFeedback, localTheme, mushafSettings, showThemeHud],
   );
-
-  useEffect(() => {
-    return () => {
-      if (themeHudTimer.current) window.clearTimeout(themeHudTimer.current);
-    };
-  }, []);
 
   const ayahRequestId = useRef(0);
   const tajweedAyahs = useRef<Record<string, string>>({});
@@ -243,6 +251,21 @@ export function MushafImmersiveReader({
     if (index >= 0) setPageTuple([index, 0]);
   });
 
+  const [resolved, setResolved] = useState<ResolvedPage | null>(() => getReadyMushafPage(currentPage));
+  const study = useMushafStudy({
+    page: currentPage,
+    verses: resolved?.page === currentPage ? resolved.data : null,
+    playbackKey: playback.cue.verseKey,
+    following: playback.follow,
+    onNavigate: (page) => {
+      const index = pageNumbers.indexOf(page);
+      if (index >= 0) {
+        playback.pauseFollowing();
+        setPageTuple([index, 0]);
+      }
+    },
+  });
+  const studyWide = useMediaQuery("(min-width: 64rem)");
   const shell = useMushafShell();
   const [pageMagnification, setPageMagnification] = useState(100);
 
@@ -289,10 +312,16 @@ export function MushafImmersiveReader({
    * A Mushaf opens with page 1 on the right, so pairs run (1,2), (3,4). The
    * odd page is always on the right and the even page on the left.
    */
-  const rightNumber = pageMagnification === 100 && shell.spreadRoom ? spreadStart(currentPage) : currentPage;
+  const [readingZoomActive, setReadingZoomActive] = useState(false);
+  const rightNumber =
+    !readingZoomActive && pageMagnification === 100 && shell.spreadRoom && !study.mode
+      ? spreadStart(currentPage)
+      : currentPage;
   const leftNumber =
+    !readingZoomActive &&
     pageMagnification === 100 &&
     shell.spreadRoom &&
+    !study.mode &&
     pageNumbers.includes(rightNumber) &&
     pageNumbers.includes(rightNumber + 1)
       ? rightNumber + 1
@@ -309,8 +338,6 @@ export function MushafImmersiveReader({
   const [facing, setFacing] = useState<ResolvedPage | null>(() =>
     facingNumber === null ? null : getReadyMushafPage(facingNumber),
   );
-
-  const [resolved, setResolved] = useState<ResolvedPage | null>(() => getReadyMushafPage(currentPage));
 
   const rightResolved =
     rightTajweed ?? (resolved?.page === rightNumber ? resolved : facing?.page === rightNumber ? facing : null);
@@ -390,18 +417,16 @@ export function MushafImmersiveReader({
     [hasSpread, pageCount, setPageTuple],
   );
 
-  // Keyboard navigation: physical direction (ArrowLeft/PageDown = next page,
+  // Keyboard navigation: Mushaf direction (ArrowLeft/PageDown = next page,
   // ArrowRight/PageUp = previous), Home/End jump to the surah's first and last
   // page, and Escape steps back when no nested ayah sheet is open.
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeAyah || isSettingsOpen || isIndexOpen || isQuickMenuOpen || isShortcutsOpen) return;
+      if (activeAyah || isSettingsOpen || isIndexOpen) return;
+      const root = readerRootRef.current;
+      if (isMushafShortcutBlocked(e, root)) return;
       const target = e.target instanceof Element ? e.target : null;
-      // Text entry and composite widgets own the arrow keys; a plain button
-      // does not. Excluding buttons made the page keys dead from the moment
-      // this view opened, because it now autofocuses a control on the rail.
-      // The Mushaf's own guard has always been this one.
-      if (target?.closest("input, textarea, select, [role=combobox], [role=dialog]")) return;
+      if (scrollEnlargedMushaf(e, root)) return;
       if (
         pageMagnification > 100 &&
         target?.closest(".mushaf-paper") &&
@@ -425,10 +450,10 @@ export function MushafImmersiveReader({
         paginate(-1);
       } else if (e.key === "Home") {
         e.preventDefault();
-        setPageTuple((prev) => (prev[0] === 0 ? prev : [0, -1]));
+        setPageTuple((prev) => (prev[0] === 0 ? prev : [0, 0]));
       } else if (e.key === "End") {
         e.preventDefault();
-        setPageTuple((prev) => (prev[0] === pageCount - 1 ? prev : [pageCount - 1, 1]));
+        setPageTuple((prev) => (prev[0] === pageCount - 1 ? prev : [pageCount - 1, 0]));
       } else if (e.key === "f" || e.key === "F") {
         e.preventDefault();
         setIsFocusMode((prev) => !prev);
@@ -452,8 +477,6 @@ export function MushafImmersiveReader({
     activeAyah,
     isSettingsOpen,
     isIndexOpen,
-    isQuickMenuOpen,
-    isShortcutsOpen,
     pageMagnification,
     isFocusMode,
     onClose,
@@ -473,7 +496,7 @@ export function MushafImmersiveReader({
    * because it is one implementation.
    */
   const { dragStyle, pointerProps } = useSwipeGestures({
-    direction,
+    direction: "rtl",
     onNext: () => paginate(1),
     onPrev: () => paginate(-1),
     onSwipeUp: mushafSettings?.colorGestures === false ? undefined : handleThemeSwipe,
@@ -482,17 +505,17 @@ export function MushafImmersiveReader({
     animateCommittedTurn: true,
   });
 
-  const handleAyahAction = useCallback((verseKey: string, pageNum: number) => {
+  const handleAyahAction = useCallback((verseKey: string, pageNum: number, action: "details" | "share" = "details") => {
     const requestId = ++ayahRequestId.current;
     const sourceText = tajweedAyahs.current[verseKey];
     if (sourceText) {
-      setActiveAyah({ verseKey, text: sourceText, pageNumber: pageNum });
+      setActiveAyah({ verseKey, text: sourceText, pageNumber: pageNum, action });
       return;
     }
-    setActiveAyah({ verseKey, text: null, pageNumber: pageNum });
+    setActiveAyah({ verseKey, text: null, pageNumber: pageNum, action });
     void loadCanonicalAyahText(verseKey, pageNum)
       .then((text) => {
-        if (ayahRequestId.current === requestId) setActiveAyah({ verseKey, text, pageNumber: pageNum });
+        if (ayahRequestId.current === requestId) setActiveAyah({ verseKey, text, pageNumber: pageNum, action });
       })
       .catch((error) => {
         reportError(error, "mushaf-immersive-ayah-text");
@@ -553,13 +576,39 @@ export function MushafImmersiveReader({
    * surah's last, not 604.
    */
   const toolbarSide = mushafSettings?.toolbarSide ?? "right";
+  const openStudy = () => {
+    closeIndex();
+    setIsSettingsOpen(false);
+    if (study.mode) study.close();
+    else study.open(language === "ar" ? "tafsir" : "translation");
+  };
+  const studyControl = !isFocusMode ? (
+    <MushafChromeButton
+      appearance="icon"
+      data-testid="mushaf-study-trigger"
+      aria-label={readerOptionsText(language, "resources")}
+      title={readerOptionsText(language, "resources")}
+      aria-expanded={study.mode !== null}
+      onClick={(event) => {
+        event.currentTarget.focus({ preventScroll: true });
+        openStudy();
+      }}
+    >
+      <BookOpen size={20} aria-hidden="true" />
+    </MushafChromeButton>
+  ) : undefined;
   const toolRail = (
     <MushafToolRail
+      enlarged={readingZoomActive}
       language={language}
       direction={direction}
       side={toolbarSide}
       compact={shell.railCompact}
       navigationInHeader
+      externalPlayback
+      consolidatedOptions
+      onOpenStudy={openStudy}
+      studyOpen={study.mode !== null}
       surahName={surahName}
       juzNumber={juzNumber}
       pageNumber={displayPage}
@@ -580,14 +629,12 @@ export function MushafImmersiveReader({
       onToggleWordMeanings={() => setShowWordMeanings((value) => !value)}
       onTogglePageBookmark={() => onTogglePageBookmark?.(displayPage)}
       onToggleFullscreen={toggleFullscreen}
-      onEnterFocusMode={() => setIsFocusMode(true)}
       onOpenSettings={() => setIsSettingsOpen(true)}
       onOpenBenefit={onOpenBenefit}
       surahAudio={surahAudio}
       /* Only where the rail itself is shown: that gate is a landscape screen
          with room for it, which is also where a keyboard is likely to exist.
          A phone has no keys for this list to describe. */
-      onOpenShortcuts={() => setIsShortcutsOpen(true)}
       onComplete={onComplete}
     />
   );
@@ -603,9 +650,8 @@ export function MushafImmersiveReader({
       <MushafChromeButton
         appearance="icon"
         onClick={() => {
-          if (inlineIndex && (isIndexOpen || isQuickMenuOpen || isSettingsOpen)) {
+          if (inlineIndex && (isIndexOpen || isSettingsOpen)) {
             closeIndex();
-            setIsQuickMenuOpen(false);
             setIsSettingsOpen(false);
           } else onClose();
         }}
@@ -620,25 +666,32 @@ export function MushafImmersiveReader({
     !shell.rail && !isFocusMode ? (
       <MushafChromeButton
         appearance="icon"
-        onClick={() => setIsQuickMenuOpen((value) => !value)}
-        aria-expanded={isQuickMenuOpen}
+        onClick={() => {
+          closeIndex();
+          setIsSettingsOpen((value) => !value);
+        }}
+        aria-expanded={isSettingsOpen}
         data-testid="mushaf-immersive-more"
-        aria-label={t(language, "mushaf.moreActions")}
+        aria-label={readerOptionsText(language, "title")}
       >
-        <MoreVertical size={20} aria-hidden="true" />
+        <SlidersHorizontal size={20} aria-hidden="true" />
       </MushafChromeButton>
     ) : undefined;
 
   const indexPanel = (
     <MushafNavigationModal
+      quickShortcuts={mushafSettings?.quickShortcuts}
+      onSaveQuickShortcuts={mushafSettings?.onSaveQuickShortcuts}
+      theme={resolvedTheme}
       isOpen={isIndexOpen}
       inline={inlineIndex}
       onClose={closeIndex}
       currentPage={displayPage}
+      initialJumpPage={jumpPage}
       onSelectPage={(page) => {
         const index = pageNumbers.indexOf(page);
         if (index >= 0) {
-          setPageTuple([index, index >= pageIndex ? 1 : -1]);
+          setPageTuple([index, 0]);
         } else {
           const surahIdx = SURAHS.findIndex(
             (s, idx) => page >= s.startPage && (idx === SURAHS.length - 1 || page < SURAHS[idx + 1]!.startPage),
@@ -653,7 +706,7 @@ export function MushafImmersiveReader({
           for (let p = startP; p <= endP; p++) nextPages.push(p);
           setCustomPages(nextPages);
           const nextIdx = Math.max(0, nextPages.indexOf(page));
-          setPageTuple([nextIdx, 1]);
+          setPageTuple([nextIdx, 0]);
         }
         setIsIndexOpen(false);
       }}
@@ -674,19 +727,6 @@ export function MushafImmersiveReader({
       pageRange={{ first: pageNumbers[0]!, last: pageNumbers[pageNumbers.length - 1]! }}
     />
   );
-  const phoneFocus = isFocusMode ? (
-    <MushafFocusExit language={language} onExit={() => setIsFocusMode(false)} iconOnly={isPhone} />
-  ) : (
-    <MushafFocusButton
-      language={language}
-      iconOnly
-      onEnter={() => {
-        closeIndex();
-        setIsFocusMode(true);
-      }}
-    />
-  );
-
   const mobileTopLeft = isRtl ? mobileMore : mobileBack;
   const mobileTopRight = isRtl ? mobileBack : mobileMore;
 
@@ -776,6 +816,7 @@ export function MushafImmersiveReader({
       aria-valuemax={pageCount}
       aria-valuenow={pageIndex + 1}
       aria-label={t(language, "reader.immersiveProgress")}
+      aria-valuetext={`${readerOptionsText(language, "readingPosition")} · ${formatNumerals(pageIndex + 1, language)} / ${formatNumerals(pageCount, language)}`}
       data-testid="mushaf-immersive-progress"
     >
       <div
@@ -786,6 +827,71 @@ export function MushafImmersiveReader({
         }}
       />
     </div>
+  );
+
+  const pairedStudy = studyWide && shell.spreadRoom && !readingZoomActive && pageMagnification === 100;
+  const studyProps: MushafStudyPanelProps | null =
+    study.mode && pageData
+      ? {
+          mode: study.mode,
+          sizes: study.sizes,
+          theme: resolvedTheme,
+          pageBounds: [pageNumbers[0]!, pageNumbers[pageNumbers.length - 1]!],
+          onSize: study.setSize,
+          language,
+          pageNumber: displayPage,
+          verses: pageData,
+          activeKey: study.activeKey,
+          linked: study.linked,
+          follow: study.following,
+          onLinked: study.setLinked,
+          onMode: (mode) => study.open(mode),
+          onSelect: (key, page) => {
+            playback.pauseFollowing();
+            study.toggleSelection(key, page);
+          },
+          onNavigate: (key, page) => {
+            playback.pauseFollowing();
+            if (pageNumbers.includes(page)) study.navigate(key, page);
+          },
+          onManualBrowse: () => {
+            study.pauseFollowing();
+            playback.pauseFollowing();
+          },
+          onClose: study.close,
+          onContext: handleAyahAction,
+        }
+      : null;
+
+  const selectedAyah =
+    study.manualSelection &&
+    (study.manualSelection.page === displayPage || (hasSpread && study.manualSelection.page === leftNumber))
+      ? study.manualSelection
+      : null;
+  const clipboard = useAyahClipboard(selectedAyah, language);
+  const selectionActions = (variant: "compact" | "share" | "menu" | "menu-items" = "compact") => (
+    <MushafAyahSelectionBar
+      selection={selectedAyah}
+      variant={variant}
+      showShareInMenu={variant === "menu-items" || (variant === "menu" && study.mode === "tafsir")}
+      language={language}
+      theme={resolvedTheme}
+      onShare={() => {
+        if (selectedAyah) handleAyahAction(selectedAyah.key, selectedAyah.page, "share");
+      }}
+      onDetails={() => {
+        if (selectedAyah) handleAyahAction(selectedAyah.key, selectedAyah.page);
+      }}
+      onCopy={() => void clipboard.copy()}
+      copying={clipboard.copying}
+      feedback={clipboard.feedback}
+      isBookmarked={verseBookmarks.some((bookmark) => bookmark.verseKey === selectedAyah?.key)}
+      onBookmark={
+        onToggleVerseBookmark && selectedAyah
+          ? () => onToggleVerseBookmark(selectedAyah.key, selectedAyah.page)
+          : undefined
+      }
+    />
   );
 
   return (
@@ -799,6 +905,7 @@ export function MushafImmersiveReader({
      * screen with two ways of rendering what is on it.
      */
     <section
+      ref={readerRootRef}
       data-testid="mushaf-immersive"
       data-mushaf-reader
       tabIndex={-1}
@@ -810,6 +917,11 @@ export function MushafImmersiveReader({
         data-testid="mushaf-immersive-track"
         className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
         {...(pageMagnification === 100 ? pointerProps : {})}
+        onPointerDown={(event) => {
+          if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) return;
+          if (pageMagnification === 100 && !(event.target instanceof Element && event.target.closest(".mushaf-study")))
+            pointerProps.onPointerDown?.(event);
+        }}
         /* The surface itself never scrolls: the paper inside it does when a
            short screen makes it taller than the viewport. Leaving the browser
            a vertical axis to claim here is what let a drag move the page. */
@@ -831,7 +943,13 @@ export function MushafImmersiveReader({
             </div>
           )}
           <MushafPageViewer
-            themeNotice={themeHud ? <MushafThemeNotice theme={themeHud} language={language} /> : undefined}
+            fullscreen={{ active: isFullscreen, onToggle: toggleFullscreen }}
+            zoomToolsContent={toolRail}
+            themeNotice={
+              themeHud ? (
+                <MushafThemeNotice theme={themeHud.theme} open={themeHud.open} language={language} />
+              ) : undefined
+            }
             desktopHeader={
               shell.rail && !isFocusMode ? (
                 <MushafDesktopHeader
@@ -859,9 +977,11 @@ export function MushafImmersiveReader({
                 <MushafDesktopFooter
                   language={language}
                   direction={direction}
+                  selectionActions={!studyProps && selectedAyah ? selectionActions("compact") : undefined}
                   firstPage={displayPage}
                   secondPage={hasSpread && leftResolved ? leftResolved.page : undefined}
-                  onJump={() => {
+                  onJump={(page) => {
+                    setJumpPage(page);
                     setIndexTab("jump");
                     setIsIndexOpen(true);
                   }}
@@ -876,7 +996,7 @@ export function MushafImmersiveReader({
             }}
             language={language}
             pageNumber={displayPage}
-            pageTransitionDirection={slideDir > 0 ? "forward" : "backward"}
+            pageTransitionDirection={slideDir === 0 ? undefined : slideDir > 0 ? "forward" : "backward"}
             hapticFeedback={hapticFeedback}
             surahName={surahName}
             juzNumber={juzNumber}
@@ -886,28 +1006,45 @@ export function MushafImmersiveReader({
             useQcfGlyphs={spreadQcf}
             showWordMeanings={wordMeaningsReady}
             highlightedVerseKey={selectedVerseKey ?? playback.cue.verseKey}
+            selectedVerseKey={study.mode ? (study.linked ? study.activeKey : null) : selectedAyah?.key}
+            selectionActions={!studyProps && selectedAyah ? selectionActions("compact") : undefined}
+            facingContent={
+              studyProps && pairedStudy && !isFocusMode ? (
+                <MushafStudyPanel
+                  {...studyProps}
+                  selectionMenu={selectedAyah ? selectionActions("menu-items") : undefined}
+                />
+              ) : undefined
+            }
             highlightedWord={playback.cue.word}
             {...(shell.rail && !isFocusMode ? { railContent: toolRail, railSide: toolbarSide } : {})}
+            railCompact={shell.railCompact}
+            readingSettingsOpen={isSettingsOpen}
+            onReadingSettings={() => {
+              closeIndex();
+              setIsSettingsOpen(true);
+            }}
+            railPlayback={(compact) => (
+              <MushafRecitationButton language={language} audio={surahAudio} compact={compact} />
+            )}
             topLeftControl={mobileTopLeft}
             topRightControl={mobileTopRight}
             topCenterControl={mobileTopCenter}
             phoneBookmark={isPhone ? mobileBookmark : undefined}
             inlineIndex={inlineIndex ? indexPanel : undefined}
             inlineIndexOpen={inlineIndex && isIndexOpen}
-            bottomLeftControl={isPhone ? phoneFocus : (mobileComplete ?? mobileBookmark)}
+            bottomLeftControl={isPhone ? undefined : (mobileComplete ?? mobileBookmark)}
             zoomReplacesFocus={isPhone && !isFocusMode}
             bottomCenterControl={
-              isPhone ? (
-                mobileBottomCenter
-              ) : isFocusMode ? (
+              isFocusMode ? (
                 <MushafFocusExit language={language} onExit={() => setIsFocusMode(false)} />
+              ) : isPhone ? (
+                mobileBottomCenter
               ) : !shell.rail ? (
-                <div className="mushaf-compact-focus">
-                  {mobileBottomCenter}
-                  <MushafFocusButton language={language} onEnter={() => setIsFocusMode(true)} />
-                </div>
+                <div className="mushaf-compact-focus">{mobileBottomCenter}</div>
               ) : undefined
             }
+            studyControl={!shell.rail ? studyControl : undefined}
             bottomRightControl={
               isPhone ? (
                 <>
@@ -931,19 +1068,21 @@ export function MushafImmersiveReader({
               setIsIndexOpen(true);
             }}
             onReadingZoomOpen={() => {
-              setPageMagnification(100);
+              setReadingZoomActive(true);
               setIsSettingsOpen(false);
               playback.pauseFollowing();
             }}
+            onReadingZoomChange={setReadingZoomActive}
             onEdgeTap={(edge) => {
               if (edge === "left") paginate(1);
               else paginate(-1);
             }}
-            onCenterTap={() => setIsFocusMode((prev) => !prev)}
             progressBar={progressBar}
+            progressCaption={readerOptionsText(language, "readingPosition")}
             paperRef={paperRef}
             verticalGestures={pageMagnification === 100 && mushafSettings?.colorGestures !== false}
             magnification={pageMagnification}
+            onMagnificationChange={setPageMagnification}
             showFloatingPageIndicator={!isFocusMode}
             focusMode={isFocusMode}
             reduceMotion={reducedMotion}
@@ -957,114 +1096,75 @@ export function MushafImmersiveReader({
                   }
                 : undefined
             }
-            onAyahAction={handleAyahAction}
+            onAyahContext={handleAyahAction}
+            onAyahAction={(key, page) => {
+              playback.pauseFollowing();
+              study.toggleSelection(key, page);
+            }}
             paperStyle={dragStyle}
           />
         </div>
       </div>
 
-      <MushafQuickMenu
-        open={isQuickMenuOpen}
-        onEnterFocusMode={() => setIsFocusMode(true)}
-        onClose={() => setIsQuickMenuOpen(false)}
-        language={language}
-        direction={direction}
-        surahName={surahName}
-        juzNumber={juzNumber}
-        pageNumber={displayPage}
-        showWordMeanings={showWordMeanings}
-        isLoadingWordMeanings={false}
-        isPageBookmarked={isPageBookmarked}
-        onOpenIndex={() => {
-          setIsQuickMenuOpen(false);
-          setIndexTab("surahs");
-          setIsIndexOpen(true);
-        }}
-        onOpenBookmarks={() => {
-          setIsQuickMenuOpen(false);
-          setIndexTab("bookmarks");
-          setIsIndexOpen(true);
-        }}
-        onToggleWordMeanings={() => setShowWordMeanings((v) => !v)}
-        onTogglePageBookmark={() => onTogglePageBookmark?.(displayPage)}
-        onOpenSettings={() => {
-          setIsQuickMenuOpen(false);
-          setIsSettingsOpen(true);
-        }}
-        onReadExternally={onReadExternally}
-        onOpenBenefit={onOpenBenefit}
-        surahAudio={surahAudio}
-      />
+      {studyProps && (
+        <MushafStudySheet
+          {...studyProps}
 
-      {!inlineIndex && indexPanel}
-
-      {mushafSettings && (
-        <MushafSettingsSheet
-          tajweed={{
-            language,
-            enabled: tajweedEnabled,
-            onSelect: setTajweedEnabled,
-            status: tajweed.status,
-            forcedColors,
-            onRetry: tajweed.retry,
-            words: [...(rightTajweed?.studyWords ?? []), ...(leftTajweed?.studyWords ?? [])],
-            onRemove: async () => {
-              setTajweedEnabled(false);
-              const service = await import("../content/tajweedPages");
-              await service.clearTajweedPages();
-            },
-          }}
-          open={isSettingsOpen}
-          onClose={() => setIsSettingsOpen(false)}
-          language={language}
-          direction={direction}
-          theme={mushafSettings.theme}
-          colorGestures={mushafSettings.colorGestures}
-          onSelectColorGestures={mushafSettings.onSelectColorGestures}
-          appTheme={mushafSettings.appTheme}
-          onSelectTheme={mushafSettings.onSelectTheme}
-          mushafLayout={mushafSettings.layout}
-          onSelectLayout={mushafSettings.onSelectLayout}
-          autoSpreadRoom={shell.spreadRoom}
-          magnification={pageMagnification}
-          onSelectMagnification={setPageMagnification}
-          textScale={textScale}
-          onSelectTextScale={mushafSettings.onSelectTextScale}
-          textScaleApplies={shell.pageAspect >= PAPER_ASPECT}
-          toolbarSide={mushafSettings.toolbarSide}
-          onSelectToolbarSide={mushafSettings.onSelectToolbarSide}
-          showToolbarSide={shell.rail}
-          showKeyboardHelp={shell.rail}
-          presentation={shell.rail ? "side-panel" : "sheet"}
-          panelInset={shell.rail ? (shell.railCompact ? MUSHAF_RAIL_WIDTH.compact : MUSHAF_RAIL_WIDTH.regular) : 0}
-          pageNumber={displayPage}
-          surahName={surahName}
+          open={!pairedStudy && !readingZoomActive && !isFocusMode}
         />
       )}
 
-      {/* The keys, on their own, reachable from the rail rather than only from
-          the foot of the reading settings. Radix supplies focus containment,
-          focus restore and Escape — and consumes that Escape, so dismissing
-          this never also gives up the surah. */}
-      <ResponsiveSheet
-        open={isShortcutsOpen}
-        onClose={() => setIsShortcutsOpen(false)}
-        title={t(language, "mushaf.keyboardTitle")}
+      {!inlineIndex && indexPanel}
+
+      <MushafReaderOptions
+        enlarged={readingZoomActive}
+        onOpenBookmarks={() => {
+          setIndexTab("bookmarks");
+          setIsIndexOpen(true);
+        }}
+        onEnterFocusMode={() => setIsFocusMode(true)}
+        onReadExternally={onReadExternally}
+        onOpenBenefit={onOpenBenefit}
+        tajweed={{
+          language,
+          enabled: tajweedEnabled,
+          onSelect: setTajweedEnabled,
+          status: tajweed.status,
+          forcedColors,
+          onRetry: tajweed.retry,
+          words: [...(rightTajweed?.studyWords ?? []), ...(leftTajweed?.studyWords ?? [])],
+          onRemove: async () => {
+            setTajweedEnabled(false);
+            const service = await import("../content/tajweedPages");
+            await service.clearTajweedPages();
+          },
+        }}
+        open={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        language={language}
         direction={direction}
-        testId="mushaf-shortcuts-sheet"
-        maxWidthClassName="sm:max-w-sm"
-      >
-        {/* ResponsiveSheet's own title is `sr-only` in this presentation, so a
-            sighted reader would otherwise get a bare list with nothing naming
-            it. Matches the heading the reading settings print above the same
-            list. */}
-        <div className="flex flex-col gap-2 px-5 pb-5">
-          <h3 className="text-xs font-bold tracking-wider text-muted-foreground uppercase" aria-hidden="true">
-            {t(language, "mushaf.keyboardTitle")}
-          </h3>
-          <MushafKeyboardShortcutList language={language} />
-        </div>
-      </ResponsiveSheet>
+        theme={mushafSettings?.theme ?? "follow-app"}
+        colorGestures={mushafSettings?.colorGestures}
+        onSelectColorGestures={mushafSettings?.onSelectColorGestures}
+        appTheme={mushafSettings?.appTheme ?? "midnight"}
+        onSelectTheme={mushafSettings?.onSelectTheme}
+        mushafLayout={mushafSettings?.layout ?? "auto"}
+        onSelectLayout={mushafSettings?.onSelectLayout}
+        autoSpreadRoom={shell.spreadRoom}
+        magnification={pageMagnification}
+        onSelectMagnification={setPageMagnification}
+        textScale={textScale}
+        onSelectTextScale={mushafSettings?.onSelectTextScale}
+        textScaleApplies={shell.pageAspect >= PAPER_ASPECT}
+        toolbarSide={toolbarSide}
+        onSelectToolbarSide={mushafSettings?.onSelectToolbarSide}
+        showToolbarSide={shell.rail}
+        showKeyboardHelp={shell.rail}
+        presentation={shell.rail ? "side-panel" : "sheet"}
+        panelInset={shell.rail ? mushafRailSpace(shell.railCompact) : 0}
+        pageNumber={displayPage}
+        surahName={surahName}
+      />
 
       <AyahInteractionSheet
         sourceWords={
@@ -1072,6 +1172,7 @@ export function MushafImmersiveReader({
             ? (rightTajweed?.ayahWords[activeAyah.verseKey] ?? leftTajweed?.ayahWords[activeAyah.verseKey])
             : undefined
         }
+        initialAction={activeAyah?.action}
         isOpen={activeAyah !== null}
         onClose={() => {
           ayahRequestId.current += 1;
@@ -1081,6 +1182,11 @@ export function MushafImmersiveReader({
         text={activeAyah?.text ?? null}
         pageNumber={activeAyah?.pageNumber}
         onNavigateAyah={handleAyahAction}
+        onStudy={(mode, key, page) => {
+          playback.pauseFollowing();
+          setActiveAyah(null);
+          study.open(mode, key, page);
+        }}
         language={language}
         isBookmarked={verseBookmarks.some((bookmark) => bookmark.verseKey === activeAyah?.verseKey)}
         onBookmark={

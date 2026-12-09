@@ -2,9 +2,15 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as timings from "../audio/quranTimings";
 import type { PlaybackEntry } from "../audio/audioTypes";
-import ContinuousReader, { PagedQuranListeningReader as QuranListeningReader } from "./QuranListeningReader";
+import QuranListeningReader from "./QuranListeningReader";
+import ContinuousReader from "./QuranSurahListeningReader";
 
 const loader = vi.hoisted(() => ({ error: false }));
+
+function selectPage(index: number) {
+  fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+  fireEvent.click(screen.getAllByRole("option")[index]!);
+}
 
 vi.mock("../hooks/useListeningMushafPage", () => ({
   useListeningMushafPage: (page: number) => ({
@@ -111,21 +117,24 @@ describe("read-only listening controls", () => {
     expect(host).toBeEmptyDOMElement();
     host.remove();
   });
-  it("keeps page browsing in options and portals only recovery into the footer host", () => {
+  it("keeps accessible page selection in reading options without a bottom navigation row", () => {
     const host = document.createElement("div");
     document.body.append(host);
     const { container, unmount } = render(
       <QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" recoveryHost={host} />,
     );
     expect(host).toBeEmptyDOMElement();
+    expect(container.querySelector("nav")).toBeNull();
+    expect(container.querySelector("[data-page-navigation]")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Next", exact: true })).toBeNull();
     expect(
       container.querySelector("[data-testid=quran-listening-preferences] [data-listening-controls]"),
     ).not.toBeNull();
     const next = screen.getByRole("combobox");
     expect(host).not.toContainElement(next);
-    fireEvent.change(next, { target: { value: "1" } });
+    selectPage(1);
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
-    expect(screen.getByRole("combobox", { name: /Browse page/ })).toHaveValue("1");
+    expect(screen.getByRole("combobox", { name: /Browse page/ })).toHaveTextContent("563");
     unmount();
     expect(host).toBeEmptyDOMElement();
     host.remove();
@@ -138,7 +147,7 @@ describe("read-only listening controls", () => {
       </div>,
     );
     expect(screen.queryByRole("button", { name: "العودة للآية الحالية" })).toBeNull();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
+    selectPage(0);
     expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
     const resume = screen.getByRole("button", { name: "العودة للآية الحالية" });
     resume.focus();
@@ -147,27 +156,26 @@ describe("read-only listening controls", () => {
     expect(container.querySelector(".audio-expanded-text")).toHaveFocus();
     expect(screen.queryByRole("button", { name: "العودة للآية الحالية" })).toBeNull();
   });
-  it("contains enlarged Arabic in a named keyboard-scrollable pane without changing the page or meaning", () => {
+  it("fits enlarged Arabic into portions and restores the printed page without changing meaning", () => {
     const { container, rerender } = render(
       <QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" magnification={150} />,
     );
     const body = container.querySelector(".audio-listening-body")!;
-    const pane = screen.getByRole("region", { name: "Original page magnification" });
+    const pane = screen.getByRole("region", { name: "Enlarged reading" });
     expect(body).toHaveAttribute("data-listening-magnified", "true");
     expect(pane).toHaveAttribute("tabindex", "0");
-    expect(pane.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
+    expect(pane.querySelector("[data-zoom-word]")).not.toBeNull();
     expect(
       screen.getByTestId("quran-page-translation").querySelector('[data-translation-verse="67:1"]'),
     ).not.toBeNull();
     rerender(<QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" magnification={100} />);
     expect(body).toHaveAttribute("data-listening-magnified", "false");
-    expect(pane).not.toHaveAttribute("tabindex");
+    expect(screen.queryByRole("region", { name: "Enlarged reading" })).toBeNull();
+    expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
   });
   it("retains the reviewed page text outside the live status when layout data is unavailable and recovers on retry", () => {
     loader.error = true;
-    const { container } = render(
-      <QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" magnification={200} />,
-    );
+    render(<QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" magnification={200} />);
     const fallback = screen.getByTestId("audio-quran-fallback-text");
     expect(fallback.textContent).toBe(Array.from({ length: 12 }, (_, index) => `fixture ﴿${index + 1}﴾`).join(" "));
     expect(fallback.closest("[role=status]")).toBeNull();
@@ -178,7 +186,7 @@ describe("read-only listening controls", () => {
     loader.error = false;
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(screen.queryByTestId("audio-quran-fallback-text")).toBeNull();
-    expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
+    expect(screen.getByRole("region", { name: "Enlarged reading" })).toBeInTheDocument();
   });
   it("allows manual browsing while explaining unavailable exact-recording alignment", () => {
     const { container } = render(<QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" />);
@@ -186,7 +194,7 @@ describe("read-only listening controls", () => {
     expect(screen.getByText(/Following is not available/)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Highlight words" })).toBeNull();
     expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "1" } });
+    selectPage(1);
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     expect(container.querySelector('[aria-hidden="true"] button')).toBeNull();
   });
@@ -205,7 +213,7 @@ describe("read-only listening controls", () => {
     rerender(show(3));
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     expect(follow).toHaveFocus();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
+    selectPage(0);
     expect(follow).toHaveAttribute("aria-checked", "false");
     expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
     fireEvent.click(follow);
@@ -222,7 +230,7 @@ describe("read-only listening controls", () => {
     );
     const { container, rerender } = render(show(3));
     const follow = screen.getByRole("switch", { name: "Follow recitation" });
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
+    selectPage(0);
     fireEvent.pointerDown(screen.getByTestId("quran-page-translation").querySelector("[role=region]")!);
     rerender(show(4));
     expect(container.querySelector('[data-mushaf-page="562"]')).not.toBeNull();
@@ -231,6 +239,7 @@ describe("read-only listening controls", () => {
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "ArrowUp" });
     expect(follow).toHaveAttribute("aria-checked", "true");
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
     fireEvent.keyDown(container.querySelector(".audio-expanded-text")!, { key: "PageUp" });
     expect(follow).toHaveAttribute("aria-checked", "false");
     fireEvent.click(follow);
@@ -269,7 +278,9 @@ describe("read-only listening controls", () => {
       <QuranListeningReader entry={entry} segment={null} currentTime={1} language="en" />,
     );
     const translation = screen.getByTestId("quran-page-translation");
-    expect(translation).toHaveAttribute("open");
+    expect(translation).toHaveAttribute("hidden");
+    fireEvent.click(screen.getByRole("radio", { name: "English" }));
+    expect(translation).not.toHaveAttribute("hidden");
     expect(translation.querySelector('[data-translation-verse="67:1"]')).toHaveAttribute("aria-current", "true");
     expect(translation.querySelector('[data-translation-verse="67:2"]')).toBeNull();
     expect(translation.closest("[aria-live]")).toBeNull();
@@ -277,7 +288,7 @@ describe("read-only listening controls", () => {
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     expect(translation.querySelector('[data-translation-verse="67:1"]')).toBeNull();
     expect(translation.querySelector('[data-translation-verse="67:13"]')).toHaveAttribute("aria-current", "true");
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
+    selectPage(0);
     expect(translation.querySelector('[data-translation-verse="67:1"]')).not.toBeNull();
     expect(translation.querySelector('[aria-current="true"]')).toBeNull();
   });
@@ -285,7 +296,7 @@ describe("read-only listening controls", () => {
     loader.error = true;
     const { rerender } = render(<QuranListeningReader entry={entry} segment={null} currentTime={0} language="en" />);
     expect(screen.getByTestId("quran-page-translation").querySelectorAll("[data-translation-verse]")).toHaveLength(12);
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "1" } });
+    selectPage(1);
     const verses = screen.getByTestId("quran-page-translation").querySelectorAll("[data-translation-verse]");
     expect(verses).toHaveLength(14);
     expect(verses[0]).toHaveAttribute("data-translation-verse", "67:13");
@@ -381,8 +392,8 @@ describe("continuous surah listening", () => {
         preferencesHost={null}
       />,
     );
-    expect(pages[0]).toHaveStyle({ width: "calc(100% * 1.5)" });
-    for (const page of pages) expect(page.querySelectorAll("[data-mushaf-column] > div")).toHaveLength(15);
+    expect(container.querySelectorAll(".audio-listening-zoom")).toHaveLength(3);
+    expect(screen.getAllByRole("region", { name: "قراءة مكبّرة" })).toHaveLength(3);
     expect(container.querySelector(".audio-listening-stream")).toHaveClass("theme-midnight");
   });
   it("keeps every passage mounted without page controls and restores following after keyboard browsing", () => {

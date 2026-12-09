@@ -13,7 +13,13 @@ const pack: LearningPack = {
     ["p-8", "Middle"],
     ["p-18", "Morning"],
     ["p-20", "Closing"],
-  ].map(([id, title]) => ({ id, title, sourcePage: Number(id.slice(2)), nodes: [], text: title })),
+  ].map(([id, title]) => ({
+    id,
+    title,
+    sourcePage: Number(id.slice(2)),
+    nodes: [{ tag: "h2", children: [title] }],
+    text: title,
+  })),
   contents: [
     { unitId: "p-4", title: "Introduction" },
     { unitId: "p-18", title: "Morning" },
@@ -98,4 +104,73 @@ it("announces invalid source pages and accepts Arabic digits using the actual pa
   expect(field).not.toHaveAttribute("aria-invalid");
   fireEvent.click(screen.getByRole("button", { name: "Go", exact: true }));
   expect(navigate).toHaveBeenLastCalledWith("p-18", { kind: "page" });
+});
+
+it("omits nonexistent, blank and duplicate index targets while retaining a real page fallback", () => {
+  const navigate = vi.fn();
+  const edition = {
+    ...pack,
+    units: pack.units.map((unit) => (unit.id === "p-8" ? { ...unit, nodes: [] } : unit)),
+    contents: [
+      ...pack.contents,
+      { unitId: "p-999", title: "Missing" },
+      { unitId: "p-4", title: "Introduction" },
+      { unitId: "p-4", title: " " },
+      { unitId: "p-8", title: "Printed title differs" },
+    ],
+  };
+  render(<LearningContents {...props} pack={edition} onNavigate={navigate} />);
+  expect(screen.queryByRole("link", { name: /Missing/ })).not.toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: /Introduction/ })).toHaveLength(1);
+  fireEvent.click(screen.getByRole("link", { name: /Printed title differs/ }));
+  expect(navigate).toHaveBeenLastCalledWith("p-8", { kind: "page" });
+});
+
+it("locates an exact source subheading without guessing a different heading", () => {
+  const navigate = vi.fn();
+  const edition = {
+    ...pack,
+    units: pack.units.map((unit) =>
+      unit.id === "p-4" ? { ...unit, nodes: [{ tag: "h3", children: ["Introduction"] }] } : unit,
+    ),
+  };
+  render(<LearningContents {...props} pack={edition} onNavigate={navigate} />);
+  fireEvent.click(screen.getByRole("link", { name: /Introduction/ }));
+  expect(navigate).toHaveBeenLastCalledWith("p-4", { kind: "heading", text: "Introduction" });
+});
+
+it("groups full Umrah by existing stages, opens the current stage and retains native nested links", () => {
+  const edition = { ...pack, resourceId: "dalil-al-mutamir-full" as const };
+  render(
+    <LearningContents
+      {...props}
+      pack={edition}
+      unitId="p-18"
+      passageBookmarks={[
+        { id: "stale", unitId: "p-999", title: "Unavailable saved section", preview: "Missing", sourcePage: 999 },
+      ]}
+    />,
+  );
+  const current = screen.getByRole("link", { current: "location" });
+  expect(current.closest("details")).toHaveAttribute("open");
+  expect(current.closest("ol")?.parentElement?.tagName).toBe("DETAILS");
+  expect(current).toHaveTextContent("Current");
+  expect(current.closest("details")?.querySelector(".learn-contents-group-count")).toHaveTextContent("2");
+  fireEvent.click(screen.getByRole("tab", { name: "Bookmarks" }));
+  expect(screen.queryByRole("link", { name: /Unavailable saved section/ })).not.toBeInTheDocument();
+});
+
+it("provides an accessible clear-search button that resets the query and restores focus", () => {
+  const onSearchQueryChange = vi.fn();
+  render(<LearningContents {...props} onSearchQueryChange={onSearchQueryChange} />);
+  const field = screen.getByRole("searchbox");
+  expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
+  fireEvent.change(field, { target: { value: "Middle" } });
+  const clear = screen.getByRole("button", { name: "Clear search" });
+  expect(clear).toBeInTheDocument();
+  fireEvent.click(clear);
+  expect(onSearchQueryChange).toHaveBeenLastCalledWith("");
+  expect(field).toHaveValue("");
+  expect(field).toHaveFocus();
+  expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
 });

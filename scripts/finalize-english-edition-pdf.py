@@ -12,7 +12,7 @@ from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DecodedStreamObject, NameObject
 
-COLORS = {"light": "ffffff", "dark": "171916", "navy": "101a2e"}
+COLORS = {"light": "fcfaf6", "dark": "11100f", "navy": "0b1326"}
 
 
 def finalize(file, appearance):

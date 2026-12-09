@@ -1,0 +1,48 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { BROWSER_PARTITIONS } from "./browser-partitions.mjs";
+
+const quality = readFileSync(".github/workflows/quality.yml", "utf8");
+const pages = readFileSync(".github/workflows/deploy-pages.yml", "utf8");
+const action = readFileSync(".github/actions/setup-and-test/action.yml", "utf8");
+
+test("browser execution starts independently but the release requires every gate and exact inventory", () => {
+  expect(quality).toContain("needs: prepare-browser");
+  expect(quality).toContain("needs: [checks, prepare-browser, browser, android]");
+  expect(quality).toContain('test "$PREPARE_RESULT" = success');
+  expect(quality).toContain('test "$CHECKS_RESULT" = success');
+  expect(quality).toContain('test "$BROWSER_RESULT" = success');
+  expect(quality).toContain('test "$ANDROID_RESULT" = success');
+  expect(quality).toContain("fail-fast: false");
+  expect(quality).toMatch(/Require the merged results to cover every test exactly once\s+if:.*!cancelled\(\)/);
+  expect(quality).toContain(
+    "node scripts/verify-browser-shards.mjs browser-inventory/browser-inventory/0.json output/e2e-results.json",
+  );
+  expect(new Set(BROWSER_PARTITIONS.map((partition) => partition.name)).size).toBe(BROWSER_PARTITIONS.length);
+  expect(new Set(BROWSER_PARTITIONS.flatMap((partition) => partition.projects.split(",")))).toEqual(
+    new Set(["desktop-chromium", "mobile-chromium", "tablet-chromium", "desktop-firefox-smoke", "mobile-webkit-smoke"]),
+  );
+});
+
+test("shards use a verified shared build and preserve original failure traces without passing captures", () => {
+  expect(quality).toContain("run: node scripts/prepare-browser-build.mjs");
+  expect(quality).toContain("E2E_PREBUILT_DIR: output/browser-build");
+  expect(quality).toContain("test-results/**/error-context.md");
+  expect(quality).toContain("test-results/**/test-failed-*.png");
+  expect(quality).not.toContain("path: test-results/\n");
+  expect(quality).toContain("path: blob-report/");
+  const config = readFileSync("playwright.config.ts", "utf8");
+  expect(config).toContain('trace: "retain-on-failure"');
+  expect(config).toContain('screenshot: "only-on-failure"');
+  // Composite metadata does not accept workflow-step timeouts.
+  expect(action).not.toContain("timeout-minutes:");
+  expect(action).toContain("timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install");
+});
+
+test("Pages keeps the exact-SHA gate and both browser smoke checks around publication", () => {
+  expect(pages).toContain("node scripts/verify-pages-candidate.mjs");
+  expect(pages).toContain('node scripts/verify-production-http.mjs "$PRODUCTION_URL" "$VERIFIED_SHA"');
+  expect(pages).toContain('pnpm smoke:production dist "$VERIFIED_SHA"');
+  expect(pages).toContain('pnpm smoke:production "$PRODUCTION_URL" "$VERIFIED_SHA"');
+  expect(pages).not.toContain("function fetchUrl");
+});

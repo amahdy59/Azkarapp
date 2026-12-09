@@ -21,4 +21,15 @@ describe("ProgressBar", () => {
     expect(track).toHaveAttribute("dir", "ltr");
     expect(fill.style.width).toBe("");
   });
+
+  it("renders immediately at target ratio under reduced motion without a frame-0 reset flash", () => {
+    document.documentElement.classList.add("reduce-motion");
+    try {
+      const { container } = render(<ProgressBar value={5} max={20} direction="ltr" aria-label="Reading" />);
+      const fill = container.querySelector<HTMLElement>('[data-slot="progress-fill"]')!;
+      expect(fill.style.getPropertyValue("--progress-ratio")).toBe("0.25");
+    } finally {
+      document.documentElement.classList.remove("reduce-motion");
+    }
+  });
 });

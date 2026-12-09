@@ -45,7 +45,7 @@ for (const variant of [
       });
     expect(await appearance(previous)).toEqual(await appearance(next));
     const labelWidth = await previous.locator("span").evaluate((element) => element.getBoundingClientRect().width);
-    if (variant.width > 640) expect(labelWidth).toBeGreaterThan(20);
+    if (variant.width >= 360) expect(labelWidth).toBeGreaterThan(20);
     else {
       expect(labelWidth).toBe(1);
       expect((await previous.boundingBox())!.width).toBeGreaterThanOrEqual(44);
@@ -55,12 +55,10 @@ for (const variant of [
     const before = await page.locator(".learn-reading-scroll").boundingBox();
     expect(before!.height).toBeGreaterThan(variant.height * 0.35);
     await expect(reader.locator("header")).toHaveCount(1);
-    await expect(reader.locator("header button")).toHaveCount(variant.width >= 1200 ? 2 : 3);
+    await expect(reader.locator("header button")).toHaveCount(3);
     await expect(reader.locator("header")).not.toContainText(ar ? "الفهرس" : "Contents");
     await expect(reader.locator(".learn-sidebar-heading, .learn-section-tools, .learn-reader-toolbar")).toHaveCount(0);
-    await expect(reader.locator(".learn-reading-scroll").getByRole("button", { name: /Bookmark|علامة/ })).toHaveCount(
-      0,
-    );
+    await expect(reader.locator(".learn-reading-scroll .learn-bookmark-button")).toHaveCount(0);
     if (!variant.enlarged) {
       const header = await page.locator(".learn-reader-header").boundingBox();
       expect(header!.height).toBeLessThan(variant.width >= 768 ? 61 : 81);
@@ -69,7 +67,12 @@ for (const variant of [
       expect(title!.width).toBeGreaterThan(variant.width * 0.7);
     }
     const footerBefore = await page.locator(".learn-reader-footer").boundingBox();
-    if (!variant.enlarged) expect(footerBefore!.height).toBeLessThan(61);
+    if (!variant.enlarged) {
+      const dock = await reader.locator(".learn-reader-navigation").boundingBox();
+      const contents = await reader.locator("footer .learn-contents-toggle").boundingBox();
+      expect(dock!.height).toBeLessThan(75);
+      expect(contents!.y + contents!.height).toBeLessThanOrEqual(dock!.y);
+    }
     const sourcePage = await page.locator(".learn-reader-position").textContent();
     await reader
       .getByRole("button", { name: ar ? "حفظ علامة لهذا المقطع" : "Bookmark this section", exact: true })
@@ -96,6 +99,7 @@ for (const variant of [
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute("data-dropdown-surface", "");
+    await dialog.getByRole("tab", { name: learningT(ar ? "ar" : "en", "aboutBookSection"), exact: true }).click();
     await expect(dialog.getByRole("radio", { name: ar ? "العربية" : "Arabic", exact: true })).toBeChecked();
     await expect(dialog.getByRole("radio", { name: ar ? "الإنجليزية" : "English", exact: true })).toBeVisible();
     await dialog.getByText(ar ? "حالة النسخة ونطاقها" : "Edition status and coverage", { exact: true }).click();
@@ -107,61 +111,39 @@ for (const variant of [
     });
     await page.keyboard.press("Escape");
     await expect(options).toBeFocused();
-    const sidebar = page.locator(".learn-sidebar");
-    if (variant.width >= 1200) {
-      const side = await sidebar.boundingBox();
-      const main = await page.locator(".learn-reading-main").boundingBox();
-      if (ar) expect(side!.x).toBeGreaterThan(main!.x);
-      else expect(side!.x).toBeLessThan(main!.x);
-      const selected = sidebar.locator('a[aria-current="location"]');
-      await expect(selected).toHaveCount(1);
-      await expect(selected).toHaveAttribute("href", /\/p-4$/);
-      await expect(selected).toHaveCSS("font-weight", "700");
-      const distant = sidebar.getByRole("link").nth(-2);
-      const target = await distant.getAttribute("href");
-      await distant.click();
-      await expect(selected).toHaveAttribute("href", target!);
-      const contents = reader.locator(".learn-contents-toggle");
-      await expect(sidebar.locator(".learn-contents-toggle")).toHaveCount(1);
-      await expect(reader.locator("header .learn-contents-toggle")).toHaveCount(0);
-      await expect(contents).toHaveAccessibleName(ar ? "طي الفهرس" : "Collapse contents");
-      await contents.click();
-      await expect(contents).toBeFocused();
-      await expect(contents).toHaveAttribute("aria-expanded", "false");
-      await expect(contents).toHaveAccessibleName(ar ? "توسيع الفهرس" : "Expand contents");
-      await expect(page.locator("#learning-contents-panel")).toBeHidden();
-      await contents.click();
-      await expect(sidebar).toBeVisible();
-      await expect(selected).toHaveAttribute("href", target!);
-      const row = await selected.boundingBox();
-      const region = await sidebar.locator(".learn-contents-list").boundingBox();
-      expect(row!.y).toBeGreaterThanOrEqual(region!.y - 1);
-      expect(row!.y + row!.height).toBeLessThanOrEqual(region!.y + region!.height + 1);
-      await page.screenshot({
-        path: testInfo.outputPath(`reader-toolbar-${variant.width}-${variant.language}-contents.png`),
-        fullPage: true,
-      });
-      await expect(sidebar.getByRole("heading")).toHaveCount(0);
-      await expect(sidebar.getByRole("tab", { name: ar ? "العناوين" : "Sections", exact: true })).toBeVisible();
-    } else {
-      const contents = reader.getByRole("button", { name: ar ? "الفهرس والبحث" : "Contents & search", exact: true });
-      await contents.click();
-      await expect(page.getByRole("dialog").locator('a[aria-current="location"]')).toHaveAttribute("href", /\/p-4$/);
-      if (variant.enlarged) {
-        const dialogBox = await page.getByRole("dialog").boundingBox();
-        for (const tab of await page.getByRole("dialog").getByRole("tab").all()) {
-          const tabBox = await tab.boundingBox();
-          expect(tabBox!.width).toBeGreaterThan(dialogBox!.width * 0.65);
-          expect(tabBox!.height).toBeLessThan(90);
-        }
+    await expect(page.locator(".learn-sidebar")).toHaveCount(0);
+    const contents = reader.getByRole("button", { name: ar ? "الفهرس والبحث" : "Contents & search", exact: true });
+    await contents.click();
+    const index = page.getByRole("dialog");
+    const selected = index.locator('a[aria-current="location"]');
+    await expect(selected).toHaveCount(1);
+    await expect(selected).toHaveAttribute("href", /\/p-4$/);
+    await expect(selected).toHaveCSS("font-weight", "700");
+    const distant = index.locator(".learn-contents-list a").nth(-2);
+    const target = await distant.getAttribute("href");
+    await distant.click();
+    await expect(index).toBeHidden();
+    await contents.click();
+    await expect(selected).toHaveAttribute("href", target!);
+    const row = await selected.boundingBox();
+    const region = await index.locator(".learn-contents-list").boundingBox();
+    expect(row!.y).toBeGreaterThanOrEqual(region!.y - 1);
+    expect(row!.y + row!.height).toBeLessThanOrEqual(region!.y + region!.height + 1);
+    if (variant.enlarged) {
+      const dialogBox = await index.boundingBox();
+      for (const tab of await index.getByRole("tab").all()) {
+        const tabBox = await tab.boundingBox();
+        expect(tabBox!.width).toBeGreaterThan(dialogBox!.width * 0.65);
+        expect(tabBox!.height).toBeLessThan(90);
       }
-      await page.screenshot({
-        path: testInfo.outputPath(`reader-toolbar-${variant.width}-${variant.language}-contents.png`),
-        fullPage: true,
-      });
-      await page.keyboard.press("Escape");
-      await expect(contents).toBeFocused();
     }
+    await page.screenshot({
+      path: testInfo.outputPath(`reader-toolbar-${variant.width}-${variant.language}-contents.png`),
+      fullPage: true,
+    });
+    await expect(index.getByRole("tab", { name: ar ? "العناوين" : "Sections", exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(contents).toBeFocused();
     expect((await new AxeBuilder({ page }).include(".learning-reader").analyze()).violations).toEqual([]);
     for (const button of await page.locator(".learn-reader-header button, .learn-reader-footer button").all()) {
       const box = await button.boundingBox();
@@ -182,6 +164,10 @@ for (const variant of [
       fullPage: true,
     });
     await options.click();
+    await page
+      .getByRole("dialog")
+      .getByRole("tab", { name: learningT(ar ? "ar" : "en", "aboutBookSection"), exact: true })
+      .click();
     const edition = page
       .getByRole("dialog")
       .locator("details")

@@ -1,0 +1,198 @@
+[
+  {
+    "scenario": "mushaf-connected-study-con-03bb0-y-wird-ar-320-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-03bb0-y-wird-ar-320-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-03bb0-y-wird-ar-320-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-03bb0-y-wird-ar-320-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-03bb0-y-wird-ar-320-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-03bb0-y-wird-ar-320-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-08d8b--wird-ar-1024-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-08d8b--wird-ar-1024-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-08d8b--wird-ar-1024-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-08d8b--wird-ar-1024-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-08d8b--wird-ar-1024-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-08d8b--wird-ar-1024-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-20cab-surah-en-1280-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-20cab-surah-en-1280-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-20cab-surah-en-1280-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-20cab-surah-en-1280-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-20cab-surah-en-1280-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-20cab-surah-en-1280-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-28815--wird-ar-1920-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-28815--wird-ar-1920-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-28815--wird-ar-1920-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-28815--wird-ar-1920-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-28815--wird-ar-1920-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-28815--wird-ar-1920-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-723e1--wird-ar-1440-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-723e1--wird-ar-1440-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-723e1--wird-ar-1440-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-723e1--wird-ar-1440-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-723e1--wird-ar-1440-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-723e1--wird-ar-1440-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-889e9--surah-en-390-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-889e9--surah-en-390-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-889e9--surah-en-390-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-889e9--surah-en-390-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-889e9--surah-en-390-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-889e9--surah-en-390-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-bb252--wird-en-1440-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-bb252--wird-en-1440-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-bb252--wird-en-1440-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-bb252--wird-en-1440-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-bb252--wird-en-1440-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-bb252--wird-en-1440-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-c63d3-surah-ar-1440-cross-browser-desktop-chromium",
+    "capture": "before.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-c63d3-surah-ar-1440-cross-browser-desktop-chromium/before.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-c63d3-surah-ar-1440-cross-browser-desktop-chromium",
+    "capture": "tafsir.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-c63d3-surah-ar-1440-cross-browser-desktop-chromium/tafsir.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-con-c63d3-surah-ar-1440-cross-browser-desktop-chromium",
+    "capture": "translation.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-con-c63d3-surah-ar-1440-cross-browser-desktop-chromium/translation.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-stu-1782d-in-oled-Glass-cross-browser-desktop-chromium",
+    "capture": "study-oled-glass-reading.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-stu-1782d-in-oled-Glass-cross-browser-desktop-chromium/study-oled-glass-reading.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-stu-aec01-in-dark-Glass-cross-browser-desktop-chromium",
+    "capture": "study-dark-glass-reading.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-stu-aec01-in-dark-Glass-cross-browser-desktop-chromium/study-dark-glass-reading.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-stu-b2476-idnight-Glass-cross-browser-desktop-chromium",
+    "capture": "study-midnight-glass-reading.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-stu-b2476-idnight-Glass-cross-browser-desktop-chromium/study-midnight-glass-reading.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  },
+  {
+    "scenario": "mushaf-connected-study-stu-ccca6-n-light-Glass-cross-browser-desktop-chromium",
+    "capture": "study-light-glass-reading.png",
+    "path": "docs/agent/evidence/mushaf-connected-study-2026-12-07/mushaf-connected-study-stu-ccca6-n-light-Glass-cross-browser-desktop-chromium/study-light-glass-reading.png",
+    "run": "27456-3607a2bd",
+    "engine": "desktop-chromium"
+  }
+]

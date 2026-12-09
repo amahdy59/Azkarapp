@@ -576,6 +576,18 @@ button:is([aria-disabled="true"], [data-disabled]):active {
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }
+
+  button,
+  [role="button"],
+  a:not(.skip-link),
+  .interactive-elem {
+    transition: opacity var(--motion-duration-press) var(--motion-ease-standard) !important;
+    transform: none !important;
+  }
+
+  .skip-link {
+    transition: none !important;
+  }
 }
 
 /* Adaptive Layout Tokens */

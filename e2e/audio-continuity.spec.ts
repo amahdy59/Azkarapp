@@ -167,7 +167,11 @@ for (const scenario of scenarios) {
       page.getByRole("button", { name: t(scenario.language, "audioPlayer.play"), exact: true }),
     ).toBeVisible();
     await queueTrigger.click();
+    await expect(queue).toBeVisible();
     await expect(queue.locator('[aria-current="true"]')).toContainText(ar ? "٢" : "2");
+    await expect
+      .poll(() => page.getByRole("dialog").evaluate((node) => node.contains(document.activeElement)))
+      .toBe(true);
     await page.keyboard.press("Escape");
     await expect(queue).toBeHidden();
     await expect(queueTrigger).toBeFocused();

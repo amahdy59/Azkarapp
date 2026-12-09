@@ -254,8 +254,33 @@ export async function enhanceBookDocument({ book, theme, icons, illustrations, n
 
 export async function paginateBookDocument() {
   const doc = globalThis.document;
+  const cleanStr = (s) =>
+    String(s || "")
+      .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, "")
+      .replace(/\s+/gu, " ")
+      .trim();
+  const countChar = (str, ch) => {
+    let n = 0;
+    for (let i = 0; i < str.length; i++) if (str[i] === ch) n++;
+    return n;
+  };
   const pages = [...doc.querySelectorAll(".page")];
   const number = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+  // Relocate any trailing TOC section subheading (e.g. "الأدعية والأذكار:") so
+  // it stays directly above its entries on the next contents sheet.
+  for (let i = 0; i + 1 < pages.length; i++) {
+    const flow = pages[i].querySelector(".book-flow");
+    const nextFlow = pages[i + 1].querySelector(".book-flow");
+    if (!flow || !nextFlow) continue;
+    if (
+      flow.lastElementChild?.matches(".toc-section-header") &&
+      nextFlow.querySelector("nav,ol.contents-list,a.toc-item")
+    ) {
+      const target = nextFlow.querySelector("nav,ol.contents-list") ?? nextFlow.firstElementChild;
+      if (target) target.before(flow.lastElementChild);
+      else nextFlow.prepend(flow.lastElementChild);
+    }
+  }
   let added = 0;
   for (const original of pages) {
     let p = original;
@@ -285,6 +310,26 @@ export async function paginateBookDocument() {
         const text = oversized.querySelector(".hadith-text");
         const paragraphs = text ? [...text.children] : [];
         const groups = [];
+        const isClosedGroup = (grp) => {
+          if (!grp?.length) return true;
+          const nonAside = grp.filter((n) => !n.matches("aside,h2,h3"));
+          const tail = nonAside.at(-1);
+          const tailStr = tail ? cleanStr(tail.textContent).replace(/[\s*\d٠-٩]+$/u, "") : "";
+          const tailClosed = !tailStr || /[.!?؟»﴾)\]"”]$/u.test(tailStr);
+          if (!tailClosed) return false;
+          // Ignore single unbalanced stray guillemets inside an already closed narration
+          // (e.g. an unclosed inner sub-quote before a closed attribution like أخرجه...).
+          const lastProse = tail?.matches(".source-note-meta,.takhrij") && nonAside.length > 1 ? nonAside.at(-2) : tail;
+          const lastProseStr = lastProse ? cleanStr(lastProse.textContent) : "";
+          if (countChar(lastProseStr, "﴿") > countChar(lastProseStr, "﴾")) return false;
+          if (!lastProseStr.endsWith(".") && countChar(lastProseStr, "«") > countChar(lastProseStr, "»")) return false;
+          if (
+            !tail?.matches(".source-note,.source-note-meta") &&
+            grp.at(-1)?.matches("h2,h3,.chapter-banner,.narrator-line.source-passage-start")
+          )
+            return false;
+          return true;
+        };
         for (const paragraph of paragraphs) {
           const wording = paragraph.textContent
             .normalize("NFC")
@@ -293,8 +338,9 @@ export async function paginateBookDocument() {
           const boundary =
             paragraph.matches(".source-passage-start") ||
             paragraph.matches("h2,h3") ||
-            (paragraph.matches(".narrator-line") && /^(?:عن |وعن |فالوِ?رد|فالأمر)/u.test(wording));
-          if (!groups.length || boundary) groups.push([]);
+            (/^(?:عن |وعن |فالوِ?رد|فالأمر|ويقترح)/u.test(wording) &&
+              (paragraph.matches(".narrator-line") || paragraph.matches(".body-text")));
+          if (!groups.length || (boundary && isClosedGroup(groups.at(-1)))) groups.push([]);
           groups.at(-1).push(paragraph);
         }
         if (groups.length > 1) {
@@ -308,9 +354,62 @@ export async function paginateBookDocument() {
         }
       }
       let split = overflowing;
-      if (split === 0)
-        throw new Error(`Unbreakable content exceeds source p${p.dataset.sourcePage}: ${children[0].className}`);
-      if (children[split - 1].matches(".chapter-banner,h2,h3")) split--;
+      if (split === 0 || (split === 1 && children[0].matches(".chapter-banner,h2,h3") && children[1])) {
+        const targetChild = split === 0 ? children[0] : children[1];
+        // An unsplit card taller than one sheet splits only at complete closed sub-paragraphs.
+        const container = targetChild?.querySelector?.(".hadith-text,.dua-matn,.dua-text") ?? targetChild;
+        const parts = container ? [...container.children] : [];
+        if (parts.length > 1) {
+          let subSplit = parts.findIndex((part) => part.getBoundingClientRect().bottom > bottom + 0.5);
+          if (subSplit < 0) subSplit = parts.length - 1;
+          while (subSplit > 0) {
+            const headParts = parts.slice(0, subSplit);
+            const nextPart = parts[subSplit];
+            const nextText = cleanStr(nextPart?.textContent).replace(/[\u064b-\u065f\u0670ـ]/g, "");
+            const isTrailingRef =
+              nextPart?.matches("aside,.takhrij,.takhrij-inline,.takhrij-micro") ||
+              (nextPart?.matches(".source-note-meta") && /^(?:أخرجه|رواه|متفق)/u.test(nextText));
+            if (!isTrailingRef) {
+              const prefix = headParts
+                .map((n) => n.textContent)
+                .join(" ")
+                .trim();
+              const balanced =
+                countChar(prefix, "«") <= countChar(prefix, "»") &&
+                countChar(prefix, "﴿") <= countChar(prefix, "﴾") &&
+                countChar(prefix, "(") <= countChar(prefix, ")");
+              const nonAside = headParts
+                .filter((n) => !n.matches("aside"))
+                .map((n) => n.textContent)
+                .join(" ")
+                .trim()
+                .replace(/[\s*\d٠-٩]+$/u, "");
+              const closed = !nonAside || /[.!?؟»﴾)\]"”]$/u.test(nonAside);
+              if (balanced && closed) break;
+            }
+            subSplit--;
+          }
+          if (subSplit > 0) {
+            const headCard = targetChild.cloneNode(true);
+            const headContainer = headCard.querySelector?.(".hadith-text,.dua-matn,.dua-text") ?? headCard;
+            const tailCard = targetChild.cloneNode(true);
+            const tailContainer = tailCard.querySelector?.(".hadith-text,.dua-matn,.dua-text") ?? tailCard;
+            for (const header of tailCard.querySelectorAll?.(".dua-card-header") ?? []) header.remove();
+            for (const note of headCard.querySelectorAll?.(".takhrij,.takhrij-inline,.takhrij-micro,.ayah-ref") ?? [])
+              note.remove();
+            headContainer.replaceChildren(...parts.slice(0, subSplit));
+            tailContainer.replaceChildren(...parts.slice(subSplit));
+            const replacements = [];
+            if (cleanStr(headCard.textContent) || headCard.querySelector("img,svg")) replacements.push(headCard);
+            if (cleanStr(tailCard.textContent) || tailCard.querySelector("img,svg")) replacements.push(tailCard);
+            targetChild.replaceWith(...replacements);
+            continue;
+          }
+        }
+        if (split === 0)
+          throw new Error(`Unbreakable content exceeds source p${p.dataset.sourcePage}: ${children[0].className}`);
+      }
+      if (children[split - 1].matches(".chapter-banner,h2,h3,.toc-section-header")) split--;
       if (split === 0) throw new Error(`Heading and content exceed source p${p.dataset.sourcePage}`);
       // A compact first panel plus a six-stage illustrated sequence can stay
       // together; never shrink devotional type to achieve a fixed page count.
@@ -322,13 +421,12 @@ export async function paginateBookDocument() {
       // A continuation has no duplicate section heading/outline entry.
       for (const heading of next.querySelectorAll(".chapter-banner")) if (!nextFlow.contains(heading)) heading.remove();
       for (const child of children.slice(split)) nextFlow.append(child);
-      next.querySelector(".footer-page-pill").textContent =
-        `ص ${number(original.dataset.sourcePage)} · تتمة ${number(part)}`;
+      next.querySelector(".footer-page-pill").textContent = `${number(original.dataset.sourcePage)} · ${number(part)}`;
       p.after(next);
       p = next;
       flow = nextFlow;
       added++;
-      if (part > 15) throw new Error(`Pagination did not converge for ${original.id}`);
+      if (part > 120) throw new Error(`Pagination did not converge for ${original.id}`);
     }
   }
   // Balance a short continuation without changing source order. Move only
@@ -403,7 +501,28 @@ export async function paginateBookDocument() {
       grid.remove();
     }
   }
-  return { pages: doc.querySelectorAll(".page").length, continuations: added };
+  const finalSheets = [...doc.querySelectorAll(".page")];
+  for (const [sheetIndex, sheet] of finalSheets.entries()) {
+    for (const emptyCard of sheet.querySelectorAll(".hadith-card,.dua-card,.section-box,.mistake-card,.hadith-flow")) {
+      if (!cleanStr(emptyCard.textContent) && !emptyCard.querySelector("img,svg")) emptyCard.remove();
+    }
+    const pill = sheet.querySelector(".footer-page-pill");
+    if (pill) pill.textContent = number(sheetIndex + 1);
+  }
+  for (const link of doc.querySelectorAll("a.toc-item[href^='#']")) {
+    const target = doc.getElementById(link.getAttribute("href").slice(1));
+    const targetIdx = target ? finalSheets.indexOf(target) : -1;
+    const pageSpan = link.querySelector(".toc-item-page");
+    if (targetIdx >= 0 && pageSpan) {
+      pageSpan.textContent = number(targetIdx + 1);
+    }
+  }
+  const notice = doc.querySelector(".source-page-notice");
+  if (notice) {
+    notice.textContent =
+      "أرقام الصفحات في الفهرس تطابق الترقيم المتسلسل لصفحات هذا الملف، مع بقاء إحالات المصدر الأصلي في التوثيق والحواشي.";
+  }
+  return { pages: finalSheets.length, continuations: added };
 }
 
 export async function exportBookEdition(page, { html, htmlPath, pdfPath, book, theme }) {

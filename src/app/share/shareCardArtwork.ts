@@ -1,6 +1,7 @@
-import type { ShareAppearance, ShareFormat } from "./shareLayout";
-import { SHARE_CARD, shareFooterBox } from "./shareCardLayout";
+import { defaultShareDesign, type ShareAppearance, type ShareDesign, type ShareFormat } from "./shareLayout";
+import { shareFooterBox, shareLandscapeHeight } from "./shareCardLayout";
 import { RESERVED_SHARE_ARTWORK } from "./shareCardReservedArtwork";
+import { drawPolishedFrame } from "./shareCardOrnaments";
 
 import ivoryGeometricCorner from "../../assets/share-card/ivory/svg/geometric-corner.svg?raw";
 import ivoryPointedArchFrame from "../../assets/share-card/ivory/svg/pointed-arch-frame.svg?raw";
@@ -220,99 +221,6 @@ export interface ShareCardThemePalette {
   readonly divider: string;
 }
 
-function drawCornerSet(
-  ctx: CanvasRenderingContext2D,
-  corner: CanvasImageSource,
-  width: number,
-  height: number,
-  size: number,
-  alpha: number,
-  allFour: boolean,
-): void {
-  if (typeof ctx.drawImage !== "function") return;
-  const corners: Array<[number, number, number, number]> = [
-    [0, 0, 1, 1],
-    [width, 0, -1, 1],
-  ];
-  if (allFour) {
-    corners.push([0, height, 1, -1], [width, height, -1, -1]);
-  }
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  for (const [originX, originY, sx, sy] of corners) {
-    ctx.save();
-    ctx.translate(originX, originY);
-    ctx.scale(sx, sy);
-    ctx.drawImage(corner, 0, 0, size, size);
-    ctx.restore();
-  }
-  ctx.restore();
-}
-
-function drawPerimeterHairlines(
-  ctx: CanvasRenderingContext2D,
-  topY: number,
-  bottomY: number,
-  color: string,
-  outerAlpha: number,
-): void {
-  if (bottomY <= topY) return;
-  const outerLeft = 45.8;
-  const outerRight = 1034.2;
-  const innerLeft = 61.6;
-  const innerRight = 1018.4;
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.globalAlpha = outerAlpha;
-  ctx.lineWidth = 2.6;
-  ctx.beginPath();
-  ctx.moveTo(outerLeft, topY);
-  ctx.lineTo(outerLeft, bottomY);
-  ctx.moveTo(outerRight, topY);
-  ctx.lineTo(outerRight, bottomY);
-  ctx.stroke();
-
-  ctx.globalAlpha = outerAlpha * 0.45;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(innerLeft, topY);
-  ctx.lineTo(innerLeft, bottomY);
-  ctx.moveTo(innerRight, topY);
-  ctx.lineTo(innerRight, bottomY);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawHorizontalClosedFrame(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  top: number,
-  bottom: number,
-  color: string,
-  alpha: number,
-): void {
-  if (bottom <= top + 48) return;
-  const left = 44;
-  const right = width - 44;
-  const radius = 26;
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.globalAlpha = alpha;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(left + radius, top);
-  ctx.lineTo(right - radius, top);
-  ctx.quadraticCurveTo(right, top, right, top + radius);
-  ctx.lineTo(right, bottom - radius);
-  ctx.quadraticCurveTo(right, bottom, right - radius, bottom);
-  ctx.lineTo(left + radius, bottom);
-  ctx.quadraticCurveTo(left, bottom, left, bottom - radius);
-  ctx.lineTo(left, top + radius);
-  ctx.quadraticCurveTo(left, top, left + radius, top);
-  ctx.stroke();
-  ctx.restore();
-}
-
 /** Paint edge-to-edge card background, quiet corner ornaments, and perimeter framing outside text bounds. */
 export function drawShareCardBackdrop(
   ctx: CanvasRenderingContext2D,
@@ -321,14 +229,30 @@ export function drawShareCardBackdrop(
     height: number;
     format: ShareFormat;
     appearance: ShareAppearance;
+    design?: ShareDesign;
     palette: ShareCardThemePalette;
     single: boolean;
     topBoundary: number;
     footerTop: number;
     artwork?: ShareCardArtwork | null;
+    /** Bottom of the reading ink; when set, the mosque landscape is painted as the lowest artwork layer. */
+    landscapeContentBottom?: number;
+    hasPageNumber?: boolean;
   },
 ): void {
-  const { width, height, format, appearance, palette, single, footerTop, artwork } = options;
+  const {
+    width,
+    height,
+    format,
+    appearance,
+    palette,
+    single,
+    footerTop,
+    artwork,
+    landscapeContentBottom,
+    hasPageNumber,
+  } = options;
+  const design = options.design ?? defaultShareDesign(appearance);
   ctx.fillStyle = palette.background;
   ctx.fillRect(0, 0, width, height);
 
@@ -344,70 +268,46 @@ export function drawShareCardBackdrop(
     ctx.restore();
   }
 
-  const canDrawImages = typeof ctx.drawImage === "function";
-  if (canDrawImages && artwork?.starfield && appearance === "midnight") {
-    ctx.save();
-    ctx.globalAlpha = 0.72;
-    ctx.drawImage(artwork.starfield, 0, format === "story" ? 68 : 12, width, 160);
-    ctx.restore();
+  if (single && landscapeContentBottom !== undefined && design === "editorial") {
+    drawShareCardLowerLandscape(ctx, {
+      width,
+      contentBottom: landscapeContentBottom,
+      footerTop,
+      format,
+      appearance,
+      palette,
+      artwork,
+      clipX: 30,
+      hasPageNumber,
+    });
   }
+  drawPolishedFrame(ctx, { width, height, format, appearance, design });
+}
 
-  if (canDrawImages && artwork?.geometricCorner) {
-    const cornerSize = format === "story" ? 250 : 210;
-    const cornerAlpha = appearance === "emerald" ? 0.44 : appearance === "ivory" ? 0.3 : 0.22;
-    drawCornerSet(ctx, artwork.geometricCorner, width, height, cornerSize, cornerAlpha, appearance === "emerald");
-  }
-
-  if (single) {
-    const frameBottom = shareFooterBox(footerTop).y + SHARE_CARD.footerHeight + 48;
-    if (format === "story") {
-      const archY = 88;
-      // Preserve the source SVG's aspect ratio; only extend its straight rails.
-      const archScale = (width - 24) / 1000;
-      const archDrawHeight = 1180 * archScale;
-      const archDrawWidth = 1000 * archScale;
-      const archX = (width - archDrawWidth) / 2;
-      const shoulderBreak = Math.round(archY + 372 * archScale);
-      const frameAlpha = appearance === "ivory" ? 0.8 : appearance === "emerald" ? 0.72 : 0.65;
-      if (
-        canDrawImages &&
-        artwork?.pointedArchFrame &&
-        typeof ctx.clip === "function" &&
-        typeof ctx.rect === "function"
-      ) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, width, shoulderBreak);
-        ctx.clip();
-        ctx.globalAlpha = frameAlpha;
-        ctx.drawImage(artwork.pointedArchFrame, archX, archY, archDrawWidth, archDrawHeight);
-        ctx.restore();
-        // Continue the source's straight shoulders and close both rails together.
-        ctx.save();
-        ctx.strokeStyle = palette.accent;
-        for (const [inset, bottom, weight, opacity] of [
-          [32, frameBottom, 3, 1],
-          [47, frameBottom - 16, 1, 0.5],
-        ]) {
-          const left = archX + inset! * archScale;
-          const right = width - left;
-          ctx.globalAlpha = frameAlpha * opacity!;
-          ctx.lineWidth = weight! * archScale;
-          ctx.beginPath();
-          ctx.moveTo(left, shoulderBreak - 1);
-          ctx.lineTo(left, bottom!);
-          ctx.lineTo(right, bottom!);
-          ctx.lineTo(right, shoulderBreak - 1);
-          ctx.stroke();
-        }
-        ctx.restore();
-      } else {
-        drawPerimeterHairlines(ctx, 180, frameBottom, palette.accent, frameAlpha * 0.7);
-      }
-    } else {
-      drawHorizontalClosedFrame(ctx, width, 24, frameBottom, palette.accent, appearance === "ivory" ? 0.42 : 0.48);
-    }
-  }
+function imageSourceSize(
+  source: CanvasImageSource,
+  fallbackWidth: number,
+  fallbackHeight: number,
+): { width: number; height: number } {
+  const candidate = source as {
+    naturalWidth?: unknown;
+    naturalHeight?: unknown;
+    width?: unknown;
+    height?: unknown;
+  };
+  const width =
+    typeof candidate.naturalWidth === "number" && candidate.naturalWidth > 0
+      ? candidate.naturalWidth
+      : typeof candidate.width === "number" && candidate.width > 0
+        ? candidate.width
+        : fallbackWidth;
+  const height =
+    typeof candidate.naturalHeight === "number" && candidate.naturalHeight > 0
+      ? candidate.naturalHeight
+      : typeof candidate.height === "number" && candidate.height > 0
+        ? candidate.height
+        : fallbackHeight;
+  return { width, height };
 }
 
 /** Paint subdued hill/mosque scenery strictly below reading ink and clear of the footer band. */
@@ -421,31 +321,58 @@ export function drawShareCardLowerLandscape(
     appearance: ShareAppearance;
     palette: Pick<ShareCardThemePalette, "background">;
     artwork?: ShareCardArtwork | null;
+    /** Horizontal inset to clip the scene to, so it stays inside the frame. */
+    clipX?: number;
+    hasPageNumber?: boolean;
   },
 ): void {
-  const { width, contentBottom, footerTop, format, appearance, palette, artwork } = options;
+  const { width, contentBottom, footerTop, format, appearance, palette, artwork, clipX, hasPageNumber } = options;
   if (!artwork || typeof ctx.drawImage !== "function") return;
   // Sit clear of both the Play Store QR block (top = footerTop + 24 - size) and the divider above footer.
-  const landscapeBottom = shareFooterBox(footerTop).y - 32;
-  const landscapeHeight = format === "story" ? 190 : 140;
+  const landscapeBottom = shareFooterBox(footerTop).y - (hasPageNumber ? 56 : 32);
+  const landscapeHeight = shareLandscapeHeight(format);
   const landscapeTop = landscapeBottom - landscapeHeight;
-  if (landscapeTop < contentBottom + 16) return;
+  if (landscapeTop < contentBottom + 24) return;
+  const maxWidth = clipX !== undefined ? Math.max(0, width - clipX * 2) : width;
 
   ctx.save();
+  if (clipX !== undefined && typeof ctx.clip === "function" && typeof ctx.rect === "function") {
+    ctx.beginPath();
+    ctx.rect(
+      clipX,
+      landscapeTop - landscapeHeight,
+      width - clipX * 2,
+      landscapeBottom - landscapeTop + landscapeHeight + 2,
+    );
+    ctx.clip();
+  }
   if (artwork.sunGlow && appearance !== "emerald") {
-    ctx.globalAlpha = appearance === "midnight" ? 0.48 : 0.42;
+    ctx.globalAlpha = appearance === "midnight" ? 0.36 : 0.3;
+    const glowSource = imageSourceSize(artwork.sunGlow, width, 350);
     const glowHeight = Math.round(landscapeHeight * 1.15);
-    ctx.drawImage(artwork.sunGlow, 0, landscapeTop - Math.round(glowHeight * 0.14), width, glowHeight);
+    const glowWidth = Math.min(maxWidth, Math.round(glowHeight * (glowSource.width / glowSource.height)));
+    const glowX = Math.round((width - glowWidth) / 2);
+    ctx.drawImage(
+      artwork.sunGlow,
+      glowX,
+      landscapeBottom - glowHeight + Math.round(glowHeight * 0.14),
+      glowWidth,
+      glowHeight,
+    );
   }
   if (artwork.mosqueSilhouette) {
-    ctx.globalAlpha = appearance === "ivory" ? 0.36 : 0.5;
-    const mosqueWidth = Math.round(width * 0.88);
+    // Preserve natural architectural proportions instead of stretching horizontally across the card width.
+    ctx.globalAlpha = appearance === "ivory" ? 0.3 : 0.44;
+    const mosqueSource = imageSourceSize(artwork.mosqueSilhouette, width, 320);
+    const mosqueHeight = landscapeHeight - 8;
+    const mosqueWidth = Math.min(maxWidth, Math.round(mosqueHeight * (mosqueSource.width / mosqueSource.height)));
     const mosqueX = Math.round((width - mosqueWidth) / 2);
-    ctx.drawImage(artwork.mosqueSilhouette, mosqueX, landscapeTop + 10, mosqueWidth, landscapeHeight - 10);
+    ctx.drawImage(artwork.mosqueSilhouette, mosqueX, landscapeBottom - mosqueHeight, mosqueWidth, mosqueHeight);
   }
   if (artwork.layeredHills) {
-    ctx.globalAlpha = appearance === "ivory" ? 0.5 : 0.65;
-    ctx.drawImage(artwork.layeredHills, 0, landscapeTop + 14, width, landscapeHeight - 14);
+    ctx.globalAlpha = appearance === "ivory" ? 0.28 : 0.44;
+    const hillsHeight = Math.round(landscapeHeight * 0.58);
+    ctx.drawImage(artwork.layeredHills, 0, landscapeBottom - hillsHeight, width, hillsHeight);
   }
   const fadeTop = Math.max(landscapeTop, landscapeBottom - 44);
   const fade =

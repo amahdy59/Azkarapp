@@ -1,0 +1,6 @@
+# Phase: Coordinated Home Compact & Full Qiblah Refinements (2026-12-06)
+
+- **Status**: Local implementation verified across Milestone 1 (Home) and Milestone 2 (Full Qiblah); no commit, push, deployment, or `public/release-notes.json` edit performed.
+- **Checkpoint 1**: Compact interactive `HomeQiblaControl` inside `.home-prayer-utility-row` beside `HomeLocationRow` (`< 900px`), surviving collapsed prayer timings, relocating bottom `home-tool-qibla`, activating automatically on load with valid coordinates (while keeping iOS permission prompts gesture-owned and desktop/missing-coordinates idle), and opening `/#/qibla` on tap without mutating prayer settings.
+- **Checkpoint 2**: Refined `QiblaCompassDial` (glare reduction, crisp slim bezel, shortest-turn curved arrow `qibla-turn-arc`, static clockwise dashed north-up reference arc `qibla-static-arc`, upright cardinals/Kaaba) and `QiblaScreen` (visible source provenance, stable `tabular-nums` turn slot, `✓ تمت المحاذة` confirmation badge, `"رسم ثابت • الشمال للأعلى"` schematic label, zero regression on `360×640` fit and `320px/200%` scroll recovery).
+- **Report**: [Implementation Report](../reports/QIBLAH_HOME_AND_FULL_GUIDANCE_2026_12_06_REPORT.md)

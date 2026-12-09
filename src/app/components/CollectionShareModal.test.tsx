@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { act, render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { CollectionShareModal } from "./CollectionShareModal";
 import type { Zikr } from "../types";
 import { getAzkarForMode } from "../content/azkar";
@@ -59,20 +59,26 @@ const SAMPLE_ITEMS: Zikr[] = [
   },
 ];
 
-function goStep(step: "content" | "design" | "share") {
-  const nav = screen.getByRole("navigation", { name: /Sharing steps|خطوات المشاركة/ });
-  const names = { content: /^(Content|المحتوى),/, design: /^(Design|التصميم),/, share: /^(Share|المشاركة),/ };
-  fireEvent.click(within(nav).getByRole("button", { name: names[step] }));
+function openCustomize() {
+  fireEvent.click(screen.getByRole("button", { name: /Customize look & content|تخصيص التصميم والمحتوى/u }));
+}
+function openSelectCards() {
+  fireEvent.click(screen.getByRole("button", { name: /Select cards|تحديد البطاقات/u }));
+}
+function backToPreview() {
+  const buttons = screen.getAllByRole("button", { name: /Back to preview|العودة للمعاينة/u });
+  fireEvent.click(buttons.at(-1)!);
 }
 
 async function chooseScope(value: string) {
-  fireEvent.keyDown(screen.getByRole("combobox", { name: "Cards to share" }), { key: "Enter" });
-  fireEvent.click(await screen.findByRole("option", { name: value, exact: true }));
+  if (!screen.queryByRole("radio", { name: value, exact: true })) openSelectCards();
+  fireEvent.click(await screen.findByRole("radio", { name: value, exact: true }));
 }
-function showCaption() {
-  goStep("share");
-  const checkbox = screen.getByRole("checkbox", { name: /Include text with image|إرفاق نص مع الصورة/u });
-  if (!(checkbox as HTMLInputElement).checked) fireEvent.click(checkbox);
+async function showCaption() {
+  if (screen.queryAllByRole("button", { name: /Back to preview|العودة للمعاينة/u }).length > 0) backToPreview();
+  const toggle = screen.getByRole("switch", { name: /Include text with image|إرفاق نص مع الصورة/u });
+  await waitFor(() => expect(toggle).toBeEnabled());
+  if (toggle.getAttribute("aria-checked") !== "true") fireEvent.click(toggle);
   return screen.getByRole("textbox", { name: /Caption preview|معاينة النص المرفق/u });
 }
 describe("CollectionShareModal", () => {
@@ -126,9 +132,9 @@ describe("CollectionShareModal", () => {
         allItems: expect.arrayContaining([expect.objectContaining({ id: "m-2" })]),
       }),
     );
-    goStep("share");
-    expect(screen.getByRole("combobox", { name: "Cards to share" })).toHaveTextContent("All cards");
-    goStep("content");
+    openSelectCards();
+    expect(screen.getByRole("radio", { name: "All cards" })).toBeChecked();
+    backToPreview();
     fireEvent.click(screen.getByRole("radio", { name: "This zikr" }));
     await waitFor(() =>
       expect(vi.mocked(generateAllCollectionStoryPages).mock.lastCall![0]).toMatchObject({
@@ -138,7 +144,7 @@ describe("CollectionShareModal", () => {
       }),
     );
   });
-  it("skips optional design with the current export and choices intact", async () => {
+  it("opens directly on Quick Share with export actions and preserves format across Customize", async () => {
     const { generateAllCollectionStoryPages } = await import("../share/collectionShareCard");
     const { shareSingleFile } = await import("../share/shareDispatcher");
     render(
@@ -155,16 +161,16 @@ describe("CollectionShareModal", () => {
     await screen.findByRole("img");
     const calls = vi.mocked(generateAllCollectionStoryPages).mock.calls.length;
     const image = screen.getByRole("img").getAttribute("src");
-    fireEvent.click(screen.getByRole("button", { name: "Skip design" }));
-    await waitFor(() => expect(screen.getByRole("heading", { name: "Share", exact: true })).toHaveFocus());
-    expect(screen.getByRole("img")).toHaveAttribute("src", image);
-    expect(generateAllCollectionStoryPages).toHaveBeenCalledTimes(calls);
-    fireEvent.click(screen.getByRole("button", { name: "Share", exact: true }));
+    expect(screen.getByRole("button", { name: "Square · 1:1" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Share image", exact: true }));
     await waitFor(() => expect(shareSingleFile).toHaveBeenCalled());
-    goStep("content");
-    fireEvent.click(screen.getByRole("button", { name: "Next step", exact: true }));
+    openCustomize();
     expect(screen.getByText("Optional — keep the current design or adjust its look and size.")).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Image size" })).toHaveTextContent("Square");
+    backToPreview();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Customize look & content" })).toHaveFocus());
+    expect(screen.getByRole("img")).toHaveAttribute("src", image);
+    expect(generateAllCollectionStoryPages).toHaveBeenCalledTimes(calls);
   });
   it("shares precisely the optional caption without regenerating the image", async () => {
     const { generateAllCollectionStoryPages } = await import("../share/collectionShareCard");
@@ -181,26 +187,23 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    goStep("share");
-    fireEvent.click(screen.getByRole("button", { name: "Share", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Share image", exact: true }));
     await waitFor(() => expect(shareSingleFile).toHaveBeenCalled());
     expect(vi.mocked(shareSingleFile).mock.lastCall![1]?.text).toBeUndefined();
-    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Include text with image" })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole("switch", { name: /Include text with image/ })).toBeEnabled());
     const calls = vi.mocked(generateAllCollectionStoryPages).mock.calls.length;
-    const field = showCaption() as HTMLTextAreaElement;
+    const field = (await showCaption()) as HTMLTextAreaElement;
     expect(field.value).toContain(SAMPLE_ITEMS[0]!.arabicText);
-    fireEvent.click(screen.getByRole("button", { name: "Share", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Share image", exact: true }));
     await waitFor(() => expect(vi.mocked(shareSingleFile).mock.lastCall![1]?.text).toBe(field.value));
     expect(generateAllCollectionStoryPages).toHaveBeenCalledTimes(calls);
   });
-  it("shows step progress and explicitly expands and collapses the preview", async () => {
+  it("navigates Quick Share -> Customize/Select and explicitly expands and collapses the preview", async () => {
     render(
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
     );
     await screen.findByRole("img");
-    expect(
-      screen.getByRole("navigation", { name: "Sharing steps" }).querySelector('[aria-current="step"]'),
-    ).toHaveTextContent("Content");
+    expect(screen.queryByRole("navigation", { name: "Sharing steps" })).not.toBeInTheDocument();
     const toggle = screen.getByTestId("sharing-preview-toggle");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggle);
@@ -208,14 +211,11 @@ describe("CollectionShareModal", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     fireEvent.click(toggle);
     expect(toggle).toHaveAccessibleName("Enlarge preview");
-    goStep("design");
-    expect(
-      screen.getByRole("navigation", { name: "Sharing steps" }).querySelector('[aria-current="step"]'),
-    ).toHaveTextContent("Design");
-    goStep("share");
-    expect(
-      screen.getByRole("navigation", { name: "Sharing steps" }).querySelector('[aria-current="step"]'),
-    ).toHaveTextContent("Share");
+    openCustomize();
+    expect(screen.getByRole("combobox", { name: "Image size" })).toBeInTheDocument();
+    backToPreview();
+    openSelectCards();
+    expect(screen.getByRole("checkbox", { name: "Select card 1" })).toBeInTheDocument();
   });
   it("retains a card chosen during streaming when generation finishes", async () => {
     const { generateAllCollectionStoryPages } = await import("../share/collectionShareCard");
@@ -268,11 +268,11 @@ describe("CollectionShareModal", () => {
           publish = options.onPage!;
         }),
     );
-    goStep("design");
+    openCustomize();
     fireEvent.click(screen.getByRole("button", { name: "Emerald · Deep green" }));
     await waitFor(() => expect(finish).toBeDefined());
     expect(screen.getByRole("img")).toHaveAttribute("src", previous);
-    goStep("share");
+    backToPreview();
     expect(screen.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Copy text", exact: true })).toBeDisabled();
     const replacement = {
@@ -296,8 +296,8 @@ describe("CollectionShareModal", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Save", exact: true })).toBeEnabled());
     expect(screen.getByRole("img")).toHaveAttribute("src", "data:image/png;base64,new");
   });
-  it("preserves content and design choices across steps without regenerating on navigation", async () => {
-    const { generateAllCollectionStoryPages } = await import("../share/collectionShareCard");
+  it("preserves content and design choices across views without regenerating on navigation", async () => {
+    const { generateAllCollectionStoryPages, getCompatibleShareFormats } = await import("../share/collectionShareCard");
     render(
       <CollectionShareModal
         open
@@ -309,30 +309,28 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     fireEvent.click(screen.getByRole("checkbox", { name: "Include reviewed English translation" }));
     await waitFor(() =>
       expect(generateAllCollectionStoryPages).toHaveBeenLastCalledWith(
         expect.objectContaining({ content: expect.objectContaining({ meaning: true }) }),
       ),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
     expect(screen.getByRole("combobox", { name: "Image size" })).toHaveClass("sharing-select-trigger");
-    expect(screen.queryByRole("checkbox", { name: "Include reviewed English translation" })).not.toBeInTheDocument();
+    vi.mocked(getCompatibleShareFormats).mockClear();
     fireEvent.click(screen.getByRole("button", { name: "Emerald · Deep green" }));
     await waitFor(() =>
       expect(generateAllCollectionStoryPages).toHaveBeenLastCalledWith(
         expect.objectContaining({ appearance: "emerald", content: expect.objectContaining({ meaning: true }) }),
       ),
     );
+    // Palette-only change reuses compatible formats without re-running format discovery.
+    expect(getCompatibleShareFormats).not.toHaveBeenCalled();
     const calls = vi.mocked(generateAllCollectionStoryPages).mock.calls.length;
-    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    backToPreview();
     expect(screen.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
-    expect(screen.queryByRole("button", { name: "Previous step" })).not.toBeInTheDocument();
-    goStep("design");
+    openCustomize();
     expect(screen.getByRole("button", { name: "Emerald · Deep green" })).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Previous step" }));
-    screen.getByText("Customize content").closest("details")!.open = true;
     expect(screen.getByRole("checkbox", { name: "Include reviewed English translation" })).toBeChecked();
     expect(generateAllCollectionStoryPages).toHaveBeenCalledTimes(calls);
   });
@@ -349,7 +347,7 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     expect(screen.queryByRole("checkbox", { name: "Include reviewed English translation" })).not.toBeInTheDocument();
     expect(screen.getByText(/No separate English translation/)).toBeVisible();
     fireEvent.keyDown(screen.getByRole("combobox", { name: "Content preset" }), { key: "Enter" });
@@ -378,10 +376,10 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     expect(screen.getByText("Available for 1 of 2 readings.")).toBeVisible();
     fireEvent.click(screen.getByRole("checkbox", { name: /Include reviewed English translation/ }));
-    showCaption();
+    await showCaption();
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toContain("Meaning");
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toContain("آخر");
   });
@@ -420,6 +418,7 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
+    openCustomize();
     fireEvent.keyDown(screen.getByRole("combobox", { name: "Reading language" }), { key: "Enter" });
     fireEvent.click(await screen.findByRole("option", { name: "العربية" }));
     await waitFor(() =>
@@ -429,7 +428,7 @@ describe("CollectionShareModal", () => {
         }),
       ),
     );
-    showCaption();
+    await showCaption();
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toContain("اقتباس عربي");
     fireEvent.click(screen.getByRole("button", { name: "Copy reading link", exact: true }));
     expect(screen.getByRole("textbox", { name: "Reading link" })).toHaveValue("https://example.com/source");
@@ -441,7 +440,7 @@ describe("CollectionShareModal", () => {
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
     );
     await screen.findByRole("img");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     const checkbox = screen.getByRole("checkbox", { name: "Include sources", exact: true });
     expect(checkbox).toBeChecked();
     fireEvent.click(checkbox);
@@ -450,12 +449,11 @@ describe("CollectionShareModal", () => {
         expect.objectContaining({ content: expect.objectContaining({ source: false }) }),
       ),
     );
-    showCaption();
+    await showCaption();
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).not.toContain("أبو داود");
-    goStep("content");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     fireEvent.click(screen.getByRole("checkbox", { name: "Include sources", exact: true }));
-    showCaption();
+    await showCaption();
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toContain("أبو داود");
     expect(JSON.stringify(SAMPLE_ITEMS)).toBe(original);
   });
@@ -472,7 +470,7 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     const checkbox = screen.getByRole("checkbox", { name: "Show the collection subtitle", exact: true });
     expect(checkbox).not.toBeChecked();
     fireEvent.click(checkbox);
@@ -520,7 +518,7 @@ describe("CollectionShareModal", () => {
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="أذكار الصباح" items={[item]} language="ar" />,
     );
     await screen.findByRole("img");
-    screen.getByText("تخصيص المحتوى").closest("details")!.open = true;
+    openCustomize();
     fireEvent.click(screen.getByRole("checkbox", { name: "معاني الكلمات", exact: true }));
     await waitFor(() =>
       expect(generateAllCollectionStoryPages).toHaveBeenLastCalledWith(
@@ -531,7 +529,7 @@ describe("CollectionShareModal", () => {
     view.unmount();
     render(<CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={[item]} language="en" />);
     await screen.findByRole("img");
-    screen.getByText("Customize content").closest("details")!.open = true;
+    openCustomize();
     expect(screen.queryByRole("checkbox", { name: "معاني الكلمات" })).not.toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Content preset" })).toHaveTextContent("Arabic only");
   });
@@ -549,26 +547,38 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
+    openCustomize();
     expect(screen.getByRole("combobox", { name: "Content preset" })).toHaveTextContent("Passage only");
   });
-  it("uses matching selected styles and truthful card counts as the scope changes", async () => {
+  it("uses matching selected styles, truthful card counts, and preserves selection across palette changes", async () => {
+    const { saveFile } = await import("../share/shareDispatcher");
+    vi.mocked(saveFile).mockClear();
     render(
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
     );
     await screen.findByRole("img");
-    goStep("share");
+    openSelectCards();
     expect(screen.getByText("1 card to share")).toBeVisible();
-    const current = screen.getByRole("combobox", { name: "Cards to share" });
-    expect(screen.queryByRole("button", { name: "Image", exact: true })).not.toBeInTheDocument();
-    expect(current).toHaveTextContent("This card");
+    expect(screen.getByRole("radio", { name: "This card" })).toBeChecked();
     await chooseScope("Selected cards");
     expect(screen.getByText("No cards selected to share")).toBeVisible();
-    expect(current).toHaveTextContent("Selected cards");
     fireEvent.click(screen.getByRole("checkbox", { name: "Select card 1", exact: true }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Select card 2", exact: true }));
     expect(screen.getByText("2 cards to share")).toBeVisible();
+    // Switch multi-save mode to individual images and verify palette switch keeps selection intact.
+    fireEvent.click(screen.getByRole("radio", { name: "Separate images" }));
+    backToPreview();
+    openCustomize();
+    fireEvent.click(screen.getByRole("button", { name: "Midnight · Night sky" }));
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Back to preview" }).at(-1)!).toBeEnabled());
+    fireEvent.click(screen.getByTestId("sharing-frame-style").querySelectorAll("button")[2]!);
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Back to preview" }).at(-1)!).toBeEnabled());
+    backToPreview();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Save (2)" })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: "Save (2)" }));
+    await waitFor(() => expect(saveFile).toHaveBeenCalledTimes(2));
   });
-  it("associates size and language guidance and hides image settings in other modes", async () => {
+  it("associates size and language guidance and provides concise Quick Share copy actions", async () => {
     render(
       <CollectionShareModal
         open
@@ -580,23 +590,18 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    goStep("design");
-    expect(screen.getByRole("group", { name: "Image settings" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Copy text" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Copy reading link" })).toBeEnabled();
+    openCustomize();
     const size = screen.getByRole("combobox", { name: "Image size" });
     expect(size).toHaveAccessibleDescription(
       "Choose Story for Status, Portrait for feeds, or Square for posts. Long readings continue across numbered cards with their source.",
     );
-    goStep("content");
     expect(screen.getByRole("combobox", { name: "Label language" })).toHaveAccessibleDescription(
       "Card labels only. English translation is a separate addition. Word meanings are available in Arabic only.",
     );
     expect(screen.queryByRole("button", { name: "Image", exact: true })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Text", exact: true })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Link", exact: true })).not.toBeInTheDocument();
-    showCaption();
-    expect(screen.queryByText("Image settings")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Copy text" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Copy reading link" })).toBeEnabled();
   });
   it("summarizes selected additions in a native disclosure", async () => {
     render(
@@ -609,8 +614,8 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
+    openCustomize();
     const details = screen.getByText("Customize content").closest("details")!;
-    details.open = true;
     fireEvent.click(screen.getByRole("checkbox", { name: "Include reviewed English translation" }));
     await waitFor(() => expect(details.querySelector("summary")).toHaveTextContent("Selected additions: 1"));
     details.open = false;
@@ -631,7 +636,7 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("alert");
-    showCaption();
+    await showCaption();
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toContain(SAMPLE_ITEMS[0]!.arabicText);
     expect(screen.getByRole("button", { name: "Save text", exact: true })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Copy text", exact: true }));
@@ -653,7 +658,6 @@ describe("CollectionShareModal", () => {
     );
     expect(await screen.findByRole("alert")).toHaveTextContent(/complete/i);
     expect(generateAllCollectionStoryPages).not.toHaveBeenCalled();
-    goStep("share");
     expect(screen.getByText("Choose a compatible size to enable saving.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Copy text", exact: true })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Use Long chat image" }));
@@ -675,7 +679,7 @@ describe("CollectionShareModal", () => {
     expect(generateAllCollectionStoryPages).toHaveBeenLastCalledWith(
       expect.objectContaining({ language: "en", content: expect.objectContaining({ meaning: false }) }),
     );
-    fireEvent.click(screen.getByText("Customize content"));
+    openCustomize();
     fireEvent.click(screen.getByRole("checkbox", { name: "Include reviewed English translation" }));
     await waitFor(() =>
       expect(generateAllCollectionStoryPages).toHaveBeenLastCalledWith(
@@ -690,12 +694,14 @@ describe("CollectionShareModal", () => {
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
     );
     await screen.findByRole("img");
-    goStep("share");
     await chooseScope("Selected cards");
+    backToPreview();
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    openSelectCards();
     fireEvent.click(screen.getByRole("checkbox", { name: "Select card 2" }));
+    backToPreview();
     expect(canShareMultipleFiles).toHaveBeenLastCalledWith([expect.objectContaining({ name: "p2.png" })]);
-    fireEvent.click(screen.getByRole("button", { name: "Share", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Share image", exact: true }));
     await waitFor(() =>
       expect(shareSingleFile).toHaveBeenCalledWith(expect.objectContaining({ name: "p2.png" }), expect.anything()),
     );
@@ -770,7 +776,7 @@ describe("CollectionShareModal", () => {
     );
 
     await screen.findByRole("img");
-    goStep("design");
+    openCustomize();
     fireEvent.click(screen.getByRole("button", { name: "زمردي · أخضر عميق" }));
 
     await waitFor(() =>
@@ -799,8 +805,7 @@ describe("CollectionShareModal", () => {
       expect(screen.getByAltText("أذكار الصباح - صفحة 1 من 5")).toBeInTheDocument();
     });
 
-    goStep("share");
-    const shareCurrentBtn = screen.getByRole("button", { name: "مشاركة", exact: true });
+    const shareCurrentBtn = screen.getByRole("button", { name: "مشاركة الصورة", exact: true });
     fireEvent.click(shareCurrentBtn);
 
     expect(shareSingleFile).toHaveBeenCalled();
@@ -832,7 +837,7 @@ describe("CollectionShareModal", () => {
       />,
     );
     await screen.findByRole("img");
-    showCaption();
+    await showCaption();
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toContain("الحمد لله وحده");
     fireEvent.click(screen.getByRole("button", { name: "نسخ رابط القراءة", exact: true }));
     expect((screen.getByRole("textbox", { name: "رابط القراءة" }) as HTMLTextAreaElement).value).toContain(
@@ -847,7 +852,6 @@ describe("CollectionShareModal", () => {
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="أذكار الصباح" items={SAMPLE_ITEMS} language="ar" />,
     );
     await screen.findByRole("img");
-    goStep("share");
     fireEvent.click(screen.getByRole("button", { name: "نسخ الصورة", exact: true }));
     expect(await screen.findByRole("alert")).toHaveTextContent("تعذر نسخ الصورة");
     expect(downloadFile).not.toHaveBeenCalled();
@@ -866,8 +870,7 @@ describe("CollectionShareModal", () => {
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="أذكار الصباح" items={SAMPLE_ITEMS} language="ar" />,
     );
     await screen.findByRole("img");
-    goStep("share");
-    const button = screen.getByRole("button", { name: "مشاركة", exact: true });
+    const button = screen.getByRole("button", { name: "مشاركة الصورة", exact: true });
     fireEvent.click(button);
     fireEvent.click(button);
     expect(shareSingleFile).toHaveBeenCalledTimes(1);
@@ -875,21 +878,20 @@ describe("CollectionShareModal", () => {
     finish({ method: "shared", fileCount: 1 });
     await waitFor(() => expect(button).toBeEnabled());
   });
-  it("puts three concise icon actions in the footer and removes the extra disclosure", async () => {
+  it("puts concise actions in the Quick Share footer without an extra Save/Copy disclosure", async () => {
     const { copyImageToClipboard } = await import("../share/shareDispatcher");
     vi.mocked(copyImageToClipboard).mockClear();
     render(
       <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
     );
     await screen.findByRole("img");
-    goStep("share");
-    const footer = screen.getByTestId("sharing-actions");
-    expect(Array.from(footer.querySelectorAll("button")).map((button) => button.textContent)).toEqual([
-      "Share",
+    const exportActions = screen.getByTestId("sharing-export-actions");
+    expect(Array.from(exportActions.querySelectorAll("button")).map((button) => button.textContent)).toEqual([
+      "Share image",
       "Save",
       "Copy image",
     ]);
-    expect(footer.querySelectorAll('button svg[aria-hidden="true"]')).toHaveLength(3);
+    expect(exportActions.querySelectorAll('button svg[aria-hidden="true"]')).toHaveLength(3);
     expect(screen.queryByText("Save and copy options")).not.toBeInTheDocument();
     expect(
       screen
@@ -910,9 +912,8 @@ describe("CollectionShareModal", () => {
         <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
       );
       await screen.findByRole("img");
-      goStep("share");
-      expect(screen.getByRole("button", { name: "Share", exact: true })).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Share", exact: true })).toHaveAccessibleDescription(
+      expect(screen.getByRole("button", { name: "Share image", exact: true })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Share image", exact: true })).toHaveAccessibleDescription(
         /Use Save or Copy/u,
       );
       fireEvent.click(screen.getByRole("button", { name: "Save", exact: true }));
@@ -932,14 +933,14 @@ describe("CollectionShareModal", () => {
         <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
       );
       await screen.findByRole("img");
-      goStep("share");
       await chooseScope("All cards");
+      backToPreview();
       expect(screen.getByRole("button", { name: "Copy image", exact: true })).toBeDisabled();
       expect(screen.getByRole("button", { name: "Copy image", exact: true })).toHaveAccessibleDescription(
         /use Copy text/,
       );
       expect(writeText).not.toHaveBeenCalled();
-      showCaption();
+      await showCaption();
       fireEvent.click(screen.getByRole("button", { name: "Copy text", exact: true }));
       await waitFor(() => expect(writeText).toHaveBeenCalledWith(expect.stringContaining(SAMPLE_ITEMS[0]!.arabicText)));
       await waitFor(() => expect(screen.getByRole("button", { name: "Copy text", exact: true })).toBeEnabled());
@@ -977,14 +978,13 @@ describe("CollectionShareModal", () => {
     expect(curatedChoice).toBeChecked();
     expect(await screen.findByAltText(/أذكار الصباح - البطاقة الأولى/)).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "خطوات المشاركة" })).not.toBeInTheDocument();
-    expect(screen.getAllByRole("checkbox", { name: /اختيار البطاقة/ })).toHaveLength(3);
     expect(screen.queryByText("إعدادات الصورة", { exact: true })).not.toBeInTheDocument();
 
     const nextBtn = screen.getByRole("button", { name: "البطاقة التالية" });
     fireEvent.click(nextBtn);
     expect(await screen.findByAltText(/أذكار الصباح - البطاقة الثانية/)).toBeInTheDocument();
 
-    const singleShare = screen.getByRole("button", { name: "مشاركة هذه البطاقة" });
+    const singleShare = screen.getByRole("button", { name: "مشاركة الصورة" });
     await waitFor(() => expect(singleShare).toBeEnabled());
     fireEvent.click(singleShare);
     await waitFor(() =>
@@ -995,8 +995,11 @@ describe("CollectionShareModal", () => {
     );
     expect(shareMultipleFiles).not.toHaveBeenCalled();
     await waitFor(() => expect(singleShare).toBeEnabled());
+    openSelectCards();
+    expect(screen.getAllByRole("checkbox", { name: /اختيار البطاقة/ })).toHaveLength(3);
     fireEvent.click(screen.getByRole("radio", { name: "بطاقات مختارة", exact: true }));
-    const shareBtn = screen.getByRole("button", { name: "مشاركة ٣ بطاقات", exact: true });
+    backToPreview();
+    const shareBtn = screen.getByRole("button", { name: "مشاركة (٣)", exact: true });
     await waitFor(() => expect(shareBtn).toBeEnabled());
     fireEvent.click(shareBtn);
     await waitFor(() =>
@@ -1004,8 +1007,10 @@ describe("CollectionShareModal", () => {
     );
     expect(vi.mocked(shareMultipleFiles).mock.lastCall![0]).toHaveLength(3);
     await waitFor(() => expect(shareBtn).toBeEnabled());
+    openSelectCards();
     fireEvent.click(screen.getAllByRole("checkbox", { name: /اختيار البطاقة/ })[0]!);
-    fireEvent.click(screen.getByRole("button", { name: "مشاركة ٢ بطاقات" }));
+    backToPreview();
+    fireEvent.click(screen.getByRole("button", { name: "مشاركة (٢)" }));
     await waitFor(() => expect(vi.mocked(shareMultipleFiles).mock.lastCall![0]).toHaveLength(2));
 
     await waitFor(() => expect(screen.getByRole("radio", { name: "تصميم مخصص" })).toBeEnabled());
@@ -1035,17 +1040,17 @@ describe("CollectionShareModal", () => {
           language="en"
         />,
       );
-      await waitFor(() => expect(screen.getByRole("button", { name: "Download image" })).toBeEnabled());
-      expect(screen.getByRole("button", { name: "Share this card" })).toBeEnabled();
-      fireEvent.click(screen.getByRole("button", { name: "Share this card" }));
-      expect(await screen.findByText(/Your browser cannot open image sharing/)).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByRole("button", { name: "Save" })).toBeEnabled());
+      expect(screen.getByRole("button", { name: "Share image", exact: true })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Share image", exact: true })).toHaveAccessibleDescription(
+        /Use Save or Copy/u,
+      );
       expect(saveFile).not.toHaveBeenCalled();
-      await waitFor(() => expect(screen.getByRole("button", { name: "Download image" })).toBeEnabled());
-      fireEvent.click(screen.getByRole("button", { name: "Download image" }));
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
       await waitFor(() => expect(saveFile).toHaveBeenCalledTimes(1));
       expect(vi.mocked(saveFile).mock.lastCall![0].type).toMatch(/^image\//);
 
-      expect(screen.getByRole("button", { name: "Download image" })).not.toHaveAttribute("data-unavailable");
+      expect(screen.getByRole("button", { name: "Save" })).not.toHaveAttribute("data-unavailable");
     } finally {
       vi.mocked(canShareMultipleFiles).mockReturnValue(true);
       vi.unstubAllGlobals();
@@ -1071,5 +1076,45 @@ describe("CollectionShareModal", () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it("suppresses focus scroll adjustment during pointer presses while keeping keyboard focus scroll recovery", async () => {
+    render(
+      <CollectionShareModal open onClose={vi.fn()} collectionTitle="Morning" items={SAMPLE_ITEMS} language="en" />,
+    );
+    await screen.findByRole("img");
+    await chooseScope("Selected cards");
+    const scroller = screen.getByTestId("sharing-scroll");
+    const checkbox = screen.getByRole("checkbox", { name: "Select card 1", exact: true });
+    vi.spyOn(scroller, "getBoundingClientRect").mockReturnValue({
+      top: 0,
+      bottom: 200,
+      left: 0,
+      right: 320,
+      width: 320,
+      height: 200,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(checkbox, "getBoundingClientRect").mockReturnValue({
+      top: 240,
+      bottom: 280,
+      left: 0,
+      right: 320,
+      width: 320,
+      height: 40,
+      x: 0,
+      y: 240,
+      toJSON: () => ({}),
+    });
+    scroller.scrollTop = 0;
+    fireEvent.pointerDown(checkbox);
+    fireEvent.focus(checkbox);
+    expect(scroller.scrollTop).toBe(0);
+    fireEvent.pointerUp(checkbox);
+    fireEvent.keyDown(checkbox, { key: "Tab" });
+    fireEvent.focus(checkbox);
+    expect(scroller.scrollTop).toBeGreaterThan(0);
   });
 });

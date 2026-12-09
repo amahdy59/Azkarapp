@@ -90,7 +90,7 @@ runs:
       if: inputs.scope != 'quality'
       run: |
         read -r -a engines <<< "$(node scripts/browser-engines.mjs "$BROWSER_PROJECTS")"
-        pnpm exec playwright install --with-deps "${engines[@]}"
+        timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install --with-deps "${engines[@]}"
       shell: bash
       env:
         BROWSER_PROJECTS: ${{ inputs.browser-projects }}
@@ -99,7 +99,7 @@ runs:
       if: inputs.scope != 'quality' && runner.os == 'Linux'
       shell: bash
       run: |
-        sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+        timeout --signal=TERM --kill-after=30s 5m sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
         pulseaudio --check || pulseaudio --start --exit-idle-time=-1
         pactl load-module module-null-sink sink_name=azkar_ci_output sink_properties=device.description=AzkarCINativeAudio
         pactl set-default-sink azkar_ci_output
@@ -140,3 +140,4 @@ runs:
         BROWSER_TEST_LIST: ${{ inputs.browser-test-list }}
         PLAYWRIGHT_JSON_OUTPUT_FILE: output/e2e-results.json
         VITE_AUDIO_BASE_URL: ${{ inputs.vite-audio-base-url }}
+        VITE_TAJWEED_PAGES_ENABLED: ${{ inputs.vite-tajweed-pages-enabled }}

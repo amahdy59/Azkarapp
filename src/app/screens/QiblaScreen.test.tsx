@@ -317,4 +317,70 @@ describe("QiblaScreen", () => {
     expect(vibrate).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });
+
+  it("renders visible source provenance, directional guidance arcs, and static schematic labels", async () => {
+    vi.useFakeTimers();
+    class MockDeviceOrientationEvent extends Event {}
+    vi.stubGlobal("DeviceOrientationEvent", MockDeviceOrientationEvent);
+    Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+    const declination = getMagneticDeclination(30.0444, 31.2357, new Date()) ?? 0;
+    const bearing = 136.14095496068893;
+
+    render(
+      <QiblaScreen
+        language="ar"
+        direction="rtl"
+        locationSettings={{
+          latitude: 30.0444,
+          longitude: 31.2357,
+          cityName: "القاهرة",
+          calculationMethod: 5,
+          autoDetect: false,
+        }}
+        reduceMotion
+        hapticFeedback={false}
+        onBack={() => undefined}
+      />,
+    );
+
+    const loc = screen.getByTestId("qibla-location");
+    expect(loc).toHaveTextContent("القاهرة");
+    expect(screen.getByText("يُستخدم الموقع المحفوظ")).not.toHaveClass("sr-only");
+
+    // Large clockwise turn caps guidance arc well short of a semicircle.
+    await act(async () => {
+      window.dispatchEvent(
+        Object.assign(new Event("deviceorientation"), {
+          webkitCompassHeading: (bearing - 165 - declination + 360) % 360,
+          webkitCompassAccuracy: 3,
+        }),
+      );
+    });
+    const turnArc = screen.getByTestId("qibla-turn-arc");
+    expect(turnArc).toHaveAttribute("data-turn-direction", "clockwise");
+    expect(screen.getByTestId("qibla-status-badge")).toHaveTextContent("قراءة مباشرة");
+    expect(screen.getByText("وجّه أعلى الهاتف نحو الكعبة")).toBeVisible();
+
+    // Turning counterclockwise across the 0/360 seam renders a counterclockwise arc.
+    await act(async () => {
+      for (let i = 0; i < 16; i++) {
+        window.dispatchEvent(
+          Object.assign(new Event("deviceorientation"), {
+            webkitCompassHeading: (bearing + 25 - declination + 360) % 360,
+            webkitCompassAccuracy: 3,
+          }),
+        );
+      }
+    });
+    expect(screen.getByTestId("qibla-turn-arc")).toHaveAttribute("data-turn-direction", "counterclockwise");
+
+    // Stale reading switches cleanly to static north-up schematic without any alignment claim.
+    await act(async () => vi.advanceTimersByTime(5100));
+    expect(screen.queryByTestId("qibla-turn-arc")).toBeNull();
+    expect(screen.queryByTestId("device-forward")).toBeNull();
+    expect(screen.getByTestId("qibla-static-arc")).toBeInTheDocument();
+    expect(screen.getByTestId("qibla-status-badge")).toHaveTextContent("رسم ثابت • الشمال للأعلى");
+    expect(screen.getByText(/لا يتبع حركة الهاتف/)).toBeVisible();
+    vi.useRealTimers();
+  });
 });

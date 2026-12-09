@@ -2,6 +2,7 @@ dist
 # Generated/private verification output is not authoring input. Keep these in
 # step with the existing ESLint and Git exclusions; source checks stay intact.
 output/
+tmp/
 coverage/
 test-results/
 playwright-report/

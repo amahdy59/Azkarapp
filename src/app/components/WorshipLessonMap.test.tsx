@@ -23,4 +23,11 @@ describe("source-bound native lesson routes", () => {
       });
     }
   }
+  it("labels every rakah group visibly for both sighted and assistive-tech learners on P-C", () => {
+    const rakahLesson = curriculum.lessons.find((entry) => entry.id === "P-C")!;
+    render(<WorshipLessonMap lesson={rakahLesson} language="en" />);
+    expect(screen.getByRole("list", { name: "Fajr · 2 rakahs" })).toBeVisible();
+    expect(screen.getByRole("list", { name: "Maghrib · 3 rakahs" })).toBeVisible();
+    expect(screen.getByRole("list", { name: "Zuhr, Asr & Isha · 4 rakahs" })).toBeVisible();
+  });
 });

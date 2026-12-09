@@ -80,6 +80,20 @@
   color: var(--primary-foreground);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
 }
+/* Quiet selection for reading tools; dimensions and keyboard ownership stay shared. */
+.choice-pill.choice-pill--tonal {
+  background: var(--card);
+  box-shadow: none;
+}
+.choice-pill.choice-pill--tonal .choice-pill-option {
+  border: 1px solid transparent;
+}
+.choice-pill.choice-pill--tonal .choice-pill-option:is([aria-selected="true"], [data-state="checked"]) {
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  color: var(--foreground);
+  border-color: var(--primary);
+  box-shadow: none;
+}
 @media (forced-colors: active) {
   .choice-pill {
     border: 1px solid ButtonText;
@@ -115,5 +129,31 @@
   }
   .choice-pill .choice-pill-option:is([aria-selected="true"], [data-state="checked"]):not(:focus-visible):hover {
     outline-color: var(--primary-foreground);
+  }
+  .choice-pill.choice-pill--tonal .choice-pill-option:is([aria-selected="true"], [data-state="checked"]):hover {
+    background: color-mix(in srgb, var(--primary) 14%, var(--card));
+    color: var(--foreground);
+    box-shadow: none;
+    outline-color: var(--primary);
+  }
+}
+
+.reduce-motion .tab-selection-finish {
+  animation-duration: 0.01ms;
+  animation-delay: 0s;
+}
+
+.reduce-motion .choice-pill .choice-pill-option {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-selection-finish {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+  }
+
+  .choice-pill .choice-pill-option {
+    transition: none;
   }
 }

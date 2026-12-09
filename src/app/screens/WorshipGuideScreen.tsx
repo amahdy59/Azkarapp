@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { ScreenContainer } from "../components/ScreenContainer";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { WorshipLessonFrame } from "../components/WorshipLessonFrame";
+import { WorshipStepPicker } from "../components/WorshipStepPicker";
 import { Button } from "../components/ui/button";
 import { ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
 import { WorshipLessonScene } from "../components/WorshipLessonScene";
-import { WorshipNavigation } from "../components/WorshipNavigation";
 import { WorshipPractice } from "../components/WorshipPractice";
 import { worshipT } from "../i18n/worship";
 import {
@@ -24,6 +24,7 @@ import { artworkForStage, worshipArtworkUrl } from "../learning/worshipArtwork";
 import { WorshipUnavailableScreen } from "./WorshipUnavailableScreen";
 import { isCurriculumStage } from "../learning/worshipCurriculumIdentity";
 import { WorshipCurriculumScreen } from "./WorshipCurriculumScreen";
+import { focusWorshipInstruction } from "../components/worshipScroll";
 
 export interface WorshipGuideProps {
   guide: WorshipGuideId;
@@ -61,6 +62,9 @@ function WorshipGuide({
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [storageFailure, setStorageFailure] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const reviewControl = useRef<HTMLButtonElement>(null);
+  const reviewNavigation = useRef(false);
+  const instructionNavigation = useRef(false);
   const audio = useWorshipAudio(audioController, requestAudioModule, stage.id);
   const explanation = worshipClip(stage.explanationClipId)!;
   const words = stage.additionalClipIds.map(worshipClip).filter((clip) => clip !== undefined);
@@ -76,35 +80,66 @@ function WorshipGuide({
     if (!stageId) onStageChange(stage.id);
   }, [guide, stage.id, stageId, onStageChange]);
   const go = (id: string) => {
-    audio.pause();
+    audio.cancel();
+    instructionNavigation.current = true;
     setTab("watch");
     onStageChange(id);
-    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
   };
+  useLayoutEffect(() => {
+    if (reviewNavigation.current && tab === "review") {
+      focusWorshipInstruction(reviewControl.current);
+      const control = reviewControl.current;
+      const pane = control?.closest<HTMLElement>("[data-worship-scroll]");
+      if (control && pane) {
+        const owner =
+          getComputedStyle(pane).overflowY === "visible" ? pane.closest<HTMLElement>(".app-screen-surface") : pane;
+        if (owner) {
+          const bottom = Math.min(owner.getBoundingClientRect().bottom, window.innerHeight);
+          owner.scrollTop += Math.max(0, control.getBoundingClientRect().bottom - bottom);
+        }
+      }
+      reviewNavigation.current = false;
+    }
+    if (instructionNavigation.current) {
+      focusWorshipInstruction(heading.current);
+      instructionNavigation.current = false;
+    }
+  }, [stage.id, tab]);
   return (
-    <ScreenContainer
-      dir={direction}
-      screenName={worshipT(language, guide)}
-      role="region"
-      aria-label={worshipT(language, guide)}
-      tabIndex={0}
-      className="worship-guide-scroll overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+    <WorshipLessonFrame
+      title={worshipT(language, guide)}
+      language={language}
+      direction={direction}
+      className="worship-guide-scroll"
+      onBack={onBack}
+      onLessons={() => {
+        audio.cancel();
+        onStageChange("lessons");
+      }}
+      previous={
+        tab === "watch"
+          ? { label: worshipT(language, "previous"), disabled: index === 0, onClick: () => go(stages[index - 1]!.id) }
+          : undefined
+      }
+      next={
+        tab === "watch"
+          ? {
+              label: worshipT(language, index === stages.length - 1 ? "end" : "next"),
+              shortLabel: index === stages.length - 1 ? worshipT(language, "review") : undefined,
+              onClick: () => {
+                if (index < stages.length - 1) go(stages[index + 1]!.id);
+                else {
+                  audio.cancel();
+                  reviewNavigation.current = true;
+                  setTab("review");
+                }
+              },
+            }
+          : undefined
+      }
     >
-      <WorshipNavigation
-        title={worshipT(language, guide)}
-        language={language}
-        onBack={onBack}
-        onLessons={() => {
-          audio.pause();
-          onStageChange("lessons");
-        }}
-      />
       <div className="worship-page">
         <header className="worship-heading">
-          <div>
-            <p className="worship-eyebrow">{worshipT(language, "title")}</p>
-            <h1>{worshipT(language, guide)}</h1>
-          </div>
           <fieldset className="worship-audience">
             <legend className="sr-only">{worshipT(language, "audience")}</legend>
             {(["adult", "child"] as const).map((audience) => (
@@ -125,14 +160,15 @@ function WorshipGuide({
           </fieldset>
         </header>
         <p className="worship-review-notice">{worshipT(language, "preview")}</p>
-        <nav className="worship-tabs" aria-label={worshipT(language, guide)}>
+        <nav className="worship-tabs" data-lesson-keyboard="ignore" aria-label={worshipT(language, guide)}>
           {(["watch", "practice", "review"] as const).map((view) => (
             <Button
               key={view}
+              ref={view === "review" ? reviewControl : undefined}
               variant="ghost"
               aria-current={tab === view ? "page" : undefined}
               onClick={() => {
-                audio.pause();
+                audio.cancel();
                 setTab(view);
               }}
             >
@@ -143,7 +179,14 @@ function WorshipGuide({
         {tab === "watch" && (
           <>
             <div className="worship-progress">
-              <span>{worshipT(language, "step", { current: index + 1, total: stages.length })}</span>
+              <WorshipStepPicker
+                steps={stages.map((item) => item.title)}
+                current={index}
+                language={language}
+                direction={direction}
+                headingRef={heading}
+                onSelect={(nextIndex) => go(stages[nextIndex]!.id)}
+              />
               <progress
                 max={stages.length}
                 value={index + 1}
@@ -154,13 +197,6 @@ function WorshipGuide({
               {stage.title}
             </h2>
             <div className="worship-lesson-grid">
-              <WorshipLessonScene
-                key={stage.id}
-                guide={guide}
-                stage={stage.id}
-                language={language}
-                reduceMotion={reduceMotion}
-              />
               <div className="worship-instruction space-y-5">
                 {saved?.audience === "child" && <p className="worship-child-hint">{worshipT(language, "childHint")}</p>}
                 <section aria-labelledby="step-explanation">
@@ -172,7 +208,7 @@ function WorshipGuide({
                   </p>
                 </section>
                 {words.length > 0 && (
-                  <section aria-labelledby="step-words" className="worship-words">
+                  <section data-lesson-keyboard="ignore" aria-labelledby="step-words" className="worship-words">
                     <h3 id="step-words" className="worship-eyebrow">
                       {worshipT(language, "words")}
                     </h3>
@@ -183,7 +219,7 @@ function WorshipGuide({
                         </p>
                         {(clip.existingContent || clip.id.startsWith("quran-")) && (
                           <Button variant="outline" onClick={() => audio.listen(clip.id)}>
-                            {worshipT(language, "listen")}
+                            {worshipT(language, audio.activeClipId === clip.id && audio.paused ? "resume" : "listen")}
                             <span className="sr-only">: {clip.title}</span>
                           </Button>
                         )}
@@ -192,25 +228,25 @@ function WorshipGuide({
                   </section>
                 )}
                 {audio.playing && (
-                  <Button variant="outline" onClick={audio.pause}>
+                  <Button data-lesson-keyboard="ignore" variant="outline" onClick={audio.pause}>
                     {worshipT(language, "pause")}
                   </Button>
                 )}
                 <p role="status" className="text-sm">
                   {audio.notice ? worshipT(language, audio.notice) : ""}
                 </p>
-                <Button variant="ghost" onClick={() => setSourcesOpen(true)}>
+                <Button data-lesson-keyboard="ignore" variant="ghost" onClick={() => setSourcesOpen(true)}>
                   {worshipT(language, "sources")}
                 </Button>
               </div>
-            </div>
-            <div className="worship-stage-navigation">
-              <Button variant="outline" disabled={index === 0} onClick={() => go(stages[index - 1]!.id)}>
-                {worshipT(language, "previous")}
-              </Button>
-              <Button onClick={() => (index < stages.length - 1 ? go(stages[index + 1]!.id) : setTab("review"))}>
-                {worshipT(language, index === stages.length - 1 ? "end" : "next")}
-              </Button>
+              <WorshipLessonScene
+                key={stage.id}
+                guide={guide}
+                stage={stage.id}
+                language={language}
+                direction={direction}
+                reduceMotion={reduceMotion}
+              />
             </div>
           </>
         )}
@@ -281,6 +317,6 @@ function WorshipGuide({
           </div>
         </ResponsiveSheet>
       </div>
-    </ScreenContainer>
+    </WorshipLessonFrame>
   );
 }

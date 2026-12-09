@@ -24,7 +24,7 @@ export const MUSHAF_SHORTCUTS = [
 /**
  * `dl` rather than a table: each row is a term and its description, which is
  * what a screen reader should hear, and the key itself stays `dir="ltr"` so a
- * right-to-left interface does not reorder "→ / Page Up".
+ * right-to-left interface does not reorder "← / Page Up".
  */
 export function MushafKeyboardShortcutList({ language }: { language: AppLanguage }) {
   return (

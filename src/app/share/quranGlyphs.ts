@@ -36,7 +36,7 @@ export async function prepareQuranGlyphs(
     const ready = await Promise.race([
       loadQcfFont(range.page),
       new Promise<boolean>((resolve) => {
-        timeout = setTimeout(() => resolve(false), 1800);
+        timeout = setTimeout(() => resolve(false), 4000);
       }),
     ]).finally(() => clearTimeout(timeout));
     if (!ready) return undefined;

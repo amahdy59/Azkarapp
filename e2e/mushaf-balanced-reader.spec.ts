@@ -135,14 +135,22 @@ for (const scenario of [
     await opener.click();
     await expect(index).toBeVisible();
     const grid = index.locator(".mushaf-index-surahs");
-    await expect.poll(() => grid.evaluate((n) => getComputedStyle(n).gridTemplateColumns.split(" ").length)).toBe(2);
+    const expectedColumns = scenario.width >= 1440 ? 5 : 1;
+    await expect
+      .poll(() => grid.evaluate((n) => getComputedStyle(n).gridTemplateColumns.split(" ").length))
+      .toBe(expectedColumns);
     const bounds = (await index.boundingBox())!;
-    if (scenario.width >= 600) expect(bounds.height).toBeLessThan(scenario.height * 0.8);
+    if (scenario.width >= 1024) expect(bounds.height).toBeLessThanOrEqual(scenario.height * 0.9 + 1);
     const cards = grid.locator("button");
     const first = (await cards.nth(0).boundingBox())!,
       second = (await cards.nth(1).boundingBox())!;
-    expect(Math.abs(first.y - second.y)).toBeLessThanOrEqual(1);
-    expect(scenario.language === "ar" ? first.x > second.x : first.x < second.x).toBe(true);
+    if (expectedColumns > 1) {
+      expect(Math.abs(first.y - second.y)).toBeLessThanOrEqual(1);
+      expect(scenario.language === "ar" ? first.x > second.x : first.x < second.x).toBe(true);
+    } else {
+      expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+      expect(Math.abs(first.x - second.x)).toBeLessThanOrEqual(1);
+    }
     await expect(index.locator(".mushaf-index-tabs")).toHaveCSS("border-radius", "999px");
     if (scenario.enlarged) await page.locator("html").evaluate((n) => (n.style.fontSize = "200%"));
     expect(await index.evaluate((n) => n.scrollWidth - n.clientWidth)).toBeLessThanOrEqual(1);

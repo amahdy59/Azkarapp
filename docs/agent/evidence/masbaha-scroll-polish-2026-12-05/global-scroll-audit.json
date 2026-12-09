@@ -1,0 +1,1326 @@
+{
+  "summary": {
+    "run": "41452-5f9ab4d3",
+    "samples": 76,
+    "routes": [
+      "home",
+      "azkar",
+      "azkar/saved",
+      "azkar/morning",
+      "azkar/morning/1",
+      "friday/salawat",
+      "progress",
+      "qibla",
+      "counter",
+      "settings",
+      "settings/appearance",
+      "settings/reading",
+      "settings/audio",
+      "settings/accessibility",
+      "settings/downloads",
+      "learn",
+      "learn/al-wird-an-nabawi/p-8",
+      "quran-wird",
+      "quran/42"
+    ],
+    "maximumDocumentHorizontalOverflow": 0,
+    "maximumDocumentVerticalOverflow": 0,
+    "forcedEmptyScrollbars": 0
+  },
+  "samples": [
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "home-content-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-24 pt-0 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 827,
+          "height": 876,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "library-panel min-h-0 flex-1 overflow-y-auto px-page pb-5 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 771,
+          "height": 635,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/saved",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex flex-1 flex-col overflow-y-auto px-4 py-4 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 3180,
+          "height": 664,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning/1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "friday/salawat",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "progress",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] progress-screen relative overflow-y-auto outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 251,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "qibla",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "counter",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 304,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 670,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/appearance",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 304,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 670,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/reading",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 304,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 92,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/audio",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 304,
+          "height": 744,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/accessibility",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 304,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 30,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/downloads",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 304,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 10,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] learn-library overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+          "excess": 752,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn/al-wird-an-nabawi/p-8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "learn-contents-list",
+          "excess": 1737,
+          "height": 635,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran-wird",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran/42",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "home-content-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-24 pt-0 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 1087,
+          "height": 748,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "library-panel min-h-0 flex-1 overflow-y-auto px-page pb-5 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 1540,
+          "height": 670,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/saved",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex flex-1 flex-col overflow-y-auto px-4 py-4 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 3708,
+          "height": 495,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning/1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "friday/salawat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "progress",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] progress-screen relative overflow-y-auto outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 406,
+          "height": 772,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "qibla",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "counter",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 406,
+          "height": 632,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/appearance",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 overflow-y-auto pb-8",
+          "excess": 878,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/reading",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 overflow-y-auto pb-8",
+          "excess": 204,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/audio",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/accessibility",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 overflow-y-auto pb-8",
+          "excess": 162,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/downloads",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 min-h-0 space-y-4 overflow-y-auto break-words px-4 pt-3",
+          "excess": 165,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] learn-library overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+          "excess": 2064,
+          "height": 772,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn/al-wird-an-nabawi/p-8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran-wird",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "quran-wird-overview fade-in grid min-h-0 w-full flex-1 grid-cols-1 gap-2 overflow-y-auto sm:gap-4 px-page pb-8 pt-3 text-right",
+          "excess": 499,
+          "height": 680,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser ar reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran/42",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "home-content-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-24 pt-0 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 855,
+          "height": 876,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "library-panel min-h-0 flex-1 overflow-y-auto px-page pb-5 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 771,
+          "height": 635,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/saved",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex flex-1 flex-col overflow-y-auto px-4 py-4 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 3536,
+          "height": 664,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning/1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "friday/salawat",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "progress",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] progress-screen relative overflow-y-auto outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 251,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "qibla",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "counter",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 308,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 690,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/appearance",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 308,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 690,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/reading",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 308,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 92,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/audio",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 308,
+          "height": 744,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/accessibility",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 308,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 30,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/downloads",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 308,
+          "height": 744,
+          "forced": false
+        },
+        {
+          "class": "settings-detail-pane",
+          "excess": 10,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] learn-library overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+          "excess": 778,
+          "height": 900,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn/al-wird-an-nabawi/p-8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "learn-contents-list",
+          "excess": 1737,
+          "height": 635,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran-wird",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 1440px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran/42",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "home-content-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden pb-24 pt-0 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 1183,
+          "height": 748,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "library-panel min-h-0 flex-1 overflow-y-auto px-page pb-5 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 1540,
+          "height": 670,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/saved",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex flex-1 flex-col overflow-y-auto px-4 py-4 outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 4079,
+          "height": 495,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "azkar/morning/1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "friday/salawat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "progress",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] progress-screen relative overflow-y-auto outline-none focus-visible:ring-1 focus-visible:ring-ring/40",
+          "excess": 425,
+          "height": 772,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "qibla",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en practice global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "counter",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "settings-root-panel flex-1 overflow-y-auto pb-8 pt-3",
+          "excess": 406,
+          "height": 632,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/appearance",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 overflow-y-auto pb-8",
+          "excess": 902,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/reading",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 overflow-y-auto pb-8",
+          "excess": 228,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/audio",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/accessibility",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 overflow-y-auto pb-8",
+          "excess": 182,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en preferences global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "settings/downloads",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "flex-1 min-h-0 space-y-4 overflow-y-auto break-words px-4 pt-3",
+          "excess": 235,
+          "height": 704,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "app-screen-surface scroll-container flex flex-1 min-h-0 w-full flex-col bg-background pb-[max(1.5rem,var(--chrome-safe-bottom))] learn-library overflow-y-auto focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+          "excess": 2202,
+          "height": 772,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "learn/al-wird-an-nabawi/p-8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran-wird",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": [
+        {
+          "class": "quran-wird-overview fade-in grid min-h-0 w-full flex-1 grid-cols-1 gap-2 overflow-y-auto sm:gap-4 px-page pb-8 pt-3 text-left",
+          "excess": 499,
+          "height": 680,
+          "forced": false
+        }
+      ]
+    },
+    {
+      "scenario": "@cross-browser en reading global scrollbar audit at 390px",
+      "project": "mobile-webkit-smoke",
+      "route": "quran/42",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontal": 0,
+      "documentVertical": 0,
+      "scrollers": []
+    }
+  ]
+}

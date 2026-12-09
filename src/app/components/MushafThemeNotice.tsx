@@ -2,7 +2,15 @@ import type { AppLanguage, MushafPageTheme } from "../types";
 import { t } from "../i18n";
 
 /** Transient confirmation, never a theme picker or a focusable action. */
-export function MushafThemeNotice({ theme, language }: { theme: MushafPageTheme; language: AppLanguage }) {
+export function MushafThemeNotice({
+  theme,
+  language,
+  open = true,
+}: {
+  theme: MushafPageTheme;
+  language: AppLanguage;
+  open?: boolean;
+}) {
   const key =
     theme === "light"
       ? "themeLight"
@@ -18,6 +26,7 @@ export function MushafThemeNotice({ theme, language }: { theme: MushafPageTheme;
       aria-atomic="true"
       data-testid="mushaf-theme-hud"
       data-notice-theme={theme}
+      data-state={open ? "open" : "closed"}
       style={{ backgroundColor: "var(--mushaf-paper)", color: "var(--mushaf-ink)" }}
       className={`mushaf-theme-hud-surface theme-${theme}`}
     >

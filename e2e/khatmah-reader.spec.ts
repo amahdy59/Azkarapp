@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { chooseWirdOption } from "./helpers/wird";
@@ -27,6 +28,23 @@ test.beforeEach(async ({ page }) => {
 
   await page.goto("/#/quran-wird");
   await expect(page.getByRole("status", { name: "Loading Azkar" })).toHaveCount(0, { timeout: 5000 });
+});
+
+test("aligns the reading cards and makes plan editing visible", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const today = page.locator('section[aria-labelledby="wird-today-title"]');
+  const plan = page.locator('section[aria-labelledby="wird-plan-title"]');
+  const edit = page.getByTestId("wird-edit-plan");
+  await expect(edit).toBeVisible();
+  await expect(edit.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  const todayBox = await today.boundingBox();
+  const planBox = await plan.boundingBox();
+  expect(Math.abs(todayBox!.height - planBox!.height)).toBeLessThanOrEqual(1);
+  expect((await edit.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect(edit).toBeVisible();
+  await edit.click();
+  await expect(page.getByRole("combobox", { name: "خطة القراءة", exact: true })).toBeVisible();
 });
 
 test("keeps progress in the Wird overview and turns one semantic page by swipe, key, or button", async ({ page }) => {
@@ -84,7 +102,7 @@ test("keeps progress in the Wird overview and turns one semantic page by swipe, 
   const overflowButton = page.getByTestId("mushaf-more-actions");
   await overflowButton.focus();
   await overflowButton.click();
-  await page.getByTestId("mushaf-quick-settings").click();
+  await openMushafOptions(page, "appearance");
   await expect(page.getByTestId("mushaf-settings-sheet")).toBeVisible();
   await expect(page.getByText("تخطيط الصفحة")).toHaveCount(0);
   await expect(page.getByText("مكان شريط الأدوات")).toHaveCount(0);
@@ -416,8 +434,8 @@ test("fits a two-page desktop spread with a focused rail and returns to one page
   await expect(page.getByTestId("mushaf-more-actions")).toHaveCount(0);
   await expect(page.getByTestId("mushaf-rail-page-bookmark")).toBeVisible();
   await expect(page.getByTestId("mushaf-difficult-words-switch")).toBeVisible();
-  await expect(page.getByTestId("mushaf-rail-more")).toBeVisible();
-  await expect(page.getByTestId("mushaf-focus-toggle")).toBeVisible();
+  await expect(page.getByTestId("mushaf-settings-trigger")).toBeVisible();
+  await expect(page.getByTestId("mushaf-study-trigger")).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
   const desktopGeometry = await page.evaluate(() => {
     const paper = document.querySelector<HTMLElement>(".mushaf-paper")!;
@@ -467,7 +485,7 @@ test("fits a two-page desktop spread with a focused rail and returns to one page
   await expect(page.getByTestId("mushaf-more-actions")).toBeVisible();
   await expect(page.getByTestId("mushaf-settings-trigger")).toHaveCount(0);
   await page.getByTestId("mushaf-more-actions").click();
-  await page.getByTestId("mushaf-quick-settings").click();
+  await openMushafOptions(page, "appearance");
   await expect(page.getByTestId("mushaf-settings-sheet")).toBeVisible();
   await page.keyboard.press("Escape");
 });
@@ -609,6 +627,9 @@ test("touch swipes reverse themes and taps toggle focus mode while short pages r
     touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
   });
   await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(page.getByTestId("mushaf-focus-exit")).toHaveCount(0);
+  await page.getByTestId("mushaf-more-actions").click();
+  await page.getByTestId("mushaf-focus-enter").click();
   await expect(page.getByTestId("mushaf-focus-exit")).toBeVisible();
   await page.getByTestId("mushaf-focus-exit").click();
   await page.setViewportSize({ width: 643, height: 275 });
@@ -632,18 +653,20 @@ test("keeps the full-screen desktop rail accessible", async ({ page }) => {
 test("keeps reading settings in a consistent wide-screen side panel", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole("button", { name: "متابعة القراءة" }).click();
-  await page.getByTestId("mushaf-rail-more").click();
-  await page.getByTestId("mushaf-quick-settings").click();
+  await page.getByTestId("mushaf-settings-trigger").click();
+  await openMushafOptions(page, "appearance");
   const panel = page.getByTestId("mushaf-settings-sheet");
   await expect(panel).toBeVisible();
-  await expect(panel).toHaveAttribute("data-side", "right");
-  await panel.getByTestId("mushaf-advanced-display").locator("summary").click();
+  await expect(panel).toHaveAttribute("data-side", "left");
+  await openMushafOptions(page, "view");
+  await expect(panel.getByTestId("mushaf-advanced-display")).toHaveCount(0);
   await expect(page.getByText("تخطيط الصفحة")).toBeVisible();
   await expect(page.getByText("مكان شريط الأدوات")).toBeVisible();
 
   // Choosing a theme is visible immediately, and the settings stay open so the
   // next choice can be compared against it. Queried by selector, not by role:
   // the modal marks everything behind it aria-hidden.
+  await openMushafOptions(page, "appearance");
   await page.getByTestId("mushaf-theme-option-light").click();
   await expect(page.locator("article[data-theme]")).toHaveAttribute("data-theme", "light");
   await expect(panel).toBeVisible();

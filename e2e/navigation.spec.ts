@@ -53,10 +53,11 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await enterAsReturningEnglishGuest(page);
     await expect(page.getByTestId("nav-settings")).toBeVisible();
-    await expect(page.getByTestId("home-tool-qibla")).toBeVisible();
+    await expect(page.getByTestId("home-qibla-control")).toBeVisible();
+    await expect(page.getByTestId("home-tool-qibla")).toHaveCount(0);
     await expect(page.getByTestId("home-tool-masbaha")).toBeVisible();
 
-    const qibla = page.getByTestId("home-tool-qibla");
+    const qibla = page.getByTestId("home-qibla-control");
     await qibla.scrollIntoViewIfNeeded();
     await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
     // Scroll elevation preserves the explicit timing choice. Settle any finite
@@ -69,6 +70,8 @@ for (const viewport of [
           .map((a) => a.finished.catch(() => undefined)),
       );
     });
+    // Compact Qiblah is active automatically on Home; tapping opens the full Qiblah compass directly.
+    await expect(qibla).not.toHaveAttribute("data-qibla-state", "initial");
     await qibla.click();
     await expect(page).toHaveURL(/#\/qibla$/);
     await expect(page.getByRole("heading", { name: "Qibla", exact: true })).toBeVisible();
@@ -123,8 +126,11 @@ test("@cross-browser navigation switches to wide utilities and opens Settings", 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.locator(".nav-sidebar")).toBeVisible();
   await page.getByTestId("nav-quran").click();
-  await expect(page.getByTestId("nav-quran")).toHaveAttribute("aria-current", "page");
-  await expect(page).toHaveTitle("Quran Wird - wa-zaker");
+  await expect(page).toHaveURL(/#\/quran(?:[/?]|$)/);
+  await expect(page).toHaveTitle("Mushaf - wa-zaker");
+  await expect(page.getByRole("article", { name: "Page 1", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.locator(".nav-sidebar")).toBeVisible();
   await expect(page.getByTestId("nav-more")).toHaveCount(0);
   await expect(page.getByTestId("nav-qibla")).toBeVisible();
   await expect(page.getByTestId("nav-masbaha")).toBeVisible();
@@ -150,7 +156,8 @@ for (const language of ["ar", "en"] as const) {
 
     for (const width of [834, 899, 900, 1199, 1200, 1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
-      const qibla = page.getByTestId("home-tool-qibla");
+      const qibla = page.getByTestId("home-qibla-control");
+      await expect(page.getByTestId("home-tool-qibla")).toHaveCount(0);
       if (width < 900) {
         await expect(qibla).toBeVisible();
       } else {

@@ -110,6 +110,7 @@ describe("BottomNav", () => {
 
     expect(screen.getByTestId("nav-home")).toBeInTheDocument();
     expect(screen.getByTestId("nav-quran")).toBeInTheDocument();
+    expect(screen.getByTestId("nav-quran")).toHaveAttribute("href", "#/quran");
     expect(screen.getByTestId("nav-azkar")).toBeInTheDocument();
     expect(screen.queryByTestId("nav-progress")).not.toBeInTheDocument();
     expect(screen.getByTestId("nav-qibla")).toHaveAttribute("href", "#/qibla");

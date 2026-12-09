@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { browserTestPort } from "./browser-test-port.mjs";
+import { pruneStaleArtifacts } from "./clean-stale-artifacts.mjs";
 
 export async function availableBrowserPort() {
   const server = createServer();
@@ -41,13 +42,21 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const terminate = () => child.kill("SIGTERM");
   process.on("SIGINT", interrupt);
   process.on("SIGTERM", terminate);
-  child.once("error", (error) => {
+  child.once("error", async (error) => {
+    process.off("SIGINT", interrupt);
+    process.off("SIGTERM", terminate);
+    if (!env.CI && !env.E2E_BASE_URL && !env.E2E_PREBUILT_DIR && env.E2E_PORT) {
+      await pruneStaleArtifacts({ include: [path.join("output", `browser-build-${browserTestPort(env.E2E_PORT)}`)] });
+    }
     console.error(error.message);
     process.exitCode = 1;
   });
-  child.once("exit", (code) => {
+  child.once("exit", async (code) => {
     process.off("SIGINT", interrupt);
     process.off("SIGTERM", terminate);
+    if (!env.CI && !env.E2E_BASE_URL && !env.E2E_PREBUILT_DIR && env.E2E_PORT) {
+      await pruneStaleArtifacts({ include: [path.join("output", `browser-build-${browserTestPort(env.E2E_PORT)}`)] });
+    }
     process.exitCode = code ?? 1;
   });
 }

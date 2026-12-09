@@ -32,7 +32,11 @@ describe("quick approved routine sharing", () => {
     vi.mocked(canShareMultipleFiles).mockReturnValue(true);
     vi.mocked(shareMultipleFiles).mockResolvedValue({ method: "shared", fileCount: 2 });
     expect(await shareQuickRoutinePack(pack)).toBe("shared");
-    expect(shareMultipleFiles).toHaveBeenCalledWith(pack.files, { title: "Evening", downloadFallback: false });
+    expect(shareMultipleFiles).toHaveBeenCalledWith(pack.files, {
+      title: "Evening",
+      text: "https://wa-zaker.com/",
+      downloadFallback: false,
+    });
     expect(downloadFile).not.toHaveBeenCalled();
   });
   it("downloads one archive when native file sharing is unsupported", async () => {

@@ -41,12 +41,13 @@ for (const language of ["ar", "en"] as const) {
     await opener.click();
     const modal = page.getByTestId("collection-share-modal");
     await sharingStep(modal, "share");
-    const save = modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true });
+    const save = modal
+      .getByTestId("sharing-actions")
+      .getByTestId("sharing-export-actions")
+      .locator("[data-sharing-download]");
     await expect(save).toBeEnabled({ timeout: 60000 });
     await expect(modal.getByRole("alert")).toHaveCount(0);
-    await expect(modal.getByRole("combobox", { name: t(language, "shareStudio.scope"), exact: true })).toContainText(
-      t(language, "shareStudio.scopeall"),
-    );
+    await expect(modal.getByText(t(language, "shareStudio.scopeall"), { exact: true })).toBeVisible();
     const draws = await page.evaluate(
       () => (window as unknown as { sharingDraws: { text: string; font: string }[] }).sharingDraws,
     );
@@ -74,7 +75,7 @@ for (const language of ["ar", "en"] as const) {
     await expect
       .poll(() =>
         modal
-          .getByRole("checkbox", { name: t(language, "shareStudio.includeCaption"), exact: true })
+          .getByRole("switch", { name: t(language, "shareStudio.includeCaption"), exact: true })
           .evaluate((node) => getComputedStyle(node).opacity),
       )
       .toBe("1");

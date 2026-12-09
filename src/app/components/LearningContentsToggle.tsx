@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { List, PanelLeftIcon } from "./icons";
+import { ChevronUp, List } from "./icons";
 import { Button } from "./ui/button";
 import { learningT } from "../i18n/learning";
 import type { AppLanguage } from "../types";
@@ -7,7 +7,7 @@ import type { AppLanguage } from "../types";
 export function LearningContentsToggle({
   language,
   ready,
-  expanded,
+  expanded = false,
   controls,
   buttonRef,
   onToggle,
@@ -19,29 +19,23 @@ export function LearningContentsToggle({
   buttonRef?: Ref<HTMLButtonElement>;
   onToggle: (opener: HTMLButtonElement) => void;
 }) {
-  const label = learningT(
-    language,
-    expanded === undefined ? "contents" : expanded ? "collapseContents" : "expandContents",
-  );
+  const label = learningT(language, "contents");
   return (
     <Button
       ref={buttonRef}
       variant="outline"
-      size="icon"
       className="learn-contents-toggle"
       aria-label={label}
       title={label}
       aria-controls={controls}
       aria-expanded={expanded}
-      aria-haspopup={expanded === undefined ? "dialog" : undefined}
+      aria-haspopup="dialog"
       disabled={!ready}
       onClick={(event) => onToggle(event.currentTarget)}
     >
-      {expanded === undefined ? (
-        <List aria-hidden="true" />
-      ) : (
-        <PanelLeftIcon className="learn-panel-icon" aria-hidden="true" />
-      )}
+      <List aria-hidden="true" />
+      <span>{learningT(language, "contentsShort")}</span>
+      <ChevronUp aria-hidden="true" />
     </Button>
   );
 }

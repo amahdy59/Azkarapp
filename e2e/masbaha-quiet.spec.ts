@@ -165,11 +165,19 @@ test.describe("masbaha progress with motion enabled", () => {
     await expect(counter.locator(".counter-number")).toHaveText(formatNumerals(28, "ar"));
     await expect(counter.locator(".masbaha-ring-pulse")).toHaveCount(1);
     await page.screenshot({ path: info.outputPath("masbaha-radar-28-pulse.png") });
-    const stageClearance = await page.locator(".masbaha-stage").evaluate((node) => {
+    const readingClearance = await page.locator(".masbaha-reading").evaluate((node) => {
       const main = document.getElementById("main-content");
       main?.style.setProperty("--floating-audio-clearance", "96px");
-      return getComputedStyle(node, "::after").flexBasis;
+      const bounds = node.getBoundingClientRect();
+      const actions = node.querySelector(".masbaha-actions")!.getBoundingClientRect();
+      return {
+        padding: parseFloat(getComputedStyle(node).paddingBottom),
+        gap: bounds.bottom - actions.bottom,
+        overflow: node.scrollHeight - node.clientHeight,
+      };
     });
-    expect(parseFloat(stageClearance)).toBeGreaterThanOrEqual(96);
+    expect(readingClearance.padding).toBeGreaterThanOrEqual(96);
+    expect(readingClearance.gap).toBeGreaterThanOrEqual(96);
+    expect(readingClearance.overflow).toBeLessThanOrEqual(1);
   });
 });

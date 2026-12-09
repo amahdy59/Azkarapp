@@ -65,6 +65,7 @@ for (const scenario of [
         await expect(page.getByRole("option", { name: voice[language], exact: true })).toBeVisible();
       await page.screenshot({ path: info.outputPath("reciter-choices.png"), scale: "css" });
       await page.keyboard.press("Escape");
+      await expect(page.getByRole("listbox")).toHaveCount(0);
       {
         await reciter.click();
         await page.getByRole("option", { name: voice[language], exact: true }).click();

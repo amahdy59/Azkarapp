@@ -14,7 +14,11 @@ export function QuranListeningTranslation({
   pageNumber,
   onManualBrowse,
   onResumeFollowing,
+  pane = false,
+  hidden = false,
 }: {
+  pane?: boolean;
+  hidden?: boolean;
   verses: readonly QuranTranslationVerse[];
   activeVerseKey: string | null;
   follow: boolean;
@@ -24,6 +28,32 @@ export function QuranListeningTranslation({
   onResumeFollowing?: () => void;
 }) {
   const [open, setOpen] = useState(true);
+  const reading = verses.length ? (
+    <QuranTranslationText
+      verses={verses}
+      activeVerseKey={activeVerseKey}
+      follow={follow && (pane ? !hidden : open)}
+      pageNumber={pageNumber}
+      textSize={textSize}
+      label={t("en", "quranListening.translation")}
+      className="audio-listening-translation-text"
+      onManualBrowse={onManualBrowse}
+    />
+  ) : (
+    <p>{t("en", "quranListening.translationUnavailable")}</p>
+  );
+  if (pane)
+    return (
+      <section
+        className="audio-listening-translation-pane"
+        hidden={hidden}
+        dir="ltr"
+        lang="en"
+        data-testid="quran-page-translation"
+      >
+        {reading}
+      </section>
+    );
   return (
     <details
       className="audio-listening-translation"
@@ -42,20 +72,7 @@ export function QuranListeningTranslation({
           </span>
         )}
       </summary>
-      {verses.length ? (
-        <QuranTranslationText
-          verses={verses}
-          activeVerseKey={activeVerseKey}
-          follow={follow && open}
-          pageNumber={pageNumber}
-          textSize={textSize}
-          label={t("en", "quranListening.translation")}
-          className="audio-listening-translation-text"
-          onManualBrowse={onManualBrowse}
-        />
-      ) : (
-        <p>{t("en", "quranListening.translationUnavailable")}</p>
-      )}
+      {reading}
       {!follow && onResumeFollowing && (
         <button type="button" className="quran-meaning-resume" onClick={onResumeFollowing}>
           {t("en", "quranListening.resumeFollowing")}

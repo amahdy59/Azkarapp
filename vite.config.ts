@@ -390,6 +390,7 @@ export default defineConfig(({ mode, command }) => {
             "**/*.{js,css,html,svg,png,webp,avif,woff2}",
             "**/release-history-*.bin",
             "**/home-reminder-readings-*.bin",
+            "audio/reminders/prayer_{now,soon}_{ar,en}.mp3",
             "**/editorialData.runtime-*.bin",
             "assets/cards/routine-{morning,evening}-*.webp",
             "assets/cards/routine-before_sleep-*.jpg",

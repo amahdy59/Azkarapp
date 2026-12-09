@@ -5,6 +5,7 @@ import { ToggleTrack } from "./SettingsRow";
 import { handleRadioNavigation } from "./radioNavigation";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
+import { studyText } from "../i18n/mushafStudy";
 import type { AppLanguage, MushafLayout, MushafTheme, ThemeMode } from "../types";
 import type { SurahAudioControl } from "./MushafToolRail";
 import {
@@ -67,6 +68,7 @@ export interface MushafQuickMenuProps {
   showLayoutOptions?: boolean;
   showPageTranslation?: boolean;
   onTogglePageTranslation?: () => void;
+  onOpenTafsir?: () => void;
   theme?: MushafTheme;
   appTheme?: ThemeMode;
   onSelectTheme?: (theme: MushafTheme) => void;
@@ -102,6 +104,7 @@ export function MushafQuickMenu({
   showLayoutOptions = false,
   showPageTranslation = false,
   onTogglePageTranslation,
+  onOpenTafsir,
 }: MushafQuickMenuProps) {
   const focusOnClose = useRef(false);
   const settingsTrigger = useRef<HTMLButtonElement>(null);
@@ -401,6 +404,17 @@ export function MushafQuickMenu({
             </div>
           )}
 
+          {onOpenTafsir && (
+            <button
+              type="button"
+              data-testid="quick-open-tafsir"
+              className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-start hover:bg-muted/60 focus-visible:ring-[3px] focus-visible:ring-ring"
+              onClick={onOpenTafsir}
+            >
+              <BookOpen size={20} aria-hidden="true" />
+              {studyText(language, "openTafsir")}
+            </button>
+          )}
           {/* Section 4: Primary Actions & Bookmarks */}
           <div className="flex flex-col gap-1">
             {items.map((item) => {

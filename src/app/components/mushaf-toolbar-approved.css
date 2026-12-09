@@ -1,0 +1,568 @@
+[data-mushaf-chrome="rail"] {
+  --toolbar-surface: var(--mushaf-chrome-surface);
+  --toolbar-ink: var(--mushaf-ink);
+  --toolbar-selected: var(--toolbar-ink);
+  --toolbar-selected-bg: color-mix(in srgb, var(--toolbar-button-surface) 88%, var(--toolbar-ink));
+  --toolbar-play: var(--toolbar-button-surface, var(--mushaf-control-fill));
+  --toolbar-play-ink: var(--toolbar-ink, var(--mushaf-ink));
+  --toolbar-button-surface: color-mix(in srgb, var(--toolbar-surface) 80%, #000);
+  --toolbar-hover: #353840;
+  --toolbar-focus: #8cc8ff;
+  --toolbar-action-gap: 8px;
+}
+.theme-light [data-mushaf-chrome="rail"] {
+  --toolbar-surface: var(--mushaf-chrome-surface);
+  --toolbar-ink: var(--mushaf-ink);
+  --toolbar-hover: #f2eee9;
+  --toolbar-button-surface: color-mix(in srgb, var(--toolbar-surface) 93%, var(--toolbar-ink));
+  --toolbar-focus: #6d4800;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] {
+  color: var(--toolbar-ink) !important;
+  background: var(--toolbar-surface) !important;
+  border-radius: var(--mushaf-control-radius, 14px);
+  gap: var(--toolbar-action-gap);
+}
+/* A visible surface makes the docked column recognizable as a tools panel. */
+.mushaf-reader-viewer[data-desktop-chrome="true"] > [data-mushaf-chrome="rail"][data-rail-docked="true"] {
+  background: var(--toolbar-surface) !important;
+  box-shadow: inset 0 0 0 1px var(--mushaf-chrome-divider) !important;
+  backdrop-filter: none !important;
+}
+.mushaf-rail-title {
+  padding: 0 12px 4px;
+  color: var(--toolbar-ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-band-label {
+  display: block;
+  margin: 0 10px 4px;
+  color: var(--toolbar-ink);
+  opacity: 0.75;
+  text-align: start;
+  font-weight: 700;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-band-label::before,
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-band-label::after {
+  display: none;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-band-label {
+  display: none;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-band {
+  margin-block-start: var(--toolbar-action-gap);
+  padding-block-start: 0;
+  border: 0;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-settings {
+  margin-block-start: 0;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-settings {
+  margin-block-start: 0;
+}
+.mushaf-reader-viewer[data-desktop-chrome="true"]
+  > [data-mushaf-chrome="rail"][data-rail-docked="true"]
+  .mushaf-rail-band {
+  border-block-start-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+/* Nested groups and outer actions share one rhythm without cumulative padding. */
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(
+    .mushaf-rail-presentation-controls,
+    .mushaf-rail-playback,
+    .mushaf-rail-settings,
+    .mushaf-rail-enlarge,
+    .mushaf-tool-rail
+  ) {
+  padding-block: 0;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-group {
+  gap: var(--toolbar-action-gap);
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-band:first-child {
+  margin-block-start: 0;
+}
+/* Floating and collapsed windows gain breathing room outside the existing
+   control widths. Docked rails retain their full-height edge geometry. */
+.mushaf-reader-viewer[data-desktop-chrome="true"]
+  > [data-mushaf-chrome="rail"]:is([data-rail-docked="false"], [data-rail-collapsed="true"]) {
+  padding-inline: var(--mushaf-floating-inset);
+  padding-block: 16px;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] > .mushaf-rail-playback {
+  margin-block-start: 0;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge) {
+  display: flex;
+  align-items: stretch;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] :is(.mushaf-rail-cell, .mushaf-furniture-pill) {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  color: var(--toolbar-ink);
+  background: transparent;
+  gap: 8px;
+  min-block-size: 44px;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-cell {
+  grid-template-columns: 20px minmax(0, 1fr);
+  white-space: normal;
+  padding: 6px 12px;
+  padding-inline-end: 8px;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(
+    .mushaf-rail-cell,
+    .mushaf-rail-settings > button > .mushaf-furniture-pill,
+    .mushaf-rail-enlarge > button > .mushaf-furniture-pill
+  ) {
+  border: 1px solid color-mix(in srgb, var(--toolbar-ink) 28%, transparent);
+  background: var(--toolbar-button-surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-reader-viewer
+    [data-mushaf-chrome="rail"]
+    :is(.mushaf-rail-settings > button:not(:disabled), .mushaf-rail-enlarge > button:not(:disabled)):hover
+    > .mushaf-furniture-pill {
+    background: var(--toolbar-hover);
+    border-color: var(--toolbar-ink);
+  }
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-cell:not(:disabled):hover {
+    border-color: var(--toolbar-ink);
+    background: var(--toolbar-hover);
+  }
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] button.mushaf-rail-cell > .mushaf-rail-label {
+  font-size: var(--text-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-tool-rail button.mushaf-rail-cell[data-tool="study"] {
+  grid-template-columns: 20px minmax(0, 1fr);
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] [data-tool="study"] .mushaf-state-icon {
+  display: flex;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-state-icon, .mushaf-state-icon > svg, .mushaf-furniture-pill > svg) {
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] :is(.mushaf-rail-cell, .mushaf-furniture-pill):hover {
+  background: var(--toolbar-hover);
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is([aria-checked="true"], [aria-expanded="true"], [aria-pressed="true"])
+  > .mushaf-furniture-pill,
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-cell:is([aria-checked="true"], [aria-expanded="true"]) {
+  color: var(--toolbar-selected) !important;
+  background: var(--toolbar-selected-bg) !important;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  .mushaf-rail-cell:is([aria-checked="true"], [aria-expanded="true"])
+  > :is(.mushaf-rail-label, .mushaf-state-icon) {
+  color: inherit;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-play-action:not(:disabled) > .mushaf-furniture-pill {
+  background: var(--toolbar-play);
+  color: var(--toolbar-play-ink);
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] button:focus-visible {
+  outline: 2px solid var(--toolbar-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-content {
+  flex: 0 1 auto;
+  overflow-y: auto;
+  margin-block-start: 0;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] :is(.mushaf-rail-title, .mushaf-rail-band-label) {
+  display: none;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-presentation-controls {
+  gap: var(--toolbar-action-gap);
+  /* The native 44px utility targets are separate from everyday reading tools. */
+  margin-block-end: 24px;
+}
+/* Icon variants fill their target too, so Options and Enlarge share edges. */
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button {
+  inline-size: 100%;
+  padding-inline: 0;
+  padding-block: 0;
+  border: 0;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button
+  > .mushaf-furniture-pill {
+  inline-size: 100%;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-tool-rail {
+  max-inline-size: 100%;
+  flex-shrink: 0;
+}
+.mushaf-reader-viewer[data-desktop-chrome="true"] [data-mushaf-chrome="rail"] .mushaf-tool-rail {
+  flex: 0 0 auto;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-dock-action {
+  display: none;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] :is(.mushaf-rail-label, .quran-zoom-label) {
+  display: none;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-tool-rail {
+  inline-size: 60px !important;
+  padding-inline: 8px;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] button.mushaf-rail-cell,
+.mushaf-reader-viewer [data-rail-collapsed="true"] button.mushaf-rail-cell[data-tool="study"] {
+  grid-template-columns: 20px;
+  justify-content: center;
+  padding: 6px 10px;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-enlarge {
+  padding-inline: 8px;
+}
+.mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-enlarge .mushaf-furniture-pill {
+  display: flex;
+  justify-content: center;
+  padding-inline: 0;
+}
+@container mushaf-tools (max-width: 8rem) {
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] button.mushaf-rail-cell,
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-tool-rail button.mushaf-rail-cell[data-tool="study"] {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-label {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] {
+    --toolbar-ink: CanvasText;
+    --toolbar-selected: CanvasText;
+    --toolbar-selected-bg: Canvas;
+    --toolbar-play: Canvas;
+    --toolbar-play-ink: CanvasText;
+    --toolbar-hover: Canvas;
+    --toolbar-focus: Highlight;
+    background: Canvas !important;
+  }
+}
+
+.mushaf-toolbar-move {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 10px;
+  flex: none;
+}
+.mushaf-toolbar-move:active {
+  cursor: grabbing;
+}
+
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button:not([data-mushaf-control="icon"])
+  > .mushaf-furniture-pill {
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+}
+.mushaf-reader-viewer
+  [data-rail-collapsed="true"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button
+  > .mushaf-furniture-pill {
+  display: flex;
+  justify-content: center;
+}
+
+/* Selection cues occupy their own small space; they never cover a glyph. */
+.mushaf-selected-dot {
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+  position: absolute;
+  inset-inline-start: 5px;
+  inset-block-end: 5px;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-furniture-pill:has(.mushaf-selected-dot) {
+  position: relative;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-selected-dot {
+  position: absolute;
+  inset-inline-start: 5px;
+  inset-block-end: 5px;
+}
+.high-contrast [data-mushaf-chrome="rail"] {
+  --toolbar-surface: var(--mushaf-paper);
+  --toolbar-ink: var(--mushaf-ink);
+  --toolbar-focus: var(--ring);
+}
+
+.theme-oled [data-mushaf-chrome="rail"] {
+  --toolbar-surface: color-mix(in srgb, var(--mushaf-paper) 96%, var(--mushaf-ink) 4%);
+  --toolbar-hover: #18181b;
+}
+.theme-midnight [data-mushaf-chrome="rail"] {
+  --toolbar-surface: color-mix(in srgb, var(--mushaf-paper) 92%, var(--mushaf-ink) 8%);
+}
+
+/* Native targets stay still; state layers and glyphs carry finite feedback. */
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-cell {
+  position: relative;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-utility-action > .mushaf-furniture-pill {
+  color: var(--toolbar-ink) !important;
+  background: transparent !important;
+  border-color: transparent;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-presentation-controls .mushaf-selected-dot {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-reader-viewer
+    [data-mushaf-chrome="rail"]
+    .mushaf-utility-action:not(:disabled):hover
+    > .mushaf-furniture-pill {
+    color: var(--toolbar-ink);
+    background: var(--toolbar-hover) !important;
+  }
+  .mushaf-reader-viewer
+    [data-mushaf-chrome="rail"]
+    button.mushaf-rail-cell:not(:disabled):is([aria-checked="true"], [aria-expanded="true"]):hover {
+    color: var(--toolbar-selected);
+    background: var(--toolbar-hover) !important;
+  }
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  .mushaf-utility-action:not(:disabled):active
+  > .mushaf-furniture-pill {
+  color: var(--toolbar-ink);
+  background: var(--toolbar-hover) !important;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button
+  > .mushaf-furniture-pill {
+  padding-inline: 10px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.mushaf-reader-viewer .mushaf-play-action > .mushaf-furniture-pill,
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  .mushaf-rail-playback
+  > button.mushaf-play-action
+  > .mushaf-furniture-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 10px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+/* Keep the top controls as shallow as the reading actions. The hit area stays
+   44px even when its glyph and surrounding whitespace become smaller. */
+.mushaf-reader-viewer[data-desktop-chrome="true"] > [data-mushaf-chrome="rail"][data-rail-docked="true"] {
+  padding-block: 16px;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-presentation-controls .mushaf-furniture-pill {
+  min-block-size: 28px;
+  block-size: 28px;
+  inline-size: 28px;
+  padding: 0;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-presentation-controls .mushaf-furniture-pill > svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button:not([data-mushaf-control="icon"])
+  > .mushaf-furniture-pill {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 12px;
+  padding-inline-end: 8px;
+  font-size: var(--text-xs);
+  text-align: start;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-play-label {
+  font-size: inherit;
+}
+/* Remove the unused label track in collapsed controls, including Enlarge. */
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"][data-rail-collapsed="true"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button
+  > .mushaf-furniture-pill {
+  display: flex;
+  justify-content: center;
+  padding-inline: 0;
+}
+@media (max-height: 600px) {
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-presentation-controls {
+    margin-block-end: 8px;
+  }
+}
+@media (max-width: 1199px), (max-height: 740px) {
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] :is(.mushaf-rail-title, .mushaf-rail-band-label) {
+    display: none;
+  }
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-settings {
+    margin-block-start: 0;
+  }
+}
+/* The compact icon rail also applies to enlarged interface text. */
+@container mushaf-tools (max-width: 8rem) {
+  .mushaf-reader-viewer
+    [data-mushaf-chrome="rail"]
+    :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+    > button[data-mushaf-control]
+    > .mushaf-furniture-pill {
+    display: flex;
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+.mushaf-reader-viewer .mushaf-play-action:not(:disabled) > .mushaf-furniture-pill {
+  background: var(--toolbar-play, var(--mushaf-control-fill));
+  color: var(--toolbar-play-ink, inherit);
+  border: 1px solid var(--mushaf-control-border);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mushaf-reader-viewer .mushaf-play-action:not(:disabled):hover > .mushaf-furniture-pill {
+    background: var(--toolbar-hover, var(--mushaf-control-fill));
+    color: var(--toolbar-play-ink, inherit);
+  }
+}
+.mushaf-reader-viewer .mushaf-play-action:not(:disabled):active > .mushaf-furniture-pill {
+  background: var(--toolbar-hover, var(--mushaf-control-fill));
+  color: var(--toolbar-play-ink, inherit);
+}
+.mushaf-play-glyph {
+  flex: none;
+  animation: mushaf-play-state var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+@keyframes mushaf-play-state {
+  from {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.reduce-motion :is(.mushaf-play-glyph, .mushaf-rail-cell) {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.mushaf-play-glyph, .mushaf-rail-cell) {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+    --toolbar-surface: Canvas;
+    --toolbar-ink: CanvasText;
+  }
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-chrome-action > .mushaf-furniture-pill {
+    forced-color-adjust: none;
+    color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-play-action:not(:disabled) > .mushaf-furniture-pill {
+    color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"] button.mushaf-rail-cell:not(:disabled):hover {
+    color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-reader-viewer .mushaf-play-action:not(:disabled):is(:hover, :active) > .mushaf-furniture-pill {
+    color: CanvasText;
+    background: Canvas;
+  }
+}
+
+/* A quiet ink-based state keeps the selected control distinct in every paper palette. */
+.mushaf-reader-viewer [data-mushaf-chrome="rail"] .mushaf-rail-cell:is([aria-checked="true"], [aria-expanded="true"]),
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"]
+  :is([aria-checked="true"], [aria-expanded="true"])
+  > .mushaf-furniture-pill {
+  border-color: color-mix(in srgb, var(--toolbar-ink) 65%, transparent);
+}
+.mushaf-rail-progress {
+  margin-block-start: auto;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--mushaf-chrome-divider);
+  flex: none;
+  align-self: center;
+  inline-size: 100%;
+}
+.mushaf-reader-viewer [data-mushaf-chrome="rail"][data-rail-collapsed="false"] button.mushaf-rail-cell,
+.mushaf-reader-viewer
+  [data-mushaf-chrome="rail"][data-rail-collapsed="false"]
+  :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+  > button:not([data-mushaf-control="icon"])
+  > .mushaf-furniture-pill {
+  padding-inline-end: 8px;
+}
+@container mushaf-tools (max-width: 8rem) {
+  .mushaf-reader-viewer [data-mushaf-chrome="rail"][data-rail-collapsed="false"] button.mushaf-rail-cell,
+  .mushaf-reader-viewer
+    [data-mushaf-chrome="rail"][data-rail-collapsed="false"]
+    :is(.mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge)
+    > button:not([data-mushaf-control="icon"])
+    > .mushaf-furniture-pill {
+    padding-inline: 0;
+  }
+}
+@media (max-height: 600px) {
+  .mushaf-rail-progress {
+    padding-block-start: 4px;
+  }
+}

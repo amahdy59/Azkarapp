@@ -1,15 +1,23 @@
 import React, { useEffect } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { t } from "../../i18n";
+import { shouldReduceMotion } from "../../motionPreferences";
 import type { AppLanguage } from "../../types";
 import { BrandLockup } from "./OnboardingBrand";
 
-export function SplashScreen({ onDone, language }: { onDone: () => void; language: AppLanguage }) {
-  const reduceMotion = useReducedMotion();
+export function SplashScreen({
+  onDone,
+  language,
+  reduceMotion = false,
+}: {
+  onDone: () => void;
+  language: AppLanguage;
+  reduceMotion?: boolean;
+}) {
+  const still = shouldReduceMotion(reduceMotion);
 
   useEffect(() => {
-    const timer = window.setTimeout(onDone, 1200);
-    return () => window.clearTimeout(timer);
+    onDone();
   }, [onDone]);
 
   const arabic = language === "ar";
@@ -23,9 +31,9 @@ export function SplashScreen({ onDone, language }: { onDone: () => void; languag
     >
       <motion.div
         className="flex flex-1 flex-col items-center justify-center pb-16"
-        initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+        initial={still ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: still ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
       >
         <BrandLockup />
         <div className="my-7 h-px w-20 bg-primary" />
@@ -39,15 +47,6 @@ export function SplashScreen({ onDone, language }: { onDone: () => void; languag
       </motion.div>
 
       <div className="flex flex-col items-center gap-3 pb-14">
-        <div className="h-1 w-40 overflow-hidden rounded-full bg-card" aria-hidden="true">
-          <motion.div
-            className="h-full w-full rounded-full bg-primary"
-            style={{ transformOrigin: arabic ? "right" : "left" }}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: reduceMotion ? 0 : 1.1, ease: "easeInOut" }}
-          />
-        </div>
         <p className="text-micro font-medium text-muted-foreground">v2.0</p>
       </div>
     </div>

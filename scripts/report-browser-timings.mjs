@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { appendFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,6 +27,8 @@ export function summarizeBrowserTimings(report) {
             status: test.status,
             durationMs: results.reduce((total, result) => total + (result.duration ?? 0), 0),
             attempts: results.length,
+            firstAttemptPassed: results[0]?.status === (test.expectedStatus ?? "passed"),
+            retryDurationMs: results.slice(1).reduce((total, result) => total + (result.duration ?? 0), 0),
           });
         }
       }
@@ -61,10 +63,50 @@ export function summarizeBrowserTimings(report) {
   };
 }
 
+const cell = (value) => String(value).replace(/[\r\n|`<>]/g, " ");
+
+/** One readable Actions summary, with the complete attempts retained in JSON. */
+export function browserTimingMarkdown(summary) {
+  const executed = summary.tests.filter((test) => test.attempts > 0 && test.status !== "skipped");
+  const firstPasses = executed.filter((test) => test.firstAttemptPassed).length;
+  const rate = executed.length ? `${((100 * firstPasses) / executed.length).toFixed(1)}%` : "n/a";
+  const retrySeconds = summary.tests.reduce((sum, test) => sum + test.retryDurationMs, 0) / 1000;
+  const lines = [
+    "## Browser verification",
+    "",
+    `${summary.tests.length} identities; ${summary.unexpected} failed, ${summary.flaky} flaky, ${summary.skipped} skipped, ${summary.errors.length} runner errors.`,
+    `First-attempt pass rate: **${rate}** (${firstPasses}/${executed.length}); retry test time: **${retrySeconds.toFixed(1)}s**.`,
+    "",
+    "| Project | Tests | Attempts | Total test seconds |",
+    "| --- | ---: | ---: | ---: |",
+    ...summary.projects.map(
+      (group) =>
+        `| ${cell(group.name)} | ${group.tests} | ${group.attempts} | ${(group.durationMs / 1000).toFixed(1)} |`,
+    ),
+    "",
+    "### Failures and retries",
+    "",
+    "Traces include the original failed attempt and failed retries in `browser-blob-*`; failure screenshots/context are in `browser-failure-evidence-*`. Full results are in `browser-timings*`.",
+    "",
+  ];
+  for (const test of summary.tests.filter((test) => test.status === "unexpected" || test.attempts > 1)) {
+    lines.push(
+      `- **${cell(test.status)}** [${cell(test.project)}] ${cell(test.title)} (${test.attempts} attempts). Reproduce: \`pnpm test:e2e ${cell(test.file)} --project=${cell(test.project)}\``,
+    );
+  }
+  for (const error of summary.errors) lines.push(`- Runner error: ${cell(error.message ?? "Unknown error")}`);
+  lines.push("", "### Slowest tests", "", "| Project | Test | Seconds including retries |", "| --- | --- | ---: |");
+  for (const test of summary.tests.slice(0, 10))
+    lines.push(`| ${cell(test.project)} | ${cell(test.title)} | ${(test.durationMs / 1000).toFixed(1)} |`);
+  return lines.join("\n") + "\n";
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const filename = process.argv[2] ?? "output/e2e-results.json";
     const summary = summarizeBrowserTimings(JSON.parse(await readFile(filename, "utf8")));
+    if (process.env.GITHUB_STEP_SUMMARY)
+      await appendFile(process.env.GITHUB_STEP_SUMMARY, browserTimingMarkdown(summary));
     console.log(
       `Browser wall time: ${(summary.wallTimeMs / 1000).toFixed(1)}s; ${summary.unexpected} failed, ${summary.flaky} flaky, ${summary.skipped} skipped, ${summary.errors.length} run errors.`,
     );

@@ -1,6 +1,7 @@
 import { ListeningTimingDetails } from "./ListeningTimingDetails";
 import { ListeningResumeButton } from "./ListeningResumeButton";
 import { AudioOptionToggle } from "./AudioOptionToggle";
+import { ListeningReadingPreferences } from "./ListeningReadingPreferences";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { QuranListeningReaderProps } from "./QuranListeningReader";
@@ -186,6 +187,8 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
     statusHost,
     theme = "light",
     textSize = "medium",
+    wordEmphasisControl,
+    readingSizeControl,
   } = props;
   const { timing, loading: timingLoading, retry: retryTimings } = useReviewedQuranTimingState(segment);
   const cue = useQuranPlaybackCue(timing, currentTime, playing, readTime);
@@ -258,35 +261,44 @@ export default function QuranSurahListeningReader(props: QuranListeningReaderPro
     };
   }, []);
   const preferences = (
-    <div
-      data-testid="quran-listening-preferences"
-      className="flex flex-col gap-2"
-      dir={language === "ar" ? "rtl" : "ltr"}
-    >
-      <p className="text-sm">{t(language, timing ? "quranListening.browseHint" : "quranListening.unavailable")}</p>
-      <ListeningTimingDetails
+    <div data-testid="quran-listening-preferences" dir={language === "ar" ? "rtl" : "ltr"}>
+      <ListeningReadingPreferences
         language={language}
-        available={Boolean(timing)}
-        loading={timingLoading}
-        estimated={timing?.reviewStatus === "owner-preview"}
-        onRetry={segment ? retryTimings : undefined}
+        tracking={
+          <>
+            {!timing && <p className="audio-reading-hint">{t(language, "quranListening.unavailable")}</p>}
+            {timing && (
+              <AudioOptionToggle
+                label={t(language, "quranListening.follow")}
+                hint={t(language, "audioPlayer.followRecitationHint")}
+                checked={follow}
+                onChange={() => {
+                  setFollow(!follow);
+                }}
+              />
+            )}
+            {Boolean(timing?.wordOccurrences?.length || timing?.verses.some((verse) => verse.words?.length)) && (
+              <AudioOptionToggle
+                label={t(language, "quranListening.words")}
+                hint={t(language, "audioPlayer.highlightWordsHint")}
+                checked={words}
+                onChange={() => setWords((value) => !value)}
+              />
+            )}
+          </>
+        }
+        emphasis={wordEmphasisControl}
+        size={readingSizeControl}
+        details={
+          <ListeningTimingDetails
+            language={language}
+            available={Boolean(timing)}
+            loading={timingLoading}
+            estimated={timing?.reviewStatus === "owner-preview"}
+            onRetry={segment ? retryTimings : undefined}
+          />
+        }
       />
-      {timing && (
-        <AudioOptionToggle
-          label={t(language, "quranListening.follow")}
-          checked={follow}
-          onChange={() => {
-            setFollow(!follow);
-          }}
-        />
-      )}
-      {Boolean(timing?.wordOccurrences?.length || timing?.verses.some((verse) => verse.words?.length)) && (
-        <AudioOptionToggle
-          label={t(language, "quranListening.words")}
-          checked={words}
-          onChange={() => setWords((value) => !value)}
-        />
-      )}
     </div>
   );
   const resume =

@@ -130,7 +130,7 @@ export function routeToHash(route: RouteState): string | null {
   }
 
   if (view === "khatmah") {
-    return page && page > 1 ? `#/quran/${page}` : "#/quran";
+    return page && page >= 1 ? `#/quran/${page}` : "#/quran";
   }
 
   if (view === "khatmah_overview") {
@@ -265,7 +265,7 @@ export function parseHash(hash: string): RouteState | null {
         return { view: "khatmah", page: pageNum };
       }
     }
-    return { view: "khatmah", page: 1 };
+    return { view: "khatmah" };
   }
 
   if (segments[0] === "quran-wird") {

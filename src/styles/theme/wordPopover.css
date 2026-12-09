@@ -6,7 +6,7 @@
   position: fixed;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
   grid-template-areas: "heading close" "content content";
   column-gap: 0.375rem;
   z-index: 60;
@@ -30,6 +30,13 @@
   transform-origin: var(--caret-x, 50%) 0;
   animation: quran-word-popover-in var(--motion-duration-fast) var(--motion-ease-enter) both;
 }
+[data-overlay-surface="contextual"].quran-word-popover[data-state="open"] {
+  animation: quran-word-popover-in var(--motion-duration-fast) var(--motion-ease-enter) both;
+}
+[data-overlay-surface="contextual"].quran-word-popover[data-state="closed"] {
+  animation: quran-word-popover-out var(--motion-duration-fast) var(--motion-ease-exit) both;
+  pointer-events: none;
+}
 .quran-word-popover[dir="ltr"] {
   grid-template-columns: 44px minmax(0, 1fr);
   grid-template-areas: "close heading" "content content";
@@ -50,8 +57,14 @@ html [data-dropdown-surface].quran-word-popover {
   grid-area: content;
   min-block-size: 0;
   margin-block-start: 0;
-  overflow-y: auto;
+  overflow: visible;
   overscroll-behavior: contain;
+}
+.quran-word-popover[data-scrollable="true"] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.quran-word-popover[data-scrollable="true"] .quran-word-popover-content {
+  overflow-y: auto;
 }
 .quran-word-popover-reference {
   grid-area: heading;
@@ -147,17 +160,40 @@ html [data-dropdown-surface].quran-word-popover {
   rotate: 225deg;
 }
 
-/* Entrance. Scales from the word rather than from its own middle, so it reads
-   as growing out of the tap: 150ms sits in the 125-200ms band for tooltips,
-   and 0.96 keeps it a settle rather than a zoom. */
+/* Entrance. Keep the functional paper fully opaque from the first frame so
+   scripture cannot show through its explanation. The 150ms anchored settle
+   provides spatial feedback without changing the reading surface's opacity. */
 @keyframes quran-word-popover-in {
   from {
-    opacity: 0;
     transform: translateY(-0.25rem) scale(0.96);
   }
   to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes quran-word-popover-out {
+  from {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.125rem) scale(0.98);
+  }
+}
+
+.reduce-motion .quran-word-popover,
+.reduce-motion [data-overlay-surface="contextual"].quran-word-popover,
+.reduce-motion .mushaf-theme-hud-surface {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quran-word-popover,
+  [data-overlay-surface="contextual"].quran-word-popover,
+  .mushaf-theme-hud-surface {
+    animation: none !important;
   }
 }
 
@@ -198,6 +234,28 @@ html [data-dropdown-surface].quran-word-popover {
   color: var(--foreground);
   font: 700 var(--text-xs)/1.4 var(--font-sans);
   overflow-wrap: anywhere;
+}
+.mushaf-theme-hud-surface[data-state="open"] {
+  animation: mushaf-theme-hud-in var(--motion-duration-fast) var(--motion-ease-enter) both;
+}
+.mushaf-theme-hud-surface[data-state="closed"] {
+  animation: mushaf-theme-hud-out var(--motion-duration-fast) var(--motion-ease-exit) both;
+}
+@keyframes mushaf-theme-hud-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes mushaf-theme-hud-out {
+  to {
+    opacity: 0;
+    translate: 0 -2px;
+  }
 }
 .mushaf-theme-hud-surface.theme-oled {
   background: #000;

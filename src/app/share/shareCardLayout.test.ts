@@ -42,7 +42,7 @@ describe("shared export layout", () => {
         expect(footer.x + footer.width).toBe(1080 - 104);
         expect(footer.y - geometry.bottom).toBeGreaterThanOrEqual(64);
         expect(footer.y + footer.height).toBeLessThan(SHARE_DIMENSIONS[format].height);
-        expect(shareHeaderBox(format).titleTop - shareHeaderBox(format).brandTop).toBe(104);
+        expect(shareHeaderBox(format).titleTop - shareHeaderBox(format).brandTop).toBe(format === "square" ? 104 : 144);
         expect(geometry.top % SHARE_CARD.unit).toBe(0);
         expect(geometry.bottom % SHARE_CARD.unit).toBe(0);
       }

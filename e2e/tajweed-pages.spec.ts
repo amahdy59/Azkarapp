@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { installTajweedFixture } from "./helpers/tajweed-page-fixture";
@@ -40,16 +41,7 @@ async function enter(page: Page, language: "ar" | "en" = "en", storage?: "denied
   await expect(page.locator(".mushaf-page-canvas").first()).toBeVisible();
 }
 async function options(page: Page, language: "ar" | "en" = "en") {
-  const direct = page.getByTestId("mushaf-settings-trigger");
-  if (await direct.isVisible()) await direct.click();
-  else {
-    await page
-      .locator(
-        '[data-testid="mushaf-more-actions"], [data-testid="mushaf-rail-more"], [data-testid="mushaf-immersive-more"]',
-      )
-      .click();
-    await page.getByTestId("mushaf-quick-settings").click();
-  }
+  await openMushafOptions(page, "appearance");
   const panel = page.getByTestId("mushaf-tajweed-options");
   await expect(panel).toBeVisible();
   return { panel, toggle: panel.getByRole("switch", { name: tajweedPagesText(language).title }) };
@@ -77,6 +69,7 @@ for (const language of ["ar", "en"] as const)
     await toggle.click();
     await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText(language).saved);
     await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(1);
+    await panel.locator("summary").click();
     await panel.getByRole("button", { name: tajweedPagesText(language).remove }).click();
     await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText(language).removed);
     await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);

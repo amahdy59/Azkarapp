@@ -14,14 +14,15 @@
   max-inline-size: 52rem;
   flex: 0 0 auto;
   margin-inline: auto;
-  padding: 0.75rem min(var(--space-page, 1.25rem), 4vw) 1rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2.5rem) 2rem;
   display: grid;
-  gap: 1rem;
-  line-height: 1.7;
+  gap: 1.25rem;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .worship-curriculum[data-lesson] {
-  max-inline-size: 46rem;
+  max-inline-size: 80rem;
+  padding-block-start: 0.5rem;
 }
 .worship-curriculum > *,
 .curriculum-actions > *,
@@ -34,13 +35,13 @@
 }
 .worship-curriculum h1 {
   font-size: 1.5rem;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.45;
 }
 .worship-curriculum h2,
 .curriculum-group h3 {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.6;
 }
 .worship-curriculum .curriculum-back {
@@ -77,14 +78,24 @@
   font-weight: 600;
 }
 .curriculum-start {
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: 0.5rem;
   padding: 1.25rem;
+  padding-inline-start: 1.375rem;
   border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--primary);
   border-radius: var(--ds-radius-card);
   background: var(--card);
   color: var(--card-foreground);
+}
+.curriculum-start::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  inline-size: 3px;
+  background: var(--primary);
 }
 .curriculum-start button {
   margin-block-start: 0.5rem;
@@ -93,6 +104,10 @@
 .curriculum-contents {
   display: grid;
   gap: 0.75rem;
+}
+.curriculum-contents > *,
+.curriculum-index > li {
+  min-inline-size: 0;
 }
 .curriculum-topbar {
   display: flex;
@@ -128,14 +143,45 @@
 .curriculum-review p {
   padding-block: 0.5rem;
 }
-.curriculum-review svg {
+.curriculum-review svg,
+.worship-curriculum details > summary > .curriculum-disclosure,
+.curriculum-source-body details > summary > .curriculum-disclosure {
   flex: none;
   inline-size: 1rem;
   block-size: 1rem;
+  transition: transform 180ms ease;
+}
+.curriculum-group[open] > summary .curriculum-disclosure,
+.curriculum-review[open] > summary svg,
+.worship-curriculum details[open] > summary > .curriculum-disclosure,
+.curriculum-source-body details[open] > summary > .curriculum-disclosure {
+  transform: rotate(180deg);
+}
+.reduce-motion .curriculum-review svg,
+.reduce-motion .worship-curriculum details > summary > .curriculum-disclosure,
+.reduce-motion .curriculum-source-body details > summary > .curriculum-disclosure {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curriculum-review svg,
+  .worship-curriculum details > summary > .curriculum-disclosure,
+  .curriculum-source-body details > summary > .curriculum-disclosure {
+    transition: none;
+  }
 }
 .curriculum-review summary::-webkit-details-marker,
-.curriculum-group > summary::-webkit-details-marker {
+.curriculum-group > summary::-webkit-details-marker,
+.worship-curriculum details > summary::-webkit-details-marker,
+.curriculum-source-body details > summary::-webkit-details-marker {
   display: none;
+}
+.worship-curriculum details:not(.curriculum-group) > summary,
+.curriculum-source-body details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  list-style: none;
 }
 .curriculum-actions {
   display: flex;
@@ -155,26 +201,90 @@
   background: var(--card);
   color: var(--card-foreground);
 }
-.curriculum-instruction,
+.curriculum-instruction {
+  display: grid;
+  gap: 1rem;
+}
+.curriculum-step-header,
+.curriculum-step-title-group,
+.curriculum-step-prose,
+.curriculum-stage-visual,
+.curriculum-step-details,
+.curriculum-step-footer,
 .curriculum-practice,
 .curriculum-source-body {
   display: grid;
+  gap: 0.875rem;
+  min-inline-size: 0;
+}
+.curriculum-step-header {
+  gap: 0;
+}
+.curriculum-step-title-group {
+  gap: 0.375rem;
+}
+.curriculum-step-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+.curriculum-inline-step {
+  display: none;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.worship-curriculum .curriculum-step-title {
+  position: relative;
+  margin: 0;
+  font-size: var(--worship-step-heading-size, 1.25rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+.curriculum-step-subtitle {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.worship-curriculum[data-single-column="true"] .curriculum-step-title-group {
+  justify-items: start;
+}
+.curriculum-step-body {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  min-inline-size: 0;
+}
+.curriculum-reading-flow {
+  display: grid;
   gap: 0.75rem;
+  min-inline-size: 0;
 }
-.curriculum-panel.curriculum-map-disclosure,
-.curriculum-panel.curriculum-optional {
-  padding: 0;
+.curriculum-step-details:empty {
+  display: none;
 }
-.curriculum-map-disclosure > summary,
-.curriculum-optional > summary {
-  padding: 0.625rem min(1rem, 4vw);
-  min-block-size: 44px;
+.curriculum-next-destination {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
 }
-.curriculum-map-disclosure > .curriculum-map {
-  padding: 0 1rem 1rem;
+@container worship-course (min-width: 44rem) {
+  .curriculum-step-body:has(.curriculum-stage-visual) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .curriculum-stage-visual {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
 }
 .curriculum-optional-body {
-  padding: 0 min(1rem, 4vw) 1rem;
+  padding: 0.75rem 1rem 1rem;
   display: grid;
   gap: 0.75rem;
 }
@@ -187,39 +297,238 @@
   outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
+/* Programmatic heading focus moves screen-reader reading position cleanly on Next/Previous
+   without painting a full-card-width gold box over the heading. */
+#curriculum-step-heading:focus,
+#curriculum-step-heading:focus-visible {
+  outline: none;
+}
 .curriculum-instruction-text {
-  font-size: 1.125rem;
-  line-height: 2;
+  font-size: var(--worship-instruction-size, 1.125rem);
+  font-weight: 400;
+  line-height: 1.65;
   white-space: pre-line;
+  color: var(--foreground);
 }
 .curriculum-action-groups {
-  list-style: disc;
-  padding-inline-start: min(1.25rem, 5vw);
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.625rem;
+}
+.curriculum-action-groups > :is(li, p) {
+  padding: 0;
+  border-radius: var(--ds-radius-small);
+  border: 0;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.reduce-motion .curriculum-action-groups > :is(li, p) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curriculum-action-groups > :is(li, p) {
+    transition: none;
+  }
+}
+.curriculum-action-groups > :is(li, p)[data-clause-kind="caution"] {
+  position: relative;
+  display: block;
+  margin-block-start: 0.375rem;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-inline-start: 2px solid var(--border-control, var(--border));
+  border-radius: 0;
+  font-size: var(--worship-instruction-size, 1.125rem);
+  line-height: 1.75;
+  color: var(--card-foreground);
+}
+.curriculum-action-groups > [data-clause-kind="caution"]:not([data-note-continuation])::before {
+  content: attr(data-note-label);
+  display: block;
+  margin-inline-start: 1.625rem;
+  margin-block-end: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+.curriculum-action-groups > [data-clause-kind="caution"]:has(+ [data-note-continuation]) {
+  padding-block-end: 0.375rem;
+}
+.curriculum-action-groups > [data-note-continuation] {
+  margin-block-start: -0.625rem;
+  padding-block-start: 0.375rem;
+}
+.curriculum-note-icon {
+  position: absolute;
+  inset-block-start: 0.9375rem;
+  inset-inline-start: 1rem;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+.curriculum-live-status {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.curriculum-final-extras {
+  display: grid;
+  gap: 0.75rem;
+}
+.curriculum-adjacent-nav {
+  display: flex;
+  justify-content: flex-start;
+}
+.curriculum-adjacent-nav > button {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.curriculum-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem 0.75rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.curriculum-resources > :is(details, button) {
+  min-block-size: 44px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.curriculum-resources > :is(details > summary, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 44px;
+  padding-inline: 0.625rem;
+  border-radius: var(--ds-radius-small);
+}
+.curriculum-resources > .curriculum-save-trigger[aria-pressed="true"] {
+  background: var(--muted);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+}
+.curriculum-resources > details[open] {
+  flex: 1 0 100%;
+  order: 2;
+  margin-block-start: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--foreground);
+}
+.curriculum-resources > details[open] > summary {
+  inline-size: 100%;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.curriculum-resource-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+.curriculum-sources-group-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  padding-block-start: 0.5rem;
+}
+.curriculum-step-preview {
   display: grid;
   gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card);
+  background: var(--muted);
 }
-.curriculum-recitation-context {
-  margin-block: 0.75rem;
-  padding-inline-start: 0.75rem;
-  border-inline-start: 2px solid var(--primary);
+.curriculum-step-preview-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
 }
-.curriculum-instruction progress {
+.curriculum-step-preview-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.curriculum-step-preview-pills {
+  display: grid;
+  gap: 0.375rem;
+}
+.curriculum-step-preview-pills > span {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ds-radius-small);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+.curriculum-step-preview-pills > span[data-current-node="true"] {
+  border-color: var(--primary);
+  border-inline-start: 3px solid var(--primary);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.curriculum-step-preview-caption {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+.curriculum-step-preview-table {
   inline-size: 100%;
-  block-size: 0.35rem;
-  accent-color: var(--primary);
-  border: 0;
-  border-radius: 1rem;
-  overflow: hidden;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.curriculum-step-preview-table :is(th, td) {
+  border-block-end: 1px solid var(--border);
+  padding: 0.25rem;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+.curriculum-step-preview-table thead th {
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+.curriculum-step-preview-table tbody th {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.curriculum-practice-question {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.curriculum-practice-answer {
+  padding: 0.875rem 1rem;
+  border-radius: var(--ds-radius-small);
+  border-inline-start: 3px solid var(--primary);
   background: var(--muted);
+  display: grid;
+  gap: 0.375rem;
 }
-.curriculum-instruction progress::-webkit-progress-bar {
-  background: var(--muted);
+.curriculum-final-extras .curriculum-panel,
+.curriculum-tip {
+  border-radius: 0.75rem;
 }
-.curriculum-instruction progress::-webkit-progress-value {
-  background: var(--primary);
+.curriculum-final-extras .curriculum-practice-disclosure {
+  padding: 0;
 }
-.curriculum-instruction progress::-moz-progress-bar {
-  background: var(--primary);
+.curriculum-final-extras .curriculum-practice-disclosure > summary {
+  padding: 0.625rem 1rem;
+  min-block-size: 48px;
+}
+.curriculum-final-extras .curriculum-practice {
+  padding: 0 1rem 1rem;
 }
 .worship-curriculum summary {
   cursor: pointer;
@@ -254,32 +563,64 @@
   padding: 0.75rem;
   padding-inline-start: 2.75rem;
   font: inherit;
-  background: var(--card);
+  background: var(--input-background, var(--card));
   color: var(--card-foreground);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control, var(--border));
   border-radius: var(--ds-radius-small);
 }
 .curriculum-search input::placeholder {
   color: var(--muted-foreground);
   opacity: 1;
 }
+.curriculum-explore-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.curriculum-explore-header > button {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
 .curriculum-filters {
   display: flex;
   flex-wrap: wrap;
+  justify-self: start;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border-control, var(--border));
+  border-radius: var(--ds-radius-card);
+  background: var(--muted);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 .curriculum-filters button {
   flex: 1 1 auto;
-  border-block-end: 2px solid transparent;
-  border-radius: var(--ds-radius-small) var(--ds-radius-small) 0 0;
+  gap: 0.375rem;
+  border-radius: var(--ds-radius-control, var(--ds-radius-small));
   color: var(--muted-foreground);
   font-weight: 500;
 }
+.curriculum-filter-count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--muted-foreground);
+}
 .curriculum-filters button[aria-pressed="true"] {
   color: var(--foreground);
-  background: var(--muted);
-  border-block-end-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
   font-weight: 700;
+}
+.curriculum-filters button[aria-pressed="true"] .curriculum-filter-count {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
 }
 .curriculum-empty {
   padding: 1rem;
@@ -311,10 +652,6 @@
 .curriculum-disclosure {
   inline-size: 1rem;
   block-size: 1rem;
-}
-.curriculum-group[open] > summary .curriculum-disclosure,
-.curriculum-review[open] > summary svg {
-  transform: rotate(180deg);
 }
 .curriculum-index {
   display: grid;
@@ -359,9 +696,19 @@
   font-weight: 400;
   color: var(--muted-foreground);
 }
-.curriculum-lesson-copy small {
+.curriculum-lesson-copy .curriculum-lesson-status {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  margin-block-start: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  color: var(--foreground);
   font-size: 0.75rem;
-  text-decoration: underline;
+  font-weight: 600;
+  line-height: 1.5;
 }
 .curriculum-index .curriculum-lesson-number {
   color: var(--muted-foreground);
@@ -378,25 +725,22 @@
   text-align: start;
   color: var(--muted-foreground);
 }
-.curriculum-words {
-  display: grid;
-  gap: 0.75rem;
-  border-block-start: 1px solid var(--border);
-  padding-block-start: 1rem;
-}
-.curriculum-words details {
-  border-block-end: 1px solid var(--border);
-  padding-block-end: 0.5rem;
-}
-.curriculum-sacred {
-  font-size: 1.375rem;
-  line-height: 2.2;
-  white-space: pre-line;
-  margin-block: 0.75rem;
-}
 .curriculum-tip {
-  border-inline-start: 3px solid var(--primary);
-  padding-inline-start: 1rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--card) 55%, var(--muted));
+}
+.curriculum-tip > summary {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.curriculum-tip > p {
+  padding-block-end: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
 }
 .curriculum-map {
   display: grid;
@@ -427,18 +771,35 @@
   display: grid;
   gap: 1rem;
 }
+.curriculum-rakah-group {
+  display: grid;
+  gap: 0.5rem;
+}
+.curriculum-rakah-group-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
 .curriculum-rakahs ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+  gap: 0.625rem;
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 .curriculum-rakahs li {
-  flex: 1 1 7rem;
   border: 1px solid var(--border);
+  border-radius: var(--ds-radius-small);
+  background: var(--muted);
   padding: 0.75rem;
   display: grid;
   gap: 0.25rem;
+  align-content: start;
+}
+.curriculum-rakahs li > b {
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
 }
 .curriculum-source-body {
   padding: 0 1.5rem 1.5rem;
@@ -447,10 +808,6 @@
 }
 .curriculum-practice [hidden] {
   display: none;
-}
-.curriculum-instruction .worship-visual {
-  max-inline-size: 22rem;
-  margin-inline: auto;
 }
 html[data-app-material-resolved="glass"]:not(.high-contrast) .curriculum-screen {
   background-color: var(--on-media-surface);
@@ -465,17 +822,17 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
     font-size: 1.375rem;
     line-height: 1.4;
   }
-  .worship-curriculum h2,
+  .curriculum-contents h2,
   .curriculum-group h3 {
     font-size: 1rem;
   }
   .worship-curriculum {
-    padding-inline: min(1rem, 4vw);
+    padding-inline: max(min(1rem, 4vw), env(safe-area-inset-left)) max(min(1rem, 4vw), env(safe-area-inset-right));
   }
   .curriculum-panel {
     padding: min(1rem, 4vw);
   }
-  .curriculum-actions:not(.curriculum-tools) > button {
+  .curriculum-actions:not(.curriculum-tools):not(.curriculum-step-nav) > button {
     flex: 1 1 9rem;
   }
 }
@@ -488,7 +845,36 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
   .curriculum-course-mark {
     display: none;
   }
-  .worship-curriculum .curriculum-course-heading {
+  .worship-curriculum .curriculum-course-heading,
+  .curriculum-step-nav {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+@media (max-width: 48rem) {
+  .curriculum-step-header {
+    display: none;
+  }
+  .curriculum-inline-step {
+    display: inline;
+  }
+}
+
+/* Optional teaching tools are quiet rows on the same canvas, not competing cards. */
+.curriculum-final-extras .curriculum-practice-disclosure {
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+.curriculum-final-extras .curriculum-practice-disclosure > summary {
+  min-block-size: 44px;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding-inline: 0;
+  font-size: 0.875rem;
+}
+.worship-curriculum[data-single-column="true"] .curriculum-reading-flow {
+  max-inline-size: 42rem;
+  justify-self: start;
 }

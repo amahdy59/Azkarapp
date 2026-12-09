@@ -48,3 +48,32 @@ export function getKaabaDistance(latitude: number, longitude: number): number {
 
   return Math.round(EARTH_RADIUS_KM * c);
 }
+
+export type QiblaCoordinates = {
+  latitude: number;
+  longitude: number;
+  altitude?: number;
+};
+
+/**
+ * Returns finite geographic coordinates when both latitude and longitude are within range.
+ */
+export function getValidCoordinates(
+  location?: { latitude?: number | null; longitude?: number | null; altitude?: number | null } | null,
+): QiblaCoordinates | null {
+  if (!location) return null;
+  const { latitude, longitude, altitude } = location;
+  if (
+    typeof latitude !== "number" ||
+    !Number.isFinite(latitude) ||
+    Math.abs(latitude) > 90 ||
+    typeof longitude !== "number" ||
+    !Number.isFinite(longitude) ||
+    Math.abs(longitude) > 180
+  ) {
+    return null;
+  }
+  return typeof altitude === "number" && Number.isFinite(altitude)
+    ? { latitude, longitude, altitude }
+    : { latitude, longitude };
+}

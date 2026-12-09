@@ -365,11 +365,13 @@ for (const sample of [
     expect(records[`${sample.id}:en`].bookmarks).toEqual([`p-${sample.page}`]);
     await page.getByRole("button", { name: "Reading options", exact: true }).click();
     const dialog = page.getByRole("dialog");
-    await dialog.getByTestId("learning-file-tools").locator("summary").click();
+    await dialog.getByRole("tab", { name: "About this book", exact: true }).click();
+    await dialog.getByTestId("learning-file-tools").locator("summary").first().click();
+    await dialog.getByText("Other PDF appearances", { exact: true }).click();
     for (const appearance of ["light", "dark", "navy"]) {
       await dialog.getByRole("radio", { name: appearance, exact: false }).check();
       const waiting = page.waitForEvent("download");
-      await dialog.getByRole("button", { name: "Download PDF", exact: true }).click();
+      await dialog.getByRole("button", { name: /^Download PDF \(/ }).click();
       const download = await waiting;
       const bytes = fs.readFileSync((await download.path())!);
       const expected =

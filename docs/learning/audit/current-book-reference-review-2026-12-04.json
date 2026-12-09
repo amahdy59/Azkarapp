@@ -7,7 +7,7 @@
   "inputs": [
     {
       "file": "docs/learning/audit/current-reading-audit-2026-12-04.json",
-      "sha256": "ca43bbf0592b6ca1beff91e01ac440e8a62ab937c775b8c9d7698a46cdf99e02"
+      "sha256": "1e5112f810a5fd6d99a424787abb2602fc668120f1e6870a19a6052f8f25368a"
     },
     {
       "file": "src/app/learning/sourceNotes.json",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/learning/corrected-arabic-pdf-manifest.json",
-      "sha256": "23b745ee4510092d93aa81d922d96fb8271b3ac00a830ff7a0c034a933f6ac6d"
+      "sha256": "b86bb8dc35212464f646f1004abac6adfe10a13073ae3fb075419d1ffff8b10d"
     },
     {
       "file": "docs/learning/source-editions/english-source-export-manifest.json",
-      "sha256": "bedfb5bf1d41b38b123df6c30134b69e960d801725f7edce01ea96a13d4be7f5"
+      "sha256": "8aacea0ccf17746a62f902f3b0f0ca684d3f100c529db635de7d35351405de00"
     },
     {
       "file": "docs/learning/audit/current-book-reference-review-pre-corrections-2026-12-01.json",

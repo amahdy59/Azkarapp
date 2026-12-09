@@ -108,7 +108,7 @@ for (const language of ["ar", "en"] as const) {
       await studio.getByRole("combobox", { name: t(language, "shareStudio.format"), exact: true }).click();
       await page.getByRole("option", { name: t(language, "shareStudio.square"), exact: true }).click();
       await expect(image).toHaveAttribute("height", "1080");
-      await sharingStep(studio, "content");
+      await sharingStep(studio, "share");
       await studio.getByRole("radio", { name: t(language, "shareStudio.entireCollection"), exact: true }).check();
       await sharingStep(studio, "design");
       await expect(
@@ -118,10 +118,8 @@ for (const language of ["ar", "en"] as const) {
         await sharingStep(studio, step);
         expect(await studio.boundingBox()).toEqual(customGeometry);
       }
-      await expect(studio.getByRole("combobox", { name: t(language, "shareStudio.scope"), exact: true })).toContainText(
-        t(language, "shareStudio.scopeall"),
-      );
-      await sharingStep(studio, "content");
+      await expect(studio.getByTestId("sharing-select-cards")).toContainText(/\(\d+|\([٠-٩]+/u);
+      await sharingStep(studio, "share");
       await studio.getByRole("radio", { name: t(language, "shareStudio.thisZikr"), exact: true }).check();
       await expect(image).toHaveAttribute("height", "1080");
       await expect(studio.getByTestId("sharing-preview").getByRole("group").first()).toHaveAttribute(

@@ -1,4 +1,30 @@
+.curriculum-screen,
+.worship-guide-scroll {
+  font-family: var(--font-ui-latin);
+  --worship-instruction-size: 1.125rem;
+  --worship-step-heading-size: 1.25rem;
+  --worship-recitation-size: 1.5rem;
+}
+.curriculum-screen:dir(rtl),
+.worship-guide-scroll:dir(rtl) {
+  font-family: var(--font-ui-arabic);
+}
+/* Stable reading roles: a wider window never enlarges instructional text.
+   Relative units preserve the app's text sizing and browser enlargement. */
+@media (min-width: 64rem) {
+  .curriculum-screen,
+  .worship-guide-scroll {
+    --worship-instruction-size: var(--text-base, 1rem);
+    --worship-step-heading-size: var(--text-lg, 1.125rem);
+  }
+  .curriculum-screen:dir(rtl),
+  .worship-guide-scroll:dir(rtl) {
+    --worship-instruction-size: var(--text-lg, 1.125rem);
+    --worship-step-heading-size: var(--text-xl, 1.25rem);
+  }
+}
 .worship-navigation {
+  container: worship-navigation / inline-size;
   position: sticky;
   inset-block-start: 0;
   z-index: 20;
@@ -9,11 +35,12 @@
   align-items: center;
   flex-wrap: nowrap;
   gap: 0.5rem;
-  padding-block: 4px;
-  padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
-  background: var(--background);
+  padding-block: clamp(4px, 0.375rem, 6px);
+  padding-inline: max(0.5rem, env(safe-area-inset-left), calc((100% - 80rem) / 2 + 2rem))
+    max(0.5rem, env(safe-area-inset-right), calc((100% - 80rem) / 2 + 2rem));
+  background: color-mix(in srgb, var(--background) 92%, var(--card));
   color: var(--foreground);
-  border-block-end: 1px solid transparent;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
 }
 .worship-navigation[data-scrolled] {
   border-block-end-color: var(--border);
@@ -41,13 +68,11 @@
   font-weight: 600;
   visibility: hidden;
 }
-.worship-navigation-position {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.4;
-  color: var(--muted-foreground);
+@media (max-width: 24rem) {
+  .worship-navigation {
+    gap: 0.25rem;
+    padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+  }
 }
 .worship-navigation[data-scrolled] .worship-navigation-title {
   visibility: visible;
@@ -56,30 +81,32 @@
   visibility: visible;
   margin: 0;
   flex-basis: 0;
-  block-size: 44px;
-}
-.worship-navigation-title > button {
-  display: block;
-  inline-size: 100%;
   min-block-size: 44px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: start;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  white-space: normal;
 }
-.worship-navigation-title > button:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: -3px;
+/* Structural heading receives programmatic focus on lesson entry; suppress full-row outline noise
+   while preserving visible focus rings on the interactive button and keyboard controls. */
+.worship-navigation-title[data-page-title]:focus,
+.worship-navigation-title[data-page-title]:focus-visible {
+  outline: none;
+}
+.worship-navigation-title-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+/* Arabic font extents need room inside the sticky surface at enlarged text. */
+.worship-navigation:dir(rtl) .worship-navigation-title[data-page-title] {
+  line-height: 1.8;
 }
 html[data-app-material-resolved="glass"]:not(.high-contrast) .worship-navigation {
   background: var(--on-media-surface);
 }
 .app-screen-surface.curriculum-screen,
 .app-screen-surface.worship-guide-scroll {
-  scroll-padding-block-start: max(64px, calc(1.4rem + 20px));
+  scroll-padding-block-start: calc(var(--worship-navigation-height, 64px) + 12px);
 }
 .worship-guide-scroll > .worship-page {
   flex: 0 0 auto;

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createPortal } from "react-dom";
 import { MushafPageViewer, AyahMarker, resolveInkAllowance } from "./MushafPageViewer";
 
 describe("AyahMarker", () => {
@@ -33,6 +34,221 @@ describe("MushafPageViewer", () => {
       { verseKey: "2:6", position: 4, isEnd: 1, text: "٦" },
     ],
   ];
+  it("retains fullscreen and playback in enlargement and restores tools on demand", async () => {
+    const user = userEvent.setup();
+    const fullscreen = vi.fn();
+    const playback = vi.fn();
+    const settings = vi.fn();
+    const bookmark = vi.fn();
+    render(
+      <MushafPageViewer
+        lines={sampleLines}
+        language="en"
+        direction="ltr"
+        pageNumber={3}
+        surahName="Al-Baqarah"
+        juzNumber={1}
+        zoomToolsContent={
+          <button data-mushaf-action="page-bookmark" onClick={bookmark}>
+            Bookmark this page
+          </button>
+        }
+        railPlayback={() => <button onClick={playback}>Play recitation</button>}
+        onReadingSettings={settings}
+        fullscreen={{ active: true, onToggle: fullscreen }}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Enlarge text" }));
+    await user.click(screen.getByTestId("mushaf-zoom-fullscreen"));
+    expect(fullscreen).toHaveBeenCalledOnce();
+    expect(screen.getByTestId("mushaf-zoom-fullscreen")).toHaveAccessibleName("Exit full screen");
+    await user.click(screen.getByRole("button", { name: "Play recitation" }));
+    expect(playback).toHaveBeenCalledOnce();
+    expect(screen.getByTestId("quran-enlarged-reading")).toBeInTheDocument();
+    await user.click(screen.getByTestId("mushaf-zoom-tools"));
+    expect(screen.getByTestId("mushaf-zoom-tools-panel")).toHaveAttribute("data-dropdown-surface");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByTestId("mushaf-zoom-tools-panel")).not.toBeInTheDocument();
+    expect(screen.getByTestId("quran-enlarged-reading")).toBeInTheDocument();
+    expect(screen.getByTestId("mushaf-zoom-tools")).toHaveFocus();
+    await user.click(screen.getByTestId("mushaf-zoom-tools"));
+    await user.click(screen.getByRole("button", { name: "Bookmark this page" }));
+    expect(bookmark).toHaveBeenCalledOnce();
+    expect(screen.getByTestId("quran-enlarged-reading")).toBeInTheDocument();
+    await user.click(screen.getByTestId("mushaf-zoom-tools"));
+    await user.click(screen.getByTestId("mushaf-settings-trigger"));
+    expect(settings).toHaveBeenCalledOnce();
+    expect(screen.getByTestId("quran-enlarged-reading")).toBeInTheDocument();
+  });
+  it("keeps selected ayah actions available in the compact footer without a tool rail", () => {
+    render(
+      <MushafPageViewer
+        lines={sampleLines}
+        language="en"
+        direction="ltr"
+        pageNumber={3}
+        surahName="Al-Baqarah"
+        juzNumber={1}
+        selectionActions={<button type="button">Share and ayah options</button>}
+      />,
+    );
+    const action = screen.getByRole("button", { name: "Share and ayah options" });
+    expect(action.closest(".mushaf-control-band--bottom")).not.toBeNull();
+    expect(action).toBeVisible();
+  });
+  it("starts with compact tools on tablets and preserves an explicit expansion on rerender", () => {
+    const props = {
+      lines: sampleLines,
+      language: "en" as const,
+      direction: "ltr" as const,
+      pageNumber: 3,
+      surahName: "Al-Baqarah",
+      juzNumber: 1,
+      railCompact: true,
+      railContent: <button type="button">Bookmark</button>,
+      desktopHeader: <span>Header</span>,
+      desktopFooter: <span>Footer</span>,
+    };
+    const view = render(<MushafPageViewer {...props} />);
+    const toggle = screen.getByTestId("mushaf-tools-toggle");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveFocus();
+    view.rerender(<MushafPageViewer {...props} pageNumber={4} />);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Bookmark" })).toBeVisible();
+  });
+  it("keeps one source-owned progress indicator in page context across tool presentation changes", () => {
+    render(
+      <MushafPageViewer
+        lines={sampleLines}
+        language="en"
+        direction="ltr"
+        pageNumber={3}
+        surahName="Al-Baqarah"
+        juzNumber={1}
+        railContent={<button type="button">Meanings</button>}
+        desktopHeader={<div>Page context</div>}
+        desktopFooter={<div>Page 3</div>}
+        progressBar={<div role="progressbar" aria-label="Today's reading" aria-valuenow={3} aria-valuemax={20} />}
+        progressCaption="Today's reading"
+      />,
+    );
+    const progress = screen.getByRole("progressbar", { name: "Today's reading" });
+    expect(progress.closest('[data-mushaf-chrome="rail"]')).toBeNull();
+    expect(progress.closest('[data-testid="mushaf-reading-progress-context"]')).not.toBeNull();
+    for (const id of ["mushaf-tools-toggle", "mushaf-tools-toggle", "mushaf-tools-dock"])
+      fireEvent.click(screen.getByTestId(id));
+    expect(screen.getAllByRole("progressbar")).toHaveLength(1);
+    expect(progress).toHaveAttribute("aria-valuenow", "3");
+  });
+  it("ignores pointer gestures from a portalled study menu", () => {
+    const edge = vi.fn(),
+      center = vi.fn();
+    render(
+      <MushafPageViewer
+        lines={sampleLines}
+        language="en"
+        direction="ltr"
+        pageNumber={3}
+        surahName="Al-Baqarah"
+        juzNumber={1}
+        onEdgeTap={edge}
+        onCenterTap={center}
+        facingContent={createPortal(
+          <div role="menu">
+            <div role="menuitem" tabIndex={0}>
+              Study option
+            </div>
+          </div>,
+          document.body,
+        )}
+      />,
+    );
+    const item = screen.getByRole("menuitem");
+    fireEvent.pointerDown(item, { pointerId: 4, button: 0, clientX: 1, clientY: 1 });
+    fireEvent.pointerUp(item, { pointerId: 4, button: 0, clientX: 1, clientY: 1 });
+    expect(edge).not.toHaveBeenCalled();
+    expect(center).not.toHaveBeenCalled();
+  });
+
+  it.each(["ar", "en"] as const)("uses physical page-turn fallbacks and surah bounds in %s", (language) => {
+    const edge = vi.fn();
+    const props = {
+      lines: sampleLines,
+      language,
+      pageNumber: 3,
+      surahName: "Al-Baqarah",
+      juzNumber: 1,
+      railContent: <span>Tools</span>,
+      desktopHeader: <span>Header</span>,
+      pageTurnBounds: { first: 3, last: 6 },
+      onEdgeTap: edge,
+    };
+    const view = render(<MushafPageViewer {...props} />);
+    const previous = screen.getByTestId("mushaf-rail-previous");
+    const next = screen.getByTestId("mushaf-rail-next");
+    expect(previous).toBeDisabled();
+    fireEvent.click(next);
+    expect(edge).toHaveBeenLastCalledWith("left");
+    view.rerender(<MushafPageViewer {...props} pageNumber={5} />);
+    fireEvent.click(previous);
+    expect(edge).toHaveBeenLastCalledWith("right");
+    view.rerender(<MushafPageViewer {...props} pageNumber={6} />);
+    expect(next).toBeDisabled();
+  });
+
+  it("collapses tools without hiding playback and keeps docking a separate reversible visit-local choice", () => {
+    const settings = vi.fn();
+    render(
+      <MushafPageViewer
+        lines={sampleLines}
+        language="en"
+        direction="ltr"
+        pageNumber={3}
+        surahName="Al-Baqarah"
+        juzNumber={1}
+        railContent={<button type="button">Bookmark</button>}
+        railPlayback={() => <button type="button">Play</button>}
+        onReadingSettings={settings}
+        desktopHeader={<span>Header</span>}
+        desktopFooter={<span>Footer</span>}
+      />,
+    );
+    const toggle = screen.getByTestId("mushaf-tools-toggle");
+    const dock = screen.getByTestId("mushaf-tools-dock");
+    const content = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+    const dockIcon = dock.querySelector("svg")!.innerHTML;
+    expect(dock).toHaveAttribute("aria-pressed", "true");
+    expect(dock).toHaveAccessibleName("Float tools");
+    expect(dock.closest('[data-mushaf-chrome="rail"]')).toHaveAttribute("data-rail-docked", "true");
+    expect(screen.getByTestId("mushaf-settings-trigger")).toHaveAccessibleName("Reading options");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("Show tools");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
+    expect(content).not.toHaveAttribute("hidden");
+    expect(content).not.toHaveAttribute("inert");
+    expect(screen.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Bookmark" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Reading options" }));
+    expect(settings).toHaveBeenCalledOnce();
+    fireEvent.click(dock);
+    expect(dock).toHaveAttribute("aria-pressed", "false");
+    expect(dock).toHaveAccessibleName("Dock tools");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    fireEvent.focus(dock);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Dock tools");
+    expect(dock.querySelector("svg")!.innerHTML).not.toBe(dockIcon);
+    fireEvent.click(toggle);
+    expect(content).not.toHaveAttribute("hidden");
+    expect(content).not.toHaveAttribute("inert");
+    expect(screen.getByRole("button", { name: "Bookmark" })).toBeVisible();
+    fireEvent.click(dock);
+    expect(dock).toHaveAttribute("aria-pressed", "true");
+  });
 
   it("returns enlargement to the canonical page when Focus takes over its single exit slot", () => {
     const props = {
@@ -107,7 +323,7 @@ describe("MushafPageViewer", () => {
     expect(screen.getByText("٦")).toBeInTheDocument();
     expect(screen.getByRole("article", { name: "صفحة ٣" })).toBeInTheDocument();
     expect(screen.getAllByRole("region", { name: "صفحة القرآن ٣" })).toHaveLength(1);
-    expect(screen.getByRole("button", { name: "فتح إجراءات الآية ٦" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "اختيار الآية ٢:٦" })).toBeInTheDocument();
   });
 
   it("opens ayah numbers with desktop clicks and native keyboard activation", async () => {
@@ -125,7 +341,7 @@ describe("MushafPageViewer", () => {
       />,
     );
 
-    const marker = screen.getByRole("button", { name: "فتح إجراءات الآية ٦" });
+    const marker = screen.getByRole("button", { name: "اختيار الآية ٢:٦" });
 
     fireEvent.click(marker, { detail: 1 });
     expect(onAyahAction).toHaveBeenCalledWith("2:6", 3);
@@ -156,7 +372,32 @@ describe("MushafPageViewer", () => {
     );
     fireEvent.contextMenu(screen.getByText("إِنَّ"));
     expect(onAyahAction).toHaveBeenCalledExactlyOnceWith("2:6", 3);
-    expect(screen.getByRole("button", { name: "فتح إجراءات الآية ٦" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "اختيار الآية ٢:٦" })).toHaveFocus();
+  });
+
+  it("marks every word of a hovered ayah without changing the printed line geometry", () => {
+    const onAyahAction = vi.fn();
+    render(
+      <MushafPageViewer
+        lines={[
+          [
+            { verseKey: "2:6", position: 1, isEnd: 0, text: "إِنَّ" },
+            { verseKey: "2:6", position: 2, isEnd: 1, text: "٦" },
+          ],
+          [{ verseKey: "2:7", position: 1, isEnd: 1, text: "٧" }],
+        ]}
+        language="ar"
+        pageNumber={3}
+        surahName="البقرة"
+        juzNumber={1}
+        direction="rtl"
+        onAyahAction={onAyahAction}
+      />,
+    );
+    const word = screen.getByText("إِنَّ", { selector: "[data-mushaf-line] .select-text" });
+    fireEvent.pointerOver(word, { pointerType: "mouse" });
+    expect(document.querySelectorAll('[data-ayah-hovered="true"][data-ayah-key="2:6"]')).toHaveLength(2);
+    expect(document.querySelector('[data-ayah-key="2:7"][data-ayah-hovered="true"]')).toBeNull();
   });
 
   it("exposes reviewed difficult words only when the reader turns meanings on", () => {

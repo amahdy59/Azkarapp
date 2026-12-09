@@ -17,6 +17,7 @@ export default tseslint.config(
       "playwright-report/**",
       "coverage/**",
       "output/**",
+      "tmp/**",
       ".perf-audit-dist/**",
       "scripts/*.cjs",
     ],

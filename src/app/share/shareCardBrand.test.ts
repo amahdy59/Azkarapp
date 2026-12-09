@@ -79,6 +79,27 @@ it("draws an RTL reference with an intact LTR chapter/verse range on one baselin
   ).toBe("30:17-18");
   expect(draws.slice(1).every((draw) => draw.direction === "ltr" && draw.y === draws[0]!.y)).toBe(true);
   expect(draws[1]!.x).toBeLessThan(draws.at(-1)!.x);
+  const dotDraws: { text: string; x: number }[] = [];
+  const rtlCtx = {
+    font: "400 32px sans-serif",
+    direction: "rtl",
+    textAlign: "center",
+    save: vi.fn(),
+    restore: vi.fn(),
+    measureText: (text: string) => ({
+      width: text.length * 10,
+      actualBoundingBoxLeft: 0,
+      actualBoundingBoxRight: text.trim().length * 10,
+      actualBoundingBoxAscent: 24,
+      actualBoundingBoxDescent: 4,
+    }),
+    fillText(text: string, x: number) {
+      dotDraws.push({ text, x });
+    },
+  } as unknown as CanvasRenderingContext2D;
+  drawShareReference(rtlCtx, "سورة البقرة · الآية ٢٥٥ · ٢:٢٥٥", 540, 100);
+  const separator = dotDraws.find((entry) => entry.text.includes(" · ") && entry.text.endsWith(" "));
+  expect(separator).toBeDefined();
 });
 
 it("centers both text-only wordmarks independently despite asymmetric ink bearings", () => {
@@ -114,6 +135,8 @@ it("draws the exact public Play Store QR with a white quiet zone and separate ap
   code.make();
   const calls: { color: string; box: number[] }[] = [];
   const ctx = {
+    save: vi.fn(),
+    restore: vi.fn(),
     fillStyle: "",
     font: "",
     textBaseline: "",
@@ -126,15 +149,24 @@ it("draws the exact public Play Store QR with a white quiet zone and separate ap
     measureText: () => ({ width: 100, actualBoundingBoxAscent: 20, actualBoundingBoxDescent: 5 }),
   } as unknown as CanvasRenderingContext2D;
   drawAppDownloadFooter(ctx, 1700, "en", "#ffffff");
-  const size = (code.getModuleCount() + 8) * 5;
-  const box = shareFooterBox(1700);
+  const size = (code.getModuleCount() + 8) * SHARE_CARD.qrModule;
+  const box = shareFooterBox(1700, true);
   const x = box.x + box.width - SHARE_CARD.footerPadding - size;
   const y = Math.round(box.y + (box.height - size) / 2);
   expect(calls[0]).toEqual({ color: "#ffffff", box: [x, y, size, size] });
   const expected = [];
   for (let row = 0; row < code.getModuleCount(); row++)
     for (let col = 0; col < code.getModuleCount(); col++)
-      if (code.isDark(row, col)) expected.push({ color: "#000000", box: [x + (col + 4) * 5, y + (row + 4) * 5, 5, 5] });
+      if (code.isDark(row, col))
+        expected.push({
+          color: "#000000",
+          box: [
+            x + (col + SHARE_CARD.qrQuietModules) * SHARE_CARD.qrModule,
+            y + (row + SHARE_CARD.qrQuietModules) * SHARE_CARD.qrModule,
+            SHARE_CARD.qrModule,
+            SHARE_CARD.qrModule,
+          ],
+        });
   expect(calls.slice(1)).toEqual(expected);
   expect(ctx.fillText).toHaveBeenCalledWith("Get the Wa-Zaker app", 128, expect.any(Number));
   expect(ctx.fillText).toHaveBeenCalledWith("wa-zaker.com", 128, expect.any(Number));
@@ -145,4 +177,69 @@ it("draws the exact public Play Store QR with a white quiet zone and separate ap
   expect(ctx.fillText).toHaveBeenCalledWith("حمّل تطبيق وذكّر", 952, expect.any(Number));
   expect(ctx.fillText).toHaveBeenCalledWith("wa-zaker.com", 952, expect.any(Number));
   expect(ctx.direction).toBe("ltr");
+});
+
+it.each(["ar", "en"] as const)("retains the previous compact rounded QR container in %s", (language) => {
+  const ctx = new Proxy(
+    {
+      measureText: () => ({ width: 120, actualBoundingBoxAscent: 24, actualBoundingBoxDescent: 6 }),
+      fillText: vi.fn(),
+      roundRect: vi.fn(),
+      fillRect: vi.fn(),
+    } as unknown as CanvasRenderingContext2D,
+    {
+      get(target, key: keyof CanvasRenderingContext2D) {
+        return key in target ? target[key] : vi.fn();
+      },
+    },
+  );
+  const box = shareFooterBox(1200, true);
+  drawAppDownloadFooter(ctx, 1200, language, "#835F26", "#EFE7D6", "#D8CEBA");
+  expect(SHARE_CARD.compactFooterHeight).toBe(192);
+  expect(ctx.roundRect).toHaveBeenCalledWith(box.x, box.y, box.width, 192, 20);
+  const white = vi.mocked(ctx.fillRect).mock.calls[0]!;
+  expect(white[2]).toBe(164);
+  expect(white[3]).toBe(164);
+  expect(white[0]).toBe(language === "ar" ? box.x + 24 : box.x + box.width - 24 - 164);
+  expect(white[1] - box.y).toBe(14);
+  expect(vi.mocked(ctx.fillText).mock.calls.map(([text]) => text)).toContain(
+    language === "ar" ? "حمّل تطبيق وذكّر" : "Get the Wa-Zaker app",
+  );
+});
+
+it.each(["ar", "en"] as const)("keeps the passage QR large and separate from footer text in %s", (language) => {
+  const ctx = new Proxy(
+    {
+      font: "",
+      measureText(text: string) {
+        return { width: text.length * 8, actualBoundingBoxAscent: 24, actualBoundingBoxDescent: 6 };
+      },
+      fillRect: vi.fn(),
+      fillText: vi.fn(),
+    } as unknown as CanvasRenderingContext2D,
+    {
+      get(target, key: keyof CanvasRenderingContext2D) {
+        return key in target ? target[key] : vi.fn();
+      },
+    },
+  );
+  drawAppDownloadFooter(ctx, 1200, language, "#835F26", "#EFE7D6", "#D8CEBA", {
+    url: "http://127.0.0.1:63313/#/azkar/morning/4?mode=complete",
+    label: language === "ar" ? "اقرأ هذا النص" : "Read this text",
+  });
+  const codes = vi.mocked(ctx.fillRect).mock.calls.filter(([, , width, height]) => width === height && width >= 100);
+  expect(codes).toHaveLength(2);
+  expect(codes[1]![2]).toBeGreaterThanOrEqual(160);
+  const box = shareFooterBox(1200);
+  for (const [x, y, width, height] of codes) {
+    expect(x).toBeGreaterThanOrEqual(box.x + 24);
+    expect(x + width).toBeLessThanOrEqual(box.x + box.width - 24);
+    expect(y + height).toBeLessThanOrEqual(box.y + box.height - 8);
+  }
+  const text = vi
+    .mocked(ctx.fillText)
+    .mock.calls.map(([text]) => text)
+    .join("");
+  expect(text).toContain(language === "ar" ? "متاح على Google Play" : "Available on Google Play");
+  if (language === "ar") expect(vi.mocked(ctx.fillText).mock.calls.some(([text]) => text === "Google Play")).toBe(true);
 });

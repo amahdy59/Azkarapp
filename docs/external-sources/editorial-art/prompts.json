@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-07",
+  "mode": "built-in image-generator",
+  "role": "Quiet architectural and atmospheric chapter-opener context plates only; no people, no calligraphy or text, no ritual depiction.",
+  "assets": {
+    "dawn-courtyard": {
+      "file": "dawn-courtyard.webp",
+      "alt": {
+        "ar": "صورة توضيحية مولّدة لفناء حجري هادئ تشرق عليه شمس الصباح عبر مشربيات خشبية، دون أشخاص أو نصوص.",
+        "en": "Generated editorial illustration of an empty limestone colonnade in soft early morning sunlight, with no people or text."
+      },
+      "caption": {
+        "ar": "لوحة فصلية مولّدة لسياق الصباح؛ ليست من نص المؤلف.",
+        "en": "Generated morning atmospheric chapter plate; not part of the authored text."
+      }
+    },
+    "twilight-lantern": {
+      "file": "twilight-lantern.webp",
+      "alt": {
+        "ar": "صورة توضيحية مولّدة لرواق حجري هادئ عند الغسق مع مصباح نحاسي خافت، دون أشخاص أو نصوص.",
+        "en": "Generated editorial illustration of a quiet sandstone veranda at twilight with a soft brass lantern, with no people or text."
+      },
+      "caption": {
+        "ar": "لوحة فصلية مولّدة لسياق المساء؛ ليست من نص المؤلف.",
+        "en": "Generated evening atmospheric chapter plate; not part of the authored text."
+      }
+    },
+    "calm-courtyard-alcove": {
+      "file": "calm-courtyard-alcove.webp",
+      "alt": {
+        "ar": "صورة توضيحية مولّدة لمحراب حجري هادئ يطل على فناء مشمس وشجرة زيتون، دون أشخاص أو نصوص.",
+        "en": "Generated editorial illustration of a quiet vaulted stone alcove overlooking a sunlit olive courtyard, with no people or text."
+      },
+      "caption": {
+        "ar": "لوحة فصلية مولّدة للسياق والسكينة؛ ليست من نص المؤلف.",
+        "en": "Generated contemplative chapter plate; not part of the authored text."
+      }
+    },
+    "sanctuary-archway": {
+      "file": "sanctuary-archway.webp",
+      "alt": {
+        "ar": "صورة توضيحية مولّدة لرواق عقود رخامية بيضاء هادئة بظلال هندسية، دون أشخاص أو نصوص.",
+        "en": "Generated editorial illustration of a serene colonnade of pale marble pointed arches, with no people or text."
+      },
+      "caption": {
+        "ar": "لوحة فصلية مولّدة لسياق آداب السفر والزيارة؛ ليست من نص المؤلف.",
+        "en": "Generated architectural journey plate; not part of the authored text."
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { Buffer } from "node:buffer";
 
 /** Share exact repeated prose fragments; never normalize or rewrite their characters. */
 export function compactStringFragments(code: string): string | undefined {
-  if (code.length < 8000) return;
+  if (code.length < 3000) return;
   const source = ts.createSourceFile("chunk.js", code, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
   if ((source as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }).parseDiagnostics.length) return;
   const literals: ts.StringLiteral[] = [],
@@ -12,16 +12,26 @@ export function compactStringFragments(code: string): string | undefined {
   const visit = (node: ts.Node) => {
     if (ts.isIdentifier(node)) identifiers.add(node.text);
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "eval") unsafe = true;
-    // Short localized controls also repeat useful UTF-8 fragments. Keep the
-    // same expression-only contexts and final-byte acceptance guard.
-    if (ts.isStringLiteral(node) && node.text.length >= 24) {
+    // Localized prose and accessible descriptions appear across properties,
+    // arrays, calls, and ternaries; exclude keys, module specifiers, and directives.
+    if (ts.isStringLiteral(node) && node.text.length >= 16) {
       const parent = node.parent;
-      if (
-        (ts.isPropertyAssignment(parent) && parent.initializer === node) ||
-        ts.isArrayLiteralExpression(parent) ||
-        ts.isReturnStatement(parent)
-      )
-        literals.push(node);
+      const key =
+        (ts.isPropertyAssignment(parent) ||
+          ts.isMethodDeclaration(parent) ||
+          ts.isPropertyDeclaration(parent) ||
+          ts.isGetAccessorDeclaration(parent) ||
+          ts.isSetAccessorDeclaration(parent)) &&
+        parent.name === node;
+      const bindingKey = ts.isBindingElement(parent) && parent.propertyName === node;
+      const module =
+        ts.isImportDeclaration(parent) ||
+        ts.isExportDeclaration(parent) ||
+        ts.isImportSpecifier(parent) ||
+        ts.isExportSpecifier(parent) ||
+        ("isImportAttribute" in ts && ts.isImportAttribute(parent)) ||
+        (ts.isCallExpression(parent) && parent.expression.kind === ts.SyntaxKind.ImportKeyword);
+      if (!key && !bindingKey && !module && !ts.isExpressionStatement(parent)) literals.push(node);
     }
     ts.forEachChild(node, visit);
   };
@@ -35,7 +45,7 @@ export function compactStringFragments(code: string): string | undefined {
         const start = words[i]!.index,
           end = words[i + width - 1]!.index + words[i + width - 1]![0].length;
         const part = literal.text.slice(start, end);
-        if (Buffer.byteLength(part) < 20 || part.length > 600) continue;
+        if (Buffer.byteLength(part) < 16 || part.length > 600) continue;
         const occurrences = candidates.get(part) ?? new Set<number>();
         occurrences.add(index);
         candidates.set(part, occurrences);
@@ -47,7 +57,7 @@ export function compactStringFragments(code: string): string | undefined {
       indices,
       score: (indices.size - 1) * Buffer.byteLength(JSON.stringify(part)) - indices.size * 6 - 20,
     }))
-    .filter((c) => c.score > 40)
+    .filter((c) => c.score > 16)
     .sort((a, b) => b.score - a.score);
   const pieces: (string | { name: string })[][] = literals.map((l) => [l.text]),
     declarations: string[] = [];
@@ -56,7 +66,7 @@ export function compactStringFragments(code: string): string | undefined {
     const available = [...indices].filter((index) =>
       pieces[index]!.some((piece) => typeof piece === "string" && piece.includes(part)),
     );
-    if ((available.length - 1) * Buffer.byteLength(JSON.stringify(part)) - available.length * 6 < 40) continue;
+    if ((available.length - 1) * Buffer.byteLength(JSON.stringify(part)) - available.length * 6 < 16) continue;
     let name: string;
     do name = `$fragment${sequence++}`;
     while (identifiers.has(name));
@@ -66,7 +76,7 @@ export function compactStringFragments(code: string): string | undefined {
         if (typeof piece !== "string" || !piece.includes(part)) return [piece];
         return piece.split(part).flatMap((text, i) => (i ? [{ name }, text] : [text]));
       });
-    if (declarations.length >= 600) break;
+    if (declarations.length >= 1500) break;
   }
   if (!declarations.length) return;
   for (let i = literals.length - 1; i >= 0; i--) {

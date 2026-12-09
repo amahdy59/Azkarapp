@@ -1,28 +1,28 @@
 import { type ReactNode } from "react";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
+import { readerOptionsText } from "../i18n/mushafReaderOptions";
 import type { AppLanguage } from "../types";
+import { ControlTooltip } from "./ControlTooltip";
+import { MushafChromeButton } from "./MushafReadingChrome";
+import { MushafPressFeedback } from "./MushafPressFeedback";
+import { CheckCircle2, ChevronLeft, ChevronRight, BookOpen, Eye, HelpCircle } from "./icons";
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
-  Translate,
-  ChevronLeft,
-  ChevronRight,
   Bookmark,
-  BookOpen,
-  Eye,
-  HelpCircle,
+  BookOpenText,
+  Languages,
   Maximize,
   Minimize,
-  MoreVertical,
+  Ellipsis as MoreVertical,
   Pause,
   Play,
   SlidersHorizontal,
-} from "./icons";
+} from "./mushafToolbarIcons";
 import type { AudioStatus } from "../audio/audioTypes";
 import { MUSHAF_RAIL_WIDTH } from "./mushafRailMetrics";
-export { MUSHAF_RAIL_WIDTH } from "./mushafRailMetrics";
+export { MUSHAF_RAIL_WIDTH, mushafRailSpace } from "./mushafRailMetrics";
 import "./mushaf-tool-rail.css";
 
 /**
@@ -42,6 +42,42 @@ export interface SurahAudioControl {
   onToggle: () => void;
 }
 
+/** A view of the existing audio controller, also reachable when tools collapse. */
+export function MushafRecitationButton({
+  language,
+  audio,
+  compact = false,
+}: {
+  language: AppLanguage;
+  audio?: SurahAudioControl;
+  compact?: boolean;
+}) {
+  const playing = audio?.status === "playing" || audio?.status === "buffering";
+  const actionLabel = t(language, playing ? "mushaf.pauseAction" : "mushaf.playAction");
+  const label = `${actionLabel} — ${t(language, !audio?.available ? "reader.audioUnavailable" : playing ? "mushaf.pauseRecitation" : "mushaf.listenSurah")}`;
+  return (
+    <MushafChromeButton
+      appearance={compact ? "icon" : "pill"}
+      className="mushaf-play-action"
+      data-testid="mushaf-rail-listen"
+      aria-label={label}
+      title={label}
+      tooltip={compact && audio?.available ? label : ""}
+      tooltipDirection={language === "ar" ? "rtl" : "ltr"}
+      aria-busy={audio?.status === "loading" || audio?.status === "buffering"}
+      disabled={!audio?.available}
+      onClick={audio?.onToggle}
+    >
+      {playing ? (
+        <Pause key="pause" className="mushaf-play-glyph" aria-hidden="true" />
+      ) : (
+        <Play key="play" className="mushaf-play-glyph" aria-hidden="true" />
+      )}
+      {!compact && <span className="mushaf-play-label">{actionLabel}</span>}
+    </MushafChromeButton>
+  );
+}
+
 /**
  * The Mushaf's tools, stood on end beside the paper.
  *
@@ -57,7 +93,7 @@ export interface MushafToolRailAction {
   id: string;
   /** The full action name — the accessible name and the tooltip. */
   label: string;
-  /** The concise caption under the icon; enlarged labels may wrap. */
+  /** Single-line caption; full meaning stays in the accessible name and tooltip. */
   caption?: string;
   /**
    * Appended to the tooltip only, never to the accessible name.
@@ -70,55 +106,63 @@ export interface MushafToolRailAction {
   hint?: string;
   icon: ReactNode;
   onClick: () => void;
-  /** Renders as a switch rather than a button, and lights when on. */
+  /** Renders as a switch with semantic state and a small visual indicator. */
   pressed?: boolean;
   disabled?: boolean;
   /** Present, false included, on any action that can be waiting. */
   busy?: boolean;
   testId?: string;
+  expanded?: boolean;
 }
 
 /** Rail controls share one anatomy; only the label's size steps down. */
 const RAIL_CELL =
-  "mushaf-rail-cell flex flex-col items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
+  "mushaf-rail-cell flex items-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
 /** Arabic ink reaches well past a 1.15 line box, so a clamped caption would
  *  crop its own descenders. */
-const RAIL_LABEL = "max-w-full whitespace-normal break-words text-center text-micro font-extrabold leading-[1.6]";
+const RAIL_LABEL = "mushaf-rail-label min-w-0 whitespace-nowrap text-start text-micro font-extrabold leading-[1.6]";
 
-function RailButton({ action, highlight }: { action: MushafToolRailAction; highlight?: boolean }) {
+function RailButton({ action }: { action: MushafToolRailAction }) {
   const isToggle = action.pressed !== undefined;
   return (
-    <button
-      type="button"
-      onClick={action.onClick}
-      disabled={action.disabled}
-      aria-busy={action.busy}
-      aria-label={action.label}
-      title={action.hint ? `${action.label} — ${action.hint}` : action.label}
-      data-testid={action.testId}
-      data-tool={action.id}
-      data-primary={Boolean(highlight)}
-      {...(isToggle ? { role: "switch" as const, "aria-checked": action.pressed } : {})}
-      className={`${RAIL_CELL} ${action.id === "focus" ? "mushaf-rail-focus" : ""} disabled:cursor-not-allowed disabled:opacity-40 ${
-        highlight
-          ? "bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-sm"
-          : action.pressed
-            ? "bg-primary text-primary-foreground"
-            : "hover:bg-current/10"
-      }`}
-    >
-      <span className="mushaf-state-icon flex items-center justify-center" aria-hidden="true">
-        {action.icon}
-        {isToggle && action.pressed && <CheckCircle2 className="mushaf-selected-cue" size={12} />}
-      </span>
-      <span className={RAIL_LABEL} aria-hidden="true">
-        {action.caption ?? action.label}
-      </span>
-    </button>
+    <ControlTooltip label={action.hint ? `${action.label} — ${action.hint}` : action.label}>
+      {(help) => (
+        <button
+          {...help}
+          type="button"
+          onClick={(event) => {
+            help.onClick?.(event);
+            if (action.id === "study") event.currentTarget.focus({ preventScroll: true });
+            action.onClick();
+          }}
+          disabled={action.disabled}
+          aria-busy={action.busy}
+          aria-label={action.label}
+          aria-expanded={action.expanded}
+          aria-haspopup={action.id === "study" || action.id === "settings" ? "dialog" : undefined}
+          data-testid={action.testId}
+          data-mushaf-action={action.id}
+          data-tool={action.id}
+          {...(isToggle ? { role: "switch" as const, "aria-checked": action.pressed } : {})}
+          className={`${RAIL_CELL} ${action.id === "focus" ? "mushaf-rail-focus" : ""} disabled:cursor-not-allowed disabled:opacity-40 hover:bg-current/10`}
+        >
+          <span className="mushaf-state-icon flex shrink-0 items-center justify-center" aria-hidden="true">
+            {action.icon}
+          </span>
+          <span className={RAIL_LABEL} aria-hidden="true">
+            {action.caption ?? action.label}
+          </span>
+          {(action.pressed || action.expanded) && <span className="mushaf-selected-dot" aria-hidden="true" />}
+          <MushafPressFeedback />
+        </button>
+      )}
+    </ControlTooltip>
   );
 }
 
 export interface MushafToolRailProps {
+  /** Enlarged reading only exposes actions that preserve the enlarged canvas. */
+  enlarged?: boolean;
   language: AppLanguage;
   direction: "ltr" | "rtl";
   /** Which edge the rail is pinned to, so the back arrow points out of it. */
@@ -155,9 +199,15 @@ export interface MushafToolRailProps {
   onOpenShortcuts?: () => void;
   onComplete?: () => void;
   navigationInHeader?: boolean;
+  externalPlayback?: boolean;
+  /** Unified options own secondary display/help actions. */
+  consolidatedOptions?: boolean;
+  onOpenStudy?: () => void;
+  studyOpen?: boolean;
 }
 
 export function MushafToolRail({
+  enlarged = false,
   language,
   direction,
   side,
@@ -188,21 +238,26 @@ export function MushafToolRail({
   onOpenShortcuts,
   onComplete,
   navigationInHeader = false,
+  externalPlayback = false,
+  consolidatedOptions = false,
+  onOpenStudy,
+  studyOpen,
 }: MushafToolRailProps) {
-  const iconSize = compact ? 18 : 20;
+  const iconSize = 24;
   // The back arrow points away from the reading surface, which depends on the
   // edge the rail is pinned to rather than on the interface language.
-  const backIcon = side === "right" ? <ArrowRight size={iconSize} /> : <ArrowLeft size={iconSize} />;
+  const backIcon = language === "ar" ? <ArrowRight size={iconSize} /> : <ArrowLeft size={iconSize} />;
 
   const isReciting = surahAudio?.status === "playing" || surahAudio?.status === "buffering";
   const isPreparingRecitation = surahAudio?.status === "loading" || surahAudio?.status === "buffering";
 
   const audioTools: MushafToolRailAction[] = [
-    ...(playbackFollowing
+    ...(playbackFollowing && !consolidatedOptions
       ? [
           {
             id: "follow-recitation",
             label: t(language, "quranListening.follow"),
+            caption: t(language, "mushaf.railFollow"),
             icon: <Eye size={iconSize} />,
             pressed: playbackFollowing.enabled,
             onClick: playbackFollowing.onToggle,
@@ -210,19 +265,12 @@ export function MushafToolRail({
           },
         ]
       : []),
-    ...(surahAudio
+    ...(surahAudio && !externalPlayback
       ? [
           {
             id: "listen",
-            label: t(
-              language,
-              !surahAudio.available
-                ? "reader.audioUnavailable"
-                : isReciting
-                  ? "mushaf.pauseRecitation"
-                  : "mushaf.listenSurah",
-            ),
-            caption: t(language, "mushaf.railListen"),
+            label: `${t(language, isReciting ? "mushaf.pauseAction" : "mushaf.playAction")} — ${t(language, !surahAudio.available ? "reader.audioUnavailable" : isReciting ? "mushaf.pauseRecitation" : "mushaf.listenSurah")}`,
+            caption: t(language, isReciting ? "mushaf.pauseAction" : "mushaf.playAction"),
             hint: t(language, "mushaf.keyListen"),
             icon: isReciting ? <Pause size={iconSize} /> : <Play size={iconSize} />,
             onClick: surahAudio.onToggle,
@@ -240,7 +288,7 @@ export function MushafToolRail({
       id: "page-bookmark",
       label: t(language, "mushaf.bookmarkCurrentPage"),
       caption: t(language, "mushaf.railPageBookmark"),
-      icon: <Bookmark size={iconSize} className={isPageBookmarked ? "fill-current" : undefined} />,
+      icon: <Bookmark size={iconSize} fill={isPageBookmarked ? "currentColor" : "none"} />,
       onClick: onTogglePageBookmark,
       pressed: isPageBookmarked,
       testId: "mushaf-rail-page-bookmark",
@@ -252,31 +300,45 @@ export function MushafToolRail({
       /* One control, one glyph: the pressed state is carried by the rail
          button itself, so the icon does not have to become a checkmark — a
          third meaning for a control that only has two. */
-      icon: <Translate size={iconSize} />,
+      icon: <BookOpenText size={iconSize} />,
       onClick: onToggleWordMeanings,
       pressed: showWordMeanings,
       disabled: isLoadingWordMeanings,
       busy: isLoadingWordMeanings,
       testId: "mushaf-difficult-words-switch",
     },
+    ...(onOpenStudy
+      ? [
+          {
+            id: "study",
+            label: readerOptionsText(language, "resources"),
+            caption: readerOptionsText(language, "resourceCaption"),
+            icon: <Languages size={iconSize} />,
+            onClick: onOpenStudy,
+            expanded: studyOpen,
+            testId: "mushaf-study-trigger",
+          },
+        ]
+      : []),
   ];
 
   /** Secondary display and preference actions stay behind one disclosure. */
-  const moreTools: MushafToolRailAction[] = onOpenMore
-    ? [
-        {
-          id: "more",
-          label: t(language, "mushaf.moreActions"),
-          caption: t(language, "common.more"),
-          icon: <MoreVertical size={iconSize} />,
-          onClick: onOpenMore,
-          testId: "mushaf-rail-more",
-        },
-      ]
-    : [];
+  const moreTools: MushafToolRailAction[] =
+    onOpenMore && !consolidatedOptions
+      ? [
+          {
+            id: "more",
+            label: t(language, "mushaf.moreActions"),
+            caption: t(language, "common.more"),
+            icon: <MoreVertical size={iconSize} />,
+            onClick: onOpenMore,
+            testId: "mushaf-rail-more",
+          },
+        ]
+      : [];
 
   const displayTools: MushafToolRailAction[] = [
-    ...(onEnterFocusMode
+    ...(onEnterFocusMode && !consolidatedOptions
       ? [
           {
             id: "focus",
@@ -302,51 +364,52 @@ export function MushafToolRail({
       : []),
   ];
 
-  const helpTools: MushafToolRailAction[] = onOpenMore
-    ? [
-        {
-          id: "settings",
-          label: t(language, "mushaf.readingSettings"),
-          caption: t(language, "mushaf.railSettings"),
-          icon: <SlidersHorizontal size={iconSize} />,
-          onClick: onOpenSettings,
-          testId: "mushaf-settings-trigger",
-        },
-      ]
-    : [
-        ...(onOpenBenefit
-          ? [
-              {
-                id: "benefit",
-                label: t(language, "reader.referencesButton"),
-                caption: t(language, "reader.referencesButton"),
-                icon: <BookOpen size={iconSize} />,
-                onClick: onOpenBenefit,
-                testId: "mushaf-rail-benefit",
-              },
-            ]
-          : []),
-        {
-          id: "settings",
-          label: t(language, "common.settings"),
-          caption: t(language, "mushaf.railSettings"),
-          icon: <SlidersHorizontal size={iconSize} />,
-          onClick: onOpenSettings,
-          testId: "mushaf-settings-trigger",
-        },
-        ...(onOpenShortcuts
-          ? [
-              {
-                id: "shortcuts",
-                label: t(language, "mushaf.keyboardTitle"),
-                caption: t(language, "mushaf.railShortcuts"),
-                icon: <HelpCircle size={iconSize} />,
-                onClick: onOpenShortcuts,
-                testId: "mushaf-rail-shortcuts",
-              },
-            ]
-          : []),
-      ];
+  const helpTools: MushafToolRailAction[] =
+    onOpenMore && !onOpenShortcuts
+      ? [
+          {
+            id: "settings",
+            label: t(language, "mushaf.readingSettings"),
+            caption: t(language, "mushaf.railReadingSettings"),
+            icon: <SlidersHorizontal size={iconSize} />,
+            onClick: onOpenSettings,
+            testId: "mushaf-settings-trigger",
+          },
+        ]
+      : [
+          ...(onOpenBenefit
+            ? [
+                {
+                  id: "benefit",
+                  label: t(language, "reader.referencesButton"),
+                  caption: t(language, "reader.referencesButton"),
+                  icon: <BookOpen size={iconSize} />,
+                  onClick: onOpenBenefit,
+                  testId: "mushaf-rail-benefit",
+                },
+              ]
+            : []),
+          {
+            id: "settings",
+            label: t(language, "mushaf.readingSettings"),
+            caption: t(language, "mushaf.railReadingSettings"),
+            icon: <SlidersHorizontal size={iconSize} />,
+            onClick: onOpenSettings,
+            testId: "mushaf-settings-trigger",
+          },
+          ...(onOpenShortcuts
+            ? [
+                {
+                  id: "shortcuts",
+                  label: t(language, "mushaf.keyboardTitle"),
+                  caption: t(language, "mushaf.railShortcuts"),
+                  icon: <HelpCircle size={iconSize} />,
+                  onClick: onOpenShortcuts,
+                  testId: "mushaf-rail-shortcuts",
+                },
+              ]
+            : []),
+        ];
 
   /**
    * The tools below the page navigation, in bands.
@@ -366,9 +429,19 @@ export function MushafToolRail({
   const toolGroups: { id: string; label: string; actions: MushafToolRailAction[] }[] = [
     { id: "audio", label: t(language, "mushaf.groupAudio"), actions: audioTools },
     { id: "reading", label: t(language, "mushaf.groupReading"), actions: readingTools },
-    { id: "display", label: t(language, "mushaf.groupDisplay"), actions: displayTools },
-    { id: "help", label: t(language, "mushaf.groupSettings"), actions: [...helpTools, ...moreTools] },
+    { id: "display", label: t(language, "mushaf.groupDisplay"), actions: consolidatedOptions ? [] : displayTools },
+    {
+      id: "help",
+      label: t(language, "mushaf.groupSettings"),
+      actions: consolidatedOptions
+        ? []
+        : [...helpTools, ...moreTools].filter((action) => !navigationInHeader || action.id !== "settings"),
+    },
   ].filter((group) => group.actions.length > 0);
+
+  if (enlarged) {
+    return <RailButton action={readingTools[0]!} />;
+  }
 
   return (
     <div
@@ -414,70 +487,79 @@ export function MushafToolRail({
         </button>
       )}
 
-      {/* The rail stands on end; the book does not. A page turn is horizontal —
-          right goes back towards page one, left goes onward (DEC-094) — and it
-          is the same motion whether it comes from this button, the arrow keys,
-          the swipe, or the footer on a phone. Up and down chevrons here gave
-          one action two directional languages, and contradicted the key hint
-          printed in the tooltip beside them. */}
-      <nav className="mushaf-rail-group" aria-label={t(language, "mushaf.pageNavigation")}>
-        <RailButton
-          action={{
-            id: "previous",
-            label: t(language, "common.previous"),
-            hint: t(language, "mushaf.keyPrevious"),
-            icon: <ChevronRight size={iconSize} />,
-            onClick: onPrevious,
-            disabled: atFirstPage,
-            testId: "mushaf-rail-previous",
-          }}
-        />
-        {/* No numeral here. Every page prints its own folio inside its frame,
+      {/* Owner direction contract: Previous points right and Next points left
+          in both languages, matching their keyboard hints. */}
+      {!navigationInHeader && (
+        <nav className="mushaf-rail-group" aria-label={t(language, "mushaf.pageNavigation")}>
+          <RailButton
+            action={{
+              id: "previous",
+              label: t(language, "common.previous"),
+              hint: t(language, "mushaf.keyPrevious"),
+              icon: <ChevronRight size={iconSize} />,
+              onClick: onPrevious,
+              disabled: atFirstPage,
+              testId: "mushaf-rail-previous",
+            }}
+          />
+          {/* No numeral here. Every page prints its own folio inside its frame,
             so repeating one in the rail said the same thing twice — and beside
             a two-page spread it named only one of them, which is worse than
             saying nothing. The count stays available to assistive tech. */}
-        <p className="sr-only" data-testid="mushaf-rail-page">
-          {t(language, "mushaf.pageOfTotal", {
-            page: formatNumerals(pageNumber, language),
-            total: formatNumerals(lastPage, language),
-          })}
-        </p>
-        {atLastPage && onComplete ? (
-          <RailButton
-            highlight
-            action={{
-              id: "complete",
-              label: t(language, "reader.immersiveComplete"),
-              caption: t(language, "reader.immersiveComplete"),
-              hint: t(language, "mushaf.keyNext"),
-              icon: <CheckCircle2 size={iconSize} />,
-              onClick: onComplete,
-              testId: "mushaf-immersive-return",
-            }}
-          />
-        ) : (
-          <RailButton
-            action={{
-              id: "next",
-              label: t(language, "common.next"),
-              hint: t(language, "mushaf.keyNext"),
-              icon: <ChevronLeft size={iconSize} />,
-              onClick: onNext,
-              disabled: atLastPage,
-              testId: "mushaf-rail-next",
-            }}
-          />
-        )}
-      </nav>
+          <p className="sr-only" data-testid="mushaf-rail-page">
+            {t(language, "mushaf.pageOfTotal", {
+              page: formatNumerals(pageNumber, language),
+              total: formatNumerals(lastPage, language),
+            })}
+          </p>
+          {atLastPage && onComplete ? (
+            <RailButton
+              action={{
+                id: "complete",
+                label: t(language, "reader.immersiveComplete"),
+                caption: t(language, "reader.immersiveComplete"),
+                hint: t(language, "mushaf.keyNext"),
+                icon: <CheckCircle2 size={iconSize} />,
+                onClick: onComplete,
+                testId: "mushaf-immersive-return",
+              }}
+            />
+          ) : (
+            <RailButton
+              action={{
+                id: "next",
+                label: t(language, "common.next"),
+                hint: t(language, "mushaf.keyNext"),
+                icon: <ChevronLeft size={iconSize} />,
+                onClick: onNext,
+                disabled: atLastPage,
+                testId: "mushaf-rail-next",
+              }}
+            />
+          )}
+        </nav>
+      )}
+      {navigationInHeader && atLastPage && onComplete && (
+        <RailButton
+          action={{
+            id: "complete",
+            label: t(language, "reader.immersiveComplete"),
+            caption: t(language, "reader.immersiveComplete"),
+            icon: <CheckCircle2 size={iconSize} />,
+            onClick: onComplete,
+            testId: "mushaf-immersive-return",
+          }}
+        />
+      )}
 
       {toolGroups.map((group) => (
-        <div key={group.id} className="mushaf-rail-band">
-          {/* The rule is the band's only visible boundary; the label is for
-              assistive tech, which otherwise meets ten sibling buttons with no
-              structure. A 60px rail has no room to print four headings. */}
+        <div key={group.id} className="mushaf-rail-band" data-band={group.id}>
+          <span className="mushaf-rail-band-label" aria-hidden="true">
+            {group.label}
+          </span>
           <div className="mushaf-rail-group" role="group" aria-label={group.label}>
             {group.actions.map((action) => (
-              <RailButton key={action.id} action={action} highlight={action.id === "listen" && !action.disabled} />
+              <RailButton key={action.id} action={action} />
             ))}
           </div>
         </div>

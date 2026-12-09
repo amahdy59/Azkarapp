@@ -1,17 +1,35 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-const { generateAyahCards, loadAyahEnglishTranslation, shareMultipleFiles, downloadFile, canShareMultipleFiles } =
-  vi.hoisted(() => ({
-    generateAyahCards: vi.fn(),
-    loadAyahEnglishTranslation: vi.fn(),
-    canShareMultipleFiles: vi.fn(),
-    shareMultipleFiles: vi.fn(),
-    downloadFile: vi.fn(),
-  }));
+const {
+  generateAyahCards,
+  loadAyahEnglishTranslation,
+  shareMultipleFiles,
+  downloadFile,
+  saveFile,
+  canShareMultipleFiles,
+  canCopyImage,
+  copyImageToClipboard,
+} = vi.hoisted(() => ({
+  generateAyahCards: vi.fn(),
+  loadAyahEnglishTranslation: vi.fn(),
+  canShareMultipleFiles: vi.fn(),
+  shareMultipleFiles: vi.fn(),
+  downloadFile: vi.fn(),
+  saveFile: vi.fn(),
+  canCopyImage: vi.fn(),
+  copyImageToClipboard: vi.fn(),
+}));
 vi.mock("../share/ayahShareCard", () => ({ generateAyahCards }));
 vi.mock("../content/quranTranslations", () => ({ loadAyahEnglishTranslation }));
-vi.mock("../share/shareDispatcher", () => ({ shareMultipleFiles, downloadFile, canShareMultipleFiles }));
+vi.mock("../share/shareDispatcher", () => ({
+  shareMultipleFiles,
+  downloadFile,
+  saveFile,
+  canShareMultipleFiles,
+  canCopyImage,
+  copyImageToClipboard,
+}));
 import AyahShareStudio from "./AyahShareStudio";
 import { ShareFitError } from "../share/shareLayout";
 const props = {
@@ -23,9 +41,12 @@ const props = {
   onBack: vi.fn(),
   onClose: vi.fn(),
 };
-function goStep(step: "content" | "design" | "share") {
-  const nav = screen.getByRole("navigation", { name: "Sharing steps" });
-  fireEvent.click(within(nav).getByRole("button", { name: new RegExp(`^${step[0]!.toUpperCase()}${step.slice(1)},`) }));
+function openCustomize() {
+  fireEvent.click(screen.getByRole("button", { name: "Customize look & content" }));
+}
+function backToPreview() {
+  const buttons = screen.getAllByRole("button", { name: "Back to preview" });
+  fireEvent.click(buttons.at(-1)!);
 }
 
 describe("AyahShareStudio", () => {
@@ -33,28 +54,30 @@ describe("AyahShareStudio", () => {
     generateAyahCards.mockRejectedValue(new ShareFitError("112:1", "square"));
     render(<AyahShareStudio {...props} />);
     expect(await screen.findByRole("alert")).toHaveTextContent("choose another shape");
-    goStep("design");
+    expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
+    openCustomize();
     expect(screen.getByRole("combobox", { name: "Image size" })).toBeEnabled();
-    goStep("share");
+    backToPreview();
     expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
   });
-  it("skips optional design without regenerating or resetting the selected format", async () => {
+  it("opens directly on Quick Share and keeps chosen format across Customize without regenerating", async () => {
     render(
       <AyahShareStudio {...props} options={{ format: "square", includeTranslation: false, includeMeanings: false }} />,
     );
     await screen.findByRole("img");
     const calls = generateAyahCards.mock.calls.length;
-    fireEvent.click(screen.getByRole("button", { name: "Skip design" }));
-    await waitFor(() => expect(screen.getByRole("heading", { name: "Share", exact: true })).toHaveFocus());
+    expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Square · 1:1" })).toHaveAttribute("aria-pressed", "true");
+    openCustomize();
+    expect(screen.getByRole("combobox", { name: "Image size" })).toHaveTextContent("Square");
+    backToPreview();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Customize look & content" })).toHaveFocus());
     expect(generateAyahCards).toHaveBeenCalledTimes(calls);
     expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled();
-    goStep("design");
-    expect(screen.getByRole("combobox", { name: "Image size" })).toHaveTextContent("Square");
   });
   it("regenerates bounded text size and respects the fit preference", async () => {
     render(<AyahShareStudio {...props} />);
-    goStep("design");
-    screen.getByText("Card text", { selector: "summary" }).closest("details")!.open = true;
+    openCustomize();
     const size = screen.getByRole("slider", { name: /Text size/ });
     expect(size).toHaveAttribute("min", "0.75");
     expect(size).toHaveAttribute("max", "1.125");
@@ -119,6 +142,9 @@ describe("AyahShareStudio", () => {
     vi.stubGlobal("URL", Object.assign(URL, { revokeObjectURL: vi.fn() }));
     loadAyahEnglishTranslation.mockResolvedValue("Say: He is Allah, the One!");
     canShareMultipleFiles.mockReturnValue(true);
+    canCopyImage.mockReturnValue(true);
+    copyImageToClipboard.mockResolvedValue(true);
+    saveFile.mockResolvedValue(undefined);
     generateAyahCards.mockImplementation(async () => [
       {
         file: new File(["png"], "ayah.png", { type: "image/png" }),
@@ -137,53 +163,56 @@ describe("AyahShareStudio", () => {
       expect(generateAyahCards.mock.lastCall![0]).toMatchObject({
         translation: {
           text: "Say: He is Allah, the One!",
-          label: "English Translation · Saheeh International",
+          label: "English Translation",
+          attribution: "Saheeh International",
         },
       }),
     );
   });
-  it("uses opt-in content, regenerates format, shares and cleans up previews", async () => {
+  it("uses opt-in content, regenerates format and theme, shares via saveFile and cleans up previews", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<AyahShareStudio {...props} />);
     expect(screen.getByRole("heading", { name: "Share ayah" })).toHaveFocus();
-    goStep("share");
     await waitFor(() => expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled());
     expect(generateAyahCards.mock.lastCall![0]).toMatchObject({
       text: props.text,
       format: "portrait",
+      appearance: "ivory",
       translation: undefined,
       meanings: undefined,
     });
-    goStep("content");
+    openCustomize();
+    await user.click(screen.getByRole("button", { name: "Emerald · Deep green" }));
     await user.click(screen.getByRole("checkbox", { name: "Include English translation" }));
     await user.click(screen.getByRole("checkbox", { name: "Include Arabic word explanations" }));
-    goStep("design");
     await user.click(screen.getByRole("combobox", { name: "Image size" }));
     await user.click(screen.getByRole("option", { name: "Square · 1:1", exact: true }));
     await waitFor(() =>
       expect(generateAyahCards.mock.lastCall![0]).toMatchObject({
         format: "square",
+        appearance: "emerald",
         translation: {
           text: "Say: He is Allah, the One!",
-          label: "English Translation · Saheeh International",
+          label: "English Translation",
+          attribution: "Saheeh International",
         },
         meanings: { text: "أَحَدٌ: واحد" },
       }),
     );
-    goStep("share");
+    backToPreview();
     await waitFor(() => expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled());
     await user.click(screen.getByRole("button", { name: "Share card" }));
     expect(shareMultipleFiles).toHaveBeenCalledOnce();
     expect(await screen.findByRole("status")).toHaveTextContent("Sharing cancelled");
     expect(shareMultipleFiles.mock.lastCall![1]).toMatchObject({ downloadFallback: false });
     expect(shareMultipleFiles.mock.lastCall![1].text).toBeUndefined();
-    await user.click(screen.getByRole("checkbox", { name: "Include text with image" }));
+    await user.click(screen.getByRole("switch", { name: /Include text with image/ }));
     const caption = (screen.getByRole("textbox", { name: "Caption preview" }) as HTMLTextAreaElement).value;
     expect(caption).toContain("Saheeh International");
     await user.click(screen.getByRole("button", { name: "Share card" }));
     expect(shareMultipleFiles.mock.lastCall![1].text).toBe(caption);
     await user.click(screen.getByRole("button", { name: "Save this card" }));
-    expect(downloadFile).toHaveBeenCalledOnce();
+    expect(saveFile).toHaveBeenCalledOnce();
     unmount();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:preview");
   });
@@ -191,26 +220,25 @@ describe("AyahShareStudio", () => {
     loadAyahEnglishTranslation.mockResolvedValue(null);
     generateAyahCards.mockRejectedValue(new Error("encoding failed"));
     render(<AyahShareStudio {...props} meanings={[]} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not|Unable|try again/i);
+    expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
+    openCustomize();
     expect(await screen.findByText(/Translation is unavailable on this device/)).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Include English translation" })).toBeDisabled();
     expect(screen.getByRole("checkbox", { name: "Include Arabic word explanations" })).toBeDisabled();
-    expect(await screen.findByRole("alert")).toHaveTextContent(/could not|Unable|try again/i);
-    goStep("share");
-    expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
   });
-  it("offers explicit saving when native sharing is unsupported", async () => {
+  it("offers explicit saving via saveFile when native sharing is unsupported", async () => {
     canShareMultipleFiles.mockReturnValue(false);
     const user = userEvent.setup();
     render(<AyahShareStudio {...props} />);
-    goStep("share");
     await waitFor(() => expect(screen.getByRole("button", { name: "Save this card" })).toBeEnabled());
     expect(screen.getByRole("status")).toHaveTextContent("Image sharing is unavailable");
     await user.click(screen.getByRole("button", { name: "Save this card" }));
-    expect(downloadFile).toHaveBeenCalledOnce();
+    expect(saveFile).toHaveBeenCalledOnce();
     expect(shareMultipleFiles).not.toHaveBeenCalled();
     expect(screen.getByRole("status")).toHaveTextContent("Download started");
   });
-  it("names the full sharing scope and saves only the displayed continuation", async () => {
+  it("names the full sharing scope, supports ZIP vs individual multi-save, and saves only the displayed continuation", async () => {
     const first = {
       file: new File(["one"], "one.png"),
       url: "blob:one",
@@ -222,34 +250,35 @@ describe("AyahShareStudio", () => {
     generateAyahCards.mockResolvedValue([first, second]);
     const user = userEvent.setup();
     render(<AyahShareStudio {...props} />);
-    goStep("share");
-    await waitFor(() => expect(screen.getByRole("button", { name: "Share all 2 cards" })).toBeEnabled());
-    await user.click(screen.getByRole("button", { name: "Share all 2 cards" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Share (2)" })).toBeEnabled());
+    await user.click(screen.getByRole("button", { name: "Share (2)" }));
     expect(shareMultipleFiles.mock.lastCall![0]).toEqual([first.file, second.file]);
+    await user.click(screen.getByRole("radio", { name: "Separate images" }));
+    await user.click(screen.getByRole("button", { name: "Save 2 separate images" }));
+    expect(saveFile).toHaveBeenNthCalledWith(1, first.file);
+    expect(saveFile).toHaveBeenNthCalledWith(2, second.file);
+    saveFile.mockClear();
     await user.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByRole("img")).toHaveAttribute("src", "blob:two");
     await user.click(screen.getByRole("button", { name: "Save this card" }));
-    expect(downloadFile).toHaveBeenCalledWith(second.file);
+    expect(saveFile).toHaveBeenCalledWith(second.file);
   });
   it("can retry generation without silently downloading after a sharing failure", async () => {
     generateAyahCards.mockRejectedValueOnce(new Error("encoding failed"));
     const user = userEvent.setup();
     render(<AyahShareStudio {...props} />);
-    goStep("share");
     await screen.findByRole("alert");
     await user.click(screen.getByRole("button", { name: "Try again" }));
-    goStep("share");
     await waitFor(() => expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled());
     shareMultipleFiles.mockRejectedValueOnce(new Error("native service failed"));
     await user.click(screen.getByRole("button", { name: "Share card" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("share");
-    expect(downloadFile).not.toHaveBeenCalled();
+    expect(saveFile).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Save this card" })).toBeEnabled();
   });
   it("retains the previous preview while blocking stale exports and cancels superseded generation", async () => {
     const user = userEvent.setup();
     render(<AyahShareStudio {...props} />);
-    goStep("share");
     await waitFor(() => expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled());
     const oldSignal = generateAyahCards.mock.lastCall![1] as AbortSignal;
     let finish!: (value: unknown) => void;
@@ -259,16 +288,12 @@ describe("AyahShareStudio", () => {
           finish = resolve;
         }),
     );
-    goStep("design");
-    await user.click(screen.getByRole("combobox", { name: "Image size" }));
-    await user.click(screen.getByRole("option", { name: "Square · 1:1", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Square · 1:1" }));
     expect(oldSignal.aborted).toBe(true);
     expect(screen.getByRole("img")).toHaveAttribute("src", "blob:preview");
-    goStep("share");
     expect(screen.getByRole("button", { name: "Save this card" })).toBeDisabled();
     await waitFor(() => expect(finish).toBeDefined());
     finish([{ file: new File(["new"], "new.png"), url: "blob:new", width: 1080, height: 1080, page: { rows: [] } }]);
-    goStep("share");
     await waitFor(() => expect(screen.getByRole("button", { name: "Share card" })).toBeEnabled());
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:preview");
   });
@@ -276,16 +301,30 @@ describe("AyahShareStudio", () => {
     loadAyahEnglishTranslation.mockResolvedValueOnce(null);
     const user = userEvent.setup();
     render(<AyahShareStudio {...props} />);
+    openCustomize();
     await user.click(await screen.findByRole("button", { name: "Try again" }));
     await waitFor(() => expect(screen.getByRole("checkbox", { name: "Include English translation" })).toBeEnabled());
-    goStep("content");
     await user.click(screen.getByRole("checkbox", { name: "Include English translation" }));
-    goStep("share");
-    await user.click(screen.getByText("Read the card text"));
+    backToPreview();
     await user.click(screen.getByRole("button", { name: "Copy text" }));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Reading text copied."));
     expect(await navigator.clipboard.readText()).toContain("Saheeh International");
     await user.click(screen.getByRole("button", { name: "Close" }));
     expect(props.onClose).toHaveBeenCalled();
+  });
+  it("suppresses focus scroll adjustment during pointer presses while preserving keyboard focus scrolling", async () => {
+    render(<AyahShareStudio {...props} />);
+    await screen.findByRole("img");
+    openCustomize();
+    const checkbox = screen.getByRole("checkbox", { name: "Include English translation" });
+    const scrollSpy = vi.fn();
+    Object.defineProperty(checkbox, "scrollIntoView", { configurable: true, value: scrollSpy });
+    fireEvent.pointerDown(checkbox);
+    fireEvent.focus(checkbox);
+    expect(scrollSpy).not.toHaveBeenCalled();
+    fireEvent.pointerUp(checkbox);
+    fireEvent.keyDown(checkbox, { key: "Tab" });
+    fireEvent.focus(checkbox);
+    expect(scrollSpy).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" });
   });
 });

@@ -4,9 +4,17 @@ import { offlineTafsir } from "../content/tafsirOffline";
 import { adjacentAyahPage } from "../content/ayahNavigation";
 
 type Reading = Awaited<ReturnType<typeof offlineTafsir.read>>;
-export function useTafsir(verseKey: string, pageNumber?: number, onNavigate?: (key: string, page: number) => void) {
+type Result = { key: string; value?: Reading; error?: boolean };
+export function useTafsir(
+  verseKey: string,
+  pageNumber?: number,
+  onNavigate?: (key: string, page: number) => void,
+  offlineOpen = false,
+  pageKeys?: readonly string[],
+) {
   const [retry, setRetry] = useState(0);
-  const [result, setResult] = useState<{ key: string; value?: Reading; error?: boolean } | null>(null);
+  const scope = pageKeys?.join(",") || verseKey;
+  const [readings, setReadings] = useState<{ scope: string; entries: Record<string, Result> } | null>(null);
   const [navigating, setNavigating] = useState(false);
   const [navigationError, setNavigationError] = useState(false);
   const navigation = useRef<AbortController | null>(null);
@@ -21,6 +29,7 @@ export function useTafsir(verseKey: string, pageNumber?: number, onNavigate?: (k
   const [operation, setOperation] = useState<"save" | "all" | "update" | null>(null);
   const [progress, setProgress] = useState({ completed: 0, total: 0 });
   const [offlineError, setOfflineError] = useState(false);
+  const [offlineLoading, setOfflineLoading] = useState(false);
   useEffect(() => {
     const unsubscribe = offlineTafsir.subscribe(() => setRetry((value) => value + 1));
     return () => {
@@ -31,25 +40,59 @@ export function useTafsir(verseKey: string, pageNumber?: number, onNavigate?: (k
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    setResult(null);
+    setReadings(null);
     setNavigating(false);
     setNavigationError(false);
-    void offlineTafsir.status().then((value) => {
-      if (!controller.signal.aborted) setOffline(value);
-    });
-    void offlineTafsir.read(verseKey, controller.signal).then(
-      (value) => {
-        if (!controller.signal.aborted) setResult({ key: verseKey, value });
-      },
-      () => {
-        if (!controller.signal.aborted) setResult({ key: verseKey, error: true });
-      },
-    );
+    // Ordered reads reuse verified chapter memory without parallel duplicate acquisitions.
+    void (async () => {
+      for (const key of scope.split(",")) {
+        if (controller.signal.aborted) return;
+        let entry: Result;
+        try {
+          entry = { key, value: await offlineTafsir.read(key, controller.signal) };
+        } catch {
+          entry = { key, error: true };
+        }
+        if (controller.signal.aborted) return;
+        setReadings((previous) => ({
+          scope,
+          entries: { ...(previous?.scope === scope ? previous.entries : {}), [key]: entry },
+        }));
+      }
+    })();
     return () => {
       controller.abort();
       navigation.current?.abort();
     };
-  }, [verseKey, retry]);
+  }, [scope, retry]);
+  useEffect(() => {
+    setNavigating(false);
+    setNavigationError(false);
+    return () => navigation.current?.abort();
+  }, [verseKey, pageNumber]);
+  useEffect(() => {
+    if (!offlineOpen) return;
+    let current = true;
+    setOfflineLoading(true);
+    void offlineTafsir.status().then(
+      (value) => {
+        if (current) {
+          setOffline(value);
+          setOfflineLoading(false);
+        }
+      },
+      () => {
+        if (current) {
+          setOfflineError(true);
+          setOffline((previous) => ({ ...previous, available: false }));
+          setOfflineLoading(false);
+        }
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [offlineOpen, retry]);
   async function navigate(delta: -1 | 1) {
     if (!onNavigate || !pageNumber || navigating || !adjacentAyahKey(verseKey, delta)) return;
     const controller = new AbortController();
@@ -114,12 +157,14 @@ export function useTafsir(verseKey: string, pageNumber?: number, onNavigate?: (k
     setRetry((v) => v + 1);
   }
   return {
-    result: result?.key === verseKey ? result : null,
+    result: readings?.scope === scope ? (readings.entries[verseKey] ?? null) : null,
+    readings: readings?.scope === scope ? readings.entries : {},
     retry: () => setRetry((v) => v + 1),
     navigate,
     navigating,
     navigationError,
     offline,
+    offlineLoading,
     operation,
     progress,
     offlineError,

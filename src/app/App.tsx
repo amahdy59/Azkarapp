@@ -438,6 +438,7 @@ function AppContent({
   const [paperTexture, setPaperTexture] = useState(initialState.settings.paperTexture ?? true);
   const [masbahaAppearance, setMasbahaAppearance] = useState(initialState.settings.masbahaAppearance ?? "landscape");
   const [homeWirdImages, setHomeWirdImages] = useState(initialState.settings.homeWirdImages);
+  const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
   const [colorBlindSupport, setColorBlindSupport] = useState<ColorBlindSupport>(
@@ -467,7 +468,9 @@ function AppContent({
   const [zikrHistory, setZikrHistory] = useState(initialState.zikrHistory ?? []);
   const [prayerTracking, setPrayerTracking] = useState(initialState.prayerTracking);
   const [dailyHabits, setDailyHabits] = useState(initialState.dailyHabits ?? []);
-  const [khatmahPage, setKhatmahPage] = useState(() => quranPage ?? initialState.khatmahPage ?? 1);
+  const [khatmahPage, setKhatmahPage] = useState(
+    () => quranPage ?? initialState.quranReadingPosition?.page ?? initialState.khatmahPage ?? 1,
+  );
   const [mushafSurahSelection, setMushafSurahSelection] = useState<{ page: number; surah: number } | null>(null);
 
   useEffect(() => {
@@ -494,6 +497,7 @@ function AppContent({
   );
   const [mushafTextScale, setMushafTextScale] = useState<MushafTextScale>(initialState.mushafTextScale ?? "medium");
   const [mushafBookmarks, setMushafBookmarks] = useState<number[]>(initialState.mushafBookmarks ?? []);
+  const [mushafQuickShortcuts, setMushafQuickShortcuts] = useState(initialState.mushafQuickShortcuts);
   /** Where each multi-page surah was last left, so reopening resumes it. */
   const [surahReadingPages, setSurahReadingPages] = useState<Record<string, number>>(
     initialState.surahReadingPages ?? {},
@@ -823,6 +827,7 @@ function AppContent({
         masbahaAppearance,
         reduceTransparency,
         homeWirdImages,
+        wirdProgressStyle,
         appMaterial,
         homeMaterial,
         hapticFeedback,
@@ -849,6 +854,7 @@ function AppContent({
       savedZikrIds: [...savedZikrIds].sort(),
       khatmahPage,
       mushafTheme,
+      mushafQuickShortcuts,
       mushafColorGestures,
       mushafLayout,
       mushafToolbarSide,
@@ -879,6 +885,7 @@ function AppContent({
       highContrast,
       isGuest,
       homeWirdImages,
+      wirdProgressStyle,
       paperTexture,
       masbahaAppearance,
       appMaterial,
@@ -906,6 +913,7 @@ function AppContent({
       savedZikrIds,
       khatmahPage,
       mushafTheme,
+      mushafQuickShortcuts,
       mushafColorGestures,
       mushafLayout,
       mushafToolbarSide,
@@ -1289,6 +1297,7 @@ function AppContent({
     setAppMaterial(state.settings.appMaterial ?? "solid");
     setHomeMaterial(state.settings.homeMaterial ?? "inherit");
     setHomeWirdImages(state.settings.homeWirdImages);
+    setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
     setPaperTexture(state.settings.paperTexture ?? true);
     setMasbahaAppearance(state.settings.masbahaAppearance ?? "landscape");
     setHapticFeedback(state.settings.hapticFeedback);
@@ -1329,6 +1338,7 @@ function AppContent({
     setSavedZikrIds(new Set(state.savedZikrIds));
     setKhatmahPage(state.khatmahPage ?? 1);
     setMushafTheme(state.mushafTheme ?? "follow-app");
+    setMushafQuickShortcuts(state.mushafQuickShortcuts);
     setMushafColorGestures(state.mushafColorGestures !== false);
     setMushafLayout(state.mushafLayout ?? "auto");
     setMushafToolbarSide(state.mushafToolbarSide ?? "right");
@@ -1542,6 +1552,7 @@ function AppContent({
    */
   const showBottomNav =
     !readerInMushafMode &&
+    view !== "learning_reader" &&
     [
       "home",
       "more",
@@ -1905,11 +1916,7 @@ function AppContent({
   // On tablet (medium) and larger, we preserve navigation even during active reading.
   const showBottomNavArea =
     showBottomNav &&
-    ((layoutMode === "compact" &&
-      view !== "reader" &&
-      view !== "learning_reader" &&
-      view !== "custom_counter" &&
-      view !== "friday_salawat") ||
+    ((layoutMode === "compact" && view !== "reader" && view !== "custom_counter" && view !== "friday_salawat") ||
       layoutMode === "medium");
   const showRail = showBottomNav && layoutMode === "expanded";
   const showSidebar = showBottomNav && layoutMode === "large";
@@ -2050,6 +2057,7 @@ function AppContent({
                 <FirstUseSetup
                   language={selectedLang}
                   reminders={reminders}
+                  onRemindersChange={setReminders}
                   location={locationSettings}
                   needsLocation={
                     (isNewInstallation &&
@@ -2064,7 +2072,9 @@ function AppContent({
                 />
               )}
               {/* Phase 2 — onboarding flow */}
-              {view === "splash" && <SplashScreen language={selectedLang} onDone={handleSplashDone} />}
+              {view === "splash" && (
+                <SplashScreen language={selectedLang} onDone={handleSplashDone} reduceMotion={reduceMotion} />
+              )}
               {view === "onboard1" && (
                 <EnglishOnboarding1Screen
                   onNext={() => {
@@ -2197,6 +2207,7 @@ function AppContent({
                   homeMaterial={resolvedHomeMaterial}
                   reduceMotion={reduceMotion}
                   homeWirdImages={homeWirdImages}
+                  wirdProgressStyle={wirdProgressStyle}
                   progressDayStartHour={progressDayStartHour}
                   locationSettings={locationSettings}
                   quranReadingPosition={quranReadingPosition}
@@ -2232,13 +2243,18 @@ function AppContent({
                   language={selectedLang}
                   calendarType={calendarType}
                   hijriDateOffset={hijriDateOffset}
+                  hapticFeedback={hapticFeedback}
                   direction={layoutDirection}
                   routineModes={routineModes}
                   onSetRoutineMode={(categoryId, mode) => {
                     setRoutineModes((prev) => ({ ...prev, [categoryId]: mode }));
                   }}
                   onOpenWirdBenefits={() => push("wird_benefits")}
-                  onOpenKhatmah={() => push("khatmah_overview")}
+                  onOpenKhatmah={() => {
+                    setKhatmahPage(quranReadingPosition.page);
+                    warmMushafReader(quranReadingPosition.page);
+                    push("khatmah");
+                  }}
                   onOpenProgress={() => handleNavigationTab("progress")}
                   onOpenMore={() => push("more")}
                   onOpenQibla={showQiblaShortcut ? utilityNavigation.onOpenQibla : undefined}
@@ -2304,6 +2320,9 @@ function AppContent({
                   unitId={learningUnitId}
                   textSize={textSize}
                   onTextSizeChange={setTextSize}
+                  reduceMotion={reduceMotion}
+                  themeMode={themeMode}
+                  onOpenMasbaha={() => push("custom_counter")}
                   onUnitChange={navigateLearningUnit}
                   onBack={backLearningResource}
                 />
@@ -2366,7 +2385,11 @@ function AppContent({
                     setActivePrayer(prayer);
                     push("prayer");
                   }}
-                  onOpenKhatmah={() => push("khatmah_overview")}
+                  onOpenKhatmah={() => {
+                    setKhatmahPage(quranReadingPosition.page);
+                    warmMushafReader(quranReadingPosition.page);
+                    push("khatmah");
+                  }}
                 />
               )}
               {(view === "category" || view === "reader") && routeContentLoading && (
@@ -2650,6 +2673,8 @@ function AppContent({
                   onPartialZikrCountChange={handlePartialZikrCountChange}
                   onMushafModeChange={setReaderInMushafMode}
                   mushafSettings={{
+                    quickShortcuts: mushafQuickShortcuts,
+                    onSaveQuickShortcuts: setMushafQuickShortcuts,
                     theme: mushafTheme,
                     colorGestures: mushafColorGestures,
                     onSelectColorGestures: setMushafColorGestures,
@@ -2832,6 +2857,8 @@ function AppContent({
                   onReduceMotionChange={setReduceMotion}
                   onReduceTransparencyChange={setReduceTransparency}
                   onHomeWirdImagesChange={setHomeWirdImages}
+                  wirdProgressStyle={wirdProgressStyle}
+                  onWirdProgressStyleChange={setWirdProgressStyle}
                   paperTexture={paperTexture}
                   onPaperTextureChange={setPaperTexture}
                   masbahaAppearance={masbahaAppearance}
@@ -2931,6 +2958,8 @@ function AppContent({
                   reduceMotion={reduceMotion}
                   hapticFeedback={hapticFeedback}
                   mushafTheme={mushafTheme}
+                  quickShortcuts={mushafQuickShortcuts}
+                  onSaveQuickShortcuts={setMushafQuickShortcuts}
                   colorGestures={mushafColorGestures}
                   onSelectColorGestures={setMushafColorGestures}
                   appTheme={themeMode}
@@ -2946,6 +2975,17 @@ function AppContent({
                   mushafVerseBookmarks={mushafVerseBookmarks}
                   setMushafVerseBookmarks={setMushafVerseBookmarks}
                   wirdHistory={wirdHistory}
+                  quranWirdDailyGoals={quranWirdDailyGoals}
+                  lastReadingEvent={quranLastReadingEvent}
+                  onUndoReadingEvent={() => {
+                    const dayKey = getProgressDayKey(new Date(), progressDayStartHour);
+                    if (!quranLastReadingEvent || quranLastReadingEvent.dayKey !== dayKey) return;
+                    setWirdHistory((current) => {
+                      const undone = new Set(quranLastReadingEvent.pages);
+                      return { ...current, [dayKey]: (current[dayKey] ?? []).filter((page) => !undone.has(page)) };
+                    });
+                    setQuranLastReadingEvent(undefined);
+                  }}
                   onRecordPages={(dayKey, pages, goal) => {
                     const alreadyRead = new Set(wirdHistory[dayKey] ?? []);
                     const newlyRead = pages.filter((page) => !alreadyRead.has(page));
@@ -2962,6 +3002,13 @@ function AppContent({
                     }
                   }}
                   quranWirdPlan={quranWirdPlan}
+                  onOpenReadingPlan={() => push("khatmah_overview")}
+                  readingPosition={quranReadingPosition}
+                  calendarType={calendarType}
+                  onPlanChange={(plan) => {
+                    setQuranWirdPlan(plan);
+                    if (plan.dailyPages > 0) setDailyWirdGoal(plan.dailyPages);
+                  }}
                   wirdCompletionAnnouncedDayKey={quranWirdCompletionAnnounced}
                   onWirdCompletionAnnounced={setQuranWirdCompletionAnnounced}
                   onReadingPositionChange={setQuranReadingPosition}

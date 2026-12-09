@@ -110,26 +110,48 @@
   position: absolute;
   inset: 0;
   z-index: 31;
-  overflow-y: auto;
-  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   overscroll-behavior: contain;
-  touch-action: pan-y;
-  scrollbar-gutter: stable;
+  touch-action: pinch-zoom;
   background: var(--mushaf-paper, var(--background));
-  background-image: var(--paper-grain, none);
+  background-image: none;
   color: var(--mushaf-ink, var(--foreground));
   container: quran-zoom / inline-size;
   outline-offset: -3px;
 }
-.quran-inline-text {
-  padding: 8px 16px 24px;
+.quran-enlarged-inline .quran-enlarged-viewport {
+  margin: 8px 16px;
+  inline-size: calc(100% - 32px);
   max-inline-size: 44rem;
-  margin-inline: auto;
-  text-align: start;
+  align-self: center;
 }
-.quran-inline-text [data-zoom-word] {
-  display: inline-block;
-  white-space: pre;
+.quran-enlarged-inline[data-source-page-navigation="true"] .quran-enlarged-viewport {
+  margin-inline: 56px;
+  inline-size: calc(100% - 112px);
+}
+.mushaf-zoom-page-turns {
+  position: absolute;
+  inset: 50% 6px auto;
+  transform: translateY(-50%);
+  z-index: 34;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.mushaf-zoom-page-turns button {
+  pointer-events: auto;
+}
+.quran-enlarged-inline .quran-portion-navigation {
+  margin-inline: auto;
+}
+.quran-enlarged-inline .enlarged-reading-toolbar {
+  justify-content: center;
+  flex: none;
+}
+.quran-enlarged-inline .enlarged-reading-toolbar:empty {
+  display: none;
 }
 .mushaf-reader-viewer[data-reading-enlarged="true"] {
   display: flex;
@@ -138,31 +160,198 @@
 .mushaf-reader-viewer[data-reading-enlarged="true"] > .mushaf-paper {
   min-block-size: 0;
 }
+.mushaf-reader-viewer::before,
+.quran-enlarged-inline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--paper-grain, none);
+  opacity: 0.2;
+}
+.mushaf-reader-viewer[data-reading-enlarged="true"]:has(> .mushaf-zoom-tools--rail) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "header header" "paper tools";
+  gap: 0 12px;
+}
+.mushaf-reader-viewer[data-reading-enlarged="true"][data-rail-side="right"]:has(> .mushaf-zoom-tools--rail) {
+  grid-template-columns: 12rem minmax(0, 1fr);
+  grid-template-areas: "header header" "tools paper";
+}
+.mushaf-reader-viewer:has(> .mushaf-zoom-tools--rail) > .quran-zoom-header {
+  grid-area: header;
+}
+.mushaf-reader-viewer:has(> .mushaf-zoom-tools--rail) > .mushaf-paper {
+  grid-area: paper;
+}
+.mushaf-reader-viewer > .mushaf-zoom-tools--rail {
+  grid-area: tools;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+  min-block-size: 0;
+  inline-size: auto;
+  max-block-size: calc(100dvh - 24px);
+  margin: 12px;
+  margin-inline-start: 0;
+  background: var(--mushaf-chrome-surface, var(--mushaf-paper)) !important;
+  color: var(--mushaf-ink);
+}
 .quran-zoom-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   flex: none;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: 4px 12px;
-  padding: 4px 12px;
-  padding-block-start: max(
-    var(--mushaf-control-edge-space, var(--chrome-edge-space)),
-    var(--mushaf-safe-top, var(--app-safe-area-top))
-  );
+  padding: 6px 12px;
+  padding-block-start: max(6px, var(--mushaf-safe-top, var(--app-safe-area-top)));
   min-block-size: 56px;
   inline-size: 100%;
-  max-inline-size: 46rem;
+  max-inline-size: 100%;
   margin-inline: auto;
 }
 .app-shell[data-native-android="true"] .quran-zoom-header {
-  padding-block-start: var(--mushaf-control-edge-space, var(--chrome-edge-space));
+  padding-block-start: 6px;
+}
+.quran-zoom-identity {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 4px 8px;
+  grid-column: 1;
+  grid-row: 1;
+}
+.quran-zoom-source {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.quran-zoom-actions {
+  justify-self: center;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.mushaf-zoom-tools {
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  inline-size: min(20rem, calc(100vw - 16px));
+  max-block-size: min(70dvh, var(--radix-popover-content-available-height));
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--mushaf-control-radius, 14px);
+}
+.mushaf-zoom-tools .mushaf-tool-rail {
+  flex: none;
+  min-inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  inline-size: 100% !important;
+  padding: 0;
+}
+.mushaf-reader-viewer .mushaf-zoom-tools .mushaf-rail-label {
+  display: block;
+  min-inline-size: 0;
+  flex: 1;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+.mushaf-reader-viewer .mushaf-zoom-tools .mushaf-rail-cell {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  inline-size: 100%;
+  gap: 12px;
+  padding: 10px 12px;
+  min-block-size: 44px;
+}
+.mushaf-reader-viewer .mushaf-zoom-tools .mushaf-state-icon {
+  display: flex;
+  flex: 0 0 20px;
+  inline-size: 20px;
+  block-size: 20px;
+}
+.mushaf-zoom-tools .mushaf-rail-band-label {
+  display: none;
+}
+.mushaf-zoom-tools .mushaf-rail-band {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mushaf-zoom-tools > .mushaf-chrome-action {
+  inline-size: 100%;
+  min-inline-size: 0;
+  white-space: normal;
+}
+.mushaf-zoom-tools > .mushaf-chrome-action > .mushaf-furniture-pill {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  block-size: auto;
+  padding-block: 8px;
+  justify-content: center;
+}
+.mushaf-zoom-compact-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.mushaf-zoom-presets {
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+.mushaf-zoom-presets > span {
+  text-align: center;
+}
+.mushaf-zoom-presets > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.mushaf-zoom-presets button,
+.mushaf-zoom-presets .mushaf-furniture-pill {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.quran-zoom-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  font-size: var(--text-sm);
+  text-align: center;
+  overflow-wrap: normal;
+  grid-column: 2;
+  grid-row: 1;
+  min-inline-size: 0;
 }
 .quran-zoom-header button {
   min-inline-size: 44px;
   min-block-size: 44px;
   block-size: auto;
   border-radius: var(--mushaf-control-radius, 14px);
+}
+.quran-zoom-header .mushaf-chrome-action .mushaf-furniture-pill > svg {
+  inline-size: 18px;
+  block-size: 18px;
 }
 .quran-page-view {
   white-space: normal;
@@ -174,6 +363,59 @@
   flex-shrink: 0;
   gap: 4px;
 }
+@media (max-width: 599px) {
+  [data-testid="mushaf-zoom-fullscreen"] {
+    display: none;
+  }
+  .quran-enlarged-inline[data-source-page-navigation="true"] .quran-enlarged-viewport {
+    margin-inline: 56px;
+    inline-size: calc(100% - 112px);
+  }
+  .quran-enlarged-inline[data-continuous="true"] {
+    scrollbar-gutter: auto;
+  }
+  .quran-zoom-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-inline: 8px;
+    column-gap: 8px;
+  }
+  .quran-page-view > .mushaf-furniture-pill > span:not(.mushaf-selected-dot) {
+    display: none;
+  }
+}
+@media (min-width: 600px) {
+  .quran-zoom-actions {
+    justify-self: end;
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .quran-zoom-header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .quran-zoom-location {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .quran-zoom-location > span {
+    white-space: nowrap;
+  }
+  .quran-zoom-location > .arabic-ui {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .quran-page-view > .mushaf-furniture-pill > span:not(.mushaf-selected-dot),
+  .quran-zoom-location > span:last-child:not(.arabic-ui):not(.quran-zoom-source) {
+    display: none;
+  }
+  .quran-zoom-header {
+    gap: 8px;
+  }
+  .quran-zoom-location {
+    gap: 8px;
+  }
+}
 .quran-header-size output {
   min-inline-size: 4.5ch;
   text-align: center;
@@ -184,8 +426,29 @@
 .quran-enlarged-inline:focus-visible {
   outline: 2px solid var(--ring);
 }
+.quran-enlarged-text [data-playback-word="true"] {
+  background: color-mix(in srgb, var(--primary) 19%, transparent);
+  border-radius: 0.14em;
+}
+@media (forced-colors: active) {
+  .quran-enlarged-text [data-playback-word="true"] {
+    outline: 2px solid Highlight;
+  }
+}
 @media (max-height: 400px) {
   .quran-enlarged-heading {
     padding-block: 4px;
   }
+}
+
+.quran-enlarged-inline[data-continuous="true"] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-gutter: stable both-edges;
+}
+.quran-enlarged-inline[data-continuous="true"] .quran-enlarged-viewport {
+  flex: none;
+  overflow: visible;
+  margin-block: 12px 24px;
 }

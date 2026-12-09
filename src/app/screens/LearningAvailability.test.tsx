@@ -20,6 +20,12 @@ vi.mock("../hooks/useLearningLibrary", () => ({
   useLearningOffline: vi.fn(() => ({ statuses: {}, job: null, refresh: vi.fn() })),
   useLearningPdf: vi.fn(),
   useLearningPosition: vi.fn(),
+  useLearningReaderPreferences: vi.fn(() => ({
+    readingMode: "paged",
+    readerTheme: "app",
+    readerTextStep: 0,
+    lineSpacing: "comfortable",
+  })),
 }));
 
 beforeEach(() => {

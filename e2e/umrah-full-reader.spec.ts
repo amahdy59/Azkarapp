@@ -31,6 +31,7 @@ test("@cross-browser full Umrah preserves contents, bookmarks and legacy edition
   const options = page.getByRole("button", { name: "Reading options", exact: true });
   await options.click();
   const editionDialog = page.getByRole("dialog");
+  await editionDialog.getByRole("tab", { name: "About this book", exact: true }).click();
   await editionDialog.getByText("Edition status and coverage", { exact: true }).click();
   const coverage = editionDialog.locator("details[open] p");
   await expect(coverage).toContainText(
@@ -204,8 +205,11 @@ test("full Umrah saves offline independently, reopens and retains reading record
   const book = page
     .getByRole("article")
     .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true }) });
-  await book.locator(".learn-book-downloads summary").click();
-  await book.getByRole("button", { name: "Save offline", exact: true }).click();
+  await book.getByRole("button", { name: /^Book details:/ }).click();
+  const bookModal = page.getByRole("dialog");
+  await bookModal.getByRole("button", { name: "Save offline", exact: true }).click();
+  await expect(bookModal.getByText("Available offline", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(book.getByText("Available offline", { exact: true })).toBeVisible();
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload();
@@ -248,10 +252,12 @@ test("source image failure preserves selectable guidance and full-source PDF dow
     if (request.url().endsWith(".pdf")) pdfRequests++;
   });
   await page.getByRole("button", { name: "Reading options", exact: true }).click();
-  await page.getByTestId("learning-file-tools").locator("summary").click();
+  const optionsDialog = page.getByRole("dialog");
+  await optionsDialog.getByRole("tab", { name: "About this book", exact: true }).click();
+  await optionsDialog.getByTestId("learning-file-tools").locator("summary").first().click();
   expect(pdfRequests).toBe(0);
   const download = page.waitForEvent("download");
-  await page.getByRole("dialog").getByRole("button", { name: "Download PDF", exact: true }).click();
+  await optionsDialog.getByRole("button", { name: /^Download PDF \(/ }).click();
   expect((await download).suggestedFilename()).toBe("dalil-al-mutamir-full-light.pdf");
   expect(pdfRequests).toBe(1);
 });

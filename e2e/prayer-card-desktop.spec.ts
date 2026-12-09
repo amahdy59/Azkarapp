@@ -233,9 +233,9 @@ for (const language of ["ar", "en"] as const) {
     await expect(page.getByRole("dialog")).toHaveCount(1);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await expect(page.getByRole("dialog")).toHaveCount(1);
-    expect(await page.getByTestId("home-prayer-moment").evaluate((node) => node.contains(document.activeElement))).toBe(
-      true,
-    );
+    await expect
+      .poll(() => page.getByTestId("home-prayer-moment").evaluate((node) => node.contains(document.activeElement)))
+      .toBe(true);
     await page.setViewportSize({ width: 390, height: 1000 });
     await expect(card.getByTestId("prayer-actions-more-info")).toHaveCount(0);
     await expect(page.getByRole("dialog")).toHaveCount(1);

@@ -3,6 +3,8 @@ import { translateDictionary } from "./index";
 
 const copy = {
   en: {
+    pageReady: "Tafsir for page {page} ready.",
+    pagePartial: "Some tafsir entries could not be loaded. Try again at the affected ayah.",
     unknown:
       "This saved edition is not recognized. Update the app or remove these tafsir downloads before saving again.",
     ready: "{surah}, ayah {ayah}: tafsir ready.",
@@ -19,6 +21,8 @@ const copy = {
     navigationError: "Could not open that ayah. Try again.",
     arabic: "Arabic tafsir",
     source: "Source and edition",
+    sourceShort: "Source",
+    offlineShort: "Offline access",
     version: "Version {version}",
     footnotes: "Footnotes",
     terms: "Source and reuse terms",
@@ -40,6 +44,8 @@ const copy = {
     updating: "Updating saved tafsir…",
   },
   ar: {
+    pageReady: "تفسير الصفحة {page} جاهز.",
+    pagePartial: "تعذّر تحميل تفسير بعض الآيات. حاول مرة أخرى عند الآية المعنية.",
     unknown: "الإصدار المحفوظ غير معروف. حدّث التطبيق أو أزل ملفات التفسير هذه قبل الحفظ مجددًا.",
     ready: "{surah}، الآية {ayah}: التفسير متاح.",
     removeError: "تعذّرت إزالة التفسير المحفوظ. حاول مرة أخرى.",
@@ -55,6 +61,8 @@ const copy = {
     navigationError: "تعذّر فتح الآية. حاول مرة أخرى.",
     arabic: "التفسير بالعربية",
     source: "المصدر والإصدار",
+    sourceShort: "المصدر",
+    offlineShort: "الحفظ دون اتصال",
     version: "الإصدار {version}",
     footnotes: "الحواشي",
     terms: "المصدر وشروط إعادة النشر",

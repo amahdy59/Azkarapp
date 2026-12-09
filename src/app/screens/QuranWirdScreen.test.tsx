@@ -8,8 +8,12 @@ import { currentSaturdayWeekKeys } from "./quranWirdWeek";
 
 async function chooseField(label: string, option: string) {
   const user = userEvent.setup();
-  await user.click(screen.getByRole("combobox", { name: label, exact: true }));
-  await user.click(screen.getByRole("option", { name: option, exact: true }));
+  await user.click(
+    within(screen.getByRole("radiogroup", { name: label, exact: true })).getByRole("radio", {
+      name: option,
+      exact: true,
+    }),
+  );
 }
 
 function renderScreen() {
@@ -62,10 +66,14 @@ describe("QuranWirdScreen", () => {
 
   it("offers a draft mode for plan changes", async () => {
     const props = renderScreen();
-    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    const edit = screen.getByRole("button", { name: "Edit" });
+    expect(edit).toHaveAttribute("data-variant", "outline");
+    expect(edit.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    fireEvent.click(edit);
     expect(screen.getByRole("spinbutton", { name: "Pages per day" })).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Reading plan" })).toHaveTextContent("Pages per day");
-    expect(screen.getAllByRole("combobox")).toHaveLength(1);
+    expect(screen.getByRole("radio", { name: "Pages per day" })).toBeChecked();
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
 
     await chooseField("Reading plan", "Finish on a schedule");
     await chooseField("Completion schedule", "End of this Gregorian month");
@@ -85,7 +93,7 @@ describe("QuranWirdScreen", () => {
     const props = renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
     await chooseField("Reading plan", "Read freely");
-    fireEvent.click(screen.getByRole("button", { name: "Save plan" }));
+    fireEvent.click(screen.getByRole("button", { name: "Read freely" }));
 
     expect(props.onPlanChange).toHaveBeenCalledWith(expect.objectContaining({ kind: "free", dailyPages: 0 }));
 
@@ -187,11 +195,11 @@ describe("QuranWirdScreen", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "تعديل" }));
-    const readingPlan = screen.getByRole("combobox", { name: "خطة القراءة" });
+    const readingPlan = screen.getByRole("radiogroup", { name: "خطة القراءة" });
     expect(readingPlan.closest("[dir]")).toHaveAttribute("dir", "rtl");
     expect(readingPlan).toHaveTextContent("صفحات كل يوم");
     await chooseField("خطة القراءة", "الإتمام في موعد");
-    expect(screen.getByRole("combobox", { name: "موعد الإتمام" })).toHaveTextContent("نهاية الشهر الهجري الحالي");
+    expect(screen.getByRole("radio", { name: "نهاية الشهر الهجري الحالي" })).toBeChecked();
   });
 
   it("configures a repeating wird plan for juz, surah, or custom page range", async () => {
@@ -390,16 +398,16 @@ describe("QuranWirdScreen", () => {
     };
     render(<QuranWirdScreen {...props} plan={plan} />);
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    expect(screen.getByRole("combobox", { name: "Reading plan" })).toHaveTextContent(mode);
-    if (schedule) expect(screen.getByRole("combobox", { name: "Completion schedule" })).toHaveTextContent(schedule);
-    fireEvent.click(screen.getByRole("button", { name: "Save plan" }));
+    expect(screen.getByRole("radio", { name: mode, exact: true })).toBeChecked();
+    if (schedule) expect(screen.getByRole("radio", { name: schedule, exact: true })).toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: kind === "free" ? "Read freely" : "Save plan" }));
     expect(props.onPlanChange).toHaveBeenCalledWith(expect.objectContaining(plan));
   });
 
   it("keeps choices draft-only, cancels edits and hides irrelevant fields", async () => {
     const props = renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    const plan = screen.getByRole("combobox", { name: "Reading plan" });
+    const plan = screen.getByRole("radiogroup", { name: "Reading plan" });
     expect(plan).toHaveAccessibleDescription("Choose a fixed number of pages for each day.");
     await chooseField("Reading plan", "Finish on a schedule");
     await chooseField("Completion schedule", "Custom duration");
@@ -407,13 +415,13 @@ describe("QuranWirdScreen", () => {
     expect(screen.getByTestId("wird-plan-summary")).toHaveTextContent("Estimated completion");
     await chooseField("Reading plan", "Read freely");
     expect(screen.queryByRole("spinbutton")).not.toBeInTheDocument();
-    expect(screen.queryByRole("combobox", { name: "Completion schedule" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("radiogroup", { name: "Completion schedule" })).not.toBeInTheDocument();
     expect(props.onPlanChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     expect(props.onPlanChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    expect(screen.getByRole("combobox", { name: "Reading plan" })).toHaveTextContent("Pages per day");
+    expect(screen.getByRole("radio", { name: "Pages per day" })).toBeChecked();
     expect(screen.getByLabelText("Pages per day")).toHaveValue(4);
   });
 
@@ -448,16 +456,17 @@ describe("QuranWirdScreen", () => {
     expect(screen.getByTestId("wird-plan-summary")).toHaveTextContent("Around 604 pages/day");
   });
 
-  it("dismisses the plan menu with Escape and returns keyboard focus", async () => {
+  it("navigates visible choices by keyboard and dismisses to Edit without saving", async () => {
     renderScreen();
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
     const user = userEvent.setup();
-    const plan = screen.getByRole("combobox", { name: "Reading plan" });
-    await user.click(plan);
-    expect(screen.getAllByRole("option")).toHaveLength(4);
+    const daily = screen.getByRole("radio", { name: "Pages per day" });
+    await user.click(daily);
+    await user.keyboard("{Home}");
+    expect(screen.getByRole("radio", { name: "Read freely" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Read freely" })).toHaveFocus();
     await user.keyboard("{Escape}");
-    expect(plan).toHaveFocus();
-    expect(plan).toHaveTextContent("Pages per day");
-    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Edit" })).toHaveFocus();
+    expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
   });
 });

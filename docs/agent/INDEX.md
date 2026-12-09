@@ -1,3 +1,203 @@
+## Reduced Mushaf zoom tools and quieter background — 9 December 2026
+
+The owner approves a reduced enlarged-reading rail/popup, palette-only options that retain zoom, and softer local paper texture. [Bounded phase](phases/MUSHAF_ZOOM_TOOLBAR_BACKGROUND_2026_12_09.md). Preserve both reader hosts and independent pending work.
+
+## Direct Mushaf access and reading progress — 9 December 2026
+
+Open the canonical reader directly from navigation/Home/Alt+2 and resume the saved page. The existing protected toolbar dialog now presents daily/weekly/plan progress before explicit draft editing, with secondary manual recording and last-event undo. [Bounded phase](phases/MUSHAF_DIRECT_ACCESS_2026_12_09.md) and [verification report](reports/MUSHAF_DIRECT_ACCESS_2026_12_09_REPORT.md). Preserve independent pending work and existing state/source/offline owners.
+
+## Enlarged Mushaf control recovery — 9 December 2026
+
+The owner requests reachable return/fullscreen and toolbar controls with a balanced enlarged layout. [Bounded phase](phases/MUSHAF_ENLARGED_CONTROLS_2026_12_09.md) and [verification report](reports/MUSHAF_ENLARGED_CONTROLS_2026_12_09_REPORT.md) cover persistent return, fullscreen, playback, size and protected tools across both reader hosts. Source/state owners and independent checkout work are preserved.
+
+## Home location and prayer disclosure — 9 December 2026
+
+[Bounded phase](phases/HOME_LOCATION_DISCLOSURE_2026_12_09.md): remove the misleading location chevron, center the inline Qiblah dial, show a small centered phone city caption and separate the bare timetable chevron from symmetric summary cells. [Verification report](reports/HOME_LOCATION_DISCLOSURE_2026_12_09_REPORT.md). Preserve independent pending work and source/state owners.
+
+## Mushaf toolbar finish — 9 December 2026
+
+Consistent selected dots/surfaces, trailing padding, end-of-rail daily radial, keyboard help in both modes and reversible ayah selection. See [the bounded phase](phases/MUSHAF_TOOLBAR_FINISH_2026_12_09.md) and its verification report. Preserve independent work and source/state owners.
+
+## Balanced mobile and tablet Mushaf headers — 9 December 2026
+
+The owner requests matching progress emphasis on mobile and adjacent surah/ayah context beside the tablet Tafsir resource selector. [Bounded phase](phases/MUSHAF_HEADER_SYMMETRY_2026_12_09.md) and [verification report](reports/MUSHAF_HEADER_SYMMETRY_2026_12_09_REPORT.md). Preserve the fixed study header, source/state owners and independent checkout work.
+
+## Single-row phone Mushaf header — 9 December 2026
+
+The owner requests surah-only mobile headers and better use of horizontal space. The [bounded phase](phases/MUSHAF_PHONE_SINGLE_ROW_2026_12_09.md) removes phone juz metadata, sizes corner groups to their actions and retains the daily count beside the surah. See the [report](reports/MUSHAF_PHONE_SINGLE_ROW_2026_12_09_REPORT.md) for focused browser evidence and exact gate limitations.
+
+## Neutral Mushaf tools — 9 December 2026
+
+The owner requests neutral toolbar buttons, one-word study captions and smaller utility controls separated by 32px. [Bounded phase](phases/MUSHAF_NEUTRAL_TOOLBAR_2026_12_09.md), [verification report](reports/MUSHAF_NEUTRAL_TOOLBAR_2026_12_09_REPORT.md) and [actual screenshots](evidence/mushaf-neutral-toolbar-2026-12-09/README.md). All 36 selected browser checks pass across three engines; whole-checkout quality/bundle release blockers remain. Existing dock/float/collapse behavior, accessible targets and source/state owners are preserved.
+
+## Compact mobile/tablet Mushaf progress — 9 December 2026
+
+The owner requests more vertical room for Arabic Mushaf text. The [bounded phase](phases/MUSHAF_MOBILE_PROGRESS_SPACE_2026_12_09.md) joins the daily count and thin track to the existing location group, retaining accessible plan access and enlarged-text recovery. See the [verification report](reports/MUSHAF_MOBILE_PROGRESS_SPACE_2026_12_09_REPORT.md).
+
+## Unified Mushaf sharing — 9 December 2026
+
+The selected-ayah footer combines sharing, copying, bookmark and details in one protected Share dropdown. [Bounded phase](phases/MUSHAF_UNIFIED_SHARE_2026_12_09.md). Existing fixed chrome and canonical source/state owners are preserved.
+
+## Compact Mushaf tools — 9 December 2026
+
+The owner requests a slimmer toolbar and permits the existing small icon rail as the tablet/short-window default. The [bounded plan](phases/MUSHAF_COMPACT_TOOLBAR_2026_12_09.md) reduces control spacing/icons while retaining 44px targets, independent docking and explicit expansion. Focused verification and whole-checkout limits are recorded in the phase report.
+
+## Fixed Mushaf header and consolidated menu — local 9 December 2026
+
+The owner prohibits expanding headers/footers or pushing reading content down, requests grouped ayah actions and removes the visible Study options heading. See the [bounded follow-up](phases/MUSHAF_FIXED_HEADER_LOCAL_2026_12_09.md) and [verification report](reports/MUSHAF_FIXED_HEADER_LOCAL_2026_12_09_REPORT.md). Implementation, focused units and Chromium/Firefox layout checks pass; WebKit interaction timing and the whole-checkout release gate remain incomplete. Preserve source/state owners and independent checkout work.
+
+## Translation ayah badge — local 9 December 2026
+
+Translation selection references reuse the Arabic Tafsir circular badge, localized ayah-only digits and full canonical accessible names. [Scope](phases/MUSHAF_TRANSLATION_AYAH_BADGE_LOCAL_2026_12_09.md) and [verification report](reports/MUSHAF_TRANSLATION_AYAH_BADGE_LOCAL_2026_12_09_REPORT.md). Existing source/state owners and local publication hold remain.
+
+## Stable Mushaf geometry and compact study — local 9 December 2026
+
+The owner requests fixed translation placement, centered reading across toolbar states, consistent pills, rounded docked tools with outlined actions, and compact study actions through long press. See the [bounded phase](phases/MUSHAF_DESKTOP_STABILITY_LOCAL_2026_12_09.md) and [verification report](reports/MUSHAF_DESKTOP_STABILITY_LOCAL_2026_12_09_REPORT.md). Whole-checkout release blockers remain explicit.
+
+## Mushaf zoom header polish — local 8 December 2026
+
+The final zoom review found Page view clipped at 320px/200% interface text. [The bounded phase](phases/MUSHAF_ZOOM_HEADER_POLISH_LOCAL_2026_12_08.md) reflows the header without changing scripture or printed-page fitting; [the report](reports/MUSHAF_ZOOM_HEADER_POLISH_LOCAL_2026_12_08_REPORT.md) records three-engine captures, navigation checks and remaining release limits. Work remains local under the existing publication hold.
+
+## Site motion review — local 8 December 2026
+
+A route-family and interaction audit found one transient reading-legibility defect in the Quran word gloss. The [scoped phase](phases/SITE_MOTION_REVIEW_LOCAL_2026_12_08.md) and [report](reports/SITE_MOTION_REVIEW_LOCAL_2026_12_08_REPORT.md) record the opaque arrival correction, browser evidence, exact checks and checkout-wide release limits. Existing local publication holds remain.
+
+## Mushaf header-border progress — local 8 December 2026
+
+The owner requests daily progress integrated into the header’s lower stroke, clear of the controls. [The bounded phase](phases/MUSHAF_HEADER_PROGRESS_LOCAL_2026_12_08.md) uses source-width desktop progress, inset mobile progress and an inlaid count, preserving the existing recording/state/source owners and local publication hold. Verification is recorded in [the report](reports/MUSHAF_HEADER_PROGRESS_LOCAL_2026_12_08_REPORT.md).
+
+## Page-wide Tafsir — local 8 December 2026
+
+The main resource opens complete current-page commentary first, retaining ordered entries during selection and single-ayah scope in contextual details. The [bounded phase](phases/MUSHAF_PAGE_TAFSIR_LOCAL_2026_12_08.md) preserves reviewed source/state/offline/audio owners, independent pending work and the local publication hold.
+
+## Selected-theme dropdowns — local 8 December 2026
+
+The owner requests matching dropdown colors to the selected theme. [The bounded phase](phases/DROPDOWN_READING_THEME_LOCAL_2026_12_08.md) repairs Glass/local-palette precedence through shared protected-surface CSS, retaining accessibility fallbacks and independent pending work. Focused verification is in progress. The existing local publication hold remains.
+
+## Worship review follow-up — approved local 8 December 2026
+
+The owner approves all latest recommendations. [The bounded phase](phases/WORSHIP_REVIEW_FOLLOWUP_LOCAL_2026_12_08.md) covers pending-audio cancellation, exact owned-plan resume, basic closing focus, current-step reveal, direct lesson saving and quieter image mattes. Preserve the 68rem frame, current spacing, all source/state/offline owners and local publication hold. Exact validation and screenshots are recorded in [the report](reports/WORSHIP_REVIEW_FOLLOWUP_LOCAL_2026_12_08_REPORT.md).
+
+## Polished Mushaf study controls — approved local 8 December 2026
+
+The owner approves the matching-capsule concept and concise supporting details. [The bounded phase](phases/MUSHAF_STUDY_CONTROLS_ENDMATTER_LOCAL_2026_12_08.md) separates resource selection from reading options and places source/offline rows after ayah navigation. Preserve original text, download/state owners, mobile protection, independent work and the local publication hold.
+
+## Miniature Home compass - local 8 December 2026
+
+The owner-approved mobile dial uses restrained ticks, a two-tone rotating needle and target emblem for finite live guidance, an alignment check and non-directional symbols for permission, waiting, calibration/stale, paused, missing-location and unavailable states. The top triangle means phone-forward, not north. Existing sensor correction, consent, accuracy/dwell and visibility cleanup remain authoritative. No ambient loop or new dependency. See [phase](phases/HOME_MINI_COMPASS_LOCAL_2026_12_08.md). Physical handset acceptance remains separate from simulated browser evidence.
+
+## Wudu and salat final touches — approved local 8 December 2026
+
+The owner approves finishing the compact worship phase. Fixed mobile arrow slots, two-line enlarged captions, circle-only desktop hover and bounded step-picker wrapping address the remaining interaction issues. See [the final report](reports/WORSHIP_FINAL_TOUCHES_LOCAL_2026_12_08_REPORT.md) and [phase continuation](phases/WORSHIP_COMPACT_POLISH_LOCAL_2026_12_07.md). Existing local publication hold applies.
+
+## Integrated Mushaf study header — approved local 7 December 2026
+
+The owner approves the continuous-canvas concept and implementation. [The bounded phase](phases/MUSHAF_INTEGRATED_STUDY_HEADER_LOCAL_2026_12_07.md) integrates desktop study chrome into the main header, aligns it to its fitted pane and removes the study enclosure. Preserve the mobile protected sheet, existing owners, independent work and local publication hold. [Implementation report](reports/MUSHAF_INTEGRATED_STUDY_HEADER_LOCAL_2026_12_07_REPORT.md) and [actual screenshots](evidence/mushaf-integrated-study-header-2026-12-08/README.md) record focused verification and remaining checkout-wide release blockers.
+
+## Compact mobile prayer bar — approved local 7 December 2026
+
+The owner approves implementation of the compact mobile depiction, then removes visible Qiblah copy/location chevron and requests consistent alignment. [The bounded phase](phases/HOME_MOBILE_PRAYER_BAR_LOCAL_2026_12_07.md) supersedes earlier phone-only summary/location clauses, retaining countdown-first RTL order, icon-only safe compass, city-only caption/full accessible name, timing disclosure and enlarged-text recovery. Preserve tablet/desktop, all prayer tiles, independent pending work and the local publication hold.
+
+## Translation and Tafsir reading polish — approved local 7 December 2026
+
+The owner approves the second review and narrower English reference column. [Phase](phases/MUSHAF_STUDY_POLISH_LOCAL_2026_12_07.md) records typography, keyboard order, source hierarchy, selected sharing and inventory performance changes. Preserve independent pending work and the existing local publication hold.
+
+## Worship compact polish — approved local 7 December 2026
+
+The owner approves the five follow-up recommendations and generated boards, then requests closer/higher navigation and a narrower canvas. The [bounded follow-up](phases/WORSHIP_COMPACT_POLISH_LOCAL_2026_12_07.md) sets a 68rem frame, stationary arrow centres at 40% height, aligned header/reading edges, an attached image toolbar, explicit lesson-boundary captions, consolidated reminder chrome and a mobile step sheet shared with basic guides. Existing local publication hold applies. This supersedes the earlier 72rem/midpoint frame geometry.
+
+## Direct Ayah selection and integrated sharing — approved local 7 December 2026
+
+The owner approves implementation of direct text selection, sharing in Quran-only and study modes, and the revised sans-serif study design. Subsequent screenshots require one original footer, unchanged header/footer heights and still tighter consistent English spacing. [The bounded phase](phases/MUSHAF_SELECTION_SHARING_LOCAL_2026_12_07.md) preserves original scripture, navigation, offline/source/state/audio owners and independent pending work. [Report](reports/MUSHAF_SELECTION_SHARING_LOCAL_2026_12_07_REPORT.md) records exact checks and remaining limitations; no commit, push or deployment.
+
+## Mushaf toolbar and reading options — approved local 7 December 2026
+
+The owner approves one dedicated Tafsir/translation toolbar entry while preserving المعاني, the current resource panels and the existing resource switch. [The bounded phase](phases/MUSHAF_TOOLBAR_OPTIONS_LOCAL_2026_12_07.md) combines More/settings into View / Appearance / Help, removes the slider/Advanced disclosure and replaces page-centre hiding with explicit hide/show. Current work covers toolbar/menu access, anchored opaque desktop presentation, phone playback/reflow and focused two-host regressions; content/persistence/source/panel presentation remain outside scope. Implementation and actual evidence are recorded in [the phase report](reports/MUSHAF_TOOLBAR_OPTIONS_LOCAL_2026_12_07_REPORT.md), including passing focused checks and remaining whole-checkout failures. Owner-approved continuation adds Lucide toolbar styling, stable Options height, small selected dots, local-palette single tooltips and a header-only resource refinement. Preserve all independent work and the no-commit/no-push/no-deployment hold.
+
+## Shared worship frame and keyboard — approved local 7 December 2026
+
+The owner accepts the journey recommendations, fixed-arrow concepts and responsive positioning, adds keyboard navigation and authorizes implementation. This supersedes the review checkpoint below for the [bounded shared-frame phase](phases/WORSHIP_SHARED_FRAME_LOCAL_2026_12_07.md). Comprehensive and basic wudu/salah reuse one frame, scoped step keys and shared image controls. Preserve reviewed sources, state/offline/audio boundaries, independent work and the local publication hold. Validation and actual screenshots are recorded in [the implementation report](reports/WORSHIP_SHARED_FRAME_LOCAL_2026_12_07_REPORT.md).
+
+## Worship whole-journey layout review — 7 December 2026
+
+The owner supplies first/final-step screenshots, rejects remaining unused space and changing layout, and requests full suggestions with appropriate cascade to similar modules. [The review](reports/WORSHIP_LAYOUT_JOURNEY_REVIEW_2026_12_07.md) separates verified code causes from proposed structural changes. Its planning checkpoint is subsequently lifted by the approval above. Earlier targeted test passes do not represent owner visual acceptance. Existing source/state/offline/persistence and publication holds remain.
+
+## Grouped quick destinations — approved local 7 December 2026
+
+The owner approves the generated desktop/mobile 17-destination concept and stable-height correction. The [bounded phase](phases/MUSHAF_QUICK_DESTINATIONS_LOCAL_2026_12_07.md) adds continuation, nine page landmarks, up to six customizable named shortcuts, staged preview/Save/Cancel, existing-state persistence and canonical Surah/Ayah lookup. It supersedes the previous content-sized per-tab height. Preserve independent pending work, every content/state/theme boundary and local publication hold. Selected validation passes: 30 browser cases across three engines, 216 focused units and the final 53-test index rerun. See [the report](reports/MUSHAF_QUICK_DESTINATIONS_LOCAL_2026_12_07_REPORT.md) and [actual application evidence](evidence/mushaf-quick-destinations-2026-12-07/README.md) for results and whole-checkout limitations.
+
+## Aligned Home header — approved local 7 December 2026
+
+The owner selects Option A: equal-height location and timing cards in one row from 600px, preserved phone layout and enlarged-text recovery. See [the bounded phase](phases/HOME_ALIGNED_LOCATION_LOCAL_2026_12_07.md) and [implementation report](reports/HOME_ALIGNED_LOCATION_LOCAL_2026_12_07_REPORT.md). Preserve independent work and the local publication hold. No commit, push or deployment.
+
+## Mushaf index color consistency — approved local 7 December 2026
+
+The owner requests existing design-system colors and a substantially smaller desktop modal with all 30 Juz easily visible. The final content-sized 62rem dialog uses natural-height 6×5 choices beside four-quarter Hizb rows, preserving 44px targets, mobile recovery and full source phrases. Palette ownership remains explicit across phone/portal, with quiet secondary states and accessibility precedence. 36 selected browser checks and 141 focused units pass. See [the report](reports/MUSHAF_INDEX_THEME_LOCAL_2026_12_07_REPORT.md) and [actual evidence](evidence/mushaf-index-theme-2026-12-07/README.md) for exact scope and whole-checkout limitations. No commit, push or deployment.
+
+## Wudu and salah UX refinement — local 7 December 2026
+
+The owner approves the [targeted review](reports/WUDU_SALAH_UX_REVIEW_2026_12_07.md) and requests all recommendations, correction of unintended scrolling and a visual concept. [The bounded phase](phases/WUDU_SALAH_UX_REFINEMENT_LOCAL_2026_12_07.md) covers readable titles, action-first phone composition, one image-choice family, clear positional progress, compact always-visible recitations and secondary actions. Follow-up rejects recitation accordions and a separate padded step-count band. Preserve all content/state/offline owners, independent pending work and local publication holds. The [implementation report](reports/WUDU_SALAH_UX_REFINEMENT_LOCAL_2026_12_07_REPORT.md) and [actual gallery](evidence/wudu-salah-ux-2026-12-07/README.md) record 112 focused unit tests, 48 passing three-engine browser cases and three additional 200% checks, with explicit shared-checkout quality/source-release blockers. No commit, push or deployment.
+
+## Responsive Mushaf index — approved local 6 December 2026
+
+The owner approves the reviewed index direction with particular care for mobile. [The bounded phase](phases/MUSHAF_INDEX_RESPONSIVE_LOCAL_2026_12_06.md) preserves existing overlay/reader ownership while adding dense responsive Surahs, independent Juz preview, full quarter labels and strict localized page input. [The report](reports/MUSHAF_INDEX_RESPONSIVE_LOCAL_2026_12_06_REPORT.md) and [actual screenshots](evidence/mushaf-index-2026-12-06/README.md) record 89 focused tests and 29 distinct passing browser cases, plus explicit complete-checkout gate limitations. Preserve all independent pending work and publication holds; no commit, push or deployment.
+
+## Current Mushaf direction and keyboard correction — local 6 December 2026
+
+The owner confirms left arrow = Next and right arrow = Previous, with matching keyboard arrows and localized tooltips across both hosts/languages and enlarged reading. [The local phase](phases/MUSHAF_DIRECTION_KEYBOARD_LOCAL_2026_12_06.md) and [verification report](reports/MUSHAF_DIRECTION_KEYBOARD_LOCAL_2026_12_06_REPORT.md) supersedes earlier same-day direction rules only. Preserve native zoom scrolling and independent changes. No commit, push or deployment.
+
+## Approved page-aligned Mushaf header — local 6 December 2026
+
+The owner approves right-page surah / left-page juz alignment within the top header for spreads, and one joined centered selector group over a single page. MushafPageViewer projects actual rendered source-page centers into header geometry through its existing ResizeObserver boundary, including rail-state, font and page changes. Native selector identity, index callbacks and focus remain stable; edge-action collisions recover a second header row. This supersedes whole-header location centering for ordinary Mushaf only. Audio, source text, page fitting, persistence and navigation retain their existing owners. [Scoped phase](phases/MUSHAF_PAGE_ALIGNED_HEADER_LOCAL_2026_12_06.md). No commit, push or deployment.
+
+## Mushaf sidebar correction — local 6 December 2026
+
+The owner accepts final utility polish: panel/window Float glyph, neutral Collapse/Dock styling and keyboard/pointer tooltips. [The bounded follow-up report](reports/MUSHAF_UTILITY_POLISH_LOCAL_2026_12_06_REPORT.md) records tests and actual screenshots. The newer direction/keyboard decision remains authoritative. No commit, push or deployment.
+
+The owner approves Reading settings in the sidebar instead of the header, persistent collapsed access, distinct Dock/Float icons and generous docked end padding. See [the scoped correction](phases/MUSHAF_EDGE_CHROME_LOCAL_2026_12_06.md) and [sidebar report](reports/MUSHAF_SIDEBAR_SETTINGS_LOCAL_2026_12_06_REPORT.md). Keep all changes local without committing, pushing or deploying.
+
+## Current zoomed Mushaf correction — local 6 December 2026
+
+The owner replaces inline text portions with one scrollable current page and requests retaining surah/juz/page context. See [the updated controlled phase](phases/MUSHAF_EDGE_CHROME_LOCAL_2026_12_06.md). Preserve independent work and the no-push hold.
+
+## Mushaf toolbar, navigation and floating canvas — local 6 December 2026
+
+The owner requests uniform main tool widths, physical left Previous/right Next in both languages and canvas use matching floating/docked state. [The bounded phase](phases/MUSHAF_TOOLBAR_NAVIGATION_LOCAL_2026_12_06.md) preserves source order, the fifteen-line fitter and offline/state owners while correcting callbacks/fallbacks and live rail clearance. The preceding header-symmetry change remains part of local verification; no commit, push or deployment.
+
+## Audio header true centering — local 6 December 2026
+
+The owner approves the top-row phone concept: fit complete surah/reciter names beside the edge actions while centering on the full canvas; retain lower centered recovery for long/enlarged content. The [same bounded phase](phases/AUDIO_HEADER_SYMMETRY_LOCAL_2026_12_06.md) now measures actual font/action widths rather than imposing a fixed phone breakpoint. Local verification and actual-app evidence are in progress; no commit or push.
+
+The owner's follow-up also covers Mushaf surah/juz group and label centering in both reader hosts; preserve the no-push hold.
+
+The owner requests fixed symmetry of surah/track and reciter names independently of either side's buttons, globally across audio headers. [The scoped phase](phases/AUDIO_HEADER_SYMMETRY_LOCAL_2026_12_06.md) removes canonical-Quran grid overrides and reuses the shared equal-side/full-width recovery layouts. Preserve independent pending work and the no-push hold.
+
+## Approved polished share-card family — local 2026-12-06
+
+The owner-approved table/footer follow-up is recorded in [its local report](reports/SHARING_TABLE_FOOTER_LOCAL_2026_12_06_REPORT.md) and [actual-app evidence](evidence/sharing-table-2026-12-06/README.md): measured compact footer spacing, existing symbol with the subsequently approved Arabic app name beneath it, source-preserving glossary tables and continuous title clearance. All 275 focused tests and 14 refreshed Chromium/Firefox cases pass. Earlier 15 cross-engine cases passed before the name follow-up; current WebKit interaction/capture timeouts, complete-checkout typing/budget/quality limitations and compressed paired-QR decoding limits are explicit in the report. No commit, push or deployment.
+
+The owner approves Classic Emerald, Ivory Editorial and Signature Emerald concepts and requests implementation with measured spacing/alignment. [The scoped phase](phases/SHARING_POLISHED_CONCEPTS_LOCAL_2026_12_06.md) adds independent frame choices through the existing sharing pipeline, native responsive gold ornament, measured plaques and a compact mirrored footer. Preserve reviewed text/fonts, all palettes/formats, offline exports and app/passage QR identities. Implementation and evidence verification are in progress; no commit, push or deployment.
+
+## Sharing UX consolidation, composition & proportional horizon — local 2026-12-06
+
+Implemented the approved sharing UX, export-pipeline, and card-composition recommendations locally (`AGENTS.md` / owner follow-up restoring natural `1:1` mosque & sun horizon proportions and keeping Quick Share previews visible after Customize). See [the local sharing report](reports/SHARING_UX_COMPOSITION_LOCAL_2026_12_06_REPORT.md) and updated contracts in [the design system](../DESIGN_SYSTEM.md), [architecture](../ARCHITECTURE.md), and [quality checklist](../QUALITY_CHECKLIST.md). No commit, push, or deployment.
+
+## Immersive book reader — approved local 6 December 2026
+
+The owner approves the reader concepts, organized working index and existing/book-specific settings, with actual-app evidence after each milestone. [The controlled phase](phases/IMMERSIVE_BOOK_READER_LOCAL_2026_12_06.md) supersedes the old permanent book sidebar only. Preserve independent work and publication holds.
+
+## Masbaha circles and global scroll review — local 2026-12-05
+
+The owner requests symmetrical spherical beads that show progress, a global unnecessary-scrollbar audit, local testing and actual screenshots, and reiterates no push. [The bounded phase](phases/MASBAHA_SCROLL_POLISH_LOCAL_2026_12_05.md) preserves content, normalized counts, shared native scroll recovery and independent pending work. This follow-up remains local and supersedes earlier publication authority for its scope.
+
+## Home wird icon progress and quiet meaning — local 2026-12-05
+
+The owner selects concept C, requires at least 4px below each ring, then requests a Settings choice between the ring and horizontal line. The 6 December corrections give the ring a minimum 48px diameter, 20px centered icon, measured padding, stronger active/background contrast and restrained static depth with accessible flat alternatives. [The bounded phase](phases/HOME_WIRD_RINGS_LOCAL_2026_12_05.md), [local report](reports/HOME_WIRD_RINGS_LOCAL_2026_12_05_REPORT.md) and [actual-app gallery](evidence/home-wird-progress-2026-12-05/README.md) retain screen-owned progress, device-only Appearance and quiet meaning/source disclosure. Preserve concurrent work; no commit, push or deployment for this follow-up.
+
+## Current tooling phase: testing and deployment optimization — 2026-12-05
+
+The owner requests implementing a substantial upgrade based on current GitHub failures. [The scoped plan](phases/TEST_PIPELINE_OPTIMIZATION_2026_12_05.md) preserves the complete release inventory and all existing assertions, hooks, coverage, content and bundle limits. [The phase report](reports/TEST_PIPELINE_OPTIMIZATION_2026_12_05_REPORT.md) records measurements, validation and exact-commit publication evidence. Prior product release and Cloudflare deferral decisions remain authoritative for their own boundaries.
+
 ## Owner-authorized Masbaha completion and all-worktree release — 2026-12-05
 
 The owner's latest instruction defers Cloudflare after its invalid deployment credential is diagnosed. Finish all pushes, exact-main Quality/Security and GitHub Pages deployment/production checks; report Cloudflare as deferred. See the latest [decision](DECISION_LOG.md) and coordinated phase acceptance.
@@ -79,6 +279,10 @@ The owner is implementing additional changes and explicitly defers publication. 
 ## Latest book and worship review
 
 [Applied recommendations phase report](reports/BOOKS_WORSHIP_RECOMMENDATIONS_2026_12_04_REPORT.md) records the implemented source, native UX, publication and accessibility repairs, with independent acceptance limits and the isolated release boundary retained.
+
+## Local Qiblah Home & Full Guidance — 2026-12-06
+
+[The local Qiblah phase](phases/QIBLAH_HOME_AND_FULL_GUIDANCE_2026_12_06.md) and [verification report](reports/QIBLAH_HOME_AND_FULL_GUIDANCE_2026_12_06_REPORT.md) record the compact interactive Home Qiblah control beside the location row, relocated lower shortcut, dial glare/directional-arc/schematic refinements, simulated browser screenshots, and pending manual handset/AT verification. Keep all changes local without committing, pushing, or modifying `public/release-notes.json`.
 
 [Implementation dispositions](../learning/BOOKS_WORSHIP_IMPROVEMENTS_2026_12_04.md) and the [approved implementation scope](phases/BOOKS_WORSHIP_RECOMMENDATIONS_2026_12_04.md) track the owner's follow-up request to apply the recommendations. Source and independent acceptance boundaries remain explicit.
 
@@ -384,3 +588,81 @@ Owner decisions and approved contracts retain precedence. Historical “active/c
 ## App review reliability checkpoint — 2026-12-03
 
 [The reliability phase](phases/APP_REVIEW_RELIABILITY_2026_12_03.md) and [implementation report](reports/APP_REVIEW_RELIABILITY_2026_12_03_REPORT.md) cover account-bound queued uploads, local-tab reconciliation, migration consent, full-English Umrah routing and enlarged theme controls. The five fixes remain local while release scope and the independent book-layout/evidence work are resolved. Existing content/media and visual-review gates remain authoritative.
+
+## Current Quran viewport refinement — 2026-12-05
+
+The owner's five screenshots and subsequent clutter-removal request authorize [this focused phase](phases/QURAN_VIEWPORT_REFINEMENT_2026_12_05.md): intrinsic glosses, compact rail/settings, fitted enlarged reading, page-bounded listening and no visible time/page row above the seek control. Preserve independent tooling, Masbaha, Home, audio-label and sharing work. Fresh actual screenshots and targeted/full verification are in progress; no completed release is claimed by this pointer.
+
+## Approved Mushaf edge chrome — local 6 December 2026
+
+The owner selects applying the reviewed desktop concept with current button dimensions and original Mushaf text/layout. [The scoped phase](phases/MUSHAF_EDGE_CHROME_LOCAL_2026_12_06.md) includes edge-aligned chrome, canvas Previous/Next, floating/docked/collapsible tools with persistent Play/Pause, header Mushaf settings and individual page jumps. The owner rejects global settings navigation and redundant header search; index search remains. The separate compact listening mockup gate and local publication hold remain unchanged.
+
+## Compact prayer status — approved local 7 December 2026
+
+The owner approves the compact strip, relevant prayer icons, a progress bar above the card and phone/tablet-only Qiblah. [The bounded phase](phases/HOME_COMPACT_PRAYER_STATUS_LOCAL_2026_12_07.md) preserves minute-clock calculations, compass safety, explicit disclosure, tracking and independent pending work. Local validation and actual responsive evidence are in progress; no commit, push or deployment.
+
+The subsequent phone correction removes only the top status prayer graphic below 600px. [The local report](reports/HOME_COMPACT_PRAYER_STATUS_LOCAL_2026_12_07_REPORT.md) and [actual screenshots](evidence/compact-prayer-status-2026-12-07/README.md) record compact ordinary geometry, stacked enlarged-text recovery and separate whole-checkout release blockers. Publication remains held.
+
+## Approved worship typography and recitation follow-up — local 7 December 2026
+
+The owner approves the reviewed plan and both visual boards and requests implementation with smaller desktop text across salah and wudu. A subsequent screenshot asks for more side padding, a polished compact recitation surface and a relevant icon. The later alignment correction bounds short panels to their content, aligns heading/text and places Listen beside the recitation without a growing spacer. The next owner correction expands this to shared course font families, consistent heading/supporting roles and reading-edge alignment across instructions, image support and resource tools. The existing bounded phase covers these requests, preserving visible recitations, pane-local step/focus recovery, all source/state/offline owners and the local publication hold. See [the focused report](reports/WORSHIP_DESKTOP_TYPOGRAPHY_LOCAL_2026_12_07_REPORT.md) for exact checks and actual evidence.
+
+## Connected Translation and Tafsir reading — approved local 7 December 2026
+
+The owner explicitly preserves current reader controls and approves the generated study previews, then requests implementation. [The bounded phase](phases/MUSHAF_CONNECTED_STUDY_LOCAL_2026_12_07.md) connects one responsive study panel to canonical Ayah selection and existing source/offline owners in both readers. [The phase report](reports/MUSHAF_CONNECTED_STUDY_LOCAL_2026_12_07_REPORT.md) and [actual-app gallery](evidence/mushaf-connected-study-2026-12-07/README.md) distinguish verified study behavior from whole-checkout release blockers and human device/assistive-technology acceptance. Preserve independent work and the no-commit/no-push/no-deployment hold.
+
+## Compact Home sharing — approved local 7 December 2026
+
+The owner approves the second visual concept and requests implementation without pushing. [The bounded phase](phases/HOME_SHARING_COMPACT_LOCAL_2026_12_07.md) replaces the oversized single-button invitation with a compact passive panel, independent Share/Copy link actions, temporary copy confirmation and manual-link recovery. Preserve existing Home material, protected sharing sheet, bundled QR and independent pending work. The [phase report](reports/HOME_SHARING_COMPACT_LOCAL_2026_12_07_REPORT.md) and [actual gallery](evidence/home-sharing-compact-2026-12-07/README.md) record 39 passing focused units and 33 passing final reflow/interaction cases across three engines, plus the broader 114-pass sweep and explicit shared-checkout release blockers. No commit, push or deployment.
+
+## Mushaf study footer alignment — approved local 7 December 2026
+
+The owner approves the Arabic-page-centered folio and adds physical bottom-left navigation help aligned with reading content. Shared geometry and existing controls handle both hosts/locales and rail reflow. [Scope](phases/MUSHAF_STUDY_FOOTER_ALIGNMENT_LOCAL_2026_12_07.md), [report](reports/MUSHAF_STUDY_FOOTER_ALIGNMENT_LOCAL_2026_12_07_REPORT.md) and [actual screenshots](evidence/mushaf-study-footer-alignment-2026-12-07/README.md). No push.
+
+## Focused Home prayer header — approved local 7 December 2026
+
+The owner limits this change to the actual prayer-area baseline: preserve every timing card and phone badge, center standalone tablet/desktop badges and refine the countdown header. [Current bounded plan](phases/HOME_PRAYER_HEADER_FOCUS_LOCAL_2026_12_07.md). Preserve independent pending work and the existing no-commit/no-push/no-deployment hold.
+
+## Desktop Home location — local 8 December 2026
+
+The owner requests applying the reviewed compact desktop location concept. [The bounded phase](phases/HOME_DESKTOP_LOCATION_LOCAL_2026_12_08.md) refines the existing aligned card with a localized label, trailing chevron, independent location button and protected help at 900px and above. Preserve phone/tablet, independent pending work and the existing publication hold.
+
+## Home responsive hierarchy — local 8 December 2026
+
+The owner approves focused mobile, tablet and desktop hierarchy refinements. [The scoped phase](phases/HOME_RESPONSIVE_HIERARCHY_LOCAL_2026_12_08.md) tightens phone routine spacing, scales tablet prayer numerals and bounds the lower desktop sharing panel while preserving the existing content, actions and local publication hold.
+
+## Actionable card hover — local 8 December 2026
+
+The owner approves consistent fine-pointer hover, stronger keyboard focus, stable target geometry and reduced-motion alternatives. See [bounded phase](phases/CARD_HOVER_FEEDBACK_LOCAL_2026_12_08.md) and [verification report](reports/CARD_HOVER_FEEDBACK_LOCAL_2026_12_08_REPORT.md). Publication remains held.
+
+## Mushaf frame consistency — local 9 December 2026
+
+The owner requests stable arrows and matching page/study surfaces. [The bounded phase](phases/MUSHAF_FRAME_CONSISTENCY_LOCAL_2026_12_09.md) aligns desktop pane geometry, removes the middle rule and reduces the visible Tafsir verse circle while preserving its target. [The report](reports/MUSHAF_FRAME_CONSISTENCY_LOCAL_2026_12_09_REPORT.md) records focused validation and screenshot evidence. Existing publication hold remains.
+
+## Notification settings polish — approved 9 December 2026
+
+[The approved phase](phases/NOTIFICATION_SETTINGS_POLISH_2026_12_09.md) compacts reminder readiness, adds a prayer customization disclosure, and preselects all ten reminder categories for new readers with an explicit visible pre-Fajr choice. Existing preferences retain their current persistence ownership. Verification and release status are recorded in the phase report.
+
+## Rounded Mushaf chrome and contained progress — 9 December 2026
+
+[The bounded phase](phases/MUSHAF_CHROME_PROGRESS_2026_12_09.md) covers theme-derived rounded header/footer separation, grouped daily progress, docked initial tools and in-flow phone/tablet progress. Preserve original source and independent pending work; exact validation and release limitations belong to the phase report.
+
+## Mushaf toolbar spacing and inline zikr controls — 9 December 2026
+
+[The bounded follow-up](phases/MUSHAF_TOOLBAR_SPACING_2026_12_09.md) gives tool actions one 8px rhythm, 16px block insets and matching icon-button edges. Inline zikr Qur'an passages omit the separate enlargement control while dedicated Mushaf enlargement and word meanings remain available. Validation and evidence belong to [the report](reports/MUSHAF_TOOLBAR_SPACING_2026_12_09_REPORT.md).
+
+## Inline Translation and Tafsir reading — approved 9 December 2026
+
+[The bounded phase](phases/MUSHAF_STUDY_DENSITY_2026_12_09.md) applies compact inline references, content-language digits and restrained selection/focus inside existing study panels. Main container geometry and source/state/offline boundaries remain unchanged. Validation is recorded in the phase report; preserve unrelated pending work and the existing local publication hold.
+
+## Responsive Home header polish — 9 December 2026
+
+[Scope](phases/HOME_HEADER_RESPONSIVE_POLISH_2026_12_09.md): balanced padding, space-sensitive phone captions, centered compass and readable disclosure geometry. [Report](reports/HOME_HEADER_RESPONSIVE_POLISH_2026_12_09_REPORT.md).
+
+## Reading-plan modal simplicity — 9 December 2026
+
+The owner requests directly usable plan selection, concise recorded progress and an obvious free-reading option. [Bounded phase](phases/MUSHAF_READING_PLAN_SIMPLICITY_2026_12_09.md) and [verification report](reports/MUSHAF_READING_PLAN_SIMPLICITY_2026_12_09_REPORT.md) cover the shared radio presentation, compact history summary and continued in-reader plan access. Preserve independent pending work and existing persistence/source boundaries.
+
+## Compact Mushaf control alignment — 9 December 2026
+
+[Scope](phases/MUSHAF_COMPACT_ALIGNMENT_2026_12_09.md) applies the owner's equal-height/top-alignment review to compact header/footer faces. [Report](reports/MUSHAF_COMPACT_ALIGNMENT_2026_12_09_REPORT.md) records measured geometry and exact validation limits. Preserve independent pending work.

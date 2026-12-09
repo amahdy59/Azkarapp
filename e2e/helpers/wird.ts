@@ -19,10 +19,10 @@ export async function chooseWirdOption(
     schedule: { hijriMonth: "scheduleHijriEnd", gregorianMonth: "scheduleGregorianEnd", custom: "scheduleCustom" },
     section: { juz: "repeatingScopeJuz", surah: "repeatingScopeSurah", custom: "repeatingScopeCustom" },
   };
-  const control = page.getByRole("combobox", { name: t(language, `mushaf.${label[field]}`), exact: true });
+  const control = page.getByRole("radiogroup", { name: t(language, `mushaf.${label[field]}`), exact: true });
   const name = t(language, `mushaf.${(keys[field] as Record<string, string>)[option]}`);
-  await control.click();
-  await page.getByRole("option", { name, exact: true }).click();
-  await expect(control).toContainText(name);
-  await expect(control).toBeFocused();
+  const choice = control.getByRole("radio", { name, exact: true });
+  await choice.click();
+  await expect(choice).toBeChecked();
+  await expect(choice).toBeFocused();
 }

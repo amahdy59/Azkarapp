@@ -10,6 +10,7 @@ import type {
   TextSizeOption,
   ThemeMode,
   ZikrFontOption,
+  WirdProgressStyle,
 } from "../../types";
 import type { SettingsSubScreen } from "./SettingsPanels";
 import type { ProgressRange } from "../../progressDashboard";
@@ -41,6 +42,8 @@ export interface SettingsScreenProps {
   reduceMotion: boolean;
   reduceTransparency: boolean;
   homeWirdImages?: boolean;
+  wirdProgressStyle?: WirdProgressStyle;
+  onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;

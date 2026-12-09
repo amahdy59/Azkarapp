@@ -32,9 +32,9 @@ for (const mode of ["default", "app", "os"] as const) {
     const arrivals = await card.evaluate((node) => node.getAnimations().map((animation) => animation.startTime));
     await page.getByTestId("progress-filters-toggle").click();
     await expect(page.getByTestId("progress-filter-sheet")).toBeVisible();
-    expect(await card.evaluate((node) => node.getAnimations().map((animation) => animation.startTime))).toEqual(
-      arrivals,
-    );
+    const afterToggle = await card.evaluate((node) => node.getAnimations().map((animation) => animation.startTime));
+    // Initial finite arrival (260ms) may finish naturally while toggling; only a replayed animation creates a new startTime.
+    expect(afterToggle.every((time) => arrivals.includes(time))).toBe(true);
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("progress-filters-toggle")).toBeFocused();
     await page.goto("/#/settings");

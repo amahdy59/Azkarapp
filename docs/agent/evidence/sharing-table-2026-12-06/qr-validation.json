@@ -1,0 +1,5013 @@
+{
+  "decoder": "zxing-cpp",
+  "checks": 708,
+  "passed": 705,
+  "failures": [
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-5-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [],
+      "passed": false
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": false
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [],
+      "passed": false
+    }
+  ],
+  "results": [
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-5-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-5-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-5-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [],
+      "passed": false
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\collection-portrait-ar-5-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\emerald-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\ivory-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-chromium\\midnight-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": false
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\emerald-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\ivory-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\desktop-firefox-smoke\\midnight-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [],
+      "passed": false
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\collection-portrait-ar-5-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 2,
+      "decoded": [
+        "http://127.0.0.1:49921/#/azkar/morning/4?mode=complete",
+        "https://play.google.com/store/apps/details?id=m.azkar.com"
+      ],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\emerald-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\ivory-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-ar-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-portrait-en-3-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-ar-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-1.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-1.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-1.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-1.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-2.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-2.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-2.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-2.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-3.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-3.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-3.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-3.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-4.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-4.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-4.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-4.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-5.png",
+      "variant": "original-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-5.png",
+      "variant": "360px-png",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-5.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-5.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 0,
+      "decoded": [],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-6-final.png",
+      "variant": "original-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-6-final.png",
+      "variant": "360px-png",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-6-final.png",
+      "variant": "360px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    },
+    {
+      "file": "docs\\agent\\evidence\\sharing-table-2026-12-06\\verified\\mobile-webkit-smoke\\midnight-square-en-6-final.png",
+      "variant": "720px-jpeg-q75",
+      "expectedQrCount": 1,
+      "decoded": ["https://play.google.com/store/apps/details?id=m.azkar.com"],
+      "passed": true
+    }
+  ]
+}

@@ -6,6 +6,14 @@ import { pathToFileURL } from "node:url";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
 import { validateOriginalEnglishDraft } from "./validate-original-english-drafts.mjs";
 import { validateFullUmrahEnglish, fullArabicSourcePath } from "./validate-full-umrah-english.mjs";
+import {
+  chapterDividerSvg,
+  editorialPlateFigure,
+  editorialSealSvg,
+  umrahFlowDiagram,
+  wirdCycleDiagram,
+} from "./pdf-editorial-graphics.mjs";
+import { publicationDiagram } from "./publication-diagrams.mjs";
 
 export const sourceEnglishDefinitions = [
   {
@@ -372,22 +380,72 @@ const escape = (value) =>
     /[&<>"']/gu,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
-export function sourceEnglishHtml(edition, appearance = "light") {
+export function sourceEnglishHtml(edition, appearance = "light", options = {}) {
   if (!["light", "dark", "navy"].includes(appearance)) throw Error("Unknown English appearance");
+  const { includeFallbackDiagrams = true } = options;
   const fonts = read("docs/external-sources/fonts_base64.json");
   const colors = {
-    light: ["#ffffff", "#20241f", "#655024", "#bbb6aa", "#f3eee2"],
-    dark: ["#171916", "#f4f1e9", "#e4c889", "#65685e", "#252922"],
-    navy: ["#101a2e", "#f2f4f8", "#e7cc91", "#64748b", "#1c2b44"],
+    light: ["#fcfaf6", "#221d17", "#7a5818", "rgba(122,88,24,0.22)", "#f5efe3", "#5d5549"],
+    dark: ["#11100f", "#f4efe6", "#dfc176", "rgba(223,193,118,0.22)", "#1d1a16", "#c2b9aa"],
+    navy: ["#0b1326", "#f4efe4", "#e8ce8a", "rgba(232,206,138,0.24)", "#13203d", "#b8c5db"],
   }[appearance];
   const endnotes = loadTypeScriptModule("src/app/learning/readingEndnotes.ts").planLearningEndnotes(edition.pack);
-  const render = (item, includeNotes = false) => {
+  const plainText = (node) => (typeof node === "string" ? node : (node.children ?? []).map(plainText).join(" "));
+  const fallbackSvgMarkup = (item) => {
+    if (!includeFallbackDiagrams || item.tag !== "figure") return "";
+    const firstCaption = item.children?.[0];
+    const captionText = typeof firstCaption !== "string" ? plainText(firstCaption).trim() : "";
+    if (captionText !== "Original diagram — translated labels") return "";
+    const allText = plainText(item).toLowerCase();
+    if (allText.includes("black stone") || allText.includes("ka'bah")) {
+      const html = publicationDiagram({
+        kind: "tawaf",
+        language: "en",
+        sourcePage: 7,
+        title: "Path of Tawaf",
+        description: "Seven anticlockwise circuits around the Ka'bah starting at the Black Stone.",
+        caption: "",
+      });
+      return html.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? "";
+    }
+    if (allText.includes("al-safa") || allText.includes("marwah")) {
+      const html = publicationDiagram({
+        kind: "sai",
+        language: "en",
+        sourcePage: 7,
+        title: "Seven Laps Between al-Safa and al-Marwah",
+        description: "Seven alternating crossings between al-Safa and al-Marwah.",
+        caption: "",
+      });
+      return html.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? "";
+    }
+    return "";
+  };
+  const render = (item, includeNotes = false, pageContext = 0) => {
     if (typeof item === "string") return escape(item).replaceAll("\n", "<br>");
     if (!includeNotes && endnotes.omitted.has(item)) return "";
+    const isCoverNoticeRepeat =
+      pageContext === 1 &&
+      item.tag === "aside" &&
+      item.className === "note" &&
+      plainText(item).trim() === sourceEnglishNotice.trim();
+    const isNumericHeading =
+      item.tag === "h2" &&
+      Array.isArray(item.children) &&
+      item.children.length === 1 &&
+      typeof item.children[0] === "string" &&
+      /^\d+$/.test(item.children[0].trim());
+    const combinedClass = [
+      item.className || "",
+      isCoverNoticeRepeat ? "cover-notice-repeat" : "",
+      isNumericHeading ? "numeric-part-heading" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
     const attrs = [
       item.lang ? `lang="${item.lang}"` : "",
       item.dir ? `dir="${item.dir}"` : "",
-      item.className ? `class="${item.className}"` : "",
+      combinedClass ? `class="${combinedClass}"` : "",
       item.target ? `href="#${escape(item.target)}"` : "",
       item.href ? `href="${escape(item.href)}"` : "",
     ]
@@ -401,16 +459,46 @@ export function sourceEnglishHtml(edition, appearance = "light") {
           `<a class="endnote-marker" id="passage-note-${note.number}" href="#editorial-note-${note.number}" aria-label="Source note ${note.number}"><sup>${note.number}</sup></a>`,
       )
       .join("");
-    return `<${item.tag}${attrs ? " " + attrs : ""}>${item.children.map((child) => render(child, includeNotes)).join("")}</${item.tag}>${markers}`;
+    const diagramSvg = fallbackSvgMarkup(item);
+    const diagramBanner = diagramSvg ? `<div class="editorial-diagram-fallback">${diagramSvg}</div>` : "";
+    return `<${item.tag}${attrs ? " " + attrs : ""}>${diagramBanner}${item.children.map((child) => render(child, includeNotes, pageContext)).join("")}</${item.tag}>${markers}`;
+  };
+  const unitVisuals = (unit) => {
+    const id = edition.definition.id;
+    const p = unit.sourcePage;
+    if (id === "al-mukhtar") {
+      if (p === 34) return editorialPlateFigure("calm-courtyard-alcove", "en", { cssCanvas: true });
+      if (p === 61) return editorialPlateFigure("sanctuary-archway", "en", { cssCanvas: true });
+    } else if (id === "al-wird-an-nabawi") {
+      if (p === 4) return wirdCycleDiagram("en");
+      if (p === 18) return editorialPlateFigure("dawn-courtyard", "en", { cssCanvas: true });
+      if (p === 54) return editorialPlateFigure("twilight-lantern", "en", { cssCanvas: true });
+      if (p === 60) return editorialPlateFigure("sanctuary-archway", "en", { cssCanvas: true });
+    } else if (id === "dalil-al-mutamir-full") {
+      if (p === 5) return umrahFlowDiagram("en");
+      if (p === 15) return editorialPlateFigure("sanctuary-archway", "en", { cssCanvas: true });
+    }
+    return "";
+  };
+  const hasLeadingHeadingMatch = (unit) => {
+    const firstNonAside = (unit.nodes ?? []).find(
+      (node) => typeof node !== "string" && !(node.tag === "aside" && node.className === "note"),
+    );
+    if (!firstNonAside || typeof firstNonAside === "string") return false;
+    const h2 =
+      firstNonAside.tag === "h2"
+        ? firstNonAside
+        : firstNonAside.children?.find?.((c) => typeof c !== "string" && c.tag === "h2");
+    return h2 ? plainText(h2).trim() === unit.title.trim() : false;
   };
   const renderedEndnotes = endnotes.notes.length
     ? `<section class="publication-endnotes" aria-labelledby="editorial-notes-title"><h2 id="editorial-notes-title">Source and editorial notes</h2><ol>${endnotes.notes.map((note) => `<li id="editorial-note-${note.number}"><h3>${note.number} · Original source page ${note.sourcePage}</h3>${render(note.node, true)}<a href="#passage-note-${note.number}">Return to the passage</a></li>`).join("")}</ol></section>`
     : "";
   return `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(edition.definition.title)}</title><style>
 @font-face{font-family:SourceUI;src:url(data:font/woff2;base64,${fonts.plex400});font-weight:400}@font-face{font-family:SourceUI;src:url(data:font/woff2;base64,${fonts.plex700});font-weight:700}@font-face{font-family:SourceQuran;src:url(data:font/woff2;base64,${fonts.amiri})}
-:root{color-scheme:${appearance === "light" ? "light" : "dark"};--paper:${colors[0]};--ink:${colors[1]};--accent:${colors[2]};--line:${colors[3]};--soft:${colors[4]}}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 SourceUI,system-ui,sans-serif}main,.intro{width:min(100% - 2rem,54rem);margin:auto}.intro{padding-block:2rem}h1,h2,h3{line-height:1.45}h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.2rem;break-after:avoid}article{border-block-start:1px solid var(--line);padding-block:1.5rem}article>header{margin-block-end:1.5rem}section{margin-block:1.1rem;overflow-wrap:anywhere}p{margin-block:.8rem}figure{margin:1rem 0}figure.quran{border:1px solid var(--line);border-radius:.65rem;padding:1rem;break-inside:avoid}blockquote{margin:1rem 0}blockquote[lang=ar]{font:1.5rem/2.1 SourceQuran,serif}img{display:block;max-width:100%;max-height:80vh;object-fit:contain;margin:auto}.note{background:var(--soft);border-inline-start:3px solid var(--accent);padding:.8rem 1rem}.metadata,.meta,figcaption{font-size:.85rem}.metadata,figcaption{color:var(--accent)}a{color:var(--accent);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.intro nav ul{columns:2;padding-inline-start:1.2rem}dt{font-weight:700}dd{margin-inline-start:1rem;margin-block-end:1rem}li{margin-block:.35rem}header p{font-size:.85rem}article footer{margin-block-start:1.5rem}
-@page{size:A5;margin:12mm 11mm 15mm} @media print{:root{color-scheme:only light}body{font-size:10.5pt;line-height:1.65}.intro,main{width:100%}.intro{break-after:page}.intro nav,article footer{display:none}article{break-after:page;border:0;padding:0}article>header{margin-block-end:5mm}h1{font-size:21pt}h2{font-size:14pt}h3{font-size:12pt}.metadata,.meta,figcaption,header p{font-size:8.5pt}blockquote[lang=ar]{font-size:16pt}.note{padding:3mm 4mm}figure.quran{padding:4mm}img{max-height:155mm}p{orphans:3;widows:3}a{min-height:0;display:inline}section{margin-block:4mm}}
-${fs.readFileSync("docs/external-sources/source-english-reading.css", "utf8")}</style></head><body><div class="intro" id="top"><a href="#reading">Skip to reading</a><h1>${escape(edition.definition.title)}</h1><p>Compiled by ${escape(edition.definition.author)}.</p><aside class="note">${escape(sourceEnglishNotice)}</aside><p>${edition.pack.units.length} original pages · ${edition.report.quranPairs.length} Arabic/English Quran meaning pairings.</p><nav aria-label="Book contents"><ul>${edition.pack.contents.map((entry) => `<li><a href="#${entry.unitId}">${escape(entry.title)}</a></li>`).join("")}</ul></nav></div><main id="reading">${edition.pack.units.map((unit) => `<article id="${unit.id}" aria-labelledby="heading-${unit.id}"><header><p>Original PDF page ${unit.sourcePage} of ${edition.definition.pages}</p><p id="heading-${unit.id}" class="metadata">${escape(unit.title)}</p></header>${unit.nodes.map((item) => render(item)).join("")}<footer><a href="#top">Back to contents</a></footer></article>`).join("")}</main>${renderedEndnotes}</body></html>`;
+:root{color-scheme:${appearance === "light" ? "light" : "dark"};--paper:${colors[0]};--ink:${colors[1]};--accent:${colors[2]};--line:${colors[3]};--soft:${colors[4]};--muted:${colors[5]}}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 SourceUI,system-ui,sans-serif}main,.intro{width:min(100% - 2rem,54rem);margin:auto}.intro{padding-block:2rem}h1,h2,h3{line-height:1.45}h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.2rem;break-after:avoid}article{border-block-start:1px solid var(--line);padding-block:1.5rem}article>header{margin-block-end:1.5rem}section{margin-block:1.1rem;overflow-wrap:anywhere}p{margin-block:.8rem}figure{margin:1rem 0}figure.quran{border:1px solid var(--line);border-radius:.65rem;padding:1rem;break-inside:avoid}blockquote{margin:1rem 0}blockquote[lang=ar]{font:1.5rem/2.1 SourceQuran,serif}img{display:block;max-width:100%;max-height:80vh;object-fit:contain;margin:auto}.note{background:var(--soft);border-inline-start:3px solid var(--accent);padding:.8rem 1rem}.metadata,.meta,figcaption{font-size:.85rem}.metadata,figcaption{color:var(--accent)}a{color:var(--accent);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.intro nav ul{columns:2;padding-inline-start:1.2rem}dt{font-weight:700}dd{margin-inline-start:1rem;margin-block-end:1rem}li{margin-block:.35rem}header p{font-size:.85rem}article footer{margin-block-start:1.5rem}
+@page{size:A5;margin:13mm 12.5mm 14.5mm} @media print{:root{color-scheme:only light}body{font-size:10.5pt;line-height:1.68}.intro,main{width:100%}.intro{break-after:page}.intro nav,article footer{display:none}article{break-before:auto;break-after:auto;border:0;padding:0;margin-block:0 3mm}article#p-1{break-after:page}article>header{margin-block-end:2.5mm;break-after:avoid}.print-continued-unit{break-before:auto!important}h1{font-size:21pt}h2{font-size:13.5pt;break-after:avoid}h3{font-size:11.5pt;break-after:avoid}.metadata,.meta,figcaption,header p{font-size:8.2pt;color:var(--muted)}blockquote[lang=ar]{font-size:15.5pt}.note{padding:2.8mm 3.6mm}figure.quran{padding:3.2mm 4mm}img{max-height:155mm}p{orphans:3;widows:3}section,figure,figure.quran,.note,blockquote,dl,li{break-inside:avoid;page-break-inside:avoid}a{min-height:0;display:inline}section{margin-block:3.5mm}}
+${fs.readFileSync("docs/external-sources/source-english-reading.css", "utf8")}</style></head><body><div class="intro" id="top"><a href="#reading">Skip to reading</a><div class="cover-seal">${editorialSealSvg()}</div><h1>${escape(edition.definition.title)}</h1><div class="cover-divider">${chapterDividerSvg()}</div><p>Compiled by ${escape(edition.definition.author)}.</p><aside class="note">${escape(sourceEnglishNotice)}</aside><p>${edition.pack.units.length} original pages · ${edition.report.quranPairs.length} Arabic/English Quran meaning pairings.</p><nav aria-label="Book contents"><ul>${edition.pack.contents.map((entry) => `<li><a href="#${entry.unitId}">${escape(entry.title)}</a></li>`).join("")}</ul></nav></div><main id="reading">${edition.pack.units.map((unit) => `<article id="${unit.id}" aria-labelledby="heading-${unit.id}"><header><p>Original PDF page ${unit.sourcePage} of ${edition.definition.pages}</p><p id="heading-${unit.id}" class="metadata${hasLeadingHeadingMatch(unit) ? " duplicate-print-heading" : ""}">${escape(unit.title)}</p></header>${unit.nodes.map((item) => render(item, false, unit.sourcePage)).join("")}${unitVisuals(unit)}<footer><a href="#top">Back to contents</a></footer></article>`).join("")}</main>${renderedEndnotes}</body></html>`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

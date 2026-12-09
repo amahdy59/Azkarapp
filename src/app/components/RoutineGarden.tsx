@@ -360,14 +360,15 @@ export function GrowthEventStatus({ event, language }: { event: GrowthEvent; lan
           ? t(language, "garden.eventExtraLeaf", { category })
           : t(language, "garden.eventRepeat", { category });
 
+  const arrivalClass = isCore ? "animate-leaf-status-in" : isExtra ? "animate-leaf-status-in" : "";
   const containerClass = isCore
-    ? "mt-5 flex items-center gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-start animate-leaf-float-core"
+    ? `mt-5 flex items-center gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-start ${arrivalClass}`.trim()
     : isExtra
-      ? "mt-5 flex items-center gap-3 rounded-2xl border border-border bg-card/80 p-3.5 text-start animate-leaf-float-extra"
+      ? `mt-5 flex items-center gap-3 rounded-2xl border border-border bg-card/80 p-3.5 text-start ${arrivalClass}`.trim()
       : "mt-5 flex items-center gap-3 rounded-2xl border border-border bg-card p-3.5 text-start";
 
   const iconClass = isCore
-    ? "flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+    ? "flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground animate-leaf-appear"
     : "flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground";
 
   return (

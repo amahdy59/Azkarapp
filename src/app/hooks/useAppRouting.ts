@@ -53,7 +53,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
   const initialRoute = useRef(parseLocation(window.location.search, window.location.hash)).current;
   const initialShortcutCategory = useRef(categoryFromShortcutUrl()).current;
 
-  const [view, setView] = useState<View>(() => initialRoute?.view ?? "splash");
+  const [view, setView] = useState<View>(() => initialRoute?.view ?? (hasCompletedOnboarding ? "home" : "language"));
   const initialHistoryView = useRef(view).current;
 
   const [activeTab, setActiveTab] = useState<NavTab>(() => tabForView(initialRoute?.view ?? "home"));
@@ -149,9 +149,9 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
           setView(to);
         });
       };
-      // These deferred pages own one content arrival, including cold loading.
-      // Snapshotting their loading placeholder adds a second visible handoff.
-      if (to === "library" || to === "khatmah_overview") update();
+      // These deferred pages own their arrival. Capturing the Mushaf while its
+      // page is fitting also holds the previous screen over the new reader.
+      if (to === "library" || to === "khatmah_overview" || to === "khatmah") update();
       else startSafeViewTransition(update, reduceMotion);
     },
     [reduceMotion],
@@ -165,7 +165,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
         () => {
           flushSync(() => setView(to));
         },
-        reduceMotion || to === "library" || to === "khatmah_overview",
+        reduceMotion || to === "library" || to === "khatmah_overview" || to === "khatmah",
       );
     },
     [reduceMotion],
@@ -296,7 +296,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
           setActiveTab(tabForView(route.view));
         });
       },
-      reduceMotion || route.view === "library" || route.view === "khatmah_overview",
+      reduceMotion || route.view === "library" || route.view === "khatmah_overview" || route.view === "khatmah",
     );
     return true;
   }, [hydrateRouteCategory, reduceMotion]);
@@ -306,12 +306,15 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       inAppHistoryDepth.current = Math.max(0, inAppHistoryDepth.current - 1);
       if (applyRouteFromLocation()) return;
       if (e.state?.view) {
-        startSafeViewTransition(() => {
-          flushSync(() => {
-            setView(e.state.view);
-            setActiveTab(tabForView(e.state.view));
-          });
-        }, reduceMotion);
+        startSafeViewTransition(
+          () => {
+            flushSync(() => {
+              setView(e.state.view);
+              setActiveTab(tabForView(e.state.view));
+            });
+          },
+          reduceMotion || e.state.view === "khatmah",
+        );
       } else {
         startSafeViewTransition(() => {
           flushSync(() => {
@@ -517,7 +520,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
         } else if (e.key === "2") {
           e.preventDefault();
           setActiveTab("quran");
-          push("khatmah_overview");
+          push("khatmah");
         } else if (e.key === "3") {
           e.preventDefault();
           setActiveTab("azkar");
@@ -554,7 +557,7 @@ export function useAppRouting({ routineModes, hasCompletedOnboarding, reduceMoti
       if (tab === "home") {
         push("home");
       } else if (tab === "quran") {
-        push("khatmah_overview");
+        push("khatmah");
       } else if (tab === "azkar") {
         setLibrarySection("collections");
         push("library");

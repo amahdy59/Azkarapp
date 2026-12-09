@@ -1,5 +1,5 @@
 import { QURAN_TEXT_STYLE } from "../quranTypography";
-import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Bookmark, BookOpen, Check, Copy, Share2, Translate } from "./icons";
 import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
 import { t } from "../i18n";
@@ -11,6 +11,8 @@ import { getAyahWordMeanings, loadSurahWordMeanings, type QuranWordMeaning } fro
 import { loadAyahEnglishTranslation } from "../content/quranTranslations";
 import type { AyahShareOptions } from "./AyahShareStudio";
 import { AyahMushafText } from "./AyahMushafText";
+import { studyText } from "../i18n/mushafStudy";
+import type { MushafStudyMode } from "../hooks/useMushafStudy";
 
 type Feedback = { message: string; error: boolean } | null;
 const AyahTafsir = lazy(() => import("./AyahTafsir"));
@@ -29,6 +31,7 @@ export function AyahInteractionSheet({
   isBookmarked,
   onBookmark,
   onNavigateAyah,
+  onStudy,
 }: {
   sourceWords?: { position: number; text: string }[];
   initialAction?: "details" | "share";
@@ -41,6 +44,7 @@ export function AyahInteractionSheet({
   isBookmarked: boolean;
   onBookmark?: () => void;
   onNavigateAyah?: (verseKey: string, pageNumber: number) => void;
+  onStudy?: (mode: MushafStudyMode, verseKey: string, pageNumber: number) => void;
 }) {
   const descriptionId = useId();
   const [copied, setCopied] = useState(false);
@@ -56,7 +60,7 @@ export function AyahInteractionSheet({
     includeMeanings: false,
   });
   const imageTrigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => setImageShare(isOpen && initialAction === "share"), [verseKey, isOpen, initialAction]);
+  useLayoutEffect(() => setImageShare(isOpen && initialAction === "share"), [verseKey, isOpen, initialAction]);
 
   useEffect(() => {
     if (!isOpen || !verseKey) {
@@ -173,7 +177,19 @@ export function AyahInteractionSheet({
             description={t(language, "reader.interactionSheetAria")}
           />
         )}
-        {imageShare && verseKey && text ? (
+        {imageShare && (!verseKey || !text) ? (
+          <>
+            <SheetHeader
+              title={t(language, "reader.ayahCardTitle")}
+              subtitle={headerTitle}
+              onClose={onClose}
+              language={language}
+            />
+            <p role="status" className="p-5">
+              {t(language, "reader.shareCardGenerating")}
+            </p>
+          </>
+        ) : imageShare && verseKey && text ? (
           <Suspense
             fallback={
               <>
@@ -300,6 +316,20 @@ export function AyahInteractionSheet({
               </div>
             </div>
 
+            {onStudy && verseKey && pageNumber && (
+              <div className="flex flex-wrap gap-2 px-5">
+                {(["translation", "tafsir"] as const).map((mode) => (
+                  <button
+                    type="button"
+                    key={mode}
+                    className="min-h-11 rounded-lg px-3 underline focus-visible:ring-[3px] focus-visible:ring-ring"
+                    onClick={() => onStudy(mode, verseKey, pageNumber)}
+                  >
+                    {studyText(language, mode === "tafsir" ? "openTafsir" : "openTranslation")}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="pt-2" />
 
             <div className="mx-5 mb-3 border-b border-border/60 py-4">

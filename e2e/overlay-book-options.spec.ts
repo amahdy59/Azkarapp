@@ -29,13 +29,22 @@ for (const language of ["ar", "en"] as const) {
       const trigger = page.getByRole("button", { name: learningT(language, "options"), exact: true });
       await trigger.click();
       const dialog = page.getByRole("dialog");
+      await dialog.getByRole("tab", { name: learningT(language, "aboutBookSection"), exact: true }).click();
       const files = dialog.getByTestId("learning-file-tools");
       await expect(files).not.toHaveAttribute("open");
-      await expect(files.getByRole("button", { name: learningT(language, "pdf"), exact: true })).toBeHidden();
-      await files.locator("summary").focus();
+      await expect(
+        files.getByRole("button", {
+          name: learningT(language, "exportPdfPrimary", { theme: learningT(language, "light") }),
+          exact: true,
+        }),
+      ).toBeHidden();
+      await files.locator(":scope > summary").focus();
       await page.keyboard.press("Enter");
       await expect(files).toHaveAttribute("open", "");
-      const download = files.getByRole("button", { name: learningT(language, "pdf"), exact: true });
+      const download = files.getByRole("button", {
+        name: learningT(language, "exportPdfPrimary", { theme: learningT(language, "light") }),
+        exact: true,
+      });
       await download.scrollIntoViewIfNeeded();
       await expect(download).toBeInViewport();
       expect(await dialog.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);

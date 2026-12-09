@@ -1,39 +1,37 @@
-@keyframes leaf-float-core {
-  0% {
+@keyframes leaf-status-in {
+  from {
     opacity: 0;
-    transform: translateY(16px) scale(0.75);
+    transform: translateY(8px);
   }
-  20%,
-  80% {
+  to {
     opacity: 1;
+    transform: translateY(0);
   }
-  100% {
+}
+@keyframes leaf-float-core {
+  from {
     opacity: 0;
-    transform: translateY(-48px) scale(0.9);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 @keyframes leaf-float-extra {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(8px) scale(0.7);
+    transform: translateY(6px);
   }
-  25%,
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-28px) scale(0.8);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 @keyframes leaf-appear {
   0% {
-    transform: scale(0.6);
+    transform: scale(0.84);
     opacity: 0;
-  }
-  55% {
-    transform: scale(1.08);
-    opacity: 1;
   }
   100% {
     transform: scale(1);
@@ -48,36 +46,53 @@
   }
   50% {
     opacity: 0.85;
-    transform: scale(1.12);
+    transform: scale(1.08);
   }
 }
 
+.animate-leaf-status-in {
+  animation: leaf-status-in var(--motion-duration-entrance) var(--motion-ease-enter) backwards;
+}
 .animate-leaf-float-core {
-  animation: leaf-float-core 1.5s ease-out both;
+  animation: leaf-float-core var(--motion-duration-entrance) var(--motion-ease-enter) backwards;
 }
 .animate-leaf-float-extra {
-  animation: leaf-float-extra 1.1s ease-out both;
+  animation: leaf-float-extra var(--motion-duration-entrance) var(--motion-ease-enter) backwards;
 }
 .animate-leaf-appear {
-  animation: leaf-appear 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: leaf-appear var(--motion-duration-standard) var(--motion-ease-enter) backwards;
 }
 .animate-palm-glow-pulse {
-  animation: palm-glow-pulse 2.4s ease-in-out 3;
+  animation: palm-glow-pulse 2.2s ease-in-out 2;
+}
+
+.reduce-motion .animate-palm-glow-pulse {
+  animation: none;
+  opacity: 0.65;
+  transform: none;
+}
+.reduce-motion .animate-leaf-appear,
+.reduce-motion .animate-leaf-status-in,
+.reduce-motion .animate-leaf-float-core,
+.reduce-motion .animate-leaf-float-extra {
+  animation: none;
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-palm-glow-pulse {
     animation: none;
     opacity: 0.65;
+    transform: none;
   }
 
-  .animate-leaf-appear {
-    animation: none;
-    opacity: 1;
-  }
-
+  .animate-leaf-appear,
+  .animate-leaf-status-in,
   .animate-leaf-float-core,
   .animate-leaf-float-extra {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

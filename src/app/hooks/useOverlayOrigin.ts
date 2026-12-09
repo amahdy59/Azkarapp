@@ -30,7 +30,13 @@ export function overlayReturnTarget(opener: HTMLElement | null, frame?: HTMLElem
   if (visible(opener)) return opener;
   // A responsive reader may replace the phone opener with its wider tool rail.
   if (frame?.isConnected) {
-    for (const id of ["mushaf-rail-more", "mushaf-rail-settings", "mushaf-more-actions", "mushaf-immersive-more"]) {
+    for (const id of [
+      "mushaf-settings-trigger",
+      "mushaf-rail-more",
+      "mushaf-rail-settings",
+      "mushaf-more-actions",
+      "mushaf-immersive-more",
+    ]) {
       const candidate = frame.querySelector<HTMLElement>(`[data-testid="${id}"]`);
       if (visible(candidate)) return candidate;
     }

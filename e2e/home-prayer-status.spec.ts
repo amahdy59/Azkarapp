@@ -75,11 +75,12 @@ for (const language of ["ar", "en"] as const) {
         await expect(row.locator(".home-prayer-desktop-status")).toHaveCount(0);
         await expect(page.getByTestId("prayer-recorded-fajr")).toBeVisible();
         await expect(page.getByTestId("prayer-recorded-dhuhr")).toHaveCount(0);
-        for (const prayer of ["fajr", "dhuhr", "asr"]) {
+        for (const prayer of ["fajr", "asr"]) {
           const slot = page.getByTestId(`prayer-card-${prayer}`).locator(".home-prayer-status-badge");
           await expect(slot.locator("svg")).toHaveCount(1);
           await expect(slot).toHaveText("");
         }
+        await expect(page.getByTestId("prayer-card-dhuhr").locator(".home-prayer-status-badge")).toHaveCount(0);
         for (const prayer of ["maghrib", "isha"]) {
           const card = page.getByTestId(`prayer-card-${prayer}`);
           await expect(card.locator(".home-prayer-status-badge")).toHaveCount(0);
@@ -134,14 +135,14 @@ for (const language of ["ar", "en"] as const) {
           const cards = document.querySelector('[data-testid="home-all-prayers-row"]')!.getBoundingClientRect();
           return {
             compact: bounds.width < cards.width,
-            below: bounds.top >= cards.bottom,
+            above: bounds.bottom <= cards.top,
             targets: buttons.map((button) => {
               const r = button.getBoundingClientRect();
               return { width: r.width, height: r.height, fits: button.scrollWidth <= button.clientWidth + 1 };
             }),
           };
         });
-        expect(dimensions.below).toBe(true);
+        expect(dimensions.above).toBe(true);
         if (width !== 320) expect(dimensions.compact).toBe(true);
         for (const target of dimensions.targets) {
           expect(target.width).toBeGreaterThanOrEqual(44);

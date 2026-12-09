@@ -7,9 +7,14 @@ import { isQuranPassage } from "../quranTypography";
 import type { QuranGlyphRendering } from "./quranGlyphs";
 import { shareSentenceEnds, shareContinuationEnd, SHARE_CONTINUATION_HEIGHT } from "./shareContinuation";
 import { SHARE_CARD, shareFooterBox, shareHeaderBox, shareFooterAnchor } from "./shareCardLayout";
+import { measureShareGlossaryRows } from "./shareGlossaryTable";
 
 export type ShareFormat = "story" | "square" | "portrait" | "tall";
 export type ShareAppearance = "ivory" | "emerald" | "midnight";
+export type ShareDesign = "classic" | "editorial" | "signature";
+export function defaultShareDesign(appearance: ShareAppearance): ShareDesign {
+  return appearance === "ivory" ? "editorial" : "classic";
+}
 export const SHARE_DIMENSIONS: Record<ShareFormat, { width: number; height: number }> = {
   story: { width: 1080, height: 1920 },
   square: { width: 1080, height: 1080 },
@@ -56,6 +61,7 @@ export interface ShareItem {
   id: string;
   canonicalKey?: string;
   quranRendering?: QuranGlyphRendering;
+  attribution?: string;
   arabicText: string;
   /** Custom evidence can use its reviewed English quotation as the primary text. */
   textDirection?: "rtl" | "ltr";
@@ -133,6 +139,7 @@ export interface ShareContentOptions {
   source?: boolean;
 }
 export interface MeasuredSection extends ShareSection {
+  glossary?: ReturnType<typeof measureShareGlossaryRows>;
   displayText?: string;
   lines: string[];
   fontSize: number;
@@ -147,6 +154,7 @@ export interface ShareFragment {
   height: number;
   citation?: MeasuredSection;
   heading?: Omit<MeasuredSection, "key">;
+  attribution?: Omit<MeasuredSection, "key">;
   metadataWidth?: number;
   metadataHeight?: number;
 }
@@ -296,6 +304,95 @@ export function wrapShareText(
   return lines.length ? lines : [text];
 }
 
+function mergeVerseEndTokens(text: string, verseEndGlyphs: readonly string[] = []): string[] {
+  const tokens: string[] = [];
+  for (const token of text.match(/\s+|[^\s]+/gu) ?? []) {
+    const verseEnd = /^(?:﴿[0-9٠-٩]+﴾|۝[0-9٠-٩]+)$/u.test(token) || verseEndGlyphs.includes(token);
+    if (verseEnd && tokens.length >= 2 && /^\s+$/u.test(tokens.at(-1)!) && !/[\r\n]/u.test(tokens.at(-1)!)) {
+      const whitespace = tokens.pop()!;
+      const previous = tokens.pop()!;
+      tokens.push(previous + whitespace + token);
+    } else tokens.push(token);
+  }
+  return tokens;
+}
+
+function balanceSingleParagraph(
+  paragraph: string,
+  measure: (value: string) => number,
+  maxWidth: number,
+  verseEndGlyphs: readonly string[] = [],
+): string[] {
+  const greedy = wrapShareText(paragraph, measure, maxWidth, verseEndGlyphs);
+  const lineCount = greedy.length;
+  if (lineCount < 2 || lineCount > 5) return greedy;
+  const atoms: string[] = [];
+  for (const token of mergeVerseEndTokens(paragraph, verseEndGlyphs)) {
+    if (/^\s+$/u.test(token) && atoms.length > 0) atoms[atoms.length - 1] += token;
+    else atoms.push(token);
+  }
+  if (atoms.length >= 2 && /^\s+$/u.test(atoms[0]!)) {
+    atoms[1] = atoms[0]! + atoms[1]!;
+    atoms.shift();
+  }
+  if (atoms.length <= lineCount || atoms.length > 70) return greedy;
+  if (atoms.some((atom) => measure(atom.trim()) > maxWidth)) return greedy;
+
+  const totalWidth = measure(paragraph.trim());
+  const target = Math.min(maxWidth, Math.max(1, totalWidth / lineCount));
+  const dp = Array.from({ length: lineCount + 1 }, () => new Array<number>(atoms.length + 1).fill(Infinity));
+  const prev = Array.from({ length: lineCount + 1 }, () => new Array<number>(atoms.length + 1).fill(-1));
+  dp[0]![0] = 0;
+
+  for (let k = 1; k <= lineCount; k++) {
+    for (let j = k; j <= atoms.length; j++) {
+      for (let i = k - 1; i < j; i++) {
+        if (!Number.isFinite(dp[k - 1]![i]!)) continue;
+        const width = measure(atoms.slice(i, j).join("").trim());
+        if (width > maxWidth) continue;
+        const diff = width - target;
+        const orphanPenalty = k === lineCount && width < target * 0.45 ? (target * 0.45 - width) ** 2 * 3 : 0;
+        const cost = dp[k - 1]![i]! + diff * diff + orphanPenalty;
+        if (cost < dp[k]![j]!) {
+          dp[k]![j] = cost;
+          prev[k]![j] = i;
+        }
+      }
+    }
+  }
+  if (!Number.isFinite(dp[lineCount]![atoms.length]!)) return greedy;
+  const lines: string[] = [];
+  let end = atoms.length;
+  for (let k = lineCount; k >= 1; k--) {
+    const start = prev[k]![end]!;
+    lines.unshift(atoms.slice(start, end).join(""));
+    end = start;
+  }
+  return lines;
+}
+
+/** Balance short paragraphs across the minimal line count without altering any character. */
+export function wrapBalancedShareText(
+  text: string,
+  measure: (value: string) => number,
+  maxWidth: number,
+  verseEndGlyphs: readonly string[] = [],
+): string[] {
+  if (!text) return [text];
+  const paragraphs = text.match(/[^\r\n]*(?:\r\n|\n|\r)?/gu)?.filter(Boolean);
+  if (!paragraphs?.length) return wrapShareText(text, measure, maxWidth, verseEndGlyphs);
+  const result: string[] = [];
+  for (const part of paragraphs) {
+    const match = part.match(/(\r\n|\n|\r)$/u);
+    const body = match ? part.slice(0, -match[0].length) : part;
+    const newline = match?.[0] ?? "";
+    const lines = body ? balanceSingleParagraph(body, measure, maxWidth, verseEndGlyphs) : [""];
+    lines[lines.length - 1] += newline;
+    result.push(...lines);
+  }
+  return result.length ? result : [text];
+}
+
 export function measureShareSection(
   ctx: CanvasRenderingContext2D,
   section: ShareSection,
@@ -304,6 +401,28 @@ export function measureShareSection(
   primary = false,
   compact = false,
 ): MeasuredSection {
+  if (section.key === "wordMeanings" && section.text.endsWith(QURAN_WORD_MEANING_SOURCE.nameArabic)) {
+    const body = section.text.slice(0, -QURAN_WORD_MEANING_SOURCE.nameArabic.length);
+    const entries = body
+      .trimEnd()
+      .split("\n")
+      .map((line) => {
+        const colon = line.indexOf(": ");
+        return { word: line.slice(0, colon), explanationArabic: line.slice(colon + 2) };
+      });
+    if (entries.map((entry) => `${entry.word}: ${entry.explanationArabic}\n`).join("") === body) {
+      const glossary = measureShareGlossaryRows(ctx, entries, 34, 160, width);
+      glossary[glossary.length - 1]!.text += QURAN_WORD_MEANING_SOURCE.nameArabic;
+      return {
+        ...section,
+        glossary,
+        lines: glossary.map((row) => row.text),
+        fontSize: 34,
+        lineHeight: 60,
+        height: 164 + glossary.reduce((sum, row) => sum + row.height, 0),
+      };
+    }
+  }
   const fontSize =
     section.key === "arabic"
       ? single
@@ -316,17 +435,28 @@ export function measureShareSection(
         : section.key === "source"
           ? 34
           : section.direction === "ltr"
-            ? 48
+            ? section.key === "translation"
+              ? 40
+              : 48
             : 36;
   ctx.font = getShareSectionFont(section, fontSize);
   ctx.textBaseline = "alphabetic";
-  const lines = wrapShareText(
+  const measureWidth = (value: string) => {
+    const ink = ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en"));
+    return Math.max(ink.width, (ink.actualBoundingBoxLeft ?? 0) + (ink.actualBoundingBoxRight ?? 0));
+  };
+  const wrapFn =
+    single && !section.quranRendering && (section.key === "arabic" || section.key === "translation")
+      ? wrapBalancedShareText
+      : wrapShareText;
+  const lines = wrapFn(
     section.quranRendering?.text ?? section.text,
-    (value) => {
-      const ink = ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en"));
-      return Math.max(ink.width, (ink.actualBoundingBoxLeft ?? 0) + (ink.actualBoundingBoxRight ?? 0));
-    },
-    section.quranText ? width - 16 : width,
+    measureWidth,
+    section.quranText
+      ? width - 16
+      : section.key === "translation"
+        ? Math.min(width, SHARE_CARD.translationWidth)
+        : width,
     section.quranRendering?.verseEndGlyphs,
   );
   // Keep the final reference together when it fits on the next line. The
@@ -429,12 +559,38 @@ export function layoutSharePages(
     if (item.title?.trim()) {
       const direction = /[\u0600-\u06ff]/u.test(item.title) ? "rtl" : "ltr";
       ctx.font = `500 36px ${direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
-      const lines = wrapShareText(
+      const lines = wrapBalancedShareText(
         item.title,
         (value) => ctx.measureText(shareDisplayDigits(value, item.language ?? "ar")).width,
         geometry.textWidth,
       );
-      heading = { text: item.title, direction, lines, fontSize: 36, lineHeight: 56, height: lines.length * 56 + 16 };
+      const lineHeight = single && format !== "square" ? 64 : 56;
+      heading = {
+        text: item.title,
+        direction,
+        lines,
+        fontSize: 36,
+        lineHeight,
+        height: lines.length * lineHeight + 16,
+      };
+    }
+    let attribution: ShareFragment["attribution"];
+    if (item.attribution?.trim()) {
+      const direction = /[\u0600-\u06ff]/u.test(item.attribution) ? "rtl" : "ltr";
+      ctx.font = `500 36px ${direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
+      const lines = wrapBalancedShareText(
+        item.attribution,
+        (value) => ctx.measureText(shareDisplayDigits(value, item.language ?? "ar")).width,
+        geometry.textWidth,
+      );
+      attribution = {
+        text: item.attribution,
+        direction,
+        lines,
+        fontSize: 36,
+        lineHeight: 52,
+        height: lines.length * 52 + 16,
+      };
     }
     let measured = getShareSections(item, content).map((section) =>
       section.key === "source"
@@ -466,11 +622,13 @@ export function layoutSharePages(
       ? textTop +
         SHARE_PILL.bottom +
         (heading?.height ?? 0) +
+        (attribution?.height ?? 0) +
         measured.reduce((sum, section) => sum + section.height, 0) +
         Math.max(0, measured.length - 1) * sectionGap
       : SHARE_COMPACT.top +
         SHARE_COMPACT.bottom +
         (heading?.height ?? 0) +
+        (attribution?.height ?? 0) +
         sections.reduce((sum, section) => sum + section.height, 0) +
         Math.max(0, sections.length - 1) * sectionGap +
         (sections.length ? sectionGap : 0) +
@@ -495,6 +653,7 @@ export function layoutSharePages(
         textTop +
         SHARE_PILL.bottom +
         (heading?.height ?? 0) +
+        (attribution?.height ?? 0) +
         compactMeasured.reduce((sum, section) => sum + section.height, 0) +
         Math.max(0, compactMeasured.length - 1) * sectionGap;
       if (compactHeight <= itemCapacity) {
@@ -513,11 +672,13 @@ export function layoutSharePages(
         ? textTop +
           SHARE_PILL.bottom +
           (heading?.height ?? 0) +
+          (attribution?.height ?? 0) +
           partLabelHeight +
           (citation ? citation.height + sectionGap : 0)
         : SHARE_COMPACT.top +
           SHARE_COMPACT.bottom +
           (heading?.height ?? 0) +
+          (attribution?.height ?? 0) +
           partLabelHeight +
           sectionGap +
           metadataHeight!;
@@ -527,6 +688,37 @@ export function layoutSharePages(
       let chunk: MeasuredSection[] = [];
       let used = 0;
       for (const section of sections) {
+        if (section.glossary) {
+          let group: NonNullable<MeasuredSection["glossary"]> = [];
+          const flush = () => {
+            if (!group.length) return;
+            const piece = {
+              ...section,
+              glossary: group,
+              text: group.map((row) => row.text).join(""),
+              lines: group.map((row) => row.text),
+              height: 164 + group.reduce((sum, row) => sum + row.height, 0),
+            };
+            chunk.push(piece);
+            used += (chunk.length > 1 ? sectionGap : 0) + piece.height;
+            group = [];
+          };
+          for (const row of section.glossary) {
+            const nextHeight = 164 + group.reduce((sum, value) => sum + value.height, 0) + row.height;
+            if (used + (chunk.length ? sectionGap : 0) + nextHeight > available) {
+              flush();
+              if (chunk.length) {
+                chunks.push(chunk);
+                chunk = [];
+                used = 0;
+              }
+            }
+            if (164 + row.height > available) throw new ShareFitError(item.id, format);
+            group.push(row);
+          }
+          flush();
+          continue;
+        }
         const label = section.key === "arabic" ? 0 : SHARE_CARD.sectionLabelHeight;
         let offset = 0;
         const drawing = section.quranRendering?.text ?? section.text;
@@ -537,7 +729,9 @@ export function layoutSharePages(
           const remaining = wrapShareText(
             drawing.slice(offset),
             (value) => ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en")).width,
-            geometry.textWidth - (section.quranText ? 16 : 0),
+            section.key === "translation"
+              ? SHARE_CARD.translationWidth
+              : geometry.textWidth - (section.quranText ? 16 : 0),
             section.quranRendering?.verseEndGlyphs,
           );
           const gap = chunk.length ? sectionGap : 0;
@@ -573,7 +767,9 @@ export function layoutSharePages(
           const lines = wrapShareText(
             drawing.slice(offset, end),
             (value) => ctx.measureText(shareDisplayDigits(value, section.direction === "rtl" ? "ar" : "en")).width,
-            geometry.textWidth - (section.quranText ? 16 : 0),
+            section.key === "translation"
+              ? SHARE_CARD.translationWidth
+              : geometry.textWidth - (section.quranText ? 16 : 0),
             section.quranRendering?.verseEndGlyphs,
           );
           const text = section.text.slice(offsets?.[offset] ?? offset, offsets?.[end] ?? end);
@@ -596,13 +792,25 @@ export function layoutSharePages(
             Math.max(0, sections.length - 1) * sectionGap,
           citation,
           heading,
+          attribution,
           metadataWidth,
           metadataHeight,
         });
       });
       continue;
     }
-    fragments.push({ item, sections, part: 1, parts: 1, height, citation, heading, metadataWidth, metadataHeight });
+    fragments.push({
+      item,
+      sections,
+      part: 1,
+      parts: 1,
+      height,
+      citation,
+      heading,
+      attribution,
+      metadataWidth,
+      metadataHeight,
+    });
   }
   const groups: ShareFragment[][] = [];
   let group: ShareFragment[] = [];
@@ -646,7 +854,9 @@ export function getShareText(
         item.title,
         getShareItemRepetitionLabel(item, language),
         ...getShareSections(item, content).map((section) =>
-          section.key === "arabic" ? section.text : `${t(language, `shareStudio.${section.key}`)}\n${section.text}`,
+          section.key === "arabic"
+            ? [item.attribution?.trim(), section.text].filter(Boolean).join("\n")
+            : `${t(language, `shareStudio.${section.key}`)}\n${section.text}`,
         ),
         item.readingUrl,
       ]

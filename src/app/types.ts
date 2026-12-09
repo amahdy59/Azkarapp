@@ -2,6 +2,7 @@ import type { FridayCycleProgress } from "./fridayProgress";
 
 export type AppLanguage = "en" | "ar";
 export type MasbahaAppearance = "landscape" | "minimal" | "beads";
+export type WirdProgressStyle = "ring" | "line";
 
 /** The five daily prayers. Canonical here so persisted records and the prayer
  *  time helpers cannot drift apart. */
@@ -143,6 +144,8 @@ export interface PrayerReminderSchedule {
 }
 
 export interface ReminderSettings {
+  /** Absent in older snapshots; normalized to silent. */
+  audio?: "silent" | "chime" | "spoken";
   /** Optional for backwards compatibility; legacy choices stay off until selected. */
   friday?: { enabled: boolean };
   fridayDua?: { enabled: boolean };
@@ -305,6 +308,8 @@ export interface UserSettingsState {
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   /** Optional Home daily-wird photography; independent of transparency. */
   homeWirdImages: boolean;
+  /** Device-only progress presentation on Home's daily zikr/wird cards. */
+  wirdProgressStyle?: WirdProgressStyle;
   hapticFeedback: boolean;
   forceRtl: boolean;
   colorBlindSupport: ColorBlindSupport;
@@ -498,6 +503,8 @@ export interface AppStateSnapshot {
   mushafTextScale?: MushafTextScale;
   /** Bookmarked Mushaf pages (1-604). */
   mushafBookmarks?: number[];
+  /** Ordered user-selected Surah/Juz destination identities; an empty list is intentional. */
+  mushafQuickShortcuts?: string[];
   /**
    * The Mushaf page each multi-page surah was last left on, keyed by zikr id.
    *

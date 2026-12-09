@@ -34,9 +34,16 @@ for (const item of manifest.resources) {
   if (resource?.pack.sha256 !== item.packSha256) throw new Error("PDF installation cannot change a reading identity");
   resource.pdfs = item.pdfs;
 }
-// The extractor gained provenance callbacks only; confirm its unchanged source
-// pack through the full-reader tests, while retaining every other existing pin.
+// The extractor and print stylesheet gained layout/provenance rules without
+// altering packed text or reading identity; confirm unchanged packs via tests.
 full.inputs["scripts/pack-umrah-source-edition.mjs"] = hash(fs.readFileSync("scripts/pack-umrah-source-edition.mjs"));
+full.inputs["src/app/components/umrah-learning.css"] = hash(fs.readFileSync("src/app/components/umrah-learning.css"));
+full.inputs["docs/external-sources/finalize-book-pdf.py"] = hash(
+  fs.readFileSync("docs/external-sources/finalize-book-pdf.py"),
+);
+full.inputs["scripts/finalize-english-edition-pdf.py"] = hash(
+  fs.readFileSync("scripts/finalize-english-edition-pdf.py"),
+);
 full.correctedPdfManifest = correctedPdfManifestPath;
 const compact = read("docs/learning/source-editions/umrah-full-runtime.json");
 compact.pdfs = Object.fromEntries(

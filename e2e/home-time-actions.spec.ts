@@ -28,8 +28,9 @@ for (const language of ["ar", "en"] as const) {
     await page.setViewportSize({ width: 390, height: 1000 });
     await openHome(page, language);
     const summary = page.getByTestId("home-prayer-interval");
-    const shade = summary.locator(".home-prayer-interval-shade");
-    await expect(shade).toHaveAttribute("aria-hidden", "true");
+    const shade = page.getByTestId("home-prayer-status").getByRole("progressbar");
+    await expect(shade).toHaveAttribute("aria-valuetext", /.+/);
+    expect(await shade.evaluate((node) => Boolean(node.closest("[aria-live]")))).toBe(false);
     await expect(shade).toHaveCSS("animation-name", "none");
     const footprint = (await summary.boundingBox())!;
     for (const preference of ["high-contrast", "reduce-transparency"]) {

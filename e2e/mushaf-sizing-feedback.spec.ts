@@ -106,14 +106,14 @@ for (const owner of ["wird", "surah"] as const) {
   });
 }
 
-test("Desktop location and page range capsules share the Mushaf shape @cross-browser", async ({ page }, info) => {
+test("Desktop location and individual page capsules share the Mushaf shape @cross-browser", async ({ page }, info) => {
   await seed(page, true);
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto("/#/quran/42");
   await expect(page.locator("[data-mushaf-page]")).toHaveCount(2);
   const styles = [];
-  for (const id of ["mushaf-desktop-juz", "mushaf-rail-index", "mushaf-desktop-page-range"]) {
-    const button = page.getByTestId(id);
+  for (const id of ["mushaf-desktop-juz", "mushaf-rail-index", "mushaf-desktop-page-jump"]) {
+    const button = page.getByTestId(id).first();
     expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     styles.push(
       await button

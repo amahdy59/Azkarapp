@@ -58,6 +58,8 @@ export function SettingsScreen({
   reduceMotion,
   reduceTransparency,
   homeWirdImages = false,
+  wirdProgressStyle = "ring",
+  onWirdProgressStyleChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance,
@@ -293,6 +295,8 @@ export function SettingsScreen({
             homeMaterial={homeMaterial}
             onHomeMaterialChange={onHomeMaterialChange}
             homeWirdImages={homeWirdImages}
+            wirdProgressStyle={wirdProgressStyle}
+            onWirdProgressStyleChange={onWirdProgressStyleChange}
             paperTexture={paperTexture}
             onPaperTextureChange={onPaperTextureChange}
             masbahaAppearance={masbahaAppearance}

@@ -147,7 +147,7 @@ for (const theme of ["light", "dark", "midnight"] as const) {
 }
 
 for (const mushafTheme of ["light", "dark", "midnight", "oled"] as const) {
-  test(`Mushaf ${mushafTheme} paper retains the shared grain @cross-browser`, async ({ page }, info) => {
+  test(`Mushaf ${mushafTheme} paper retains quiet shared grain @cross-browser`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.addInitScript((mushafTheme) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -170,20 +170,28 @@ for (const mushafTheme of ["light", "dark", "midnight", "oled"] as const) {
     await expect
       .poll(() => paper.evaluate((node) => getComputedStyle(node).getPropertyValue("--paper-grain")))
       .toMatch(new RegExp(`paper-grain-${mushafTheme === "light" ? "light" : "dark"}`));
+    const viewer = page.locator(".mushaf-reader-viewer");
     await expect
-      .poll(() =>
-        paper.evaluate((node) => {
-          let layers = 0;
-          for (let owner: Element | null = node; owner; owner = owner.parentElement) {
-            const style = getComputedStyle(owner);
-            if (/paper-grain/.test(style.backgroundImage)) layers++;
-            if (!["transparent", "rgba(0, 0, 0, 0)"].includes(style.backgroundColor)) break;
-          }
-          return layers;
-        }),
-      )
-      .toBe(1);
+      .poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").backgroundImage))
+      .toMatch(/paper-grain/);
+    await expect.poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").opacity)).toBe("0.2");
+    await expect(viewer).toHaveCSS("background-image", "none");
     await page.screenshot({ path: info.outputPath(`mushaf-grain-${mushafTheme}.png`) });
+    const bounds = await paper.boundingBox();
+    for (const fallback of ["off", "high-contrast", "reduce-transparency"]) {
+      await page.locator("html").evaluate((node, fallback) => {
+        if (fallback === "off") node.dataset.paperTexture = "off";
+        else node.classList.add(fallback);
+      }, fallback);
+      await expect
+        .poll(() => viewer.evaluate((node) => getComputedStyle(node, "::before").backgroundImage))
+        .toBe("none");
+      expect(await paper.boundingBox()).toEqual(bounds);
+      await page.locator("html").evaluate((node, fallback) => {
+        node.dataset.paperTexture = "on";
+        node.classList.remove(fallback);
+      }, fallback);
+    }
     expect(await paper.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
   });
 }
@@ -217,12 +225,17 @@ for (const homeMaterial of ["solid", "glass"] as const) {
       await page.setViewportSize({ width, height: 1000 });
       const owners = page.locator(
         width < 768
-          ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-overview-v2 .home-prayer-location, .home-prayer-interval"
-          : ".home-prayer-overview-v2 .home-prayer-tile, .home-prayer-overview-v2 .home-prayer-location, .home-prayer-interval",
+          ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-location, .home-prayer-interval"
+          : ".home-prayer-overview-v2 .home-prayer-tile, .home-prayer-location, .home-prayer-interval",
       );
       await expect(owners).toHaveCount(width < 768 ? 3 : 7);
       await expect(overview).toHaveCSS("background-image", "none");
       if (width < 768) {
+        // Qiblah is integrated into the summary's material, not another card.
+        const qibla = page.getByTestId("home-qibla-control");
+        await expect(qibla).toHaveCSS("background-image", "none");
+        await expect(qibla).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+        await expect(qibla).toHaveCSS("backdrop-filter", "none");
         // The visible grain belongs to the one filled rail, never another
         // layer on its transparent items or a nested backdrop filter.
         const tiles = page.getByTestId("home-all-prayers-row").locator(":scope > article");

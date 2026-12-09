@@ -41,12 +41,12 @@
     opacity: 1;
   }
   100% {
-    opacity: 0;
+    opacity: 0.92;
   }
 }
 
 .celebration-pop {
-  animation: celebration-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: celebration-pop 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .celebration-glow::before {
@@ -60,18 +60,36 @@
 }
 
 .zikr-step-enter {
-  animation: zikr-step-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zikr-step-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .zikr-step-exit {
-  animation: zikr-step-exit 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: zikr-step-exit 180ms cubic-bezier(0.4, 0, 1, 1) both;
   pointer-events: none;
+}
+
+.reduce-motion .celebration-pop {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.reduce-motion .celebration-glow::before {
+  animation: none;
+  opacity: 0;
+}
+
+.reduce-motion .zikr-step-enter,
+.reduce-motion .zikr-step-exit {
+  animation: none;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .celebration-pop {
     animation: none;
     opacity: 1;
+    transform: none;
   }
 
   .celebration-glow::before {
@@ -86,6 +104,6 @@
 
   .zikr-step-exit {
     animation: none;
-    opacity: 0;
+    opacity: 1;
   }
 }

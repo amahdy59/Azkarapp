@@ -1,18 +1,25 @@
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronDown, Download } from "../components/icons";
+import { ArrowNext, BookOpen, ChevronDown, Download, Info } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
 import { LearningOfflineActions } from "../components/LearningOfflineActions";
 import { LearningLanguageChoices } from "../components/LearningLanguageChoices";
+import { LearningBookDetailsModal } from "../components/LearningBookDetailsModal";
 import { learningCatalogue, learningEditions, learningDescription, learningEditionNotice } from "../learning/catalogue";
 import { updateLearningState } from "../learning/learningState";
 import { cancelLearningDownload, startLearningDownload } from "../learning/learningDownloads";
-import { useLearningOffline, useLearningPdf, useLearningState } from "../hooks/useLearningLibrary";
+import {
+  useLearningOffline,
+  useLearningPdf,
+  useLearningReaderPreferences,
+  useLearningState,
+} from "../hooks/useLearningLibrary";
 import { learningT } from "../i18n/learning";
 import { worshipAvailabilityT } from "../i18n/worshipAvailability";
+import { formatNumerals } from "../formatting";
 import type { AppLanguage } from "../types";
-import type { LearningResource, LearningResourceId } from "../learning/types";
+import type { LearningResource, LearningResourceId, PdfEdition } from "../learning/types";
 import { learningEditionId, type LearningLanguage } from "../learning/types";
 import "./learn.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
@@ -48,8 +55,13 @@ export function LearnScreen({
     [language, editions, state],
   );
   const [storageNotice, setStorageNotice] = useState(false);
+  const [detailsResourceId, setDetailsResourceId] = useState<LearningResourceId | null>(null);
   const booksHeading = useRef<HTMLHeadingElement>(null);
   const { statuses, job } = useLearningOffline(resources);
+  const prefs = useLearningReaderPreferences();
+  const preferredPdfTheme: PdfEdition =
+    prefs.readerTheme === "dark" ? "dark" : prefs.readerTheme === "navy" ? "navy" : "light";
+  const detailsResource = resources.find((item) => item.id === detailsResourceId) || null;
   return (
     <ScreenContainer
       dir={direction}
@@ -72,18 +84,22 @@ export function LearnScreen({
           <nav className="learn-destinations" aria-label={learningT(language, "exploreLearn")}>
             <Button
               variant="outline"
+              data-destination="section"
               onClick={() => {
                 booksHeading.current?.scrollIntoView({ block: "start" });
                 booksHeading.current?.focus({ preventScroll: true });
               }}
             >
+              <BookOpen className="learn-destination-icon" aria-hidden="true" />
               {learningT(language, "books")}
             </Button>
-            <Button variant="outline" onClick={() => onOpenGuide("wudu", "lessons")}>
-              {worshipAvailabilityT(language, "wudu")}
+            <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("wudu", "lessons")}>
+              <span>{worshipAvailabilityT(language, "wudu")}</span>
+              <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
             </Button>
-            <Button variant="outline" onClick={() => onOpenGuide("prayer", "lessons")}>
-              {worshipAvailabilityT(language, "prayer")}
+            <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("prayer", "lessons")}>
+              <span>{worshipAvailabilityT(language, "prayer")}</span>
+              <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
             </Button>
           </nav>
         )}
@@ -100,91 +116,125 @@ export function LearnScreen({
                 {learningT(language, "noBooks")}
               </p>
             )}
-            {resources.map((resource) => (
-              <article key={resource.id} className="learn-book-card" aria-labelledby={`title-${resource.id}`}>
-                <div className="learn-book-summary">
-                  <img
-                    className="learn-book-cover"
-                    src={`${import.meta.env.BASE_URL}images/learning-covers/${resource.id}-${resource.language}.webp`}
-                    alt=""
-                    width={72}
-                    height={108}
-                    loading="lazy"
-                  />
-                  <div className="min-w-0 space-y-2">
-                    <p className="text-micro font-semibold text-primary">
-                      {learningT(language, resource.language === "ar" ? "arabicContent" : "englishContent")}
-                    </p>
-                    <h3
-                      id={`title-${resource.id}`}
-                      lang={resource.language}
-                      dir={resource.language === "ar" ? "rtl" : "ltr"}
-                      className="text-lg font-bold leading-relaxed text-foreground"
-                    >
-                      {resource.title}
-                    </h3>
-                    <p
-                      lang={resource.language}
-                      dir={resource.language === "ar" ? "rtl" : "ltr"}
-                      className="text-sm text-muted-foreground"
-                    >
-                      {resource.author}
-                    </p>
+            {resources.map((resource) => {
+              const idKey = learningEditionId(resource);
+              const savedPos = state[idKey]?.position?.unitId;
+              const pageNum = savedPos?.startsWith("p-") ? Number(savedPos.slice(2)) : undefined;
+              const isOffline = Boolean(statuses[idKey]?.complete);
+              return (
+                <article key={resource.id} className="learn-book-card" aria-labelledby={`title-${resource.id}`}>
+                  <div className="learn-book-summary">
+                    <img
+                      className="learn-book-cover"
+                      src={`${import.meta.env.BASE_URL}images/learning-covers/${resource.id}-${resource.language}.webp`}
+                      alt=""
+                      width={72}
+                      height={108}
+                      loading="lazy"
+                    />
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="learn-book-lang-pill">
+                          {learningT(language, resource.language === "ar" ? "arabicContent" : "englishContent")}
+                        </span>
+                        {isOffline && (
+                          <span className="learn-book-offline-pill">{learningT(language, "savedOffline")}</span>
+                        )}
+                      </div>
+                      <h3
+                        id={`title-${resource.id}`}
+                        lang={resource.language}
+                        dir={resource.language === "ar" ? "rtl" : "ltr"}
+                        className="text-lg font-bold leading-snug text-foreground"
+                      >
+                        {resource.title}
+                      </h3>
+                      <p
+                        lang={resource.language}
+                        dir={resource.language === "ar" ? "rtl" : "ltr"}
+                        className="text-sm text-muted-foreground"
+                      >
+                        {resource.author}
+                      </p>
+                      {pageNum && (
+                        <p className="learn-book-progress-label">
+                          {learningT(language, "continueBanner", { page: formatNumerals(pageNum, language) })}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {learningDescription(language, resource.id)}
-                </p>
+                  <div className="learn-book-card-actions mt-auto">
+                    <Button
+                      className="flex-1"
+                      onClick={() => onOpenResource(resource.id, savedPos, resource.language)}
+                      aria-describedby={`title-${resource.id}`}
+                    >
+                      <BookOpen aria-hidden="true" />
+                      {learningT(language, savedPos ? "continue" : "read")}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="learn-book-details-trigger"
+                      aria-haspopup="dialog"
+                      aria-label={`${learningT(language, "bookDetails")}: ${resource.title}`}
+                      onClick={() => setDetailsResourceId(resource.id)}
+                    >
+                      <Info aria-hidden="true" />
+                      <span>{learningT(language, "bookDetails")}</span>
+                    </Button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <LearningBookDetailsModal
+            open={detailsResource !== null}
+            onClose={() => setDetailsResourceId(null)}
+            language={language}
+            direction={direction}
+            bookLanguage={detailsResource?.language}
+            title={detailsResource?.title || ""}
+            author={detailsResource?.author || ""}
+            description={detailsResource ? learningDescription(language, detailsResource.id) : ""}
+          >
+            {detailsResource && (
+              <div className="space-y-4">
                 <LearningLanguageChoices
                   language={language}
-                  value={resource.language}
-                  choices={editions.filter((edition) => edition.id === resource.id).map((edition) => edition.language)}
+                  value={detailsResource.language}
+                  choices={editions
+                    .filter((edition) => edition.id === detailsResource.id)
+                    .map((edition) => edition.language)}
                   onChange={(contentLanguage) => {
                     setStorageNotice(
-                      !updateLearningState(resource.id, (previous) => ({ ...previous, contentLanguage })),
+                      !updateLearningState(detailsResource.id, (previous) => ({ ...previous, contentLanguage })),
                     );
                   }}
                 />
-                {learningEditionNotice(language, resource) && (
+                {learningEditionNotice(language, detailsResource) && (
                   <details className="learn-book-edition">
                     <summary>
-                      <span>{learningEditionNotice(language, resource)}</span>
+                      <span>{learningEditionNotice(language, detailsResource)}</span>
                       <ChevronDown aria-hidden="true" />
                     </summary>
-                    <p>{learningEditionNotice(language, resource, true)}</p>
+                    <p>{learningEditionNotice(language, detailsResource, true)}</p>
                   </details>
                 )}
-                <Button
-                  className="mt-auto w-full"
-                  onClick={() =>
-                    onOpenResource(resource.id, state[learningEditionId(resource)]?.position?.unitId, resource.language)
-                  }
-                  aria-describedby={`title-${resource.id}`}
-                >
-                  <BookOpen aria-hidden="true" />
-                  {learningT(language, state[learningEditionId(resource)]?.position ? "continue" : "read")}
-                </Button>
-                <details className="learn-book-downloads">
-                  <summary>
-                    <Download aria-hidden="true" />
-                    <span>{learningT(language, "downloadOptions")}</span>
-                    <ChevronDown className="learn-disclosure-icon" aria-hidden="true" />
-                  </summary>
-                  <div className="space-y-3">
-                    <BookPdfDownload language={language} resource={resource} />
-                    <LearningOfflineActions
-                      language={language}
-                      resourceId={learningEditionId(resource)}
-                      status={statuses[learningEditionId(resource)]}
-                      job={job}
-                      onSave={() => void startLearningDownload(resource)}
-                      onCancel={cancelLearningDownload}
-                    />
-                  </div>
-                </details>
-              </article>
-            ))}
-          </div>
+                <div className="learn-book-downloads">
+                  <BookPdfDownload language={language} resource={detailsResource} defaultEdition={preferredPdfTheme} />
+                  <LearningOfflineActions
+                    language={language}
+                    resourceId={learningEditionId(detailsResource)}
+                    status={statuses[learningEditionId(detailsResource)]}
+                    job={job}
+                    onSave={() => void startLearningDownload(detailsResource)}
+                    onCancel={cancelLearningDownload}
+                  />
+                </div>
+              </div>
+            )}
+          </LearningBookDetailsModal>
           <p className="text-sm text-muted-foreground">{learningT(language, "localProgress")}</p>
           <p role="status" className="text-sm">
             {storageNotice ? learningT(language, "sessionOnly") : ""}
@@ -198,8 +248,16 @@ export function LearnScreen({
   );
 }
 
-function BookPdfDownload({ language, resource }: { language: AppLanguage; resource: LearningResource }) {
-  const pdf = useLearningPdf(resource);
+function BookPdfDownload({
+  language,
+  resource,
+  defaultEdition,
+}: {
+  language: AppLanguage;
+  resource: LearningResource;
+  defaultEdition: PdfEdition;
+}) {
+  const pdf = useLearningPdf(resource, defaultEdition);
   return (
     <div className="space-y-2">
       <Button
@@ -210,8 +268,28 @@ function BookPdfDownload({ language, resource }: { language: AppLanguage; resour
         onClick={() => void pdf.download()}
       >
         <Download aria-hidden="true" />
-        {learningT(language, pdf.phase === "busy" ? "pdfBusy" : "pdf")}
+        {learningT(language, pdf.phase === "busy" ? "pdfBusy" : "exportPdfPrimary", {
+          theme: learningT(language, pdf.edition),
+        })}
       </Button>
+      <details className="text-sm">
+        <summary className="cursor-pointer py-1 text-muted-foreground">
+          {learningT(language, "exportPdfOtherAppearance")}
+        </summary>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {(["light", "dark", "navy"] as PdfEdition[]).map((edition) => (
+            <label key={edition} className="learn-radio">
+              <input
+                type="radio"
+                name={`learn-library-pdf-${resource.id}`}
+                checked={pdf.edition === edition}
+                onChange={() => pdf.setEdition(edition)}
+              />
+              {learningT(language, edition)}
+            </label>
+          ))}
+        </div>
+      </details>
       <p role={pdf.phase === "failed" ? "alert" : "status"} className="text-sm text-muted-foreground">
         {pdf.phase === "failed"
           ? learningT(language, "pdfFailed")

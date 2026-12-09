@@ -13,6 +13,7 @@ import {
 } from "../../notifications";
 import { CONTEXT_REMINDER_KINDS } from "../../contextReminders";
 import { t } from "../../i18n";
+import { playReminderAudio } from "../../reminderAudio";
 import type { AppLanguage, LocationSettings, ReminderSettings } from "../../types";
 import "./first-use-setup.css";
 
@@ -26,6 +27,7 @@ export function FirstUseSetup({
   location,
   needsLocation = false,
   onLocationChange,
+  onRemindersChange,
   onClose,
 }: {
   language: AppLanguage;
@@ -33,6 +35,7 @@ export function FirstUseSetup({
   location?: LocationSettings;
   needsLocation?: boolean;
   onLocationChange: (value: LocationSettings) => void;
+  onRemindersChange?: (value: ReminderSettings) => void;
   onClose: () => void;
 }) {
   const [permission, setPermission] = useState(readNotificationPermission);
@@ -245,6 +248,67 @@ export function FirstUseSetup({
                     </div>
                   </div>
                 </div>
+              )}
+              {onRemindersChange && (
+                <label
+                  htmlFor="first-use-before-fajr"
+                  aria-label={t(language, "notifications.beforeFajrDua")}
+                  className="mx-5 flex min-h-11 items-center gap-3 rounded-xl border border-border/50 px-3 py-2 text-sm"
+                >
+                  <input
+                    id="first-use-before-fajr"
+                    type="checkbox"
+                    className="size-5 shrink-0 accent-primary"
+                    checked={reminders.beforeFajrDua?.enabled === true}
+                    onChange={(event) =>
+                      onRemindersChange({ ...reminders, beforeFajrDua: { enabled: event.target.checked } })
+                    }
+                  />
+                  <span>
+                    <span className="block font-semibold">{t(language, "notifications.beforeFajrDua")}</span>
+                    <span className="block text-label text-muted-foreground">
+                      {t(language, "notifications.overnightHelp")}
+                    </span>
+                  </span>
+                </label>
+              )}
+              {prayerSelected && onRemindersChange && (
+                <fieldset className="space-y-2 px-5">
+                  <legend className="text-sm font-bold">{t(language, "notifications.prayerAudioTitle")}</legend>
+                  <p className="text-label text-muted-foreground">{t(language, "notifications.prayerAudioHint")}</p>
+                  <div className="flex flex-wrap gap-3">
+                    {(["silent", "chime", "spoken"] as const).map((mode) => (
+                      <label key={mode} className="inline-flex min-h-11 items-center gap-2 text-sm">
+                        <input
+                          type="radio"
+                          name="first-use-prayer-audio"
+                          checked={(reminders.audio ?? "silent") === mode}
+                          onChange={() => onRemindersChange({ ...reminders, audio: mode })}
+                        />
+                        {t(
+                          language,
+                          mode === "silent"
+                            ? "notifications.prayerAudioSilent"
+                            : mode === "chime"
+                              ? "notifications.prayerAudioChime"
+                              : "notifications.prayerAudioSpoken",
+                        )}
+                      </label>
+                    ))}
+                  </div>
+                  {(reminders.audio ?? "silent") !== "silent" && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full"
+                      onClick={() =>
+                        void playReminderAudio(language, reminders.prayer.leadMinutes, reminders.audio ?? "silent")
+                      }
+                    >
+                      {t(language, "notifications.prayerAudioPreview")}
+                    </Button>
+                  )}
+                </fieldset>
               )}
               {(blocked || unavailable) && (
                 <p className="text-sm text-center">{t(language, "firstUse.readingAvailable")}</p>

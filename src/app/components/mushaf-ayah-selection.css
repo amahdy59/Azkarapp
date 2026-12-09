@@ -1,0 +1,102 @@
+.mushaf-ayah-selection {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--mushaf-ink, var(--foreground));
+  background: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.mushaf-ayah-selection-reference,
+.mushaf-ayah-selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mushaf-ayah-selection-reference {
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.mushaf-ayah-selection-actions {
+  margin-inline-start: auto;
+}
+.mushaf-ayah-selection button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-control, var(--border));
+  border-radius: var(--mushaf-control-radius, 14px);
+  color: inherit;
+  background: var(--muted);
+  font: inherit;
+}
+.mushaf-ayah-selection button:hover {
+  background: var(--accent);
+}
+.mushaf-ayah-selection button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+.mushaf-ayah-selection button svg {
+  flex-shrink: 0;
+}
+.mushaf-ayah-selection .mushaf-ayah-selection-reference {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mushaf-footer-selection {
+  min-inline-size: 0;
+}
+.mushaf-desktop-footer > .mushaf-footer-selection {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.mushaf-control-band--bottom[data-selection-actions="true"] {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mushaf-control-band--bottom[data-selection-actions="true"] > * {
+  flex-shrink: 0;
+}
+.mushaf-control-band--bottom[data-selection-actions="true"] .mushaf-control-label {
+  display: none;
+}
+.mushaf-control-band--bottom .mushaf-ayah-selection-actions {
+  gap: 4px;
+}
+.mushaf-control-band--bottom .mushaf-ayah-selection button {
+  padding-inline: 8px;
+}
+.mushaf-control-band--bottom .mushaf-ayah-selection button[data-testid="mushaf-selection-share"] {
+  gap: 0;
+  font-size: 0;
+}
+.mushaf-selection-menu [role="menuitem"] {
+  min-height: 44px;
+  gap: 8px;
+}
+@media (forced-colors: active) {
+  .mushaf-ayah-selection {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}

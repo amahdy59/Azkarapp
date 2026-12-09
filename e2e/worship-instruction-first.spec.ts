@@ -32,7 +32,7 @@ for (const config of [
     await page.evaluate((scale) => {
       document.documentElement.style.fontSize = scale;
     }, config.scale);
-    const pane = page.locator(".curriculum-screen");
+    const pane = page.locator("[data-worship-scroll]");
     await pane.evaluate((el) => {
       el.scrollTop = 0;
     });
@@ -50,9 +50,12 @@ for (const config of [
     expect(gap).toBeGreaterThanOrEqual(0);
     expect(gap).toBeLessThan(32);
     await expect(page.locator(".curriculum-practice-disclosure")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: ar ? "الدرس التالي" : "Next lesson", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: ar ? "إتمام الدرس" : "Complete lesson", exact: true })).toHaveCount(
+      0,
+    );
     const saveName = ar ? "احفظ هذا الدرس" : "Save this lesson";
-    await expect(page.getByRole("button", { name: saveName })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: saveName })).toHaveCount(1);
+    expect(await page.getByRole("button", { name: saveName }).evaluate((el) => el.closest("details"))).toBeNull();
 
     if (info.project.name === "desktop-chromium") {
       await page.screenshot({ path: info.outputPath(`entry-${config.language}-${config.width}.png`) });
@@ -70,7 +73,7 @@ for (const config of [
     await expect(together).toHaveAttribute("aria-pressed", "true");
     await about.focus();
     await page.keyboard.press("Enter");
-    const next = page.getByRole("button", { name: ar ? "التالي" : "Next", exact: true });
+    const next = page.getByRole("button", { name: ar ? "الخطوة التالية" : "Next step", exact: true });
     for (let i = 0; i < 3; i++) {
       await next.focus();
       await page.keyboard.press("Enter");
@@ -78,7 +81,10 @@ for (const config of [
     }
     const practice = page.locator(".curriculum-practice-disclosure");
     await expect(practice).not.toHaveAttribute("open");
-    await expect(page.getByRole("button", { name: ar ? "الدرس التالي" : "Next lesson", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: ar ? /^الدرس التالي:/ : /^Next lesson:/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: ar ? "إتمام الدرس" : "Complete lesson", exact: true })).toHaveCount(
+      0,
+    );
     const summary = practice.locator("summary");
     await summary.focus();
     await page.keyboard.press("Enter");

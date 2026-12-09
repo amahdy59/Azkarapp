@@ -32,9 +32,32 @@ test("rebalances with complete CI measurements, retaining retry cost and determi
   const source = reports();
   source[0].suites[0].specs[0].tests[0].results.push({ duration: 500 });
   const baseline = buildBrowserTimingBaseline(source, identity);
-  expect(baseline.tests).toBe(10);
+  expect(baseline.tests).toBe(
+    BROWSER_PARTITIONS.reduce((sum, partition) => sum + partition.projects.split(",").length, 0),
+  );
   expect(baseline.files.find((entry) => entry.file === "file-0.spec.ts").durationMs).toBe(1500);
   expect(buildBrowserTimingBaseline([...source].reverse(), identity)).toEqual(baseline);
+});
+
+test("accepts a complete successful merged historical run only with its exact inventory", () => {
+  const source = reports();
+  for (const [index, report] of source.entries()) report.suites[0].specs[0].id = `test-${index}`;
+  const totalTests = source.reduce((sum, report) => sum + report.stats.expected, 0);
+  const merged = {
+    stats: { duration: 3000, expected: totalTests, unexpected: 0, flaky: 0, skipped: 0 },
+    suites: source.flatMap((report) => report.suites),
+  };
+  expect(buildBrowserTimingBaseline([merged], { ...identity, inventory: merged }).tests).toBe(totalTests);
+  expect(() => buildBrowserTimingBaseline([merged], identity)).toThrow("every required");
+  const incomplete = { ...merged, suites: merged.suites.slice(1) };
+  expect(() => buildBrowserTimingBaseline([incomplete], { ...identity, inventory: merged })).toThrow("missing");
+  expect(() => buildBrowserTimingBaseline([merged, merged], { ...identity, inventory: merged })).toThrow("Duplicate");
+  expect(() =>
+    buildBrowserTimingBaseline([{ ...merged, stats: { ...merged.stats, unexpected: 1 } }], {
+      ...identity,
+      inventory: merged,
+    }),
+  ).toThrow("failed");
 });
 
 test("rejects incomplete, failed, empty, duplicate or missing-project data", () => {

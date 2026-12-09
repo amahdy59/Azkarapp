@@ -125,9 +125,9 @@ export function ReminderReading({
         onToggle={(event) => onReadingChange?.(expanded || event.currentTarget.open)}
       >
         <summary
-          className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 text-label font-semibold [&::-webkit-details-marker]:hidden ${accent} ${focus}`}
+          className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 text-label [&::-webkit-details-marker]:hidden ${secondary} ${focus}`}
         >
-          {reminderText(language, "home.evidenceMeaning")}
+          {reminderText(language, "home.evidenceMeaningAndSource")}
           <ChevronDown
             size={18}
             aria-hidden="true"
@@ -156,16 +156,15 @@ export function ReminderReading({
             </a>
           )}
         </div>
+        {evidence.takeaway && (
+          <div className="pt-3">
+            <h3 className={`text-label font-medium ${secondary}`}>{reminderText(language, "home.evidenceTakeaway")}</h3>
+            <p className={`mt-1 text-label leading-relaxed ${secondary}`} dir="auto">
+              {evidence.takeaway}
+            </p>
+          </div>
+        )}
       </details>
-
-      {evidence.takeaway && (
-        <div className={`border-s-2 ps-3 ${onGlass ? "border-on-media-accent" : "border-primary"}`}>
-          <h3 className={`text-label font-semibold ${accent}`}>{reminderText(language, "home.evidenceTakeaway")}</h3>
-          <p className={`mt-1 text-label leading-relaxed ${secondary}`} dir="auto">
-            {evidence.takeaway}
-          </p>
-        </div>
-      )}
     </>
   );
 }

@@ -1,8 +1,27 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
-import { ShareFormatSelect, SHARE_FORMATS } from "./ShareFormatSelect";
+import { ShareDesignPicker, ShareFormatSelect, SHARE_FORMATS } from "./ShareFormatSelect";
 import { t } from "../i18n";
+
+it.each(["ar", "en"] as const)(
+  "exposes localized frame choices with keyboard and selected semantics in %s",
+  async (language) => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(<ShareDesignPicker value="editorial" onChange={change} language={language} />);
+    const group = screen.getByRole("group", { name: t(language, "shareStudio.cardDesign") });
+    expect(within(group).getByRole("button", { name: t(language, "shareStudio.editorialDesign") })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const signature = within(group).getByRole("button", { name: t(language, "shareStudio.signatureDesign") });
+    signature.focus();
+    await user.keyboard("{Enter}");
+    expect(change).toHaveBeenCalledWith("signature");
+    expect(signature).toHaveFocus();
+  },
+);
 
 it.each(["ar", "en"] as const)(
   "offers all four common sizes with two localized destination tags in %s",

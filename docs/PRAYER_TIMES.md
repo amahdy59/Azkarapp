@@ -1,3 +1,11 @@
+## Miniature Home compass - local 8 December 2026
+
+The owner-approved mobile dial uses restrained ticks, a two-tone rotating needle and target emblem for finite live guidance, an alignment check and non-directional symbols for permission, waiting, calibration/stale, paused, missing-location and unavailable states. The top triangle means phone-forward, not north. Existing sensor correction, consent, accuracy/dwell and visibility cleanup remain authoritative. No ambient loop or new dependency. See [phase](agent/phases/HOME_MINI_COMPASS_LOCAL_2026_12_08.md). Physical handset acceptance remains separate from simulated browser evidence.
+
+## Mobile prayer bar — owner-approved local 2026-12-07
+
+The owner supersedes phone-only summary/location presentation below 600px: remaining time first, icon-only Qiblah second, city-only selection third in app reading order. Full compass instructions remain accessible and in the full Qiblah destination. Reuse the countdown as manual timing disclosure; remove the repeated next-prayer name/time and separate phone location/refresh row. Existing location settings retains explicit GPS. Known city captions omit country, approximate matches retain Near, custom/unknown names remain unchanged and full location stays in the accessible name. No prayer calculation, minute clock, dated progress, sensor trust/permission, persisted location, reminders or tracking behavior changes. [Scope](agent/phases/HOME_MOBILE_PRAYER_BAR_LOCAL_2026_12_07.md).
+
 ## Home prayer density and phone rail — 2026-11-25, local
 
 The separate 2026-11-26 candidate displays the same offline-resolved place on Home, Settings and successful detection notices. GPS is described independently of the place label. Selected catalogue presets include the localized country; approximate matches retain “Near” and the existing 75 km bound. Custom names, exact coordinates, timezone/method/adjustments and denial recovery are unchanged; no geocoding request or additional geographic dataset is introduced.
@@ -71,6 +79,8 @@ For a Friday record date, the noon action card uses the owner-approved Jumu‘ah
 Reminder reliability, 2026-10-13: permission changes are rechecked after returning from browser settings. Delivery uses an already active service-worker registration, avoiding an indefinite ready wait when none exists; supported desktop browsers may use their Notification constructor. Mobile rejection is reported as failure, with existing scheduled retry. Settings shows a pending test state and accurate background/closed-app limits. Prayer formulas and reminder times are unchanged.
 
 This document is the source of truth for Azkarapp's prayer-time pipeline. It explains how times are calculated on the device, how daylight saving is applied, and how maintainers can verify or extend the feature safely.
+
+Home prayer presentation follow-up (local, 9 December 2026): tablet widths below 900px show the same state-aware, icon-only miniature Qiblah dial as phones. A non-trustworthy sensor reading stays non-directional. Phone place names use a smaller caption with the full location retained in the control's accessible name, and the expanded phone timetable leaves 12px before the following card. Timing and location calculations are unchanged.
 
 ## User-visible behavior
 
@@ -310,3 +320,27 @@ The subsequent approved final reference places the complete passive citation ben
 ### Selected desktop Concept A — 2026-11-24 follow-up
 
 The latest approved desktop presentation groups checklist and the exact native recording date in one opaque theme-derived inset, retains independent Read/recording controls and both complete content columns, and moves Collapse to the far reading edge when space permits. Section gaps are 24px and complete quotations use the existing 18px step; references/grade/rank and all supplied calendar/dayKey semantics are unchanged. Narrow/enlarged layouts continue to reflow; compact information dialogs and keyboard recovery retain the preceding contract. See docs/agent/phases/PRAYER_CARD_CONCEPT_A_RELEASE_2026_11_24.md.
+
+## Compact Home Qiblah and Full Qiblah Guidance — 2026-12-06
+
+Both Home's compact Qiblah control (`HomeQiblaControl` on `< 900px` widths) and the full Qiblah screen share `useQiblaGuidance` and `getValidCoordinates`, reusing `useQiblaCompass`, WMM2025 declination, `getQiblaTurn`, and the `3°` raw+smoothed / `350 ms` dwell / known finite accuracy / `> 5°` re-arm alignment rules.
+
+Home activates compact Qiblah guidance automatically on `< 900px` render when valid coordinates exist (no initial tap needed on platforms without `requestPermission`), while keeping iOS permission prompts strictly gesture-owned (`permissionRequired`), pausing/clearing readings and any alignment checkmark when hidden or leaving Home, avoiding duplicate subscriptions when navigating to `/#/qibla`, never mutating saved prayer coordinates, calculation method, timezone, or reminders, and routing missing coordinates directly to the full Qiblah page's explicit location flow. When live direction is unavailable or untrusted, the full Qiblah page presents a static north-up schematic bearing (`رسم ثابت • الشمال للأعلى`) with an explicit clockwise reference arc from North and states that it does not track phone movement.
+
+## Compact status and remaining interval — owner-approved local 2026-12-07
+
+Desktop follow-up, 2026-12-08: the wider Home summary shows a live HH:MM:SS countdown from the existing dated next-prayer instant. It resynchronizes when the page becomes visible and stops its timer while hidden or at zero. The minute clock still owns prayer handover and the interval bar. The changing digits are not a live region; their accessible name identifies the next prayer and time remaining. The compact phone summary retains its minute presentation.
+
+Latest presentation correction: the owner integrates the same remaining-time track into the timing header's rounded top edge. It is now a child of HomePrayerSummary's card with no separate flow height or gap. This supersedes the separate-above-card placement below; all dated-interval, minute-clock, accessibility and compass contracts remain intact.
+
+The owner requests the compact status concept with relevant prayer graphics and a progress bar above the card area. This supersedes the Now/Next summary's shaded-interval presentation and the older omission of a bar for this status only. All five timetable/tracking cards retain their existing behavior. HomePrayerSummary displays next-prayer name/time/icon and countdownCompact (localized HH:MM, or the existing final-minute label); full countdown remains its accessible name and the bar's value text. No seconds clock is introduced. The 3px ProgressBar uses `100 - elapsedPercent`, bounded to 0–100, so the bright portion represents time remaining between the previous and next dated adhan, decreasing toward zero and resetting for the next interval at handover. It is not worship progress or a religious prayer-window ruling. Both bar and text follow the same existing minute/foreground reconciliation. Compact Qiblah moves into the strip below 900px, preserving explicit permission gestures and all heading/accuracy/dwell rules; the screen pauses it when the strip is offscreen. Saved prayer location/settings and explicit fresh-location flows remain unchanged. [Scope](agent/phases/HOME_COMPACT_PRAYER_STATUS_LOCAL_2026_12_07.md).
+
+## Aligned Home location placement — approved local 2026-12-07
+
+Option A supersedes below-timetable location placement only from the existing 600px tablet boundary. The same location actions sit beside the compact timing header, keep matching height and retain identity/focus when resizing. Phones keep the previous placement, enlarged text may stack, progress stays inside timing and compact Qiblah remains below 900px. Prayer calculation, saved coordinates, timezone/method/offsets, explicit GPS permission, reminders and tracking are unchanged. [Scope](agent/phases/HOME_ALIGNED_LOCATION_LOCAL_2026_12_07.md).
+
+## Focused prayer-area presentation — local 2026-12-07
+
+The owner preserves all timing-card anatomy and phone badge placement, centers only standalone tablet/desktop status badges and refines the upcoming countdown header. Badge glyphs, current/next/recorded identity, prayer calculation, dated rollover, minute-clock/progress meaning, compass accuracy/permission rules, location and tracking owners remain unchanged. The tablet/desktop header's circular prayer graphic is decorative; the phone still omits it. [Scope](agent/phases/HOME_PRAYER_HEADER_FOCUS_LOCAL_2026_12_07.md).
+
+Home disclosure presentation, 9 December 2026: location selection omits its decorative chevron and phones retain a small centered wrapping city caption beneath the pin. Timetable Show/Hide overlays a bare bottom-corner chevron (logical start on phones, logical end on tablet/desktop) in a separate 44px target, reserving no side space and causing no text displacement. Normal symmetric insets, equal summary columns and 2px extra block padding preserve centered content. Inline Qiblah is centered within its cell. Countdown text, prayer calculations, location selection/detection, compass safeguards and tracking ownership are unchanged. See [scope](agent/phases/HOME_LOCATION_DISCLOSURE_2026_12_09.md).

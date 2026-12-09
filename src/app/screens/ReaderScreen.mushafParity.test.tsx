@@ -82,7 +82,7 @@ describe("the surah view is the Mushaf", () => {
       "mushaf-rail-next",
       "mushaf-rail-page-bookmark",
       "mushaf-difficult-words-switch",
-      "mushaf-focus-toggle",
+      "mushaf-study-trigger",
       "mushaf-fullscreen-toggle",
       "mushaf-settings-trigger",
     ]) {
@@ -95,27 +95,45 @@ describe("the surah view is the Mushaf", () => {
     // These two were stubbed when the rail first went in. A visible control
     // that does nothing is worse than one that is absent.
     renderKahf();
-    const settingsShowing = () => (document.body.textContent ?? "").includes("إعدادات القراءة");
+    const settingsShowing = () => screen.queryByTestId("mushaf-settings-sheet") !== null;
 
     // Absent first, so this cannot pass on a sheet that was always rendered.
     expect(settingsShowing()).toBe(false);
     fireEvent.click(screen.getByTestId("mushaf-settings-trigger"));
     expect(settingsShowing()).toBe(true);
-    expect(document.body.textContent).toContain("تكبير الصفحة");
+    expect(screen.getByRole("tab", { name: "العرض" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "المظهر" }));
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
   });
 
   it("opens the surah list from the index button and scopes page jump to the current surah", () => {
-    renderKahf();
+    const onSurahPageChange = vi.fn();
+    renderKahf({ onSurahPageChange });
     fireEvent.click(screen.getByRole("button", { name: "فهرس المصحف الشريف" }));
     expect(screen.getByRole("tab", { name: /السور/ })).toHaveAttribute("aria-selected", "true");
     expect(within(screen.getByRole("dialog")).getByText("الكهف")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /صفحة/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /انتقال/ }));
     // Al-Kahf runs 293-304.
     const input = screen.getByLabelText(/أدخل رقم الصفحة/) as HTMLInputElement;
-    expect(input.getAttribute("min")).toBe("293");
-    expect(input.getAttribute("max")).toBe("304");
+    expect(input).toHaveAttribute("inputmode", "numeric");
     expect(input.labels?.[0]?.textContent).toContain("٢٩٣");
+    expect(input.labels?.[0]?.textContent).toContain("٣٠٤");
+    onSurahPageChange.mockClear();
+    // Text entry accepts Arabic numerals; check actual range enforcement rather
+    // than min/max attributes that only have meaning on type=number.
+    for (const value of ["٢٩٢", "٣٠٥"]) {
+      fireEvent.change(input, { target: { value } });
+      fireEvent.submit(input.closest("form")!);
+      expect(screen.getByRole("alert")).toHaveTextContent("٢٩٣");
+      expect(screen.getByRole("alert")).toHaveTextContent("٣٠٤");
+      expect(screen.getByRole("dialog")).toBeVisible();
+      expect(onSurahPageChange).not.toHaveBeenCalled();
+    }
+    fireEvent.change(input, { target: { value: "٣٠٤" } });
+    fireEvent.submit(input.closest("form")!);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(onSurahPageChange).toHaveBeenCalledWith(expect.any(String), 304);
   });
 
   it("lets the reader out of focus mode", () => {
@@ -124,7 +142,8 @@ describe("the surah view is the Mushaf", () => {
     // exit was leaving the surah altogether — and on a phone, with no keyboard,
     // there was no exit at all.
     expect(screen.queryByTestId("mushaf-focus-exit")).toBeNull();
-    fireEvent.click(screen.getByTestId("mushaf-focus-toggle"));
+    fireEvent.click(screen.getByTestId("mushaf-settings-trigger"));
+    fireEvent.click(screen.getByTestId("mushaf-focus-enter"));
     expect(screen.getByTestId("mushaf-focus-exit")).toBeInTheDocument();
     expect(screen.queryByTestId("mushaf-rail-back")).toBeNull();
 
@@ -134,7 +153,8 @@ describe("the surah view is the Mushaf", () => {
 
   it("gives the tools back before it gives up the surah", () => {
     renderKahf();
-    fireEvent.click(screen.getByTestId("mushaf-focus-toggle"));
+    fireEvent.click(screen.getByTestId("mushaf-settings-trigger"));
+    fireEvent.click(screen.getByTestId("mushaf-focus-enter"));
     // Escape leaves focus mode first, as it does in the Mushaf: one keypress
     // meant to undo the last thing should not cost the reader their place.
     // Fired on an element, as a real keypress is: the handler inspects the
@@ -237,8 +257,9 @@ describe("the Mushaf offers the surah's recitation", () => {
   it("puts the listen control on the rail, beside the surah it plays", () => {
     renderKahf({ surahAudio: audio() });
     const listen = screen.getByTestId("mushaf-rail-listen");
-    expect(listen.closest("[data-testid='mushaf-tool-rail']")).not.toBeNull();
-    expect(listen).toHaveAccessibleName("الاستماع إلى السورة");
+    expect(listen.closest('[data-mushaf-chrome="rail"]')).not.toBeNull();
+    expect(listen.closest("[data-testid='mushaf-tool-rail']")).toBeNull();
+    expect(listen).toHaveAccessibleName("تشغيل — الاستماع إلى السورة");
     expect(listen).toBeEnabled();
   });
 
@@ -251,7 +272,7 @@ describe("the Mushaf offers the surah's recitation", () => {
 
   it("says what the recitation is doing, so the rail and the player cannot disagree", () => {
     renderKahf({ surahAudio: audio({ status: "playing" }) });
-    expect(screen.getByTestId("mushaf-rail-listen")).toHaveAccessibleName("إيقاف التلاوة مؤقتاً");
+    expect(screen.getByTestId("mushaf-rail-listen")).toHaveAccessibleName("إيقاف مؤقت — إيقاف التلاوة مؤقتاً");
   });
 
   it("keeps the approved recitation actionable while its controller is preparing", () => {
@@ -270,7 +291,7 @@ describe("the Mushaf offers the surah's recitation", () => {
     renderKahf({ surahAudio: audio({ available: false }) });
     const listen = screen.getByTestId("mushaf-rail-listen");
     expect(listen).toBeDisabled();
-    expect(listen).toHaveAccessibleName("الصوت غير متاح");
+    expect(listen).toHaveAccessibleName("تشغيل — الصوت غير متاح");
   });
 
   it("takes Space for the recitation, which the counting reader never could", () => {
@@ -384,7 +405,7 @@ describe("the phone layout integrates controls directly into the Mushaf canvas",
     expect(pageBtn).toHaveTextContent("٢٩٣");
     fireEvent.click(pageBtn);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /صفحة/ })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: /انتقال/ })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByLabelText(/أدخل رقم الصفحة/)).toBeInTheDocument();
   });
 
@@ -413,37 +434,35 @@ describe("the recitation is reachable without a rail", () => {
 
   afterEach(() => setViewport(1024, 768));
 
-  it("offers the recitation through the more menu when no rail is present", () => {
+  it("keeps recitation directly reachable outside combined options on phones", () => {
     setViewport(390, 844);
     renderKahf({ surahAudio: { available: true, status: "idle" as const, onToggle: () => undefined } });
 
     expect(screen.queryByTestId("mushaf-tool-rail")).toBeNull();
     fireEvent.click(screen.getByTestId("mushaf-immersive-more"));
-    expect(screen.getByTestId("mushaf-quick-audio")).toBeInTheDocument();
-    expect(screen.getByTestId("mushaf-quick-audio")).toHaveTextContent("الاستماع إلى السورة");
+    expect(screen.queryByTestId("mushaf-quick-audio")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "إغلاق", exact: true }));
+    expect(screen.getByTestId("mushaf-rail-listen")).toBeInTheDocument();
   });
 
   it("drives the same controller from the quick menu audio action", () => {
     setViewport(390, 844);
     const onToggle = vi.fn();
     renderKahf({ surahAudio: { available: true, status: "idle" as const, onToggle } });
-    fireEvent.click(screen.getByTestId("mushaf-immersive-more"));
-    fireEvent.click(screen.getByTestId("mushaf-quick-audio"));
+    fireEvent.click(screen.getByTestId("mushaf-rail-listen"));
     expect(onToggle).toHaveBeenCalledOnce();
   });
 
   it("reports playing state in the quick menu audio action", () => {
     setViewport(390, 844);
     renderKahf({ surahAudio: { available: true, status: "playing" as const, onToggle: () => undefined } });
-    fireEvent.click(screen.getByTestId("mushaf-immersive-more"));
-    expect(screen.getByTestId("mushaf-quick-audio")).toHaveTextContent("إيقاف التلاوة مؤقتاً");
+    expect(screen.getByTestId("mushaf-rail-listen")).toHaveAccessibleName(/إيقاف/);
   });
 
   it("disables the quick menu audio action on a surah with no reviewed recitation", () => {
     setViewport(390, 844);
     renderKahf({ surahAudio: { available: false, status: "idle" as const, onToggle: () => undefined } });
-    fireEvent.click(screen.getByTestId("mushaf-immersive-more"));
-    expect(screen.getByTestId("mushaf-quick-audio")).toBeDisabled();
+    expect(screen.getByTestId("mushaf-rail-listen")).toBeDisabled();
   });
 });
 
@@ -455,7 +474,8 @@ describe("the recitation is reachable without a rail", () => {
 describe("the Mushaf says which keys it answers", () => {
   it("offers the shortcuts from the rail, not only from the settings panel", () => {
     renderKahf();
-    expect(screen.getByTestId("mushaf-rail-shortcuts")).toBeInTheDocument();
+    expect(screen.queryByTestId("mushaf-rail-shortcuts")).not.toBeInTheDocument();
+    expect(screen.getByTestId("mushaf-settings-trigger")).toBeInTheDocument();
   });
 
   it("opens a dismissible list naming the keys, Space among them", () => {
@@ -463,8 +483,10 @@ describe("the Mushaf says which keys it answers", () => {
     // Absent first, so this cannot pass on a sheet that was always rendered.
     expect(screen.queryByTestId("mushaf-shortcuts-sheet")).toBeNull();
 
-    fireEvent.click(screen.getByTestId("mushaf-rail-shortcuts"));
-    const sheet = screen.getByTestId("mushaf-shortcuts-sheet");
+    fireEvent.click(screen.getByTestId("mushaf-settings-trigger"));
+    fireEvent.click(screen.getByRole("tab", { name: "المساعدة" }));
+    fireEvent.click(screen.getByText(t("ar", "mushaf.keyboardTitle")));
+    const sheet = screen.getByTestId("mushaf-settings-sheet");
     expect(sheet).toBeInTheDocument();
     // The keys themselves, not just the heading.
     expect(sheet.textContent).toContain("Space");
@@ -474,8 +496,11 @@ describe("the Mushaf says which keys it answers", () => {
 
   it("names the list for a screen reader rather than leaving a bare dialog", () => {
     renderKahf();
-    fireEvent.click(screen.getByTestId("mushaf-rail-shortcuts"));
-    expect(screen.getByRole("dialog")).toHaveAccessibleName(t("ar", "mushaf.keyboardTitle"));
+    fireEvent.click(screen.getByTestId("mushaf-settings-trigger"));
+    fireEvent.click(screen.getByRole("tab", { name: "المساعدة" }));
+    fireEvent.click(screen.getByText(t("ar", "mushaf.keyboardTitle")));
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("خيارات القراءة");
+    expect(screen.getByText(t("ar", "mushaf.keyboardTitle"))).toBeVisible();
   });
 
   it("keeps one definition of the keys behind both places that show them", () => {
@@ -483,8 +508,10 @@ describe("the Mushaf says which keys it answers", () => {
     // none. Both surfaces render MUSHAF_SHORTCUTS.
     const listed = MUSHAF_SHORTCUTS.map(([key]) => key);
     renderKahf();
-    fireEvent.click(screen.getByTestId("mushaf-rail-shortcuts"));
-    const sheetText = screen.getByTestId("mushaf-shortcuts-sheet").textContent ?? "";
+    fireEvent.click(screen.getByTestId("mushaf-settings-trigger"));
+    fireEvent.click(screen.getByRole("tab", { name: "المساعدة" }));
+    fireEvent.click(screen.getByText(t("ar", "mushaf.keyboardTitle")));
+    const sheetText = screen.getByTestId("mushaf-settings-sheet").textContent ?? "";
     for (const key of listed) expect(sheetText, key).toContain(key);
   });
 });
@@ -501,14 +528,15 @@ describe("the rail is banded rather than flat", () => {
 
   it("bands the tools by the question they answer", () => {
     renderKahf({ surahAudio: { available: true, status: "idle" as const, onToggle: () => undefined } });
-    expect(groupNames()).toEqual(["التلاوة", "أدوات القراءة", "العرض", "الإعدادات والمساعدة"]);
+    expect(groupNames()).toEqual(["أدوات القراءة"]);
+    expect(screen.getByTestId("mushaf-rail-listen")).toBeEnabled();
   });
 
   it("drops a band rather than printing an empty one", () => {
     // No recitation control at all on a surface that passes no surahAudio —
     // the Khatmah reader is exactly that case.
     renderKahf();
-    expect(screen.queryByTestId("mushaf-rail-listen")).toBeNull();
+    expect(screen.getByTestId("mushaf-rail-listen")).toBeDisabled();
     expect(groupNames()).not.toContain("التلاوة");
   });
 
@@ -520,10 +548,9 @@ describe("the rail is banded rather than flat", () => {
       "mushaf-rail-listen",
       "mushaf-rail-page-bookmark",
       "mushaf-difficult-words-switch",
-      "mushaf-focus-toggle",
+      "mushaf-study-trigger",
       "mushaf-fullscreen-toggle",
       "mushaf-settings-trigger",
-      "mushaf-rail-shortcuts",
     ]) {
       expect(screen.getByTestId(id), id).toBeVisible();
     }

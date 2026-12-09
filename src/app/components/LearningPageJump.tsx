@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { ChevronDown } from "./icons";
 import { Button } from "./ui/button";
 import { learningPageTarget, type LearningReadingTarget } from "../learning/readingNavigation";
 import { learningT } from "../i18n/learning";
@@ -19,7 +20,10 @@ export function LearningPageJump({
   const [pageError, setPageError] = useState(false);
   return (
     <details className="learn-page-jump">
-      <summary>{learningT(language, "goToPage")}</summary>
+      <summary>
+        <span>{learningT(language, "goToPage")}</span>
+        <ChevronDown className="learn-disclosure-chevron" aria-hidden="true" />
+      </summary>
       <form
         onSubmit={(event) => {
           event.preventDefault();

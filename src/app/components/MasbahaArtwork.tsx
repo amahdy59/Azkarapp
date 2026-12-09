@@ -74,18 +74,13 @@ function Artwork({ name, className, style }: { name: string; className?: string;
   return <img className={className} src={sources[name]} style={style} alt="" aria-hidden="true" />;
 }
 
-/** Kit graphics are decorative, never a second representation of counting state. */
-export function MasbahaRosette() {
-  return <Artwork className="masbaha-rosette" name="midnight-rosette-divider" />;
-}
-
 export function MasbahaScenery({ tassel = false }: { tassel?: boolean }) {
   if (tassel) {
     return <Artwork className="masbaha-tassel" name="ivory-tasbih-tassel" />;
   }
   return (
     <div className="masbaha-scenery" aria-hidden="true">
-      <Artwork name="midnight-layered-hills" />
+      <Artwork className="masbaha-hills" name="midnight-layered-hills" />
       <Artwork className="masbaha-mosque" name="midnight-mosque-silhouette" />
     </div>
   );
@@ -113,22 +108,44 @@ export function recolorMasbahaSvg(
   return svg.replace(/#[\da-f]{6}/giu, (color) => colors[color.toUpperCase()] ?? color);
 }
 
-export function MasbahaBeads() {
+/** Thirty-three visual segments describe the selected goal, not a second tally. */
+export function MasbahaBeads({
+  count,
+  total,
+  tapSequence = 0,
+  calm = false,
+}: {
+  count: number;
+  total: number;
+  tapSequence?: number;
+  calm?: boolean;
+}) {
+  const progress = Math.max(0, Math.min(1, total > 0 ? count / total : 0)) * 33;
   return (
     <span className="masbaha-beads" aria-hidden="true">
-      {Array.from({ length: 32 }, (_, index) => {
-        const angle = (index / 32) * Math.PI * 2;
+      {Array.from({ length: 33 }, (_, index) => {
+        const angle = (index / 33) * Math.PI * 2 - Math.PI / 2;
+        const filled = index < Math.floor(progress);
+        const current = !filled && index === Math.floor(progress) && progress > 0;
         return (
-          <Artwork
+          <span
             key={index}
-            name="ivory-bead-inactive"
+            className="masbaha-bead"
+            data-state={filled ? "filled" : current ? "current" : "pending"}
             style={
               {
                 "--bead-x": `${50 + 46 * Math.cos(angle)}%`,
                 "--bead-y": `${50 + 46 * Math.sin(angle)}%`,
+                "--bead-fill": `${Math.max(0, Math.min(1, progress - index)) * 100}%`,
               } as CSSProperties
             }
-          />
+          >
+            <span className="masbaha-bead-fill" />
+            {filled && <span className="masbaha-bead-mark" />}
+            {!calm && tapSequence > 0 && index === Math.max(0, Math.ceil(progress) - 1) && (
+              <span key={tapSequence} className="masbaha-bead-glint" />
+            )}
+          </span>
         );
       })}
     </span>

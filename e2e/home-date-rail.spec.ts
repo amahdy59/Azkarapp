@@ -101,7 +101,9 @@ for (const viewport of [
         }),
       )
       .toBe(true);
-    await expect(summary).toContainText(language === "ar" ? /متبقٍ.*[٠-٩]+\sد/u : /\d+m remaining/u);
+    await expect(summary.locator("#home-prayer-countdown")).toHaveAccessibleName(
+      language === "ar" ? /متبقٍ.*[٠-٩]+\sد/u : /\d+m remaining/u,
+    );
     if (material === "glass") {
       await expect(sticky).toHaveCSS("backdrop-filter", "blur(32px) saturate(1.35)");
       await expect(summary).toHaveCSS("backdrop-filter", "none");

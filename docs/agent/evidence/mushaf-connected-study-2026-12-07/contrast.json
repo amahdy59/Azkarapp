@@ -1,0 +1,14 @@
+{
+  "scope": "approved default study palette, token contrast only; browser and assistive technology checks remain separate",
+  "colors": {
+    "canvas": "#101d33",
+    "text": "#f5f0e8",
+    "accent": "#e2ad43",
+    "control": "#7d8ba3"
+  },
+  "pairs": {
+    "text": 14.86,
+    "accent": 8.26,
+    "control": 4.89
+  }
+}

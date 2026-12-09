@@ -2,6 +2,20 @@ import { describe, expect, it } from "vitest";
 import { PRAYER_LOCATION_PRESETS, searchPrayerLocations, displayLocationName } from "./prayerLocations";
 
 describe("searchPrayerLocations", () => {
+  it("offers city-only mobile labels without stripping custom names or approximate-location context", () => {
+    const preset = PRAYER_LOCATION_PRESETS.find(({ id }) => id === "cairo")!;
+    const location = { ...preset, cityName: preset.nameEnglish, calculationMethod: 5, autoDetect: false };
+    expect(displayLocationName(location, "ar", true)).toBe("القاهرة");
+    expect(displayLocationName(location, "en", true)).toBe("Cairo");
+    expect(displayLocationName(location, "en")).toBe("Cairo, Egypt");
+    expect(displayLocationName({ ...location, cityName: "My village, north" }, "en", true)).toBe("My village, north");
+    const gps = { ...location, cityName: undefined, autoDetect: true, latitude: 30.55, longitude: 31.06 };
+    expect(displayLocationName(gps, "en", true)).toBe("Near Cairo");
+    expect(displayLocationName(gps, "ar", true)).toBe("بالقرب من القاهرة");
+    expect(displayLocationName({ ...gps, latitude: 0, longitude: 0 }, "en", true)).toBe("Device location");
+    expect(displayLocationName(undefined, "en", true)).toBeUndefined();
+  });
+
   it("names GPS coordinates from the offline catalogue without changing their precise location", () => {
     const location = {
       latitude: 30.55,

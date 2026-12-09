@@ -1,8 +1,56 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ZikrCounterSurface } from "./ZikrComponents";
+import { MasbahaBeads } from "./MasbahaArtwork";
 
 describe("ZikrCounterSurface", () => {
+  it("fills fractional beads, reverses undo and suppresses reduced-motion feedback", () => {
+    const { container, rerender } = render(<MasbahaBeads count={1} total={1000} tapSequence={1} />);
+    const bead = () => container.querySelector<HTMLElement>(".masbaha-bead")!;
+    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(3.3);
+    expect(container.querySelectorAll(".masbaha-bead-glint")).toHaveLength(1);
+    rerender(<MasbahaBeads count={2} total={1000} tapSequence={2} />);
+    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(6.6);
+    rerender(<MasbahaBeads count={1} total={1000} tapSequence={2} calm />);
+    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(3.3);
+    expect(container.querySelector(".masbaha-bead-glint")).toBeNull();
+    rerender(<MasbahaBeads count={0} total={1000} />);
+    expect(bead().style.getPropertyValue("--bead-fill")).toBe("0%");
+  });
+  it("maps the selected goal onto 33 beads through counting, undo, reset and completion", () => {
+    const onTap = vi.fn();
+    const face = (count: number, total = 100) => (
+      <ZikrCounterSurface
+        presentation="masbaha"
+        masbahaProgress="beads"
+        count={count}
+        total={total}
+        onTap={onTap}
+        language="en"
+      />
+    );
+    const { container, rerender } = render(face(0));
+    expect(container.querySelectorAll(".masbaha-bead")).toHaveLength(33);
+    expect(container.querySelector(".masbaha-beads")).toHaveAttribute("aria-hidden", "true");
+    for (const [count, total, filled, current] of [
+      [30, 100, 9, 1],
+      [29, 100, 9, 1],
+      [10, 33, 10, 1],
+      [33, 100, 10, 1],
+      [100, 1000, 3, 1],
+      [500, 1000, 16, 1],
+      [1000, 1000, 33, 0],
+      [100, 100, 33, 0],
+      [0, 100, 0, 0],
+    ]) {
+      rerender(face(count!, total!));
+      expect(container.querySelectorAll('.masbaha-bead[data-state="filled"]')).toHaveLength(filled!);
+      expect(container.querySelectorAll('.masbaha-bead[data-state="current"]')).toHaveLength(current!);
+      expect(screen.getByRole("button")).toHaveAccessibleName(expect.stringContaining(`${count} / ${total}`));
+    }
+    fireEvent.click(screen.getByRole("button"));
+    expect(onTap).toHaveBeenCalledOnce();
+  });
   it.each(["ar", "en"] as const)(
     "keeps the temporary %s pill a single named action with decorative progress",
     (language) => {
@@ -215,5 +263,38 @@ describe("ZikrCounterSurface", () => {
     expect(container.querySelector(".masbaha-ring-check")).not.toBeNull();
     expect(container.querySelector(".masbaha-ring-value")?.querySelectorAll("span")).toHaveLength(1);
     expect(container.querySelector(".masbaha-ring-target")).toHaveTextContent("من ١٠٠");
+  });
+
+  it("synchronizes the endpoint transition, stabilizes tabular numerals, and preserves counter node identity across taps", () => {
+    const { container, rerender } = render(
+      <ZikrCounterSurface presentation="masbaha" count={10} total={33} onTap={() => undefined} language="en" />,
+    );
+    const endpoint = container.querySelector<HTMLElement>(".masbaha-ring-endpoint")!;
+    expect(endpoint.style.transition).toContain("180ms cubic-bezier(0.22, 1, 0.36, 1)");
+    const masbahaNumeral = container.querySelector<HTMLElement>(".masbaha-ring-value .counter-number")!;
+    expect(masbahaNumeral.style.fontVariantNumeric).toContain("tabular-nums");
+
+    rerender(
+      <ZikrCounterSurface
+        presentation="masbaha"
+        count={10}
+        total={33}
+        onTap={() => undefined}
+        language="en"
+        reduceMotion
+      />,
+    );
+    expect(container.querySelector<HTMLElement>(".masbaha-ring-endpoint")!.style.transition).toBe("none");
+
+    const std = render(
+      <ZikrCounterSurface presentation="standard" count={1} total={33} onTap={() => undefined} language="en" />,
+    );
+    const firstBdi = std.container.querySelector(".counter-number");
+    std.rerender(
+      <ZikrCounterSurface presentation="standard" count={2} total={33} onTap={() => undefined} language="en" />,
+    );
+    const secondBdi = std.container.querySelector(".counter-number");
+    expect(secondBdi).toBe(firstBdi);
+    expect(secondBdi).toHaveTextContent("2");
   });
 });

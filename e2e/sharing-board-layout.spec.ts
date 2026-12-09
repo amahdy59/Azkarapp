@@ -37,8 +37,6 @@ async function openSharingBoard(page: Page, language: "ar" | "en") {
   const image = preview.getByRole("img");
   await expect(image).toBeVisible();
   await expect(modal.getByRole("radio", { name: t(language, "shareStudio.curatedTab"), exact: true })).toBeChecked();
-  await sharingStep(modal, "content");
-  await expect(image).toBeVisible();
   await expect(preview.getByRole("group")).toHaveAttribute("aria-busy", "false");
   return { errors, modal, preview, settings, image };
 }
@@ -57,6 +55,8 @@ for (const language of ["ar", "en"] as const) {
       expect(target.height).toBeGreaterThanOrEqual(44);
       expect(target.width).toBeGreaterThanOrEqual(44);
     }
+    await sharingStep(modal, "content");
+    await expect(image).toBeVisible();
     await modal.getByText(t(language, "shareStudio.contentOptions"), { exact: true }).click();
     await page.mouse.move(0, 0);
     for (const width of [834, 1280]) {
@@ -88,8 +88,13 @@ for (const language of ["ar", "en"] as const) {
       await modal.screenshot({ path: testInfo.outputPath(`sharing-board-${language}-${width}-content-dialog.png`) });
     }
     await modal.getByText(t(language, "shareStudio.contentOptions"), { exact: true }).click();
-    await modal.getByRole("button", { name: t(language, "shareStudio.skipDesign"), exact: true }).click();
-    await expect(modal.getByRole("heading", { name: t(language, "shareStudio.stepshare"), exact: true })).toBeFocused();
+    await modal
+      .getByRole("button", { name: t(language, "shareStudio.backToPreview") })
+      .last()
+      .click();
+    await expect(
+      modal.getByRole("button", { name: t(language, "shareStudio.customizeButton"), exact: true }),
+    ).toBeFocused();
     await sharingStep(modal, "design");
     await expectSharingStepGeometry(modal);
     await expect(modal.getByText(t(language, "shareStudio.designOptional"), { exact: true })).toBeVisible();
@@ -102,9 +107,10 @@ for (const language of ["ar", "en"] as const) {
     // the batch within the existing export budget before resizing the studio.
     await expect(preview.getByRole("group")).toHaveAttribute("aria-busy", "false", { timeout: 60000 });
     const square = await image.getAttribute("src");
-    await sharingStep(modal, "content");
-    await modal.getByRole("button", { name: t(language, "shareStudio.skipDesign"), exact: true }).click();
-    await expect(modal.getByRole("heading", { name: t(language, "shareStudio.stepshare"), exact: true })).toBeFocused();
+    await sharingStep(modal, "share");
+    await expect(
+      modal.getByRole("button", { name: t(language, "shareStudio.customizeButton"), exact: true }),
+    ).toBeFocused();
     await expect(image).toHaveAttribute("src", square!);
     await modal.getByRole("button", { name: t(language, "shareStudio.copyReadingLink"), exact: true }).click();
     const feedback = modal.locator(".sharing-feedback");
@@ -146,9 +152,10 @@ for (const language of ["ar", "en"] as const) {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";
     });
-    await sharingStep(modal, "content");
-    await modal.getByRole("button", { name: t(language, "shareStudio.skipDesign"), exact: true }).click();
-    await expect(modal.getByRole("heading", { name: t(language, "shareStudio.stepshare"), exact: true })).toBeFocused();
+    await sharingStep(modal, "share");
+    await expect(
+      modal.getByRole("button", { name: t(language, "shareStudio.customizeButton"), exact: true }),
+    ).toBeFocused();
     await expectSharingStepGeometry(modal);
     expect(await modal.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
     expect(
@@ -194,7 +201,7 @@ test("prepared-first artwork choices retain keyboard control in the light theme 
   await expect(custom).toBeChecked();
   await expect(custom).toBeFocused();
   await expect(modal.getByTestId("sharing-preview").getByRole("group")).toHaveAttribute("aria-busy", "false");
-  await modal.getByText("Customize content", { exact: true }).click();
+  await sharingStep(modal, "content");
   expect(
     (await new AxeBuilder({ page }).include('[data-testid="collection-share-modal"]').analyze()).violations,
   ).toEqual([]);

@@ -1,0 +1,26 @@
+/* Selectable scripture gets a familiar pointer cue and a quiet, non-layout hover
+   layer. The canonical Arabic text and its printed geometry remain untouched. */
+[data-ayah-selectable="true"] {
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-ayah-selectable="true"][data-ayah-hovered="true"] {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    border-radius: 0.15em;
+  }
+  [data-ayah-selectable="true"][data-ayah-hovered="true"][data-study-selected="true"] {
+    background: color-mix(in srgb, var(--primary) 13%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ayah-selectable="true"] {
+    transition: none;
+  }
+}
+
+.reduce-motion [data-ayah-selectable="true"] {
+  transition: none;
+}

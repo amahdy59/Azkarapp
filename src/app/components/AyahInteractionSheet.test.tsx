@@ -7,6 +7,22 @@ import { __resetQuranTranslationsCacheForTesting } from "../content/quranTransla
 import { loadSurahWordMeanings } from "../content/quranWordMeanings";
 
 describe("AyahInteractionSheet", () => {
+  it("opens direct sharing in its loading state without briefly exposing the details action menu", () => {
+    render(
+      <AyahInteractionSheet
+        isOpen
+        initialAction="share"
+        onClose={vi.fn()}
+        verseKey="1:1"
+        text={null}
+        language="en"
+        isBookmarked={false}
+      />,
+    );
+    expect(screen.queryByTestId("ayah-sheet-actions")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Close", exact: true })).toBeVisible();
+  });
   it("clears action feedback when panel navigation selects another ayah", async () => {
     const user = userEvent.setup();
     Object.defineProperty(navigator, "clipboard", {

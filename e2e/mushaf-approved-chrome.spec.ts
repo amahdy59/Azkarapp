@@ -40,6 +40,80 @@ for (const scenario of [
     await page.evaluate(() => document.fonts.ready);
     if ("enlarged" in scenario) await page.locator("html").evaluate((node) => (node.style.fontSize = "200%"));
     await expect(reader).toHaveAttribute("data-desktop-chrome", String(desktop));
+    const headerGeometry = async () =>
+      reader.evaluate((node) => {
+        const header = node.querySelector(".mushaf-desktop-header, .mushaf-control-band--top")!;
+        const bounds = header.getBoundingClientRect();
+        const group = header.querySelector(".mushaf-location-group, .mushaf-title-control")!.getBoundingClientRect();
+        const pages = [...node.querySelectorAll<HTMLElement>(".mushaf-paper [data-mushaf-page]")]
+          .map((page) => page.getBoundingClientRect())
+          .sort((a, b) => a.left - b.left);
+        const center = (box: DOMRect) => (box.left + box.right) / 2;
+        const offsets = header.matches(".mushaf-desktop-header")
+          ? pages.length === 2
+            ? [
+                Math.abs(
+                  center(header.querySelector('[data-testid="mushaf-rail-index"]')!.getBoundingClientRect()) -
+                    center(pages[1]!),
+                ),
+                Math.abs(
+                  center(header.querySelector('[data-testid="mushaf-desktop-juz"]')!.getBoundingClientRect()) -
+                    center(pages[0]!),
+                ),
+              ]
+            : [Math.abs(center(group) - center(pages[0]!))]
+          : [Math.abs(center(group) - center(bounds))];
+        const labels = Array.from(header.querySelectorAll(".mushaf-location-label")).map((label) => {
+          const text = label.getBoundingClientRect();
+          const pill = label.closest(".mushaf-furniture-pill")!.getBoundingClientRect();
+          return Math.abs((text.left + text.right - pill.left - pill.right) / 2);
+        });
+        const buttons = Array.from(header.querySelectorAll("button")).map((button) => {
+          const box = button.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+          return { box, hit: hit === button || button.contains(hit) };
+        });
+        return {
+          groupOffset: Math.max(...offsets),
+          labels,
+          controlsClear: buttons.every(({ box }, index) =>
+            buttons.every(
+              ({ box: other }, otherIndex) =>
+                index === otherIndex ||
+                box.right <= other.left + 1 ||
+                box.left >= other.right - 1 ||
+                box.bottom <= other.top + 1 ||
+                box.top >= other.bottom - 1,
+            ),
+          ),
+          hit: buttons.every(({ hit }) => hit),
+          overflow: header.scrollWidth - header.clientWidth,
+        };
+      });
+    const expectSymmetricHeader = async () => {
+      const geometry = await headerGeometry();
+      expect(geometry.groupOffset).toBeLessThanOrEqual(1);
+      expect(geometry.labels.length).toBeGreaterThan(0);
+      for (const offset of geometry.labels) expect(offset).toBeLessThanOrEqual(1);
+      expect(geometry.controlsClear).toBe(true);
+      expect(geometry.hit).toBe(true);
+      expect(geometry.overflow).toBeLessThanOrEqual(1);
+      return geometry;
+    };
+    await info.attach("surah-juz-header-geometry", {
+      body: JSON.stringify(await expectSymmetricHeader(), null, 2),
+      contentType: "application/json",
+    });
+    if (desktop) {
+      const actions = reader.locator(".mushaf-header-actions");
+      await actions.evaluate((node) => {
+        node.style.gap = "24px";
+      });
+      await expectSymmetricHeader();
+      await actions.evaluate((node) => {
+        node.style.removeProperty("gap");
+      });
+    }
     const controlRadii = await reader
       .locator(".mushaf-furniture-pill, [data-testid='mushaf-tool-rail'] button, .mushaf-tablet-turns button")
       .evaluateAll((nodes) =>
@@ -81,21 +155,70 @@ for (const scenario of [
       });
       expect(outward).toBe(true);
       await expect(reader.locator(".mushaf-page-furniture")).toHaveCount(0);
-      const footer = page.getByTestId("mushaf-desktop-page-range");
-      await expect(footer).not.toContainText(/604|٦٠٤/u);
-      const footerCenter = await footer.evaluate((node) => {
-        const capsule = node.getBoundingClientRect();
-        const bar = node.closest(".mushaf-desktop-footer")!.getBoundingClientRect();
-        return Math.abs((capsule.left + capsule.right - bar.left - bar.right) / 2);
+      const pageControls = reader.getByTestId("mushaf-desktop-page-jump");
+      await expect(pageControls).toHaveCount(2);
+      const keyHint = reader.locator(".mushaf-desktop-footer .mushaf-key-hint");
+      await expect(keyHint).toBeVisible();
+      await expect(keyHint.locator("kbd")).toHaveCount(2);
+      const hintBox = (await keyHint.boundingBox())!;
+      for (const control of await pageControls.all()) {
+        const box = (await control.boundingBox())!;
+        expect(hintBox.y).toBeGreaterThanOrEqual(box.y + box.height - 1);
+      }
+      for (const footer of await pageControls.all()) {
+        await expect(footer).not.toContainText(/604|٦٠٤/u);
+        await expect
+          .poll(() =>
+            footer.evaluate((node) => {
+              const capsule = node.getBoundingClientRect();
+              const canvas = node
+                .closest(".mushaf-reader-viewer")!
+                .querySelector(`[data-mushaf-page="${node.getAttribute("data-page-number")}"]`)!
+                .getBoundingClientRect();
+              return Math.abs((capsule.left + capsule.right - canvas.left - canvas.right) / 2);
+            }),
+          )
+          .toBeLessThanOrEqual(1);
+      }
+      const edgeGeometry = await reader.evaluate((node) => {
+        const r = node.getBoundingClientRect();
+        const header = node.querySelector(".mushaf-desktop-top")!.getBoundingClientRect();
+        const footer = node.querySelector(".mushaf-desktop-bottom")!.getBoundingClientRect();
+        return {
+          top: header.top - r.top,
+          bottom: r.bottom - footer.bottom,
+          left: header.left - r.left,
+          right: r.right - header.right,
+        };
       });
-      expect(footerCenter).toBeLessThanOrEqual(1);
+      expect(edgeGeometry).toEqual({ top: 0, bottom: 0, left: 0, right: 0 });
+      for (const control of await reader.locator(".mushaf-chrome-action").all()) {
+        await expect(control.locator(".mushaf-furniture-pill")).toHaveCSS(
+          "height",
+          (await control.getAttribute("data-mushaf-control")) === "icon"
+            ? "40px"
+            : (await control.evaluate((node) =>
+                  Boolean(node.closest(".mushaf-rail-playback, .mushaf-rail-settings, .mushaf-rail-enlarge")),
+                ))
+              ? "44px"
+              : "36px",
+        );
+      }
+      await expect(page.getByTestId("mushaf-desktop-search")).toHaveCount(0);
       await expect(reader.getByTestId("mushaf-tool-rail").getByTestId("mushaf-rail-index")).toHaveCount(0);
       const position = await reader.locator(".mushaf-paper").evaluate((paper) => {
         const r = paper.getBoundingClientRect();
+        const style = getComputedStyle(paper);
+        const contentLeft = r.left + parseFloat(style.paddingLeft);
+        const contentRight = r.right - parseFloat(style.paddingRight);
         const pages = [...paper.querySelectorAll("[data-mushaf-page]")].map((node) => node.getBoundingClientRect());
         return {
           x: Math.abs(
-            (Math.min(...pages.map((p) => p.left)) + Math.max(...pages.map((p) => p.right)) - r.left - r.right) / 2,
+            (Math.min(...pages.map((p) => p.left)) +
+              Math.max(...pages.map((p) => p.right)) -
+              contentLeft -
+              contentRight) /
+              2,
           ),
           y: Math.abs((pages[0]!.top + pages[0]!.bottom - r.top - r.bottom) / 2),
         };
@@ -108,10 +231,9 @@ for (const scenario of [
       await page.keyboard.press("Escape");
       await expect(page.getByTestId("mushaf-desktop-juz")).toBeFocused();
     }
-    const phone = scenario.width < 600;
-    const focus = desktop
-      ? reader.locator('[data-tool="focus"]')
-      : page.getByTestId(phone ? "mushaf-more-actions" : "mushaf-focus-toggle");
+    const focus = page.locator(
+      '[data-testid="mushaf-settings-trigger"]:visible, [data-testid="mushaf-more-actions"]:visible',
+    );
     await expect(focus).toBeVisible();
     const bounds = (await focus.boundingBox())!;
     expect(bounds.width).toBeGreaterThanOrEqual(44);
@@ -131,12 +253,12 @@ for (const scenario of [
     await page.screenshot({ path: info.outputPath("reading.png") });
     const firstPage = reader.locator("[data-mushaf-page]").first();
     const currentPage = await firstPage.getAttribute("data-mushaf-page");
-    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowRight");
     await expect(firstPage).not.toHaveAttribute("data-mushaf-page", currentPage!);
     await expect.poll(chromePosition).toEqual(before);
     await page.screenshot({ path: info.outputPath("after-page-turn.png") });
     await focus.click();
-    if (phone) await page.getByTestId("mushaf-focus-enter").click();
+    await page.getByTestId("mushaf-focus-enter").click();
     await expect(page.getByTestId("mushaf-focus-exit")).toBeFocused();
     await expect(page.getByTestId("mushaf-desktop-header")).toHaveCount(0);
     await page.screenshot({ path: info.outputPath("focus.png") });

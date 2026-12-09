@@ -1,5 +1,5 @@
-import "../../styles/theme/wordPopover.css";
 import "./overlay-surfaces.css";
+import "../../styles/theme/wordPopover.css";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronUp, X } from "./icons";
@@ -8,6 +8,7 @@ import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
 import type { AppLanguage } from "../types";
 import { useSafeAreaCollisionPadding } from "../hooks/useSafeAreaCollisionPadding";
+import { useOverlayPresence } from "../hooks/useOverlayPresence";
 
 /**
  * The meaning of the word you just tapped, anchored under that word.
@@ -46,6 +47,13 @@ export function QuranWordPopover({
   };
   const [fallback, setFallback] = useState<{ top: number; left: number; caret: number; above: boolean } | null>(null);
   const open = Boolean(meanings?.length && anchorEl);
+  const present = useOverlayPresence(open);
+  const [renderedMeanings, setRenderedMeanings] = useState<QuranWordMeaning[] | null>(meanings);
+  const [renderedAnchor, setRenderedAnchor] = useState<HTMLElement | null>(anchorEl);
+  if (open && (renderedMeanings !== meanings || renderedAnchor !== anchorEl)) {
+    setRenderedMeanings(meanings);
+    setRenderedAnchor(anchorEl);
+  }
   const { top: safeTop, right: safeRight, bottom: safeBottom, left: safeLeft } = useSafeAreaCollisionPadding();
 
   /* One measurement per open, never on scroll. A tooltip that chases the text
@@ -62,7 +70,14 @@ export function QuranWordPopover({
       // Entrance transforms must not shorten the collision box.
       const box = { width: ref.current.offsetWidth, height: ref.current.offsetHeight };
       const content = contentRef.current;
-      setScrollable(Boolean(content && content.scrollHeight > content.clientHeight));
+      const maxHeight = Number.parseFloat(getComputedStyle(ref.current).maxBlockSize);
+      setScrollable(
+        Boolean(
+          content &&
+          (!Number.isFinite(maxHeight) || ref.current.offsetHeight >= maxHeight - 1) &&
+          (ref.current.scrollHeight > ref.current.clientHeight + 1 || content.scrollHeight > content.clientHeight + 1),
+        ),
+      );
       const margin = 8;
 
       const above = word.bottom + margin + box.height > window.innerHeight - safeBottom;
@@ -89,8 +104,15 @@ export function QuranWordPopover({
   }, [open, anchorEl, meanings, safeTop, safeRight, safeBottom, safeLeft]);
 
   useEffect(() => {
-    if (!open) {
+    if (!present) {
       setFallback(null);
+      setRenderedMeanings(null);
+      setRenderedAnchor(null);
+    }
+  }, [present]);
+
+  useEffect(() => {
+    if (!open) {
       return;
     }
     /* Containment rather than stopPropagation: this listener runs in the
@@ -146,10 +168,13 @@ export function QuranWordPopover({
     };
   }, [open, anchorEl, onClose]);
 
-  if (!open || !meanings) return null;
+  const activeMeanings = open ? meanings : renderedMeanings;
+  const activeAnchor = open ? anchorEl : renderedAnchor;
 
-  const primary = meanings[0]!;
-  const extra = meanings.length - 1;
+  if (!present || !activeMeanings?.length) return null;
+
+  const primary = activeMeanings[0]!;
+  const extra = activeMeanings.length - 1;
 
   // Keep the fixed overlay outside transformed/size-contained reading canvases.
   // Otherwise some engines position it relative to the page rather than the
@@ -159,8 +184,9 @@ export function QuranWordPopover({
       ref={ref}
       role="dialog"
       data-overlay-surface="contextual"
-      data-state="open"
+      data-state={open ? "open" : "closed"}
       data-dropdown-surface=""
+      {...(open ? {} : { inert: "" })}
       aria-describedby={description}
       aria-label={`${t(language, "reader.wordMeaningLabel")}: ${primary.word}`}
       dir={direction}
@@ -174,8 +200,9 @@ export function QuranWordPopover({
         if (event.target instanceof Element && !event.target.closest("button")) onClose();
       }}
       data-above={fallback?.above ? "true" : undefined}
+      data-scrollable={scrollable}
       className={`quran-word-popover ${
-        anchorEl
+        activeAnchor
           ?.closest(".theme-light, .theme-midnight, .theme-dark, .theme-oled")
           ?.className.split(/\s+/)
           .filter((name) => /^theme-(light|midnight|dark|oled)$/.test(name))

@@ -1,0 +1,38 @@
+[
+  {
+    "language": "ar",
+    "width": 390,
+    "cards": 5,
+    "differences": []
+  },
+  {
+    "language": "ar",
+    "width": 834,
+    "cards": 5,
+    "differences": []
+  },
+  {
+    "language": "ar",
+    "width": 1440,
+    "cards": 5,
+    "differences": []
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "cards": 5,
+    "differences": []
+  },
+  {
+    "language": "en",
+    "width": 834,
+    "cards": 5,
+    "differences": []
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "cards": 5,
+    "differences": []
+  }
+]

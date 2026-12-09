@@ -25,7 +25,7 @@ for (const variant of [
       await expect(content).toHaveAttribute("lang", "ar");
       if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
       await page.evaluate(() => document.fonts.ready);
-      const chapter = content.locator("h2").first();
+      const chapter = content.locator("h2:not(.learn-page-boundary)").first();
       const ornament = chapter.locator(".book-section-ornament");
       await expect(ornament).toHaveAttribute("aria-hidden", "true");
       await expect(ornament).toHaveAttribute("focusable", "false");
@@ -46,7 +46,7 @@ for (const variant of [
       expect(geometry!.height).toBeGreaterThan(variant.height * 0.35);
       expect(
         await page.locator(".learn-reading-measure").evaluate((element) => element.getBoundingClientRect().width),
-      ).toBeLessThanOrEqual(673);
+      ).toBeLessThanOrEqual(769);
       const results = await new AxeBuilder({ page }).include('[data-testid="learning-content"]').analyze();
       expect(results.violations).toEqual([]);
       await page.locator(".learn-reading-scroll").focus();

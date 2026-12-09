@@ -197,6 +197,8 @@ test("launch-critical settings screens are discoverable and accessible", async (
   await page.getByTestId("settings-sub-notifications").click();
   const prayerReminder = page.getByRole("switch", { name: "Prayer-time reminders" });
   await expect(prayerReminder).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("button", { name: "Customize", exact: true }).click();
+  await expect(page.locator("#prayer-reminder-lead")).toBeVisible();
   await expect(page.locator("#prayer-reminder-lead")).toBeEnabled();
   await prayerReminder.click();
   await expect(prayerReminder).toHaveAttribute("aria-checked", "false");
@@ -249,6 +251,7 @@ test("prayer reminder lead time is configurable and persisted after opt-in", asy
 
   const reminderSwitch = page.getByRole("switch", { name: "Prayer-time reminders" });
   await expect(reminderSwitch).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("button", { name: "Customize", exact: true }).click();
   const lead = page.locator("#prayer-reminder-lead");
   await lead.click();
   await page.getByRole("option", { name: "10 minutes before prayer" }).click();
@@ -260,6 +263,8 @@ test("prayer reminder lead time is configurable and persisted after opt-in", asy
   await page.getByTestId("settings-sub-prayer").click();
   await page.getByTestId("settings-sub-notifications").click();
   await expect(page.getByRole("switch", { name: "Prayer-time reminders" })).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("button", { name: "Customize", exact: true }).click();
+  await expect(page.locator("#prayer-reminder-lead")).toBeVisible();
   await expect(page.locator("#prayer-reminder-lead")).toHaveText("10 minutes before prayer");
   await expectNoWcagViolations(page);
 });

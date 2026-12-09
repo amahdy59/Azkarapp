@@ -44,9 +44,9 @@ for (const language of ["ar", "en"] as const) {
     const modal = page.getByTestId("collection-share-modal");
     await expect(modal.getByTestId("sharing-preview").getByRole("img")).toBeVisible();
     await sharingStep(modal, "share");
-    const share = modal.getByRole("button", { name: t(language, "shareStudio.share"), exact: true });
-    const included = modal.getByRole("checkbox", { name: t(language, "shareStudio.includeCaption"), exact: true });
-    await expect(included).not.toBeChecked();
+    const share = modal.getByRole("button", { name: t(language, "shareStudio.shareImageButton"), exact: true });
+    const included = modal.getByRole("switch", { name: t(language, "shareStudio.includeCaption"), exact: true });
+    await expect(included).toHaveAttribute("aria-checked", "false");
     await expect(share).toBeEnabled();
     await share.click();
     const shares = () =>
@@ -54,8 +54,8 @@ for (const language of ["ar", "en"] as const) {
         () => (window as unknown as { captured: { shares: { text: string; files: string[] }[] } }).captured.shares,
       );
     await expect.poll(async () => (await shares()).length).toBe(1);
-    expect((await shares())[0]!.text).toBe("https://wa-zaker.com/");
-    await included.check();
+    expect((await shares())[0]!.text).toBe("");
+    await included.click();
     const caption = modal.getByRole("textbox", { name: t(language, "shareStudio.captionPreview"), exact: true });
     const first = await caption.inputValue();
     expect(first).toMatch(/[\u0600-\u06ff]/u);
@@ -69,7 +69,8 @@ for (const language of ["ar", "en"] as const) {
     await expect.poll(async () => (await shares())[2]?.text).toBe(next);
     await modal.getByRole("button", { name: t(language, "shareStudio.copyText"), exact: true }).click();
     const copies = () => page.evaluate(() => (window as unknown as { captured: { copies: string[] } }).captured.copies);
-    await expect.poll(async () => (await copies())[0]).toBe(next);
+    await expect.poll(async () => (await copies())[0] ?? "").toContain("#/azkar/morning");
+    expect(next.startsWith((await copies())[0]!)).toBe(true);
     const link = modal.getByRole("button", { name: t(language, "shareStudio.copyReadingLink"), exact: true });
     const url = await link.getAttribute("title");
     expect(url).toMatch(/#\/azkar\/morning/u);
@@ -82,9 +83,9 @@ for (const language of ["ar", "en"] as const) {
     ).toEqual([]);
     for (const width of [320, 390, 834, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      const scope = modal.getByRole("combobox", { name: t(language, "shareStudio.scope"), exact: true });
-      await expect(scope).toContainText(t(language, "shareStudio.scopecurrent"));
-      const values = [scope, ...(await modal.getByTestId("sharing-export-actions").getByRole("button").all())];
+      const selectCards = modal.getByTestId("sharing-select-cards");
+      await expect(selectCards).toBeVisible();
+      const values = [selectCards, ...(await modal.getByTestId("sharing-export-actions").getByRole("button").all())];
       for (const control of values) {
         const geometry = await control.evaluate((element) => {
           const span =
@@ -104,9 +105,9 @@ for (const language of ["ar", "en"] as const) {
       }
       await page.screenshot({ path: testInfo.outputPath(`sharing-caption-${language}-${width}.png`) });
     }
-    await included.uncheck();
+    await included.click();
     await expect(caption).toHaveCount(0);
     await share.click();
-    await expect.poll(async () => (await shares())[3]?.text).toBe("https://wa-zaker.com/");
+    await expect.poll(async () => (await shares())[3]?.text).toBe("");
   });
 }

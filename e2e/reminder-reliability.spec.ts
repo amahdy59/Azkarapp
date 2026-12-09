@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "../src/app/test/reminderFixtures";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { t } from "../src/app/i18n";
@@ -6,14 +7,17 @@ for (const language of ["ar", "en"] as const) {
   test(`reminder permission recovery and quiet switch motion ${language} @cross-browser`, async ({ page }, info) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript((lang) => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      localStorage.setItem(
-        "azkarapp.state.v1",
-        JSON.stringify({ settings: { language: lang, reduceMotion: false }, profile: { isGuest: true } }),
-      );
-      Object.defineProperty(window, "Notification", { configurable: true, value: { permission: "denied" } });
-    }, language);
+    await page.addInitScript(
+      ({ lang, reminders }) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        localStorage.setItem(
+          "azkarapp.state.v1",
+          JSON.stringify({ settings: { language: lang, reduceMotion: false, reminders }, profile: { isGuest: true } }),
+        );
+        Object.defineProperty(window, "Notification", { configurable: true, value: { permission: "denied" } });
+      },
+      { lang: language, reminders: REMINDERS_OFF },
+    );
     await page.goto("/#/settings/notifications");
     await expect(page.getByText(t(language, "notifications.permissionDenied"))).toBeVisible();
     await expect(page.getByText(t(language, "readiness.browser"))).toBeVisible();
@@ -27,10 +31,20 @@ for (const language of ["ar", "en"] as const) {
     await toggle.focus();
     await page.keyboard.press("Space");
     await expect(toggle).toHaveAttribute("aria-checked", "true");
-    const morningTime = page.locator("#morning-reminder-time");
+    const morningTime = page.getByRole("button", { name: new RegExp(t(language, "notifications.morning")) });
     await expect(morningTime).toBeEnabled();
-    await morningTime.fill("06:15");
-    await expect(morningTime).toHaveValue("06:15");
+    await morningTime.click();
+    const picker = page.getByTestId("reminder-time-picker");
+    await picker.getByRole("combobox", { name: t(language, "notifications.timeHour"), exact: true }).click();
+    await page.getByRole("option", { name: language === "ar" ? "٦" : "6", exact: true }).click();
+    await picker.getByRole("combobox", { name: t(language, "notifications.timeMinute"), exact: true }).click();
+    await page.getByRole("option", { name: language === "ar" ? "١٥" : "15", exact: true }).click();
+    await picker.getByRole("button", { name: t(language, "notifications.timeConfirm"), exact: true }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.reminders.morning.time),
+      )
+      .toBe("06:15");
     await toggle.focus();
     const thumb = toggle.locator(".settings-toggle-thumb");
     await expect

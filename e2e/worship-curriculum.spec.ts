@@ -34,17 +34,21 @@ test("@cross-browser complete course navigation, self-paced practice and saved c
 }) => {
   await enter(page, "#/learn/guides/wudu/lesson-W-00");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Wudu, step by step");
-  await page.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Instruction 2 of 5" })).toBeFocused();
+  await page.getByRole("button", { name: "Next step", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /Step 2 of 5/ })).toBeFocused();
+  await expect(page.getByRole("button", { name: /^Instruction 1 of 5:/ })).toHaveAttribute("data-state", "visited");
   await page.locator(".curriculum-about > summary").click();
   await page.getByRole("button", { name: "Save this lesson", exact: true }).click();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Instruction 2 of 5" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Step 2 of 5/ })).toBeVisible();
   await page.locator(".curriculum-about > summary").click();
   await expect(page.getByRole("button", { name: "Remove saved lesson" })).toBeVisible();
   await expect(page.locator(".curriculum-practice-disclosure")).toHaveCount(0);
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next", exact: true }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next step", exact: true }).click();
   await expect(page.locator(".curriculum-practice-disclosure")).not.toHaveAttribute("open");
+  await expect(page.getByRole("button", { name: /^Instruction 5 of 5:/ })).toHaveAttribute("aria-current", "step");
+  await expect(page.getByRole("button", { name: "Complete lesson", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Next lesson:/ })).toBeVisible();
   await page.locator(".curriculum-practice-disclosure > summary").click();
   const answer = page.locator("#curriculum-practice-answer");
   await expect(answer).toBeHidden();
@@ -61,14 +65,18 @@ test("@cross-browser complete course navigation, self-paced practice and saved c
   await expect(page).toHaveURL(/lesson-W-E$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Tayammum");
   await expect(page.locator(".curriculum-practice-disclosure")).toHaveCount(0);
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next", exact: true }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next step", exact: true }).click();
   await page.locator(".curriculum-practice-disclosure > summary").click();
   await expect(page.getByRole("button", { name: "Show the explanation" })).toHaveAttribute("aria-expanded", "false");
   const state = await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1") ?? "{}"));
   expect(state["guide-wudu"].position.unitId).toBe("lesson-W-E");
   expect(state["guide-wudu"].completed).toBeUndefined();
-  await page.getByRole("button", { name: "Learn", exact: true }).click();
-  await page.getByRole("button", { name: "Complete course · Ablution" }).click();
+  await page.getByRole("button", { name: "Back to Learn", exact: true }).click();
+  await page
+    .locator(".worship-guide-card")
+    .filter({ has: page.getByRole("heading", { name: "Ablution", exact: true }) })
+    .getByRole("button", { name: "Continue Ablution", exact: true })
+    .click();
   await expect(page).toHaveURL(/lesson-W-E$/);
 });
 
@@ -169,16 +177,20 @@ test("first offline course visit after installation includes every lesson and un
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   try {
-    await page.getByRole("button", { name: "Complete course · Prayer" }).click();
+    await page
+      .locator(".worship-guide-card")
+      .filter({ has: page.getByRole("heading", { name: "Prayer", exact: true }) })
+      .getByRole("button", { name: "Start Prayer", exact: true })
+      .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("A complete two-rakah prayer");
-    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await page.getByRole("button", { name: "Next step", exact: true }).click();
     const fatihah = page.locator('[data-recitation="quran-1"]');
-    await fatihah.locator("summary").click();
+    await expect(fatihah.locator("summary")).toHaveCount(0);
     await expect(fatihah.locator('[lang="ar"]')).toHaveText(
       content.clips.find((clip) => clip.id === "quran-1")!.spokenText,
     );
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Instruction 2 of 8" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Step 2 of 8/ })).toBeVisible();
     await page.getByRole("button", { name: "All lessons", exact: true }).click();
     await expect(page.locator(".curriculum-index > li")).toHaveCount(27);
     await page.goto("/#/learn/guides/wudu/lessons");
@@ -295,10 +307,13 @@ test("mobile touch scrolling reaches the course groups and the lesson footer", a
     await expect.poll(() => page.locator(".curriculum-screen").evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
     await page.getByRole("button", { name: "Start learning", exact: true }).click();
     await swipe();
-    await expect.poll(() => page.locator(".curriculum-screen").evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
-    for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "Next", exact: true }).click();
-    await page.getByRole("button", { name: "Next lesson", exact: true }).scrollIntoViewIfNeeded();
-    await expect(page.getByRole("button", { name: "Next lesson", exact: true })).toBeInViewport();
+    await expect
+      .poll(() => page.locator(".curriculum-screen [data-worship-scroll]").evaluate((el) => el.scrollTop))
+      .toBeGreaterThan(100);
+    for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "Next step", exact: true }).click();
+    const nextLesson = page.getByRole("button", { name: /^Next lesson:/ });
+    await nextLesson.scrollIntoViewIfNeeded();
+    await expect(nextLesson).toBeInViewport();
   } finally {
     await context.close();
   }

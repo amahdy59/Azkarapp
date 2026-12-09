@@ -1,0 +1,303 @@
+{
+  "validatedOn": "2026-12-07",
+  "publication": "Local only; no commit, push or deployment by this phase",
+  "distinctPassingBrowserCases": 29,
+  "history": [
+    {
+      "run": "3436-69da8e95",
+      "stats": {
+        "startTime": "2026-12-06T21:25:09.490Z",
+        "duration": 757133.722,
+        "expected": 22,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "46836-dde3ae23",
+      "stats": {
+        "startTime": "2026-12-06T21:38:43.225Z",
+        "duration": 325995.944,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "27772-18f85107",
+      "stats": {
+        "startTime": "2026-12-06T21:38:43.214Z",
+        "duration": 63913.513999999996,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "49628-cf9858e2",
+      "stats": {
+        "startTime": "2026-12-07T03:33:56.084Z",
+        "duration": 65538.81599999999,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "14644-ec20c6a4",
+      "stats": {
+        "startTime": "2026-12-07T03:35:31.669Z",
+        "duration": 209311.505,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "title": "balanced Mushaf page, theme status and index surah-en-1920-normal @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "title": "balanced Mushaf page, theme status and index wird-ar-390-focus @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "index keyboard and protected accessibility fallbacks @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 1440-ar-glass @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 320-ar-light @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls surah ar 390 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls wird ar 390 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls wird en 320 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "title": "balanced Mushaf page, theme status and index surah-en-1920-normal @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "title": "balanced Mushaf page, theme status and index wird-ar-390-focus @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "index keyboard and protected accessibility fallbacks @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 1440-ar-glass @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 320-ar-light @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls surah ar 390 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls wird ar 390 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls wird en 320 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "title": "balanced Mushaf page, theme status and index surah-en-1920-normal @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "title": "balanced Mushaf page, theme status and index wird-ar-390-focus @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "index keyboard and protected accessibility fallbacks @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "juz navigation survives reload ar @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "juz navigation survives reload en @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 1024-en-midnight @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 1440-ar-glass @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 1920-en-light @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 320-ar-light @cross-browser",
+      "status": "expected",
+      "lastRun": "3436-69da8e95",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "title": "responsive index 768-ar-light @cross-browser",
+      "status": "expected",
+      "lastRun": "46836-dde3ae23",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls surah ar 390 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls wird ar 390 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "title": "phone Mushaf index and controls wird en 320 @cross-browser",
+      "status": "expected",
+      "lastRun": "14644-ec20c6a4",
+      "results": ["passed"]
+    }
+  ],
+  "sourceMetadataSha256": "15f249217fe54000fcaf6b06def0122f967dada5bde0359687e8838963e574ac",
+  "unitLog": "output/mushaf-index-focused-final.log",
+  "qualityLog": "output/mushaf-index-quality-final.log",
+  "qualityStatus": "Not green: final whole-app typecheck fails on concurrent HomeScreen.tsx:569 (entry possibly undefined); serial unit worker exit/incomplete inventory; 15 unrelated format findings; bundle budgets. Repaired range assertion and all 89 focused tests pass.",
+  "typecheckLog": "output/mushaf-index-types-final.log",
+  "focusLog": "output/mushaf-index-focus-final.log",
+  "formatLog": "output/mushaf-index-format-final.log"
+}

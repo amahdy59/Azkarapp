@@ -9,13 +9,7 @@ export function packedMasbahaArtwork(root = process.cwd()): string {
   const sources = Object.fromEntries(
     readdirSync(directory)
       .filter((file) =>
-        [
-          "midnight-rosette-divider.svg",
-          "midnight-layered-hills.svg",
-          "midnight-mosque-silhouette.svg",
-          "ivory-bead-inactive.svg",
-          "ivory-tasbih-tassel.svg",
-        ].includes(file),
+        ["midnight-layered-hills.svg", "midnight-mosque-silhouette.svg", "ivory-tasbih-tassel.svg"].includes(file),
       )
       .sort()
       .map((file) => [file.slice(0, -4), readFileSync(path.join(directory, file), "utf8")]),

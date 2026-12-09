@@ -20,19 +20,14 @@ const SRC_DIR = process.argv[2] ?? join(__dirname, "..", "src");
 const MAX_DURATION_MS = 600;
 
 // Known exceptions documented in MOTION_SYSTEM.md
-const INFINITE_EXCEPTIONS = new Set([
-  "waveform", // Audio visualizer — functional media indicator, paused when audio stops
-]);
+const INFINITE_EXCEPTIONS = new Set([]);
 
 const DURATION_EXCEPTIONS = new Set([
   "celebration-glow", // 900ms — completion emphasis, one-shot
   "counter-ready-glow", // 720ms — counter readiness, one-shot
-  "leaf-float-core", // 1.5s — garden celebration, one-shot
-  "leaf-float-extra", // 1.1s — garden celebration, one-shot
   "pulse-horizontal-ltr", // 1.2s — directional hint, finite (3 iterations)
   "pulse-horizontal-rtl", // 1.2s — directional hint, finite (3 iterations)
-  "palm-glow-pulse", // 2.4s — garden completion glow, finite (3 iterations)
-  "waveform", // 1s — functional audio player visualizer, infinite while playing
+  "palm-glow-pulse", // 2.2s — garden completion glow, finite (2 iterations)
 ]);
 
 /** Collect all files recursively. */
@@ -60,6 +55,28 @@ function parseDuration(value) {
   if (value.endsWith("ms")) return num;
   if (value.endsWith("s")) return num * 1000;
   return num;
+}
+
+/** Strip CSS comments while keeping line breaks so line numbers remain exact. */
+function stripCssComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, (match) => match.replace(/[^\n]/g, " "));
+}
+
+/** Check whether a CSS transition declaration targets layout geometry or `all`. */
+function findTransitionLayoutTokens(value) {
+  const withoutVars = value.replace(/var\([^)]*\)/g, " ");
+  const forbidden = [];
+  for (const segment of withoutVars.split(",")) {
+    const trimmed = segment.trim().toLowerCase();
+    if (!trimmed) continue;
+    const match = /^([\w-]+)/.exec(trimmed);
+    const prop = match?.[1];
+    if (!prop) continue;
+    if (prop === "all" || layoutProps.includes(prop)) {
+      forbidden.push(prop);
+    }
+  }
+  return forbidden;
 }
 
 const issues = [];
@@ -116,9 +133,13 @@ for (const file of cssFiles) {
 // ── 3. Check for layout-triggering animations ──────────────────────
 const layoutProps = [
   "width",
+  "inline-size",
   "height",
+  "block-size",
   "min-height",
+  "min-block-size",
   "max-height",
+  "max-block-size",
   "margin",
   "padding",
   "top",
@@ -128,16 +149,17 @@ const layoutProps = [
 ];
 for (const file of cssFiles) {
   const content = readFileSync(file, "utf-8");
+  const cleanCss = stripCssComments(content);
   // Find @keyframes blocks and check for layout properties
   const keyframePattern = /@keyframes\s+([\w-]+)\s*\{([^}]*(?:\{[^}]*\}[^}]*)*)\}/g;
   let kfMatch;
-  while ((kfMatch = keyframePattern.exec(content)) !== null) {
+  while ((kfMatch = keyframePattern.exec(cleanCss)) !== null) {
     const name = kfMatch[1];
     const body = kfMatch[2];
     for (const prop of layoutProps) {
-      const propRegex = new RegExp(`\\b${prop}\\s*:`, "i");
+      const propRegex = new RegExp(`(?:^|[;{\\s])${prop}\\s*:`, "i");
       if (propRegex.test(body)) {
-        const lineNum = content.slice(0, kfMatch.index).split("\n").length;
+        const lineNum = cleanCss.slice(0, kfMatch.index).split("\n").length;
         issues.push({
           severity: "error",
           file: file.replace(SRC_DIR, "src"),
@@ -147,6 +169,41 @@ for (const file of cssFiles) {
         });
       }
     }
+  }
+
+  // Flag CSS transitions that target layout properties or `all`
+  const transitionPattern = /(?:^|[;{\s])(transition(?:-property)?)\s*:\s*([^;{}]+)/gi;
+  let trMatch;
+  while ((trMatch = transitionPattern.exec(cleanCss)) !== null) {
+    const forbidden = findTransitionLayoutTokens(trMatch[2]);
+    if (forbidden.length > 0) {
+      const lineNum = cleanCss.slice(0, trMatch.index).split("\n").length;
+      issues.push({
+        severity: "error",
+        file: file.replace(SRC_DIR, "src"),
+        line: lineNum,
+        rule: "no-layout-transition",
+        message: `CSS ${trMatch[1]} targets layout/all property (${forbidden.join(", ")})`,
+      });
+    }
+  }
+
+  // Component/screen animation stylesheets must define local reduced-motion parity
+  const relPath = file.replace(SRC_DIR, "src").replace(/\\/g, "/");
+  const definesCssAnimation = /@keyframes\s+[\w-]+|\banimation(?:-name)?\s*:(?!\s*none\b)/.test(cleanCss);
+  if (
+    definesCssAnimation &&
+    !relPath.startsWith("src/styles/theme/") &&
+    !cleanCss.includes(".reduce-motion") &&
+    !/prefers-reduced-motion\s*:\s*reduce/.test(cleanCss)
+  ) {
+    issues.push({
+      severity: "error",
+      file: relPath,
+      line: 1,
+      rule: "no-unreduced-animation",
+      message: "Stylesheet defines CSS animations without a .reduce-motion or prefers-reduced-motion override",
+    });
   }
 }
 
@@ -178,7 +235,11 @@ for (const file of walk(SRC_DIR, [".tsx"])) {
       const name = node.name.getText(source);
       const value = node.initializer.getText(source);
       const explicitTransition =
-        name === "className" && /transition-\[(?:width|height|margin|padding)(?:\]|,)/.test(value);
+        name === "className" &&
+        (/(?:^|[\s"'`])transition-all(?:$|[\s"'`])/.test(value) ||
+          /transition-\[(?:width|inline-size|height|block-size|min-height|max-height|margin|padding)(?:\]|,)/.test(
+            value,
+          ));
       const layoutTarget =
         name === "animate" &&
         ts.isJsxExpression(node.initializer) &&
@@ -200,6 +261,26 @@ for (const file of walk(SRC_DIR, [".tsx"])) {
     ts.forEachChild(node, visit);
   }
   visit(source);
+}
+
+// ── 6. Check for unconditional smooth scrolling in TypeScript/TSX ───
+for (const file of walk(SRC_DIR, [".ts", ".tsx"])) {
+  const normalized = file.replace(/\\/g, "/");
+  if (normalized.endsWith("motionPreferences.ts") || normalized.includes(".test.")) continue;
+  const content = readFileSync(file, "utf8");
+  const lines = content.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/scrollIntoView\s*\(/.test(line) && /behavior\s*:\s*["']smooth["']/.test(line)) {
+      issues.push({
+        severity: "error",
+        file: file.replace(SRC_DIR, "src"),
+        line: i + 1,
+        rule: "no-direct-smooth-scroll",
+        message: `Direct smooth scrollIntoView bypasses reduced-motion preference: ${line.trim()}`,
+      });
+    }
+  }
 }
 
 // ── Report ─────────────────────────────────────────────────────────

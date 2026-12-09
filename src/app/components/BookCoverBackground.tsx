@@ -6,10 +6,16 @@ import { useReaderImage } from "../hooks/useReaderImage";
 export function BookCoverBackground({ bookId, children }: { bookId: string; children: ReactNode }) {
   const artwork = coverArtwork(bookId);
   const image = useReaderImage(artwork);
-  if (!artwork) return children;
   return (
-    <div className="learn-cover-artwork" data-cover-artwork={bookId}>
-      {image?.url && <img src={image.url} alt="" width={artwork.width} height={artwork.height} aria-hidden="true" />}
+    <div
+      className={artwork ? "learn-cover-artwork" : "learn-cover-artwork learn-cover-fallback"}
+      data-cover-artwork={bookId}
+    >
+      {artwork && image?.url ? (
+        <img src={image.url} alt="" width={artwork.width} height={artwork.height} aria-hidden="true" />
+      ) : (
+        <div className="learn-cover-emblem" aria-hidden="true" />
+      )}
       <div className="learn-cover-copy">{children}</div>
     </div>
   );

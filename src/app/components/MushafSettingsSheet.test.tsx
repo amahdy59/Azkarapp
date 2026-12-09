@@ -35,6 +35,11 @@ describe("MushafSettingsSheet", () => {
     expect(screen.getByRole("switch", { name: "Tajweed colours" })).toHaveAttribute("aria-checked", "false");
   });
   it("offers optional colour swipes and a reversible gesture guide without closing settings", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(pointer: coarse)",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
     const onSelectColorGestures = vi.fn();
     const onClose = vi.fn();
     render(
@@ -61,7 +66,7 @@ describe("MushafSettingsSheet", () => {
     expect(guide).not.toHaveAttribute("open");
     fireEvent.click(screen.getByText("Reading gestures"));
     expect(guide).toHaveAttribute("open");
-    expect(guide).toHaveTextContent("enlarged pages keep normal scrolling");
+    expect(guide).toHaveTextContent("use Previous and Next to continue");
     fireEvent.click(screen.getByText("Reading gestures"));
     expect(guide).not.toHaveAttribute("open");
     expect(onClose).not.toHaveBeenCalled();
@@ -144,6 +149,28 @@ describe("MushafSettingsSheet", () => {
     expect(screen.getByTestId("mushaf-theme-option-oled")).toHaveAttribute("aria-checked", "true");
     expect(screen.getByTestId("mushaf-theme-option-light")).toBeInTheDocument();
   });
+
+  it("omits touch-only settings and guidance on a fine-pointer desktop", () => {
+    render(
+      <MushafSettingsSheet
+        open
+        onClose={vi.fn()}
+        language="en"
+        direction="ltr"
+        theme="light"
+        onSelectTheme={vi.fn()}
+        mushafLayout="single"
+        toolbarSide="right"
+        pageNumber={42}
+        surahName="Al-Baqarah"
+        onSelectColorGestures={vi.fn()}
+        showKeyboardHelp
+      />,
+    );
+    expect(screen.queryByRole("switch", { name: "Swipe to change page colour" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Reading gestures")).not.toBeInTheDocument();
+    expect(screen.getByText("Keyboard shortcuts")).toBeInTheDocument();
+  });
 });
 
 describe("MushafSettingsSheet reading choices", () => {
@@ -166,14 +193,12 @@ describe("MushafSettingsSheet reading choices", () => {
     return props;
   }
 
-  it("discloses original-page magnification only in Advanced display", () => {
+  it("offers reading size directly without original-page panning", () => {
     const onSelectMagnification = vi.fn();
     renderSheet({ onSelectMagnification, magnification: 125 });
 
     expect(screen.queryByTestId("mushaf-text-size-group")).not.toBeInTheDocument();
-    expect(screen.getByText("العرض المتقدم").closest("details")).not.toHaveAttribute("open");
-    fireEvent.click(screen.getByText("العرض المتقدم"));
-    expect(screen.getByRole("slider", { name: "تكبير الصفحة الأصلية" })).toHaveValue("125");
+    expect(screen.getByRole("slider", { name: "حجم النص" })).toHaveValue("125");
   });
 
   it("offers the toolbar edge only where a rail is actually shown", () => {
@@ -193,6 +218,7 @@ describe("MushafSettingsSheet reading choices", () => {
 
   it("exposes following app appearance as an explicit reversible choice", () => {
     const props = renderSheet({ appTheme: "midnight", theme: "follow-app" });
+    expect(screen.getByTestId("mushaf-page-color-hint")).toHaveTextContent("يُطبّق على المصحف وأدوات القراءة فقط.");
     const follow = screen.getByRole("switch", { name: /اتباع نمط التطبيق/ });
     expect(follow).toHaveAttribute("aria-checked", "true");
     fireEvent.click(follow);
@@ -244,8 +270,7 @@ describe("MushafSettingsSheet docked panel", () => {
 
   it("keeps every reading control it has as a sheet, and still names itself", () => {
     renderPanel({ onSelectMagnification: vi.fn() });
-    fireEvent.click(screen.getByText("العرض المتقدم"));
-    expect(screen.getByRole("slider", { name: "تكبير الصفحة الأصلية" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "حجم النص" })).toBeInTheDocument();
     expect(screen.queryByTestId("mushaf-text-size-group")).not.toBeInTheDocument();
     expect(screen.getByTestId("mushaf-theme-option-midnight")).toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "إعدادات القراءة" })).toBeInTheDocument();

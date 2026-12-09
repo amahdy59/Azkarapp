@@ -26,11 +26,11 @@ export function NotificationUpcoming({
     }).format(event.at);
     return (
       <div key={event.key} className="min-w-0 border-t border-border/40 py-2 first:border-t-0">
-        <p className={featured ? "text-lg font-bold" : "text-sm font-semibold"}>{copy.title}</p>
+        <p className={featured ? "text-title font-bold" : "text-sm font-semibold"}>{copy.title}</p>
         <p
           className={
             featured
-              ? "font-semibold [overflow-wrap:anywhere]"
+              ? "text-title font-semibold text-primary [overflow-wrap:anywhere]"
               : "text-label text-muted-foreground [overflow-wrap:anywhere]"
           }
         >

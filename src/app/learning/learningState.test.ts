@@ -1,10 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { clearPrivateStoredAppData, clearStoredAppData } from "../state";
 import {
+  DEFAULT_LEARNING_READER_PREFERENCES,
+  LEARNING_READER_PREFS_KEY,
   LEARNING_STATE_KEY,
+  normalizeLearningReaderPreferences,
   normalizeLearningState,
+  readLearningReaderPreferences,
   readLearningState,
+  subscribeLearningReaderPreferences,
   subscribeLearningState,
+  updateLearningReaderPreferences,
   updateLearningState,
 } from "./learningState";
 
@@ -149,5 +155,86 @@ describe("device-local learning state", () => {
     } finally {
       write.mockRestore();
     }
+  });
+
+  it("persists reader preferences and passage bookmarks safely across reloads", () => {
+    expect(readLearningReaderPreferences()).toEqual(DEFAULT_LEARNING_READER_PREFERENCES);
+    expect(
+      normalizeLearningReaderPreferences({
+        readingMode: "invalid",
+        readerTheme: "paper",
+        readerTextStep: 99,
+        lineSpacing: "relaxed",
+      }),
+    ).toEqual({
+      readingMode: "paged",
+      readerTheme: "paper",
+      readerTextStep: 0,
+      lineSpacing: "relaxed",
+    });
+
+    const listener = vi.fn();
+    const stop = subscribeLearningReaderPreferences(listener);
+    expect(
+      updateLearningReaderPreferences(() => ({
+        readingMode: "continuous",
+        readerTheme: "paper",
+        readerTextStep: 3,
+        lineSpacing: "compact",
+      })),
+    ).toBe(true);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(readLearningReaderPreferences()).toEqual({
+      readingMode: "continuous",
+      readerTheme: "paper",
+      readerTextStep: 3,
+      lineSpacing: "compact",
+    });
+
+    updateLearningState("al-mukhtar", () => ({
+      bookmarks: ["p-16"],
+      passageBookmarks: [
+        { id: "p-16#1", unitId: "p-16", sourcePage: 16, title: "دعاء 50", preview: "اللهم إني أسألك..." },
+      ],
+    }));
+    expect(readLearningState()["al-mukhtar"]?.passageBookmarks).toHaveLength(1);
+
+    // Sign-out wipes private reading/bookmark records while keeping device typography/theme preferences.
+    clearPrivateStoredAppData();
+    expect(readLearningReaderPreferences().readingMode).toBe("continuous");
+    clearStoredAppData();
+    expect(localStorage.getItem(LEARNING_READER_PREFS_KEY)).toBeNull();
+    stop();
+  });
+
+  it("validates paired exact-resume readingPage and packSha256 hints on books while stripping invalid or unbook entries", () => {
+    const validSha = "a1b2c3d4".repeat(8);
+    const normalized = normalizeLearningState({
+      "al-mukhtar": {
+        position: { unitId: "p-15", offset: 0.25, readingPage: "p-15:2", packSha256: validSha },
+      },
+      "al-mukhtar:en": {
+        position: { unitId: "p-15", offset: 0.5, readingPage: "p-15:2" },
+      },
+      "al-wird-an-nabawi": {
+        position: { unitId: "p-3", offset: 0, readingPage: "p-0", packSha256: validSha },
+      },
+      "al-wird-an-nabawi:en": {
+        position: { unitId: "p-3", offset: 0, readingPage: "p-3:2", packSha256: "not-a-sha" },
+      },
+      "guide-wudu": {
+        position: { unitId: "w02", offset: 0, readingPage: "p-2", packSha256: validSha },
+      },
+    });
+    expect(normalized["al-mukhtar"]?.position).toEqual({
+      unitId: "p-15",
+      offset: 0.25,
+      readingPage: "p-15:2",
+      packSha256: validSha,
+    });
+    expect(normalized["al-mukhtar:en"]?.position).toEqual({ unitId: "p-15", offset: 0.5 });
+    expect(normalized["al-wird-an-nabawi"]?.position).toEqual({ unitId: "p-3", offset: 0 });
+    expect(normalized["al-wird-an-nabawi:en"]?.position).toEqual({ unitId: "p-3", offset: 0 });
+    expect(normalized["guide-wudu"]?.position).toEqual({ unitId: "w02", offset: 0 });
   });
 });

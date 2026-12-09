@@ -96,7 +96,7 @@ describe("shareDispatcher", () => {
     expect(share).toHaveBeenCalledWith({
       files: [dummyFile1, dummyFile2],
       title: "أذكار الصباح",
-      text: "https://wa-zaker.com/",
+      text: undefined,
     });
     expect(statusUpdates).toEqual(["sharing", "shared"]);
   });
@@ -156,7 +156,7 @@ describe("shareDispatcher", () => {
     expect(share).toHaveBeenCalledWith({
       files: [dummyFile1],
       title: "بطاقة ذكر",
-      text: "https://wa-zaker.com/",
+      text: undefined,
     });
     expect(statusUpdates).toEqual(["sharing", "shared"]);
   });

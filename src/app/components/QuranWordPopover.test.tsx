@@ -1,5 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { QuranWordPopover } from "./QuranWordPopover";
 import { QuranWordMeaningSheet } from "./QuranWordMeaningSheet";
 
@@ -54,6 +56,8 @@ describe("QuranWordPopover and QuranWordMeaningSheet", () => {
       const gloss = screen.getByRole("dialog");
       const heading = gloss.querySelector(".quran-word-popover-heading");
       const content = gloss.querySelector(".quran-word-popover-content");
+      expect(gloss).toHaveAttribute("data-scrollable", "false");
+      expect(content).not.toHaveAttribute("tabindex");
       expect(heading).toHaveAttribute("dir", "rtl");
       expect(heading).toContainElement(screen.getByTestId("quran-word-popover-dismiss"));
       expect(content).not.toContainElement(screen.getByTestId("quran-word-popover-dismiss"));
@@ -244,5 +248,59 @@ describe("QuranWordPopover and QuranWordMeaningSheet", () => {
     expect(sheet).toHaveTextContent("الْوَسْوَاسِ");
     expect(sheet).toHaveTextContent("الذي يُلْقِي في النفس حديثًا خفيًا");
     expect(sheet).toHaveTextContent("الميسر في غريب القرآن");
+  });
+
+  it("retains an inert closing frame briefly on dismissal and unmounts immediately under reduced motion", () => {
+    vi.useFakeTimers();
+    const anchor = document.createElement("button");
+    document.body.append(anchor);
+    try {
+      const { rerender, unmount } = render(
+        <QuranWordPopover
+          meanings={[sampleMeaning]}
+          anchorEl={anchor}
+          language="en"
+          direction="ltr"
+          onClose={vi.fn()}
+        />,
+      );
+      expect(screen.getByRole("dialog")).toHaveAttribute("data-state", "open");
+
+      rerender(<QuranWordPopover meanings={null} anchorEl={anchor} language="en" direction="ltr" onClose={vi.fn()} />);
+      const closing = screen.getByTestId("quran-word-popover");
+      expect(closing).toHaveAttribute("data-state", "closed");
+      expect(closing).toHaveAttribute("inert");
+
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(screen.queryByTestId("quran-word-popover")).not.toBeInTheDocument();
+
+      document.documentElement.classList.add("reduce-motion");
+      rerender(
+        <QuranWordPopover
+          meanings={[sampleMeaning]}
+          anchorEl={anchor}
+          language="en"
+          direction="ltr"
+          onClose={vi.fn()}
+        />,
+      );
+      expect(screen.getByTestId("quran-word-popover")).toHaveAttribute("data-state", "open");
+      rerender(<QuranWordPopover meanings={null} anchorEl={anchor} language="en" direction="ltr" onClose={vi.fn()} />);
+      act(() => {
+        vi.advanceTimersByTime(0);
+      });
+      expect(screen.queryByTestId("quran-word-popover")).not.toBeInTheDocument();
+      unmount();
+
+      const css = fs.readFileSync(path.resolve(__dirname, "../../styles/theme/wordPopover.css"), "utf8");
+      expect(css).toContain('[data-overlay-surface="contextual"].quran-word-popover[data-state="open"]');
+      expect(css).toContain('[data-overlay-surface="contextual"].quran-word-popover[data-state="closed"]');
+    } finally {
+      document.documentElement.classList.remove("reduce-motion");
+      anchor.remove();
+      vi.useRealTimers();
+    }
   });
 });

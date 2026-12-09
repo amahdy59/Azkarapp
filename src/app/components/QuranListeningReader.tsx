@@ -1,8 +1,10 @@
 import { ListeningTimingDetails } from "./ListeningTimingDetails";
 import { ListeningResumeButton } from "./ListeningResumeButton";
 import { AudioOptionToggle } from "./AudioOptionToggle";
+import { ListeningReadingPreferences } from "./ListeningReadingPreferences";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { QURAN_TEXT_STYLE } from "../quranTypography";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { AppLanguage, MushafPageTheme, MushafTextScale, TextSizeOption } from "../types";
 import type { PlaybackEntry, ResolvedAudioSegment } from "../audio/audioTypes";
@@ -17,7 +19,8 @@ import { formatNumerals } from "../formatting";
 import { splitMushafPages } from "../content/mushafPages";
 import { splitQuranTranslation } from "../content/quranTranslation";
 import { QuranListeningTranslation } from "./QuranListeningTranslation";
-import QuranSurahListeningReader from "./QuranSurahListeningReader";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import { SegmentedControl } from "./SegmentedControl";
 
 const buttonClass =
   "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:opacity-50";
@@ -53,6 +56,8 @@ export function PagedQuranListeningReader({
   recoveryHost,
   preferencesHost,
   statusHost,
+  wordEmphasisControl,
+  readingSizeControl,
 }: {
   entry: PlaybackEntry;
   segment: ResolvedAudioSegment | null;
@@ -67,9 +72,15 @@ export function PagedQuranListeningReader({
   recoveryHost?: HTMLElement | null;
   preferencesHost?: HTMLElement | null;
   statusHost?: HTMLElement | null;
+  wordEmphasisControl?: ReactNode;
+  readingSizeControl?: ReactNode;
 }) {
+  const pageControlId = useId();
   const pages = useMemo(() => entry.mushafPages ?? [], [entry.mushafPages]);
   const [manualIndex, setManualIndex] = useState(0);
+  const wideTranslation = useMediaQuery("(min-width: 1200px)");
+  const compactTranslation = language === "en" && Boolean(entry.translation) && !wideTranslation;
+  const [readingPane, setReadingPane] = useState<"arabic" | "english">("arabic");
   const [follow, setFollow] = useState(true);
   const followIntent = useRef(true);
   const [words, setWords] = useState(true);
@@ -77,7 +88,20 @@ export function PagedQuranListeningReader({
   const { timing, loading: timingLoading, retry: retryTimings } = useReviewedQuranTimingState(segment);
   const cue = useQuranPlaybackCue(timing, currentTime, playing, readTime);
   const root = useRef<HTMLElement>(null);
-  const positionedZoom = useRef("");
+  useLayoutEffect(() => {
+    const reader = root.current;
+    const control = reader?.querySelector<HTMLElement>(".audio-listening-view-selector");
+    if (!reader || !control) return;
+    const measure = () =>
+      reader.style.setProperty("--listening-translation-space", `${control.getBoundingClientRect().height}px`);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(control);
+    return () => {
+      observer?.disconnect();
+      reader.style.removeProperty("--listening-translation-space");
+    };
+  }, [compactTranslation]);
   useEffect(() => {
     followIntent.current = true;
     setFollow(true);
@@ -91,6 +115,17 @@ export function PagedQuranListeningReader({
   const visibleIndex = useRef(index);
   visibleIndex.current = index;
   const { result, error } = useListeningMushafPage(page.page, retry);
+  const visibleLines = useMemo(
+    () =>
+      result?.lines.map((line) =>
+        line.filter((token) => {
+          const [surah, ayah] = token.verseKey.split(":").map(Number);
+          const range = entry.quranRange;
+          return !range || (surah === range.surah && ayah! >= range.ayahStart && ayah! <= range.ayahEnd);
+        }),
+      ),
+    [result, entry.quranRange],
+  );
   const fallbackPages = useMemo(() => splitMushafPages(entry.arabicText ?? "", pages), [entry.arabicText, pages]);
   const translation = useMemo(
     () => splitQuranTranslation(entry.translation ?? "", entry.quranRange),
@@ -164,48 +199,6 @@ export function PagedQuranListeningReader({
     entry.quranRange?.ayahStart,
   ]);
   useEffect(() => {
-    if (magnification <= 100 || !result) {
-      positionedZoom.current = "";
-      return;
-    }
-    const region = root.current?.querySelector<HTMLElement>(".audio-listening-arabic");
-    const canvas = region?.querySelector<HTMLElement>(".mushaf-page-canvas");
-    if (!region || !canvas) return;
-    const key = `${magnification}:${page.page}`;
-    const changed = positionedZoom.current !== key;
-    positionedZoom.current = key;
-    if (!changed && (!follow || inCueGap)) return;
-    let frame = 0;
-    const position = () => {
-      const current = follow
-        ? (canvas.querySelector<HTMLElement>('[data-playback-word="true"]') ??
-          canvas.querySelector<HTMLElement>("[data-playback-verse]"))
-        : null;
-      const heading = canvas.querySelector<HTMLElement>(`[data-mushaf-surah-number="${entry.quranRange?.surah}"]`);
-      const target = current ?? heading ?? canvas.querySelector<HTMLElement>("[data-listening-verse]");
-      if (target) {
-        region.scrollTop = Math.max(
-          0,
-          region.scrollTop + target.getBoundingClientRect().top - region.getBoundingClientRect().top - 8,
-        );
-      }
-      revealListeningTarget(root.current, target);
-    };
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(position);
-    };
-    schedule();
-    const observer = new ResizeObserver(schedule);
-    observer.observe(canvas);
-    const line = canvas.querySelector<HTMLElement>("[data-mushaf-line-content]");
-    if (line) observer.observe(line);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, [magnification, result, follow, inCueGap, page.page, entry.quranRange?.surah]);
-  useEffect(() => {
     const viewport = root.current?.closest<HTMLElement>(".audio-expanded-text") ?? root.current;
     const pauseFollowing = () => {
       if (followIntent.current) {
@@ -235,59 +228,80 @@ export function PagedQuranListeningReader({
     };
   }, [follow, index]);
   const controls = (
-    <label
+    <div
       data-listening-controls=""
       className="flex min-w-0 flex-wrap items-center justify-between gap-2"
       dir={language === "ar" ? "rtl" : "ltr"}
     >
-      <span className="text-sm font-medium">{t(language, "quranListening.browsePage")}</span>
-      <select
-        className={buttonClass + " shrink-0 border border-border-control bg-card font-bold tabular-nums"}
-        value={index}
-        onChange={(event) => browse(Number(event.target.value))}
+      <span id={pageControlId} className="text-sm font-semibold">
+        {t(language, "quranListening.browsePage")}
+      </span>
+      <Select
+        value={String(index)}
+        onValueChange={(value) => browse(Number(value))}
+        dir={language === "ar" ? "rtl" : "ltr"}
       >
-        {pages.map((item, pageIndex) => (
-          <option key={item.page} value={pageIndex}>
-            {formatNumerals(item.page, language)}
-          </option>
-        ))}
-      </select>
-    </label>
+        <SelectTrigger aria-labelledby={pageControlId} className="audio-reading-page-select">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent data-audio-options-child="" className="audio-option-list">
+          {pages.map((item, pageIndex) => (
+            <SelectItem key={item.page} value={String(pageIndex)}>
+              {formatNumerals(item.page, language)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
   const preferences = (
-    <div
-      data-testid="quran-listening-preferences"
-      className="flex flex-col gap-2"
-      dir={language === "ar" ? "rtl" : "ltr"}
-    >
-      {controls}
-      <p className="text-sm">{t(language, timing ? "quranListening.browseHint" : "quranListening.unavailable")}</p>
-      <ListeningTimingDetails
+    <div data-testid="quran-listening-preferences" dir={language === "ar" ? "rtl" : "ltr"}>
+      <ListeningReadingPreferences
         language={language}
-        available={Boolean(timing)}
-        loading={timingLoading}
-        estimated={timing?.reviewStatus === "owner-preview"}
-        onRetry={segment ? retryTimings : undefined}
+        tracking={
+          <>
+            {!timing && <p className="audio-reading-hint">{t(language, "quranListening.unavailable")}</p>}
+            {timing && (
+              <AudioOptionToggle
+                label={t(language, "quranListening.follow")}
+                hint={t(language, "audioPlayer.followRecitationHint")}
+                checked={follow && !error}
+                disabled={error}
+                onChange={() => {
+                  setManualIndex(visibleIndex.current);
+                  followIntent.current = !followIntent.current;
+                  setFollow(followIntent.current);
+                }}
+              />
+            )}
+            {hasWords && (
+              <AudioOptionToggle
+                label={t(language, "quranListening.words")}
+                hint={t(language, "audioPlayer.highlightWordsHint")}
+                checked={words}
+                onChange={() => setWords((value) => !value)}
+              />
+            )}
+          </>
+        }
+        emphasis={wordEmphasisControl}
+        navigation={
+          <>
+            {controls}
+            <p className="audio-reading-hint">{t(language, "quranListening.browseHint")}</p>
+          </>
+        }
+        size={readingSizeControl}
+        details={
+          <ListeningTimingDetails
+            language={language}
+            available={Boolean(timing)}
+            loading={timingLoading}
+            estimated={timing?.reviewStatus === "owner-preview"}
+            onRetry={segment ? retryTimings : undefined}
+          />
+        }
       />
-      {timing && (
-        <AudioOptionToggle
-          label={t(language, "quranListening.follow")}
-          checked={follow && !error}
-          disabled={error}
-          onChange={() => {
-            setManualIndex(visibleIndex.current);
-            followIntent.current = !followIntent.current;
-            setFollow(followIntent.current);
-          }}
-        />
-      )}
-      {hasWords && (
-        <AudioOptionToggle
-          label={t(language, "quranListening.words")}
-          checked={words}
-          onChange={() => setWords((value) => !value)}
-        />
-      )}
     </div>
   );
   const resume =
@@ -302,7 +316,13 @@ export function PagedQuranListeningReader({
       />
     ) : null;
   return (
-    <section ref={root} className="w-full" aria-label={t(language, "quranListening.reader")}>
+    <section
+      ref={root}
+      className="audio-paged-reading relative w-full"
+      data-compact-translation={compactTranslation || undefined}
+      data-reading-pane={compactTranslation ? readingPane : undefined}
+      aria-label={t(language, "quranListening.reader")}
+    >
       {statusHost &&
         createPortal(
           <ListeningTimingStatus timing={timing} loading={timingLoading} following={follow} language={language} />,
@@ -313,14 +333,29 @@ export function PagedQuranListeningReader({
         : preferencesHost === undefined
           ? preferences
           : null}
-      {recoveryHost ? createPortal(resume, recoveryHost) : resume}
+      {recoveryHost ? createPortal(<>{resume}</>, recoveryHost) : <>{resume}</>}
+      {compactTranslation && (
+        <SegmentedControl
+          value={readingPane}
+          onChange={setReadingPane}
+          direction="ltr"
+          aria-label={t(language, "quranListening.readingLanguage")}
+          className="audio-listening-view-selector"
+          options={[
+            { value: "arabic", label: t(language, "quranListening.arabicPage"), testId: "listening-view-quran" },
+            {
+              value: "english",
+              label: t(language, "quranListening.englishPage"),
+              testId: "listening-view-translation",
+            },
+          ]}
+        />
+      )}
       <div className="audio-listening-body min-w-0" data-listening-magnified={magnification > 100}>
         <div
           className="audio-listening-arabic min-w-0"
           dir="ltr"
-          tabIndex={magnification > 100 ? 0 : undefined}
-          role={magnification > 100 ? "region" : undefined}
-          aria-label={magnification > 100 ? t(language, "mushaf.magnification") : undefined}
+          hidden={compactTranslation && readingPane === "english"}
         >
           {error ? (
             <>
@@ -350,10 +385,17 @@ export function PagedQuranListeningReader({
           ) : (
             <MushafListeningPage
               showZoomControl={false}
+              onlySurah={entry.quranRange?.surah}
+              following={follow}
+              onManualBrowse={() => {
+                followIntent.current = false;
+                setFollow(false);
+                setManualIndex(index);
+              }}
               theme={theme}
               textScale={textScale}
               magnification={magnification}
-              lines={result.lines}
+              lines={visibleLines!}
               pageNumber={page.page}
               language={language}
               useQcfGlyphs={result.qcf}
@@ -364,6 +406,8 @@ export function PagedQuranListeningReader({
         </div>
         {entry.translation && language === "en" && (
           <QuranListeningTranslation
+            pane={compactTranslation}
+            hidden={compactTranslation && readingPane !== "english"}
             verses={visibleTranslation}
             activeVerseKey={cue.verseKey}
             follow={follow}
@@ -385,9 +429,5 @@ export function PagedQuranListeningReader({
 
 export type QuranListeningReaderProps = Parameters<typeof PagedQuranListeningReader>[0];
 export default function QuranListeningReader(props: QuranListeningReaderProps) {
-  return [18, 32, 67].includes(props.entry.quranRange?.surah ?? 0) ? (
-    <QuranSurahListeningReader {...props} />
-  ) : (
-    <PagedQuranListeningReader {...props} />
-  );
+  return <PagedQuranListeningReader {...props} />;
 }

@@ -27,7 +27,13 @@ function reconcile(base: unknown, local: unknown, stored: unknown): unknown {
     const before = base;
     return Object.fromEntries(
       [...new Set([...Object.keys(stored), ...Object.keys(local)])]
-        .map((key) => [key, reconcile(before?.[key], local[key], stored[key])])
+        .map((key) => [
+          key,
+          // Shortcut order is part of this explicit preference edit, unlike a bookmark set.
+          key === "mushafQuickShortcuts" && !equal(before?.[key], local[key])
+            ? local[key]
+            : reconcile(before?.[key], local[key], stored[key]),
+        ])
         .filter(([, value]) => value !== undefined),
     );
   }

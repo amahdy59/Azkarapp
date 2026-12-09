@@ -5,6 +5,7 @@ import { isNativeAndroid } from "@azkar/native-reminders";
 import { readNotificationPermission, showBrowserNotification } from "../notifications";
 import { getEstimatedPrayerTimes, type PrayerTimes } from "../content/prayerTimes";
 import { notificationCopy } from "../notificationCopy";
+import { playReminderAudio } from "../reminderAudio";
 import { DEFAULT_PROGRESS_DAY_START_HOUR, getProgressDayKey } from "../progress";
 import type {
   AppLanguage,
@@ -167,6 +168,7 @@ async function deliverOccurrence(
   language: AppLanguage,
   progressDayStartHour: number,
   isCurrent: () => boolean,
+  audioMode: ReminderSettings["audio"],
 ) {
   const run = async () => {
     if (!isCurrent() || wasDelivered(event, progressDayStartHour) || pendingDeliveries.has(event.key)) return false;
@@ -187,6 +189,8 @@ async function deliverOccurrence(
         () => isCurrent() && Date.now() < event.expiresAt,
       );
       if (sent) {
+        if (event.kind === "prayer" && audioMode && audioMode !== "silent" && document.visibilityState === "visible")
+          void playReminderAudio(language, event.leadMinutes, audioMode);
         deliveredInSession.set(event.key, event.dateKey);
         // Keep dated dedupe separate from progress-day rollover at 04:00.
         const history = readReminderHistory();
@@ -264,7 +268,7 @@ export function useForegroundReminders({
       if (!due) return scheduleNextCheck();
 
       isDelivering = true;
-      const delivered = await deliverOccurrence(due, language, progressDayStartHour, () => !cancelled);
+      const delivered = await deliverOccurrence(due, language, progressDayStartHour, () => !cancelled, reminders.audio);
       isDelivering = false;
       if (cancelled) return;
       if (delivered) {

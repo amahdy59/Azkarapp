@@ -6,6 +6,17 @@ vi.mock("../hooks/useReaderImage", () => ({
 }));
 
 describe("accessible image lesson", () => {
+  it.each(["w00", "w01"])("owns horizontal keys at image boundaries for %s without advancing the lesson", (stage) => {
+    const { container } = render(<WorshipLessonScene guide="wudu" stage={stage} language="en" reduceMotion />);
+    const ancestor = vi.fn();
+    container.addEventListener("keydown", ancestor);
+    const figure = screen.getByRole("figure");
+    fireEvent.keyDown(figure, { key: "ArrowRight" });
+    expect(ancestor).not.toHaveBeenCalled();
+    fireEvent.keyDown(figure, { key: "ArrowDown" });
+    expect(ancestor).toHaveBeenCalledOnce();
+    container.removeEventListener("keydown", ancestor);
+  });
   it("offers only short action names and keeps full framing without image modes", () => {
     render(
       <WorshipLessonScene
@@ -17,15 +28,15 @@ describe("accessible image lesson", () => {
       />,
     );
     const choices = screen.getByRole("group", { name: "Views for this instruction" });
+    const picker = within(choices).getByRole("combobox");
     expect(
-      within(choices)
-        .getAllByRole("button")
-        .map((button) => button.textContent),
+      within(picker)
+        .getAllByRole("option")
+        .map((option) => option.textContent),
     ).toEqual(["Feet", "Hand"]);
-    const hand = screen.getByRole("button", { name: "Hand", exact: true });
-    fireEvent.click(hand);
-    expect(hand).toHaveFocus();
-    expect(hand).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Image 1 of 2")).toBeInTheDocument();
+    fireEvent.change(picker, { target: { value: "tashahhud-pointing" } });
+    expect(picker).toHaveValue("tashahhud-pointing");
     expect(screen.getByRole("img")).toHaveAttribute(
       "alt",
       "Close view of a hand resting on the thigh with the index finger extended for tashahhud.",
@@ -63,16 +74,64 @@ describe("accessible image lesson", () => {
   it("resets loading/errors when changing views while preserving keyboard focus and direction", () => {
     render(<WorshipLessonScene guide="wudu" stage="w04" language="en" reduceMotion />);
     fireEvent.load(screen.getByRole("img"));
-    const expel = screen.getByRole("button", { name: "Expel nose water" });
-    fireEvent.click(expel);
-    expect(expel).toHaveFocus();
-    expect(expel).toHaveAttribute("aria-pressed", "true");
+    const picker = screen.getByRole("combobox");
+    fireEvent.change(picker, { target: { value: "nose-expel" } });
+    expect(picker).toHaveValue("nose-expel");
     expect(screen.getByRole("img")).toHaveAttribute("alt", "A separate view of expelling nose water.");
     expect(screen.getByRole("img").style.transform).toBe("");
     fireEvent.error(screen.getByRole("img"));
-    fireEvent.click(screen.getByRole("button", { name: "Draw water gently" }));
+    fireEvent.change(picker, { target: { value: "nose-intake" } });
     expect(screen.getByRole("img")).toHaveAttribute("alt", "Bringing water gently toward the nostrils.");
     expect(screen.getByRole("status")).toHaveTextContent("Preparing");
     expect(screen.queryByRole("button", { name: "Reload illustration" })).toBeNull();
+  });
+  it("uses one named picker and bounded arrows without scrolling", () => {
+    const onViewChange = vi.fn();
+    render(
+      <WorshipLessonScene
+        guide="wudu"
+        stage="lesson-W-00"
+        imageIds={["mouth", "face"]}
+        language="en"
+        reduceMotion
+        onViewChange={onViewChange}
+      />,
+    );
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    expect(screen.getByRole("button", { name: "Previous image" })).toBeDisabled();
+    const picker = screen.getByRole("combobox");
+    picker.focus();
+    fireEvent.change(picker, { target: { value: "face" } });
+    expect(onViewChange).toHaveBeenCalledWith("face");
+    expect(picker).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Next image" })).toBeDisabled();
+    expect(scroll).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
+    expect(onViewChange).toHaveBeenCalledWith("mouth");
+    expect(scroll).not.toHaveBeenCalled();
+    scroll.mockRestore();
+  });
+  it("opens and navigates a full-size view lightbox when allowExpand is enabled", () => {
+    render(
+      <WorshipLessonScene
+        guide="wudu"
+        stage="lesson-W-00"
+        imageIds={["mouth", "face"]}
+        language="en"
+        reduceMotion
+        allowExpand
+      />,
+    );
+    const expandButton = screen.getByRole("button", { name: "Enlarge image" });
+    fireEvent.click(expandButton);
+    const dialog = screen.getByTestId("worship-image-lightbox");
+    expect(dialog).toBeInTheDocument();
+    const lbNext = within(dialog).getByRole("button", { name: "Next image" });
+    fireEvent.click(lbNext);
+    expect(within(dialog).getByRole("combobox")).toHaveValue("face");
+    fireEvent.keyDown(within(dialog).getByRole("button", { name: "Previous image" }), { key: "ArrowLeft" });
+    expect(within(dialog).getByRole("combobox")).toHaveValue("mouth");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(screen.queryByTestId("worship-image-lightbox")).toBeNull();
   });
 });

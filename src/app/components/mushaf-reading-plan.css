@@ -1,0 +1,223 @@
+.mushaf-plan-body,
+.mushaf-plan-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: 20px;
+  overflow-y: auto;
+  min-block-size: 0;
+}
+.mushaf-plan-panel {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.mushaf-plan-footer {
+  flex: none;
+  padding: 12px 20px;
+  border-block-start: 1px solid var(--border);
+  background: var(--card);
+}
+.mushaf-plan-today {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card-large);
+  background: var(--muted);
+}
+.mushaf-plan-ring {
+  position: relative;
+  flex: none;
+  inline-size: min(7.5rem, 100%);
+  aspect-ratio: 1;
+  color: var(--primary);
+}
+.mushaf-plan-ring > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 7;
+}
+.mushaf-plan-ring-track {
+  stroke: var(--border);
+}
+.mushaf-plan-ring-fill {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.mushaf-plan-ring > span {
+  position: absolute;
+  inset: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--foreground);
+}
+.mushaf-plan-ring strong {
+  font-size: var(--text-3xl);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.mushaf-plan-ring small {
+  font-size: var(--text-xs);
+}
+.mushaf-plan-today-copy {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.mushaf-plan-free-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 72px;
+  block-size: 72px;
+  color: var(--primary);
+}
+.mushaf-plan-section {
+  display: grid;
+  gap: 8px;
+}
+.mushaf-plan-section-heading,
+.mushaf-plan-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mushaf-plan-section-heading > div {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+.mushaf-plan-total {
+  margin-block-start: 8px;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+.mushaf-plan-total bdi {
+  font-weight: 700;
+  color: var(--foreground);
+}
+.mushaf-plan-week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 2rem), 1fr));
+  gap: 8px;
+  margin-block-start: 8px;
+  padding: 0;
+  list-style: none;
+}
+.mushaf-plan-week li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  padding-block: 8px;
+  border-radius: var(--ds-radius-control);
+}
+.mushaf-plan-week li[aria-current="date"] {
+  outline: 1px solid var(--border);
+  background: var(--muted);
+  font-weight: 700;
+}
+.mushaf-plan-week-count,
+.mushaf-plan-week-day {
+  font-size: var(--text-xs);
+  text-align: center;
+}
+.mushaf-plan-week-track {
+  position: relative;
+  display: block;
+  block-size: 48px;
+  inline-size: 8px;
+  border-radius: 8px;
+  background: var(--border);
+  overflow: hidden;
+}
+.mushaf-plan-week-track > span {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--reading-fill);
+  background: var(--primary);
+  border-radius: inherit;
+}
+.mushaf-plan-recording {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 8px;
+}
+.mushaf-plan-recording summary {
+  min-block-size: 44px;
+  padding-block: 12px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mushaf-plan-page-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mushaf-plan-page-entry input {
+  flex: 1 1 8rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-control);
+  background: var(--background);
+  color: var(--foreground);
+}
+.mushaf-plan-panel button,
+.mushaf-plan-editor button {
+  block-size: auto;
+  min-block-size: 44px;
+  white-space: normal;
+}
+.mushaf-plan-recording summary:focus-visible,
+.mushaf-plan-page-entry input:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.mushaf-plan-resume {
+  inline-size: 100%;
+}
+@media (max-width: 400px) {
+  .mushaf-plan-today {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .mushaf-plan-today-copy {
+    justify-items: center;
+  }
+  .mushaf-plan-week {
+    gap: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .mushaf-plan-ring-track {
+    stroke: CanvasText;
+    stroke-dasharray: 2 4;
+  }
+  .mushaf-plan-ring-fill {
+    stroke: Highlight;
+  }
+  .mushaf-plan-week-track {
+    border: 1px solid CanvasText;
+  }
+  .mushaf-plan-week-track > span {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

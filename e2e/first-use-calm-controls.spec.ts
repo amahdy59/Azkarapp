@@ -204,12 +204,21 @@ for (const language of ["ar", "en"] as const) {
     await expect
       .poll(() =>
         page.evaluate(() => {
-          const reminders = JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.reminders;
+          const reminders = JSON.parse(localStorage.getItem("azkarapp.state.v1") ?? "null")?.settings?.reminders;
+          if (!reminders) return null;
           return Object.fromEntries(
-            ["prayer", "morning", "evening", "before_sleep", "after_prayer", "beforeFajrDua"].map((kind) => [
-              kind,
-              reminders[kind]?.enabled,
-            ]),
+            [
+              "prayer",
+              "morning",
+              "evening",
+              "before_sleep",
+              "after_prayer",
+              "beforeFajrDua",
+              "friday",
+              "fridayDua",
+              "fridaySalawat",
+              "fastingPreparation",
+            ].map((kind) => [kind, reminders[kind]?.enabled]),
           );
         }),
       )
@@ -219,7 +228,11 @@ for (const language of ["ar", "en"] as const) {
         evening: true,
         before_sleep: true,
         after_prayer: true,
-        beforeFajrDua: false,
+        beforeFajrDua: true,
+        friday: true,
+        fridayDua: true,
+        fridaySalawat: true,
+        fastingPreparation: true,
       });
     await setup.getByRole("button", { name: t(language, "notifications.requestPermission"), exact: true }).click();
     await expect(setup.getByRole("heading", { name: t(language, "firstUse.blockedTitle"), exact: true })).toBeVisible();

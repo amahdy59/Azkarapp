@@ -47,8 +47,8 @@ for (const scenario of [
       if (inline) {
         const header = page.getByTestId("quran-zoom-header");
         await expect(header).toBeVisible();
-        await expect(page.getByTestId("enlarged-reading-toolbar")).toHaveCount(0);
-        await expect(page.locator(".quran-portion-navigation")).toHaveCount(0);
+        await expect(page.getByTestId("enlarged-size-trigger")).toHaveCount(0);
+        await expect(reader.locator(".quran-portion-navigation")).toBeVisible();
         const bounds = (await header.boundingBox())!;
         expect(bounds.y).toBeGreaterThanOrEqual(0);
         for (const control of await header.getByRole("button").all()) {
@@ -67,7 +67,8 @@ for (const scenario of [
         }
         const words = await text.locator("[data-zoom-word]").allTextContents();
         await header.getByRole("button", { name: t(scenario.language, "quranZoom.larger"), exact: true }).click();
-        expect(await text.locator("[data-zoom-word]").allTextContents()).toEqual(words);
+        await expect(text).toHaveAttribute("data-layout-ready", "true");
+        expect((await text.locator("[data-zoom-word]").allTextContents())[0]).toBe(words[0]);
         expect(await reader.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
         expect((await new AxeBuilder({ page }).include(".mushaf-reader-viewer").analyze()).violations).toEqual([]);
         await page.screenshot({

@@ -1,19 +1,42 @@
 /* Derived editions only: preserve the source text and its reading order. */
 .pdf-corrected-edition .page {
-  padding-inline: 11mm;
-  gap: 3.5mm;
+  padding: 12mm 13mm 10.5mm;
+  gap: 2.8mm;
 }
 .pdf-corrected-edition .book-flow {
-  gap: 3.5mm !important;
+  gap: 2.8mm !important;
 }
-.pdf-corrected-edition .dua-card,
-.pdf-corrected-edition .hadith-card,
+.pdf-corrected-edition .dua-card {
+  padding: 1.5mm 0 2.6mm !important;
+  border: 0 !important;
+  border-block-end: 0.5px solid var(--book-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  gap: 1.6mm;
+}
+.pdf-corrected-edition .dua-card:has(+ .corrected-source-references) {
+  padding-block-end: 1.2mm !important;
+  border-block-end: 0 !important;
+}
+.pdf-corrected-edition .hadith-card {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  gap: 2mm;
+}
 .pdf-corrected-edition .section-box,
 .pdf-corrected-edition .intro-card-luxury {
-  padding: 4mm 4.5mm !important;
-  border-inline-start-width: 1px;
-  border-radius: 2mm;
+  padding: 1.5mm 0 2.6mm !important;
+  border: 0 !important;
+  border-block-end: 0.5px solid var(--book-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   gap: 2mm;
+}
+.pdf-corrected-edition .book-flow > .section-box:last-child,
+.pdf-corrected-edition .book-flow > .intro-card-luxury:last-child {
+  border-block-end: 0 !important;
 }
 .pdf-corrected-edition .dua-card-header {
   align-items: center;
@@ -43,58 +66,323 @@
 .pdf-corrected-edition .page .ayah-ref-inline {
   display: block;
   width: 100%;
-  margin-block: 2.2mm 0;
-  padding: 1.5mm 0 0 !important;
+  margin-block: 1.5mm 0;
+  padding: 1mm 0 0 !important;
   border: 0 !important;
-  border-block-start: 1px solid var(--book-line) !important;
   border-radius: 0;
   background: transparent !important;
   color: var(--book-muted) !important;
+  font-family: "IBM Plex Arabic", sans-serif;
   text-align: start;
   font-size: 8.5pt !important;
-  line-height: 1.7;
+  line-height: 1.68;
 }
 .pdf-corrected-edition .corrected-source-references {
-  margin-block: 0;
-  padding: 3mm 4mm;
+  margin-block: 1.5mm 0;
+  padding: 2mm 3.2mm;
   border: 0;
-  border-inline-start: 2px solid var(--book-line, #d9cbb2);
-  border-radius: 1mm;
-  background: var(--book-soft, #f3ecde);
-  color: var(--book-ink, #231f19);
-  font-family: PublicationArabic, sans-serif;
+  border-inline-start: 1.5px solid var(--book-accent, var(--primary, #7a5818));
+  border-radius: 0;
+  background: var(--book-soft, var(--muted, #f5efe3));
+  color: var(--book-ink, var(--foreground, #221d17));
+  font-family: PublicationArabic, "IBM Plex Arabic", sans-serif;
   text-align: start;
   break-inside: avoid;
 }
-.pdf-corrected-edition .corrected-source-references h3 {
-  margin: 0 0 1mm;
-  color: var(--book-muted, inherit);
-  font-size: 9pt;
+.pdf-corrected-edition .corrected-source-references + .corrected-source-references {
+  margin-block-start: 1mm;
+}
+.pdf-corrected-edition .corrected-source-references h3,
+.pdf-corrected-edition .corrected-source-references .corrected-source-ref-title {
+  margin: 0 0 0.6mm;
+  color: var(--book-accent, var(--primary, inherit));
+  font-size: 8.2pt;
   font-weight: 600;
-  line-height: 1.7;
+  line-height: 1.55;
 }
 .pdf-corrected-edition .corrected-source-references p {
   margin: 0;
-  font-size: 8.5pt;
-  line-height: 1.8;
+  color: var(--book-muted, var(--muted-foreground, inherit));
+  font-size: 8pt;
+  line-height: 1.62;
 }
 .pdf-corrected-edition .corrected-source-references p + p {
-  margin-block-start: 1mm;
+  margin-block-start: 0.7mm;
 }
 .pdf-corrected-edition .corrected-source-references a {
-  color: inherit;
-  text-underline-offset: 0.2em;
+  color: var(--book-accent, var(--primary, inherit));
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.pdf-corrected-edition .source-recitation {
+  border: 0 !important;
+  border-inline-start: 2px solid var(--book-accent, var(--primary, #7a5818)) !important;
+  border-radius: 0 !important;
+  background: var(--book-soft, var(--muted, #f5efe3)) !important;
+  color: var(--book-ink, var(--foreground, inherit));
+  padding: 2.5mm 3.5mm !important;
+  margin-block: 2.5mm !important;
+}
+.pdf-corrected-edition .source-recitation .source-recitation-text,
+.pdf-corrected-edition .source-unit > p {
+  font-family: "Amiri Quran", CorrectedArabic, PublicationArabic, sans-serif;
+  line-height: 1.95;
+}
+.pdf-corrected-edition .source-unit > .metadata,
+.pdf-corrected-edition .source-unit > header p,
+.pdf-corrected-edition .source-footnote {
+  font-family: PublicationArabic, sans-serif;
+  line-height: 1.65;
 }
 .pdf-corrected-edition .narrator-line {
   margin-block: 2mm 1mm;
   color: var(--book-muted);
+  break-after: avoid;
+}
+.pdf-corrected-edition .source-seam-marker {
+  margin-block: 1.5mm;
+  color: var(--book-muted);
+  font-size: 8pt;
+  line-height: 1.5;
+  text-align: end;
+  break-before: avoid;
+  break-after: avoid;
+}
+.pdf-corrected-edition .source-unit > header {
+  border-block-end: 0.5px solid color-mix(in srgb, currentColor 22%, transparent) !important;
+  padding-block-end: 2mm !important;
+  margin-block-end: 3.5mm !important;
+}
+.pdf-corrected-edition .source-correction,
+.pdf-corrected-edition .source-description,
+.pdf-corrected-edition .source-labels,
+.pdf-corrected-edition .review-state {
+  border: 0 !important;
+  border-inline-start: 2px solid var(--primary, #7a5818) !important;
+  border-radius: 0 !important;
+}
+.pdf-corrected-edition .review-state {
+  padding: 2.5mm 3.5mm !important;
+}
+@media print {
+  .pdf-corrected-edition .review-head {
+    font-size: 0;
+  }
+  .pdf-corrected-edition .review-head h1 {
+    font-size: 16pt;
+    margin-bottom: 2.5mm;
+  }
+  .pdf-corrected-edition .review-head p {
+    font-size: 9.5pt;
+    line-height: 1.7;
+  }
+  .pdf-corrected-edition .review-head a {
+    display: none !important;
+  }
+  .pdf-corrected-edition .umrah-key-table caption,
+  .pdf-corrected-edition .umrah-key-table thead,
+  .pdf-corrected-edition .umrah-teaching-diagram figcaption > h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .pdf-corrected-edition .umrah-teaching-diagram figure,
+  .pdf-corrected-edition .umrah-key-table,
+  .pdf-corrected-edition .umrah-key-table tbody,
+  .pdf-corrected-edition .umrah-key-table tr,
+  .pdf-corrected-edition .dua-card,
+  .pdf-corrected-edition .hadith-card,
+  .pdf-corrected-edition .section-box,
+  .pdf-corrected-edition .intro-card-luxury,
+  .pdf-corrected-edition .quran-quote,
+  .pdf-corrected-edition .quran-quote-box,
+  .pdf-corrected-edition .source-note,
+  .pdf-corrected-edition .corrected-source-references,
+  .pdf-corrected-edition .source-unit p,
+  .pdf-corrected-edition .source-unit blockquote,
+  .pdf-corrected-edition .source-unit li,
+  .pdf-corrected-edition .source-corrected-reading,
+  .pdf-corrected-edition .source-recitation {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 /* Covers have their own dark ground in every appearance. Page-muted ink is
    resolved against the reading page and is too dim on the Light cover. */
 .pdf-corrected-edition .book-cover .source-cover .source-note-meta {
-  color: inherit;
-  font-size: 10pt !important;
-  line-height: 1.7 !important;
+  color: #e2dcd0 !important;
+  font-size: 10.2pt !important;
+  line-height: 1.75 !important;
+}
+/* Engraved typographic cover stamp replacing chunky yellow rounded pill on Dalil cover. */
+.pdf-corrected-edition .book-cover [data-cover-pill] {
+  background: transparent !important;
+  color: var(--book-cover-gold, #e8ce8a) !important;
+  border: 0 !important;
+  border-block: 0.75px solid rgba(232, 206, 138, 0.42) !important;
+  border-radius: 0 !important;
+  padding: 1.1mm 5mm !important;
+  font-size: 7.4pt !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+}
+/* Preserved original archival book scans framed in an exhibition paper mat. */
+.pdf-corrected-edition .source-original-artwork,
+.pdf-corrected-edition .source-unit figure:has(> img),
+.pdf-corrected-edition article figure:has(> img:not(.editorial-art-figure img)) {
+  margin: 2mm auto 3mm;
+  text-align: center;
+}
+.pdf-corrected-edition .source-original-artwork img,
+.pdf-corrected-edition .source-unit figure > img,
+.pdf-corrected-edition article figure > img:not(.photo-hero-img) {
+  display: block;
+  margin-inline: auto;
+  max-height: 150mm;
+  width: auto;
+  max-width: 100%;
+  padding: 2mm;
+  background: #faf7f0;
+  border: 0.75px solid var(--book-line, var(--line, rgba(122, 88, 24, 0.24)));
+  border-radius: 2px;
+  box-shadow: 0 2.5mm 7mm rgba(0, 0, 0, 0.22);
+}
+.pdf-corrected-edition .source-unit {
+  background: var(--book-bg, var(--card, #fbf9f5)) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+@media print {
+  .pdf-corrected-edition:has(.source-unit),
+  .pdf-corrected-edition:has(.source-unit) body,
+  .pdf-corrected-edition:has(.source-unit) main,
+  .pdf-corrected-edition .source-unit {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+.pdf-corrected-edition .source-original-artwork figcaption {
+  margin-block-start: 2mm;
+  color: var(--book-muted, var(--muted, #5d5549));
+  font-size: 8pt;
+  line-height: 1.6;
+}
+/* Quiet atmospheric editorial plates inserted cleanly at major chapter openings. */
+.pdf-corrected-edition .editorial-art-figure {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 1.5mm 0 2.5mm;
+}
+.pdf-corrected-edition .editorial-art-figure img {
+  display: block;
+  width: 100%;
+  height: 36mm;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 0.5px solid var(--book-line, rgba(122, 88, 24, 0.24));
+}
+.pdf-corrected-edition .editorial-art-figure figcaption {
+  margin-block-start: 1.2mm;
+  color: var(--book-muted, #5d5549);
+  font-family: "IBM Plex Arabic", sans-serif;
+  font-size: 7.4pt;
+  line-height: 1.5;
+  text-align: center;
+}
+/* Monochrome inline gold vector icons replacing bright bitmap emojis. */
+.pdf-corrected-edition .editorial-ornament-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-inline-end: 1.4mm;
+  color: var(--book-accent, var(--primary, #7a5818));
+  transform: translateY(-0.2mm);
+}
+/* InDesign-grade schematic vector figures across all Arabic editions including restored source units. */
+.pdf-corrected-edition .editorial-vector-figure {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 2.5mm 0 3.5mm;
+  padding: 2.5mm 3.5mm;
+  border-block: 0.75px solid var(--book-line, var(--border, rgba(122, 88, 24, 0.24)));
+  background: var(--book-soft, var(--muted, #f5efe3));
+}
+.pdf-corrected-edition .editorial-vector-figure .editorial-diagram-title {
+  margin: 0 0 1.4mm;
+  color: var(--book-accent, var(--primary, #7a5818));
+  font-family: "IBM Plex Arabic", "Book", sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
+}
+.pdf-corrected-edition .editorial-vector-figure svg {
+  display: block;
+  width: 100%;
+  max-height: 32mm;
+  height: auto;
+  color: var(--book-accent, var(--primary, #7a5818));
+  direction: ltr;
+}
+.pdf-corrected-edition .editorial-vector-figure .diagram-step-ring {
+  fill: var(--book-bg, var(--card, #fcfaf6));
+  stroke: var(--book-accent, var(--primary, #7a5818));
+  stroke-width: 1.3;
+}
+.pdf-corrected-edition .editorial-vector-figure .diagram-step-num {
+  fill: var(--book-accent, var(--primary, #7a5818));
+  font-family: "IBM Plex Arabic", "Book", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pdf-corrected-edition .editorial-vector-figure .diagram-step-title {
+  fill: var(--book-ink, var(--foreground, #221d17));
+  font-family: "IBM Plex Arabic", "Book", sans-serif;
+  font-size: 9.8px;
+  font-weight: 700;
+}
+.pdf-corrected-edition .editorial-vector-figure .diagram-step-sub {
+  fill: var(--book-muted, var(--muted-foreground, #5d5549));
+  font-family: "IBM Plex Arabic", "Book", sans-serif;
+  font-size: 7.8px;
+}
+.pdf-corrected-edition .editorial-vector-figure figcaption {
+  margin-block-start: 1.4mm;
+  color: var(--book-muted, var(--muted-foreground, #5d5549));
+  font-family: "IBM Plex Arabic", "Book", sans-serif;
+  font-size: 7.4pt;
+  line-height: 1.5;
+  text-align: center;
+}
+.pdf-corrected-edition .salutation-keep {
+  white-space: nowrap;
+}
+/* Colophon critical-note apparatus consolidation (single shared header & thin rules). */
+.pdf-corrected-edition #p-137 .corrected-source-references.apparatus-entry {
+  margin-block: 0 !important;
+  padding: 1.3mm 2.8mm !important;
+  border-radius: 0 !important;
+}
+.pdf-corrected-edition #p-137 .corrected-source-references.apparatus-followup {
+  border-block-start: 0.5px dashed var(--book-line, rgba(122, 88, 24, 0.28));
+  padding-block-start: 1.1mm !important;
+}
+.pdf-corrected-edition #p-137 .corrected-source-references.apparatus-followup .corrected-source-ref-title {
+  display: none !important;
+}
+@media print {
+  .pdf-corrected-edition .section-box:has(> .step-item),
+  .pdf-corrected-edition .section-box:has(> .mistake-card) {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .pdf-corrected-edition .source-unit > header {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
 }
 @media screen and (max-width: 600px) {
   .pdf-corrected-edition .page {

@@ -12,6 +12,7 @@ import {
   normalizeMasbahaState,
   resetDailyMasbahaState,
   resetDailyPartialCounts,
+  resetStoredSettings,
   saveAppState,
   toCompletedSets,
 } from "./state";
@@ -112,6 +113,25 @@ describe("app state persistence", () => {
       homeWirdImages: false,
       reduceTransparency: true,
     });
+  });
+
+  it("normalizes and reloads the device-only wird progress style without altering records", () => {
+    for (const value of [undefined, null, "unknown", 1]) {
+      expect(normalizeAppState({ settings: { wirdProgressStyle: value } }).settings.wirdProgressStyle).toBe("ring");
+    }
+    const state = normalizeAppState({ settings: { wirdProgressStyle: "line" }, savedZikrIds: ["m-hm-77m"] });
+    expect(normalizeAppState(state)).toEqual(state);
+    saveAppState(state);
+    expect(loadAppState().settings.wirdProgressStyle).toBe("line");
+    const merged = mergeAppStates(state, { settings: { wirdProgressStyle: "ring" } });
+    expect(merged.settings.wirdProgressStyle).toBe("line");
+    expect(merged.savedZikrIds).toEqual(state.savedZikrIds);
+    expect(
+      mergeAppStates(normalizeAppState({}), { settings: { wirdProgressStyle: "line" } }).settings.wirdProgressStyle,
+    ).toBe("ring");
+    expect(resetStoredSettings()).toBe(true);
+    expect(loadAppState().settings.wirdProgressStyle).toBe("ring");
+    expect(loadAppState().savedZikrIds).toEqual(state.savedZikrIds);
   });
 
   it("resets all known collection counts daily but retains weekly Al-Kahf and unknown forward-compatible values", () => {
@@ -445,6 +465,29 @@ describe("app state persistence", () => {
 
     expect(state.completed.comprehensive_duas).toEqual(["comprehensive-dua-47", "friday-dua-01"]);
     expect(state.savedZikrIds).toEqual(["comprehensive-dua-36"]);
+  });
+
+  it("enables all reminder defaults while retaining an explicit saved opt-out", () => {
+    const reminders = normalizeAppState({}).settings.reminders;
+    for (const kind of [
+      "prayer",
+      "morning",
+      "evening",
+      "before_sleep",
+      "after_prayer",
+      "friday",
+      "fridayDua",
+      "beforeFajrDua",
+      "fridaySalawat",
+      "fastingPreparation",
+    ] as const)
+      expect(reminders[kind]?.enabled).toBe(true);
+    expect(reminders.prayer.prayers).toEqual(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
+    expect(
+      normalizeAppState({
+        settings: { reminders: { morning: { enabled: false, time: "06:45" }, friday: { enabled: false } } },
+      }).settings.reminders,
+    ).toMatchObject({ morning: { enabled: false, time: "06:45" }, friday: { enabled: false } });
   });
 
   it("repairs malformed nested settings instead of exposing them to the renderer", () => {

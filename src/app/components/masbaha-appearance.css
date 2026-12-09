@@ -1,8 +1,12 @@
 /* Design changes shape and artwork only. The application owns every colour. */
 .masbaha-counter-frame {
   position: relative;
-  width: min(100%, 20rem);
-  margin: 0 auto 48px;
+  width: min(100%, 20rem, max(180px, 54cqh));
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.masbaha-look-beads .masbaha-counter-frame {
+  margin-bottom: 44px;
 }
 .masbaha-screen .masbaha-ring::before {
   content: "";
@@ -17,39 +21,100 @@
 .masbaha-screen .masbaha-ring-value {
   z-index: 1;
 }
-.masbaha-screen .masbaha-main {
-  position: relative;
-  z-index: 0;
-}
 .masbaha-screen .masbaha-header > button {
   background-color: var(--card);
 }
-.masbaha-ornament {
-  width: 100%;
-  height: 32px;
+.masbaha-ring[data-progress="beads"]::before {
+  inset: 13%;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent),
+    0 8px 24px color-mix(in srgb, var(--foreground) 4%, transparent);
 }
-.masbaha-rosette {
-  display: block;
-  width: min(100%, 18rem);
-  height: 32px;
-  margin-inline: auto;
-  object-fit: contain;
-  pointer-events: none;
+.masbaha-ring[data-progress="beads"] > svg {
+  display: none;
 }
-.masbaha-look-beads .masbaha-counter {
-  width: 90%;
+.masbaha-ring[data-progress="beads"] .masbaha-ring-value {
+  inset: 18%;
 }
 .masbaha-beads {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.masbaha-beads img {
+.masbaha-beads::before {
+  content: "";
   position: absolute;
-  width: 8%;
+  inset: 4%;
+  border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--card));
+  border-radius: 50%;
+}
+.masbaha-bead-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: inset(calc(100% - var(--bead-fill)) 0 0);
+}
+.masbaha-bead-glint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--foreground) 28%, transparent);
+  animation: masbaha-bead-confirm 180ms ease-out forwards;
+}
+@keyframes masbaha-bead-confirm {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.reduce-motion .masbaha-bead-glint {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masbaha-bead-glint {
+    display: none;
+  }
+}
+.masbaha-bead {
+  position: absolute;
+  width: 7.1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--foreground) 24%, var(--card));
+  background: radial-gradient(
+    circle at 30% 24%,
+    color-mix(in srgb, var(--foreground) 28%, var(--card)),
+    color-mix(in srgb, var(--foreground) 14%, var(--card)) 42%,
+    var(--card) 82%
+  );
+  box-shadow:
+    inset 0 -2px 3px color-mix(in srgb, var(--background) 65%, transparent),
+    inset 0 1px 1px color-mix(in srgb, var(--foreground) 25%, transparent),
+    0 2px 3px color-mix(in srgb, var(--background) 65%, transparent);
   left: var(--bead-x);
   top: var(--bead-y);
   transform: translate(-50%, -50%);
+}
+.masbaha-bead-fill {
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--foreground));
+  background: radial-gradient(
+    circle at 30% 24%,
+    color-mix(in srgb, var(--primary) 65%, var(--foreground)),
+    var(--primary) 42%,
+    color-mix(in srgb, var(--primary) 55%, var(--background)) 85%
+  );
+}
+.masbaha-bead[data-state="current"] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.masbaha-bead-mark {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 40%, var(--background));
 }
 .masbaha-tassel {
   position: absolute;
@@ -62,12 +127,12 @@
 }
 .masbaha-scenery {
   position: absolute;
-  inset: auto 0 clamp(100px, 14vh, 160px);
-  height: clamp(100px, 20vh, 180px);
+  inset: auto 0 clamp(72px, calc(45% - 224px + var(--floating-audio-clearance, 0px) * 0.5), 280px);
+  height: clamp(120px, 27vw, 185px);
   z-index: -1;
   opacity: 0.6;
   overflow: hidden;
-  mask-image: linear-gradient(transparent, black 20%, black 65%, transparent);
+  mask-image: linear-gradient(transparent, black 16%, black 76%, transparent);
   pointer-events: none;
 }
 .masbaha-scenery img {
@@ -77,8 +142,24 @@
   height: auto;
 }
 .masbaha-scenery .masbaha-mosque {
-  width: 58%;
+  width: min(92%, 34rem);
+  left: 50%;
   right: auto;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+@media (min-width: 40rem) {
+  .masbaha-scenery {
+    height: clamp(196px, min(27vw, 30vh), 280px);
+  }
+  .masbaha-scenery .masbaha-mosque {
+    width: min(100%, 42rem);
+  }
+  .masbaha-scenery .masbaha-hills {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
 }
 .masbaha-screen .masbaha-actions button {
   background-color: var(--card);
@@ -92,10 +173,16 @@
   background-image: none;
   box-shadow: none;
 }
+.high-contrast .masbaha-ring[data-progress="beads"] > svg,
+.reduce-transparency .masbaha-ring[data-progress="beads"] > svg {
+  display: block;
+}
 @media (max-height: 650px) {
   .masbaha-counter-frame {
     max-width: 16rem;
-    margin-bottom: 20px;
+  }
+  .masbaha-look-beads .masbaha-counter-frame {
+    margin-bottom: 0;
   }
   .masbaha-scenery,
   .masbaha-tassel,
@@ -104,6 +191,9 @@
   }
 }
 @media (forced-colors: active) {
+  .masbaha-ring[data-progress="beads"] > svg {
+    display: block;
+  }
   .masbaha-rosette,
   .masbaha-beads,
   .masbaha-tassel,

@@ -264,6 +264,23 @@ describe("GrowthEventStatus", () => {
     const { container } = render(<GrowthEventStatus event={growthEvent("palm")} language="ar" />);
     expect(container.textContent).toMatch(/[؀-ۿ]/);
   });
+
+  it("keeps GrowthEventStatus text visible with finite entrance and reduced-motion parity", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { container } = render(<GrowthEventStatus event={growthEvent("palm")} language="en" />);
+    const status = container.querySelector('[role="status"]');
+    expect(status).toHaveClass("animate-leaf-status-in");
+    expect(status).not.toHaveClass("animate-leaf-float-core");
+    expect(status).not.toHaveClass("animate-leaf-float-extra");
+    const decorativeIcon = status?.querySelector('[aria-hidden="true"]');
+    expect(decorativeIcon).toHaveClass("animate-leaf-appear");
+
+    const css = fs.readFileSync(path.resolve(__dirname, "RoutineGarden.css"), "utf8");
+    expect(css).toContain(".reduce-motion .animate-leaf-status-in");
+    expect(css).toContain(".reduce-motion .animate-palm-glow-pulse");
+    expect(css).not.toMatch(/animation:\s*palm-glow-pulse[^;]*infinite/);
+  });
 });
 
 describe("SevenDayGarden and GardenMilestones", () => {

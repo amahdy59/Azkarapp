@@ -252,8 +252,8 @@ export function Modal({
           data-overlay-scrim=""
           className={
             overlayClassName
-              ? `fixed inset-0 z-[100] animate-in fade-in-0 duration-standard ${overlayClassName}`
-              : "fixed inset-0 z-[100] bg-black/60 backdrop-blur-md animate-in fade-in-0 duration-standard"
+              ? `fixed inset-0 z-[100] ${overlayClassName}`
+              : "fixed inset-0 z-[100] bg-black/60 backdrop-blur-md"
           }
         />
         <DialogPrimitive.Content
@@ -291,7 +291,7 @@ export function Modal({
             onClose();
           }}
           aria-modal="true"
-          className={`fixed left-1/2 top-1/2 z-[100] flex w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col ${maxWidthClassName} max-h-[85vh] overflow-hidden rounded-3xl outline-none animate-in fade-in-0 zoom-in-95 duration-standard ${
+          className={`fixed left-1/2 top-1/2 z-[100] flex w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col ${maxWidthClassName} max-h-[85vh] overflow-hidden rounded-3xl outline-none ${
             onGlass ? "hero-glass home-glass-surface text-white" : "border border-border/60 bg-card shadow-overlay"
           } ${className}`.trim()}
         >
@@ -368,10 +368,7 @@ export function SidePanel({
       }}
     >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay
-          data-overlay-scrim=""
-          className="animate-in fade-in-0 fixed inset-0 z-[100] bg-black/25 duration-standard"
-        />
+        <DialogPrimitive.Overlay data-overlay-scrim="" className="fixed inset-0 z-[100] bg-black/25" />
         <DialogPrimitive.Content
           data-overlay-surface="side-panel"
           data-back-dismiss={backDismiss}
@@ -389,8 +386,8 @@ export function SidePanel({
             if (!event.defaultPrevented) focusScope.onCloseAutoFocus(event);
           }}
           style={inset > 0 ? { [side]: `${inset}px` } : undefined}
-          className={`animate-in fixed inset-y-0 z-[100] flex w-[22rem] max-w-[calc(100%-3rem)] flex-col overflow-y-auto bg-card shadow-overlay duration-standard outline-none pt-[var(--app-safe-area-top)] pb-[var(--app-safe-area-bottom)] ${
-            side === "right" ? "right-0 border-l slide-in-from-right" : "left-0 border-r slide-in-from-left"
+          className={`fixed inset-y-0 z-[100] flex w-[22rem] max-w-[calc(100%-3rem)] flex-col overflow-y-auto bg-card shadow-overlay outline-none pt-[var(--app-safe-area-top)] pb-[var(--app-safe-area-bottom)] ${
+            side === "right" ? "right-0 border-l" : "left-0 border-r"
           } border-border/60 ${className}`.trim()}
         >
           <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>

@@ -5,9 +5,14 @@ const MOVE_CANCEL_PX = 8;
 const RELEASE_GUARD_MS = 800;
 
 /** Ayah actions share the reader's gestures; they never capture a pointer. */
-export function useAyahActivation(onActivate?: (verseKey: string) => void) {
+export function useAyahActivation(
+  onActivate?: (verseKey: string) => void,
+  onContextActivate?: (verseKey: string) => void,
+) {
   const activateRef = useRef(onActivate);
   activateRef.current = onActivate;
+  const contextRef = useRef(onContextActivate);
+  contextRef.current = onContextActivate;
   const cleanup = useRef<(() => void) | null>(null);
   const pointerType = useRef("");
   const guard = useRef({ key: "", until: 0 });
@@ -23,26 +28,26 @@ export function useAyahActivation(onActivate?: (verseKey: string) => void) {
   const protectRelease = (key: string) => {
     guard.current = { key, until: Date.now() + RELEASE_GUARD_MS };
   };
-  const activate = (target: HTMLElement) => {
+  const activate = (target: HTMLElement, context = false) => {
     const key = target.dataset.ayahKey!;
     const page = target.closest<HTMLElement>("[data-mushaf-page]");
     const marker = page?.querySelector<HTMLElement>(`button[data-ayah-key="${key}"]`);
     // A continuing ayah may have no end marker on this page. The named page
     // group is then the surviving return target, without shifting the paper.
     (marker ?? page ?? target).focus({ preventScroll: true });
-    activateRef.current?.(key);
+    (context ? (contextRef.current ?? activateRef.current) : activateRef.current)?.(key);
   };
 
   return {
     onPointerDown(event: PointerEvent<HTMLElement>) {
       if (!activateRef.current) return;
+      pointerType.current = event.pointerType;
       if (cleanup.current) {
         cleanup.current();
         return; // A second contact cancels the first hold.
       }
-      pointerType.current = event.pointerType;
       const target = targetFor(event);
-      if (!target || event.button !== 0 || event.isPrimary === false || event.pointerType === "mouse") return;
+      if (!target || event.button !== 0 || event.isPrimary === false) return;
       const key = target.dataset.ayahKey!;
       const { pointerId, clientX, clientY } = event;
       let held = false;
@@ -81,6 +86,7 @@ export function useAyahActivation(onActivate?: (verseKey: string) => void) {
       };
       const timer = window.setTimeout(() => {
         if (!target.isConnected || guarded(key)) return stop();
+        if (!window.getSelection()?.isCollapsed && window.getSelection()?.toString()) return cancel();
         held = true;
         protectRelease(key);
         activate(target);
@@ -94,18 +100,23 @@ export function useAyahActivation(onActivate?: (verseKey: string) => void) {
       window.addEventListener("blur", cancel);
     },
     onClickCapture(event: MouseEvent<HTMLElement>) {
+      if (!activateRef.current) return;
       const target = targetFor(event);
-      if (!target || event.detail === 0) return; // Native keyboard/assistive activation.
-      if (
-        guarded(target.dataset.ayahKey!) ||
-        (target.tagName === "BUTTON" && pointerType.current !== "mouse" && pointerType.current !== "")
-      ) {
+      if (!target) return;
+      if (event.detail !== 0 && guarded(target.dataset.ayahKey!)) {
         event.preventDefault();
         event.stopPropagation();
+        return;
       }
+      // Markers and enabled word meanings retain their native activation.
+      if (target.matches('button, [role="button"]') || event.detail === 0) return;
+      if (window.getSelection()?.toString()) return;
+      event.stopPropagation();
+      activate(target);
     },
     onContextMenu(event: MouseEvent<HTMLElement>) {
       if (!activateRef.current) return;
+      if (window.getSelection()?.toString()) return;
       const target = targetFor(event);
       if (!target) return;
       event.preventDefault();
@@ -114,7 +125,7 @@ export function useAyahActivation(onActivate?: (verseKey: string) => void) {
       if (guarded(key)) return;
       cleanup.current?.();
       protectRelease(key);
-      activate(target);
+      activate(target, pointerType.current !== "touch" && pointerType.current !== "pen");
     },
   };
 }

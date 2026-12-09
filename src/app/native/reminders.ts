@@ -3,10 +3,9 @@ import { isNativeAndroid } from "./platform";
 import type { NativeReminder } from "./reminderPlan";
 import { parseHash } from "../routing";
 import { decorateNativeReminders } from "./notificationPresentation";
+import { reminderAudioFile } from "../reminderAudio";
 
 let permission: NotificationPermission = "default";
-const FIRST_LAUNCH_PERMISSION_KEY = "azkarapp.native-notification-permission-requested.v1";
-const FIRST_LAUNCH_EXACT_ALARM_KEY = "azkarapp.native-exact-alarm-permission-requested.v1";
 export const nativeNotificationPermission = () => permission;
 
 let exactAlarmPermission: NotificationPermission = "default";
@@ -73,7 +72,7 @@ export function replaceNativeReminders(plan: NativeReminder[], rebuild = false):
 
       // Android replaces a scheduled notification with the same ID. Retain
       // identical alarms, especially those close to their delivery time.
-      const changed = [...wanted.values()].filter(({ id, at, route, title, body }) => {
+      const changed = [...wanted.values()].filter(({ id, at, route, title, body, audio, leadMinutes, language }) => {
         if (at <= Date.now()) return false;
         const saved = previous.get(id);
         return (
@@ -82,16 +81,56 @@ export function replaceNativeReminders(plan: NativeReminder[], rebuild = false):
           saved?.body !== body ||
           saved.extra?.route !== route ||
           saved.extra?.azkarappAt !== at ||
-          saved.extra?.azkarappExact !== exact
+          saved.extra?.azkarappExact !== exact ||
+          saved.extra?.azkarappAudio !== audio ||
+          saved.extra?.azkarappLead !== leadMinutes ||
+          saved.extra?.azkarLanguage !== language
         );
       });
+      if (changed.length) {
+        const channelIds = new Set(
+          changed.map(({ audio = "silent", language = "en", leadMinutes = 0 }) =>
+            audio === "spoken"
+              ? `azkar-prayer-${language}-${leadMinutes === 0 ? "now" : "soon"}-v1`
+              : `azkar-reminder-${audio}-v1`,
+          ),
+        );
+        for (const id of channelIds) {
+          const match = /^azkar-prayer-(ar|en)-(now|soon)-v1$/.exec(id);
+          await LocalNotifications.createChannel({
+            id,
+            name: match
+              ? `Spoken prayer reminders (${match[1]}, ${match[2]})`
+              : id.includes("chime")
+                ? "Reminder chime"
+                : "Silent reminders",
+            importance: 3,
+            ...(match
+              ? { sound: reminderAudioFile(match[1] as "ar" | "en", match[2] === "now" ? 0 : 15) }
+              : id.includes("chime")
+                ? { sound: "reminder_chime.wav" }
+                : {}),
+          });
+        }
+      }
       if (changed.length)
         await LocalNotifications.schedule({
-          notifications: changed.map(({ at, route, language = "en", ...entry }) => ({
+          notifications: changed.map(({ at, route, language = "en", audio = "silent", leadMinutes = 0, ...entry }) => ({
             ...entry,
+            channelId:
+              audio === "spoken"
+                ? `azkar-prayer-${language}-${leadMinutes === 0 ? "now" : "soon"}-v1`
+                : `azkar-reminder-${audio}-v1`,
             largeBody: entry.body,
             schedule: { at: new Date(at), allowWhileIdle: true },
-            extra: { route, azkarappAt: at, azkarappExact: exact, azkarLanguage: language },
+            extra: {
+              route,
+              azkarappAt: at,
+              azkarappExact: exact,
+              azkarLanguage: language,
+              azkarappAudio: audio,
+              azkarappLead: leadMinutes,
+            },
           })),
         });
       await decorateNativeReminders([...wanted.keys()]);
@@ -113,31 +152,6 @@ export async function initializeNativeNotifications() {
     const route: unknown = notification.extra?.route;
     if (typeof route === "string" && parseHash(route)) window.location.hash = route;
   });
-  let requestedOnFirstLaunch = false;
-  let requestedExactAlarmOnFirstLaunch = false;
-  try {
-    requestedOnFirstLaunch = window.localStorage.getItem(FIRST_LAUNCH_PERMISSION_KEY) === "1";
-    requestedExactAlarmOnFirstLaunch = window.localStorage.getItem(FIRST_LAUNCH_EXACT_ALARM_KEY) === "1";
-  } catch {
-    // Permission prompting should still work when storage is unavailable.
-  }
-  if (!requestedOnFirstLaunch) {
-    await refreshNativeNotificationPermission(true);
-    try {
-      window.localStorage.setItem(FIRST_LAUNCH_PERMISSION_KEY, "1");
-    } catch {
-      // A later launch will retry if storage is unavailable.
-    }
-  }
-  if (!requestedExactAlarmOnFirstLaunch) {
-    await refreshNativeExactAlarmPermission(true);
-    try {
-      window.localStorage.setItem(FIRST_LAUNCH_EXACT_ALARM_KEY, "1");
-    } catch {
-      // A later launch will retry if storage is unavailable.
-    }
-    return;
-  }
   await refreshNativeNotificationPermission();
   await refreshNativeExactAlarmPermission();
 }

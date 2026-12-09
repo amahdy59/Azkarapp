@@ -4,12 +4,12 @@ import { t } from "../i18n";
 import { fillRoundedRect, strokeRoundedRect } from "./canvasBotanicals";
 import {
   drawShareCardBackdrop,
-  drawShareCardLowerLandscape,
   drawShareSectionDivider,
   loadShareCardArtwork,
   type ShareCardArtwork,
 } from "./shareCardArtwork";
 import { dataUrlToBlob } from "./zikrShareCard";
+import { drawSharePlaque, plaqueTextTop } from "./shareCardOrnaments";
 import {
   SHARE_ARABIC_FONT,
   SHARE_QURAN_FONT,
@@ -27,6 +27,7 @@ import {
   formatShareNumber,
   shareDisplayDigits,
   type ShareAppearance,
+  type ShareDesign,
   type ShareContentOptions,
   type ShareFormat,
   type ShareItem,
@@ -40,7 +41,18 @@ import {
   drawShareReference,
 } from "./shareCardBrand";
 import { SHARE_CONTINUATION_HEIGHT } from "./shareContinuation";
-import { SHARE_CARD, isolateShareReference, shareFooterBox, shareHeaderBox } from "./shareCardLayout";
+import { drawShareGlossaryRow } from "./shareGlossaryTable";
+import {
+  SHARE_CARD,
+  SHARE_PALETTES,
+  isolateShareReference,
+  shareFooterBox,
+  shareHeaderBox,
+  shareLandscapeHeight,
+  waitForShareFonts,
+} from "./shareCardLayout";
+
+export { SHARE_PALETTES };
 
 export const COLLECTION_STORY_WIDTH = 1080;
 export const COLLECTION_STORY_HEIGHT = 1920;
@@ -75,6 +87,7 @@ export interface CollectionStoryPageInput {
   ctaText?: string;
   brandName?: string;
   appearance?: ShareAppearance;
+  design?: ShareDesign;
   format?: ShareFormat;
   content?: ShareContentOptions;
   single?: boolean;
@@ -97,39 +110,6 @@ export interface GeneratedCollectionStoryCard {
   width: number;
   height: number;
 }
-export const SHARE_PALETTES = {
-  ivory: {
-    background: "#F7F3EA",
-    surface: "#FFFDF8",
-    text: "#24372F",
-    accent: "#835F26",
-    secondary: "#42534A",
-    border: "#D8CEBA",
-    pillSurface: "#EFE7D6",
-    divider: "#BCA57D",
-  },
-  emerald: {
-    background: "#102D2A",
-    surface: "#153834",
-    text: "#F8F4E9",
-    accent: "#E3C47E",
-    secondary: "#D4E1D7",
-    border: "#4B766B",
-    pillSurface: "#1B4640",
-    divider: "#77A18C",
-  },
-  midnight: {
-    background: "#0B182A",
-    surface: "#122338",
-    text: "#F8F4E9",
-    accent: "#E3C47E",
-    secondary: "#C8D3DF",
-    border: "#36506A",
-    pillSurface: "#162A44",
-    divider: "#759FA0",
-  },
-} as const;
-
 export function cleanBenefitText(rawText: string): string {
   return rawText.trim();
 }
@@ -169,19 +149,45 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
   const layout =
     input.layout ?? layoutSharePages(ctx, items, format, { ...input.content, qr: readingQr }, input.single)[0];
   if (!layout || (!input.layout && layout.totalPages > 1)) throw new RangeError("Items require separate cards.");
+  const totalHeight =
+    layout.fragments.reduce((sum, fragment) => sum + fragment.height, 0) +
+    (layout.fragments.length - 1) * SHARE_COMPACT.panelGap;
+  const footerBox = shareFooterBox(geometry.footer);
+  const landscapeHeight = shareLandscapeHeight(format);
+  const landscapeClearBottom = footerBox.y - 32 - landscapeHeight - 24;
+  const freeSpace = Math.max(0, geometry.bottom - geometry.top - totalHeight);
+  const landscapeReserve =
+    input.single && totalHeight <= landscapeClearBottom - geometry.top
+      ? Math.max(0, geometry.bottom - landscapeClearBottom)
+      : 0;
+  const usableRoom = Math.max(0, freeSpace - landscapeReserve);
+  const isSingleShortCard = Boolean(input.single && layout.totalPages === 1 && input.totalPages === 1);
+  const centeredOffset =
+    input.contentAlignment === "center"
+      ? usableRoom / 2
+      : isSingleShortCard && input.contentAlignment !== "start"
+        ? Math.round((usableRoom * 0.44) / 8) * 8
+        : !input.single && input.contentAlignment !== "start"
+          ? Math.min(24, freeSpace / 2)
+          : 0;
+  const contentTop = geometry.top + centeredOffset;
   drawShareCardBackdrop(ctx, {
     width: canvas.width,
     height: canvas.height,
     format,
     appearance,
+    design: input.design,
     palette,
     single: Boolean(input.single),
     topBoundary: geometry.top,
     footerTop: geometry.footer,
     artwork: input.artwork,
+    landscapeContentBottom: input.single ? Math.max(geometry.top, contentTop + totalHeight) : undefined,
+    hasPageNumber: input.totalPages > 1,
   });
   if (!input.single) strokeRoundedRect(ctx, 32, 32, canvas.width - 64, canvas.height - 64, 36, palette.border, 2);
-  drawShareBrand(ctx, shareHeaderBox(format).brandTop, palette.text);
+  const header = shareHeaderBox(format);
+  drawShareBrand(ctx, header.brandTop, palette.text, header.brandScale);
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
   ctx.direction = language === "ar" ? "rtl" : "ltr";
@@ -198,19 +204,7 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
   if (!input.single && input.content?.subtitle && input.collectionSubtitle)
     drawInkTop(ctx, shareDisplayDigits(input.collectionSubtitle, language), 540, geometry.titleY + titleSize + 12);
 
-  const totalHeight =
-    layout.fragments.reduce((sum, fragment) => sum + fragment.height, 0) +
-    (layout.fragments.length - 1) * SHARE_COMPACT.panelGap;
-  const freeSpace = Math.max(0, geometry.bottom - geometry.top - totalHeight);
-  const landscapeClearBottom = geometry.footer - 228 - 190 - 16;
-  const landscapeReserve =
-    format === "story" && input.single && totalHeight <= landscapeClearBottom - geometry.top
-      ? Math.max(0, geometry.bottom - landscapeClearBottom)
-      : 0;
-  const usableRoom = Math.max(0, freeSpace - landscapeReserve);
-  const centeredOffset =
-    input.contentAlignment === "center" ? usableRoom / 2 : input.single ? 0 : Math.min(24, freeSpace / 2);
-  let y = geometry.top + centeredOffset;
+  let y = contentTop;
   for (const fragment of layout.fragments) {
     const x = (canvas.width - geometry.width) / 2;
     if (!input.single) {
@@ -222,14 +216,21 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
       ctx.direction = fragment.heading.direction;
       ctx.textAlign = "center";
       ctx.fillStyle = palette.accent;
-      fragment.heading.lines.forEach((line, index) =>
-        drawInkTop(
-          ctx,
-          shareDisplayDigits(line.trim(), language),
-          540,
-          y + (input.single ? SHARE_PILL.top : SHARE_COMPACT.top) + index * fragment.heading!.lineHeight,
-        ),
-      );
+      fragment.heading.lines.forEach((line, index) => {
+        const display = shareDisplayDigits(line.trim(), language);
+        const top = y + (input.single ? SHARE_PILL.top : SHARE_COMPACT.top) + index * fragment.heading!.lineHeight;
+        let textTop = top;
+        if (input.single && fragment.heading!.lines.length === 1) {
+          ctx.fillStyle = drawSharePlaque(ctx, {
+            text: display,
+            top,
+            lineHeight: fragment.heading!.lineHeight,
+            appearance,
+          });
+          textTop = plaqueTextTop(ctx, display, top, fragment.heading!.lineHeight);
+        }
+        drawInkTop(ctx, display, 540, textTop);
+      });
     }
     const utilityY = y + (fragment.heading?.height ?? 0);
     const repetition = getShareItemRepetitionLabel(fragment.item, language);
@@ -250,6 +251,22 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
       );
     }
     let sectionY = utilityY + (input.single && !fragment.item.hideRepetition ? SHARE_PILL.textTop : SHARE_COMPACT.top);
+    if (fragment.attribution) {
+      ctx.font = `500 ${fragment.attribution.fontSize}px ${fragment.attribution.direction === "rtl" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
+      ctx.direction = fragment.attribution.direction;
+      ctx.textAlign = input.single ? "center" : fragment.attribution.direction === "rtl" ? "right" : "left";
+      ctx.fillStyle = palette.secondary;
+      const attributionX = input.single ? 540 : fragment.attribution.direction === "rtl" ? textRight : textLeft;
+      fragment.attribution.lines.forEach((line, index) =>
+        drawInkTop(
+          ctx,
+          shareDisplayDigits(line.trim(), language),
+          attributionX,
+          sectionY + index * fragment.attribution!.lineHeight,
+        ),
+      );
+      sectionY += fragment.attribution.height;
+    }
     const continuation = (key: "continuedBefore" | "continuedAfter") => {
       ctx.font = `500 30px ${SHARE_UI_FONT}`;
       ctx.fillStyle = palette.accent;
@@ -272,7 +289,7 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
       if (section.key === "source" && fragment.part < fragment.parts && !adjacentQuranSource)
         continuation("continuedAfter");
       if (sectionIndex > 0) sectionY += input.single ? SHARE_SECTION_GAP : SHARE_COMPACT.sectionGap;
-      if (sectionIndex > 0 && section.key !== "source") {
+      if (sectionIndex > 0 && section.key !== "source" && section.key !== "translation") {
         drawShareSectionDivider(ctx, {
           xLeft: textLeft,
           xRight: textRight,
@@ -283,28 +300,71 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
         });
       }
       ctx.direction = section.direction;
+      if (section.glossary) {
+        ctx.direction = "rtl";
+        ctx.textAlign = "right";
+        ctx.fillStyle = palette.accent;
+        ctx.font = `600 32px ${SHARE_ARABIC_FONT}`;
+        drawInkTop(ctx, t("ar", "shareStudio.wordMeanings"), textRight, sectionY);
+        ctx.font = `400 26px ${SHARE_ARABIC_FONT}`;
+        drawInkTop(ctx, t("ar", "shareStudio.wordMeaningsSource"), textRight, sectionY + 56);
+        sectionY += 100;
+        drawShareGlossaryRow(
+          ctx,
+          sectionY,
+          64,
+          appearance,
+          {
+            wordLines: [t("ar", "shareStudio.glossaryWord")],
+            meaningLines: [t("ar", "shareStudio.glossaryMeaning")],
+            fontSize: 28,
+            lineHeight: 44,
+            stripe: 0,
+          },
+          true,
+        );
+        sectionY += 64;
+        for (const [index, row] of section.glossary.entries()) {
+          drawShareGlossaryRow(
+            ctx,
+            sectionY,
+            row.height,
+            appearance,
+            row.cells,
+            false,
+            index === section.glossary.length - 1,
+          );
+          sectionY += row.height;
+        }
+        return;
+      }
       const singleLineSource = Boolean(input.single && section.key === "source" && section.lines.length === 1);
       const centered =
         singleLineSource ||
+        (section.key === "translation" && section.lines.length <= 2) ||
         (section.key === "arabic" &&
           Boolean(section.quranText) &&
           (input.single ? section.lines.length <= 6 : section.lines.length <= 2));
       ctx.textAlign = centered ? "center" : section.direction === "rtl" ? "right" : "left";
-      const inset = section.quranText ? 8 : 0;
+      const inset = section.quranText
+        ? 8
+        : section.key === "translation"
+          ? (SHARE_CARD.textWidth - SHARE_CARD.translationWidth) / 2
+          : 0;
       const textX = centered ? 540 : section.direction === "rtl" ? textRight - inset : textLeft + inset;
       if (section.key !== "arabic" && section.key !== "source") {
         const labelLanguage = section.key === "translation" ? "en" : language;
-        ctx.font = `600 32px ${labelLanguage === "ar" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
-        ctx.fillStyle = palette.accent;
+        ctx.font = `${section.key === "translation" ? "400 24" : "600 32"}px ${labelLanguage === "ar" ? SHARE_ARABIC_FONT : SHARE_UI_FONT}`;
+        ctx.fillStyle = section.key === "translation" ? palette.secondary : palette.accent;
         ctx.direction = labelLanguage === "ar" ? "rtl" : "ltr";
-        ctx.textAlign = labelLanguage === "ar" ? "right" : "left";
+        ctx.textAlign = centered ? "center" : labelLanguage === "ar" ? "right" : "left";
         drawInkTop(
           ctx,
           t(
             language,
             section.key === "translation" ? "shareStudio.englishTranslationHeading" : `shareStudio.${section.key}`,
           ),
-          labelLanguage === "ar" ? textRight : textLeft,
+          centered ? 540 : labelLanguage === "ar" ? textRight : textLeft + inset,
           sectionY,
         );
         ctx.direction = section.direction;
@@ -318,22 +378,14 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
           section.direction === "rtl"
             ? isolateShareReference(shareDisplayDigits(section.lines[0]!.trim(), "ar"))
             : shareDisplayDigits(section.lines[0]!.trim(), "en");
-        const textWidth = ctx.measureText(displayLine).width;
-        const ruleHalf = textWidth / 2 + 24;
-        const ruleY = sectionY + section.lineHeight * 0.48;
-        if (!adjacentQuranSource && 540 - ruleHalf - textLeft >= 24) {
-          ctx.save();
-          ctx.strokeStyle = palette.divider;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(Math.max(textLeft, 540 - ruleHalf - 90), ruleY);
-          ctx.lineTo(540 - ruleHalf, ruleY);
-          ctx.moveTo(540 + ruleHalf, ruleY);
-          ctx.lineTo(Math.min(textRight, 540 + ruleHalf + 90), ruleY);
-          ctx.stroke();
-          ctx.restore();
-        }
-        drawShareReference(ctx, displayLine, 540, sectionY);
+        ctx.fillStyle = drawSharePlaque(ctx, {
+          text: displayLine,
+          top: sectionY,
+          lineHeight: section.lineHeight,
+          appearance,
+          source: true,
+        });
+        drawShareReference(ctx, displayLine, 540, plaqueTextTop(ctx, displayLine, sectionY, section.lineHeight));
         sectionY += section.lineHeight;
       } else {
         for (const line of section.lines) {
@@ -383,18 +435,6 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
     }
     y += fragment.height + SHARE_COMPACT.panelGap;
   }
-  const contentBottom = Math.max(geometry.top, y - SHARE_COMPACT.panelGap);
-  if (input.single) {
-    drawShareCardLowerLandscape(ctx, {
-      width: canvas.width,
-      contentBottom,
-      footerTop: geometry.footer,
-      format,
-      appearance,
-      palette,
-      artwork: input.artwork,
-    });
-  }
   ctx.direction = language === "ar" ? "rtl" : "ltr";
   ctx.textAlign = "center";
   ctx.font = `600 30px ${SHARE_ARABIC_FONT}`;
@@ -410,20 +450,21 @@ export function renderCollectionStoryPage(input: CollectionStoryPageInput): HTML
       shareFooterBox(geometry.footer).y - 40,
     );
   const readingUrl = input.items.length === 1 && input.items[0]?.reminder ? input.items[0].readingUrl : input.url;
-  drawAppDownloadFooter(
-    ctx,
-    geometry.footer,
-    language,
-    palette.accent,
-    palette.pillSurface,
-    palette.border,
-    readingQr && readingUrl
-      ? {
-          url: readingUrl,
-          label: t(language, input.items[0]?.reminder ? "shareStudio.mushafQr" : "shareStudio.readingQr"),
-        }
-      : undefined,
-  );
+  if (input.pageNumber === input.totalPages)
+    drawAppDownloadFooter(
+      ctx,
+      geometry.footer,
+      language,
+      palette.accent,
+      palette.pillSurface,
+      palette.border,
+      readingQr && readingUrl
+        ? {
+            url: readingUrl,
+            label: t(language, input.items[0]?.reminder ? "shareStudio.mushafQr" : "shareStudio.readingQr"),
+          }
+        : undefined,
+    );
   return canvas;
 }
 
@@ -486,14 +527,15 @@ export async function generateAllCollectionStoryPages(
     targetPages?: number;
     signal?: AbortSignal;
     preparation?: ReturnType<typeof createCollectionSharePreparation>;
+    layouts?: ShareLayoutPage[];
     onPage?: (page: GeneratedCollectionStoryCard) => void;
   },
 ): Promise<GeneratedCollectionStoryCard[]> {
   const pages: GeneratedCollectionStoryCard[] = [];
   try {
     if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
-    if (typeof document !== "undefined" && document.fonts)
-      await Promise.all([
+    if (typeof document !== "undefined" && document.fonts) {
+      await waitForShareFonts([
         document.fonts.load(`500 52px ${SHARE_ARABIC_FONT}`, "اللَّهُمَّ"),
         document.fonts.load(`400 64px ${SHARE_QURAN_FONT}`, "قُلْ"),
         document.fonts.load(`400 36px ${SHARE_ARABIC_FONT}`, "المصدر"),
@@ -503,29 +545,36 @@ export async function generateAllCollectionStoryPages(
         document.fonts.load(`600 30px ${SHARE_UI_FONT}`, "wa-zaker.com"),
         document.fonts.ready,
       ]);
+    }
     if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
-    const items = await Promise.all(
-      options.allItems.map(async (item) => ({
-        ...item,
-        language: item.language ?? options.language ?? "ar",
-        benefit: item.benefit ?? item.benefitArabic,
-        title: item.title ?? item.surahNameArabic ?? (options.single ? options.collectionTitle : undefined),
-        quranRendering: item.quranText
-          ? await (options.preparation?.prepareGlyphs ?? prepareQuranGlyphs)(item.arabicText, item.canonicalKey)
-          : undefined,
-      })),
-    );
     const appearance = options.appearance ?? defaultShareAppearance(undefined, options.themeMode);
-    const artwork = options.artwork === undefined ? await loadShareCardArtwork(appearance) : options.artwork;
+    const [layouts, artwork] = await Promise.all([
+      options.layouts
+        ? Promise.resolve(options.layouts)
+        : Promise.all(
+            options.allItems.map(async (item) => ({
+              ...item,
+              language: item.language ?? options.language ?? "ar",
+              benefit: item.benefit ?? item.benefitArabic,
+              title: item.title ?? item.surahNameArabic ?? (options.single ? options.collectionTitle : undefined),
+              quranRendering: item.quranText
+                ? await (options.preparation?.prepareGlyphs ?? prepareQuranGlyphs)(item.arabicText, item.canonicalKey)
+                : undefined,
+            })),
+          ).then((items) => {
+            if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
+            const { ctx } = createCanvas();
+            return layoutSharePages(
+              ctx,
+              items,
+              options.format ?? "story",
+              { ...options.content, qr: options.qr || options.content?.qr },
+              options.single,
+            );
+          }),
+      options.artwork === undefined ? loadShareCardArtwork(appearance) : Promise.resolve(options.artwork),
+    ]);
     if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
-    const { ctx } = createCanvas();
-    const layouts = layoutSharePages(
-      ctx,
-      items,
-      options.format ?? "story",
-      { ...options.content, qr: options.qr || options.content?.qr },
-      options.single,
-    );
     for (const layout of layouts) {
       if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
       const page = await generateCollectionStoryPage({
@@ -555,8 +604,8 @@ export async function getCompatibleShareFormats(
   options: { signal?: AbortSignal; preparation?: ReturnType<typeof createCollectionSharePreparation> } = {},
 ): Promise<ShareFormat[]> {
   assertShareActive(options.signal);
-  if (document.fonts) {
-    await Promise.all([
+  if (typeof document !== "undefined" && document.fonts) {
+    await waitForShareFonts([
       document.fonts.load(`500 64px ${SHARE_ARABIC_FONT}`, "اللَّهُمَّ"),
       document.fonts.load(`400 64px ${SHARE_QURAN_FONT}`, "قُلْ"),
       document.fonts.load(`600 40px ${SHARE_ARABIC_FONT}`, "سورة"),

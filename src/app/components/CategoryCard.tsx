@@ -40,7 +40,7 @@ export function CategoryCard({
   const isComplete = completedCount >= totalCount && totalCount > 0;
   const isStarted = completedCount > 0;
 
-  const className = `surface-card-finish interactive-elem flex min-h-[82px] w-full items-center gap-[16px] rounded-3xl border border-border/40 bg-card p-[18px] text-start no-underline shadow-raised hover:border-primary/40 hover:shadow-overlay transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${index !== undefined ? "stagger-enter" : ""}`;
+  const className = `surface-card-finish card-hover-surface interactive-elem flex min-h-[82px] w-full items-center gap-[16px] rounded-3xl border border-border/40 bg-card p-[18px] text-start no-underline shadow-raised focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${index !== undefined ? "stagger-enter" : ""}`;
   const style = index !== undefined ? { animationDelay: `${Math.min(Math.max(0, index), 5) * 40}ms` } : undefined;
   const content = (
     <>

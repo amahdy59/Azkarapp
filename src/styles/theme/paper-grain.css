@@ -55,6 +55,7 @@ html[data-app-material-resolved="glass"] :is(.app-shell, [role="dialog"], [data-
     .home-prayer-tile,
     .home-prayer-interval,
     .home-prayer-location,
+    .home-qibla-control,
     .home-prayer-sticky[data-scrolled],
     .field-shell,
     .audio-player-surface,

@@ -1,3 +1,25 @@
+## Protected word-gloss arrival — 2026-12-08, local
+
+The Quran word-meaning popover keeps its paper fully opaque from the first entrance frame. Its existing 150ms anchored settle remains, while the explanation never reveals scripture beneath it during arrival. Exit remains inert and pointer-transparent. App and OS Reduce Motion keep the still alternative. See [the scoped review](agent/phases/SITE_MOTION_REVIEW_LOCAL_2026_12_08.md).
+
+## Tranquility motion, reduced-motion, and overlay unification — 2026-12-06, local
+
+Following the approved UX/UI, motion, and accessibility implementation plan:
+
+- **Critical functional and layout-reflow repairs**:
+  - `GrowthEventStatus` stays permanently readable (`leaf-status-in` ends at full opacity, bounding `palm-glow-pulse` to two cycles), decorative leaf/badge motion stays isolated to `aria-hidden` icons, and `zikr-step-exit` no longer hides outgoing dhikr copy at zero opacity.
+  - `QuranWordPopover` retains an inert, pointer-none exit frame via `useOverlayPresence` with `wordPopover.css` specificity over shared `[data-overlay-surface]` rules; `MushafThemeNotice` (via shared `useTransientThemeNotice`) and the `ReaderScreen` undo toast (safe-area and `--floating-audio-clearance` bounded) fade in and out before unmounting.
+  - Cold-opening the Mushaf bypasses the route snapshot while its page fits; jumping with `Home`/`End`, or selecting a destination from an index keeps `data-page-transition` unset. Only explicit adjacent turns (`Previous`/`Next`, `ArrowLeft`/`ArrowRight`, `PageUp`/`PageDown`, or committed swipe) apply `forward`/`backward` directional slides, with swipe helpers aligned to RTL Mushaf book direction while keeping physical UI arrows unchanged.
+  - `SplashScreen` no longer imposes a `1200 ms` artificial startup timer (`useAppRouting` hydrates directly to `home` or `language`), and `AzkarHeroBackground` fades images in cleanly on arrival.
+  - CSS layout transitions (`inline-size`, `width`, `height`, `padding`, `border-radius`) in `worship-stepper.css`, `learn.css`, `worship-curriculum.css`, and `ZikrComponents.css` were replaced with transform-based `.progress-fill-transform` fills and static layout reservations.
+- **Unified reduced-motion and overlay ownership**:
+  - `shouldReduceMotion` now treats app setting, `html.reduce-motion`, and OS `prefers-reduced-motion: reduce` uniformly (`useOverlayPresence`, `scrollBehavior`, `QiblaCompassDial`, `ProgressBar`, `FloatingAudioPlayer`, `AudioControlLock`, `SplashScreen`). `surfaces.css` grants OS `prefers-reduced-motion: reduce` the same button/link press opacity feedback parity as `.reduce-motion`, and `AzkarLibraryScreen.css` / `pill-controls.css` explicitly clamp reduced-motion duration to `0.01ms` while keeping `fade-in` arrival semantics intact.
+  - `[data-overlay-scrim]` and `[data-overlay-surface]` components now have one animation owner in `overlay-surfaces.css`; competing `tw-animate-css` enter/exit classes (`animate-in`, `zoom-in-95`, `slide-in-from-*`) were removed from `ResponsiveSheet`, `alert-dialog`, `dropdown-menu`, `select`, `drawer`, and `MushafNavigationModal`.
+  - Unused `WaveformBars` / `@keyframes waveform` and dead exceptions were removed; `scripts/check-motion-rules.mjs` (covered by `scripts/check-motion-rules.test.mjs`) now enforces `no-layout-transition`, `no-unreduced-animation`, TSX `transition-all`, and `no-direct-smooth-scroll`. `e2e/helpers/motion-audit.ts` narrows spinner detection away from blanket `[role="status"]` skipping.
+- **Microinteraction polish and preserved Material/View Transition boundaries**:
+  - Masbaha `CounterRing` synchronizes `.masbaha-ring-endpoint` with the `180 ms` stroke curve and fixes the `@media (prefers-reduced-motion: reduce)` selector typo; numerals use `tabular-nums lining-nums`, and standard counters update text in place without remounting `key={count}` on every tap.
+  - `.nav-active-cue` uses `nav-cue-settle` (`150 ms` subtle settle) rather than `favorite-pop` (reserved for saves); `QiblaCompassDial` alignment halo and `HomeLocationRow` locating cue use semantic tokens; `AudioControlLock` adds smooth rounded `100 ms` hold progress updates; Glass `view-transition-name: none` stays preserved so backdrop blur never loses native viewport capture (`glass-refinement.spec.ts`).
+
 ## Audio review follow-up — 2026-12-03
 
 The approved audio refinement adds no recurring clock, animated text geometry or ambient effect. Existing compact/expanded transitions and switch motion retain app/OS still alternatives. Active sleep information shows the actual deadline rather than a ticking recap. Optional high-visibility word cues change paint/underline only; existing exact-media-time sampling, hidden-document cancellation and immediate seek reconciliation remain. Cancelled navigation invalidates its request token, and Return recovery performs immediate minimal native scrolling without moving focus until the reader explicitly requests Return.
@@ -375,3 +397,12 @@ The new overview's intrinsic expanded height and compact-row height are measured
 ## Mushaf control feedback — local 2026-11-28
 
 Shared Mushaf controls use the existing fast duration and standard easing for local color, border and fill only. Hover, press and focus never move the hit target or scripture. Checked and disabled states update immediately. Both app and OS Reduce Motion remove these transitions; no recurring animation, blur interpolation or page-fitting animation is added.
+
+## Home Compact Qiblah & Full Qiblah Arcs — 2026-12-06
+
+- Home Qiblah activates compass sensing automatically on `< 900px` load when valid coordinates exist without initiating unrequested iOS permission dialogs or ambient animation loops; leaving Home or hiding the document cancels compass listeners, timers, and any confirmed state.
+- Compact and full needles rotate purely from smoothed compass data (`0ms` CSS rotation transitions) while preserving clockwise turns in RTL/LTR; the full-dial alignment halo uses a bounded opacity/scale transition disabled under `reduceMotion`, and the static north-up schematic renders motionless without false live indicators.
+
+## Compact prayer status — local 2026-12-07
+
+Prayer-specific status icons are static. The shared interval bar is accurate on first paint (`animateOnMount=false`) and its fill has no transition; updates reuse Home's minute clock without another timer, seconds animation or live announcement. Qiblah keeps its existing sensor stream, permission gesture and reliable-alignment dwell; a Home-owned IntersectionObserver pauses/clears guidance when the status leaves view. Responsive reflow is immediate. The explicit timetable disclosure retains its existing finite transition and independent app/OS Reduce Motion alternatives. No ambient motion or animated sacred text is added.

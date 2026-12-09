@@ -21,7 +21,115 @@ function context() {
   } as CanvasRenderingContext2D;
 }
 describe("complete ayah image cards", () => {
+  it.each(["story", "portrait", "square", "tall"] as const)(
+    "keeps the translator below every %s translation continuation",
+    (format) => {
+      const input: AyahCardInput = {
+        text: "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+        verseKey: "112:1",
+        title: "Al-Ikhlas",
+        format,
+        continuation: "Part",
+        translation: {
+          text: "Complete English wording. ".repeat(80),
+          label: "English Translation",
+          attribution: "Saheeh International",
+        },
+      };
+      const pages = layoutAyahCards(context(), input);
+      expect(pages.length).toBeGreaterThan(1);
+      const body = pages.flatMap((page) => page.rows.filter((row) => row.translation && !row.label));
+      expect(body.map((row) => row.text).join("")).toBe(input.translation!.text);
+      for (const page of pages) {
+        const last = page.rows.findLastIndex((row) => row.translation && !row.label);
+        if (last < 0) continue;
+        expect(page.rows[last + 1]).toMatchObject({ text: "Saheeh International", attribution: true });
+        expect(page.rows.filter((row) => row.attribution)).toHaveLength(1);
+        expect(page.rows.reduce((sum, row) => sum + row.height, 0)).toBeLessThan(page.height - 360);
+      }
+    },
+  );
   afterEach(() => vi.restoreAllMocks());
+  it("includes overhanging Quran ink when wrapping complete lines", () => {
+    const ctx = context();
+    ctx.measureText = (text) => {
+      const width = text.trim().length * 25;
+      return {
+        width,
+        actualBoundingBoxLeft: width / 2 + 30,
+        actualBoundingBoxRight: width / 2 + 10,
+        actualBoundingBoxAscent: 64,
+        actualBoundingBoxDescent: 20,
+      } as TextMetrics;
+    };
+    const text = "كلماتٌ كاملةٌ ".repeat(20);
+    const pages = layoutAyahCards(ctx, {
+      text,
+      title: "Ayah",
+      verseKey: "1:1",
+      format: "portrait",
+      continuation: "Part",
+    });
+    const rows = pages.flatMap((page) => page.rows);
+    expect(rows.map((row) => row.text).join("")).toBe(text);
+    for (const row of rows) {
+      const metrics = ctx.measureText(row.text);
+      expect(metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight).toBeLessThanOrEqual(872);
+    }
+  });
+  it.each(["story", "portrait", "square", "tall"] as const)(
+    "keeps the QR footer on the last %s continuation",
+    (format) => {
+      const fillText = vi.fn();
+      const fillRect = vi.fn();
+      const ctx = new Proxy(context(), {
+        get(target, key) {
+          if (key in target) return target[key as keyof CanvasRenderingContext2D];
+          if (key === "fillText") return fillText;
+          if (key === "fillRect") return fillRect;
+          if (key === "createLinearGradient") return () => ({ addColorStop: vi.fn() });
+          return vi.fn();
+        },
+      });
+      vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx);
+      for (const language of ["ar", "en"] as const) {
+        const input: AyahCardInput = {
+          text: "رَبِّ ٱلْعَٰلَمِينَ ۚ ".repeat(70),
+          verseKey: "1:2",
+          title: "Continuation test",
+          format,
+          language,
+          continuation: "Part",
+          translation: { text: "Complete English wording. ".repeat(60), label: "English" },
+        };
+        const pages = layoutAyahCards(ctx, input);
+        expect(pages.length).toBeGreaterThan(2);
+        const fills: string[] = [];
+        const ctxWithFills = new Proxy(ctx, {
+          set(target, prop, value) {
+            if (prop === "fillStyle") fills.push(String(value));
+            (target as unknown as Record<PropertyKey, unknown>)[prop] = value;
+            return true;
+          },
+        });
+        vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctxWithFills);
+        pages.forEach((page, index) => {
+          fillText.mockClear();
+          fillRect.mockClear();
+          fills.length = 0;
+          renderAyahCard(input, page, index, pages.length, null);
+          expect(fillText.mock.calls.some(([text]) => text === "wa-zaker.com")).toBe(index === pages.length - 1);
+          expect(
+            fillRect.mock.calls.filter(([, , width, height]) => width === height && width >= 100 && width < 205),
+          ).toHaveLength(index === pages.length - 1 ? 1 : 0);
+          if (page.rows.some((row) => row.font.includes(AYAH_MUSHAF_FONT))) {
+            // The ayah reference pill plaque (#FBF2DE on ivory) is drawn consistently even on continuations.
+            expect(fills).toContain("#FBF2DE");
+          }
+        });
+      }
+    },
+  );
   it("rejects an impossible header/reading combination so the studio can offer another shape", () => {
     const input: AyahCardInput = {
       text: "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
@@ -59,7 +167,7 @@ describe("complete ayah image cards", () => {
     const small = layoutAyahCards(context(), { ...input, textScale: 0.01 });
     expect(small[0]!.rows[0]!.font).toContain("48px");
     expect(small.flatMap((page) => page.rows).find((row) => row.direction === "ltr" && !row.label)!.font).toContain(
-      "48px",
+      "40px",
     );
   });
   it.each(["story", "portrait", "square", "tall"] as const)(
@@ -105,7 +213,7 @@ describe("complete ayah image cards", () => {
           ctx.font = row.font;
           expect(ctx.measureText(row.text.trim()).width).toBeLessThanOrEqual(936);
           if (row.font.includes(AYAH_MUSHAF_FONT)) expect(row.font).toContain("64px");
-          if (row.direction === "ltr" && !row.label) expect(row.font).toContain("48px");
+          if (row.direction === "ltr" && !row.label) expect(row.font).toContain("40px");
         }
       }
     },
@@ -211,7 +319,9 @@ describe("complete ayah image cards", () => {
     renderAyahCard(input, page, 0, 1);
     expect(fills[0]).toBe("#F7F3EA");
     expect(alignments["قُلْ هُوَ ٱللَّهُ أَحَدٌ"]).toBe("center:540");
-    expect(alignments["English"]).toBe("left:104");
-    expect(alignments["Say, He is Allah, the One."]).toBe("left:104");
+    expect(alignments["English"]).toBe("center:540");
+    for (const row of page.rows.filter((row) => row.translation && !row.label)) {
+      expect(alignments[row.text.trim()]).toBe("center:540");
+    }
   });
 });

@@ -2,7 +2,7 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ReferenceCard } from "../components/ReferenceCard";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { MasbahaDhikrSheet } from "../components/MasbahaDhikrSheet";
-import { MasbahaArtwork, MasbahaBeads, MasbahaRosette, MasbahaScenery } from "../components/MasbahaArtwork";
+import { MasbahaArtwork, MasbahaScenery } from "../components/MasbahaArtwork";
 import { IconButton } from "../components/LayoutShells";
 import "../components/masbaha.css";
 import "../components/masbaha-appearance.css";
@@ -541,9 +541,6 @@ export function CustomCounterScreen({
                 suppressTapRef.current = true;
               }}
             >
-              {!focusMode && (
-                <div className="masbaha-ornament">{activeAppearance !== "minimal" && <MasbahaRosette />}</div>
-              )}
               <div className="masbaha-dhikr" data-testid="custom-counter-content">
                 <div style={pressStyle} className="w-full">
                   <p
@@ -570,9 +567,9 @@ export function CustomCounterScreen({
               </div>
               <div className="masbaha-counter-area">
                 <div className="masbaha-counter-frame">
-                  {activeAppearance === "beads" && !focusMode && <MasbahaBeads />}
                   <ZikrCounterSurface
                     presentation="masbaha"
+                    masbahaProgress={activeAppearance === "beads" ? "beads" : "ring"}
                     count={count}
                     total={target}
                     complete={isTargetComplete}

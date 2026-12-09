@@ -37,7 +37,14 @@ export async function shareWithAndroid(options: {
   url?: string;
   files?: File[];
 }): Promise<void> {
-  const files = options.files ? await Promise.all(options.files.map(toNativeFile)) : undefined;
+  // Encode sequentially so multi-card exports do not peak memory holding every buffer at once.
+  let files: NativeShareFile[] | undefined;
+  if (options.files) {
+    files = [];
+    for (const file of options.files) {
+      files.push(await toNativeFile(file));
+    }
+  }
   await NativeSharing.share({ ...options, files });
 }
 

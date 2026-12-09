@@ -234,7 +234,7 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: var(--sharing-preview-height, clamp(160px, calc(100dvh - 480px), 440px));
+  max-height: var(--sharing-preview-height, clamp(150px, calc(100dvh - 530px), 340px));
   object-fit: contain;
 }
 .sharing-layout[data-inspect] .sharing-preview-image {
@@ -249,7 +249,7 @@
     gap: 0.5rem;
   }
   .sharing-layout:not([data-inspect]) .sharing-preview-image img {
-    max-height: var(--sharing-preview-height, clamp(180px, 30dvh, 300px));
+    max-height: var(--sharing-preview-height, clamp(140px, 28dvh, 270px));
   }
   .sharing-layout:not([data-inspect]) .sharing-preview > [role="group"] > div {
     margin-top: 0;
@@ -258,7 +258,7 @@
 /* The first generated image must not move Content controls during a click. */
 @container sharing (width < 44rem) {
   .sharing-preview[data-reserve-preview] {
-    --sharing-preview-height: clamp(160px, calc(100dvh - 480px), 440px);
+    --sharing-preview-height: clamp(150px, calc(100dvh - 530px), 340px);
   }
   .sharing-preview[data-reserve-preview] .sharing-preview-stage {
     min-block-size: calc(var(--sharing-preview-height) + max(44px, 2.75rem) + 0.5rem);
@@ -269,10 +269,10 @@
   }
   @media (max-width: 767px) {
     .sharing-preview[data-reserve-preview] {
-      --sharing-preview-height: clamp(180px, 30dvh, 300px);
+      --sharing-preview-height: clamp(140px, 28dvh, 270px);
     }
     .sharing-preview[data-reserve-preview] .sharing-preview-stage {
-      min-block-size: calc(var(--sharing-preview-height) + 52px);
+      min-block-size: calc(var(--sharing-preview-height) + 48px);
     }
   }
 }
@@ -348,6 +348,10 @@
     gap: 1.5rem;
     padding-block: 0.5rem;
   }
+  .sharing-collection[data-view="select"] .sharing-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "settings";
+  }
   .sharing-collection .sharing-settings {
     grid-area: settings;
     gap: 0.75rem;
@@ -362,7 +366,10 @@
     background: color-mix(in srgb, var(--muted) 35%, var(--card));
   }
   .sharing-collection .sharing-preview-image img {
-    max-height: min(44dvh, 380px, max(120px, calc(100cqh - 8.5rem)));
+    max-height: min(40dvh, 360px, max(120px, calc(100cqh - 9.5rem)));
+  }
+  .sharing-collection[data-curated] .sharing-preview-image img {
+    max-height: min(34dvh, 320px);
   }
   .sharing-collection .sharing-layout[data-inspect] .sharing-preview-image img {
     max-height: min(70dvh, 800px);
@@ -502,8 +509,8 @@
     grid-column: auto;
   }
 }
-/* Text enlargement needs reflow, never truncation or smaller labels. */
-@container sharing (max-width: 14em) {
+/* Enlarged text container recovery when em-based width narrows. */
+@container sharing (max-width: 18em) {
   .sharing-export-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -515,14 +522,26 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+  [data-testid="sharing-actions"] {
+    padding: 8px 10px;
+  }
+  [data-testid="sharing-actions"] .sharing-feedback {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    margin-top: 4px;
+  }
+  [data-testid="sharing-actions"] button {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
 }
 
 .sharing-export-actions button,
 .sharing-step-navigation button:not([data-variant="ghost"]),
 .sharing-final-actions button {
-  min-height: 48px;
+  min-height: 44px;
   border: 1px solid var(--border-control);
-  padding: 10px 12px;
+  padding: 8px 10px;
 }
 .sharing-export-actions button {
   flex-direction: row;
@@ -578,22 +597,27 @@
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
-.sharing-collection[data-curated] .sharing-settings > div:first-child {
-  display: none;
-}
 .sharing-collection[data-curated] .sharing-preview-image img {
-  --sharing-preview-height: clamp(160px, 40dvh, 440px);
+  --sharing-preview-height: clamp(140px, 27dvh, 270px);
 }
 .sharing-collection[data-curated] .sharing-export-actions {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.sharing-collection[data-curated] .sharing-export-actions > button:first-child {
-  grid-column: 1 / -1;
-  white-space: normal;
-}
 
 /* Prepared cards are a preview-and-export task. Keep the artwork primary and
    capability-dependent actions out of the resting layout. */
+.sharing-collection[data-view="select"] .sharing-preview {
+  display: none;
+}
+@container sharing (width < 44rem) {
+  .sharing-collection[data-view="customize"] .sharing-preview:not([data-inspect]) .sharing-preview-image img {
+    max-height: clamp(120px, 24dvh, 210px);
+  }
+  .sharing-collection[data-view="customize"] .sharing-preview[data-reserve-preview] .sharing-preview-stage {
+    min-block-size: auto;
+  }
+}
+
 .sharing-collection[data-curated] .sharing-dialog-header {
   padding-block: 12px;
 }
@@ -603,7 +627,7 @@
 .sharing-collection[data-curated] .sharing-source-tabs {
   background: var(--muted);
   border-color: transparent;
-  margin-block: 12px 4px;
+  margin-block: 6px 2px;
   padding: 3px;
 }
 .sharing-collection[data-curated] .sharing-source-tabs .sharing-choice {
@@ -632,24 +656,33 @@
   box-shadow: none;
 }
 .sharing-collection[data-curated] .sharing-preview-image img {
-  --sharing-preview-height: clamp(160px, 44dvh, 440px);
+  --sharing-preview-height: clamp(140px, 27dvh, 270px);
 }
 .sharing-collection[data-curated] .sharing-card-navigation {
   gap: 1rem;
+  margin-top: 4px;
 }
 .sharing-collection[data-curated] [data-testid="sharing-actions"] {
   padding: 12px 16px 16px;
 }
 .sharing-collection[data-curated] .sharing-export-actions {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: none;
 }
-.sharing-collection[data-curated] .sharing-export-actions [data-sharing-download] {
-  order: 0;
+.sharing-collection[data-curated] .sharing-export-actions:not(:has(> [data-unavailable="true"])) > button:last-child {
+  grid-column: 1 / -1;
 }
 .sharing-collection[data-curated] .sharing-export-actions [data-unavailable="true"] {
   display: none;
+}
+@container sharing (min-width: 30em) {
+  .sharing-collection[data-curated] .sharing-export-actions:not(:has(> [data-unavailable="true"])) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sharing-collection[data-curated] .sharing-export-actions:not(:has(> [data-unavailable="true"])) > button:last-child {
+    grid-column: auto;
+  }
 }
 
 .sharing-choice input[type="radio"] {

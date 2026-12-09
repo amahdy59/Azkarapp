@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-07",
+  "publication": "Local only; no commit, push or deployment",
+  "logs": "output/playwright/reader-options-implementation-2026-12-07",
+  "units": {
+    "theme_final_units": 41,
+    "files": 6,
+    "result": "pass"
+  },
+  "typecheck": "pass (exit 0), theme-release-types.log",
+  "browser_types": "pass (exit 0), theme-release-browser-types.log",
+  "lint": "pass, theme-final-lint.log (scoped final) and earlier global theme-lint.log",
+  "browser": {
+    "stable_height_earlier": {
+      "run": "40200-4d341cd6",
+      "passed": 24
+    },
+    "header_and_toolbar_modes": {
+      "run": "22932-c5de5cab",
+      "passed": 4
+    },
+    "theme_matrix": {
+      "run": "13280-42d29ba3",
+      "passed": 21,
+      "failed": 0,
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "checks": [
+        "normal/selected text contrast >=4.5",
+        "tooltip palette and opacity",
+        "single tooltip for each focused action",
+        "axe on rail",
+        "stable height across View/Appearance/Help"
+      ]
+    },
+    "native_forced_colors": {
+      "first_checkpoint": {
+        "run": "50536-2511bc14",
+        "passed": 1,
+        "failed": 2,
+        "reason": "Native Highlight selected-label contrast below 4.5 in Firefox/WebKit"
+      },
+      "correction": "Use Canvas/CanvasText for native text pairs; keep filled bookmark/dot cues",
+      "final": {
+        "run": "61600-319a1bfa",
+        "passed": 3,
+        "failed": 0
+      }
+    }
+  },
+  "whole_checkout": {
+    "command": "pnpm check",
+    "result": "failed earlier changing snapshot",
+    "passed_units": 4050,
+    "failed_units": 63,
+    "stages_failed": ["typecheck", "unit tests", "format", "bundle budget"],
+    "note": "Focused fixes and independent concurrent changes followed; no exact-snapshot full-check green claimed."
+  },
+  "limits": [
+    "Human screen-reader and physical-device acceptance outstanding",
+    "Superseded diagnostic failures retained in logs",
+    "Resource content/state/source owners preserved; owner approved header-only follow-up"
+  ],
+  "format": "pass, phase file inventory via theme-format-final.log"
+}

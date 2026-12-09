@@ -1,6 +1,5 @@
-import type { Ref } from "react";
-import { ArrowPrevious, SlidersHorizontal } from "./icons";
-import { LearningContentsToggle } from "./LearningContentsToggle";
+import { ArrowPrevious, Bookmark, BookmarkCheck, SlidersHorizontal } from "./icons";
+import { ReadingHeaderSurface } from "./ReadingHeaderSurface";
 import { Button } from "./ui/button";
 import { learningT } from "../i18n/learning";
 import type { AppLanguage } from "../types";
@@ -11,45 +10,58 @@ export function LearningReaderHeader({
   bookLanguage,
   title,
   ready,
-  wide,
-  contentsRef,
+  bookmarked,
+  chromeCollapsed,
   onBack,
-  onContents,
+  onBookmark,
   onOptions,
 }: {
   language: AppLanguage;
   bookLanguage: LearningLanguage;
   title: string;
   ready: boolean;
-  wide: boolean;
-  contentsRef: Ref<HTMLButtonElement>;
+  bookmarked: boolean;
+  chromeCollapsed?: boolean;
   onBack: () => void;
-  onContents: (opener: HTMLButtonElement) => void;
+  onBookmark: () => void;
   onOptions: (opener: HTMLButtonElement) => void;
 }) {
   return (
-    <header className="learn-reader-header" data-wide={wide || undefined}>
-      <Button variant="ghost" size="icon" onClick={onBack} aria-label={learningT(language, "back")}>
-        <ArrowPrevious aria-hidden="true" />
-      </Button>
-      <div className="learn-reader-title">
-        <h1 lang={bookLanguage} dir={bookLanguage === "ar" ? "rtl" : "ltr"}>
-          {title}
-        </h1>
-      </div>
-      {!wide && (
-        <LearningContentsToggle language={language} ready={ready} buttonRef={contentsRef} onToggle={onContents} />
-      )}
-      <Button
-        variant="outline"
-        className="learn-toolbar-action learn-compact-action"
-        onClick={(event) => onOptions(event.currentTarget)}
-        aria-haspopup="dialog"
-        aria-label={learningT(language, "options")}
-      >
-        <SlidersHorizontal aria-hidden="true" />
-        <span className="learn-action-label">{learningT(language, "options")}</span>
-      </Button>
-    </header>
+    <ReadingHeaderSurface className="learn-reader-chrome-surface">
+      <header className="learn-reader-header" data-chrome-collapsed={chromeCollapsed || undefined}>
+        <Button variant="ghost" size="icon" onClick={onBack} aria-label={learningT(language, "back")}>
+          <ArrowPrevious aria-hidden="true" />
+        </Button>
+        <div className="learn-reader-title">
+          <h1 lang={bookLanguage} dir={bookLanguage === "ar" ? "rtl" : "ltr"} title={title}>
+            {title}
+          </h1>
+        </div>
+        <div className="learn-reader-header-tools">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="learn-bookmark-button"
+            disabled={!ready}
+            aria-label={learningT(language, bookmarked ? "removeBookmark" : "bookmark")}
+            title={learningT(language, bookmarked ? "removeBookmark" : "bookmark")}
+            aria-pressed={bookmarked}
+            onClick={onBookmark}
+          >
+            {bookmarked ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="learn-toolbar-action learn-compact-action"
+            onClick={(event) => onOptions(event.currentTarget)}
+            aria-haspopup="dialog"
+            aria-label={learningT(language, "options")}
+          >
+            <SlidersHorizontal aria-hidden="true" />
+          </Button>
+        </div>
+      </header>
+    </ReadingHeaderSurface>
   );
 }

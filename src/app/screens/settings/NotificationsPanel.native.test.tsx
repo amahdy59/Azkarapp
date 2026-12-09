@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_APP_STATE } from "../../state";
+import { REMINDERS_OFF } from "../../test/reminderFixtures";
 import { t } from "../../i18n";
 import { NotificationsPanel } from "./NotificationsPanel";
 
@@ -24,18 +24,26 @@ beforeEach(() => {
 });
 
 describe("Android notification settings", () => {
+  it("keeps spoken prayer audio opt-in and saves the explicit selection", () => {
+    const onRemindersChange = vi.fn();
+    render(
+      <NotificationsPanel
+        language="en"
+        reminders={REMINDERS_OFF}
+        onRemindersChange={onRemindersChange}
+        onBack={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Customize" }));
+    expect(screen.getByRole("radio", { name: t("en", "notifications.prayerAudioSilent") })).toBeChecked();
+    fireEvent.click(screen.getByRole("radio", { name: t("en", "notifications.prayerAudioSpoken") }));
+    expect(onRemindersChange).toHaveBeenCalledWith(expect.objectContaining({ audio: "spoken" }));
+  });
   it("reads the pending queue, flags exact alarm access and routes recovery through the owner", async () => {
     native.checkPermissions.mockResolvedValue({ display: "granted" });
     native.getPending.mockResolvedValue({ notifications: [{ id: 9999 }, { id: 10001 }, { id: 10002 }] });
     native.checkExactNotificationSetting.mockResolvedValue({ exact_alarm: "denied" });
-    render(
-      <NotificationsPanel
-        language="en"
-        reminders={DEFAULT_APP_STATE.settings.reminders}
-        onRemindersChange={vi.fn()}
-        onBack={vi.fn()}
-      />,
-    );
+    render(<NotificationsPanel language="en" reminders={REMINDERS_OFF} onRemindersChange={vi.fn()} onBack={vi.fn()} />);
     await screen.findByText(t("en", "notifications.androidNeedsReview"));
     const details = screen.getByTestId("notification-permission-details") as HTMLDetailsElement;
     expect(details.open).toBe(false);
@@ -61,7 +69,7 @@ describe("Android notification settings", () => {
       render(
         <NotificationsPanel
           language={language}
-          reminders={DEFAULT_APP_STATE.settings.reminders}
+          reminders={REMINDERS_OFF}
           onRemindersChange={vi.fn()}
           onBack={vi.fn()}
         />,
@@ -80,7 +88,7 @@ describe("Android notification settings", () => {
       render(
         <NotificationsPanel
           language={language}
-          reminders={DEFAULT_APP_STATE.settings.reminders}
+          reminders={REMINDERS_OFF}
           onRemindersChange={onRemindersChange}
           onBack={vi.fn()}
         />,

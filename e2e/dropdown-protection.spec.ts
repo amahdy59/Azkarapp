@@ -96,10 +96,6 @@ for (const fallback of [
     }
     await page.goto("/#/quran-wird");
     await page.getByRole("button", { name: t("en", "mushaf.editPlan"), exact: true }).click();
-    const plan = page.getByRole("combobox", { name: t("en", "mushaf.readingPlanLabel"), exact: true });
-    await plan.click();
-    await expectProtectedPopup(page.locator('[data-slot="select-content"]'), 320, 700);
-    await page.keyboard.press("Escape");
     await chooseWirdOption(page, "en", "plan", "repeating");
     const trigger = page.getByRole("combobox", { name: /^Select Juz/ });
     await trigger.click();
@@ -132,15 +128,6 @@ for (const language of ["ar", "en"] as const) {
         );
         await page.goto("/#/quran-wird");
         await page.getByRole("button", { name: t(language, "mushaf.editPlan"), exact: true }).click();
-        const plan = page.getByRole("combobox", { name: t(language, "mushaf.readingPlanLabel"), exact: true });
-        await plan.click();
-        const initialViewport = page.viewportSize()!;
-        await expectProtectedPopup(
-          page.locator('[data-slot="select-content"]'),
-          initialViewport.width,
-          initialViewport.height,
-        );
-        await page.keyboard.press("Escape");
         await chooseWirdOption(page, language, "plan", "repeating");
         const trigger = page.getByRole("combobox", { name: new RegExp(`^${t(language, "mushaf.selectJuz")}`) });
         const popup = page.locator('[data-slot="combobox-content"]');
@@ -185,7 +172,7 @@ for (const language of ["ar", "en"] as const) {
         await trigger.click();
         await popup.getByRole("textbox").press("Tab");
         await expect(popup).toHaveCount(0);
-        await expect(page.getByRole("button", { name: t(language, "mushaf.cancelPlan"), exact: true })).toBeFocused();
+        await expect(trigger).toBeFocused();
       });
     }
   }

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -181,6 +182,21 @@ describe("KhatmahReaderScreen navigation", () => {
     expect(setKhatmahPage).toHaveBeenLastCalledWith(41);
   });
 
+  it("keeps Space on the focused page button when recitation is available", async () => {
+    const user = userEvent.setup();
+    const toggleAudio = vi.fn();
+    const { setKhatmahPage } = renderReader({
+      language: "en",
+      direction: "ltr",
+      baqarahAudio: { available: true, status: "idle", onToggle: toggleAudio },
+    });
+    await screen.findByRole("article", { name: "Page 42" });
+    screen.getByTestId("mushaf-rail-next").focus();
+    await user.keyboard(" ");
+    expect(setKhatmahPage).toHaveBeenLastCalledWith(43);
+    expect(toggleAudio).not.toHaveBeenCalled();
+  });
+
   it("keeps the physical page-turn contract invariant in an English UI", async () => {
     const user = userEvent.setup();
     const { setKhatmahPage } = renderReader({ language: "en", direction: "ltr" });
@@ -228,6 +244,49 @@ describe("KhatmahReaderScreen navigation", () => {
 });
 
 describe("KhatmahReaderScreen wird progress", () => {
+  it("summarizes a long daily record without printing every page", async () => {
+    const user = userEvent.setup();
+    const today = getProgressDayKey(new Date(), 4);
+    renderReader({
+      language: "en",
+      direction: "ltr",
+      quranWirdPlan: { kind: "daily", dailyPages: 24 },
+      wirdHistory: { [today]: Array.from({ length: 62 }, (_, index) => index + 1) },
+      onPlanChange: vi.fn(),
+      onRecordPages: vi.fn(),
+    });
+    await user.click(await screen.findByRole("button", { name: /View reading plan/ }));
+    const dialog = screen.getByRole("dialog", { name: "Reading progress" });
+    expect(within(dialog).getByRole("progressbar", { name: "Today", exact: true })).toHaveAttribute(
+      "aria-valuetext",
+      "62 of 24 pages",
+    );
+    expect(within(dialog).queryByText(/Pages recorded today:/)).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("spinbutton", { name: /Page number/, hidden: true })).not.toBeVisible();
+    await user.click(within(dialog).getByText("Add a page read today"));
+    expect(within(dialog).getByRole("spinbutton", { name: /Page number/ })).toBeInTheDocument();
+  });
+
+  it("keeps plan editing available in free reading without recording controls", async () => {
+    const user = userEvent.setup();
+    setViewport(390, 844);
+    renderReader({
+      language: "en",
+      direction: "ltr",
+      quranWirdPlan: { kind: "free", dailyPages: 0 },
+      onPlanChange: vi.fn(),
+      onRecordPages: vi.fn(),
+    });
+    await screen.findByRole("article", { name: "Page 42" });
+    await user.click(screen.getByTestId("mushaf-more-actions"));
+    await user.click(screen.getByRole("button", { name: "Reading plan", exact: true }));
+    const dialog = screen.getByRole("dialog", { name: "Reading progress" });
+    expect(within(dialog).getByText("Free reading is on")).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Edit plan" }));
+    expect(within(dialog).getByRole("radio", { name: "Read freely" })).toBeChecked();
+    expect(within(dialog).queryByText("Add a page read today")).not.toBeInTheDocument();
+  });
+
   it("records the complete forward page event against the supplied devotional day", async () => {
     const user = userEvent.setup();
     const onRecordPages = vi.fn();
@@ -260,6 +319,68 @@ describe("KhatmahReaderScreen wird progress", () => {
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
 
+  it.each(["ar", "en"] as const)("opens the reading plan dialog and its editor in %s", async (language) => {
+    const user = userEvent.setup();
+    const onOpenReadingPlan = vi.fn();
+    renderReader({
+      language,
+      direction: language === "ar" ? "rtl" : "ltr",
+      quranWirdPlan: { kind: "daily", dailyPages: 4 },
+      onOpenReadingPlan,
+    });
+    const trigger = await screen.findByRole("button", {
+      name: language === "ar" ? /عرض خطة القراءة/ : /View reading plan/,
+    });
+    await user.click(trigger);
+    const dialog = await screen.findByRole("dialog", {
+      name: language === "ar" ? "تقدّم القراءة" : "Reading progress",
+    });
+    expect(within(dialog).getByText(language === "ar" ? /المتبقي اليوم/ : /pages left today/)).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole("button", { name: language === "ar" ? "عرض الخطة أو تعديلها" : "View or adjust plan" }),
+    );
+    expect(onOpenReadingPlan).toHaveBeenCalledOnce();
+  });
+
+  it("adds a specific page from the progress dialog without changing position", async () => {
+    const user = userEvent.setup();
+    const onRecordPages = vi.fn();
+    const today = getProgressDayKey(new Date(), 4);
+    const { setKhatmahPage } = renderReader({
+      language: "en",
+      direction: "ltr",
+      quranWirdPlan: { kind: "daily", dailyPages: 4 },
+      wirdHistory: { [today]: [41] },
+      onRecordPages,
+    });
+    await user.click(await screen.findByRole("button", { name: /View reading plan/ }));
+    const dialog = screen.getByRole("dialog", { name: "Reading progress" });
+    await user.click(within(dialog).getByText("Add a page read today"));
+    await user.type(within(dialog).getByRole("spinbutton", { name: /Page number/ }), "43");
+    await user.click(within(dialog).getByRole("button", { name: "Add page" }));
+    expect(onRecordPages).toHaveBeenCalledWith(today, [43], 4);
+    expect(setKhatmahPage).not.toHaveBeenCalled();
+  });
+
+  it("edits the reading plan inside the progress dialog", async () => {
+    const user = userEvent.setup();
+    const onPlanChange = vi.fn();
+    renderReader({
+      language: "en",
+      direction: "ltr",
+      quranWirdPlan: { kind: "daily", dailyPages: 4 },
+      onPlanChange,
+    });
+    await user.click(await screen.findByRole("button", { name: /View reading plan/ }));
+    const dialog = screen.getByRole("dialog", { name: "Reading progress" });
+    await user.click(within(dialog).getByRole("button", { name: "Edit plan" }));
+    expect(within(dialog).getByRole("radiogroup", { name: "Reading plan" })).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Increase" }));
+    await user.click(within(dialog).getByRole("button", { name: "Increase" }));
+    await user.click(within(dialog).getByRole("button", { name: "Save plan" }));
+    expect(onPlanChange).toHaveBeenCalledWith(expect.objectContaining({ kind: "daily", dailyPages: 6 }));
+  });
+
   it("shows progress against the goal chosen on the overview", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2026, 7, 10, 12));
@@ -267,7 +388,8 @@ describe("KhatmahReaderScreen wird progress", () => {
     renderReader({ quranWirdPlan: { kind: "daily", dailyPages: 4 }, wirdHistory: { [today]: [41, 42] } });
     await screen.findByRole("article", { name: "صفحة ٤٢" });
 
-    const progress = screen.getByRole("progressbar", { name: /أكملت ٢ من ٤/ });
+    const progress = screen.getByRole("progressbar", { name: "قراءة اليوم", exact: true });
+    expect(progress).toHaveAttribute("aria-valuetext", "٢ من ٤ صفحات");
     expect(progress).toHaveAttribute("aria-valuenow", "2");
     expect(progress).toHaveAttribute("aria-valuemax", "4");
   });
@@ -439,8 +561,10 @@ describe("KhatmahReaderScreen responsive chrome contract", () => {
         expect(screen.getByTestId("mushaf-rail-back")).toBeInTheDocument();
         expect(screen.getByTestId("mushaf-rail-page-bookmark")).toBeInTheDocument();
         expect(screen.getByTestId("mushaf-difficult-words-switch")).toBeInTheDocument();
-        expect(screen.getByTestId("mushaf-focus-toggle")).toBeInTheDocument();
-        expect(screen.getByTestId("mushaf-rail-more")).toBeInTheDocument();
+        expect(screen.queryByTestId("mushaf-focus-toggle")).not.toBeInTheDocument();
+        expect(screen.queryByTestId("mushaf-rail-more")).not.toBeInTheDocument();
+        expect(screen.getByTestId("mushaf-settings-trigger")).toBeInTheDocument();
+        expect(screen.getByTestId("mushaf-study-trigger")).toBeInTheDocument();
       } else {
         expect(screen.queryByTestId("mushaf-tool-rail")).not.toBeInTheDocument();
         expect(screen.getByTestId("mushaf-top-left-back")).toBeInTheDocument();
@@ -470,7 +594,6 @@ describe("KhatmahReaderScreen settings menu", () => {
     await screen.findByRole("article", { name: "Page 42" });
     expect(screen.getByRole("switch", { name: "Add to page bookmarks" })).toBeInTheDocument();
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await user.click(await screen.findByTestId("mushaf-quick-settings"));
     // Scoped to the sheet: the quick menu that opened it names some of the same
     // actions, and Vaul keeps its drawer mounted through the close animation.
     const sheet = within(await screen.findByTestId("mushaf-settings-sheet"));
@@ -503,7 +626,7 @@ describe("KhatmahReaderScreen quick menu", () => {
     await user.click(screen.getByRole("button", { name: "Close" }));
 
     await user.click(screen.getByTestId("mushaf-furniture-page-btn"));
-    expect(await screen.findByRole("tab", { name: "Page", selected: true })).toBeInTheDocument();
+    expect(await screen.findByRole("tab", { name: "Go to", selected: true })).toBeInTheDocument();
   });
 
   it("renders a sleek textless progress bar at the top edge representing the active wird plan", async () => {
@@ -516,7 +639,7 @@ describe("KhatmahReaderScreen quick menu", () => {
     });
     await screen.findByRole("article", { name: "Page 42" });
 
-    const progressBar = screen.getByTestId("mushaf-wird-progress");
+    const progressBar = screen.getByRole("progressbar", { name: "Today's reading", exact: true });
     expect(progressBar).toBeInTheDocument();
     expect(progressBar.textContent?.trim()).toBe("");
     expect(progressBar).toHaveAttribute("aria-valuenow", "1");
@@ -530,13 +653,13 @@ describe("KhatmahReaderScreen quick menu", () => {
     await screen.findByRole("article", { name: "Page 42" });
 
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await screen.findByTestId("mushaf-quick-menu");
+    await screen.findByTestId("mushaf-settings-sheet");
     expect(screen.queryByTestId("mushaf-quick-index")).not.toBeInTheDocument();
     expect(screen.queryByTestId("mushaf-quick-page-bookmark")).not.toBeInTheDocument();
     expect(screen.queryByTestId("mushaf-quick-word-meanings")).not.toBeInTheDocument();
     expect(screen.queryByTestId("mushaf-quick-focus")).not.toBeInTheDocument();
-    expect(screen.getByTestId("mushaf-quick-bookmarks")).toBeInTheDocument();
-    expect(screen.getByTestId("mushaf-quick-settings")).toBeInTheDocument();
+    expect(screen.getByTestId("mushaf-options-bookmarks")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Appearance" })).toBeInTheDocument();
   });
 
   it("opens the index straight onto bookmarks when that is what was asked for", async () => {
@@ -546,7 +669,7 @@ describe("KhatmahReaderScreen quick menu", () => {
     await screen.findByRole("article", { name: "Page 42" });
 
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await user.click(await screen.findByTestId("mushaf-quick-bookmarks"));
+    await user.click(await screen.findByTestId("mushaf-options-bookmarks"));
     expect(await screen.findByRole("tab", { name: /Bookmarks/, selected: true })).toBeInTheDocument();
   });
 });
@@ -575,16 +698,16 @@ describe("KhatmahReaderScreen landscape phone", () => {
 describe("KhatmahReaderScreen settings presentation", () => {
   afterEach(() => setViewport(1024, 768));
 
-  it("keeps the reading settings in the same sheet on wide screens", async () => {
+  it("anchors combined options beside the toolbar on wide screens", async () => {
     const user = userEvent.setup();
     setViewport(1440, 900);
     renderReader({ language: "en", direction: "ltr", setMushafLayout: vi.fn() });
     await screen.findByRole("article", { name: "Page 42" });
 
-    await user.click(screen.getByTestId("mushaf-rail-more"));
-    await user.click(await screen.findByTestId("mushaf-quick-settings"));
+    await user.click(screen.getByTestId("mushaf-settings-trigger"));
     const sheet = await screen.findByTestId("mushaf-settings-sheet");
-    expect(sheet).toHaveAttribute("data-side", "right");
+    expect(sheet).toHaveAttribute("data-dropdown-surface", "");
+    expect(sheet).toHaveAttribute("data-side", "left");
     expect(screen.getByTestId("mushaf-layout-option-spread")).toBeInTheDocument();
   });
 
@@ -595,7 +718,6 @@ describe("KhatmahReaderScreen settings presentation", () => {
     await screen.findByRole("article", { name: "Page 42" });
 
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await user.click(await screen.findByTestId("mushaf-quick-settings"));
     const sheet = await screen.findByTestId("mushaf-settings-sheet");
     expect(sheet).not.toHaveAttribute("data-side");
   });
@@ -604,23 +726,24 @@ describe("KhatmahReaderScreen settings presentation", () => {
 describe("KhatmahReaderScreen magnification and sizing", () => {
   afterEach(() => setViewport(1024, 768));
 
-  it("omits the redundant 3-option text size control in favor of direct page magnification", async () => {
+  it("omits settings size controls and keeps dedicated reading enlargement", async () => {
     const user = userEvent.setup();
     setViewport(390, 844);
     renderReader({ language: "en", direction: "ltr", setMushafTextScale: vi.fn() });
     await screen.findByRole("article", { name: "Page 42" });
 
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await user.click(await screen.findByTestId("mushaf-quick-settings"));
     const sheet = within(await screen.findByTestId("mushaf-settings-sheet"));
 
     expect(sheet.queryByTestId("mushaf-text-size-group")).not.toBeInTheDocument();
-    await user.click(sheet.getByText("Advanced display"));
-    const zoom = sheet.getByRole("slider", { name: "Original page magnification" });
-    fireEvent.change(zoom, { target: { value: "200" } });
-    expect(document.querySelector(".mushaf-paper")).toHaveAttribute("data-magnified", "true");
-    expect(document.querySelector(".mushaf-spread")).not.toBeInTheDocument();
-    await user.click(sheet.getByRole("button", { name: "Fit page" }));
+    await user.click(sheet.getByRole("tab", { name: "Appearance" }));
+    expect(sheet.queryByRole("slider")).not.toBeInTheDocument();
+    expect(sheet.getByText(/For larger reading text/)).toBeInTheDocument();
+    await user.click(sheet.getByRole("button", { name: "Close" }));
+    fireEvent.click(document.querySelector(".quran-zoom-trigger")!);
+    expect(screen.getByTestId("quran-zoom-header")).toBeInTheDocument();
+    expect(document.querySelector(".mushaf-paper")).toHaveAttribute("data-magnified", "false");
+    fireEvent.click(screen.getByRole("button", { name: "Page view" }));
     expect(document.querySelector(".mushaf-paper")).toHaveAttribute("data-magnified", "false");
   });
 
@@ -631,12 +754,12 @@ describe("KhatmahReaderScreen magnification and sizing", () => {
     await screen.findByRole("article", { name: "Page 42" });
 
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await user.click(await screen.findByTestId("mushaf-quick-settings"));
     const sheet = within(await screen.findByTestId("mushaf-settings-sheet"));
 
     expect(sheet.queryByTestId("mushaf-text-size-group")).not.toBeInTheDocument();
-    await user.click(sheet.getByText("Advanced display"));
-    expect(sheet.getByRole("slider", { name: "Original page magnification" })).toBeInTheDocument();
+    await user.click(sheet.getByRole("tab", { name: "Appearance" }));
+    expect(sheet.queryByRole("slider")).not.toBeInTheDocument();
+    expect(sheet.queryByTestId("mushaf-advanced-display")).not.toBeInTheDocument();
   });
 });
 
@@ -697,7 +820,7 @@ describe("KhatmahReaderScreen wird completion notice", () => {
     expect(screen.getByTestId("mushaf-top-left-back")).toBeInTheDocument();
   });
 
-  it("toggles tools once per centre tap and reverses colours without changing focus mode", async () => {
+  it("keeps tools visible on repeated centre taps and preserves reversible colour gestures", async () => {
     setViewport(390, 844);
     const setMushafTheme = vi.fn();
     renderReader({ mushafTheme: "light", appTheme: "light", setMushafTheme });
@@ -716,8 +839,8 @@ describe("KhatmahReaderScreen wird completion notice", () => {
       fireEvent.pointerUp(paper, { pointerId: 71, button: 0, clientX: 195, clientY: 350 });
     };
     tap();
-    expect(screen.getByTestId("mushaf-focus-exit")).toBeInTheDocument();
-    expect(screen.queryByTestId("mushaf-top-left-back")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("mushaf-focus-exit")).not.toBeInTheDocument();
+    expect(screen.getByTestId("mushaf-top-left-back")).toBeInTheDocument();
     tap();
     expect(screen.getByTestId("mushaf-top-left-back")).toBeInTheDocument();
     for (const [id, from, to] of [
@@ -764,7 +887,7 @@ describe("KhatmahReaderScreen wird completion notice", () => {
 
     // Open more menu
     await user.click(screen.getByTestId("mushaf-more-actions"));
-    await screen.findByTestId("mushaf-quick-menu");
+    await screen.findByTestId("mushaf-settings-sheet");
 
     // Select bilingual mode
     const bilingualBtn = screen.getByTestId("quick-mode-bilingual");
@@ -776,7 +899,7 @@ describe("KhatmahReaderScreen wird completion notice", () => {
 
     // From bilingual view, open more menu and switch back to mushaf
     fireEvent.click(screen.getByTestId("bilingual-more-button"));
-    await screen.findByTestId("mushaf-quick-menu");
+    await screen.findByTestId("mushaf-settings-sheet");
     fireEvent.click(screen.getByTestId("quick-mode-mushaf"));
 
     // Mushaf page should be restored
@@ -790,38 +913,63 @@ describe("KhatmahReaderScreen wird completion notice", () => {
     renderReader({ language: "en", direction: "ltr", mushafLayout: "spread" });
     await screen.findByRole("article");
 
-    // Open quick menu via tool rail more action
-    await user.click(screen.getByTestId("mushaf-rail-more"));
-    await screen.findByTestId("mushaf-quick-menu");
-
-    // Toggle paired page translation
-    const translationToggle = screen.getByTestId("quick-page-translation-switch");
-    await user.click(translationToggle);
+    await user.click(screen.getByTestId("mushaf-study-trigger"));
 
     // Translation panel should now be in the document
     expect(await screen.findByRole("region", { name: "Page translation" })).toBeInTheDocument();
   });
 
-  it("replaces the compact index with languages and exits without changing the page", async () => {
+  it("opens full-width study on compact screens and closes without changing the page", async () => {
+    const user = userEvent.setup();
     setViewport(390, 844);
     const { setKhatmahPage } = renderReader({ language: "en", direction: "ltr" });
     await screen.findByTestId("mushaf-top-center-index");
-    fireEvent.click(screen.getByTestId("mushaf-more-actions"));
-    fireEvent.click(screen.getByTestId("quick-page-translation-switch"));
-    expect(screen.getByRole("radio", { name: "English", exact: true })).toBeChecked();
-    expect(screen.queryByTestId("mushaf-top-center-index")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("mushaf-study-trigger"));
+    expect(screen.getByRole("dialog", { name: "English translation" })).toBeVisible();
+    expect(screen.getByTestId("mushaf-top-center-index")).toBeInTheDocument();
     expect(screen.getAllByTestId("mushaf-more-actions")).toHaveLength(1);
     const english = await screen.findByRole("region", { name: "Translation for page 42" });
     english.scrollTop = 85;
-    fireEvent.click(screen.getByRole("radio", { name: "العربية", exact: true }));
-    expect(screen.getByRole("article", { name: "Page 42" })).toBeVisible();
-    fireEvent.click(screen.getByRole("radio", { name: "English", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Study options" }));
+    await user.click(screen.getByRole("menuitemcheckbox", { name: "Link ayahs" }));
     expect(english.scrollTop).toBe(85);
     setKhatmahPage.mockClear();
-    fireEvent.click(screen.getByRole("button", { name: "Exit translation mode" }));
-    expect(screen.queryByRole("radio", { name: "English", exact: true })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close", exact: true }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "English translation" })).not.toBeInTheDocument());
     expect(screen.getByRole("article", { name: "Page 42" })).toBeVisible();
-    await waitFor(() => expect(screen.getByTestId("mushaf-top-center-index")).toHaveFocus());
+    await waitFor(() => expect(screen.getByTestId("mushaf-study-trigger")).toHaveFocus());
     expect(setKhatmahPage).not.toHaveBeenCalled();
+  });
+
+  it("keeps cold open and Home jumps motion-neutral while marking adjacent turns forward or backward", async () => {
+    const user = userEvent.setup();
+    function StatefulReader() {
+      const [page, setPage] = useState(42);
+      return (
+        <KhatmahReaderScreen
+          progressDayStartHour={4}
+          language="en"
+          direction="ltr"
+          onBack={vi.fn()}
+          khatmahPage={page}
+          setKhatmahPage={setPage}
+        />
+      );
+    }
+    render(<StatefulReader />);
+    await screen.findByRole("article", { name: "Page 42" });
+    expect(document.querySelector(".mushaf-paper")).not.toHaveAttribute("data-page-transition");
+
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    await screen.findByRole("article", { name: "Page 43" });
+    expect(document.querySelector(".mushaf-paper")).toHaveAttribute("data-page-transition", "forward");
+
+    await user.click(screen.getByRole("button", { name: "Previous" }));
+    await screen.findByRole("article", { name: "Page 42" });
+    expect(document.querySelector(".mushaf-paper")).toHaveAttribute("data-page-transition", "backward");
+
+    await user.keyboard("{Home}");
+    await screen.findByRole("article", { name: "Page 1" });
+    expect(document.querySelector(".mushaf-paper")).not.toHaveAttribute("data-page-transition");
   });
 });

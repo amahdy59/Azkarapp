@@ -26,7 +26,9 @@ for (const lang of ["ar", "en"] as const) {
     });
     await page.getByRole("button", { name: "Reading options", exact: true }).click();
     const dialog = page.getByRole("dialog");
-    await dialog.getByTestId("learning-file-tools").locator("summary").click();
+    await dialog.getByRole("tab", { name: "About this book", exact: true }).click();
+    await dialog.getByTestId("learning-file-tools").locator("summary").first().click();
+    await dialog.getByText("Other PDF appearances", { exact: true }).click();
     expect(requests).toBe(0);
     for (const [appearance, label] of [
       ["light", "Light · best for printing"],
@@ -35,14 +37,14 @@ for (const lang of ["ar", "en"] as const) {
     ] as const) {
       await dialog.getByRole("radio", { name: label, exact: true }).check();
       const pending = page.waitForEvent("download");
-      await dialog.getByRole("button", { name: "Download PDF", exact: true }).click();
+      await dialog.getByRole("button", { name: /^Download PDF \(/ }).click();
       const download = await pending,
         path = await download.path();
       expect(download.suggestedFilename()).toBe(`dalil-al-mutamir-full${lang === "en" ? "-en" : ""}-${appearance}.pdf`);
       const bytes = fs.readFileSync(path!);
       expect(createHash("sha256").update(bytes).digest("hex")).toBe(currentPdfs[lang][appearance][0]);
       expect(bytes.length).toBe(currentPdfs[lang][appearance][1]);
-      await expect(dialog.getByRole("button", { name: "Download PDF", exact: true })).toBeEnabled();
+      await expect(dialog.getByRole("button", { name: /^Download PDF \(/ })).toBeEnabled();
     }
     expect(requests).toBe(3);
   });

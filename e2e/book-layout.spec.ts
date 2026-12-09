@@ -11,6 +11,7 @@ for (const language of ["ar", "en"] as const) {
     test(`@cross-browser continuous books and library reflow in ${language} ${variant.width}`, async ({
       page,
     }, testInfo) => {
+      test.slow();
       await page.route(/\/__browser-test-api(?:\/|\?|$)/, (route) => route.abort());
       await page.addInitScript((language) => {
         localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -33,16 +34,18 @@ for (const language of ["ar", "en"] as const) {
           return !courses || Boolean(books.compareDocumentPosition(courses) & Node.DOCUMENT_POSITION_FOLLOWING);
         }),
       ).toBe(true);
-      const files = cards.first().locator(".learn-book-downloads");
-      await expect(files).not.toHaveAttribute("open", "");
-      await files.locator("summary").focus();
-      await page.keyboard.press("Enter");
-      await expect(files).toHaveAttribute("open", "");
+      await cards
+        .first()
+        .getByRole("button", { name: language === "ar" ? /^تفاصيل الكتاب:/ : /^Book details:/ })
+        .click();
+      const detailsDialog = page.getByRole("dialog");
+      const files = detailsDialog.locator(".learn-book-downloads");
+      await expect(files).toBeVisible();
       await expect(
-        files.getByRole("button", { name: language === "ar" ? "تنزيل PDF" : "Download PDF", exact: true }),
+        files.getByRole("button", { name: language === "ar" ? /^تنزيل PDF \(/ : /^Download PDF \(/ }),
       ).toBeVisible();
-      await files.locator("summary").press("Enter");
-      await expect(files).not.toHaveAttribute("open", "");
+      await page.keyboard.press("Escape");
+      await expect(detailsDialog).toHaveCount(0);
       await library.focus();
       await page.keyboard.press("End");
       await expect.poll(() => library.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
@@ -104,9 +107,13 @@ for (const language of ["ar", "en"] as const) {
             region.evaluate((element) => element.scrollTop + element.clientHeight >= element.scrollHeight - 2),
           )
           .toBe(true);
+        const completion = region.locator(".learn-completion-card");
         const endnotes = region.locator(".learn-endnotes");
-        if (await endnotes.count()) await expect(endnotes.locator("li").last()).toBeInViewport();
-        else await expect(fragments.last()).toBeInViewport();
+        if (await completion.count()) await expect(completion).toBeInViewport();
+        if (!variant.enlarged) {
+          if (await endnotes.count()) await expect(endnotes.locator("li").last()).toBeInViewport();
+          else await expect(fragments.last()).toBeInViewport();
+        }
       }
       const results = await new AxeBuilder({ page }).include(".learning-reader").analyze();
       expect(results.violations).toEqual([]);
@@ -114,7 +121,7 @@ for (const language of ["ar", "en"] as const) {
   }
 }
 
-test("@cross-browser index controls belong to their sidebar and endnotes return to the reading", async ({
+test("@cross-browser on-demand index preserves reading geometry and endnotes return to the passage", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -127,21 +134,26 @@ test("@cross-browser index controls belong to their sidebar and endnotes return 
   await page.getByRole("button", { name: "Reading options", exact: true }).click();
   await page.getByRole("radio", { name: "Continuous scrolling", exact: true }).check();
   await page.keyboard.press("Escape");
-  const sidebar = page.locator(".learn-sidebar");
-  const toggle = sidebar.getByRole("button", { name: "Collapse contents" });
+  await expect(page.locator(".learn-sidebar")).toHaveCount(0);
+  const toggle = page.locator("footer .learn-contents-toggle");
   await expect(toggle).toBeVisible();
   await expect(page.locator("header .learn-contents-toggle")).toHaveCount(0);
   const region = page.getByTestId("learning-reading-scroll");
   const before = await region.evaluate((element) => element.scrollTop);
+  const geometry = await region.boundingBox();
   await toggle.click();
-  await expect(page.locator("#learning-contents-panel")).toBeHidden();
-  const expand = sidebar.getByRole("button", { name: "Expand contents" });
-  await expect(expand).toBeFocused();
+  await expect(page.getByRole("dialog")).toHaveAttribute("data-dropdown-surface", "");
   expect(await region.evaluate((element) => element.scrollTop)).toBeCloseTo(before, 0);
-  await page.screenshot({ path: testInfo.outputPath("reader-sidebar-collapsed.png") });
-  await expand.press("Enter");
-  await expect(page.locator("#learning-contents-panel")).toBeVisible();
-  await expect(sidebar.getByRole("button", { name: "Collapse contents" })).toBeFocused();
+  await page.screenshot({ path: testInfo.outputPath("reader-contents-overlay.png") });
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  const after = await region.boundingBox();
+  expect(after!.width).toBeCloseTo(geometry!.width, 0);
+  expect(after!.height).toBeCloseTo(geometry!.height, 0);
+  await toggle.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
   const fragment = page.locator('[data-learning-unit="p-48"]');
   await expect(fragment.locator("aside.learn-note")).toHaveCount(0);
   await expect(fragment).toContainText("Opening supplications");

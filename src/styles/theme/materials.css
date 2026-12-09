@@ -30,6 +30,8 @@
         [role="menu"],
         [role="listbox"],
         .quran-word-popover
+      ):not([data-mushaf-index-theme]):not(
+        :where([data-dropdown-surface]:is(.theme-light, .theme-dark, .theme-midnight, .theme-oled))
       ) {
       --background: transparent;
       --card: var(--glass-card-tint);
@@ -266,13 +268,26 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .mushaf-material-hi
 
 /* Paint protection stays authoritative across themes and nested backdrop roots. */
 html [data-dropdown-surface] {
-  background-color: var(--popover) !important;
+  background-color: var(--dropdown-surface, var(--popover)) !important;
+}
+
+/* A portalled reading menu explicitly carries its selected palette. Keep its
+   opaque paper, ink and control states together instead of applying Glass's
+   app-level navy surface to a light, dark or OLED reading canvas. */
+@media (forced-colors: none) {
+  html [data-dropdown-surface]:is(.theme-light, .theme-dark, .theme-midnight, .theme-oled) {
+    --dropdown-surface: var(--mushaf-paper, var(--popover));
+    color: var(--mushaf-ink, var(--popover-foreground));
+    border-color: var(--border-control) !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
 @supports (backdrop-filter: blur(1px)) {
   @media not (forced-colors: active) {
     html[data-app-material-resolved="glass"]:not(.high-contrast) [data-dropdown-surface] {
-      background-color: rgb(15 23 42) !important;
+      background-color: var(--dropdown-surface, rgb(15 23 42)) !important;
     }
   }
 }
@@ -285,8 +300,10 @@ html [data-dropdown-surface] .accessible-combobox-options[role="listbox"] {
 }
 
 @media (forced-colors: active) {
-  html [data-dropdown-surface] {
+  html:root [data-dropdown-surface],
+  html:root [data-dropdown-surface]:is(.theme-light, .theme-dark, .theme-midnight, .theme-oled) {
     background: Canvas !important;
-    color: CanvasText;
+    color: CanvasText !important;
+    border-color: CanvasText !important;
   }
 }

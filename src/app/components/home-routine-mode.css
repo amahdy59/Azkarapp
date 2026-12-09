@@ -13,3 +13,16 @@
   min-inline-size: max-content;
   white-space: nowrap;
 }
+
+@media (max-width: 599px) {
+  .home-routine-surface {
+    gap: 1rem;
+  }
+  .home-routine-title {
+    margin-block-start: 0;
+  }
+  .home-routine-progress,
+  .home-routine-actions {
+    margin-block-start: 0.5rem;
+  }
+}

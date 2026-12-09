@@ -97,6 +97,74 @@ const noOverflow = async (surface: Locator) =>
   expect(await surface.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 
 for (const language of ["ar", "en"] as const) {
+  test(`Home inline copy and keyboard sharing in ${language} @cross-browser`, async ({ page, context }, info) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page, language, "midnight", "glass");
+    const card = page.getByTestId("home-app-sharing");
+    const copy = card.getByRole("button", { name: t(language, "appSharing.copyLink"), exact: true });
+    await copy.focus();
+    await expect(copy).toBeFocused();
+    expect(await copy.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none");
+    await page.keyboard.press("Enter");
+    await expect.poll(async () => (await captures(page)).copies).toEqual([playStore]);
+    await expect(card.getByRole("button", { name: t(language, "appSharing.copied"), exact: true })).toBeFocused();
+    await expect(card.getByRole("status")).toContainText(t(language, "shareStudio.copied"));
+    await mkdir("output/playwright/home-sharing-compact", { recursive: true });
+    await card.screenshot({
+      path: `output/playwright/home-sharing-compact/${info.project.name}-${language}-copied.png`,
+    });
+    await expect(page.getByTestId("app-share-sheet")).toHaveCount(0);
+    await expect(copy).toBeVisible(); // Feedback returns to the original caption.
+    await context.setOffline(true);
+    try {
+      await copy.click();
+      await expect.poll(async () => (await captures(page)).copies).toEqual([playStore, playStore]);
+    } finally {
+      await context.setOffline(false);
+    }
+    const share = card.getByRole("button", { name: t(language, "appSharing.title"), exact: true });
+    await share.focus();
+    await page.keyboard.press("Space");
+    await expect(page.getByTestId("app-share-sheet")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("app-share-sheet")).toHaveCount(0);
+    await expect(share).toBeFocused();
+  });
+
+  test(`Home inline copy failure and retry at 320px enlarged forced colors in ${language} @cross-browser`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    await start(page, language);
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
+    const card = page.getByTestId("home-app-sharing");
+    const copy = card.getByRole("button", { name: t(language, "appSharing.copyLink"), exact: true });
+    await copy.click();
+    await expect(card.getByRole("alert")).toContainText(t(language, "appSharing.copyError"));
+    const input = card.getByRole("textbox");
+    await expect(input).toBeFocused();
+    await expect(input).toBeInViewport({ ratio: 1 });
+    expect(await input.evaluate((element: HTMLInputElement) => element.selectionEnd! - element.selectionStart!)).toBe(
+      playStore.length,
+    );
+    await noOverflow(card);
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text: string) =>
+            (window as unknown as { appSharingCapture: Capture }).appSharingCapture.copies.push(text),
+        },
+      }),
+    );
+    await copy.click();
+    await expect.poll(async () => (await captures(page)).copies).toEqual([playStore]);
+    await expect(card.getByRole("textbox")).toHaveCount(0);
+    await expect(card.getByRole("button", { name: t(language, "appSharing.copied"), exact: true })).toBeFocused();
+  });
+
   test(`simple app sharing payloads and quiet copy in ${language} @cross-browser`, async ({ page }, info) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page, language, "midnight", "glass");
@@ -145,8 +213,11 @@ for (const language of ["ar", "en"] as const) {
         await expect(qr).toBeVisible();
         const code = (await qr.boundingBox())!;
         const copy = (await card.locator(".home-app-share-copy").boundingBox())!;
-        const action = (await card.getByRole("button").boundingBox())!;
-        const actionPaint = await card.getByRole("button").evaluate((element) => ({
+        const action = (await card.boundingBox())!;
+        const more = (await page.getByTestId("home-more").boundingBox())!;
+        expect(Math.abs(action.x - more.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(action.width - more.width)).toBeLessThanOrEqual(1);
+        const actionPaint = await card.evaluate((element) => ({
           glass: element.classList.contains("hero-glass"),
           background: getComputedStyle(element).backgroundColor,
           color: getComputedStyle(element).color,
@@ -178,9 +249,46 @@ for (const language of ["ar", "en"] as const) {
         }
       } else await expect(page.getByTestId("home-app-qr")).toBeHidden();
       await noOverflow(card);
+      expect(
+        await card.getByRole("heading").evaluate((heading) => {
+          const text = heading.firstChild!;
+          const value = text.textContent!;
+          return Array.from(value.matchAll(/\S+/g)).every((word) => {
+            const range = document.createRange();
+            range.setStart(text, word.index!);
+            range.setEnd(text, word.index! + word[0].length);
+            return range.getClientRects().length === 1;
+          });
+        }),
+      ).toBe(true);
+      await expect(card.getByRole("button")).toHaveCount(2);
+      for (const button of await card.getByRole("button").all()) {
+        const box = (await button.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        await noOverflow(button);
+        await button.scrollIntoViewIfNeeded();
+        expect(
+          await button.evaluate((element) => {
+            const rect = element.getBoundingClientRect();
+            return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+          }),
+        ).toBe(true);
+      }
+      expect((await new AxeBuilder({ page }).include('[data-testid="home-app-sharing"]').analyze()).violations).toEqual(
+        [],
+      );
+      if (layout.scale === 1) {
+        const bounds = (await card.boundingBox())!;
+        expect(bounds.height).toBeLessThanOrEqual(210);
+      }
       await mkdir("output/playwright/app-sharing-simple", { recursive: true });
       const name = `${info.project.name}-${language}-${layout.width}-${layout.theme}-${layout.fallback}`;
       await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-home.png` });
+      if (layout.width === 320 && layout.scale === 2) {
+        await card.getByRole("heading").scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-heading.png` });
+      }
       const { sheet, trigger } = await open(page, language);
       if (layout.width >= 900) {
         const code = (await sheet.getByRole("img").boundingBox())!;
@@ -253,7 +361,7 @@ test("simple sharing retains manual copy recovery at 320px and 200% text @cross-
     });
     document.documentElement.style.fontSize = "200%";
   });
-  await page.getByTestId("home-app-sharing").getByRole("button").click();
+  await page.getByTestId("home-app-sharing").getByRole("button", { name: "Share app", exact: true }).click();
   const sheet = page.getByTestId("app-share-sheet");
   await expect(sheet.getByRole("button")).toHaveCount(2); // Close and one Copy action.
   await expect(sheet.getByRole("textbox")).toHaveCount(0);

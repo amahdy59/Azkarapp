@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import { expect, test, type Locator } from "@playwright/test";
 import { t } from "../src/app/i18n";
 
@@ -34,8 +35,8 @@ for (const language of ["ar", "en"] as const) {
     await expect(button).toBeVisible();
     await page.goto("/#/quran/42");
     await page.getByTestId("mushaf-more-actions").click();
-    await page.getByTestId("mushaf-quick-settings").click();
-    const gesture = page.getByRole("switch", { name: t(language, "mushaf.colorGestures"), exact: true });
+    await openMushafOptions(page, "appearance");
+    const gesture = page.getByRole("switch", { name: t(language, "mushaf.themeFollowApp"), exact: true });
     // Fit the complete single-line label on the desktop settings surface.
     await page.setViewportSize({ width: 1440, height: 900 });
     await expectOrdinaryHeight(gesture);

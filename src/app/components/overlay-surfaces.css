@@ -23,8 +23,8 @@
   border-radius: var(--ds-radius-overlay);
 }
 html[data-app-material-resolved="glass"]:not(.high-contrast)
-  [data-overlay-surface]:not(.audio-lock-shield):not([data-overlay-surface="panel"]) {
-  background-color: rgb(15 23 42) !important;
+  [data-overlay-surface]:not(.audio-lock-shield):not([data-overlay-surface="panel"]):not([data-mushaf-index-theme]) {
+  background-color: var(--dropdown-surface, rgb(15 23 42)) !important;
 }
 [data-overlay-surface][data-state="open"],
 .toolbar-panel,
@@ -117,13 +117,36 @@ html[data-app-material-resolved="glass"]:not(.high-contrast)
   animation-duration: var(--motion-duration-standard);
   animation-timing-function: var(--motion-ease-standard);
 }
+[data-overlay-scrim][data-state="open"] {
+  animation: overlay-scrim-in var(--motion-duration-standard) var(--motion-ease-standard) both;
+}
 [data-overlay-scrim][data-state="closed"] {
   animation: overlay-scrim-out var(--motion-duration-fast) both;
+}
+@keyframes overlay-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes overlay-scrim-out {
   to {
     opacity: 0;
   }
+}
+[data-overlay-surface="toast"] {
+  --overlay-travel: 10px;
+}
+.undo-reset-toast {
+  position: fixed;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 2rem);
+  bottom: calc(max(10.5rem, 1.5rem + var(--floating-audio-clearance, 0px)) + var(--app-safe-area-bottom));
+  z-index: 50;
 }
 .overlay-sheet[data-overlay-origin="top"] {
   top: calc(var(--app-safe-area-top) + var(--overlay-gutter));
@@ -229,7 +252,8 @@ html [data-toolbar-panel] {
     display: none;
   }
 }
-[data-toolbar-panel-frame] button[aria-expanded="true"] > span {
+/* Paint the shared control face, never an action's separate icon/label spans. */
+[data-toolbar-panel-frame] button[aria-expanded="true"] > .mushaf-furniture-pill {
   border-color: var(--primary);
   background-color: color-mix(in srgb, var(--primary) 10%, var(--mushaf-paper));
 }
@@ -249,7 +273,7 @@ html [data-toolbar-panel] {
     color: CanvasText;
   }
   html[data-app-material-resolved="glass"]:not(.high-contrast)
-    [data-overlay-surface]:not(.audio-lock-shield):not([data-overlay-surface="panel"]) {
+    [data-overlay-surface]:not(.audio-lock-shield):not([data-overlay-surface="panel"]):not([data-mushaf-index-theme]) {
     background-color: Canvas !important;
     color: CanvasText;
   }

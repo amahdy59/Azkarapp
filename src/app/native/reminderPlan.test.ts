@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "../test/reminderFixtures";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APP_STATE } from "../state";
 import { buildNativeReminderPlan, locationTime } from "./reminderPlan";
@@ -14,6 +15,7 @@ describe("native reminder plan", () => {
 
   it("honors enabled prayer selection and lead time without leaking location/profile", () => {
     const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.reminders = structuredClone(REMINDERS_OFF);
     state.settings.reminders.prayer = { enabled: true, leadMinutes: 10, prayers: ["fajr"] };
     const now = new Date("2026-10-15T00:00:00Z");
     const plan = buildNativeReminderPlan(state, now);
@@ -38,6 +40,7 @@ describe("native reminder plan", () => {
 
   it("suppresses completed routines and excludes past due times", () => {
     const state = structuredClone(DEFAULT_APP_STATE);
+    state.settings.reminders = structuredClone(REMINDERS_OFF);
     state.settings.reminders.morning = { enabled: true, time: "23:59" };
     state.settings.reminders.onlyWhenIncomplete = true;
     state.dailyCompletions = [{ category: "morning", dayKey: "2026-10-15", timeZone: "Africa/Cairo" }];

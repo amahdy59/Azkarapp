@@ -222,8 +222,7 @@
 }
 
 .audio-listening-body[data-listening-magnified="true"] > .audio-listening-arabic {
-  overflow: auto;
-  max-height: max(36rem, calc(100cqh - 3rem));
+  overflow: visible;
   overscroll-behavior: contain;
 }
 

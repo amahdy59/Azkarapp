@@ -1,5 +1,16 @@
+import { MushafToolbarMoveHandle } from "./MushafToolbarMoveHandle";
+import { EnlargedQuran } from "./EnlargedQuran";
+import {
+  MUSHAF_FLOATING_RAIL_INSET,
+  MUSHAF_RAIL_MARGIN,
+  MUSHAF_RAIL_WIDTH,
+  mushafRailSpace,
+} from "./mushafRailMetrics";
 import { retainQcfFonts } from "../content/qcfMushaf";
 import { useAyahActivation } from "../hooks/useAyahActivation";
+import { useAyahHover } from "../hooks/useAyahHover";
+import "./mushaf-ayah-interaction.css";
+import { studyText } from "../i18n/mushafStudy";
 import "../../styles/theme/wordPopover.css";
 import { QURAN_TEXT_STYLE, getQuranReadingSize } from "../quranTypography";
 import { AyahMarker } from "./AyahMarker";
@@ -8,6 +19,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -20,8 +32,21 @@ import "./mushaf-magnification.css";
 import type { AppLanguage, MushafPageTheme, MushafTextScale, TextSizeOption } from "../types";
 import { getQuranWordMeaningEntry, type QuranWordMeaning } from "../content/quranWordMeanings";
 import { t } from "../i18n";
-import { Bookmark, ChevronDown, ChevronLeft, ChevronRight } from "./icons";
-import { MushafChromeButton } from "./MushafReadingChrome";
+import { readerOptionsText } from "../i18n/mushafReaderOptions";
+import { ChevronDown, ChevronLeft, ChevronRight } from "./icons";
+import {
+  Bookmark,
+  PanelLeft,
+  PanelRight,
+  PanelRightClose,
+  PanelRightOpen,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PictureInPicture2,
+} from "./mushafToolbarIcons";
+import { MushafChromeButton, MushafPageTurns, MushafReadingSettingsButton } from "./MushafReadingChrome";
+import { alignMushafHeader } from "./mushafHeaderGeometry";
+import { MushafStudyHeaderContext } from "./mushafStudyHeaderContext";
 import { formatNumerals } from "../formatting";
 import { getJuzNumberForPage, getSurahDisplayName, getSurahNumberForPage } from "../content/surahInfo";
 import { QuranWordPopover } from "./QuranWordPopover";
@@ -30,6 +55,7 @@ import { MushafSurahHeaderArt } from "./MushafSurahHeaderArt";
 import { MushafBismillahArt } from "./MushafBismillahArt";
 import { SURAH_PLACEMENTS } from "../content/mushafSurahPlacements";
 import { QuranReadingZoom } from "./QuranReadingZoom";
+import { MushafZoomTools } from "./MushafZoomTools";
 import { readingWordsFromMushaf } from "./quranReadingPortions";
 import "./mushaf-tajweed.css";
 
@@ -184,11 +210,13 @@ const MushafTextLine = memo(function MushafTextLine({
   meanings,
   activeWord,
   highlightedVerseKey,
+  selectedVerseKey,
   readOnly = false,
   highlightedWord,
   justifyCenter = false,
   onActiveWordChange,
   onAyahAction,
+  onAyahContext,
 }: {
   words: MushafWordToken[];
   language: AppLanguage;
@@ -200,13 +228,15 @@ const MushafTextLine = memo(function MushafTextLine({
    *  re-rendered all fifteen lines every time a popover opened. */
   activeWord: ActiveWord | null;
   highlightedVerseKey?: string | null;
+  selectedVerseKey?: string | null;
   readOnly?: boolean;
   highlightedWord?: { verseKey: string; position: number } | null;
   justifyCenter?: boolean;
   onActiveWordChange: (word: ActiveWord | null) => void;
   onAyahAction?: (verseKey: string) => void;
+  onAyahContext?: (verseKey: string) => void;
 }) {
-  const activation = useAyahActivation(readOnly ? undefined : onAyahAction);
+  const activation = useAyahActivation(readOnly ? undefined : onAyahAction, readOnly ? undefined : onAyahContext);
   return (
     // The slot deliberately does not clip: the fitter already guarantees the
     // line fits the page width, and Arabic diacritics reach into the space
@@ -251,13 +281,17 @@ const MushafTextLine = memo(function MushafTextLine({
                 key={key}
                 type="button"
                 data-ayah-key={w.verseKey}
+                data-ayah-selectable={onAyahAction ? "true" : undefined}
+                data-study-selected={selectedVerseKey === w.verseKey ? "true" : undefined}
                 className="inline-block shrink-0 select-none rounded-full border-0 bg-transparent p-0 [font:inherit] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                 aria-current={highlightedVerseKey === w.verseKey ? "true" : undefined}
+                aria-pressed={onAyahAction ? selectedVerseKey === w.verseKey : undefined}
                 data-current-ayah-marker={highlightedVerseKey === w.verseKey ? "true" : undefined}
                 style={{ lineHeight: "inherit", verticalAlign: "baseline" }}
-                aria-label={t(language, "reader.openAyahActions", {
-                  ayah: formatNumerals(w.verseKey.split(":")[1] || w.text, language),
+                aria-label={studyText(language, "select", {
+                  reference: formatNumerals(w.verseKey, language),
                 })}
+                title={studyText(language, showWordMeanings ? "meaningHint" : "selectionHint")}
                 onClick={(event) => {
                   event.stopPropagation();
                   event.currentTarget.focus({ preventScroll: true });
@@ -292,6 +326,8 @@ const MushafTextLine = memo(function MushafTextLine({
               <span
                 key={key}
                 data-ayah-key={w.verseKey}
+                data-ayah-selectable={!readOnly && onAyahAction ? "true" : undefined}
+                data-study-selected={selectedVerseKey === w.verseKey ? "true" : undefined}
                 role="button"
                 tabIndex={0}
                 data-word-active={isOpen ? "true" : undefined}
@@ -346,6 +382,8 @@ const MushafTextLine = memo(function MushafTextLine({
             <span
               key={key}
               data-ayah-key={w.verseKey}
+              data-ayah-selectable={!readOnly && onAyahAction ? "true" : undefined}
+              data-study-selected={selectedVerseKey === w.verseKey ? "true" : undefined}
               data-playback-verse={isVerseActive ? w.verseKey : undefined}
               data-listening-verse={readOnly ? w.verseKey : undefined}
               data-playback-word={isWordHighlighted ? "true" : undefined}
@@ -817,7 +855,9 @@ function MushafPageCanvas({
   isFloatingLayout = false,
   focusMode = false,
   onAyahAction,
+  onAyahContext,
   highlightedVerseKey,
+  selectedVerseKey,
   readOnly = false,
   highlightedWord,
   onSurahClick,
@@ -848,7 +888,9 @@ function MushafPageCanvas({
   isFloatingLayout?: boolean;
   focusMode?: boolean;
   onAyahAction?: (verseKey: string, pageNumber: number) => void;
+  onAyahContext?: (verseKey: string, pageNumber: number) => void;
   highlightedVerseKey?: string | null;
+  selectedVerseKey?: string | null;
   readOnly?: boolean;
   highlightedWord?: { verseKey: string; position: number } | null;
   onSurahClick?: () => void;
@@ -1013,10 +1055,12 @@ function MushafPageCanvas({
                           : null
                       }
                       highlightedVerseKey={highlightedVerseKey}
+                      selectedVerseKey={selectedVerseKey}
                       readOnly={readOnly}
                       highlightedWord={highlightedWord}
                       onActiveWordChange={handleActiveWordChange}
                       onAyahAction={handleAyahAction}
+                      onAyahContext={onAyahContext ? (key) => onAyahContext(key, pageNumber) : undefined}
                     />
                   ) : (
                     <div className="h-full" aria-hidden="true" />
@@ -1088,10 +1132,12 @@ function MushafPageCanvas({
                         : null
                     }
                     highlightedVerseKey={highlightedVerseKey}
+                    selectedVerseKey={selectedVerseKey}
                     readOnly={readOnly}
                     highlightedWord={highlightedWord}
                     onActiveWordChange={handleActiveWordChange}
                     onAyahAction={handleAyahAction}
+                    onAyahContext={onAyahContext ? (key) => onAyahContext(key, pageNumber) : undefined}
                   />
                 ) : (
                   <div className="h-full" aria-hidden="true" />
@@ -1171,17 +1217,27 @@ export function MushafPageViewer({
   theme = "light",
   isBookmarked = false,
   paperStyle,
-  magnification = 100,
+  magnification: requestedMagnification = 100,
+  onMagnificationChange,
   useQcfGlyphs = false,
   showWordMeanings = false,
   headerContent,
   footerContent,
+  selectionActions,
   railContent,
+  zoomToolsContent,
+  railCompact = false,
+  railPlayback,
+  onReadingSettings,
+  fullscreen,
   desktopHeader,
   desktopFooter,
   pageTurnBounds = { first: 1, last: 604 },
   railSide = "right",
   progressBar,
+  progressCaption,
+  readingProgress,
+  railProgress,
   paperRef,
   verticalGestures = false,
   showFloatingPageIndicator = true,
@@ -1193,13 +1249,17 @@ export function MushafPageViewer({
   facingPage,
   facingContent,
   onAyahAction,
+  onAyahContext,
   highlightedVerseKey,
+  selectedVerseKey,
   highlightedWord,
   onSurahClick,
   onJuzClick,
   onPageClick,
   topLeftControl,
   phoneBookmark,
+  studyControl,
+  readingSettingsOpen,
   inlineIndex,
   inlineIndexOpen = false,
   phoneControls = Boolean(inlineIndex),
@@ -1214,6 +1274,7 @@ export function MushafPageViewer({
   onPrevious,
   onNext,
   onReadingZoomOpen,
+  onReadingZoomChange,
   zoomReplacesFocus = false,
 }: {
   lines: MushafWordToken[][];
@@ -1231,18 +1292,27 @@ export function MushafPageViewer({
   showWordMeanings?: boolean;
   headerContent?: ReactNode;
   footerContent?: ReactNode;
+  selectionActions?: ReactNode;
   /**
    * A vertical tool rail beside the paper, used where the screen is wider than
    * it is tall. It replaces the two horizontal bars rather than joining them:
    * on a landscape screen height is the scarce dimension and width is not.
    */
   railContent?: ReactNode;
+  zoomToolsContent?: ReactNode;
+  railCompact?: boolean;
+  railPlayback?: (compact: boolean) => ReactNode;
+  onReadingSettings?: () => void;
+  fullscreen?: { active: boolean; onToggle: () => void };
   desktopHeader?: ReactNode;
   desktopFooter?: ReactNode;
   pageTurnBounds?: { first: number; last: number };
   railSide?: "right" | "left";
   /** Always visible, whatever the chrome is doing. */
   progressBar?: ReactNode;
+  progressCaption?: string;
+  readingProgress?: ReactNode;
+  railProgress?: ReactNode;
   /** The paper itself. A page turn drags this, never the chrome around it. */
   paperRef?: MutableRefObject<HTMLDivElement | null>;
   /** Vertical shortcuts yield to native scrolling when the paper overflows. */
@@ -1258,19 +1328,25 @@ export function MushafPageViewer({
    */
   paperStyle?: CSSProperties;
   magnification?: number;
+  onMagnificationChange?: (value: number) => void;
   pageTransitionDirection?: "forward" | "backward";
   reduceMotion?: boolean;
   hapticFeedback?: boolean;
   /** Reading type size within the fixed fifteen-line geometry. */
   textScale?: MushafTextScale;
   onAyahAction?: (verseKey: string, pageNumber: number) => void;
+  onAyahContext?: (verseKey: string, pageNumber: number) => void;
   highlightedVerseKey?: string | null;
+  selectedVerseKey?: string | null;
   highlightedWord?: { verseKey: string; position: number } | null;
   onSurahClick?: () => void;
   onJuzClick?: () => void;
   onPageClick?: () => void;
   topLeftControl?: ReactNode;
   phoneBookmark?: ReactNode;
+  /** Direct resource access stays beside the independent difficult-word toggle. */
+  studyControl?: ReactNode;
+  readingSettingsOpen?: boolean;
   inlineIndex?: ReactNode;
   inlineIndexOpen?: boolean;
   phoneControls?: boolean;
@@ -1285,26 +1361,45 @@ export function MushafPageViewer({
   onPrevious?: () => void;
   onNext?: () => void;
   onReadingZoomOpen?: () => void;
+  onReadingZoomChange?: (open: boolean) => void;
   zoomReplacesFocus?: boolean;
 }) {
+  const magnification = onMagnificationChange ? 100 : requestedMagnification;
+  const ayahHover = useAyahHover(String(pageNumber));
   const formattedJuz = `${t(language, "common.juz")} ${formatNumerals(juzNumber, language)}`;
   const meaningFrameRef = useRef<HTMLDivElement>(null);
+  const [studyHeaderTarget, setStudyHeaderTarget] = useState<HTMLDivElement | null>(null);
+  const hasDesktopFooter = Boolean(desktopFooter);
+  const hasFacingContent = Boolean(facingContent);
+  // Start with the existing icon rail where height/width is scarce. Explicit
+  // expansion remains under reader control, including after a viewport resize.
+  const [railCollapsed, setRailCollapsed] = useState(
+    () => railCompact || (typeof window !== "undefined" && window.innerHeight <= 740),
+  );
+  const [railDocked, setRailDocked] = useState(true);
+  const [readingZoomActive, setReadingZoomActive] = useState(false);
+  const handleReadingZoomChange = useCallback(
+    (open: boolean) => {
+      setReadingZoomActive(open);
+      onReadingZoomChange?.(open);
+    },
+    [onReadingZoomChange],
+  );
+  const railControlsId = useId();
+  const railWidth = railCompact ? MUSHAF_RAIL_WIDTH.compact : MUSHAF_RAIL_WIDTH.regular;
+  const floatingRailInset = !railDocked || railCollapsed ? MUSHAF_FLOATING_RAIL_INSET : 0;
 
   useLayoutEffect(() => {
     const meaningFrame = meaningFrameRef.current;
     const paper = meaningFrame?.closest(".mushaf-paper");
     const arabicFrame = paper?.querySelector<HTMLElement>("[data-mushaf-page] .mushaf-page-frame");
-    if (!meaningFrame || !arabicFrame) return;
-    // The Arabic fitter owns the printed page's measure. Container units can
-    // resolve differently in WebKit; mirror the actual fitted frame instead.
+    if (!meaningFrame || !arabicFrame || meaningFrame.querySelector(".mushaf-study")) return;
     const align = () => {
       const width = arabicFrame.getBoundingClientRect().width;
       if (width > 0) meaningFrame.style.maxWidth = `${width}px`;
     };
     align();
     const observer = new ResizeObserver(align);
-    // Spread changes can alter frame padding while the fitted text measure
-    // stays constant. Observe that outer edge, not only the content box.
     observer.observe(arabicFrame, { box: "border-box" });
     return () => observer.disconnect();
   }, [facingContent, facingPage, pageNumber]);
@@ -1314,12 +1409,56 @@ export function MushafPageViewer({
     if (!paper) return;
     const updateHeight = () => {
       if (paper.clientHeight > 0) paper.style.setProperty("--mushaf-page-height", `${paper.clientHeight}px`);
+      // Reuse the existing resize boundary to align footer identities with
+      // the actual source canvases, including height-bound desktop pages.
+      const page = paper.querySelector<HTMLElement>("[data-mushaf-page]");
+      const footer = paper.parentElement?.querySelector<HTMLElement>(".mushaf-desktop-footer");
+      const pageBox = page?.getBoundingClientRect();
+      if (footer && pageBox?.width) {
+        const frameBox = pageBox;
+        const study = paper.querySelector(".mushaf-study");
+        const contentLeft = study
+          ? study.getBoundingClientRect().left
+          : paper.getBoundingClientRect().left + (parseFloat(getComputedStyle(paper).paddingLeft) || 0);
+        const footerLeft = footer.getBoundingClientRect().left;
+        footer.style.setProperty("--mushaf-fitted-page-width", `${pageBox.width}px`);
+        footer.style.setProperty("--mushaf-footer-content-left", `${Math.max(0, contentLeft - footerLeft)}px`);
+        footer.style.setProperty("--mushaf-source-page-center", `${frameBox.left + frameBox.width / 2 - footerLeft}px`);
+      }
+      alignMushafHeader(paper);
     };
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
     observer.observe(paper);
-    return () => observer.disconnect();
-  }, [paperRef, pageNumber]);
+    for (const page of paper.querySelectorAll(
+      "[data-mushaf-page], [data-mushaf-page] .mushaf-page-frame, [data-mushaf-meaning] .mushaf-page-frame",
+    ))
+      observer.observe(page);
+    const header = paper.parentElement?.querySelector(".mushaf-desktop-header");
+    if (header) {
+      observer.observe(header);
+      for (const node of header.querySelectorAll("button, .mushaf-header-actions, .mushaf-location-group")) {
+        observer.observe(node);
+      }
+    }
+    let active = true;
+    void document.fonts?.ready.then(() => {
+      if (active) updateHeight();
+    });
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [
+    paperRef,
+    pageNumber,
+    facingPage?.pageNumber,
+    hasDesktopFooter,
+    hasFacingContent,
+    railCollapsed,
+    railDocked,
+    railSide,
+  ]);
 
   useLayoutEffect(() => {
     const paper = paperRef?.current;
@@ -1347,7 +1486,7 @@ export function MushafPageViewer({
 
   useLayoutEffect(() => {
     const paper = paperRef?.current;
-    if (!paper || !pageTransitionDirection || typeof paper.animate !== "function") {
+    if (!paper || readingZoomActive || !pageTransitionDirection || typeof paper.animate !== "function") {
       return;
     }
     if (shouldReduceMotion(reduceMotion)) {
@@ -1364,7 +1503,7 @@ export function MushafPageViewer({
       { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" },
     );
     return () => animation.cancel();
-  }, [facingPage?.pageNumber, pageNumber, pageTransitionDirection, paperRef, reduceMotion]);
+  }, [facingPage?.pageNumber, pageNumber, pageTransitionDirection, paperRef, reduceMotion, readingZoomActive]);
 
   useEffect(() => {
     if (pageTransitionDirection) vibrateIfEnabled(hapticFeedback, 10);
@@ -1386,7 +1525,11 @@ export function MushafPageViewer({
         return;
       if (e.button !== 0 && e.pointerType === "mouse") return;
       const target = e.target as HTMLElement;
-      if (target.closest('button, [role="button"], a, input, select, textarea, [data-interactive="true"]')) {
+      if (
+        target.closest(
+          'button, [role="button"], a, input, select, textarea, [data-interactive="true"], [data-ayah-key]',
+        )
+      ) {
         return;
       }
       const rect = e.currentTarget.getBoundingClientRect();
@@ -1426,11 +1569,25 @@ export function MushafPageViewer({
   const useRail = Boolean(railContent);
   /* A spread needs each half to name itself; so does any layout where the
      chrome is not carrying the surah above the paper. */
-  const showPageIdentity =
-    Boolean(facingContent) || (!desktopHeader && (Boolean(facingPage) || useRail || !headerContent));
+  const showPageIdentity = !facingContent && !desktopHeader && (Boolean(facingPage) || useRail || !headerContent);
   const isFloatingLayout = !useRail && !headerContent;
   const showBottomCenter =
     bottomCenterControl || (isFloatingLayout && !facingPage && showPageIdentity && showFloatingPageIndicator);
+  const hasBottomBand =
+    (!useRail || focusMode) &&
+    (bottomLeftControl || bottomRightControl || showBottomCenter || (!useRail && !focusMode));
+  const progressContext = progressBar ? (
+    <div
+      className="mushaf-reading-progress-context"
+      data-testid="mushaf-reading-progress-context"
+      dir={language === "ar" ? "rtl" : "ltr"}
+    >
+      {progressBar}
+      <span className="mushaf-reading-progress-caption" aria-hidden="true">
+        {progressCaption ?? readerOptionsText(language, "readingProgress")}
+      </span>
+    </div>
+  ) : null;
   const zoomWords = useMemo(
     () => readingWordsFromMushaf(lines.flat(), pageNumber, useQcfGlyphs),
     [lines, pageNumber, useQcfGlyphs],
@@ -1439,22 +1596,75 @@ export function MushafPageViewer({
   return (
     <QuranReadingZoom
       inline
+      requestedScale={onMagnificationChange ? requestedMagnification : 100}
+      onResetScale={onMagnificationChange ? () => onMagnificationChange(100) : undefined}
       disabled={focusMode}
       words={zoomWords}
       language={language}
+      pageNumber={pageNumber}
+      surahName={surahName}
+      juzNumber={juzNumber}
+      fullscreen={fullscreen}
+      playback={railPlayback?.(true)}
+      tools={(_onReturn, scale, onScale) => (
+        <MushafZoomTools language={language}>
+          <div className="mushaf-zoom-presets" role="group" aria-label={t(language, "quranZoom.size")}>
+            <span>{t(language, "quranZoom.size")}</span>
+            <div>
+              {[125, 150, 175, 200, 225, 250].map((value) => (
+                <MushafChromeButton key={value} aria-pressed={scale === value} onClick={() => onScale(value)}>
+                  <bdi dir="ltr">{formatNumerals(value, language)}%</bdi>
+                </MushafChromeButton>
+              ))}
+            </div>
+          </div>
+          {zoomToolsContent}
+          {onReadingSettings && (
+            <MushafReadingSettingsButton
+              language={language}
+              compact={false}
+              onOpen={onReadingSettings}
+              expanded={readingSettingsOpen}
+            />
+          )}
+        </MushafZoomTools>
+      )}
       title={`${surahName} · ${t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })}`}
       gestureSelector=".mushaf-paper"
-      onOpen={onReadingZoomOpen}
+      onOpen={() => {
+        handleReadingZoomChange(true);
+        onReadingZoomOpen?.();
+      }}
+      onOpenChange={handleReadingZoomChange}
+      pageNavigation={
+        onNext || onPrevious || onEdgeTap ? (
+          <MushafPageTurns
+            enlarged
+            language={language}
+            atFirstPage={pageNumber <= pageTurnBounds.first}
+            atLastPage={pageNumber >= pageTurnBounds.last}
+            onPrevious={onPrevious ?? (() => onEdgeTap?.("right"))}
+            onNext={onNext ?? (() => onEdgeTap?.("left"))}
+          />
+        ) : undefined
+      }
+      onPreviousPage={pageNumber > pageTurnBounds.first ? (onPrevious ?? (() => onEdgeTap?.("right"))) : undefined}
+      onNextPage={pageNumber < pageTurnBounds.last ? (onNext ?? (() => onEdgeTap?.("left"))) : undefined}
     >
       {(zoomTrigger, enlarged, zoomHeader) => (
         <article
+          {...ayahHover}
           className={`mushaf-reader-viewer glass-reading relative flex h-full min-h-0 w-full transition-colors duration-200 ${useRail ? (railSide === "left" ? "flex-row-reverse" : "") : "flex-col"} ${themeClasses} ${theme === "oled" ? "theme-oled" : `theme-${theme}`}`}
           style={
             {
               "--foreground": "var(--mushaf-ink)",
+              "--mushaf-rail-space": `${mushafRailSpace(railCompact) + MUSHAF_FLOATING_RAIL_INSET * 2}px`,
+              "--mushaf-rail-width": `${railWidth}px`,
+              "--mushaf-floating-inset": `${floatingRailInset}px`,
               backgroundColor: "var(--mushaf-paper)",
               color: "var(--mushaf-ink)",
-              backgroundImage: "var(--paper-grain, none)",
+              backgroundImage: "none",
+              isolation: "isolate",
               backdropFilter: "none",
             } as CSSProperties
           }
@@ -1462,6 +1672,7 @@ export function MushafPageViewer({
           data-desktop-chrome={Boolean(desktopHeader && useRail && !enlarged)}
           data-reading-enlarged={Boolean(enlarged)}
           data-rail-side={railSide}
+          data-rail-docked={railDocked}
           data-focus-mode={focusMode}
           data-phone-controls={phoneControls}
           data-toolbar-panel-frame=""
@@ -1484,6 +1695,7 @@ export function MushafPageViewer({
           {!enlarged && desktopHeader && useRail && (
             <div className="mushaf-desktop-top" data-theme-notice={Boolean(themeNotice)}>
               {desktopHeader}
+              {hasFacingContent && <div className="mushaf-study-header-slot" ref={setStudyHeaderTarget} />}
               {themeNotice && <div className="mushaf-title-notice">{themeNotice}</div>}
             </div>
           )}
@@ -1497,11 +1709,11 @@ export function MushafPageViewer({
               : t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })}
           </div>
           {!enlarged && !useRail && (
-            <nav className="sr-only" aria-label={t(language, "mushaf.pageNavigation")}>
+            <nav className="sr-only mushaf-accessible-page-turns" aria-label={t(language, "mushaf.pageNavigation")}>
               <button
                 type="button"
                 onClick={onPrevious ?? (() => onEdgeTap?.("right"))}
-                disabled={pageNumber <= 1}
+                disabled={pageNumber <= pageTurnBounds.first}
                 aria-label={t(language, "common.previous")}
               >
                 {t(language, "common.previous")}
@@ -1509,7 +1721,7 @@ export function MushafPageViewer({
               <button
                 type="button"
                 onClick={onNext ?? (() => onEdgeTap?.("left"))}
-                disabled={pageNumber >= 604}
+                disabled={(facingPage?.pageNumber ?? pageNumber) >= pageTurnBounds.last}
                 aria-label={t(language, "common.next")}
               >
                 {t(language, "common.next")}
@@ -1566,6 +1778,7 @@ export function MushafPageViewer({
                   <span className="mushaf-title-control flex min-w-0 items-center justify-center">
                     {topCenterControl}
                   </span>
+                  {!useRail && readingProgress && <div className="mushaf-mobile-daily-progress">{readingProgress}</div>}
                   {themeNotice && <div className="mushaf-title-notice">{themeNotice}</div>}
                 </div>
               )}
@@ -1589,13 +1802,92 @@ export function MushafPageViewer({
           {enlarged ? null : useRail ? (
             <div
               data-mushaf-chrome="rail"
-              className={`relative flex shrink-0 flex-col ${railSide === "left" ? "border-s" : "border-e"} ${chromeBgClass}`}
+              dir={language === "ar" ? "rtl" : "ltr"}
+              data-rail-collapsed={railCollapsed}
+              data-rail-docked={railDocked}
+              className={`relative flex shrink-0 flex-col ${chromeBgClass}`}
+              style={{
+                backgroundColor: "var(--mushaf-paper)",
+                backgroundImage: "var(--paper-grain, none)",
+                color: "var(--mushaf-ink)",
+                backdropFilter: "none",
+                inlineSize:
+                  (railCollapsed ? 60 : railDocked ? mushafRailSpace(railCompact) : railWidth) + floatingRailInset * 2,
+                margin: railDocked && !railCollapsed ? "12px 0" : MUSHAF_RAIL_MARGIN,
+                maxBlockSize:
+                  railDocked && !railCollapsed ? "calc(100% - 24px)" : `calc(100% - ${MUSHAF_RAIL_MARGIN * 2}px)`,
+              }}
             >
-              {railContent}
-              <div className="shrink-0 p-1" data-prevent-count="true">
+              {!railDocked && !railCollapsed && <MushafToolbarMoveHandle language={language} />}
+              {!railCollapsed && <div className="mushaf-rail-title">{t(language, "mushaf.toolbar")}</div>}
+              <div className="mushaf-rail-presentation-controls">
+                <MushafChromeButton
+                  appearance="icon"
+                  className="mushaf-utility-action"
+                  data-testid="mushaf-tools-toggle"
+                  aria-label={t(language, railCollapsed ? "reader.showTools" : "reader.hideTools")}
+                  title={t(language, railCollapsed ? "reader.showTools" : "reader.hideTools")}
+                  tooltip={t(language, railCollapsed ? "reader.showTools" : "reader.hideTools")}
+                  tooltipSide={railSide === "right" ? "left" : "right"}
+                  tooltipDirection={language === "ar" ? "rtl" : "ltr"}
+                  aria-expanded={!railCollapsed}
+                  aria-controls={railControlsId}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    setRailCollapsed((collapsed) => !collapsed);
+                  }}
+                >
+                  {railSide === "right" ? (
+                    railCollapsed ? (
+                      <PanelRightOpen />
+                    ) : (
+                      <PanelRightClose />
+                    )
+                  ) : railCollapsed ? (
+                    <PanelLeftOpen />
+                  ) : (
+                    <PanelLeftClose />
+                  )}
+                </MushafChromeButton>
+                <MushafChromeButton
+                  appearance="icon"
+                  className="mushaf-dock-action mushaf-utility-action"
+                  data-testid="mushaf-tools-dock"
+                  aria-label={t(language, railDocked ? "mushaf.floatTools" : "mushaf.dockTools")}
+                  title={t(language, railDocked ? "mushaf.floatTools" : "mushaf.dockTools")}
+                  tooltip={t(language, railDocked ? "mushaf.floatTools" : "mushaf.dockTools")}
+                  tooltipSide={railSide === "right" ? "left" : "right"}
+                  tooltipDirection={language === "ar" ? "rtl" : "ltr"}
+                  aria-pressed={railDocked}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    setRailDocked((docked) => !docked);
+                  }}
+                >
+                  {railDocked ? <PictureInPicture2 /> : railSide === "right" ? <PanelRight /> : <PanelLeft />}
+                </MushafChromeButton>
+              </div>
+              {railPlayback && <div className="mushaf-rail-playback">{railPlayback(railCollapsed)}</div>}
+              <div id={railControlsId} className="mushaf-rail-content flex min-h-0 flex-1 flex-col items-center">
+                {railContent}
+              </div>
+              {onReadingSettings && (
+                <div className="mushaf-rail-settings">
+                  <span className="mushaf-rail-band-label" aria-hidden="true">
+                    {t(language, "mushaf.groupDisplay")}
+                  </span>
+                  <MushafReadingSettingsButton
+                    language={language}
+                    compact={railCollapsed}
+                    onOpen={onReadingSettings}
+                    expanded={readingSettingsOpen}
+                  />
+                </div>
+              )}
+              <div className="mushaf-rail-enlarge flex shrink-0 justify-center" data-prevent-count="true">
                 {zoomTrigger}
               </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">{progressBar}</div>
+              {railProgress && <div className="mushaf-rail-progress">{railProgress}</div>}
             </div>
           ) : headerContent ? (
             <div
@@ -1608,16 +1900,8 @@ export function MushafPageViewer({
               <div className="mx-auto flex w-full items-center" style={{ maxWidth: CHROME_MEASURE }}>
                 {headerContent}
               </div>
-              {/* Progress bar positioned absolutely at the bottom of the top header */}
-              <div className="absolute bottom-0 left-0 right-0 translate-y-[1px] z-10">{progressBar}</div>
             </div>
-          ) : (
-            /* Focus mode: no chrome at all, and the progress hairline is the last
-           thing to go — it is the only thing on screen that is not the page. */
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-30" style={{ top: 0 }}>
-              {progressBar}
-            </div>
-          )}
+          ) : null}
 
           {/* One page, or two facing pages when the screen has room for both at a
           readable size. Ordered as the Mushaf is bound: the lower page number
@@ -1652,6 +1936,9 @@ export function MushafPageViewer({
             onDragStart={(event) => event.preventDefault()}
             onPointerDown={(event) => {
               if (enlarged) return;
+              // React portals bubble through their owner; an options menu is
+              // outside the paper and must never become a page-turn gesture.
+              if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) return;
               if (event.target instanceof Element && event.target.closest("[data-mushaf-meaning]")) {
                 paperTap.current = null;
                 return;
@@ -1703,7 +1990,9 @@ export function MushafPageViewer({
                 isFloatingLayout={isFloatingLayout}
                 focusMode={focusMode}
                 onAyahAction={onAyahAction}
+                onAyahContext={onAyahContext}
                 highlightedVerseKey={highlightedVerseKey}
+                selectedVerseKey={selectedVerseKey}
                 highlightedWord={highlightedWord}
                 onSurahClick={onSurahClick}
                 onJuzClick={onJuzClick}
@@ -1728,7 +2017,9 @@ export function MushafPageViewer({
                     isFloatingLayout={false}
                     focusMode={focusMode}
                     onAyahAction={onAyahAction}
+                    onAyahContext={onAyahContext}
                     highlightedVerseKey={highlightedVerseKey}
+                    selectedVerseKey={selectedVerseKey}
                     highlightedWord={highlightedWord}
                     onSurahClick={onSurahClick}
                     onJuzClick={onJuzClick}
@@ -1750,7 +2041,9 @@ export function MushafPageViewer({
                       ref={meaningFrameRef}
                       className="mushaf-page-frame relative z-10 mx-auto flex h-full w-full min-h-0 flex-col"
                     >
-                      {facingContent}
+                      <MushafStudyHeaderContext.Provider value={studyHeaderTarget}>
+                        {facingContent}
+                      </MushafStudyHeaderContext.Provider>
                     </div>
                   </div>
                 </>
@@ -1779,65 +2072,107 @@ export function MushafPageViewer({
           {!enlarged &&
             !inlineIndexOpen &&
             !focusMode &&
+            desktopHeader &&
+            useRail &&
+            (onNext || onPrevious || onEdgeTap) && (
+              <MushafPageTurns
+                language={language}
+                atFirstPage={pageNumber <= pageTurnBounds.first}
+                atLastPage={(facingPage?.pageNumber ?? pageNumber) >= pageTurnBounds.last}
+                onPrevious={onPrevious ?? (() => onEdgeTap?.("right"))}
+                onNext={onNext ?? (() => onEdgeTap?.("left"))}
+              />
+            )}
+
+          {!enlarged &&
+            !inlineIndexOpen &&
+            !focusMode &&
             !useRail &&
             !facingContent &&
             (onNext || onPrevious || onEdgeTap) && (
-              <nav className="mushaf-tablet-turns" aria-label={t(language, "mushaf.pageNavigation")}>
-                <button
-                  type="button"
-                  data-testid="mushaf-tablet-next"
-                  aria-label={t(language, "common.next")}
-                  disabled={pageNumber >= pageTurnBounds.last}
-                  onClick={onNext ?? (() => onEdgeTap?.("left"))}
-                >
-                  <ChevronLeft size={20} aria-hidden="true" />
-                </button>
+              <nav dir="rtl" className="mushaf-tablet-turns" aria-label={t(language, "mushaf.pageNavigation")}>
                 <button
                   type="button"
                   data-testid="mushaf-tablet-previous"
                   aria-label={t(language, "common.previous")}
+                  title={`${t(language, "common.previous")} — ${t(language, "mushaf.keyPrevious")}`}
+                  aria-keyshortcuts="ArrowRight"
                   disabled={pageNumber <= pageTurnBounds.first}
                   onClick={onPrevious ?? (() => onEdgeTap?.("right"))}
                 >
                   <ChevronRight size={20} aria-hidden="true" />
                 </button>
+                <button
+                  type="button"
+                  data-testid="mushaf-tablet-next"
+                  aria-label={t(language, "common.next")}
+                  title={`${t(language, "common.next")} — ${t(language, "mushaf.keyNext")}`}
+                  aria-keyshortcuts="ArrowLeft"
+                  disabled={pageNumber >= pageTurnBounds.last}
+                  onClick={onNext ?? (() => onEdgeTap?.("left"))}
+                >
+                  <ChevronLeft size={20} aria-hidden="true" />
+                </button>
               </nav>
             )}
-          {!enlarged && desktopFooter && useRail && <div className="mushaf-desktop-bottom">{desktopFooter}</div>}
-
-          {(enlarged || bottomLeftControl || bottomRightControl || showBottomCenter || (!useRail && !focusMode)) && (
-            <div dir="ltr" data-overlay-edge="bottom" className="mushaf-control-band mushaf-control-band--bottom">
-              {!enlarged && (bottomLeftControl || (!useRail && !focusMode)) && (
-                <div
-                  data-testid="mushaf-corner-bottom-left"
-                  className="col-start-1 row-start-1 flex min-w-0 justify-center gap-1.5"
-                >
-                  {!useRail && !focusMode && zoomTrigger}
-                  {!zoomReplacesFocus && bottomLeftControl}
-                </div>
-              )}
-
-              {(enlarged || showBottomCenter || !useRail) && (
-                <div
-                  data-testid="mushaf-control-bottom-center"
-                  className="col-start-2 row-start-1 flex min-w-0 justify-center gap-1.5"
-                >
-                  {(!enlarged && bottomCenterControl) || (
-                    <PageFurnitureFoot pageNumber={pageNumber} language={language} onPageClick={onPageClick} floating />
-                  )}
-                </div>
-              )}
-
-              {!enlarged && bottomRightControl && (
-                <div
-                  data-testid="mushaf-corner-bottom-right"
-                  className="col-start-3 row-start-1 flex min-w-0 justify-center gap-1.5"
-                >
-                  {bottomRightControl}
-                </div>
-              )}
+          {!enlarged && desktopFooter && useRail && (
+            <div className="mushaf-desktop-bottom">
+              {desktopFooter}
+              {progressContext}
             </div>
           )}
+
+          {!enlarged &&
+            (!useRail || focusMode) &&
+            (bottomLeftControl || bottomRightControl || showBottomCenter || (!useRail && !focusMode)) && (
+              <div
+                dir="ltr"
+                data-overlay-edge="bottom"
+                data-selection-actions={Boolean(selectionActions)}
+                className="mushaf-control-band mushaf-control-band--bottom"
+              >
+                {!enlarged && (bottomLeftControl || (!useRail && !focusMode)) && (
+                  <div
+                    data-testid="mushaf-corner-bottom-left"
+                    className="col-start-1 row-start-1 flex min-w-0 justify-center gap-1.5"
+                  >
+                    {!useRail && !focusMode && zoomTrigger}
+                    {!useRail && !focusMode && railPlayback && railPlayback(true)}
+                    {!zoomReplacesFocus && bottomLeftControl}
+                  </div>
+                )}
+
+                {(enlarged || showBottomCenter || !useRail) && (
+                  <div
+                    data-testid="mushaf-control-bottom-center"
+                    className="col-start-2 row-start-1 flex min-w-0 justify-center gap-1.5"
+                  >
+                    {(!enlarged && bottomCenterControl) || (
+                      <PageFurnitureFoot
+                        pageNumber={pageNumber}
+                        language={language}
+                        onPageClick={onPageClick}
+                        floating
+                      />
+                    )}
+                  </div>
+                )}
+
+                {!enlarged && (bottomRightControl || studyControl) && (
+                  <div
+                    data-testid="mushaf-corner-bottom-right"
+                    className="col-start-3 row-start-1 flex min-w-0 justify-center gap-1.5"
+                  >
+                    {bottomRightControl}
+                    {studyControl}
+                  </div>
+                )}
+                {!inlineIndexOpen && selectionActions && (
+                  <div className="mushaf-footer-selection">{selectionActions}</div>
+                )}
+                {!footerContent && !(desktopFooter && useRail) && progressContext}
+              </div>
+            )}
 
           {!enlarged && !useRail && footerContent && (
             <div
@@ -1848,8 +2183,14 @@ export function MushafPageViewer({
               <div className="mx-auto flex w-full items-center" style={{ maxWidth: CHROME_MEASURE }}>
                 {footerContent}
               </div>
+              {progressContext}
             </div>
           )}
+          {!enlarged &&
+            !(desktopFooter && useRail) &&
+            !(!useRail && footerContent) &&
+            !hasBottomBand &&
+            progressContext}
         </article>
       )}
     </QuranReadingZoom>
@@ -1963,6 +2304,8 @@ export function MushafListeningPage({
   magnification = 100,
   onlySurah,
   showZoomControl = true,
+  following = false,
+  onManualBrowse,
 }: {
   lines: MushafWordToken[][];
   language: AppLanguage;
@@ -1973,6 +2316,8 @@ export function MushafListeningPage({
   magnification?: number;
   onlySurah?: number;
   showZoomControl?: boolean;
+  following?: boolean;
+  onManualBrowse?: () => void;
   highlightedVerseKey?: string | null;
   highlightedWord?: { verseKey: string; position: number } | null;
 }) {
@@ -1985,6 +2330,31 @@ export function MushafListeningPage({
       ),
     [lines, onlySurah, pageNumber, useQcfGlyphs],
   );
+  if (magnification > 100) {
+    const active = zoomWords.findIndex((word) =>
+      highlightedWord
+        ? word.id === `${highlightedWord.verseKey}:${highlightedWord.position}`
+        : word.verseKey === highlightedVerseKey,
+    );
+    return (
+      <div className="audio-listening-zoom">
+        <EnlargedQuran
+          inline
+          focusOnMount={false}
+          dismissable={false}
+          words={zoomWords}
+          language={language}
+          scale={magnification}
+          initialAnchor={Math.max(0, active)}
+          followAnchor={following ? active : undefined}
+          activeWordId={highlightedWord ? `${highlightedWord.verseKey}:${highlightedWord.position}` : undefined}
+          onBrowse={onManualBrowse}
+          onClose={() => undefined}
+          onScale={() => undefined}
+        />
+      </div>
+    );
+  }
   const content = (
     <>
       <div
@@ -1993,7 +2363,7 @@ export function MushafListeningPage({
             "--mushaf-magnification": Math.max(1, Math.min(2, magnification / 100)),
             width: `calc(100% * ${magnification / 100})`,
             maxWidth: "none",
-            "--mushaf-listening-height": `calc(max(36rem, 100cqh) * ${magnification / 100})`,
+            "--mushaf-listening-height": `calc((100cqh - var(--listening-navigation-space, 0px) - var(--listening-translation-space, 0px) - 8px) * ${magnification / 100})`,
           } as CSSProperties
         }
         aria-hidden="true"

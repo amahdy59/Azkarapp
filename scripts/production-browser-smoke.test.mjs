@@ -27,3 +27,9 @@ test("serves root and repository-path artifacts without accepting remote or ambi
   for (const value of ["https://wa-zaker.com/", "//example.com/", "/../", "/path?value/", "relative/"])
     expect(() => validateArtifactBase(value)).toThrow(/artifact base/);
 });
+
+test("never uses async predicates inside page.waitForFunction", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync("scripts/production-browser-smoke.mjs", "utf8");
+  expect(source).not.toMatch(/waitForFunction\s*\(\s*async\b/);
+});

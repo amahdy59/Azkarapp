@@ -1,5 +1,15 @@
 # Browser retry and flake ownership
 
+## 2026-12-05 — Testing pipeline and production-smoke root-cause fixes
+
+Inspected Quality `47541915819` (`c4062693`: 6,664 expected, 10 flaky retries, 0 unexpected), preceding Quality `47533098558` (8 flaky retries), and `Deploy GitHub Pages` run `47549633246` (`verify-production` failure at live SW controller check):
+
+- **Share modal pointer checkbox misses (`ayah-image-sharing.spec.ts`, `pre-phase-nine.spec.ts` on Firefox/WebKit)**: `AyahShareStudio.tsx` and `CollectionShareModal.tsx` ran `onFocusCapture` scrolling synchronously on pointer-induced `mousedown`/`pointerdown` focus, shifting checkboxes before `mouseup`. Bounded pointer-press suppression now skips focus scroll adjustment during pointer presses while preserving keyboard and programmatic focus scrolling.
+- **Live Pages smoke SW timeout (`47549633246`, `scripts/production-browser-smoke.mjs`)**: `page.waitForFunction(async () => ...)` does not await async browser predicates and resolved immediately on the returned `Promise` before SW activation finished on GitHub Pages CDN. Replaced with `expect.poll(() => page.evaluate(async () => ...), { timeout: 60_000 })`, guarded by regression test.
+- **Finite arrival animation race (`e2e/shared-card-finish.spec.ts` on Chromium)**: `.surface-card-finish` 260ms `fade-in` could complete naturally while toggling the filter disclosure; asserted that no new arrival `startTime` begins instead of requiring still-running arrivals.
+- **Focus & animation readiness synchronization (`prayer-card-desktop`, `audio-options-library`, `audio-haram-downloads`, `audio-continuity`)**: Polled dialog focus containment after `320 -> 1440` `ResponsiveSheet` remount; awaited popover animation settlement before slider pointer input; awaited listbox dismissal after `Escape`; and awaited queue visibility + focus readiness before `Escape`.
+- **Long-journey deadline & shard starvation**: Split `ayah-image-sharing` per theme, `mushaf-hover-contrast` rail specs by language, and `app-motion-audit` families into separate top-level `.spec.ts` files backed by shared helpers. Local verification outcomes belong in [TEST_PIPELINE_OPTIMIZATION_2026_12_05_REPORT.md](reports/TEST_PIPELINE_OPTIMIZATION_2026_12_05_REPORT.md).
+
 ## 2026-12-05 — Resumed release retry intake
 
 The completed exact-commit inventory records 6,639 initial passes, 27 consistent failures and eight successful retries, with no skipped identities or run errors. WebKit-2 job `145716764360` accounts for 26 failures at the same focus-visible setup assertion; its helper is corrected using a real in-page Tab between two temporary text inputs. Keep this harness correction separate from application focus compliance and ordinary sequential-navigation coverage. Both failed browser job logs and verify job `145737371896` are retained and inspected.

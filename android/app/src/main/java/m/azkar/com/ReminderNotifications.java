@@ -6,6 +6,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioAttributes;
+import android.net.Uri;
 import android.os.Build;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -45,11 +47,15 @@ final class ReminderNotifications {
     private static Notification build(Context context, int id, String title, String body, String language, String source) {
         boolean arabic = "ar".equals(language);
         Context strings = NotificationText.localized(context, language);
+        JSONObject extra = null;
+        try { extra = new JSONObject(source).optJSONObject("extra"); } catch (Exception ignored) { }
+        String audio = extra == null ? "silent" : extra.optString("azkarappAudio", "silent");
+        String reminderLanguage = extra == null ? language : extra.optString("azkarLanguage", language);
+        int leadMinutes = extra == null ? 0 : extra.optInt("azkarappLead", 0);
+        String channelId = reminderChannelId(audio, reminderLanguage, leadMinutes);
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager manager = context.getSystemService(NotificationManager.class);
-            if (manager.getNotificationChannel("default") == null) {
-                manager.createNotificationChannel(new NotificationChannel("default", context.getString(R.string.app_name), NotificationManager.IMPORTANCE_DEFAULT));
-            }
+            ensureChannel(context, manager, channelId, audio, reminderLanguage, leadMinutes);
         }
         Intent open = new Intent(context, MainActivity.class).setAction(Intent.ACTION_MAIN)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -60,7 +66,7 @@ final class ReminderNotifications {
         PendingIntent read = PendingIntent.getActivity(context, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Intent dismiss = new Intent(context, NotificationActionReceiver.class).setAction("dismiss-reminder").putExtra("id", id);
         PendingIntent close = PendingIntent.getBroadcast(context, id, dismiss, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "default")
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(R.drawable.widget_mark).setColor(context.getColor(R.color.notification_accent))
                 .setContentTitle(title).setContentText(body).setContentIntent(read).setAutoCancel(true)
                 .setDefaults(Notification.DEFAULT_ALL)
@@ -78,6 +84,33 @@ final class ReminderNotifications {
                     .setCustomBigContentView(content(context, title, body, arabic, true));
         }
         return builder.build();
+    }
+
+    private static String reminderChannelId(String audio, String language, int leadMinutes) {
+        if ("spoken".equals(audio) && ("ar".equals(language) || "en".equals(language))) {
+            return "azkar-prayer-" + language + "-" + (leadMinutes == 0 ? "now" : "soon") + "-v1";
+        }
+        if ("chime".equals(audio)) return "azkar-reminder-chime-v1";
+        if ("silent".equals(audio)) return "azkar-reminder-silent-v1";
+        return "default";
+    }
+
+    private static void ensureChannel(Context context, NotificationManager manager, String id, String audio, String language, int leadMinutes) {
+        if (manager.getNotificationChannel(id) != null) return;
+        String name = "default".equals(id) ? context.getString(R.string.app_name)
+                : id.startsWith("azkar-prayer-")
+                ? "Spoken prayer reminders (" + language + ", " + (leadMinutes == 0 ? "now" : "soon") + ")"
+                : "chime".equals(audio) ? "Reminder chime" : "Silent reminders";
+        NotificationChannel channel = new NotificationChannel(id, name, NotificationManager.IMPORTANCE_DEFAULT);
+        if ("spoken".equals(audio) || "chime".equals(audio)) {
+            int resource = "chime".equals(audio) ? R.raw.reminder_chime : context.getResources().getIdentifier(
+                    "prayer_" + (leadMinutes == 0 ? "now" : "soon") + "_" + language, "raw", context.getPackageName());
+            if (resource != 0) {
+                Uri sound = Uri.parse("android.resource://" + context.getPackageName() + "/" + resource);
+                channel.setSound(sound, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
+            }
+        }
+        manager.createNotificationChannel(channel);
     }
 
     private static RemoteViews content(Context context, String title, String body, boolean arabic, boolean expanded) {

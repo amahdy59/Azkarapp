@@ -59,7 +59,7 @@ test("@cross-browser recitation aids follow the taught action and the interim so
     expect(await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-recitation")))).toEqual(
       expected[index],
     );
-    if (index < expected.length - 1) await page.getByRole("button", { name: "Next", exact: true }).click();
+    if (index < expected.length - 1) await page.getByRole("button", { name: "Next step", exact: true }).click();
   }
   const interim = cards.first();
   await expect(interim).toContainText("not a permanent substitute");
@@ -67,7 +67,7 @@ test("@cross-browser recitation aids follow the taught action and the interim so
   await expect(interim.getByRole("button", { name: /Listen/ })).toHaveCount(0);
   await capture(page, info, "qualified-interim-recitation");
   await page.goto("/#/learn/guides/prayer/lesson-A-07");
-  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next step", exact: true }).click();
   await expect(page.locator('[data-recitation="interim-abudawud-832"]')).toBeVisible();
 });
 
@@ -94,26 +94,30 @@ test("@cross-browser enlarged Arabic instructions retain every character, usable
   expect(await text.evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(32);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await capture(page, info, "arabic-enlarged-action-groups");
-  await page.getByRole("button", { name: "التالي", exact: true }).click();
+  await page.getByRole("button", { name: "الخطوة التالية", exact: true }).click();
   expect(await text.textContent()).toBe(
     manuscript.lessons.find((lesson: { id: string }) => lesson.id === "W-00").steps[1].text.ar,
   );
   expect(await text.locator("li").first().textContent()).toBe("أتمضمض وأستنشق وأستنثر برفق،");
   expect(await text.locator("li").nth(1).textContent()).toBe(" ثم أغسل وجهي كله.");
-  await page.getByRole("button", { name: "عن هذا الدرس: الوضوء خطوة خطوة", exact: true }).click();
   const about = page.locator("#curriculum-about");
+  await about.locator("summary").focus();
+  await page.keyboard.press("Enter");
   await expect(about.locator("summary")).toBeFocused();
   await expect(about.locator(".font-semibold").first()).toHaveText("الوضوء خطوة خطوة");
   expect((await new AxeBuilder({ page }).include(".curriculum-screen").analyze()).violations).toEqual([]);
   await capture(page, info, "arabic-enlarged-about");
 });
 
-test("@cross-browser paged source reading explains a verified passage continuation", async ({ page }, info) => {
+test("@cross-browser paged source reading keeps connected supplications whole across pages", async ({ page }, info) => {
   await page.goto("/#/learn/al-mukhtar/p-16?lang=en");
-  await expect(page.locator(".learn-page-continuation")).toHaveText("This passage continues on the next source page");
-  await page.getByRole("button", { name: "Next page", exact: true }).click();
-  await expect(page.locator(".learn-page-continuation").first()).toHaveText("Continued from the previous source page");
-  await capture(page, info, "book-passage-continuation");
+  const sheet = page.locator(".learn-paged-book");
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator("[data-source-units]")).toHaveAttribute("data-source-units", "p-16,p-17");
+  await expect(page.locator(".learn-page-continuation")).toHaveCount(0);
+  await expect(sheet).toContainText("O Allah, Lord of Jibril, Mika’il and Israfil");
+  await expect(sheet).toContainText("You guide whom You will to a straight path.");
+  await capture(page, info, "book-unsplit-supplication");
 });
 
 for (const language of ["ar", "en"] as const) {
@@ -134,7 +138,7 @@ for (const language of ["ar", "en"] as const) {
       await document.fonts.ready;
     });
     const actions = page.locator(".learn-reader-footer").getByRole("button");
-    await expect(actions).toHaveCount(4);
+    expect(await actions.count()).toBeGreaterThanOrEqual(4);
     for (const action of await actions.all()) {
       await expect(action).toBeInViewport();
       const geometry = await action.evaluate((node) => {

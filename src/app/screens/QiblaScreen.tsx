@@ -1,20 +1,17 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Compass, HelpCircle, Info, MapPin, RefreshCw } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { QiblaCompassDial } from "../components/QiblaCompassDial";
 import { Modal, ResponsiveSheet, SheetHeader } from "../components/ResponsiveSheet";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
-import { getMagneticDeclination } from "../content/geomagnetic";
 import { detectUserCoordinates, type CoordinateDetectionResult } from "../content/prayerCalculation";
 import { displayLocationName } from "../content/prayerLocations";
 import { formatNumerals } from "../formatting";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { useNow } from "../hooks/useNow";
-import { useQiblaCompass } from "../hooks/useQiblaCompass";
+import { useQiblaGuidance } from "../hooks/useQiblaGuidance";
 import { t } from "../i18n";
-import { vibrateIfEnabled } from "../motionPreferences";
-import { getKaabaDistance, getQiblaBearing, getQiblaTurn, normalizeDegrees } from "../qibla";
+import { normalizeDegrees } from "../qibla";
 import type { AppLanguage, LocationSettings } from "../types";
 import "./qibla-screen.css";
 
@@ -45,42 +42,17 @@ export function QiblaScreen({
   const locationDescriptionId = useId();
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
-  const [aligned, setAligned] = useState(false);
   const mounted = useRef(true),
-    locationRequest = useRef(0),
-    alignmentArmed = useRef(true);
-  const dayKey = useNow().toISOString().slice(0, 10);
+    locationRequest = useRef(0);
   const showDesktopGuide = useMediaQuery("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
-  const savedLatitude = locationSettings?.latitude,
-    savedLongitude = locationSettings?.longitude;
-  const savedCoordinates =
-    typeof savedLatitude === "number" &&
-    Number.isFinite(savedLatitude) &&
-    Math.abs(savedLatitude) <= 90 &&
-    typeof savedLongitude === "number" &&
-    Number.isFinite(savedLongitude) &&
-    Math.abs(savedLongitude) <= 180
-      ? { latitude: savedLatitude, longitude: savedLongitude }
-      : null;
-  const coordinates = deviceLocation ?? savedCoordinates;
-  const latitude = coordinates?.latitude,
-    longitude = coordinates?.longitude;
-  const declination = useMemo(
-    () =>
-      latitude !== undefined && longitude !== undefined
-        ? getMagneticDeclination(latitude, longitude, new Date(`${dayKey}T00:00:00Z`), deviceLocation?.altitude ?? 0)
-        : null,
-    [latitude, longitude, dayKey, deviceLocation?.altitude],
-  );
-  const compass = useQiblaCompass(declination, !showDesktopGuide);
-  const bearing = coordinates ? getQiblaBearing(coordinates.latitude, coordinates.longitude) : null;
-  const distanceKm = coordinates ? getKaabaDistance(coordinates.latitude, coordinates.longitude) : null;
+  const { coordinates, compass, bearing, distanceKm, live, turn, nearTarget, aligned, knownAccuracy } =
+    useQiblaGuidance({
+      locationSettings,
+      deviceLocation,
+      enabled: !showDesktopGuide,
+      hapticFeedback,
+    });
   const degrees = bearing === null ? "" : formatNumerals(Math.round(bearing), language);
-  const turn = bearing === null || !compass.reading ? null : getQiblaTurn(bearing, compass.reading.heading);
-  const rawTurn = bearing === null || !compass.reading ? null : getQiblaTurn(bearing, compass.reading.rawHeading);
-  const nearTarget = turn !== null && rawTurn !== null && Math.abs(turn) <= 3 && Math.abs(rawTurn) <= 3;
-  const knownAccuracy = compass.reading?.accuracy !== null && compass.reading?.accuracy !== undefined;
-  const leftAlignment = rawTurn === null || Math.abs(rawTurn) > 5;
   const locationLabel = deviceLocation
     ? displayLocationName(
         {
@@ -108,21 +80,6 @@ export function QiblaScreen({
       mounted.current = false;
     };
   }, []);
-  useEffect(() => {
-    if (leftAlignment) alignmentArmed.current = true;
-  }, [leftAlignment]);
-  useEffect(() => {
-    setAligned(false);
-    if (!nearTarget || !knownAccuracy) return;
-    const timer = window.setTimeout(() => {
-      setAligned(true);
-      if (alignmentArmed.current) {
-        vibrateIfEnabled(hapticFeedback, 15);
-        alignmentArmed.current = false;
-      }
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, [nearTarget, knownAccuracy, hapticFeedback]);
   const detectLocation = async () => {
     const id = ++locationRequest.current;
     setIsLocating(true);
@@ -251,12 +208,12 @@ export function QiblaScreen({
           <section className="qibla-main mx-auto w-full min-w-0 max-w-md" aria-label={t(language, "qibla.title")}>
             <div
               data-testid="qibla-location"
-              className="qibla-location-row flex w-full min-w-0 flex-wrap items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-2"
+              className="qibla-location-row flex w-full min-w-0 flex-wrap items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-1.5"
             >
               <MapPin size={22} className="shrink-0 text-primary" aria-hidden="true" />
               <div className="min-w-0 flex-1 basis-24 break-words">
-                <h2 className="text-base font-bold text-foreground">{locationLabel}</h2>
-                {coordinates && <p className="sr-only">{sourceLabel}</p>}
+                <h2 className="text-base font-bold leading-snug text-foreground">{locationLabel}</h2>
+                {coordinates && <p className="text-xs text-muted-foreground">{sourceLabel}</p>}
               </div>
               <Button
                 ref={locationTrigger}
@@ -308,7 +265,9 @@ export function QiblaScreen({
                       reduceMotion={reduceMotion}
                       language={language}
                       aligned={aligned}
-                      live={turn !== null}
+                      live={live}
+                      turn={turn}
+                      bearing={bearing}
                     />
                   </figure>
                 </div>
@@ -316,14 +275,49 @@ export function QiblaScreen({
                   <h2
                     id="qibla-guidance"
                     aria-label={guidance}
-                    className="flex min-h-8 items-center justify-center gap-2 text-2xl font-extrabold leading-normal text-foreground"
+                    className="flex min-h-7 items-center justify-center gap-1.5 text-xl font-extrabold leading-tight text-foreground tabular-nums sm:text-2xl"
                   >
-                    {aligned && <Check size={24} className="shrink-0 text-primary" aria-hidden="true" />}
-                    {turn === null ? `${degrees}°` : aligned ? t(language, "qibla.alignedShort") : guidance}
+                    {aligned && <Check size={20} className="shrink-0 text-primary" aria-hidden="true" />}
+                    {aligned
+                      ? t(language, "qibla.aligned")
+                      : live && nearTarget
+                        ? t(language, knownAccuracy ? "qibla.holdSteady" : "qibla.approximateAlignment")
+                        : turn === null
+                          ? `${degrees}°`
+                          : guidance}
                   </h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {t(language, `qibla.${cardinalKeys[Math.round(normalizeDegrees(bearing) / 45) % 8]!}`)}
+                  <p className="mt-0.5 text-xs font-medium leading-snug text-muted-foreground">
+                    {aligned
+                      ? t(language, "qibla.keepSteadyHint")
+                      : live
+                        ? t(language, "qibla.pointPhoneTop")
+                        : compass.status === "waiting" || compass.status === "permissionRequired"
+                          ? t(language, `qibla.${cardinalKeys[Math.round(normalizeDegrees(bearing) / 45) % 8]!}`)
+                          : `${t(language, `qibla.${cardinalKeys[Math.round(normalizeDegrees(bearing) / 45) % 8]!}`)} • ${t(language, "qibla.staticGuidanceNote")}`}
                   </p>
+                  <div className="mt-1 flex justify-center">
+                    <span
+                      data-testid="qibla-status-badge"
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-tight tabular-nums ${
+                        aligned
+                          ? "border-primary/45 bg-primary/10 text-foreground"
+                          : live
+                            ? "border-border/70 bg-card/80 text-foreground"
+                            : "border-border/60 bg-card/70 text-muted-foreground"
+                      }`}
+                    >
+                      {aligned && <Check size={12} className="shrink-0 text-primary" aria-hidden="true" />}
+                      <span>
+                        {aligned
+                          ? t(language, "qibla.alignmentConfirmed")
+                          : live
+                            ? t(language, "qibla.liveReadingBadge")
+                            : compass.status === "waiting" || compass.status === "permissionRequired"
+                              ? bearingText
+                              : t(language, "qibla.staticDiagramBadge")}
+                      </span>
+                    </span>
+                  </div>
                 </div>
                 <span role="status" className="sr-only">
                   {turnAnnouncement}

@@ -27,7 +27,10 @@ for (const language of ["ar", "en"]) {
       await page.evaluate(() => {
         document.documentElement.style.fontSize = "200%";
       });
-    const next = page.getByRole("button", { name: language === "ar" ? "التالي" : "Next", exact: true });
+    const next = page.getByRole("button", {
+      name: language === "ar" ? "الخطوة التالية" : "Next step",
+      exact: true,
+    });
     const alts: string[] = [];
     for (let step = 0; step < 4; step++) {
       const image = page.getByTestId("worship-artwork");

@@ -5,6 +5,7 @@ import type { AppLanguage, TextSizeOption } from "../types";
 import { loadPageEnglishTranslation, type QuranPageVerseTranslation } from "../content/quranTranslations";
 import { QuranTranslationText } from "./QuranTranslationText";
 import { getJuzNumberForPage } from "../content/surahInfo";
+import { studyText } from "../i18n/mushafStudy";
 
 export interface QuranPageTranslationPanelProps {
   pageNumber: number;
@@ -18,6 +19,8 @@ export interface QuranPageTranslationPanelProps {
   textSize?: TextSizeOption;
   onManualBrowse?: () => void;
   onResumeFollowing?: () => void;
+  study?: boolean;
+  onSelectVerse?: (key: string) => void;
 }
 
 export function QuranPageTranslationPanel({
@@ -32,6 +35,8 @@ export function QuranPageTranslationPanel({
   textSize = "medium",
   onManualBrowse,
   onResumeFollowing,
+  study = false,
+  onSelectVerse,
 }: QuranPageTranslationPanelProps) {
   const [translations, setTranslations] = useState<QuranPageVerseTranslation[] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -74,22 +79,24 @@ export function QuranPageTranslationPanel({
       dir="ltr"
       className={`quran-page-meaning ${className}`}
     >
-      <header className="mushaf-page-furniture quran-meaning-header" dir="ltr">
-        <div className="quran-meaning-heading" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
-          <h2
-            className="text-base font-semibold text-foreground"
-            lang={language}
-            dir={language === "ar" ? "rtl" : "ltr"}
-          >
-            {surahName}
-          </h2>
-          <p className="quran-meaning-metadata text-sm text-muted-foreground">
-            <span>
-              {t(language, "mushaf.juzLabel", { juz: formatNumerals(getJuzNumberForPage(pageNumber), language) })}
-            </span>
-          </p>
-        </div>
-      </header>
+      {!study && (
+        <header className="mushaf-page-furniture quran-meaning-header" dir="ltr">
+          <div className="quran-meaning-heading" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+            <h2
+              className="text-base font-semibold text-foreground"
+              lang={language}
+              dir={language === "ar" ? "rtl" : "ltr"}
+            >
+              {surahName}
+            </h2>
+            <p className="quran-meaning-metadata text-sm text-muted-foreground">
+              <span>
+                {t(language, "mushaf.juzLabel", { juz: formatNumerals(getJuzNumberForPage(pageNumber), language) })}
+              </span>
+            </p>
+          </div>
+        </header>
+      )}
 
       {loading ? (
         <div role="status" className="flex flex-1 items-center justify-center py-12 text-sm text-muted-foreground">
@@ -97,6 +104,7 @@ export function QuranPageTranslationPanel({
         </div>
       ) : translations && translations.length > 0 ? (
         <QuranTranslationText
+          language={language}
           verses={translatedVerses}
           activeVerseKey={activeVerseKey}
           follow={follow}
@@ -105,6 +113,8 @@ export function QuranPageTranslationPanel({
           variant="page"
           label={t(language, "quranListening.translationForPage", { page: formatNumerals(pageNumber, language) })}
           onManualBrowse={onManualBrowse}
+          onSelectVerse={onSelectVerse}
+          referenceLabel={(reference) => studyText(language, "select", { reference })}
         />
       ) : (
         <div
@@ -122,29 +132,31 @@ export function QuranPageTranslationPanel({
         </div>
       )}
 
-      <footer className="mushaf-page-furniture mushaf-page-furniture--foot quran-meaning-footer" dir="ltr">
-        <span className="text-sm text-muted-foreground font-medium" lang="en" dir="ltr">
-          <bdi lang="en">Saheeh International</bdi>
-        </span>
-        <span
-          className="quran-meaning-page text-sm text-muted-foreground"
-          lang={language}
-          dir={language === "ar" ? "rtl" : "ltr"}
-        >
-          {t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })}
-        </span>
-        {onResumeFollowing && !follow && (
-          <button
-            type="button"
-            className="quran-meaning-resume"
-            onClick={onResumeFollowing}
+      {!study && (
+        <footer className="mushaf-page-furniture mushaf-page-furniture--foot quran-meaning-footer" dir="ltr">
+          <span className="text-sm text-muted-foreground font-medium" lang="en" dir="ltr">
+            <bdi lang="en">Saheeh International</bdi>
+          </span>
+          <span
+            className="quran-meaning-page text-sm text-muted-foreground"
             lang={language}
             dir={language === "ar" ? "rtl" : "ltr"}
           >
-            {t(language, "quranListening.resumeFollowing")}
-          </button>
-        )}
-      </footer>
+            {t(language, "mushaf.pageLabel", { page: formatNumerals(pageNumber, language) })}
+          </span>
+          {onResumeFollowing && !follow && (
+            <button
+              type="button"
+              className="quran-meaning-resume"
+              onClick={onResumeFollowing}
+              lang={language}
+              dir={language === "ar" ? "rtl" : "ltr"}
+            >
+              {t(language, "quranListening.resumeFollowing")}
+            </button>
+          )}
+        </footer>
+      )}
     </section>
   );
 }

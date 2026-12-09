@@ -6,9 +6,9 @@
     "pack": ["8eff90ee080a8d0c20356c0187d2bd3e9ab4788c99873b89b0df5ff2fa2989d4", 38559, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["1614a0c6b3bae352ba39835c3f6fa3105c6445411102d285ac679fe0b2c20106", 1344886, "pdf"],
-      "dark": ["01768222bf6d6f7037a5b579b2d43d5d3fa14c9cbc48f26a1842296eabfdcc8f", 1348101, "pdf"],
-      "navy": ["171594b690603246b7d4c954d76564b90e81bc5e2e289df8d6ffc82f23fbad74", 1345932, "pdf"]
+      "light": ["4c98d19e804819e7eb99b1330903be611ee929a0cb5049f5b4902eb90a8db4d4", 2928188, "pdf"],
+      "dark": ["a45decfef3f2844e6f2b60e59c0e9ac741fa520cfa769b4082e983465c925caf", 2928246, "pdf"],
+      "navy": ["d030f16c87eaee9c2aab92c0b223e6077f9fc31ad2f10e4d752a932e40f4ab2c", 2928055, "pdf"]
     }
   },
   {
@@ -18,9 +18,9 @@
     "pack": ["8ad0505230629614c2e654b176ece9c28b0891c6bb54d437dc21fb96cddaaa5c", 49465, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["1ed3e1ff7c5bd8846d0584ec36f43dfd12316100f4b6d51029601c1d6d5f1d39", 1293015, "pdf"],
-      "dark": ["8f4b9d0bc59b75e32023643c1bebe3cfabdac488740f5d6a3a5caedc2cd2425d", 1296209, "pdf"],
-      "navy": ["871eae4aacea5802c5b669e22d021c0db4bab666d3249d924e292eb67a61f57d", 1294169, "pdf"]
+      "light": ["8db5512f932322bfae2429efb1dbfad158ac67cbe4533a39a9be3103ab5342c7", 2745159, "pdf"],
+      "dark": ["8f2b6e99ba187cb2d75af872438c258c2e402f0ff1fa8942fd4a48e34c2637bd", 2745243, "pdf"],
+      "navy": ["ccf4631fd12de6d3b93881dcd1cca9551c3529b95eab77bf326d36df96e9d7a5", 2745095, "pdf"]
     }
   },
   {
@@ -30,9 +30,9 @@
     "pack": ["f09567c87f72321b1c2b51550966307d67006b83d06f8e5bdc23e93b4a1a7d25", 91328, "bin"],
     "images": [],
     "pdfs": {
-      "light": ["38a5c6e3b8ac2bd09e0602902e89938c662c6c854179196627492e441839099c", 11333906, "pdf"],
-      "dark": ["96d82647575c7d94340be8961d9363c933f6ea7db62938d366b0e45e3a60a543", 11338376, "pdf"],
-      "navy": ["bd86beb2c39b050df798b03fb628154834b34692c45fe5566efbbf9fac5edda8", 11335669, "pdf"]
+      "light": ["016f8a8ce2cde45205a52876aec94a604b0de56b6d6785327041ef495f768101", 11745241, "pdf"],
+      "dark": ["f2d134daca68e5874f1460899b0c62e39418712a39cfa526bbca27e5b711adb6", 11745377, "pdf"],
+      "navy": ["83360f9adad2d15518c76126cb7601afc2f914b0e251363138c4e2731c909312", 11744963, "pdf"]
     }
   }
 ]

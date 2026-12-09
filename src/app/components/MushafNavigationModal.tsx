@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { topOverlay, useOverlayBack } from "../hooks/useOverlayBack";
 import { useOverlayOrigin } from "../hooks/useOverlayOrigin";
 import { useToolbarPanel } from "../hooks/useToolbarPanel";
@@ -6,19 +6,27 @@ import { useOverlayPresence } from "../hooks/useOverlayPresence";
 import "./overlay-surfaces.css";
 import * as Dialog from "@radix-ui/react-dialog";
 import { FIELD_LABEL_CLASS } from "./FormField";
-import type { AppLanguage, QuranVerseBookmark } from "../types";
+import type { AppLanguage, MushafPageTheme, QuranVerseBookmark } from "../types";
 import { t } from "../i18n";
 import { formatNumerals } from "../formatting";
 import {
   SURAHS,
   JUZS,
-  RUB_START_PAGES,
   searchSurahs,
   getJuzNumberForPage,
+  getSurahNumberForPage,
   getSurahDisplayName,
-  getHizbsForJuz,
 } from "../content/surahInfo";
-import { X, Search, Bookmark, ChevronDown, ChevronUp } from "./icons";
+import { X, Search, Bookmark } from "./icons";
+import { MushafJuzIndex } from "./MushafJuzIndex";
+import {
+  MushafQuickDestinations,
+  MushafShortcutEditor,
+  MushafAyahLookup,
+  type MushafDestination,
+} from "./MushafQuickDestinations";
+import { normalizeMushafNumerals as normalizeIndexNumerals, normalizeMushafShortcuts } from "../mushafDestinations";
+import { resolveMushafAyahPage } from "../content/mushafAyahDestination";
 import { TabList, tabPanelProps, type TabDefinition } from "./Tabs";
 import { prefetchMushafPage } from "../content/qcfMushaf";
 import "./mushaf-navigation-modal.css";
@@ -27,7 +35,7 @@ import "./mushaf-navigation-modal.css";
 const PAGE_TAG_CLASS =
   "shrink-0 rounded-full border border-border/60 bg-muted/60 px-2.5 py-1 text-xs font-semibold tabular-nums text-muted-foreground";
 const BOOKMARK_ROW_CLASS =
-  "group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-border/60 bg-card px-3 py-2 text-start transition-colors hover:border-border hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
+  "mushaf-index-bookmark group flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-card px-3 py-2 text-start transition-colors hover:border-border hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
 const BOOKMARK_ICON_CLASS = "flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground";
 
 type NavigationTab = "surahs" | "juzs" | "jump" | "bookmarks";
@@ -45,11 +53,19 @@ export function MushafNavigationModal({
   verseBookmarks: allVerseBookmarks = [],
   onSelectVerseBookmark,
   initialTab = "surahs",
+  initialJumpPage,
   pageRange,
   inline = false,
+  theme,
+  quickShortcuts,
+  onSaveQuickShortcuts,
 }: {
   isOpen: boolean;
   inline?: boolean;
+  /** The reader's already-resolved palette also owns the portalled index. */
+  theme?: MushafPageTheme;
+  quickShortcuts?: readonly string[];
+  onSaveQuickShortcuts?: (ids: string[]) => void;
   onClose: () => void;
   currentPage: number;
   onSelectPage: (page: number) => void;
@@ -62,46 +78,88 @@ export function MushafNavigationModal({
   onSelectVerseBookmark?: (bookmark: QuranVerseBookmark) => void;
   /** Which tab an opening lands on, so "Bookmarks" opens bookmarks. */
   initialTab?: NavigationTab;
+  /** A footer page identity can seed a jump without moving the reading position. */
+  initialJumpPage?: number;
   /**
    * Optional page span for the current surah context.
    */
   pageRange?: { first: number; last: number };
 }) {
-  const backDismiss = useOverlayBack(isOpen, onClose);
+  const [editingShortcuts, setEditingShortcuts] = useState(false);
+  const [localShortcuts, setLocalShortcuts] = useState(() => normalizeMushafShortcuts(quickShortcuts));
+  const savedShortcuts = useMemo(
+    () => normalizeMushafShortcuts(quickShortcuts ?? localShortcuts),
+    [quickShortcuts, localShortcuts],
+  );
+  const [shortcutDraft, setShortcutDraft] = useState(savedShortcuts);
+  const [quickPreview, setQuickPreview] = useState<MushafDestination>();
+  const [shortcutNotice, setShortcutNotice] = useState("");
+  const [ayahBusy, setAyahBusy] = useState(false);
+  const [ayahError, setAyahError] = useState("");
+  const ayahRequest = useRef<AbortController | null>(null);
+  const cancelCustomization = useCallback(() => {
+    setEditingShortcuts(false);
+    setShortcutNotice(t(language, "mushafDestinations.cancelled"));
+    requestAnimationFrame(() =>
+      tabContentRef.current?.querySelector<HTMLButtonElement>(".mushaf-destination-heading button")?.focus(),
+    );
+  }, [language]);
+  const dismissIndex = useCallback(() => {
+    if (editingShortcuts) cancelCustomization();
+    else onClose();
+  }, [editingShortcuts, cancelCustomization, onClose]);
+  const backDismiss = useOverlayBack(isOpen, dismissIndex);
+  const dismissIndexRef = useRef(dismissIndex);
+  useEffect(() => {
+    dismissIndexRef.current = dismissIndex;
+  }, [dismissIndex]);
   const source = useOverlayOrigin(isOpen);
   const [activeTab, setActiveTab] = useState<NavigationTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
-  const [inputPage, setInputPage] = useState(currentPage.toString());
-  const [expandedJuzs, setExpandedJuzs] = useState<Set<number>>(() => new Set([getJuzNumberForPage(currentPage)]));
+  const [inputPage, setInputPage] = useState(formatNumerals(currentPage, language));
+  const currentJuz = getJuzNumberForPage(currentPage);
+  const [previewJuz, setPreviewJuz] = useState(currentJuz);
+  const [pageError, setPageError] = useState(false);
+  const tabScroll = useRef<Partial<Record<NavigationTab, number>>>({});
+  const visitedTabs = useRef(new Set<NavigationTab>());
+  const lastSearch = useRef(searchQuery);
 
   useEffect(() => {
-    if (isOpen) setInputPage(currentPage.toString());
-  }, [currentPage, isOpen]);
+    if (isOpen) {
+      setInputPage(formatNumerals(initialJumpPage ?? currentPage, language));
+      setPageError(false);
+    }
+  }, [currentPage, initialJumpPage, isOpen, language]);
 
   // The caller names the tab when it opens the sheet; reopening from the same
   // entry point must land there again, not on whatever was left showing.
   useEffect(() => {
     if (isOpen) {
       setActiveTab(initialTab);
-      setExpandedJuzs(new Set([getJuzNumberForPage(currentPage)]));
+      setEditingShortcuts(false);
+      setQuickPreview(undefined);
+      setShortcutNotice("");
+      setAyahBusy(false);
+      setAyahError("");
+      setPreviewJuz(getJuzNumberForPage(currentPage));
+      tabScroll.current = {};
+      visitedTabs.current.clear();
     }
   }, [initialTab, isOpen, currentPage]);
 
-  const toggleJuz = (juzNumber: number) => {
-    setExpandedJuzs((prev) => {
-      const next = new Set(prev);
-      if (next.has(juzNumber)) {
-        next.delete(juzNumber);
-      } else {
-        next.add(juzNumber);
-      }
-      return next;
-    });
-  };
+  useEffect(() => {
+    return () => {
+      ayahRequest.current?.abort();
+    };
+  }, [isOpen, activeTab, editingShortcuts]);
+
+  useEffect(() => {
+    if (editingShortcuts) tabContentRef.current?.querySelector<HTMLElement>("input[type=search]")?.focus();
+  }, [editingShortcuts]);
 
   const filteredSurahs = useMemo(() => {
-    return searchSurahs(searchQuery, language);
+    return searchSurahs(normalizeIndexNumerals(searchQuery), language);
   }, [searchQuery, language]);
 
   useEffect(() => {
@@ -127,6 +185,30 @@ export function MushafNavigationModal({
     return () => document.removeEventListener("keydown", scrollToEdge);
   }, [isOpen]);
   const inlineIndexRef = useRef<HTMLElement>(null);
+  const dialogIndexRef = useRef<HTMLDivElement>(null);
+  const [chromeRecovery, setChromeRecovery] = useState(false);
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const root = inline ? inlineIndexRef.current : dialogIndexRef.current;
+    if (!root || typeof ResizeObserver === "undefined") return;
+    const chrome = [
+      ...root.querySelectorAll<HTMLElement>(
+        ".mushaf-index-header, .mushaf-index-controls, .mushaf-index-results, .mushaf-index-footer",
+      ),
+    ];
+    const measure = () => {
+      if (!root.clientHeight) return;
+      const required = chrome.reduce((height, element) => height + element.getBoundingClientRect().height, 0);
+      // Only when chrome plus one usable target cannot fit: one whole-frame
+      // recovery scrollport replaces the body scroller, never a footer scroller.
+      setChromeRecovery(required + 44 > root.clientHeight);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    chrome.forEach((element) => observer.observe(element));
+    measure();
+    return () => observer.disconnect();
+  }, [isOpen, inline, activeTab, editingShortcuts]);
   const replaced = useToolbarPanel(inline && isOpen, inlineIndexRef, onClose);
   const retained = useOverlayPresence(inline && isOpen);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -154,31 +236,61 @@ export function MushafNavigationModal({
   const revealCurrent = useCallback(() => {
     const container = tabContentRef.current;
     if (!container) return;
-    const target =
-      container.querySelector<HTMLElement>('[data-current-quarter="true"]') ??
-      container.querySelector<HTMLElement>('[aria-current="true"], [aria-current="page"]');
+    const target = container.querySelector<HTMLElement>(
+      activeTab === "juzs" ? '.mushaf-juz-choice[aria-current="true"]' : '[aria-current="true"], [aria-current="page"]',
+    );
     if (target) {
       const bounds = container.getBoundingClientRect();
       const current = target.getBoundingClientRect();
-      container.scrollTop += current.top - bounds.top - (container.clientHeight - current.height) / 2;
-      const index = inlineIndexRef.current;
-      if (inline && index) {
-        const viewport = index.getBoundingClientRect();
-        const item = target.getBoundingClientRect();
-        if (item.bottom > viewport.bottom) index.scrollTop += Math.ceil(item.bottom - viewport.bottom);
-      }
+      if (current.top < bounds.top) container.scrollTop += current.top - bounds.top;
+      else if (current.bottom > bounds.bottom) container.scrollTop += current.bottom - bounds.bottom;
     }
-  }, [inline]);
+  }, [activeTab]);
+
+  const showReadingPosition = () => {
+    if (activeTab === "juzs") setPreviewJuz(currentJuz);
+    if (activeTab === "surahs") setSearchQuery("");
+    requestAnimationFrame(revealCurrent);
+  };
+
+  const changeTab = (next: NavigationTab) => {
+    setEditingShortcuts(false);
+    setAyahBusy(false);
+    setAyahError("");
+    tabScroll.current[activeTab] = tabContentRef.current?.scrollTop ?? 0;
+    setActiveTab(next);
+  };
 
   useEffect(() => {
-    if (!isOpen || searchQuery.trim() !== "") return;
-    const frame = requestAnimationFrame(revealCurrent);
+    if (!isOpen) return;
+    const frame = requestAnimationFrame(() => {
+      if (visitedTabs.current.has(activeTab)) {
+        if (tabContentRef.current) tabContentRef.current.scrollTop = tabScroll.current[activeTab] ?? 0;
+      } else {
+        // A new panel must not inherit a clamped offset from the previous tab.
+        // Start at its beginning, then reveal the current location if needed.
+        if (tabContentRef.current) tabContentRef.current.scrollTop = 0;
+        revealCurrent();
+        visitedTabs.current.add(activeTab);
+      }
+    });
     return () => cancelAnimationFrame(frame);
-  }, [isOpen, activeTab, searchQuery, currentPage, revealCurrent]);
+  }, [isOpen, activeTab, revealCurrent]);
+
+  useEffect(() => {
+    if (!isOpen || activeTab !== "surahs" || lastSearch.current === searchQuery) return;
+    lastSearch.current = searchQuery;
+    const frame = requestAnimationFrame(() => {
+      if (searchQuery.trim()) {
+        if (tabContentRef.current) tabContentRef.current.scrollTop = 0;
+      } else revealCurrent();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen, activeTab, searchQuery, revealCurrent]);
 
   const handleJump = (page: number) => {
-    const valid = Math.max(1, Math.min(604, Math.floor(page)));
-    onSelectPage(valid);
+    if (!Number.isInteger(page) || page < 1 || page > 604) return;
+    onSelectPage(page);
     onClose();
   };
 
@@ -189,10 +301,14 @@ export function MushafNavigationModal({
 
   const handleInputSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const num = parseInt(inputPage, 10);
-    if (!isNaN(num) && inRange(num)) {
-      handleJump(num);
+    const value = normalizeIndexNumerals(inputPage).trim();
+    const num = /^\d+$/.test(value) ? Number(value) : NaN;
+    if (!Number.isSafeInteger(num) || !inRange(num)) {
+      setPageError(true);
+      return;
     }
+    setPageError(false);
+    handleJump(num);
   };
 
   const quickPages = useMemo(() => {
@@ -216,6 +332,9 @@ export function MushafNavigationModal({
   const bookmarks = pageRange ? allBookmarks.filter(inRange) : allBookmarks;
   const verseBookmarks = pageRange ? allVerseBookmarks.filter((b) => inRange(b.page)) : allVerseBookmarks;
 
+  const readingSurah = selectedSurah ?? getSurahNumberForPage(currentPage);
+  const readingContext = `${getSurahDisplayName(readingSurah, language)} · ${t(language, "common.juz")} ${formatNumerals(currentJuz, language)} · ${t(language, "mushaf.pageShort", { page: formatNumerals(currentPage, language) })}`;
+
   const tabs: ReadonlyArray<TabDefinition<NavigationTab>> = [
     { value: "surahs", label: <span>{t(language, "mushaf.tabSurahs")}</span> },
     { value: "juzs", label: <span>{t(language, "mushaf.tabJuzs")}</span> },
@@ -234,7 +353,7 @@ export function MushafNavigationModal({
       if (topOverlay() !== inlineIndexRef.current) return;
       event.preventDefault();
       event.stopPropagation();
-      onClose();
+      dismissIndexRef.current();
     };
     document.addEventListener("keydown", dismiss);
     return () => {
@@ -254,10 +373,12 @@ export function MushafNavigationModal({
       <div className="mushaf-index-header flex shrink-0 items-center justify-between gap-2 border-b border-border/40 py-2.5 sm:py-3">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <Title
-            id={inline ? titleId : undefined}
+            {...(inline ? { id: titleId } : {})}
+            aria-label={t(language, "mushaf.indexTitle")}
             className="break-words text-base font-extrabold leading-snug text-foreground sm:text-lg"
           >
-            {t(language, "mushaf.indexTitle")}
+            <span className="mushaf-index-title-full">{t(language, "mushaf.indexTitle")}</span>
+            <span className="mushaf-index-title-compact">{t(language, "mushaf.indexCompactTitle")}</span>
           </Title>
         </div>
         {!inline && (
@@ -278,16 +399,16 @@ export function MushafNavigationModal({
       <div className="mushaf-index-controls shrink-0">
         <TabList
           value={activeTab}
-          onChange={setActiveTab}
+          onChange={changeTab}
           tabs={tabs}
           direction={direction}
           idPrefix="mushaf-index"
           aria-label={t(language, "mushaf.indexTitle")}
-          className="mushaf-index-tabs grid grid-cols-[repeat(auto-fit,minmax(min(100%,3rem),1fr))] gap-1"
+          className="mushaf-index-tabs choice-pill--tonal grid grid-cols-[repeat(auto-fit,minmax(min(100%,3rem),1fr))] gap-1"
           itemClassName={(selected) =>
             `flex min-h-11 min-w-0 items-center justify-center whitespace-normal wrap-anywhere [&_span]:min-w-0 px-2 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring sm:text-sm ${
               selected
-                ? "border-primary text-primary"
+                ? "border-primary text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`
           }
@@ -315,7 +436,10 @@ export function MushafNavigationModal({
               {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => {
+                    setSearchQuery("");
+                    searchRef.current?.focus();
+                  }}
                   aria-label={t(language, "common.clear")}
                   className="absolute flex size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                   style={{ insetInlineEnd: 0 }}
@@ -328,6 +452,11 @@ export function MushafNavigationModal({
         )}
       </div>
 
+      {activeTab === "surahs" && (
+        <p className="mushaf-index-results text-xs text-muted-foreground" role="status">
+          {t(language, "mushaf.surahResults", { count: formatNumerals(filteredSurahs.length, language) })}
+        </p>
+      )}
       {/* Tab Content */}
       <div
         ref={tabContentRef}
@@ -337,6 +466,9 @@ export function MushafNavigationModal({
         {/* Surahs Tab - 2 Columns Grid */}
         {activeTab === "surahs" && (
           <div className="mushaf-index-surahs grid gap-2">
+            {filteredSurahs.length === 0 && (
+              <p className="mushaf-index-empty text-sm text-muted-foreground">{t(language, "mushaf.noSurahResults")}</p>
+            )}
             {filteredSurahs.map((surah) => {
               const isCurrent =
                 selectedSurah !== undefined
@@ -356,15 +488,14 @@ export function MushafNavigationModal({
                   aria-current={isCurrent ? "true" : undefined}
                   className={`mushaf-index-surah group flex min-h-11 min-w-0 flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring cursor-pointer ${
                     isCurrent
-                      ? "border-primary bg-primary/10 text-primary"
+                      ? "border-primary bg-primary/10 text-foreground"
                       : "border-border/60 bg-card hover:border-border hover:bg-muted/50 text-foreground"
                   }`}
-                  style={{ contentVisibility: "auto", containIntrinsicSize: "4rem" }}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2">
                     <span
                       className={`flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold tabular-nums font-sans ${
-                        isCurrent ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
+                        isCurrent ? "bg-primary/10 text-foreground" : "bg-muted text-foreground"
                       }`}
                     >
                       {formatNumerals(surah.number, language)}
@@ -374,6 +505,9 @@ export function MushafNavigationModal({
                     </span>
                   </div>
 
+                  {isCurrent && (
+                    <Bookmark size={15} aria-label={t(language, "mushaf.readingPosition")} className="shrink-0" />
+                  )}
                   <span className="mushaf-index-surah-page shrink-0 text-xs font-medium tabular-nums text-muted-foreground">
                     {t(language, "mushaf.pageShort", { page: formatNumerals(surah.startPage, language) })}
                   </span>
@@ -383,156 +517,45 @@ export function MushafNavigationModal({
           </div>
         )}
 
-        {/* Juzs Tab - Accordion with Hizbs & Quarters */}
         {activeTab === "juzs" && (
-          <div className="flex flex-col gap-2">
-            {JUZS.map((juz) => {
-              const isCurrentJuz = getJuzNumberForPage(currentPage) === juz.number;
-              const surahName = getSurahDisplayName(juz.startSurahNumber, language);
-              const isExpanded = expandedJuzs.has(juz.number);
-              const hizbs = getHizbsForJuz(juz.number);
-
-              return (
-                <div
-                  key={juz.number}
-                  className={`rounded-xl border transition-colors ${
-                    isCurrentJuz ? "border-primary bg-card shadow-sm" : "border-border/60 bg-card"
-                  }`}
-                >
-                  {/* Juz Header Row */}
-                  <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2">
-                    <button
-                      type="button"
-                      onClick={() => handleJump(juz.startPage)}
-                      onMouseEnter={() => prefetchMushafPage(juz.startPage)}
-                      onPointerDown={() => prefetchMushafPage(juz.startPage)}
-                      aria-current={isCurrentJuz ? "true" : undefined}
-                      className="group flex min-h-11 min-w-0 flex-1 flex-wrap items-center justify-between gap-2 text-start focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring rounded-lg cursor-pointer"
-                      title={t(language, "mushaf.pageLabel", { page: formatNumerals(juz.startPage, language) })}
-                    >
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span
-                          className={`flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold tabular-nums font-sans ${
-                            isCurrentJuz ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
-                          }`}
-                        >
-                          {formatNumerals(juz.number, language)}
-                        </span>
-                        <div className="flex min-w-0 flex-col items-start text-start">
-                          <span className="arabic-ui break-words text-sm font-bold leading-tight text-foreground">
-                            {isArabic ? juz.nameArabic : juz.nameEnglish}
-                          </span>
-                          <span className="mt-0.5 break-words text-xs text-muted-foreground">
-                            <span>{surahName}</span>
-                            <span aria-hidden="true"> · </span>
-                            <span>
-                              {t(language, "reader.ayahLabel", { ayah: formatNumerals(juz.startAyah, language) })}
-                            </span>
-                          </span>
-                        </div>
-                      </div>
-
-                      <span className={PAGE_TAG_CLASS}>
-                        {t(language, "mushaf.pageShort", { page: formatNumerals(juz.startPage, language) })}
-                      </span>
-                    </button>
-
-                    {/* Accordion Toggle */}
-                    <button
-                      type="button"
-                      onClick={() => toggleJuz(juz.number)}
-                      aria-expanded={isExpanded}
-                      aria-label={`${t(language, "mushaf.toggleQuarters")} - ${isArabic ? juz.nameArabic : juz.nameEnglish}`}
-                      className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring active:scale-95 cursor-pointer"
-                    >
-                      {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                    </button>
-                  </div>
-
-                  {/* Expanded Hizbs & Quarters Section */}
-                  {isExpanded && (
-                    <div className="border-t border-border/50 bg-muted/30 p-2 space-y-2 animate-in fade-in duration-fast">
-                      {hizbs.map((hizb) => {
-                        return (
-                          <div key={hizb.hizbNumber} className="space-y-1">
-                            <div className="flex items-center justify-between px-1 text-xs font-semibold text-muted-foreground">
-                              <span>
-                                {t(language, "mushaf.hizbLabel", {
-                                  number: formatNumerals(hizb.hizbNumber, language),
-                                })}
-                              </span>
-                              <span className="tabular-nums">
-                                {t(language, "mushaf.pageShort", {
-                                  page: formatNumerals(hizb.startPage, language),
-                                })}
-                              </span>
-                            </div>
-
-                            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,4rem),1fr))] gap-1">
-                              {hizb.quarters.map((q) => {
-                                const isCurrentQuarter =
-                                  currentPage >= q.startPage &&
-                                  (q.rubNumber === 240 || currentPage < (RUB_START_PAGES[q.rubNumber] ?? 605));
-                                return (
-                                  <button
-                                    key={q.rubNumber}
-                                    type="button"
-                                    onClick={() => handleJump(q.startPage)}
-                                    onMouseEnter={() => prefetchMushafPage(q.startPage)}
-                                    onPointerDown={() => prefetchMushafPage(q.startPage)}
-                                    aria-current={isCurrentQuarter ? "true" : undefined}
-                                    data-current-quarter={isCurrentQuarter ? "true" : undefined}
-                                    title={`${t(language, "mushaf.quarterLabel", { number: formatNumerals(q.quarterNumber, language) })}${q.firstWord ? ` - ${q.firstWord}` : ""} - ${t(language, "mushaf.pageLabel", { page: formatNumerals(q.startPage, language) })}`}
-                                    className={`flex flex-col items-center justify-center rounded-lg border px-1 py-1.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring cursor-pointer ${
-                                      isCurrentQuarter
-                                        ? "border-primary bg-primary text-primary-foreground font-bold shadow-sm"
-                                        : "border-border/60 bg-card hover:border-border hover:bg-muted text-foreground"
-                                    }`}
-                                  >
-                                    <span className="text-xs font-bold leading-tight">
-                                      {t(language, "mushaf.quarterShort", {
-                                        number: formatNumerals(q.quarterNumber, language),
-                                      })}
-                                    </span>
-                                    {q.firstWord && (
-                                      <span
-                                        className={`mt-0.5 truncate max-w-full px-0.5 text-micro font-semibold leading-tight ${
-                                          isCurrentQuarter ? "text-primary-foreground" : "text-foreground"
-                                        }`}
-                                        dir="rtl"
-                                      >
-                                        {q.firstWord}
-                                      </span>
-                                    )}
-                                    <span
-                                      className={`mt-0.5 text-micro tabular-nums leading-none ${
-                                        isCurrentQuarter
-                                          ? "text-primary-foreground opacity-90"
-                                          : "text-muted-foreground"
-                                      }`}
-                                    >
-                                      {t(language, "mushaf.pageShort", {
-                                        page: formatNumerals(q.startPage, language),
-                                      })}
-                                    </span>
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          <MushafJuzIndex
+            language={language}
+            currentPage={currentPage}
+            currentJuz={currentJuz}
+            previewJuz={previewJuz}
+            onPreview={setPreviewJuz}
+            onNavigate={handleJump}
+            onPrepare={prefetchMushafPage}
+          />
         )}
 
         {/* Jump to Page Tab */}
-        {activeTab === "jump" && (
+        {activeTab === "jump" && editingShortcuts && (
+          <MushafShortcutEditor language={language} value={shortcutDraft} onChange={setShortcutDraft} />
+        )}
+        {activeTab === "jump" && !editingShortcuts && (
           <div className="flex flex-col gap-4 py-1 sm:gap-5">
+            <MushafQuickDestinations
+              language={language}
+              currentPage={currentPage}
+              selectedId={quickPreview?.id}
+              shortcuts={savedShortcuts}
+              onPreview={(destination) => {
+                ayahRequest.current?.abort();
+                setAyahBusy(false);
+                setQuickPreview(destination);
+              }}
+              onBookmarks={() => changeTab("bookmarks")}
+              onCustomize={() => {
+                ayahRequest.current?.abort();
+                setAyahBusy(false);
+                setAyahError("");
+                setShortcutDraft([...savedShortcuts]);
+                setEditingShortcuts(true);
+                setShortcutNotice("");
+                if (tabContentRef.current) tabContentRef.current.scrollTop = 0;
+              }}
+            />
             <form onSubmit={handleInputSubmit} className="flex flex-col gap-2">
               <label htmlFor="page-jump-input" className={FIELD_LABEL_CLASS}>
                 {pageRange
@@ -545,23 +568,79 @@ export function MushafNavigationModal({
               <div className="flex gap-2">
                 <input
                   id="page-jump-input"
-                  type="number"
-                  min={firstPage}
-                  max={lastPage}
+                  type="text"
+                  autoComplete="off"
+                  aria-invalid={pageError || undefined}
+                  aria-describedby={pageError ? "mushaf-page-error" : undefined}
                   value={inputPage}
-                  onChange={(e) => setInputPage(e.target.value)}
+                  onChange={(e) => {
+                    setInputPage(e.target.value);
+                    setPageError(false);
+                    ayahRequest.current?.abort();
+                    setAyahBusy(false);
+                    const normalized = normalizeIndexNumerals(e.target.value).trim();
+                    const page = /^\d+$/.test(normalized) ? Number(normalized) : NaN;
+                    setQuickPreview(
+                      Number.isSafeInteger(page) && inRange(page)
+                        ? { id: `page:${page}`, page, label: t(language, "mushafDestinations.exactPage") }
+                        : undefined,
+                    );
+                  }}
                   inputMode="numeric"
                   onWheel={(event) => event.currentTarget.blur()}
                   className="min-h-11 flex-1 rounded-xl border border-border bg-input-background px-4 py-2.5 text-center text-base font-bold tabular-nums text-foreground focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                 />
                 <button
                   type="submit"
-                  className="min-h-11 rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                  className="mushaf-index-action"
+                  aria-label={t(language, "mushafDestinations.goPage")}
                 >
                   {t(language, "mushaf.jumpButton")}
                 </button>
               </div>
+              {pageError && (
+                <p id="mushaf-page-error" role="alert" className="text-sm text-destructive">
+                  {t(language, "mushaf.invalidPage", {
+                    first: formatNumerals(firstPage, language),
+                    last: formatNumerals(lastPage, language),
+                  })}
+                </p>
+              )}
             </form>
+
+            <MushafAyahLookup
+              language={language}
+              busy={ayahBusy}
+              error={ayahError}
+              onEdit={() => {
+                ayahRequest.current?.abort();
+                setAyahBusy(false);
+                setAyahError("");
+                setQuickPreview(undefined);
+              }}
+              onLookup={async (surah, ayah) => {
+                ayahRequest.current?.abort();
+                const request = new AbortController();
+                ayahRequest.current = request;
+                setAyahBusy(true);
+                setAyahError("");
+                setQuickPreview(undefined);
+                try {
+                  const page = await resolveMushafAyahPage(surah, ayah, request.signal);
+                  if (request.signal.aborted) return;
+                  setQuickPreview({
+                    id: `ayah:${surah}:${ayah}`,
+                    page,
+                    surah,
+                    label: `${getSurahDisplayName(surah, language)} · ${t(language, "reader.ayahLabel", { ayah: formatNumerals(ayah, language) })}`,
+                  });
+                } catch {
+                  if (!request.signal.aborted) setAyahError(t(language, "mushafDestinations.unavailable"));
+                } finally {
+                  if (!request.signal.aborted) setAyahBusy(false);
+                }
+              }}
+            />
 
             {/* Direct Page Selection Grid */}
             <details
@@ -572,9 +651,9 @@ export function MushafNavigationModal({
               }}
             >
               <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:ring-[3px] focus-visible:ring-ring">
-                {t(language, "mushaf.quickJump")}
+                {t(language, "mushafDestinations.browsePages")}
               </summary>
-              <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+              <div className="mushaf-quick-page-grid grid gap-1.5 sm:gap-2">
                 {quickPages.map((p) => {
                   const isCurrentPage = p === currentPage;
                   return (
@@ -618,8 +697,11 @@ export function MushafNavigationModal({
                         <span className={BOOKMARK_ICON_CLASS}>
                           <Bookmark size={16} />
                         </span>
-                        <span className="truncate text-base font-bold text-foreground">
-                          {t(language, "mushaf.pageLabel", { page: formatNumerals(page, language) })}
+                        <span className="min-w-0 break-words text-base font-bold text-foreground">
+                          <span className="block text-xs font-medium text-muted-foreground">
+                            {getSurahDisplayName(getSurahNumberForPage(page), language)}
+                          </span>
+                          <span>{t(language, "mushaf.pageLabel", { page: formatNumerals(page, language) })}</span>
                         </span>
                       </div>
                       <span className={PAGE_TAG_CLASS}>
@@ -645,7 +727,7 @@ export function MushafNavigationModal({
                         <span className={BOOKMARK_ICON_CLASS}>
                           <Bookmark size={16} className="fill-current" />
                         </span>
-                        <span className="truncate text-base font-bold text-foreground">
+                        <span className="min-w-0 break-words text-base font-bold text-foreground">
                           {surahName} -{" "}
                           {t(language, "reader.ayahLabel", { ayah: formatNumerals(ayah || "", language) })}
                         </span>
@@ -663,6 +745,115 @@ export function MushafNavigationModal({
           </div>
         )}
       </div>
+      <footer
+        className="mushaf-index-footer"
+        data-tab={activeTab}
+        data-editing-shortcuts={editingShortcuts || undefined}
+      >
+        {activeTab === "jump" ? (
+          <>
+            <div className="mushaf-index-destination-preview">
+              <p className="text-sm font-semibold" role="status">
+                {editingShortcuts
+                  ? t(language, "mushafDestinations.selectedCount", {
+                      count: formatNumerals(shortcutDraft.length, language),
+                      max: formatNumerals(6, language),
+                    })
+                  : quickPreview
+                    ? t(language, "mushafDestinations.previewPage", {
+                        name: quickPreview.label,
+                        page: formatNumerals(quickPreview.page, language),
+                      })
+                    : t(language, "mushafDestinations.choose")}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {editingShortcuts ? "" : t(language, "mushafDestinations.previewHint")}
+              </p>
+            </div>
+            <div className="mushaf-index-footer-actions">
+              {editingShortcuts ? (
+                <>
+                  <button type="button" className="mushaf-index-action" onClick={cancelCustomization}>
+                    {t(language, "mushafDestinations.cancel")}
+                  </button>
+                  <button
+                    type="button"
+                    className="mushaf-index-action mushaf-index-primary"
+                    onClick={() => {
+                      const next = normalizeMushafShortcuts(shortcutDraft);
+                      setLocalShortcuts(next);
+                      onSaveQuickShortcuts?.(next);
+                      setEditingShortcuts(false);
+                      setQuickPreview(undefined);
+                      setShortcutNotice(t(language, "mushafDestinations.saved"));
+                      requestAnimationFrame(() =>
+                        tabContentRef.current
+                          ?.querySelector<HTMLButtonElement>(".mushaf-destination-heading button")
+                          ?.focus(),
+                      );
+                    }}
+                  >
+                    {t(language, "mushafDestinations.save")}
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="mushaf-index-action mushaf-index-primary"
+                  disabled={!quickPreview || ayahBusy}
+                  onClick={() => {
+                    if (!quickPreview) return;
+                    if (quickPreview.surah) onSelectSurah?.(quickPreview.surah);
+                    handleJump(quickPreview.page);
+                  }}
+                >
+                  {t(language, "mushafDestinations.go")}
+                </button>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="mushaf-index-reading text-xs text-muted-foreground">
+              <Bookmark size={16} aria-hidden="true" />
+              <span>
+                <span className="font-semibold">{t(language, "mushaf.readingPosition")}</span>
+                <br />
+                {readingContext}
+              </span>
+              {activeTab === "juzs" && (
+                <button type="button" className="mushaf-index-action" onClick={showReadingPosition}>
+                  {t(language, "mushaf.revealReadingPosition")}
+                </button>
+              )}
+            </div>
+            {activeTab === "juzs" ? (
+              <button
+                type="button"
+                className="mushaf-index-action mushaf-index-primary"
+                aria-label={t(language, "mushaf.goToJuz", { number: formatNumerals(previewJuz, language) })}
+                onClick={() => handleJump(JUZS[previewJuz - 1]!.startPage)}
+                onMouseEnter={() => prefetchMushafPage(JUZS[previewJuz - 1]!.startPage)}
+                onPointerDown={() => prefetchMushafPage(JUZS[previewJuz - 1]!.startPage)}
+              >
+                <span className="mushaf-index-title-full">
+                  {t(language, "mushaf.goToJuz", { number: formatNumerals(previewJuz, language) })}
+                </span>
+                <span className="mushaf-index-title-compact">
+                  {t(language, "mushaf.goToJuzCompact", { number: formatNumerals(previewJuz, language) })}
+                </span>
+              </button>
+            ) : activeTab === "surahs" ? (
+              <button type="button" className="mushaf-index-action" onClick={showReadingPosition}>
+                {t(language, "mushaf.revealReadingPosition")}
+              </button>
+            ) : null}
+          </>
+        )}
+      </footer>
+      <p className="sr-only" role="status">
+        {shortcutNotice}
+      </p>
     </>
   );
   if (inline) {
@@ -672,6 +863,9 @@ export function MushafNavigationModal({
         tabIndex={-1}
         aria-labelledby={titleId}
         data-mushaf-inline-index
+        data-mushaf-index-theme={theme ?? "app"}
+        data-index-tab={activeTab}
+        data-index-recovery={chromeRecovery || undefined}
         data-overlay-surface="panel"
         data-state={isOpen ? "open" : "closed"}
         {...(!isOpen ? { inert: "" } : {})}
@@ -680,7 +874,7 @@ export function MushafNavigationModal({
         data-back-dismiss={backDismiss}
         data-testid="mushaf-index-inline"
         dir={direction}
-        className="mushaf-index-inline flex min-h-0 min-w-0 flex-1 flex-col"
+        className={`mushaf-index-inline flex min-h-0 min-w-0 flex-1 flex-col${theme ? ` theme-${theme}` : ""}`}
       >
         {content}
       </section>
@@ -690,14 +884,23 @@ export function MushafNavigationModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay data-overlay-scrim="" className="fixed inset-0 z-50 bg-black/60 animate-in fade-in" />
+        <Dialog.Overlay data-overlay-scrim="" className="fixed inset-0 z-50 bg-black/60" />
         <Dialog.Content
+          ref={dialogIndexRef}
           data-overlay-surface="modal"
           data-testid="mushaf-index-modal"
+          data-mushaf-index-theme={theme ?? "app"}
+          data-index-tab={activeTab}
+          data-index-recovery={chromeRecovery || undefined}
           data-back-dismiss={backDismiss}
           dir={direction}
           data-dropdown-surface
-          style={{ maxWidth: "min(36rem, calc(100vw - 1rem))" }}
+          onEscapeKeyDown={(event) => {
+            if (editingShortcuts) {
+              event.preventDefault();
+              cancelCustomization();
+            }
+          }}
           onOpenAutoFocus={(event) => {
             if (
               !returnFocusRef.current?.isConnected &&
@@ -718,7 +921,7 @@ export function MushafNavigationModal({
               opener.focus({ preventScroll: true });
             }
           }}
-          className="mushaf-index-dialog fixed z-50 flex flex-col overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-overlay animate-in fade-in zoom-in-95"
+          className={`mushaf-index-dialog fixed z-50 flex flex-col overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-overlay${theme ? ` theme-${theme}` : ""}`}
         >
           {content}
         </Dialog.Content>

@@ -11,6 +11,10 @@
  * fails until the suite is listed here.
  */
 export const ISOLATED_SUITES = [
+  "src/app/hooks/useTafsir.test.tsx",
+  "src/app/hooks/useAyahClipboard.test.ts",
+  "src/app/content/mushafAyahDestination.test.ts",
+  "src/app/components/MushafStudyPanel.test.tsx",
   "src/app/hooks/useTajweedMaintenance.test.tsx",
   "src/app/learning/readerArtworkPart2.test.ts",
   "src/app/hooks/useReaderImage.test.tsx",
@@ -42,6 +46,7 @@ export const ISOLATED_SUITES = [
   "src/app/components/ResponsiveSheet.focus.test.tsx",
   // This suite proves zero acquisition; unrelated async fetches must not carry in.
   "src/app/screens/HomeLearningSection.test.tsx",
+  "src/app/screens/HomeAppShareSection.test.tsx",
   "src/app/progressExport.test.ts",
   "src/app/share/curatedRoutineCards.test.ts",
   "src/app/content/reminderReadings.test.ts",

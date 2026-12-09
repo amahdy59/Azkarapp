@@ -179,3 +179,25 @@ it("maps differently worded printed contents only through complete unambiguous c
   const exact = { unitId: "p-47", title: "Supplications for wind and thunder" };
   expect(learningHeadingTarget({ ...pack, contents: [exact] }, exact)).toBe(exact.title);
 });
+
+it("matches headings when body text adds trailing punctuation such as a colon", () => {
+  const pack: LearningPack = {
+    schema: 1,
+    resourceId: "dalil-al-mutamir-full",
+    language: "ar",
+    contents: [{ unitId: "p-12", title: "صفة العمرة" }],
+    units: [
+      {
+        id: "p-12",
+        sourcePage: 12,
+        title: "صفة العمرة",
+        text: "",
+        nodes: [{ tag: "h3", children: ["صفة العمرة:"] }],
+      },
+    ],
+  };
+  expect(learningHeadingTarget(pack, pack.contents[0]!)).toBe("صفة العمرة:");
+  const node = document.createElement("article");
+  node.innerHTML = "<h3>صفة العمرة:</h3><p>نص</p>";
+  expect(findLearningReadingTarget(node, { kind: "heading", text: "صفة العمرة" })).toBe(node.querySelector("h3"));
+});

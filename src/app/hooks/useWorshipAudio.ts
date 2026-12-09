@@ -2,6 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { AudioController } from "../audio/AudioProvider";
 import { worshipClip } from "../learning/worship";
 
+/** Native preparation can resolve a copy while retaining the same logical plan identity. */
+function ownsLearningPlan(controller: AudioController | null | undefined, planId: string | null) {
+  return Boolean(
+    planId && controller?.state.plan?.id === planId && controller.state.plan.context.purpose === "learning",
+  );
+}
+
 /** Reuse the single media owner; never synthesize or recite Qur'an in the browser. */
 export function useWorshipAudio(
   controller: AudioController | null | undefined,
@@ -9,19 +16,23 @@ export function useWorshipAudio(
   stageId: string,
 ) {
   const [pending, setPending] = useState<{ id: string; stageId: string; generation: number } | null>(null);
+  const [activeClipId, setActiveClipId] = useState<string | null>(null);
   const [notice, setNotice] = useState<"audioUnavailable" | "audioLoading" | null>(null);
   const current = useRef(controller);
   current.current = controller;
+  const startedPlanId = useRef<string | null>(null);
   const epoch = useRef(0);
   const invalidate = useCallback(() => {
     epoch.current += 1;
   }, []);
   useEffect(() => {
     setPending(null);
+    setActiveClipId(null);
     setNotice(null);
+    startedPlanId.current = null;
     return () => {
       invalidate();
-      if (current.current?.state.plan?.context.purpose === "learning") current.current.pause();
+      if (ownsLearningPlan(current.current, startedPlanId.current)) current.current?.pause();
     };
   }, [stageId, invalidate]);
   useEffect(() => {
@@ -61,29 +72,80 @@ export function useWorshipAudio(
         });
       }
       if (generation !== epoch.current) return;
-      if (!plan.entries.length || !audio.startPlan(plan)) setNotice("audioUnavailable");
-      else setNotice(null);
+      if (!plan.entries.length || !audio.startPlan(plan)) {
+        setActiveClipId(null);
+        setNotice("audioUnavailable");
+      } else {
+        startedPlanId.current = plan.id;
+        setActiveClipId(id);
+        setNotice(null);
+      }
     })().catch(() => {
-      if (generation === epoch.current) setNotice("audioUnavailable");
+      if (generation === epoch.current) {
+        setActiveClipId(null);
+        setNotice("audioUnavailable");
+      }
     });
     // Each explicit request is processed once; playback clock updates are unrelated.
   }, [pending, controller, stageId]);
   const listen = (id: string) => {
+    invalidate();
+    setPending(null);
+    if (
+      id === activeClipId &&
+      controller &&
+      ownsLearningPlan(controller, startedPlanId.current) &&
+      controller.state.status === "paused"
+    ) {
+      setNotice(null);
+      controller.play();
+      return;
+    }
     if (!controller && !requestModule) {
       setNotice("audioUnavailable");
       return;
     }
-    epoch.current++;
     setNotice("audioLoading");
+    setActiveClipId(null);
     setPending({ id, stageId, generation: epoch.current });
     if (!controller) requestModule?.();
   };
+  const isLearningPlan = ownsLearningPlan(controller, startedPlanId.current);
+  const playing = isLearningPlan && controller?.state.status === "playing";
+  const hasError = isLearningPlan && controller?.state.status === "error";
+  const paused = isLearningPlan && controller?.state.status === "paused";
+  const pause = () => {
+    invalidate();
+    setPending(null);
+    setNotice(null);
+    if (isLearningPlan) controller?.pause();
+    else setActiveClipId(null);
+  };
+  const replay = () => {
+    if (!activeClipId) return;
+    if (isLearningPlan && controller?.replay) {
+      controller.replay();
+      return;
+    }
+    listen(activeClipId);
+  };
   return {
+    activeClipId: playing || (isLearningPlan && activeClipId) ? activeClipId : null,
+    currentTime: isLearningPlan ? (controller?.state.currentTime ?? 0) : 0,
+    duration: isLearningPlan ? (controller?.state.duration ?? 0) : 0,
+    hasError,
     listen,
     notice,
-    pause: () => {
-      if (controller?.state.plan?.context.purpose === "learning") controller.pause();
+    pause,
+    cancel: () => {
+      pause();
+      setActiveClipId(null);
+      startedPlanId.current = null;
     },
-    playing: controller?.state.plan?.context.purpose === "learning" && controller.state.status === "playing",
+    playbackRate: controller?.state.playbackRate ?? controller?.preferences?.playbackRate ?? 1,
+    playing,
+    paused,
+    replay,
+    setPlaybackRate: controller?.setPlaybackRate ? (rate: number) => controller.setPlaybackRate(rate) : undefined,
   };
 }

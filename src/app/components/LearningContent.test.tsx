@@ -4,6 +4,21 @@ import { LearningContent } from "./LearningContent";
 vi.mock("./umrah-learning.css?inline", () => ({ default: ".source-recitation{display:block}" }));
 
 describe("book chapter presentation", () => {
+  it("highlights normalized Arabic search without changing original letters or combining marks", () => {
+    const original = "آدَابُ القِرَاءَةِ";
+    const { container } = render(
+      <LearningContent
+        nodes={[{ tag: "p", children: [original] }]}
+        images={{}}
+        linkFor={(id) => id}
+        onNavigate={() => {}}
+        searchQuery="اداب"
+      />,
+    );
+    expect(container.querySelector("p")).toHaveTextContent(original);
+    expect(container.querySelector("mark")).toHaveTextContent("آدَابُ");
+    expect(container.querySelector("p")?.textContent).toBe(original);
+  });
   it("exposes multiple editorial annotations as notes rather than duplicate complementary landmarks", () => {
     render(
       <LearningContent

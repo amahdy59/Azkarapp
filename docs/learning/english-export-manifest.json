@@ -6,21 +6,21 @@
   "sourceSha256": "42b65883e929bae266e80b93312120bbd21c5943c3326acb4a40ffb27007fed9",
   "pdfs": {
     "light": {
-      "path": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba.pdf",
-      "sha256": "97fe8dc47516cc02f511fd9de2aab7ae0ae4e81aada8a1c5dd33a1b1aa66a3ba",
-      "bytes": 1282200,
+      "path": "aa9a89e8c52d45c819cd09e4594cd9638ba336a7b8543a1e779d018cda8b8ba3.pdf",
+      "sha256": "aa9a89e8c52d45c819cd09e4594cd9638ba336a7b8543a1e779d018cda8b8ba3",
+      "bytes": 1282057,
       "mime": "application/pdf"
     },
     "dark": {
-      "path": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976.pdf",
-      "sha256": "a64503840409c6b2720bacab0fded05a94aee52977e55f31f511f273b3c25976",
-      "bytes": 1282211,
+      "path": "31b88197270ae8b1e97003354a2d49cca238ef2d6a9e9968d5a78e60569e11ac.pdf",
+      "sha256": "31b88197270ae8b1e97003354a2d49cca238ef2d6a9e9968d5a78e60569e11ac",
+      "bytes": 1282074,
       "mime": "application/pdf"
     },
     "navy": {
-      "path": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0.pdf",
-      "sha256": "5f0728039045bfad83dd2e325053533323e58be556827bc3906044f5bf0d8eb0",
-      "bytes": 1282223,
+      "path": "d104f03fbc68acfdb7c8921367e5f1616ff4ef40677890fc3a54ccc8ccf75638.pdf",
+      "sha256": "d104f03fbc68acfdb7c8921367e5f1616ff4ef40677890fc3a54ccc8ccf75638",
+      "bytes": 1282084,
       "mime": "application/pdf"
     }
   }

@@ -1,0 +1,47 @@
+.mushaf-press-feedback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  color: inherit;
+}
+.mushaf-reader-viewer .mushaf-chrome-action .mushaf-furniture-pill > .mushaf-press-feedback {
+  display: block;
+}
+.mushaf-press-wave {
+  position: absolute;
+  left: var(--press-x);
+  top: var(--press-y);
+  inline-size: var(--press-size);
+  block-size: var(--press-size);
+  border-radius: 50%;
+  background: currentColor;
+  animation: mushaf-action-ripple var(--motion-duration-standard) var(--motion-ease-standard) both;
+}
+@keyframes mushaf-action-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0.08);
+    opacity: 0.14;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+.reduce-motion .mushaf-press-wave {
+  display: none;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-press-wave {
+    display: none;
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .mushaf-press-wave {
+    display: none;
+    animation: none;
+  }
+}

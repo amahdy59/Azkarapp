@@ -3,9 +3,9 @@
   "status": "complete-original-source-english-review-editions",
   "independentReview": "pending",
   "inputs": {
-    "docs/external-sources/source-english-reading.css": "c2c9c039cf2389b452c84cd035fc3e36025cbf23a2519b6740b70a67dd374e81",
+    "docs/external-sources/source-english-reading.css": "57a18eb558dee6518238bb082107935ab9479043740e3851b3e04f57340fac98",
     "src/app/learning/readingEndnotes.ts": "0d48c41afc15f6e5d2abf6938be13b6020cbd30e7e7cc5c465cd6b89048f856b",
-    "scripts/source-english-editions.mjs": "f9b7cce9be5181019a51f544ecbeb57db8bab43566cdbfba8820b265749b3111",
+    "scripts/source-english-editions.mjs": "16054d363cf08077bfd8655f20333ebf4c2977260b8d2078c8089b795522a99c",
     "docs/learning/source-editions/english-reading-corrections.json": "6695b10e62cba005276dac4beb90726ff4a4e8fb466c7586d7bdb5fb20c00d18",
     "src/app/learning/readingCorrections.json": "3b9c119b1b423d989e709a7da7c11fd7617968a1790fc169f3cde10e8d2f7d90",
     "src/app/learning/sourceNotes.json": "ca9f376c203af37863e26da594f2218c014bc064962699cb32c4951e666ecb4d",
@@ -13,12 +13,20 @@
     "docs/learning/audit/primary-source-snapshots-2026-11-29.json": "dfe5b74bb0128ca9a504b8ad42d99b95f1431116dfcc640f2d4dd8371efb9c34",
     "docs/learning/audit/supplementary-primary-sources-2026-11-29.json": "694b1930cb76330882e81785a08a014622999df7bff6803cb0ea78c98fbe94c3",
     "docs/learning/audit/original-source-excerpts-2026-11-30.json": "ec760d13a25a74ffe728037fc8a05db16401993f950ff06c6830604067bfd07d",
-    "scripts/build-source-english-editions.mjs": "acafbe6ba1f77aa4a57f9b6333cb8cac92cc192de06598c7a1068e1529f2e538",
+    "scripts/build-source-english-editions.mjs": "fa896db1846c5fd8ccf4bba53ec7a4a98bbd12080c936f84b13b14951c1c1efb",
+    "scripts/coalesce-print-passages.mjs": "166cf8d2525a90ee86ee1ef8847afd840aae26f0ea282b785398650c9cb8a206",
+    "scripts/pdf-editorial-graphics.mjs": "85c03b8ab8eed4c6f4c73902b74808ac0291abf00e41de7a34a79e3a94d0dd2f",
+    "scripts/publication-diagrams.mjs": "e6dd94b45f8f65da346bc0dcc5354cc1fe114908879eef02a4691363c303d2d3",
+    "docs/external-sources/editorial-art/prompts.json": "359540cdc4285c89a1de1395e815ec7e4f92ce28f4f43d85f20620e0b5800ef7",
+    "docs/external-sources/editorial-art/dawn-courtyard.webp": "d5f11dfc3b6cad468070396a090b2c8775af63fbaada119e7846646ee1c7e311",
+    "docs/external-sources/editorial-art/twilight-lantern.webp": "7d3a054c9ed66914de2d4baff525f42a41a9bbd027eed0ff950473f59ca9d9f3",
+    "docs/external-sources/editorial-art/calm-courtyard-alcove.webp": "0150c7d5204901235124d372fcfc885ca2665a32cf3c116f8917cc057f74b7c9",
+    "docs/external-sources/editorial-art/sanctuary-archway.webp": "77f17ea060239ea515a286cf28ea40c5ca65a3dc88647286eb1bf000e9a4baf8",
     "scripts/validate-original-english-drafts.mjs": "8276e4f60ae0395f4977c71e315b883000bf31fb9b317d793e20f644cba18f85",
     "scripts/validate-full-umrah-english.mjs": "54f077e512fe794f7819d37731fa4a5b0ce6563643b04b78d08b6d16d1a715c6",
     "docs/learning/audit/original-front-matter-review-2026-11-30.json": "61bbbd88272051de22e4cecda249b6d73be716d7ba808a1030e2d8cc3b9b663b",
     "docs/learning/audit/umrah-full-pages-28-46-review-2026-11-30.json": "7492269f5a39ecc34c68440967d28389014284c37dd4946034fd93faf0936c6b",
-    "docs/learning/source-editions/umrah-full-runtime.json": "dee95da69937bab2b62d1fe5b9dc37af0b61399d8d98c309a2e520934a063488",
+    "docs/learning/source-editions/umrah-full-runtime.json": "109ae33840b93e5a3cf85e9d1e4e524e72d301cc077f24c919e33ae640b5a68d",
     "docs/learning/source-editions/umrah-english-paragraph-quran.json": "f1c170bb98f934dc9942e5785e05d3624f5e524ebb59c3a63b19106948d9af61",
     "docs/external-sources/fonts_base64.json": "26d6b52e0bb3c622263539bd9cbe00c4557825596c9d2e67115b7a2d20816fb3",
     "docs/external-sources/assets/font-unicode-map.json": "45a298a2ee79d18028bf328f820ba058db11a6942b6588157611bae9f7bce4b8"
@@ -45,21 +53,21 @@
       "images": [],
       "pdfs": {
         "light": {
-          "path": "1614a0c6b3bae352ba39835c3f6fa3105c6445411102d285ac679fe0b2c20106.pdf",
-          "sha256": "1614a0c6b3bae352ba39835c3f6fa3105c6445411102d285ac679fe0b2c20106",
-          "bytes": 1344886,
+          "path": "4c98d19e804819e7eb99b1330903be611ee929a0cb5049f5b4902eb90a8db4d4.pdf",
+          "sha256": "4c98d19e804819e7eb99b1330903be611ee929a0cb5049f5b4902eb90a8db4d4",
+          "bytes": 2928188,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "01768222bf6d6f7037a5b579b2d43d5d3fa14c9cbc48f26a1842296eabfdcc8f.pdf",
-          "sha256": "01768222bf6d6f7037a5b579b2d43d5d3fa14c9cbc48f26a1842296eabfdcc8f",
-          "bytes": 1348101,
+          "path": "a45decfef3f2844e6f2b60e59c0e9ac741fa520cfa769b4082e983465c925caf.pdf",
+          "sha256": "a45decfef3f2844e6f2b60e59c0e9ac741fa520cfa769b4082e983465c925caf",
+          "bytes": 2928246,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "171594b690603246b7d4c954d76564b90e81bc5e2e289df8d6ffc82f23fbad74.pdf",
-          "sha256": "171594b690603246b7d4c954d76564b90e81bc5e2e289df8d6ffc82f23fbad74",
-          "bytes": 1345932,
+          "path": "d030f16c87eaee9c2aab92c0b223e6077f9fc31ad2f10e4d752a932e40f4ab2c.pdf",
+          "sha256": "d030f16c87eaee9c2aab92c0b223e6077f9fc31ad2f10e4d752a932e40f4ab2c",
+          "bytes": 2928055,
           "mime": "application/pdf"
         }
       }
@@ -85,21 +93,21 @@
       "images": [],
       "pdfs": {
         "light": {
-          "path": "1ed3e1ff7c5bd8846d0584ec36f43dfd12316100f4b6d51029601c1d6d5f1d39.pdf",
-          "sha256": "1ed3e1ff7c5bd8846d0584ec36f43dfd12316100f4b6d51029601c1d6d5f1d39",
-          "bytes": 1293015,
+          "path": "8db5512f932322bfae2429efb1dbfad158ac67cbe4533a39a9be3103ab5342c7.pdf",
+          "sha256": "8db5512f932322bfae2429efb1dbfad158ac67cbe4533a39a9be3103ab5342c7",
+          "bytes": 2745159,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "8f4b9d0bc59b75e32023643c1bebe3cfabdac488740f5d6a3a5caedc2cd2425d.pdf",
-          "sha256": "8f4b9d0bc59b75e32023643c1bebe3cfabdac488740f5d6a3a5caedc2cd2425d",
-          "bytes": 1296209,
+          "path": "8f2b6e99ba187cb2d75af872438c258c2e402f0ff1fa8942fd4a48e34c2637bd.pdf",
+          "sha256": "8f2b6e99ba187cb2d75af872438c258c2e402f0ff1fa8942fd4a48e34c2637bd",
+          "bytes": 2745243,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "871eae4aacea5802c5b669e22d021c0db4bab666d3249d924e292eb67a61f57d.pdf",
-          "sha256": "871eae4aacea5802c5b669e22d021c0db4bab666d3249d924e292eb67a61f57d",
-          "bytes": 1294169,
+          "path": "ccf4631fd12de6d3b93881dcd1cca9551c3529b95eab77bf326d36df96e9d7a5.pdf",
+          "sha256": "ccf4631fd12de6d3b93881dcd1cca9551c3529b95eab77bf326d36df96e9d7a5",
+          "bytes": 2745095,
           "mime": "application/pdf"
         }
       }
@@ -150,21 +158,21 @@
       ],
       "pdfs": {
         "light": {
-          "path": "38a5c6e3b8ac2bd09e0602902e89938c662c6c854179196627492e441839099c.pdf",
-          "sha256": "38a5c6e3b8ac2bd09e0602902e89938c662c6c854179196627492e441839099c",
-          "bytes": 11333906,
+          "path": "016f8a8ce2cde45205a52876aec94a604b0de56b6d6785327041ef495f768101.pdf",
+          "sha256": "016f8a8ce2cde45205a52876aec94a604b0de56b6d6785327041ef495f768101",
+          "bytes": 11745241,
           "mime": "application/pdf"
         },
         "dark": {
-          "path": "96d82647575c7d94340be8961d9363c933f6ea7db62938d366b0e45e3a60a543.pdf",
-          "sha256": "96d82647575c7d94340be8961d9363c933f6ea7db62938d366b0e45e3a60a543",
-          "bytes": 11338376,
+          "path": "f2d134daca68e5874f1460899b0c62e39418712a39cfa526bbca27e5b711adb6.pdf",
+          "sha256": "f2d134daca68e5874f1460899b0c62e39418712a39cfa526bbca27e5b711adb6",
+          "bytes": 11745377,
           "mime": "application/pdf"
         },
         "navy": {
-          "path": "bd86beb2c39b050df798b03fb628154834b34692c45fe5566efbbf9fac5edda8.pdf",
-          "sha256": "bd86beb2c39b050df798b03fb628154834b34692c45fe5566efbbf9fac5edda8",
-          "bytes": 11335669,
+          "path": "83360f9adad2d15518c76126cb7601afc2f914b0e251363138c4e2731c909312.pdf",
+          "sha256": "83360f9adad2d15518c76126cb7601afc2f914b0e251363138c4e2731c909312",
+          "bytes": 11744963,
           "mime": "application/pdf"
         }
       }

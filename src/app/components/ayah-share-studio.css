@@ -18,15 +18,6 @@
 .ayah-share-header > div {
   display: contents;
 }
-.ayah-share-header > .ayah-share-step-header {
-  display: block;
-  grid-column: 1 / -1;
-  margin-top: 8px;
-}
-.ayah-share-header .sharing-steps button {
-  width: 100%;
-  height: auto;
-}
 .ayah-share-header button {
   width: 44px;
   height: 44px;
@@ -90,9 +81,14 @@
   height: auto;
   max-width: 100%;
   margin-inline: auto;
-  max-height: 20dvh;
+  max-height: clamp(200px, 38dvh, 360px);
   object-fit: contain;
   border-radius: var(--ds-radius-control);
+}
+@container ayah-sharing (width < 44rem) {
+  .ayah-share-studio[data-view="customize"] .ayah-share-preview {
+    display: none;
+  }
 }
 .ayah-share-placeholder {
   aspect-ratio: 4 / 5;
@@ -137,6 +133,19 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+@container ayah-sharing (max-width: 18em) {
+  .ayah-share-footer .sharing-export-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ayah-share-footer .sharing-export-actions button,
+  .ayah-share-footer .sharing-export-actions button > span,
+  [data-testid="share-format-bar"] span {
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+}
 @container ayah-sharing (min-width: 44rem) {
   .ayah-share-body {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -158,4 +167,39 @@
 
 .ayah-share-preview[data-inspect] img {
   max-height: 60dvh;
+}
+.ayah-share-meanings {
+  container: share-meanings / inline-size;
+}
+
+@container share-meanings (max-width: 24rem) {
+  .ayah-share-glossary,
+  .ayah-share-glossary tbody {
+    display: block;
+  }
+
+  .ayah-share-glossary thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ayah-share-glossary tbody tr {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .ayah-share-glossary tbody th,
+  .ayah-share-glossary tbody td {
+    display: block;
+    inline-size: auto;
+    padding: 0;
+    border: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }

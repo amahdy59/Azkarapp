@@ -4,6 +4,9 @@
   --control-cue-scale: var(--motion-icon-hover-scale);
   --control-cue-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
+[data-card-action] .control-cue {
+  transition: scale var(--motion-duration-fast) var(--control-cue-ease);
+}
 [data-card-action]:not(:disabled, [aria-disabled="true"], [data-disabled]):focus-visible .control-cue {
   scale: var(--control-cue-scale);
 }
@@ -57,6 +60,21 @@
     ):not(:focus-visible):not(:has(:focus-visible)):hover {
     box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 12%, transparent);
     filter: none;
+  }
+
+  /* The inset reflection and tint reveal the target without moving its text,
+     photograph, outline, or hit area. Keyboard focus keeps the stronger edge. */
+  [data-card-action].card-hover-surface:not(:disabled, [aria-disabled="true"], [data-disabled]):not(:focus-visible):not(
+      :has(:focus-visible)
+    ):hover:not([data-zikr-card]),
+  [data-card-action].card-hover-surface[data-zikr-card]:has([data-zikr-select]:hover):not(:has(:focus-visible)) {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, currentColor 16%, transparent),
+      inset 0 0 0 999px color-mix(in srgb, var(--primary) 6%, transparent),
+      var(--shadow-raised);
+  }
+  [data-card-action].card-hover-surface:hover .card-hover-cue {
+    color: var(--primary);
   }
 }
 @media (forced-colors: active) {

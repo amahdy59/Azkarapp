@@ -4,7 +4,8 @@ import { SegmentedControl } from "../../components/SegmentedControl";
 import { LANGUAGES_LIST } from "../../languageOptions";
 import { formatNumerals } from "../../formatting";
 import { t } from "../../i18n";
-import type { AppLanguage, MasbahaAppearance, ThemeMode } from "../../types";
+import type { AppLanguage, MasbahaAppearance, ThemeMode, WirdProgressStyle } from "../../types";
+import { homeWirdText } from "../../i18n/homeWird";
 import { MasbahaAppearanceChoices } from "../../components/MasbahaAppearanceChoices";
 import { SettingsSection, SettingsToggleRow, SubHeader } from "./SettingsPrimitives";
 import { ThemeModeSelector } from "./ThemeModeSelector";
@@ -16,6 +17,8 @@ export interface AppearancePanelProps {
   themeMode: ThemeMode;
   highContrast: boolean;
   homeWirdImages?: boolean;
+  wirdProgressStyle?: WirdProgressStyle;
+  onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;
   paperTexture?: boolean;
   onPaperTextureChange?: (value: boolean) => void;
   masbahaAppearance?: MasbahaAppearance;
@@ -42,6 +45,8 @@ export function AppearancePanel({
   themeMode,
   highContrast,
   homeWirdImages = false,
+  wirdProgressStyle = "ring",
+  onWirdProgressStyleChange,
   paperTexture = true,
   onPaperTextureChange,
   masbahaAppearance = "landscape",
@@ -240,6 +245,31 @@ export function AppearancePanel({
                 onChange={() => onReduceTransparencyChange(!reduceTransparency)}
               />
             )}
+          </SettingsSection>
+        )}
+        {onWirdProgressStyleChange && (
+          <SettingsSection label={homeWirdText(language, "styleTitle")} className="mt-3" variant="content">
+            <p id="wird-progress-style-hint" className="mb-3 text-sm leading-relaxed text-muted-foreground">
+              {homeWirdText(language, "styleHint")}
+            </p>
+            <SegmentedControl
+              value={wirdProgressStyle}
+              onChange={onWirdProgressStyleChange}
+              direction={direction}
+              aria-label={homeWirdText(language, "styleTitle")}
+              aria-describedby="wird-progress-style-hint"
+              className="flex flex-wrap gap-1 bg-muted/80 p-1 rounded-xl"
+              itemClassName={(selected) =>
+                `min-h-11 flex-[1_1_10rem] rounded-lg px-1 py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring ${
+                  selected ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`
+              }
+              options={(["ring", "line"] as const).map((value) => ({
+                value,
+                label: homeWirdText(language, value),
+                testId: `wird-progress-style-${value}`,
+              }))}
+            />
           </SettingsSection>
         )}
         <SettingsSection className="mt-3">

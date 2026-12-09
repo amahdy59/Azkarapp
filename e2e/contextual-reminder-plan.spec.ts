@@ -157,7 +157,7 @@ test("authenticated extension is cached before its first offline use @cross-brow
     const meaning = card.getByTestId("daily-evidence-meaning");
     await meaning.locator("summary").click();
     await expect(meaning).toHaveAttribute("open");
-    await expect(meaning.locator("p")).not.toBeEmpty();
+    await expect(meaning.locator("p").first()).not.toBeEmpty();
     await card.getByTestId("daily-evidence-refresh").click();
     await expect(card).not.toHaveAttribute("data-evidence-id", "tirmidhi:747");
   } finally {

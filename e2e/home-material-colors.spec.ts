@@ -97,7 +97,7 @@ for (const language of ["ar", "en"] as const) {
         await page.addStyleTag({ content: `html { font-size: ${scenario.scale * 100}% !important; }` });
       const books = page.getByTestId("home-learning");
       const explore = books.getByRole("button").first();
-      const share = page.getByTestId("home-app-sharing").getByRole("button");
+      const share = page.getByTestId("home-app-sharing");
       await expect(books).toBeVisible();
       if ("photoFailure" in scenario) await expect(page.getByTestId("time-of-day-scene-window")).toHaveCount(0);
       await share.scrollIntoViewIfNeeded();

@@ -1,0 +1,618 @@
+.mushaf-reader-viewer:has(.mushaf-study) {
+  --paper-grain: none;
+}
+.mushaf-study {
+  --study-focus: #005ea8;
+  container: mushaf-study / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  color: var(--mushaf-ink, var(--foreground));
+  background: var(--mushaf-paper, var(--background));
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.mushaf-study-header {
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--mushaf-ink, var(--foreground)) 78%,
+    var(--mushaf-paper, var(--background))
+  );
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  flex-shrink: 0;
+  border: 0 !important;
+  background: none;
+  block-size: 56px;
+  min-block-size: 56px;
+  max-block-size: 56px;
+  overscroll-behavior: contain;
+}
+.mushaf-reader-viewer:is([data-theme="dark"], [data-theme="midnight"], [data-theme="oled"]) .mushaf-study,
+.mushaf-study-sheet:is(.theme-dark, .theme-midnight, .theme-oled) .mushaf-study {
+  --study-focus: #8cc8ff;
+}
+.mushaf-study-title {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  text-align: center;
+  align-self: start;
+}
+.mushaf-study-title h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+.mushaf-study-title h2::before,
+.mushaf-study-title h2::after {
+  content: none;
+}
+.mushaf-study-title p {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin-block-start: 3px;
+  overflow-wrap: anywhere;
+}
+.mushaf-study :is(button, summary) {
+  min-height: 44px;
+  min-width: 44px;
+}
+.mushaf-study button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.mushaf-study button:disabled {
+  opacity: 0.45;
+}
+.mushaf-study :is(button, summary, input):focus-visible,
+.mushaf-study-prose:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+.mushaf-study-more {
+  color: inherit;
+}
+.mushaf-study .quran-page-meaning {
+  flex: 1;
+  min-height: 0;
+  background: transparent !important;
+}
+.mushaf-study .quran-meaning-text {
+  display: block;
+  padding: 8px 12px 16px;
+  max-width: 75ch;
+  line-height: 1.65;
+  font-family:
+    "Segoe UI Variable",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  color: inherit;
+}
+.mushaf-study .quran-meaning-verse-text {
+  font-family: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: start;
+}
+.mushaf-study .quran-meaning-text p {
+  display: block;
+  font-weight: 400;
+  padding: 0 8px 2px;
+  margin-block-end: 8px;
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  border-radius: 8px;
+}
+.mushaf-study .quran-page-meaning .quran-meaning-text p[aria-current="true"],
+.mushaf-study [data-tafsir-verse][aria-current="true"] {
+  border-inline-start-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.mushaf-study .audio-translation-marker {
+  position: static;
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8125rem;
+  font-family: var(--font-ui-latin);
+  color: var(--mushaf-ink, var(--foreground));
+  font-weight: 700;
+  justify-content: start;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: start;
+  padding: 0.18em 0;
+  line-height: 1.55;
+}
+.mushaf-study .quran-meaning-text p[aria-current="true"] .audio-translation-marker {
+  color: var(--primary);
+  box-shadow: none;
+}
+.mushaf-study-prose {
+  --study-prose-size: 1.25rem;
+  direction: rtl;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 16px 16px;
+  scroll-padding-block: 8px;
+  scrollbar-gutter: stable;
+}
+.mushaf-study-reference {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 32px;
+  padding: 3px 12px;
+  margin-block: 0 8px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mushaf-ink, var(--foreground));
+}
+.mushaf-study .tafsir-section {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mushaf-study .tafsir-section > p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.mushaf-study .tafsir-section [data-testid="tafsir-text"] {
+  font-size: var(--study-prose-size);
+  line-height: 1.85;
+  font-weight: 400;
+}
+.mushaf-study [data-tafsir-verse] {
+  font-size: var(--study-prose-size);
+  line-height: 1.85;
+  padding: 0 8px 2px;
+  margin-block-end: 8px;
+  border-inline-start: 3px solid transparent;
+  border-radius: 8px;
+}
+.mushaf-study [data-tafsir-verse] > [data-testid="tafsir-text"] {
+  display: inline;
+}
+.mushaf-study .tafsir-page-reference {
+  display: inline-block;
+  vertical-align: baseline;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: inherit;
+}
+.mushaf-study .tafsir-page-reference[aria-pressed="true"] {
+  color: var(--primary);
+}
+.mushaf-study .tafsir-page-reference:focus-visible {
+  outline: 2px solid var(--study-focus);
+  outline-offset: 1px;
+}
+.mushaf-study-prose[data-study-size="small"] {
+  --study-prose-size: 1.125rem;
+}
+.mushaf-study-prose[data-study-size="large"] {
+  --study-prose-size: 1.625rem;
+}
+.mushaf-study .tafsir-nav-region {
+  margin-block: 12px 0;
+}
+.mushaf-study .tafsir-nav-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+.mushaf-study-sheet {
+  height: min(90dvh, 56rem);
+  max-height: 90dvh;
+  overflow: hidden;
+}
+.mushaf-study-sheet[role="dialog"],
+.mushaf-study-menu[data-dropdown-surface] {
+  background: var(--mushaf-paper, var(--background)) !important;
+  color: var(--mushaf-ink, var(--foreground));
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+.mushaf-study-sheet .mushaf-study {
+  --foreground: var(--mushaf-ink);
+  --card: var(--mushaf-paper);
+  border: 0;
+  border-radius: 0;
+}
+.mushaf-study-sheet > .mushaf-study {
+  padding-bottom: var(--safe-area-bottom, 0px);
+}
+.mushaf-study-menu [role^="menuitem"] {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mushaf-paper [data-mushaf-meaning]:has(.mushaf-study) > .mushaf-page-frame {
+  padding-inline: 0;
+  max-width: none;
+}
+.mushaf-paper [data-mushaf-meaning]:has(.mushaf-study) {
+  padding-inline: 0;
+}
+.mushaf-reader-viewer[data-desktop-chrome="true"]
+  .mushaf-paper:not([data-magnified="true"])
+  :is([data-mushaf-page], [data-mushaf-meaning]:has(.mushaf-study)) {
+  border: 1px solid color-mix(in srgb, var(--mushaf-ink) 18%, var(--mushaf-paper));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--mushaf-paper) 96%, var(--mushaf-ink));
+}
+.mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning] .mushaf-study {
+  background: transparent;
+}
+.mushaf-meaning-gutter:has(+ [data-mushaf-meaning] .mushaf-study) {
+  align-self: stretch;
+}
+.mushaf-meaning-gutter:has(+ [data-mushaf-meaning] .mushaf-study)::after {
+  display: none;
+}
+[data-study-selected="true"] {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+  box-shadow: inset 0 -1px var(--primary);
+}
+.mushaf-reader-viewer[data-theme="light"] [data-study-selected="true"] {
+  color: var(--mushaf-ink, var(--foreground));
+}
+button[data-study-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+.bold-text .mushaf-study :is(.quran-meaning-verse-text, [data-testid="tafsir-text"]) {
+  font-weight: 600;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mushaf-study {
+    background: var(--mushaf-paper, var(--background));
+  }
+}
+.high-contrast .mushaf-study,
+.reduce-transparency .mushaf-study {
+  background: var(--mushaf-paper, var(--background));
+}
+@media (forced-colors: active) {
+  .mushaf-study {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-paper [data-mushaf-meaning]:has(.mushaf-study) {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-paper:has(.mushaf-study):not([data-magnified="true"]) [data-mushaf-page] {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-study .quran-meaning-text p[aria-current="true"],
+  .mushaf-study [data-tafsir-verse][aria-current="true"] {
+    border-color: Highlight;
+    background: Canvas;
+  }
+  .mushaf-study .tafsir-page-reference:focus-visible {
+    outline-color: Highlight;
+  }
+  .mushaf-study-link input:checked + .mushaf-study-toggle {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}
+
+/* The study identity reuses the Mushaf capsule anatomy. Read-only ayah
+   context has no chevron; resource selection and options have separate owners. */
+.mushaf-study-header {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+}
+.mushaf-study-header > .mushaf-study-close {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+.mushaf-study-header .mushaf-study-title {
+  grid-area: 1 / 2;
+  align-self: center;
+}
+.mushaf-study-header .mushaf-study-header-context {
+  grid-area: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+  min-height: 44px;
+}
+.mushaf-study-header .mushaf-study-title h2.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mushaf-study-capsule {
+  flex-direction: row;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.mushaf-study-capsule .mushaf-study-resource {
+  flex: 1 1 auto;
+  min-width: 44px;
+  padding: 0;
+}
+.mushaf-study-capsule .mushaf-study-resource .mushaf-furniture-pill {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.mushaf-study-resource-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mushaf-study-title .mushaf-study-ayah-context {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0 4px;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mushaf-study-header .mushaf-ayah-selection {
+  padding: 0;
+}
+.mushaf-study-header .mushaf-ayah-selection button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 0;
+  gap: 0;
+}
+.mushaf-study-header-context .mushaf-study-more {
+  flex: 0 0 44px;
+}
+.mushaf-study-menu {
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--mushaf-ink, var(--foreground)) 78%,
+    var(--mushaf-paper, var(--background))
+  );
+  inline-size: min(17rem, calc(100vw - 32px));
+}
+html .mushaf-study-menu[data-dropdown-surface] {
+  background: var(--mushaf-paper, var(--popover)) !important;
+  color: var(--mushaf-ink, var(--popover-foreground));
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+.mushaf-study-menu-source {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.mushaf-study-menu-section {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.mushaf-study-menu [data-slot="dropdown-menu-radio-item"][data-state="checked"] {
+  color: var(--mushaf-ink, var(--foreground));
+  background: transparent;
+}
+.mushaf-study-menu [data-slot="dropdown-menu-radio-item"][data-highlighted] {
+  background: var(--muted);
+}
+.mushaf-study-menu-switch {
+  margin-inline-start: auto;
+  flex: 0 0 30px;
+  height: 18px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.mushaf-study-menu-switch::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.mushaf-study-menu-switch[data-state="checked"] {
+  justify-content: end;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.mushaf-study-menu [role="menuitemcheckbox"]:has(.mushaf-study-menu-switch) {
+  padding-inline-end: 12px;
+}
+.mushaf-study-menu [role="menuitemcheckbox"]:has(.mushaf-study-menu-switch) > span:last-child {
+  display: none;
+}
+.mushaf-desktop-top:has(.mushaf-study-header-slot) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.mushaf-desktop-top:has(.mushaf-study-header-slot) > .mushaf-desktop-header {
+  grid-area: 1 / 1;
+}
+.mushaf-desktop-top:has(.mushaf-study-header-slot) > .mushaf-desktop-header {
+  block-size: 56px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.mushaf-study-header-slot {
+  container: mushaf-study / inline-size;
+  grid-area: 1 / 1;
+  justify-self: left;
+  min-inline-size: 0;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.mushaf-study-header-slot .mushaf-study-header {
+  min-block-size: 56px;
+  block-size: 56px;
+  max-block-size: 56px;
+  overflow: visible;
+  color: var(--mushaf-ink, var(--foreground));
+  pointer-events: auto;
+}
+@container mushaf-study (max-width: 23rem) {
+  .mushaf-study-title .mushaf-study-ayah-context {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .mushaf-study-capsule {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .mushaf-study-menu-switch[data-state="checked"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
+.mushaf-study-menu :is([role="menuitemradio"], [role="menuitemcheckbox"])[data-state="checked"] > span:last-child svg {
+  display: none;
+}
+.mushaf-study-menu
+  :is([role="menuitemradio"], [role="menuitemcheckbox"])[data-state="checked"]
+  > span:last-child::after {
+  content: "";
+  display: block;
+  inline-size: 6px;
+  block-size: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.mushaf-study-header .mushaf-chrome-action {
+  padding: 0;
+  border: 0;
+}
+.mushaf-study-sheet {
+  --foreground: var(--mushaf-ink);
+  --muted-foreground: color-mix(in srgb, var(--mushaf-ink) 78%, var(--mushaf-paper));
+  --popover: var(--mushaf-paper);
+  --popover-foreground: var(--mushaf-ink);
+}
+/* The protected study sheet uses the same compact header on phones and tablets. */
+.mushaf-study-sheet .mushaf-study-header[data-study-mode] {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  max-block-size: 56px;
+  overflow: visible;
+}
+.mushaf-study-sheet .mushaf-study-header .mushaf-study-close {
+  grid-area: 1 / 1;
+}
+.mushaf-study-sheet .mushaf-study-header .mushaf-study-title {
+  grid-area: 1 / 2;
+  inline-size: 100%;
+}
+.mushaf-study-sheet .mushaf-study-header .mushaf-study-header-context {
+  grid-area: 1 / 3;
+  justify-self: center;
+}
+.mushaf-study-sheet .mushaf-study-capsule {
+  display: flex;
+  flex-direction: row;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+}
+.mushaf-study-sheet .mushaf-study-resource {
+  inline-size: auto;
+}
+.mushaf-study-sheet .mushaf-study-resource-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mushaf-study-sheet .mushaf-study-title .mushaf-study-ayah-context {
+  inline-size: auto;
+  min-block-size: 20px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+.mushaf-study-sheet .mushaf-study-header[data-study-mode] .mushaf-study-header-context {
+  display: flex;
+  inline-size: 44px;
+  min-inline-size: 0;
+  justify-content: center;
+}

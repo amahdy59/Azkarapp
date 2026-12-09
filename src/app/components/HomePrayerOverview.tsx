@@ -1,12 +1,14 @@
-import type { CSSProperties, ReactNode } from "react";
-import { ArrowCircleRight, CheckCircle2, ChevronDown, CircleIcon, Clock } from "./icons";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowCircleRight, CheckCircle2, ChevronDown } from "./icons";
 import { PRAYER_ICON, type PrayerCardModel } from "./PrayerTrackerCards";
 import { formatPrayerTimeLabel } from "../content/prayerTimes";
 import { prayerDisplayName } from "../prayerPresentation";
 import { trackedLocation } from "../prayerMoment";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { t } from "../i18n";
+import { formatNumerals } from "../formatting";
 import type { AppLanguage, PrayerName, PrayerTrackingRecord } from "../types";
+import { ProgressBar } from "./ProgressBar";
 import "./home-prayer-overview.css";
 
 interface SummaryProps {
@@ -14,10 +16,14 @@ interface SummaryProps {
   language: AppLanguage;
   dayKey: string;
   elapsedPercent: number;
+  nextPrayerAt?: number;
   onGlass?: boolean;
   expanded: boolean;
   onToggleExpanded: () => void;
   disclosureDisabled?: boolean;
+  qibla?: ReactNode;
+  compactMobile?: boolean;
+  location?: ReactNode;
 }
 
 /** Persistent context; scroll and clock updates never change the reader's choice. */
@@ -26,68 +32,156 @@ export function HomePrayerSummary({
   language,
   dayKey,
   elapsedPercent,
+  nextPrayerAt,
   onGlass = false,
   expanded,
   onToggleExpanded,
   disclosureDisabled,
+  qibla,
+  compactMobile = false,
+  location,
 }: SummaryProps) {
-  const current = models.find((model) => model.state === "current");
   const next = models.find((model) => model.state === "next");
-  return (
-    <div
-      className={`home-prayer-interval ${onGlass ? "hero-glass home-glass-surface" : ""}`}
-      data-testid="home-prayer-interval"
-      data-summary-pair={Boolean(current && next) || undefined}
+  const Icon = next ? PRAYER_ICON[next.prayer] : null;
+  const remaining = Number.isFinite(elapsedPercent) ? Math.max(0, Math.min(100, 100 - elapsedPercent)) : 0;
+  const nextName = next ? prayerDisplayName(next.prayer, language, dayKey) : "";
+  const countdown = next && (
+    <span
+      className="home-prayer-summary-stat home-prayer-remaining"
+      data-prayer-countdown-line
+      data-summary-cell="countdown"
     >
-      <span
-        className="home-prayer-interval-shade"
-        aria-hidden="true"
-        style={{ "--interval-elapsed": `${Math.max(0, Math.min(100, elapsedPercent))}%` } as CSSProperties}
-      />
-      <div className="home-prayer-summary-context">
-        {current && (
-          <div className="home-prayer-summary-stat" data-prayer-summary-state="current">
-            <span className="home-prayer-summary-label">{t(language, "prayerTracking.nowPill")}</span>
-            <div className="home-prayer-summary-value">
-              <strong className="home-prayer-summary-name">
-                {prayerDisplayName(current.prayer, language, dayKey)}
-              </strong>
-            </div>
-          </div>
-        )}
-        {next && (
-          <div className="home-prayer-summary-stat" data-prayer-summary-state="next" data-prayer-countdown-line>
-            <span className="home-prayer-summary-label">{t(language, "prayerTracking.nextShort")}</span>
-            <div className="home-prayer-summary-value">
-              <strong className="home-prayer-summary-name home-prayer-next-label">
-                {prayerDisplayName(next.prayer, language, dayKey)}
-              </strong>
-              <span aria-hidden="true">·</span>
-              <Clock size={14} aria-hidden="true" />
-              <bdi id="home-prayer-countdown" className="home-prayer-summary-countdown">
-                {next.countdown}
-              </bdi>
-            </div>
-          </div>
-        )}
-      </div>
-      <button
-        type="button"
-        className="home-prayer-disclosure ui-action-cue"
-        data-testid="home-prayer-disclosure"
-        aria-expanded={expanded}
-        aria-controls="home-prayer-timings"
-        aria-label={t(language, expanded ? "home.hidePrayerTimes" : "home.showPrayerTimes")}
-        title={t(language, expanded ? "home.hidePrayerTimes" : "home.showPrayerTimes")}
-        disabled={disclosureDisabled}
-        onClick={onToggleExpanded}
+      <span className="home-prayer-summary-label">
+        {t(language, compactMobile ? "home.remainingCompact" : "prayerTracking.remainingLabel")}
+      </span>
+      {compactMobile || nextPrayerAt === undefined ? (
+        <bdi id="home-prayer-countdown" dir="ltr" className="home-prayer-summary-countdown" aria-label={next.countdown}>
+          {next.countdownCompact ?? next.countdown}
+        </bdi>
+      ) : (
+        <LivePrayerCountdown deadline={nextPrayerAt} language={language} prayer={nextName} />
+      )}
+    </span>
+  );
+  const disclosure = (
+    <button
+      type="button"
+      className="home-prayer-disclosure"
+      data-testid="home-prayer-disclosure"
+      aria-expanded={expanded}
+      aria-controls="home-prayer-timings"
+      aria-describedby={compactMobile && next ? "home-prayer-countdown" : undefined}
+      aria-label={t(language, expanded ? "home.hidePrayerTimes" : "home.showPrayerTimes")}
+      title={t(language, expanded ? "home.hidePrayerTimes" : "home.showPrayerTimes")}
+      disabled={disclosureDisabled}
+      onClick={onToggleExpanded}
+    >
+      <span className="home-prayer-disclosure-label">
+        {t(language, expanded ? "home.hidePrayerTimes" : "home.showPrayerTimes")}
+      </span>
+      <ChevronDown size={16} aria-hidden="true" />
+    </button>
+  );
+  return (
+    <div className="home-prayer-status-stack" data-testid="home-prayer-status" data-on-glass={onGlass || undefined}>
+      <div
+        className={`home-prayer-interval ${onGlass ? "hero-glass home-glass-surface" : ""}`}
+        data-testid="home-prayer-interval"
+        data-has-qibla={qibla ? "true" : undefined}
+        data-mobile-compact={compactMobile || undefined}
       >
-        <span className="home-prayer-disclosure-label">
-          {t(language, expanded ? "home.hidePrayerTimes" : "home.showPrayerTimes")}
-        </span>
-        <ChevronDown size={16} aria-hidden="true" />
-      </button>
+        {next && (
+          <ProgressBar
+            value={remaining}
+            max={100}
+            height={3}
+            direction={language === "ar" ? "rtl" : "ltr"}
+            fillColor="var(--overview-accent)"
+            trackColor="var(--border)"
+            animateOnMount={false}
+            aria-label={t(language, "prayerTracking.timeRemainingUntil", { prayer: nextName })}
+            aria-valuetext={next.countdown}
+            className="home-prayer-time-progress"
+          />
+        )}
+        <div className="home-prayer-summary-context">
+          {compactMobile && <div className="home-prayer-countdown-control">{countdown}</div>}
+          {next && !compactMobile && (
+            <>
+              <div className="home-prayer-summary-stat home-prayer-identity" data-prayer-summary-state="next">
+                {Icon && (
+                  <span className="home-prayer-summary-icon-frame" aria-hidden="true">
+                    <Icon
+                      size={26}
+                      className="home-prayer-summary-icon"
+                      aria-hidden="true"
+                      data-summary-prayer-icon={next.prayer}
+                    />
+                  </span>
+                )}
+                <div className="home-prayer-summary-value" data-summary-cell="prayer">
+                  <span className="sr-only">{t(language, "prayerTracking.next")}</span>
+                  <strong className="home-prayer-summary-name home-prayer-next-label">{nextName}</strong>
+                  <bdi className="home-prayer-summary-time">{formatPrayerTimeLabel(next.time, language === "ar")}</bdi>
+                </div>
+              </div>
+              {countdown}
+            </>
+          )}
+          {qibla}
+          {compactMobile && location}
+        </div>
+        {disclosure}
+      </div>
     </div>
+  );
+}
+
+/** Only the visible desktop display ticks; the minute clock still owns prayer rollover. */
+function LivePrayerCountdown({
+  deadline,
+  language,
+  prayer,
+}: {
+  deadline: number;
+  language: AppLanguage;
+  prayer: string;
+}) {
+  const [remaining, setRemaining] = useState(() => Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+
+  useEffect(() => {
+    let timer: number | undefined;
+    const tick = () => {
+      if (document.hidden) return;
+      const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (seconds > 0) timer = window.setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+    const resync = () => {
+      window.clearTimeout(timer);
+      tick();
+    };
+    resync();
+    document.addEventListener("visibilitychange", resync);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", resync);
+    };
+  }, [deadline]);
+
+  const hours = String(Math.floor(remaining / 3600)).padStart(2, "0");
+  const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+  const seconds = String(remaining % 60).padStart(2, "0");
+  const display = formatNumerals(`${hours}:${minutes}:${seconds}`, language);
+  return (
+    <bdi
+      id="home-prayer-countdown"
+      dir="ltr"
+      className="home-prayer-summary-countdown home-prayer-live-countdown"
+      aria-label={`${t(language, "prayerTracking.timeRemainingUntil", { prayer })}: ${display}`}
+    >
+      {display}
+    </bdi>
   );
 }
 
@@ -189,21 +283,19 @@ export function HomePrayerOverview({
                     </>
                   )}
                 </bdi>
-                {(recorded || model.isRecordable || model.state === "next") && (
+                {(recorded || model.state === "next") && (
                   <span
                     className="home-prayer-status-badge"
-                    data-status={recorded ? "recorded" : model.isRecordable ? "unrecorded" : "next"}
+                    data-status={recorded ? "recorded" : "next"}
                     aria-hidden="true"
                   >
                     {recorded ? (
                       <span className="home-prayer-recorded" data-testid={`prayer-recorded-${model.prayer}`}>
                         <CheckCircle2 size={16} aria-hidden="true" />
                       </span>
-                    ) : model.isRecordable ? (
-                      <CircleIcon size={16} />
-                    ) : model.state === "next" ? (
+                    ) : (
                       <ArrowCircleRight size={16} className="home-prayer-next-icon" />
-                    ) : null}
+                    )}
                   </span>
                 )}
                 <span className="sr-only" id={statusId}>

@@ -1,3 +1,4 @@
+import { REMINDERS_OFF } from "../src/app/test/reminderFixtures";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { DEFAULT_APP_STATE } from "../src/app/state";
@@ -23,6 +24,7 @@ for (const profile of profiles) {
       reduceMotion: true,
       reduceTransparency: width === 1440,
     });
+    state.settings.reminders = structuredClone(REMINDERS_OFF);
     state.settings.reminders.prayer = { enabled: true, leadMinutes: 15, prayers: ["asr"] };
     await page.addInitScript((snapshot) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -107,8 +109,89 @@ for (const profile of profiles) {
         )
         .toBe(true);
       await page.screenshot({ path: info.outputPath("notification-context-choices.png") });
+      await page.getByRole("button", { name: t(language, "notifications.customize"), exact: true }).click();
       await page.getByRole("checkbox", { name: t(language, "notifications.asr"), exact: true }).uncheck();
       await expect(page.getByText(t(language, "notifications.choosePrayer"))).toBeVisible();
     }
+  });
+}
+
+for (const language of ["ar", "en"] as const) {
+  test(`all reminder selection and prayer customization reflow in ${language}`, async ({ page }, info) => {
+    await page.addInitScript(
+      ({ language, reminders }) => {
+        localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+        if (!localStorage.getItem("azkarapp.state.v1"))
+          localStorage.setItem(
+            "azkarapp.state.v1",
+            JSON.stringify({
+              settings: { language, themeMode: "midnight", reduceMotion: true, reminders },
+              profile: { isGuest: true },
+            }),
+          );
+        Object.defineProperty(window, "Notification", { configurable: true, value: { permission: "granted" } });
+      },
+      { language, reminders: REMINDERS_OFF },
+    );
+    await page.goto("/#/settings/notifications");
+    await page.getByRole("button", { name: t(language, "notifications.selectAll"), exact: true }).click();
+    const panel = page.locator(".notification-settings");
+    await expect(panel.getByRole("switch", { checked: true })).toHaveCount(10);
+    await page.reload();
+    await expect(panel.getByRole("switch", { checked: true })).toHaveCount(10);
+    for (const viewport of [
+      { width: 390, height: 844, scale: 100 },
+      { width: 320, height: 760, scale: 200 },
+      { width: 820, height: 1024, scale: 100 },
+      { width: 1440, height: 1000, scale: 100 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.locator("html").evaluate((node, scale) => {
+        node.style.fontSize = `${scale}%`;
+      }, viewport.scale);
+      const customize = page.getByRole("button", { name: t(language, "notifications.customize"), exact: true });
+      await customize.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: info.outputPath(`overview-${viewport.width}-${viewport.scale}.png`) });
+      await customize.focus();
+      await page.keyboard.press("Enter");
+      const prayers = panel.locator(".notification-prayer-options");
+      await expect(prayers.getByRole("checkbox", { checked: true })).toHaveCount(5);
+      expect(await prayers.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      expect(await panel.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      await prayers.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: info.outputPath(`customize-${viewport.width}-${viewport.scale}.png`) });
+      await page.getByRole("button", { name: t(language, "notifications.closeCustomization"), exact: true }).click();
+      const timeTrigger = panel.getByRole("button", { name: new RegExp(t(language, "notifications.morning")) });
+      await timeTrigger.click();
+      const picker = page.getByTestId("reminder-time-picker");
+      await expect(picker).toBeVisible();
+      const pickerBox = (await picker.boundingBox())!;
+      expect(pickerBox.x).toBeGreaterThanOrEqual(0);
+      expect(pickerBox.x + pickerBox.width).toBeLessThanOrEqual(viewport.width + 1);
+      expect(await picker.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      await page.screenshot({ path: info.outputPath(`time-picker-${viewport.width}-${viewport.scale}.png`) });
+      await picker.getByRole("combobox", { name: t(language, "notifications.timeMinute"), exact: true }).click();
+      const minute = page.getByRole("option", { name: language === "ar" ? "٠٥" : "05", exact: true });
+      await minute.scrollIntoViewIfNeeded();
+      const optionBox = (await minute.boundingBox())!;
+      expect(optionBox.height).toBeGreaterThanOrEqual(44);
+      expect(optionBox.x).toBeGreaterThanOrEqual(0);
+      expect(optionBox.x + optionBox.width).toBeLessThanOrEqual(viewport.width + 1);
+      await page.screenshot({ path: info.outputPath(`time-options-${viewport.width}-${viewport.scale}.png`) });
+      await minute.click();
+      await picker.getByRole("button", { name: t(language, "notifications.timeConfirm"), exact: true }).click();
+      await expect(picker).toHaveCount(0);
+      await expect(timeTrigger).toBeFocused();
+      await expect
+        .poll(() =>
+          page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.reminders.morning.time),
+        )
+        .toMatch(/:05$/);
+    }
+    expect((await new AxeBuilder({ page }).include(".notification-settings").analyze()).violations).toEqual([]);
+    await page.getByRole("button", { name: t(language, "notifications.deselectAll"), exact: true }).click();
+    await expect(panel.getByRole("switch", { checked: false })).toHaveCount(10);
+    await page.reload();
+    await expect(panel.getByRole("switch", { checked: false })).toHaveCount(10);
   });
 }

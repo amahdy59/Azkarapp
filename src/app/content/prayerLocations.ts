@@ -3,7 +3,11 @@ import { t } from "../i18n";
 import type { AppLanguage, LocationSettings } from "../types";
 
 /** Name coordinates locally; never replace a reader's custom name or the calculation coordinates. */
-export function displayLocationName(location: LocationSettings | undefined, language: AppLanguage): string | undefined {
+export function displayLocationName(
+  location: LocationSettings | undefined,
+  language: AppLanguage,
+  cityOnly = false,
+): string | undefined {
   if (!location) return undefined;
   const name = location.cityName?.trim();
   if (!name || /^[+-]?\d+(?:\.\d+)?°?\s*[,،]\s*[+-]?\d+(?:\.\d+)?°?$/u.test(name)) {
@@ -32,7 +36,7 @@ export function displayLocationName(location: LocationSettings | undefined, lang
       }
     }
     return nearest
-      ? t(language, "prayerLocation.nearCity", {
+      ? t(language, cityOnly ? "prayerLocation.nearCityOnly" : "prayerLocation.nearCity", {
           city: language === "ar" ? nearest.nameArabic : nearest.nameEnglish,
           country: language === "ar" ? nearest.countryArabic : nearest.countryEnglish,
         })
@@ -45,6 +49,7 @@ export function displayLocationName(location: LocationSettings | undefined, lang
       entry.longitude === location.longitude &&
       entry.timeZone === location.timeZone,
   );
+  if (preset && cityOnly) return language === "ar" ? preset.nameArabic : preset.nameEnglish;
   return preset
     ? t(language, "prayerLocation.cityCountry", {
         city: language === "ar" ? preset.nameArabic : preset.nameEnglish,

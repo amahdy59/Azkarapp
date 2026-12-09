@@ -68,6 +68,7 @@ export {
   Globe01 as Globe,
   Grid01 as Grid,
   LayoutLeft as PanelLeftIcon,
+  Browser as FloatingPanelIcon,
   Lightbulb05 as Lightbulb,
   LinkExternal01 as ExternalLink,
   Lock01 as Lock,

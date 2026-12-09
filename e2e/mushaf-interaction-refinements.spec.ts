@@ -1,44 +1,27 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../src/app/i18n";
 import { getAzkarForMode } from "../src/app/content/azkar";
 
 async function expectReaderPanel(page: Page, panel: Locator) {
-  await expect(panel).toHaveAttribute("data-toolbar-panel", "");
-  await expect(panel).toBeFocused();
-  const top = page.locator(".mushaf-control-band--top");
-  const bottom = page.locator(".mushaf-control-band--bottom");
-  await expect
-    .poll(async () => {
-      const [bounds, header, footer] = await Promise.all([
-        panel.boundingBox(),
-        top.boundingBox(),
-        bottom.boundingBox(),
-      ]);
+  await expect(panel).toHaveAttribute("role", "dialog");
+  await expect(panel).toHaveAttribute("data-dropdown-surface", "");
+  expect(
+    await panel.evaluate((node) => {
+      const r = node.getBoundingClientRect();
       return (
-        !!bounds &&
-        !!header &&
-        !!footer &&
-        bounds.y >= header.y + header.height - 1 &&
-        bounds.y + bounds.height <= footer.y + 1 &&
-        bounds.x >= 0 &&
-        bounds.x + bounds.width <= page.viewportSize()!.width + 1 &&
-        bounds.height > 150
+        r.x >= 0 &&
+        r.right <= innerWidth + 1 &&
+        r.y >= 0 &&
+        r.bottom <= innerHeight + 1 &&
+        r.height > 150 &&
+        node.contains(document.activeElement)
       );
-    })
-    .toBe(true);
-  for (const bar of [top, bottom]) {
-    await expect(bar).toBeVisible();
-    expect(
-      await bar.evaluate((node) => {
-        const bounds = node.getBoundingClientRect();
-        return (
-          !node.closest("[inert], [aria-hidden=true]") &&
-          node.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2))
-        );
-      }),
-    ).toBe(true);
-  }
+    }),
+  ).toBe(true);
+  await expect(panel.getByRole("tablist")).toBeInViewport();
+  await expect(panel.getByTestId("modal-close-button")).toBeInViewport();
 }
 
 test("Mushaf controls stay clear of the paper with safe areas and short windows @cross-browser", async ({
@@ -93,7 +76,7 @@ test("Mushaf controls stay clear of the paper with safe areas and short windows 
   expect(await paper.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
   await expectPaperSeparation();
   await paper.click({ position: { x: 150, y: 100 } });
-  await expect(page.getByTestId("mushaf-focus-exit")).toBeVisible();
+  await expect(page.getByTestId("mushaf-focus-exit")).toHaveCount(0);
   await expectPaperSeparation();
 });
 
@@ -270,8 +253,8 @@ for (const language of ["ar", "en"] as const) {
     for (let index = 0; index < 3; index++) {
       const box = (await paper.boundingBox())!;
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-      await expect(back).toBeHidden();
-      await expect(page.getByTestId("mushaf-focus-exit")).toBeVisible();
+      await expect(back).toBeVisible();
+      await expect(page.getByTestId("mushaf-focus-exit")).toHaveCount(0);
       await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
       await expect(back).toBeVisible();
     }
@@ -357,15 +340,17 @@ for (const language of ["ar", "en"] as const) {
     await expect(back).toBeVisible();
     await expect(initialPage).toHaveAttribute("data-mushaf-page", initialNumber!);
     await page.getByTestId("mushaf-more-actions").click();
-    const quick = page.getByTestId("mushaf-quick-menu");
+    const quick = page.getByTestId("mushaf-settings-sheet");
     // Phone options replace the paper between the stationary bars, matching the
     // index; they no longer cover the bottom controls as a viewport sheet.
     await expectReaderPanel(page, quick);
     await expect(quick.getByTestId("modal-close-button")).toBeVisible();
-    await page.getByTestId("mushaf-quick-settings").click();
+    await openMushafOptions(page, "appearance");
     const settings = page.getByTestId("mushaf-settings-sheet");
     await expect(settings).toBeVisible();
-    await expect(quick).toBeHidden();
+    await expect(
+      quick.getByRole("tab", { name: language === "ar" ? "المظهر" : "Appearance", exact: true }),
+    ).toHaveAttribute("aria-selected", "true");
     await expectReaderPanel(page, settings);
     const follow = settings.getByRole("switch", { name: t(language, "mushaf.themeFollowApp"), exact: true });
     if ((await follow.getAttribute("aria-checked")) !== "true") {
@@ -384,15 +369,23 @@ for (const language of ["ar", "en"] as const) {
       ).violations,
     ).toEqual([]);
     await page.screenshot({ path: info.outputPath(`mushaf-${language}-settings.png`), scale: "css" });
-    const colourGestures = settings.getByRole("switch", { name: t(language, "mushaf.colorGestures") });
-    await expect(colourGestures).toHaveAttribute("aria-checked", "true");
-    await colourGestures.click();
-    await expect(colourGestures).toHaveAttribute("aria-checked", "false");
-    const guide = settings.locator("summary", { hasText: t(language, "mushaf.gestureGuide") });
-    await guide.click();
-    await expect(settings.getByText(t(language, "mushaf.gestureGuideBody"))).toBeVisible();
-    await page.screenshot({ path: info.outputPath(`mushaf-${language}-optional-gestures.png`), scale: "css" });
-    await guide.click();
+    const touchInput = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+    if (touchInput) {
+      const colourGestures = settings.getByRole("switch", { name: t(language, "mushaf.colorGestures") });
+      await expect(colourGestures).toHaveAttribute("aria-checked", "true");
+      await colourGestures.click();
+      await expect(colourGestures).toHaveAttribute("aria-checked", "false");
+      await openMushafOptions(page, "help");
+      const guide = settings.locator("summary", { hasText: t(language, "mushaf.gestureGuide") });
+      await guide.click();
+      await expect(settings.getByText(t(language, "mushaf.gestureGuideBody"))).toBeVisible();
+      await page.screenshot({ path: info.outputPath(`mushaf-${language}-optional-gestures.png`), scale: "css" });
+      await guide.click();
+    } else {
+      await expect(settings.getByRole("switch", { name: t(language, "mushaf.colorGestures") })).toHaveCount(0);
+      await openMushafOptions(page, "help");
+      await expect(settings.getByText(t(language, "mushaf.gestureGuide"), { exact: true })).toBeVisible();
+    }
     await settings.getByTestId("modal-close-button").click();
     await expect(settings).toBeHidden();
     await expect(back).toBeVisible();
@@ -424,7 +417,7 @@ for (const language of ["ar", "en"] as const) {
     await expectOutwardBack(page.getByTestId("mushaf-immersive-close"), language === "ar");
     await page.screenshot({ path: info.outputPath(`surah-${language}-outward-back.png`), scale: "css" });
     await page.getByTestId("mushaf-immersive-more").click();
-    await page.getByTestId("mushaf-quick-settings").click();
+    await openMushafOptions(page, "appearance");
     const settings = page.getByTestId("mushaf-settings-sheet");
     const colourGestures = settings.getByRole("switch", { name: t(language, "mushaf.colorGestures") });
     await colourGestures.click();

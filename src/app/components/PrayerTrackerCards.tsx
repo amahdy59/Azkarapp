@@ -49,6 +49,8 @@ export interface PrayerCardModel {
   isRecordable: boolean;
   /** Only present on the next prayer. */
   countdown?: string;
+  /** Localized minute-clock display; the full countdown remains the accessible description. */
+  countdownCompact?: string;
   /** Decorative surface emphasis, independent of recording and prayer validity. */
   emphasis?: number;
 }

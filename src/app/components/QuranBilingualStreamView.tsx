@@ -2,9 +2,10 @@ import "./quran-bilingual-stream.css";
 import { AyahMushafText } from "./AyahMushafText";
 import { QURAN_TEXT_STYLE } from "../quranTypography";
 import { useEffect, useRef, useState } from "react";
-import { ArrowPrevious, Bookmark, ChevronLeft, ChevronRight, MoreVertical, Share2 } from "./icons";
+import { ArrowPrevious, Bookmark, ChevronLeft, ChevronRight, MoreVertical, Share2, SlidersHorizontal } from "./icons";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
+import { readerOptionsText } from "../i18n/mushafReaderOptions";
 import type { AppLanguage, MushafTheme, QuranVerseBookmark, ThemeMode } from "../types";
 import type { MushafVerseData } from "../content/qcfMushaf";
 import { loadPageEnglishTranslation, type QuranPageVerseTranslation } from "../content/quranTranslations";
@@ -91,8 +92,8 @@ export function QuranBilingualStreamView({
     };
   }, [pageData, translationRetry]);
 
-  const ChevronPrev = direction === "rtl" ? ChevronRight : ChevronLeft;
-  const ChevronNext = direction === "rtl" ? ChevronLeft : ChevronRight;
+  const ChevronPrev = ChevronRight;
+  const ChevronNext = ChevronLeft;
 
   return (
     <div data-testid="bilingual-stream-view" className="bilingual-reader" dir={direction}>
@@ -125,11 +126,12 @@ export function QuranBilingualStreamView({
             <button
               type="button"
               onClick={onOpenMore}
-              aria-label={t(language, "mushaf.moreActions")}
+              aria-label={readerOptionsText(language, "title")}
+              aria-haspopup="dialog"
               data-testid="bilingual-more-button"
               className={HEADER_ACTION_CLASS}
             >
-              <MoreVertical size={16} aria-hidden="true" />
+              <SlidersHorizontal size={16} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -235,12 +237,14 @@ export function QuranBilingualStreamView({
         </div>
       </div>
       {/* Pagination Footer */}
-      <footer className="bilingual-reader-footer">
+      <footer dir="rtl" className="bilingual-reader-footer">
         <button
           type="button"
           onClick={() => onPaginate(-1)}
           disabled={atFirstPage}
           data-testid="bilingual-prev-page"
+          title={`${t(language, "common.previous")} — ${t(language, "mushaf.keyPrevious")}`}
+          aria-keyshortcuts="ArrowRight"
           className={PAGE_ACTION_CLASS}
         >
           <ChevronPrev size={16} aria-hidden="true" />
@@ -259,6 +263,8 @@ export function QuranBilingualStreamView({
           onClick={() => onPaginate(1)}
           disabled={atLastPage}
           data-testid="bilingual-next-page"
+          title={`${t(language, "common.next")} — ${t(language, "mushaf.keyNext")}`}
+          aria-keyshortcuts="ArrowLeft"
           className={PAGE_ACTION_CLASS}
         >
           <span>{t(language, "common.next")}</span>

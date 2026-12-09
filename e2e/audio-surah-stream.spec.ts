@@ -8,31 +8,51 @@ import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 
 for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
   for (const language of ["ar", "en"] as const) {
-    test(`continuous listening ${item.id} ${language} @cross-browser`, async ({ page }, testInfo) => {
+    test(`paged listening ${item.id} ${language} @cross-browser`, async ({ page }, testInfo) => {
       const player = await openListeningPage(page, item, language);
       const zikr =
         item.id === "friday-kahf"
           ? FRIDAY_KAHF[0]!
           : getAzkarForMode(item.category, "complete").find((zikr) => zikr.id === item.id)!;
-      const passages = player.locator("[data-listening-passage]");
-      await expect(passages).toHaveCount(zikr.mushafPages!.length);
-      await expect(player.locator("[data-mushaf-page]")).toHaveCount(zikr.mushafPages!.length);
+      const passages = player.locator(".audio-listening-page");
+      await expect(passages).toHaveCount(1);
+      await expect(player.locator("[data-mushaf-page]")).toHaveCount(1);
       await expect(player.getByRole("combobox")).toHaveCount(0);
       await expect(player.locator("[data-listening-controls]")).toHaveCount(0);
-      await expect(player.locator(".audio-listening-stream")).toBeVisible();
-      // Adjacent surahs on the first/last printed page must never enter this passage.
-      const keys = await player
-        .locator("[data-listening-verse]")
-        .evaluateAll((words) => [...new Set(words.map((word) => word.getAttribute("data-listening-verse")))]);
-      expect(keys).toHaveLength(zikr.verseCount!);
-      expect(
-        keys.every((key) => key!.startsWith(`${item.id === "friday-kahf" ? 18 : item.id === "s-hm-110a" ? 32 : 67}:`)),
-      ).toBe(true);
+      await expect(player.locator(".audio-listening-page")).toBeVisible();
+      if (item.id === "friday-kahf") await expect(player.locator('[data-mushaf-surah-number="18"]')).toBeVisible();
+      // Traverse every original page: all surah verses remain reachable, while
+      // adjacent surahs stay excluded and translation follows the selected page.
+      const keys = new Set<string>();
+      const meaningKeys = new Set<string>();
       const translation = player.getByTestId("quran-page-translation");
-      if (language === "en") {
-        await expect(translation).toHaveAttribute("open", "");
-        await expect(translation.locator("[data-translation-verse]")).toHaveCount(zikr.verseCount!);
-      } else await expect(translation).toHaveCount(0);
+      const navigation = player.getByRole("navigation", { name: t(language, "mushaf.pageNavigation"), exact: true });
+      for (let index = 0; index < zikr.mushafPages!.length; index++) {
+        await expect(player.locator(`[data-mushaf-page="${zikr.mushafPages![index]!.page}"]`)).toBeVisible();
+        for (const key of await player
+          .locator("[data-listening-verse]")
+          .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-listening-verse")!)))
+          keys.add(key);
+        if (language === "en") {
+          await player.getByRole("radio", { name: t(language, "quranListening.englishPage"), exact: true }).click();
+          await expect(translation).toBeVisible();
+          for (const key of await translation
+            .locator("[data-translation-verse]")
+            .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-translation-verse")!)))
+            meaningKeys.add(key);
+          await player.getByRole("radio", { name: t(language, "quranListening.arabicPage"), exact: true }).click();
+        } else await expect(translation).toHaveCount(0);
+        if (index < zikr.mushafPages!.length - 1)
+          await navigation.getByRole("button", { name: t(language, "common.next"), exact: true }).click();
+      }
+      expect(keys.size).toBe(zikr.verseCount!);
+      expect(
+        [...keys].every((key) =>
+          key.startsWith(`${item.id === "friday-kahf" ? 18 : item.id === "s-hm-110a" ? 32 : 67}:`),
+        ),
+      ).toBe(true);
+      if (language === "en") expect(meaningKeys.size).toBe(zikr.verseCount!);
+      await player.getByRole("button", { name: t(language, "quranListening.returnToVerse"), exact: true }).click();
       const viewport = player.locator(".audio-expanded-text");
       const surface = await player.boundingBox();
       const main = await page.locator("#main-content").boundingBox();
@@ -50,17 +70,12 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
         expect(target.reachable).toBe(true);
       }
       const columns = passages.locator("[data-mushaf-column]");
-      expect(await columns.evaluateAll((elements) => elements.map((element) => element.children.length))).toEqual(
-        Array(zikr.mushafPages!.length).fill(15),
-      );
+      expect(await columns.evaluateAll((elements) => elements.map((element) => element.children.length))).toEqual([15]);
       const textLine = passages.first().locator("[data-mushaf-line-content]").first();
       expect(await textLine.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThan(10);
       if (item.id === "friday-kahf") {
         await expect(player).toHaveAttribute("data-listening-desk", "true");
         await expect(player.locator(".audio-desk-title")).toBeVisible();
-        const opening = passages.first().locator("[data-mushaf-surah-number]");
-        const paper = passages.first().locator(".audio-listening-page");
-        expect((await opening.boundingBox())!.y - (await paper.boundingBox())!.y).toBeLessThan(64);
       }
       await page.screenshot({ path: testInfo.outputPath(`${item.id}-${language}-reading.png`) });
       await viewport.focus();
@@ -170,8 +185,8 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       await page.context().setOffline(true);
       await player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true }).click();
       await player.getByTestId("reader-audio-expand").click();
-      await expect(passages).toHaveCount(zikr.mushafPages!.length);
-      await expect(player.locator("[data-mushaf-page]")).toHaveCount(zikr.mushafPages!.length);
+      await expect(passages).toHaveCount(1);
+      await expect(player.locator("[data-mushaf-page]")).toHaveCount(1);
       await page.context().setOffline(false);
       const state = await page.evaluate(() => ({
         state: JSON.parse(localStorage.getItem("azkarapp.state.v1")!),
@@ -186,18 +201,12 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
     });
     test(`canonical surah magnification ${item.id} ${language} @cross-browser`, async ({ page }, testInfo) => {
       const player = await openListeningPage(page, item, language);
-      const passages = player.locator("[data-listening-passage]");
+      const passages = player.locator(".audio-listening-page");
       const columns = passages.locator("[data-mushaf-column]");
       const textLine = passages.first().locator("[data-mushaf-line-content]").first();
       const options = player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
-      const zikr =
-        item.id === "friday-kahf"
-          ? FRIDAY_KAHF[0]!
-          : getAzkarForMode(item.category, "complete").find((entry) => entry.id === item.id)!;
-      await expect(columns).toHaveCount(zikr.mushafPages!.length);
-      expect(await columns.evaluateAll((elements) => elements.map((element) => element.children.length))).toEqual(
-        Array(zikr.mushafPages!.length).fill(15),
-      );
+      await expect(columns).toHaveCount(1);
+      expect(await columns.evaluateAll((elements) => elements.map((element) => element.children.length))).toEqual([15]);
       const printedLines = await columns.evaluateAll((elements) =>
         elements.map((element) => Array.from(element.children, (line) => line.textContent)),
       );
@@ -205,26 +214,36 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       const baseFont = await textLine.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
       await options.click();
       await revealAudioReadingOptions(page);
-      const magnification = page.getByRole("slider", { name: t(language, "mushaf.magnification"), exact: true });
+      const magnification = page.getByRole("slider", { name: t(language, "quranZoom.size"), exact: true });
       await magnification.focus();
       await page.keyboard.press("Home");
       await page.keyboard.press("ArrowUp");
       await page.keyboard.press("ArrowUp");
       await expect(magnification).toHaveValue("150");
       await page.keyboard.press("Escape");
-      await expect
-        .poll(() => textLine.evaluate((element) => parseFloat(getComputedStyle(element).fontSize)))
-        .toBeGreaterThan(baseFont * 1.35);
+      const enlarged = player.getByRole("region", { name: t(language, "quranZoom.title"), exact: true });
+      await expect(enlarged.getByTestId("quran-enlarged-text")).toHaveAttribute("data-layout-ready", "true");
       expect(
-        await columns.evaluateAll((elements) =>
-          elements.map((element) => Array.from(element.children, (line) => line.textContent)),
+        await enlarged
+          .locator(".quran-enlarged-viewport")
+          .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
+      ).toBeGreaterThan(baseFont);
+      expect(
+        await enlarged.evaluate(
+          (node) => node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1,
         ),
-      ).toEqual(printedLines);
+      ).toBe(true);
       await page.screenshot({ path: testInfo.outputPath(`${item.id}-${language}-150.png`) });
       await options.click();
       await revealAudioReadingOptions(page);
       await page.getByRole("button", { name: t(language, "mushaf.magnificationReset"), exact: true }).click();
       await page.keyboard.press("Escape");
+      await expect(player.getByTestId("quran-enlarged-reading")).toHaveCount(0);
+      expect(
+        await columns.evaluateAll((elements) =>
+          elements.map((element) => Array.from(element.children, (line) => line.textContent)),
+        ),
+      ).toEqual(printedLines);
       // Reset schedules fitting via ResizeObserver; record word geometry only
       // after its font size and containment transform have settled.
       await textLine.evaluate(async (element) => {

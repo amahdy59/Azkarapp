@@ -1,3 +1,4 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
 import { expect, test, type Locator } from "@playwright/test";
 import { t } from "../src/app/i18n";
 
@@ -121,9 +122,9 @@ for (const language of ["ar", "en"] as const) {
       await page.emulateMedia({ forcedColors: "none" });
       await page.keyboard.press("Escape");
       await expect(trigger).toBeFocused();
-      await page.getByTestId("mushaf-rail-more").click();
-      await page.getByTestId("mushaf-quick-settings").click();
-      const body = page.locator(".mushaf-settings-body");
+      await page.getByTestId("mushaf-settings-trigger").click();
+      await openMushafOptions(page, "appearance");
+      const body = page.locator(".mushaf-options-body");
       await page.setViewportSize({ width: 1280, height: 640 });
       await page.locator("html").evaluate((el) => (el.style.fontSize = "200%"));
       await expectNativeScrollbar(body);

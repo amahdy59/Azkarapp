@@ -49,6 +49,7 @@ export default defineConfig({
   use: {
     baseURL: externalBaseUrl ?? previewUrl,
     trace: "retain-on-failure",
+    screenshot: "only-on-failure",
     contextOptions: { reducedMotion: "reduce" },
     timezoneId: "Africa/Cairo",
   },

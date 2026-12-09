@@ -70,9 +70,11 @@ for (const scenario of [
       await enlarged.getByTestId("quran-enlarged-text").evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
     ).toBeGreaterThan(normalFont * 1.4);
     await page.screenshot({ path: info.outputPath("inline-enlargement.png") });
-    const initialScroll = await enlarged.evaluate((node) => node.scrollTop);
+    await expect(enlarged.locator(".quran-portion-navigation")).toBeVisible();
+    const initialWords = await enlarged.getByTestId("quran-enlarged-text").textContent();
     await page.keyboard.press("PageDown");
-    await expect.poll(() => enlarged.evaluate((node) => node.scrollTop)).toBeGreaterThan(initialScroll);
+    await expect(enlarged.getByTestId("quran-enlarged-text")).not.toHaveText(initialWords!);
+    expect(await enlarged.evaluate((node) => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
     await expect(page).toHaveURL(/quran\/42$/);
     await page.keyboard.press("Escape");
     await expect(enlarged).toHaveCount(0);

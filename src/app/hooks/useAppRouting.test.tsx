@@ -5,6 +5,27 @@ import { acquireAudioControlLock } from "../audioControlLock";
 
 afterEach(() => window.history.replaceState(null, "", "/"));
 
+it("opens the Mushaf directly from navigation and Alt+2 without an overview history entry", () => {
+  window.history.replaceState({ view: "home" }, "", "/#/home");
+  const { result } = renderHook(() =>
+    useAppRouting({
+      routineModes: { morning: "core", evening: "core", before_sleep: "core", after_prayer: "core" },
+      hasCompletedOnboarding: true,
+      reduceMotion: true,
+    }),
+  );
+  const push = vi.spyOn(window.history, "pushState");
+  act(() => result.current.handleNavTab("quran"));
+  expect(result.current.view).toBe("khatmah");
+  expect(result.current.activeTab).toBe("quran");
+  expect(push).toHaveBeenLastCalledWith({ view: "khatmah" }, "", expect.any(String));
+  act(() => result.current.push("home"));
+  act(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "2", altKey: true, cancelable: true })));
+  expect(result.current.view).toBe("khatmah");
+  expect(push.mock.calls.some(([state]) => state.view === "khatmah_overview")).toBe(false);
+  push.mockRestore();
+});
+
 it("defaults every unqualified Progress entry to Month and preserves explicit rolling links", () => {
   window.history.replaceState(null, "", "/#/progress");
   const { result } = renderHook(() =>
@@ -118,4 +139,54 @@ it("leaves modal and consumed keys alone and pushes history for a legitimate sea
   expect(result.current.view).toBe("search");
   expect(historyPush).toHaveBeenCalledOnce();
   historyPush.mockRestore();
+});
+
+it("hydrates directly to home or language without blocking on a splash delay", () => {
+  window.history.replaceState(null, "", "/");
+  const returning = renderHook(() =>
+    useAppRouting({
+      routineModes: { morning: "core", evening: "core", before_sleep: "core", after_prayer: "core" },
+      hasCompletedOnboarding: true,
+      reduceMotion: false,
+    }),
+  );
+  expect(returning.result.current.view).toBe("home");
+  returning.unmount();
+
+  window.history.replaceState(null, "", "/");
+  const firstRun = renderHook(() =>
+    useAppRouting({
+      routineModes: { morning: "core", evening: "core", before_sleep: "core", after_prayer: "core" },
+      hasCompletedOnboarding: false,
+      reduceMotion: false,
+    }),
+  );
+  expect(firstRun.result.current.view).toBe("language");
+  firstRun.unmount();
+});
+
+it("opens the Mushaf without a route snapshot while keeping ordinary route transitions", () => {
+  window.history.replaceState({ view: "home" }, "", "/#/home");
+  const startViewTransition = vi.fn((update: () => void) => {
+    update();
+    return { ready: Promise.resolve() };
+  });
+  const original = document.startViewTransition;
+  Object.defineProperty(document, "startViewTransition", { configurable: true, value: startViewTransition });
+  try {
+    const { result } = renderHook(() =>
+      useAppRouting({
+        routineModes: { morning: "core", evening: "core", before_sleep: "core", after_prayer: "core" },
+        hasCompletedOnboarding: true,
+        reduceMotion: false,
+      }),
+    );
+    act(() => result.current.push("khatmah"));
+    expect(result.current.view).toBe("khatmah");
+    expect(startViewTransition).not.toHaveBeenCalled();
+    act(() => result.current.push("progress"));
+    expect(startViewTransition).toHaveBeenCalledOnce();
+  } finally {
+    Object.defineProperty(document, "startViewTransition", { configurable: true, value: original });
+  }
 });

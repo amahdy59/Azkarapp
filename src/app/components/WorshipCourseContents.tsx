@@ -13,16 +13,20 @@ export function WorshipCourseContents({
   allLessons,
   language,
   filtered,
+  expandAll = false,
   bookmarks,
   currentStage,
+  currentStepSummary,
   onOpen,
 }: {
   lessons: WorshipLesson[];
   allLessons: WorshipLesson[];
   language: AppLanguage;
   filtered: boolean;
+  expandAll?: boolean;
   bookmarks: string[];
   currentStage?: string;
+  currentStepSummary?: string;
   onOpen: (stage: string) => void;
 }) {
   return (
@@ -30,7 +34,11 @@ export function WorshipCourseContents({
       {groups.map((group) => {
         const entries = lessons.filter((lesson) => lesson.group === group);
         return entries.length ? (
-          <details className="curriculum-group" key={`${group}:${filtered}`} open={filtered || group === "foundations"}>
+          <details
+            className="curriculum-group"
+            key={`${group}:${filtered}:${expandAll}`}
+            open={filtered || expandAll || group === "foundations"}
+          >
             <summary>
               <h3>{curriculumT(language, group)}</h3>
               <span className="curriculum-group-count">{entries.length.toLocaleString(language)}</span>
@@ -52,7 +60,12 @@ export function WorshipCourseContents({
                       <span className="curriculum-lesson-copy">
                         <strong>{lesson.title[language]}</strong>
                         <span>{lesson.objective[language]}</span>
-                        {stage === currentStage && <small>{curriculumT(language, "lastVisited")}</small>}
+                        {stage === currentStage && (
+                          <span className="curriculum-lesson-status">
+                            {curriculumT(language, "lastVisited")}
+                            {currentStepSummary ? ` · ${currentStepSummary}` : ""}
+                          </span>
+                        )}
                       </span>
                       {bookmarks.includes(stage) ? (
                         <span>
