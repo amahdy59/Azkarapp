@@ -150,15 +150,12 @@ const MoreScreen = retryableScreen(() =>
 const LearnScreen = retryableScreen(() =>
   import("./screens/LearnScreen").then((module) => ({ default: module.LearnScreen })),
 );
-declare const __LEARNING_REVIEW__: boolean;
-const WorshipGuideScreen =
-  import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__)
-    ? retryableScreen(() =>
-        import("./screens/WorshipGuideScreen").then((module) => ({ default: module.WorshipGuideScreen })),
-      )
-    : retryableScreen(() =>
-        import("./screens/WorshipUnavailableScreen").then((module) => ({ default: module.WorshipUnavailableScreen })),
-      );
+const WorshipGuideScreen = retryableScreen(() =>
+  Promise.all([
+    import("./learning/worshipRuntimeData").then((module) => module.loadWorshipRuntimeData()),
+    import("./screens/WorshipGuideScreen"),
+  ]).then(([, module]) => ({ default: module.WorshipGuideScreen })),
+);
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );

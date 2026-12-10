@@ -97,13 +97,12 @@ describe("verified learning downloads", () => {
     await expect(loadLearningPack(migrated)).rejects.toThrow("offline");
     expect(stored.has(url)).toBe(false);
   });
-  it("rejects a withheld production edition before loading or saving any asset", async () => {
+  it("rejects an unlisted or withheld edition before loading or saving any asset", async () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
     const unavailable = {
       ...resource,
-      id: "al-mukhtar" as const,
-      language: "en" as const,
+      language: "fr" as unknown as "en",
     };
     await expect(loadLearningPack(unavailable)).rejects.toThrow("unavailable");
     await startLearningDownload(unavailable);

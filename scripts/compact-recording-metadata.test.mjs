@@ -61,6 +61,9 @@ it("restores every worship, artwork and source field through the production tran
     "src/app/learning/worshipCurriculum.runtime.json",
     "src/app/learning/worshipContent.json",
     "src/app/learning/readerArtwork.json",
+    "src/app/learning/readerArtworkPart2.json",
+    "src/app/learning/readerArtworkAdditions.json",
+    "src/app/content/quranWordMeanings.data.json",
     "src/app/content/reviewedCollectionCitations.json",
     "src/app/content/homeReminderFallbacks.json",
   ]) {

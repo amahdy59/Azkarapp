@@ -2,19 +2,25 @@ import { describe, expect, it, vi } from "vitest";
 import { parseHash, parseLocation, routeToHash } from "./routing";
 
 describe("routeToHash", () => {
-  it("keeps source-English review routes unavailable in ordinary production", () => {
+  it("round-trips all complete English source routes in ordinary production and rejects unknown languages", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
     try {
-      for (const id of ["al-mukhtar", "al-wird-an-nabawi"]) expect(parseHash(`#/learn/${id}/p-8?lang=en`)).toBeNull();
-      expect(parseHash("#/learn/dalil-al-mutamir/p-8?lang=en")?.learningLanguage).toBe("en");
-      const full = {
-        view: "learning_reader" as const,
-        learningResourceId: "dalil-al-mutamir-full" as const,
-        learningUnitId: "p-35",
-        learningLanguage: "en" as const,
-      };
-      expect(parseHash(routeToHash(full)!)).toEqual(full);
+      for (const learningResourceId of [
+        "al-mukhtar",
+        "dalil-al-mutamir",
+        "al-wird-an-nabawi",
+        "dalil-al-mutamir-full",
+      ] as const) {
+        const route = {
+          view: "learning_reader" as const,
+          learningResourceId,
+          learningUnitId: "p-8",
+          learningLanguage: "en" as const,
+        };
+        expect(parseHash(routeToHash(route)!)).toEqual(route);
+      }
+      expect(parseHash("#/learn/al-mukhtar/p-8?lang=fr")).toBeNull();
     } finally {
       vi.unstubAllEnvs();
       vi.unstubAllGlobals();
