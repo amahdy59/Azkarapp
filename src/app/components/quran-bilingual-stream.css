@@ -48,7 +48,8 @@
   max-inline-size: calc(56rem + 2 * var(--bilingual-gutter));
   margin-inline: auto;
   overflow-y: auto;
-  scrollbar-gutter: stable;
+  /* Pagination stays RTL even when the reading chrome and body are LTR. */
+  scrollbar-gutter: stable both-edges;
 }
 .bilingual-reader-title {
   flex: 1 1 12rem;

@@ -56,6 +56,8 @@ test("shards use a verified shared build and preserve original failure traces wi
 });
 
 test("Pages keeps the exact-SHA gate and both browser smoke checks around publication", () => {
+  expect(pages).toMatch(/^ {2}build:\n(?: {4,}.*\n)*? {4}runs-on: ubuntu-24\.04$/m);
+  expect(pages).toMatch(/^ {2}verify-production:\n(?: {4,}.*\n)*? {4}runs-on: ubuntu-24\.04$/m);
   expect(pages).toContain("node scripts/verify-pages-candidate.mjs");
   expect(pages).toContain('node scripts/verify-production-http.mjs "$PRODUCTION_URL" "$VERIFIED_SHA"');
   expect(pages).toContain('pnpm smoke:production dist "$VERIFIED_SHA"');

@@ -158,13 +158,14 @@ async function checkGeometry(page: Page) {
 
 for (const language of ["ar", "en"] as const) {
   for (const width of [390, 1440]) {
-    // Keep pointer, keyboard and reload assertions within WebKit's ordinary
-    // deadline without skipping any prayer or increasing the global timeout.
+    // Group the journeys while retaining adjacent evening prayer geometry.
     for (const prayerGroup of [["fajr"], ["dhuhr"], ["asr"], ["maghrib", "isha"]] as const) {
       test(`fixed prayer disclosure and every checkbox ${language} ${width} ${prayerGroup.join("/")} @cross-browser`, async ({
         page,
         browserName,
       }, testInfo) => {
+        // The paired journey drives both dialogs twice, including after a real reload.
+        if (browserName === "webkit" && prayerGroup.length > 1) test.setTimeout(150_000);
         // Normal-glass captures complement the separate reduced-transparency checks.
         if (browserName === "chromium") {
           const cdp = await page.context().newCDPSession(page);

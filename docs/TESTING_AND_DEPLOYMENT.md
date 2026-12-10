@@ -1,5 +1,9 @@
 # Testing and deployment guide
 
+## Linux browser runners
+
+Quality browser preparation and execution and both GitHub Pages smoke jobs use Ubuntu 24.04. This keeps the browser fixture and its consumers on the same Ubuntu release and gives Playwright a fixed Linux package set.
+
 ## Browser fixture upload and retrieval
 
 GitHub can confirm an artifact upload before its run listing includes the artifact. Browser preparation waits for the current run to list the returned artifact ID with its upload digest. Preparation and all shards download that same ID and require digest verification. The existing fixture receipt still verifies the commit, toolchain, build environment and each file.

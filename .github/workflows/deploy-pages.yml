@@ -28,7 +28,7 @@ jobs:
     # Because the "pages" concurrency group does not cancel in progress, one
     # hung step would block every subsequent deployment for that whole window.
     timeout-minutes: 45
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       verified_sha: ${{ steps.candidate.outputs.sha }}
     steps:
@@ -140,7 +140,7 @@ jobs:
   verify-production:
     timeout-minutes: 20
     needs: [build, deploy]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:

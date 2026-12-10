@@ -140,6 +140,9 @@ for (const scenario of [
       await expect(view).toBeVisible();
       const article = view.locator("article").first();
       await expect(article).toBeVisible();
+      for (const region of [view.locator("header"), view.getByTestId("bilingual-scroll"), view.locator("footer")]) {
+        await expect(region).toHaveCSS("scrollbar-gutter", "stable both-edges");
+      }
       await expect
         .poll(() =>
           view.evaluate((node) => {
