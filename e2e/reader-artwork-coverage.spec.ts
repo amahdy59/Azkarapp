@@ -42,18 +42,21 @@ for (const language of ["ar", "en"]) {
         let current = 0;
         for (const [step, ids] of Object.entries(steps)) {
           while (current < Number(step)) {
-            await page.getByRole("button", { name: language === "ar" ? "التالي" : "Next", exact: true }).click();
+            await page
+              .getByRole("button", { name: language === "ar" ? "الخطوة التالية" : "Next step", exact: true })
+              .click();
             current++;
           }
           const choices = page.locator(".worship-view-choices");
-          await expect(choices.getByRole("button")).toHaveCount(ids.length > 1 ? ids.length : 0);
+          await expect(choices.getByRole("combobox")).toHaveCount(ids.length > 1 ? 1 : 0);
+          if (ids.length > 1) await expect(choices.getByRole("combobox").locator("option")).toHaveCount(ids.length);
           for (let i = 0; i < ids.length; i++) {
             if (ids.length > 1) {
-              const button = choices.getByRole("button").nth(i);
-              await button.focus();
-              await page.keyboard.press("Enter");
-              await expect(button).toBeFocused();
-              await expect(button).toHaveAttribute("aria-pressed", "true");
+              const picker = choices.getByRole("combobox");
+              await picker.focus();
+              await picker.selectOption(ids[i]!);
+              await expect(picker).toBeFocused();
+              await expect(picker).toHaveValue(ids[i]!);
             }
             const image = page.getByTestId("worship-artwork");
             await expect(image).toHaveAttribute("alt", assets[ids[i]!]!.alt[language]!);

@@ -69,6 +69,7 @@ for (const language of ["ar", "en"] as const) {
         });
       for (const docked of [false, true]) {
         if (docked) await reader.getByTestId("mushaf-tools-dock").click();
+        await page.mouse.move(0, 0);
         const metrics = await measurements();
         expect(metrics.length).toBeGreaterThanOrEqual(6);
         for (const metric of metrics) {

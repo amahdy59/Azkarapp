@@ -303,7 +303,7 @@ test("the Home masbaha entry fills compact and tablet layouts", async ({ page })
 
   for (const viewport of [
     { width: 320, height: 568, minimumWidth: 260, maximumWidth: 320 },
-    { width: 834, height: 900, minimumWidth: 250, maximumWidth: 450 },
+    { width: 834, height: 900, minimumWidth: 770, maximumWidth: 770 },
   ]) {
     await page.setViewportSize(viewport);
     const box = await entry.boundingBox();

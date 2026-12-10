@@ -110,6 +110,7 @@ export function HomePrayerSummary({
             className="home-prayer-time-progress"
           />
         )}
+        {compactMobile && disclosure}
         <div className="home-prayer-summary-context">
           {compactMobile && <div className="home-prayer-countdown-control">{countdown}</div>}
           {next && !compactMobile && (
@@ -137,7 +138,7 @@ export function HomePrayerSummary({
           {qibla}
           {compactMobile && location}
         </div>
-        {disclosure}
+        {!compactMobile && disclosure}
       </div>
     </div>
   );

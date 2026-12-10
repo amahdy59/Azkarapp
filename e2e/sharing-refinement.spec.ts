@@ -72,6 +72,7 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
           panelTop?: number;
           panelId?: number;
           panelBottom: number;
+          canvasHeight?: number;
           footer?: boolean;
         }
       >();
@@ -113,12 +114,20 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
         return Reflect.apply(originalImage, this, [image, ...coords]);
       } as typeof originalImage;
       CanvasRenderingContext2D.prototype.roundRect = function (x, y, width, height, radii) {
-        if (this.canvas.width === card.width && width === card.textWidth && height === card.footerHeight) {
+        if (
+          this.canvas.width === card.width &&
+          width === card.textWidth &&
+          (height === card.footerHeight || height === card.compactFooterHeight)
+        ) {
           const state = artwork.get(this);
           if (state) state.footer = true;
         }
         if (this.canvas.width === 1080 && width === card.panelWidth) {
-          const bounds = artwork.get(this) ?? { panelBottom: 0 };
+          const previous = artwork.get(this);
+          const bounds =
+            previous?.canvasHeight === this.canvas.height
+              ? previous
+              : { panelBottom: 0, canvasHeight: this.canvas.height };
           bounds.panelBottom = Math.max(bounds.panelBottom, y + height);
           bounds.panelTop = y;
           bounds.panelId = ++panelId;
@@ -135,7 +144,11 @@ async function openSharing(page: Page, language = "ar", route = "morning", recov
       CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
         if (this.canvas.width === 1080) {
           const bounds = this.measureText(text);
-          const state = artwork.get(this) ?? { panelBottom: 0 };
+          const previous = artwork.get(this);
+          const state =
+            previous?.canvasHeight === this.canvas.height
+              ? previous
+              : { panelBottom: 0, canvasHeight: this.canvas.height };
           if (
             state.panelTop === undefined &&
             /(?:36|48|52|64)px/u.test(this.font) &&
@@ -417,7 +430,7 @@ test("sharing preview supports readable Arabic, sources and accessible controls 
     expect(line.left, line.text).toBeGreaterThanOrEqual(SHARE_CARD.inset - 1);
     expect(line.right, line.text).toBeLessThanOrEqual(SHARE_CARD.width - SHARE_CARD.inset + 1);
     expect(line.top).toBeGreaterThanOrEqual(line.panelTop + 23);
-    expect(line.bottom).toBeLessThanOrEqual(line.panelBottom - 23);
+    expect(line.bottom, JSON.stringify(line)).toBeLessThanOrEqual(line.panelBottom - 23);
   }
   const artworkChecks = await page.evaluate(
     () => (window as unknown as { artworkChecks: { kind: string; clearance: number }[] }).artworkChecks,

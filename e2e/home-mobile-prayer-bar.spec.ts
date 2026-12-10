@@ -101,15 +101,17 @@ for (const language of ["ar", "en"] as const) {
           expect(geometry.dialSize).toBe(36);
           expect(Math.abs(geometry.countdownCenter - geometry.compassCenter)).toBeLessThanOrEqual(1);
           expect(geometry.height).toBeLessThanOrEqual(64);
-          const positions = geometry.targets.map((target) => target.x);
+          const positions = await Promise.all(
+            [countdown, qibla, city].map(async (target) => (await target.boundingBox())!),
+          );
           expect(
             language === "ar"
-              ? positions[0]! > positions[1]! && positions[1]! > positions[2]!
-              : positions[0]! < positions[1]! && positions[1]! < positions[2]!,
+              ? positions[0]!.x > positions[1]!.x && positions[1]!.x > positions[2]!.x
+              : positions[0]!.x < positions[1]!.x && positions[1]!.x < positions[2]!.x,
+            JSON.stringify(positions),
           ).toBe(true);
-          expect(
-            Math.max(...geometry.targets.map((r) => r.y)) - Math.min(...geometry.targets.map((r) => r.y)),
-          ).toBeLessThanOrEqual(1);
+          const centers = positions.map((position) => position.y + position.height / 2);
+          expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(8);
         }
         await countdown.focus();
         await page.keyboard.press("Enter");

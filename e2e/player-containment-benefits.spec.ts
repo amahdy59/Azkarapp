@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openMushafOptions } from "./helpers/mushaf-options";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import { t } from "../src/app/i18n";
 
@@ -37,12 +38,13 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("surah-reading-actions").getByTestId("reader-benefit-dock-button")).toHaveCount(0);
       await page.getByTestId("reader-mushaf-button").click();
       await page.getByTestId("mushaf-immersive-more").click();
-      await page.getByTestId("mushaf-quick-benefit").click();
+      const options = await openMushafOptions(page, "help");
+      await options.getByRole("button", { name: t(language, "reader.referencesButton"), exact: true }).click();
       await expect(page.getByTestId("reference-sheet")).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(page.getByTestId("reference-sheet")).toBeHidden();
       await expect(page.getByTestId("mushaf-immersive-more")).toBeFocused();
-      await page.keyboard.press("Escape");
+      await page.getByTestId("mushaf-immersive-close").click();
       await expect(page.getByTestId("reader-mushaf-button")).toBeVisible();
       await player.getByTestId("reader-audio-expand").click();
       await expect(player.getByTestId("reader-benefit-dock-button")).toHaveCount(0);

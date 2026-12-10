@@ -6,11 +6,16 @@ async function assertPrayerMaterials(page: Page) {
     ".home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface, .home-prayer-interval.hero-glass",
   );
   const width = page.viewportSize()!.width;
-  await expect(surfaces).toHaveCount((width < 768 ? 1 : 5) + 2);
+  await expect(surfaces).toHaveCount((width < 768 ? 1 : 5) + (width >= 600 && width < 900 ? 1 : 0) + 1);
   for (const surface of await surfaces.all()) {
     await expect(surface).toHaveClass(/hero-glass/);
-    await expect(surface).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
-    await expect(surface).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
+    if (width < 600 && (await surface.evaluate((node) => node.classList.contains("home-prayer-location")))) {
+      await expect(surface).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(surface).toHaveCSS("backdrop-filter", "none");
+    } else {
+      await expect(surface).toHaveCSS("background-color", "rgba(15, 23, 42, 0.24)");
+      await expect(surface).toHaveCSS("backdrop-filter", "blur(22px) saturate(1.35)");
+    }
   }
 }
 
@@ -140,7 +145,7 @@ for (const width of [390, 834, 1440]) {
         await expect(noon.getByRole("heading")).toHaveText("الجمعة");
         await expect(noon.getByRole("button")).toHaveAccessibleName("فتح صلاة الجمعة");
         if (scene === "friday-morning") {
-          await expect(page.getByTestId("home-prayer-interval")).toContainText("متبقٍ");
+          await expect(page.getByTestId("home-prayer-interval")).toContainText(/متبق/);
         }
       }
       const standard = page
@@ -161,6 +166,10 @@ for (const width of [390, 834, 1440]) {
         await expect(page.getByTestId(id).first()).toHaveClass(/hero-glass/);
       }
       for (const surface of await surfaces.all()) {
+        if (width < 600 && (await surface.evaluate((node) => node.classList.contains("home-prayer-location")))) {
+          await expect(surface).toHaveCSS("backdrop-filter", "none");
+          continue;
+        }
         if ((await surface.getAttribute("data-testid")) === "home-utility-header") {
           await expect(surface).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
           await expect(surface).toHaveCSS("background-image", "none");
@@ -352,7 +361,12 @@ for (const themeMode of ["light", "dark", "midnight"]) {
         await expect
           .poll(() =>
             surfaces.evaluateAll((nodes) => {
-              const styles = nodes.filter((node) => node.tagName !== "HEADER").map((node) => getComputedStyle(node));
+              const styles = nodes
+                .filter(
+                  (node) =>
+                    node.tagName !== "HEADER" && !(innerWidth < 600 && node.classList.contains("home-prayer-location")),
+                )
+                .map((node) => getComputedStyle(node));
               const headers = nodes.filter((node) => node.tagName === "HEADER").map((node) => getComputedStyle(node));
               return {
                 completeInventory:
@@ -364,7 +378,7 @@ for (const themeMode of ["light", "dark", "midnight"]) {
                   document.querySelectorAll(
                     ".home-prayer-interval.hero-glass, .home-prayer-overview-v2 .hero-glass.home-glass-surface, .home-prayer-utility-row .hero-glass.home-glass-surface",
                   ).length ===
-                    (innerWidth < 768 ? 1 : 5) + (innerWidth < 900 ? 1 : 0) + 2,
+                    (innerWidth < 768 ? 1 : 5) + (innerWidth >= 600 && innerWidth < 900 ? 1 : 0) + 1,
                 filters: [...new Set(styles.map((style) => style.backdropFilter))],
                 nonTranslucent: nodes
                   .filter(

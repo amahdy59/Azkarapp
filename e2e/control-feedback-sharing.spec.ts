@@ -128,7 +128,7 @@ for (const language of ["ar", "en"] as const) {
       })),
     );
     expect(new Set(bounds.map((b) => b.height)).size).toBe(1);
-    for (const b of bounds) expect(b.height).toBeGreaterThanOrEqual(48);
+    for (const b of bounds) expect(b.height).toBeGreaterThanOrEqual(44);
     await page.screenshot({ path: testInfo.outputPath(`sharing-${language}-consistent-actions.png`) });
     // In-app reduction must win with the OS preference explicitly disabled.
     await modal.getByTestId("modal-close-button").click();

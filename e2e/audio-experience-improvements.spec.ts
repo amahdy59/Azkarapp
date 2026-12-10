@@ -268,11 +268,8 @@ async function openPlayer(page: Page, scenario: Scenario) {
   await page.goto("/#/quran/562");
   await expect(page.locator("[data-mushaf-line-content]").first()).toBeVisible();
   const listen = page.getByTestId("mushaf-rail-listen");
-  if (await listen.isVisible()) await listen.click();
-  else {
-    await page.getByTestId("mushaf-more-actions").click();
-    await page.getByTestId("mushaf-quick-audio").click();
-  }
+  await expect(listen).toBeVisible();
+  await listen.click();
   if (scenario.scale > 1)
     await page.locator("html").evaluate((node) => {
       node.style.fontSize = "32px";

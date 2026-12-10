@@ -1422,7 +1422,7 @@ export function KhatmahReaderScreen({
       {studyProps && (
         <MushafStudySheet
           {...studyProps}
-
+          selectionMenu={selectedAyah ? selectionActions("menu-items") : undefined}
           open={!pairedMeaning && !readingZoomActive && !isFocusMode}
         />
       )}

@@ -155,7 +155,7 @@ test("corrupt saved bytes are withheld, remain removable, and explicit save repa
   );
   await page.route("**/__tafsir-assets__/**", (route) => route.abort());
   await page.reload();
-  await page.locator("button[data-ayah-key]").first().click();
+  await page.locator("button[data-ayah-key]").first().click({ button: "right" });
   section = page.getByTestId("ayah-tafsir");
   await expect(section).toContainText(tt("en", "unavailable"));
   await expect(page.getByTestId("ayah-sheet-text")).not.toBeEmpty();

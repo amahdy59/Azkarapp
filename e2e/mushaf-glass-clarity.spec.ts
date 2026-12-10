@@ -33,8 +33,9 @@ for (const language of ["ar", "en"] as const) {
     await expect(gloss).toBeVisible();
     // The dismissible non-modal gloss keeps the protected reading material.
     await expect(gloss).toHaveAttribute("role", "dialog");
-    await expect(gloss).toHaveCSS("background-color", "rgb(15, 23, 42)");
-    await expect(gloss).toHaveCSS("backdrop-filter", "blur(28px) saturate(1.35)");
+    await expect(gloss).toHaveCSS("background-color", "rgb(16, 27, 58)");
+    await expect(gloss).toHaveCSS("backdrop-filter", "none");
+    await expect(gloss).toHaveCSS("background-image", "none");
     await expect(gloss).toHaveCSS("opacity", "1");
     const bounds = (await gloss.boundingBox())!;
     expect(bounds.x).toBeGreaterThanOrEqual(0);

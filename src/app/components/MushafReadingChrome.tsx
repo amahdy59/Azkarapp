@@ -194,7 +194,7 @@ export function MushafDesktopHeader({
   onJuzs: () => void;
   readingProgress?: ReactNode;
 }) {
-  const Back = language === "ar" ? ArrowRight : ArrowLeft;
+  const Back = toolbarSide === "right" ? ArrowRight : ArrowLeft;
   return (
     <div
       className="mushaf-desktop-header"

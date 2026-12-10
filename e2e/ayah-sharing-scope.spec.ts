@@ -37,7 +37,7 @@ for (const language of ["ar", "en"] as const) {
       });
     }, language);
     await page.goto("/#/quran/42");
-    await page.locator("button[data-ayah-key]").first().click();
+    await page.locator("button[data-ayah-key]").first().click({ button: "right" });
     const sheet = page.getByTestId("ayah-interaction-sheet");
     await expect(sheet.getByTestId("tafsir-text")).not.toBeEmpty();
     await expect(sheet.getByTestId("ayah-sheet-translation")).not.toBeEmpty();

@@ -236,6 +236,7 @@ export function FloatingAudioPlayer({
   const hideDockRef = useRef<HTMLButtonElement>(null);
   const readingOverlay = preferCompactReading && overReadingSurface && !dockedInReader;
   useEffect(() => setReadingDockHidden(false), [currentEntry?.entryId, readingOverlay]);
+  const [readingViewHost, setReadingViewHost] = useState<HTMLDivElement | null>(null);
   const [audioOptionsHost, setAudioOptionsHost] = useState<HTMLDivElement | null>(null);
   const [listeningRecoveryHost, setListeningRecoveryHost] = useState<HTMLDivElement | null>(null);
   const [timingStatusHost, setTimingStatusHost] = useState<HTMLDivElement | null>(null);
@@ -1430,6 +1431,7 @@ export function FloatingAudioPlayer({
               </div>
             </div>
             <div className="audio-expanded-end-actions">
+              <div className="audio-reading-view-slot" ref={setReadingViewHost} />
               <div className="audio-expanded-options-slot" ref={setAudioOptionsHost} />
               <button
                 ref={collapseButtonRef}
@@ -1471,6 +1473,7 @@ export function FloatingAudioPlayer({
                     <Suspense fallback={<p role="status">{t(language, "quranListening.loading")}</p>}>
                       <QuranListeningReader
                         key={currentEntry.entryId}
+                        readingViewHost={readingViewHost}
                         recoveryHost={listeningRecoveryHost}
                         statusHost={timingStatusHost}
                         preferencesHost={quranPreferencesHost}

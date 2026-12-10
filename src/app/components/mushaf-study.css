@@ -292,6 +292,7 @@
 }
 .mushaf-meaning-gutter:has(+ [data-mushaf-meaning] .mushaf-study) {
   align-self: stretch;
+  width: 24px;
 }
 .mushaf-meaning-gutter:has(+ [data-mushaf-meaning] .mushaf-study)::after {
   display: none;

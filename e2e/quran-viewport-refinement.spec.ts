@@ -59,14 +59,13 @@ for (const language of ["ar", "en"] as const) {
     const rail = page.getByTestId("mushaf-tool-rail");
     await expect(rail).toBeVisible();
     expect(await rail.evaluate((node) => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
-    await page.getByTestId("mushaf-settings-trigger").click();
-    const sheet = page.getByTestId("mushaf-settings-sheet");
+    const sheet = await openMushafOptions(page, "help");
     await expect(sheet).toBeVisible();
     const touch = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
-    await expect(sheet.getByText(t(language, "mushaf.gestureGuide"), { exact: true })).toHaveCount(touch ? 1 : 0);
+    await expect(sheet.getByText(t(language, "mushaf.gestureGuide"), { exact: true })).toHaveCount(1);
     await expect(sheet.getByText(t(language, "mushaf.keyboardTitle"), { exact: true })).toHaveCount(touch ? 0 : 1);
     expect(
-      await sheet.locator(".mushaf-settings-body").evaluate((node) => node.scrollHeight <= node.clientHeight + 1),
+      await sheet.locator(".mushaf-options-body").evaluate((node) => node.scrollHeight <= node.clientHeight + 1),
     ).toBe(true);
     if (info.project.name === "desktop-chromium")
       await page.screenshot({ path: info.outputPath(`desktop-${language}-settings.png`) });
@@ -107,12 +106,11 @@ for (const { width, language } of [
       const paper = viewport.querySelector(".audio-listening-page")!.getBoundingClientRect();
       return {
         viewport: viewport.clientHeight,
-        selector: viewport.querySelector(".audio-listening-view-selector")?.getBoundingClientRect().height ?? 0,
         paper: paper.height,
         slots: viewport.querySelectorAll("[data-mushaf-slot]").length,
       };
     });
-    expect(readingFit.paper).toBeGreaterThanOrEqual(readingFit.viewport - readingFit.selector - 12);
+    expect(readingFit.paper).toBeGreaterThanOrEqual(readingFit.viewport - 12);
     await expect(player.locator(".audio-expanded-transport > button")).toHaveCount(3);
     await expect(
       player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true }),
@@ -124,10 +122,19 @@ for (const { width, language } of [
       const bounds = header.getBoundingClientRect();
       const names = header.querySelector(".audio-expanded-identity")!.getBoundingClientRect();
       const stop = header.querySelector(".audio-header-stop")!.getBoundingClientRect();
-      return { height: bounds.height, sameRow: Math.abs(names.top - stop.top) < 12 };
+      return {
+        height: bounds.height,
+        sameRow: Math.abs((names.top + names.bottom - stop.top - stop.bottom) / 2) < 1,
+        stacked: names.top >= stop.bottom,
+      };
     });
-    expect(headerFit.sameRow).toBe(true);
-    expect(headerFit.height).toBeLessThanOrEqual(76);
+    if (width === 390 && language === "en") {
+      expect(headerFit.stacked).toBe(true);
+      expect(headerFit.height).toBeLessThanOrEqual(120);
+    } else {
+      expect(headerFit.sameRow).toBe(true);
+      expect(headerFit.height).toBeLessThanOrEqual(76);
+    }
     await expect
       .poll(
         () =>
@@ -152,20 +159,22 @@ for (const { width, language } of [
     if (language === "en") {
       const meaning = player.getByTestId("quran-page-translation");
       if (width === 390) {
-        const quran = player.getByRole("radio", { name: "Arabic", exact: true });
-        const translation = player.getByRole("radio", { name: "English", exact: true });
-        await expect(quran).toBeChecked();
+        const view = player.getByRole("button", { name: "Reading view", exact: true });
+        await expect(view).toBeVisible();
         await expect(meaning).toBeHidden();
         const playback = () =>
           page.evaluate(() => {
             const state = window as unknown as { __listeningAudio: HTMLAudioElement; __listeningAudioCount: number };
-            return [state.__listeningAudio.currentTime, state.__listeningAudioCount];
+            const { src, currentTime, paused } = state.__listeningAudio;
+            return { src, currentTime, paused, instances: state.__listeningAudioCount };
           });
         const before = await playback();
-        await quran.focus();
-        await quran.press("ArrowRight");
-        await expect(translation).toBeChecked();
+        expect(before.src).toBeTruthy();
+        expect(before.paused).toBe(false);
+        await view.click();
+        await page.getByRole("menuitemradio", { name: "English translation" }).click();
         await expect(meaning).toBeVisible();
+        await expect(page.locator("html")).toHaveAttribute("lang", "en");
         await expect(player.locator(".audio-listening-arabic")).toBeHidden();
         expect(await playback()).toEqual(before);
         for (const selector of [".audio-expanded-layout", ".audio-expanded-text"])
@@ -174,11 +183,15 @@ for (const { width, language } of [
           ).toBeLessThanOrEqual(1);
         if (info.project.name === "desktop-chromium")
           await page.screenshot({ path: info.outputPath("phone-translation-selected.png") });
-        await quran.click();
-        await expect(quran).toBeChecked();
+        await view.click();
+        await page.getByRole("menuitemradio", { name: "Arabic Qur’an" }).click();
         await expect(meaning).toBeHidden();
         await expect(player.locator(".audio-listening-page")).toBeVisible();
-      } else await expect(meaning).toHaveAttribute("open");
+        expect(await playback()).toEqual(before);
+      } else {
+        await expect(meaning).toHaveAttribute("open");
+        await expect(player.getByRole("button", { name: "Reading view" })).toHaveCount(0);
+      }
     }
     await page.evaluate(() => document.fonts.ready);
     await test.info().attach("player-geometry.json", {
@@ -243,15 +256,70 @@ for (const { width, language } of [
     await revealAudioReadingOptions(page);
     const picker = page.getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
     await expect(picker).toBeVisible();
-    const pageChoices = await picker.locator("option").count();
+    await picker.click();
+    const options = page.getByRole("listbox").getByRole("option");
+    const pageChoices = await options.count();
     expect(pageChoices).toBeGreaterThan(1);
-    await picker.selectOption("1");
-    await expect(picker).toHaveValue("1");
-    await picker.selectOption("0");
+    const secondPage = await options.nth(1).innerText();
+    await options.nth(1).click();
+    await expect(picker).toContainText(secondPage);
+    await picker.click();
+    await options.first().click();
     await page.keyboard.press("Escape");
     await expect(player).toHaveAttribute("data-variant", "expanded");
   });
 }
+
+test("mobile Reading view sits before Options and supports keyboard selection @cross-browser", async ({
+  page,
+}, info) => {
+  const player = await openListeningPage(
+    page,
+    listeningCases[0],
+    "en",
+    { themeMode: "midnight" },
+    { width: 390, height: 844 },
+  );
+  const header = player.locator(".audio-expanded-header");
+  const view = header.getByRole("button", { name: "Reading view" });
+  const options = header.getByRole("button", { name: t("en", "audioPlayer.options"), exact: true });
+  const bounds = (await view.boundingBox())!;
+  expect(bounds.height).toBeGreaterThanOrEqual(44);
+  expect(bounds.width).toBeGreaterThanOrEqual(44);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual((await options.boundingBox())!.x);
+  await view.press("Enter");
+  const menu = page.getByRole("menu", { name: "Reading view" });
+  await expect(menu).toHaveAttribute("data-dropdown-surface", "");
+  const arabic = menu.getByRole("menuitemradio", { name: "Arabic Qur’an" });
+  const english = menu.getByRole("menuitemradio", { name: "English translation" });
+  await expect(arabic).toBeChecked();
+  for (const item of [arabic, english]) {
+    const box = (await item.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(
+      await item.evaluate((node) => {
+        const r = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }),
+    ).toBe(true);
+  }
+  await page.screenshot({ path: info.outputPath("reading-view-menu.png") });
+  await page.keyboard.press("End");
+  await expect(english).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeHidden();
+  await expect(view).toBeFocused();
+  await expect(player.getByRole("region", { name: "English translation", exact: true })).toBeVisible();
+  await view.press("Enter");
+  await expect(english).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(view).toBeFocused();
+  await view.click();
+  await arabic.click();
+  await expect(player.locator(".audio-listening-page")).toBeVisible();
+  await page.screenshot({ path: info.outputPath("phone-reading-view.png") });
+});
 
 test("mobile translation choice reflows at 320px and 200% text @cross-browser", async ({ page }, info) => {
   const player = await openListeningPage(
@@ -264,9 +332,23 @@ test("mobile translation choice reflows at 320px and 200% text @cross-browser", 
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
-  const translation = player.getByRole("radio", { name: "English", exact: true });
-  await translation.click();
-  await expect(translation).toBeChecked();
+  const view = player.getByRole("button", { name: "Reading view" });
+  const actions = player.locator(".audio-expanded-end-actions button");
+  const centers = await actions.evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const bounds = button.getBoundingClientRect();
+      return bounds.top + bounds.height / 2;
+    }),
+  );
+  expect(centers).toHaveLength(3);
+  expect(Math.abs(centers[1]! - centers[2]!)).toBeLessThanOrEqual(1);
+  await view.click();
+  const menu = page.getByRole("menu", { name: "Reading view" });
+  const box = (await menu.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  expect((await new AxeBuilder({ page }).include("[data-dropdown-surface]").analyze()).violations).toEqual([]);
+  await menu.getByRole("menuitemradio", { name: "English translation" }).click();
   await expect(player.getByRole("region", { name: "English translation", exact: true })).toBeVisible();
   for (const selector of [".audio-expanded-layout", ".audio-expanded-text"]) {
     const metrics = await player.locator(selector).evaluate((node) => ({
@@ -278,7 +360,6 @@ test("mobile translation choice reflows at 320px and 200% text @cross-browser", 
         height: child.getBoundingClientRect().height,
       })),
       canvas: node.querySelector(".audio-paged-reading")?.getBoundingClientRect().height,
-      selectorHeight: node.querySelector(".audio-listening-view-selector")?.getBoundingClientRect().height,
       reserved: node.querySelector(".audio-paged-reading")?.getAttribute("style"),
     }));
     await expect
@@ -287,10 +368,10 @@ test("mobile translation choice reflows at 320px and 200% text @cross-browser", 
       })
       .toBeLessThanOrEqual(1);
   }
-  for (const radio of await player.getByRole("radio").all()) {
-    const metrics = await radio.evaluate((node) => ({
+  for (const action of await player.locator(".audio-expanded-header").getByRole("button").all()) {
+    const metrics = await action.evaluate((node) => ({
       width: node.clientWidth,
-      height: node.clientHeight,
+      height: node.getBoundingClientRect().height,
       scroll: node.scrollWidth,
     }));
     expect(metrics.height).toBeGreaterThanOrEqual(44);

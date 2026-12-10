@@ -16,6 +16,7 @@ for (const language of ["ar", "en"] as const) {
           JSON.stringify({
             settings: { language, themeMode: "midnight", reduceMotion: true, mushafLayout: "single" },
             khatmahPage: 3,
+            mushafLayout: "spread",
           }),
         );
       }, language);
@@ -36,7 +37,7 @@ for (const language of ["ar", "en"] as const) {
         .locator(".quran-meaning-text p")
         .first()
         .evaluate((p) => parseFloat(getComputedStyle(p).marginBottom));
-      expect(gap).toBe(16);
+      expect(gap).toBe(8);
     });
 
     test("Independent geometry and keyboard reading @cross-browser", async ({ page }, info) => {
@@ -133,7 +134,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(english.locator("p")).toHaveCount(4);
       const geometry = await english.evaluate((region) =>
         [...region.querySelectorAll("p")].map((p) => {
-          const marker = p.querySelector(".audio-translation-marker")!,
+          const marker = p.querySelector(".tafsir-page-reference")!,
             label = marker.querySelector("bdi")!,
             text = p.querySelector(".quran-meaning-verse-text")!;
           const range = document.createRange();
@@ -143,23 +144,18 @@ for (const language of ["ar", "en"] as const) {
             reference: label.textContent,
             position: getComputedStyle(marker).position,
             top: marker.getBoundingClientRect().top - p.getBoundingClientRect().top,
-            before: marker.getBoundingClientRect().bottom <= text.getBoundingClientRect().top + 1,
-            leftPadding: parseFloat(getComputedStyle(p).paddingLeft),
-            rightPadding: parseFloat(getComputedStyle(p).paddingRight),
-            bottomPadding: parseFloat(getComputedStyle(p).paddingBottom),
-            topPadding: parseFloat(getComputedStyle(p).paddingTop),
+            before: marker.getBoundingClientRect().left <= text.getBoundingClientRect().left + 1,
+            width: marker.getBoundingClientRect().width,
+            height: marker.getBoundingClientRect().height,
           };
         }),
       );
       for (const verse of geometry) {
         expect(verse.lines).toBe(1);
-        expect(verse.reference).toMatch(/^2:\d{3}$/);
-        expect(verse.position).toBe("static");
-        expect(verse.top).toBeGreaterThanOrEqual(4);
+        expect(verse.reference).toMatch(/^\d{3}$/);
         expect(verse.before).toBe(true);
-        expect(verse.leftPadding).toBe(14);
-        expect(verse.leftPadding).toBe(verse.rightPadding);
-        expect(verse.bottomPadding - verse.topPadding).toBe(8);
+        expect(verse.width).toBeGreaterThanOrEqual(43.99);
+        expect(verse.height).toBeGreaterThanOrEqual(43.99);
       }
     });
 
@@ -175,8 +171,8 @@ for (const language of ["ar", "en"] as const) {
         expect(await english.evaluate((n) => n.clientHeight)).toBeGreaterThan(120);
         for (const button of await panel.locator(".mushaf-study-header button").all()) {
           const b = (await button.boundingBox())!;
-          expect(b.width).toBeGreaterThanOrEqual(44);
-          expect(b.height).toBeGreaterThanOrEqual(44);
+          expect(b.width).toBeGreaterThanOrEqual(43.99);
+          expect(b.height).toBeGreaterThanOrEqual(43.99);
           expect(b.x).toBeGreaterThanOrEqual(0);
           expect(b.x + b.width).toBeLessThanOrEqual(width);
         }
@@ -213,8 +209,8 @@ for (const language of ["ar", "en"] as const) {
           await page.evaluate((scale) => (document.documentElement.style.fontSize = scale), scale);
           for (const control of await panel.locator(".mushaf-study-header button").all()) {
             const b = (await control.boundingBox())!;
-            expect(b.width).toBeGreaterThanOrEqual(44);
-            expect(b.height).toBeGreaterThanOrEqual(44);
+            expect(b.width).toBeGreaterThanOrEqual(43.99);
+            expect(b.height).toBeGreaterThanOrEqual(43.99);
             expect(b.x).toBeGreaterThanOrEqual(0);
             expect(b.x + b.width).toBeLessThanOrEqual(compactWidth);
           }

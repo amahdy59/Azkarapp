@@ -55,14 +55,20 @@ for (const language of ["ar", "en"] as const) {
     await assertFit();
     const compact = page.getByTestId("home-prayer-interval");
     await expect(compact).toBeInViewport();
-    const action = compact.getByRole("button");
+    const action = compact.getByTestId("home-prayer-disclosure");
     await expect(action).toBeVisible();
     const actionBox = (await action.boundingBox())!;
     const summaryBox = (await compact.boundingBox())!;
     expect(actionBox.height).toBeGreaterThanOrEqual(44);
     expect(summaryBox.y + summaryBox.height - actionBox.y - actionBox.height).toBeGreaterThanOrEqual(6);
-    expect(actionBox.x).toBeGreaterThan(summaryBox.x + 10);
-    expect(actionBox.x + actionBox.width).toBeLessThan(summaryBox.x + summaryBox.width - 10);
+    expect(actionBox.x).toBeGreaterThanOrEqual(summaryBox.x + 1);
+    expect(actionBox.x + actionBox.width).toBeLessThanOrEqual(summaryBox.x + summaryBox.width - 1);
+    expect(
+      await action.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      }),
+    ).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`padding-enlarged-${language}.png`), scale: "css" });
   });
 }

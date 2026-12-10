@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openMushafResource } from "./helpers/mushaf-options";
+import { studyText } from "../src/app/i18n/mushafStudy";
 
 for (const scenario of [
   { width: 390, language: "ar" },
@@ -21,26 +22,36 @@ for (const scenario of [
       );
     }, scenario.language);
     await page.goto("/#/quran/3");
-    const bookmark = page.getByTestId("mushaf-page-bookmark");
+    const bookmark = page.locator(
+      '[data-testid="mushaf-page-bookmark"]:visible, [data-testid="mushaf-rail-page-bookmark"]:visible',
+    );
     await expect(bookmark).toBeVisible();
     if ("enlarged" in scenario) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await bookmark.click();
     await expect(bookmark).toHaveAttribute("aria-checked", "true");
     const contrast = await bookmark.locator(".mushaf-furniture-pill").evaluate((node) => {
       const style = getComputedStyle(node);
-      const luminance = (color: string) => {
-        const channels = color
-          .match(/[\d.]+/g)!
-          .slice(0, 3)
-          .map(Number)
-          .map((value) => {
-            const channel = value / 255;
-            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-          });
-        return channels[0]! * 0.2126 + channels[1]! * 0.7152 + channels[2]! * 0.0722;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext("2d", { willReadFrequently: true })!;
+      const resolve = (color: string, background: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = background;
+        context.fillRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
       };
-      const foreground = luminance(style.color);
-      const background = luminance(style.backgroundColor);
+      const paper = getComputedStyle(node.closest(".mushaf-reader-viewer")!).backgroundColor;
+      const luminance = (channels: number[]) => {
+        const linear = channels.map((value) => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return linear[0]! * 0.2126 + linear[1]! * 0.7152 + linear[2]! * 0.0722;
+      };
+      const background = luminance(resolve(style.backgroundColor, paper));
+      const foreground = luminance(resolve(style.color, paper));
       return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
     });
     expect(contrast).toBeGreaterThanOrEqual(4.5);
@@ -55,7 +66,11 @@ for (const scenario of [
       expect(options.width).toBeGreaterThanOrEqual(44);
       expect(await header.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
       const label = header.locator(".mushaf-study-resource-label");
-      expect(await label.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      await expect(header.getByTestId("mushaf-study-resource")).toHaveAccessibleName(
+        `${studyText(scenario.language, "resource")} — ${await label.innerText()}`,
+      );
+      if ("enlarged" in scenario) await expect(label).toHaveCSS("text-overflow", "ellipsis");
+      else expect(await label.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
       await page.screenshot({ path: info.outputPath(`header-${mode}-${scenario.width}.png`) });
     }
   });

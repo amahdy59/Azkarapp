@@ -9,7 +9,8 @@ import { listeningCases, openListeningPage } from "./helpers/quran-listening";
 test.use({ serviceWorkers: "block" });
 for (const language of ["ar", "en"] as const) {
   test(`complete-surah audio opens its matching first Mushaf page ${language} @cross-browser`, async ({ page }) => {
-    await openListeningPage(page, listeningCases[0], language);
+    const player = await openListeningPage(page, listeningCases[0], language);
+    await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();
     await page.setViewportSize({ width: language === "ar" ? 390 : 1440, height: 900 });
     await page.evaluate(() => {
       window.location.hash = "/quran/100";
@@ -22,11 +23,8 @@ for (const language of ["ar", "en"] as const) {
     });
     await expect(page.locator('[data-mushaf-page="100"]').first()).toBeVisible();
     const direct = page.getByTestId("mushaf-rail-listen");
-    if (await direct.isVisible()) await direct.click();
-    else {
-      await page.getByTestId("mushaf-more-actions").click();
-      await page.getByTestId("mushaf-quick-audio").click();
-    }
+    await expect(direct).toBeVisible();
+    await direct.click();
     await expect(page.locator('[data-mushaf-page="77"]').first()).toBeVisible();
     const recording = records.find((item) => item.surah === 4)!.variants[0]!;
     await expect
@@ -37,7 +35,8 @@ for (const language of ["ar", "en"] as const) {
     await expect(page).toHaveURL(/\/quran\/77$/);
   });
   test(`Mushaf keeps the selected audio surah on a shared page ${language} @cross-browser`, async ({ page }) => {
-    await openListeningPage(page, listeningCases[0], language);
+    const player = await openListeningPage(page, listeningCases[0], language);
+    await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();
     await page.setViewportSize({ width: language === "ar" ? 390 : 1440, height: 900 });
     await page.evaluate(() => {
       window.location.hash = "/quran/604";
@@ -61,11 +60,8 @@ for (const language of ["ar", "en"] as const) {
       await index.getByText(language === "ar" ? metadata.nameArabic : metadata.nameEnglish, { exact: true }).click();
       await expect(index).toBeHidden();
       const direct = page.getByTestId("mushaf-rail-listen");
-      if (await direct.isVisible()) await direct.click();
-      else {
-        await page.getByTestId("mushaf-more-actions").click();
-        await page.getByTestId("mushaf-quick-audio").click();
-      }
+      await expect(direct).toBeVisible();
+      await direct.click();
       const recording = records.find((item) => item.surah === surah)!.variants[0]!;
       await expect
         .poll(() =>
@@ -73,6 +69,7 @@ for (const language of ["ar", "en"] as const) {
         )
         .toContain(recording.sha256);
       await expect(page.locator('[data-mushaf-page="604"]').first()).toBeVisible();
+      await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();
     }
   });
   test(`Mushaf starts exact complete-surah audio and switches native reciters ${language} @cross-browser`, async ({
@@ -127,11 +124,8 @@ for (const language of ["ar", "en"] as const) {
     await page.goto("/#/quran/1");
     await expect(page.locator("[data-mushaf-line-content]").first()).toBeVisible();
     const direct = page.getByTestId("mushaf-rail-listen");
-    if (await direct.isVisible()) await direct.click();
-    else {
-      await page.getByTestId("mushaf-more-actions").click();
-      await page.getByTestId("mushaf-quick-audio").click();
-    }
+    await expect(direct).toBeVisible();
+    await direct.click();
     const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
     await expect(player).toBeVisible();
     const native = () =>
@@ -153,7 +147,7 @@ for (const language of ["ar", "en"] as const) {
     await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
     const reciter = page.getByTestId("audio-reciter-select");
     await reciter.click();
-    await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(5);
+    await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(record.variants.length);
     await page
       .getByRole("option", { name: language === "ar" ? "ياسر الدوسري" : "Yasser Al-Dosari", exact: true })
       .click();

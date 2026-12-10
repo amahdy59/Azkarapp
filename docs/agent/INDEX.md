@@ -1,3 +1,7 @@
+## Compact listening language switch — 10 December 2026
+
+The expanded player now offers Reading view before Options on compact English layouts. Its menu selects the Arabic Qur’an or English translation. [Bounded phase](phases/LISTENING_LANGUAGE_SWITCH_2026_12_10.md).
+
 ## Four-phase E2E test suite repair and modernization — 10 December 2026
 
 The owner approves the full four-phase plan to resolve Quality `48422333999` failures, scope `@cross-browser` to high-signal engine-risk smoke, consolidate superseded single-phase specs into durable domain contract suites, harden fail-fast timeouts/retries/shards, and add diff-aware pre-push feature E2E checks. See [the decision](DECISION_LOG.md) and [bounded phase](phases/TEST_SUITE_MODERNIZATION_2026_12_10.md).

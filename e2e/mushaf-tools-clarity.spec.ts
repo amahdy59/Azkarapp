@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { t } from "../src/app/i18n";
 
 for (const language of ["ar", "en"] as const) {
   test(`desktop tools and page turns remain clear ${language}`, async ({ page }, info) => {
@@ -10,16 +11,19 @@ for (const language of ["ar", "en"] as const) {
         JSON.stringify({
           settings: { language: lang, themeMode: "midnight", mushafTheme: "midnight", reduceMotion: true },
           profile: { isGuest: true },
-          mushafLayout: "single",
+          mushafLayout: "spread",
         }),
       );
     }, language);
     await page.goto("/#/quran/42");
     const panel = page.locator('[data-mushaf-chrome="rail"]');
-    await expect(panel.locator(".mushaf-rail-title")).toBeVisible();
+    await expect(panel.getByRole("group", { name: t(language, "mushaf.toolbar"), exact: true })).toBeVisible();
+    await expect(panel).toHaveAttribute("data-rail-docked", "true");
+    await page.getByTestId("mushaf-tools-dock").click();
+    await expect(panel).toHaveAttribute("data-rail-docked", "false");
     await page.getByTestId("mushaf-tools-dock").click();
     await expect(panel).toHaveAttribute("data-rail-docked", "true");
-    await expect(panel.locator(".mushaf-rail-band-label").first()).toBeVisible();
+    await expect(panel.locator(".mushaf-rail-band-label").first()).toBeHidden();
     const reader = page.locator(".mushaf-reader-viewer");
     const paperColor = await reader.evaluate((node) =>
       getComputedStyle(node).getPropertyValue("--mushaf-paper").trim(),

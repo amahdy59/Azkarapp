@@ -20,7 +20,7 @@ for (const scenario of scenarios) {
     await page.setViewportSize(scenario);
     await page.route("https://verses.quran.foundation/**", (route) => route.abort());
     await page.addInitScript(
-      ({ language }) => {
+      ({ language, layout }) => {
         localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
         localStorage.setItem(
           "azkarapp.state.v1",
@@ -35,10 +35,12 @@ for (const scenario of scenarios) {
             },
             profile: { isGuest: true },
             khatmahPage: 293,
+            mushafLayout: layout,
+            mushafTheme: "midnight",
           }),
         );
       },
-      { language },
+      { language, layout: scenario.width >= 1280 ? "spread" : "single" },
     );
     await page.goto(scenario.host === "wird" ? "/#/quran/293" : "/#/azkar/friday-kahf/1");
     if (scenario.host === "surah") await page.getByTestId("reader-mushaf-button").click();
@@ -134,27 +136,32 @@ for (const scenario of scenarios) {
     await expect(
       page.getByRole("menuitemcheckbox", { name: studyText(language, "linked"), exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("menuitem", { name: t(language, "reader.copyAyah"), exact: true })).toHaveCount(0);
+    await expect(page.getByRole("menuitem", { name: t(language, "reader.copyAyah"), exact: true })).toHaveCount(1);
     if (info.project.name === "desktop-chromium" && scenario.width === 1440)
       await page.screenshot({ path: info.outputPath("study-options.png"), scale: "css" });
     await page.keyboard.press("Escape");
     const ayahMore = page
       .getByTestId("mushaf-study-header")
-      .getByRole("button", { name: studyText(language, "ayahOptions"), exact: true });
+      .getByRole("button", { name: studyText(language, "options"), exact: true });
     await ayahMore.click();
     await expect(page.getByRole("menuitem", { name: t(language, "reader.copyAyah"), exact: true })).toBeVisible();
     await expect(page.getByRole("menuitem", { name: studyText(language, "ayahDetails"), exact: true })).toBeVisible();
     await expect(
-      page.getByRole("menuitem", { name: studyText(language, "shareAyah", { reference: key }), exact: true }),
-    ).toHaveCount(0);
+      page.getByRole("menuitem", {
+        name: studyText(language, "shareAyah", {
+          reference: key.replace(/\d/g, (n) => (language === "ar" ? "٠١٢٣٤٥٦٧٨٩"[Number(n)]! : n)),
+        }),
+        exact: true,
+      }),
+    ).toHaveCount(1);
     if (info.project.name === "desktop-chromium" && scenario.width === 1440)
       await page.screenshot({ path: info.outputPath("selected-ayah-menu.png"), scale: "css" });
     await page.keyboard.press("Escape");
     await expect(ayahMore).toBeFocused();
-    await expect(page.getByTestId("mushaf-ayah-selection")).toHaveCount(1);
+    await expect(page.getByTestId("mushaf-ayah-selection")).toHaveCount(0);
     const prose = panel.locator(".quran-meaning-text");
     const referenceGeometry = await prose.evaluate((node) => {
-      const marker = node.querySelector<HTMLElement>(".audio-translation-marker")!;
+      const marker = node.querySelector<HTMLElement>(".tafsir-page-reference")!;
       const body = node.querySelector<HTMLElement>(".quran-meaning-verse-text")!;
       return {
         width: marker.getBoundingClientRect().width,
@@ -166,7 +173,7 @@ for (const scenario of scenarios) {
     });
     expect(referenceGeometry.width).toBeGreaterThanOrEqual(44);
     expect(referenceGeometry.height).toBeGreaterThanOrEqual(44);
-    expect(referenceGeometry.font / referenceGeometry.bodyFont).toBeLessThan(0.7);
+    expect(referenceGeometry.font / referenceGeometry.bodyFont).toBe(1);
     if (!("enlarged" in scenario)) expect(referenceGeometry.inset).toBeLessThan(85);
     const textRhythm = await prose.evaluate((node) => {
       const style = getComputedStyle(node);
@@ -175,13 +182,15 @@ for (const scenario of scenarios) {
       const starts: number[] = [];
       for (const paragraph of paragraphs) {
         const text = paragraph.querySelector<HTMLElement>(".quran-meaning-verse-text")!;
-        starts.push(text.getBoundingClientRect().left);
+        starts.push(paragraph.getBoundingClientRect().left);
         const range = document.createRange();
         range.selectNodeContents(text);
         const tops = [...range.getClientRects()]
           .map((r) => r.top)
           .filter((top, i, all) => i === 0 || top !== all[i - 1]);
-        for (let i = 1; i < tops.length; i++) lineDistances.push(tops[i]! - tops[i - 1]!);
+        // The first line includes the native 44px reference target; only
+        // subsequent prose lines use the unmodified text line box.
+        for (let i = 2; i < tops.length; i++) lineDistances.push(tops[i]! - tops[i - 1]!);
       }
       return {
         lineHeight: parseFloat(style.lineHeight),
@@ -192,7 +201,7 @@ for (const scenario of scenarios) {
         wordSpacing: style.wordSpacing,
       };
     });
-    expect(textRhythm.lineHeight / textRhythm.fontSize).toBeCloseTo(1.55, 2);
+    expect(textRhythm.lineHeight / textRhythm.fontSize).toBeCloseTo(1.65, 2);
     expect(textRhythm.letterSpacing).toBe("normal");
     expect(textRhythm.wordSpacing).toBe("0px");
     expect(Math.max(...textRhythm.starts) - Math.min(...textRhythm.starts)).toBeLessThanOrEqual(1);
@@ -201,24 +210,29 @@ for (const scenario of scenarios) {
     if (scenario.width >= 1024) {
       const geometry = () =>
         panel.evaluate((node) => {
-          const arabic = node
-            .closest(".mushaf-paper")!
-            .querySelector("[data-mushaf-page] .mushaf-page-frame")!
-            .getBoundingClientRect();
+          const arabic = node.closest(".mushaf-paper")!.querySelector("[data-mushaf-page]")!.getBoundingClientRect();
           return Math.abs(node.getBoundingClientRect().width - arabic.width);
         });
       await expect.poll(geometry).toBeLessThanOrEqual(2);
-      await expect(prose).toHaveCSS("font-family", /sans-serif/);
+      await expect(prose).toHaveCSS("font-family", /Segoe UI/);
       await expect(verse).toHaveCSS("margin-bottom", "8px");
     }
     await prose.evaluate((node) => {
       node.scrollTop = 60;
     });
     const scroll = await prose.evaluate((node) => node.scrollTop);
-    await page.getByTestId("mushaf-selection-share").click();
+    await studyMore.click();
+    await page
+      .getByRole("menuitem", {
+        name: studyText(language, "shareAyah", {
+          reference: key.replace(/\d/g, (n) => (language === "ar" ? "٠١٢٣٤٥٦٧٨٩"[Number(n)]! : n)),
+        }),
+        exact: true,
+      })
+      .click();
     await expect(studio).toBeVisible();
     await studio.getByRole("button", { name: t(language, "common.close"), exact: true }).click();
-    await expect(page.getByTestId("mushaf-selection-share")).toBeFocused();
+    await expect(studyMore).toBeFocused();
     expect(await prose.evaluate((node) => node.scrollTop)).toBe(scroll);
     await expect(verse).toHaveAttribute("aria-current", "true");
     expect((await new AxeBuilder({ page }).include('[data-testid="mushaf-study"]').analyze()).violations).toEqual([]);

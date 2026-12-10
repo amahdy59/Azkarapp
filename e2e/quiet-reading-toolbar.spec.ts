@@ -48,7 +48,8 @@ for (const scenario of [
         const header = page.getByTestId("quran-zoom-header");
         await expect(header).toBeVisible();
         await expect(page.getByTestId("enlarged-size-trigger")).toHaveCount(0);
-        await expect(reader.locator(".quran-portion-navigation")).toBeVisible();
+        await expect(reader.locator(".quran-portion-navigation")).toHaveCount(0);
+        expect(await reader.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
         const bounds = (await header.boundingBox())!;
         expect(bounds.y).toBeGreaterThanOrEqual(0);
         for (const control of await header.getByRole("button").all()) {

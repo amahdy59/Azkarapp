@@ -84,6 +84,7 @@ for (const scenario of [
       source
         .locator("[data-ayah-key]")
         .evaluateAll((nodes) => [...new Set(nodes.map((node) => node.getAttribute("data-ayah-key")))]);
+    await expect.poll(async () => (await pageKeys()).length).toBeGreaterThan(1);
     const keys = await pageKeys();
     expect(keys.length).toBeGreaterThan(1);
     // A previously selected final ayah must not narrow the toolbar's page scope.
@@ -136,7 +137,7 @@ for (const scenario of [
     await expect(last).toHaveAttribute("aria-pressed", "true");
     const ayahOptions = page
       .getByTestId("mushaf-study-header")
-      .getByRole("button", { name: studyText("ar", "ayahOptions"), exact: true });
+      .getByRole("button", { name: studyText("ar", "options"), exact: true });
     await ayahOptions.click();
     await expect(page.getByRole("menuitem", { name: /مشاركة الآية/ })).toBeVisible();
     await expect(page.getByRole("menuitem", { name: t("ar", "reader.copyAyah"), exact: true })).toBeVisible();
@@ -202,6 +203,7 @@ for (const scenario of scenarios) {
               mushafLayout: "single",
             },
             profile: { isGuest: true },
+            mushafLayout: "spread",
             khatmahPage: sourcePage,
           }),
         );
@@ -214,7 +216,7 @@ for (const scenario of scenarios) {
     if (scenario.host === "surah") await page.getByTestId("reader-mushaf-button").click();
     const reader = page.locator(".mushaf-reader-viewer");
     const expectPageAlignment = async () => {
-      if (scenario.width < 1024) return;
+      if (scenario.width < 1280) return;
       const jump = reader.getByTestId("mushaf-desktop-page-jump");
       await expect(jump).toHaveCount(1);
       await expect
@@ -223,7 +225,7 @@ for (const scenario of scenarios) {
             const control = node.getBoundingClientRect();
             const source = node
               .closest(".mushaf-reader-viewer")!
-              .querySelector("[data-mushaf-page] .mushaf-page-frame")!
+              .querySelector("[data-mushaf-page]")!
               .getBoundingClientRect();
             return Math.abs((control.left + control.right - source.left - source.right) / 2);
           }),
@@ -251,7 +253,8 @@ for (const scenario of scenarios) {
     };
     await expect(reader.locator("[data-mushaf-page]").first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    const initialPage = await reader.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page");
+    const initialPage = String("page" in scenario ? scenario.page : 293);
+    await expect(reader.locator(`[data-mushaf-page="${initialPage}"]`)).toBeVisible();
     if (capture) await page.screenshot({ path: info.outputPath("before.png") });
     const more = page.getByTestId("mushaf-study-trigger");
     await more.click();
@@ -319,7 +322,7 @@ for (const scenario of scenarios) {
       };
     });
     await expect(page.getByTestId("mushaf-study-resource")).toBeVisible();
-    if (scenario.width >= 1024) {
+    if (scenario.width >= 1280) {
       await expect(reader.locator("[data-mushaf-page]")).toHaveCount(1);
       await expect(reader.locator('[data-study-selected="true"]').first()).toHaveAttribute("data-ayah-key", key!);
       const firstVerse = panel.locator("[data-translation-verse]").first();
@@ -337,7 +340,7 @@ for (const scenario of scenarios) {
       expect(geometry.width).toBeGreaterThan(300);
       await expect(panel).toHaveCSS("border-radius", "0px");
       expect(await panel.locator(".quran-meaning-text").evaluate((node) => getComputedStyle(node).fontFamily)).toMatch(
-        /Noto Sans Arabic Variable/i,
+        /Segoe UI.*system-ui.*sans-serif/i,
       );
       const header = await page
         .getByTestId("mushaf-study-header")
@@ -560,6 +563,7 @@ test("desktop page arrows and framed panes stay aligned when Tafsir opens @cross
       "azkarapp.state.v1",
       JSON.stringify({
         settings: { language: "ar", themeMode: "midnight", reduceMotion: true, mushafLayout: "single" },
+        mushafLayout: "spread",
         khatmahPage: 1,
       }),
     );
@@ -607,9 +611,10 @@ test("desktop page arrows and framed panes stay aligned when Tafsir opens @cross
     const target = node.getBoundingClientRect();
     return { target: target.width, circle: getComputedStyle(node, "::before").width };
   });
-  expect(markerSize.target).toBeGreaterThanOrEqual(44);
-  expect(markerSize.circle).toBe("32px");
-  await expect(study.locator('[data-tafsir-verse][aria-current="true"]').first()).toHaveCSS(
+  expect(markerSize.target).toBeGreaterThanOrEqual(43.99);
+  await expect(marker).toHaveCSS("display", "inline-block");
+  await expect(marker).toHaveCSS("border-radius", "6px");
+  await expect(study.locator('[data-tafsir-verse][aria-current="true"]').first()).not.toHaveCSS(
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
@@ -637,9 +642,9 @@ test("desktop page arrows and framed panes stay aligned when Tafsir opens @cross
     .getByRole("button", { name: t("ar", "common.close"), exact: true })
     .click();
   await reader.getByTestId("mushaf-rail-next").click();
-  await expect(reader.locator('[data-mushaf-page="2"]')).toBeVisible();
+  await expect(reader.locator('[data-mushaf-page="3"]')).toBeVisible();
   await expect.poll(arrowsBorderTheCards).toBe(true);
-  const nextPage = reader.locator('[data-mushaf-page="2"]');
+  const nextPage = reader.locator('[data-mushaf-page="3"]');
   await expect(nextPage).toHaveCSS("border-radius", surfaces[0]!.radius);
   await expect(nextPage).toHaveCSS("background-color", surfaces[0]!.color);
 });

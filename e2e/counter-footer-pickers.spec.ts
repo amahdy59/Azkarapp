@@ -46,7 +46,10 @@ for (const language of ["ar", "en"] as const) {
         }
         const before = await counter.getAttribute("aria-label");
         await page.getByTestId("masbaha-settings-trigger").click();
-        await page.getByTestId("masbaha-settings-sheet").locator("summary").press("Enter");
+        await page
+          .getByTestId("masbaha-settings-sheet")
+          .getByText(t(language, "common.moreOptions"), { exact: true })
+          .press("Enter");
         await page.getByRole("button", { name: t(language, "counter.virtueReference"), exact: true }).click();
         await expect(page.getByRole("dialog")).toHaveCount(1);
         await page.keyboard.press("Escape");

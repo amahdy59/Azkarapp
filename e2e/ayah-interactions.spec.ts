@@ -136,6 +136,9 @@ for (const language of ["ar", "en"] as const) {
     const sheet = page.getByTestId("ayah-interaction-sheet");
     await shortTap(marker);
     await expect(sheet).toHaveCount(0);
+    await expect(marker).toHaveAttribute("aria-pressed", "true");
+    await shortTap(marker);
+    await expect(marker).toHaveAttribute("aria-pressed", "false");
     await touch(marker, "pointerdown");
     await touch(marker, "pointermove", 1, 30, 50);
     await page.waitForTimeout(550); // Prove the hold deadline cannot open a cancelled gesture.
@@ -160,11 +163,14 @@ for (const language of ["ar", "en"] as const) {
     await page.locator("html").evaluate((node) => (node.style.fontSize = "200%"));
     await marker.focus();
     await marker.press("Enter");
+    await expect(marker).toHaveAttribute("aria-pressed", "false");
+    await marker.press("Enter");
+    await expect(marker).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("mushaf-ayah-selection")).toBeVisible();
     expect(
       (
         await new AxeBuilder({ page })
-          .include('[data-testid="ayah-interaction-sheet"]')
+          .include(".mushaf-reader-viewer")
           .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
           .analyze()
       ).violations,

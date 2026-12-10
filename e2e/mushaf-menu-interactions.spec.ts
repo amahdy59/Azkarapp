@@ -21,6 +21,7 @@ for (const language of ["ar", "en"] as const)
     await page.getByTestId("reader-mushaf-button").click();
     const rail = page.locator('[data-mushaf-chrome="rail"]');
     await expect(rail).toBeVisible();
+    await rail.getByTestId("mushaf-tools-dock").click();
     await expect(page.locator("[data-mushaf-line]").first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const progress = page.getByTestId("mushaf-reading-progress-context");
@@ -46,8 +47,11 @@ for (const language of ["ar", "en"] as const)
         };
       });
       expect(geometry.gap).toBeCloseTo(32, 0);
-      expect(geometry.contentCentre).toBeCloseTo(geometry.centre, 0);
-      expect(geometry.iconSize).toBe(24);
+      expect(geometry.contentCentre).toBeCloseTo(
+        geometry.centre + (mode === "collapsed" ? 0 : language === "ar" ? -2 : 2),
+        0,
+      );
+      expect(geometry.iconSize).toBe(20);
       for (const button of await rail.locator("button:visible").all()) {
         const r = (await button.boundingBox())!;
         // Firefox exposes subpixel floating-point noise around exact 44px targets.

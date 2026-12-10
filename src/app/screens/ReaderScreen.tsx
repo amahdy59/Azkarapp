@@ -1715,7 +1715,7 @@ export function ReaderScreen({
           audioController={audioController}
           onOpenBenefit={() => {
             surahBenefitReturnFocusRef.current = document.querySelector<HTMLElement>(
-              '[data-testid="mushaf-rail-benefit"], [data-testid="mushaf-immersive-more"]',
+              '[data-testid="mushaf-rail-benefit"], [data-testid="mushaf-settings-trigger"], [data-testid="mushaf-more-actions"], [data-testid="mushaf-immersive-more"]',
             );
             setHasOpenedBenefit(true);
             setBenefitOpen(true);

@@ -181,11 +181,13 @@ test("shared feedback has appropriate press depth, clean cancellation and disabl
     .filter({ hasText: /Customize content/ })
     .first();
   await summary.focus();
+  const wasOpen = await summary.locator("xpath=..").getAttribute("open");
   await page.keyboard.down(" ");
   await expect(summary).toHaveAttribute("data-key-pressed", "");
   await page.keyboard.up(" ");
   await expect(summary).not.toHaveAttribute("data-key-pressed");
-  await expect(summary.locator("xpath=..")).toHaveAttribute("open", "");
+  if (wasOpen === null) await expect(summary.locator("xpath=..")).toHaveAttribute("open", "");
+  else await expect(summary.locator("xpath=..")).not.toHaveAttribute("open");
 });
 
 for (const scenario of [

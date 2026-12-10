@@ -2363,7 +2363,7 @@ export function MushafListeningPage({
             "--mushaf-magnification": Math.max(1, Math.min(2, magnification / 100)),
             width: `calc(100% * ${magnification / 100})`,
             maxWidth: "none",
-            "--mushaf-listening-height": `calc((100cqh - var(--listening-navigation-space, 0px) - var(--listening-translation-space, 0px) - 8px) * ${magnification / 100})`,
+            "--mushaf-listening-height": `calc(max(24rem, 100cqh - var(--listening-navigation-space, 0px) - var(--listening-translation-space, 0px) - 8px) * ${magnification / 100})`,
           } as CSSProperties
         }
         aria-hidden="true"

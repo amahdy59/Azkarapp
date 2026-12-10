@@ -29,6 +29,7 @@ for (const scenario of scenarios) {
         JSON.stringify({
           settings: { language, themeMode: "dark", appMaterial: "glass", reduceMotion: true, mushafLayout: "single" },
           mushafTheme: theme,
+          mushafLayout: "spread",
           khatmahPage: 1,
         }),
       );
@@ -45,23 +46,21 @@ for (const scenario of scenarios) {
     await expect(panel.locator("[data-translation-verse]").first()).toBeVisible();
     if ("enlarged" in scenario) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await expect(header).toHaveCount(1);
-    if (scenario.width >= 1024) {
+    if (scenario.width >= 1280) {
       await expect(top.getByTestId("mushaf-study-header")).toHaveCount(1);
       await expect(panel.locator("header")).toHaveCount(0);
       await expect(panel).toHaveCSS("border-top-width", "0px");
       await expect(panel).toHaveCSS("border-radius", "0px");
+      await expect(reader.locator("[data-mushaf-meaning]")).toHaveCSS("border-radius", "16px");
+      await expect(reader.locator("[data-mushaf-meaning]")).toHaveCSS("border-top-width", "1px");
       await expect(panel).toHaveCSS("background-image", "none");
-      expect(await panel.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(
-        await reader.evaluate((node) => getComputedStyle(node).backgroundColor),
-      );
+      expect(await panel.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
       await expect.poll(async () => (await top.boundingBox())!.height).toBe(originalHeight);
       const rule = await reader.locator(".mushaf-meaning-gutter").evaluate((node) => {
         const style = getComputedStyle(node, "::after");
         return { display: style.display, width: style.width, height: parseFloat(style.height) };
       });
-      expect(rule.display).toBe("block");
-      expect(rule.width).toBe("1px");
-      expect(rule.height).toBeGreaterThan(200);
+      expect(rule.display).toBe("none");
       await expect
         .poll(() =>
           header.evaluate((node) => {
@@ -99,7 +98,10 @@ for (const scenario of scenarios) {
     }
     if ("enlarged" in scenario) {
       const label = header.locator(".mushaf-study-resource-label");
-      expect(await label.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      await expect(label).toHaveCSS("text-overflow", "ellipsis");
+      expect(await header.getByTestId("mushaf-study-resource").getAttribute("aria-label")).toContain(
+        await label.innerText(),
+      );
     }
     const options = header.getByRole("button", { name: studyText(language, "options"), exact: true });
     await options.click();

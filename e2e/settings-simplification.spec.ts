@@ -74,7 +74,7 @@ for (const scenario of [
       scenario.language === "ar" ? "بالقرب من القاهرة، مصر" : "Near Cairo, Egypt",
     );
     await expect(page.getByTestId("settings-sub-prayer")).toContainText(
-      t(scenario.language, scenario.language === "en" ? "settings.remindersSelected" : "settings.remindersOff"),
+      t(scenario.language, "settings.remindersSelected"),
     );
     await expect(page.getByTestId("settings-sub-progress")).toContainText(
       scenario.language === "ar" ? "الهدف الأسبوعي: ٧ أيام" : "Weekly goal: 7 days",

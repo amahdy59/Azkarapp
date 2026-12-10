@@ -67,12 +67,16 @@ for (const scenario of [
       await expect(region).toBeVisible();
       await expect(region.getByTestId("quran-enlarged-text")).toHaveAttribute("data-layout-ready", "true");
       await expect(paper).toHaveAttribute("data-magnified", "false");
-      expect(
-        await region.evaluate((node) => ({
-          horizontal: node.scrollWidth > node.clientWidth + 1,
-          vertical: node.scrollHeight > node.clientHeight + 1,
-        })),
-      ).toEqual({ horizontal: false, vertical: false });
+      await expect(region).toHaveAttribute("data-continuous", "true");
+      expect(await region.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+      // The approved continuous zoom retains the whole source page in one
+      // native scroll region. Its final word must remain reachable at every size.
+      const finalWord = region.getByTestId("quran-enlarged-text").locator(":scope > span").last();
+      await finalWord.scrollIntoViewIfNeeded();
+      await expect(finalWord).toBeInViewport();
+      await region.focus();
+      await page.keyboard.press("Home");
+      await expect.poll(() => region.evaluate((node) => node.scrollTop)).toBe(0);
       const enlargedFont = await region
         .locator(".quran-enlarged-viewport")
         .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));

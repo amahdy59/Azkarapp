@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { MushafAyahSelectionBar } from "./MushafAyahSelectionBar";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from "./ui/dropdown-menu";
 
 const base = {
   language: "en" as const,
@@ -12,6 +13,29 @@ const base = {
   onBookmark: vi.fn(),
 };
 describe("reader-level selected ayah actions", () => {
+  it("focuses the owning study menu trigger before opening sharing", async () => {
+    const user = userEvent.setup();
+    const share = vi.fn(() => expect(screen.getByRole("button", { name: "Study options" })).toHaveFocus());
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button>Study options</button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <MushafAyahSelectionBar
+            {...base}
+            onShare={share}
+            variant="menu-items"
+            showShareInMenu
+            selection={{ key: "2:27", page: 5 }}
+          />
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    await user.click(screen.getByRole("button", { name: "Study options" }));
+    await user.click(screen.getByRole("menuitem", { name: "Share ayah 2:27" }));
+    expect(share).toHaveBeenCalledOnce();
+  });
   it("renders no extra hint/action row without a deliberate selection", () => {
     const { container } = render(<MushafAyahSelectionBar {...base} selection={null} />);
     expect(container).toBeEmptyDOMElement();

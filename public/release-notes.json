@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-10",
+  "release": "2026-12-10.1",
   "ar": [
-    "تابع القراءة من موضعك المحفوظ في المصحف، حتى إذا حُفظ في إصدار سابق، واستخدم الفهرس والاختصارات لمراجعة خطتك وتقدّمك.",
-    "استعرض التفسير والترجمة بجوار صفحة المصحف، واستخدم أدوات التحديد والمشاركة والتكبير من واجهة القراءة.",
-    "اطّلع على مواقيت الصلاة والموقع والتذكيرات من واجهة رئيسية أوضح، مع دعم قارئ الشاشة للوقت المتبقي.",
-    "تنقّل بسهولة بين الكتب ودروس العبادات، وجرّب بطاقات المشاركة وأدوات الاستماع والمسبحة المحدّثة."
+    "افتح المصحف مباشرة من موضعك المحفوظ، وراجع تقدّمك وخطة القراءة من أدوات المصحف.",
+    "اقرأ صفحات التجويد، واستعرض التفسير والترجمة، وحدّد الآيات وشاركها مع أدوات أوضح للتكبير والتنقّل.",
+    "تابع مواقيت الصلاة من واجهة رئيسية أوضح، وافتح الجدول بسهولة مع تحسين إعلان الوقت المتبقي لقارئ الشاشة.",
+    "اختر النص العربي أو الترجمة الإنجليزية من قائمة عرض القراءة أثناء الاستماع، مع تحسين القراءة في النوافذ القصيرة والوصول إلى أدوات الكتب والمشاركة."
   ],
   "en": [
-    "Resume from your saved place in the Mushaf, including positions saved by older versions, and use the index and shortcuts to navigate your reading plan.",
-    "Open Tafsir and translations beside the Mushaf page, and use the reading controls to select, share, or enlarge the text.",
-    "Find prayer times, location and reminders on a clearer Home screen, with screen reader support for the prayer countdown.",
-    "Move more easily through books and worship lessons, and use updated sharing cards, listening controls and Masbaha tools."
+    "Open the Mushaf directly at your saved place and review your progress and reading plan from its reading tools.",
+    "Read Tajweed pages, open Tafsir and translations, and select or share ayahs with clearer enlargement and navigation controls.",
+    "Follow prayer times on a clearer Home screen and open the timetable easily, with improved screen reader announcements for the countdown.",
+    "Choose Arabic or English translation from Reading view while listening, with better reading in short windows and easier access to book and sharing tools."
   ]
 }

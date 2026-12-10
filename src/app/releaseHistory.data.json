@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-10.1",
+    "ar": [
+      "افتح المصحف مباشرة من موضعك المحفوظ، وراجع تقدّمك وخطة القراءة من أدوات المصحف.",
+      "اقرأ صفحات التجويد، واستعرض التفسير والترجمة، وحدّد الآيات وشاركها مع أدوات أوضح للتكبير والتنقّل.",
+      "تابع مواقيت الصلاة من واجهة رئيسية أوضح، وافتح الجدول بسهولة مع تحسين إعلان الوقت المتبقي لقارئ الشاشة.",
+      "اختر النص العربي أو الترجمة الإنجليزية من قائمة عرض القراءة أثناء الاستماع، مع تحسين القراءة في النوافذ القصيرة والوصول إلى أدوات الكتب والمشاركة."
+    ],
+    "en": [
+      "Open the Mushaf directly at your saved place and review your progress and reading plan from its reading tools.",
+      "Read Tajweed pages, open Tafsir and translations, and select or share ayahs with clearer enlargement and navigation controls.",
+      "Follow prayer times on a clearer Home screen and open the timetable easily, with improved screen reader announcements for the countdown.",
+      "Choose Arabic or English translation from Reading view while listening, with better reading in short windows and easier access to book and sharing tools."
+    ]
+  },
+  {
     "release": "2026-12-10",
     "ar": [
       "تابع القراءة من موضعك المحفوظ في المصحف، حتى إذا حُفظ في إصدار سابق، واستخدم الفهرس والاختصارات لمراجعة خطتك وتقدّمك.",

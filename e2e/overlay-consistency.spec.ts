@@ -98,7 +98,19 @@ for (const language of ["ar", "en"] as const) {
       await expect(close).toBeVisible();
       expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       const body = options.locator(".mushaf-options-body");
-      expect(await body.evaluate((node) => node.clientHeight)).toBeGreaterThanOrEqual(96);
+      // Enlarged labels can use a second header row. Retain a whole native
+      // target in the scrollport and prove every option is reachable.
+      expect(await body.evaluate((node) => node.clientHeight)).toBeGreaterThanOrEqual(44);
+      for (const action of await body.locator("button:visible").all()) {
+        await action.scrollIntoViewIfNeeded();
+        await expect(action).toBeInViewport();
+        expect(
+          await action.evaluate((node) => {
+            const box = node.getBoundingClientRect();
+            return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+          }),
+        ).toBe(true);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
       await page.screenshot({ path: info.outputPath(`${owner}-${language}-large-text.png`) });
       const scan = await new AxeBuilder({ page })

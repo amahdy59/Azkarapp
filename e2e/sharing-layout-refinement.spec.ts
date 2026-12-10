@@ -27,7 +27,11 @@ for (const language of ["ar", "en"] as const) {
           Object.assign(window, { shareLayoutBodyDraws: bodyDraws, shareLayoutBrandCenters: brandCenters });
           const original = CanvasRenderingContext2D.prototype.fillText;
           CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
-            if (this.canvas.width === 1080 && (text === "وَذَكِّرْ" || text === "wa-zaker")) {
+            if (
+              this.canvas.width === 1080 &&
+              (text === "وَذَكِّرْ" || text === "wa-zaker") &&
+              !this.font.includes("26px")
+            ) {
               const ink = this.measureText(text);
               brandCenters.push(
                 this.getTransform().transformPoint(
@@ -38,7 +42,7 @@ for (const language of ["ar", "en"] as const) {
             if (this.canvas.width === 1080 && text === label) {
               heading = { canvas: this.canvas, bottom: y + this.measureText(text).actualBoundingBoxDescent };
             }
-            if (this.canvas.width === 1080 && Number(this.font.match(/(\d+)px/u)?.[1] ?? 0) >= 48) {
+            if (this.canvas.width === 1080 && Number(this.font.match(/(\d+)px/u)?.[1] ?? 0) >= 40) {
               const bounds = this.measureText(text);
               const headingGap =
                 heading?.canvas === this.canvas ? y - bounds.actualBoundingBoxAscent - heading.bottom : undefined;

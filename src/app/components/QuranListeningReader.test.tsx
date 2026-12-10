@@ -274,23 +274,36 @@ describe("read-only listening controls", () => {
   });
   it("pairs meaning with the actual visible verse keys and follows audio without retaining the previous page", () => {
     vi.mocked(timings.resolveQuranTiming).mockReturnValue(annotation);
-    const { container, rerender } = render(
-      <QuranListeningReader entry={entry} segment={null} currentTime={1} language="en" />,
+    const toolbar = document.createElement("header");
+    document.body.append(toolbar);
+    const show = (currentTime: number) => (
+      <QuranListeningReader
+        entry={entry}
+        segment={null}
+        currentTime={currentTime}
+        language="en"
+        readingViewHost={toolbar}
+      />
     );
+    const { container, rerender } = render(show(1));
     const translation = screen.getByTestId("quran-page-translation");
     expect(translation).toHaveAttribute("hidden");
-    fireEvent.click(screen.getByRole("radio", { name: "English" }));
+    const trigger = screen.getByRole("button", { name: "Reading view" });
+    expect(toolbar).toContainElement(trigger);
+    fireEvent.keyDown(trigger, { key: "Enter" });
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "English translation" }));
     expect(translation).not.toHaveAttribute("hidden");
     expect(translation.querySelector('[data-translation-verse="67:1"]')).toHaveAttribute("aria-current", "true");
     expect(translation.querySelector('[data-translation-verse="67:2"]')).toBeNull();
     expect(translation.closest("[aria-live]")).toBeNull();
-    rerender(<QuranListeningReader entry={entry} segment={null} currentTime={3} language="en" />);
+    rerender(show(3));
     expect(container.querySelector('[data-mushaf-page="563"]')).not.toBeNull();
     expect(translation.querySelector('[data-translation-verse="67:1"]')).toBeNull();
     expect(translation.querySelector('[data-translation-verse="67:13"]')).toHaveAttribute("aria-current", "true");
     selectPage(0);
     expect(translation.querySelector('[data-translation-verse="67:1"]')).not.toBeNull();
     expect(translation.querySelector('[aria-current="true"]')).toBeNull();
+    toolbar.remove();
   });
   it("keeps only the selected fallback page meanings offline and hides English in Arabic mode", () => {
     loader.error = true;

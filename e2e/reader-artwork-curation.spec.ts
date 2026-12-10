@@ -45,7 +45,8 @@ for (const language of ["ar", "en"]) {
         await expect(page.locator(".worship-scene")).toHaveCount(0);
         await expect(page.locator(".curriculum-instruction p").first()).toBeVisible();
       }
-      await expect(page.locator(".worship-view-choices")).toHaveCount(0);
+      await expect(page.locator(".worship-view-choices")).toHaveCount(step < 2 ? 1 : 0);
+      await expect(page.locator(".worship-view-choices").getByRole("combobox")).toHaveCount(0);
       expect(await page.locator(".curriculum-screen").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(
         true,
       );

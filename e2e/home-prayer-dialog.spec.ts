@@ -151,7 +151,7 @@ for (const language of ["ar", "en"] as const) {
         ).toBe(true);
         if (width === 768) {
           expect(new Set(geometry.map((r) => Math.round(r.top))).size).toBe(1);
-          await expect(cards.locator("[data-prayer-time]").first()).toHaveCSS("font-size", "28px");
+          await expect(cards.locator("[data-prayer-time]").first()).toHaveCSS("font-size", "24px");
         }
         await page.getByTestId("prayer-card-dhuhr").locator("button").click();
         const dialog = page.getByTestId("home-prayer-moment");

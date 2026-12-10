@@ -1,4 +1,4 @@
-import { openMushafResource } from "./helpers/mushaf-options";
+import { openMushafOptions, openMushafResource } from "./helpers/mushaf-options";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
@@ -10,7 +10,14 @@ import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 test("Main Mushaf follows audio beside readable English and yields to manual browsing @cross-browser", async ({
   page,
 }, testInfo) => {
-  const player = await openListeningPage(page, listeningCases[0], "en");
+  const player = await openListeningPage(page, listeningCases[0], "en", { mushafLayout: "spread" });
+  const verifyFollowing = async (enabled: boolean, toggle = false) => {
+    const options = await openMushafOptions(page);
+    const control = options.getByRole("switch", { name: t("en", "quranListening.follow"), exact: true });
+    if (toggle) await control.click();
+    await expect(control).toHaveAttribute("aria-checked", String(enabled));
+    await page.keyboard.press("Escape");
+  };
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.getByTestId("reader-sidebar-toggle")).toHaveAttribute("aria-expanded", "false");
   const annotation = listeningTiming(listeningCases[0]);
@@ -53,12 +60,12 @@ test("Main Mushaf follows audio beside readable English and yields to manual bro
   expect(layoutCheck.diffTop).toBeLessThanOrEqual(1);
   expect(layoutCheck.fontSize).toBeGreaterThanOrEqual(14);
   const verseGeometry = await meaning.locator('[aria-current="true"]').evaluate((verse) => {
-    const marker = verse.querySelector(".audio-translation-marker")!.getBoundingClientRect();
+    const marker = verse.querySelector(".tafsir-page-reference")!.getBoundingClientRect();
     const bounds = verse.getBoundingClientRect();
     const pane = getComputedStyle(verse.closest(".quran-meaning-text")!);
     const style = getComputedStyle(verse);
     return {
-      absolute: getComputedStyle(verse.querySelector(".audio-translation-marker")!).position,
+      absolute: getComputedStyle(verse.querySelector(".tafsir-page-reference")!).position,
       paragraphLeft: parseFloat(style.paddingLeft),
       paragraphRight: parseFloat(style.paddingRight),
       paddingDifference: parseFloat(style.paddingBottom) - parseFloat(style.paddingTop),
@@ -69,10 +76,11 @@ test("Main Mushaf follows audio beside readable English and yields to manual bro
   });
   expect(verseGeometry.absolute).toBe("static");
   expect(verseGeometry.paragraphLeft).toBe(verseGeometry.paragraphRight);
-  expect(verseGeometry.paragraphLeft).toBeGreaterThanOrEqual(14);
-  expect(verseGeometry.paddingDifference).toBe(8);
-  const reference = meaning.locator('[aria-current="true"] .audio-translation-marker');
-  await expect(reference).toHaveText("2:6");
+  expect(verseGeometry.paragraphLeft).toBe(8);
+  expect(verseGeometry.paddingDifference).toBe(2);
+  const reference = meaning.locator('[aria-current="true"] .tafsir-page-reference');
+  await expect(reference).toHaveText("6");
+  await expect(reference).toHaveAccessibleName("Select ayah 2:6");
   await expect(reference).toHaveAttribute("aria-pressed", "true");
   expect(verseGeometry.leftPadding).toBeGreaterThanOrEqual(12);
   expect(verseGeometry.rightPadding).toBeGreaterThanOrEqual(12);
@@ -83,19 +91,18 @@ test("Main Mushaf follows audio beside readable English and yields to manual bro
   await playVerse("2:16");
   await expect(meaning.locator('[aria-current="true"]')).toHaveAttribute("data-translation-verse", "2:16");
   await page.getByTestId("mushaf-rail-next").click();
-  await expect(page.getByTestId("mushaf-playback-follow")).toHaveAttribute("aria-checked", "false");
+  await verifyFollowing(false);
   await playVerse("2:7");
   await expect(page.locator('.mushaf-paper [data-mushaf-page="4"]')).toBeVisible();
-  await page.getByTestId("mushaf-playback-follow").click();
+  await verifyFollowing(true, true);
   await expect(page.locator('.mushaf-paper [data-mushaf-page="3"]')).toBeVisible();
   await playVerse("2:25");
   await expect(page.locator('.mushaf-paper [data-mushaf-page="5"]')).toBeVisible();
   await expect(meaning.locator('[aria-current="true"]')).toHaveAttribute("data-translation-verse", "2:25");
   await meaning.locator(".quran-meaning-text").click();
   await page.screenshot({ path: testInfo.outputPath("meaning-pointer.png") });
-  await expect(page.getByTestId("mushaf-playback-follow")).toHaveAttribute("aria-checked", "false");
-  await page.getByTestId("mushaf-playback-follow").click();
-  await expect(page.getByTestId("mushaf-playback-follow")).toHaveAttribute("aria-checked", "true");
+  await verifyFollowing(false);
+  await verifyFollowing(true, true);
   await expect(player).toHaveAttribute("data-variant", "compact");
   const paperHeight = await meaning.evaluate(
     (element) => element.closest(".mushaf-paper")!.getBoundingClientRect().height,

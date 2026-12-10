@@ -141,10 +141,14 @@ for (const language of ["ar", "en"] as const) {
       page,
     }, info) => {
       await page.goto("/#/learn/al-wird-an-nabawi/p-8");
-      const contents = page.locator(".learn-sidebar .learn-contents-list");
+      const opener = page.locator(".learn-contents-toggle");
+      await opener.click();
+      const contents = page.locator(".learn-reader-panel .learn-contents-list");
       await keyboardScroll(contents);
       await expect(contents.getByRole("link").last()).toBeInViewport();
       await page.screenshot({ path: info.outputPath(`desktop-${language}-book-contents.png`) });
+      await page.keyboard.press("Escape");
+      await expect(opener).toBeFocused();
       await page.goto("/#/azkar/morning/1");
       const share = page.getByRole("button", { name: t(language, "reader.shareCurrent"), exact: true });
       await share.focus();

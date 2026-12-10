@@ -132,12 +132,14 @@ for (const scenario of [
     const routines = page.getByTestId("progress-routine-bars");
     await expect(routines).toBeVisible();
     await page.getByTestId("nav-quran").click();
-    await expect(page.getByTestId("quran-wird-content")).toBeVisible();
-    await expect(page.getByTestId("shared-screen-header").getByRole("button")).toHaveCount(0);
-    const quran = page.getByTestId("quran-wird-content");
+    await expect(page.locator(".mushaf-reader-viewer")).toBeVisible();
+    const quran = page.locator(".mushaf-reader-viewer");
     expect(await quran.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
     await page.screenshot({ path: info.outputPath("quran-overview.png"), scale: "css" });
     await expect(routines).toHaveCount(0);
+    await page
+      .locator('[data-testid="mushaf-top-left-back"]:visible, [data-testid="mushaf-rail-back"]:visible')
+      .click();
     await page.getByTestId("nav-azkar").click();
     await page.getByTestId("category-card-morning").click();
     // A Reader may open directly for a routine. Its immersive recovery stays;

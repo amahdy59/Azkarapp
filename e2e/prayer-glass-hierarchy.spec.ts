@@ -42,13 +42,15 @@ for (const language of ["ar", "en"] as const) {
           .toBe(true);
       }
       const summary = page.getByTestId("home-prayer-interval");
-      await expect(summary.locator('[data-prayer-summary-state="next"] .sr-only')).toHaveText(
-        t(language, "prayerTracking.next"),
-      );
-      await expect(summary.locator("[data-summary-prayer-icon]")).toHaveCount(1);
+      if (width >= 600) {
+        await expect(summary.locator('[data-prayer-summary-state="next"] .sr-only')).toHaveText(
+          t(language, "prayerTracking.next"),
+        );
+      } else await expect(summary.locator('[data-prayer-summary-state="next"]')).toHaveCount(0);
+      await expect(summary.locator("[data-summary-prayer-icon]")).toHaveCount(width < 600 ? 0 : 1);
       await expect(current).toHaveAttribute("aria-current", "step");
       await expect(summary.locator("#home-prayer-countdown")).toHaveAccessibleName(
-        language === "ar" ? /متبقٍ/ : /remaining/,
+        language === "ar" ? /متبق/ : /remaining/,
       );
       await expect(next.getByRole("progressbar")).toHaveCount(0);
       await page.evaluate(() => document.fonts.ready);

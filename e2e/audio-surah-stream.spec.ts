@@ -26,7 +26,6 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       const keys = new Set<string>();
       const meaningKeys = new Set<string>();
       const translation = player.getByTestId("quran-page-translation");
-      const navigation = player.getByRole("navigation", { name: t(language, "mushaf.pageNavigation"), exact: true });
       for (let index = 0; index < zikr.mushafPages!.length; index++) {
         await expect(player.locator(`[data-mushaf-page="${zikr.mushafPages![index]!.page}"]`)).toBeVisible();
         for (const key of await player
@@ -34,16 +33,30 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
           .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-listening-verse")!)))
           keys.add(key);
         if (language === "en") {
-          await player.getByRole("radio", { name: t(language, "quranListening.englishPage"), exact: true }).click();
+          await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+          await page
+            .getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true })
+            .click();
           await expect(translation).toBeVisible();
           for (const key of await translation
             .locator("[data-translation-verse]")
             .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-translation-verse")!)))
             meaningKeys.add(key);
-          await player.getByRole("radio", { name: t(language, "quranListening.arabicPage"), exact: true }).click();
+          await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+          await page
+            .getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true })
+            .click();
         } else await expect(translation).toHaveCount(0);
-        if (index < zikr.mushafPages!.length - 1)
-          await navigation.getByRole("button", { name: t(language, "common.next"), exact: true }).click();
+        if (index < zikr.mushafPages!.length - 1) {
+          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+          await revealAudioReadingOptions(page);
+          const picker = page.getByRole("combobox", { name: t(language, "quranListening.browsePage"), exact: true });
+          await picker.click();
+          const options = page.getByRole("listbox").getByRole("option");
+          await expect(options).toHaveCount(zikr.mushafPages!.length);
+          await options.nth(index + 1).click();
+          await page.keyboard.press("Escape");
+        }
       }
       expect(keys.size).toBe(zikr.verseCount!);
       expect(
@@ -83,17 +96,20 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       const header = player.locator(".audio-expanded-header");
       const footer = player.locator(".audio-expanded-controls");
       const headerTop = (await header.boundingBox())!.y;
-      const footerTop = (await footer.boundingBox())!.y;
+      const footerBefore = (await footer.boundingBox())!;
       await page.keyboard.press("ArrowDown");
       const resume = player.getByRole("button", { name: t(language, "quranListening.returnToVerse"), exact: true });
       await expect(resume).toBeVisible();
       expect(await resume.evaluate((button) => Boolean(button.closest(".audio-focus-actions")))).toBe(true);
-      // Footer recovery leaves the canonical page dimensions unchanged.
+      // Contextual recovery occupies one measured row; the source page refits
+      // into the remaining canvas while the outer header/footer stay anchored.
       const after = await passages.first().boundingBox();
-      expect(after!.height).toBeCloseTo(before!.height, 1);
+      const recovery = (await player.locator(".audio-reading-recovery").boundingBox())!;
+      expect(after!.height + recovery.height).toBeCloseTo(before!.height, 1);
       if (item.id === "friday-kahf") {
         expect((await header.boundingBox())!.y).toBeCloseTo(headerTop, 1);
-        expect((await footer.boundingBox())!.y).toBeCloseTo(footerTop, 1);
+        const footerAfter = (await footer.boundingBox())!;
+        expect(footerAfter.y + footerAfter.height).toBeCloseTo(footerBefore.y + footerBefore.height, 1);
       }
       await resume.click();
       await expect(viewport).toBeFocused();

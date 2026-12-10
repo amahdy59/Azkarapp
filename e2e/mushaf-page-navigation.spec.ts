@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { MUSHAF_FLOATING_RAIL_INSET, mushafRailSpace } from "../src/app/components/mushafRailMetrics";
 
 for (const language of ["ar", "en"] as const) {
   for (const owner of ["quran", "surah"] as const) {
@@ -30,6 +31,10 @@ for (const language of ["ar", "en"] as const) {
         await page.goto(owner === "quran" ? "/#/quran/42" : "/#/azkar/friday-kahf/1");
         if (owner === "surah") await page.getByTestId("reader-mushaf-button").click();
         const reader = page.locator(".mushaf-reader-viewer");
+        const rail = reader.locator('[data-mushaf-chrome="rail"]');
+        if ((await rail.getAttribute("data-rail-collapsed")) === "true")
+          await reader.getByTestId("mushaf-tools-toggle").click();
+        await reader.getByTestId("mushaf-tools-dock").click();
         const pages = reader.locator(".mushaf-paper [data-mushaf-page]");
         await expect(pages).toHaveCount(layout === "spread" ? 2 : 1);
         const numbers = async () =>
@@ -70,8 +75,8 @@ for (const language of ["ar", "en"] as const) {
         await previous.click();
         await expect.poll(numbers).toEqual(initial);
 
-        await expect(next).toHaveAttribute("title", /←/);
-        await expect(previous).toHaveAttribute("title", /→/);
+        await expect(next).toHaveAttribute("aria-keyshortcuts", "ArrowLeft");
+        await expect(previous).toHaveAttribute("aria-keyshortcuts", "ArrowRight");
         await next.focus();
         await page.keyboard.press("ArrowLeft");
         await expect.poll(numbers).toEqual(initial.map((number) => number + (layout === "spread" ? 2 : 1)));
@@ -102,13 +107,14 @@ for (const language of ["ar", "en"] as const) {
             };
           });
         const expanded = await width();
-        expect(expanded.canvas).toBeCloseTo((await reader.boundingBox())!.width, 0);
+        const reserved = mushafRailSpace(layout === "single") + MUSHAF_FLOATING_RAIL_INSET * 2;
+        expect(expanded.canvas).toBeCloseTo((await reader.boundingBox())!.width - reserved * 2, 0);
         const actionWidths = await reader
           .locator(".mushaf-rail-cell, .mushaf-rail-playback > button, .mushaf-rail-enlarge > button")
           .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
         expect(Math.max(...actionWidths) - Math.min(...actionWidths)).toBeLessThanOrEqual(1);
         await reader.getByTestId("mushaf-tools-toggle").click();
-        await expect.poll(async () => (await width()).content).toBeGreaterThan(expanded.content + 60);
+        await expect.poll(async () => (await width()).canvas).toBeCloseTo(expanded.canvas, 0);
         await expect.poll(aligned).toBeLessThanOrEqual(1);
         await next.click();
         await expect.poll(numbers).toEqual(initial.map((number) => number + (layout === "spread" ? 2 : 1)));
@@ -117,7 +123,7 @@ for (const language of ["ar", "en"] as const) {
         await reader.getByTestId("mushaf-tools-toggle").click();
         await expect.poll(aligned).toBeLessThanOrEqual(1);
         await reader.getByTestId("mushaf-tools-dock").click();
-        await expect.poll(async () => (await width()).canvas).toBeLessThan(expanded.canvas - 100);
+        await expect.poll(async () => (await width()).canvas).toBeCloseTo(expanded.canvas, 0);
         await expect.poll(aligned).toBeLessThanOrEqual(1);
         await reader.getByTestId("mushaf-tools-dock").click();
         await expect.poll(async () => (await width()).canvas).toBeCloseTo(expanded.canvas, 0);

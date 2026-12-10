@@ -30,6 +30,9 @@ for (const language of ["ar", "en"] as const)
       await page.goto("/#/quran/42");
       const rail = page.getByTestId("mushaf-tool-rail");
       await expect(rail).toBeVisible();
+      const chrome = page.locator('[data-mushaf-chrome="rail"]');
+      if ((await chrome.getAttribute("data-rail-collapsed")) === "true")
+        await page.getByTestId("mushaf-tools-toggle").click();
       await expect(page.getByTestId("mushaf-rail-previous").locator("svg path")).toHaveAttribute("d", "m9 18 6-6-6-6");
       await expect(page.getByTestId("mushaf-rail-next").locator("svg path")).toHaveAttribute("d", "m15 18-6-6 6-6");
 
@@ -102,10 +105,10 @@ for (const language of ["ar", "en"] as const)
       for (const button of metrics.buttons) {
         expect(button.width).toBeGreaterThanOrEqual(44);
         expect(button.height).toBeGreaterThanOrEqual(44);
-        expect(button.padding).toBeGreaterThanOrEqual(12);
-        expect(button.paddingEnd).toBe(button.padding);
-        expect(button.contentInset).toBeGreaterThanOrEqual(11.9);
-        expect(button.contentCenterOffset, JSON.stringify(button)).toBeLessThanOrEqual(1);
+        expect(button.padding).toBe(scenario.scale > 1 ? 0 : 12);
+        expect(button.paddingEnd).toBe(scenario.scale > 1 ? 0 : 8);
+        expect(button.contentInset).toBeGreaterThanOrEqual(scenario.scale > 1 ? 0 : 7.9);
+        // Full captions use the approved start-aligned icon/label tracks.
         expect(button.labelInside).toBe(true);
         expect(button.textInside).toBe(true);
         expect(button.overflow).toBe(false);

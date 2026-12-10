@@ -7,6 +7,7 @@ import evidence from "../docs/audio/provider-timings/manifest.json" with { type:
 import { t } from "../src/app/i18n";
 import { getSurahMeta } from "../src/app/content/surahInfo";
 import { getAudioVoiceName } from "../src/app/audio/audioVoices";
+import { formatNumerals } from "../src/app/formatting";
 import { revealAudioReadingOptions } from "./helpers/audio-reading-options";
 
 test.use({ serviceWorkers: "block" });
@@ -111,10 +112,13 @@ async function openSurahScenario(page: Page, scenario: (typeof scenarios)[number
   }
   const player = page.getByRole("region", { name: t(language, "audioPlayer.region"), exact: true });
   await player.getByTestId("reader-audio-expand").click();
-  await expect(
-    player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true }),
-  ).toBeDisabled();
-  await player.getByRole("button", { name: t(language, "audioPlayer.nextSurah"), exact: true }).click();
+  await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+  await page.getByRole("tab", { name: t(language, "listening.queueShort"), exact: true }).click();
+  const queue = page.getByTestId("audio-queue-sheet");
+  await expect(queue.locator('[aria-current="true"]')).toContainText(
+    language === "ar" ? getSurahMeta(1)!.nameArabic : getSurahMeta(1)!.nameEnglish,
+  );
+  await queue.getByRole("button", { name: /البقرة|Al-Baqarah/i }).click();
   const variant = records
     .find((record) => record.surah === 2)!
     .variants.find((variant) => variant.voiceId === "mp3quran-yasser-al-dosari")!;
@@ -170,6 +174,7 @@ for (const scenario of scenarios) {
     await page.screenshot({ path: info.outputPath("player-word-following.png"), scale: "css" });
     await optionsTrigger.click();
     const options = page.getByRole("dialog", { name: t(language, "audioPlayer.options"), exact: true });
+    await options.getByRole("tab", { name: t(language, "audioPlayer.playbackTab"), exact: true }).click();
     await expect(options).toHaveAttribute("data-dropdown-surface", "");
     await expect(options).toHaveCSS("background-color", /^rgb\(/);
     const panel = (await options.boundingBox())!;
@@ -197,8 +202,9 @@ for (const scenario of scenarios) {
     await expect(reciter).toBeFocused();
     await revealAudioReadingOptions(page);
     const pagePicker = page.getByTestId("quran-listening-preferences").getByRole("combobox");
-    await pagePicker.selectOption({ value: "3" });
-    await expect(pagePicker).toHaveValue("3");
+    await pagePicker.click();
+    await page.getByRole("option", { name: formatNumerals(5, language), exact: true }).click();
+    await expect(pagePicker).toContainText(formatNumerals(5, language));
     await page.keyboard.press("Escape");
     await expect(reader.locator('[data-mushaf-page="5"]')).toBeVisible();
     await setClock(page, (word.startMs + 2) / 1000);
@@ -213,6 +219,7 @@ for (const scenario of scenarios) {
       if (scenario.width === 390) {
         for (const voice of ["mp3quran-al-minshawi", "mp3quran-al-hussary", "mp3quran-yasser-al-dosari"]) {
           await optionsTrigger.click();
+          await page.getByRole("tab", { name: t(language, "audioPlayer.playbackTab"), exact: true }).click();
           await page.locator("#audio-reciter-select-trigger").click();
           await page.getByRole("option", { name: getAudioVoiceName(voice, language)!, exact: true }).click();
           await page.keyboard.press("Escape");
@@ -247,12 +254,17 @@ for (const scenario of scenarios) {
         page.evaluate(() => (window as unknown as { __trackAudio: HTMLAudioElement }).__trackAudio.currentTime),
       )
       .toBe(17.25);
-    await player.getByRole("button", { name: t(language, "audioPlayer.nextSurah"), exact: true }).click();
+    const queueTrigger = player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
+    await queueTrigger.click();
+    await page.getByRole("tab", { name: t(language, "listening.queueShort"), exact: true }).click();
+    await page
+      .getByTestId("audio-queue-sheet")
+      .getByRole("button", { name: /آل عمران|Ali 'Imran/i })
+      .click();
     await expect(player.locator(".audio-desk-title")).toHaveText(
       language === "ar" ? `سورة ${getSurahMeta(3)!.nameArabic}` : `Surah ${getSurahMeta(3)!.nameEnglish}`,
     );
     await expect(player.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true })).toBeVisible();
-    const queueTrigger = player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true });
     await queueTrigger.click();
     await page.getByRole("tab", { name: t(language, "listening.queueShort"), exact: true }).click();
     const queue = page.getByTestId("audio-queue-sheet");
@@ -271,7 +283,7 @@ for (const scenario of scenarios) {
         return { x: rect.x, right: rect.right, width: rect.width, height: rect.height };
       }),
     );
-    expect(geometry).toHaveLength(5);
+    expect(geometry).toHaveLength(3);
     for (const rect of geometry) {
       expect(rect.width).toBeGreaterThanOrEqual(44);
       expect(rect.height).toBeGreaterThanOrEqual(44);
@@ -280,7 +292,7 @@ for (const scenario of scenarios) {
     }
     const centerOffset = await transport.evaluate((element) => {
       const buttons = element.querySelectorAll("button");
-      const play = buttons[2]!.getBoundingClientRect();
+      const play = buttons[1]!.getBoundingClientRect();
       const controls = element.closest(".audio-expanded-controls")!.getBoundingClientRect();
       return Math.abs(play.x + play.width / 2 - (controls.x + controls.width / 2));
     });
@@ -290,11 +302,10 @@ for (const scenario of scenarios) {
     ).toBeGreaterThan(44);
     if (scenario.width === 320) {
       const timeline = await player.locator(".audio-seek-control").boundingBox();
-      const times = await player
-        .locator(".audio-seek-row > span")
-        .evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().bottom));
       expect(timeline).not.toBeNull();
-      expect(timeline!.y).toBeGreaterThanOrEqual(Math.max(...times));
+      const labels = player.locator(".audio-seek-row > span");
+      await expect(labels).toHaveCount(2);
+      for (const label of await labels.all()) await expect(label).toBeInViewport();
       await page.screenshot({ path: info.outputPath("narrow-seek-timeline.png"), scale: "css" });
     }
     expect((await new AxeBuilder({ page }).include('[data-variant="expanded"]').analyze()).violations).toEqual([]);

@@ -1251,6 +1251,10 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   }
 }
 @container prayer-status (max-width: 16rem) {
+  .home-prayer-interval[data-mobile-compact] .home-prayer-disclosure {
+    inset-block-start: 0;
+    inset-block-end: auto;
+  }
   .home-prayer-interval[data-mobile-compact] .home-prayer-summary-context > .home-qibla-slot::before,
   .home-prayer-interval[data-mobile-compact] .home-prayer-utility-row::before {
     display: none;

@@ -28,10 +28,17 @@ for (const language of ["ar", "en"] as const) {
       await page.evaluate(() => document.fonts.ready);
       const card = page.locator('[data-density="summary"][data-prayer-state="next"]');
       const countdown = page.locator("#home-prayer-countdown");
-      const wording = language === "ar" ? /متبقٍ.*[٠-٩]+\sد/u : /\d+m remaining/u;
-      await expect(countdown).toHaveCSS("font-size", "20px");
+      const compactLayout = width < 600;
+      const wording = compactLayout
+        ? language === "ar"
+          ? /متبقٍ.*[٠-٩]+\sد/u
+          : /\d+m remaining/u
+        : /[٠-٩\d]{2}:[٠-٩\d]{2}:[٠-٩\d]{2}/u;
+      await expect(countdown).toHaveCSS("font-size", width === 320 ? "16px" : "20px");
       await expect(countdown).toHaveAccessibleName(wording);
-      await expect(countdown).toHaveText(/^[٠-٩\d]{2}:[٠-٩\d]{2}$/u);
+      await expect(countdown).toHaveText(
+        compactLayout ? /^[٠-٩\d]{2}:[٠-٩\d]{2}$/u : /^[٠-٩\d]{2}:[٠-٩\d]{2}:[٠-٩\d]{2}$/u,
+      );
       const fits = (node: HTMLElement) => {
         // Firefox exposes scrollWidth but no clientWidth on inline text.
         // Measure the actual text fragments against their owning line instead.
@@ -48,12 +55,13 @@ for (const language of ["ar", "en"] as const) {
       await expect(card.locator(".prayer-countdown-seconds, .prayer-countdown-ring")).toHaveCount(0);
       const before = (await countdown.textContent())!;
       await page.clock.fastForward(2000);
-      await expect(countdown).toHaveText(before);
+      if (compactLayout) await expect(countdown).toHaveText(before);
+      else await expect(countdown).not.toHaveText(before);
       await page.clock.fastForward(60_000);
       await expect(countdown).not.toHaveText(before);
       await expect(countdown).toHaveAccessibleName(wording);
       await expect(card.locator("[aria-live], [role=timer], [role=progressbar]")).toHaveCount(0);
-      await expect(card.locator("button")).toHaveAccessibleDescription(wording);
+      if (compactLayout) await expect(page.getByTestId("home-prayer-disclosure")).toHaveAccessibleDescription(wording);
       const assertFit = async () => {
         await assertPrayerOverview(page);
         const summary = page.getByTestId("home-prayer-interval");

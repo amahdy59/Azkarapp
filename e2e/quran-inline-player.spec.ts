@@ -44,7 +44,7 @@ for (const scenario of [
     expect(original).toHaveLength(15);
     const zoom = page.getByRole("button", { name: t(scenario.language, "quranZoom.open"), exact: true });
     if (scenario.width === 390 || scenario.width === 320) {
-      await expect(page.getByTestId("mushaf-corner-bottom-left").getByRole("button")).toHaveCount(1);
+      await expect(page.getByTestId("mushaf-corner-bottom-left").getByRole("button")).toHaveCount(2);
       await expect(page.getByTestId("mushaf-focus-toggle")).toHaveCount(0);
       const row = await page.locator(".mushaf-control-band--bottom").evaluate((node) => {
         const bounds = node.getBoundingClientRect();
@@ -70,11 +70,11 @@ for (const scenario of [
       await enlarged.getByTestId("quran-enlarged-text").evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
     ).toBeGreaterThan(normalFont * 1.4);
     await page.screenshot({ path: info.outputPath("inline-enlargement.png") });
-    await expect(enlarged.locator(".quran-portion-navigation")).toBeVisible();
+    await expect(enlarged.locator(".quran-portion-navigation")).toHaveCount(0);
     const initialWords = await enlarged.getByTestId("quran-enlarged-text").textContent();
     await page.keyboard.press("PageDown");
-    await expect(enlarged.getByTestId("quran-enlarged-text")).not.toHaveText(initialWords!);
-    expect(await enlarged.evaluate((node) => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+    await expect.poll(() => enlarged.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    await expect(enlarged.getByTestId("quran-enlarged-text")).toHaveText(initialWords!);
     await expect(page).toHaveURL(/quran\/42$/);
     await page.keyboard.press("Escape");
     await expect(enlarged).toHaveCount(0);

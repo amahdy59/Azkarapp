@@ -33,6 +33,7 @@ for (const scenario of [
     const header = player.locator(".audio-expanded-header");
     await expect(header.locator("[data-listening-controls]")).toHaveCount(0);
     await expect(player.locator("[data-mushaf-page]")).toBeVisible();
+    await player.locator("[data-listening-verse]").first().scrollIntoViewIfNeeded();
     await testInfo.attach("reading-layout", {
       contentType: "application/json",
       body: JSON.stringify(
@@ -127,7 +128,9 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await expect(paper).toHaveAttribute("data-mushaf-rendering", "unicode-fallback");
       const translation = player.getByTestId("quran-page-translation");
       if (language === "en") {
-        await expect(translation).toHaveAttribute("open", "");
+        await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+        await page.getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true }).click();
+        await expect(translation).toBeVisible();
         const visibleKeys = await paper
           .locator("[data-listening-verse]")
           .evaluateAll((words) => [...new Set(words.map((word) => word.getAttribute("data-listening-verse")))]);
@@ -158,6 +161,8 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
         expect(typography.bottomPadding - typography.topPadding).toBe(2);
         expect(typography.leftPadding).toBe(14);
         expect(typography.rightPadding).toBe(typography.leftPadding);
+        await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+        await page.getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true }).click();
       } else {
         await expect(translation).toHaveCount(0);
       }
@@ -460,7 +465,7 @@ for (const { item, verseKey } of [
     await expect(active).toBeInViewport();
     await settle();
     const scrollTop = await viewport.evaluate((node) => node.scrollTop);
-    if (item.id !== "ir-baqarah") expect(scrollTop).toBeGreaterThan(0);
+    await expect(passage).toHaveAttribute("data-mushaf-page", String(item.next));
 
     await seek((verse.endMs + next.startMs) / 2);
     await expect(active).toHaveCount(0);

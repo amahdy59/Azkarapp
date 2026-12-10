@@ -43,7 +43,7 @@ for (const scenario of scenarios) {
     for (const mode of ["tafsir", "translation"] as const) {
       await openMushafResource(page, mode);
       const entries = panel.locator(mode === "tafsir" ? "[data-tafsir-verse]" : "[data-translation-verse]");
-      const entry = entries.first();
+      const entry = entries.nth(mode === "tafsir" ? 0 : 1);
       const button = entry.getByRole("button");
       const key = (await entry.getAttribute(mode === "tafsir" ? "data-tafsir-verse" : "data-translation-verse"))!;
       const digits = key.split(":")[1]!;

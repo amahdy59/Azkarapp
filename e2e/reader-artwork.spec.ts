@@ -45,13 +45,13 @@ for (const config of [
         ? ["البداية", "الخلف", "العودة", "مسح الأذنين", "تفصيل الأذنين"]
         : ["Start", "Back", "Return", "Wipe the ears", "Ear detail"];
     const ids = ["head-start", "head-back", "head-return", "ears", "ears-detail"];
-    await expect(choices.getByRole("button")).toHaveCount(5);
+    const picker = choices.getByRole("combobox");
+    await expect(picker.locator("option")).toHaveCount(5);
     for (let i = 0; i < names.length; i++) {
-      const choice = choices.getByRole("button", { name: names[i], exact: true });
-      await choice.focus();
-      await page.keyboard.press("Enter");
-      await expect(choice).toBeFocused();
-      await expect(choice).toHaveAttribute("aria-pressed", "true");
+      await picker.focus();
+      await picker.selectOption({ label: names[i] });
+      await expect(picker).toBeFocused();
+      await expect(picker).toHaveValue(ids[i]!);
       const image = page.getByTestId("worship-artwork");
       await expect(image).toHaveAttribute(
         "alt",
@@ -60,13 +60,7 @@ for (const config of [
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
       expect(await image.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
       if (config.scale === "100%")
-        expect(
-          await choice.evaluate((el) => {
-            const range = document.createRange();
-            range.selectNodeContents(el);
-            return range.getClientRects().length;
-          }),
-        ).toBe(1);
+        expect(await picker.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     }
     await expect(page.getByTestId("worship-artwork")).toHaveCount(1);
     await expect(
@@ -109,7 +103,7 @@ for (const config of [
       );
     expect(targets).toEqual([]);
     if (info.project.name === "desktop-chromium") {
-      await choices.getByRole("button", { name: config.language === "ar" ? "العودة" : "Return", exact: true }).click();
+      await picker.selectOption("head-return");
       const image = page.getByTestId("worship-artwork");
       await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1376);
       await image.scrollIntoViewIfNeeded();

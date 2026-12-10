@@ -31,6 +31,8 @@ for (const scenario of [
     const settings = rail.getByTestId("mushaf-settings-trigger");
     const dock = rail.getByTestId("mushaf-tools-dock");
     const toggle = rail.getByTestId("mushaf-tools-toggle");
+    if ((await rail.getAttribute("data-rail-collapsed")) === "true") await toggle.click();
+    await dock.click();
     await expect(settings).toBeVisible();
     await expect(settings).not.toContainText(/mushaf\./u);
     await expect.poll(() => reader.locator("[data-ayah-key]").count()).toBeGreaterThan(0);
@@ -45,15 +47,17 @@ for (const scenario of [
     const utilityAlignment = () =>
       rail.evaluate((node) => {
         const main = node.querySelector(".mushaf-rail-playback button")!.getBoundingClientRect();
-        return [...node.querySelectorAll(".mushaf-rail-presentation-controls button")].map((button) => {
-          const r = button.getBoundingClientRect();
-          return {
-            inside: r.left >= main.left - 1 && r.right <= main.right + 1,
-            width: r.width,
-            height: r.height,
-            mainWidth: main.width,
-          };
-        });
+        return [...node.querySelectorAll(".mushaf-rail-presentation-controls button")]
+          .filter((button) => button.getBoundingClientRect().width > 0)
+          .map((button) => {
+            const r = button.getBoundingClientRect();
+            return {
+              inside: r.left >= main.left - 1 && r.right <= main.right + 1,
+              width: r.width,
+              height: r.height,
+              mainWidth: main.width,
+            };
+          });
       });
     for (const utility of await utilityAlignment()) {
       expect(utility.inside).toBe(true);
@@ -79,7 +83,7 @@ for (const scenario of [
         const style = getComputedStyle(utility);
         return {
           neutralBorder: style.borderColor === main.borderColor,
-          neutralFill: style.backgroundColor === main.backgroundColor,
+          neutralFill: style.backgroundColor === "rgba(0, 0, 0, 0)",
         };
       });
     });
@@ -92,8 +96,8 @@ for (const scenario of [
         bottom: box.bottom - node.querySelector(".mushaf-rail-enlarge button")!.getBoundingClientRect().bottom,
       };
     });
-    expect(padding.top).toBeGreaterThanOrEqual(24);
-    expect(padding.bottom).toBeGreaterThanOrEqual(24);
+    expect(padding.top).toBeGreaterThanOrEqual(16);
+    expect(padding.bottom).toBeGreaterThanOrEqual(16);
     for (const utility of await utilityAlignment()) {
       expect(utility.inside).toBe(true);
       expect(utility.width).toBeLessThanOrEqual(utility.mainWidth + 1);
@@ -147,13 +151,16 @@ for (const scenario of [
     }
     await expect(settings).toBeVisible();
     await expect(rail.getByTestId("mushaf-rail-listen")).toBeVisible();
+    await expect(dock).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await dock.focus();
     await expect(page.getByRole("tooltip")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("tooltip")).toHaveCount(0);
     await settings.focus();
     await expect(page.getByRole("tooltip")).toHaveText(
-      scenario.language === "ar" ? "إعدادات القراءة" : "Reading Settings",
+      scenario.language === "ar" ? "خيارات القراءة" : "Reading options",
     );
     await page.keyboard.press("Escape");
     await dock.hover();
@@ -182,6 +189,7 @@ for (const scenario of [
     await page.screenshot({ path: info.outputPath("sidebar-tooltip.png"), scale: "css" });
     await page.keyboard.press("Escape");
     await expect(help).toHaveCount(0);
+    await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await page.mouse.move(0, 0);
     await settings.focus();

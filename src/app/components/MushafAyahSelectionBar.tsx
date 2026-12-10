@@ -41,12 +41,18 @@ export function MushafAyahSelectionBar({
 }) {
   const direction = language === "ar" ? "rtl" : "ltr";
   const shareMenuRef = useRef<HTMLButtonElement>(null);
+  const focusMenuOwner = (event: Event) => {
+    const menu = event.target instanceof Element ? event.target.closest('[role="menu"]') : null;
+    const ownerId = menu?.getAttribute("aria-labelledby");
+    const owner = shareMenuRef.current ?? (ownerId ? document.getElementById(ownerId) : null);
+    owner?.focus({ preventScroll: true });
+  };
   const items = (
     <>
       {(showShareInMenu || variant === "compact") && (
         <DropdownMenuItem
-          onSelect={() => {
-            shareMenuRef.current?.focus({ preventScroll: true });
+          onSelect={(event) => {
+            focusMenuOwner(event);
             onShare();
           }}
         >
@@ -71,8 +77,8 @@ export function MushafAyahSelectionBar({
         </DropdownMenuItem>
       )}
       <DropdownMenuItem
-        onSelect={() => {
-          shareMenuRef.current?.focus({ preventScroll: true });
+        onSelect={(event) => {
+          focusMenuOwner(event);
           onDetails();
         }}
       >

@@ -84,8 +84,8 @@ for (const scenario of [
         };
       });
       expect(paint.outline).toBe("none");
-      expect(paint.shadow).toBe("none");
-      expect(paint.decoration).toBe("none");
+      expect(paint.shadow).toMatch(/0px 0px 0px 1px$/);
+      expect(paint.decoration).toBe("underline");
       expect(paint.background).not.toBe("rgba(0, 0, 0, 0)");
       expect(paint.neighbor).toBe("rgba(0, 0, 0, 0)");
       const viewport = player.locator(".audio-expanded-text");

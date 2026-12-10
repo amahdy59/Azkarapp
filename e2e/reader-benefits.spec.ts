@@ -1,3 +1,5 @@
+import { openMushafOptions } from "./helpers/mushaf-options";
+import { t } from "../src/app/i18n";
 import { expect, test } from "@playwright/test";
 import { getAzkarForMode } from "../src/app/content/azkar";
 
@@ -34,16 +36,19 @@ for (const language of ["ar", "en"] as const) {
         await expect(mushaf.locator("footer")).toHaveCount(0);
         const rail = page.getByTestId("mushaf-rail-benefit");
         const usesRail = await rail.isVisible();
+        const optionsTrigger = page.locator(
+          '[data-testid="mushaf-settings-trigger"]:visible, [data-testid="mushaf-more-actions"]:visible, [data-testid="mushaf-immersive-more"]:visible',
+        );
         if (usesRail) await rail.click();
         else {
-          await page.getByTestId("mushaf-immersive-more").click();
-          await page.getByTestId("mushaf-quick-benefit").click();
+          const options = await openMushafOptions(page, "help");
+          await options.getByRole("button", { name: t(language, "reader.referencesButton"), exact: true }).click();
         }
         await expect(page.getByTestId("reference-sheet")).toBeVisible();
         await page.keyboard.press("Escape");
         await expect(page.getByTestId("reference-sheet")).not.toBeVisible();
         await expect(mushaf).toBeVisible();
-        await expect(usesRail ? rail : page.getByTestId("mushaf-immersive-more")).toBeFocused();
+        await expect(usesRail ? rail : optionsTrigger).toBeFocused();
         await page.goto("/#/azkar/morning/1");
         await expect(page.getByTestId("reader-dock").getByTestId("reader-benefit-dock-button")).toBeVisible();
       });

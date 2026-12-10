@@ -268,15 +268,15 @@ for (const voice of voices) {
     );
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#/quran/604");
+    await page.getByRole("button", { name: "فهرس المصحف الشريف", exact: true }).click();
+    await page.locator(".mushaf-index-surah").filter({ hasText: "الإخلاص" }).click();
     await page.getByTestId("mushaf-rail-listen").click();
     const player = page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true });
     await player.getByTestId("reader-audio-expand").click();
     await expect(player).toContainText(voice.ar);
-    // Page 604 opens on Surah 112 (Al-Ikhlas); verify its exact variant SHA-256 and word highlighting.
-    const exact = records.find((record) => record.surah === 112)!.variants.find((item) => item.voiceId === voice.id)!;
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __haramAudio: HTMLAudioElement }).__haramAudio.src))
-      .toContain(exact.sha256);
+      .toContain(variant.sha256);
 
     await expect(page.getByTestId("listening-timing-status")).toHaveText(t("ar", "quranListening.estimatedWords"));
     await page.evaluate(

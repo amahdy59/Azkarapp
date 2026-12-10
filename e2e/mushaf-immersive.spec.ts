@@ -50,7 +50,7 @@ test.describe("immersive mushaf mode", () => {
       page.getByTestId("mushaf-rail-back"),
       page.getByTestId("mushaf-difficult-words-switch"),
       page.getByTestId("mushaf-rail-next"),
-      page.getByTestId("mushaf-rail-benefit"),
+      page.getByTestId("mushaf-settings-trigger"),
     ]) {
       const box = await control.boundingBox();
       expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
@@ -73,7 +73,7 @@ test.describe("immersive mushaf mode", () => {
       "mushaf-rail-index",
       "mushaf-rail-next",
       "mushaf-rail-page-bookmark",
-      "mushaf-rail-benefit",
+      "mushaf-study-trigger",
       "mushaf-settings-trigger",
     ]) {
       expect(reached, id).toContain(id);
@@ -141,6 +141,11 @@ test.describe("immersive mushaf mode", () => {
 
     await page.keyboard.press("f");
     await expect(page.getByTestId("mushaf-tool-rail")).toHaveCount(0);
+    await expect(page.getByTestId("mushaf-focus-exit")).toBeFocused();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toBeHidden();
+    await expect(page.getByTestId("mushaf-focus-exit")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("mushaf-tool-rail")).toBeVisible();
     await expect(page.getByTestId("mushaf-immersive")).toBeVisible();

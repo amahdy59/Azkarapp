@@ -196,19 +196,26 @@ export function MushafNavigationModal({
         ".mushaf-index-header, .mushaf-index-controls, .mushaf-index-results, .mushaf-index-footer",
       ),
     ];
+    const currentTarget =
+      root.querySelector<HTMLElement>('[data-current-quarter="true"]') ??
+      root.querySelector<HTMLElement>(
+        '.mushaf-index-choice[aria-current="true"], .mushaf-index-surah[aria-current="true"]',
+      );
     const measure = () => {
       if (!root.clientHeight) return;
       const required = chrome.reduce((height, element) => height + element.getBoundingClientRect().height, 0);
       // Only when chrome plus one usable target cannot fit: one whole-frame
       // recovery scrollport replaces the body scroller, never a footer scroller.
-      setChromeRecovery(required + 44 > root.clientHeight);
+      const targetHeight = Math.max(44, currentTarget?.getBoundingClientRect().height ?? 0);
+      setChromeRecovery(required + targetHeight > root.clientHeight);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     chrome.forEach((element) => observer.observe(element));
+    if (currentTarget) observer.observe(currentTarget);
     measure();
     return () => observer.disconnect();
-  }, [isOpen, inline, activeTab, editingShortcuts]);
+  }, [isOpen, inline, activeTab, editingShortcuts, previewJuz]);
   const replaced = useToolbarPanel(inline && isOpen, inlineIndexRef, onClose);
   const retained = useOverlayPresence(inline && isOpen);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -236,14 +243,18 @@ export function MushafNavigationModal({
   const revealCurrent = useCallback(() => {
     const container = tabContentRef.current;
     if (!container) return;
+    const scrollport = container.closest<HTMLElement>("[data-index-recovery]") ?? container;
     const target = container.querySelector<HTMLElement>(
       activeTab === "juzs" ? '.mushaf-juz-choice[aria-current="true"]' : '[aria-current="true"], [aria-current="page"]',
     );
     if (target) {
-      const bounds = container.getBoundingClientRect();
+      const bounds = scrollport.getBoundingClientRect();
       const current = target.getBoundingClientRect();
-      if (current.top < bounds.top) container.scrollTop += current.top - bounds.top;
-      else if (current.bottom > bounds.bottom) container.scrollTop += current.bottom - bounds.bottom;
+      const top = bounds.top + scrollport.clientTop;
+      const bottom = top + scrollport.clientHeight;
+      // Leave one pixel for fractional scroll rounding and the panel border.
+      if (current.top < top + 1) scrollport.scrollTop += current.top - top - 1;
+      else if (current.bottom > bottom - 1) scrollport.scrollTop += current.bottom - bottom + 1;
     }
   }, [activeTab]);
 

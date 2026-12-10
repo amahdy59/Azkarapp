@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { formatNumerals } from "../src/app/formatting";
 
 for (const scenario of [
   { language: "ar", width: 1440, height: 900, owner: "wird", theme: "midnight", material: "solid", scale: 1 },
@@ -32,6 +33,9 @@ for (const scenario of [
     await page.goto(scenario.owner === "wird" ? "/#/quran/562" : "/#/azkar/friday-kahf/1");
     if (scenario.owner === "surah") await page.getByTestId("reader-mushaf-button").click();
     const reader = page.locator(".mushaf-reader-viewer");
+    const toolbar = reader.locator('[data-mushaf-chrome="rail"]');
+    if ((await toolbar.getAttribute("data-rail-collapsed")) === "true")
+      await reader.getByTestId("mushaf-tools-toggle").click();
     await expect(reader.getByTestId("mushaf-tools-dock")).toHaveAttribute("aria-pressed", "true");
     await expect(reader.locator('[data-mushaf-chrome="rail"]')).toHaveAttribute("data-rail-docked", "true");
     // Exercise the optional floating presentation after proving the new default.
@@ -58,7 +62,9 @@ for (const scenario of [
       await jump.press("Enter");
       const modal = page.getByTestId("mushaf-index-modal");
       await expect(modal).toBeVisible();
-      await expect(modal.getByRole("spinbutton")).toHaveValue(sourcePage!);
+      await expect(modal.locator("#page-jump-input")).toHaveValue(
+        formatNumerals(Number(sourcePage), scenario.language),
+      );
       await page.keyboard.press("Escape");
       await expect(jump).toBeFocused();
     }
@@ -73,7 +79,7 @@ for (const scenario of [
     await expect(reader.locator(".mushaf-desktop-header").getByTestId("mushaf-settings-trigger")).toHaveCount(0);
     await expect(reader.locator('[data-mushaf-chrome="rail"]').getByTestId("mushaf-settings-trigger")).toBeVisible();
     await expect(reader.getByTestId("mushaf-tool-rail").getByTestId("mushaf-settings-trigger")).toHaveCount(0);
-    await expect(settings).toContainText(scenario.language === "ar" ? "إعدادات القراءة" : "Reading Settings");
+    await expect(settings).toContainText(scenario.language === "ar" ? "خيارات" : "Options");
     await settings.focus();
     await settings.press("Enter");
     await expect(page.getByTestId("mushaf-settings-sheet")).toBeVisible();
@@ -197,7 +203,9 @@ for (const scenario of [
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(toggle).toBeFocused();
-    await expect(reader.getByTestId("mushaf-tool-rail")).toBeHidden();
+    await expect(railSurface).toHaveAttribute("data-rail-collapsed", "true");
+    await expect(reader.getByTestId("mushaf-tool-rail")).toBeVisible();
+    await expect(reader.getByTestId("mushaf-tool-rail").locator(".mushaf-rail-label").first()).toBeHidden();
     await expect(play).toBeVisible();
     // Owner-approved live clearance returns unused sidebar width to the fitter.
     await expect
@@ -207,10 +215,10 @@ for (const scenario of [
       source.map((entry) => entry.words),
     );
     await page.screenshot({ path: info.outputPath("tools-collapsed.png"), scale: "css" });
-    await dock.click();
-    await expect(dock).toHaveAttribute("aria-pressed", "true");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await dock.click();
+    await expect(dock).toHaveAttribute("aria-pressed", "true");
     await expect(railSurface).toHaveAttribute("data-rail-docked", "true");
     await expect(play).toBeVisible();
     expect(await canvases.locator("[data-mushaf-column]").allTextContents()).toEqual(

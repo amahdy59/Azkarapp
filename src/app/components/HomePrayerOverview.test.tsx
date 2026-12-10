@@ -141,7 +141,7 @@ describe("Persistent prayer summary", () => {
     expect(disclosure).not.toContainElement(summary.querySelector("#home-prayer-countdown"));
     expect(summary.querySelector(".home-prayer-summary-context")).not.toContainElement(disclosure);
     expect(disclosure).toHaveAccessibleDescription(models.find((model) => model.state === "next")!.countdownCompact!);
-    expect(city.compareDocumentPosition(disclosure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(disclosure.compareDocumentPosition(qibla) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(qibla.compareDocumentPosition(city) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(summary.querySelectorAll("[role=progressbar]")).toHaveLength(1);
     fireEvent.click(disclosure);

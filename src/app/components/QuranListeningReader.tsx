@@ -4,7 +4,7 @@ import { AudioOptionToggle } from "./AudioOptionToggle";
 import { ListeningReadingPreferences } from "./ListeningReadingPreferences";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { QURAN_TEXT_STYLE } from "../quranTypography";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { AppLanguage, MushafPageTheme, MushafTextScale, TextSizeOption } from "../types";
 import type { PlaybackEntry, ResolvedAudioSegment } from "../audio/audioTypes";
@@ -20,7 +20,14 @@ import { splitMushafPages } from "../content/mushafPages";
 import { splitQuranTranslation } from "../content/quranTranslation";
 import { QuranListeningTranslation } from "./QuranListeningTranslation";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { SegmentedControl } from "./SegmentedControl";
+import { BookOpen } from "./icons";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "./ui/dropdown-menu";
 
 const buttonClass =
   "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:opacity-50";
@@ -53,6 +60,7 @@ export function PagedQuranListeningReader({
   textScale = "medium",
   magnification = 100,
   textSize = "medium",
+  readingViewHost,
   recoveryHost,
   preferencesHost,
   statusHost,
@@ -69,6 +77,7 @@ export function PagedQuranListeningReader({
   textScale?: MushafTextScale;
   magnification?: number;
   textSize?: TextSizeOption;
+  readingViewHost?: HTMLElement | null;
   recoveryHost?: HTMLElement | null;
   preferencesHost?: HTMLElement | null;
   statusHost?: HTMLElement | null;
@@ -88,20 +97,6 @@ export function PagedQuranListeningReader({
   const { timing, loading: timingLoading, retry: retryTimings } = useReviewedQuranTimingState(segment);
   const cue = useQuranPlaybackCue(timing, currentTime, playing, readTime);
   const root = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const reader = root.current;
-    const control = reader?.querySelector<HTMLElement>(".audio-listening-view-selector");
-    if (!reader || !control) return;
-    const measure = () =>
-      reader.style.setProperty("--listening-translation-space", `${control.getBoundingClientRect().height}px`);
-    measure();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-    observer?.observe(control);
-    return () => {
-      observer?.disconnect();
-      reader.style.removeProperty("--listening-translation-space");
-    };
-  }, [compactTranslation]);
   useEffect(() => {
     followIntent.current = true;
     setFollow(true);
@@ -334,23 +329,33 @@ export function PagedQuranListeningReader({
           ? preferences
           : null}
       {recoveryHost ? createPortal(<>{resume}</>, recoveryHost) : <>{resume}</>}
-      {compactTranslation && (
-        <SegmentedControl
-          value={readingPane}
-          onChange={setReadingPane}
-          direction="ltr"
-          aria-label={t(language, "quranListening.readingLanguage")}
-          className="audio-listening-view-selector"
-          options={[
-            { value: "arabic", label: t(language, "quranListening.arabicPage"), testId: "listening-view-quran" },
-            {
-              value: "english",
-              label: t(language, "quranListening.englishPage"),
-              testId: "listening-view-translation",
-            },
-          ]}
-        />
-      )}
+      {compactTranslation &&
+        readingViewHost &&
+        createPortal(
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="audio-named-action audio-chrome-btn focus-visible:ring-[3px] focus-visible:ring-ring"
+              >
+                <BookOpen size={18} aria-hidden="true" />
+                <span>{t(language, "quranListening.readingView")}</span>
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" aria-label={t(language, "quranListening.readingView")}>
+              <DropdownMenuRadioGroup
+                value={readingPane}
+                onValueChange={(value) => setReadingPane(value === "english" ? "english" : "arabic")}
+              >
+                <DropdownMenuRadioItem value="arabic">{t(language, "quranListening.arabicPage")}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="english">
+                  {t(language, "quranListening.englishPage")}
+                </DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>,
+          readingViewHost,
+        )}
       <div className="audio-listening-body min-w-0" data-listening-magnified={magnification > 100}>
         <div
           className="audio-listening-arabic min-w-0"

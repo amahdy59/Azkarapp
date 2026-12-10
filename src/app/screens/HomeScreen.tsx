@@ -672,7 +672,9 @@ export function HomeScreen({
       data-testid="home-prayer-utility-row"
       data-on-glass={homeVisualEffects ? "true" : undefined}
     >
-      <div className={`home-prayer-location ${homeVisualEffects ? "hero-glass home-glass-surface" : ""}`}>
+      <div
+        className={`home-prayer-location ${homeVisualEffects && alignLocationWithHeader && compactTabletQibla ? "hero-glass home-glass-surface" : ""}`}
+      >
         <HomeLocationRow
           language={language}
           name={displayLocationName(locationSettings, language)}

@@ -3,7 +3,6 @@ import AxeBuilder from "@axe-core/playwright";
 import { getAzkarForMode } from "../src/app/content/azkar";
 import { t } from "../src/app/i18n";
 import { sharingStep } from "./helpers/sharing";
-import { enlargeReading } from "./helpers/enlarged-reading";
 
 const insets = { top: 32, right: 12, bottom: 24, left: 8 };
 const scenarios = [
@@ -126,69 +125,43 @@ for (const scenario of scenarios) {
       await expect(opener).toBeFocused();
     });
 
-    test("enlarged excerpt uses content height and preserves every word @cross-browser", async ({ page }, info) => {
+    test("inline excerpt preserves every word and safe-area scroll recovery @cross-browser", async ({ page }, info) => {
       const position = getAzkarForMode("before_sleep", "complete").findIndex(({ id }) => id === "s-hm-99-ikhlas") + 1;
       expect(position).toBeGreaterThan(0);
       await page.goto(`/#/azkar/before-sleep/${position}`);
-      const opener = page
-        .getByTestId("canonical-surah-passage")
-        .getByRole("button", { name: t(scenario.language, "quranZoom.open"), exact: true });
-      await opener.click();
+      const passage = page.getByTestId("canonical-surah-passage");
+      const words = passage.locator("[data-quran-word]");
+      await expect(words.first()).toBeVisible();
+      await expect(passage.locator("[data-quran-passage]")).toContainText("قُلْ");
+      expect(await words.count()).toBeGreaterThanOrEqual(15);
+      const original = await words.allTextContents();
+      // The approved inline-zikr contract omits a separate enlargement dialog.
+      // Interface resizing retains the scripture and native scroll recovery.
+      await expect(
+        passage.getByRole("button", { name: t(scenario.language, "quranZoom.open"), exact: true }),
+      ).toHaveCount(0);
       await supplyInsets(page);
       await page.locator("html").evaluate((node, scale) => {
         node.style.fontSize = `${scale * 100}%`;
       }, scenario.scale);
-      const dialog = page.getByRole("dialog", { name: t(scenario.language, "quranZoom.title"), exact: true });
-      const text = dialog.getByTestId("quran-enlarged-text");
-      await expect(text).toHaveAttribute("data-layout-ready", "true");
-      await expectBounds(page, dialog);
-      if (scenario.height > 800 && scenario.scale === 1) {
-        expect((await dialog.boundingBox())!.height).toBeLessThan(scenario.height * 0.85);
-        const empty = await dialog
-          .locator(".quran-enlarged-viewport")
-          .evaluate(
-            (node) => node.clientHeight - node.querySelector(".quran-enlarged-measure")!.getBoundingClientRect().height,
-          );
-        expect(empty).toBeLessThanOrEqual(2);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await words.allTextContents()).toEqual(original);
+      expect(await passage.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+      for (const word of await words.all()) {
+        await word.scrollIntoViewIfNeeded();
+        await expect(word).toBeInViewport();
+        const box = (await word.boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(insets.left);
+        expect(box.x + box.width).toBeLessThanOrEqual(scenario.width - insets.right);
       }
-      await enlargeReading(dialog, scenario.language);
-      const expected = await dialog
-        .locator(".quran-enlarged-measure [data-zoom-word]")
-        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-zoom-word")));
-      const seen: (string | null)[] = [];
-      const next = dialog.getByRole("button", { name: t(scenario.language, "common.next"), exact: true });
-      for (let portion = 0; portion <= expected.length; portion++) {
-        await expect(text).toHaveAttribute("data-layout-ready", "true");
-        seen.push(
-          ...(await text
-            .locator("[data-zoom-word]")
-            .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-zoom-word")))),
-        );
-        const overflow = await text.evaluate((node) => {
-          const frame = node.parentElement!.getBoundingClientRect();
-          return [...node.querySelectorAll("[data-zoom-word]")].every((word) => {
-            const box = word.getBoundingClientRect();
-            return (
-              box.left >= frame.left - 1 &&
-              box.right <= frame.right + 1 &&
-              box.top >= frame.top - 1 &&
-              box.bottom <= frame.bottom + 1
-            );
-          });
-        });
-        expect(overflow).toBe(true);
-        if (!(await next.count()) || (await next.isDisabled())) break;
-        await next.click();
-      }
-      expect(seen).toEqual(expected);
-      await expectTarget(dialog.getByTestId("modal-close-button"));
+      const action = page.getByTestId("reader-screen").locator("button:visible").first();
+      await expectTarget(action);
+      await action.focus();
+      await expect(action).toBeFocused();
       expect(
-        (await new AxeBuilder({ page }).include('[data-testid="quran-enlarged-reading"]').analyze()).violations,
+        (await new AxeBuilder({ page }).include('[data-testid="canonical-surah-passage"]').analyze()).violations,
       ).toEqual([]);
       await page.screenshot({ path: info.outputPath(`excerpt-${label}-simulated-insets.png`), scale: "css" });
-      await page.keyboard.press("Escape");
-      await expect(dialog).toBeHidden();
-      await expect(opener).toBeFocused();
       await expect(page).toHaveURL(new RegExp(`before-sleep/${position}$`));
     });
   });

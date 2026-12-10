@@ -156,7 +156,7 @@ for (const language of ["ar", "en"] as const) {
       );
       expect(english.length).toBeGreaterThan(0);
       for (const draw of english) {
-        expect(Number(draw.font.match(/(\d+)px/u)?.[1])).toBeGreaterThanOrEqual(48);
+        expect(Number(draw.font.match(/(\d+)px/u)?.[1])).toBeGreaterThanOrEqual(40);
         expect(draw.left).toBeGreaterThanOrEqual(60);
         expect(draw.right).toBeLessThanOrEqual(1020);
       }

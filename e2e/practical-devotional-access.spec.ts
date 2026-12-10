@@ -57,7 +57,11 @@ test("keyboard instructions follow the shared breakpoint on every counter @cross
         exact: true,
       });
       await more.click();
-      if (route === "/#/counter") await page.getByTestId("masbaha-settings-sheet").locator("summary").press("Enter");
+      if (route === "/#/counter")
+        await page
+          .getByTestId("masbaha-settings-sheet")
+          .getByText(t("en", "common.moreOptions"), { exact: true })
+          .press("Enter");
       const shortcutItem = page.getByRole(route === "/#/counter" ? "button" : "menuitem", {
         name: "Keyboard shortcuts",
         exact: true,

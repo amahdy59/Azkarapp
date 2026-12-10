@@ -42,6 +42,7 @@ export async function openListeningPage(
     appMaterial?: "glass" | "solid";
     reduceMotion?: boolean;
     mushafTheme?: "light" | "dark" | "midnight" | "oled" | "follow-app";
+    mushafLayout?: "single" | "spread";
   } = {},
   viewport = { width: 390, height: 844 },
 ) {
@@ -49,13 +50,14 @@ export async function openListeningPage(
   await page.route("https://verses.quran.foundation/fonts/**", (route) => route.abort());
   await page.addInitScript(
     ({ language, appearance }) => {
-      const { mushafTheme, ...settings } = appearance;
+      const { mushafTheme, mushafLayout, ...settings } = appearance;
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
       localStorage.setItem(
         "azkarapp.state.v1",
         JSON.stringify({
           settings: { language, routineMode: "complete", reduceMotion: true, ...settings },
           ...(mushafTheme ? { mushafTheme } : {}),
+          ...(mushafLayout ? { mushafLayout } : {}),
           routineMode: "complete",
           profile: { isGuest: true },
           khatmahPage: 42,

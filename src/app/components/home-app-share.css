@@ -86,6 +86,8 @@
 @media (min-width: 900px) {
   .home-app-share {
     grid-template-columns: minmax(0, 1fr) auto;
+    max-inline-size: 52rem;
+    margin-inline: auto;
     padding: 1.5rem;
   }
   .home-app-share-actions {

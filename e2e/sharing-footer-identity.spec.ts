@@ -58,9 +58,7 @@ for (const language of ["ar", "en"] as const) {
       };
     }, language);
     await page.goto("/#/quran/42");
-    await page
-      .getByRole("button", { name: language === "ar" ? "فتح إجراءات الآية ٢٥٥" : "Open actions for ayah 255" })
-      .click({ button: "right" });
+    await page.locator('button[data-ayah-key="2:255"]').first().click({ button: "right" });
     await page.getByRole("button", { name: t(language, "reader.shareAyahImageLabel"), exact: true }).click();
     const studio = page.getByTestId("ayah-share-studio");
     const preview = studio.getByTestId("sharing-preview").getByRole("img");

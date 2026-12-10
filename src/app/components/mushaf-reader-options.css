@@ -71,14 +71,14 @@
 .mushaf-options-body {
   flex: 1;
   scrollbar-gutter: stable;
-  min-block-size: 0;
+  min-block-size: 44px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 12px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  scrollbar-width: thin;
+  scrollbar-width: auto;
 }
 .mushaf-options-field {
   min-inline-size: 0;

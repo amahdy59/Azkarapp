@@ -106,7 +106,7 @@ for (const scenario of scenarios)
       expect(
         await tab.evaluate((node) => {
           const range = document.createRange();
-          range.selectNodeContents(node);
+          range.selectNodeContents(node.querySelector(".mushaf-options-tab-label")!);
           const text = range.getBoundingClientRect(),
             box = node.getBoundingClientRect(),
             lineHeight = parseFloat(getComputedStyle(node).lineHeight) || 20;

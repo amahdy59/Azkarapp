@@ -102,17 +102,22 @@ for (const language of ["ar", "en"] as const) {
         await expect(page.getByTestId(flow === "home" ? "home-location-caption" : "prayer-location-name")).toHaveText(
           expectedCaption,
         );
+        const compactHome = flow === "home" && scenario.width < 600;
+        if (compactHome) {
+          await page.locator(".home-location-change").click();
+          await expect(page.getByTestId("prayer-location-name")).toBeVisible();
+        }
         const detect =
-          flow === "home"
-            ? page
-                .getByTestId("home-location")
-                .getByRole("button", { name: t(language, "qibla.useCurrentLocation"), exact: true })
+          flow === "home" && !compactHome
+            ? page.locator("[data-home-location-refresh]:visible")
             : page.getByRole("button", {
                 name: t(language, "prayerLocation.useCurrentLocation"),
                 exact: true,
               });
         await detect.click();
-        const dialog = page.getByTestId(flow === "home" ? "home-location-result" : "prayer-location-notice");
+        const dialog = page.getByTestId(
+          flow === "home" && !compactHome ? "home-location-result" : "prayer-location-notice",
+        );
         await expect(dialog).toContainText(place);
         await assertProtectedDialog(page, dialog);
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);

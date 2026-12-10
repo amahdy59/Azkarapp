@@ -104,7 +104,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(page.getByTestId("ayah-sheet-actions")).toHaveCount(0);
     await page
       .getByTestId("mushaf-ayah-selection")
-      .getByRole("button", { name: language === "ar" ? "خيارات الآية المحددة" : "Selected ayah options" })
+      .getByRole("button", { name: studyText(language, "shareOptions") })
       .click();
     await page
       .getByRole("menuitem", { name: language === "ar" ? "تفاصيل الآية" : "Ayah details", exact: true })

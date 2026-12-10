@@ -30,10 +30,13 @@ for (const language of ["ar", "en"] as const) {
       );
       await page.goto("/#/home");
       await page.getByTestId("nav-quran").click();
-      await expect(page.getByTestId("quran-wird-content")).toBeVisible();
+      await expect(page.locator(".mushaf-reader-viewer")).toBeVisible();
       await expect(
         page.getByTestId("shared-screen-header").getByRole("button", { name: /Back|رجوع/, exact: true }),
       ).toHaveCount(0);
+      await page
+        .locator(' [data-testid="mushaf-top-left-back"]:visible, [data-testid="mushaf-rail-back"]:visible')
+        .click();
       await page.getByTestId("nav-azkar").click();
       await expect(page.getByTestId("library-section-collections")).toBeVisible();
       if (mode === "app")
@@ -120,7 +123,10 @@ for (const language of ["ar", "en"] as const) {
       });
       for (let pass = 0; pass < 2; pass++) {
         await page.getByTestId("nav-quran").click();
-        await expect(page.getByTestId("quran-wird-content")).toBeVisible();
+        await expect(page.locator(".mushaf-reader-viewer")).toBeVisible();
+        await page
+          .locator(' [data-testid="mushaf-top-left-back"]:visible, [data-testid="mushaf-rail-back"]:visible')
+          .click();
         await page.getByTestId("nav-azkar").click();
         await expect(page.getByTestId("library-section-collections")).toBeVisible();
       }

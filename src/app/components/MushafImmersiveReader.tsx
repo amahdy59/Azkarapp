@@ -1109,7 +1109,7 @@ export function MushafImmersiveReader({
       {studyProps && (
         <MushafStudySheet
           {...studyProps}
-
+          selectionMenu={selectedAyah ? selectionActions("menu-items") : undefined}
           open={!pairedStudy && !readingZoomActive && !isFocusMode}
         />
       )}

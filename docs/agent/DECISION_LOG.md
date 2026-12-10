@@ -1,3 +1,11 @@
+## 2026-12-10 — Reading view in the expanded player toolbar
+
+The owner approved replacing the in-canvas language switch below with a labelled Reading view menu immediately before Options. Keep the selected reading visible in the menu, preserve playback and retain the paired presentation on wide screens.
+
+## 2026-12-10 — Compact listening language switch
+
+The owner requests a small Arabic/English switch within the expanded listening window instead of the full-width bar. Reuse the existing radio control inside the reading canvas, with full labels, 44px targets, keyboard focus and enlarged-text recovery. [Bounded phase](phases/LISTENING_LANGUAGE_SWITCH_2026_12_10.md).
+
 ## 2026-12-10 — Four-phase E2E test suite repair, cross-browser smoke scoping, and consolidation
 
 The owner explicitly approves the full four-phase plan (`"I agree. 1. I approve the full 4phase plan."`) following investigation of Quality run `48422333999` (1,289+ failures across 104+ specs, 42–105m shard runtimes, 327 spec files, 293 tagged `@cross-browser`).

@@ -22,10 +22,10 @@ for (const language of ["ar", "en"] as const) {
     const before = await paint();
     await bookmark.tap();
     await expect(bookmark).toHaveAttribute("aria-checked", "true");
-    await expect(bookmark.locator(".mushaf-selected-cue")).toBeVisible();
+    await expect(bookmark.locator(".mushaf-selected-dot")).toBeVisible();
     await bookmark.tap();
     await expect(bookmark).toHaveAttribute("aria-checked", "false");
-    await expect(bookmark.locator(".mushaf-selected-cue")).toHaveCount(0);
+    await expect(bookmark.locator(".mushaf-selected-dot")).toHaveCount(0);
     await expect.poll(paint).toBe(before);
     expect(await bookmark.evaluate((node) => node.matches(":focus-visible"))).toBe(false);
     await page.screenshot({ path: info.outputPath(`touch-${language}.png`) });

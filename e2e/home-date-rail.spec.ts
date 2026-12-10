@@ -52,7 +52,7 @@ for (const viewport of [
     await expect(secondary).toBeVisible();
     await expect(summary).toBeVisible();
     const context = page.getByTestId("home-context-grid");
-    await expect(context).toHaveCSS("row-gap", large ? "16px" : phone ? "8px" : "12px");
+    await expect(context).toHaveCSS("row-gap", large ? "24px" : "12px");
     await expect(context).toHaveCSS("align-items", "flex-start");
     const anchor = async () => [
       (await date.boundingBox())!.y,
@@ -102,7 +102,13 @@ for (const viewport of [
       )
       .toBe(true);
     await expect(summary.locator("#home-prayer-countdown")).toHaveAccessibleName(
-      language === "ar" ? /متبقٍ.*[٠-٩]+\sد/u : /\d+m remaining/u,
+      phone
+        ? language === "ar"
+          ? /متبق.*[٠-٩]+\sد/u
+          : /\d+m remaining/u
+        : language === "ar"
+          ? /الوقت المتبقي.*[٠-٩]{2}:[٠-٩]{2}:[٠-٩]{2}/u
+          : /Time remaining.*\d{2}:\d{2}:\d{2}/u,
     );
     if (material === "glass") {
       await expect(sticky).toHaveCSS("backdrop-filter", "blur(32px) saturate(1.35)");

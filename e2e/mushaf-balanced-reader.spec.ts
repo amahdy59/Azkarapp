@@ -135,7 +135,7 @@ for (const scenario of [
     await opener.click();
     await expect(index).toBeVisible();
     const grid = index.locator(".mushaf-index-surahs");
-    const expectedColumns = scenario.width >= 1440 ? 5 : 1;
+    const expectedColumns = scenario.width >= 1440 ? 4 : 1;
     await expect
       .poll(() => grid.evaluate((n) => getComputedStyle(n).gridTemplateColumns.split(" ").length))
       .toBe(expectedColumns);

@@ -46,7 +46,9 @@ for (const language of ["ar", "en"] as const) {
     await expect(selectedMarker).toHaveAttribute("aria-pressed", "false");
     await selectedMarker.press("Enter");
     await expect(selectedMarker).toHaveAttribute("aria-pressed", "true");
-    const more = page.getByRole("button", { name: studyText(language, "ayahOptions") });
+    const more = page
+      .getByTestId("mushaf-ayah-selection")
+      .getByRole("button", { name: studyText(language, "shareOptions") });
     await more.click();
     const menu = page.getByRole("menu");
     await expect(menu).toHaveAttribute("data-dropdown-surface", "");

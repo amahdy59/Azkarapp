@@ -65,23 +65,17 @@ for (const config of [
         }
         await expect(page.locator(".curriculum-instruction")).toContainText(lesson.steps[step]!.text[config.language]);
         const choices = page.locator(".worship-view-choices");
-        if (ids.length === 1) await expect(choices).toHaveCount(0);
-        else await expect(choices.getByRole("button")).toHaveCount(ids.length);
+        await expect(choices.getByRole("combobox")).toHaveCount(ids.length > 1 ? 1 : 0);
+        if (ids.length > 1) await expect(choices.getByRole("combobox").locator("option")).toHaveCount(ids.length);
         for (const id of ids.filter((id) => Boolean(images[id]))) {
           if (ids.length > 1) {
-            const button = choices.getByRole("button").nth(ids.indexOf(id));
-            await button.focus();
-            await page.keyboard.press("Enter");
-            await expect(button).toBeFocused();
-            await expect(button).toHaveAttribute("aria-pressed", "true");
+            const picker = choices.getByRole("combobox");
+            await picker.focus();
+            await picker.selectOption(id);
+            await expect(picker).toBeFocused();
+            await expect(picker).toHaveValue(id);
             if (config.scale === "100%")
-              expect(
-                await button.evaluate((el) => {
-                  const range = document.createRange();
-                  range.selectNodeContents(el);
-                  return range.getClientRects().length;
-                }),
-              ).toBe(1);
+              expect(await picker.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
           }
           const image = await decodedImage(page, id, config.language);
           expect(await image.evaluate((el) => getComputedStyle(el).transform)).toBe("none");

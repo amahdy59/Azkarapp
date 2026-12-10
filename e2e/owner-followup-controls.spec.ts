@@ -131,7 +131,10 @@ test("Masbaha owns navigation and separates controls, progress and keyboard help
   expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
   const more = page.getByTestId("masbaha-settings-trigger");
   await more.click();
-  await page.getByTestId("masbaha-settings-sheet").locator("summary").press("Enter");
+  await page
+    .getByTestId("masbaha-settings-sheet")
+    .getByText(t("ar", "common.moreOptions"), { exact: true })
+    .press("Enter");
   await page.getByRole("button", { name: t("ar", "reader.keyboardShortcuts"), exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(1);
   await expect(page.getByTestId("counter-keyboard-help")).toBeVisible();

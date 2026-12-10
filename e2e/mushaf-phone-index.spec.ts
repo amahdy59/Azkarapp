@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { t } from "../src/app/i18n";
+import { readerOptionsText } from "../src/app/i18n/mushafReaderOptions";
 import { expect, test } from "@playwright/test";
 
 for (const { width, language, owner } of [
@@ -59,10 +60,19 @@ for (const { width, language, owner } of [
       expect(Number(bounds.height.toFixed(3))).toBeGreaterThanOrEqual(44);
       expect(Number(bounds.width.toFixed(3))).toBeGreaterThanOrEqual(44);
     }
-    for (const control of [opener, folio]) {
-      const bounds = (await control.boundingBox())!;
-      expect(Math.abs(bounds.x + bounds.width / 2 - width / 2)).toBeLessThanOrEqual(1);
-    }
+    const titleOffset = await top.getByTestId("mushaf-control-top-center").evaluate((node) => {
+      const track = node.getBoundingClientRect();
+      const children = [...node.querySelectorAll(".mushaf-title-control, .mushaf-mobile-daily-progress")]
+        .map((child) => child.getBoundingClientRect())
+        .filter((box) => box.width > 0);
+      return Math.abs(
+        (Math.min(...children.map((box) => box.left)) + Math.max(...children.map((box) => box.right))) / 2 -
+          (track.left + track.right) / 2,
+      );
+    });
+    expect(titleOffset).toBeLessThanOrEqual(1);
+    const folioBounds = (await folio.boundingBox())!;
+    expect(Math.abs(folioBounds.x + folioBounds.width / 2 - width / 2)).toBeLessThanOrEqual(1);
     const bookmarkBounds = (await bookmark.boundingBox())!;
     const openerBounds = (await opener.boundingBox())!;
     expect(bookmarkBounds.x + bookmarkBounds.width / 2).toBeLessThan(openerBounds.x + openerBounds.width / 2);
@@ -71,7 +81,7 @@ for (const { width, language, owner } of [
       expect(bookmarkBounds.y + bookmarkBounds.height).toBeLessThanOrEqual(openerBounds.y + 1);
     } else expect(bookmarkBounds.x).toBeLessThan(openerBounds.x);
     expect((await zoom.boundingBox())!.x).toBeLessThan((await folio.boundingBox())!.x);
-    await expect(zoom).toContainText(t(language, "quranZoom.shortOpen"));
+    await expect(zoom).toHaveAccessibleName(t(language, "quranZoom.open"));
     await page.screenshot({ path: info.outputPath("reading.png") });
     await bookmark.click();
     await expect(bookmark).toHaveAttribute(owner === "wird" ? "aria-checked" : "aria-pressed", "true");
@@ -83,7 +93,7 @@ for (const { width, language, owner } of [
     await more.click();
     await page.getByTestId("mushaf-focus-enter").click();
     const exit = bottom.getByTestId("mushaf-focus-exit");
-    await expect(exit).toHaveText("");
+    await expect(exit).toHaveText(readerOptionsText(language, "show"));
     await expect(exit).toBeFocused();
     await page.screenshot({ path: info.outputPath("focus.png") });
     await exit.click();

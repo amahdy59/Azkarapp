@@ -18,7 +18,7 @@ Following the approved UX/UI, motion, and accessibility implementation plan:
   - Unused `WaveformBars` / `@keyframes waveform` and dead exceptions were removed; `scripts/check-motion-rules.mjs` (covered by `scripts/check-motion-rules.test.mjs`) now enforces `no-layout-transition`, `no-unreduced-animation`, TSX `transition-all`, and `no-direct-smooth-scroll`. `e2e/helpers/motion-audit.ts` narrows spinner detection away from blanket `[role="status"]` skipping.
 - **Microinteraction polish and preserved Material/View Transition boundaries**:
   - Masbaha `CounterRing` synchronizes `.masbaha-ring-endpoint` with the `180 ms` stroke curve and fixes the `@media (prefers-reduced-motion: reduce)` selector typo; numerals use `tabular-nums lining-nums`, and standard counters update text in place without remounting `key={count}` on every tap.
-  - `.nav-active-cue` uses `nav-cue-settle` (`150 ms` subtle settle) rather than `favorite-pop` (reserved for saves); `QiblaCompassDial` alignment halo and `HomeLocationRow` locating cue use semantic tokens; `AudioControlLock` adds smooth rounded `100 ms` hold progress updates; Glass `view-transition-name: none` stays preserved so backdrop blur never loses native viewport capture (`glass-refinement.spec.ts`).
+  - `.nav-active-cue` uses `nav-cue-settle` (`150 ms` scale settle with the icon fully opaque) rather than `favorite-pop` (reserved for saves); `QiblaCompassDial` alignment halo and `HomeLocationRow` locating cue use semantic tokens; `AudioControlLock` adds smooth rounded `100 ms` hold progress updates; Glass `view-transition-name: none` stays preserved so backdrop blur never loses native viewport capture (`glass-refinement.spec.ts`).
 
 ## Audio review follow-up — 2026-12-03
 

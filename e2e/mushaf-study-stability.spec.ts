@@ -22,12 +22,15 @@ for (const layout of ["single", "spread"] as const) {
 
     await page.getByTestId("mushaf-study-trigger").click();
     await expect(page.getByTestId(layout === "single" ? "mushaf-study-sheet" : "mushaf-study")).toBeVisible();
-    await expect.poll(() => canvas.boundingBox()).toEqual(before);
+    // Study uses the approved 24px gutter in place of the 48px spread gutter.
+    // The fitted source size and vertical position remain fixed; the pair's
+    // right page moves inward by half the reclaimed gutter.
+    await expect
+      .poll(() => canvas.boundingBox())
+      .toEqual(layout === "spread" ? { ...before!, x: before!.x - 12 } : before);
     await page.screenshot({ path: info.outputPath("stable-single-tafsir.png") });
     if (layout === "single") {
-      await page.locator(".mushaf-study-close").focus();
-      await page.keyboard.press("Escape");
-      await page.keyboard.press("Escape");
+      await page.locator(".mushaf-study-close").click();
     } else await page.locator(".mushaf-study-close").click();
     await expect(page.getByTestId("mushaf-study-sheet")).toBeHidden();
     await expect.poll(() => canvas.boundingBox()).toEqual(before);
@@ -36,7 +39,7 @@ for (const layout of ["single", "spread"] as const) {
     const arrowPositions = [await next.boundingBox(), await previous.boundingBox()];
     const oldPage = await canvas.getAttribute("data-mushaf-page");
     await next.click();
-    await expect(canvas).not.toHaveAttribute("data-mushaf-page", oldPage!);
+    await expect.poll(() => canvas.getAttribute("data-mushaf-page")).not.toBe(oldPage!);
     await expect.poll(async () => [await next.boundingBox(), await previous.boundingBox()]).toEqual(arrowPositions);
   });
 }

@@ -31,11 +31,14 @@ for (const scenario of [
         const s = getComputedStyle(node);
         return { fill: s.backgroundColor, border: s.borderColor, width: s.borderWidth, radius: s.borderRadius };
       });
-    const verifyAction = async (button: Locator, iconOnly = false, variant = "pill") => {
+    const verifyAction = async (button: Locator, iconOnly = false, variant = "pill", size = "pill") => {
       await button.scrollIntoViewIfNeeded();
-      if (!iconOnly) {
+      if (variant === "inline") {
+        expect(await button.evaluate((node) => node.tagName)).toBe("BUTTON");
+        await expect(button).toHaveCSS("text-decoration-line", "underline");
+      } else if (!iconOnly) {
         await expect(button).toHaveAttribute("data-variant", variant);
-        await expect(button).toHaveAttribute("data-size", "pill");
+        await expect(button).toHaveAttribute("data-size", size);
       } else await expect(button).toHaveAttribute("aria-haspopup", "dialog");
       const geometry = await button.evaluate((node) => {
         const r = node.getBoundingClientRect();
@@ -49,7 +52,9 @@ for (const scenario of [
         };
       });
       expect(geometry.width).toBeGreaterThanOrEqual(44);
-      expect(geometry.height).toBeGreaterThanOrEqual(iconOnly || variant === "ghost" ? 44 : 54);
+      expect(geometry.height).toBeGreaterThanOrEqual(
+        iconOnly || variant === "ghost" || variant === "inline" || size === "sm" ? 44 : 54,
+      );
       expect(geometry.contained).toBe(true);
       expect(geometry.hit).toBe(true);
       expect(geometry.overflow).toBeLessThanOrEqual(1);
@@ -107,8 +112,9 @@ for (const scenario of [
       await page.locator("html").evaluate((node) => {
         node.style.fontSize = "200%";
       });
-    await verifyAction(edit, false, "ghost");
-    expect((await paint(edit)).fill).toBe("rgba(0, 0, 0, 0)");
+    await verifyAction(edit, false, "outline", "sm");
+    await expect(edit).toHaveCSS("border-top-style", "solid");
+    expect(parseFloat((await paint(edit)).width)).toBeGreaterThanOrEqual(1);
     await page.screenshot({ path: info.outputPath("quran-pill-edit.png") });
     await page.keyboard.press("Enter");
     await expect(page.getByRole("dialog")).toBeVisible();
@@ -125,9 +131,9 @@ for (const scenario of [
       await page.locator("html").evaluate((node) => {
         node.style.fontSize = "200%";
       });
-    await verifyAction(location);
+    await verifyAction(location, false, "inline");
     await page.mouse.move(0, 0);
-    expect((await paint(location)).fill).not.toBe("rgba(0, 0, 0, 0)");
+    expect((await paint(location)).fill).toBe("rgba(0, 0, 0, 0)");
     await page.screenshot({ path: info.outputPath("settings-pill-location.png") });
   });
 }

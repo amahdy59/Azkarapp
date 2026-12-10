@@ -577,4 +577,16 @@
   .mushaf-rail-progress {
     padding-block-start: 4px;
   }
+  /* Keep every native target in a short collapsed rail; reclaim surrounding
+     spacing before relying on the enlarged/expanded scroll recovery. */
+  .mushaf-reader-viewer[data-desktop-chrome="true"] > [data-mushaf-chrome="rail"][data-rail-collapsed="true"] {
+    padding-block: 8px;
+    gap: 2px;
+  }
+  .mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-presentation-controls {
+    margin-block-end: 14px;
+  }
+  .mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-group {
+    gap: 4px;
+  }
 }
