@@ -64,3 +64,12 @@ test("Pages keeps the exact-SHA gate and both browser smoke checks around public
   expect(pages).toContain('pnpm smoke:production "$PRODUCTION_URL" "$VERIFIED_SHA"');
   expect(pages).not.toContain("function fetchUrl");
 });
+
+test("hosted browser jobs install the pinned runtime for the current image", () => {
+  const primary = readFileSync(".github/workflows/deploy-cloudflare-pages.yml", "utf8");
+  for (const workflow of [action, pages, primary]) {
+    expect(workflow).not.toContain("path: ~/.cache/ms-playwright");
+    expect(workflow).toContain("pnpm exec playwright install");
+  }
+  for (const workflow of [pages, primary]) expect(workflow).toContain("playwright install --with-deps chromium");
+});

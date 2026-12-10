@@ -73,11 +73,6 @@ jobs:
           NODE
         env:
           VERIFIED_SHA: ${{ steps.candidate.outputs.sha }}
-      - name: Cache Playwright Chromium browser
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-browsers-v3-${{ runner.os }}-${{ env.ImageOS }}-chromium-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Verify primary artifact in a real browser
         run: |
           timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install --with-deps chromium
