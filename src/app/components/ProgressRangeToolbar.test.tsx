@@ -1,6 +1,6 @@
 import { chooseProgressOption } from "../../test/progressSelect";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProgressRangeToolbar } from "./ProgressRangeToolbar";
 function setup(period: "month" | "custom" = "month") {
   const props = {
@@ -21,7 +21,10 @@ async function edit() {
 }
 const date = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 describe("ProgressRangeToolbar", () => {
-  it("edits dates in the parent surface without another dialog and cancels without applying", async () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("edits dates in the parent surface without another dialog and cancels without applying", () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     const onCustom = vi.fn();
     render(
       <ProgressRangeToolbar
@@ -42,7 +45,8 @@ describe("ProgressRangeToolbar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cancel", exact: true }));
     expect(onCustom).not.toHaveBeenCalled();
     expect(screen.queryByLabelText("Start date")).not.toBeInTheDocument();
-    await waitFor(() => expect(screen.getByRole("button", { name: "Custom dates", exact: true })).toHaveFocus());
+    act(() => vi.advanceTimersToNextFrame());
+    expect(screen.getByRole("button", { name: "Custom dates", exact: true })).toHaveFocus();
   });
   it("shows one date-range dropdown without local calendar or navigation controls", () => {
     setup();

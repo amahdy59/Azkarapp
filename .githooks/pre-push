@@ -51,6 +51,8 @@ fi
 echo "Verifying that the release notes describe this release..."
 "$PNPM" run check:release-notes
 
+printf '%s\n' "$push_updates" | node scripts/run-affected-browser-tests.mjs --verify-main-push
+
 echo "Verifying the pinned Node and pnpm toolchain..."
 "$PNPM" run verify:toolchain
 
@@ -64,5 +66,6 @@ fi
 "$PNPM" test:e2e:fast
 printf '%s\n' "$push_updates" | node scripts/run-affected-browser-tests.mjs --pre-push
 "$PNPM" build:pages
+printf '%s\n' "$push_updates" | node scripts/run-affected-browser-tests.mjs --verify-main-push
 
 echo "All pre-push release gates passed."

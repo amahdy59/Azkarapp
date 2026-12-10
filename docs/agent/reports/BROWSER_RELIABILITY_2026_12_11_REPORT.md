@@ -11,16 +11,21 @@ Improve browser-test repeatability and feedback time using the last verified Lin
 - Shards use timings recovered from the merged reports and inventory of [Quality 48655573008](https://github.com/amahdy59/Azkarapp/actions/runs/48655573008), commit `4f94624e4627d89ce59357c3ffd67dd1004725b0`.
 - The affected-test command reuses feature ownership, includes changed specs directly, and selects representative smoke for shared files. Pre-push runs it after core smoke for updates to remote `main` from the checked-out commit. CI failure summaries include a file and line when the report supplies them, with retries disabled in the suggested replay.
 
+- Progress custom dates and Mushaf reading-plan unit cases drive the animation frame explicitly before asserting restored keyboard focus.
+- Main pushes verify the checkout identity and cleanliness before and after the local gates. Each push to `main` starts Quality, including changes to repository fixtures kept under `docs/`.
+
 ## Files changed
 
 - Browser cases in `e2e/card-hover-feedback.spec.ts`, `e2e/home-prayer-overview.spec.ts` and `e2e/wird-remaining-source.spec.ts`.
+- Focus timing coverage in `src/app/components/ProgressRangeToolbar.test.tsx` and `src/app/components/MushafReadingPlanPanel.test.tsx`.
 - Scheduling data and failure summaries in `scripts/browser-timing-baseline.json` and `scripts/report-browser-timings.mjs`.
 - Local command in `scripts/run-affected-browser-tests.mjs`, `package.json` and `.githooks/pre-push`.
-- Regression tests in `scripts/run-affected-browser-tests.test.mjs` and `scripts/report-browser-timings.test.mjs`.
+- Regression tests in `scripts/run-affected-browser-tests.test.mjs`, `scripts/report-browser-timings.test.mjs` and `scripts/quality-pipeline.test.mjs`.
+- Quality trigger in `.github/workflows/quality.yml`.
 
 ## Components added or modified
 
-The changes are in browser tests and their tooling. Application components and release artifacts are built through the existing paths.
+The changes are in application tests, browser tests and their tooling. Application components and release artifacts are built through the existing paths.
 
 ## User-visible changes
 
@@ -39,7 +44,7 @@ Unit tests cover changed and removed specs, shared paths, ignored files, main-pu
 | Command or check                                                                | Result                                                            |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `pnpm install --frozen-lockfile`                                                | Pinned graph installed.                                           |
-| Focused Vitest across selection, fixture, timing, inventory and workflow checks | Seven files and 40 tests passed.                                  |
+| Focused Vitest across selection, fixture, timing, inventory and workflow checks | Seven files and 43 tests passed.                                  |
 | Focused ESLint and Prettier                                                     | Passed.                                                           |
 | `pnpm test:e2e:affected --base origin/main --list`                              | Selected 98 desktop Chromium cases in seven files.                |
 | `pnpm test:e2e:inventory` and comparison with the original full report          | Same 7,674 identities, each assigned to one of 16 shards.         |
@@ -61,7 +66,7 @@ With the successful run's data applied to both assignments, WebKit shard test ti
 
 ## Known limitations or remaining risks
 
-The affected-path map is a development aid. Cross-domain changes still require judgment about local scope and the complete CI matrix. Browser replicas and automation cannot establish physical-device behavior.
+Quality now also runs for prose-only pushes to main. This makes triggering independent of file paths, including for mixed content and documentation pushes. The affected-path map is a development aid. Cross-domain changes still require judgment about local scope and the complete CI matrix. Browser replicas and automation cannot establish physical-device behavior.
 
 ## Out-of-scope findings
 

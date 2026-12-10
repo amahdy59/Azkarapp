@@ -15,6 +15,9 @@ const SOURCE_OWNERS = [
   [/^src\/app\/share\//, ["sharing"]],
   [/^src\/app\/downloads\//, ["offline"]],
   [/^e2e\/fixtures\/reminderCatalogue\.ts$/, ["home"]],
+  [/^docs\/external-sources\//, ["learning"]],
+  [/^docs\/audio\//, ["audio"]],
+  [/^docs\/NOTIFICATION_/, ["reminders"]],
 ];
 
 const SHARED_SPECS = [
@@ -67,15 +70,22 @@ export function affectedBrowserSelection(files, specExists = existsSync) {
   return { filters: [...filters], features: [...features].sort(), shared: [...shared].sort() };
 }
 
-export function mainPushRange(updates, head) {
+export function mainPushRange(updates) {
   for (const line of updates.trim().split("\n")) {
     const [, localSha, remoteRef, remoteSha] = line.trim().split(/\s+/);
     if (remoteRef !== "refs/heads/main" || /^0+$/.test(localSha)) continue;
-    if (localSha === head && /^[a-f0-9]{40}$/.test(remoteSha) && !/^0+$/.test(remoteSha))
-      return { base: remoteSha, tip: localSha };
-    return null;
+    return { base: /^0+$/.test(remoteSha) ? null : remoteSha, tip: localSha };
   }
   return null;
+}
+
+export function verifyMainPushCheckout(tip, head, status) {
+  if (tip !== head)
+    throw new Error(`Check out commit ${tip} before pushing it to main. Use an isolated worktree if needed.`);
+  if (status)
+    throw new Error(
+      "A push to main requires a clean checkout. Commit the reviewed changes or use a clean release worktree.",
+    );
 }
 
 function git(args) {
@@ -83,15 +93,23 @@ function git(args) {
 }
 
 function run(args) {
-  const push = args[0] === "--pre-push";
+  const verifyOnly = args[0] === "--verify-main-push";
+  const push = args[0] === "--pre-push" || verifyOnly;
   const explicitBase = args[0] === "--base";
   if (explicitBase && (!args[1] || args[1].startsWith("-"))) throw new Error("--base requires a Git revision.");
   const extraArgs = args.slice(push ? 1 : explicitBase ? 2 : 0);
   const range = push
-    ? mainPushRange(readFileSync(0, "utf8"), git(["rev-parse", "HEAD"]).trim())
+    ? mainPushRange(readFileSync(0, "utf8"))
     : { base: git(["rev-parse", "--verify", `${explicitBase ? args[1] : "origin/main"}^{commit}`]).trim() };
-  if (!range) {
-    console.log("No comparable checked-out main update. Core smoke and CI use their existing gates.");
+  if (!range) return 0;
+  if (push) {
+    const head = git(["rev-parse", "HEAD"]).trim();
+    const status = git(["--no-optional-locks", "status", "--porcelain=v1", "-z", "--untracked-files=normal"]);
+    verifyMainPushCheckout(range.tip, head, status);
+  }
+  if (verifyOnly) return 0;
+  if (!range.base) {
+    console.log("Initial push to main has no previous commit for affected selection. Core smoke and CI still run.");
     return 0;
   }
   const changed = git([
@@ -110,8 +128,11 @@ function run(args) {
     return 0;
   }
   if (selection.features.length) console.log(`Affected browser features: ${selection.features.join(", ")}.`);
-  if (selection.shared.length)
-    console.log(`Shared-input smoke selected for: ${selection.shared.join(", ")}. Check affected engines explicitly.`);
+  if (selection.shared.length) {
+    const visible = selection.shared.slice(0, 5).join(", ");
+    const rest = selection.shared.length > 5 ? ` and ${selection.shared.length - 5} more` : "";
+    console.log(`Shared-input smoke selected for: ${visible}${rest}. Check affected engines explicitly.`);
+  }
   const cli = fileURLToPath(new URL("./run-browser-tests.mjs", import.meta.url));
   const project = extraArgs.some((arg) => arg === "--project" || arg.startsWith("--project="))
     ? []

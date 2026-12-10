@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MushafReadingPlanPanel } from "./MushafReadingPlanPanel";
 import { getProgressDayKey } from "../progress";
 import type { ComponentProps } from "react";
@@ -29,6 +29,8 @@ function setup(overrides: Partial<ComponentProps<typeof MushafReadingPlanPanel>>
 }
 
 describe("MushafReadingPlanPanel", () => {
+  afterEach(() => vi.useRealTimers());
+
   it("opens with accurate progress and hides the draft until explicitly edited", () => {
     const props = setup();
     const today = screen.getByRole("progressbar", { name: "Today", exact: true });
@@ -99,13 +101,15 @@ describe("MushafReadingPlanPanel", () => {
     expect(screen.queryByText("Today's goal is complete")).not.toBeInTheDocument();
   });
 
-  it("cancels draft changes without saving and restores focus to Edit", async () => {
+  it("cancels draft changes without saving and restores focus to Edit", () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     const props = setup();
     fireEvent.click(screen.getByRole("button", { name: "Edit plan" }));
     fireEvent.click(screen.getByRole("radio", { name: "Read freely", exact: true }));
     expect(props.onPlanChange).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Cancel", exact: true }));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Edit plan" })).toHaveFocus());
+    act(() => vi.advanceTimersToNextFrame());
+    expect(screen.getByRole("button", { name: "Edit plan" })).toHaveFocus();
     expect(props.onPlanChange).not.toHaveBeenCalled();
     expect(props.onClose).not.toHaveBeenCalled();
   });
@@ -121,7 +125,8 @@ describe("MushafReadingPlanPanel", () => {
     expect(props.onClose).not.toHaveBeenCalled();
   });
 
-  it("records only a valid unrecorded page and exposes undo for today's event", async () => {
+  it("records only a valid unrecorded page and exposes undo for today's event", () => {
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     const todayKey = getProgressDayKey(new Date(), 4);
     const props = setup({ lastReadingEvent: { dayKey: todayKey, pages: [40, 41] } });
     fireEvent.click(screen.getByText("Add a page read today"));
@@ -136,6 +141,7 @@ describe("MushafReadingPlanPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /Undo pages/ }));
     expect(props.onUndo).toHaveBeenCalledOnce();
     expect(screen.getByRole("status")).toHaveTextContent("The last reading entry was undone");
-    await waitFor(() => expect(screen.getByRole("button", { name: "Return to reading" })).toHaveFocus());
+    act(() => vi.advanceTimersToNextFrame());
+    expect(screen.getByRole("button", { name: "Return to reading" })).toHaveFocus();
   });
 });

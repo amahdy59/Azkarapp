@@ -6,6 +6,12 @@ const quality = readFileSync(".github/workflows/quality.yml", "utf8");
 const pages = readFileSync(".github/workflows/deploy-pages.yml", "utf8");
 const action = readFileSync(".github/actions/setup-and-test/action.yml", "utf8");
 
+test("every main push triggers Quality including changes to source fixtures under docs", () => {
+  const trigger = quality.slice(0, quality.indexOf("permissions:"));
+  expect(trigger).toMatch(/push:\s+branches:\s+- "main"/);
+  expect(trigger).not.toMatch(/\bpaths(?:-ignore)?:/);
+});
+
 test("browser execution starts independently but the release requires every gate and exact inventory", () => {
   expect(quality).toContain("needs: prepare-browser");
   expect(quality).toContain("prepare-browser:\n");

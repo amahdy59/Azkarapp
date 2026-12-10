@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { affectedBrowserSelection, mainPushRange } from "./run-affected-browser-tests.mjs";
+import { affectedBrowserSelection, mainPushRange, verifyMainPushCheckout } from "./run-affected-browser-tests.mjs";
 
 const selects = (selection, file) => selection.filters.some((filter) => new RegExp(filter).test(file));
 
@@ -43,13 +43,31 @@ test("tooling, documentation and unit-only edits do not select browser suites", 
   ).toEqual([]);
 });
 
-test("pre-push selects only the checked-out update to the remote main ref", () => {
+test("source and audio fixtures under docs select their feature browser checks", () => {
+  const selection = affectedBrowserSelection([
+    "docs/external-sources/book-source-corrections.json",
+    "docs/audio/timing-assets/new.bin",
+    "docs/NOTIFICATION_HADITH_REVIEW_V2_2026_11_05.md",
+  ]);
+  expect(selection.features).toEqual(["audio", "learning", "reminders"]);
+  expect(selects(selection, "e2e/wird-remaining-source.spec.ts")).toBe(true);
+  expect(selects(selection, "e2e/audio-track-sync.spec.ts")).toBe(true);
+  expect(selects(selection, "e2e/reminder-reliability.spec.ts")).toBe(true);
+});
+
+test("pre-push selects only the update to the remote main ref", () => {
   const base = "a".repeat(40);
   const tip = "b".repeat(40);
   const empty = "0".repeat(40);
   const refs = `refs/tags/v1 ${tip} refs/tags/v1 ${empty}\nrefs/heads/codex/change ${tip} refs/heads/main ${base}\n`;
-  expect(mainPushRange(refs, tip)).toEqual({ base, tip });
-  expect(mainPushRange(refs, base)).toBeNull();
-  expect(mainPushRange(`(delete) ${empty} refs/heads/main ${base}\n`, tip)).toBeNull();
-  expect(mainPushRange(`refs/heads/main ${tip} refs/heads/main ${empty}\n`, tip)).toBeNull();
+  expect(mainPushRange(refs)).toEqual({ base, tip });
+  expect(mainPushRange(`(delete) ${empty} refs/heads/main ${base}\n`)).toBeNull();
+  expect(mainPushRange(`refs/heads/main ${tip} refs/heads/main ${empty}\n`)).toEqual({ base: null, tip });
+});
+
+test("main verification fails with an unrelated checkout or pending edits", () => {
+  expect(() => verifyMainPushCheckout("candidate", "candidate", "")).not.toThrow();
+  expect(() => verifyMainPushCheckout("candidate", "other", "")).toThrow("Check out commit candidate");
+  expect(() => verifyMainPushCheckout("candidate", "candidate", " M src/app/App.tsx\0")).toThrow("clean checkout");
+  expect(() => verifyMainPushCheckout("candidate", "candidate", "?? src/new-content/\0")).toThrow("clean checkout");
 });
