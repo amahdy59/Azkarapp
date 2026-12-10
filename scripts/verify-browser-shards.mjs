@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BROWSER_PARTITIONS } from "./browser-partitions.mjs";
 import { scheduleBrowserTests } from "./schedule-browser-tests.mjs";
+import { verifyEngineSmoke } from "./browser-smoke-specs.mjs";
 
 export function browserInventory(report) {
   if (!Array.isArray(report.suites)) throw new Error("Expected Playwright inventory JSON.");
@@ -86,6 +87,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       await mkdir("output/browser-schedule", { recursive: true });
       const fullFilename = path.resolve(directory, "0.json");
       await collectList(cli, ["test", "--list", "--reporter=json"], fullFilename, "0");
+      console.log(
+        "Required browser projects and engine risk inventory:",
+        verifyEngineSmoke(JSON.parse(await readFile(fullFilename, "utf8"))),
+      );
       const baseline = JSON.parse(await readFile("scripts/browser-timing-baseline.json", "utf8"));
       const schedule = scheduleBrowserTests(JSON.parse(await readFile(fullFilename, "utf8")), baseline);
       await Promise.all(
