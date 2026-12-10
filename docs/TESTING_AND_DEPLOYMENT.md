@@ -8,19 +8,19 @@ Quality browser preparation and execution and both GitHub Pages smoke jobs use U
 
 GitHub can confirm an artifact upload before its run listing includes the artifact. Browser preparation waits for the current run to list the returned artifact ID with its upload digest. Preparation and all shards download that same ID and require digest verification. The existing fixture receipt still verifies the commit, toolchain, build environment and each file.
 
-## Current optimized pipeline — 2026-12-05
+## Current pipeline
 
 The owner authorizes the [testing optimization phase](agent/phases/TEST_PIPELINE_OPTIMIZATION_2026_12_05.md), preserving all coverage thresholds, assertions, engine/device projects, bundle ceilings, content checks and local pre-push hooks while keeping publication held locally until explicit confirmation. [Measured results and limitations](agent/reports/TEST_PIPELINE_OPTIMIZATION_2026_12_05_REPORT.md) distinguish local verification from exact-commit CI and publication.
 
 - Non-browser checks, Android and browser preparation start independently. `prepare-browser` collects the complete Playwright inventory with bounded parallel shard verification (`scripts/verify-browser-shards.mjs`), proves a disjoint union of sixteen whole-project/spec partitions and builds one immutable browser fixture (`scripts/prepare-browser-build.mjs`). Every shard validates its commit SHA, Node version, hashed build environment and every output file hash before previewing (`scripts/browser-build.mjs`). Local runs continue building isolated source snapshots and never reuse the CI artifact.
-- Scheduling uses complete successful Linux CI measurements from Quality `47541915819` (6,674 identities, plus per-split mappings), expanding with split rail/motion/theme cases to 6,771 identities. Sixteen balanced shards — `responsive` (`mobile-chromium,tablet-chromium`), three `chromium`, five `firefox`, and seven `webkit` — preserve all five projects, three CI workers, existing retries and deadlines.
+- Scheduling uses complete Linux CI measurements from Quality [48655573008](https://github.com/amahdy59/Azkarapp/actions/runs/48655573008), with 7,674 identities. The sixteen shards include one responsive shard, three Chromium shards, five Firefox shards and seven WebKit shards. Scheduling weights include the time spent on every attempt. Compare actual job elapsed time and runner minutes after each verified refresh.
 - `scripts/clean-stale-artifacts.mjs` removes owned ephemeral `output/check-build-*`, `coverage/check-*`, and `output/browser-build-*` directories on exit and prunes orphaned ephemeral directories older than two hours without touching reports, traces, failure evidence, or `ci-*` downloads.
 - `pnpm test:e2e:feature` now owns all non-ignored specs in `e2e/` (enforced by unit regression), while remaining a development aid rather than a substitute for full CI.
 - Each GitHub-hosted browser runner installs the pinned Playwright binaries for its own OS. Browser download and PulseAudio setup retain their 10-minute and 5-minute bounds. The pnpm dependency cache and the verified shared application fixture are independent of browser installation.
 - Every shard and `Quality / verify` publish an Actions summary (`pnpm test:timings`) with first-attempt pass rate, retry cost, failures and reproduction commands. `browser-blob-*` uploads uncompressed first-failure and retry traces; `browser-failure-evidence-*` retains failure screenshots and error context without uploading passing captures.
 - `node scripts/verify-production-http.mjs <base-url> <40-character-SHA> [--live-update]` requires HTTP 200, expected MIME types, exact non-review SHA, app root, PWA manifest/start URL, `release-notes.json` validity, optional Android `live-updates/manifest.json` parity, JavaScript, CSS, service worker and deployed base. `scripts/production-browser-smoke.mjs` awaits active service-worker readiness through async polling (`expect.poll`) before reload and offline Reader/Settings verification.
 
-To refresh weights after a successful full run with a different partition count, download its merged JSON and original full inventory, then run:
+To refresh weights after any successful full run with a merged report, download its merged JSON and original full inventory, then run:
 
 ```powershell
 node scripts/update-browser-timing-baseline.mjs --merged <SHA> <Quality-run-id> <full-inventory.json> <merged-results.json>
@@ -39,7 +39,7 @@ The owner authorizes implementing the review recommendations while publication s
 
 Receipts bind exact inputs and expire. Ongoing visual edits invalidate earlier results: run final hooks against the finished integrated snapshot when publication resumes. Never treat a concurrent/interrupted run or a mocked service as a complete release pass.
 
-## Current publication state — 2026-12-04
+## Historical publication hold — 2026-12-04
 
 The owner is still implementing changes and has deferred publication. Continue local development and review; do not commit, push, rerun release workflows or deploy this pending batch until the owner resumes publication. The earlier book commits `466f71df` and `9e91d14a` were already pushed before this instruction. Quality run [47338065683](https://github.com/amahdy59/Azkarapp/actions/runs/47338065683) was cancelled at the owner's hold; the resulting Pages workflow was skipped. Those commits must not be described as successfully deployed.
 
@@ -47,14 +47,14 @@ This guide separates the existing release contract from proposed improvements. T
 
 ## Existing checks to preserve
 
-| Stage            | Existing contract                                                                                                                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Development      | Relevant Vitest files and explicit browser specs against a fresh production-like preview; targeted engine/layout/offline checks as appropriate.                                                    |
-| Pre-push         | Release-note freshness/archive, pinned toolchain, frozen installation, `pnpm check`, `pnpm test:e2e:fast`, `pnpm build:pages`. The hook owns these checks.                                         |
-| Quality CI       | Fresh complete non-browser checks and coverage, live hosted-audio verification, complete browser inventory and all nine shards, Pages build, production dependency audit and Android verification. |
-| Aggregate        | `Quality / verify` requires every dependency and every expected test identity; a missing/cancelled shard is not success.                                                                           |
-| Publication      | Exact-current-main SHA must have successful Quality before Pages build/deploy; production metadata, HTTP, manifest, assets and base-path checks follow.                                            |
-| Human acceptance | Relevant physical devices, keyboard/screen reader, ritual/source/language and print acceptance remain distinct from automated results.                                                             |
+| Stage            | Existing contract                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Development      | Relevant Vitest files and explicit browser specs against a fresh production-like preview; targeted engine/layout/offline checks as appropriate.                                                       |
+| Pre-push         | Release-note freshness/archive, pinned toolchain, frozen installation, `pnpm check`, `pnpm test:e2e:fast`, affected Chromium suites for a comparable update to remote `main`, and `pnpm build:pages`. |
+| Quality CI       | Fresh complete non-browser checks and coverage, live hosted-audio verification, complete browser inventory and all sixteen shards, Pages build, production dependency audit and Android verification. |
+| Aggregate        | `Quality / verify` requires every dependency and every expected test identity; a missing/cancelled shard is not success.                                                                              |
+| Publication      | Exact-current-main SHA must have successful Quality before Pages build/deploy; production metadata, HTTP, manifest, assets and base-path checks follow.                                               |
+| Human acceptance | Relevant physical devices, keyboard/screen reader, ritual/source/language and print acceptance remain distinct from automated results.                                                                |
 
 Use the repository's Node 24.x and exact pnpm 11.19.0 pins. A quality receipt is reusable for at most 24 hours only when every bound input, installed graph, environment and toolchain matches. Never hand-edit receipts or bypass hooks. Keep all coverage thresholds, bundle ceilings, source/Unicode assertions and offline-state boundaries.
 
@@ -65,13 +65,14 @@ Finish the coherent code/test/doc slice before its final quality pass. While oth
 ```powershell
 pnpm test:run <affected-test-file>
 pnpm test:e2e:feature audio --list --project=desktop-chromium
+pnpm test:e2e:affected --base origin/main --list
 pnpm test:e2e <affected-spec> --project=desktop-chromium
 pnpm test:timings output/<separate-results>.json
 ```
 
 Give independent browser sessions different `E2E_PORT` and `E2E_REPORT_PATH` values. Prefer one heavy local run at a time. Default preview creation already isolates build directories and refuses silent server reuse. When using `E2E_BASE_URL`, record which fixed build it serves; that override does not rebuild source.
 
-Focused commands are development aids. **The current `learning` selection is incomplete for books and worship.** Until it is repaired, explicitly include the affected `book-*`, `books-*`, `umrah-*`, `wird-*`, `worship-*`, `reader-artwork*` and `overlay-book-options` specs. New Tafsir/Tajweed tests also need explicit feature ownership. Full CI remains authoritative; focused selection never replaces its inventory proof.
+Affected testing includes the changed runnable specs and the feature suites mapped to changed source paths. Shared runtime and test-helper changes trigger representative navigation, accessibility, offline and reliability cases. The local command defaults to the `origin/main` comparison and includes staged, unstaged and untracked files. Pre-push uses the old and new SHAs Git supplies for the checked-out update to remote `main`. Both default to desktop Chromium. Use `--list` to inspect the selection and `--project` to replay in another engine. Use the owning feature suite for additional behavior or engine risks the change selection misses. Add new assertions to their feature-owned suites and maintain the feature mapping when adding a new spec or source area. Full CI verifies all five projects and the complete inventory.
 
 Use semantic locators and web-first assertions for real readiness. Await bundled fonts before comparing text/scroll geometry; await actual saved/verified state before reload or disconnect. Seed completion through its token-bound tab/session contract. Distinguish an iPhone's system-volume behavior from an ordinary desktop merely resized to the same width. Keep real storage/service-worker recovery cases separate from mocked-controller tests and live-host availability checks. [Playwright best practices](https://playwright.dev/docs/best-practices), [emulation](https://playwright.dev/docs/emulation).
 
@@ -83,7 +84,7 @@ Routine tests write captures to `testInfo.outputPath(...)`. Deliberately selecte
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | P0       | Add a maintained browser-test TypeScript configuration, explicit Node typings and a test-code check to the existing gate. Current `tsconfig.json` excludes E2E; Playwright transpilation does not type-check. | Undefined test identifiers fail before browsers launch. Fix existing test/helper diagnostics without suppressions or exclusions; include browser callbacks and fixtures.                                |
 | P0       | Repair feature ownership for books/worship and new optional Quran resources.                                                                                                                                  | Regression tests compare each owned real spec with the selected patterns; `--list` proves non-empty selection and exact intended identities. No full-CI tests are removed.                              |
-| P1       | Refresh Linux timing weights after a complete successful exact-commit run; split independent long journeys where traces justify it.                                                                           | All nine reports, retries and provenance retained; `pnpm test:e2e:inventory` proves a disjoint complete union. Preserve serial/shared setup groups. Compare elapsed time and runner minutes separately. |
+| P1       | Refresh Linux timing weights after a complete successful exact-commit run; split independent long journeys where traces justify it.                                                                           | Complete reports, retries and provenance retained; `pnpm test:e2e:inventory` proves a disjoint complete union. Preserve serial/shared setup groups. Compare elapsed time and runner minutes separately. |
 | P1       | Benchmark tracing, report duplication, browser setup and worker count.                                                                                                                                        | Same input and complete identity set; compare 1/2/3 workers on representative CI hardware, setup time, peak memory, test duration and artifact bytes. Preserve original failure diagnostics.            |
 | P1       | Make retries visible in a concise per-shard/aggregate summary and maintain named flake ownership.                                                                                                             | First-attempt pass rate, failed/flaky/skipped counts, every attempt duration, input SHA, links to traces and explicit follow-up. A passing retry does not close a defect.                               |
 | P2       | Profile Vitest projects before changing pools/isolation; introduce measured performance budgets for the test harness.                                                                                         | Per-project import/setup/environment/test costs and repeat runs; identical assertions and coverage. Retain the current isolated mock/cache-sensitive suites.                                            |

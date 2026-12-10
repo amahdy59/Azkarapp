@@ -1,0 +1,72 @@
+# Phase Report — Browser reliability and local test selection
+
+## Objective
+
+Improve browser-test repeatability and feedback time using the last verified Linux run. The [approved modernization brief](../phases/TEST_SUITE_MODERNIZATION_2026_12_10.md) governs this slice.
+
+## Scope completed
+
+- Home hover and prayer disclosure wait for the fixture-backed reminder before measuring the surrounding layout. Hover captures use each test's output directory.
+- The continuous Wird source check waits for the requested page to become the active content before comparing the reviewed paragraphs.
+- Shards use timings recovered from the merged reports and inventory of [Quality 48655573008](https://github.com/amahdy59/Azkarapp/actions/runs/48655573008), commit `4f94624e4627d89ce59357c3ffd67dd1004725b0`.
+- The affected-test command reuses feature ownership, includes changed specs directly, and selects representative smoke for shared files. Pre-push runs it after core smoke for updates to remote `main` from the checked-out commit. CI failure summaries include a file and line when the report supplies them, with retries disabled in the suggested replay.
+
+## Files changed
+
+- Browser cases in `e2e/card-hover-feedback.spec.ts`, `e2e/home-prayer-overview.spec.ts` and `e2e/wird-remaining-source.spec.ts`.
+- Scheduling data and failure summaries in `scripts/browser-timing-baseline.json` and `scripts/report-browser-timings.mjs`.
+- Local command in `scripts/run-affected-browser-tests.mjs`, `package.json` and `.githooks/pre-push`.
+- Regression tests in `scripts/run-affected-browser-tests.test.mjs` and `scripts/report-browser-timings.test.mjs`.
+
+## Components added or modified
+
+The changes are in browser tests and their tooling. Application components and release artifacts are built through the existing paths.
+
+## User-visible changes
+
+Developer feedback includes affected local checks and more precise replay commands. The release has no new reader-facing behavior to announce.
+
+## Accessibility work
+
+The browser checks continue to assert keyboard focus, reduced-motion feedback, reflow and axe results. Shared-input selection includes the core accessibility spec.
+
+## Tests added or updated
+
+Unit tests cover changed and removed specs, shared paths, ignored files, main-push selection and single-line replay formatting. Browser changes preserve the geometry and reviewed-text assertions. The inventory comparison verifies identities across all five projects.
+
+## Commands run
+
+| Command or check                                                                | Result                                                            |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `pnpm install --frozen-lockfile`                                                | Pinned graph installed.                                           |
+| Focused Vitest across selection, fixture, timing, inventory and workflow checks | Seven files and 40 tests passed.                                  |
+| Focused ESLint and Prettier                                                     | Passed.                                                           |
+| `pnpm test:e2e:affected --base origin/main --list`                              | Selected 98 desktop Chromium cases in seven files.                |
+| `pnpm test:e2e:inventory` and comparison with the original full report          | Same 7,674 identities, each assigned to one of 16 shards.         |
+| `pnpm run check:release-notes`                                                  | Existing reader-facing notes and archive passed the normal check. |
+
+## Visual/manual evidence
+
+The hover cases capture their finished state under Playwright's isolated test output. GitHub stores prior production smoke evidence with [the Cloudflare workflow](https://github.com/amahdy59/Azkarapp/actions/runs/48664572363).
+
+## Documentation updated
+
+The testing guide describes local affected testing and timing refreshes. The repository instructions describe spec ownership and the additive pre-push check.
+
+## Decisions recorded
+
+The previous run passed 7,656 of 7,670 executed cases on their first attempt. Four supplied identities were skipped by their existing configuration. Fourteen cases needed a retry, one needed two retries, and 118 passing attempts exceeded 45 seconds. Keep the existing retries and timeouts while investigating the remaining cases. Tests and release gate requirements remain in the full inventory.
+
+With the successful run's data applied to both assignments, WebKit shard test time spans about 79–128 summed worker minutes on the former schedule and about 100 on every shard on the refreshed schedule. This is a comparison of recorded work, and the next Linux run will measure wall time for the new assignment.
+
+## Known limitations or remaining risks
+
+The affected-path map is a development aid. Cross-domain changes still require judgment about local scope and the complete CI matrix. Browser replicas and automation cannot establish physical-device behavior.
+
+## Out-of-scope findings
+
+Earlier retry traces also show independent Firefox offline-edition, Settings, counter and share flows, plus WebKit motion, audio and Mushaf failures and one Chromium immersive-reader focus failure. They need individual diagnosis.
+
+## Recommended next step
+
+Use the next successful Linux run to measure wall time and first-attempt reliability. Reproduce the remaining retries with retained traces before shortening timeouts, tightening retry policy or consolidating coverage.
