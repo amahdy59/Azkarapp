@@ -46,8 +46,12 @@ jobs:
     # Publication still requires every independent gate in verify.
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     outputs:
       browser_matrix: ${{ steps.partitions.outputs.matrix }}
+      browser_build_id: ${{ steps.upload-browser-build.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -78,6 +82,7 @@ jobs:
           VITE_AUDIO_BASE_URL: ${{ vars.VITE_AUDIO_BASE_URL }}
           VITE_TAJWEED_PAGES_ENABLED: ${{ vars.VITE_TAJWEED_PAGES_ENABLED }}
       - name: Preserve exact-commit browser build
+        id: upload-browser-build
         uses: actions/upload-artifact@v7
         with:
           name: browser-build
@@ -85,10 +90,34 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 2
+      - name: Wait for the exact uploaded browser build to become visible
+        timeout-minutes: 2
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROWSER_BUILD_ID: ${{ steps.upload-browser-build.outputs.artifact-id }}
+          BROWSER_BUILD_DIGEST: ${{ steps.upload-browser-build.outputs.artifact-digest }}
+        run: |
+          [[ "$BROWSER_BUILD_ID" =~ ^[1-9][0-9]*$ && "$BROWSER_BUILD_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          # download-artifact discovers artifact IDs through this run's listing.
+          for attempt in {1..12}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" |
+              jq -e --argjson id "$BROWSER_BUILD_ID" --arg digest "sha256:$BROWSER_BUILD_DIGEST" \
+                'any(.artifacts[]; .id == $id and .name == "browser-build" and .digest == $digest and .expired == false)' \
+                > /dev/null; then
+              echo "Browser build artifact $BROWSER_BUILD_ID is visible with the expected digest."
+              exit 0
+            fi
+            if (( attempt < 12 )); then sleep 5; fi
+          done
+          echo "::error::Browser build artifact $BROWSER_BUILD_ID with the expected digest is unavailable in run $GITHUB_RUN_ID"
+          exit 1
       - name: Download uploaded browser build for verification
         uses: actions/download-artifact@v8
         with:
-          name: browser-build
+          artifact-ids: ${{ steps.upload-browser-build.outputs.artifact-id }}
+          github-token: ${{ github.token }}
+          digest-mismatch: error
           path: output/browser-upload-check
       - name: Verify uploaded browser build before scheduling shards
         run: node scripts/verify-browser-upload.mjs output/browser-upload-check
@@ -99,6 +128,9 @@ jobs:
   browser:
     needs: prepare-browser
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     # Ubuntu's mirror took 52 minutes to install the WebKit runtime in run 42193494627.
     timeout-minutes: 105
     strategy:
@@ -115,7 +147,9 @@ jobs:
       - name: Download exact-commit browser build
         uses: actions/download-artifact@v8
         with:
-          name: browser-build
+          artifact-ids: ${{ needs.prepare-browser.outputs.browser_build_id }}
+          github-token: ${{ github.token }}
+          digest-mismatch: error
           path: output/browser-build
       - name: Setup and test complete browser shard
         uses: ./.github/actions/setup-and-test

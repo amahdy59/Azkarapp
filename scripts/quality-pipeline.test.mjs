@@ -28,6 +28,13 @@ test("shards use a verified shared build and preserve original failure traces wi
   expect(quality).toContain("run: node scripts/prepare-browser-build.mjs");
   expect(quality).toContain("run: node scripts/verify-browser-upload.mjs output/browser-upload-check");
   expect(quality).toMatch(/name: browser-build\s+path: output\/browser-build\/\s+include-hidden-files: true/);
+  expect(quality).toContain("browser_build_id: ${{ steps.upload-browser-build.outputs.artifact-id }}");
+  expect(quality).toContain("artifact-ids: ${{ steps.upload-browser-build.outputs.artifact-id }}");
+  expect(quality).toContain("artifact-ids: ${{ needs.prepare-browser.outputs.browser_build_id }}");
+  expect(quality).toContain('gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100"');
+  expect(quality).toContain("BROWSER_BUILD_DIGEST: ${{ steps.upload-browser-build.outputs.artifact-digest }}");
+  expect(quality).toContain('.id == $id and .name == "browser-build" and .digest == $digest and .expired == false');
+  expect(quality.match(/digest-mismatch: error/g)).toHaveLength(2);
   expect(quality).toContain("E2E_PREBUILT_DIR: output/browser-build");
   expect(quality).toContain("test-results/**/error-context.md");
   expect(quality).toContain("test-results/**/test-failed-*.png");

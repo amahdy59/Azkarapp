@@ -1,5 +1,9 @@
 # Testing and deployment guide
 
+## Browser fixture upload and retrieval
+
+GitHub can confirm an artifact upload before its run listing includes the artifact. Browser preparation waits for the current run to list the returned artifact ID with its upload digest. Preparation and all shards download that same ID and require digest verification. The existing fixture receipt still verifies the commit, toolchain, build environment and each file.
+
 ## Current optimized pipeline — 2026-12-05
 
 The owner authorizes the [testing optimization phase](agent/phases/TEST_PIPELINE_OPTIMIZATION_2026_12_05.md), preserving all coverage thresholds, assertions, engine/device projects, bundle ceilings, content checks and local pre-push hooks while keeping publication held locally until explicit confirmation. [Measured results and limitations](agent/reports/TEST_PIPELINE_OPTIMIZATION_2026_12_05_REPORT.md) distinguish local verification from exact-commit CI and publication.
