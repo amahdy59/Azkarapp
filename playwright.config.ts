@@ -1,6 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
 import { browserTestPort } from "./scripts/browser-test-port.mjs";
-import { ENGINE_SMOKE_SPECS } from "./scripts/browser-smoke-specs.mjs";
 
 /**
  * Specs whose assertions depend on the device the project supplies — adaptive
@@ -74,13 +73,11 @@ export default defineConfig({
     },
     {
       name: "desktop-firefox-smoke",
-      testMatch: ENGINE_SMOKE_SPECS,
       grep: /@cross-browser/,
       use: { ...devices["Desktop Firefox"] },
     },
     {
       name: "mobile-webkit-smoke",
-      testMatch: ENGINE_SMOKE_SPECS,
       // Concurrent WebKit rendering/axe sweeps contend heavily on Windows.
       // Keep the full engine coverage while bounding this project separately.
       workers: process.platform === "win32" ? 1 : undefined,

@@ -6,9 +6,8 @@ test.use({ isMobile: false, hasTouch: false, deviceScaleFactor: 1 });
 
 async function expectOrdinaryHeight(control: Locator) {
   await expect(control).toBeVisible();
-  const height = (await control.boundingBox())!.height;
-  expect(height).toBeGreaterThanOrEqual(44);
-  expect(height).toBeLessThanOrEqual(44.5);
+  await expect.poll(async () => (await control.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await expect.poll(async () => (await control.boundingBox())?.height ?? Infinity).toBeLessThanOrEqual(44.5);
 }
 
 for (const language of ["ar", "en"] as const) {

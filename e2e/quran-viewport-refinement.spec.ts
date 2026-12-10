@@ -334,6 +334,7 @@ test("mobile translation choice reflows at 320px and 200% text @cross-browser", 
   });
   const view = player.getByRole("button", { name: "Reading view" });
   const actions = player.locator(".audio-expanded-end-actions button");
+  await expect(actions).toHaveCount(3);
   const centers = await actions.evaluateAll((buttons) =>
     buttons.map((button) => {
       const bounds = button.getBoundingClientRect();

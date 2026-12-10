@@ -77,17 +77,30 @@ for (const scenario of [
     await expect(page.getByRole("tooltip")).toHaveCount(0);
     await expect(dock).toBeFocused();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    // The earlier pointer click leaves the dock hovered in Firefox. Measure
+    // the resting utility surface independently of its approved hover state.
+    await page.mouse.move(0, 0);
     const utilityColors = await rail.evaluate((node) => {
       const main = getComputedStyle(node.querySelector(".mushaf-rail-settings .mushaf-furniture-pill")!);
       return [...node.querySelectorAll(".mushaf-utility-action .mushaf-furniture-pill")].map((utility) => {
         const style = getComputedStyle(utility);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const paint = canvas.getContext("2d")!;
+        paint.clearRect(0, 0, 1, 1);
+        paint.fillStyle = style.backgroundColor;
+        paint.fillRect(0, 0, 1, 1);
         return {
           neutralBorder: style.borderColor === main.borderColor,
-          neutralFill: style.backgroundColor === "rgba(0, 0, 0, 0)",
+          neutralFill: paint.getImageData(0, 0, 1, 1).data[3] === 0,
+          fill: style.backgroundColor,
         };
       });
     });
-    for (const colors of utilityColors) expect(colors).toEqual({ neutralBorder: true, neutralFill: true });
+    for (const colors of utilityColors) {
+      expect(colors.neutralBorder, colors.fill).toBe(true);
+      expect(colors.neutralFill, colors.fill).toBe(true);
+    }
     expect(await dock.locator("svg").first().innerHTML()).not.toBe(icon);
     const padding = await rail.evaluate((node) => {
       const box = node.getBoundingClientRect();

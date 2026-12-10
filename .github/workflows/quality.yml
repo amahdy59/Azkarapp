@@ -178,6 +178,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
       - run: pnpm install --frozen-lockfile
       - name: Build the packaged Android application
         run: pnpm android:sync

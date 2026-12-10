@@ -95,7 +95,9 @@ function WorshipGuide({
           getComputedStyle(pane).overflowY === "visible" ? pane.closest<HTMLElement>(".app-screen-surface") : pane;
         if (owner) {
           const bottom = Math.min(owner.getBoundingClientRect().bottom, window.innerHeight);
-          owner.scrollTop += Math.max(0, control.getBoundingClientRect().bottom - bottom);
+          // Include the focus outline and round up: WebKit can otherwise leave
+          // a fractional overflow when scrollTop is rounded to a device pixel.
+          owner.scrollTop += Math.ceil(Math.max(0, control.getBoundingClientRect().bottom - bottom + 6));
         }
       }
       reviewNavigation.current = false;

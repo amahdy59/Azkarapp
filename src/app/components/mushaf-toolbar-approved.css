@@ -589,4 +589,9 @@
   .mushaf-reader-viewer [data-rail-collapsed="true"] .mushaf-rail-group {
     gap: 4px;
   }
+  /* Preserve clearance when a flexed scrollport rounds down in WebKit. */
+  .mushaf-reader-viewer [data-rail-collapsed="true"] :is(.mushaf-rail-settings, .mushaf-rail-enlarge) {
+    position: relative;
+    inset-block-start: 1px;
+  }
 }

@@ -11,6 +11,7 @@ import "./worship-step-picker.css";
 export function WorshipStepPicker({
   steps,
   current,
+  visitedSteps,
   language,
   direction,
   headingRef,
@@ -18,6 +19,7 @@ export function WorshipStepPicker({
 }: {
   steps: readonly string[];
   current: number;
+  visitedSteps?: ReadonlySet<number>;
   language: AppLanguage;
   direction: "rtl" | "ltr";
   headingRef: RefObject<HTMLHeadingElement>;
@@ -78,6 +80,7 @@ export function WorshipStepPicker({
               <Button
                 variant="ghost"
                 aria-current={index === current ? "step" : undefined}
+                data-state={index === current ? "current" : visitedSteps?.has(index) ? "visited" : "upcoming"}
                 onClick={() => {
                   selected.current = true;
                   setOpen(false);
@@ -91,6 +94,7 @@ export function WorshipStepPicker({
                 {index === current && (
                   <span className="worship-step-picker-current">{curriculumT(language, "currentStep")}</span>
                 )}
+                {index !== current && visitedSteps?.has(index) && <span>{curriculumT(language, "visitedStep")}</span>}
               </Button>
             </li>
           ))}

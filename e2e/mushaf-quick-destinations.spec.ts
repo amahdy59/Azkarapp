@@ -97,7 +97,11 @@ for (const scenario of scenarios) {
       });
       for (const item of chrome.filter((item) => item.displayed)) {
         expect(item.overflow, item.selector).toBeLessThanOrEqual(1);
-        expect(item.bottom).toBeLessThanOrEqual(item.frameBottom + 1);
+        if (await index.getAttribute("data-index-recovery")) {
+          const element = index.locator(item.selector);
+          await element.scrollIntoViewIfNeeded();
+          await expect(element).toBeInViewport();
+        } else expect(item.bottom).toBeLessThanOrEqual(item.frameBottom + 1);
       }
       expect(await index.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
       geometry.push({ tab, box, chrome });

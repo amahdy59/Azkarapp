@@ -110,7 +110,12 @@ async function assertSummary(page: Page, singleLine = false) {
     button.style.removeProperty("display");
     const style = getComputedStyle(node);
     return {
-      bottom: card.bottom - control.bottom,
+      verticalEdge:
+        node.hasAttribute("data-mobile-compact") &&
+        node.closest(".home-prayer-status-stack")!.clientWidth <=
+          16 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+          ? control.top - card.top
+          : card.bottom - control.bottom,
       side:
         node.hasAttribute("data-mobile-compact") === (getComputedStyle(node).direction === "rtl")
           ? card.right - control.right
@@ -133,7 +138,7 @@ async function assertSummary(page: Page, singleLine = false) {
           : [],
     };
   });
-  expect(corner.bottom).toBeCloseTo(1, 0);
+  expect(corner.verticalEdge).toBeCloseTo(1, 0);
   expect(corner.side).toBeCloseTo(1, 0);
   expect(corner.width).toBeGreaterThanOrEqual(44);
   expect(corner.height).toBeGreaterThanOrEqual(44);

@@ -98,6 +98,11 @@ for (const { width, language, owner } of [
     await page.screenshot({ path: info.outputPath("focus.png") });
     await exit.click();
     await expect(more).toBeFocused();
+    const help = page.getByRole("tooltip");
+    await expect(help).toBeVisible();
+    expect((await help.boundingBox())!.y).toBeGreaterThanOrEqual(
+      (await top.boundingBox())!.y + (await top.boundingBox())!.height + 7,
+    );
     await opener.click();
     const index = reader.getByTestId("mushaf-index-inline");
     await expect(index).toBeVisible();
@@ -110,10 +115,13 @@ for (const { width, language, owner } of [
     expect(bounds.y).toBeCloseTo(topBounds.y + topBounds.height, 0);
     expect(bounds.y + bounds.height).toBeCloseTo(bottomBounds.y, 0);
     await page.screenshot({ path: info.outputPath("index.png") });
-    await panel.evaluate((node) => {
+    const scrollport = width === 320 ? index : panel;
+    if (width === 320) await expect(index).toHaveAttribute("data-index-recovery", "true");
+    await scrollport.evaluate((node) => {
       node.scrollTop = 180;
     });
-    expect(await panel.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    expect(await scrollport.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    if (width === 320) await search.scrollIntoViewIfNeeded();
     await expect(search).toBeInViewport();
     expect(await top.boundingBox()).toEqual(topBounds);
     expect(await bottom.boundingBox()).toEqual(bottomBounds);

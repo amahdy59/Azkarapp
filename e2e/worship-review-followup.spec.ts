@@ -95,9 +95,12 @@ for (const config of [
       await expect(review).toHaveAttribute("aria-current", "page");
       await expect(page.locator(".worship-step-list")).toBeVisible();
       expect(await page.evaluate(() => document.scrollingElement?.scrollTop)).toBe(0);
-      const reviewBounds = (await review.boundingBox())!;
-      expect(reviewBounds.y).toBeGreaterThanOrEqual(0);
-      expect(reviewBounds.y + reviewBounds.height).toBeLessThanOrEqual(844);
+      await expect
+        .poll(async () => {
+          const bounds = (await review.boundingBox())!;
+          return bounds.y >= 0 && bounds.y + bounds.height <= 844;
+        })
+        .toBe(true);
       if (info.project.name === "desktop-chromium")
         await page.screenshot({
           path: info.outputPath(`${guide}-review-${config.language}-${config.width}-${config.scale}.png`),

@@ -167,7 +167,9 @@ export async function runMotionEndpointAudit({
       .poll(() =>
         probe.evaluate((observer, minimumFrames) => {
           const sample = observer.read();
-          return sample.frames.length >= minimumFrames && sample.idleFrames >= 5;
+          const finished = sample.frames.length >= minimumFrames && sample.idleFrames >= 5;
+          if (finished) observer.stop();
+          return finished;
         }, settled.frames.length + 2),
       )
       .toBe(true);

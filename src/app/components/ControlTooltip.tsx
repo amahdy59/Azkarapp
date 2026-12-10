@@ -37,19 +37,19 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
   const hovered = useRef(false);
   const padding = useSafeAreaCollisionPadding();
   const [readingPalette, setReadingPalette] = useState<CSSProperties>();
-  const [studyHeaderClearance, setStudyHeaderClearance] = useState<number | null>(null);
+  const [headerClearance, setHeaderClearance] = useState<number | null>(null);
   useLayoutEffect(() => {
     if (!open || !anchor.current) return;
     const trigger = anchor.current;
-    const header = trigger.closest<HTMLElement>(".mushaf-study-header");
+    const header = trigger.closest<HTMLElement>(".mushaf-study-header, .mushaf-control-band--top");
     if (!header) {
-      setStudyHeaderClearance(null);
+      setHeaderClearance(null);
       return;
     }
     // Text enlargement or selection can reflow the header while help is open.
     // Re-measure the whole header so help never covers a newly placed action.
     const update = () =>
-      setStudyHeaderClearance(
+      setHeaderClearance(
         Math.max(8, header.getBoundingClientRect().bottom - trigger.getBoundingClientRect().bottom + 8),
       );
     update();
@@ -166,8 +166,8 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
           id={id}
           role="tooltip"
           dir={direction}
-          side={studyHeaderClearance === null ? resolvedSide : "bottom"}
-          sideOffset={studyHeaderClearance ?? railClearance}
+          side={headerClearance === null ? resolvedSide : "bottom"}
+          sideOffset={headerClearance ?? railClearance}
           collisionPadding={owner ? 8 : padding}
           collisionBoundary={owner ?? undefined}
           data-dropdown-surface=""

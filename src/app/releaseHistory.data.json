@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-10.2",
+    "ar": [
+      "تابع القراءة من موضعك المحفوظ في المصحف، وافتح التقدّم وخطة القراءة متى شئت.",
+      "استعرض التجويد والتفسير والترجمة، وكبّر النصوص القرآنية وحدّد الآيات وشاركها بأدوات أسهل وصولًا.",
+      "اطّلع على مواقيت الصلاة والجدول من الصفحة الرئيسية، مع إعلان أوضح للوقت المتبقي لقارئ الشاشة.",
+      "اختر لغة عرض القراءة أثناء الاستماع، وتنقّل بين خطوات الدروس مع تحسين الوصول بلوحة المفاتيح والشاشات الصغيرة."
+    ],
+    "en": [
+      "Continue the Mushaf from your saved place and open your progress and reading plan whenever you need them.",
+      "Explore Tajweed, Tafsir and translations, enlarge Quran passages, and select or share ayahs with more accessible tools.",
+      "Find prayer times and the timetable on Home, with clearer screen reader announcements for the countdown.",
+      "Choose the reading language while listening and move through lesson steps more easily with a keyboard or on a small screen."
+    ]
+  },
+  {
     "release": "2026-12-10.1",
     "ar": [
       "افتح المصحف مباشرة من موضعك المحفوظ، وراجع تقدّمك وخطة القراءة من أدوات المصحف.",

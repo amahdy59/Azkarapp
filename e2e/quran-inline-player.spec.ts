@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { t } from "../src/app/i18n";
-import { listeningCases, openListeningPage } from "./helpers/quran-listening";
+import { prepareListeningPage } from "./helpers/quran-listening";
 
 test.use({ serviceWorkers: "block" });
 
@@ -157,8 +157,7 @@ for (const scenario of [
   test(`expanded audio transport fits and options stay bounded and reachable ${scenario.width} @cross-browser`, async ({
     page,
   }, info) => {
-    await openListeningPage(page, listeningCases[0], scenario.language);
-    await page.setViewportSize(scenario);
+    await prepareListeningPage(page, scenario.language, {}, scenario);
     await page.goto("/#/quran/1");
     const paper = page.locator(".mushaf-paper");
     await expect(paper.locator("[data-mushaf-page]").first()).toBeVisible();
@@ -186,12 +185,9 @@ for (const scenario of [
     const reading = player.locator(".audio-expanded-reading");
     const audioLine = player.locator("[data-mushaf-line-content]").first();
     await expect(audioLine).toBeVisible();
-    const audioGeometry = await audioLine.evaluate((node) => ({
-      font: getComputedStyle(node).fontSize,
-      box: node.getBoundingClientRect().toJSON(),
-      canvas: node.closest("[data-mushaf-page]")?.getBoundingClientRect().toJSON(),
-    }));
-    expect(parseFloat(audioGeometry.font)).toBeGreaterThanOrEqual(parseFloat(normalGeometry.font) * 0.95);
+    await expect
+      .poll(() => audioLine.evaluate((node) => parseFloat(getComputedStyle(node).fontSize)))
+      .toBeGreaterThanOrEqual(parseFloat(normalGeometry.font) * 0.95);
     const rootBounds = (await player.boundingBox())!;
     const readingBounds = (await reading.boundingBox())!;
     expect(
@@ -223,8 +219,9 @@ for (const scenario of [
       await control.scrollIntoViewIfNeeded();
       const box = await control.boundingBox();
       if (!box) continue;
-      expect(box.width).toBeGreaterThanOrEqual(44);
-      expect(box.height).toBeGreaterThanOrEqual(44);
+      // WebKit can represent a 44px layout box as 43.999996 CSS pixels.
+      expect(box.width + 0.00001).toBeGreaterThanOrEqual(44);
+      expect(box.height + 0.00001).toBeGreaterThanOrEqual(44);
       expect(box.y).toBeGreaterThanOrEqual(optionBounds.y);
       expect(box.y + box.height).toBeLessThanOrEqual(optionBounds.y + optionBounds.height);
     }

@@ -215,8 +215,9 @@ for (const language of ["ar", "en"] as const) {
         const copy = (await card.locator(".home-app-share-copy").boundingBox())!;
         const action = (await card.boundingBox())!;
         const more = (await page.getByTestId("home-more").boundingBox())!;
-        expect(Math.abs(action.x - more.x)).toBeLessThanOrEqual(1);
-        expect(Math.abs(action.width - more.width)).toBeLessThanOrEqual(1);
+        expect(Math.abs(action.x + action.width / 2 - more.x - more.width / 2)).toBeLessThanOrEqual(1);
+        const rem = await card.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+        expect(Math.abs(action.width - Math.min(more.width, 52 * rem))).toBeLessThanOrEqual(1);
         const actionPaint = await card.evaluate((element) => ({
           glass: element.classList.contains("hero-glass"),
           background: getComputedStyle(element).backgroundColor,
@@ -284,10 +285,10 @@ for (const language of ["ar", "en"] as const) {
       }
       await mkdir("output/playwright/app-sharing-simple", { recursive: true });
       const name = `${info.project.name}-${language}-${layout.width}-${layout.theme}-${layout.fallback}`;
-      await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-home.png` });
+      await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-home.png`, scale: "css" });
       if (layout.width === 320 && layout.scale === 2) {
         await card.getByRole("heading").scrollIntoViewIfNeeded();
-        await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-heading.png` });
+        await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-heading.png`, scale: "css" });
       }
       const { sheet, trigger } = await open(page, language);
       if (layout.width >= 900) {
@@ -317,7 +318,14 @@ for (const language of ["ar", "en"] as const) {
       await qr.scrollIntoViewIfNeeded();
       await expect(qr).toBeInViewport({ ratio: 1 });
       const copy = sheet.getByRole("button", { name: t(language, "appSharing.copyLink"), exact: true });
-      await copy.scrollIntoViewIfNeeded();
+      // Avoid WebKit's stability wait when the control is already completely
+      // visible; still scroll normally when the sheet actually clips it.
+      const alreadyVisible = await copy.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const scroll = element.closest(".app-share-content")!.getBoundingClientRect();
+        return box.top >= Math.max(0, scroll.top) && box.bottom <= Math.min(innerHeight, scroll.bottom);
+      });
+      if (!alreadyVisible) await copy.scrollIntoViewIfNeeded();
       await expect(copy).toBeInViewport({ ratio: 1 });
       expect(
         await copy.evaluate((element) => {
@@ -333,7 +341,7 @@ for (const language of ["ar", "en"] as const) {
             .analyze()
         ).violations,
       ).toEqual([]);
-      await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-sheet.png` });
+      await page.screenshot({ path: `output/playwright/app-sharing-simple/${name}-sheet.png`, scale: "css" });
       await sheet.getByRole("link").focus();
       for (let count = 0; count < 7; count += 1) {
         await page.keyboard.press("Tab");

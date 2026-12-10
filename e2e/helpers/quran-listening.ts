@@ -33,9 +33,8 @@ export function listeningTiming(item: ListeningCase) {
   return annotation;
 }
 
-export async function openListeningPage(
+export async function prepareListeningPage(
   page: Page,
-  item: ListeningCase,
   language: "en" | "ar",
   appearance: {
     themeMode?: "light" | "midnight";
@@ -107,6 +106,22 @@ export async function openListeningPage(
     },
     { language, appearance },
   );
+}
+
+export async function openListeningPage(
+  page: Page,
+  item: ListeningCase,
+  language: "en" | "ar",
+  appearance: {
+    themeMode?: "light" | "midnight";
+    appMaterial?: "glass" | "solid";
+    reduceMotion?: boolean;
+    mushafTheme?: "light" | "dark" | "midnight" | "oled" | "follow-app";
+    mushafLayout?: "single" | "spread";
+  } = {},
+  viewport = { width: 390, height: 844 },
+) {
+  await prepareListeningPage(page, language, appearance, viewport);
   const index =
     item.id === "friday-kahf" ? 0 : getAzkarForMode(item.category, "complete").findIndex((zikr) => zikr.id === item.id);
   await page.goto(`./#/azkar/${item.route}/${index + 1}`);

@@ -64,8 +64,10 @@ test.describe("immersive mushaf mode", () => {
     // control is reachable in order.
     await page.getByTestId("mushaf-rail-back").focus();
     const reached: string[] = [];
-    for (let index = 0; index < 16; index += 1) {
+    const focusLimit = await page.locator("button:visible, a:visible, input:visible, [tabindex]:visible").count();
+    for (let index = 0; index <= focusLimit; index += 1) {
       reached.push(await page.evaluate(() => document.activeElement?.getAttribute("data-testid") ?? ""));
+      if (reached.includes("mushaf-rail-next") && reached.includes("mushaf-settings-trigger")) break;
       await page.keyboard.press("Tab");
     }
     for (const id of [

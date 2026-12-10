@@ -73,6 +73,11 @@ for (const width of [1024, 1280]) {
     await expect(page.locator("[data-mushaf-page]").first()).toBeVisible();
     const before = await paper.boundingBox();
     expect(Math.abs(before!.x + before!.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+    const toggle = page.getByTestId("mushaf-tools-toggle");
+    if ((await toggle.getAttribute("aria-expanded")) === "false") {
+      await toggle.click();
+      await expect.poll(() => paper.boundingBox()).toEqual(before);
+    }
     for (const control of ["mushaf-tools-dock", "mushaf-tools-dock", "mushaf-tools-toggle", "mushaf-tools-toggle"]) {
       await page.getByTestId(control).click();
       await expect.poll(() => paper.boundingBox()).toEqual(before);

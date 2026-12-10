@@ -229,7 +229,7 @@ test("keyboard help disables character actions while preserving native counting"
   await expect(counter).toBeVisible();
   await counter.click();
   const settings = await openMasbahaSettings(page);
-  await settings.locator("summary").press("Enter");
+  await settings.locator("summary").filter({ hasText: "More options" }).press("Enter");
   await settings.getByRole("button", { name: "Keyboard shortcuts", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Keyboard shortcuts" });
   await dialog.getByRole("checkbox").uncheck();

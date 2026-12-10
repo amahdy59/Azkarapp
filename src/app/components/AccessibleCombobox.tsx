@@ -233,7 +233,10 @@ export function AccessibleCombobox({
             }}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
-              triggerRef.current?.focus({ preventScroll: true });
+              // Unmount autofocus runs after selection. A subsequent Tab or
+              // another picker may already have placed focus intentionally.
+              if (document.activeElement === document.body || popupRef.current?.contains(document.activeElement))
+                triggerRef.current?.focus({ preventScroll: true });
             }}
             className="accessible-combobox-popup z-[110] flex flex-col overflow-hidden rounded-2xl border border-border-control p-2 text-popover-foreground shadow-overlay"
           >

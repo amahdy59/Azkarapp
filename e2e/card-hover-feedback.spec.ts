@@ -21,6 +21,7 @@ for (const language of ["ar", "en"]) {
       await page.goto("/#/home");
       const card = page.getByTestId("wird-category-card").first();
       await expect(card).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       await card.scrollIntoViewIfNeeded();
       await card.evaluate((node) => node.scrollIntoView({ behavior: "instant", block: "center" }));
       const before = await card.boundingBox();

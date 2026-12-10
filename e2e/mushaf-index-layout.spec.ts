@@ -70,7 +70,11 @@ for (const scenario of [
         buttons.map((button) => {
           const box = button.getBoundingClientRect();
           const parent = button.closest(".mushaf-index-panel, .mushaf-index-footer")?.getBoundingClientRect();
-          const visible = !parent || (box.top >= parent.top && box.bottom <= parent.bottom);
+          const frame = button.closest("[data-mushaf-index-theme]")!.getBoundingClientRect();
+          const visible =
+            box.top >= frame.top &&
+            box.bottom <= frame.bottom &&
+            (!parent || (box.top >= parent.top && box.bottom <= parent.bottom));
           const hit = visible
             ? button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
             : true;
@@ -93,6 +97,10 @@ for (const scenario of [
     await geometry();
     await capture("surahs");
     const search = index.getByRole("searchbox");
+    // The narrow recovery layout scrolls the whole index to the current surah.
+    // Return to search before measuring its position across filter updates.
+    await search.scrollIntoViewIfNeeded();
+    await expect(search).toBeInViewport();
     const searchTop = (await search.boundingBox())!.y;
     await search.fill("۲۸");
     await expect(index.locator(".mushaf-index-surah")).toHaveCount(1);

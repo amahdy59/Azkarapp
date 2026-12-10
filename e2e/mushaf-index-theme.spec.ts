@@ -68,11 +68,13 @@ for (const scenario of scenarios) {
     await reader.getByTestId(scenario.width >= 1024 ? "mushaf-rail-index" : "mushaf-top-center-index").click();
     const index = page.getByTestId("mushaf-index-modal").or(page.getByTestId("mushaf-index-inline"));
     await expect(index).toBeVisible();
-    const directory = path.join(
-      "docs/agent/evidence/mushaf-index-theme-2026-12-07",
-      process.env.INDEX_THEME_EVIDENCE_STAGE ?? "after",
-      info.project.name,
-    );
+    const directory = process.env.INDEX_THEME_EVIDENCE_STAGE
+      ? path.join(
+          "docs/agent/evidence/mushaf-index-theme-2026-12-07",
+          process.env.INDEX_THEME_EVIDENCE_STAGE,
+          info.project.name,
+        )
+      : info.outputPath("index-theme");
     await mkdir(directory, { recursive: true });
     const prefix = `${scenario.width}-${scenario.language}-${scenario.reading}-${scenario.material}${"accessible" in scenario ? "-contrast" : "colorVision" in scenario ? "-vision" : "enlarged" in scenario && scenario.width >= 1024 ? "-enlarged" : ""}`;
     const checkGeometry = async () => {
@@ -88,7 +90,10 @@ for (const scenario of scenarios) {
             .map((button) => {
               const box = button.getBoundingClientRect();
               const parent = button.closest(".mushaf-index-panel, .mushaf-index-footer")?.getBoundingClientRect();
-              const visible = !parent || (box.top >= parent.top && box.bottom <= parent.bottom);
+              const visible =
+                box.top >= rect.top &&
+                box.bottom <= rect.bottom &&
+                (!parent || (box.top >= parent.top && box.bottom <= parent.bottom));
               return {
                 width: box.width,
                 height: box.height,

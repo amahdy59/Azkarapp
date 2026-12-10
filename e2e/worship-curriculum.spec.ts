@@ -36,7 +36,14 @@ test("@cross-browser complete course navigation, self-paced practice and saved c
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Wudu, step by step");
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Step 2 of 5/ })).toBeFocused();
-  await expect(page.getByRole("button", { name: /^Instruction 1 of 5:/ })).toHaveAttribute("data-state", "visited");
+  const stepPicker = page.locator(".worship-step-picker-trigger");
+  const steps = page.getByTestId("worship-step-picker").getByRole("listitem");
+  if (await stepPicker.isVisible()) {
+    await stepPicker.click();
+    await expect(steps.first().getByRole("button")).toHaveAttribute("data-state", "visited");
+    await page.keyboard.press("Escape");
+  } else
+    await expect(page.getByRole("button", { name: /^Instruction 1 of 5:/ })).toHaveAttribute("data-state", "visited");
   await page.locator(".curriculum-about > summary").click();
   await page.getByRole("button", { name: "Save this lesson", exact: true }).click();
   await page.reload();
@@ -46,7 +53,12 @@ test("@cross-browser complete course navigation, self-paced practice and saved c
   await expect(page.locator(".curriculum-practice-disclosure")).toHaveCount(0);
   for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next step", exact: true }).click();
   await expect(page.locator(".curriculum-practice-disclosure")).not.toHaveAttribute("open");
-  await expect(page.getByRole("button", { name: /^Instruction 5 of 5:/ })).toHaveAttribute("aria-current", "step");
+  if (await stepPicker.isVisible()) {
+    await stepPicker.click();
+    await expect(steps.nth(4).getByRole("button")).toHaveAttribute("aria-current", "step");
+    await page.keyboard.press("Escape");
+  } else
+    await expect(page.getByRole("button", { name: /^Instruction 5 of 5:/ })).toHaveAttribute("aria-current", "step");
   await expect(page.getByRole("button", { name: "Complete lesson", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Next lesson:/ })).toBeVisible();
   await page.locator(".curriculum-practice-disclosure > summary").click();

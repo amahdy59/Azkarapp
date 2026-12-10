@@ -5,30 +5,33 @@ import { describe, expect, it, vi } from "vitest";
 import { MushafChromeButton } from "./MushafReadingChrome";
 
 describe("ControlTooltip", () => {
-  it("places study help below the complete header while preserving keyboard focus", async () => {
-    // jsdom has no layout viewport; give collision handling a real usable area.
-    const width = vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1280);
-    const height = vi.spyOn(document.documentElement, "clientHeight", "get").mockReturnValue(900);
-    const user = userEvent.setup();
-    render(
-      <header className="mushaf-study-header">
-        <MushafChromeButton tooltip="Study options" tooltipSide="left">
-          Options
-        </MushafChromeButton>
-      </header>,
-    );
-    const button = screen.getByRole("button");
-    vi.spyOn(button.closest("header")!, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 320, 200));
-    vi.spyOn(button, "getBoundingClientRect").mockReturnValue(new DOMRect(264, 12, 44, 44));
-    await user.tab();
-    const tip = await screen.findByRole("tooltip");
-    await waitFor(() => expect(tip).toHaveAttribute("data-side", "bottom"));
-    expect(button).toHaveFocus();
-    await user.keyboard("{Escape}");
-    await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
-    width.mockRestore();
-    height.mockRestore();
-  });
+  it.each(["mushaf-study-header", "mushaf-control-band--top"])(
+    "places help below the complete %s while preserving keyboard focus",
+    async (headerClass) => {
+      // jsdom has no layout viewport; give collision handling a real usable area.
+      const width = vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1280);
+      const height = vi.spyOn(document.documentElement, "clientHeight", "get").mockReturnValue(900);
+      const user = userEvent.setup();
+      render(
+        <header className={headerClass}>
+          <MushafChromeButton tooltip="Study options" tooltipSide="left">
+            Options
+          </MushafChromeButton>
+        </header>,
+      );
+      const button = screen.getByRole("button");
+      vi.spyOn(button.closest("header")!, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 320, 200));
+      vi.spyOn(button, "getBoundingClientRect").mockReturnValue(new DOMRect(264, 12, 44, 44));
+      await user.tab();
+      const tip = await screen.findByRole("tooltip");
+      await waitFor(() => expect(tip).toHaveAttribute("data-side", "bottom"));
+      expect(button).toHaveFocus();
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
+      width.mockRestore();
+      height.mockRestore();
+    },
+  );
   it("carries the local reading palette into its portalled help", async () => {
     const user = userEvent.setup();
     render(

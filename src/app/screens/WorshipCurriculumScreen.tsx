@@ -382,6 +382,7 @@ function CurriculumLesson({
                     <WorshipStepPicker
                       steps={stepperItems.map((item) => item.title)}
                       current={step}
+                      visitedSteps={visitedSteps}
                       language={language}
                       direction={direction}
                       headingRef={heading}

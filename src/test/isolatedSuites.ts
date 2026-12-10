@@ -28,6 +28,9 @@ export const ISOLATED_SUITES = [
   "src/app/screens/settings/QuranRecordingDownloadsPanel.test.tsx",
   "src/app/components/FloatingAudioPlayer.test.tsx",
   "src/app/audio/audioWaveform.test.ts",
+  // Transfer tests assert that all fake timers are cleared; unrelated suites
+  // sharing a worker can schedule their own timers during that assertion.
+  "src/app/audio/audioDownloadTransfer.test.ts",
   "src/app/audio/optionalAudioResource.test.ts",
   "src/app/audio/mushafAudioDownloads.test.ts",
 

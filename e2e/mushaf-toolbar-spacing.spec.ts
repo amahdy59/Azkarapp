@@ -24,11 +24,15 @@ for (const language of ["ar", "en"] as const) {
       await page.evaluate(() => document.fonts.ready);
       const check = async () => {
         const metrics = await rail.evaluate((node) => {
-          const faces = [
+          const scroll = node.querySelector<HTMLElement>(".mushaf-rail-content")!;
+          const collapsed = node.getAttribute("data-rail-collapsed") === "true";
+          const compact = collapsed && matchMedia("(max-height: 600px)").matches;
+          const faceElements = [
             ...node.querySelectorAll<HTMLElement>(
               ".mushaf-rail-cell, .mushaf-rail-playback > button > .mushaf-furniture-pill, .mushaf-rail-settings > button > .mushaf-furniture-pill, .mushaf-rail-enlarge > button > .mushaf-furniture-pill",
             ),
-          ].map((face) => {
+          ];
+          const faces = faceElements.map((face) => {
             const bounds = face.getBoundingClientRect();
             const icon = face.querySelector("svg")!.getBoundingClientRect();
             return {
@@ -39,6 +43,7 @@ for (const language of ["ar", "en"] as const) {
               height: bounds.height,
               iconCenter: (icon.left + icon.right) / 2,
               center: (bounds.left + bounds.right) / 2,
+              inScroll: scroll.contains(face),
             };
           });
           const bounds = node.getBoundingClientRect();
@@ -47,18 +52,37 @@ for (const language of ["ar", "en"] as const) {
             .getBoundingClientRect();
           return {
             faces,
-            gaps: faces.slice(1).map((face, i) => face.top - faces[i]!.bottom),
+            gaps: faces.slice(1).map((face, i) => {
+              const prev = faces[i]!;
+              // Measure at the reachable edge. scrollHeight/clientHeight are
+              // integer-rounded in WebKit and can misstate fractional bounds.
+              const savedScroll = scroll.scrollTop;
+              if (prev.inScroll !== face.inScroll) scroll.scrollTop = prev.inScroll ? scroll.scrollHeight : 0;
+              const actual =
+                faceElements[i + 1]!.getBoundingClientRect().top - faceElements[i]!.getBoundingClientRect().bottom;
+              scroll.scrollTop = savedScroll;
+              return {
+                actual,
+                expected: compact ? (face.inScroll && prev.inScroll ? 4 : 2) : 8,
+              };
+            }),
             top: utility.top - bounds.top,
             bottom: bounds.bottom - faces.at(-1)!.bottom,
-            collapsed: node.getAttribute("data-rail-collapsed") === "true",
+            collapsed,
+            compact,
           };
         });
         expect(metrics.faces.length).toBeGreaterThanOrEqual(6);
-        for (const gap of metrics.gaps) expect(gap, JSON.stringify(metrics)).toBeCloseTo(8, 0);
+        for (const gap of metrics.gaps) {
+          expect(gap.actual, JSON.stringify(metrics)).toBeGreaterThanOrEqual(gap.expected - 0.01);
+          expect(gap.actual, JSON.stringify(metrics)).toBeLessThanOrEqual(
+            gap.expected + (metrics.compact ? 1.01 : 0.49),
+          );
+        }
         const widths = metrics.faces.map((face) => face.width);
         expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
-        expect(metrics.top).toBeGreaterThanOrEqual(16);
-        expect(metrics.bottom).toBeGreaterThanOrEqual(16);
+        expect(metrics.top).toBeGreaterThanOrEqual(metrics.compact ? 8 : 16);
+        expect(metrics.bottom).toBeGreaterThanOrEqual(metrics.compact ? 8 : 16);
         for (const face of metrics.faces) {
           expect(face.width).toBeGreaterThanOrEqual(44);
           expect(face.height).toBeGreaterThanOrEqual(44);

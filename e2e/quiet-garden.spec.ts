@@ -247,6 +247,7 @@ test("month view shows routine patterns without the removed summary card", async
 });
 
 test("both Home and Progress keep prayer tracking outside the wird card", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-10-14T12:00:00Z"));
   await seedReturningGardenUser(page, { completedToday: ["morning"] });
   await openReturningHome(page);
 
@@ -267,12 +268,12 @@ test("both Home and Progress keep prayer tracking outside the wird card", async 
 
   // Prayer facts remain in their own read-only group, outside daily wird.
   await chooseProgressDetail(page, "prayers");
-  const prayerGroup = await openPrayerBreakdown(page, "en");
-  await expect(prayerGroup).toBeVisible();
   await chooseProgressOption(
     page.getByRole("combobox", { name: "Date range", exact: true, includeHidden: true }),
     "week",
   );
+  const prayerGroup = await openPrayerBreakdown(page, "en");
+  await expect(prayerGroup).toBeVisible();
   await expect(prayerGroup.locator(":scope > ul > li")).toHaveCount(5);
   await expect(prayerGroup.locator("input, table")).toHaveCount(0);
   await expect(progressGarden).toHaveCount(0);
