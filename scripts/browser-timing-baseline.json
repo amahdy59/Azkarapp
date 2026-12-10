@@ -1,4627 +1,5569 @@
 {
-  "commit": "c4062693d73326959acc99ac5ec99aae0469e7bd",
-  "run": 47541915819,
-  "tests": 6674,
+  "commit": "4f94624e4627d89ce59357c3ffd67dd1004725b0",
+  "run": 48655573008,
+  "tests": 7674,
   "files": [
     {
       "project": "desktop-chromium",
       "file": "accessibility-new-surfaces.spec.ts",
       "tests": 4,
-      "durationMs": 20674
+      "durationMs": 33011
     },
     {
       "project": "desktop-chromium",
       "file": "accessibility.spec.ts",
       "tests": 19,
-      "durationMs": 109952
+      "durationMs": 110146
     },
     {
       "project": "desktop-chromium",
       "file": "adaptive-navigation.spec.ts",
       "tests": 20,
-      "durationMs": 68305
+      "durationMs": 113952
     },
     {
       "project": "desktop-chromium",
       "file": "additional-timing-follow.spec.ts",
       "tests": 1,
-      "durationMs": 3954
+      "durationMs": 3050
     },
     {
       "project": "desktop-chromium",
       "file": "after-prayer-arrangement.spec.ts",
       "tests": 2,
-      "durationMs": 8871
+      "durationMs": 11502
     },
     {
       "project": "desktop-chromium",
       "file": "android-reliability.spec.ts",
       "tests": 7,
-      "durationMs": 25262
+      "durationMs": 29414
     },
     {
       "project": "desktop-chromium",
       "file": "android-safe-areas.spec.ts",
       "tests": 8,
-      "durationMs": 43877
+      "durationMs": 57761
     },
     {
       "project": "desktop-chromium",
       "file": "app-materials.spec.ts",
       "tests": 4,
-      "durationMs": 44349
+      "durationMs": 46912
     },
     {
       "project": "desktop-chromium",
       "file": "app-motion-audit-devotional.spec.ts",
       "tests": 28,
-      "durationMs": 54310
+      "durationMs": 60044
     },
     {
       "project": "desktop-chromium",
       "file": "app-motion-audit-information.spec.ts",
       "tests": 28,
-      "durationMs": 72005
+      "durationMs": 80643
     },
     {
       "project": "desktop-chromium",
       "file": "app-motion-audit-preferences.spec.ts",
       "tests": 32,
-      "durationMs": 82710
+      "durationMs": 92692
     },
     {
       "project": "desktop-chromium",
       "file": "app-motion-audit.spec.ts",
       "tests": 57,
-      "durationMs": 121807
+      "durationMs": 135742
     },
     {
       "project": "desktop-chromium",
       "file": "app-review-reliability.spec.ts",
       "tests": 4,
-      "durationMs": 12521
+      "durationMs": 15995
     },
     {
       "project": "desktop-chromium",
       "file": "audio-compact-dock.spec.ts",
       "tests": 8,
-      "durationMs": 84039
+      "durationMs": 119416
     },
     {
       "project": "desktop-chromium",
       "file": "audio-continuity.spec.ts",
       "tests": 8,
-      "durationMs": 58011
+      "durationMs": 48074
     },
     {
       "project": "desktop-chromium",
       "file": "audio-control-lock.spec.ts",
       "tests": 5,
-      "durationMs": 28430
+      "durationMs": 39815
     },
     {
       "project": "desktop-chromium",
       "file": "audio-download-recovery.spec.ts",
       "tests": 2,
-      "durationMs": 12727
+      "durationMs": 13690
     },
     {
       "project": "desktop-chromium",
       "file": "audio-expanded-layout.spec.ts",
       "tests": 24,
-      "durationMs": 176907
+      "durationMs": 228064
     },
     {
       "project": "desktop-chromium",
       "file": "audio-experience-improvements.spec.ts",
       "tests": 20,
-      "durationMs": 149886
+      "durationMs": 93150
     },
     {
       "project": "desktop-chromium",
       "file": "audio-file-export.spec.ts",
       "tests": 2,
-      "durationMs": 14398
+      "durationMs": 12183
     },
     {
       "project": "desktop-chromium",
       "file": "audio-haram-downloads.spec.ts",
       "tests": 15,
-      "durationMs": 89587
+      "durationMs": 116348
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "audio-header-position.spec.ts",
+      "tests": 9,
+      "durationMs": 33655
     },
     {
       "project": "desktop-chromium",
       "file": "audio-integrity.spec.ts",
       "tests": 20,
-      "durationMs": 41903
+      "durationMs": 43048
     },
     {
       "project": "desktop-chromium",
       "file": "audio-mushaf-space.spec.ts",
       "tests": 9,
-      "durationMs": 64255
+      "durationMs": 42786
     },
     {
       "project": "desktop-chromium",
       "file": "audio-optional-voice.spec.ts",
       "tests": 12,
-      "durationMs": 23679
+      "durationMs": 36191
     },
     {
       "project": "desktop-chromium",
       "file": "audio-options-library.spec.ts",
       "tests": 24,
-      "durationMs": 138094
+      "durationMs": 140930
     },
     {
       "project": "desktop-chromium",
       "file": "audio-quran-reciters.spec.ts",
       "tests": 2,
-      "durationMs": 9460
+      "durationMs": 7371
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "audio-reading-settings.spec.ts",
+      "tests": 10,
+      "durationMs": 63084
     },
     {
       "project": "desktop-chromium",
       "file": "audio-surah-stream.spec.ts",
       "tests": 18,
-      "durationMs": 162731
+      "durationMs": 176807
     },
     {
       "project": "desktop-chromium",
       "file": "audio-track-sync.spec.ts",
       "tests": 16,
-      "durationMs": 108105
+      "durationMs": 94729
     },
     {
       "project": "desktop-chromium",
       "file": "audio.spec.ts",
       "tests": 13,
-      "durationMs": 75368
+      "durationMs": 79472
     },
     {
       "project": "desktop-chromium",
       "file": "audit-remediation.spec.ts",
       "tests": 4,
-      "durationMs": 11518
+      "durationMs": 9146
     },
     {
       "project": "desktop-chromium",
       "file": "ayah-image-sharing.spec.ts",
-      "tests": 4,
-      "durationMs": 69066
+      "tests": 12,
+      "durationMs": 128533
     },
     {
       "project": "desktop-chromium",
       "file": "ayah-interactions.spec.ts",
       "tests": 4,
-      "durationMs": 32759
+      "durationMs": 42521
     },
     {
       "project": "desktop-chromium",
       "file": "ayah-sharing-offline.spec.ts",
       "tests": 1,
-      "durationMs": 8770
+      "durationMs": 7251
     },
     {
       "project": "desktop-chromium",
       "file": "ayah-sharing-scope.spec.ts",
       "tests": 2,
-      "durationMs": 8107
+      "durationMs": 12993
     },
     {
       "project": "desktop-chromium",
       "file": "backend-isolation.spec.ts",
       "tests": 1,
-      "durationMs": 834
+      "durationMs": 1523
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "book-immersive.spec.ts",
+      "tests": 9,
+      "durationMs": 65327
     },
     {
       "project": "desktop-chromium",
       "file": "book-layout.spec.ts",
       "tests": 9,
-      "durationMs": 107160
+      "durationMs": 160918
     },
     {
       "project": "desktop-chromium",
       "file": "book-navigation-targets.spec.ts",
       "tests": 5,
-      "durationMs": 42495
+      "durationMs": 52821
     },
     {
       "project": "desktop-chromium",
       "file": "book-paged-view.spec.ts",
       "tests": 2,
-      "durationMs": 19804
+      "durationMs": 30914
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "book-reader-experience.spec.ts",
+      "tests": 3,
+      "durationMs": 18892
     },
     {
       "project": "desktop-chromium",
       "file": "book-reader-toolbar.spec.ts",
       "tests": 6,
-      "durationMs": 54679
+      "durationMs": 47248
     },
     {
       "project": "desktop-chromium",
       "file": "book-reading-polish.spec.ts",
       "tests": 4,
-      "durationMs": 27547
+      "durationMs": 23949
     },
     {
       "project": "desktop-chromium",
       "file": "book-reference-review.spec.ts",
       "tests": 3,
-      "durationMs": 14426
+      "durationMs": 16624
     },
     {
       "project": "desktop-chromium",
       "file": "book-review-release.spec.ts",
       "tests": 17,
-      "durationMs": 70261
+      "durationMs": 85423
     },
     {
       "project": "desktop-chromium",
       "file": "book-source-notes.spec.ts",
       "tests": 13,
-      "durationMs": 72048
+      "durationMs": 173876
     },
     {
       "project": "desktop-chromium",
       "file": "book-source-order.spec.ts",
       "tests": 1,
-      "durationMs": 2457
+      "durationMs": 6131
     },
     {
       "project": "desktop-chromium",
       "file": "books-audio-responsive.spec.ts",
       "tests": 4,
-      "durationMs": 27724
+      "durationMs": 18663
     },
     {
       "project": "desktop-chromium",
       "file": "books-worship-recommendations.spec.ts",
       "tests": 6,
-      "durationMs": 17317
+      "durationMs": 15561
     },
     {
       "project": "desktop-chromium",
       "file": "button-family-consistency.spec.ts",
       "tests": 5,
-      "durationMs": 33966
+      "durationMs": 35653
     },
     {
       "project": "desktop-chromium",
       "file": "card-frost-reference.spec.ts",
       "tests": 2,
-      "durationMs": 37527
+      "durationMs": 25197
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "card-hover-feedback.spec.ts",
+      "tests": 4,
+      "durationMs": 25395
     },
     {
       "project": "desktop-chromium",
       "file": "chrome-material-parity.spec.ts",
       "tests": 2,
-      "durationMs": 18273
+      "durationMs": 21921
     },
     {
       "project": "desktop-chromium",
       "file": "compact-icon-feedback.spec.ts",
       "tests": 2,
-      "durationMs": 5326
+      "durationMs": 8186
     },
     {
       "project": "desktop-chromium",
       "file": "compact-practice.spec.ts",
       "tests": 13,
-      "durationMs": 106625
+      "durationMs": 121295
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "compact-prayer-status.spec.ts",
+      "tests": 17,
+      "durationMs": 91549
     },
     {
       "project": "desktop-chromium",
       "file": "compact-prayer.spec.ts",
       "tests": 36,
-      "durationMs": 192213
+      "durationMs": 206022
     },
     {
       "project": "desktop-chromium",
       "file": "compact-reading-headers.spec.ts",
       "tests": 8,
-      "durationMs": 40593
+      "durationMs": 30496
     },
     {
       "project": "desktop-chromium",
       "file": "completion-context.spec.ts",
       "tests": 2,
-      "durationMs": 3135
+      "durationMs": 2989
     },
     {
       "project": "desktop-chromium",
       "file": "completion-reflection.spec.ts",
       "tests": 16,
-      "durationMs": 60758
+      "durationMs": 73219
     },
     {
       "project": "desktop-chromium",
       "file": "consolidated-reading.spec.ts",
       "tests": 5,
-      "durationMs": 23595
+      "durationMs": 23282
     },
     {
       "project": "desktop-chromium",
       "file": "contextual-reminder-plan.spec.ts",
       "tests": 6,
-      "durationMs": 52041
+      "durationMs": 44653
     },
     {
       "project": "desktop-chromium",
       "file": "control-alignment.spec.ts",
       "tests": 2,
-      "durationMs": 8870
+      "durationMs": 10120
     },
     {
       "project": "desktop-chromium",
       "file": "control-feedback-sharing.spec.ts",
       "tests": 4,
-      "durationMs": 29005
+      "durationMs": 21598
     },
     {
       "project": "desktop-chromium",
       "file": "counter-accessibility.spec.ts",
       "tests": 7,
-      "durationMs": 35565
+      "durationMs": 39552
     },
     {
       "project": "desktop-chromium",
       "file": "counter-feedback.spec.ts",
       "tests": 11,
-      "durationMs": 50457
+      "durationMs": 51946
     },
     {
       "project": "desktop-chromium",
       "file": "counter-footer-pickers.spec.ts",
       "tests": 4,
-      "durationMs": 41844
+      "durationMs": 30978
     },
     {
       "project": "desktop-chromium",
       "file": "counter-numeral-direction.spec.ts",
       "tests": 2,
-      "durationMs": 5122
+      "durationMs": 4515
     },
     {
       "project": "desktop-chromium",
       "file": "desktop-scroll-access.spec.ts",
       "tests": 4,
-      "durationMs": 26094
+      "durationMs": 35899
     },
     {
       "project": "desktop-chromium",
       "file": "devotional-footer.spec.ts",
       "tests": 22,
-      "durationMs": 76486
+      "durationMs": 75629
     },
     {
       "project": "desktop-chromium",
       "file": "dhikr-evidence-alignment.spec.ts",
       "tests": 4,
-      "durationMs": 7596
+      "durationMs": 10457
     },
     {
       "project": "desktop-chromium",
       "file": "dropdown-protection.spec.ts",
       "tests": 19,
-      "durationMs": 154747
+      "durationMs": 97187
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "dropdown-reading-theme.spec.ts",
+      "tests": 15,
+      "durationMs": 79287
     },
     {
       "project": "desktop-chromium",
       "file": "enlarged-control-reflow.spec.ts",
       "tests": 6,
-      "durationMs": 19162
+      "durationMs": 20146
     },
     {
       "project": "desktop-chromium",
       "file": "final-touch-quality.spec.ts",
       "tests": 8,
-      "durationMs": 19490
+      "durationMs": 23862
     },
     {
       "project": "desktop-chromium",
       "file": "first-use-calm-controls.spec.ts",
       "tests": 11,
-      "durationMs": 101831
+      "durationMs": 68036
     },
     {
       "project": "desktop-chromium",
       "file": "focus-highlight-surfaces.spec.ts",
       "tests": 3,
-      "durationMs": 14215
+      "durationMs": 12509
     },
     {
       "project": "desktop-chromium",
       "file": "glass-reader-polish.spec.ts",
       "tests": 6,
-      "durationMs": 18919
+      "durationMs": 15099
     },
     {
       "project": "desktop-chromium",
       "file": "glass-refinement.spec.ts",
       "tests": 10,
-      "durationMs": 78835
+      "durationMs": 54098
     },
     {
       "project": "desktop-chromium",
       "file": "header-frost-fallback.spec.ts",
       "tests": 2,
-      "durationMs": 5035
+      "durationMs": 6120
     },
     {
       "project": "desktop-chromium",
       "file": "header-zoom-settings.spec.ts",
-      "tests": 16,
-      "durationMs": 118282
+      "tests": 20,
+      "durationMs": 121570
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "home-aligned-location.spec.ts",
+      "tests": 10,
+      "durationMs": 56979
     },
     {
       "project": "desktop-chromium",
       "file": "home-app-sharing.spec.ts",
-      "tests": 22,
-      "durationMs": 149228
+      "tests": 26,
+      "durationMs": 159594
     },
     {
       "project": "desktop-chromium",
       "file": "home-card-refinements.spec.ts",
       "tests": 4,
-      "durationMs": 7981
+      "durationMs": 8803
     },
     {
       "project": "desktop-chromium",
       "file": "home-clarity.spec.ts",
       "tests": 24,
-      "durationMs": 116624
+      "durationMs": 192621
     },
     {
       "project": "desktop-chromium",
       "file": "home-date-rail.spec.ts",
       "tests": 4,
-      "durationMs": 25982
+      "durationMs": 29620
     },
     {
       "project": "desktop-chromium",
       "file": "home-glass-material.spec.ts",
       "tests": 29,
-      "durationMs": 164861
+      "durationMs": 168165
     },
     {
       "project": "desktop-chromium",
       "file": "home-glass-parity.spec.ts",
       "tests": 12,
-      "durationMs": 135245
+      "durationMs": 127103
     },
     {
       "project": "desktop-chromium",
       "file": "home-image-loading.spec.ts",
       "tests": 3,
-      "durationMs": 8184
+      "durationMs": 5756
     },
     {
       "project": "desktop-chromium",
       "file": "home-learning-entry.spec.ts",
       "tests": 12,
-      "durationMs": 56432
+      "durationMs": 42490
     },
     {
       "project": "desktop-chromium",
       "file": "home-material-colors.spec.ts",
       "tests": 24,
-      "durationMs": 139707
+      "durationMs": 124072
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "home-mobile-prayer-bar.spec.ts",
+      "tests": 12,
+      "durationMs": 64072
     },
     {
       "project": "desktop-chromium",
       "file": "home-prayer-dialog.spec.ts",
       "tests": 24,
-      "durationMs": 83543
+      "durationMs": 91527
     },
     {
       "project": "desktop-chromium",
       "file": "home-prayer-moment.spec.ts",
       "tests": 13,
-      "durationMs": 38990
+      "durationMs": 32782
     },
     {
       "project": "desktop-chromium",
       "file": "home-prayer-motion.spec.ts",
       "tests": 2,
-      "durationMs": 14232
+      "durationMs": 22393
     },
     {
       "project": "desktop-chromium",
       "file": "home-prayer-overview.spec.ts",
-      "tests": 19,
-      "durationMs": 125184
+      "tests": 20,
+      "durationMs": 99100
     },
     {
       "project": "desktop-chromium",
       "file": "home-prayer-scroll.spec.ts",
       "tests": 8,
-      "durationMs": 42587
+      "durationMs": 53518
     },
     {
       "project": "desktop-chromium",
       "file": "home-prayer-status.spec.ts",
       "tests": 20,
-      "durationMs": 80066
+      "durationMs": 127894
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "home-qibla-compact.spec.ts",
+      "tests": 4,
+      "durationMs": 23389
     },
     {
       "project": "desktop-chromium",
       "file": "home-quick-share.spec.ts",
       "tests": 10,
-      "durationMs": 47393
+      "durationMs": 61210
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "home-responsive-polish.spec.ts",
+      "tests": 4,
+      "durationMs": 8335
     },
     {
       "project": "desktop-chromium",
       "file": "home-routine-actions.spec.ts",
       "tests": 14,
-      "durationMs": 45937
+      "durationMs": 56007
     },
     {
       "project": "desktop-chromium",
       "file": "home-scroll-material.spec.ts",
       "tests": 1,
-      "durationMs": 5440
+      "durationMs": 6114
     },
     {
       "project": "desktop-chromium",
       "file": "home-time-actions.spec.ts",
       "tests": 14,
-      "durationMs": 47348
+      "durationMs": 66973
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "home-wird-rings.spec.ts",
+      "tests": 28,
+      "durationMs": 157545
     },
     {
       "project": "desktop-chromium",
       "file": "image-first-sharing.spec.ts",
       "tests": 4,
-      "durationMs": 20336
+      "durationMs": 25104
     },
     {
       "project": "desktop-chromium",
       "file": "independent-appearance.spec.ts",
       "tests": 4,
-      "durationMs": 72984
+      "durationMs": 61171
     },
     {
       "project": "desktop-chromium",
       "file": "keyboard.spec.ts",
       "tests": 5,
-      "durationMs": 24738
+      "durationMs": 15366
     },
     {
       "project": "desktop-chromium",
       "file": "khatmah-reader.spec.ts",
-      "tests": 11,
-      "durationMs": 67746
+      "tests": 12,
+      "durationMs": 53708
     },
     {
       "project": "desktop-chromium",
       "file": "learning-library.spec.ts",
       "tests": 15,
-      "durationMs": 134906
+      "durationMs": 144270
     },
     {
       "project": "desktop-chromium",
       "file": "learning-production.spec.ts",
       "tests": 10,
-      "durationMs": 25095
+      "durationMs": 27061
     },
     {
       "project": "desktop-chromium",
       "file": "legal-pages.spec.ts",
       "tests": 5,
-      "durationMs": 89
+      "durationMs": 96
     },
     {
       "project": "desktop-chromium",
       "file": "long-session-reliability.spec.ts",
       "tests": 1,
-      "durationMs": 8868
+      "durationMs": 9949
     },
     {
       "project": "desktop-chromium",
       "file": "manual-checklist.spec.ts",
       "tests": 28,
-      "durationMs": 107201
+      "durationMs": 80119
     },
     {
       "project": "desktop-chromium",
       "file": "masbaha-appearance.spec.ts",
-      "tests": 20,
-      "durationMs": 89919
+      "tests": 21,
+      "durationMs": 87837
     },
     {
       "project": "desktop-chromium",
       "file": "masbaha-quiet.spec.ts",
       "tests": 3,
-      "durationMs": 11741
+      "durationMs": 12916
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "masbaha-scroll-polish.spec.ts",
+      "tests": 27,
+      "durationMs": 175417
     },
     {
       "project": "desktop-chromium",
       "file": "masbaha-settings.spec.ts",
-      "tests": 2,
-      "durationMs": 15025
+      "tests": 6,
+      "durationMs": 17700
     },
     {
       "project": "desktop-chromium",
       "file": "mobile-pinch-behavior.spec.ts",
       "tests": 1,
-      "durationMs": 4061
+      "durationMs": 3482
     },
     {
       "project": "desktop-chromium",
       "file": "mobile-sharing-filters.spec.ts",
       "tests": 4,
-      "durationMs": 40563
+      "durationMs": 47637
     },
     {
       "project": "desktop-chromium",
       "file": "modal-card-feedback.spec.ts",
       "tests": 2,
-      "durationMs": 8951
+      "durationMs": 13149
     },
     {
       "project": "desktop-chromium",
       "file": "modal-safe-sizing.spec.ts",
       "tests": 12,
-      "durationMs": 94537
+      "durationMs": 119964
     },
     {
       "project": "desktop-chromium",
       "file": "motion-control-polish.spec.ts",
-      "tests": 4,
-      "durationMs": 23373
+      "tests": 6,
+      "durationMs": 60392
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "motion-stress-qa.spec.ts",
+      "tests": 3,
+      "durationMs": 25103
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-approved-chrome.spec.ts",
       "tests": 5,
-      "durationMs": 53001
+      "durationMs": 49744
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-audio-library.spec.ts",
       "tests": 6,
-      "durationMs": 26420
+      "durationMs": 27413
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-balanced-reader.spec.ts",
       "tests": 5,
-      "durationMs": 54880
+      "durationMs": 60738
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-baqarah-audio.spec.ts",
       "tests": 1,
-      "durationMs": 4163
+      "durationMs": 4795
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-button-consistency.spec.ts",
+      "tests": 4,
+      "durationMs": 31346
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-compact-alignment.spec.ts",
+      "tests": 6,
+      "durationMs": 10339
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-compact-header.spec.ts",
+      "tests": 3,
+      "durationMs": 12768
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-compact-toolbar.spec.ts",
+      "tests": 8,
+      "durationMs": 45559
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-connected-study.spec.ts",
+      "tests": 21,
+      "durationMs": 111908
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-desktop-rail.spec.ts",
       "tests": 6,
-      "durationMs": 32940
+      "durationMs": 47435
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-desktop-stability.spec.ts",
+      "tests": 4,
+      "durationMs": 24706
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-edge-chrome.spec.ts",
+      "tests": 4,
+      "durationMs": 55077
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-fallback.spec.ts",
       "tests": 4,
-      "durationMs": 23238
+      "durationMs": 32805
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-glass-clarity.spec.ts",
       "tests": 2,
-      "durationMs": 11616
+      "durationMs": 12067
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-header-progress.spec.ts",
+      "tests": 14,
+      "durationMs": 105920
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-hover-contrast.spec.ts",
-      "tests": 16,
-      "durationMs": 73933
+      "tests": 30,
+      "durationMs": 220034
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-hover-rail-ar.spec.ts",
-      "tests": 60,
-      "durationMs": 305109
+      "tests": 10,
+      "durationMs": 106427
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-hover-rail-en.spec.ts",
-      "tests": 60,
-      "durationMs": 304517
+      "tests": 10,
+      "durationMs": 88179
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-immersive.spec.ts",
       "tests": 7,
-      "durationMs": 35481
+      "durationMs": 39211
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-index-layout.spec.ts",
+      "tests": 11,
+      "durationMs": 76912
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-index-theme.spec.ts",
+      "tests": 14,
+      "durationMs": 160080
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-integrated-study-header.spec.ts",
+      "tests": 8,
+      "durationMs": 104087
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-interaction-refinements.spec.ts",
       "tests": 9,
-      "durationMs": 34529
+      "durationMs": 35977
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-keyboard-navigation.spec.ts",
+      "tests": 4,
+      "durationMs": 42711
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-magnification.spec.ts",
       "tests": 4,
-      "durationMs": 27873
+      "durationMs": 45677
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-menu-interactions.spec.ts",
+      "tests": 5,
+      "durationMs": 43686
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-mobile-translation-mode.spec.ts",
       "tests": 1,
-      "durationMs": 10550
+      "durationMs": 14449
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-opening-readability.spec.ts",
       "tests": 4,
-      "durationMs": 14694
+      "durationMs": 17771
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-overlay.spec.ts",
       "tests": 2,
-      "durationMs": 8957
+      "durationMs": 14054
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-page-navigation.spec.ts",
+      "tests": 8,
+      "durationMs": 114053
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-phone-header.spec.ts",
+      "tests": 8,
+      "durationMs": 26923
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-phone-index.spec.ts",
       "tests": 3,
-      "durationMs": 21718
+      "durationMs": 27049
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-quick-destinations.spec.ts",
+      "tests": 10,
+      "durationMs": 78446
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-reader-options.spec.ts",
+      "tests": 10,
+      "durationMs": 78851
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-selection-gestures.spec.ts",
+      "tests": 2,
+      "durationMs": 25728
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-selection-sharing.spec.ts",
+      "tests": 6,
+      "durationMs": 72352
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-sidebar-settings.spec.ts",
+      "tests": 3,
+      "durationMs": 38393
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-sizing-feedback.spec.ts",
       "tests": 6,
-      "durationMs": 28630
+      "durationMs": 23885
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-study-density.spec.ts",
+      "tests": 6,
+      "durationMs": 40087
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-study-header-reflow.spec.ts",
+      "tests": 9,
+      "durationMs": 53328
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-study-stability.spec.ts",
+      "tests": 6,
+      "durationMs": 25671
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-toolbar-spacing.spec.ts",
+      "tests": 4,
+      "durationMs": 17478
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-toolbar-themes.spec.ts",
+      "tests": 4,
+      "durationMs": 14118
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-tools-clarity.spec.ts",
+      "tests": 2,
+      "durationMs": 16484
     },
     {
       "project": "desktop-chromium",
       "file": "mushaf-touch-states.spec.ts",
       "tests": 2,
-      "durationMs": 6185
+      "durationMs": 6989
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-unified-share.spec.ts",
+      "tests": 6,
+      "durationMs": 41503
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "mushaf-zoom-page-navigation.spec.ts",
+      "tests": 5,
+      "durationMs": 76792
     },
     {
       "project": "desktop-chromium",
       "file": "narrow-layout.spec.ts",
       "tests": 3,
-      "durationMs": 15843
+      "durationMs": 11015
     },
     {
       "project": "desktop-chromium",
       "file": "navigation-motion.spec.ts",
       "tests": 6,
-      "durationMs": 40065
+      "durationMs": 60902
     },
     {
       "project": "desktop-chromium",
       "file": "navigation.spec.ts",
       "tests": 12,
-      "durationMs": 62316
+      "durationMs": 41003
     },
     {
       "project": "desktop-chromium",
       "file": "next-release-location-dialogs.spec.ts",
       "tests": 24,
-      "durationMs": 151952
+      "durationMs": 128332
     },
     {
       "project": "desktop-chromium",
       "file": "notification-relevance.spec.ts",
       "tests": 2,
-      "durationMs": 8542
+      "durationMs": 5963
     },
     {
       "project": "desktop-chromium",
       "file": "notification-usability.spec.ts",
-      "tests": 4,
-      "durationMs": 17893
+      "tests": 6,
+      "durationMs": 76048
     },
     {
       "project": "desktop-chromium",
       "file": "offline-core.spec.ts",
       "tests": 1,
-      "durationMs": 9338
+      "durationMs": 8705
     },
     {
       "project": "desktop-chromium",
       "file": "offline-downloads.spec.ts",
       "tests": 8,
-      "durationMs": 41646
+      "durationMs": 42744
     },
     {
       "project": "desktop-chromium",
       "file": "offline-overview.spec.ts",
       "tests": 8,
-      "durationMs": 44613
+      "durationMs": 37017
     },
     {
       "project": "desktop-chromium",
       "file": "ordinary-controls.spec.ts",
       "tests": 2,
-      "durationMs": 9773
+      "durationMs": 11460
     },
     {
       "project": "desktop-chromium",
       "file": "overlay-book-options.spec.ts",
       "tests": 6,
-      "durationMs": 17275
+      "durationMs": 19957
     },
     {
       "project": "desktop-chromium",
       "file": "overlay-consistency.spec.ts",
       "tests": 9,
-      "durationMs": 46253
+      "durationMs": 46326
     },
     {
       "project": "desktop-chromium",
       "file": "overlay-geometry.spec.ts",
       "tests": 5,
-      "durationMs": 22744
+      "durationMs": 14836
     },
     {
       "project": "desktop-chromium",
       "file": "overlay-mushaf-refinement.spec.ts",
       "tests": 8,
-      "durationMs": 34755
+      "durationMs": 24295
     },
     {
       "project": "desktop-chromium",
       "file": "owner-followup-controls.spec.ts",
       "tests": 7,
-      "durationMs": 30248
+      "durationMs": 24194
     },
     {
       "project": "desktop-chromium",
       "file": "page-layout-consistency.spec.ts",
       "tests": 11,
-      "durationMs": 56991
+      "durationMs": 51615
     },
     {
       "project": "desktop-chromium",
       "file": "paper-grain.spec.ts",
       "tests": 14,
-      "durationMs": 76700
+      "durationMs": 94461
     },
     {
       "project": "desktop-chromium",
       "file": "player-containment-benefits.spec.ts",
       "tests": 3,
-      "durationMs": 34639
+      "durationMs": 35661
     },
     {
       "project": "desktop-chromium",
       "file": "practical-devotional-access.spec.ts",
       "tests": 23,
-      "durationMs": 121170
+      "durationMs": 99882
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-actions-responsive.spec.ts",
       "tests": 12,
-      "durationMs": 111426
+      "durationMs": 110964
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-card-desktop.spec.ts",
       "tests": 22,
-      "durationMs": 104303
+      "durationMs": 104003
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-glass-hierarchy.spec.ts",
       "tests": 7,
-      "durationMs": 54278
+      "durationMs": 44600
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-scroll-padding.spec.ts",
       "tests": 2,
-      "durationMs": 4705
+      "durationMs": 3665
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-seconds.spec.ts",
       "tests": 10,
-      "durationMs": 41460
+      "durationMs": 77452
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-selection-connection.spec.ts",
       "tests": 8,
-      "durationMs": 35049
+      "durationMs": 59473
     },
     {
       "project": "desktop-chromium",
       "file": "prayer-tracking.spec.ts",
       "tests": 4,
-      "durationMs": 13019
+      "durationMs": 13838
     },
     {
       "project": "desktop-chromium",
       "file": "pre-phase-nine.spec.ts",
       "tests": 9,
-      "durationMs": 41061
+      "durationMs": 32057
     },
     {
       "project": "desktop-chromium",
       "file": "product-images.spec.ts",
       "tests": 3,
-      "durationMs": 13316
+      "durationMs": 14970
     },
     {
       "project": "desktop-chromium",
       "file": "progress-card-design.spec.ts",
       "tests": 8,
-      "durationMs": 107640
+      "durationMs": 112065
     },
     {
       "project": "desktop-chromium",
       "file": "progress-clarity.spec.ts",
       "tests": 2,
-      "durationMs": 19812
+      "durationMs": 23220
     },
     {
       "project": "desktop-chromium",
       "file": "progress-compact-panels.spec.ts",
       "tests": 8,
-      "durationMs": 37778
+      "durationMs": 61948
     },
     {
       "project": "desktop-chromium",
       "file": "progress-dashboard.spec.ts",
       "tests": 18,
-      "durationMs": 85313
+      "durationMs": 98971
     },
     {
       "project": "desktop-chromium",
       "file": "progress-header-material.spec.ts",
       "tests": 5,
-      "durationMs": 14972
+      "durationMs": 18167
     },
     {
       "project": "desktop-chromium",
       "file": "progress-heatmap.spec.ts",
       "tests": 3,
-      "durationMs": 18204
+      "durationMs": 28754
     },
     {
       "project": "desktop-chromium",
       "file": "progress-internal-header.spec.ts",
       "tests": 4,
-      "durationMs": 12551
+      "durationMs": 12668
     },
     {
       "project": "desktop-chromium",
       "file": "progress-narrow-tabs.spec.ts",
       "tests": 2,
-      "durationMs": 17904
+      "durationMs": 9789
     },
     {
       "project": "desktop-chromium",
       "file": "progress-readonly-statistics.spec.ts",
       "tests": 6,
-      "durationMs": 34193
+      "durationMs": 33682
     },
     {
       "project": "desktop-chromium",
       "file": "progress-responsive.spec.ts",
       "tests": 5,
-      "durationMs": 14902
+      "durationMs": 10987
     },
     {
       "project": "desktop-chromium",
       "file": "progress-trends.spec.ts",
       "tests": 13,
-      "durationMs": 66477
+      "durationMs": 70698
     },
     {
       "project": "desktop-chromium",
       "file": "progress-vnext.spec.ts",
       "tests": 6,
-      "durationMs": 37469
+      "durationMs": 37105
     },
     {
       "project": "desktop-chromium",
       "file": "progress-zikr-history.spec.ts",
       "tests": 2,
-      "durationMs": 7575
+      "durationMs": 7728
     },
     {
       "project": "desktop-chromium",
       "file": "pwa-update-flow.spec.ts",
       "tests": 2,
-      "durationMs": 44005
+      "durationMs": 34795
     },
     {
       "project": "desktop-chromium",
       "file": "pwa-update.spec.ts",
       "tests": 2,
-      "durationMs": 5316
+      "durationMs": 6215
     },
     {
       "project": "desktop-chromium",
       "file": "qibla-automatic-mobile.spec.ts",
       "tests": 10,
-      "durationMs": 33256
+      "durationMs": 25937
     },
     {
       "project": "desktop-chromium",
       "file": "qibla-clarity.spec.ts",
       "tests": 24,
-      "durationMs": 62946
+      "durationMs": 79660
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "qibla-full-refinements.spec.ts",
+      "tests": 4,
+      "durationMs": 14345
     },
     {
       "project": "desktop-chromium",
       "file": "quiet-garden.spec.ts",
       "tests": 9,
-      "durationMs": 38121
+      "durationMs": 30480
     },
     {
       "project": "desktop-chromium",
       "file": "quiet-reading-toolbar.spec.ts",
       "tests": 12,
-      "durationMs": 64289
+      "durationMs": 98196
     },
     {
       "project": "desktop-chromium",
       "file": "quran-enlarged-reading.spec.ts",
-      "tests": 5,
-      "durationMs": 34241
+      "tests": 8,
+      "durationMs": 68333
     },
     {
       "project": "desktop-chromium",
       "file": "quran-entry-stability.spec.ts",
       "tests": 6,
-      "durationMs": 37565
+      "durationMs": 29654
     },
     {
       "project": "desktop-chromium",
       "file": "quran-inline-player.spec.ts",
       "tests": 6,
-      "durationMs": 32819
+      "durationMs": 30149
     },
     {
       "project": "desktop-chromium",
       "file": "quran-listening.spec.ts",
       "tests": 8,
-      "durationMs": 50198
+      "durationMs": 44454
     },
     {
       "project": "desktop-chromium",
       "file": "quran-meaning-card.spec.ts",
       "tests": 12,
-      "durationMs": 93093
+      "durationMs": 52545
     },
     {
       "project": "desktop-chromium",
       "file": "quran-snippet-typography.spec.ts",
       "tests": 12,
-      "durationMs": 77062
+      "durationMs": 91176
     },
     {
       "project": "desktop-chromium",
       "file": "quran-translation-layout.spec.ts",
       "tests": 14,
-      "durationMs": 94181
+      "durationMs": 142059
     },
     {
       "project": "desktop-chromium",
       "file": "quran-translation.spec.ts",
       "tests": 6,
-      "durationMs": 35978
+      "durationMs": 55975
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "quran-viewport-refinement.spec.ts",
+      "tests": 11,
+      "durationMs": 80518
     },
     {
       "project": "desktop-chromium",
       "file": "quran-wird-plan-form.spec.ts",
-      "tests": 4,
-      "durationMs": 52928
+      "tests": 6,
+      "durationMs": 50466
     },
     {
       "project": "desktop-chromium",
       "file": "quran-wird-responsive.spec.ts",
       "tests": 4,
-      "durationMs": 14369
+      "durationMs": 10927
     },
     {
       "project": "desktop-chromium",
       "file": "quran-word-layout.spec.ts",
       "tests": 28,
-      "durationMs": 173823
+      "durationMs": 185056
     },
     {
       "project": "desktop-chromium",
       "file": "reader-alignment.spec.ts",
       "tests": 15,
-      "durationMs": 66836
+      "durationMs": 104763
     },
     {
       "project": "desktop-chromium",
       "file": "reader-artwork-coverage.spec.ts",
       "tests": 6,
-      "durationMs": 28222
+      "durationMs": 25235
     },
     {
       "project": "desktop-chromium",
       "file": "reader-artwork-curation.spec.ts",
       "tests": 2,
-      "durationMs": 6495
+      "durationMs": 10482
     },
     {
       "project": "desktop-chromium",
       "file": "reader-artwork-part2.spec.ts",
       "tests": 3,
-      "durationMs": 26222
+      "durationMs": 29092
     },
     {
       "project": "desktop-chromium",
       "file": "reader-artwork.spec.ts",
       "tests": 8,
-      "durationMs": 34323
+      "durationMs": 29259
     },
     {
       "project": "desktop-chromium",
       "file": "reader-benefits.spec.ts",
       "tests": 16,
-      "durationMs": 76145
+      "durationMs": 94359
     },
     {
       "project": "desktop-chromium",
       "file": "reader-collection-panel.spec.ts",
       "tests": 4,
-      "durationMs": 19467
+      "durationMs": 30510
     },
     {
       "project": "desktop-chromium",
       "file": "reader-control-consistency.spec.ts",
       "tests": 18,
-      "durationMs": 52723
+      "durationMs": 83631
     },
     {
       "project": "desktop-chromium",
       "file": "reader-focus-intent.spec.ts",
       "tests": 6,
-      "durationMs": 26287
+      "durationMs": 17775
     },
     {
       "project": "desktop-chromium",
       "file": "reader-guidance-layout.spec.ts",
       "tests": 2,
-      "durationMs": 18024
+      "durationMs": 15248
     },
     {
       "project": "desktop-chromium",
       "file": "reader-header-refinement.spec.ts",
       "tests": 4,
-      "durationMs": 27471
+      "durationMs": 43597
     },
     {
       "project": "desktop-chromium",
       "file": "reader-microinteractions.spec.ts",
       "tests": 31,
-      "durationMs": 116760
+      "durationMs": 117848
     },
     {
       "project": "desktop-chromium",
       "file": "reader-mushaf-lettering.spec.ts",
       "tests": 12,
-      "durationMs": 64358
+      "durationMs": 58478
     },
     {
       "project": "desktop-chromium",
       "file": "reader-options.spec.ts",
       "tests": 8,
-      "durationMs": 46970
+      "durationMs": 37242
     },
     {
       "project": "desktop-chromium",
       "file": "reader-quran-refinement.spec.ts",
       "tests": 9,
-      "durationMs": 35474
+      "durationMs": 38212
     },
     {
       "project": "desktop-chromium",
       "file": "reader-scene.spec.ts",
       "tests": 14,
-      "durationMs": 105417
+      "durationMs": 87292
     },
     {
       "project": "desktop-chromium",
       "file": "reader-temporary-counter.spec.ts",
       "tests": 10,
-      "durationMs": 59779
+      "durationMs": 81455
     },
     {
       "project": "desktop-chromium",
       "file": "reading-preference-polish.spec.ts",
       "tests": 8,
-      "durationMs": 29244
+      "durationMs": 31498
     },
     {
       "project": "desktop-chromium",
       "file": "reading-progress-thickness.spec.ts",
       "tests": 2,
-      "durationMs": 5868
+      "durationMs": 9214
     },
     {
       "project": "desktop-chromium",
       "file": "reading-reliability.spec.ts",
       "tests": 6,
-      "durationMs": 36122
+      "durationMs": 26432
     },
     {
       "project": "desktop-chromium",
       "file": "reduce-transparency.spec.ts",
       "tests": 3,
-      "durationMs": 10054
+      "durationMs": 6420
     },
     {
       "project": "desktop-chromium",
       "file": "release-history.spec.ts",
       "tests": 2,
-      "durationMs": 20699
+      "durationMs": 23278
     },
     {
       "project": "desktop-chromium",
       "file": "relevant-now.spec.ts",
       "tests": 4,
-      "durationMs": 13931
+      "durationMs": 10937
     },
     {
       "project": "desktop-chromium",
       "file": "reliance-mushaf.spec.ts",
       "tests": 2,
-      "durationMs": 5882
+      "durationMs": 7048
     },
     {
       "project": "desktop-chromium",
       "file": "reminder-reliability.spec.ts",
       "tests": 2,
-      "durationMs": 7882
+      "durationMs": 11323
     },
     {
       "project": "desktop-chromium",
       "file": "reminder-responsive.spec.ts",
       "tests": 11,
-      "durationMs": 77282
+      "durationMs": 67601
     },
     {
       "project": "desktop-chromium",
       "file": "responsive.spec.ts",
       "tests": 20,
-      "durationMs": 67894
+      "durationMs": 57163
     },
     {
       "project": "desktop-chromium",
       "file": "review-reliability.spec.ts",
       "tests": 7,
-      "durationMs": 21319
+      "durationMs": 19873
     },
     {
       "project": "desktop-chromium",
       "file": "runtime-reliability.spec.ts",
       "tests": 2,
-      "durationMs": 9424
+      "durationMs": 8654
     },
     {
       "project": "desktop-chromium",
       "file": "scroll-performance.spec.ts",
       "tests": 4,
-      "durationMs": 64114
+      "durationMs": 73188
     },
     {
       "project": "desktop-chromium",
       "file": "seamless-home-material.spec.ts",
       "tests": 6,
-      "durationMs": 27069
+      "durationMs": 21468
     },
     {
       "project": "desktop-chromium",
       "file": "seamless-page-headers.spec.ts",
       "tests": 12,
-      "durationMs": 99009
+      "durationMs": 120763
     },
     {
       "project": "desktop-chromium",
       "file": "seamless-system-bars.spec.ts",
       "tests": 13,
-      "durationMs": 33267
+      "durationMs": 40137
     },
     {
       "project": "desktop-chromium",
       "file": "search.spec.ts",
       "tests": 7,
-      "durationMs": 34957
+      "durationMs": 26365
     },
     {
       "project": "desktop-chromium",
       "file": "security-headers.spec.ts",
       "tests": 2,
-      "durationMs": 4368
+      "durationMs": 3154
     },
     {
       "project": "desktop-chromium",
       "file": "session-completion.spec.ts",
       "tests": 3,
-      "durationMs": 23242
+      "durationMs": 19609
     },
     {
       "project": "desktop-chromium",
       "file": "settings-experience.spec.ts",
       "tests": 10,
-      "durationMs": 67756
+      "durationMs": 48055
     },
     {
       "project": "desktop-chromium",
       "file": "settings-prayer-location.spec.ts",
       "tests": 20,
-      "durationMs": 161936
+      "durationMs": 129115
     },
     {
       "project": "desktop-chromium",
       "file": "settings-programmers.spec.ts",
       "tests": 3,
-      "durationMs": 16300
+      "durationMs": 20927
     },
     {
       "project": "desktop-chromium",
       "file": "settings-progress-clarity.spec.ts",
       "tests": 8,
-      "durationMs": 74929
+      "durationMs": 62337
     },
     {
       "project": "desktop-chromium",
       "file": "settings-readiness-surfaces.spec.ts",
       "tests": 4,
-      "durationMs": 17706
+      "durationMs": 26612
     },
     {
       "project": "desktop-chromium",
       "file": "settings-row-hover.spec.ts",
       "tests": 3,
-      "durationMs": 23076
+      "durationMs": 23009
     },
     {
       "project": "desktop-chromium",
       "file": "settings-simplification.spec.ts",
       "tests": 16,
-      "durationMs": 103781
+      "durationMs": 85327
     },
     {
       "project": "desktop-chromium",
       "file": "shared-card-finish.spec.ts",
       "tests": 10,
-      "durationMs": 48805
+      "durationMs": 52189
     },
     {
       "project": "desktop-chromium",
       "file": "shared-interface-scene.spec.ts",
       "tests": 1,
-      "durationMs": 13490
+      "durationMs": 9520
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-arrows.spec.ts",
       "tests": 4,
-      "durationMs": 30752
+      "durationMs": 36624
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-benefits-home.spec.ts",
       "tests": 6,
-      "durationMs": 53294
+      "durationMs": 36516
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-board-layout.spec.ts",
       "tests": 5,
-      "durationMs": 71181
+      "durationMs": 61849
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-caption.spec.ts",
       "tests": 2,
-      "durationMs": 16122
+      "durationMs": 17275
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-curated.spec.ts",
       "tests": 6,
-      "durationMs": 37160
+      "durationMs": 47784
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "sharing-footer-identity.spec.ts",
+      "tests": 2,
+      "durationMs": 18916
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-full-bleed.spec.ts",
       "tests": 8,
-      "durationMs": 59865
+      "durationMs": 48892
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "sharing-glossary-collection.spec.ts",
+      "tests": 1,
+      "durationMs": 7998
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "sharing-glossary-footer.spec.ts",
+      "tests": 6,
+      "durationMs": 79762
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-layout-refinement.spec.ts",
       "tests": 6,
-      "durationMs": 44264
+      "durationMs": 30116
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "sharing-polished-concepts.spec.ts",
+      "tests": 2,
+      "durationMs": 29744
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-refinement.spec.ts",
       "tests": 16,
-      "durationMs": 185948
+      "durationMs": 152872
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-responsive-preview.spec.ts",
       "tests": 8,
-      "durationMs": 43141
+      "durationMs": 52462
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-steps.spec.ts",
       "tests": 4,
-      "durationMs": 45273
+      "durationMs": 47876
     },
     {
       "project": "desktop-chromium",
       "file": "sharing-themes.spec.ts",
       "tests": 3,
-      "durationMs": 17934
+      "durationMs": 18083
     },
     {
       "project": "desktop-chromium",
       "file": "soft-paper-candidate.spec.ts",
       "tests": 3,
-      "durationMs": 20551
+      "durationMs": 14119
     },
     {
       "project": "desktop-chromium",
       "file": "standalone-counter-footer.spec.ts",
       "tests": 8,
-      "durationMs": 26422
+      "durationMs": 26034
     },
     {
       "project": "desktop-chromium",
       "file": "startup-performance.spec.ts",
       "tests": 3,
-      "durationMs": 12758
+      "durationMs": 12769
     },
     {
       "project": "desktop-chromium",
       "file": "sticky-prayer-cards.spec.ts",
       "tests": 4,
-      "durationMs": 22276
+      "durationMs": 22307
     },
     {
       "project": "desktop-chromium",
       "file": "surah-artwork.spec.ts",
       "tests": 17,
-      "durationMs": 44690
+      "durationMs": 56093
     },
     {
       "project": "desktop-chromium",
       "file": "tafsir-offline.spec.ts",
       "tests": 6,
-      "durationMs": 40201
+      "durationMs": 48645
     },
     {
       "project": "desktop-chromium",
       "file": "tafsir-overlay-geometry.spec.ts",
       "tests": 16,
-      "durationMs": 197385
+      "durationMs": 289729
     },
     {
       "project": "desktop-chromium",
       "file": "tafsir-storage.spec.ts",
       "tests": 3,
-      "durationMs": 2840
+      "durationMs": 4228
     },
     {
       "project": "desktop-chromium",
       "file": "tafsir.spec.ts",
       "tests": 2,
-      "durationMs": 23226
+      "durationMs": 17802
     },
     {
       "project": "desktop-chromium",
       "file": "tajweed-page-storage.spec.ts",
       "tests": 3,
-      "durationMs": 2968
+      "durationMs": 4246
     },
     {
       "project": "desktop-chromium",
       "file": "tajweed-pages.spec.ts",
       "tests": 10,
-      "durationMs": 82420
+      "durationMs": 59368
     },
     {
       "project": "desktop-chromium",
       "file": "tajweed-study-recovery.spec.ts",
       "tests": 2,
-      "durationMs": 6760
+      "durationMs": 7221
     },
     {
       "project": "desktop-chromium",
       "file": "tajweed-study.spec.ts",
       "tests": 20,
-      "durationMs": 171224
+      "durationMs": 169873
     },
     {
       "project": "desktop-chromium",
       "file": "todays-path.spec.ts",
       "tests": 5,
-      "durationMs": 16716
+      "durationMs": 18106
     },
     {
       "project": "desktop-chromium",
       "file": "umrah-full-reader.spec.ts",
       "tests": 4,
-      "durationMs": 71723
+      "durationMs": 39313
     },
     {
       "project": "desktop-chromium",
       "file": "umrah-mobile-guide.spec.ts",
       "tests": 4,
-      "durationMs": 10966
+      "durationMs": 11823
     },
     {
       "project": "desktop-chromium",
       "file": "umrah-reader-completion.spec.ts",
       "tests": 12,
-      "durationMs": 128049
+      "durationMs": 105520
     },
     {
       "project": "desktop-chromium",
       "file": "visual-coherence.spec.ts",
       "tests": 4,
-      "durationMs": 23938
+      "durationMs": 29851
     },
     {
       "project": "desktop-chromium",
       "file": "wird-evidence-sharing.spec.ts",
       "tests": 6,
-      "durationMs": 34574
+      "durationMs": 33242
     },
     {
       "project": "desktop-chromium",
       "file": "wird-remaining-source.spec.ts",
       "tests": 40,
-      "durationMs": 150247
+      "durationMs": 421706
     },
     {
       "project": "desktop-chromium",
       "file": "wird-source-continuation.spec.ts",
       "tests": 12,
-      "durationMs": 77711
+      "durationMs": 56001
     },
     {
       "project": "desktop-chromium",
       "file": "word-meaning-source-review.spec.ts",
       "tests": 5,
-      "durationMs": 48181
+      "durationMs": 31242
     },
     {
       "project": "desktop-chromium",
       "file": "word-meanings.spec.ts",
       "tests": 4,
-      "durationMs": 9374
+      "durationMs": 11779
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "worship-compact-polish.spec.ts",
+      "tests": 6,
+      "durationMs": 35277
     },
     {
       "project": "desktop-chromium",
       "file": "worship-curriculum.spec.ts",
       "tests": 12,
-      "durationMs": 50478
+      "durationMs": 64201
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "worship-desktop-compact.spec.ts",
+      "tests": 9,
+      "durationMs": 82435
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "worship-fixed-frame.spec.ts",
+      "tests": 14,
+      "durationMs": 55078
     },
     {
       "project": "desktop-chromium",
       "file": "worship-instruction-first.spec.ts",
       "tests": 4,
-      "durationMs": 18731
+      "durationMs": 17627
     },
     {
       "project": "desktop-chromium",
       "file": "worship-learning.spec.ts",
       "tests": 6,
-      "durationMs": 18803
+      "durationMs": 16349
     },
     {
       "project": "desktop-chromium",
       "file": "worship-native-maps.spec.ts",
       "tests": 2,
-      "durationMs": 9450
+      "durationMs": 8996
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "worship-review-followup.spec.ts",
+      "tests": 8,
+      "durationMs": 72590
     },
     {
       "project": "desktop-chromium",
       "file": "worship-sticky-navigation.spec.ts",
       "tests": 4,
-      "durationMs": 28111
+      "durationMs": 23715
+    },
+    {
+      "project": "desktop-chromium",
+      "file": "worship-ux-refinement.spec.ts",
+      "tests": 5,
+      "durationMs": 32665
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "adaptive-navigation.spec.ts",
       "tests": 20,
-      "durationMs": 98801
+      "durationMs": 130410
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "additional-timing-follow.spec.ts",
       "tests": 1,
-      "durationMs": 6399
+      "durationMs": 7084
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "after-prayer-arrangement.spec.ts",
       "tests": 2,
-      "durationMs": 19002
+      "durationMs": 20221
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "android-reliability.spec.ts",
       "tests": 2,
-      "durationMs": 15185
+      "durationMs": 19839
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "android-safe-areas.spec.ts",
       "tests": 8,
-      "durationMs": 49698
+      "durationMs": 74292
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "app-materials.spec.ts",
       "tests": 4,
-      "durationMs": 69537
+      "durationMs": 74897
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "app-motion-audit-devotional.spec.ts",
       "tests": 28,
-      "durationMs": 90357
+      "durationMs": 109979
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "app-motion-audit-information.spec.ts",
       "tests": 28,
-      "durationMs": 107760
+      "durationMs": 116198
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "app-motion-audit-preferences.spec.ts",
       "tests": 32,
-      "durationMs": 133243
+      "durationMs": 153599
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "app-motion-audit.spec.ts",
       "tests": 57,
-      "durationMs": 183019
+      "durationMs": 271156
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "app-review-reliability.spec.ts",
       "tests": 4,
-      "durationMs": 32813
+      "durationMs": 37261
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-compact-dock.spec.ts",
       "tests": 8,
-      "durationMs": 127224
+      "durationMs": 108352
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-continuity.spec.ts",
       "tests": 8,
-      "durationMs": 66922
+      "durationMs": 116501
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-control-lock.spec.ts",
       "tests": 4,
-      "durationMs": 40121
+      "durationMs": 51647
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-download-recovery.spec.ts",
       "tests": 2,
-      "durationMs": 24295
+      "durationMs": 35899
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-expanded-layout.spec.ts",
       "tests": 10,
-      "durationMs": 66777
+      "durationMs": 137405
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-experience-improvements.spec.ts",
       "tests": 20,
-      "durationMs": 216627
+      "durationMs": 135751
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-file-export.spec.ts",
       "tests": 2,
-      "durationMs": 19299
+      "durationMs": 22453
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-haram-downloads.spec.ts",
       "tests": 15,
-      "durationMs": 146478
+      "durationMs": 211546
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "audio-header-position.spec.ts",
+      "tests": 9,
+      "durationMs": 58617
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-integrity.spec.ts",
       "tests": 20,
-      "durationMs": 124667
+      "durationMs": 83518
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-mushaf-space.spec.ts",
       "tests": 9,
-      "durationMs": 91380
+      "durationMs": 76986
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-optional-voice.spec.ts",
       "tests": 12,
-      "durationMs": 37646
+      "durationMs": 42324
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-options-library.spec.ts",
       "tests": 24,
-      "durationMs": 124605
+      "durationMs": 185196
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-quran-reciters.spec.ts",
       "tests": 2,
-      "durationMs": 8113
+      "durationMs": 10535
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "audio-reading-settings.spec.ts",
+      "tests": 9,
+      "durationMs": 90229
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-surah-stream.spec.ts",
       "tests": 18,
-      "durationMs": 260511
+      "durationMs": 166188
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio-track-sync.spec.ts",
       "tests": 16,
-      "durationMs": 164092
+      "durationMs": 190670
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audio.spec.ts",
       "tests": 4,
-      "durationMs": 24069
+      "durationMs": 38828
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "audit-remediation.spec.ts",
       "tests": 4,
-      "durationMs": 17823
+      "durationMs": 16183
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "ayah-image-sharing.spec.ts",
-      "tests": 4,
-      "durationMs": 64880
+      "tests": 12,
+      "durationMs": 226222
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "ayah-interactions.spec.ts",
       "tests": 4,
-      "durationMs": 78786
+      "durationMs": 49130
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "ayah-sharing-scope.spec.ts",
       "tests": 2,
-      "durationMs": 15903
+      "durationMs": 14219
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "book-immersive.spec.ts",
+      "tests": 9,
+      "durationMs": 115907
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-layout.spec.ts",
       "tests": 9,
-      "durationMs": 237772
+      "durationMs": 285449
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-navigation-targets.spec.ts",
       "tests": 5,
-      "durationMs": 69672
+      "durationMs": 78565
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-paged-view.spec.ts",
       "tests": 2,
-      "durationMs": 28278
+      "durationMs": 53578
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "book-reader-experience.spec.ts",
+      "tests": 3,
+      "durationMs": 32850
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-reader-toolbar.spec.ts",
       "tests": 6,
-      "durationMs": 75909
+      "durationMs": 79338
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-reading-polish.spec.ts",
       "tests": 4,
-      "durationMs": 32585
+      "durationMs": 38959
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-reference-review.spec.ts",
       "tests": 3,
-      "durationMs": 23706
+      "durationMs": 23687
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-review-release.spec.ts",
       "tests": 16,
-      "durationMs": 76792
+      "durationMs": 128207
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-source-notes.spec.ts",
       "tests": 13,
-      "durationMs": 89773
+      "durationMs": 244685
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "book-source-order.spec.ts",
       "tests": 1,
-      "durationMs": 4668
+      "durationMs": 6809
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "books-audio-responsive.spec.ts",
       "tests": 4,
-      "durationMs": 46542
+      "durationMs": 42880
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "books-worship-recommendations.spec.ts",
       "tests": 6,
-      "durationMs": 33033
+      "durationMs": 29460
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "button-family-consistency.spec.ts",
       "tests": 5,
-      "durationMs": 28707
+      "durationMs": 33825
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "card-frost-reference.spec.ts",
       "tests": 2,
-      "durationMs": 31516
+      "durationMs": 44660
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "card-hover-feedback.spec.ts",
+      "tests": 4,
+      "durationMs": 23062
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "chrome-material-parity.spec.ts",
       "tests": 2,
-      "durationMs": 24214
+      "durationMs": 18864
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "compact-icon-feedback.spec.ts",
       "tests": 2,
-      "durationMs": 7276
+      "durationMs": 13838
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "compact-practice.spec.ts",
       "tests": 13,
-      "durationMs": 156410
+      "durationMs": 164173
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "compact-prayer-status.spec.ts",
+      "tests": 17,
+      "durationMs": 115972
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "compact-prayer.spec.ts",
       "tests": 36,
-      "durationMs": 273298
+      "durationMs": 449619
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "compact-reading-headers.spec.ts",
       "tests": 8,
-      "durationMs": 54518
+      "durationMs": 46012
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "completion-context.spec.ts",
       "tests": 1,
-      "durationMs": 2728
+      "durationMs": 5701
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "completion-reflection.spec.ts",
       "tests": 16,
-      "durationMs": 132433
+      "durationMs": 126484
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "consolidated-reading.spec.ts",
       "tests": 5,
-      "durationMs": 57037
+      "durationMs": 55653
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "contextual-reminder-plan.spec.ts",
       "tests": 6,
-      "durationMs": 72363
+      "durationMs": 61688
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "control-alignment.spec.ts",
       "tests": 2,
-      "durationMs": 21425
+      "durationMs": 20497
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "control-feedback-sharing.spec.ts",
       "tests": 4,
-      "durationMs": 23353
+      "durationMs": 35732
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "counter-accessibility.spec.ts",
       "tests": 2,
-      "durationMs": 15695
+      "durationMs": 19237
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "counter-footer-pickers.spec.ts",
       "tests": 4,
-      "durationMs": 63731
+      "durationMs": 46298
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "counter-numeral-direction.spec.ts",
       "tests": 2,
-      "durationMs": 6308
+      "durationMs": 30307
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "desktop-scroll-access.spec.ts",
       "tests": 4,
-      "durationMs": 30144
+      "durationMs": 25750
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "devotional-footer.spec.ts",
       "tests": 18,
-      "durationMs": 149214
+      "durationMs": 113245
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "dhikr-evidence-alignment.spec.ts",
       "tests": 4,
-      "durationMs": 17193
+      "durationMs": 12595
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "dropdown-protection.spec.ts",
       "tests": 19,
-      "durationMs": 260756
+      "durationMs": 191071
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "dropdown-reading-theme.spec.ts",
+      "tests": 15,
+      "durationMs": 119607
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "enlarged-control-reflow.spec.ts",
       "tests": 4,
-      "durationMs": 20635
+      "durationMs": 19974
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "final-touch-quality.spec.ts",
       "tests": 8,
-      "durationMs": 51830
+      "durationMs": 39202
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "first-use-calm-controls.spec.ts",
       "tests": 11,
-      "durationMs": 175547
+      "durationMs": 193135
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "focus-highlight-surfaces.spec.ts",
       "tests": 3,
-      "durationMs": 22206
+      "durationMs": 23252
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "glass-reader-polish.spec.ts",
       "tests": 6,
-      "durationMs": 21521
+      "durationMs": 29291
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "glass-refinement.spec.ts",
       "tests": 10,
-      "durationMs": 104120
+      "durationMs": 76550
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "header-frost-fallback.spec.ts",
       "tests": 2,
-      "durationMs": 6723
+      "durationMs": 7004
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "header-zoom-settings.spec.ts",
-      "tests": 16,
-      "durationMs": 105256
+      "tests": 20,
+      "durationMs": 161917
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "home-aligned-location.spec.ts",
+      "tests": 10,
+      "durationMs": 75151
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-app-sharing.spec.ts",
-      "tests": 21,
-      "durationMs": 140680
+      "tests": 25,
+      "durationMs": 270505
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-card-refinements.spec.ts",
       "tests": 4,
-      "durationMs": 17836
+      "durationMs": 21084
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-clarity.spec.ts",
       "tests": 24,
-      "durationMs": 195024
+      "durationMs": 292393
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-date-rail.spec.ts",
       "tests": 4,
-      "durationMs": 41901
+      "durationMs": 26986
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-glass-parity.spec.ts",
       "tests": 12,
-      "durationMs": 134751
+      "durationMs": 207597
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-image-loading.spec.ts",
       "tests": 3,
-      "durationMs": 12926
+      "durationMs": 9429
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-learning-entry.spec.ts",
       "tests": 12,
-      "durationMs": 92767
+      "durationMs": 87357
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-material-colors.spec.ts",
       "tests": 8,
-      "durationMs": 56018
+      "durationMs": 75664
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "home-mobile-prayer-bar.spec.ts",
+      "tests": 12,
+      "durationMs": 121321
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-prayer-dialog.spec.ts",
       "tests": 24,
-      "durationMs": 208067
+      "durationMs": 200411
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-prayer-moment.spec.ts",
       "tests": 4,
-      "durationMs": 23953
+      "durationMs": 19072
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-prayer-motion.spec.ts",
       "tests": 2,
-      "durationMs": 17310
+      "durationMs": 30156
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-prayer-overview.spec.ts",
-      "tests": 19,
-      "durationMs": 181541
+      "tests": 20,
+      "durationMs": 201727
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-prayer-scroll.spec.ts",
       "tests": 8,
-      "durationMs": 54431
+      "durationMs": 88452
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-prayer-status.spec.ts",
       "tests": 20,
-      "durationMs": 118292
+      "durationMs": 176473
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "home-qibla-compact.spec.ts",
+      "tests": 2,
+      "durationMs": 30538
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-quick-share.spec.ts",
       "tests": 8,
-      "durationMs": 38412
+      "durationMs": 61501
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "home-responsive-polish.spec.ts",
+      "tests": 4,
+      "durationMs": 16721
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-routine-actions.spec.ts",
       "tests": 8,
-      "durationMs": 49297
+      "durationMs": 50817
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "home-time-actions.spec.ts",
       "tests": 14,
-      "durationMs": 56860
+      "durationMs": 70185
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "home-wird-rings.spec.ts",
+      "tests": 28,
+      "durationMs": 307409
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "image-first-sharing.spec.ts",
       "tests": 4,
-      "durationMs": 28453
+      "durationMs": 52928
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "independent-appearance.spec.ts",
       "tests": 4,
-      "durationMs": 74700
+      "durationMs": 72633
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "khatmah-reader.spec.ts",
       "tests": 2,
-      "durationMs": 11983
+      "durationMs": 22226
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "learning-library.spec.ts",
       "tests": 11,
-      "durationMs": 203229
+      "durationMs": 123250
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "long-session-reliability.spec.ts",
       "tests": 1,
-      "durationMs": 10606
+      "durationMs": 14131
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "masbaha-appearance.spec.ts",
-      "tests": 14,
-      "durationMs": 80069
+      "tests": 15,
+      "durationMs": 91103
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "masbaha-quiet.spec.ts",
       "tests": 2,
-      "durationMs": 15556
+      "durationMs": 19488
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "masbaha-scroll-polish.spec.ts",
+      "tests": 27,
+      "durationMs": 264093
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "masbaha-settings.spec.ts",
-      "tests": 2,
-      "durationMs": 19183
+      "tests": 6,
+      "durationMs": 40880
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mobile-pinch-behavior.spec.ts",
       "tests": 1,
-      "durationMs": 3507
+      "durationMs": 3257
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mobile-sharing-filters.spec.ts",
       "tests": 4,
-      "durationMs": 41436
+      "durationMs": 42215
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "modal-card-feedback.spec.ts",
       "tests": 2,
-      "durationMs": 15417
+      "durationMs": 17975
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "modal-safe-sizing.spec.ts",
       "tests": 12,
-      "durationMs": 94477
+      "durationMs": 86316
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "motion-control-polish.spec.ts",
-      "tests": 4,
-      "durationMs": 34919
+      "tests": 6,
+      "durationMs": 69867
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "motion-stress-qa.spec.ts",
+      "tests": 3,
+      "durationMs": 35377
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-approved-chrome.spec.ts",
       "tests": 5,
-      "durationMs": 43146
+      "durationMs": 82011
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-audio-library.spec.ts",
       "tests": 6,
-      "durationMs": 54506
+      "durationMs": 51925
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-balanced-reader.spec.ts",
       "tests": 5,
-      "durationMs": 66937
+      "durationMs": 40533
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-baqarah-audio.spec.ts",
       "tests": 1,
-      "durationMs": 7983
+      "durationMs": 4697
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-button-consistency.spec.ts",
+      "tests": 4,
+      "durationMs": 37967
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-compact-alignment.spec.ts",
+      "tests": 6,
+      "durationMs": 24858
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-compact-header.spec.ts",
+      "tests": 3,
+      "durationMs": 18911
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-compact-toolbar.spec.ts",
+      "tests": 8,
+      "durationMs": 115451
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-connected-study.spec.ts",
+      "tests": 17,
+      "durationMs": 195316
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-desktop-rail.spec.ts",
       "tests": 6,
-      "durationMs": 30744
+      "durationMs": 58444
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-desktop-stability.spec.ts",
+      "tests": 2,
+      "durationMs": 16038
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-edge-chrome.spec.ts",
+      "tests": 4,
+      "durationMs": 87426
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-fallback.spec.ts",
       "tests": 4,
-      "durationMs": 38863
+      "durationMs": 41551
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-glass-clarity.spec.ts",
       "tests": 2,
-      "durationMs": 15570
+      "durationMs": 26952
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-header-progress.spec.ts",
+      "tests": 14,
+      "durationMs": 96948
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-hover-contrast.spec.ts",
-      "tests": 16,
-      "durationMs": 140949
+      "tests": 2,
+      "durationMs": 27011
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-hover-rail-ar.spec.ts",
-      "tests": 60,
-      "durationMs": 553513
+      "tests": 10,
+      "durationMs": 154047
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-hover-rail-en.spec.ts",
-      "tests": 60,
-      "durationMs": 602572
+      "tests": 10,
+      "durationMs": 174875
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "tests": 11,
+      "durationMs": 156300
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-index-theme.spec.ts",
+      "tests": 14,
+      "durationMs": 205070
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-integrated-study-header.spec.ts",
+      "tests": 8,
+      "durationMs": 138467
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-interaction-refinements.spec.ts",
       "tests": 9,
-      "durationMs": 88459
+      "durationMs": 76016
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-keyboard-navigation.spec.ts",
+      "tests": 4,
+      "durationMs": 22584
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-magnification.spec.ts",
       "tests": 4,
-      "durationMs": 28540
+      "durationMs": 54896
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-menu-interactions.spec.ts",
+      "tests": 5,
+      "durationMs": 54903
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-mobile-translation-mode.spec.ts",
       "tests": 1,
-      "durationMs": 20884
+      "durationMs": 23351
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-opening-readability.spec.ts",
       "tests": 4,
-      "durationMs": 30703
+      "durationMs": 27030
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-overlay.spec.ts",
       "tests": 2,
-      "durationMs": 23528
+      "durationMs": 20055
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-page-navigation.spec.ts",
+      "tests": 8,
+      "durationMs": 81821
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-phone-header.spec.ts",
+      "tests": 8,
+      "durationMs": 46533
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-phone-index.spec.ts",
       "tests": 3,
-      "durationMs": 57751
+      "durationMs": 27398
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-quick-destinations.spec.ts",
+      "tests": 9,
+      "durationMs": 136019
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-reader-options.spec.ts",
+      "tests": 10,
+      "durationMs": 117273
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-selection-gestures.spec.ts",
+      "tests": 2,
+      "durationMs": 33338
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-selection-sharing.spec.ts",
+      "tests": 6,
+      "durationMs": 89359
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-sidebar-settings.spec.ts",
+      "tests": 3,
+      "durationMs": 65317
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-sizing-feedback.spec.ts",
       "tests": 6,
-      "durationMs": 34905
+      "durationMs": 34071
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-study-density.spec.ts",
+      "tests": 6,
+      "durationMs": 63350
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-study-header-reflow.spec.ts",
+      "tests": 9,
+      "durationMs": 58670
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-study-stability.spec.ts",
+      "tests": 6,
+      "durationMs": 30341
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-toolbar-spacing.spec.ts",
+      "tests": 4,
+      "durationMs": 26221
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-toolbar-themes.spec.ts",
+      "tests": 4,
+      "durationMs": 26645
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "mushaf-touch-states.spec.ts",
       "tests": 2,
-      "durationMs": 6619
+      "durationMs": 11269
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-unified-share.spec.ts",
+      "tests": 6,
+      "durationMs": 51357
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "mushaf-zoom-page-navigation.spec.ts",
+      "tests": 5,
+      "durationMs": 68735
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "navigation-motion.spec.ts",
       "tests": 6,
-      "durationMs": 52429
+      "durationMs": 59852
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "navigation.spec.ts",
       "tests": 6,
-      "durationMs": 54167
+      "durationMs": 49909
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "next-release-location-dialogs.spec.ts",
       "tests": 24,
-      "durationMs": 139358
+      "durationMs": 239829
     },
     {
       "project": "desktop-firefox-smoke",
       "file": "notification-relevance.spec.ts",
+      "tests": 2,
+      "durationMs": 12004
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "offline-downloads.spec.ts",
+      "tests": 8,
+      "durationMs": 79015
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "offline-overview.spec.ts",
+      "tests": 8,
+      "durationMs": 47499
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "ordinary-controls.spec.ts",
+      "tests": 2,
+      "durationMs": 23421
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "overlay-book-options.spec.ts",
+      "tests": 6,
+      "durationMs": 38822
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "overlay-consistency.spec.ts",
+      "tests": 9,
+      "durationMs": 56603
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "overlay-mushaf-refinement.spec.ts",
+      "tests": 8,
+      "durationMs": 64220
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "owner-followup-controls.spec.ts",
+      "tests": 7,
+      "durationMs": 33048
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "page-layout-consistency.spec.ts",
+      "tests": 11,
+      "durationMs": 75242
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "paper-grain.spec.ts",
+      "tests": 14,
+      "durationMs": 129766
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "player-containment-benefits.spec.ts",
+      "tests": 2,
+      "durationMs": 30807
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "practical-devotional-access.spec.ts",
+      "tests": 11,
+      "durationMs": 109990
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "prayer-actions-responsive.spec.ts",
+      "tests": 12,
+      "durationMs": 113065
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "prayer-card-desktop.spec.ts",
+      "tests": 22,
+      "durationMs": 183994
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "prayer-glass-hierarchy.spec.ts",
+      "tests": 7,
+      "durationMs": 64511
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "prayer-scroll-padding.spec.ts",
+      "tests": 2,
+      "durationMs": 9108
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "prayer-seconds.spec.ts",
+      "tests": 10,
+      "durationMs": 67743
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "prayer-selection-connection.spec.ts",
+      "tests": 8,
+      "durationMs": 75203
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "pre-phase-nine.spec.ts",
+      "tests": 1,
+      "durationMs": 4388
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-card-design.spec.ts",
+      "tests": 8,
+      "durationMs": 163624
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-clarity.spec.ts",
+      "tests": 2,
+      "durationMs": 38521
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-compact-panels.spec.ts",
+      "tests": 8,
+      "durationMs": 84050
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-dashboard.spec.ts",
+      "tests": 18,
+      "durationMs": 148245
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-header-material.spec.ts",
+      "tests": 5,
+      "durationMs": 19606
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-heatmap.spec.ts",
+      "tests": 3,
+      "durationMs": 37540
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-internal-header.spec.ts",
+      "tests": 4,
+      "durationMs": 18723
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-narrow-tabs.spec.ts",
+      "tests": 2,
+      "durationMs": 22129
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-readonly-statistics.spec.ts",
+      "tests": 6,
+      "durationMs": 60835
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-trends.spec.ts",
+      "tests": 12,
+      "durationMs": 129363
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-vnext.spec.ts",
+      "tests": 6,
+      "durationMs": 57168
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "progress-zikr-history.spec.ts",
+      "tests": 1,
+      "durationMs": 4381
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "qibla-automatic-mobile.spec.ts",
+      "tests": 10,
+      "durationMs": 52525
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "qibla-clarity.spec.ts",
+      "tests": 24,
+      "durationMs": 142864
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "qibla-full-refinements.spec.ts",
+      "tests": 1,
+      "durationMs": 5199
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quiet-reading-toolbar.spec.ts",
+      "tests": 12,
+      "durationMs": 124955
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-enlarged-reading.spec.ts",
+      "tests": 8,
+      "durationMs": 112304
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-entry-stability.spec.ts",
+      "tests": 6,
+      "durationMs": 44583
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-inline-player.spec.ts",
+      "tests": 6,
+      "durationMs": 60036
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-listening.spec.ts",
+      "tests": 8,
+      "durationMs": 94396
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-meaning-card.spec.ts",
+      "tests": 12,
+      "durationMs": 93924
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-snippet-typography.spec.ts",
+      "tests": 12,
+      "durationMs": 130915
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-translation-layout.spec.ts",
+      "tests": 14,
+      "durationMs": 171851
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-translation.spec.ts",
+      "tests": 6,
+      "durationMs": 83455
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-viewport-refinement.spec.ts",
+      "tests": 10,
+      "durationMs": 61685
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-wird-plan-form.spec.ts",
+      "tests": 6,
+      "durationMs": 62976
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-wird-responsive.spec.ts",
+      "tests": 4,
+      "durationMs": 29482
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "quran-word-layout.spec.ts",
+      "tests": 28,
+      "durationMs": 271244
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-alignment.spec.ts",
+      "tests": 15,
+      "durationMs": 104696
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-artwork-coverage.spec.ts",
+      "tests": 6,
+      "durationMs": 52643
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-artwork-curation.spec.ts",
+      "tests": 2,
+      "durationMs": 10406
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-artwork-part2.spec.ts",
+      "tests": 3,
+      "durationMs": 36556
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-artwork.spec.ts",
+      "tests": 7,
+      "durationMs": 53300
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-benefits.spec.ts",
+      "tests": 16,
+      "durationMs": 124042
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-collection-panel.spec.ts",
+      "tests": 4,
+      "durationMs": 28207
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-control-consistency.spec.ts",
+      "tests": 18,
+      "durationMs": 98978
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-focus-intent.spec.ts",
+      "tests": 6,
+      "durationMs": 31734
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-guidance-layout.spec.ts",
+      "tests": 2,
+      "durationMs": 34639
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-header-refinement.spec.ts",
+      "tests": 4,
+      "durationMs": 62158
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-mushaf-lettering.spec.ts",
+      "tests": 12,
+      "durationMs": 116271
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-options.spec.ts",
+      "tests": 8,
+      "durationMs": 93088
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-quran-refinement.spec.ts",
+      "tests": 9,
+      "durationMs": 71073
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-scene.spec.ts",
+      "tests": 14,
+      "durationMs": 138713
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reader-temporary-counter.spec.ts",
+      "tests": 10,
+      "durationMs": 115212
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reading-preference-polish.spec.ts",
+      "tests": 8,
+      "durationMs": 67847
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reading-reliability.spec.ts",
+      "tests": 6,
+      "durationMs": 55165
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "release-history.spec.ts",
+      "tests": 2,
+      "durationMs": 11389
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reliance-mushaf.spec.ts",
+      "tests": 2,
+      "durationMs": 14009
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reminder-reliability.spec.ts",
+      "tests": 2,
+      "durationMs": 13405
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "reminder-responsive.spec.ts",
+      "tests": 11,
+      "durationMs": 94394
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "responsive.spec.ts",
+      "tests": 5,
+      "durationMs": 20350
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "review-reliability.spec.ts",
+      "tests": 7,
+      "durationMs": 31090
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "runtime-reliability.spec.ts",
+      "tests": 2,
+      "durationMs": 16986
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "seamless-home-material.spec.ts",
+      "tests": 6,
+      "durationMs": 39134
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "seamless-page-headers.spec.ts",
+      "tests": 12,
+      "durationMs": 99441
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "seamless-system-bars.spec.ts",
+      "tests": 13,
+      "durationMs": 49790
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "security-headers.spec.ts",
+      "tests": 2,
+      "durationMs": 7905
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "session-completion.spec.ts",
+      "tests": 2,
+      "durationMs": 44091
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "settings-prayer-location.spec.ts",
+      "tests": 20,
+      "durationMs": 150451
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "settings-programmers.spec.ts",
+      "tests": 3,
+      "durationMs": 19421
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "settings-progress-clarity.spec.ts",
+      "tests": 8,
+      "durationMs": 97750
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "settings-readiness-surfaces.spec.ts",
+      "tests": 4,
+      "durationMs": 39531
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "settings-row-hover.spec.ts",
+      "tests": 3,
+      "durationMs": 40262
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "settings-simplification.spec.ts",
+      "tests": 16,
+      "durationMs": 83538
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "shared-card-finish.spec.ts",
+      "tests": 10,
+      "durationMs": 105163
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "shared-interface-scene.spec.ts",
+      "tests": 1,
+      "durationMs": 8338
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-arrows.spec.ts",
+      "tests": 4,
+      "durationMs": 31309
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-benefits-home.spec.ts",
+      "tests": 6,
+      "durationMs": 63177
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-board-layout.spec.ts",
+      "tests": 5,
+      "durationMs": 97407
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-caption.spec.ts",
+      "tests": 2,
+      "durationMs": 35511
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-curated.spec.ts",
+      "tests": 5,
+      "durationMs": 51912
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-footer-identity.spec.ts",
+      "tests": 2,
+      "durationMs": 21578
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-full-bleed.spec.ts",
+      "tests": 8,
+      "durationMs": 58648
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-glossary-collection.spec.ts",
+      "tests": 1,
+      "durationMs": 8765
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-glossary-footer.spec.ts",
+      "tests": 6,
+      "durationMs": 104971
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-layout-refinement.spec.ts",
+      "tests": 6,
+      "durationMs": 96072
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-polished-concepts.spec.ts",
+      "tests": 2,
+      "durationMs": 46936
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-refinement.spec.ts",
+      "tests": 8,
+      "durationMs": 81338
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-responsive-preview.spec.ts",
+      "tests": 8,
+      "durationMs": 108949
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sharing-steps.spec.ts",
+      "tests": 4,
+      "durationMs": 62735
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "soft-paper-candidate.spec.ts",
+      "tests": 3,
+      "durationMs": 14257
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "standalone-counter-footer.spec.ts",
+      "tests": 8,
+      "durationMs": 51817
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "startup-performance.spec.ts",
+      "tests": 2,
+      "durationMs": 6874
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "sticky-prayer-cards.spec.ts",
+      "tests": 4,
+      "durationMs": 40761
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "surah-artwork.spec.ts",
+      "tests": 14,
+      "durationMs": 76454
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tafsir-offline.spec.ts",
+      "tests": 6,
+      "durationMs": 66505
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tafsir-storage.spec.ts",
+      "tests": 3,
+      "durationMs": 11439
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tafsir.spec.ts",
+      "tests": 2,
+      "durationMs": 15611
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tajweed-page-storage.spec.ts",
+      "tests": 3,
+      "durationMs": 7623
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tajweed-pages.spec.ts",
+      "tests": 10,
+      "durationMs": 102577
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tajweed-study-recovery.spec.ts",
+      "tests": 2,
+      "durationMs": 13128
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "tajweed-study.spec.ts",
+      "tests": 4,
+      "durationMs": 35405
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "todays-path.spec.ts",
+      "tests": 1,
+      "durationMs": 4825
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "umrah-full-reader.spec.ts",
+      "tests": 2,
+      "durationMs": 41379
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "umrah-mobile-guide.spec.ts",
+      "tests": 4,
+      "durationMs": 34061
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "umrah-reader-completion.spec.ts",
+      "tests": 10,
+      "durationMs": 143729
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "visual-coherence.spec.ts",
+      "tests": 4,
+      "durationMs": 48628
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "wird-evidence-sharing.spec.ts",
+      "tests": 6,
+      "durationMs": 43035
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "wird-remaining-source.spec.ts",
+      "tests": 40,
+      "durationMs": 488689
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "wird-source-continuation.spec.ts",
+      "tests": 12,
+      "durationMs": 136831
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "word-meaning-source-review.spec.ts",
+      "tests": 5,
+      "durationMs": 40893
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "word-meanings.spec.ts",
+      "tests": 1,
+      "durationMs": 2635
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-compact-polish.spec.ts",
+      "tests": 6,
+      "durationMs": 75272
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-curriculum.spec.ts",
+      "tests": 10,
+      "durationMs": 70259
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-desktop-compact.spec.ts",
+      "tests": 9,
+      "durationMs": 106606
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-fixed-frame.spec.ts",
+      "tests": 14,
+      "durationMs": 111926
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-instruction-first.spec.ts",
+      "tests": 4,
+      "durationMs": 16803
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-learning.spec.ts",
+      "tests": 3,
+      "durationMs": 16296
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-native-maps.spec.ts",
+      "tests": 2,
+      "durationMs": 13921
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-review-followup.spec.ts",
+      "tests": 8,
+      "durationMs": 118209
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-sticky-navigation.spec.ts",
+      "tests": 4,
+      "durationMs": 33308
+    },
+    {
+      "project": "desktop-firefox-smoke",
+      "file": "worship-ux-refinement.spec.ts",
+      "tests": 5,
+      "durationMs": 71289
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "accessibility-new-surfaces.spec.ts",
+      "tests": 4,
+      "durationMs": 20303
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "accessibility.spec.ts",
+      "tests": 19,
+      "durationMs": 77249
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "khatmah-reader.spec.ts",
+      "tests": 12,
+      "durationMs": 56090
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "narrow-layout.spec.ts",
+      "tests": 3,
+      "durationMs": 11365
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "navigation.spec.ts",
+      "tests": 12,
+      "durationMs": 54667
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "overlay-geometry.spec.ts",
+      "tests": 5,
+      "durationMs": 15510
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "progress-responsive.spec.ts",
+      "tests": 5,
+      "durationMs": 15304
+    },
+    {
+      "project": "mobile-chromium",
+      "file": "responsive.spec.ts",
+      "tests": 20,
+      "durationMs": 68004
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "adaptive-navigation.spec.ts",
+      "tests": 20,
+      "durationMs": 316408
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "additional-timing-follow.spec.ts",
+      "tests": 1,
+      "durationMs": 14865
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "after-prayer-arrangement.spec.ts",
+      "tests": 2,
+      "durationMs": 36053
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "android-reliability.spec.ts",
+      "tests": 2,
+      "durationMs": 55337
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "android-safe-areas.spec.ts",
+      "tests": 8,
+      "durationMs": 117620
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-materials.spec.ts",
+      "tests": 4,
+      "durationMs": 166358
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit-devotional.spec.ts",
+      "tests": 28,
+      "durationMs": 174763
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit-information.spec.ts",
+      "tests": 28,
+      "durationMs": 242762
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit-preferences.spec.ts",
+      "tests": 32,
+      "durationMs": 275088
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-motion-audit.spec.ts",
+      "tests": 57,
+      "durationMs": 548447
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "app-review-reliability.spec.ts",
+      "tests": 4,
+      "durationMs": 31545
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-compact-dock.spec.ts",
+      "tests": 8,
+      "durationMs": 306696
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-continuity.spec.ts",
+      "tests": 8,
+      "durationMs": 230249
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-control-lock.spec.ts",
+      "tests": 4,
+      "durationMs": 45709
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-download-recovery.spec.ts",
+      "tests": 2,
+      "durationMs": 42978
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-expanded-layout.spec.ts",
+      "tests": 10,
+      "durationMs": 162012
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-experience-improvements.spec.ts",
+      "tests": 20,
+      "durationMs": 274912
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-file-export.spec.ts",
+      "tests": 2,
+      "durationMs": 43548
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-haram-downloads.spec.ts",
+      "tests": 15,
+      "durationMs": 373534
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-header-position.spec.ts",
+      "tests": 9,
+      "durationMs": 90096
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-integrity.spec.ts",
+      "tests": 20,
+      "durationMs": 140913
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-mushaf-space.spec.ts",
+      "tests": 9,
+      "durationMs": 190765
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-optional-voice.spec.ts",
+      "tests": 12,
+      "durationMs": 168325
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-options-library.spec.ts",
+      "tests": 24,
+      "durationMs": 794606
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-quran-reciters.spec.ts",
+      "tests": 2,
+      "durationMs": 22274
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-reading-settings.spec.ts",
+      "tests": 9,
+      "durationMs": 59933
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-surah-stream.spec.ts",
+      "tests": 18,
+      "durationMs": 415091
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio-track-sync.spec.ts",
+      "tests": 16,
+      "durationMs": 319604
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audio.spec.ts",
+      "tests": 4,
+      "durationMs": 86443
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "audit-remediation.spec.ts",
+      "tests": 4,
+      "durationMs": 24007
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "ayah-image-sharing.spec.ts",
+      "tests": 12,
+      "durationMs": 287752
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "ayah-interactions.spec.ts",
+      "tests": 4,
+      "durationMs": 67247
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "ayah-sharing-scope.spec.ts",
+      "tests": 2,
+      "durationMs": 17658
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-immersive.spec.ts",
+      "tests": 9,
+      "durationMs": 128019
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-layout.spec.ts",
+      "tests": 9,
+      "durationMs": 329455
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-navigation-targets.spec.ts",
+      "tests": 5,
+      "durationMs": 90731
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-paged-view.spec.ts",
+      "tests": 2,
+      "durationMs": 86233
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-reader-experience.spec.ts",
+      "tests": 3,
+      "durationMs": 40054
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-reader-toolbar.spec.ts",
+      "tests": 6,
+      "durationMs": 110340
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-reading-polish.spec.ts",
+      "tests": 4,
+      "durationMs": 79263
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-reference-review.spec.ts",
+      "tests": 3,
+      "durationMs": 38739
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-review-release.spec.ts",
+      "tests": 16,
+      "durationMs": 143053
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-source-notes.spec.ts",
+      "tests": 13,
+      "durationMs": 419599
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "book-source-order.spec.ts",
+      "tests": 1,
+      "durationMs": 12427
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "books-audio-responsive.spec.ts",
+      "tests": 4,
+      "durationMs": 121774
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "books-worship-recommendations.spec.ts",
+      "tests": 6,
+      "durationMs": 20926
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "button-family-consistency.spec.ts",
+      "tests": 5,
+      "durationMs": 102221
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "card-frost-reference.spec.ts",
+      "tests": 2,
+      "durationMs": 70032
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "card-hover-feedback.spec.ts",
+      "tests": 4,
+      "durationMs": 135203
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "chrome-material-parity.spec.ts",
+      "tests": 2,
+      "durationMs": 78831
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-icon-feedback.spec.ts",
+      "tests": 2,
+      "durationMs": 41922
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-practice.spec.ts",
+      "tests": 13,
+      "durationMs": 263983
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-prayer-status.spec.ts",
+      "tests": 17,
+      "durationMs": 305619
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-prayer.spec.ts",
+      "tests": 36,
+      "durationMs": 1003165
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "compact-reading-headers.spec.ts",
+      "tests": 8,
+      "durationMs": 102263
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "completion-context.spec.ts",
+      "tests": 1,
+      "durationMs": 3874
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "completion-reflection.spec.ts",
+      "tests": 16,
+      "durationMs": 157208
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "consolidated-reading.spec.ts",
+      "tests": 5,
+      "durationMs": 66806
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "contextual-reminder-plan.spec.ts",
+      "tests": 6,
+      "durationMs": 170697
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "control-alignment.spec.ts",
+      "tests": 2,
+      "durationMs": 40107
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "control-feedback-sharing.spec.ts",
+      "tests": 4,
+      "durationMs": 54448
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "counter-accessibility.spec.ts",
+      "tests": 2,
+      "durationMs": 17289
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "counter-footer-pickers.spec.ts",
+      "tests": 4,
+      "durationMs": 112399
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "counter-numeral-direction.spec.ts",
+      "tests": 2,
+      "durationMs": 13548
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "desktop-scroll-access.spec.ts",
+      "tests": 4,
+      "durationMs": 57833
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "devotional-footer.spec.ts",
+      "tests": 18,
+      "durationMs": 180257
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "dhikr-evidence-alignment.spec.ts",
+      "tests": 4,
+      "durationMs": 31335
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "dropdown-protection.spec.ts",
+      "tests": 19,
+      "durationMs": 427089
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "dropdown-reading-theme.spec.ts",
+      "tests": 15,
+      "durationMs": 330467
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "enlarged-control-reflow.spec.ts",
+      "tests": 4,
+      "durationMs": 66557
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "final-touch-quality.spec.ts",
+      "tests": 8,
+      "durationMs": 76461
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "first-use-calm-controls.spec.ts",
+      "tests": 11,
+      "durationMs": 290699
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "focus-highlight-surfaces.spec.ts",
+      "tests": 3,
+      "durationMs": 45237
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "glass-reader-polish.spec.ts",
+      "tests": 6,
+      "durationMs": 71837
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "glass-refinement.spec.ts",
+      "tests": 10,
+      "durationMs": 152375
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "header-frost-fallback.spec.ts",
+      "tests": 2,
+      "durationMs": 13169
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "header-zoom-settings.spec.ts",
+      "tests": 20,
+      "durationMs": 343975
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-aligned-location.spec.ts",
+      "tests": 10,
+      "durationMs": 112336
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-app-sharing.spec.ts",
+      "tests": 25,
+      "durationMs": 502058
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-card-refinements.spec.ts",
+      "tests": 4,
+      "durationMs": 37832
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-clarity.spec.ts",
+      "tests": 24,
+      "durationMs": 543575
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-date-rail.spec.ts",
+      "tests": 4,
+      "durationMs": 77117
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-glass-parity.spec.ts",
+      "tests": 12,
+      "durationMs": 481180
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-image-loading.spec.ts",
+      "tests": 3,
+      "durationMs": 15759
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-learning-entry.spec.ts",
+      "tests": 12,
+      "durationMs": 201746
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-material-colors.spec.ts",
+      "tests": 8,
+      "durationMs": 198510
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-mobile-prayer-bar.spec.ts",
+      "tests": 12,
+      "durationMs": 130897
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-prayer-dialog.spec.ts",
+      "tests": 24,
+      "durationMs": 518715
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-prayer-moment.spec.ts",
+      "tests": 4,
+      "durationMs": 35403
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-prayer-motion.spec.ts",
+      "tests": 2,
+      "durationMs": 66663
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-prayer-overview.spec.ts",
+      "tests": 20,
+      "durationMs": 349814
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-prayer-scroll.spec.ts",
+      "tests": 8,
+      "durationMs": 155525
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-prayer-status.spec.ts",
+      "tests": 20,
+      "durationMs": 234011
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-qibla-compact.spec.ts",
+      "tests": 2,
+      "durationMs": 47100
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-quick-share.spec.ts",
+      "tests": 8,
+      "durationMs": 68417
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-responsive-polish.spec.ts",
+      "tests": 4,
+      "durationMs": 42118
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-routine-actions.spec.ts",
+      "tests": 8,
+      "durationMs": 61095
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-time-actions.spec.ts",
+      "tests": 14,
+      "durationMs": 177391
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "home-wird-rings.spec.ts",
+      "tests": 28,
+      "durationMs": 352102
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "image-first-sharing.spec.ts",
+      "tests": 4,
+      "durationMs": 78381
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "independent-appearance.spec.ts",
+      "tests": 4,
+      "durationMs": 258201
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "khatmah-reader.spec.ts",
+      "tests": 2,
+      "durationMs": 46477
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "learning-library.spec.ts",
+      "tests": 11,
+      "durationMs": 256648
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "long-session-reliability.spec.ts",
+      "tests": 1,
+      "durationMs": 18381
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "masbaha-appearance.spec.ts",
+      "tests": 15,
+      "durationMs": 192293
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "masbaha-quiet.spec.ts",
+      "tests": 2,
+      "durationMs": 26981
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "masbaha-scroll-polish.spec.ts",
+      "tests": 27,
+      "durationMs": 295951
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "masbaha-settings.spec.ts",
+      "tests": 6,
+      "durationMs": 61434
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mobile-pinch-behavior.spec.ts",
+      "tests": 1,
+      "durationMs": 7832
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mobile-sharing-filters.spec.ts",
+      "tests": 4,
+      "durationMs": 172134
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "modal-card-feedback.spec.ts",
+      "tests": 2,
+      "durationMs": 46284
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "modal-safe-sizing.spec.ts",
+      "tests": 12,
+      "durationMs": 320574
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "motion-control-polish.spec.ts",
+      "tests": 6,
+      "durationMs": 176834
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "motion-stress-qa.spec.ts",
+      "tests": 3,
+      "durationMs": 51257
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-approved-chrome.spec.ts",
+      "tests": 5,
+      "durationMs": 105953
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-audio-library.spec.ts",
+      "tests": 6,
+      "durationMs": 98546
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-balanced-reader.spec.ts",
+      "tests": 5,
+      "durationMs": 116868
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-baqarah-audio.spec.ts",
+      "tests": 1,
+      "durationMs": 12268
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-button-consistency.spec.ts",
+      "tests": 4,
+      "durationMs": 63953
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-compact-alignment.spec.ts",
+      "tests": 6,
+      "durationMs": 31244
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-compact-header.spec.ts",
+      "tests": 3,
+      "durationMs": 67420
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-compact-toolbar.spec.ts",
+      "tests": 8,
+      "durationMs": 89329
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-connected-study.spec.ts",
+      "tests": 17,
+      "durationMs": 253366
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-desktop-rail.spec.ts",
+      "tests": 6,
+      "durationMs": 91160
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-desktop-stability.spec.ts",
+      "tests": 2,
+      "durationMs": 52568
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-edge-chrome.spec.ts",
+      "tests": 4,
+      "durationMs": 155123
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-fallback.spec.ts",
+      "tests": 4,
+      "durationMs": 35672
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-glass-clarity.spec.ts",
+      "tests": 2,
+      "durationMs": 39228
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-header-progress.spec.ts",
+      "tests": 14,
+      "durationMs": 239139
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-hover-contrast.spec.ts",
+      "tests": 2,
+      "durationMs": 25079
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-hover-rail-ar.spec.ts",
+      "tests": 10,
+      "durationMs": 117166
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-hover-rail-en.spec.ts",
+      "tests": 10,
+      "durationMs": 128267
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-layout.spec.ts",
+      "tests": 11,
+      "durationMs": 385759
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-index-theme.spec.ts",
+      "tests": 14,
+      "durationMs": 339563
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-integrated-study-header.spec.ts",
+      "tests": 8,
+      "durationMs": 358084
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-interaction-refinements.spec.ts",
+      "tests": 9,
+      "durationMs": 120916
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-keyboard-navigation.spec.ts",
+      "tests": 4,
+      "durationMs": 50023
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-magnification.spec.ts",
+      "tests": 4,
+      "durationMs": 84161
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-menu-interactions.spec.ts",
+      "tests": 5,
+      "durationMs": 101195
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-mobile-translation-mode.spec.ts",
+      "tests": 1,
+      "durationMs": 25847
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-opening-readability.spec.ts",
+      "tests": 4,
+      "durationMs": 53094
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-overlay.spec.ts",
+      "tests": 2,
+      "durationMs": 23316
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-page-navigation.spec.ts",
+      "tests": 8,
+      "durationMs": 244070
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-phone-header.spec.ts",
+      "tests": 8,
+      "durationMs": 55817
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-phone-index.spec.ts",
+      "tests": 3,
+      "durationMs": 81127
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-quick-destinations.spec.ts",
+      "tests": 9,
+      "durationMs": 173178
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-reader-options.spec.ts",
+      "tests": 10,
+      "durationMs": 444231
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-selection-gestures.spec.ts",
+      "tests": 2,
+      "durationMs": 118835
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-selection-sharing.spec.ts",
+      "tests": 6,
+      "durationMs": 150415
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-sidebar-settings.spec.ts",
+      "tests": 3,
+      "durationMs": 146210
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-sizing-feedback.spec.ts",
+      "tests": 6,
+      "durationMs": 54604
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-study-density.spec.ts",
+      "tests": 6,
+      "durationMs": 80194
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-study-header-reflow.spec.ts",
+      "tests": 9,
+      "durationMs": 361263
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-study-stability.spec.ts",
+      "tests": 6,
+      "durationMs": 72124
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-toolbar-spacing.spec.ts",
+      "tests": 4,
+      "durationMs": 40178
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-toolbar-themes.spec.ts",
+      "tests": 4,
+      "durationMs": 53133
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-touch-states.spec.ts",
+      "tests": 2,
+      "durationMs": 9694
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-unified-share.spec.ts",
+      "tests": 6,
+      "durationMs": 86648
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "mushaf-zoom-page-navigation.spec.ts",
+      "tests": 5,
+      "durationMs": 101687
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "navigation-motion.spec.ts",
+      "tests": 6,
+      "durationMs": 175284
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "navigation.spec.ts",
+      "tests": 6,
+      "durationMs": 87587
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "next-release-location-dialogs.spec.ts",
+      "tests": 24,
+      "durationMs": 436283
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "notification-relevance.spec.ts",
+      "tests": 2,
+      "durationMs": 17389
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "offline-downloads.spec.ts",
+      "tests": 8,
+      "durationMs": 215678
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "offline-overview.spec.ts",
+      "tests": 8,
+      "durationMs": 114356
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "ordinary-controls.spec.ts",
+      "tests": 2,
+      "durationMs": 27480
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "overlay-book-options.spec.ts",
+      "tests": 6,
+      "durationMs": 54307
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "overlay-consistency.spec.ts",
+      "tests": 9,
+      "durationMs": 132544
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "overlay-mushaf-refinement.spec.ts",
+      "tests": 8,
+      "durationMs": 64680
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "owner-followup-controls.spec.ts",
+      "tests": 7,
+      "durationMs": 86605
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "page-layout-consistency.spec.ts",
+      "tests": 11,
+      "durationMs": 119816
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "paper-grain.spec.ts",
+      "tests": 14,
+      "durationMs": 286260
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "player-containment-benefits.spec.ts",
+      "tests": 2,
+      "durationMs": 55061
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "practical-devotional-access.spec.ts",
+      "tests": 11,
+      "durationMs": 131545
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-actions-responsive.spec.ts",
+      "tests": 12,
+      "durationMs": 498383
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-card-desktop.spec.ts",
+      "tests": 22,
+      "durationMs": 694251
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-glass-hierarchy.spec.ts",
+      "tests": 7,
+      "durationMs": 129710
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-scroll-padding.spec.ts",
+      "tests": 2,
+      "durationMs": 16978
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-seconds.spec.ts",
+      "tests": 10,
+      "durationMs": 123898
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "prayer-selection-connection.spec.ts",
+      "tests": 8,
+      "durationMs": 104633
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "pre-phase-nine.spec.ts",
+      "tests": 1,
+      "durationMs": 12340
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-card-design.spec.ts",
+      "tests": 8,
+      "durationMs": 315710
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-clarity.spec.ts",
+      "tests": 2,
+      "durationMs": 140621
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-compact-panels.spec.ts",
+      "tests": 8,
+      "durationMs": 234786
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-dashboard.spec.ts",
+      "tests": 18,
+      "durationMs": 298861
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-header-material.spec.ts",
+      "tests": 5,
+      "durationMs": 94436
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-heatmap.spec.ts",
+      "tests": 3,
+      "durationMs": 79139
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-internal-header.spec.ts",
+      "tests": 4,
+      "durationMs": 33347
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-narrow-tabs.spec.ts",
+      "tests": 2,
+      "durationMs": 41859
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-readonly-statistics.spec.ts",
+      "tests": 6,
+      "durationMs": 109303
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-trends.spec.ts",
+      "tests": 12,
+      "durationMs": 258429
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-vnext.spec.ts",
+      "tests": 6,
+      "durationMs": 182128
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "progress-zikr-history.spec.ts",
+      "tests": 1,
+      "durationMs": 3713
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "qibla-automatic-mobile.spec.ts",
+      "tests": 10,
+      "durationMs": 115115
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "qibla-clarity.spec.ts",
+      "tests": 24,
+      "durationMs": 223887
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "qibla-full-refinements.spec.ts",
+      "tests": 1,
+      "durationMs": 11199
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quiet-reading-toolbar.spec.ts",
+      "tests": 12,
+      "durationMs": 145348
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-enlarged-reading.spec.ts",
+      "tests": 8,
+      "durationMs": 358357
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-entry-stability.spec.ts",
+      "tests": 6,
+      "durationMs": 58950
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-inline-player.spec.ts",
+      "tests": 6,
+      "durationMs": 137738
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-listening.spec.ts",
+      "tests": 8,
+      "durationMs": 146576
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-meaning-card.spec.ts",
+      "tests": 12,
+      "durationMs": 163480
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-snippet-typography.spec.ts",
+      "tests": 12,
+      "durationMs": 128606
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-translation-layout.spec.ts",
+      "tests": 14,
+      "durationMs": 224807
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-translation.spec.ts",
+      "tests": 6,
+      "durationMs": 176665
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-viewport-refinement.spec.ts",
+      "tests": 10,
+      "durationMs": 180649
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-wird-plan-form.spec.ts",
+      "tests": 6,
+      "durationMs": 134952
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-wird-responsive.spec.ts",
+      "tests": 4,
+      "durationMs": 118429
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "quran-word-layout.spec.ts",
+      "tests": 28,
+      "durationMs": 244069
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-alignment.spec.ts",
+      "tests": 15,
+      "durationMs": 184980
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-artwork-coverage.spec.ts",
+      "tests": 6,
+      "durationMs": 66770
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-artwork-curation.spec.ts",
+      "tests": 2,
+      "durationMs": 9855
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-artwork-part2.spec.ts",
+      "tests": 3,
+      "durationMs": 31827
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-artwork.spec.ts",
+      "tests": 7,
+      "durationMs": 53738
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-benefits.spec.ts",
+      "tests": 16,
+      "durationMs": 234205
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-collection-panel.spec.ts",
+      "tests": 4,
+      "durationMs": 118398
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-control-consistency.spec.ts",
+      "tests": 18,
+      "durationMs": 179477
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-focus-intent.spec.ts",
+      "tests": 6,
+      "durationMs": 59193
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-guidance-layout.spec.ts",
+      "tests": 2,
+      "durationMs": 82961
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-header-refinement.spec.ts",
+      "tests": 4,
+      "durationMs": 104425
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-mushaf-lettering.spec.ts",
+      "tests": 12,
+      "durationMs": 142542
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-options.spec.ts",
+      "tests": 8,
+      "durationMs": 83615
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-quran-refinement.spec.ts",
+      "tests": 9,
+      "durationMs": 119905
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-scene.spec.ts",
+      "tests": 14,
+      "durationMs": 220703
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reader-temporary-counter.spec.ts",
+      "tests": 10,
+      "durationMs": 224683
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reading-preference-polish.spec.ts",
+      "tests": 8,
+      "durationMs": 107657
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reading-reliability.spec.ts",
+      "tests": 6,
+      "durationMs": 67420
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "release-history.spec.ts",
+      "tests": 2,
+      "durationMs": 23253
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reliance-mushaf.spec.ts",
+      "tests": 2,
+      "durationMs": 14523
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reminder-reliability.spec.ts",
+      "tests": 2,
+      "durationMs": 44677
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "reminder-responsive.spec.ts",
+      "tests": 11,
+      "durationMs": 386167
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "responsive.spec.ts",
+      "tests": 5,
+      "durationMs": 105247
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "review-reliability.spec.ts",
+      "tests": 7,
+      "durationMs": 56533
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "runtime-reliability.spec.ts",
+      "tests": 2,
+      "durationMs": 10329
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "seamless-home-material.spec.ts",
+      "tests": 6,
+      "durationMs": 86033
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "seamless-page-headers.spec.ts",
+      "tests": 12,
+      "durationMs": 214431
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "seamless-system-bars.spec.ts",
+      "tests": 13,
+      "durationMs": 66399
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "security-headers.spec.ts",
       "tests": 2,
       "durationMs": 11002
     },
     {
-      "project": "desktop-firefox-smoke",
-      "file": "offline-downloads.spec.ts",
-      "tests": 8,
-      "durationMs": 72236
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "offline-overview.spec.ts",
-      "tests": 8,
-      "durationMs": 88487
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "ordinary-controls.spec.ts",
-      "tests": 2,
-      "durationMs": 10403
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "overlay-book-options.spec.ts",
-      "tests": 6,
-      "durationMs": 44689
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "overlay-consistency.spec.ts",
-      "tests": 9,
-      "durationMs": 47204
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "overlay-mushaf-refinement.spec.ts",
-      "tests": 8,
-      "durationMs": 39863
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "owner-followup-controls.spec.ts",
-      "tests": 7,
-      "durationMs": 54819
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "page-layout-consistency.spec.ts",
-      "tests": 11,
-      "durationMs": 114034
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "paper-grain.spec.ts",
-      "tests": 14,
-      "durationMs": 159831
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "player-containment-benefits.spec.ts",
-      "tests": 2,
-      "durationMs": 38725
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "practical-devotional-access.spec.ts",
-      "tests": 11,
-      "durationMs": 60095
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "prayer-actions-responsive.spec.ts",
-      "tests": 12,
-      "durationMs": 178684
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "prayer-card-desktop.spec.ts",
-      "tests": 22,
-      "durationMs": 114035
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "prayer-glass-hierarchy.spec.ts",
-      "tests": 7,
-      "durationMs": 45493
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "prayer-scroll-padding.spec.ts",
-      "tests": 2,
-      "durationMs": 7564
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "prayer-seconds.spec.ts",
-      "tests": 10,
-      "durationMs": 53456
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "prayer-selection-connection.spec.ts",
-      "tests": 8,
-      "durationMs": 76587
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "pre-phase-nine.spec.ts",
-      "tests": 1,
-      "durationMs": 22280
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-card-design.spec.ts",
-      "tests": 8,
-      "durationMs": 107645
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-clarity.spec.ts",
-      "tests": 2,
-      "durationMs": 37308
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-compact-panels.spec.ts",
-      "tests": 8,
-      "durationMs": 81903
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-dashboard.spec.ts",
-      "tests": 18,
-      "durationMs": 227105
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-header-material.spec.ts",
-      "tests": 5,
-      "durationMs": 18459
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-heatmap.spec.ts",
-      "tests": 3,
-      "durationMs": 48716
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-internal-header.spec.ts",
-      "tests": 4,
-      "durationMs": 15278
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-narrow-tabs.spec.ts",
-      "tests": 2,
-      "durationMs": 21474
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-readonly-statistics.spec.ts",
-      "tests": 6,
-      "durationMs": 75790
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-trends.spec.ts",
-      "tests": 12,
-      "durationMs": 260556
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-vnext.spec.ts",
-      "tests": 6,
-      "durationMs": 43378
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "progress-zikr-history.spec.ts",
-      "tests": 1,
-      "durationMs": 5056
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "qibla-automatic-mobile.spec.ts",
-      "tests": 10,
-      "durationMs": 74593
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "qibla-clarity.spec.ts",
-      "tests": 24,
-      "durationMs": 212077
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quiet-reading-toolbar.spec.ts",
-      "tests": 12,
-      "durationMs": 169113
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-enlarged-reading.spec.ts",
-      "tests": 5,
-      "durationMs": 71664
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-entry-stability.spec.ts",
-      "tests": 6,
-      "durationMs": 26570
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-inline-player.spec.ts",
-      "tests": 6,
-      "durationMs": 73043
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-listening.spec.ts",
-      "tests": 8,
-      "durationMs": 107413
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-meaning-card.spec.ts",
-      "tests": 12,
-      "durationMs": 76203
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-snippet-typography.spec.ts",
-      "tests": 12,
-      "durationMs": 190675
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-translation-layout.spec.ts",
-      "tests": 14,
-      "durationMs": 182885
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-translation.spec.ts",
-      "tests": 6,
-      "durationMs": 41752
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-wird-plan-form.spec.ts",
-      "tests": 4,
-      "durationMs": 103116
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-wird-responsive.spec.ts",
-      "tests": 4,
-      "durationMs": 36433
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "quran-word-layout.spec.ts",
-      "tests": 28,
-      "durationMs": 389151
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-alignment.spec.ts",
-      "tests": 15,
-      "durationMs": 105451
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-artwork-coverage.spec.ts",
-      "tests": 6,
-      "durationMs": 47643
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-artwork-curation.spec.ts",
-      "tests": 2,
-      "durationMs": 11954
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-artwork-part2.spec.ts",
-      "tests": 3,
-      "durationMs": 28449
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-artwork.spec.ts",
-      "tests": 7,
-      "durationMs": 41695
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-benefits.spec.ts",
-      "tests": 16,
-      "durationMs": 147003
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-collection-panel.spec.ts",
-      "tests": 4,
-      "durationMs": 68258
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-control-consistency.spec.ts",
-      "tests": 18,
-      "durationMs": 180050
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-focus-intent.spec.ts",
-      "tests": 6,
-      "durationMs": 74658
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-guidance-layout.spec.ts",
-      "tests": 2,
-      "durationMs": 42849
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-header-refinement.spec.ts",
-      "tests": 4,
-      "durationMs": 48855
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-mushaf-lettering.spec.ts",
-      "tests": 12,
-      "durationMs": 84653
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-options.spec.ts",
-      "tests": 8,
-      "durationMs": 104772
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-quran-refinement.spec.ts",
-      "tests": 9,
-      "durationMs": 60005
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-scene.spec.ts",
-      "tests": 14,
-      "durationMs": 141841
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reader-temporary-counter.spec.ts",
-      "tests": 10,
-      "durationMs": 93739
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reading-preference-polish.spec.ts",
-      "tests": 8,
-      "durationMs": 95597
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reading-reliability.spec.ts",
-      "tests": 6,
-      "durationMs": 43295
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "release-history.spec.ts",
-      "tests": 2,
-      "durationMs": 27314
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reliance-mushaf.spec.ts",
-      "tests": 2,
-      "durationMs": 8708
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reminder-reliability.spec.ts",
-      "tests": 2,
-      "durationMs": 17136
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "reminder-responsive.spec.ts",
-      "tests": 11,
-      "durationMs": 79281
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "responsive.spec.ts",
-      "tests": 5,
-      "durationMs": 24038
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "review-reliability.spec.ts",
-      "tests": 7,
-      "durationMs": 35396
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "runtime-reliability.spec.ts",
-      "tests": 2,
-      "durationMs": 14049
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "seamless-home-material.spec.ts",
-      "tests": 6,
-      "durationMs": 38372
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "seamless-page-headers.spec.ts",
-      "tests": 12,
-      "durationMs": 205766
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "seamless-system-bars.spec.ts",
-      "tests": 13,
-      "durationMs": 61574
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "security-headers.spec.ts",
-      "tests": 2,
-      "durationMs": 8362
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "session-completion.spec.ts",
-      "tests": 2,
-      "durationMs": 44349
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "settings-prayer-location.spec.ts",
-      "tests": 20,
-      "durationMs": 293055
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "settings-programmers.spec.ts",
-      "tests": 3,
-      "durationMs": 42676
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "settings-progress-clarity.spec.ts",
-      "tests": 8,
-      "durationMs": 187607
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "settings-readiness-surfaces.spec.ts",
-      "tests": 4,
-      "durationMs": 19480
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "settings-row-hover.spec.ts",
-      "tests": 3,
-      "durationMs": 28715
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "settings-simplification.spec.ts",
-      "tests": 16,
-      "durationMs": 183562
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "shared-card-finish.spec.ts",
-      "tests": 10,
-      "durationMs": 146852
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "shared-interface-scene.spec.ts",
-      "tests": 1,
-      "durationMs": 7218
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-arrows.spec.ts",
-      "tests": 4,
-      "durationMs": 38430
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-benefits-home.spec.ts",
-      "tests": 6,
-      "durationMs": 72201
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-board-layout.spec.ts",
-      "tests": 5,
-      "durationMs": 75553
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-caption.spec.ts",
-      "tests": 2,
-      "durationMs": 52009
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-curated.spec.ts",
-      "tests": 5,
-      "durationMs": 39313
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-full-bleed.spec.ts",
-      "tests": 8,
-      "durationMs": 76351
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-layout-refinement.spec.ts",
-      "tests": 6,
-      "durationMs": 65947
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-refinement.spec.ts",
-      "tests": 8,
-      "durationMs": 117151
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-responsive-preview.spec.ts",
-      "tests": 8,
-      "durationMs": 118140
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sharing-steps.spec.ts",
-      "tests": 4,
-      "durationMs": 81638
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "soft-paper-candidate.spec.ts",
-      "tests": 3,
-      "durationMs": 31916
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "standalone-counter-footer.spec.ts",
-      "tests": 8,
-      "durationMs": 72768
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "startup-performance.spec.ts",
-      "tests": 2,
-      "durationMs": 4223
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "sticky-prayer-cards.spec.ts",
-      "tests": 4,
-      "durationMs": 40174
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "surah-artwork.spec.ts",
-      "tests": 14,
-      "durationMs": 61336
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tafsir-offline.spec.ts",
-      "tests": 6,
-      "durationMs": 118085
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tafsir-storage.spec.ts",
-      "tests": 3,
-      "durationMs": 10640
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tafsir.spec.ts",
-      "tests": 2,
-      "durationMs": 27922
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tajweed-page-storage.spec.ts",
-      "tests": 3,
-      "durationMs": 10974
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tajweed-pages.spec.ts",
-      "tests": 10,
-      "durationMs": 86382
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tajweed-study-recovery.spec.ts",
-      "tests": 2,
-      "durationMs": 13261
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "tajweed-study.spec.ts",
-      "tests": 4,
-      "durationMs": 58175
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "todays-path.spec.ts",
-      "tests": 1,
-      "durationMs": 4264
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "umrah-full-reader.spec.ts",
-      "tests": 2,
-      "durationMs": 84573
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "umrah-mobile-guide.spec.ts",
-      "tests": 4,
-      "durationMs": 36115
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "umrah-reader-completion.spec.ts",
-      "tests": 10,
-      "durationMs": 273113
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "visual-coherence.spec.ts",
-      "tests": 4,
-      "durationMs": 51998
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "wird-evidence-sharing.spec.ts",
-      "tests": 6,
-      "durationMs": 56977
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "wird-remaining-source.spec.ts",
-      "tests": 40,
-      "durationMs": 400965
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "wird-source-continuation.spec.ts",
-      "tests": 12,
-      "durationMs": 125439
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "word-meaning-source-review.spec.ts",
-      "tests": 5,
-      "durationMs": 43947
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "word-meanings.spec.ts",
-      "tests": 1,
-      "durationMs": 13505
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "worship-curriculum.spec.ts",
-      "tests": 10,
-      "durationMs": 59906
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "worship-instruction-first.spec.ts",
-      "tests": 4,
-      "durationMs": 45792
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "worship-learning.spec.ts",
-      "tests": 3,
-      "durationMs": 18783
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "worship-native-maps.spec.ts",
-      "tests": 2,
-      "durationMs": 21206
-    },
-    {
-      "project": "desktop-firefox-smoke",
-      "file": "worship-sticky-navigation.spec.ts",
-      "tests": 4,
-      "durationMs": 49367
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "accessibility-new-surfaces.spec.ts",
-      "tests": 4,
-      "durationMs": 20054
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "accessibility.spec.ts",
-      "tests": 19,
-      "durationMs": 82817
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "khatmah-reader.spec.ts",
-      "tests": 11,
-      "durationMs": 54049
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "narrow-layout.spec.ts",
-      "tests": 3,
-      "durationMs": 14262
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "navigation.spec.ts",
-      "tests": 12,
-      "durationMs": 55845
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "overlay-geometry.spec.ts",
-      "tests": 5,
-      "durationMs": 16606
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "progress-responsive.spec.ts",
-      "tests": 5,
-      "durationMs": 12202
-    },
-    {
-      "project": "mobile-chromium",
-      "file": "responsive.spec.ts",
-      "tests": 20,
-      "durationMs": 70955
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "adaptive-navigation.spec.ts",
-      "tests": 20,
-      "durationMs": 355326
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "additional-timing-follow.spec.ts",
-      "tests": 1,
-      "durationMs": 10144
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "after-prayer-arrangement.spec.ts",
-      "tests": 2,
-      "durationMs": 23521
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "android-reliability.spec.ts",
-      "tests": 2,
-      "durationMs": 32077
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "android-safe-areas.spec.ts",
-      "tests": 8,
-      "durationMs": 109937
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "app-materials.spec.ts",
-      "tests": 4,
-      "durationMs": 232608
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "app-motion-audit-devotional.spec.ts",
-      "tests": 28,
-      "durationMs": 181138
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "app-motion-audit-information.spec.ts",
-      "tests": 28,
-      "durationMs": 221298
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "app-motion-audit-preferences.spec.ts",
-      "tests": 32,
-      "durationMs": 232322
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "app-motion-audit.spec.ts",
-      "tests": 57,
-      "durationMs": 357486
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "app-review-reliability.spec.ts",
-      "tests": 4,
-      "durationMs": 28280
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-compact-dock.spec.ts",
-      "tests": 8,
-      "durationMs": 299732
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-continuity.spec.ts",
-      "tests": 8,
-      "durationMs": 130100
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-control-lock.spec.ts",
-      "tests": 4,
-      "durationMs": 45411
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-download-recovery.spec.ts",
-      "tests": 2,
-      "durationMs": 29269
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-expanded-layout.spec.ts",
-      "tests": 10,
-      "durationMs": 207655
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-experience-improvements.spec.ts",
-      "tests": 20,
-      "durationMs": 287795
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-file-export.spec.ts",
-      "tests": 2,
-      "durationMs": 29449
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-haram-downloads.spec.ts",
-      "tests": 15,
-      "durationMs": 465599
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-integrity.spec.ts",
-      "tests": 20,
-      "durationMs": 117320
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-mushaf-space.spec.ts",
-      "tests": 9,
-      "durationMs": 122041
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-optional-voice.spec.ts",
-      "tests": 12,
-      "durationMs": 127863
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-options-library.spec.ts",
-      "tests": 24,
-      "durationMs": 703363
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-quran-reciters.spec.ts",
-      "tests": 2,
-      "durationMs": 24045
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-surah-stream.spec.ts",
-      "tests": 18,
-      "durationMs": 299515
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio-track-sync.spec.ts",
-      "tests": 16,
-      "durationMs": 519464
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audio.spec.ts",
-      "tests": 4,
-      "durationMs": 46943
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "audit-remediation.spec.ts",
-      "tests": 4,
-      "durationMs": 22501
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "ayah-image-sharing.spec.ts",
-      "tests": 4,
-      "durationMs": 160458
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "ayah-interactions.spec.ts",
-      "tests": 4,
-      "durationMs": 65413
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "ayah-sharing-scope.spec.ts",
-      "tests": 2,
-      "durationMs": 15542
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-layout.spec.ts",
-      "tests": 9,
-      "durationMs": 412102
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-navigation-targets.spec.ts",
-      "tests": 5,
-      "durationMs": 129262
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-paged-view.spec.ts",
-      "tests": 2,
-      "durationMs": 48018
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-reader-toolbar.spec.ts",
-      "tests": 6,
-      "durationMs": 124094
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-reading-polish.spec.ts",
-      "tests": 4,
-      "durationMs": 46158
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-reference-review.spec.ts",
-      "tests": 3,
-      "durationMs": 18690
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-review-release.spec.ts",
-      "tests": 16,
-      "durationMs": 107927
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-source-notes.spec.ts",
-      "tests": 13,
-      "durationMs": 138954
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "book-source-order.spec.ts",
-      "tests": 1,
-      "durationMs": 3453
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "books-audio-responsive.spec.ts",
-      "tests": 4,
-      "durationMs": 92849
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "books-worship-recommendations.spec.ts",
-      "tests": 6,
-      "durationMs": 37667
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "button-family-consistency.spec.ts",
-      "tests": 5,
-      "durationMs": 118278
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "card-frost-reference.spec.ts",
-      "tests": 2,
-      "durationMs": 75596
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "chrome-material-parity.spec.ts",
-      "tests": 2,
-      "durationMs": 94446
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "compact-icon-feedback.spec.ts",
-      "tests": 2,
-      "durationMs": 22790
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "compact-practice.spec.ts",
-      "tests": 13,
-      "durationMs": 339825
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "compact-prayer.spec.ts",
-      "tests": 36,
-      "durationMs": 915546
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "compact-reading-headers.spec.ts",
-      "tests": 8,
-      "durationMs": 121737
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "completion-context.spec.ts",
-      "tests": 1,
-      "durationMs": 3953
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "completion-reflection.spec.ts",
-      "tests": 16,
-      "durationMs": 145565
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "consolidated-reading.spec.ts",
-      "tests": 5,
-      "durationMs": 54130
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "contextual-reminder-plan.spec.ts",
-      "tests": 6,
-      "durationMs": 150705
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "control-alignment.spec.ts",
-      "tests": 2,
-      "durationMs": 22896
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "control-feedback-sharing.spec.ts",
-      "tests": 4,
-      "durationMs": 79818
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "counter-accessibility.spec.ts",
-      "tests": 2,
-      "durationMs": 18183
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "counter-footer-pickers.spec.ts",
-      "tests": 4,
-      "durationMs": 84496
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "counter-numeral-direction.spec.ts",
-      "tests": 2,
-      "durationMs": 15724
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "desktop-scroll-access.spec.ts",
-      "tests": 4,
-      "durationMs": 42321
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "devotional-footer.spec.ts",
-      "tests": 18,
-      "durationMs": 215925
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "dhikr-evidence-alignment.spec.ts",
-      "tests": 4,
-      "durationMs": 19691
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "dropdown-protection.spec.ts",
-      "tests": 19,
-      "durationMs": 362371
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "enlarged-control-reflow.spec.ts",
-      "tests": 4,
-      "durationMs": 52206
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "final-touch-quality.spec.ts",
-      "tests": 8,
-      "durationMs": 91733
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "first-use-calm-controls.spec.ts",
-      "tests": 11,
-      "durationMs": 387852
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "focus-highlight-surfaces.spec.ts",
-      "tests": 3,
-      "durationMs": 67245
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "glass-reader-polish.spec.ts",
-      "tests": 6,
-      "durationMs": 67623
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "glass-refinement.spec.ts",
-      "tests": 10,
-      "durationMs": 187826
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "header-frost-fallback.spec.ts",
-      "tests": 2,
-      "durationMs": 12413
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "header-zoom-settings.spec.ts",
-      "tests": 16,
-      "durationMs": 354198
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-app-sharing.spec.ts",
-      "tests": 21,
-      "durationMs": 444976
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-card-refinements.spec.ts",
-      "tests": 4,
-      "durationMs": 30233
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-clarity.spec.ts",
-      "tests": 24,
-      "durationMs": 295824
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-date-rail.spec.ts",
-      "tests": 4,
-      "durationMs": 42560
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-glass-parity.spec.ts",
-      "tests": 12,
-      "durationMs": 432652
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-image-loading.spec.ts",
-      "tests": 3,
-      "durationMs": 16948
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-learning-entry.spec.ts",
-      "tests": 12,
-      "durationMs": 169952
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-material-colors.spec.ts",
-      "tests": 8,
-      "durationMs": 232101
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-prayer-dialog.spec.ts",
-      "tests": 24,
-      "durationMs": 434030
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-prayer-moment.spec.ts",
-      "tests": 4,
-      "durationMs": 29457
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-prayer-motion.spec.ts",
-      "tests": 2,
-      "durationMs": 89948
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-prayer-overview.spec.ts",
-      "tests": 19,
-      "durationMs": 245330
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-prayer-scroll.spec.ts",
-      "tests": 8,
-      "durationMs": 133020
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-prayer-status.spec.ts",
-      "tests": 20,
-      "durationMs": 235353
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-quick-share.spec.ts",
-      "tests": 8,
-      "durationMs": 80513
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-routine-actions.spec.ts",
-      "tests": 8,
-      "durationMs": 63192
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "home-time-actions.spec.ts",
-      "tests": 14,
-      "durationMs": 161077
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "image-first-sharing.spec.ts",
-      "tests": 4,
-      "durationMs": 109895
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "independent-appearance.spec.ts",
-      "tests": 4,
-      "durationMs": 236949
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "khatmah-reader.spec.ts",
-      "tests": 2,
-      "durationMs": 56202
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "learning-library.spec.ts",
-      "tests": 11,
-      "durationMs": 195511
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "long-session-reliability.spec.ts",
-      "tests": 1,
-      "durationMs": 20235
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "masbaha-appearance.spec.ts",
-      "tests": 14,
-      "durationMs": 190991
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "masbaha-quiet.spec.ts",
-      "tests": 2,
-      "durationMs": 32397
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "masbaha-settings.spec.ts",
-      "tests": 2,
-      "durationMs": 31782
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mobile-pinch-behavior.spec.ts",
-      "tests": 1,
-      "durationMs": 7346
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mobile-sharing-filters.spec.ts",
-      "tests": 4,
-      "durationMs": 148446
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "modal-card-feedback.spec.ts",
-      "tests": 2,
-      "durationMs": 37783
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "modal-safe-sizing.spec.ts",
-      "tests": 12,
-      "durationMs": 313737
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "motion-control-polish.spec.ts",
-      "tests": 4,
-      "durationMs": 92661
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-approved-chrome.spec.ts",
-      "tests": 5,
-      "durationMs": 140033
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-audio-library.spec.ts",
-      "tests": 6,
-      "durationMs": 73591
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-balanced-reader.spec.ts",
-      "tests": 5,
-      "durationMs": 144191
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-baqarah-audio.spec.ts",
-      "tests": 1,
-      "durationMs": 7818
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-desktop-rail.spec.ts",
-      "tests": 6,
-      "durationMs": 109409
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-fallback.spec.ts",
-      "tests": 4,
-      "durationMs": 44612
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-glass-clarity.spec.ts",
-      "tests": 2,
-      "durationMs": 47445
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-hover-contrast.spec.ts",
-      "tests": 16,
-      "durationMs": 121616
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-hover-rail-ar.spec.ts",
-      "tests": 60,
-      "durationMs": 489629
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-hover-rail-en.spec.ts",
-      "tests": 60,
-      "durationMs": 487517
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-interaction-refinements.spec.ts",
-      "tests": 9,
-      "durationMs": 68243
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-magnification.spec.ts",
-      "tests": 4,
-      "durationMs": 54652
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-mobile-translation-mode.spec.ts",
-      "tests": 1,
-      "durationMs": 12236
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-opening-readability.spec.ts",
-      "tests": 4,
-      "durationMs": 35950
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-overlay.spec.ts",
-      "tests": 2,
-      "durationMs": 25156
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-phone-index.spec.ts",
-      "tests": 3,
-      "durationMs": 65697
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-sizing-feedback.spec.ts",
-      "tests": 6,
-      "durationMs": 52150
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "mushaf-touch-states.spec.ts",
-      "tests": 2,
-      "durationMs": 10177
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "navigation-motion.spec.ts",
-      "tests": 6,
-      "durationMs": 147809
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "navigation.spec.ts",
-      "tests": 6,
-      "durationMs": 110469
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "next-release-location-dialogs.spec.ts",
-      "tests": 24,
-      "durationMs": 279388
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "notification-relevance.spec.ts",
-      "tests": 2,
-      "durationMs": 11005
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "offline-downloads.spec.ts",
-      "tests": 8,
-      "durationMs": 217226
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "offline-overview.spec.ts",
-      "tests": 8,
-      "durationMs": 90123
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "ordinary-controls.spec.ts",
-      "tests": 2,
-      "durationMs": 15235
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "overlay-book-options.spec.ts",
-      "tests": 6,
-      "durationMs": 49228
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "overlay-consistency.spec.ts",
-      "tests": 9,
-      "durationMs": 88081
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "overlay-mushaf-refinement.spec.ts",
-      "tests": 8,
-      "durationMs": 45995
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "owner-followup-controls.spec.ts",
-      "tests": 7,
-      "durationMs": 58859
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "page-layout-consistency.spec.ts",
-      "tests": 11,
-      "durationMs": 139306
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "paper-grain.spec.ts",
-      "tests": 14,
-      "durationMs": 260537
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "player-containment-benefits.spec.ts",
-      "tests": 2,
-      "durationMs": 72783
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "practical-devotional-access.spec.ts",
-      "tests": 11,
-      "durationMs": 105845
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "prayer-actions-responsive.spec.ts",
-      "tests": 12,
-      "durationMs": 539763
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "prayer-card-desktop.spec.ts",
-      "tests": 22,
-      "durationMs": 567584
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "prayer-glass-hierarchy.spec.ts",
-      "tests": 7,
-      "durationMs": 155982
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "prayer-scroll-padding.spec.ts",
-      "tests": 2,
-      "durationMs": 8293
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "prayer-seconds.spec.ts",
-      "tests": 10,
-      "durationMs": 120045
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "prayer-selection-connection.spec.ts",
-      "tests": 8,
-      "durationMs": 108595
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "pre-phase-nine.spec.ts",
-      "tests": 1,
-      "durationMs": 26054
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-card-design.spec.ts",
-      "tests": 8,
-      "durationMs": 282856
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-clarity.spec.ts",
-      "tests": 2,
-      "durationMs": 144706
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-compact-panels.spec.ts",
-      "tests": 8,
-      "durationMs": 255849
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-dashboard.spec.ts",
-      "tests": 18,
-      "durationMs": 420018
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-header-material.spec.ts",
-      "tests": 5,
-      "durationMs": 81372
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-heatmap.spec.ts",
-      "tests": 3,
-      "durationMs": 73571
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-internal-header.spec.ts",
-      "tests": 4,
-      "durationMs": 31019
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-narrow-tabs.spec.ts",
-      "tests": 2,
-      "durationMs": 49651
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-readonly-statistics.spec.ts",
-      "tests": 6,
-      "durationMs": 131434
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-trends.spec.ts",
-      "tests": 12,
-      "durationMs": 207147
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-vnext.spec.ts",
-      "tests": 6,
-      "durationMs": 112766
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "progress-zikr-history.spec.ts",
-      "tests": 1,
-      "durationMs": 5312
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "qibla-automatic-mobile.spec.ts",
-      "tests": 10,
-      "durationMs": 98302
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "qibla-clarity.spec.ts",
-      "tests": 24,
-      "durationMs": 175055
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quiet-reading-toolbar.spec.ts",
-      "tests": 12,
-      "durationMs": 140039
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-enlarged-reading.spec.ts",
-      "tests": 5,
-      "durationMs": 73079
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-entry-stability.spec.ts",
-      "tests": 6,
-      "durationMs": 57185
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-inline-player.spec.ts",
-      "tests": 6,
-      "durationMs": 93677
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-listening.spec.ts",
-      "tests": 8,
-      "durationMs": 122883
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-meaning-card.spec.ts",
-      "tests": 12,
-      "durationMs": 174940
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-snippet-typography.spec.ts",
-      "tests": 12,
-      "durationMs": 141917
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-translation-layout.spec.ts",
-      "tests": 14,
-      "durationMs": 179110
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-translation.spec.ts",
-      "tests": 6,
-      "durationMs": 154408
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-wird-plan-form.spec.ts",
-      "tests": 4,
-      "durationMs": 209002
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-wird-responsive.spec.ts",
-      "tests": 4,
-      "durationMs": 148492
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "quran-word-layout.spec.ts",
-      "tests": 28,
-      "durationMs": 286134
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-alignment.spec.ts",
-      "tests": 15,
-      "durationMs": 154751
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-artwork-coverage.spec.ts",
-      "tests": 6,
-      "durationMs": 60382
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-artwork-curation.spec.ts",
-      "tests": 2,
-      "durationMs": 9183
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-artwork-part2.spec.ts",
-      "tests": 3,
-      "durationMs": 29613
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-artwork.spec.ts",
-      "tests": 7,
-      "durationMs": 56971
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-benefits.spec.ts",
-      "tests": 16,
-      "durationMs": 156022
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-collection-panel.spec.ts",
-      "tests": 4,
-      "durationMs": 68180
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-control-consistency.spec.ts",
-      "tests": 18,
-      "durationMs": 205185
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-focus-intent.spec.ts",
-      "tests": 6,
-      "durationMs": 67321
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-guidance-layout.spec.ts",
-      "tests": 2,
-      "durationMs": 99897
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-header-refinement.spec.ts",
-      "tests": 4,
-      "durationMs": 86704
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-mushaf-lettering.spec.ts",
-      "tests": 12,
-      "durationMs": 169449
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-options.spec.ts",
-      "tests": 8,
-      "durationMs": 94926
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-quran-refinement.spec.ts",
-      "tests": 9,
-      "durationMs": 92068
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-scene.spec.ts",
-      "tests": 14,
-      "durationMs": 237270
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reader-temporary-counter.spec.ts",
-      "tests": 10,
-      "durationMs": 139243
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reading-preference-polish.spec.ts",
-      "tests": 8,
-      "durationMs": 96988
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reading-reliability.spec.ts",
-      "tests": 6,
-      "durationMs": 56891
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "release-history.spec.ts",
-      "tests": 2,
-      "durationMs": 30333
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reliance-mushaf.spec.ts",
-      "tests": 2,
-      "durationMs": 11165
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reminder-reliability.spec.ts",
-      "tests": 2,
-      "durationMs": 31799
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "reminder-responsive.spec.ts",
-      "tests": 11,
-      "durationMs": 331429
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "responsive.spec.ts",
-      "tests": 5,
-      "durationMs": 64837
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "review-reliability.spec.ts",
-      "tests": 7,
-      "durationMs": 53700
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "runtime-reliability.spec.ts",
-      "tests": 2,
-      "durationMs": 10859
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "seamless-home-material.spec.ts",
-      "tests": 6,
-      "durationMs": 106212
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "seamless-page-headers.spec.ts",
-      "tests": 12,
-      "durationMs": 208596
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "seamless-system-bars.spec.ts",
-      "tests": 13,
-      "durationMs": 75309
-    },
-    {
-      "project": "mobile-webkit-smoke",
-      "file": "security-headers.spec.ts",
-      "tests": 2,
-      "durationMs": 11005
-    },
-    {
       "project": "mobile-webkit-smoke",
       "file": "session-completion.spec.ts",
       "tests": 2,
-      "durationMs": 24732
+      "durationMs": 23280
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "settings-prayer-location.spec.ts",
       "tests": 20,
-      "durationMs": 441091
+      "durationMs": 383939
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "settings-programmers.spec.ts",
       "tests": 3,
-      "durationMs": 74357
+      "durationMs": 82039
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "settings-progress-clarity.spec.ts",
       "tests": 8,
-      "durationMs": 255936
+      "durationMs": 389639
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "settings-readiness-surfaces.spec.ts",
       "tests": 4,
-      "durationMs": 92975
+      "durationMs": 68662
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "settings-row-hover.spec.ts",
       "tests": 3,
-      "durationMs": 105549
+      "durationMs": 88969
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "settings-simplification.spec.ts",
       "tests": 16,
-      "durationMs": 231856
+      "durationMs": 297546
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "shared-card-finish.spec.ts",
       "tests": 10,
-      "durationMs": 170601
+      "durationMs": 173225
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "shared-interface-scene.spec.ts",
       "tests": 1,
-      "durationMs": 27541
+      "durationMs": 20346
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-arrows.spec.ts",
       "tests": 4,
-      "durationMs": 138863
+      "durationMs": 107721
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-benefits-home.spec.ts",
       "tests": 6,
-      "durationMs": 169004
+      "durationMs": 128576
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-board-layout.spec.ts",
       "tests": 5,
-      "durationMs": 359292
+      "durationMs": 435550
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-caption.spec.ts",
       "tests": 2,
-      "durationMs": 80548
+      "durationMs": 78701
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-curated.spec.ts",
       "tests": 5,
-      "durationMs": 92373
+      "durationMs": 116228
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-footer-identity.spec.ts",
+      "tests": 2,
+      "durationMs": 27959
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-full-bleed.spec.ts",
       "tests": 8,
-      "durationMs": 156766
+      "durationMs": 194545
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-glossary-collection.spec.ts",
+      "tests": 1,
+      "durationMs": 24813
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-glossary-footer.spec.ts",
+      "tests": 6,
+      "durationMs": 207666
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-layout-refinement.spec.ts",
       "tests": 6,
-      "durationMs": 140998
+      "durationMs": 135082
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "sharing-polished-concepts.spec.ts",
+      "tests": 2,
+      "durationMs": 202846
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-refinement.spec.ts",
       "tests": 8,
-      "durationMs": 288085
+      "durationMs": 186729
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-responsive-preview.spec.ts",
       "tests": 8,
-      "durationMs": 208812
+      "durationMs": 373496
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sharing-steps.spec.ts",
       "tests": 4,
-      "durationMs": 145307
+      "durationMs": 106606
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "soft-paper-candidate.spec.ts",
       "tests": 3,
-      "durationMs": 29306
+      "durationMs": 54864
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "standalone-counter-footer.spec.ts",
       "tests": 8,
-      "durationMs": 68065
+      "durationMs": 62615
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "startup-performance.spec.ts",
       "tests": 2,
-      "durationMs": 4566
+      "durationMs": 7382
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "sticky-prayer-cards.spec.ts",
       "tests": 4,
-      "durationMs": 81882
+      "durationMs": 90245
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "surah-artwork.spec.ts",
       "tests": 14,
-      "durationMs": 106138
+      "durationMs": 106274
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tafsir-offline.spec.ts",
       "tests": 6,
-      "durationMs": 85520
+      "durationMs": 63051
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tafsir-storage.spec.ts",
       "tests": 3,
-      "durationMs": 6964
+      "durationMs": 8715
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tafsir.spec.ts",
       "tests": 2,
-      "durationMs": 53029
+      "durationMs": 71748
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tajweed-page-storage.spec.ts",
       "tests": 3,
-      "durationMs": 5915
+      "durationMs": 7514
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tajweed-pages.spec.ts",
       "tests": 10,
-      "durationMs": 93280
+      "durationMs": 74191
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tajweed-study-recovery.spec.ts",
       "tests": 2,
-      "durationMs": 8011
+      "durationMs": 8630
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "tajweed-study.spec.ts",
       "tests": 4,
-      "durationMs": 44380
+      "durationMs": 33120
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "todays-path.spec.ts",
       "tests": 1,
-      "durationMs": 8996
+      "durationMs": 5411
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "umrah-full-reader.spec.ts",
       "tests": 2,
-      "durationMs": 50357
+      "durationMs": 44523
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "umrah-mobile-guide.spec.ts",
       "tests": 4,
-      "durationMs": 22480
+      "durationMs": 25016
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "umrah-reader-completion.spec.ts",
       "tests": 10,
-      "durationMs": 198045
+      "durationMs": 228317
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "visual-coherence.spec.ts",
       "tests": 4,
-      "durationMs": 45866
+      "durationMs": 47307
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "wird-evidence-sharing.spec.ts",
       "tests": 6,
-      "durationMs": 156065
+      "durationMs": 161999
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "wird-remaining-source.spec.ts",
       "tests": 40,
-      "durationMs": 245526
+      "durationMs": 582863
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "wird-source-continuation.spec.ts",
       "tests": 12,
-      "durationMs": 122879
+      "durationMs": 122690
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "word-meaning-source-review.spec.ts",
       "tests": 5,
-      "durationMs": 82006
+      "durationMs": 59819
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "word-meanings.spec.ts",
       "tests": 1,
-      "durationMs": 5762
+      "durationMs": 7296
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "worship-compact-polish.spec.ts",
+      "tests": 6,
+      "durationMs": 113642
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "worship-curriculum.spec.ts",
       "tests": 10,
-      "durationMs": 73707
+      "durationMs": 64803
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "worship-desktop-compact.spec.ts",
+      "tests": 9,
+      "durationMs": 189548
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "worship-fixed-frame.spec.ts",
+      "tests": 14,
+      "durationMs": 119842
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "worship-instruction-first.spec.ts",
       "tests": 4,
-      "durationMs": 30486
+      "durationMs": 41519
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "worship-learning.spec.ts",
       "tests": 3,
-      "durationMs": 13507
+      "durationMs": 15280
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "worship-native-maps.spec.ts",
       "tests": 2,
-      "durationMs": 15642
+      "durationMs": 10930
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "worship-review-followup.spec.ts",
+      "tests": 8,
+      "durationMs": 106058
     },
     {
       "project": "mobile-webkit-smoke",
       "file": "worship-sticky-navigation.spec.ts",
       "tests": 4,
-      "durationMs": 45263
+      "durationMs": 35832
+    },
+    {
+      "project": "mobile-webkit-smoke",
+      "file": "worship-ux-refinement.spec.ts",
+      "tests": 5,
+      "durationMs": 99047
     },
     {
       "project": "tablet-chromium",
       "file": "accessibility-new-surfaces.spec.ts",
       "tests": 4,
-      "durationMs": 21638
+      "durationMs": 21717
     },
     {
       "project": "tablet-chromium",
       "file": "accessibility.spec.ts",
       "tests": 19,
-      "durationMs": 88402
+      "durationMs": 80933
     },
     {
       "project": "tablet-chromium",
       "file": "khatmah-reader.spec.ts",
-      "tests": 11,
-      "durationMs": 56326
+      "tests": 12,
+      "durationMs": 54074
     },
     {
       "project": "tablet-chromium",
       "file": "narrow-layout.spec.ts",
       "tests": 3,
-      "durationMs": 17110
+      "durationMs": 11208
     },
     {
       "project": "tablet-chromium",
       "file": "navigation.spec.ts",
       "tests": 12,
-      "durationMs": 55217
+      "durationMs": 52352
     },
     {
       "project": "tablet-chromium",
       "file": "overlay-geometry.spec.ts",
       "tests": 5,
-      "durationMs": 18098
+      "durationMs": 15739
     },
     {
       "project": "tablet-chromium",
       "file": "progress-responsive.spec.ts",
       "tests": 5,
-      "durationMs": 12909
+      "durationMs": 13393
     },
     {
       "project": "tablet-chromium",
       "file": "responsive.spec.ts",
       "tests": 20,
-      "durationMs": 72396
+      "durationMs": 62245
     }
   ]
 }

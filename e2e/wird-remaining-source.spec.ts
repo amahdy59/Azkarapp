@@ -42,7 +42,9 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
       }, variant);
       for (const sample of selected) {
         await page.goto(`/#/learn/al-wird-an-nabawi/p-${sample.page}`);
-        const content = page.getByTestId("learning-content");
+        const content = page
+          .getByTestId("learning-content")
+          .and(page.locator(`[data-learning-unit="p-${sample.page}"]`));
         await expect(content).toHaveAttribute("lang", "ar");
         if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
         const expected = sample.blocks.map((block) => {

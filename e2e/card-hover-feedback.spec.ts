@@ -1,8 +1,13 @@
 import { expect, test } from "@playwright/test";
+import { fixtureReminderCatalogue } from "./fixtures/reminderCatalogue";
 
 for (const language of ["ar", "en"]) {
   for (const material of ["solid", "glass"]) {
-    test(`Routine hover preserves geometry and focus ${language} ${material} @cross-browser`, async ({ page }) => {
+    test(`Routine hover preserves geometry and focus ${language} ${material} @cross-browser`, async ({
+      page,
+    }, testInfo) => {
+      await fixtureReminderCatalogue(page);
+      await page.clock.setFixedTime(new Date("2026-10-14T14:00:00+03:00"));
       await page.setViewportSize({ width: 1440, height: 1000 });
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.addInitScript(
@@ -20,9 +25,10 @@ for (const language of ["ar", "en"]) {
       );
       await page.goto("/#/home");
       const card = page.getByTestId("wird-category-card").first();
+      // The async reminder above the routines changes their position when it arrives.
+      await expect(page.getByTestId("home-context-companion")).toBeVisible();
       await expect(card).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
-      await card.scrollIntoViewIfNeeded();
       await card.evaluate((node) => node.scrollIntoView({ behavior: "instant", block: "center" }));
       const before = await card.boundingBox();
       const normal = await card.evaluate((node) => getComputedStyle(node).boxShadow);
@@ -48,7 +54,7 @@ for (const language of ["ar", "en"]) {
         await expect(card).toHaveCSS("transform", "none");
         await expect(card.locator(".control-cue").last()).toHaveCSS("scale", "1");
       }
-      await page.screenshot({ path: `output/playwright/card-hover-${language}-${material}.png`, fullPage: false });
+      await page.screenshot({ path: testInfo.outputPath("card-hover.png"), fullPage: false });
     });
   }
 }

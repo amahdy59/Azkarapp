@@ -11,6 +11,7 @@ for (const language of ["ar", "en"] as const) {
     await page.clock.setFixedTime(new Date("2026-09-05T16:29:00+03:00"));
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await expect(page.getByTestId("home-prayer-moment")).toHaveCount(0);
+    await expect(page.getByTestId("home-context-companion")).toBeVisible();
     await expect(page.getByTestId("prayer-card-asr").locator("button")).toBeEnabled();
     const scroll = page.locator(".home-content-scroll");
     const anchor = page.getByTestId("home-primary-card");

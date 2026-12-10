@@ -67,6 +67,7 @@ test("summaries expose first-attempt failures, retries and reproduction commands
           },
           {
             title: "retry | <div>",
+            line: 42,
             tests: [
               {
                 projectName: "webkit",
@@ -85,7 +86,7 @@ test("summaries expose first-attempt failures, retries and reproduction commands
   const markdown = browserTimingMarkdown(summary);
   expect(markdown).toContain("**50.0%** (1/2)");
   expect(markdown).toContain("**0.5s**");
-  expect(markdown).toContain("pnpm test:e2e reading.spec.ts --project=webkit");
+  expect(markdown).toContain("pnpm test:e2e reading.spec.ts:42 --project=webkit --retries=0");
   expect(markdown).toContain("**flaky**");
   expect(markdown).not.toContain("<div>");
   expect(

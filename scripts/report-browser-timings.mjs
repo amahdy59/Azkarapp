@@ -23,6 +23,7 @@ export function summarizeBrowserTimings(report) {
           tests.push({
             title: [...titles, spec.title].join(" > "),
             file: spec.file ?? suite.file ?? titles[0] ?? "unknown",
+            ...(Number.isInteger(spec.line) && spec.line > 0 ? { line: spec.line } : {}),
             project: test.projectName,
             status: test.status,
             durationMs: results.reduce((total, result) => total + (result.duration ?? 0), 0),
@@ -90,8 +91,10 @@ export function browserTimingMarkdown(summary) {
     "",
   ];
   for (const test of summary.tests.filter((test) => test.status === "unexpected" || test.attempts > 1)) {
+    const file = cell(test.file.replaceAll("\\", "/"));
+    const location = test.line ? `${file}:${test.line}` : file;
     lines.push(
-      `- **${cell(test.status)}** [${cell(test.project)}] ${cell(test.title)} (${test.attempts} attempts). Reproduce: \`pnpm test:e2e ${cell(test.file)} --project=${cell(test.project)}\``,
+      `- **${cell(test.status)}** [${cell(test.project)}] ${cell(test.title)} (${test.attempts} attempts). Reproduce: \`pnpm test:e2e ${location} --project=${cell(test.project)} --retries=0\``,
     );
   }
   for (const error of summary.errors) lines.push(`- Runner error: ${cell(error.message ?? "Unknown error")}`);
