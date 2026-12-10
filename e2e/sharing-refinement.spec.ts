@@ -699,16 +699,19 @@ test("emerald cards support QR, keyboard navigation and enlarged text", async ({
     ).map(([format, height]) => [height, shareFooterBox(shareFooterAnchor(format, height))]),
   );
   const websiteInk = await modal
-    .getByRole("img")
+    .getByTestId("sharing-preview")
+    .locator(".sharing-preview-image img")
     .first()
-    .evaluate((element, footerBands) => {
+    .evaluate(async (element, footerBands) => {
       const image = element as HTMLImageElement;
+      await image.decode();
       const canvas = document.createElement("canvas");
       canvas.width = image.naturalWidth;
       canvas.height = image.naturalHeight;
       const ctx = canvas.getContext("2d")!;
       ctx.drawImage(image, 0, 0);
-      const footer = footerBands[canvas.height]!;
+      const footer = footerBands[canvas.height];
+      if (!footer) throw new Error(`Unexpected share preview dimensions: ${canvas.width}×${canvas.height}`);
       const pixels = ctx.getImageData(footer.x + 24, footer.y + footer.height - 112, 280, 88).data;
       let ink = 0;
       for (let i = 0; i < pixels.length; i += 4)

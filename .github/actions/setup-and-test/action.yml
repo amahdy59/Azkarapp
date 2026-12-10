@@ -85,12 +85,22 @@ runs:
         path: ~/.cache/ms-playwright
         key: playwright-browsers-v3-${{ runner.os }}-${{ env.ImageOS }}-${{ steps.browser-runtime.outputs.key }}-${{ hashFiles('pnpm-lock.yaml') }}
 
+    - name: Install Playwright system dependencies
+      if: inputs.scope != 'quality' && runner.os == 'Linux'
+      run: |
+        read -r -a engines <<< "$(node scripts/browser-engines.mjs "$BROWSER_PROJECTS")"
+        # Ubuntu package mirrors can exceed the browser download budget.
+        timeout --signal=TERM --kill-after=30s 30m pnpm exec playwright install-deps "${engines[@]}"
+      shell: bash
+      env:
+        BROWSER_PROJECTS: ${{ inputs.browser-projects }}
+
     - name: Install Playwright browsers
       # Validate executables even on a cache hit; Playwright reuses complete downloads.
       if: inputs.scope != 'quality'
       run: |
         read -r -a engines <<< "$(node scripts/browser-engines.mjs "$BROWSER_PROJECTS")"
-        timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install --with-deps "${engines[@]}"
+        timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install "${engines[@]}"
       shell: bash
       env:
         BROWSER_PROJECTS: ${{ inputs.browser-projects }}

@@ -217,13 +217,19 @@ for (const { language, width, enlarged } of [
       },
       { language, enlarged },
     );
-    // Hold fonts used by the real renderer so its first image arrives mid-click.
-    let releaseFonts!: () => void;
-    const fontsReleased = new Promise<void>((resolve) => (releaseFonts = resolve));
-    await page.route(/\.(woff2?|ttf)(\?|$)/u, async (route) => {
-      await fontsReleased;
-      await route.continue();
+    // Delay publication of the real PNG without blocking the UI fonts and
+    // changing the control geometry at the same time as preview arrival.
+    await page.addInitScript(() => {
+      const encode = HTMLCanvasElement.prototype.toBlob;
+      let release!: () => void;
+      const ready = new Promise<void>((resolve) => (release = resolve));
+      Object.assign(window, { releaseSharePreview: release });
+      HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
+        encode.call(this, (blob) => void ready.then(() => callback(blob)), type, quality);
+      };
     });
+    const releasePreview = () =>
+      page.evaluate(() => (window as unknown as { releaseSharePreview: () => void }).releaseSharePreview());
     try {
       await page.goto("/#/azkar/before-sleep", { waitUntil: "domcontentloaded" });
       await page.getByTestId("share-collection-button").click();
@@ -233,12 +239,13 @@ for (const { language, width, enlarged } of [
       const image = preview.locator(".sharing-preview-image img");
       const choice = modal.getByRole("radio", { name: t(language, "shareStudio.curatedTab"), exact: true });
       const target = choice.locator("..");
+      await page.evaluate(() => document.fonts.ready);
       await expect(image).toHaveCount(0);
       await target.scrollIntoViewIfNeeded();
       const before = (await target.boundingBox())!;
       await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2);
       await page.mouse.down();
-      releaseFonts();
+      await releasePreview();
       await expect(image).toBeVisible();
       const after = (await target.boundingBox())!;
       await page.mouse.up();
@@ -247,7 +254,7 @@ for (const { language, width, enlarged } of [
       await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(900);
       await page.screenshot({ path: testInfo.outputPath("supplied-artwork-selected.png") });
     } finally {
-      releaseFonts();
+      await releasePreview();
     }
   });
 }

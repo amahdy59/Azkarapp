@@ -93,8 +93,6 @@ import { ReadingHeaderSurface, READING_HEADER_ACTION_CLASS } from "../components
 import { AppearanceMenu } from "../components/AppearanceMenu";
 import { QuranPrelude } from "../components/QuranChrome";
 import { QuranWordText } from "../components/QuranWordText";
-import { QuranReadingZoom } from "../components/QuranReadingZoom";
-import { readingWordsFromText } from "../components/quranReadingPortions";
 import { QURAN_TEXT_STYLE, getQuranReadingSize } from "../quranTypography";
 import {
   MushafImmersiveReader,
@@ -1017,31 +1015,22 @@ export function ReaderScreen({
                 {z.isSurah && <QuranPrelude zikr={z} className="pointer-events-none" />}
 
                 {isQuranicText ? (
-                  <QuranReadingZoom words={readingWordsFromText(displayArabicText)} language={language}>
-                    {(trigger) => (
-                      <>
-                        {trigger}
-                        <QuranWordText
-                          text={displayArabicText}
-                          meanings={allWordMeanings}
-                          showMeanings={showDifficultWords}
-                          language={language}
-                          style={{
-                            fontFamily: readingFontFamily,
-                            fontSize: readingFontSize,
-                            ...(isQuranicText ? QURAN_TEXT_STYLE : {}),
-                          }}
-                          onSelectMeanings={(selection) =>
-                            setWordMeaningSelection((current) =>
-                              current?.anchor === selection.anchor ? null : selection,
-                            )
-                          }
-                          activeWordId={activeWordId}
-                          canonicalKey={z.canonicalKey}
-                        />
-                      </>
-                    )}
-                  </QuranReadingZoom>
+                  <QuranWordText
+                    text={displayArabicText}
+                    meanings={allWordMeanings}
+                    showMeanings={showDifficultWords}
+                    language={language}
+                    style={{
+                      fontFamily: readingFontFamily,
+                      fontSize: readingFontSize,
+                      ...(isQuranicText ? QURAN_TEXT_STYLE : {}),
+                    }}
+                    onSelectMeanings={(selection) =>
+                      setWordMeaningSelection((current) => (current?.anchor === selection.anchor ? null : selection))
+                    }
+                    activeWordId={activeWordId}
+                    canonicalKey={z.canonicalKey}
+                  />
                 ) : (
                   <p
                     className="zikr-text pointer-events-none text-center font-medium leading-[1.85] text-foreground"

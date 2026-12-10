@@ -38,7 +38,10 @@ test("shards use a verified shared build and preserve original failure traces wi
   expect(config).toContain('screenshot: "only-on-failure"');
   // Composite metadata does not accept workflow-step timeouts.
   expect(action).not.toContain("timeout-minutes:");
-  expect(action).toContain("timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install");
+  expect(action).toContain(
+    'timeout --signal=TERM --kill-after=30s 30m pnpm exec playwright install-deps "${engines[@]}"',
+  );
+  expect(action).toContain('timeout --signal=TERM --kill-after=30s 10m pnpm exec playwright install "${engines[@]}"');
 });
 
 test("Pages keeps the exact-SHA gate and both browser smoke checks around publication", () => {

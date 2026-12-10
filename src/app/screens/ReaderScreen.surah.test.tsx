@@ -257,7 +257,7 @@ describe("the three surah readings", () => {
     expect(screen.queryByTestId("quran-surah-header")).not.toBeInTheDocument();
     expect(screen.getByTestId("canonical-surah-passage")).toHaveAccessibleName(/ikhlas/i);
     expect(screen.getByTestId("quran-basmalah")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: t("en", "quranZoom.open") })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: t("en", "quranZoom.open") })).not.toBeInTheDocument();
     expect(document.querySelector(".quran-passage")).toBeNull();
     expect(screen.getByRole("switch", { name: "Rare words" })).toHaveAttribute("aria-checked", "false");
   });

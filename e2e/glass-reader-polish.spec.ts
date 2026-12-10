@@ -144,8 +144,12 @@ test("Glass cards reveal scenery and keep their ink stable during pointer hover 
   for (const card of cards) {
     await expect(card).toBeVisible();
     await expect(card).toHaveCSS("opacity", "1");
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeInViewport();
     const r = (await card.boundingBox())!;
-    const clip = { x: r.x + r.width / 2, y: r.y + 8, width: 4, height: 4 };
+    const scroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+    // Sample the surface beside the centered prayer icon and state marker.
+    const clip = { x: scroll.x + r.x + r.width / 4, y: scroll.y + r.y + 8, width: 4, height: 4 };
     await scene.evaluate((node) => {
       node.style.backgroundColor = "#587d91";
     });
@@ -154,7 +158,19 @@ test("Glass cards reveal scenery and keep their ink stable during pointer hover 
       node.style.backgroundColor = "#a38750";
     });
     const gold = await page.screenshot({ clip });
-    expect(blue.equals(gold)).toBe(false);
+    const paint = await card.evaluate((node) => {
+      const surface = getComputedStyle(node);
+      const home = node.closest(".home-photo-canvas");
+      const scene = home?.querySelector('[data-testid="time-of-day-scene-window"]');
+      return {
+        card: node.getAttribute("data-testid"),
+        material: document.documentElement.dataset.appMaterialResolved,
+        surface: surface.backgroundColor,
+        filter: surface.backdropFilter,
+        scene: scene ? getComputedStyle(scene).backgroundColor : null,
+      };
+    });
+    expect(blue.equals(gold), `scenery through ${JSON.stringify(paint)}`).toBe(false);
     await card.hover();
     await expect(card).toHaveCSS("filter", "none");
     await expect(card).toHaveCSS("opacity", "1");

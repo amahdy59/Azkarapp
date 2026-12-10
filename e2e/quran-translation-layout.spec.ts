@@ -93,29 +93,42 @@ for (const language of ["ar", "en"] as const) {
           await page.evaluate((scale) => (document.documentElement.style.fontSize = `${16 * scale}px`), scale);
           const panel = page.getByTestId("mushaf-study");
           await expect(panel).toBeVisible();
-          const spacing = await panel.evaluate((node) => {
-            const h = document.querySelector(".mushaf-study-header")!,
-              text = node.querySelector(".quran-meaning-text")!;
-            const bounds = node.getBoundingClientRect(),
-              style = getComputedStyle(h),
-              r = text.getBoundingClientRect();
-            return {
-              left: parseFloat(style.paddingLeft),
-              right: parseFloat(style.paddingRight),
-              borderTop: parseFloat(style.borderTopWidth),
-              borderBottom: parseFloat(style.borderBottomWidth),
-              contained: [...h.querySelectorAll("button, label")].every((n) => {
-                const b = n.getBoundingClientRect();
-                return b.left >= bounds.left && b.right <= bounds.right + 1;
-              }),
-              textContained: r.left >= bounds.left && r.right <= bounds.right + 1,
-            };
-          });
+          const measure = () =>
+            panel.evaluate((node) => {
+              const h = document.querySelector(".mushaf-study-header")!,
+                text = node.querySelector(".quran-meaning-text")!;
+              const bounds = node.getBoundingClientRect(),
+                style = getComputedStyle(h),
+                r = text.getBoundingClientRect();
+              return {
+                left: parseFloat(style.paddingLeft),
+                right: parseFloat(style.paddingRight),
+                borderTop: parseFloat(style.borderTopWidth),
+                borderBottom: parseFloat(style.borderBottomWidth),
+                outside: [...h.querySelectorAll("button, label")].flatMap((n) => {
+                  const b = n.getBoundingClientRect();
+                  return b.left >= bounds.left && b.right <= bounds.right + 1
+                    ? []
+                    : [
+                        {
+                          name: n.getAttribute("aria-label") ?? n.textContent,
+                          left: b.left,
+                          right: b.right,
+                          panelLeft: bounds.left,
+                          panelRight: bounds.right,
+                        },
+                      ];
+                }),
+                textContained: r.left >= bounds.left && r.right <= bounds.right + 1,
+              };
+            });
+          await expect.poll(async () => (await measure()).outside, `${language}, ${width}px, ${scale}x`).toEqual([]);
+          const spacing = await measure();
           expect(spacing.left).toBeGreaterThanOrEqual(12);
           expect(spacing.left).toBe(spacing.right);
           expect(spacing.borderTop).toBe(0);
           expect(spacing.borderBottom).toBe(0);
-          expect(spacing.contained).toBe(true);
+          expect(spacing.outside).toEqual([]);
           expect(spacing.textContained).toBe(true);
           await expect(panel.locator(".quran-meaning-footer")).toHaveCount(0);
           await page.screenshot({ path: info.outputPath(`insets-${language}-${width}-${scale}.png`), scale: "css" });

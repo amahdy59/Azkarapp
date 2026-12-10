@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { tafsirText as tt } from "../src/app/i18n/tafsir";
+import { studyText } from "../src/app/i18n/mushafStudy";
+import { openAyahDetails } from "./helpers/mushaf-ayah";
 
 const modes = [
   { id: "light-solid", themeMode: "light", appMaterial: "solid" },
@@ -31,8 +33,7 @@ for (const language of ["ar", "en"] as const)
       );
       await page.goto("/#/quran/42");
       const marker = page.locator("button[data-ayah-key]").first();
-      await marker.click();
-      const sheet = page.getByTestId("ayah-interaction-sheet");
+      const { sheet } = await openAyahDetails(page, language);
       const section = sheet.getByTestId("ayah-tafsir");
       await expect(section.getByTestId("tafsir-text")).not.toBeEmpty();
       await section.getByTestId("tafsir-offline").locator("summary").click();
@@ -48,7 +49,14 @@ for (const language of ["ar", "en"] as const)
         await page.setViewportSize(view);
         await page.locator("html").evaluate((el, font) => (el.style.fontSize = font), view.font);
         await marker.focus();
-        await marker.press("Enter");
+        if ((await marker.getAttribute("data-study-selected")) !== "true") await marker.press("Enter");
+        const ayahActions = page
+          .getByTestId("mushaf-ayah-selection")
+          .getByRole("button", { name: studyText(language, "shareOptions"), exact: true });
+        await expect(ayahActions).toBeVisible();
+        await ayahActions.focus();
+        await ayahActions.press("Enter");
+        await page.getByRole("menuitem", { name: studyText(language, "ayahDetails"), exact: true }).press("Enter");
         await expect(section.getByTestId("tafsir-text")).not.toBeEmpty();
         if (!view.font) {
           for (const label of await sheet.getByTestId("ayah-sheet-actions").locator("[data-action-label]").all()) {

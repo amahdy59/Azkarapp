@@ -78,6 +78,11 @@ html [data-mushaf-index-theme] .mushaf-index-surah[aria-current="true"] {
   overflow: visible;
   flex-shrink: 0;
 }
+/* Reserve the same native scrollbar gutter as the result panel on platforms
+   with classic scrollbars, without turning the search controls into a scroller. */
+[data-mushaf-index-theme]:not([data-index-recovery]) .mushaf-index-controls {
+  overflow: hidden;
+}
 .mushaf-index-controls,
 .mushaf-index-panel {
   padding-block: 8px;

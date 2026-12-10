@@ -34,6 +34,32 @@ for (const scenario of [
       }, scenario);
       const position = getAzkarForMode("before_sleep", "complete").findIndex(({ id }) => id === "s-hm-99-ikhlas") + 1;
       await page.goto(inline ? "/#/quran/42" : `/#/azkar/before-sleep/${position}`);
+      if (!inline) {
+        // The approved short-zikr surface uses native text resizing, with no extra zoom control.
+        const passage = page.getByTestId("canonical-surah-passage");
+        const words = passage.locator("[data-quran-word]");
+        await expect(words.first()).toBeVisible();
+        const before = await words.allTextContents();
+        expect(before.length).toBeGreaterThanOrEqual(15);
+        await expect(
+          passage.getByRole("button", { name: t(scenario.language, "quranZoom.open"), exact: true }),
+        ).toHaveCount(0);
+        await page.locator("html").evaluate((node) => {
+          node.style.fontSize = "200%";
+        });
+        await page.evaluate(() => document.fonts.ready);
+        expect(await passage.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+        for (const word of await words.all()) {
+          await word.scrollIntoViewIfNeeded();
+          await expect(word).toBeInViewport();
+        }
+        expect(await words.allTextContents()).toEqual(before);
+        expect(
+          (await new AxeBuilder({ page }).include('[data-testid="canonical-surah-passage"]').analyze()).violations,
+        ).toEqual([]);
+        await page.screenshot({ path: info.outputPath("quiet-excerpt-enlarged.png"), scale: "css" });
+        return;
+      }
       const opener = page.getByRole("button", { name: t(scenario.language, "quranZoom.open"), exact: true });
       await opener.click();
       const reader = page.getByTestId("quran-enlarged-reading");
@@ -44,7 +70,7 @@ for (const scenario of [
         node.style.setProperty("--safe-area-inset-top", "32px");
         node.style.setProperty("--safe-area-inset-bottom", "24px");
       }, scenario.scale);
-      if (inline) {
+      {
         const header = page.getByTestId("quran-zoom-header");
         await expect(header).toBeVisible();
         await expect(page.getByTestId("enlarged-size-trigger")).toHaveCount(0);
@@ -79,76 +105,7 @@ for (const scenario of [
         await header.getByRole("button", { name: t(scenario.language, "quranZoom.pageView"), exact: true }).click();
         await expect(reader).toBeHidden();
         await expect(opener).toBeFocused();
-        return;
       }
-      const toolbar = reader.getByTestId("enlarged-reading-toolbar");
-      await expect(toolbar).toBeVisible();
-      if (scenario.scale === 1) expect((await toolbar.boundingBox())!.height).toBeLessThanOrEqual(66);
-      if (!inline && scenario.width === 390 && scenario.scale === 1) {
-        await expect(toolbar.getByRole("navigation")).toHaveCount(0);
-        await expect(reader.getByRole("button", { name: t(scenario.language, "quranZoom.returnReading") })).toHaveCount(
-          0,
-        );
-      }
-      const size = toolbar.getByTestId("enlarged-size-trigger");
-      const before = await reader.locator(".quran-enlarged-viewport").boundingBox();
-      const words = await text.locator("[data-zoom-word]").allTextContents();
-      await size.click();
-      const popup = reader.getByTestId("enlarged-size-popover");
-      await expect(popup).toHaveAttribute("data-dropdown-surface", "");
-      const range = popup.getByRole("slider", { name: t(scenario.language, "quranZoom.size"), exact: true });
-      await expect(range).toBeFocused();
-      const area = (await popup.boundingBox())!;
-      expect(area.x).toBeGreaterThanOrEqual(0);
-      expect(area.x + area.width).toBeLessThanOrEqual(scenario.width + 1);
-      expect(area.y).toBeGreaterThanOrEqual(32);
-      expect(area.y + area.height).toBeLessThanOrEqual(scenario.height - 24 + 1);
-      expect(await reader.locator(".quran-enlarged-viewport").boundingBox()).toEqual(before);
-      expect(await text.locator("[data-zoom-word]").allTextContents()).toEqual(words);
-      await page.screenshot({
-        path: info.outputPath(`size-open-${inline}-${scenario.language}-${scenario.width}.png`),
-        scale: "css",
-      });
-      await range.press("Home");
-      await expect(range).toHaveValue("125");
-      await expect(popup.getByRole("button", { name: t(scenario.language, "quranZoom.smaller") })).toBeDisabled();
-      await range.press("End");
-      await expect(range).toHaveValue("250");
-      await expect(popup.getByRole("button", { name: t(scenario.language, "quranZoom.larger") })).toBeDisabled();
-      await popup.getByRole("button", { name: t(scenario.language, "quranZoom.smaller") }).click();
-      await expect(range).toHaveValue("225");
-      await popup.press("Escape");
-      await expect(popup).toBeHidden();
-      await expect(size).toBeFocused();
-      await expect(reader).toBeVisible();
-      await expect(text).toHaveAttribute("data-layout-ready", "true");
-      for (const button of await toolbar.getByRole("button").all()) {
-        await button.scrollIntoViewIfNeeded();
-        const box = (await button.boundingBox())!;
-        // Firefox may serialize a transformed 44px edge as 43.999984px.
-        // Keep the 44 CSS px requirement, ignoring only sub-millipixel noise.
-        expect(Number(box.width.toFixed(3))).toBeGreaterThanOrEqual(44);
-        expect(Number(box.height.toFixed(3))).toBeGreaterThanOrEqual(44);
-        await expect
-          .poll(() =>
-            button.evaluate((node) => {
-              const r = node.getBoundingClientRect();
-              return node.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
-            }),
-          )
-          .toBe(true);
-      }
-      expect(await reader.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
-      expect(
-        (await new AxeBuilder({ page }).include('[data-testid="quran-enlarged-reading"]').analyze()).violations,
-      ).toEqual([]);
-      await page.screenshot({
-        path: info.outputPath(`quiet-${inline}-${scenario.language}-${scenario.width}.png`),
-        scale: "css",
-      });
-      await reader.getByTestId("modal-close-button").click();
-      await expect(reader).toBeHidden();
-      await expect(opener).toBeFocused();
     });
   }
 }

@@ -173,6 +173,8 @@ for (const language of ["ar", "en"] as const) {
         await popup.getByRole("textbox").press("Tab");
         await expect(popup).toHaveCount(0);
         await expect(trigger).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(trigger).not.toBeFocused();
       });
     }
   }

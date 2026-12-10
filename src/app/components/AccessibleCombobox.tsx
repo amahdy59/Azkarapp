@@ -126,8 +126,10 @@ export function AccessibleCombobox({
     }
 
     if (event.key === "Tab") {
+      event.preventDefault();
       setIsOpen(false);
-      // Anchor native Tab/Shift+Tab traversal before the focused popup unmounts.
+      // Close the contextual picker and recover focus to its trigger.
+      // The next Tab or Shift+Tab continues through the surrounding form.
       triggerRef.current?.focus();
       return;
     }

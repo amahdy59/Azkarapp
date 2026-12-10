@@ -64,6 +64,8 @@ for (const scenario of [
       expect(utility.width).toBeLessThanOrEqual(utility.mainWidth + 1);
       if (scenario.scale === 1) expect(utility.height).toBe(44);
     }
+    // End the earlier mouse interaction before testing keyboard tooltip state.
+    await page.mouse.move(0, 0);
     await expect(dock.locator("svg").first()).toBeVisible();
     await dock.focus();
     await dock.press("Enter");
@@ -77,9 +79,6 @@ for (const scenario of [
     await expect(page.getByRole("tooltip")).toHaveCount(0);
     await expect(dock).toBeFocused();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    // The earlier pointer click leaves the dock hovered in Firefox. Measure
-    // the resting utility surface independently of its approved hover state.
-    await page.mouse.move(0, 0);
     const utilityColors = await rail.evaluate((node) => {
       const main = getComputedStyle(node.querySelector(".mushaf-rail-settings .mushaf-furniture-pill")!);
       return [...node.querySelectorAll(".mushaf-utility-action .mushaf-furniture-pill")].map((utility) => {
