@@ -22,6 +22,7 @@ const plain = (value: string) =>
 // Bound each independent source comparison so WebKit's final axe scan does not
 // inherit the elapsed work of ten complete page navigations on Windows.
 const pagesPerCase = 5;
+const sourceUnit = (page: number) => `[data-reading-mode="continuous"] [data-learning-unit="p-${page}"]`;
 for (let start = 0; start < pages.length; start += pagesPerCase)
   for (const variant of [
     { width: 390, height: 844, language: "ar", themeMode: "light", enlarged: false },
@@ -42,10 +43,10 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
       }, variant);
       for (const sample of selected) {
         await page.goto(`/#/learn/al-wird-an-nabawi/p-${sample.page}`);
-        const content = page
-          .getByTestId("learning-content")
-          .and(page.locator(`[data-learning-unit="p-${sample.page}"]`));
-        await expect(content).toHaveAttribute("lang", "ar");
+        const content = page.locator(sourceUnit(sample.page));
+        await expect(content.and(page.getByTestId("learning-content"))).toHaveAttribute("lang", "ar");
+        // The active marker can move to the next page when enlarged text reflows.
+        // Keep the source, overflow and accessibility checks on the requested fragment.
         if (variant.enlarged) await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
         const expected = sample.blocks.map((block) => {
           const edit = changes.changes.find(
@@ -62,7 +63,7 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
         await expect(content).not.toContainText(/[♣◙¶▲♠\ue000-\uf8ff\ufffd]/u);
       }
       await page.evaluate(() => document.fonts.ready);
-      const results = await new AxeBuilder({ page }).include('[data-testid="learning-content"]').analyze();
+      const results = await new AxeBuilder({ page }).include(sourceUnit(selected.at(-1)!.page)).analyze();
       expect(results.violations).toEqual([]);
       await page.locator(".learn-reading-scroll").evaluate((element) => (element.scrollTop = 0));
       await page.screenshot({

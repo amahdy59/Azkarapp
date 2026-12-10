@@ -7,7 +7,7 @@ Improve browser-test repeatability and feedback time using the last verified Lin
 ## Scope completed
 
 - Home hover and prayer disclosure wait for the fixture-backed reminder before measuring the surrounding layout. Hover captures use each test's output directory.
-- The continuous Wird source check waits for the requested page to become the active content before comparing the reviewed paragraphs.
+- The continuous Wird source check waits for the requested page to become active. Text, overflow and accessibility assertions then stay on that fragment through enlarged-text reflow.
 - Shards use timings recovered from the merged reports and inventory of [Quality 48655573008](https://github.com/amahdy59/Azkarapp/actions/runs/48655573008), commit `4f94624e4627d89ce59357c3ffd67dd1004725b0`.
 - The affected-test command reuses feature ownership, includes changed specs directly, and selects representative smoke for shared files. Pre-push runs it after core smoke for updates to remote `main` from the checked-out commit. CI failure summaries include a file and line when the report supplies them, with retries disabled in the suggested replay.
 
@@ -41,14 +41,17 @@ Unit tests cover changed and removed specs, shared paths, ignored files, main-pu
 
 ## Commands run
 
-| Command or check                                                                | Result                                                            |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `pnpm install --frozen-lockfile`                                                | Pinned graph installed.                                           |
-| Focused Vitest across selection, fixture, timing, inventory and workflow checks | Seven files and 43 tests passed.                                  |
-| Focused ESLint and Prettier                                                     | Passed.                                                           |
-| `pnpm test:e2e:affected --base origin/main --list`                              | Selected 98 desktop Chromium cases in seven files.                |
-| `pnpm test:e2e:inventory` and comparison with the original full report          | Same 7,674 identities, each assigned to one of 16 shards.         |
-| `pnpm run check:release-notes`                                                  | Existing reader-facing notes and archive passed the normal check. |
+| Command or check                                                                | Result                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install --frozen-lockfile`                                                | Pinned graph installed.                                                                                                                                                                                                   |
+| Focused Vitest across selection, fixture, timing, inventory and workflow checks | Seven files and 43 tests passed.                                                                                                                                                                                          |
+| Affected component Vitest suites                                                | 19 tests passed after replacing wall-clock waits with explicit animation frames.                                                                                                                                          |
+| Three-engine browser replay, retries disabled                                   | 134 of 135 passed on the first local snapshot. WebKit exposed the enlarged-text active-marker race. All 18 focused cases passed after the locator fix.                                                                    |
+| First full local quality attempt                                                | The build, lint, format, type, bundle and content stages passed. Three unit focus assertions failed while the browser suite also ran. The two suites passed in isolation and their frame-driven assertions were hardened. |
+| Focused ESLint and Prettier                                                     | Passed.                                                                                                                                                                                                                   |
+| `pnpm test:e2e:affected --base origin/main --list`                              | Selected 98 desktop Chromium cases in seven files.                                                                                                                                                                        |
+| `pnpm test:e2e:inventory` and comparison with the original full report          | Same 7,674 identities, each assigned to one of 16 shards.                                                                                                                                                                 |
+| `pnpm run check:release-notes`                                                  | Existing reader-facing notes and archive passed the normal check.                                                                                                                                                         |
 
 ## Visual/manual evidence
 
