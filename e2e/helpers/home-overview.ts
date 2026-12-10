@@ -77,7 +77,15 @@ export async function assertPrayerOverview(page: Page) {
   await expect(row.locator("[data-prayer-chevron]")).toHaveCount(0);
   await expect(row.locator("button[aria-haspopup=dialog]")).toHaveCount(5);
   await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-controls", "home-prayer-timings");
-  await expect(page.locator("#home-prayer-countdown")).toHaveAccessibleName(/remaining|متبقٍ|Under 1 min|أقل من دقيقة/);
+  const countdown = page.locator("#home-prayer-countdown");
+  const countdownPattern = /remaining|متبقٍ|المتبقي|Under 1 min|أقل من دقيقة/;
+  const hiddenBehindModal = await countdown.evaluate((node) => Boolean(node.closest('[aria-hidden="true"]')));
+  if (hiddenBehindModal) {
+    await expect(page.getByTestId("home-prayer-moment")).toBeVisible();
+    await expect(countdown).toHaveAttribute("aria-label", countdownPattern);
+  } else {
+    await expect(countdown).toHaveAccessibleName(countdownPattern);
+  }
   expect(await page.getByTestId("home-prayer-interval").evaluate((node) => Boolean(node.closest("[aria-live]")))).toBe(
     false,
   );

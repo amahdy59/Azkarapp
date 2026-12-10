@@ -43,7 +43,7 @@ for (const failure of ["denied", "quota"] as const) {
       { failure, name: TAJWEED_CACHE },
     );
     await page.goto("/#/quran/42");
-    await page.locator('button[data-ayah-key="2:255"]').first().click();
+    await page.locator('button[data-ayah-key="2:255"]').first().click({ button: "right" });
     const section = page.getByTestId("ayah-tajweed");
     await section.locator("summary").first().click();
     await expect(section.getByTestId("tajweed-rule")).not.toHaveCount(0);

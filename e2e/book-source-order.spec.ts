@@ -8,6 +8,7 @@ test("@cross-browser source corrections keep words, salutations and continuation
   await page.addInitScript(() => {
     localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
     localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { themeMode: "light", language: "ar" } }));
+    localStorage.setItem("azkarapp.learning-reader-prefs.v1", JSON.stringify({ readingMode: "continuous" }));
   });
   for (const sample of [
     { page: 25, words: "ومرافقة نبينا محمد في أعلى جنة الخلد" },

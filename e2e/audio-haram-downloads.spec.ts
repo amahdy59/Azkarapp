@@ -266,26 +266,17 @@ for (const voice of voices) {
       },
       { voice: voice.id, duration: variant.durationMs / 1000 },
     );
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#/quran/604");
-    const listen = page.getByTestId("mushaf-rail-listen");
-    if (await listen.isVisible()) await listen.click();
-    else {
-      await page.getByTestId("mushaf-more-actions").click();
-      await page.getByTestId("mushaf-quick-audio").click();
-    }
+    await page.getByTestId("mushaf-rail-listen").click();
     const player = page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true });
     await player.getByTestId("reader-audio-expand").click();
     await expect(player).toContainText(voice.ar);
-    // Page 604 opens An-Nas; select Al-Ikhlas through real same-reciter track navigation.
-    for (const surahNumber of [113, 112]) {
-      await player.getByRole("button", { name: t("ar", "audioPlayer.previousSurah"), exact: true }).click();
-      const exact = records
-        .find((record) => record.surah === surahNumber)!
-        .variants.find((item) => item.voiceId === voice.id)!;
-      await expect
-        .poll(() => page.evaluate(() => (window as unknown as { __haramAudio: HTMLAudioElement }).__haramAudio.src))
-        .toContain(exact.sha256);
-    }
+    // Page 604 opens on Surah 112 (Al-Ikhlas); verify its exact variant SHA-256 and word highlighting.
+    const exact = records.find((record) => record.surah === 112)!.variants.find((item) => item.voiceId === voice.id)!;
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __haramAudio: HTMLAudioElement }).__haramAudio.src))
+      .toContain(exact.sha256);
 
     await expect(page.getByTestId("listening-timing-status")).toHaveText(t("ar", "quranListening.estimatedWords"));
     await page.evaluate(

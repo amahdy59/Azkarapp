@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-09",
+  "release": "2026-12-10",
   "ar": [
-    "افتح المصحف مباشرة عند موضعك المحفوظ، وتابع خطتك وتقدّمك من أدوات القراءة مع فهرس واختصارات أوضح.",
-    "اقرأ تفسير الصفحة وترجمة الآيات بجوار المصحف، مع أدوات مدمجة للتحديد والمشاركة والتحكّم في القراءة المكبّرة.",
-    "واجهة رئيسية أكثر ترتيبًا على الهاتف والجهاز اللوحي، مع عرض أوضح للصلاة والموقع وإعدادات أسهل للتذكيرات.",
-    "قراءة وتنقّل أكثر سلاسة في الكتب ودروس العبادات، وبطاقات مشاركة محسّنة وأدوات أوضح للاستماع والمسبحة."
+    "تابع القراءة من موضعك المحفوظ في المصحف، حتى إذا حُفظ في إصدار سابق، واستخدم الفهرس والاختصارات لمراجعة خطتك وتقدّمك.",
+    "استعرض التفسير والترجمة بجوار صفحة المصحف، واستخدم أدوات التحديد والمشاركة والتكبير من واجهة القراءة.",
+    "اطّلع على مواقيت الصلاة والموقع والتذكيرات من واجهة رئيسية أوضح، مع دعم قارئ الشاشة للوقت المتبقي.",
+    "تنقّل بسهولة بين الكتب ودروس العبادات، وجرّب بطاقات المشاركة وأدوات الاستماع والمسبحة المحدّثة."
   ],
   "en": [
-    "Open the Mushaf directly at your saved place, review your reading plan and progress, and find pages through a clearer index and shortcuts.",
-    "Read page-wide Tafsir and verse translations beside the Mushaf, with compact selection, sharing and enlarged-reading controls.",
-    "A more balanced Home screen on phones and tablets, with clearer prayer and location information and simpler reminder settings.",
-    "Smoother reading and navigation in books and worship lessons, refined sharing cards, and clearer listening and Masbaha controls."
+    "Resume from your saved place in the Mushaf, including positions saved by older versions, and use the index and shortcuts to navigate your reading plan.",
+    "Open Tafsir and translations beside the Mushaf page, and use the reading controls to select, share, or enlarge the text.",
+    "Find prayer times, location and reminders on a clearer Home screen, with screen reader support for the prayer countdown.",
+    "Move more easily through books and worship lessons, and use updated sharing cards, listening controls and Masbaha tools."
   ]
 }

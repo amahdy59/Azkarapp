@@ -369,9 +369,17 @@ for (const language of ["ar", "en"] as const) {
           // The grouped rail uses the approved 13px label step below its
           // 22rem content breakpoint; larger phone rows retain 14px timings.
           const expectedTimeSize = width! >= 1440 ? 36 : width! >= 820 ? 28 : width === 320 ? 13 : 14;
-          expect(
-            timeStyles.every((time) => parseFloat(time.size) === expectedTimeSize && Number(time.weight) >= 600),
-          ).toBe(true);
+          for (const time of timeStyles) {
+            const size = parseFloat(time.size);
+            if (width! >= 820 && width! < 1024) {
+              // Approved tablet typography scales with the card container.
+              expect(size).toBeGreaterThanOrEqual(24);
+              expect(size).toBeLessThanOrEqual(28);
+            } else {
+              expect(size).toBe(expectedTimeSize);
+            }
+            expect(Number(time.weight)).toBeGreaterThanOrEqual(600);
+          }
           if ((width === 390 && prayer === "fajr") || (width === 1440 && prayer === "dhuhr")) {
             await page.screenshot({
               path: `output/playwright/compact-prayer/${testInfo.project.name}-${language}-${width}-${prayer}.png`,

@@ -38,6 +38,7 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
       await page.addInitScript((settings) => {
         localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
         localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { ...settings, appMaterial: "glass" } }));
+        localStorage.setItem("azkarapp.learning-reader-prefs.v1", JSON.stringify({ readingMode: "continuous" }));
       }, variant);
       for (const sample of selected) {
         await page.goto(`/#/learn/al-wird-an-nabawi/p-${sample.page}`);

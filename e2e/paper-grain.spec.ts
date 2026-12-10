@@ -224,11 +224,13 @@ for (const homeMaterial of ["solid", "glass"] as const) {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       const owners = page.locator(
-        width < 768
-          ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-location, .home-prayer-interval"
-          : ".home-prayer-overview-v2 .home-prayer-tile, .home-prayer-location, .home-prayer-interval",
+        width < 600
+          ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-interval"
+          : width < 768
+            ? ".home-prayer-overview-v2 .home-prayer-grid, .home-prayer-location, .home-prayer-interval"
+            : ".home-prayer-overview-v2 .home-prayer-tile, .home-prayer-location, .home-prayer-interval",
       );
-      await expect(owners).toHaveCount(width < 768 ? 3 : 7);
+      await expect(owners).toHaveCount(width < 600 ? 2 : width < 768 ? 3 : 7);
       await expect(overview).toHaveCSS("background-image", "none");
       if (width < 768) {
         // Qiblah is integrated into the summary's material, not another card.

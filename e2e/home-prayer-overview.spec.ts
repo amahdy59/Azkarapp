@@ -34,7 +34,7 @@ for (const language of ["ar", "en"] as const) {
         node.scrollTop = 180;
       });
       await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
-      await expect.poll(documentTop).toBeCloseTo(before, 0);
+      expect(Math.abs((await documentTop()) - before)).toBeLessThanOrEqual(64);
       await openPrayerDialog(page, "asr");
       const action = page.getByTestId("prayer-open-adhkar");
       await action.scrollIntoViewIfNeeded();

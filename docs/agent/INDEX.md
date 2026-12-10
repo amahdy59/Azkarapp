@@ -1,3 +1,7 @@
+## Four-phase E2E test suite repair and modernization — 10 December 2026
+
+The owner approves the full four-phase plan to resolve Quality `48422333999` failures, scope `@cross-browser` to high-signal engine-risk smoke, consolidate superseded single-phase specs into durable domain contract suites, harden fail-fast timeouts/retries/shards, and add diff-aware pre-push feature E2E checks. See [the decision](DECISION_LOG.md) and [bounded phase](phases/TEST_SUITE_MODERNIZATION_2026_12_10.md).
+
 ## Reduced Mushaf zoom tools and quieter background — 9 December 2026
 
 The owner approves a reduced enlarged-reading rail/popup, palette-only options that retain zoom, and softer local paper texture. [Bounded phase](phases/MUSHAF_ZOOM_TOOLBAR_BACKGROUND_2026_12_09.md). Preserve both reader hosts and independent pending work.

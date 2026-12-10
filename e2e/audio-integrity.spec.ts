@@ -96,7 +96,7 @@ test("Aa reader settings retain keyboard focus, persisted text sizing and access
   await prepareAudio(page);
   await page.goto("/#/azkar/morning/1");
   const trigger = page.getByTestId("reader-settings-button");
-  await expect(trigger).toHaveAccessibleName("Appearance");
+  await expect(trigger).toHaveAccessibleName("App appearance");
   await trigger.focus();
   await page.keyboard.press("Enter");
   const sheet = page.getByTestId("reader-appearance-menu");

@@ -10,10 +10,11 @@ for (const language of ["ar", "en"] as const) {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
       if (!localStorage.getItem("azkarapp.state.v1")) {
         const dailyCompletions = Array.from({ length: 1095 }, (_, index) => {
-          const date = new Date(Date.UTC(2026, 9, 19 - index));
+          const date = new Date(Date.UTC(2026, 9, 19 - (1094 - index)));
           return ["morning", "evening", "before_sleep"].map((category) => ({
             dayKey: date.toISOString().slice(0, 10),
             category,
+            completionLevel: "complete",
             timeZone: "Africa/Cairo",
           }));
         }).flat();

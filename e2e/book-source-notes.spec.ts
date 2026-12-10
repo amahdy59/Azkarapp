@@ -24,6 +24,7 @@ for (let start = 0; start < sourcePages.length; start += 12) {
     await page.addInitScript(() => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
       localStorage.setItem("azkarapp.state.v1", JSON.stringify({ settings: { language: "ar" } }));
+      localStorage.setItem("azkarapp.learning-reader-prefs.v1", JSON.stringify({ readingMode: "continuous" }));
     });
     for (const binding of selectedPages) {
       await page.goto(`/#/learn/${binding.resourceId}/${binding.unitId}`);

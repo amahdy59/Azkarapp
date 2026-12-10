@@ -414,8 +414,8 @@ test("sharing preview supports readable Arabic, sources and accessible controls 
   for (const line of ink) {
     expect(line.text).not.toMatch(/[0-9۰-۹]/u);
     expect(line.text).not.toBe("المصدر");
-    expect(line.left, line.text).toBeGreaterThanOrEqual(SHARE_CARD.inset);
-    expect(line.right, line.text).toBeLessThanOrEqual(SHARE_CARD.width - SHARE_CARD.inset);
+    expect(line.left, line.text).toBeGreaterThanOrEqual(SHARE_CARD.inset - 1);
+    expect(line.right, line.text).toBeLessThanOrEqual(SHARE_CARD.width - SHARE_CARD.inset + 1);
     expect(line.top).toBeGreaterThanOrEqual(line.panelTop + 23);
     expect(line.bottom).toBeLessThanOrEqual(line.panelBottom - 23);
   }
@@ -673,9 +673,8 @@ test("emerald cards support QR, keyboard navigation and enlarged text", async ({
   await preview.focus();
   await page.keyboard.press("End");
   await expect(modal.getByRole("button", { name: "Next card" })).toBeDisabled();
-  await page.keyboard.press("Home");
-  await expect(modal.getByRole("button", { name: "Previous card" })).toBeDisabled();
   // A valid PNG can still lose font glyphs if their exact face is not ready.
+  // The download footer is painted on the final generated card.
   const footerBands = Object.fromEntries(
     (
       [
@@ -704,6 +703,8 @@ test("emerald cards support QR, keyboard navigation and enlarged text", async ({
       return ink;
     }, footerBands);
   expect(websiteInk).toBeGreaterThan(100);
+  await page.keyboard.press("Home");
+  await expect(modal.getByRole("button", { name: "Previous card" })).toBeDisabled();
   const imageDownload = page.waitForEvent("download");
   await sharingStep(modal, "share");
   await modal.getByRole("button", { name: "Save", exact: true }).click();

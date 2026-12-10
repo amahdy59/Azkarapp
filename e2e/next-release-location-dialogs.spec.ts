@@ -97,8 +97,10 @@ for (const language of ["ar", "en"] as const) {
         );
         await page.goto(flow === "home" ? "/#/home" : "/#/settings/location");
         const place = language === "ar" ? "بالقرب من القاهرة، مصر" : "Near Cairo, Egypt";
+        const compactPlace = language === "ar" ? "بالقرب من القاهرة" : "Near Cairo";
+        const expectedCaption = flow === "home" && scenario.width < 600 ? compactPlace : place;
         await expect(page.getByTestId(flow === "home" ? "home-location-caption" : "prayer-location-name")).toHaveText(
-          place,
+          expectedCaption,
         );
         const detect =
           flow === "home"

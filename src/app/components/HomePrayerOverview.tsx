@@ -55,7 +55,13 @@ export function HomePrayerSummary({
         {t(language, compactMobile ? "home.remainingCompact" : "prayerTracking.remainingLabel")}
       </span>
       {compactMobile || nextPrayerAt === undefined ? (
-        <bdi id="home-prayer-countdown" dir="ltr" className="home-prayer-summary-countdown" aria-label={next.countdown}>
+        <bdi
+          id="home-prayer-countdown"
+          role="timer"
+          dir="ltr"
+          className="home-prayer-summary-countdown"
+          aria-label={next.countdown}
+        >
           {next.countdownCompact ?? next.countdown}
         </bdi>
       ) : (
@@ -176,6 +182,7 @@ function LivePrayerCountdown({
   return (
     <bdi
       id="home-prayer-countdown"
+      role="timer"
       dir="ltr"
       className="home-prayer-summary-countdown home-prayer-live-countdown"
       aria-label={`${t(language, "prayerTracking.timeRemainingUntil", { prayer })}: ${display}`}

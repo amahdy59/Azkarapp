@@ -42,7 +42,7 @@ async function open(page: Page, navigate = true) {
   if (navigate) await page.goto("/#/quran/42");
   const marker = page.locator("button[data-ayah-key]").first();
   await expect(marker).toBeVisible();
-  await marker.click();
+  await marker.click({ button: "right" });
   const section = page.getByTestId("ayah-tafsir");
   await expect(section.getByTestId("tafsir-text")).not.toBeEmpty();
   await section.getByTestId("tafsir-offline").locator("summary").click();

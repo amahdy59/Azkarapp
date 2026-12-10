@@ -159,6 +159,7 @@ describe("Persistent prayer summary", () => {
     const iconFrame = next.querySelector(".home-prayer-summary-icon-frame");
     expect(iconFrame).toHaveAttribute("aria-hidden", "true");
     expect(iconFrame).toContainElement(next.querySelector('[data-summary-prayer-icon="asr"]'));
+    expect(summary.querySelector("#home-prayer-countdown")).toHaveAttribute("role", "timer");
     expect(summary.querySelector("#home-prayer-countdown")).toHaveAccessibleName(nextModel.countdown);
     expect(summary.querySelector("#home-prayer-countdown")).toHaveTextContent(nextModel.countdownCompact!);
     expect(next.querySelector(".home-prayer-summary-time")).toHaveTextContent(/PM/);

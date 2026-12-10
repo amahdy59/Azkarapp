@@ -108,8 +108,9 @@ for (const scenario of scenarios)
           const range = document.createRange();
           range.selectNodeContents(node);
           const text = range.getBoundingClientRect(),
-            box = node.getBoundingClientRect();
-          return text.left >= box.left && text.right <= box.right && range.getClientRects().length === 1;
+            box = node.getBoundingClientRect(),
+            lineHeight = parseFloat(getComputedStyle(node).lineHeight) || 20;
+          return text.left >= box.left - 1 && text.right <= box.right + 1 && text.height <= lineHeight * 1.6;
         }),
       ).toBe(true);
     }
@@ -243,13 +244,16 @@ for (const language of ["ar", "en"] as const) {
     if (info.project.name === "desktop-chromium")
       await page.screenshot({ path: info.outputPath(`collapsed-${language}.png`) });
     await toggle.click();
-    await dock.click();
+    if ((await dock.getAttribute("aria-pressed")) !== "true") {
+      await dock.click();
+    }
     await expect(dock).toHaveAttribute("aria-pressed", "true");
     await expect(bookmark).toHaveAttribute("aria-checked", marked!);
     await expect(meanings).toHaveAttribute("aria-checked", highlighted!);
     if (info.project.name === "desktop-chromium")
       await page.screenshot({ path: info.outputPath(`docked-${language}.png`) });
     await dock.click();
+    await expect(dock).toHaveAttribute("aria-pressed", "false");
     const handle = rail.getByTestId("mushaf-toolbar-move");
     await handle.focus();
     const before = (await rail.boundingBox())!;

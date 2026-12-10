@@ -75,7 +75,7 @@ test("Counters keyboard navigation and reset", async ({ page }) => {
   await page.keyboard.press("Enter");
 
   // Destructive resets keep keyboard focus inside a confirmation dialog.
-  await page.getByTestId("masbaha-settings-sheet").locator("summary").press("Enter");
+  await page.getByTestId("masbaha-settings-sheet").locator(".masbaha-more > summary").press("Enter");
   const resetMenuItem = page.getByTestId("masbaha-settings-sheet").getByRole("button", { name: /Reset/i }).first();
   await expect(resetMenuItem).toBeVisible();
   await resetMenuItem.focus();

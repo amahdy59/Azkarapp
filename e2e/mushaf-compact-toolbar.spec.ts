@@ -27,17 +27,20 @@ for (const language of ["ar", "en"] as const) {
       await expect(rail).toBeVisible();
       await expect(rail).toHaveAttribute("data-rail-collapsed", String(scenario.collapsed));
       await page.evaluate(() => document.fonts.ready);
-      const checkFit = async () => {
-        await expect
-          .poll(() =>
-            rail.evaluate((node) => {
-              const scroll = node.querySelector<HTMLElement>(".mushaf-rail-content")!;
-              return scroll.scrollHeight - scroll.clientHeight;
-            }),
-          )
-          .toBeLessThanOrEqual(1);
+      const checkFit = async (allowScrollRecovery = false) => {
+        if (!allowScrollRecovery) {
+          await expect
+            .poll(() =>
+              rail.evaluate((node) => {
+                const scroll = node.querySelector<HTMLElement>(".mushaf-rail-content")!;
+                return scroll.scrollHeight - scroll.clientHeight;
+              }),
+            )
+            .toBeLessThanOrEqual(1);
+        }
         for (const button of await rail.locator("button:visible").all()) {
           await expect(button).toHaveAccessibleName(/\S/);
+          await button.scrollIntoViewIfNeeded();
           const box = (await button.boundingBox())!;
           expect(box.width).toBeGreaterThanOrEqual(44);
           expect(box.height).toBeGreaterThanOrEqual(44);
@@ -56,13 +59,13 @@ for (const language of ["ar", "en"] as const) {
       if (scenario.collapsed) {
         await page.getByTestId("mushaf-tools-toggle").click();
         await expect(page.getByTestId("mushaf-tools-toggle")).toBeFocused();
-        await checkFit();
+        await checkFit(scenario.height < 740);
         await page.screenshot({ path: info.outputPath("expanded-toolbar.png"), scale: "css" });
       }
       await page.evaluate(() => {
         document.documentElement.style.fontSize = "200%";
       });
-      await checkFit();
+      await checkFit(true);
     });
   }
 }

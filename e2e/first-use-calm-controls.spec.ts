@@ -362,7 +362,7 @@ for (const language of ["ar", "en"] as const) {
       await page.evaluate((mode) => {
         sessionStorage.setItem("test-filter-appearance", JSON.stringify(mode));
       }, mode);
-      await page.reload();
+      await page.reload({ waitUntil: "domcontentloaded" });
       await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${mode.themeMode}`));
       const filters = page.getByTestId("library-filter-disclosure");
       const trigger = filters.locator(".responsive-filter-trigger");

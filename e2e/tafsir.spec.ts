@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { formatNumerals } from "../src/app/formatting";
 import { t } from "../src/app/i18n";
 import { tafsirText as tt } from "../src/app/i18n/tafsir";
+import { openAyahDetails } from "./helpers/mushaf-ayah";
 
 for (const language of ["ar", "en"] as const) {
   test(`attributed tafsir navigation preserves the reader and compact actions ${language} @cross-browser`, async ({
@@ -32,8 +33,7 @@ for (const language of ["ar", "en"] as const) {
       )
       .toBe(42);
     const state = await page.evaluate(() => localStorage.getItem("azkarapp.state.v1"));
-    await marker.click();
-    const sheet = page.getByTestId("ayah-interaction-sheet");
+    const { sheet } = await openAyahDetails(page, language, key);
     const section = sheet.getByTestId("ayah-tafsir");
     await expect(section.getByTestId("tafsir-text")).not.toBeEmpty();
     await expect(section.getByTestId("tafsir-text")).toHaveAttribute("lang", "ar");

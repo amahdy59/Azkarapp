@@ -13,14 +13,7 @@ export const MUSHAF_HOVER_SCENARIOS = [
   { theme: "midnight", material: "solid", width: 1440, forcedColors: true },
 ] as const;
 
-export const MUSHAF_RAIL_GROUPS = [
-  { name: "navigation", tools: ["previous", "next"] },
-  { name: "listen", tools: ["listen"] },
-  { name: "bookmark", tools: ["page-bookmark"] },
-  { name: "meanings", tools: ["word-meanings"] },
-  { name: "focus", tools: ["focus"] },
-  { name: "settings", tools: ["settings", "more"] },
-] as const;
+export const MUSHAF_RAIL_GROUPS = [{ name: "tools", tools: ["page-bookmark", "word-meanings", "study"] }] as const;
 
 // Resolve modern CSS colours through the browser, including color-mix().
 async function contrast(surface: Locator) {
@@ -147,7 +140,12 @@ export async function expectInteractionContrast(page: Page, button: Locator, sur
   }
   await button.hover();
   await expect(button).toBeFocused();
-  await expect.poll(() => surface.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(restingBackground);
+  if (forcedColors) {
+    await expect.poll(() => contrast(surface)).toBeGreaterThanOrEqual(4.5);
+    expect(await button.evaluate((node) => parseFloat(getComputedStyle(node).outlineWidth))).toBeGreaterThanOrEqual(3);
+  } else {
+    await expect.poll(() => surface.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(restingBackground);
+  }
 }
 
 export async function captureControl(page: Page, control: Locator, path: string) {
@@ -214,6 +212,11 @@ export async function runRailContrastSpec({
       await button.click();
       await expect(button).toHaveAttribute("aria-checked", "false");
     }
+  }
+  for (const id of ["mushaf-rail-listen", "mushaf-settings-trigger"]) {
+    const outer = page.getByTestId(id);
+    await expect(outer).toBeEnabled();
+    await expectInteractionContrast(page, outer, outer.locator(".mushaf-furniture-pill"));
   }
   await page.getByTestId("mushaf-rail-listen").hover();
   await page.getByTestId("mushaf-rail-listen").evaluate((node) => node.blur());

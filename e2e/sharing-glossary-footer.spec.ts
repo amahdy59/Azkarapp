@@ -68,14 +68,12 @@ for (const language of ["ar", "en"] as const) {
         };
       }, language);
       await page.goto("/#/quran/42");
-      await page
-        .getByRole("button", { name: language === "ar" ? "فتح إجراءات الآية ٢٥٥" : "Open actions for ayah 255" })
-        .click({ button: "right" });
+      await page.locator('button[data-ayah-key="2:255"]').first().click({ button: "right" });
       await page.getByRole("button", { name: t(language, "reader.shareAyahImageLabel"), exact: true }).click();
       const studio = page.getByTestId("ayah-share-studio");
       await sharingStep(studio, "content");
       await studio.getByRole("checkbox", { name: t(language, "reader.ayahCardMeanings"), exact: true }).check();
-      const directory = path.resolve("docs/agent/evidence/sharing-table-2026-12-06/verified", info.project.name);
+      const directory = info.outputPath("verified");
       await mkdir(directory, { recursive: true });
       for (const format of ["portrait", "square"] as const) {
         await sharingStep(studio, "design");

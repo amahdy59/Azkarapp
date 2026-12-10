@@ -18,9 +18,7 @@ async function openStudio(page: Page, language: "ar" | "en") {
     );
   }, language);
   await page.goto("/#/quran/42");
-  const trigger = page.getByRole("button", {
-    name: language === "ar" ? "فتح إجراءات الآية ٢٥٥" : "Open actions for ayah 255",
-  });
+  const trigger = page.locator('button[data-ayah-key="2:255"]').first();
   await expect(trigger).toBeVisible();
   await trigger.click({ button: "right" });
   const imageAction = page.getByRole("button", { name: t(language, "reader.shareAyahImageLabel"), exact: true });

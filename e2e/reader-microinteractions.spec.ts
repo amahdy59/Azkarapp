@@ -439,7 +439,7 @@ test("desktop and tablet keep navigation below reading text and one reachable ke
   const collectionToggle = heroActions.getByTestId("reader-sidebar-toggle");
   await expect(collectionToggle).toBeVisible();
   await expect(collectionToggle).toHaveAttribute("aria-expanded", "false");
-  await expect(heroActions.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();
+  await expect(heroActions.getByRole("button", { name: "App appearance", exact: true })).toBeVisible();
   await expect(heroActions.getByRole("button", { name: "Keyboard shortcuts", exact: true })).toHaveCount(0);
   await expect(heroActions.locator("button:visible")).toHaveCount(3);
   await collectionToggle.click();
@@ -696,7 +696,7 @@ test("reader actions stay inside a 320 px app canvas", async ({ page }) => {
 
   const readerBox = await page.getByTestId("reader-screen").boundingBox();
   const actionBoxes = await Promise.all(
-    ["Appearance", "Reader options"].map((name) => page.getByRole("button", { name, exact: true }).boundingBox()),
+    ["App appearance", "Reader options"].map((name) => page.getByRole("button", { name, exact: true }).boundingBox()),
   );
   // Also check the dock benefit button fits within the reader canvas.
   const dockBenefitBox = await page.getByTestId("reader-benefit-dock-button").boundingBox();
@@ -1024,7 +1024,7 @@ test("the reader header keeps options and wide collection navigation together", 
     await expect(actions.locator("button:visible")).toHaveCount(width >= 768 ? 3 : 2);
   }
   await expect(actions.getByRole("button", { name: "Benefit", exact: true })).toHaveCount(0);
-  await expect(actions.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();
+  await expect(actions.getByRole("button", { name: "App appearance", exact: true })).toBeVisible();
   await expect(actions.getByRole("button", { name: "Reader options", exact: true })).toBeVisible();
   // Benefit is accessible in the dock.
   await expect(page.getByTestId("reader-benefit-dock-button")).toBeVisible();

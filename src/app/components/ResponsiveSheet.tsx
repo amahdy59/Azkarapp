@@ -236,6 +236,17 @@ export function Modal({
   preventOutsideDismiss = false,
 }: ModalProps) {
   const backDismiss = useOverlayBack(open, onClose);
+  useEffect(() => {
+    if (!open) return;
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || topOverlay()?.dataset.backDismiss !== backDismiss) return;
+      event.preventDefault();
+      event.stopPropagation();
+      onClose();
+    };
+    window.addEventListener("keydown", dismissOnEscape, true);
+    return () => window.removeEventListener("keydown", dismissOnEscape, true);
+  }, [open, onClose, backDismiss]);
   const source = useOverlayOrigin(open);
   const focusScope = useRestoreFocusOnClose(returnFocusRef, returnFocusScopeId, source.opener, source.frame);
   const lang: AppLanguage = language ?? (direction === "rtl" ? "ar" : "en");
@@ -455,7 +466,7 @@ export function ResponsiveSheet({
       if (event.key === "Escape") {
         const popup =
           event.target instanceof Element ? event.target.closest<HTMLElement>("[data-dropdown-surface]") : null;
-        if (popup && popup.dataset.backDismiss !== backDismiss) return;
+        if (popup && popup.closest<HTMLElement>("[data-back-dismiss]")?.dataset.backDismiss !== backDismiss) return;
         if (topOverlay()?.dataset.backDismiss !== backDismiss) return;
         event.stopPropagation();
         onClose();

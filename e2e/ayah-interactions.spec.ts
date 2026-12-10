@@ -61,7 +61,7 @@ for (const language of ["ar", "en"] as const) {
       );
       const before = await paper.evaluate((node) => ({ top: node.scrollTop, left: node.scrollLeft }));
       const geometry = await paper.locator("[data-mushaf-line]").count();
-      await marker.click();
+      await marker.click({ button: "right" });
       const sheet = page.getByTestId("ayah-interaction-sheet");
       await expect(sheet).toBeVisible();
       await expect(sheet.getByTestId("ayah-sheet-text")).not.toBeEmpty();
@@ -87,12 +87,13 @@ for (const language of ["ar", "en"] as const) {
       expect(await paper.evaluate((node) => ({ top: node.scrollTop, left: node.scrollLeft }))).toEqual(before);
       expect(await paper.locator("[data-mushaf-line]").count()).toBe(geometry);
       await marker.press("Enter");
-      await expect(sheet).toBeVisible();
-      await page.keyboard.press("Escape");
+      await expect(marker).toHaveAttribute("data-study-selected", "true");
       await marker.press("Space");
-      await expect(sheet).toBeVisible();
-      await page.keyboard.press("Escape");
-      await page.getByTestId("mushaf-rail-index").click();
+      await expect(marker).not.toHaveAttribute("data-study-selected", "true");
+      await page
+        .getByRole("button", { name: t(language, "mushaf.indexTitle") })
+        .first()
+        .click();
       await page.getByRole("tab", { name: t(language, "mushaf.tabBookmarks"), exact: true }).click();
       const index = page.getByTestId("mushaf-index-modal");
       const savedVerse = index
@@ -107,13 +108,13 @@ for (const language of ["ar", "en"] as const) {
       const open = page.getByTestId("reader-mushaf-button");
       await expect(open).toBeVisible();
       await open.click();
-      await paper.locator(`button[data-ayah-key="${key}"]`).click();
+      await paper.locator(`button[data-ayah-key="${key}"]`).click({ button: "right" });
       await expect(
         sheet.getByRole("button", { name: t(language, "reader.savedAyahActionLabel"), exact: true }),
       ).toBeVisible();
       await page.keyboard.press("Escape");
       await page.goto(`/#/quran/${pageNumber}`);
-      await paper.locator(`button[data-ayah-key="${key}"]`).click();
+      await paper.locator(`button[data-ayah-key="${key}"]`).click({ button: "right" });
       await sheet.getByRole("button", { name: t(language, "reader.savedAyahActionLabel"), exact: true }).click();
       await expect
         .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).mushafVerseBookmarks))
@@ -142,14 +143,11 @@ for (const language of ["ar", "en"] as const) {
     await expect(sheet).toHaveCount(0);
     await page.waitForTimeout(850); // Release suppression expires before a new intentional hold.
     await touch(marker, "pointerdown");
-    await expect(sheet).toBeVisible();
+    await page.waitForTimeout(550);
     await touch(marker, "pointerup");
-    await marker.dispatchEvent("contextmenu", { bubbles: true, cancelable: true });
-    await marker.dispatchEvent("click", { detail: 1, bubbles: true, cancelable: true });
-    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await expect(marker).toHaveAttribute("data-study-selected", "true");
+    await expect(sheet).toHaveCount(0);
     await page.screenshot({ path: info.outputPath(`phone-${language}-held-ayah.png`) });
-    await page.keyboard.press("Escape");
-    await expect(marker).toBeFocused();
     expect(await marker.getAttribute("data-ayah-key")).toBe(originalKey);
     expect(await paper.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page")).toBe(originalPage);
     await page.getByRole("switch", { name: t(language, "mushaf.difficultWordsInvite"), exact: true }).click();
@@ -162,7 +160,7 @@ for (const language of ["ar", "en"] as const) {
     await page.locator("html").evaluate((node) => (node.style.fontSize = "200%"));
     await marker.focus();
     await marker.press("Enter");
-    await expect(sheet).toBeVisible();
+    await expect(page.getByTestId("mushaf-ayah-selection")).toBeVisible();
     expect(
       (
         await new AxeBuilder({ page })

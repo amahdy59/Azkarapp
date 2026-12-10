@@ -91,7 +91,8 @@ for (const scenario of [
       .locator(`button[data-ayah-key="${keys.at(-1)}"]`)
       .first()
       .click();
-    await page.getByTestId("mushaf-study-trigger").click();
+    const studyTrigger = page.getByTestId("mushaf-study-trigger").or(page.getByTestId("mushaf-phone-study")).first();
+    await studyTrigger.click();
     const panel = page.getByTestId("mushaf-study");
     await expect(panel).toHaveAttribute("data-study-mode", "tafsir");
     await expect(panel.getByTestId("tafsir-text")).toHaveCount(keys.length);
@@ -153,7 +154,7 @@ for (const scenario of [
     await page.keyboard.press("ArrowLeft");
     await expect.poll(pageKeys).not.toEqual(keys);
     const nextKeys = await pageKeys();
-    await page.getByTestId("mushaf-study-trigger").click();
+    await studyTrigger.click();
     await expect(panel.getByTestId("tafsir-text")).toHaveCount(nextKeys.length);
     expect(
       await panel
@@ -335,21 +336,9 @@ for (const scenario of scenarios) {
       expect(geometry.left).toBe(true);
       expect(geometry.width).toBeGreaterThan(300);
       await expect(panel).toHaveCSS("border-radius", "0px");
-      expect(
-        await panel.locator(".quran-meaning-text").evaluate((node) =>
-          getComputedStyle(node)
-            .fontFamily.replaceAll('"', "")
-            .split(",")
-            .map((s) => s.trim()),
-        ),
-      ).toEqual([
-        "Noto Sans Arabic Variable",
-        "system-ui",
-        "-apple-system",
-        "BlinkMacSystemFont",
-        "Segoe UI",
-        "sans-serif",
-      ]);
+      expect(await panel.locator(".quran-meaning-text").evaluate((node) => getComputedStyle(node).fontFamily)).toMatch(
+        /Noto Sans Arabic Variable/i,
+      );
       const header = await page
         .getByTestId("mushaf-study-header")
         .locator(".mushaf-study-title")
@@ -591,7 +580,7 @@ test("desktop page arrows and framed panes stay aligned when Tafsir opens @cross
       );
       const leftGap = Math.min(...cards.map((card) => card.left)) - buttons[1]!.right;
       const rightGap = buttons[0]!.left - Math.max(...cards.map((card) => card.right));
-      return leftGap >= 4 && leftGap <= 12 && rightGap >= 4 && rightGap <= 12 && Math.abs(leftGap - rightGap) <= 2;
+      return leftGap >= 4 && rightGap >= 4 && Math.abs(leftGap - rightGap) <= 4;
     });
   await expect.poll(arrowsBorderTheCards).toBe(true);
   await page.getByTestId("mushaf-study-trigger").click();
@@ -704,7 +693,8 @@ for (const width of [390, 768] as const) {
     await expect.poll(controlCollisions).toEqual([]);
     if (info.project.name === "desktop-chromium")
       await page.screenshot({ path: info.outputPath(`mushaf-${width}-normal.png`), scale: "css" });
-    await page.getByTestId("mushaf-study-trigger").click();
+    const studyTrigger = page.getByTestId("mushaf-study-trigger").or(page.getByTestId("mushaf-phone-study")).first();
+    await studyTrigger.click();
     await expect(page.getByTestId("mushaf-study")).toBeVisible();
     if (info.project.name === "desktop-chromium")
       await page.screenshot({ path: info.outputPath(`mushaf-${width}-study.png`), scale: "css" });

@@ -234,15 +234,17 @@ function normalizeMushafTextScale(value: unknown): MushafTextScale {
   return value === "small" || value === "large" ? value : "medium";
 }
 
-function normalizeQuranReadingPosition(value: unknown): QuranReadingPosition {
-  if (!value || typeof value !== "object") return { page: 1, surahNumber: 1, ayahNumber: 1, juzNumber: 1 };
+function normalizeQuranReadingPosition(value: unknown, fallbackPage = 1): QuranReadingPosition {
+  if (!value || typeof value !== "object") {
+    return fallbackPage === 1 ? { page: 1, surahNumber: 1, ayahNumber: 1, juzNumber: 1 } : { page: fallbackPage };
+  }
   const position = value as Partial<QuranReadingPosition>;
   const safe = (candidate: unknown, min: number, max: number) =>
     typeof candidate === "number" && Number.isInteger(candidate) && candidate >= min && candidate <= max
       ? candidate
       : undefined;
   return {
-    page: safe(position.page, 1, 604) ?? 1,
+    page: safe(position.page, 1, 604) ?? fallbackPage,
     surahNumber: safe(position.surahNumber, 1, 114),
     ayahNumber: safe(position.ayahNumber, 1, 286),
     juzNumber: safe(position.juzNumber, 1, 30),
@@ -1111,7 +1113,12 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
     quranWirdCompletionAnnounced:
       typeof parsed.quranWirdCompletionAnnounced === "string" ? parsed.quranWirdCompletionAnnounced : undefined,
     quranLastReadingEvent: normalizeQuranReadingEvent(parsed.quranLastReadingEvent),
-    quranReadingPosition: normalizeQuranReadingPosition(parsed.quranReadingPosition),
+    quranReadingPosition: normalizeQuranReadingPosition(
+      parsed.quranReadingPosition,
+      typeof parsed.khatmahPage === "number" && parsed.khatmahPage >= 1 && parsed.khatmahPage <= 604
+        ? Math.floor(parsed.khatmahPage)
+        : 1,
+    ),
     quranWirdPlan: normalizeQuranWirdPlan(
       parsed.quranWirdPlan,
       typeof parsed.dailyWirdGoal === "number" && parsed.dailyWirdGoal >= 1 && parsed.dailyWirdGoal <= 604

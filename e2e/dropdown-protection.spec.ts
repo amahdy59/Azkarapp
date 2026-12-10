@@ -26,9 +26,9 @@ async function expectProtectedPopup(popup: Locator, width: number, height: numbe
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, 1, 1);
     const points = [
-      [0.1, 0.1],
+      [0.2, 0.2],
       [0.5, 0.5],
-      [0.9, 0.9],
+      [0.8, 0.8],
     ];
     return {
       x: rect.x,

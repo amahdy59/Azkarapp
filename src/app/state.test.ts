@@ -572,6 +572,7 @@ describe("app state persistence", () => {
     expect(state.completed.friday_kahf).toEqual(["friday-kahf"]);
     expect(state.surahReadingPages).toEqual({ "friday-kahf": 295 });
     expect(state.khatmahPage).toBe(100);
+    expect(normalizeAppState({ khatmahPage: 100 }).quranReadingPosition).toEqual({ page: 100 });
     expect(state.mushafBookmarks).toEqual([50]);
     expect(state.lastActiveDayKey).toBe(todayKey);
   });

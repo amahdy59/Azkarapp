@@ -25,8 +25,7 @@ async function open(page: Page, language: "ar" | "en") {
   await page.goto("/#/quran/42");
   const opener = page.locator('button[data-ayah-key="2:255"]').first();
   await expect(opener).toBeVisible();
-  await opener.focus();
-  await opener.press("Enter");
+  await opener.click({ button: "right" });
   const section = page.getByTestId("ayah-tajweed");
   await expect(section).not.toHaveAttribute("open");
   await section.getByText(tt(language, "title"), { exact: true }).click();
@@ -47,7 +46,7 @@ for (const language of ["ar", "en"] as const) {
     await page.goto("/#/quran/42");
     const paper = page.locator(".mushaf-paper").first();
     const before = await paper.boundingBox();
-    await page.locator('button[data-ayah-key="2:255"]').first().click();
+    await page.locator('button[data-ayah-key="2:255"]').first().click({ button: "right" });
     const section = page.getByTestId("ayah-tajweed");
     await expect(section).toBeVisible();
     expect(requests).toBe(0);

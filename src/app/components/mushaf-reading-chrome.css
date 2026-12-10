@@ -1204,10 +1204,27 @@
 @media (hover: hover) and (pointer: fine) {
   :is(.mushaf-reader-viewer, .mushaf-study-sheet)
     .mushaf-chrome-action[data-mushaf-control]:where(
-      :not([aria-checked="true"], [aria-pressed="true"], [aria-expanded="true"], .mushaf-complete-action)
+      :not(
+        :disabled,
+        :focus-visible,
+        [aria-checked="true"],
+        [aria-pressed="true"],
+        [aria-expanded="true"],
+        .mushaf-complete-action
+      )
     ):hover
     .mushaf-furniture-pill {
     background: color-mix(in srgb, var(--primary) 9%, var(--mushaf-paper));
+  }
+  :is(.mushaf-reader-viewer, .mushaf-study-sheet)
+    .mushaf-chrome-action[data-mushaf-control]:is(
+      [aria-checked="true"],
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      .mushaf-complete-action
+    ):where(:not(:disabled, :focus-visible)):hover
+    .mushaf-furniture-pill {
+    background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
   }
 }
 .mushaf-reader-viewer[data-desktop-chrome="false"] .mushaf-title-control .mushaf-furniture-pill {
