@@ -67,6 +67,34 @@ runs:
       env:
         VITE_AUDIO_BASE_URL: ${{ inputs.vite-audio-base-url }}
 
+    # Only the disposable Ubuntu browser jobs use this apt configuration.
+    # Keep distro pockets and signature checks; third-party feeds are irrelevant to these packages.
+    - name: Select Ubuntu package sources for hosted browser jobs
+      if: inputs.scope != 'quality' && runner.os == 'Linux' && runner.environment == 'github-hosted'
+      shell: bash
+      run: |
+        . /etc/os-release
+        test "$ID" = ubuntu
+        test "$VERSION_CODENAME" = noble
+        test -r /usr/share/keyrings/ubuntu-archive-keyring.gpg
+        sudo tee /etc/apt/azkar-browser.sources >/dev/null <<'SOURCES'
+        Types: deb
+        URIs: https://archive.ubuntu.com/ubuntu
+        Suites: noble noble-updates
+        Components: main restricted universe multiverse
+        Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+        Types: deb
+        URIs: https://security.ubuntu.com/ubuntu
+        Suites: noble-security
+        Components: main restricted universe multiverse
+        Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+        SOURCES
+        sudo tee /etc/apt/apt.conf.d/99-azkar-browser >/dev/null <<'CONFIG'
+        Dir::Etc::sourcelist "/etc/apt/azkar-browser.sources";
+        Dir::Etc::sourceparts "-";
+        CONFIG
+
     - name: Install Playwright system dependencies
       if: inputs.scope != 'quality' && runner.os == 'Linux'
       run: |

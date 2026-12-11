@@ -45,6 +45,24 @@ test("balances recorded duration while keeping entire spec files together", () =
   ).toEqual(result);
 });
 
+test("extracts a small PR selection exactly once and preserves the default schedule for broad changes", () => {
+  const report = inventory(
+    [
+      ["fast.spec.ts", 1],
+      ["medium.spec.ts", 4],
+      ["slow.spec.ts", 3],
+    ],
+    "desktop-chromium",
+  );
+  const lanes = partitions.map((part) => ({ ...part, projects: "desktop-chromium" }));
+  const normal = scheduleBrowserTests(report, { files: [] }, lanes);
+  const fast = scheduleBrowserTests(report, { files: [] }, lanes, [/fast\.spec/]);
+  expect(fast[0].name).toBe("pr-feedback");
+  expect(fast[0].files).toEqual(["[desktop-chromium] › fast.spec.ts"]);
+  expect(fast.flatMap((lane) => lane.files).sort()).toEqual(normal.flatMap((lane) => lane.files).sort());
+  expect(scheduleBrowserTests(report, { files: [] }, lanes, [/.*/])).toEqual(normal);
+});
+
 test("includes new tests and files using recorded per-test costs", () => {
   const result = scheduleBrowserTests(
     inventory([

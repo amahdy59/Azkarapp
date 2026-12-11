@@ -2,7 +2,30 @@
 
 The active production target is Cloudflare Pages at `wa-zaker.com`. Quality verifies every push to `main`, including updates to source and audio fixtures under `docs/`. The GitHub Pages deployment workflow is disabled. Its build checks remain part of the quality gate.
 
+## Fast feedback and release verification
+
+For local development use the nearest unit tests and `pnpm test:e2e:affected --list` to inspect the desktop browser selection. Use `pnpm test:e2e:feature <feature> --project=<project>` to reproduce an engine-specific problem. The pre-push hook runs core smoke and affected tests on the clean candidate.
+
+On pull requests, Quality compares the checked-out merge candidate with its base. For changes confined to recognized features or existing specs, the scheduler can move core smoke and affected desktop Chromium specs into one smaller job named `pr-feedback`. Every other test still runs. Shared inputs, unknown paths, missing history and selections as expensive as an ordinary Chromium shard use the standard schedule. The preflight inventory and merged execution report must cover the same identities exactly once. Main pushes use the standard 16 shards.
+
+| Critical journey                                 | Automated evidence                                                                                                                                                                   | Additional acceptance                                                                    |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Resume a reading session offline after a reload  | [Offline core](../e2e/offline-core.spec.ts) and [production browser smoke](../scripts/production-browser-smoke.mjs)                                                                  | Verify the exact production SHA with a disposable guest.                                 |
+| Use an Arabic or English picker at enlarged text | [Dropdown protection](../e2e/dropdown-protection.spec.ts) checks opaque surfaces, bounds, keyboard selection and focus return across material modes, including 320 px and 200% text. | Check screen-reader announcements and touch on a physical phone for interaction changes. |
+| Navigate within a surah using the keyboard       | [Immersive Mushaf](../e2e/mushaf-immersive.spec.ts) verifies target size, focus traversal and page changes.                                                                          | Review reading order in both directions when navigation changes.                         |
+| Open reader options and recover focus            | [Reader options](../e2e/mushaf-reader-options.spec.ts) exercises both reader hosts and the tagged cross-browser cases.                                                               | Check enlarged text and recovery on device.                                              |
+
+Generate the current catalog with `pnpm exec playwright test --list`. Use `pnpm test:e2e:inventory` to prove the scheduled catalog. Extend the relevant journey row when its acceptance criteria change.
+
+### Measuring and investigating failures
+
+Run `node scripts/quality-run-metrics.mjs` with authenticated GitHub CLI to export JSON lines for the last 20 completed main runs. Compare first-attempt successes with equivalent inventory and runner settings. Report elapsed seconds, total runner seconds across all attempts, and time to the first failed step. A failed step's completion is an upper bound for the first visible error in the logs. Use the shard summary for test-level first-attempt failures and retry seconds. Keep cancellations and reruns visible separately. Runner seconds measure occupied job time and exclude billing multipliers.
+
+Open the earliest failed step and the first-attempt trace. Record the SHA, project, spec, failing action, expected behavior and actual result. Classify the evidence as product, test contract, infrastructure, intermittent with a known cause, or unknown. Replay the exact scenario with retries disabled. Check subsequent commits before editing an old failure. A new attempt needs a new hypothesis. Escalate with the trace when three attempts leave the cause unresolved. Keep assertions and visual baselines under review. Add a scheduled investigation only for a named intermittent scenario, with an owner and an end condition.
+
 ## Linux browser runners
+
+Disposable Ubuntu 24.04 browser jobs resolve Playwright system libraries and PulseAudio against the signed Ubuntu archive, updates and security pockets. This keeps an unrelated package feed outage from blocking browser execution. Package installation, download and audio setup keep their existing timeouts.
 
 Player browser tests give dock geometry/accessibility, options keyboard recovery and transport/expansion their own fresh pages and test timeouts. Playback containment is parameterized by recording and language. Named Playwright steps identify loading, interaction, geometry, accessibility scans and evidence capture in traces. Compare first-attempt durations within the same OS and engine when investigating slowness. Windows WebKit measurements and Linux CI measurements describe different execution environments. The full inventory check includes every split case, and scheduling measurements can be refreshed from the next successful complete CI run using the command below.
 

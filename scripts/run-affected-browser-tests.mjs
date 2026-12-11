@@ -70,6 +70,31 @@ export function affectedBrowserSelection(files, specExists = existsSync) {
   return { filters: [...filters], features: [...features].sort(), shared: [...shared].sort() };
 }
 
+// Unknown and shared inputs keep the complete default schedule.
+export function pullRequestFilters(files, specExists = existsSync) {
+  if (!files.length) return [];
+  for (const file of files) {
+    const exact = normalSpec.test(file) && !ignoredSpec.test(file) && specExists(file);
+    if (!exact && !SOURCE_OWNERS.some(([pattern]) => pattern.test(file))) return [];
+  }
+  const { filters } = affectedBrowserSelection(files, specExists);
+  const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const core = manifest.scripts["test:e2e:fast"].split(" ").filter((arg) => normalSpec.test(arg));
+  if (!core.length) throw new Error("Missing core smoke specs.");
+  return [...new Set([...core.map(exactSpec), ...filters])].map((filter) => new RegExp(filter));
+}
+
+export function pullRequestDiff(base) {
+  if (!base) return [];
+  try {
+    if (!/^[a-f0-9]{40}$/.test(base)) throw new Error("Invalid PR base.");
+    return git(["diff", "--name-only", "--no-renames", "-z", base, "HEAD", "--"]).split("\0").filter(Boolean);
+  } catch {
+    console.warn("PR comparison unavailable. Using the full default schedule.");
+    return [];
+  }
+}
+
 export function mainPushRange(updates) {
   for (const line of updates.trim().split("\n")) {
     const [, localSha, remoteRef, remoteSha] = line.trim().split(/\s+/);
