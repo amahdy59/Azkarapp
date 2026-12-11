@@ -7,14 +7,19 @@ const request = (path, options) =>
 const health = await request("/v1/health");
 assert.equal(health.status, 200);
 assert.equal((await health.json()).ok, true);
-for (let i = 0; i < 2; i++) {
+// Repeating one visitor must deduplicate, and a distinct visitor must increase the count.
+for (const [visitorId, expectedActive] of [
+  ["qa-first", 1],
+  ["qa-first", 1],
+  ["qa-second", 2],
+]) {
   const visitor = await request("/v1/visitors", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ visitorId: "qa-fixture" }),
+    body: JSON.stringify({ visitorId }),
   });
   assert.equal(visitor.status, 200);
-  assert.equal((await visitor.json()).active, 1);
+  assert.equal((await visitor.json()).active, expectedActive);
 }
 if (process.argv.includes("--load")) {
   const samples = [];
