@@ -19,7 +19,6 @@ const scenarios = [
 ] as const;
 
 async function openMushafReader(page: Page, scenario: (typeof scenarios)[number]) {
-  const { language } = scenario;
   await page.setViewportSize(scenario);
   await page.route("https://verses.quran.foundation/**", (route) => route.abort());
   await page.addInitScript(({ language, theme }) => {
