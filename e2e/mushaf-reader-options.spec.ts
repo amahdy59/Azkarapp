@@ -162,11 +162,11 @@ for (const scenario of scenarios) {
     }
   });
 
-  test(`reader study and focus ${scenario.host}-${scenario.language}-${scenario.width} @cross-browser`, async ({
+  test(`reader study ${scenario.host}-${scenario.language}-${scenario.width} @cross-browser`, async ({
     page,
   }, info) => {
     const { language } = scenario;
-    const { reader, controls, options } = await openMushafReader(page, scenario);
+    const { reader } = await openMushafReader(page, scenario);
     const initial = await reader.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page");
     const resources = page.getByTestId("mushaf-study-trigger");
     await resources.click();
@@ -190,6 +190,12 @@ for (const scenario of scenarios) {
     await expect(panel).not.toBeVisible();
     await expect(resources).toBeFocused();
     expect(await reader.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page")).toBe(initial);
+  });
+
+  test(`reader focus ${scenario.host}-${scenario.language}-${scenario.width} @cross-browser`, async ({ page }) => {
+    const { language } = scenario;
+    const { reader, controls, options } = await openMushafReader(page, scenario);
+    const initial = await reader.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page");
     await controls.click();
     await options.getByTestId("mushaf-focus-enter").click();
     const show = page.getByTestId("mushaf-focus-exit");

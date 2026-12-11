@@ -91,4 +91,4 @@ The two component suites passed all 72 tests. The keyboard regression passed on 
 
 Chromium's immersive keyboard test reached a verse inside the spread before exhausting its original candidate count. The test now waits for the requested page and enabled Next button, and recalculates the number of candidates during real Tab traversal. It still requires the same toolbar controls and excludes the disabled Previous button.
 
-Mobile WebKit exhausted the overall timeout late in the Arabic desktop reader-options scenario. Settings and the subsequent study/focus flow now run as separate tests for every original scenario. Each starts with the same reader setup. The geometry, axe, pointer, keyboard, focus recovery, and page-preservation assertions remain in the suite.
+Mobile WebKit exhausted the overall timeout late in the Arabic desktop reader-options scenario. Settings, study, and Focus mode now run as three independent tests for every original scenario. Each starts with the same reader setup. The geometry, axe, pointer, keyboard, focus recovery, and page-preservation assertions remain in the suite.
