@@ -1,13 +1,13 @@
 {
-  "release": "2026-12-11",
+  "release": "2026-12-11-learning",
   "ar": [
-    "افتح مشغّل التلاوة من المصحف على الهاتف حتى بعد ظهور تلميح الإيقاف المؤقت.",
-    "عندما يغطّي المشغّل المصغّر زرّ التلاوة المحدّد بلوحة المفاتيح، ينتقل التركيز إلى زرّ فتح المشغّل.",
-    "تابع من موضعك في الصفحة عند انتقال التركيز إلى المشغّل."
+    "افتح دروس الوضوء والصلاة من شاشة التعلّم وتابع من حيث توقفت.",
+    "اقرأ المختار والورد النبوي بالإنجليزية، واحتفظ بموضع القراءة في كل نسخة على حدة.",
+    "بعد تحميل الدروس، يمكنك الرجوع إلى خطوات الوضوء والصلاة حتى عند انقطاع الاتصال."
   ],
   "en": [
-    "Open the recitation player on your phone even after the Pause hint appears.",
-    "When the mini player covers the focused recitation button, keyboard focus moves to Open player.",
-    "Keep your place on the Mushaf page as focus moves into the player."
+    "Open the ablution and prayer lessons from Learn and pick up where you left off.",
+    "Read Al-Mukhtar and Al-Wird in English, with a separate reading position for each edition.",
+    "Once the lessons have loaded, revisit the steps of ablution and prayer offline."
   ]
 }
