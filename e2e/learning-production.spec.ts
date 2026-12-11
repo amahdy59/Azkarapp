@@ -44,6 +44,9 @@ test("ordinary production exposes worship guides and courses and preserves local
       JSON.stringify({ "guide-wudu": { bookmarks: [], position: { unitId: "w06", offset: 0 } } }),
     ),
   );
+  await page.goto(`${origin}/#/learn`);
+  await expect(page.getByRole("heading", { name: "Learn through practice", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Books", exact: true }).getByRole("article")).toHaveCount(4);
   await page.goto(`${origin}/#/learn/guides/wudu/w06`);
   await expect(page.getByRole("region", { name: "Ablution" })).toBeVisible();
   await page.setViewportSize({ width: 320, height: 900 });

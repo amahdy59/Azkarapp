@@ -1,6 +1,7 @@
-import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowNext, BookOpen, ChevronDown, Download, Info } from "../components/icons";
 import { Header } from "../components/LayoutShells";
+import { retryableScreen } from "../components/RetryableScreen";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
 import { LearningOfflineActions } from "../components/LearningOfflineActions";
@@ -24,8 +25,11 @@ import { learningEditionId, type LearningLanguage } from "../learning/types";
 import "./learn.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 
-const WorshipGuideCards = lazy(() =>
-  import("../components/WorshipGuideCards").then((module) => ({ default: module.WorshipGuideCards })),
+const WorshipGuideCards = retryableScreen(() =>
+  Promise.all([
+    import("../learning/worshipRuntimeData").then((module) => module.loadWorshipRuntimeData()),
+    import("../components/WorshipGuideCards"),
+  ]).then(([, module]) => ({ default: module.WorshipGuideCards })),
 );
 
 export function LearnScreen({
@@ -236,9 +240,7 @@ export function LearnScreen({
             {storageNotice ? learningT(language, "sessionOnly") : ""}
           </p>
         </section>
-        <Suspense fallback={null}>
-          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
-        </Suspense>
+        <WorshipGuideCards language={language} onOpen={onOpenGuide} />
       </div>
     </ScreenContainer>
   );

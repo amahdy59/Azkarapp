@@ -196,9 +196,10 @@ export function curriculumSourceGroups(lesson: WorshipLesson, step: number, lang
   const cards = recitationsForInstruction(lesson, step);
   const current = new Set(lesson.steps[step]!.sources.concat(cards.flatMap((card) => card.sourceIds)));
   const all = new Set(lesson.steps.flatMap((instruction) => instruction.sources).concat([...current]));
+  const { sources } = getWorshipRuntimeData().curriculum;
   return groupCurriculumSources(
-    data.sources.filter((source) => current.has(source.id)),
-    data.sources.filter((source) => all.has(source.id) && !current.has(source.id)),
+    sources.filter((source) => current.has(source.id)),
+    sources.filter((source) => all.has(source.id) && !current.has(source.id)),
     language,
   );
 }
