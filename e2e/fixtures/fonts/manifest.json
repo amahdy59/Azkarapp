@@ -47,6 +47,27 @@
       "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p488.woff2",
       "bytes": 189664,
       "sha256": "ed80805db857d74327621d174a5cec9760f8381c9defe8e1409d1760a63f894b"
+    },
+    {
+      "page": 562,
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p562.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p562.woff2",
+      "bytes": 181456,
+      "sha256": "91333e833af1bdc60d4e275f09c63acbf3ad80bd23ab6fbd93064bb39d32374c"
+    },
+    {
+      "page": 563,
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p563.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p563.woff2",
+      "bytes": 205548,
+      "sha256": "38fc697319ce38fe920df4939603035f6926fb3c33d79735b19188b0a81970f6"
+    },
+    {
+      "page": 561,
+      "url": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p561.woff2",
+      "cacheUrl": "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p561.woff2",
+      "bytes": 185860,
+      "sha256": "3ad1c9473121bf699bd3f548c85cde43fc1a94ecb5eb6ae59a25f939a45dab4a"
     }
   ]
 }

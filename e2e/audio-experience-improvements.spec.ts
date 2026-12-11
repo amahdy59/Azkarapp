@@ -211,6 +211,11 @@ for (const language of ["ar", "en"] as const) {
 
 async function openPlayer(page: Page, scenario: Scenario) {
   await page.setViewportSize(scenario);
+  // Keep the real Al-Mulk spread and adjacent page fonts available on a cold browser start.
+  await page.route("https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p{561,562,563}.woff2", (route) => {
+    const filename = new URL(route.request().url()).pathname.split("/").pop();
+    return route.fulfill({ contentType: "font/woff2", path: `e2e/fixtures/fonts/${filename}` });
+  });
   await page.route(/\/__browser-test-api(?:\/|\?|$)/, (route) => route.abort());
   await page.addInitScript(
     ({ scenario, duration }) => {
@@ -266,7 +271,9 @@ async function openPlayer(page: Page, scenario: Scenario) {
     { scenario, duration: recording.durationMs / 1000 },
   );
   await page.goto("/#/quran/562");
-  await expect(page.locator("[data-mushaf-line-content]").first()).toBeVisible();
+  await expect(
+    page.locator('[data-mushaf-page="562"][data-mushaf-rendering="qcf-v2"] [data-mushaf-line-content]').first(),
+  ).toBeVisible();
   const listen = page.getByTestId("mushaf-rail-listen");
   await expect(listen).toBeVisible();
   await listen.click();
