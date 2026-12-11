@@ -84,6 +84,7 @@ for (const language of ["ar", "en"] as const)
         if (!(await offline.evaluate((el) => (el as HTMLDetailsElement).open)))
           await offline.locator("summary").click();
         const remove = section.getByRole("button", { name: tt(language, "remove"), exact: true });
+        await expect(remove).toBeEnabled();
         await remove.focus();
         await remove.press("Enter");
         const confirm = page.getByRole("alertdialog");
