@@ -1,15 +1,13 @@
 {
-  "release": "2026-12-10.5",
+  "release": "2026-12-11",
   "ar": [
-    "ارجع إلى آخر صفحة حفظتها في المصحف، وافتح تقدّمك وخطة القراءة من أدوات المصحف.",
-    "كبّر المصحف، وافتح عرض التجويد أو التفسير أو الترجمة، واقرأ في عرض ثنائي اللغة بمحاذاة ثابتة مع أزرار التنقّل.",
-    "افتح جدول مواقيت الصلاة من الصفحة الرئيسية، واسمع الوقت المتبقي حتى الصلاة بوضوح أكبر مع قارئ الشاشة.",
-    "غيّر لغة عرض القراءة أثناء الاستماع، وتنقّل في دروس العبادة باستخدام لوحة المفاتيح أو على شاشة صغيرة."
+    "افتح مشغّل التلاوة من المصحف على الهاتف حتى بعد ظهور تلميح الإيقاف المؤقت.",
+    "عندما يغطّي المشغّل المصغّر زرّ التلاوة المحدّد بلوحة المفاتيح، ينتقل التركيز إلى زرّ فتح المشغّل.",
+    "تابع من موضعك في الصفحة عند انتقال التركيز إلى المشغّل."
   ],
   "en": [
-    "Return to your last saved Mushaf page and open your progress and reading plan from the reader tools.",
-    "Enlarge the Mushaf, open Tajweed, Tafsir, or translation, and read with navigation aligned to the bilingual verse cards.",
-    "Open the prayer timetable from Home and hear the time until the next prayer more clearly with a screen reader.",
-    "Change the reading language while listening and navigate worship lessons with a keyboard or on a small screen."
+    "Open the recitation player on your phone even after the Pause hint appears.",
+    "When the mini player covers the focused recitation button, keyboard focus moves to Open player.",
+    "Keep your place on the Mushaf page as focus moves into the player."
   ]
 }

@@ -163,31 +163,43 @@ for (const scenario of [
     await expect(paper.locator("[data-mushaf-page]").first()).toBeVisible();
     await paper.dispatchEvent("wheel", { deltaY: 1 });
     await page.goto("/#/quran/1");
-    await expect(page.locator('[data-mushaf-page="1"]').first()).toBeVisible();
+    const normalLine = paper.locator('[data-mushaf-page="1"] [data-mushaf-line-content]').first();
+    await expect(normalLine).toBeVisible();
     await page.evaluate(async () => {
       await document.fonts.ready;
+      // The page fitter applies the font measurement and then its containment correction on animation frames.
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
-    const normalGeometry = await page
-      .locator("[data-mushaf-line-content]")
-      .first()
-      .evaluate((node) => ({ font: getComputedStyle(node).fontSize, box: node.getBoundingClientRect().toJSON() }));
+    const normalFont = await normalLine.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
     const direct = page.getByTestId("mushaf-rail-listen");
-    if (await direct.isVisible()) await direct.click();
-    else {
+    if (await direct.isVisible()) {
+      await direct.click();
+    } else {
       await page.getByTestId("mushaf-more-actions").click();
       await page.getByTestId("mushaf-quick-audio").click();
     }
     const player = page.getByRole("region", { name: t(scenario.language, "audioPlayer.region"), exact: true });
     await expect(player).toHaveAttribute("data-variant", "compact");
-    await player.getByTestId("reader-audio-expand").click();
+    const expand = player.getByTestId("reader-audio-expand");
+    if (scenario.width === 390) {
+      await expect
+        .poll(() =>
+          expand.evaluate((button) => {
+            const box = button.getBoundingClientRect();
+            return button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+          }),
+        )
+        .toBe(true);
+    }
+    await expand.click();
     await expect(player).toHaveAttribute("data-variant", "expanded");
     await expect(player.getByTestId("audio-options-sidebar")).toHaveCount(0);
     const reading = player.locator(".audio-expanded-reading");
-    const audioLine = player.locator("[data-mushaf-line-content]").first();
+    const audioLine = player.locator('[data-mushaf-page="1"] [data-mushaf-line-content]').first();
     await expect(audioLine).toBeVisible();
     await expect
       .poll(() => audioLine.evaluate((node) => parseFloat(getComputedStyle(node).fontSize)))
-      .toBeGreaterThanOrEqual(parseFloat(normalGeometry.font) * 0.95);
+      .toBeGreaterThanOrEqual(normalFont * 0.95);
     const rootBounds = (await player.boundingBox())!;
     const readingBounds = (await reading.boundingBox())!;
     expect(
@@ -240,3 +252,20 @@ for (const scenario of [
     await page.screenshot({ path: info.outputPath("expanded-audio.png") });
   });
 }
+
+test("opening recitation by keyboard hands focus to the compact player on a phone @cross-browser", async ({ page }) => {
+  await prepareListeningPage(page, "ar");
+  await page.goto("/#/quran/1");
+  const listen = page.getByTestId("mushaf-rail-listen");
+  await listen.focus();
+  await expect(listen).toBeFocused();
+  await listen.press("Enter");
+  const expand = page.getByTestId("reader-audio-expand");
+  await expect(expand).toBeFocused();
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  await expand.press("Enter");
+  await expect(page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true })).toHaveAttribute(
+    "data-variant",
+    "expanded",
+  );
+});

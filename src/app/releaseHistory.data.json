@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-11",
+    "ar": [
+      "افتح مشغّل التلاوة من المصحف على الهاتف حتى بعد ظهور تلميح الإيقاف المؤقت.",
+      "عندما يغطّي المشغّل المصغّر زرّ التلاوة المحدّد بلوحة المفاتيح، ينتقل التركيز إلى زرّ فتح المشغّل.",
+      "تابع من موضعك في الصفحة عند انتقال التركيز إلى المشغّل."
+    ],
+    "en": [
+      "Open the recitation player on your phone even after the Pause hint appears.",
+      "When the mini player covers the focused recitation button, keyboard focus moves to Open player.",
+      "Keep your place on the Mushaf page as focus moves into the player."
+    ]
+  },
+  {
     "release": "2026-12-10.5",
     "ar": [
       "ارجع إلى آخر صفحة حفظتها في المصحف، وافتح تقدّمك وخطة القراءة من أدوات المصحف.",

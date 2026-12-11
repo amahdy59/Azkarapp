@@ -78,3 +78,11 @@ Earlier retry traces also show independent Firefox offline-edition, Settings, co
 ## Recommended next step
 
 Use the next successful Linux run to measure wall time and first-attempt reliability. Reproduce the remaining retries with retained traces before shortening timeouts, tightening retry policy or consolidating coverage.
+
+## Follow-up on the mobile WebKit release failure
+
+[Quality run 48674115413](https://github.com/amahdy59/Azkarapp/actions/runs/48674115413) recorded one persistent failure. At 390px in Arabic, the focused Mushaf recitation button's Pause tooltip intercepted the compact player's Expand action on all three attempts. The aggregate verification job rejected the same failure. Both the 1440px font-size comparison and the reading-settings motion check passed on retry in this shard.
+
+The compact player now moves focus to its Open player button when it covers the centre of the focused Mushaf playback button. The handoff uses the existing dock measurement and preserves the current reading position. The phone browser test checks the actual pointer target before clicking. A separate keyboard regression starts recitation, checks focus and tooltip dismissal, and opens the player with Enter. The font comparison measures the same opening page after the reader's font-fit frames and retains its 95% requirement.
+
+The two component suites passed all 72 tests. The keyboard regression passed on Chromium, Firefox and mobile WebKit with retries disabled. The failure screenshot and per-attempt pointer interception logs are in the failed workflow's WebKit shard 4 evidence. Physical-device and screen-reader testing remains open.

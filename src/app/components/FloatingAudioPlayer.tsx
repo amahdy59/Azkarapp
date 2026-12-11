@@ -258,6 +258,7 @@ export function FloatingAudioPlayer({
     "[data-audio-options-child]",
   );
   const compactRootRef = useRef<HTMLElement>(null);
+  const expandButtonRef = useRef<HTMLButtonElement>(null);
   const reserveClearanceRef = useRef<(() => void) | null>(null);
   useLayoutEffect(() => {
     const main = document.getElementById("main-content");
@@ -274,10 +275,8 @@ export function FloatingAudioPlayer({
     const dock = compactRootRef.current;
     if (!main || !dock || !isMinimized || dockedInReader || !currentEntry?.entryId) return;
     const reserve = () => {
-      const clearance = Math.max(
-        0,
-        Math.ceil(main.getBoundingClientRect().bottom - dock.getBoundingClientRect().top) + 8,
-      );
+      const dockBounds = dock.getBoundingClientRect();
+      const clearance = Math.max(0, Math.ceil(main.getBoundingClientRect().bottom - dockBounds.top) + 8);
       main.style.setProperty("--floating-audio-clearance", `${clearance}px`);
       if (preferCompactReading && window.innerWidth >= 768) {
         // Overlay the reading canvas without refitting/shrinking its canonical pages.
@@ -287,6 +286,16 @@ export function FloatingAudioPlayer({
       }
       const focused = document.activeElement;
       if (focused instanceof HTMLElement && main.contains(focused) && !dock.contains(focused)) {
+        // A fixed Mushaf page cannot scroll its playback button out from under the dock.
+        if (readingOverlay && focused.matches(".mushaf-play-action") && expandButtonRef.current) {
+          const bounds = focused.getBoundingClientRect();
+          const x = bounds.left + bounds.width / 2;
+          const y = bounds.top + bounds.height / 2;
+          if (x > dockBounds.left && x < dockBounds.right && y > dockBounds.top && y < dockBounds.bottom) {
+            expandButtonRef.current.focus({ preventScroll: true });
+            return;
+          }
+        }
         const scroll = getScrollViewport(focused);
         const bottom = Math.min(main.getBoundingClientRect().bottom, scroll.getBoundingClientRect().bottom) - clearance;
         const covered = focused.getBoundingClientRect().bottom - bottom;
@@ -309,9 +318,8 @@ export function FloatingAudioPlayer({
       // Keep the compact footprint while the expanded overlay covers the page.
       // Removing and restoring inherited calc() padding leaves stale layout in WebKit.
     };
-  }, [isMinimized, readingDockHidden, preferCompactReading, dockedInReader, currentEntry?.entryId]);
+  }, [isMinimized, readingDockHidden, readingOverlay, preferCompactReading, dockedInReader, currentEntry?.entryId]);
   const collapseButtonRef = useRef<HTMLButtonElement>(null);
-  const expandButtonRef = useRef<HTMLButtonElement>(null);
   const readingTextRef = useRef<HTMLDivElement | null>(null);
   const [readingTextNode, setReadingTextNode] = useState<HTMLDivElement | null>(null);
   const bindReadingText = useCallback((node: HTMLDivElement | null) => {
