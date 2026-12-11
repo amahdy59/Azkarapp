@@ -14,6 +14,7 @@ test("@cross-browser a book update retains a verified older offline copy and sav
   ) as unknown as LearningResource;
   const previous = resource.previousPacks![0]!;
   await enter(page, "#/learn");
+  await expect(page.getByRole("region", { name: "Books", exact: true })).toBeVisible();
   await page.evaluate(async (previous) => {
     const response = await fetch(`/__learning-assets__/${previous.path}`);
     if (!response.ok) throw new Error("Missing prior immutable book");
