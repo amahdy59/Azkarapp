@@ -4,6 +4,9 @@ import { readerOptionsText as copy } from "../src/app/i18n/mushafReaderOptions";
 import { studyText } from "../src/app/i18n/mushafStudy";
 import { t } from "../src/app/i18n";
 
+// This suite measures the reader controls. Offline/service-worker coverage runs separately.
+test.use({ serviceWorkers: "block" });
+
 const scenarios = [
   { host: "wird", language: "ar", width: 1440, height: 900, theme: "midnight", scale: 1 },
   { host: "wird", language: "en", width: 1280, height: 800, theme: "light", scale: 1 },
