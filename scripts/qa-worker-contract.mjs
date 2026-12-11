@@ -3,7 +3,7 @@ import { performance } from "node:perf_hooks";
 
 const base = "http://127.0.0.1:8897";
 const request = (path, options) =>
-  fetch(base + path, { ...options, redirect: "error", signal: AbortSignal.timeout(5000) });
+  globalThis.fetch(base + path, { ...options, redirect: "error", signal: globalThis.AbortSignal.timeout(5000) });
 const health = await request("/v1/health");
 assert.equal(health.status, 200);
 assert.equal((await health.json()).ok, true);
