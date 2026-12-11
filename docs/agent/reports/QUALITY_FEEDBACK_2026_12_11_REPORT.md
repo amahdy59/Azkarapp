@@ -26,6 +26,12 @@ The affected-test script supplies conservative PR filters. The scheduler moves q
 | Chromium Mushaf immersive and Tafsir overlay suites, retries disabled         | 23/23 passed in 2.9 minutes.                                                                                                                                                                                                                                                           |
 | WebKit Arabic 1440px reader-options scenario, retries disabled                | 1/1 passed in 2.1 minutes including build.                                                                                                                                                                                                                                             |
 
+## Hosted follow-up
+
+[Main WebKit setup](https://github.com/amahdy59/Azkarapp/actions/runs/48814787388/job/150089225163) exhausted its 30-minute install budget during downloads from the Azure Ubuntu mirror. [PR Chromium setup](https://github.com/amahdy59/Azkarapp/actions/runs/48824857192/job/150124674878) exited before running tests when the Microsoft package feed returned HTTP 403. The downstream verification failure correctly reported missing execution evidence. The hosted browser setup now uses Ubuntu's signed archive and security feeds on disposable Ubuntu runners. Verification and install budgets are unchanged.
+
+The first candidate passed the complete local non-browser gate in 380.6 seconds, core smoke (28/28) and Pages build. The generated 44-case feedback list also ran successfully in 2.1 minutes locally with retries disabled. Two additional WebKit cases passed with retries disabled, covering Arabic focus-mode exit and keyboard access to the compact recitation player.
+
 ## Baseline, limitations and next measurement
 
 The 20 completed main runs at audit time contained five successes, eleven failures and four cancellations. For [48803405175](https://github.com/amahdy59/Azkarapp/actions/runs/48803405175), elapsed time was 3,016 seconds and summed runner time was 29,929 seconds. The [rerun](https://github.com/amahdy59/Azkarapp/actions/runs/48780407789) took 5,209 seconds elapsed and 56,144 runner seconds including both attempts. The first failed step completed at 1,981 seconds. Test-level retry time is separately available in the existing Playwright summaries.

@@ -71,6 +71,19 @@ test("Pages keeps the exact-SHA gate and both browser smoke checks around public
   expect(pages).not.toContain("function fetchUrl");
 });
 
+test("disposable browser runners use signed Ubuntu package sources including security updates", () => {
+  const sources = action.slice(
+    action.indexOf("- name: Select Ubuntu package sources"),
+    action.indexOf("- name: Install Playwright system dependencies"),
+  );
+  expect(sources).toContain("runner.environment == 'github-hosted'");
+  expect(sources).toContain("https://archive.ubuntu.com/ubuntu");
+  expect(sources).toContain("https://security.ubuntu.com/ubuntu");
+  expect(sources).toContain("Suites: noble-security");
+  expect(sources.match(/Signed-By: \/usr\/share\/keyrings\/ubuntu-archive-keyring\.gpg/g)).toHaveLength(2);
+  expect(sources).toContain('Dir::Etc::sourceparts "-";');
+});
+
 test("hosted browser jobs install the pinned runtime for the current image", () => {
   const primary = readFileSync(".github/workflows/deploy-cloudflare-pages.yml", "utf8");
   for (const workflow of [action, pages, primary]) {
