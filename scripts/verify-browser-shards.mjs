@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { BROWSER_PARTITIONS } from "./browser-partitions.mjs";
+import { pullRequestDiff, pullRequestFilters } from "./run-affected-browser-tests.mjs";
 import { scheduleBrowserTests } from "./schedule-browser-tests.mjs";
 
 export function browserInventory(report) {
@@ -87,12 +87,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const fullFilename = path.resolve(directory, "0.json");
       await collectList(cli, ["test", "--list", "--reporter=json"], fullFilename, "0");
       const baseline = JSON.parse(await readFile("scripts/browser-timing-baseline.json", "utf8"));
-      const schedule = scheduleBrowserTests(JSON.parse(await readFile(fullFilename, "utf8")), baseline);
+      const priority = pullRequestFilters(pullRequestDiff(process.env.BROWSER_PR_BASE));
+      const schedule = scheduleBrowserTests(
+        JSON.parse(await readFile(fullFilename, "utf8")),
+        baseline,
+        undefined,
+        priority,
+      );
       await Promise.all(
         schedule.map((entry) => writeFile(`output/browser-schedule/${entry.name}.txt`, entry.files.join("\n") + "\n")),
       );
       await writeFile("output/browser-schedule/summary.json", JSON.stringify(schedule, null, 2) + "\n");
-      const shardTasks = BROWSER_PARTITIONS.map((partition, index) => () => {
+      const shardTasks = schedule.map((partition, index) => () => {
         const shard = index + 1;
         const filename = path.resolve(directory, `${shard}.json`);
         const selection = [

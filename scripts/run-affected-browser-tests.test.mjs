@@ -1,7 +1,31 @@
 import { expect, test } from "vitest";
-import { affectedBrowserSelection, mainPushRange, verifyMainPushCheckout } from "./run-affected-browser-tests.mjs";
+import {
+  affectedBrowserSelection,
+  mainPushRange,
+  pullRequestDiff,
+  pullRequestFilters,
+  verifyMainPushCheckout,
+} from "./run-affected-browser-tests.mjs";
 
 const selects = (selection, file) => selection.filters.some((filter) => new RegExp(filter).test(file));
+
+test("replays historical Tafsir and reader-options fixes with core smoke and defaults broad changes to full", () => {
+  for (const spec of ["e2e/tafsir-overlay-geometry.spec.ts", "e2e/mushaf-reader-options.spec.ts"]) {
+    const filters = pullRequestFilters([spec]);
+    for (const file of [
+      spec,
+      "e2e/navigation.spec.ts",
+      "e2e/offline-core.spec.ts",
+      "e2e/legal-pages.spec.ts",
+      "e2e/settings-experience.spec.ts",
+    ])
+      expect(filters.some((filter) => filter.test(file))).toBe(true);
+    for (const shared of ["src/app/i18n/en.ts", "public/sw.js", "new-path", ".github/workflows/quality.yml"])
+      expect(pullRequestFilters([spec, shared])).toEqual([]);
+  }
+  expect(pullRequestFilters(["e2e/removed.spec.ts"], () => false)).toEqual([]);
+  expect(pullRequestFilters(pullRequestDiff(undefined))).toEqual([]);
+});
 
 test("deduplicates exact changed specs and reuses the existing feature suites", () => {
   const selection = affectedBrowserSelection([

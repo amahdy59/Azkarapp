@@ -187,8 +187,8 @@ The agent is responsible for completing the full release cycle:
 10. Commit and push remediation changes when required.
 11. Continue until:
     - `Quality / verify` succeeds.
-    - `Deploy GitHub Pages / build` succeeds.
-    - `Deploy GitHub Pages / deploy` succeeds.
+    - `Quality / checks` verifies the Pages build.
+    - `Deploy Primary Site / deploy` verifies the exact Quality commit on Cloudflare Pages at `wa-zaker.com`.
     - The production application responds successfully.
     - A production smoke test confirms that the expected application is live.
 
@@ -205,7 +205,7 @@ The agent may:
 - Modify `.github/workflows/` when necessary.
 - Modify GitHub Pages and `github-pages` environment configuration when necessary.
 - Remove obsolete Pages deployment branch policies.
-- Normalize Pages to use GitHub Actions and `main`.
+- Keep GitHub Pages publication disabled. Cloudflare Pages owns production deployment.
 - Increase deployment timeouts when evidence supports doing so.
 - Add post-deployment health checks.
 - Commit and push deployment remediation changes.
@@ -276,4 +276,4 @@ pnpm build:pages
 
 Run relevant feature-specific browser specs locally in addition to the core smoke suite. Pre-push requires a clean checkout at the exact commit being pushed to remote `main` and selects affected desktop Chromium suites. Use an isolated Git worktree for each concurrent feature, then verify the assembled candidate in a clean release worktree. Keep staged and unpublished work from other features outside that candidate. Use `pnpm test:e2e:affected --list` to inspect the local selection. Add new cases to the existing feature-owned suites where possible and keep new specs and source areas mapped to their features. The owner-approved cost-efficient release policy (2026-10-12) runs the complete browser matrix once in mandatory CI, rather than duplicating it locally before every push. For broad changes, explicitly select affected features/engines locally and let exact-commit CI prove the complete inventory before deployment. Use full local `pnpm test:e2e` when the owner requests it or a failure cannot be diagnosed with targeted reproduction; it is an available diagnostic, not a second mandatory release matrix. Do not rerun unchanged successful checks without a new failure, changed input or unresolved concern. Keep all local hook gates and complete CI assertions, projects, coverage and inventory checks intact.
 
-Every application release must still pass the complete `Quality / verify` CI job: frozen install, `pnpm check`, full `pnpm test:e2e`, Pages build and production audit. CI never reuses a local receipt. Pages deploys only the successful Quality commit on current `main`; it builds the production artifact without rerunning the same suite. Manual deployment requires successful Quality for that exact commit too. All existing tests, assertions, coverage thresholds and budget ceilings remain intact.
+Every application release must pass `Quality / verify`, including frozen install, `pnpm check`, full browser regression, Pages build and production audit. CI runs its own checks. Cloudflare deploys the successful Quality commit on current `main` and verifies its SHA and offline behavior. Manual deployment requires successful Quality for that exact commit.
