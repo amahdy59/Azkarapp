@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readerOptionsText as copy } from "../src/app/i18n/mushafReaderOptions";
 import { studyText } from "../src/app/i18n/mushafStudy";
@@ -15,41 +15,47 @@ const scenarios = [
   { host: "surah", language: "en", width: 320, height: 812, theme: "midnight", scale: 2 },
 ] as const;
 
-for (const scenario of scenarios)
+async function openMushafReader(page: Page, scenario: (typeof scenarios)[number]) {
+  const { language } = scenario;
+  await page.setViewportSize(scenario);
+  await page.route("https://verses.quran.foundation/**", (route) => route.abort());
+  await page.addInitScript(({ language, theme }) => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({
+        settings: {
+          language,
+          themeMode: theme,
+          appMaterial: theme === "glass" ? "glass" : "solid",
+          reduceMotion: true,
+          mushafLayout: "single",
+        },
+        profile: { isGuest: true },
+        mushafLayout: "single",
+        mushafTheme: "follow-app",
+        khatmahPage: 42,
+      }),
+    );
+  }, scenario);
+  await page.goto(scenario.host === "wird" ? "/#/quran/42" : "/#/azkar/friday-kahf/1");
+  if (scenario.host === "surah") await page.getByTestId("reader-mushaf-button").click();
+  const reader = page.locator(".mushaf-reader-viewer");
+  await expect(reader.locator("[data-mushaf-page]").first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  if (scenario.scale === 2) await page.addStyleTag({ content: "html {font-size:200% !important}" });
+  const controls = page.locator(
+    '[data-testid="mushaf-settings-trigger"]:visible, [data-testid="mushaf-more-actions"]:visible, [data-testid="mushaf-immersive-more"]:visible',
+  );
+  return { reader, controls, options: page.getByTestId("mushaf-settings-sheet") };
+}
+
+for (const scenario of scenarios) {
   test(`reader options ${scenario.host}-${scenario.language}-${scenario.width} @cross-browser`, async ({
     page,
   }, info) => {
     const { language } = scenario;
-    await page.setViewportSize(scenario);
-    await page.route("https://verses.quran.foundation/**", (route) => route.abort());
-    await page.addInitScript(({ language, theme }) => {
-      localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
-      localStorage.setItem(
-        "azkarapp.state.v1",
-        JSON.stringify({
-          settings: {
-            language,
-            themeMode: theme,
-            appMaterial: theme === "glass" ? "glass" : "solid",
-            reduceMotion: true,
-            mushafLayout: "single",
-          },
-          profile: { isGuest: true },
-          mushafLayout: "single",
-          mushafTheme: "follow-app",
-          khatmahPage: 42,
-        }),
-      );
-    }, scenario);
-    await page.goto(scenario.host === "wird" ? "/#/quran/42" : "/#/azkar/friday-kahf/1");
-    if (scenario.host === "surah") await page.getByTestId("reader-mushaf-button").click();
-    const reader = page.locator(".mushaf-reader-viewer");
-    await expect(reader.locator("[data-mushaf-page]").first()).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
-    if (scenario.scale === 2) await page.addStyleTag({ content: "html {font-size:200% !important}" });
-    const controls = page.locator(
-      '[data-testid="mushaf-settings-trigger"]:visible, [data-testid="mushaf-more-actions"]:visible, [data-testid="mushaf-immersive-more"]:visible',
-    );
+    const { reader, controls, options } = await openMushafReader(page, scenario);
     await expect(controls).toHaveCount(1);
     await expect(page.getByTestId("mushaf-rail-more")).toHaveCount(0);
     const paper = reader.locator(".mushaf-paper");
@@ -72,7 +78,6 @@ for (const scenario of scenarios)
     await expect(meanings).toHaveAttribute("aria-checked", initialMeanings!);
     const pageBefore = (await paper.boundingBox())!;
     await controls.click();
-    const options = page.getByTestId("mushaf-settings-sheet");
     await expect(options).toBeVisible();
     await expect(options).toHaveAttribute("data-dropdown-surface", "");
     const opened = await paper.boundingBox();
@@ -155,6 +160,14 @@ for (const scenario of scenarios)
       await page.keyboard.press("Escape");
       await expect(controls).toBeFocused();
     }
+  });
+
+  test(`reader study and focus ${scenario.host}-${scenario.language}-${scenario.width} @cross-browser`, async ({
+    page,
+  }, info) => {
+    const { language } = scenario;
+    const { reader, controls, options } = await openMushafReader(page, scenario);
+    const initial = await reader.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page");
     const resources = page.getByTestId("mushaf-study-trigger");
     await resources.click();
     const panel = page.getByTestId("mushaf-study");
@@ -186,6 +199,7 @@ for (const scenario of scenarios)
     await expect(controls).toBeVisible();
     expect(await reader.locator("[data-mushaf-page]").first().getAttribute("data-mushaf-page")).toBe(initial);
   });
+}
 
 for (const language of ["ar", "en"] as const) {
   test(`toolbar mode state and keyboard movement ${language} @cross-browser`, async ({ page }, info) => {

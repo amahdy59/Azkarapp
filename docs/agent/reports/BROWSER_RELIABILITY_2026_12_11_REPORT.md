@@ -86,3 +86,9 @@ Use the next successful Linux run to measure wall time and first-attempt reliabi
 The compact player now moves focus to its Open player button when it covers the centre of the focused Mushaf playback button. The handoff uses the existing dock measurement and preserves the current reading position. The phone browser test checks the actual pointer target before clicking. A separate keyboard regression starts recitation, checks focus and tooltip dismissal, and opens the player with Enter. The font comparison measures the same opening page after the reader's font-fit frames and retains its 95% requirement.
 
 The two component suites passed all 72 tests. The keyboard regression passed on Chromium, Firefox and mobile WebKit with retries disabled. The failure screenshot and per-attempt pointer interception logs are in the failed workflow's WebKit shard 4 evidence. Physical-device and screen-reader testing remains open.
+
+## Follow-up on Quality run 48705451378
+
+Chromium's immersive keyboard test reached a verse inside the spread before exhausting its original candidate count. The test now waits for the requested page and enabled Next button, and recalculates the number of candidates during real Tab traversal. It still requires the same toolbar controls and excludes the disabled Previous button.
+
+Mobile WebKit exhausted the overall timeout late in the Arabic desktop reader-options scenario. Settings and the subsequent study/focus flow now run as separate tests for every original scenario. Each starts with the same reader setup. The geometry, axe, pointer, keyboard, focus recovery, and page-preservation assertions remain in the suite.

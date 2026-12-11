@@ -44,6 +44,8 @@ test.describe("immersive mushaf mode", () => {
     await openReaderAt(page, "/#/azkar/friday-kahf/1");
     await expect(page.getByTestId("reader-screen")).toBeVisible();
     await expectMushafShowing(page);
+    await expect(currentPages(page).first()).toHaveAttribute("data-mushaf-page", "293");
+    await expect(page.getByTestId("mushaf-rail-next")).toBeEnabled();
 
     // Every control still clears the 44px target the bars had to.
     for (const control of [
@@ -64,8 +66,9 @@ test.describe("immersive mushaf mode", () => {
     // control is reachable in order.
     await page.getByTestId("mushaf-rail-back").focus();
     const reached: string[] = [];
-    const focusLimit = await page.locator("button:visible, a:visible, input:visible, [tabindex]:visible").count();
-    for (let index = 0; index <= focusLimit; index += 1) {
+    const focusable = page.locator("button:visible, a:visible, input:visible, [tabindex]:visible");
+    // The reading surface adds verse controls as the text/font renders.
+    for (let index = 0; index <= (await focusable.count()); index += 1) {
       reached.push(await page.evaluate(() => document.activeElement?.getAttribute("data-testid") ?? ""));
       if (reached.includes("mushaf-rail-next") && reached.includes("mushaf-settings-trigger")) break;
       await page.keyboard.press("Tab");
