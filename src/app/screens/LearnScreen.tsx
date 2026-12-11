@@ -1,6 +1,7 @@
-import { lazy, Suspense, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowNext, BookOpen, ChevronDown, Download, Info } from "../components/icons";
 import { Header } from "../components/LayoutShells";
+import { retryableScreen } from "../components/RetryableScreen";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { Button } from "../components/ui/button";
 import { LearningOfflineActions } from "../components/LearningOfflineActions";
@@ -24,11 +25,12 @@ import { learningEditionId, type LearningLanguage } from "../learning/types";
 import "./learn.css";
 import type { WorshipGuideId } from "../learning/worshipIdentity";
 
-declare const __LEARNING_REVIEW__: boolean;
-const showGuides = import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__);
-const WorshipGuideCards = showGuides
-  ? lazy(() => import("../components/WorshipGuideCards").then((module) => ({ default: module.WorshipGuideCards })))
-  : () => null;
+const WorshipGuideCards = retryableScreen(() =>
+  Promise.all([
+    import("../learning/worshipRuntimeData").then((module) => module.loadWorshipRuntimeData()),
+    import("../components/WorshipGuideCards"),
+  ]).then(([, module]) => ({ default: module.WorshipGuideCards })),
+);
 
 export function LearnScreen({
   language,
@@ -80,29 +82,27 @@ export function LearnScreen({
           elevateOnScroll={false}
           style={{ position: "static", paddingInline: 0 }}
         />
-        {showGuides && (
-          <nav className="learn-destinations" aria-label={learningT(language, "exploreLearn")}>
-            <Button
-              variant="outline"
-              data-destination="section"
-              onClick={() => {
-                booksHeading.current?.scrollIntoView({ block: "start" });
-                booksHeading.current?.focus({ preventScroll: true });
-              }}
-            >
-              <BookOpen className="learn-destination-icon" aria-hidden="true" />
-              {learningT(language, "books")}
-            </Button>
-            <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("wudu", "lessons")}>
-              <span>{worshipAvailabilityT(language, "wudu")}</span>
-              <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
-            </Button>
-            <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("prayer", "lessons")}>
-              <span>{worshipAvailabilityT(language, "prayer")}</span>
-              <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
-            </Button>
-          </nav>
-        )}
+        <nav className="learn-destinations" aria-label={learningT(language, "exploreLearn")}>
+          <Button
+            variant="outline"
+            data-destination="section"
+            onClick={() => {
+              booksHeading.current?.scrollIntoView({ block: "start" });
+              booksHeading.current?.focus({ preventScroll: true });
+            }}
+          >
+            <BookOpen className="learn-destination-icon" aria-hidden="true" />
+            {learningT(language, "books")}
+          </Button>
+          <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("wudu", "lessons")}>
+            <span>{worshipAvailabilityT(language, "wudu")}</span>
+            <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
+          </Button>
+          <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("prayer", "lessons")}>
+            <span>{worshipAvailabilityT(language, "prayer")}</span>
+            <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
+          </Button>
+        </nav>
         <section aria-labelledby="learn-books-title" className="space-y-4 py-4">
           <div>
             <h2 ref={booksHeading} tabIndex={-1} id="learn-books-title" className="text-title font-bold">
@@ -240,9 +240,7 @@ export function LearnScreen({
             {storageNotice ? learningT(language, "sessionOnly") : ""}
           </p>
         </section>
-        <Suspense fallback={null}>
-          <WorshipGuideCards language={language} onOpen={onOpenGuide} />
-        </Suspense>
+        <WorshipGuideCards language={language} onOpen={onOpenGuide} />
       </div>
     </ScreenContainer>
   );

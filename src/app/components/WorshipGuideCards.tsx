@@ -4,7 +4,7 @@ import { worshipT } from "../i18n/worship";
 import { curriculumT } from "../i18n/worshipCurriculum";
 import { curriculumLessons, findCurriculumLesson } from "../learning/worshipCurriculum";
 import { isCurriculumStage } from "../learning/worshipCurriculumIdentity";
-import { guideStateId, WORSHIP_GUIDES, worshipReviewAvailable, type WorshipGuideId } from "../learning/worship";
+import { guideStateId, WORSHIP_GUIDES, type WorshipGuideId } from "../learning/worshipIdentity";
 import { useLearningState } from "../hooks/useLearningLibrary";
 import type { AppLanguage } from "../types";
 import "./worship.css";
@@ -17,7 +17,6 @@ export function WorshipGuideCards({
   onOpen: (guide: WorshipGuideId, stage?: string) => void;
 }) {
   const state = useLearningState();
-  if (!worshipReviewAvailable()) return null;
   return (
     <section aria-labelledby="worship-guides-title" className="worship-hub">
       <div>

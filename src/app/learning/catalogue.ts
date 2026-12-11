@@ -57,7 +57,6 @@ export function allLearningEditions(language: AppLanguage): LearningResource[] {
     author: item.author,
     language: "en",
     status: item.id === "dalil-al-mutamir-full" ? undefined : "draft-for-review",
-    reviewOnly: item.id === "dalil-al-mutamir-full" ? undefined : true,
     pack: fullSourceAsset(item.id === "dalil-al-mutamir-full" ? umrahCurrentReaderPack : item.pack),
     previousPacks:
       item.id === "dalil-al-mutamir-full" && item.pack[0] !== umrahCurrentReaderPack[0]
@@ -87,13 +86,9 @@ export function allLearningEditions(language: AppLanguage): LearningResource[] {
 
 export function learningEditions(language: AppLanguage): LearningResource[] {
   const review = import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__);
-  // Owner accepts the full Arabic source and completed English adaptation for
-  // review after publication. Future unfinished English editions stay gated.
-  return allLearningEditions(language).filter(
-    (item) =>
-      (!item.reviewOnly || review) &&
-      (item.language === "ar" || !item.status || review || item.id === "dalil-al-mutamir"),
-  );
+  // Owner accepts the Arabic and complete English source/adapted editions for
+  // review after publication with truthful source notices. Future reviewOnly items stay gated.
+  return allLearningEditions(language).filter((item) => !item.reviewOnly || review);
 }
 
 export function isLearningResourceAvailable(resource: Pick<LearningResource, "id" | "language">) {

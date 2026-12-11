@@ -91,17 +91,18 @@ describe("second owner curriculum image batch", () => {
     }
   });
 
-  it("withholds this review-only batch from ordinary production while retaining public covers", async () => {
+  it("exposes owner-approved part-2 placements and public covers in ordinary production", async () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
     vi.resetModules();
     try {
       const production = await import("./readerArtwork");
-      for (const id of Object.keys(manifest.images)) expect(production.readerArtworks[id]).toBeUndefined();
-      expect(production.instructionArtworkIds("W-D", 1)).toEqual([]);
+      for (const id of Object.keys(manifest.images)) expect(production.readerArtworks[id]).toBeDefined();
+      for (const binding of ledger.bindings) {
+        expect(production.instructionArtworkIds(binding.lessonId, binding.instruction)).toEqual(binding.images);
+      }
       expect(production.instructionArtworkIds("W-D", 3)).toEqual([]);
-      expect(production.instructionArtworkIds("P-E", 0)).toEqual([]);
-      expect(production.instructionArtworkIds("P-G", 0)).toEqual([]);
+      expect(production.instructionArtworkIds("P-E", 0).length).toBeGreaterThan(0);
       expect(production.coverArtwork("al-mukhtar")).toBeDefined();
       expect(production.coverArtwork("al-wird-an-nabawi")).toBeDefined();
     } finally {

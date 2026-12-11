@@ -7,16 +7,12 @@ import type { LearningAsset } from "./types";
 import type { WorshipGuideId } from "./worshipIdentity";
 
 declare const __READER_ARTWORK_BASE__: string;
-declare const __LEARNING_REVIEW__: boolean;
-// Follow the curriculum's existing review boundary. Production can omit this
-// batch entirely while the withheld lessons remain unavailable there.
-const part2Available = import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__);
 export type ReaderArtwork = WorshipArtwork & Partial<Pick<LearningAsset, "mime">>;
 export const readerArtworks: Readonly<Record<string, ReaderArtwork>> = {
   ...worshipArtworks,
   ...manifest.images,
   ...additions.images,
-  ...(part2Available ? part2.images : {}),
+  ...part2.images,
 };
 export const readerArtworkBase =
   typeof __READER_ARTWORK_BASE__ === "string" ? __READER_ARTWORK_BASE__ : "/__learning-assets__/";
@@ -31,10 +27,8 @@ export function stageArtworkIds(guide: WorshipGuideId, stage: string): readonly 
 }
 
 export const instructionArtworkIds = (lessonId: string, instruction: number): readonly string[] =>
-  (part2Available
-    ? (coverage.lessons as Record<string, Record<number, string[]>>)[lessonId]?.[instruction]
-    : undefined) ??
-  (part2Available ? (part2.lessons as Record<string, Record<number, string[]>>)[lessonId]?.[instruction] : undefined) ??
+  (coverage.lessons as Record<string, Record<number, string[]>>)[lessonId]?.[instruction] ??
+  (part2.lessons as Record<string, Record<number, string[]>>)[lessonId]?.[instruction] ??
   (additions.lessons as Record<string, Record<number, string[]>>)[lessonId]?.[instruction] ??
   (manifest.lessons as Record<string, string[][]>)[lessonId]?.[instruction] ??
   [];

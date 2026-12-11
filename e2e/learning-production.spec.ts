@@ -37,19 +37,18 @@ test.beforeAll(async ({ browserName }, testInfo) => {
 });
 test.afterAll(() => server?.kill("SIGTERM"));
 
-test("ordinary production withholds unreviewed worship guides and preserves local continuation", async ({ page }) => {
+test("ordinary production exposes worship guides and courses and preserves local continuation", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem(
       "azkar.learning.v1",
       JSON.stringify({ "guide-wudu": { bookmarks: [], position: { unitId: "w06", offset: 0 } } }),
     ),
   );
+  await page.goto(`${origin}/#/learn`);
+  await expect(page.getByRole("heading", { name: "Learn through practice", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Books", exact: true }).getByRole("article")).toHaveCount(4);
   await page.goto(`${origin}/#/learn/guides/wudu/w06`);
-  await expect(
-    page.getByRole("heading", { name: "This guide is awaiting review and is not available in this release." }),
-  ).toBeVisible();
-  const back = page.getByRole("main").getByRole("button", { name: "Learn", exact: true });
-  await expect(back).toBeVisible();
+  await expect(page.getByRole("region", { name: "Ablution" })).toBeVisible();
   await page.setViewportSize({ width: 320, height: 900 });
   await page.locator("html").evaluate((element) => (element.style.fontSize = "200%"));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -58,12 +57,10 @@ test("ordinary production withholds unreviewed worship guides and preserves loca
       () => JSON.parse(localStorage.getItem("azkar.learning.v1") || "{}")["guide-wudu"].position.unitId,
     ),
   ).toBe("w06");
-  await expect(page.getByTestId("worship-artwork")).toHaveCount(0);
-  await back.focus();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/learn$/);
-  await expect(page.locator(".learn-destinations")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Explore the guide · Ablution" })).toHaveCount(0);
+  await page.goto(`${origin}/#/learn`);
+  await expect(page.getByRole("heading", { name: "Learn through practice", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Ablution/ }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /Prayer/ }).first()).toBeVisible();
 });
 test.beforeEach(async ({ page }) => {
   await page.route(/\/__browser-test-api(?:\/|\?|$)/, (route) => route.abort());
@@ -98,7 +95,7 @@ test("ordinary production opens the full Arabic source without changing abridgem
   expect(saved["dalil-al-mutamir-full"].bookmarks).toEqual(["p-103"]);
   expect(saved["dalil-al-mutamir-full"].position.unitId).toBe("p-103");
   await page.goto(origin + "/#/learn");
-  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("region", { name: "Books", exact: true }).getByRole("article")).toHaveCount(4);
   await expect(page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true })).toBeVisible();
 });
 
@@ -113,13 +110,14 @@ test("ordinary production exposes four Arabic editions and the distinct English 
     ),
   );
   await page.goto(`${origin}/#/learn`);
-  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("region", { name: "Books", exact: true }).getByRole("article")).toHaveCount(4);
   let editionSummaryCount = 0;
   let pendingSummaryCount = 0;
   for (const trigger of await page.getByRole("button", { name: /^Book details:/ }).all()) {
     await trigger.click();
     const modal = page.getByRole("dialog");
     await expect(modal.getByRole("button", { name: /^Download PDF \(/ })).toBeVisible();
+    await expect(modal.getByRole("radio", { name: "English", exact: true })).toHaveCount(1);
     const detailsBox = modal.locator(".learn-book-edition");
     if (await detailsBox.locator("summary").count()) {
       await detailsBox.locator("summary").click();
@@ -149,7 +147,7 @@ test("ordinary production exposes four Arabic editions and the distinct English 
     .locator("summary")
     .filter({ hasText: /^Books$/ })
     .click();
-  await expect(page.getByTestId("learning-downloads").getByRole("region")).toHaveCount(6);
+  await expect(page.getByTestId("learning-downloads").getByRole("region")).toHaveCount(8);
   await expect(page.getByRole("heading", { name: "The Umrah Guide", exact: true })).toBeVisible();
 });
 
@@ -215,7 +213,9 @@ test("full English Umrah direct links and reloads retain their edition in ordina
   await expect(page).toHaveURL(/\/dalil-al-mutamir-full\/p-35\?lang=en$/);
 });
 
-test("an unsupported English route recovers safely without touching valid saved editions", async ({ page }) => {
+test("ordinary production opens source-English editions and recovers unsupported language parameters", async ({
+  page,
+}) => {
   const records = {
     "al-mukhtar": { position: { unitId: "p-6", offset: 0.3 }, bookmarks: ["p-6"] },
     "dalil-al-mutamir:en": { position: { unitId: "p-9", offset: 0.5 }, bookmarks: ["p-9"] },
@@ -225,11 +225,16 @@ test("an unsupported English route recovers safely without touching valid saved 
   page.on("request", (request) => {
     if (request.url().includes("/__learning-assets__/")) requests.push(request.url());
   });
-  await page.goto(origin + "/#/learn/al-mukhtar/p-9?lang=en");
+  await page.goto(origin + "/#/learn/al-mukhtar/p-9?lang=fr");
   await expect(page.getByRole("heading", { name: "Azkar", exact: true })).toBeVisible();
   await expect(page.getByTestId("learning-content")).toHaveCount(0);
   expect(requests).toEqual([]);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.learning.v1")!))).toEqual(records);
+
+  await page.goto(origin + "/#/learn/al-mukhtar/p-8?lang=en");
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
+  await page.goto(origin + "/#/learn/al-wird-an-nabawi/p-8?lang=en");
+  await expect(page.getByTestId("learning-content")).toHaveAttribute("lang", "en");
 });
 
 test("a previously saved Arabic edition remains offline-capable and removable without losing records", async ({

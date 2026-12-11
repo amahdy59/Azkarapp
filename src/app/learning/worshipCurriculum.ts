@@ -1,18 +1,30 @@
-import data from "./worshipCurriculum.runtime.json";
-import presentation from "./worshipPresentation.json";
+import type data from "./worshipCurriculum.runtime.json";
+import { getWorshipRuntimeData } from "./worshipRuntimeData";
 import { worshipClip } from "./worship";
 import type { AppLanguage } from "../types";
 import type { WorshipGuideId } from "./worshipIdentity";
 import { lessonStageId, type WorshipLessonId } from "./worshipCurriculumIdentity";
 
-export const curriculum = data;
+export const curriculum: typeof data = new Proxy({} as typeof data, {
+  get(_target, property) {
+    return Reflect.get(getWorshipRuntimeData().curriculum, property);
+  },
+  ownKeys() {
+    return Reflect.ownKeys(getWorshipRuntimeData().curriculum);
+  },
+  getOwnPropertyDescriptor(_target, property) {
+    return Reflect.getOwnPropertyDescriptor(getWorshipRuntimeData().curriculum, property);
+  },
+});
 export type WorshipLesson = (typeof data.lessons)[number];
 export type WorshipRecitation = (typeof data.cards)[number];
-export const curriculumLessons = (guide: WorshipGuideId) => data.lessons.filter((l) => l.guide === guide);
+export const curriculumLessons = (guide: WorshipGuideId) =>
+  getWorshipRuntimeData().curriculum.lessons.filter((l) => l.guide === guide);
 export const findCurriculumLesson = (guide: WorshipGuideId, stage: string) =>
   curriculumLessons(guide).find((l) => lessonStageId(l.id as WorshipLessonId) === stage);
-export const curriculumCard = (id: string) => data.cards.find((c) => c.id === id);
+export const curriculumCard = (id: string) => getWorshipRuntimeData().curriculum.cards.find((c) => c.id === id);
 export function instructionText(lesson: WorshipLesson, index: number, language: AppLanguage) {
+  const { presentation } = getWorshipRuntimeData();
   const original = lesson.steps[index]!.text[language];
   const clarification = presentation.clarifications.find((e) => e.lessonId === lesson.id && e.instruction === index);
   if (clarification?.before[language] === original) return clarification.after[language];
@@ -184,9 +196,10 @@ export function curriculumSourceGroups(lesson: WorshipLesson, step: number, lang
   const cards = recitationsForInstruction(lesson, step);
   const current = new Set(lesson.steps[step]!.sources.concat(cards.flatMap((card) => card.sourceIds)));
   const all = new Set(lesson.steps.flatMap((instruction) => instruction.sources).concat([...current]));
+  const { sources } = getWorshipRuntimeData().curriculum;
   return groupCurriculumSources(
-    data.sources.filter((source) => current.has(source.id)),
-    data.sources.filter((source) => all.has(source.id) && !current.has(source.id)),
+    sources.filter((source) => current.has(source.id)),
+    sources.filter((source) => all.has(source.id) && !current.has(source.id)),
     language,
   );
 }

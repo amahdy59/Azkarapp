@@ -20,8 +20,6 @@ import type { CategoryId, PrayerName, RoutineMode, View } from "./types";
 import type { LearningResourceId } from "./learning/types";
 import { isWorshipGuide, isWorshipStage, type WorshipGuideId } from "./learning/worshipIdentity";
 
-declare const __LEARNING_REVIEW__: boolean;
-
 export type LibraryRouteSection = "collections" | "saved";
 export type ProgressRoutePeriod = "day" | "week" | "month" | "year" | "last30";
 export type SettingsRoutePanel =
@@ -179,14 +177,6 @@ export function parseHash(hash: string): RouteState | null {
     if (segments.length > 3 || (segments[2] && !/^p-[1-9]\d{0,3}$/.test(segments[2]))) return null;
     const contentLanguage = contextParams.get("lang");
     if (contentLanguage && contentLanguage !== "ar" && contentLanguage !== "en") return null;
-    const sourceReview = import.meta.env.DEV || (typeof __LEARNING_REVIEW__ !== "undefined" && __LEARNING_REVIEW__);
-    if (
-      contentLanguage === "en" &&
-      resourceId !== "dalil-al-mutamir" &&
-      resourceId !== "dalil-al-mutamir-full" &&
-      !sourceReview
-    )
-      return null;
     return {
       view: "learning_reader",
       learningResourceId: resourceId,

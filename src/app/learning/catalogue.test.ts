@@ -44,16 +44,16 @@ describe("language-specific Learn editions", () => {
       "al-wird-an-nabawi:en",
       "dalil-al-mutamir-full:en",
     ]);
-    expect(english.slice(1, 3).every((resource) => resource.reviewOnly && resource.status === "draft-for-review")).toBe(
-      true,
-    );
+    expect(
+      english.slice(1, 3).every((resource) => !resource.reviewOnly && resource.status === "draft-for-review"),
+    ).toBe(true);
     expect(english.at(-1)?.reviewOnly).toBeUndefined();
     expect(english.find((resource) => resource.id === "dalil-al-mutamir-full")?.images).toEqual(arabic[1]?.images);
   });
   it("publishes owner-authorized editions with honest review status and separate identities", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);
-    expect(learningCatalogue("en", "en")).toHaveLength(2);
+    expect(learningCatalogue("en", "en")).toHaveLength(4);
     const production = learningEditions("en");
     expect(production.map((item) => [item.id, item.language])).toEqual([
       ["al-mukhtar", "ar"],
@@ -61,16 +61,24 @@ describe("language-specific Learn editions", () => {
       ["dalil-al-mutamir", "ar"],
       ["al-wird-an-nabawi", "ar"],
       ["dalil-al-mutamir", "en"],
+      ["al-mukhtar", "en"],
+      ["al-wird-an-nabawi", "en"],
       ["dalil-al-mutamir-full", "en"],
     ]);
     expect(allLearningEditions("en")).toHaveLength(8);
     expect(resolveLearningResource("en", "dalil-al-mutamir-full", "ar")).toEqual(production[1]);
     expect(resolveLearningResource("en", "al-mukhtar", "ar")).toEqual(production[0]);
+    expect(resolveLearningResource("en", "al-mukhtar", "en")).toEqual(production[5]);
     expect(resolveLearningResource("en", "al-wird-an-nabawi", "ar")).toEqual(production[3]);
+    expect(resolveLearningResource("en", "al-wird-an-nabawi", "en")).toEqual(production[6]);
     expect(resolveLearningResource("en", "dalil-al-mutamir", "en")).toEqual(production[4]);
     expect(resolveLearningResource("en", "dalil-al-mutamir", "ar", [])).toBeUndefined();
     expect(learningEditionNotice("en", production[2]!, true)).toContain("not the complete original");
     expect(learningEditionNotice("en", production[0]!, true)).toContain("Source verification is pending");
+    expect(learningEditionNotice("en", production[5]!, true)).toContain("original-source translation");
+    expect(learningEditionNotice("en", production[5]!, true)).toContain(
+      "Independent language/religious review is pending",
+    );
     vi.stubGlobal("__LEARNING_REVIEW__", true);
     expect(learningCatalogue("en", "en")).toHaveLength(4);
     expect(resolveLearningResource("en", "dalil-al-mutamir-full", "ar")).toMatchObject({ id: "dalil-al-mutamir-full" });

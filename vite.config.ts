@@ -16,6 +16,7 @@ import { compactUmrahReferences } from "./scripts/compact-umrah-references";
 import { compactRecordingMetadata } from "./scripts/compact-recording-metadata";
 import { packShareArtworkPlugin } from "./scripts/pack-share-artwork";
 import { packMasbahaArtworkPlugin } from "./scripts/pack-masbaha-artwork";
+import { packWorshipRuntimePlugin } from "./scripts/pack-worship-runtime";
 
 /**
  * The release this build is, stamped in at build time.
@@ -333,6 +334,7 @@ export default defineConfig(({ mode, command }) => {
       compactRecordingMetadata(),
       packShareArtworkPlugin(),
       packMasbahaArtworkPlugin(),
+      packWorshipRuntimePlugin(),
       compactBuildManifest(),
       contentSecurityPolicy(audioBaseUrl, cloudflareApiUrl, liveUpdateManifestUrl),
       VitePWA({
@@ -392,6 +394,7 @@ export default defineConfig(({ mode, command }) => {
             "**/home-reminder-readings-*.bin",
             "audio/reminders/prayer_{now,soon}_{ar,en}.mp3",
             "**/editorialData.runtime-*.bin",
+            "**/worshipData.runtime-*.bin",
             "assets/cards/routine-{morning,evening}-*.webp",
             "assets/cards/routine-before_sleep-*.jpg",
             "data/mushaf/{42,49,75,76,207,603,604}.json",
