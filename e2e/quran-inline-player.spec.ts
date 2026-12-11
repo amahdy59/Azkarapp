@@ -61,92 +61,98 @@ for (const scenario of [
       expect(row).toEqual({ oneRow: true, aligned: true });
     }
     await page.screenshot({ path: info.outputPath("normal-reading.png") });
-    await zoom.click();
     const enlarged = page.getByTestId("quran-enlarged-reading");
-    await expect(enlarged.getByTestId("quran-enlarged-text")).toHaveAttribute("data-layout-ready", "true");
-    await expect(enlarged).toBeFocused();
-    await expect(paper.locator('[aria-hidden="true"][inert]')).toHaveCount(1);
-    expect(
-      await enlarged.getByTestId("quran-enlarged-text").evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
-    ).toBeGreaterThan(normalFont * 1.4);
-    await page.screenshot({ path: info.outputPath("inline-enlargement.png") });
-    await expect(enlarged.locator(".quran-portion-navigation")).toHaveCount(0);
-    const initialWords = await enlarged.getByTestId("quran-enlarged-text").textContent();
-    await page.keyboard.press("PageDown");
-    await expect.poll(() => enlarged.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
-    await expect(enlarged.getByTestId("quran-enlarged-text")).toHaveText(initialWords!);
-    await expect(page).toHaveURL(/quran\/42$/);
-    await page.keyboard.press("Escape");
-    await expect(enlarged).toHaveCount(0);
-    await expect(zoom).toBeFocused();
-    expect(await paper.locator("[data-mushaf-line-content]").allTextContents()).toEqual(original);
-    await page.getByTestId("mushaf-difficult-words-switch").click();
-    const word = paper.locator('[role="button"][aria-pressed]').first();
-    await expect(word).toBeVisible();
-    await word.click();
-    const gloss = page.getByTestId("quran-word-popover");
-    await expect(gloss).toBeVisible();
-    const geometry = await gloss.evaluate((node) => {
-      const box = node.getBoundingClientRect();
-      const css = getComputedStyle(node);
-      const close = node.querySelector(".quran-word-popover-close")!.getBoundingClientRect();
-      const hit = document.elementFromPoint(close.x + close.width / 2, close.y + close.height / 2);
-      return {
-        inside: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
-        opaque: /^(?:rgb|color)\([^/]+\)$/.test(css.backgroundColor) && Number(css.opacity) === 1,
-        noOverflow: node.scrollWidth <= node.clientWidth + 1,
-        height: box.height,
-        closeHit: node.querySelector(".quran-word-popover-close")!.contains(hit),
-        target: close.width >= 44 && close.height >= 44,
-      };
+    await test.step("Check enlargement, scrolling and keyboard focus recovery", async () => {
+      await zoom.click();
+      await expect(enlarged.getByTestId("quran-enlarged-text")).toHaveAttribute("data-layout-ready", "true");
+      await expect(enlarged).toBeFocused();
+      await expect(paper.locator('[aria-hidden="true"][inert]')).toHaveCount(1);
+      expect(
+        await enlarged
+          .getByTestId("quran-enlarged-text")
+          .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
+      ).toBeGreaterThan(normalFont * 1.4);
+      await page.screenshot({ path: info.outputPath("inline-enlargement.png") });
+      await expect(enlarged.locator(".quran-portion-navigation")).toHaveCount(0);
+      const initialWords = await enlarged.getByTestId("quran-enlarged-text").textContent();
+      await page.keyboard.press("PageDown");
+      await expect.poll(() => enlarged.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+      await expect(enlarged.getByTestId("quran-enlarged-text")).toHaveText(initialWords!);
+      await expect(page).toHaveURL(/quran\/42$/);
+      await page.keyboard.press("Escape");
+      await expect(enlarged).toHaveCount(0);
+      await expect(zoom).toBeFocused();
+      expect(await paper.locator("[data-mushaf-line-content]").allTextContents()).toEqual(original);
     });
-    expect(geometry).toMatchObject({ inside: true, opaque: true, noOverflow: true, closeHit: true, target: true });
-    if (scenario.scale === 1) expect(geometry.height).toBeLessThanOrEqual(160);
-    expect((await new AxeBuilder({ page }).include('[data-testid="quran-word-popover"]').analyze()).violations).toEqual(
-      [],
-    );
-    await page.screenshot({ path: info.outputPath("compact-meaning.png") });
-    await gloss.getByRole("button", { name: t(scenario.language, "reader.closeWordMeaning") }).click();
-    await expect(word).toBeFocused();
-    await page.locator("html").evaluate((node, scale) => {
-      node.style.fontSize = `${scale * 100}%`;
-    }, scenario.scale);
-    await word.click();
-    await expect(gloss).toBeVisible();
-    expect(
-      await gloss.evaluate((node) => {
+    await test.step("Check meaning surface geometry, accessibility and enlarged text", async () => {
+      await page.getByTestId("mushaf-difficult-words-switch").click();
+      const word = paper.locator('[role="button"][aria-pressed]').first();
+      await expect(word).toBeVisible();
+      await word.click();
+      const gloss = page.getByTestId("quran-word-popover");
+      await expect(gloss).toBeVisible();
+      const geometry = await gloss.evaluate((node) => {
         const box = node.getBoundingClientRect();
-        return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
-      }),
-    ).toBe(true);
-    if (scenario.scale > 1) {
-      const rowClear = await page.locator(".mushaf-control-band--bottom").evaluate((node) => {
-        const buttons = [...node.querySelectorAll("button")]
-          .map((button) => button.getBoundingClientRect())
-          .sort((a, b) => a.left - b.left);
+        const css = getComputedStyle(node);
+        const close = node.querySelector(".quran-word-popover-close")!.getBoundingClientRect();
+        const hit = document.elementFromPoint(close.x + close.width / 2, close.y + close.height / 2);
         return {
-          clear: buttons.every((box, index) => index === 0 || buttons[index - 1]!.right <= box.left + 1),
-          boxes: buttons.map((box) => ({ left: box.left, right: box.right, width: box.width })),
+          inside: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
+          opaque: /^(?:rgb|color)\([^/]+\)$/.test(css.backgroundColor) && Number(css.opacity) === 1,
+          noOverflow: node.scrollWidth <= node.clientWidth + 1,
+          height: box.height,
+          closeHit: node.querySelector(".quran-word-popover-close")!.contains(hit),
+          target: close.width >= 44 && close.height >= 44,
         };
       });
-      expect(rowClear.clear, JSON.stringify(rowClear.boxes)).toBe(true);
-      await expect
-        .poll(() =>
-          gloss.evaluate((node) => {
-            const close = node.querySelector(".quran-word-popover-close")!;
-            const box = close.getBoundingClientRect();
-            return (
-              node.scrollWidth <= node.clientWidth + 1 &&
-              close.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
-            );
-          }),
-        )
-        .toBe(true);
-      await page.screenshot({ path: info.outputPath("compact-meaning-scaled.png") });
-    }
-    await page.keyboard.press("Escape");
-    await expect(gloss).toHaveCount(0);
-    await expect(page).toHaveURL(/quran\/42$/);
+      expect(geometry).toMatchObject({ inside: true, opaque: true, noOverflow: true, closeHit: true, target: true });
+      if (scenario.scale === 1) expect(geometry.height).toBeLessThanOrEqual(160);
+      expect(
+        (await new AxeBuilder({ page }).include('[data-testid="quran-word-popover"]').analyze()).violations,
+      ).toEqual([]);
+      await page.screenshot({ path: info.outputPath("compact-meaning.png") });
+      await gloss.getByRole("button", { name: t(scenario.language, "reader.closeWordMeaning") }).click();
+      await expect(word).toBeFocused();
+      await page.locator("html").evaluate((node, scale) => {
+        node.style.fontSize = `${scale * 100}%`;
+      }, scenario.scale);
+      await word.click();
+      await expect(gloss).toBeVisible();
+      expect(
+        await gloss.evaluate((node) => {
+          const box = node.getBoundingClientRect();
+          return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+        }),
+      ).toBe(true);
+      if (scenario.scale > 1) {
+        const rowClear = await page.locator(".mushaf-control-band--bottom").evaluate((node) => {
+          const buttons = [...node.querySelectorAll("button")]
+            .map((button) => button.getBoundingClientRect())
+            .sort((a, b) => a.left - b.left);
+          return {
+            clear: buttons.every((box, index) => index === 0 || buttons[index - 1]!.right <= box.left + 1),
+            boxes: buttons.map((box) => ({ left: box.left, right: box.right, width: box.width })),
+          };
+        });
+        expect(rowClear.clear, JSON.stringify(rowClear.boxes)).toBe(true);
+        await expect
+          .poll(() =>
+            gloss.evaluate((node) => {
+              const close = node.querySelector(".quran-word-popover-close")!;
+              const box = close.getBoundingClientRect();
+              return (
+                node.scrollWidth <= node.clientWidth + 1 &&
+                close.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+              );
+            }),
+          )
+          .toBe(true);
+        await page.screenshot({ path: info.outputPath("compact-meaning-scaled.png") });
+      }
+      await page.keyboard.press("Escape");
+      await expect(gloss).toHaveCount(0);
+      await expect(page).toHaveURL(/quran\/42$/);
+    });
   });
 }
 

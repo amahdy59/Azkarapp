@@ -4,6 +4,8 @@ The active production target is Cloudflare Pages at `wa-zaker.com`. Quality veri
 
 ## Linux browser runners
 
+Player browser tests give dock geometry/accessibility, options keyboard recovery and transport/expansion their own fresh pages and test timeouts. Playback containment is parameterized by recording and language. Named Playwright steps identify loading, interaction, geometry, accessibility scans and evidence capture in traces. Compare first-attempt durations within the same OS and engine when investigating slowness. Windows WebKit measurements and Linux CI measurements describe different execution environments. The full inventory check includes every split case, and scheduling measurements can be refreshed from the next successful complete CI run using the command below.
+
 Quality browser preparation and execution and both GitHub Pages smoke jobs use Ubuntu 24.04. This keeps the browser fixture and its consumers on the same Ubuntu release and gives Playwright a fixed Linux package set.
 
 ## Browser fixture upload and retrieval
