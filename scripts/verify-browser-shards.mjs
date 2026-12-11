@@ -88,12 +88,30 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       await collectList(cli, ["test", "--list", "--reporter=json"], fullFilename, "0");
       const baseline = JSON.parse(await readFile("scripts/browser-timing-baseline.json", "utf8"));
       const priority = pullRequestFilters(pullRequestDiff(process.env.BROWSER_PR_BASE));
-      const schedule = scheduleBrowserTests(
+      const partitions = scheduleBrowserTests(
         JSON.parse(await readFile(fullFilename, "utf8")),
         baseline,
         undefined,
         priority,
       );
+      const feedback = partitions.find((partition) => partition.name === "pr-feedback");
+      const schedule = feedback ? [feedback] : partitions;
+      if (feedback) {
+        // Enumerate the PR contract independently of the scheduled file list.
+        // Other events and broad PR diffs keep the complete five-project inventory.
+        await collectList(
+          cli,
+          [
+            "test",
+            "--list",
+            "--reporter=json",
+            "--project=desktop-chromium",
+            ...priority.map((pattern) => pattern.source),
+          ],
+          fullFilename,
+          "PR core and affected tests",
+        );
+      }
       await Promise.all(
         schedule.map((entry) => writeFile(`output/browser-schedule/${entry.name}.txt`, entry.files.join("\n") + "\n")),
       );
