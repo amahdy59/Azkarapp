@@ -265,8 +265,11 @@ seeded manifest both appear without further change.
 
 ### 3.2 Remove committed scratch files
 
-- [ ] Delete `hadith_dump.txt` (96 KB), `hadith_no_an.txt` (52 KB), and `scripts/dump_missing.ts`,
-      or move them under `docs/audits/` if they are evidence worth keeping. Nothing references them.
+- [x] Removed the diagnostic exports `hadith_dump.txt` and `hadith_no_an.txt` and the one-off
+      `scripts/dump_missing.ts` helper.
+
+Verify Python cache handling with `git check-ignore docs/external-sources/__pycache__/example.pyc scripts/example.pyc`.
+Both paths should be listed. Run `python scripts/test-finalize-book-pdf.py` to exercise the tracked finalizer source.
 
 ---
 
