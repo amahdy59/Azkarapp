@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdirSync } from "node:fs";
 
 for (const language of ["ar", "en"]) {
   test(`@cross-browser curated ${language} latecomer flow uses distinct images without completion filler`, async ({
@@ -52,9 +51,8 @@ for (const language of ["ar", "en"]) {
       );
       if (info.project.name === "desktop-chromium" && step > 0) {
         await page.locator(".curriculum-instruction").scrollIntoViewIfNeeded();
-        mkdirSync("docs/agent/evidence/worship-image-curation-2026-12-03", { recursive: true });
         await page.screenshot({
-          path: `docs/agent/evidence/worship-image-curation-2026-12-03/latecomer-${step}-${language}.png`,
+          path: info.outputPath(`latecomer-${step}-${language}.png`),
         });
       }
       if (step < 3) {

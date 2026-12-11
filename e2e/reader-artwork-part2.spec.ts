@@ -1,9 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { startOutageOrigin } from "./helpers/outage-origin";
 
-const evidence = "docs/agent/evidence/worship-part2-images-2026-12-03";
 const manifest = JSON.parse(
   readFileSync("src/app/learning/readerArtworkPart2.json", "utf8"),
 ) as typeof import("../src/app/learning/readerArtworkPart2.json");
@@ -86,8 +85,7 @@ for (const config of [
             ["ghusl-hair-roots", "barrier-removal", "ring-water", "assisted-washing"].includes(id)
           ) {
             await image.scrollIntoViewIfNeeded();
-            mkdirSync(evidence, { recursive: true });
-            await page.screenshot({ path: `${evidence}/${id}-${config.language}-${config.width}.png` });
+            await page.screenshot({ path: info.outputPath(`${id}-${config.language}-${config.width}.png`) });
           }
         }
         expect(await page.locator(".curriculum-screen").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(

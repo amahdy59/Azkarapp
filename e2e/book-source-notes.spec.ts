@@ -128,8 +128,7 @@ for (const variant of [
     expect(box!.width).toBeGreaterThanOrEqual(43.9);
     expect(await source.locator("bdi").evaluate((element) => element.getClientRects().length)).toBe(1);
     expect((await new AxeBuilder({ page }).include(".learn-source-notes").analyze()).violations).toEqual([]);
-    await fs.promises.mkdir("docs/agent/evidence/book-source-notes-2026-11-29", { recursive: true });
-    const capture = `docs/agent/evidence/book-source-notes-2026-11-29/${testInfo.project.name}-${variant.width}-${variant.language}.png`;
+    const capture = testInfo.outputPath(`${testInfo.project.name}-${variant.width}-${variant.language}.png`);
     await page.screenshot({ path: capture, fullPage: true });
     await page.keyboard.press("Escape");
     await expect(opener).toBeFocused();

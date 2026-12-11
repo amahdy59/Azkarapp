@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 const placements = JSON.parse(readFileSync("src/app/learning/readerArtworkCoverage.json", "utf8")).lessons as Record<
   string,
   Record<string, string[]>
@@ -78,9 +78,8 @@ for (const language of ["ar", "en"]) {
           ).toBe(true);
           if (info.project.name === "desktop-chromium" && ["P-E", "S-D", "W-D", "A-01"].includes(id)) {
             await page.getByTestId("worship-artwork").scrollIntoViewIfNeeded();
-            mkdirSync("docs/agent/evidence/worship-image-coverage-2026-12-03", { recursive: true });
             await page.screenshot({
-              path: `docs/agent/evidence/worship-image-coverage-2026-12-03/${id}-${step}-${language}.png`,
+              path: info.outputPath(`${id}-${step}-${language}.png`),
             });
           }
         }
