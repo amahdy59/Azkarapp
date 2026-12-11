@@ -32,6 +32,12 @@ The affected-test script supplies conservative PR filters. The scheduler moves q
 
 The first candidate passed the complete local non-browser gate in 380.6 seconds, core smoke (28/28) and Pages build. The generated 44-case feedback list also ran successfully in 2.1 minutes locally with retries disabled. Two additional WebKit cases passed with retries disabled, covering Arabic focus-mode exit and keyboard access to the compact recitation player.
 
+## Main WebKit follow-up
+
+[WebKit shard 2](https://github.com/amahdy59/Azkarapp/actions/runs/48839437800/job/150176850408) reached the tests successfully. On all three attempts the options dialog remained open after Escape during the tablet-to-desktop resize. The spec now waits for the desktop contextual surface and its focus scope before pressing Escape, then requires dismissal and focus on the desktop trigger. A separate compact-header retry had captured the generic Tafsir label before metadata arrived. Its accessible-name comparison now re-reads the visible label on each observation and requires a nonempty exact match.
+
+Both cases passed three consecutive mobile WebKit repetitions with retries disabled (6/6). The change affects test synchronization only.
+
 ## Baseline, limitations and next measurement
 
 The 20 completed main runs at audit time contained five successes, eleven failures and four cancellations. For [48803405175](https://github.com/amahdy59/Azkarapp/actions/runs/48803405175), elapsed time was 3,016 seconds and summed runner time was 29,929 seconds. The [rerun](https://github.com/amahdy59/Azkarapp/actions/runs/48780407789) took 5,209 seconds elapsed and 56,144 runner seconds including both attempts. The first failed step completed at 1,981 seconds. Test-level retry time is separately available in the existing Playwright summaries.

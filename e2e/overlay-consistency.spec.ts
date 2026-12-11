@@ -162,8 +162,12 @@ test("an open reader tool adapts through phone, tablet and desktop without losin
   await expect(options).not.toHaveAttribute("data-toolbar-panel");
   await page.screenshot({ path: info.outputPath("tablet-options.png") });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.keyboard.press("Escape");
   const rail = page.getByTestId("mushaf-settings-trigger");
+  await expect(rail).toBeVisible();
+  await expect(options).toHaveAttribute("data-overlay-surface", "contextual");
+  await expect.poll(() => options.evaluate((node) => node.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(options).toBeHidden();
   await expect(rail).toBeFocused();
   await rail.click();
   await page.setViewportSize({ width: 390, height: 844 });

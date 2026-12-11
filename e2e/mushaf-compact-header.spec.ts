@@ -66,9 +66,14 @@ for (const scenario of [
       expect(options.width).toBeGreaterThanOrEqual(44);
       expect(await header.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
       const label = header.locator(".mushaf-study-resource-label");
-      await expect(header.getByTestId("mushaf-study-resource")).toHaveAccessibleName(
-        `${studyText(scenario.language, "resource")} — ${await label.innerText()}`,
-      );
+      await expect(async () => {
+        const resource = await label.innerText();
+        expect(resource.trim()).not.toBe("");
+        await expect(header.getByTestId("mushaf-study-resource")).toHaveAccessibleName(
+          `${studyText(scenario.language, "resource")} — ${resource}`,
+          { timeout: 500 },
+        );
+      }).toPass({ timeout: 15_000 });
       if ("enlarged" in scenario) await expect(label).toHaveCSS("text-overflow", "ellipsis");
       else expect(await label.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
       await page.screenshot({ path: info.outputPath(`header-${mode}-${scenario.width}.png`) });
