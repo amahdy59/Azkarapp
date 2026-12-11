@@ -27,7 +27,7 @@ test("collection glossary retains complete text and paired QR destinations @cros
   await page.getByRole("option", { name: t("ar", "shareStudio.portrait"), exact: true }).click();
   await sharingStep(modal, "share");
   await expect(modal.getByRole("button", { name: t("ar", "shareStudio.save"), exact: true })).toBeEnabled();
-  const directory = path.resolve("docs/agent/evidence/sharing-table-2026-12-06/verified", info.project.name);
+  const directory = info.outputPath("captures");
   await mkdir(directory, { recursive: true });
   const image = modal.getByTestId("sharing-preview").getByRole("img");
   const next = modal.getByRole("button", { name: "البطاقة التالية", exact: true });

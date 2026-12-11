@@ -92,11 +92,7 @@ for (const language of ["ar", "en"] as const) {
         canvas.getContext("2d")!.drawImage(img, 0, 0);
         return canvas.toDataURL("image/png").split(",")[1]!;
       });
-      const directory = path.resolve(
-        "docs/agent/evidence/sharing-layout-2026-12-05",
-        process.env.SHARE_CAPTURE_STAGE ?? "after",
-        info.project.name,
-      );
+      const directory = info.outputPath(process.env.SHARE_CAPTURE_STAGE ?? "after");
       await mkdir(directory, { recursive: true });
       await writeFile(path.join(directory, `${appearance}-${language}.png`), Buffer.from(pixels, "base64"));
       await page.screenshot({ path: path.join(directory, `${appearance}-${language}-studio.png`) });

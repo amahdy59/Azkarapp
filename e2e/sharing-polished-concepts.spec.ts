@@ -68,7 +68,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(evidence.getByTestId("daily-evidence-source")).toHaveAttribute("href", /quran.com\/30\/17/u);
     await evidence.getByTestId("daily-evidence-share").click();
     const modal = page.getByTestId("collection-share-modal");
-    const directory = path.resolve("docs/agent/evidence/sharing-polished-2026-12-06", info.project.name);
+    const directory = info.outputPath("captures");
     await mkdir(directory, { recursive: true });
     await sharingStep(modal, "design");
     await modal.getByRole("combobox", { name: t(language, "shareStudio.format"), exact: true }).click();

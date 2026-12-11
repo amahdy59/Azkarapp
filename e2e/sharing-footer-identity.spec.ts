@@ -62,7 +62,7 @@ for (const language of ["ar", "en"] as const) {
     await page.getByRole("button", { name: t(language, "reader.shareAyahImageLabel"), exact: true }).click();
     const studio = page.getByTestId("ayah-share-studio");
     const preview = studio.getByTestId("sharing-preview").getByRole("img");
-    const directory = path.resolve("docs/agent/evidence/sharing-table-2026-12-06/identity", info.project.name);
+    const directory = info.outputPath("captures");
     await mkdir(directory, { recursive: true });
     for (const appearance of ["emerald", "midnight", "ivory"] as const) {
       await sharingStep(studio, "design");

@@ -48,7 +48,7 @@ The final command results, commit, workflow links and live smoke evidence are re
 
 ## Visual/manual evidence
 
-Existing comparisons and responsive screenshots are indexed by design-qa.md and output/playwright/sharing-board-2026-10-19/accepted-evidence/. Fresh targeted browser runs produce actual screenshot evidence and their JSON report. Final production smoke is recorded separately after deployment.
+Existing comparisons and responsive screenshots are indexed by [the sharing QA report](../reports/sharing-dialog-visual-qa-2026-10-19.md) and output/playwright/sharing-board-2026-10-19/accepted-evidence/. Fresh targeted browser runs produce actual screenshot evidence and their JSON report. Final production smoke is recorded separately after deployment.
 
 ## Documentation updated
 

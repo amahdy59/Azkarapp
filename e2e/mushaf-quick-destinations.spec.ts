@@ -117,7 +117,7 @@ for (const scenario of scenarios) {
           );
         });
         expect(visible).toBe(true);
-        const directory = path.join("docs/agent/evidence/mushaf-quick-destinations-2026-12-07", info.project.name);
+        const directory = info.outputPath("captures");
         await mkdir(directory, { recursive: true });
         await page.screenshot({
           path: path.join(directory, `${scenario.width}-${scenario.language}-${scenario.theme}-juz.png`),
@@ -157,7 +157,7 @@ for (const scenario of scenarios) {
       expect(target.height).toBeGreaterThanOrEqual(43.99);
       expect(target.hit).toBe(true);
     }
-    const directory = path.join("docs/agent/evidence/mushaf-quick-destinations-2026-12-07", info.project.name);
+    const directory = info.outputPath("captures");
     await mkdir(directory, { recursive: true });
     const name = `${scenario.width}-${scenario.language}-${scenario.theme}${"surah" in scenario ? "-surah" : ""}`;
     await page.screenshot({ path: path.join(directory, `${name}-quick.png`), scale: "css" });
@@ -224,7 +224,7 @@ test("shortcut save, cancel, reorder and reload @cross-browser", async ({ page }
   await chooseCheckbox(index.getByRole("checkbox", { name: "An-Nas", exact: true }), true);
   await activate(index.locator(".mushaf-shortcut-order-disclosure summary"));
   await activate(index.getByRole("button", { name: "Move An-Nas earlier", exact: true }));
-  const directory = path.join("docs/agent/evidence/mushaf-quick-destinations-2026-12-07", info.project.name);
+  const directory = info.outputPath("captures");
   await mkdir(directory, { recursive: true });
   await page.screenshot({ path: path.join(directory, "customize.png"), scale: "css" });
   await activate(index.getByRole("button", { name: "Save shortcuts", exact: true }));

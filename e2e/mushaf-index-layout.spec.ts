@@ -4,7 +4,6 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { t } from "../src/app/i18n";
 
-const evidence = "docs/agent/evidence/mushaf-index-2026-12-06/after";
 for (const scenario of [
   { width: 320, height: 568, language: "en", theme: "midnight" },
   { width: 844, height: 390, language: "en", theme: "dark" },
@@ -49,7 +48,7 @@ for (const scenario of [
     await expect(index).toBeVisible();
     const panel = index.getByRole("tabpanel");
     const capture = async (name: string) => {
-      const directory = path.join(evidence, info.project.name);
+      const directory = info.outputPath("captures");
       await mkdir(directory, { recursive: true });
       await page.screenshot({ path: path.join(directory, `${scenario.width}-${scenario.language}-${name}.png`) });
     };
@@ -244,7 +243,7 @@ test("index keyboard and protected accessibility fallbacks @cross-browser", asyn
   await expect(selected).toHaveCSS("outline-style", "solid");
   await expect(selected).toHaveCSS("outline-offset", "2px");
   await expect(selected).toHaveAttribute("aria-pressed", "true");
-  const directory = path.join(evidence, info.project.name);
+  const directory = info.outputPath("captures");
   await mkdir(directory, { recursive: true });
   await page.screenshot({ path: path.join(directory, "1280-ar-focused-preview.png") });
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });

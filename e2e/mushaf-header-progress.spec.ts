@@ -151,7 +151,7 @@ for (const scenario of [
     );
     if (info.project.name === "desktop-chromium")
       await page.screenshot({
-        path: `docs/agent/evidence/mushaf-toolbar-finish-2026-12-09/${scenario.language}-${scenario.width}-${scenario.scale}.png`,
+        path: info.outputPath(`${scenario.language}-${scenario.width}-${scenario.scale}.png`),
       });
     const planAction = progress.getByRole("button");
     await planAction.focus();
@@ -227,12 +227,12 @@ test("toolbar progress stays integrated beside Translation and Tafsir @cross-bro
   await expect(header.getByRole("progressbar")).toHaveCount(0);
   await expect(reader.locator(".mushaf-rail-progress").getByRole("progressbar")).toHaveCount(1);
   if (info.project.name === "desktop-chromium")
-    await page.screenshot({ path: "docs/agent/evidence/mushaf-toolbar-finish-2026-12-09/study-ar-desktop.png" });
+    await page.screenshot({ path: info.outputPath("study-ar-desktop.png") });
   await openMushafResource(page, "tafsir");
   await expect.poll(async () => (await header.boundingBox())!.height).toBe(initialHeight);
   await expect(reader.locator(".mushaf-rail-progress").getByRole("progressbar")).toHaveCount(1);
   if (info.project.name === "desktop-chromium")
-    await page.screenshot({ path: "docs/agent/evidence/mushaf-toolbar-finish-2026-12-09/tafsir-ar-desktop.png" });
+    await page.screenshot({ path: info.outputPath("tafsir-ar-desktop.png") });
   await page.emulateMedia({ forcedColors: "active" });
   const highlight = await page.evaluate(() => {
     const probe = document.createElement("span");
@@ -274,7 +274,7 @@ test("midnight study layout keeps matched frames and grouped tools @cross-browse
   await expect(reader.locator('.mushaf-rail-band[data-band="reading"] [data-tool="study"]')).toBeVisible();
   if (info.project.name === "desktop-chromium")
     await page.screenshot({
-      path: "docs/agent/evidence/mushaf-toolbar-finish-2026-12-09/midnight-reading-page-3.png",
+      path: info.outputPath("midnight-reading-page-3.png"),
     });
   const panel = await openMushafResource(page, "tafsir");
   await expect(panel).toBeVisible();
@@ -288,7 +288,7 @@ test("midnight study layout keeps matched frames and grouped tools @cross-browse
   await expect(reader.locator('.mushaf-rail-band[data-band="study"]')).toHaveCount(0);
   await expect(reader.locator(".mushaf-rail-settings button")).toBeVisible();
   if (info.project.name === "desktop-chromium")
-    await page.screenshot({ path: "docs/agent/evidence/mushaf-toolbar-finish-2026-12-09/midnight-study-page-3.png" });
+    await page.screenshot({ path: info.outputPath("midnight-study-page-3.png") });
 });
 
 for (const scenario of [

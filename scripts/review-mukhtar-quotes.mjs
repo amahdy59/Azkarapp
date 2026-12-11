@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const filePath = path.resolve(import.meta.dirname, "docs/external-sources/book1_al_mukhtar_pages.json");
+const filePath = path.resolve(import.meta.dirname, "../docs/external-sources/book1_al_mukhtar_pages.json");
 const pages = JSON.parse(fs.readFileSync(filePath, "utf-8"));
 
 let fixedCount = 0;
@@ -21,5 +21,5 @@ pages.forEach((p) => {
   });
 });
 
-console.log(`Cleaned ${fixedCount} lines with inverted quotes.`);
-fs.writeFileSync(filePath, JSON.stringify(pages, null, 2), "utf-8");
+console.log(`Found ${fixedCount} lines with leading quotation marks. Review source changes before applying.`);
+if (process.argv.includes("--apply")) fs.writeFileSync(filePath, JSON.stringify(pages, null, 2), "utf-8");

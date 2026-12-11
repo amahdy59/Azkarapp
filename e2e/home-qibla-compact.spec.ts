@@ -148,7 +148,7 @@ async function openHomeWithSettings(page: Page, language: "ar" | "en", settings:
 async function captureMini(page: Page, name: string) {
   await page
     .getByTestId("home-prayer-interval")
-    .screenshot({ path: `docs/agent/evidence/mini-compass-2026-12-08/${name}.png`, scale: "css" });
+    .screenshot({ path: test.info().outputPath(`${name}.png`), scale: "css" });
 }
 
 for (const language of ["ar", "en"] as const) {

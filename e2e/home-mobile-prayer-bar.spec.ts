@@ -134,12 +134,12 @@ for (const language of ["ar", "en"] as const) {
         ).toEqual([]);
         await city.evaluate((node) => (node as HTMLElement).blur());
         await page.screenshot({
-          path: `docs/agent/evidence/mobile-prayer-bar-2026-12-07/${info.project.name}-${language}-${material}-${size}.png`,
+          path: info.outputPath(`${info.project.name}-${language}-${material}-${size}.png`),
           scale: "css",
         });
         if (size === "390")
           await bar.screenshot({
-            path: `docs/agent/evidence/mobile-prayer-bar-2026-12-07/${info.project.name}-${language}-${material}-bar.png`,
+            path: info.outputPath(`${info.project.name}-${language}-${material}-bar.png`),
             scale: "css",
           });
         await city.press("Enter");

@@ -54,6 +54,20 @@ Local background audio (2026-11-30): supported rebuilt Android hosts use one nat
 
 # Azkarapp
 
+## Repository map
+
+| Directory                                  | Responsibility                                                |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| `src/`, `public/`                          | Application code and stable shipped assets                    |
+| `android/`, `cloudflare/`, `supabase/`     | Native host and backend services                              |
+| `scripts/`, `e2e/`                         | Maintenance commands and browser tests                        |
+| `design-sources/`                          | Editable artwork, including original Mushaf manuscript frames |
+| `docs/learning/`, `docs/external-sources/` | Publication assets, original sources and authoring evidence   |
+| `docs/agent/`                              | Decisions, current work and curated verification evidence     |
+| `media/`                                   | Source-verified browser audio fixtures                        |
+
+Use PascalCase for React components, camelCase for domain modules, and the `use` prefix for hooks. Match test filenames to their implementation. Use lowercase kebab-case for new utilities and ISO dates for dated evidence. Preserve original artwork names, public URLs, migration names and content identities. Ordinary browser captures belong in per-test output.
+
 Local sharing refinement (2026-12-05): generated cards share equal reading margins, measured theme-consistent layout and a mirrored Arabic/English download footer. Quran fonts/text remain unchanged; nearby source references, numeric ranges, complete continuation cards and genuine app/passage QR codes retain independent identities. See [the scoped phase](docs/agent/phases/SHARING_LAYOUT_RTL_LOCAL_2026_12_05.md). Changes remain local; no commit, push or deployment.
 
 Security assurance: [the security and PQC register](docs/SECURITY.md) records locally prepared controls, build-dependency audit findings and outstanding production/independent validation. Local hardening is not security certification or a published release.

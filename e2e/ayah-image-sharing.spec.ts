@@ -167,7 +167,7 @@ for (const language of ["ar", "en"] as const) {
     expect(brand.bottom + 18).toBeLessThanOrEqual(title.top);
     expect(title.bottom + 24).toBeLessThanOrEqual(cue.top);
     expect(cue.bottom + 10).toBeLessThanOrEqual(firstBody.top);
-    const directory = path.resolve("docs/agent/evidence/sharing-polished-2026-12-06", info.project.name);
+    const directory = info.outputPath("captures");
     await mkdir(directory, { recursive: true });
     for (const entry of await readdir(directory)) {
       if (entry.startsWith(`continuation-${language}-`) && entry.endsWith(".png"))
