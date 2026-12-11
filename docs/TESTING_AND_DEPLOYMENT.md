@@ -6,7 +6,7 @@ The active production target is Cloudflare Pages at `wa-zaker.com`. Quality veri
 
 For local development use the nearest unit tests and `pnpm test:e2e:affected --list` to inspect the desktop browser selection. Use `pnpm test:e2e:feature <feature> --project=<project>` to reproduce an engine-specific problem. The pre-push hook runs core smoke and affected tests on the clean candidate.
 
-On pull requests, Quality compares the checked-out merge candidate with its base. For changes confined to recognized features or existing specs, the scheduler can move core smoke and affected desktop Chromium specs into one smaller job named `pr-feedback`. Every other test still runs. Shared inputs, unknown paths, missing history and selections as expensive as an ordinary Chromium shard use the standard schedule. The preflight inventory and merged execution report must cover the same identities exactly once. Main pushes use the standard 16 shards.
+Quality compares each PR merge candidate with its base. Small changes with known owners run core smoke and affected desktop Chromium specs in `pr-feedback`. Shared changes, unknown paths, missing history or expensive selections run all browser projects. The inventory verifier independently enumerates the required cases for that trigger and checks the merged results against them. Every main push and nightly run (01:23 UTC) uses all 16 partitions. Only a successful main push qualifies for automatic deployment.
 
 | Critical journey                                 | Automated evidence                                                                                                                                                                   | Additional acceptance                                                                    |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
@@ -16,6 +16,8 @@ On pull requests, Quality compares the checked-out merge candidate with its base
 | Open reader options and recover focus            | [Reader options](../e2e/mushaf-reader-options.spec.ts) exercises both reader hosts and the tagged cross-browser cases.                                                               | Check enlarged text and recovery on device.                                              |
 
 Generate the current catalog with `pnpm exec playwright test --list`. Use `pnpm test:e2e:inventory` to prove the scheduled catalog. Extend the relevant journey row when its acceptance criteria change.
+
+Follow the [QA workflow](agent/QA_WORKFLOW.md) for planning, independent review, recorded production defects, and weekly service checks.
 
 ### Measuring and investigating failures
 

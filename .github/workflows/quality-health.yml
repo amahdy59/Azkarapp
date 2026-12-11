@@ -1,0 +1,30 @@
+name: Quality health
+on:
+  workflow_run:
+    workflows: [Quality]
+    types: [completed]
+  schedule:
+    - cron: "45 5 * * 1"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  issues: read
+jobs:
+  report:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Summarize quality evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED_RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          if [ -n "$FAILED_RUN" ]; then
+            node scripts/report-quality-health.mjs --triage "$FAILED_RUN" "$ATTEMPT"
+          else
+            node scripts/report-quality-health.mjs
+          fi

@@ -1,0 +1,45 @@
+name: Isolated service contracts
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 3 * * 1"
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+      - name: Replay migrations on an empty local database
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: postgres
+          PGPASSWORD: disposable
+        run: |
+          psql -v ON_ERROR_STOP=1 -f scripts/qa-postgres-fixture.sql
+          for migration in supabase/migrations/*.sql; do psql -1 -v ON_ERROR_STOP=1 -f "$migration"; done
+          psql -v ON_ERROR_STOP=1 -f scripts/qa-postgres-contract.sql
+      - name: Exercise the local Worker and D1
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          db="$RUNNER_TEMP/qa-worker"
+          npx -y wrangler@4.119.0 d1 migrations apply DB --local --persist-to "$db"
+          npx -y wrangler@4.119.0 dev --local --ip 127.0.0.1 --port 8897 --persist-to "$db" >"$RUNNER_TEMP/qa-worker.log" 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8897/v1/health
+          node scripts/qa-worker-contract.mjs ${{ github.event_name == 'schedule' && '--load' || '' }}

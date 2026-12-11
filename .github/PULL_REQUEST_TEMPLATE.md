@@ -25,6 +25,10 @@
 - [ ] New dependencies justified; no library added for something a small local utility could handle
 - [ ] Complex logic has "why" comments where non-obvious
 
+## Independent QA review
+
+- [ ] For changes to CI quality gates, security tests, critical assertions, visual baselines, or database migrations, another collaborator reviewed the evidence and approved the current revision. Any collaborator with review access can perform this review.
+
 ## 2. AI-Generated Code Review (if applicable)
 
 - [ ] I have read and understood every AI-generated line, not just skimmed it

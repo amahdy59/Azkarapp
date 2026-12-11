@@ -18,7 +18,8 @@ test("browser execution starts independently but the release requires every gate
   expect(quality).toContain("browser:\n");
   expect(quality.match(/runs-on: ubuntu-24\.04/g)).toHaveLength(2);
   expect(quality).not.toMatch(/(?:prepare-browser|browser):[\s\S]{0,160}runs-on: ubuntu-latest/);
-  expect(quality).toContain("needs: [checks, prepare-browser, browser, android]");
+  expect(quality).toContain("needs: [checks, prepare-browser, browser, android, services]");
+  expect(quality).toContain('test "$SERVICES_RESULT" = success');
   expect(quality).toContain('test "$PREPARE_RESULT" = success');
   expect(quality).toContain('test "$CHECKS_RESULT" = success');
   expect(quality).toContain('test "$BROWSER_RESULT" = success');

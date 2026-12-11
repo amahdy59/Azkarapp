@@ -7,15 +7,19 @@ on:
     # Source, audio, and review fixtures also live under docs/. Check every main SHA.
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "23 1 * * *"
 
 permissions:
   contents: read
 
 concurrency:
-  group: quality-${{ github.ref }}
+  group: quality-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  services:
+    uses: ./.github/workflows/service-contracts.yml
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -234,7 +238,7 @@ jobs:
     # Preserve the release gate's identity. A missing/failed/cancelled shard
     # must fail this job even if its partial merged report looks successful.
     if: always() && !cancelled()
-    needs: [checks, prepare-browser, browser, android]
+    needs: [checks, prepare-browser, browser, android, services]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -276,11 +280,13 @@ jobs:
           PREPARE_RESULT: ${{ needs.prepare-browser.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           ANDROID_RESULT: ${{ needs.android.result }}
+          SERVICES_RESULT: ${{ needs.services.result }}
         run: |
           test "$CHECKS_RESULT" = success
           test "$PREPARE_RESULT" = success
           test "$BROWSER_RESULT" = success
           test "$ANDROID_RESULT" = success
+          test "$SERVICES_RESULT" = success
       - name: Preserve complete browser timings
         if: always()
         uses: actions/upload-artifact@v7

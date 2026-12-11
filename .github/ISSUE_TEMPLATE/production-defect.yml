@@ -1,0 +1,17 @@
+name: Production defect
+description: Record a defect observed in the deployed application
+title: "[Production defect] "
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Include the affected release, device, language and reproducible steps using synthetic data. Omit account identifiers.
+    validations:
+      required: true
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression coverage
+      description: During investigation link the confirming test, fix and successful deployment.
