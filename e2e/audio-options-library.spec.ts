@@ -100,13 +100,16 @@ for (const language of ["ar", "en"] as const)
         );
         await popup.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)));
         // Real pointer input catches focus/layer conflicts that range.fill() misses.
-        const bounds = (await slider.boundingBox())!;
-        await slider.click({ position: { x: bounds.width / 2, y: bounds.height * 0.65 } });
+        await slider.click({ trial: true });
+        const clickBounds = (await slider.boundingBox())!;
+        await slider.click({ position: { x: clickBounds.width / 2, y: clickBounds.height * 0.65 } });
         await expect(popup).toBeVisible();
         await expect(panel).toBeVisible();
+        await expect.poll(async () => Number(await slider.inputValue())).toBeLessThan(1);
         const start = Number(await slider.inputValue());
         expect(start).toBeGreaterThan(0);
         expect(start).toBeLessThan(1);
+        const bounds = (await slider.boundingBox())!;
         await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * 0.65);
         await page.mouse.down();
         await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * 0.3, { steps: 8 });
