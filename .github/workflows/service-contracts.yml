@@ -20,9 +20,12 @@ jobs:
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Replay migrations on an empty local database
         env:
           PGHOST: 127.0.0.1
@@ -41,5 +44,8 @@ jobs:
           npx -y wrangler@4.119.0 dev --local --ip 127.0.0.1 --port 8897 --persist-to "$db" >"$RUNNER_TEMP/qa-worker.log" 2>&1 &
           worker=$!
           trap 'kill "$worker" 2>/dev/null || true' EXIT
-          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8897/v1/health
-          node scripts/qa-worker-contract.mjs ${{ github.event_name == 'schedule' && '--load' || '' }}
+          if ! curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8897/v1/health; then
+            tail -100 "$RUNNER_TEMP/qa-worker.log"
+            exit 1
+          fi
+          node scripts/qa-worker-contract.mjs ${{ github.event.schedule == '10 3 * * 1' && '--load' || '' }}
