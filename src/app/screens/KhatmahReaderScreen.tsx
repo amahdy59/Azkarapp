@@ -316,6 +316,7 @@ export function KhatmahReaderScreen({
   // A stored desktop preference never forces two pages onto a phone or tall
   // tablet. The physical fit gate is authoritative; settings only opt out.
   const spreadRoom =
+    readingMode === "mushaf" &&
     !readingZoomActive &&
     pageMagnification === 100 &&
     shell.spreadRoom &&
@@ -591,18 +592,6 @@ export function KhatmahReaderScreen({
   const leftNumber = spreadRoom && rightNumber + 1 <= LAST_PAGE ? rightNumber + 1 : null;
   const otherNumber = leftNumber === null ? null : displayPage === rightNumber ? leftNumber : rightNumber;
 
-  const visiblePages = useMemo(
-    () => (spreadRoom && leftNumber !== null ? [rightNumber, leftNumber] : [displayPage]),
-    [displayPage, leftNumber, rightNumber, spreadRoom],
-  );
-
-  const recordCurrentSpread = useCallback(() => {
-    if (quranWirdPlan?.kind === "free") return;
-    const currentList = wirdHistory[todayKey] ?? [];
-    const newlyRead = visiblePages.filter((page) => !currentList.includes(page));
-    if (newlyRead.length > 0) onRecordPages?.(todayKey, newlyRead, wirdGoal);
-  }, [onRecordPages, quranWirdPlan?.kind, todayKey, visiblePages, wirdGoal, wirdHistory]);
-
   useEffect(() => trimMushafPrefetch([currentPage - 1, currentPage, currentPage + 1]), [currentPage]);
 
   // Warm the two most likely next turns immediately. Page JSON is local and
@@ -664,6 +653,19 @@ export function KhatmahReaderScreen({
       ? otherReady && { page: otherReady.page, lines: otherReady.lines, qcf: otherReady.qcf }
       : { page: displayPage, lines, qcf: visibleResolved?.qcf ?? false };
   const spreadReady = Boolean(leftNumber && rightSide && leftSide);
+  // Available space alone cannot confirm that the facing page loaded.
+  const visiblePages = useMemo(() => {
+    if (!pageData || displayPage !== currentPage) return [];
+    return spreadReady && leftNumber !== null ? [rightNumber, leftNumber] : [displayPage];
+  }, [currentPage, displayPage, leftNumber, pageData, rightNumber, spreadReady]);
+
+  const recordCurrentSpread = useCallback(() => {
+    if (quranWirdPlan?.kind === "free") return;
+    const currentList = wirdHistory[todayKey] ?? [];
+    const newlyRead = visiblePages.filter((page) => !currentList.includes(page));
+    if (newlyRead.length > 0) onRecordPages?.(todayKey, newlyRead, wirdGoal);
+  }, [onRecordPages, quranWirdPlan?.kind, todayKey, visiblePages, wirdGoal, wirdHistory]);
+
   const spreadQcf = spreadReady && rightSide && leftSide ? resolveSpreadQcfMode(rightSide.qcf, leftSide.qcf) : false;
 
   const useQcfGlyphs = visibleResolved?.qcf ?? false;
@@ -704,7 +706,7 @@ export function KhatmahReaderScreen({
   }, [other?.data, pageData, showWordMeanings]);
 
   /** One page at a time, or a whole spread when two are showing. */
-  const pageStep = spreadReady ? 2 : 1;
+  const pageStep = visiblePages.length || 1;
   const paginate = useCallback(
     (delta: number) => {
       const nextPage = currentPage + delta * pageStep;
@@ -1584,6 +1586,7 @@ export function KhatmahReaderScreen({
               progressDayStartHour={progressDayStartHour}
               lastReadingEvent={lastReadingEvent}
               onUndo={onUndoReadingEvent}
+              finalPages={visiblePages.includes(LAST_PAGE) ? visiblePages : undefined}
               onRecordPages={onRecordPages}
               onPlanChange={onPlanChange}
               onClose={() => setIsPlanOpen(false)}
