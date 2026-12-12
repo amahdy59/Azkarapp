@@ -1,6 +1,6 @@
 declare const __TAJWEED_PAGE_BASE__: string;
 import type { MushafPageTheme } from "../types";
-import { loadMushafPage, type MushafVerseData } from "./qcfMushaf";
+import { getQcfFontFamily, loadQcfFont, loadMushafPage, type MushafVerseData } from "./qcfMushaf";
 import {
   readTajweedResource,
   saveTajweedResources,
@@ -187,6 +187,9 @@ const base = () =>
     : "https://azkarapp-api.amahdy59.workers.dev/v1/mushaf-tajweed";
 const faces = new Map<string, { page: number; style: HTMLStyleElement; url: string }>();
 const leases = new Map<number, number>();
+// Remember only verified incompatibility for this signed page and the current
+// in-memory printed copy. A fresh descriptor or default page can recover.
+let mismatches = new WeakMap<MushafVerseData[], string>();
 let mutation = 0;
 let withdrawn = false;
 export function retainTajweedPages(pages: number[]) {
@@ -212,6 +215,7 @@ function trim() {
 }
 export async function clearTajweedPages() {
   mutation++;
+  mismatches = new WeakMap();
   await removeTajweedPages();
 }
 async function currentManifest(timeout: AbortSignal, signal = timeout) {
@@ -285,6 +289,32 @@ export function matchesPrintedPage(source: TajweedPage, printed: readonly Mushaf
   }
   return index === source.words.length && index > 0;
 }
+// Private-use codes can identify different outlines in two page fonts. Compare
+// advances and ink bounds once on admission, before exposing either leaf.
+function matchesPrintedFont(data: TajweedPage, family: string) {
+  const printed = document.createElement("canvas").getContext("2d");
+  const optional = document.createElement("canvas").getContext("2d");
+  if (!printed || !optional) return false;
+  printed.direction = optional.direction = "rtl";
+  printed.font = `100px "${getQcfFontFamily(data.page)}"`;
+  optional.font = `100px "${family}"`;
+  const metrics = [
+    "width",
+    "actualBoundingBoxLeft",
+    "actualBoundingBoxRight",
+    "actualBoundingBoxAscent",
+    "actualBoundingBoxDescent",
+    "fontBoundingBoxAscent",
+    "fontBoundingBoxDescent",
+  ] as const;
+  for (const { code } of data.words) {
+    const standard = printed.measureText(code);
+    const colour = optional.measureText(code);
+    if (!standard.width || metrics.some((key) => standard[key] !== colour[key])) return false;
+  }
+  return true;
+}
+
 export class TajweedEditionMismatch extends Error {}
 
 export async function resolveTajweedPage(page: number, theme: MushafPageTheme, signal: AbortSignal) {
@@ -314,11 +344,19 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
       );
     }
   }
-  const pageBytes = await resource(pageKey, expected, `${base()}/${page}?generation=${manifest.generation}`);
-  const data = parseTajweedPage(JSON.parse(new TextDecoder().decode(pageBytes)), page);
   const printed = await loadMushafPage(page);
   signal.throwIfAborted();
-  if (!matchesPrintedPage(data, printed)) throw new TajweedEditionMismatch();
+  if (mismatches.get(printed) === expected.sha256) throw new TajweedEditionMismatch();
+  const rejectMismatch = (): never => {
+    if (own === mutation) mismatches.set(printed, expected.sha256);
+    throw new TajweedEditionMismatch();
+  };
+  const pageBytes = await resource(pageKey, expected, `${base()}/${page}?generation=${manifest.generation}`);
+  const data = parseTajweedPage(JSON.parse(new TextDecoder().decode(pageBytes)), page);
+  signal.throwIfAborted();
+  if (!matchesPrintedPage(data, printed)) rejectMismatch();
+  if (!(await loadQcfFont(page))) throw new TajweedEditionMismatch();
+  signal.throwIfAborted();
   const palette = tajweedPalette(theme),
     identity = data.font;
   const fontKey = `font:${identity.sha256}`;
@@ -347,6 +385,7 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
       const [font] = loaded;
       signal.throwIfAborted();
       if (!font || own !== mutation) throw new Error("Tajweed font unavailable");
+      if (!matchesPrintedFont(data, family)) rejectMismatch();
       const duplicate = faces.get(family);
       if (duplicate) {
         duplicate.style.remove();

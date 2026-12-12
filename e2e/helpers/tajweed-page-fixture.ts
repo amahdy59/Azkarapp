@@ -67,6 +67,7 @@ export async function installTajweedFixture(page: Page) {
   const control = {
     mismatch: false,
     printedVersion: 1,
+    differentFont: false,
     offline: false,
     withdrawn: false,
     corrupt: false,
@@ -76,6 +77,12 @@ export async function installTajweedFixture(page: Page) {
   };
   const source = (version: number) =>
     syntheticTajweedPage(42, version === 1 ? "Fixture word" : "Corrected fixture word");
+  // The success fixture binds both editions to the same synthetic glyph metrics.
+  await page.route("**/fonts/qcf-v2/*/p42.woff2", async (route) => {
+    if (control.offline) return route.abort("internetdisconnected");
+    if (control.differentFont) return route.continue();
+    await route.fulfill({ body: font, contentType: "font/woff2" });
+  });
   await page.route("**/data/mushaf/42.json", async (route) => {
     if (control.offline) return route.abort("internetdisconnected");
     const printed = source(control.printedVersion);

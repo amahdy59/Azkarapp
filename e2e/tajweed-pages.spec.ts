@@ -212,9 +212,35 @@ test("a different marker line keeps the standard page until matching colours ret
   await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
   expect(await canvas.textContent()).toEqual(before);
   await expect(toggle).toBeFocused();
+  const priorRequests = control.requests;
+  await panel.getByRole("button", { name: tajweedPagesText("ar").retry }).click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("ar").mismatch);
+  // A retry checks the signed manifest without fetching the same incompatible page.
+  expect(control.requests - priorRequests).toBe(1);
+  await expect(toggle).toBeFocused();
   control.mismatch = false;
   await page.evaluate(() => window.dispatchEvent(new Event("azkar-tajweed-content")));
   await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("ar").saved);
   await expect(toggle).toBeFocused();
   await expect(page).toHaveURL(/quran\/42$/);
+});
+
+test("equal word codes with different font metrics preserve the printed page @cross-browser", async ({ page }) => {
+  const control = await installTajweedFixture(page);
+  control.differentFont = true;
+  await enter(page);
+  const { panel, toggle } = await options(page);
+  const canvas = page.locator(".mushaf-page-canvas").first();
+  await expect(canvas).toHaveAttribute("data-mushaf-rendering", "qcf-v2");
+  const geometry = () =>
+    canvas
+      .locator("[data-mushaf-line-content] > *")
+      .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON()));
+  const before = await geometry();
+  expect(before.length).toBe(3);
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").mismatch);
+  await expect(toggle).toBeFocused();
+  expect(await geometry()).toEqual(before);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
 });
