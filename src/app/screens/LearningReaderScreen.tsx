@@ -175,6 +175,7 @@ function AvailableLearningReader({
   const canvas = useRef<HTMLDivElement>(null);
   const panelPalette = useLearningPanelPalette(canvas, panel !== null, `${prefs.readerTheme}:${themeMode}`);
   const lastScrollTop = useRef(0);
+  const bottomRevealTop = useRef<number | null>(null);
   const userScrollIntent = useRef(false);
   const endnoteReturn = useRef<HTMLElement | null>(null);
   const panelSavedScroll = useRef<{ top: number; page?: string; mode: boolean; unit?: string } | null>(null);
@@ -528,6 +529,7 @@ function AvailableLearningReader({
   // Reset vertical scroll collapse cleanly when switching pages/modes.
   useEffect(() => {
     lastScrollTop.current = 0;
+    bottomRevealTop.current = null;
     userScrollIntent.current = false;
     setChromeCollapsed(false);
   }, [activePage?.id, continuous]);
@@ -542,15 +544,27 @@ function AvailableLearningReader({
       return;
     }
     const atBottom = currentTop + region.clientHeight >= region.scrollHeight - 48;
-    if (currentTop > 72 && delta > 12 && !atBottom) {
+    // Opening the bars shrinks the viewport. Keep them visible through the
+    // newly exposed scroll range until the reader scrolls back up the page.
+    if (bottomRevealTop.current !== null && currentTop < bottomRevealTop.current - 48) {
+      bottomRevealTop.current = null;
+    }
+    if (currentTop > 72 && delta > 12 && !atBottom && bottomRevealTop.current === null) {
       const active = document.activeElement;
       const inChrome = Boolean(active?.closest(".learn-reader-header,.learn-reader-footer"));
-      if (!inChrome) setChromeCollapsed(true);
+      if (!inChrome && !chromeCollapsed) {
+        userScrollIntent.current = false;
+        setChromeCollapsed(true);
+      }
     } else if (currentTop <= 36 || delta < -12 || atBottom) {
-      setChromeCollapsed(false);
+      if (chromeCollapsed) {
+        if (atBottom) bottomRevealTop.current = currentTop;
+        userScrollIntent.current = false;
+        setChromeCollapsed(false);
+      }
     }
     lastScrollTop.current = currentTop;
-  }, [panel, scrubberOpen, counterPassage]);
+  }, [panel, scrubberOpen, counterPassage, chromeCollapsed]);
 
   // C1: Direction-aware keyboard navigation in paged mode.
   const handleReaderKeyDown = useCallback(
