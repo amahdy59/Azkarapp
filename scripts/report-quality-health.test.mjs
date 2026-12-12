@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { classifyFailedJob, qualityHealth } from "./report-quality-health.mjs";
+import { classifyFailedJob, formatFiveRunBaseline, qualityHealth } from "./report-quality-health.mjs";
 
 test("keeps setup failures, aggregate failures and unresolved application/test failures distinct", () => {
   const job = (name, step) => ({ name, steps: [{ name: step, conclusion: "failure" }] });
@@ -32,4 +32,18 @@ test("uses clean successes for percentiles and preserves cancelled and rerun cos
     runnerSeconds: 370,
   });
   expect(qualityHealth([]).cleanP95Seconds).toBeNull();
+});
+
+test("reports each verified inventory and takes the middle of five per-run observations", () => {
+  const rows = [9, 1, 7, 3, 5].map((n) => ({
+    run: n,
+    inventory: 7800 + n,
+    elapsed: n,
+    runner: 10 - n,
+    firstPassRate: 99 + n / 10,
+  }));
+  const report = formatFiveRunBaseline(rows);
+  expect(report).toContain("9 | 7809 | 9.00 | 1.00 | 99.900%");
+  expect(report).toContain("Median |  | 5.00 | 5.00 | 99.500%");
+  expect(() => formatFiveRunBaseline(rows.slice(1))).toThrow(/Five verified/);
 });

@@ -1,6 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { mkdtemp, rm } from "node:fs/promises";
+import { loadRun } from "./browser-history.mjs";
 import { fileURLToPath } from "node:url";
 import { qualityMetrics } from "./quality-run-metrics.mjs";
 
@@ -45,6 +48,68 @@ function jobsFor(run, attempt) {
     "--slurp",
     `repos/{owner}/{repo}/actions/runs/${run}/attempts/${attempt}/jobs?per_page=100`,
   ]).flatMap((page) => page.jobs);
+}
+
+async function fiveRunBaseline() {
+  const runs = gh([
+    "run",
+    "list",
+    "--workflow",
+    "quality.yml",
+    "--branch",
+    "main",
+    "--event",
+    "push",
+    "--status",
+    "success",
+    "--limit",
+    "5",
+    "--json",
+    "databaseId,headSha,createdAt,updatedAt,attempt,conclusion",
+  ]);
+  const directory = await mkdtemp(path.join(os.tmpdir(), "quality-baseline-"));
+  const rows = [];
+  try {
+    for (const run of runs) {
+      const browser = await loadRun(run, directory);
+      const jobs = [];
+      for (let attempt = 1; attempt <= run.attempt; attempt++) jobs.push(...jobsFor(run.databaseId, attempt));
+      const metrics = qualityMetrics(run, jobs);
+      rows.push({
+        run: run.databaseId,
+        inventory: browser.tests,
+        elapsed: metrics.elapsedSeconds / 60,
+        runner: metrics.runnerSeconds / 60,
+        firstPassRate: (100 * browser.firstPasses) / browser.executed,
+      });
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+  return formatFiveRunBaseline(rows);
+}
+
+export function formatFiveRunBaseline(rows) {
+  if (rows.length !== 5) throw new Error("Five verified full main runs are required.");
+  const median = (field) => rows.map((row) => row[field]).sort((a, b) => a - b)[2];
+  return [
+    "## Five successful full main pushes",
+    "",
+    "| Quality run | Inventory | Elapsed min | Runner min | First-attempt pass |",
+    "| --- | ---: | ---: | ---: | ---: |",
+    ...rows.map((row) =>
+      [row.run, row.inventory, row.elapsed.toFixed(2), row.runner.toFixed(2), row.firstPassRate.toFixed(3) + "%"].join(
+        " | ",
+      ),
+    ),
+    [
+      "Median",
+      "",
+      median("elapsed").toFixed(2),
+      median("runner").toFixed(2),
+      median("firstPassRate").toFixed(3) + "%",
+    ].join(" | "),
+  ].join("\n");
 }
 
 function report() {
@@ -106,7 +171,7 @@ function report() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const result = report();
+  const result = process.argv[2] === "--five-runs" ? await fiveRunBaseline() : report();
   console.log(result);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, result + "\n");
 }

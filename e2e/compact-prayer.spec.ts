@@ -24,7 +24,7 @@ async function openHome(page: Page, language: "ar" | "en") {
       }),
     );
   }, language);
-  await page.goto("/#/home");
+  await page.goto("/#/home", { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("prayer-card-fajr")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByTestId("home-daily-evidence")).toBeVisible();
@@ -59,7 +59,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(guidance).toContainText(language === "ar" ? "٨٨٢" : "882a");
     await page.screenshot({ path: testInfo.outputPath(`friday-info-${language}.png`), scale: "css" });
     if (!desktop) await panel.locator(".prayer-dialog-guidance").last().locator("summary").click();
-    await page.reload();
+    await page.reload({ waitUntil: "domcontentloaded" });
     await openPrayerDialog(page, "dhuhr");
     for (const check of await panel.getByRole("checkbox").all()) await expect(check).toBeChecked();
     expect((await new AxeBuilder({ page }).include('[data-testid="home-prayer-moment"]').analyze()).violations).toEqual(
@@ -298,7 +298,7 @@ for (const language of ["ar", "en"] as const) {
             ),
           );
         // Revisit every prayer after a real reload: independent fields must persist.
-        await page.reload();
+        await page.reload({ waitUntil: "domcontentloaded" });
         for (const prayer of prayerGroup) {
           await selectPrayer(prayer);
           for (const checkbox of await panel.getByRole("checkbox").all()) {
@@ -414,7 +414,7 @@ for (const language of ["ar", "en"] as const) {
         },
         { themeMode, reduceTransparency },
       );
-      await page.reload();
+      await page.reload({ waitUntil: "domcontentloaded" });
       await openPrayerDialog(page, "dhuhr");
       await checkGeometry(page);
       expect(

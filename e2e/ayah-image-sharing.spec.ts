@@ -223,27 +223,31 @@ for (const language of ["ar", "en"] as const) {
     await expect(initialSave).toBeEnabled();
     await expect(studio.getByRole("button", { name: t(language, "common.next"), exact: true })).toHaveCount(0);
     const size = studio.getByRole("slider", { name: new RegExp(t(language, "reader.ayahCardTextSize")) });
-    await sharingStep(studio, "design");
-    await size.focus();
-    await page.keyboard.press("Home");
+    const openSizeControls = async () => {
+      await sharingStep(studio, "design");
+      // The studio moves focus here after rendering Customize. Wait before sending range keys.
+      await expect(
+        studio.getByRole("heading", { level: 3, name: t(language, "shareStudio.customizeTitle"), exact: true }),
+      ).toBeFocused();
+    };
+    await openSizeControls();
+    await size.press("Home");
     await expect(size).toHaveValue("0.75");
     await sharingStep(studio, "share");
     await expect(initialSave).toBeEnabled();
-    await sharingStep(studio, "design");
-    await size.focus();
-    await page.keyboard.press("End");
+    await openSizeControls();
+    await size.press("End");
     await expect(size).toHaveValue("1.125");
     await sharingStep(studio, "share");
     await expect(initialSave).toBeEnabled();
     await expect(studio.getByRole("button", { name: t(language, "common.next"), exact: true })).toHaveCount(0);
-    await sharingStep(studio, "design");
-    await size.focus();
-    await page.keyboard.press("Home");
+    await openSizeControls();
+    await size.press("Home");
     // WebKit and Chromium use different native horizontal keys for an RTL range.
-    await page.keyboard.press("ArrowRight");
+    await size.press("ArrowRight");
     const increase = (await size.inputValue()) === "0.75" ? "ArrowLeft" : "ArrowRight";
-    if (increase === "ArrowLeft") await page.keyboard.press(increase);
-    await page.keyboard.press(increase);
+    if (increase === "ArrowLeft") await size.press(increase);
+    await size.press(increase);
     await expect(size).toHaveValue("1");
     await sharingStep(studio, "share");
     await expect(initialSave).toBeEnabled();
