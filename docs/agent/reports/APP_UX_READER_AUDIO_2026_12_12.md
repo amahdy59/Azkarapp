@@ -29,6 +29,10 @@ This report supplements the branch checkpoint. The owner selected the standard M
 
 The signed-resource samples establish fallback behavior. Real ink contrast for matching colored pages, physical-device assistive technology and field responsiveness still require acceptance. The dashboard, remaining Home and learning layouts, and download recovery remain in the broader register.
 
+## Consolidated implementation plan
+
+The [consolidated phase register](APP_UX_IMPLEMENTATION_PLAN_2026_12_12.md) supersedes the compact table below for status and sequencing. It explicitly includes remaining Mushaf acceptance, phase 4B for the Forty Hadith collection, and final integration after phase 7.
+
 ## Review stops
 
 Pause at each row for owner validation. Use the branch preview to review both Arabic and English. Keep each phase in its own commits with targeted tests, visual evidence, the relevant repository gates and a new preview link.
