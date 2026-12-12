@@ -126,9 +126,11 @@ export async function syncContent(read, previous, now = new Date().toISOString()
         if (type === "ROW_DELETE") {
           if (index >= 0) rows.splice(index, 1);
         } else {
-          if (rowKey(mutation.data) !== identity) throw Error("QF_ROW_IDENTITY_MISMATCH");
-          if (index >= 0) rows[index] = mutation.data;
-          else rows.push(mutation.data);
+          // Incremental payloads carry their type on the mutation envelope.
+          const data = { ...mutation.data, record_type: mutation.data?.record_type ?? mutation.record_type };
+          if (rowKey(data) !== identity) throw Error("QF_ROW_IDENTITY_MISMATCH");
+          if (index >= 0) rows[index] = data;
+          else rows.push(data);
         }
       } else throw Error("QF_MUTATION_UNSUPPORTED");
     }

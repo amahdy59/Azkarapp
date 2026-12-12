@@ -165,3 +165,30 @@ describe("private ongoing Content Sync", () => {
     expect(needsSync("invalid", at)).toBe(true);
   });
 });
+
+it("uses envelope row types for complete incremental payloads and preserves prior state", async () => {
+  const previous = state();
+  const data = { id: 1, text: "replacement" };
+  const { state: next } = await syncContent(
+    async () => response([mutation("ROW_UPDATE", { record_type: "mushaf_word", record_key: "1", data })]),
+    previous,
+    date,
+  );
+  expect(next.resources["mushafs:19"].rows).toEqual([{ ...data, record_type: "mushaf_word" }]);
+  expect(data).not.toHaveProperty("record_type");
+  expect(previous.resources["mushafs:19"].rows).toEqual([row()]);
+});
+it("rejects conflicting envelope identity and payload types before checkpointing", async () => {
+  for (const data of [{ id: 1, record_type: "verse" }, { id: 2 }, { text: "missing id" }]) {
+    const previous = state();
+    await expect(
+      syncContent(
+        async () => response([mutation("ROW_UPDATE", { record_type: "mushaf_word", record_key: "1", data })]),
+        previous,
+        date,
+      ),
+    ).rejects.toThrow(/QF_ROW_/);
+    expect(previous.token).toBe("opaque-old");
+    expect(previous.resources["mushafs:19"].rows).toEqual([row()]);
+  }
+});

@@ -33,7 +33,7 @@ async function openHome(page: Page, language: "ar" | "en") {
 for (const language of ["ar", "en"] as const) {
   test(`Friday deeds and sourced alternatives ${language} @cross-browser`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: language === "ar" ? 390 : 1440, height: 900 });
-    await openHome(page, language);
+    await test.step("Prayer setup", () => openHome(page, language));
     await page.clock.setFixedTime(new Date("2026-10-16T13:40:00+03:00"));
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     const tile = page.getByTestId("prayer-card-dhuhr");
@@ -51,20 +51,25 @@ for (const language of ["ar", "en"] as const) {
       await check.press("Space");
     }
     await tile.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: testInfo.outputPath(`friday-${language}.png`), scale: "css" });
+    await test.step("Prayer screenshot", () =>
+      page.screenshot({ path: testInfo.outputPath(`friday-${language}.png`), scale: "css" }));
     const desktop = language === "en";
     if (!desktop) await panel.locator(".prayer-dialog-guidance").last().locator("summary").click();
     const guidance = desktop ? panel.getByTestId("prayer-inline-info") : page.getByRole("dialog");
     await expect(guidance).toContainText(language === "ar" ? "٨٨١" : "881a");
     await expect(guidance).toContainText(language === "ar" ? "٨٨٢" : "882a");
-    await page.screenshot({ path: testInfo.outputPath(`friday-info-${language}.png`), scale: "css" });
+    await test.step("Prayer screenshot", () =>
+      page.screenshot({ path: testInfo.outputPath(`friday-info-${language}.png`), scale: "css" }));
     if (!desktop) await panel.locator(".prayer-dialog-guidance").last().locator("summary").click();
-    await page.reload({ waitUntil: "domcontentloaded" });
+    await test.step("Prayer reload", () => page.reload({ waitUntil: "domcontentloaded" }));
     await openPrayerDialog(page, "dhuhr");
     for (const check of await panel.getByRole("checkbox").all()) await expect(check).toBeChecked();
-    expect((await new AxeBuilder({ page }).include('[data-testid="home-prayer-moment"]').analyze()).violations).toEqual(
-      [],
-    );
+    expect(
+      (
+        await test.step("Prayer accessibility", () =>
+          new AxeBuilder({ page }).include('[data-testid="home-prayer-moment"]').analyze())
+      ).violations,
+    ).toEqual([]);
   });
 }
 
@@ -175,7 +180,7 @@ for (const language of ["ar", "en"] as const) {
           });
         }
         await page.setViewportSize({ width, height: 1000 });
-        await openHome(page, language);
+        await test.step("Prayer setup", () => openHome(page, language));
         const panel = page.getByTestId("home-prayer-moment");
         let fixedPosition: { x: number; width: number } | undefined;
         const selectPrayer = async (prayer: (typeof prayers)[number]) => {
@@ -191,7 +196,7 @@ for (const language of ["ar", "en"] as const) {
           await expect(panel.locator(".prayer-tracking-body")).toHaveAttribute("data-prayer", prayer);
         };
         for (const prayer of prayerGroup) {
-          await selectPrayer(prayer);
+          await test.step("Prayer selection", () => selectPrayer(prayer));
 
           const focusInset = 0;
           const homeMeasure = await page.evaluate(() => {
@@ -231,11 +236,11 @@ for (const language of ["ar", "en"] as const) {
             await expect(checkbox).toBeEnabled();
             await expect(checkbox).not.toBeChecked();
             // Real pointer activation in the text area of the full-width input.
-            await checkbox.click({ position: { x: 60, y: 20 } });
+            await test.step("Prayer pointer interaction", () => checkbox.click({ position: { x: 60, y: 20 } }));
             await expect(checkbox).toBeChecked();
-            await checkbox.press("Space");
+            await test.step("Prayer keyboard interaction", () => checkbox.press("Space"));
             await expect(checkbox).not.toBeChecked();
-            await checkbox.press("Space");
+            await test.step("Prayer keyboard interaction", () => checkbox.press("Space"));
             await expect(checkbox).toBeChecked();
           }
           if (prayer === "maghrib" || prayer === "isha") {
@@ -269,39 +274,42 @@ for (const language of ["ar", "en"] as const) {
             expect(cardGaps.selectedVisible).toBe(true);
             expect(cardGaps.visibleCount).toBe(5);
             await expect(page.getByTestId(`prayer-card-${prayer}`)).toHaveAttribute("data-selected", "true");
-            await page.screenshot({
-              path: testInfo.outputPath(`${language}-${width}-${prayer}-fixed-panel.png`),
-              scale: "css",
-            });
+            await test.step("Prayer screenshot", () =>
+              page.screenshot({
+                path: testInfo.outputPath(`${language}-${width}-${prayer}-fixed-panel.png`),
+                scale: "css",
+              }));
           }
         }
         // Prayer settings intentionally coalesce writes. Prove every field
         // reached storage before testing its independent restoration; an
         // automation reload can bypass the browser's normal unload flush.
-        await expect
-          .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).prayerTracking))
-          .toEqual(
-            expect.arrayContaining(
-              prayerGroup.map((prayer) =>
-                expect.objectContaining({
-                  dayKey: "2026-09-05",
-                  prayer,
-                  mosque: true,
-                  location: "mosque",
-                  adhkar: true,
-                  sunnah: true,
-                  ...(prayer === "dhuhr" ? { sunnahBefore: true, sunnahAfter: true } : {}),
-                }),
+        await test.step("Prayer persistence", async () => {
+          await expect
+            .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("azkarapp.state.v1")!).prayerTracking))
+            .toEqual(
+              expect.arrayContaining(
+                prayerGroup.map((prayer) =>
+                  expect.objectContaining({
+                    dayKey: "2026-09-05",
+                    prayer,
+                    mosque: true,
+                    location: "mosque",
+                    adhkar: true,
+                    sunnah: true,
+                    ...(prayer === "dhuhr" ? { sunnahBefore: true, sunnahAfter: true } : {}),
+                  }),
+                ),
               ),
-            ),
-          );
+            );
+        });
         // Revisit every prayer after a real reload: independent fields must persist.
-        await page.reload({ waitUntil: "domcontentloaded" });
+        await test.step("Prayer reload", () => page.reload({ waitUntil: "domcontentloaded" }));
         for (const prayer of prayerGroup) {
-          await selectPrayer(prayer);
+          await test.step("Prayer selection", () => selectPrayer(prayer));
           for (const checkbox of await panel.getByRole("checkbox").all()) {
             await expect(checkbox).toBeChecked();
-            await checkbox.press("Space");
+            await test.step("Prayer keyboard interaction", () => checkbox.press("Space"));
             await expect(checkbox).not.toBeChecked();
           }
         }
@@ -327,7 +335,7 @@ for (const language of ["ar", "en"] as const) {
     test(`compact prayer panels reflow across ${language} ${views[0]![0]} view${scenario.suffix} @cross-browser`, async ({
       page,
     }, testInfo) => {
-      await openHome(page, language);
+      await test.step("Prayer setup", () => openHome(page, language));
       for (const [width, height] of views) {
         await page.setViewportSize({ width: width!, height: height! });
         for (const prayer of scenario.prayers) {
@@ -344,7 +352,7 @@ for (const language of ["ar", "en"] as const) {
             prayer,
           );
 
-          await checkGeometry(page);
+          await test.step("Prayer geometry", () => checkGeometry(page));
           // Geometry below describes the full row. Browser scroll anchoring
           // may condense its sticky cards after opening a longer detail panel.
           await page
@@ -380,10 +388,11 @@ for (const language of ["ar", "en"] as const) {
             expect(Number(time.weight)).toBeGreaterThanOrEqual(600);
           }
           if ((width === 390 && prayer === "fajr") || (width === 1440 && prayer === "dhuhr")) {
-            await page.screenshot({
-              path: `output/playwright/compact-prayer/${testInfo.project.name}-${language}-${width}-${prayer}.png`,
-              fullPage: true,
-            });
+            await test.step("Prayer screenshot", () =>
+              page.screenshot({
+                path: `output/playwright/compact-prayer/${testInfo.project.name}-${language}-${width}-${prayer}.png`,
+                fullPage: true,
+              }));
           }
         }
         const row = page.getByTestId("home-all-prayers-row");
@@ -397,7 +406,7 @@ for (const language of ["ar", "en"] as const) {
   }
 
   test(`compact prayer ${language} themes, enlarged text and keyboard @cross-browser`, async ({ page }) => {
-    await openHome(page, language);
+    await test.step("Prayer setup", () => openHome(page, language));
     await page.setViewportSize({ width: 390, height: 700 });
     for (const [themeMode, reduceTransparency] of [
       ["light", false],
@@ -412,9 +421,9 @@ for (const language of ["ar", "en"] as const) {
         },
         { themeMode, reduceTransparency },
       );
-      await page.reload({ waitUntil: "domcontentloaded" });
+      await test.step("Prayer reload", () => page.reload({ waitUntil: "domcontentloaded" }));
       await openPrayerDialog(page, "dhuhr");
-      await checkGeometry(page);
+      await test.step("Prayer geometry", () => checkGeometry(page));
       expect(
         (
           await new AxeBuilder({ page })
@@ -427,7 +436,7 @@ for (const language of ["ar", "en"] as const) {
     await page.locator("html").evaluate((element) => {
       element.style.fontSize = "200%";
     });
-    await checkGeometry(page);
+    await test.step("Prayer geometry", () => checkGeometry(page));
     const tileRows = await page
       .locator('[data-density="summary"]')
       .evaluateAll((tiles) => new Set(tiles.map((el) => el.getBoundingClientRect().y)).size);
@@ -451,7 +460,7 @@ for (const language of ["ar", "en"] as const) {
     await guidance.locator("summary").press("Enter");
     await expect(guidance.locator("summary")).toBeFocused();
     await page.emulateMedia({ forcedColors: "active" });
-    await checkGeometry(page);
+    await test.step("Prayer geometry", () => checkGeometry(page));
     await page.goto("/#/prayer/dhuhr");
     await expect(page.getByTestId("prayer-moment-screen")).toBeVisible();
     await expect(page.getByTestId("prayer-open-adhkar")).toBeVisible();

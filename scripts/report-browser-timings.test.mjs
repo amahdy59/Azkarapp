@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { browserTimingMarkdown, summarizeBrowserTimings } from "./report-browser-timings.mjs";
+import { browserStepTimings, browserTimingMarkdown, summarizeBrowserTimings } from "./report-browser-timings.mjs";
 
 test("ranks nested tests across projects and counts failed retry attempts", () => {
   const report = {
@@ -117,4 +117,37 @@ test("retains global runner errors when no individual test could start", () => {
   });
   expect(summary.tests).toEqual([]);
   expect(summary.errors).toEqual(errors);
+});
+
+test("profiles named prayer work across attempts without counting nested steps twice", () => {
+  const report = {
+    suites: [
+      {
+        specs: [
+          {
+            tests: [
+              {
+                projectName: "webkit",
+                results: [
+                  {
+                    steps: [
+                      {
+                        title: "wrapper",
+                        steps: [
+                          { title: "Prayer setup", duration: 80, steps: [{ title: "Prayer nested", duration: 70 }] },
+                        ],
+                      },
+                    ],
+                  },
+                  { steps: [{ title: "Prayer setup", duration: 20 }] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  expect(browserStepTimings(report)).toEqual([{ project: "webkit", title: "Prayer setup", count: 2, durationMs: 100 }]);
+  expect(browserStepTimings({})).toEqual([]);
 });
