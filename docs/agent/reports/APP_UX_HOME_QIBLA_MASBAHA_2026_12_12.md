@@ -30,6 +30,14 @@ All three mobile WebKit journey cases passed, with the English case passing when
 
 The complete pnpm check gate passed in 482.8 seconds. The final targeted formatting check passed after test and dictionary cleanup.
 
+## Selection and alignment follow-up
+
+The owner requests immediate selection in a centered modal, with search only when the collection exceeds thirteen items. The nine current items use direct action rows with a check for the current selection. Arrow keys explore rows, Enter selects and closes, and Escape cancels. Existing independent counts are restored. The count, target and completion check share the ring center at x=195px in the 390px test. The bead starting angle now places the odd bead on the tassel axis, giving mirrored left and right geometry. Screenshots are masbaha-centered-33.png and masbaha-picker-modal.png.
+
+The follow-up passed 27 focused unit tests, eleven Chromium picker/settings cases and the picker keyboard case in both Firefox and WebKit. A broader 33-case run passed 27 and exposed six English Home category card equal-height failures, each measuring a 19.5px difference. Those category files are unchanged by this follow-up. This report leaves that broader acceptance finding open.
+
+The follow-up full pnpm check gate passed in 441.8 seconds.
+
 ## Next phase
 
 Pause for owner validation. The next review group covers reading space in books and learning screens.

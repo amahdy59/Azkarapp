@@ -12,7 +12,6 @@ async function options(user: ReturnType<typeof userEvent.setup>, more = false) {
 async function choose(user: ReturnType<typeof userEvent.setup>, id: string) {
   await user.click(screen.getByTestId("counter-zikr-filter"));
   await user.click(screen.getByTestId(`zikr-option-${id}`));
-  await user.click(screen.getByRole("button", { name: /^(Continue|متابعة)$/u, exact: true }));
 }
 function swipe(canvas: HTMLElement) {
   fireEvent.touchStart(canvas, { touches: [{ clientX: 200, clientY: 100 }] });
@@ -186,12 +185,11 @@ describe("CustomCounterScreen", () => {
       expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("1 / 100"));
     },
   );
-  it("stages a searchable dhikr choice and closes without changing the selected reading", async () => {
+  it("closes the picker without changing the selected reading", async () => {
     const user = userEvent.setup();
     render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} />);
     await user.click(screen.getByTestId("counter-zikr-filter"));
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-    await user.click(screen.getByTestId("zikr-option-auth_la_hawla_wala_quwwata"));
     await user.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByText(AUTHENTIC_AZKAR_COLLECTION[0]!.textAr)).toBeVisible();
   });
@@ -199,11 +197,10 @@ describe("CustomCounterScreen", () => {
     const user = userEvent.setup();
     render(<CustomCounterScreen isArabic direction="rtl" onBack={vi.fn()} />);
     await user.click(screen.getByTestId("counter-zikr-filter"));
-    expect(screen.getAllByRole("radio")).toHaveLength(AUTHENTIC_AZKAR_COLLECTION.length);
+    expect(screen.getAllByTestId(/^zikr-option-/)).toHaveLength(AUTHENTIC_AZKAR_COLLECTION.length);
     for (const item of AUTHENTIC_AZKAR_COLLECTION)
       expect(screen.getByTestId(`zikr-option-${item.id}`)).toHaveTextContent(item.textAr);
     await user.click(screen.getByTestId("zikr-option-auth_sayyid_al_istighfar"));
-    await user.click(screen.getByRole("button", { name: "متابعة" }));
     expect(
       screen.getByText(AUTHENTIC_AZKAR_COLLECTION.find((item) => item.id === "auth_sayyid_al_istighfar")!.textAr),
     ).toBeVisible();
@@ -233,7 +230,6 @@ describe("CustomCounterScreen", () => {
     await user.click(screen.getByTestId("counter-zikr-filter"));
     expect(screen.getByText("3 / 100")).toBeVisible();
     await user.click(screen.getByTestId("zikr-option-auth_subhanallah_wabihamdihi"));
-    await user.click(screen.getByRole("button", { name: "Continue", exact: true }));
     expect(counter).toHaveAccessibleName(expect.stringContaining("3 / 100"));
     await choose(user, "auth_la_hawla_wala_quwwata");
     expect(counter).toHaveAccessibleName(expect.stringContaining("2 / 100"));

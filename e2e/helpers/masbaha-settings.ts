@@ -81,22 +81,16 @@ export async function checkMasbahaDhikr(page: Page, language: "ar" | "en") {
       );
     }),
   ).toBe(true);
-  const choices = sheet.getByRole("radio");
+  const choices = sheet.locator('[data-testid^="zikr-option-"]');
   for (const choice of await choices.all()) {
     expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(64);
     expect(await choice.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
   }
-  await choices.first().focus();
-  await page.keyboard.press("End");
-  await expect(choices.last()).toBeFocused();
+  await expect(sheet).toHaveAttribute("data-overlay-surface", "modal");
+  await expect(sheet.getByRole("searchbox")).toHaveCount(0);
+  await expect(sheet.getByRole("button", { name: t(language, "common.continue"), exact: true })).toHaveCount(0);
+  await choices.last().focus();
   await expect(choices.last()).toBeInViewport();
-  // Search and confirmation stay separate from the scrolling options.
-  await expect(sheet.getByRole("searchbox", { name: t(language, "counter.searchLabel"), exact: true })).toBeInViewport({
-    ratio: 1,
-  });
-  await expect(sheet.getByRole("button", { name: t(language, "common.continue"), exact: true })).toBeInViewport({
-    ratio: 1,
-  });
   expect((await new AxeBuilder({ page }).include('[data-testid="masbaha-dhikr-sheet"]').analyze()).violations).toEqual(
     [],
   );

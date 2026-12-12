@@ -6381,3 +6381,7 @@ The owner removes the misleading location dropdown arrow and requests centered Q
 ## 2026-12-12 — Masbaha reference composition
 
 The owner reiterated the supplied Masbaha image during the isolated UX implementation. Place the selected reviewed dhikr inside the gold-outlined selector above the bead counter. Group Information, Listen, Share and Expand in a labeled circular utility row. Place Undo and Reset in a separate row. Use the real count and target. Beads is the default for new installations while explicit saved appearance preferences and legacy mappings are retained. Listen explains missing verified coverage until a recording is assigned. Preserve confirmation, source attribution, counting, focus recovery and enlarged-text scrolling. This supersedes the earlier three-action Masbaha footer composition.
+
+## 2026-12-12 — Immediate Masbaha selection and centered modal
+
+The owner requests a centered modal, immediate selection without Continue, and search only above thirteen items. Use native action rows. Arrow keys explore without choosing, Enter or a click selects, and dismissal keeps the active item. Preserve each item’s saved tally and return focus to the selector. Align the count, target and completion icon on the bead ring center. Start the odd bead at the tassel axis so both sides mirror.

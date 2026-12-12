@@ -124,7 +124,7 @@ export function MasbahaBeads({
   return (
     <span className="masbaha-beads" aria-hidden="true">
       {Array.from({ length: 33 }, (_, index) => {
-        const angle = (index / 33) * Math.PI * 2 - Math.PI / 2;
+        const angle = (index / 33) * Math.PI * 2 + Math.PI / 2;
         const filled = index < Math.floor(progress);
         const current = !filled && index === Math.floor(progress) && progress > 0;
         return (
