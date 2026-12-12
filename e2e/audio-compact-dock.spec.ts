@@ -319,8 +319,23 @@ for (const scenario of scenarios) {
       await expect(seek).toHaveValue("0");
       await page.keyboard.press(language === "ar" ? "ArrowLeft" : "ArrowRight");
       await expect(seek).toHaveValue("5");
+      const clock = await page.evaluateHandle(
+        () => (window as unknown as { __compactAudio: HTMLAudioElement }).__compactAudio,
+      );
+      const spoken = await seek.getAttribute("aria-valuetext");
+      const fill = await seek.evaluate((node) => node.style.getPropertyValue("--audio-range-fill"));
       await expand.focus();
       await page.keyboard.press("Enter");
+      const expandedSeek = player.getByRole("slider", { name: t(language, "audioPlayer.seek") });
+      await expect(expandedSeek).toHaveValue("5");
+      expect(await expandedSeek.getAttribute("aria-valuetext")).toBe(spoken);
+      expect(await expandedSeek.evaluate((node) => node.style.getPropertyValue("--audio-range-fill"))).toBe(fill);
+      expect(
+        await clock.evaluate(
+          (audio) => audio === (window as unknown as { __compactAudio: HTMLAudioElement }).__compactAudio,
+        ),
+      ).toBe(true);
+      await clock.dispose();
       await expect(player).toHaveAttribute("data-variant", "expanded");
       await expect(player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true })).toHaveText(
         t(language, "audioPlayer.minimizeShort"),
@@ -364,6 +379,7 @@ for (const scenario of scenarios) {
       }
       await page.keyboard.press("Escape");
       await expect(expand).toBeFocused();
+      await expect(player.getByRole("slider", { name: t(language, "audioPlayer.seek") })).toHaveValue("5");
       await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();
       await expect(player).toHaveCount(0);
     });

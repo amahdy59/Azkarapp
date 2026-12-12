@@ -171,29 +171,10 @@ html[data-mushaf-focus="true"] .floating-audio-player {
 }
 .audio-compact-range {
   height: 44px;
-  touch-action: pan-y;
 }
 
-.audio-compact-progress .audio-compact-range::-webkit-slider-runnable-track {
-  height: 0.25rem;
-}
-
-.audio-compact-progress .audio-compact-range::-webkit-slider-thumb {
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-top: -0.25rem;
-}
-
-.audio-compact-progress .audio-compact-range::-moz-range-track {
-  height: 0.25rem;
-}
-
-.audio-compact-progress .audio-compact-range::-moz-range-thumb {
-  width: 0.75rem;
-  height: 0.75rem;
-}
 @media (forced-colors: active) {
-  .audio-compact-range {
+  .audio-timeline-range {
     appearance: auto;
   }
 }
@@ -667,6 +648,10 @@ html[data-mushaf-focus="true"] .floating-audio-player {
   pointer-events: none;
   gap: 1px;
 }
+/* Align the waveform with the native thumb centre at both ends. */
+.audio-seek-waveform {
+  inset-inline: 7px;
+}
 .audio-seek-waveform > span,
 .audio-seek-waveform-played > span {
   width: 2px;
@@ -691,7 +676,6 @@ html[data-mushaf-focus="true"] .floating-audio-player {
   margin-inline-start: -1px;
   transform: translateY(-50%);
   pointer-events: none;
-  z-index: 2;
   transition: transform 120ms ease;
 }
 
@@ -716,26 +700,6 @@ html[data-mushaf-focus="true"] .floating-audio-player {
   .audio-seek-waveform-playhead {
     background: Highlight;
   }
-}
-.audio-seek-control--waveform .audio-timeline-range::-webkit-slider-runnable-track {
-  background: transparent;
-}
-.audio-seek-control--waveform .audio-timeline-range::-moz-range-track {
-  background: transparent;
-}
-/* A transparent thumb preserves native dragging without a large circular marker. */
-.audio-seek-control .audio-timeline-range::-webkit-slider-thumb {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  width: 0;
-  margin-inline: 0;
-}
-.audio-seek-control .audio-timeline-range::-moz-range-thumb {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  width: 0;
 }
 .audio-seek-control:focus-within {
   outline: 3px solid var(--ring);
@@ -991,20 +955,23 @@ html[data-mushaf-focus="true"] .floating-audio-player {
    across engines without bitmap artwork or a scripted slider. */
 .audio-timeline-range {
   --audio-range-fill: var(--muted);
+  position: relative;
+  touch-action: pan-y;
+  margin: 0;
   background: transparent;
 }
 
 .audio-timeline-range::-webkit-slider-runnable-track {
-  height: 0.5rem;
+  height: 4px;
   border-radius: 9999px;
   background: var(--audio-range-fill);
 }
 
 .audio-timeline-range::-webkit-slider-thumb {
   box-sizing: border-box;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-top: -0.3125rem;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
   appearance: none;
   border: 2px solid var(--card);
   border-radius: 9999px;
@@ -1013,15 +980,15 @@ html[data-mushaf-focus="true"] .floating-audio-player {
 }
 
 .audio-timeline-range::-moz-range-track {
-  height: 0.5rem;
+  height: 4px;
   border-radius: 9999px;
   background: var(--audio-range-fill);
 }
 
 .audio-timeline-range::-moz-range-thumb {
   box-sizing: border-box;
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 14px;
+  height: 14px;
   border: 2px solid var(--card);
   border-radius: 9999px;
   background: var(--primary);
@@ -1362,7 +1329,7 @@ html[data-mushaf-focus="true"] .floating-audio-player {
 }
 
 /* Approved audio review: stable identity, visible recovery, and usable enlarged transport. */
-.audio-compact-layout > :is(.audio-active-settings, .audio-track-notice) {
+.audio-compact-layout > :is(.audio-active-settings, .audio-track-notice, [role="alert"]) {
   grid-column: 1 / -1;
 }
 .audio-compact-card {
@@ -1373,6 +1340,9 @@ html[data-mushaf-focus="true"] .floating-audio-player {
   justify-self: end;
 }
 .audio-primary-play {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 24%),
+    0 2px 5px rgb(0 0 0 / 16%);
   background-color: var(--primary) !important;
   color: var(--primary-foreground) !important;
 }

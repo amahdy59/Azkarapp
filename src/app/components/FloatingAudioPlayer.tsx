@@ -1,3 +1,4 @@
+import { AudioTimeline } from "./AudioTimeline";
 import { AudioTrackNotice } from "./AudioTrackNotice";
 import { ListeningTimingDetails } from "./ListeningTimingDetails";
 import { ListeningResumeButton } from "./ListeningResumeButton";
@@ -30,7 +31,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
@@ -79,8 +79,6 @@ const AUDIO_ICON_ACTION =
 const AUDIO_CHROME_ACTION =
   "audio-chrome-btn flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-fast active:scale-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
 
-const AUDIO_TIME_LABEL = "text-center text-xs font-medium tabular-nums text-muted-foreground";
-
 const AUDIO_OPTION_GROUP = "audio-options-list flex flex-col";
 
 const ACTION_FOCUS = "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring";
@@ -97,40 +95,6 @@ function getErrorMessage(code: string | undefined, language: AppLanguage) {
   if (code === "offline-not-cached") return t(language, "audioPlayer.errorOffline");
   if (code === "decode") return t(language, "audioPlayer.errorDecode");
   return t(language, "audioPlayer.errorUnavailable");
-}
-
-function formatTime(seconds: number, language: AppLanguage) {
-  const safeSeconds = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
-  const hours = Math.floor(safeSeconds / 3600);
-  const minutes = Math.floor((safeSeconds % 3600) / 60);
-  const remainder = safeSeconds % 60;
-  if (hours > 0) {
-    return formatNumerals(
-      `${hours}:${minutes.toString().padStart(2, "0")}:${remainder.toString().padStart(2, "0")}`,
-      language,
-    );
-  }
-  return formatNumerals(`${minutes}:${remainder.toString().padStart(2, "0")}`, language);
-}
-
-function accessibleTime(current: number, duration: number, language: AppLanguage) {
-  const describe = (seconds: number) => {
-    const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
-    const hours = Math.floor(safe / 3600);
-    const minutes = Math.floor((safe % 3600) / 60);
-    const remainder = Math.floor(safe % 60);
-    if (hours > 0) {
-      return language === "ar"
-        ? `${formatNumerals(hours, language)} ساعة و${formatNumerals(minutes, language)} دقيقة و${formatNumerals(remainder, language)} ثانية`
-        : `${hours} hour${hours === 1 ? "" : "s"} ${minutes} minute${minutes === 1 ? "" : "s"} ${remainder} second${remainder === 1 ? "" : "s"}`;
-    }
-    return language === "ar"
-      ? `${formatNumerals(minutes, language)} دقيقة و${formatNumerals(remainder, language)} ثانية`
-      : `${minutes} minute${minutes === 1 ? "" : "s"} ${remainder} second${remainder === 1 ? "" : "s"}`;
-  };
-  return language === "ar"
-    ? `${describe(current)} من ${describe(duration)}`
-    : `${describe(current)} of ${describe(duration)}`;
 }
 
 /** Distinct track/ten-second glyphs retain native names and full-size targets. */
@@ -570,7 +534,7 @@ export function FloatingAudioPlayer({
 
   const liveMessage =
     state.status === "error"
-      ? getErrorMessage(state.error?.code, language)
+      ? ""
       : state.announcement === "sleep-timer-ended"
         ? t(language, "listening.sleepEnded")
         : state.announcement === "entry-completed"
@@ -586,13 +550,8 @@ export function FloatingAudioPlayer({
                 ? `${t(language, "audioPlayer.trackChanged")}: ${title} · ${reciterDisplayName}`
                 : "";
 
-  const waveform = getAudioWaveform(currentSegment);
   const repeatEnabled = currentEntry.playbackMode === "repeat-prescribed-count" || currentEntry.repetitions > 1;
   const canRepeat = currentEntry.supportedModes.includes("repeat-prescribed-count");
-  const progressPercent =
-    Number.isFinite(state.duration) && state.duration > 0
-      ? Math.min(100, Math.max(0, (state.currentTime / state.duration) * 100))
-      : 0;
   const positionChip = totalTracks > 1 ? `${t(language, "audioPlayer.track")} ${queuePosition}` : null;
   const repeatLabel = t(language, "audioPlayer.repeatPrescribed", {
     count: formatNumerals(currentEntry.prescribedRepetitions, language),
@@ -617,47 +576,115 @@ export function FloatingAudioPlayer({
       </p>
     ) : null;
 
-  const renderWaveform = (peaks: readonly number[], height: number, testId: string, amplitudePower = 1) => {
-    let minPeak = 255;
-    let maxPeak = 0;
-    for (let i = 0; i < peaks.length; i++) {
-      const p = peaks[i]!;
-      if (p < minPeak) minPeak = p;
-      if (p > maxPeak) maxPeak = p;
-    }
-    const peakRange = maxPeak - minPeak;
-    const calcHeight = (peak: number) => {
-      if (peakRange > 15) {
-        const normalized = (peak - minPeak) / peakRange;
-        return Math.max(2.5, (0.18 + 0.82 * Math.pow(normalized, amplitudePower)) * height);
-      }
-      return Math.max(2, Math.pow(peak / 255, amplitudePower) * height);
-    };
-
-    return (
-      <div className="audio-seek-waveform" aria-hidden="true" data-testid={testId}>
-        {peaks.map((peak, index) => (
-          <span key={index} style={{ height: calcHeight(peak) }} />
-        ))}
-        <div
-          className="audio-seek-waveform-played"
-          style={{
-            clipPath:
-              direction === "rtl" ? `inset(0 0 0 ${100 - progressPercent}%)` : `inset(0 ${100 - progressPercent}% 0 0)`,
-          }}
+  const recovery = state.status === "error" && (
+    <div className="mt-2 rounded-2xl border border-destructive/30 bg-destructive/10 p-3" role="alert">
+      <p className="text-label font-semibold text-destructive">{getErrorMessage(state.error?.code, language)}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={controller.retry}
+          className={`min-h-11 rounded-xl bg-primary px-4 text-xs font-bold text-primary-foreground ${ACTION_FOCUS}`}
         >
-          {peaks.map((peak, index) => (
-            <span key={index} style={{ height: calcHeight(peak) }} />
-          ))}
-        </div>
-        <div
-          className="audio-seek-waveform-playhead"
-          data-testid={`${testId}-playhead`}
-          style={{
-            height: `${height + 2}px`,
-            insetInlineStart: `clamp(1px, ${progressPercent}%, calc(100% - 1px))`,
-          }}
-        />
+          {t(language, "audioPlayer.retry")}
+        </button>
+        <button
+          type="button"
+          onClick={controller.skip}
+          className={`min-h-11 rounded-xl border border-border px-4 text-xs font-bold text-foreground ${ACTION_FOCUS}`}
+        >
+          {t(language, "audioPlayer.skip")}
+        </button>
+        <button
+          type="button"
+          onClick={controller.stop}
+          className={`min-h-11 rounded-xl border border-destructive/40 px-4 text-xs font-bold text-destructive ${ACTION_FOCUS}`}
+        >
+          {t(language, "audioPlayer.stop")}
+        </button>
+      </div>
+    </div>
+  );
+  const canonicalListening = Boolean(
+    currentEntry.contentKind === "quran" && currentEntry.quranRange && currentEntry.mushafPages?.length,
+  );
+  const renderTransport = (compact: boolean) => {
+    const showTracks = compact ? totalTracks > 1 : !canonicalListening;
+    const playLabel = t(language, isPlaying ? "audioPlayer.pause" : "audioPlayer.play");
+    const canSeek = Number.isFinite(state.duration) && state.duration > 0;
+    return (
+      <div
+        className={compact ? "audio-compact-transport" : "audio-expanded-transport"}
+        data-tracks={totalTracks > 1 ? "multiple" : "single"}
+        dir={direction}
+      >
+        {showTracks && (
+          <TransportButton
+            label={t(language, "audioPlayer.previousShort")}
+            ariaLabel={t(language, navigation ? "audioPlayer.previousSurah" : "audioPlayer.previous")}
+            onClick={controller.previous}
+            disabled={trackIndex === 0 || navigation?.pendingIndex != null}
+          >
+            {/* data-rtl-flip mirrors the directional arrow in RTL context */}
+            <SkipBack size={20} aria-hidden="true" data-rtl-flip />
+          </TransportButton>
+        )}
+
+        {!compact && (
+          <TransportButton
+            label={t(language, "audioPlayer.back10Short")}
+            ariaLabel={t(language, "audioPlayer.jumpBack10")}
+            onClick={() => jumpSeconds(-10)}
+            disabled={!canSeek}
+          >
+            <span className="audio-ten-second-icon" aria-hidden="true">
+              <ClockRewind className="size-5" data-rtl-flip />
+              <span>{formatNumerals(10, language)}</span>
+            </span>
+          </TransportButton>
+        )}
+
+        <button
+          style={{ borderRadius: 9999 }}
+          type="button"
+          onClick={isPlaying ? controller.pause : controller.play}
+          aria-label={playLabel}
+          title={playLabel}
+          className={`audio-primary-play flex ${compact ? "size-12" : "size-16"} shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-transform duration-fast active:scale-95 hover:bg-primary/90 ${ACTION_FOCUS}`}
+        >
+          <span className="flex items-center justify-center">
+            {isPlaying ? (
+              <Pause size={compact ? 22 : 24} aria-hidden="true" />
+            ) : (
+              <Play size={compact ? 22 : 24} aria-hidden="true" />
+            )}
+          </span>
+        </button>
+
+        {!compact && (
+          <TransportButton
+            label={t(language, "audioPlayer.forward10Short")}
+            ariaLabel={t(language, "audioPlayer.jumpForward10")}
+            onClick={() => jumpSeconds(10)}
+            disabled={!canSeek}
+          >
+            <span className="audio-ten-second-icon" aria-hidden="true">
+              <ClockFastForward className="size-5" data-rtl-flip />
+              <span>{formatNumerals(10, language)}</span>
+            </span>
+          </TransportButton>
+        )}
+
+        {showTracks && (
+          <TransportButton
+            label={t(language, "audioPlayer.nextShort")}
+            ariaLabel={t(language, navigation ? "audioPlayer.nextSurah" : "audioPlayer.next")}
+            onClick={controller.next}
+            disabled={trackIndex === totalTracks - 1 || navigation?.pendingIndex != null}
+          >
+            {/* data-rtl-flip mirrors the directional arrow in RTL context */}
+            <SkipForward size={20} aria-hidden="true" data-rtl-flip />
+          </TransportButton>
+        )}
       </div>
     );
   };
@@ -812,89 +839,30 @@ export function FloatingAudioPlayer({
                   </button>
                 </div>
               </div>
-              <div className="audio-compact-transport" data-tracks={totalTracks > 1 ? "multiple" : "single"}>
-                {totalTracks > 1 && (
-                  <TransportButton
-                    label={t(language, "audioPlayer.previousShort")}
-                    ariaLabel={t(language, navigation ? "audioPlayer.previousSurah" : "audioPlayer.previous")}
-                    onClick={controller.previous}
-                    disabled={trackIndex === 0 || navigation?.pendingIndex != null}
-                  >
-                    <SkipBack size={20} aria-hidden="true" data-rtl-flip />
-                  </TransportButton>
-                )}
-                <button
-                  style={{ borderRadius: 9999 }}
-                  type="button"
-                  onClick={isPlaying ? controller.pause : controller.play}
-                  aria-label={isPlaying ? t(language, "audioPlayer.pause") : t(language, "audioPlayer.play")}
-                  title={isPlaying ? t(language, "audioPlayer.pause") : t(language, "audioPlayer.play")}
-                  className={`audio-primary-play flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-transform duration-fast active:scale-95 hover:bg-primary/90 ${ACTION_FOCUS}`}
-                >
-                  {isPlaying ? <Pause size={22} aria-hidden="true" /> : <Play size={22} aria-hidden="true" />}
-                </button>
-                {totalTracks > 1 && (
-                  <TransportButton
-                    label={t(language, "audioPlayer.nextShort")}
-                    ariaLabel={t(language, navigation ? "audioPlayer.nextSurah" : "audioPlayer.next")}
-                    onClick={controller.next}
-                    disabled={trackIndex === totalTracks - 1 || navigation?.pendingIndex != null}
-                  >
-                    <SkipForward size={20} aria-hidden="true" data-rtl-flip />
-                  </TransportButton>
-                )}
-              </div>
+              {renderTransport(true)}
               {desktopVolume}
             </div>
             <span id={compactDescriptionId} className="sr-only">
               {title} · {reciterDisplayName} · {positionChip}
             </span>
-            <div data-testid="audio-compact-progress" className="audio-compact-progress" dir={direction}>
-              <span
-                dir="ltr"
-                className="audio-compact-time audio-compact-time--elapsed text-xs tabular-nums text-muted-foreground"
-              >
-                <span className="sr-only">{t(language, "audioPlayer.elapsed")}: </span>
-                {formatTime(state.currentTime, language)}
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={Math.max(0, state.duration)}
-                step="any"
-                value={Math.min(state.currentTime, state.duration || 0)}
-                disabled={state.duration <= 0}
-                onChange={(event) => controller.seek(Number(event.currentTarget.value))}
-                onKeyDown={handleTimelineKeyDown}
-                aria-label={t(language, "audioPlayer.seek")}
-                aria-keyshortcuts="PageUp PageDown Home End"
-                aria-valuetext={accessibleTime(state.currentTime, state.duration, language)}
-                style={
-                  {
-                    "--audio-range-fill": `linear-gradient(to ${direction === "rtl" ? "left" : "right"}, var(--primary) ${progressPercent}%, var(--muted-foreground) ${progressPercent}%)`,
-                  } as CSSProperties
-                }
-                className={`audio-timeline-range audio-compact-range min-w-0 flex-1 cursor-pointer appearance-none rounded-lg accent-primary ${ACTION_FOCUS} disabled:cursor-default disabled:opacity-50`}
-              />
-              <span
-                dir="ltr"
-                className="audio-compact-time audio-compact-time--duration text-xs tabular-nums text-muted-foreground"
-              >
-                <span className="sr-only">{t(language, "audioPlayer.totalTime")}: </span>
-                {formatTime(state.duration, language)}
-              </span>
-            </div>
+            <AudioTimeline
+              compact={true}
+              language={language}
+              direction={direction}
+              duration={state.duration}
+              currentTime={state.currentTime}
+              seek={controller.seek}
+              onKeyDown={handleTimelineKeyDown}
+            />
             {renderActiveSettings()}
             <AudioTrackNotice controller={controller} language={language} />
+            {recovery}
           </div>
         </div>
       )}
     </motion.section>
   );
 
-  const canonicalListening = Boolean(
-    currentEntry.contentKind === "quran" && currentEntry.quranRange && currentEntry.mushafPages?.length,
-  );
   const listeningDesk = canonicalListening && state.plan.entries.length === 1 && !focusMode;
   const wordEmphasisControl = (
     <AudioWordEmphasisControl language={language} value={wordEmphasis} onChange={setWordEmphasis} />
@@ -1284,71 +1252,6 @@ export function FloatingAudioPlayer({
     );
   }
 
-  const transport = (
-    <div className="audio-expanded-transport" data-tracks={totalTracks > 1 ? "multiple" : "single"} dir={direction}>
-      {!canonicalListening && (
-        <TransportButton
-          label={t(language, "audioPlayer.previousShort")}
-          ariaLabel={t(language, navigation ? "audioPlayer.previousSurah" : "audioPlayer.previous")}
-          onClick={controller.previous}
-          disabled={trackIndex === 0 || navigation?.pendingIndex != null}
-        >
-          {/* data-rtl-flip mirrors the directional arrow in RTL context */}
-          <SkipBack size={20} aria-hidden="true" data-rtl-flip />
-        </TransportButton>
-      )}
-
-      <TransportButton
-        label={t(language, "audioPlayer.back10Short")}
-        ariaLabel={t(language, "audioPlayer.jumpBack10")}
-        onClick={() => jumpSeconds(-10)}
-        disabled={state.duration <= 0}
-      >
-        <span className="audio-ten-second-icon" aria-hidden="true">
-          <ClockRewind className="size-5" data-rtl-flip />
-          <span>{formatNumerals(10, language)}</span>
-        </span>
-      </TransportButton>
-
-      <button
-        style={{ borderRadius: 9999 }}
-        type="button"
-        onClick={isPlaying ? controller.pause : controller.play}
-        aria-label={isPlaying ? t(language, "audioPlayer.pause") : t(language, "audioPlayer.play")}
-        title={isPlaying ? t(language, "audioPlayer.pause") : t(language, "audioPlayer.play")}
-        className={`audio-primary-play flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-transform duration-fast active:scale-95 hover:bg-primary/90 ${ACTION_FOCUS}`}
-      >
-        <span className="flex items-center justify-center">
-          {isPlaying ? <Pause size={24} aria-hidden="true" /> : <Play size={24} aria-hidden="true" />}
-        </span>
-      </button>
-
-      <TransportButton
-        label={t(language, "audioPlayer.forward10Short")}
-        ariaLabel={t(language, "audioPlayer.jumpForward10")}
-        onClick={() => jumpSeconds(10)}
-        disabled={state.duration <= 0}
-      >
-        <span className="audio-ten-second-icon" aria-hidden="true">
-          <ClockFastForward className="size-5" data-rtl-flip />
-          <span>{formatNumerals(10, language)}</span>
-        </span>
-      </TransportButton>
-
-      {!canonicalListening && (
-        <TransportButton
-          label={t(language, "audioPlayer.nextShort")}
-          ariaLabel={t(language, navigation ? "audioPlayer.nextSurah" : "audioPlayer.next")}
-          onClick={controller.next}
-          disabled={trackIndex === totalTracks - 1 || navigation?.pendingIndex != null}
-        >
-          {/* data-rtl-flip mirrors the directional arrow in RTL context */}
-          <SkipForward size={20} aria-hidden="true" data-rtl-flip />
-        </TransportButton>
-      )}
-    </div>
-  );
-
   return (
     <AudioPlayerSurface
       readingTheme={canonicalListening ? mushafTheme : undefined}
@@ -1625,6 +1528,7 @@ export function FloatingAudioPlayer({
             <div className="audio-expanded-controls mx-auto w-full max-w-5xl shrink-0 pt-1">
               <div className="sr-only" ref={setTimingStatusHost} />
               <AudioTrackNotice controller={controller} language={language} />
+              {recovery}
               {renderActiveSettings()}
               {!canonicalListening && listeningTiming && !followListeningText && (
                 <div className="audio-word-recovery">
@@ -1652,43 +1556,18 @@ export function FloatingAudioPlayer({
                 </div>
               )}
               {/* The seek control announces time; Quran keeps its reading chrome quiet. */}
-              <div className="audio-seek-row flex items-center gap-2 px-1" dir={direction}>
-                <span dir="ltr" className={AUDIO_TIME_LABEL}>
-                  <span className="sr-only">{t(language, "audioPlayer.elapsed")}: </span>
-                  {formatTime(state.currentTime, language)}
-                </span>
-                <div
-                  className={`audio-seek-control relative flex min-w-0 flex-1 items-center h-11 ${waveform ? "audio-seek-control--waveform" : ""}`}
-                >
-                  {waveform && renderWaveform(waveform, 18, "audio-seek-waveform")}
-                  <input
-                    type="range"
-                    min={0}
-                    max={Math.max(0, state.duration)}
-                    step="any"
-                    value={Math.min(state.currentTime, state.duration || 0)}
-                    disabled={state.duration <= 0}
-                    onChange={(event) => controller.seek(Number(event.currentTarget.value))}
-                    onKeyDown={handleTimelineKeyDown}
-                    aria-label={t(language, "audioPlayer.seek")}
-                    aria-keyshortcuts="PageUp PageDown"
-                    aria-valuetext={accessibleTime(state.currentTime, state.duration, language)}
-                    style={
-                      {
-                        "--audio-range-fill": `linear-gradient(to ${direction === "rtl" ? "left" : "right"}, var(--primary) ${progressPercent}%, var(--muted-foreground) ${progressPercent}%)`,
-                      } as CSSProperties
-                    }
-                    className={`audio-timeline-range h-11 w-full cursor-pointer appearance-none accent-primary ${ACTION_FOCUS}`}
-                  />
-                </div>
-                <span dir="ltr" className={AUDIO_TIME_LABEL}>
-                  <span className="sr-only">{t(language, "audioPlayer.totalTime")}: </span>
-                  {formatTime(state.duration, language)}
-                </span>
-              </div>
-
+              <AudioTimeline
+                compact={false}
+                language={language}
+                direction={direction}
+                duration={state.duration}
+                currentTime={state.currentTime}
+                seek={controller.seek}
+                onKeyDown={handleTimelineKeyDown}
+                peaks={getAudioWaveform(currentSegment)}
+              />
               <div className="audio-expanded-transport-row">
-                {transport}
+                {renderTransport(false)}
                 {!focusMode && desktopVolume}
               </div>
 
@@ -1756,38 +1635,6 @@ export function FloatingAudioPlayer({
                   </div>,
                   audioOptionsHost,
                 )}
-
-              {/* Error state */}
-              {state.status === "error" && (
-                <div className="mt-2 rounded-2xl border border-destructive/30 bg-destructive/10 p-3" role="alert">
-                  <p className="text-label font-semibold text-destructive">
-                    {getErrorMessage(state.error?.code, language)}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={controller.retry}
-                      className={`min-h-11 rounded-xl bg-primary px-4 text-xs font-bold text-primary-foreground ${ACTION_FOCUS}`}
-                    >
-                      {t(language, "audioPlayer.retry")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={controller.skip}
-                      className={`min-h-11 rounded-xl border border-border px-4 text-xs font-bold text-foreground ${ACTION_FOCUS}`}
-                    >
-                      {t(language, "audioPlayer.skip")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={controller.stop}
-                      className={`min-h-11 rounded-xl border border-destructive/40 px-4 text-xs font-bold text-destructive ${ACTION_FOCUS}`}
-                    >
-                      {t(language, "audioPlayer.stop")}
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </motion.div>

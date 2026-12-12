@@ -1657,6 +1657,7 @@ const ar = {
     nextShort: "التالي",
     back10Short: "تأخير ١٠",
     elapsed: "الوقت المنقضي",
+    durationUnknown: "مدة التسجيل غير متاحة بعد",
     totalTime: "مدة التسجيل كاملة",
     forward10Short: "تقديم ١٠",
     track: "المقطع",

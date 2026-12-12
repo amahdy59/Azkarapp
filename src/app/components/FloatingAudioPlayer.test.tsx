@@ -578,6 +578,41 @@ describe("FloatingAudioPlayer", () => {
     expect(document.querySelector('[data-variant="compact"]')).toBeInTheDocument();
   });
 
+  it.each(["ar", "en"] as const)("keeps elapsed time, progress and native seeking synchronized in %s", (language) => {
+    const controller = createController();
+    const view = render(<FloatingAudioPlayer controller={controller} language={language} />);
+    for (const expanded of [false, true]) {
+      if (expanded) fireEvent.click(screen.getByTestId("reader-audio-expand"));
+      for (const percent of [0, 25, 50, 100]) {
+        controller.state.currentTime = percent * 6;
+        view.rerender(<FloatingAudioPlayer controller={controller} language={language} />);
+        const slider = screen.getByRole("slider", { name: t(language, "audioPlayer.seek") });
+        expect(slider).toHaveValue(String(percent * 6));
+        expect(slider.style.getPropertyValue("--audio-range-fill")).toContain(
+          "to " + (language === "ar" ? "left" : "right") + ", var(--primary) " + percent + "%",
+        );
+        expect(slider).toHaveAttribute("aria-keyshortcuts", "PageUp PageDown Home End");
+        expect(slider.getAttribute("aria-valuetext")).toContain(language === "ar" ? "من" : "of");
+      }
+      controller.state.duration = Infinity;
+      view.rerender(<FloatingAudioPlayer controller={controller} language={language} />);
+      const unavailable = screen.getByRole("slider", { name: t(language, "audioPlayer.seek") });
+      expect(unavailable).toBeDisabled();
+      expect(unavailable).toHaveAttribute("aria-valuetext", t(language, "audioPlayer.durationUnknown"));
+      controller.state.duration = 600;
+    }
+  });
+  it("offers the same single playback failure alert and retry in both sizes", () => {
+    const controller = createController();
+    controller.state.status = "error";
+    render(<FloatingAudioPlayer controller={controller} language="en" />);
+    for (const expanded of [true, false]) {
+      if (!expanded) fireEvent.click(screen.getByRole("button", { name: t("en", "audioPlayer.collapse") }));
+      expect(screen.getByRole("alert")).toHaveTextContent(t("en", "audioPlayer.errorUnavailable"));
+      fireEvent.click(screen.getByRole("button", { name: t("en", "audioPlayer.retry") }));
+    }
+    expect(controller.retry).toHaveBeenCalledTimes(2);
+  });
   it("disables compact seeking until the recording duration is known", () => {
     const controller = createController();
     controller.state.duration = 0;
@@ -651,7 +686,7 @@ describe("FloatingAudioPlayer", () => {
     fireEvent.click(screen.getByTestId("reader-audio-expand"));
 
     const timeline = screen.getByRole("slider", { name: "Seek audio" });
-    expect(timeline).toHaveAttribute("aria-keyshortcuts", "PageUp PageDown");
+    expect(timeline).toHaveAttribute("aria-keyshortcuts", "PageUp PageDown Home End");
 
     fireEvent.keyDown(timeline, { key: "PageUp" });
     expect(controller.seek).toHaveBeenLastCalledWith(150);

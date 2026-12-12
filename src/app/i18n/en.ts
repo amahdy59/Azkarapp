@@ -1690,6 +1690,7 @@ const en = {
     nextShort: "Next",
     back10Short: "Rewind 10",
     elapsed: "Elapsed time",
+    durationUnknown: "Recording duration not yet available",
     totalTime: "Total recording time",
     forward10Short: "Forward 10",
     track: "Track",
