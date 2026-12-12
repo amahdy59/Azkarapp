@@ -64,6 +64,31 @@ export function summarizeBrowserTimings(report) {
   };
 }
 
+export function browserStepTimings(report) {
+  const groups = new Map();
+  function steps(items, project) {
+    for (const step of items ?? []) {
+      if (step.title?.startsWith("Prayer ")) {
+        const key = JSON.stringify([project, step.title]);
+        const group = groups.get(key) ?? { project, title: step.title, count: 0, durationMs: 0 };
+        group.count++;
+        group.durationMs += step.duration ?? 0;
+        groups.set(key, group);
+      } else steps(step.steps, project);
+    }
+  }
+  function visit(suites) {
+    for (const suite of suites ?? []) {
+      for (const spec of suite.specs ?? [])
+        for (const test of spec.tests ?? [])
+          for (const result of test.results ?? []) steps(result.steps, test.projectName);
+      visit(suite.suites);
+    }
+  }
+  visit(report.suites);
+  return [...groups.values()].sort((a, b) => b.durationMs - a.durationMs);
+}
+
 const cell = (value) => String(value).replace(/[\r\n|`<>]/g, " ");
 
 /** One readable Actions summary, with the complete attempts retained in JSON. */
@@ -125,6 +150,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         `${(group.durationMs / 1000).toFixed(1)}s  ${group.name}: ${group.tests} tests, ${group.attempts} attempts`,
       );
     }
+    const steps = browserStepTimings(JSON.parse(await readFile(filename, "utf8")));
+    console.log("Named prayer steps including retries:");
+    for (const step of steps)
+      console.log(
+        `${(step.durationMs / 1000).toFixed(1)}s [${step.project}] ${step.title}: ${step.count} observations`,
+      );
+    if (process.env.GITHUB_STEP_SUMMARY && steps.length)
+      await appendFile(
+        process.env.GITHUB_STEP_SUMMARY,
+        "\n### Prayer step profile\n\n| Project | Step | Observations | Seconds |\n| --- | --- | ---: | ---: |\n" +
+          steps
+            .map(
+              (step) =>
+                `| ${cell(step.project)} | ${cell(step.title)} | ${step.count} | ${(step.durationMs / 1000).toFixed(1)} |`,
+            )
+            .join("\n") +
+          "\n",
+      );
     console.log("Most expensive files:");
     for (const group of summary.files.slice(0, 10)) {
       console.log(`${(group.durationMs / 1000).toFixed(1)}s  ${group.name}: ${group.tests} tests`);

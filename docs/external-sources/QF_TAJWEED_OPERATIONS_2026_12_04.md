@@ -50,3 +50,9 @@ The `--publish-private` command requires `QF_PUBLISH_APPROVED=true`; the current
 The app's Remove action clears only `azkar-tajweed-pages-v1`; mutation generations reject stale other-tab writes. Signed source withdrawal and authorization loss remove or hide the optional edition. The server cleanup journal removes obsolete page generations; private checkpoints are never part of the app response. If developer access ends, stop the job and arrange removal of all provider copies, including private research/server material and device invalidation, according to the provider's terms.
 
 Signing-key rotation requires a planned app trust-key update and continuity review. Never expose or paste the key in chat. Keep the synthetic test private key clearly public/test-only and excluded from production trust. OAuth client-secret rotation is independent and belongs in protected server/workflow secret configuration after approval.
+
+## Incremental row envelope compatibility — 2026-12-12
+
+Production incremental Quran core verse and word payloads omit the snapshot-only row discriminator. The importer obtains a missing record_type from the validated mutation envelope, verifies its numeric row ID against record_key, and replaces the complete stored payload. An explicit conflicting type or ID still fails before checkpointing. Existing snapshots and stored rows retain their discriminator. The authenticated dry run applied 36 mutations and projected all 604 pages with the reviewed font metadata. Source row text is preserved. Provider contract reference follows.
+
+https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/resources-sync/
