@@ -2646,6 +2646,7 @@ const ar = {
     expandShort: "توسيع",
     noVerifiedRecording: "لا يتوفر تسجيل موثّق لهذا الذكر.",
     dhikrShort: "الذكر",
+    repetitionsPerBead: "عدد التكرارات لكل خرزة: {count}",
     beadScale: "{beads} خرزة تمثل الهدف البالغ {target}",
     lastSevenDays: "الجولات المكتملة خلال آخر ٧ أيام",
     unfinishedRounds: "الجولات غير المكتملة",

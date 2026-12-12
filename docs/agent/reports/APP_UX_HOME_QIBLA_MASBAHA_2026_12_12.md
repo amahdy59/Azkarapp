@@ -74,3 +74,17 @@ The grouped-bead screenshot masbaha-round-10-unclipped.png shows a four-of-ten e
 ## Next phase
 
 Pause for owner validation. The next review group covers reading space in books and learning screens.
+
+## Final Masbaha artwork review
+
+The bead surface now uses gold only for recorded repetitions. At four of ten, four whole beads are filled. At 125 of 1,000, two whole beads and the lower half of the third are filled. The numeric count remains the accessible source of progress. The updated tassel has a centered cord, collar and strands. The selector uses symmetric grid tracks and one chevron. The grouped scale shares a reserved caption line with the empty state for single-count beads. Custom goals that divide unevenly retain the exact bead and target totals.
+
+Changed MasbahaArtwork, both Masbaha stylesheets, the tassel asset, CustomCounterScreen, and the Arabic and English labels. The English utility label reads “Info” to fit ordinary phone widths. Existing whole-counter input, optional haptics and reduced-motion handling continue to apply.
+
+Updated ZikrComponents unit coverage for whole and fractional boundaries, including a half-fill assertion. Updated the daily progress browser spec to measure selector centering and summary position. All 12 cases passed across Chromium, Firefox and mobile WebKit. A separate Chromium tap on the third bead advanced 125 to 126. Phone-size screenshot evidence is saved as final-masbaha-10.png and final-masbaha-1000.png. Physical haptics and screen-reader acceptance remain open.
+
+### Tassel attachment and tap response
+
+The cord starts at the six-o’clock bead’s lower edge for every bead diameter. Each accepted count swings the tassel around its top attachment for 340 ms, peaking at 5.5 degrees and returning through 2 and 0.6 degrees. The exposed cord is four pixels and the whole tassel is 38 pixels high. A rapid tap starts from the current angle; only one animation runs. App and OS reduced motion keep the tassel still. The decoration has no hit target or accessible name. The ring and text retain their positions. The daily progress browser spec checks the attachment gap, rapid taps, settling, exact count and both reduced-motion paths. The captured tap frames are masbaha-sway-10.png and masbaha-sway-1000.png.
+
+Verification included 43 focused component and asset tests, 15 browser cases on the attached tassel, and all three browser engines passing the tassel regression again after shortening the cord. TypeScript passed. The earlier full repository check passed in 561.4 seconds during development. The next review phase covers book reading space and the active worship-learning step.

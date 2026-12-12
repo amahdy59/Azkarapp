@@ -35,10 +35,12 @@ describe("ZikrCounterSurface", () => {
     for (const [count, total, filled, current] of [
       [30, 100, 7, 1],
       [29, 100, 7, 1],
-      [10, 33, 10, 1],
+      [4, 10, 4, 0],
+      [10, 33, 10, 0],
       [33, 100, 8, 1],
-      [100, 1000, 2, 1],
-      [500, 1000, 10, 1],
+      [100, 1000, 2, 0],
+      [125, 1000, 2, 1],
+      [500, 1000, 10, 0],
       [1000, 1000, 20, 0],
       [100, 100, 25, 0],
       [0, 100, 0, 0],
@@ -48,6 +50,8 @@ describe("ZikrCounterSurface", () => {
       expect(container.querySelectorAll('.masbaha-bead[data-state="current"]')).toHaveLength(current!);
       expect(screen.getByRole("button")).toHaveAccessibleName(expect.stringContaining(`${count} / ${total}`));
     }
+    rerender(face(125, 1000));
+    expect(container.querySelector('.masbaha-bead[data-state="current"]')).toHaveStyle("--bead-fill: 50%");
     fireEvent.click(screen.getByRole("button"));
     expect(onTap).toHaveBeenCalledOnce();
   });

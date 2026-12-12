@@ -75,10 +75,7 @@ function Artwork({ name, className, style }: { name: string; className?: string;
   return <img className={className} src={sources[name]} style={style} alt="" aria-hidden="true" />;
 }
 
-export function MasbahaScenery({ tassel = false }: { tassel?: boolean }) {
-  if (tassel) {
-    return <Artwork className="masbaha-tassel" name="ivory-tasbih-tassel" />;
-  }
+export function MasbahaScenery() {
   return (
     <div className="masbaha-scenery" aria-hidden="true">
       <Artwork className="masbaha-hills" name="midnight-layered-hills" />
@@ -122,7 +119,7 @@ export function MasbahaBeads({
   calm?: boolean;
 }) {
   const beadCount = getMasbahaBeadCount(total);
-  const progress = Math.max(0, Math.min(1, total > 0 ? count / total : 0)) * beadCount;
+  const progress = total > 0 ? (Math.max(0, Math.min(total, count)) * beadCount) / total : 0;
   return (
     <span
       className="masbaha-beads"
@@ -132,7 +129,7 @@ export function MasbahaBeads({
       {Array.from({ length: beadCount }, (_, index) => {
         const angle = (index / beadCount) * Math.PI * 2 + Math.PI / 2;
         const filled = index < Math.floor(progress);
-        const current = !filled && index === Math.floor(progress) && progress > 0;
+        const current = !filled && index === Math.floor(progress) && progress > index;
         return (
           <span
             key={index}
@@ -146,6 +143,7 @@ export function MasbahaBeads({
               } as CSSProperties
             }
           >
+            {index === 0 && <Artwork className="masbaha-tassel" name="ivory-tasbih-tassel" />}
             <span className="masbaha-bead-fill" />
             {filled && <span className="masbaha-bead-mark" />}
             {!calm && tapSequence > 0 && index === Math.max(0, Math.ceil(progress) - 1) && (

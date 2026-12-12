@@ -93,9 +93,17 @@ for (const language of ["ar", "en"] as const)
       await page.evaluate(() => document.fonts.ready);
       const before = await page.locator(".masbaha-counter-frame").boundingBox();
       const selectorBefore = await selector.boundingBox();
+      const label = await selector.locator(".masbaha-selected-text").boundingBox();
+      expect(Math.abs(label!.x + label!.width / 2 - selectorBefore!.x - selectorBefore!.width / 2)).toBeLessThanOrEqual(
+        1,
+      );
+      const summaryBefore = await page.locator(".masbaha-daily-summary").boundingBox();
       await selector.click();
       await page.getByTestId("zikr-option-auth_sayyid_al_istighfar").click();
       const after = await page.locator(".masbaha-counter-frame").boundingBox();
+      await expect(page.locator(".masbaha-bead-scale")).toBeEmpty();
+      const summaryAfter = await page.locator(".masbaha-daily-summary").boundingBox();
+      expect(Math.abs(summaryAfter!.y - summaryBefore!.y)).toBeLessThanOrEqual(1);
       expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
       expect(Math.abs(after!.height - before!.height)).toBeLessThanOrEqual(1);
       expect((await selector.boundingBox())!.height).toBeCloseTo(selectorBefore!.height, 0);
@@ -116,3 +124,40 @@ for (const language of ["ar", "en"] as const)
       await page.screenshot({ path: info.outputPath("unclipped-beads-" + language + ".png") });
     },
   );
+
+test("tassel pivots at the bead edge and settles after repeated taps @cross-browser", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({
+        settings: { language: "en", reduceMotion: false, masbahaAppearance: "beads" },
+        profile: { isGuest: true },
+      }),
+    );
+  });
+  await page.goto("/#/counter");
+  const tail = page.locator(".masbaha-tassel");
+  await expect(tail).toBeVisible();
+  const gap = await tail.evaluate(
+    (el) => el.getBoundingClientRect().top - el.parentElement!.getBoundingClientRect().bottom,
+  );
+  expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+  const counter = page.getByTestId("custom-counter-surface");
+  const animations = () =>
+    counter.evaluate((el: HTMLButtonElement) => {
+      el.click();
+      return el.querySelector(".masbaha-tassel")!.getAnimations().length;
+    });
+  expect(await animations()).toBe(1);
+  expect(await animations()).toBe(1);
+  await expect.poll(() => tail.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await expect(counter).toHaveAttribute("aria-label", /2 \/ 100/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await animations()).toBe(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.locator("html").evaluate((el) => el.classList.add("reduce-motion"));
+  expect(await animations()).toBe(0);
+});

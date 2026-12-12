@@ -17,7 +17,6 @@ import {
   BookOpen,
   Check,
   Keyboard,
-  Mosque,
   ChevronDown,
   Headphones,
   Lightbulb,
@@ -40,7 +39,7 @@ import { AUTHENTIC_AZKAR_COLLECTION, type AuthenticZikrItem } from "../content/a
 import { formatNumerals } from "../formatting";
 import { useCounterClickFeedback } from "../hooks/useCounterClickFeedback";
 import { t } from "../i18n";
-import { vibrateIfEnabled } from "../motionPreferences";
+import { shouldReduceMotion, vibrateIfEnabled } from "../motionPreferences";
 import { getMasbahaBeadCount } from "../components/masbahaControls";
 import { getProgressDayKey, shiftProgressDayKey } from "../progress";
 import { useWakeLock } from "../hooks/useWakeLock";
@@ -253,11 +252,13 @@ export function CustomCounterScreen({
   }, [count, target, laps, selectedAuthentic.id, savedItems, currentDayKey, onSaveMasbahaState, completions]);
 
   const activeText = selectedAuthentic.textAr;
+  const beadCount = getMasbahaBeadCount(target);
   const isTargetComplete = count >= target;
   const counterAnnouncement = useCounterAnnouncement(count, target, language, selectedAuthentic.id);
   const [sessionHaptics, setSessionHaptics] = useState(hapticFeedback);
   useEffect(() => setSessionHaptics(hapticFeedback), [hapticFeedback]);
 
+  const counterFrameRef = useRef<HTMLDivElement>(null);
   const suppressTapRef = useRef(false);
   const touchGesture = useRef<{ x: number; y: number; cancelled: boolean } | null>(null);
   const handleTap = useCallback(() => {
@@ -270,6 +271,22 @@ export function CustomCounterScreen({
     const nextCount = count + 1;
     setCount(nextCount);
     playClickFeedback();
+    const tassel = counterFrameRef.current?.querySelector<HTMLImageElement>(".masbaha-tassel");
+    if (
+      tassel?.animate &&
+      !shouldReduceMotion(reduceMotion) &&
+      tassel.checkVisibility?.({ visibilityProperty: true })
+    ) {
+      const start = getComputedStyle(tassel).rotate;
+      for (const animation of tassel.getAnimations()) animation.cancel();
+      tassel.animate(
+        [start === "none" ? "0deg" : start, "5.5deg", "-2deg", "0.6deg", "0deg"].map((rotate) => ({
+          rotate,
+          easing: "ease-in-out",
+        })),
+        { duration: 340 },
+      );
+    }
 
     if (nextCount >= target) {
       setCompletions((previous) => ({
@@ -286,6 +303,7 @@ export function CustomCounterScreen({
   }, [
     count,
     sessionHaptics,
+    reduceMotion,
     isTargetComplete,
     playClickFeedback,
     target,
@@ -608,7 +626,6 @@ export function CustomCounterScreen({
                       setPanel("dhikr");
                     }}
                   >
-                    <Mosque aria-hidden="true" size={24} />
                     <span>
                       <span
                         lang="ar"
@@ -629,7 +646,7 @@ export function CustomCounterScreen({
                 )}
               </div>
               <div className="masbaha-counter-area">
-                <div className="masbaha-counter-frame">
+                <div ref={counterFrameRef} className="masbaha-counter-frame">
                   <ZikrCounterSurface
                     presentation="masbaha"
                     masbahaProgress={activeAppearance === "beads" ? "beads" : "ring"}
@@ -643,15 +660,19 @@ export function CustomCounterScreen({
                     testId="custom-counter-surface"
                     reduceMotion={reduceMotion}
                   />
-                  {activeAppearance === "beads" && !focusMode && <MasbahaScenery tassel />}
                 </div>
               </div>
               {!focusMode && activeAppearance === "beads" && (
                 <p className="masbaha-bead-scale">
-                  {t(language, "counter.beadScale", {
-                    beads: formatNumerals(getMasbahaBeadCount(target), language),
-                    target: formatNumerals(target, language),
-                  })}
+                  {target > beadCount &&
+                    (target % beadCount === 0
+                      ? t(language, "counter.repetitionsPerBead", {
+                          count: formatNumerals(target / beadCount, language),
+                        })
+                      : t(language, "counter.beadScale", {
+                          beads: formatNumerals(beadCount, language),
+                          target: formatNumerals(target, language),
+                        }))}
                 </p>
               )}
 

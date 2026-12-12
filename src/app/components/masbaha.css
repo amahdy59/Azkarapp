@@ -268,7 +268,8 @@
 
 /* Owner's selected Masbaha composition. */
 .masbaha-dhikr-selector {
-  display: flex;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 22px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -469,6 +470,7 @@
 }
 
 .masbaha-bead-scale {
+  min-block-size: 1lh;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
   text-align: center;
@@ -531,7 +533,7 @@
   flex-shrink: 0;
 }
 .masbaha-dhikr-selector > span {
-  flex: 1;
+  grid-column: 2;
   min-width: 0;
 }
 .masbaha-selected-text {

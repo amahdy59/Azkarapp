@@ -110,10 +110,6 @@
     color-mix(in srgb, var(--primary) 55%, var(--background)) 85%
   );
 }
-.masbaha-bead[data-state="current"] {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
 .masbaha-bead-mark {
   position: absolute;
   inset: 38%;
@@ -122,12 +118,24 @@
 }
 .masbaha-tassel {
   position: absolute;
-  top: calc(100% - 6px);
+  top: calc(100% + 1px);
+  transform-origin: 50% 0;
   left: 50%;
-  transform: translateX(-50%);
-  height: 44px;
+  translate: -50% 0;
+  height: 38px;
   width: auto;
   pointer-events: none;
+}
+.masbaha-screen[data-reading-focus="true"] .masbaha-tassel {
+  display: none;
+}
+.reduce-motion .masbaha-tassel {
+  rotate: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masbaha-tassel {
+    rotate: none !important;
+  }
 }
 .masbaha-scenery {
   position: absolute;
