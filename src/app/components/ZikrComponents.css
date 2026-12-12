@@ -438,7 +438,7 @@
 }
 .masbaha-counter.adaptive-counter-surface.is-pressed,
 .masbaha-counter.adaptive-counter-surface:active:not(:disabled, [aria-disabled="true"]) {
-  transform: scale(0.985);
+  transform: none;
 }
 .masbaha-counter.adaptive-counter-surface:focus-visible {
   outline: none;
@@ -531,4 +531,9 @@
     fill: Highlight;
     stroke: Canvas;
   }
+}
+
+/* Bead spheres and focus strokes extend beyond the circular hit surface. */
+.masbaha-counter.adaptive-counter-surface {
+  overflow: visible;
 }

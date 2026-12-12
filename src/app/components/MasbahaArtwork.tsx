@@ -1,3 +1,4 @@
+import { getMasbahaBeadCount } from "./masbahaControls";
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import packed from "./masbahaArtworkPack";
 
@@ -108,7 +109,7 @@ export function recolorMasbahaSvg(
   return svg.replace(/#[\da-f]{6}/giu, (color) => colors[color.toUpperCase()] ?? color);
 }
 
-/** Thirty-three visual segments describe the selected goal, not a second tally. */
+/** The selected goal determines the number of legible proportional segments. */
 export function MasbahaBeads({
   count,
   total,
@@ -120,11 +121,16 @@ export function MasbahaBeads({
   tapSequence?: number;
   calm?: boolean;
 }) {
-  const progress = Math.max(0, Math.min(1, total > 0 ? count / total : 0)) * 33;
+  const beadCount = getMasbahaBeadCount(total);
+  const progress = Math.max(0, Math.min(1, total > 0 ? count / total : 0)) * beadCount;
   return (
-    <span className="masbaha-beads" aria-hidden="true">
-      {Array.from({ length: 33 }, (_, index) => {
-        const angle = (index / 33) * Math.PI * 2 + Math.PI / 2;
+    <span
+      className="masbaha-beads"
+      aria-hidden="true"
+      style={{ "--bead-size": Math.min(10, 235 / beadCount) + "%" } as CSSProperties}
+    >
+      {Array.from({ length: beadCount }, (_, index) => {
+        const angle = (index / beadCount) * Math.PI * 2 + Math.PI / 2;
         const filled = index < Math.floor(progress);
         const current = !filled && index === Math.floor(progress) && progress > 0;
         return (

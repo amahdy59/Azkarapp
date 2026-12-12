@@ -80,3 +80,14 @@ describe("durable native counter handoff", () => {
     expect(normalizeMasbahaState({ ...saved, nativeSessionId: "<bad>" })?.nativeSessionId).toBeUndefined();
   });
 });
+
+it("records a native goal completion once while preserving existing daily history", () => {
+  const finished = { ...session, count: 100 };
+  const restored = applyNativeCounterSession(saved, finished, session.dayKey);
+  expect(restored.completions?.[session.sessionId]).toMatchObject({
+    dayKey: session.dayKey,
+    zikrId: id,
+    repetitions: 100,
+  });
+  expect(applyNativeCounterSession(restored, finished, session.dayKey).completions).toEqual(restored.completions);
+});

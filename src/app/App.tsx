@@ -1425,11 +1425,15 @@ function AppContent({
   useCloudflareDeviceSync(appStateSnapshot, applyStateSnapshot);
   useNativeServices(appStateSnapshot);
   const restoreNativeCounter = useCallback((state: NonNullable<AppStateSnapshot["masbahaState"]>) => {
-    setMasbahaState(state);
+    setMasbahaState((previous) => ({ ...state, completions: { ...previous?.completions, ...state.completions } }));
     setCounterResetVersion((version) => version + 1);
   }, []);
   const saveMasbaha = useCallback((state: NonNullable<AppStateSnapshot["masbahaState"]>) => {
-    setMasbahaState((previous) => ({ ...state, nativeSessionId: previous?.nativeSessionId }));
+    setMasbahaState((previous) => ({
+      ...state,
+      completions: { ...previous?.completions, ...state.completions },
+      nativeSessionId: previous?.nativeSessionId,
+    }));
   }, []);
   const nativeCounter = useNativeCounter(appStateSnapshot, restoreNativeCounter, view);
 

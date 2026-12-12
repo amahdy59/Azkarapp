@@ -13,7 +13,7 @@ import {
   Home,
   Moon,
   Settings,
-  Sparkles,
+  Tasbih,
   Sun,
 } from "./icons";
 import { CrescentMark } from "./CrescentMark";
@@ -46,7 +46,7 @@ interface UtilityNavProps {
 function getUtilityTabs(language: AppLanguage) {
   return [
     { id: "qibla" as const, label: t(language, "qibla.title"), Icon: Compass },
-    { id: "masbaha" as const, label: t(language, "counter.tasbeehTitle"), Icon: Sparkles },
+    { id: "masbaha" as const, label: t(language, "counter.tasbeehTitle"), Icon: Tasbih },
   ];
 }
 function activateNavigation(id: NavTab | UtilityTab, onChange: NavProps["onChange"], utilities: UtilityNavProps) {

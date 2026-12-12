@@ -38,6 +38,39 @@ The follow-up passed 27 focused unit tests, eleven Chromium picker/settings case
 
 The follow-up full pnpm check gate passed in 441.8 seconds.
 
+## Daily Masbaha, completion modal and adaptive beads
+
+The owner extended this phase with modal completion feedback, saved daily progress, a seven-day bar chart, Resume for unfinished rounds, a representative prayer-bead icon and adaptive bead density. Completion opens a centered protected modal with equal-width New round and Finish actions. Daily totals show completed rounds and their recorded repetitions with a per-dhikr breakdown. The daily modal includes the last seven devotional days and restores partial rounds through the existing selection boundary.
+
+Goals up to 33 use one bead per count. Goals from 34 through 100 use 25 grouped beads. Larger goals use 20 beads. Larger grouped beads have a slightly greater diameter. The exact tally stays numeric, and a localized scale identifies how the beads represent the target. The active sphere fills proportionally through its grouped counts using a 160ms transition. App and OS Reduce Motion select immediate fill. No continuous animation is added.
+
+Completion history is normalized and saved with the counter. Stable round IDs protect retries. Sync merges independent IDs and preserves undo tombstones. Starting a round, resetting the active counter and crossing a day boundary retain completed history. Legacy counters do not generate fictional past rounds. The native handoff preserves history and records a single target completion.
+
+The completion and daily-modal screenshots use disposable test state. Physical compass, Android native interaction and assistive-technology review remain open.
+
+## Stable selector and complete bead geometry
+
+The owner requests a fixed selector with at most two lines and a stable counter position. Arabic previews now use two bounded lines. English previews use one Arabic line plus one transliteration line. Full text remains in the selection modal and the selector tooltip. Compact unfinished-round rows use the full reviewed text rather than the pre-shortened content labels. The title receives the full available row width and ellipsizes only on actual overflow, followed by the isolated count and Resume action.
+
+The circular counter's overflow mask clipped grouped bead spheres and outlines. The Masbaha presentation now allows these shapes to paint beyond the circular hit surface while keeping them within the reading area. The counter's height budget reserves room for the fixed selector, daily-progress action and bead scale. Native vertical scrolling remains available for enlarged text.
+
+Twelve progress, resume, long-selector and bead-clearance cases passed across Chromium, Firefox and mobile WebKit. Six targeted viewport/audio-clearance cases passed after the height adjustment. Earlier failing five-pixel overflow cases are superseded by these reruns. The final focused unit run passed 53 tests, and the targeted ESLint run passed. The complete gate passed in 490.6 seconds before the final layout-only refinements. The fresh full pnpm check gate passed in 373.8 seconds.
+
+Evidence includes masbaha-fixed-selector.png, masbaha-unclipped-beads.png, masbaha-completion-modal.png and masbaha-daily-modal.png in the chat evidence directory. These use disposable test state.
+
+## Final verification for this checkpoint
+
+| Command or suite                                                                           | Result                  |
+| ------------------------------------------------------------------------------------------ | ----------------------- |
+| pnpm check                                                                                 | Passed in 373.8 seconds |
+| pnpm typecheck                                                                             | Passed                  |
+| Focused counter, native handoff, history and bead unit tests                               | 53 passed               |
+| Progress, Resume, fixed selector and bead clearance in Chromium, Firefox and mobile WebKit | 12 passed               |
+| Ordinary viewports and audio clearance across Arabic/English and three appearances         | 6 passed                |
+| Targeted ESLint and formatting                                                             | Passed                  |
+
+The grouped-bead screenshot masbaha-round-10-unclipped.png shows a four-of-ten example with a complete circular active outline. Press-scale motion is removed for Masbaha so taps retain the ring geometry. Bead filling and finite highlights supply feedback. Full device, physical sensors and assistive-technology acceptance remain open. Daily totals start from recorded completed rounds. Pre-existing counts and laps are retained without invented historic events.
+
 ## Next phase
 
 Pause for owner validation. The next review group covers reading space in books and learning screens.

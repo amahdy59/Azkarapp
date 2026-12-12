@@ -6385,3 +6385,7 @@ The owner reiterated the supplied Masbaha image during the isolated UX implement
 ## 2026-12-12 — Immediate Masbaha selection and centered modal
 
 The owner requests a centered modal, immediate selection without Continue, and search only above thirteen items. Use native action rows. Arrow keys explore without choosing, Enter or a click selects, and dismissal keeps the active item. Preserve each item’s saved tally and return focus to the selector. Align the count, target and completion icon on the bead ring center. Start the odd bead at the tassel axis so both sides mirror.
+
+## 2026-12-12 — Masbaha completion, daily progress and grouped beads
+
+The owner requests completion feedback in a modal, daily accomplishments in a progress modal, a recent bar chart and Resume for unfinished rounds. Implement saved completed-round history for Masbaha in this phase. Keep the broader situational-collection occasion design in Phase 7. The owner also requests larger grouped beads with intelligent partial filling for larger targets. Use a stable centered ring, exact numeric count and visible scale, with immediate updates under Reduce Motion. Goals through 33 use one bead per count, 34–100 use 25 beads and larger targets use 20. Preserve the existing explicit New round action.

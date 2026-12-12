@@ -547,13 +547,15 @@ export interface AppStateSnapshot {
    * Persisted state for custom digital masbaha counter.
    */
   masbahaState?: {
+    completions?: Record<string, { dayKey: string; zikrId: string; repetitions: number; undone?: boolean }>;
     /** Device-only receipt for an already persisted native counter handoff. */
     nativeSessionId?: string;
     count: number;
     target: number;
     laps: number;
     selectedZikrId?: string;
+    roundId?: string;
     dayKey?: string;
-    items?: Record<string, { count: number; target: number; laps: number; dayKey?: string }>;
+    items?: Record<string, { count: number; target: number; laps: number; dayKey?: string; roundId?: string }>;
   };
 }

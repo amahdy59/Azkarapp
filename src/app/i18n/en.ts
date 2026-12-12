@@ -2634,7 +2634,7 @@ const en = {
   counter: {
     beadHelpTitle: "How bead progress works",
     beadHelp:
-      "The 33 beads show progress toward your selected goal. Each bead fills gradually; the centre shows the exact count and target. The circle works the same way for goals of 33, 100 or more.",
+      "Small goals use one bead per count. Larger goals use grouped beads that fill gradually. A goal of 100 uses 25 beads, and 1,000 uses 20. The centre always shows the exact count and target.",
     appearance: "Masbaha design",
     appearance_landscape: "Landscape",
     appearance_minimal: "Minimal",
@@ -2664,6 +2664,19 @@ const en = {
     expandShort: "Expand",
     noVerifiedRecording: "No verified recording is available for this dhikr.",
     dhikrShort: "Dhikr",
+    beadScale: "{beads} beads represent the target of {target}",
+    lastSevenDays: "Completed rounds · last 7 days",
+    unfinishedRounds: "Unfinished rounds",
+    resumeRound: "Resume",
+    noUnfinishedRounds: "No unfinished rounds today.",
+    todayRounds: "Completed rounds today · {count}",
+    completedRepetitions: "{count} recitations in completed rounds",
+    dailyProgress: "Today's Masbaha",
+    completedRounds: "Completed rounds",
+    recordedRepetitions: "Recitations in completed rounds",
+    noRoundsToday: "Complete a round to see it here.",
+    progressScope:
+      "Saved completed rounds from this device and synced history. Your current partial round stays in the counter.",
     completeQuiet: "Target reached",
     newRoundShort: "New round",
     ofTarget: "of {target}",

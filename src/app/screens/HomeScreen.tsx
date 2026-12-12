@@ -12,7 +12,7 @@ import { displayLocationName } from "../content/prayerLocations";
 import { lazy, Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { LearningLanguage, LearningResourceId } from "../learning/types";
 import { scheduleIdleAfterPaint } from "../startupMaintenance";
-import { ArrowNext, Sparkles, Zap } from "../components/icons";
+import { ArrowNext, Tasbih, Zap } from "../components/icons";
 import { getValidCoordinates } from "../qibla";
 import { useQiblaGuidance } from "../hooks/useQiblaGuidance";
 import { HomeQiblaControl } from "../components/HomeQiblaControl";
@@ -1097,7 +1097,7 @@ export function HomeScreen({
                   {
                     id: "masbaha",
                     title: t(language, "counter.tasbeehTitle"),
-                    Icon: Sparkles,
+                    Icon: Tasbih,
                     onClick: onOpenMasbaha,
                     description: t(language, "more.masbahaDescription"),
                   },

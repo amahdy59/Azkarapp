@@ -7,17 +7,17 @@ describe("ZikrCounterSurface", () => {
   it("fills fractional beads, reverses undo and suppresses reduced-motion feedback", () => {
     const { container, rerender } = render(<MasbahaBeads count={1} total={1000} tapSequence={1} />);
     const bead = () => container.querySelector<HTMLElement>(".masbaha-bead")!;
-    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(3.3);
+    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(2);
     expect(container.querySelectorAll(".masbaha-bead-glint")).toHaveLength(1);
     rerender(<MasbahaBeads count={2} total={1000} tapSequence={2} />);
-    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(6.6);
+    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(4);
     rerender(<MasbahaBeads count={1} total={1000} tapSequence={2} calm />);
-    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(3.3);
+    expect(parseFloat(bead().style.getPropertyValue("--bead-fill"))).toBeCloseTo(2);
     expect(container.querySelector(".masbaha-bead-glint")).toBeNull();
     rerender(<MasbahaBeads count={0} total={1000} />);
     expect(bead().style.getPropertyValue("--bead-fill")).toBe("0%");
   });
-  it("maps the selected goal onto 33 beads through counting, undo, reset and completion", () => {
+  it("adapts bead density to the selected goal through counting, undo, reset and completion", () => {
     const onTap = vi.fn();
     const face = (count: number, total = 100) => (
       <ZikrCounterSurface
@@ -30,17 +30,17 @@ describe("ZikrCounterSurface", () => {
       />
     );
     const { container, rerender } = render(face(0));
-    expect(container.querySelectorAll(".masbaha-bead")).toHaveLength(33);
+    expect(container.querySelectorAll(".masbaha-bead")).toHaveLength(25);
     expect(container.querySelector(".masbaha-beads")).toHaveAttribute("aria-hidden", "true");
     for (const [count, total, filled, current] of [
-      [30, 100, 9, 1],
-      [29, 100, 9, 1],
+      [30, 100, 7, 1],
+      [29, 100, 7, 1],
       [10, 33, 10, 1],
-      [33, 100, 10, 1],
-      [100, 1000, 3, 1],
-      [500, 1000, 16, 1],
-      [1000, 1000, 33, 0],
-      [100, 100, 33, 0],
+      [33, 100, 8, 1],
+      [100, 1000, 2, 1],
+      [500, 1000, 10, 1],
+      [1000, 1000, 20, 0],
+      [100, 100, 25, 0],
       [0, 100, 0, 0],
     ]) {
       rerender(face(count!, total!));

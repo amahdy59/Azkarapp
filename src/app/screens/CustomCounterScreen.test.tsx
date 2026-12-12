@@ -91,6 +91,57 @@ describe("CustomCounterScreen", () => {
     expect(screen.getByText("No verified recording is available for this dhikr.")).toHaveAttribute("role", "status");
     expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("0 / 100"));
   });
+  it("records a completed round once, opens a modal and keeps daily totals after reset", async () => {
+    const user = userEvent.setup(),
+      save = vi.fn();
+    const { unmount } = render(
+      <CustomCounterScreen
+        isArabic={false}
+        direction="ltr"
+        onBack={vi.fn()}
+        initialMasbahaState={{ count: 0, target: 2, laps: 0 }}
+        onSaveMasbahaState={save}
+      />,
+    );
+    await user.click(screen.getByTestId("custom-counter-surface"));
+    await user.click(screen.getByTestId("custom-counter-surface"));
+    const completed = screen.getByTestId("masbaha-completion");
+    expect(completed).toHaveAttribute("data-overlay-surface", "modal");
+    expect(completed).toHaveTextContent("Completed rounds today · 1");
+    await user.click(within(completed).getByRole("button", { name: "New round", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Completed rounds today · 1", exact: true }));
+    expect(screen.getByTestId("masbaha-daily-progress")).toHaveTextContent("2");
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByTestId("custom-counter-surface"));
+    await user.click(screen.getByTestId("masbaha-reset-direct"));
+    await user.click(screen.getByRole("button", { name: "Reset Counter to 0", exact: true }));
+    const saved = save.mock.lastCall![0];
+    expect(Object.keys(saved.completions)).toHaveLength(1);
+    unmount();
+    render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} initialMasbahaState={saved} />);
+    expect(screen.getByRole("button", { name: "Completed rounds today · 1", exact: true })).toBeInTheDocument();
+  });
+  it("resumes a saved unfinished dhikr from daily progress", async () => {
+    const user = userEvent.setup();
+    render(
+      <CustomCounterScreen
+        isArabic={false}
+        direction="ltr"
+        onBack={vi.fn()}
+        initialMasbahaState={{
+          count: 0,
+          target: 100,
+          laps: 0,
+          items: { auth_la_hawla_wala_quwwata: { count: 2, target: 5, laps: 0 } },
+        }}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Completed rounds today · 0", exact: true }));
+    expect(screen.getByTestId("masbaha-daily-progress").querySelectorAll(".masbaha-weekly-bars > div")).toHaveLength(7);
+    await user.click(screen.getByRole("button", { name: /Resume/ }));
+    expect(screen.queryByTestId("masbaha-daily-progress")).not.toBeInTheDocument();
+    expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("2 / 5"));
+  });
   it("keeps the existing saved tally on initial render", () => {
     render(
       <CustomCounterScreen
@@ -341,7 +392,7 @@ describe("CustomCounterScreen", () => {
     await waitFor(() => expect(screen.getByTestId("masbaha-settings-trigger")).toHaveFocus());
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
-  it("completes inline, allows undo, then finishes with the existing return action", async () => {
+  it("completes in a modal, allows undo after dismissal, then returns", async () => {
     const user = userEvent.setup(),
       back = vi.fn();
     render(
@@ -355,7 +406,8 @@ describe("CustomCounterScreen", () => {
     const counter = screen.getByTestId("custom-counter-surface");
     fireEvent.click(counter);
     expect(screen.getByTestId("masbaha-completion")).toBeVisible();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toBeVisible();
+    await user.keyboard("{Escape}");
     await user.click(screen.getByRole("button", { name: "Undo one count" }));
     expect(counter).toHaveAccessibleName(expect.stringContaining("32 / 33"));
     expect(screen.queryByTestId("masbaha-completion")).not.toBeInTheDocument();

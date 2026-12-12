@@ -391,3 +391,183 @@
   width: 100%;
   text-align: start;
 }
+
+.masbaha-feedback-modal {
+  width: min(calc(100vw - 32px), 32rem);
+  padding: 0;
+  gap: 0;
+}
+.masbaha-feedback-body {
+  padding: 24px;
+  overflow-y: auto;
+  text-align: center;
+  display: grid;
+  gap: 16px;
+}
+.masbaha-feedback-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.masbaha-feedback-actions button {
+  min-height: 48px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.masbaha-daily-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+}
+.masbaha-daily-summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.masbaha-daily-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.masbaha-daily-totals > div {
+  display: grid;
+  gap: 8px;
+  padding: 16px 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.masbaha-daily-totals strong {
+  font-size: var(--text-2xl);
+  color: var(--primary);
+}
+.masbaha-daily-totals span {
+  font-size: var(--text-sm);
+}
+.masbaha-daily-breakdown {
+  text-align: start;
+}
+.masbaha-daily-breakdown > div {
+  display: grid;
+  gap: 8px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.masbaha-daily-breakdown dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+.masbaha-bead-scale {
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.masbaha-weekly-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 12px;
+}
+.masbaha-weekly-bars dd {
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--border);
+}
+.masbaha-weekly-bars i {
+  display: block;
+  background: var(--primary);
+  width: 60%;
+  border-radius: 4px 4px 0 0;
+}
+.masbaha-weekly-bars dt {
+  font-size: var(--text-xs);
+  margin-top: 4px;
+}
+.masbaha-unfinished button {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  text-align: start;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 8px;
+  min-height: 44px;
+}
+.masbaha-unfinished button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.masbaha-weekly-bars > div {
+  display: flex;
+  flex-direction: column;
+}
+.masbaha-weekly-bars dt {
+  order: 2;
+}
+.masbaha-weekly-bars dd {
+  order: 1;
+}
+
+.masbaha-dhikr-selector {
+  block-size: calc(4.5rem + 28px);
+  flex-shrink: 0;
+}
+.masbaha-dhikr-selector > span {
+  flex: 1;
+  min-width: 0;
+}
+.masbaha-selected-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.masbaha-dhikr-selector:dir(ltr) .masbaha-selected-text {
+  -webkit-line-clamp: 1;
+}
+.masbaha-selected-translation {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.masbaha-unfinished button {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 10px 12px;
+}
+.masbaha-unfinished button > span:first-child {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+.masbaha-unfinished button > bdi {
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  direction: ltr;
+  justify-self: start;
+}
+.masbaha-unfinished button > span:last-child {
+  font-size: var(--text-xs);
+  justify-self: end;
+}
