@@ -12,3 +12,7 @@
 - [Device acceptance](DEVICE_ACCEPTANCE.md)
 - [Phase report template](templates/PHASE_REPORT.md)
 - [Phase history and verification reports](HISTORY.md)
+
+## Additional final UX phase — planning only
+
+The owner requested refinement of sharing consistency, repeatable group progress and optional card images without implementation. [Phase 7 brief](phases/SHARING_REPEAT_PROGRESS_IMAGES_PLANNED_2026_12_12.md) follows the six existing UX checkpoints and includes review stops.
