@@ -64,9 +64,35 @@ export function syntheticTajweedPage(page = 42, text = "Fixture word") {
   };
 }
 export async function installTajweedFixture(page: Page) {
-  const control = { offline: false, withdrawn: false, corrupt: false, forged: false, version: 1, requests: 0 };
-  const data = () =>
-    JSON.stringify(syntheticTajweedPage(42, control.version === 1 ? "Fixture word" : "Corrected fixture word"));
+  const control = {
+    mismatch: false,
+    printedVersion: 1,
+    offline: false,
+    withdrawn: false,
+    corrupt: false,
+    forged: false,
+    version: 1,
+    requests: 0,
+  };
+  const source = (version: number) =>
+    syntheticTajweedPage(42, version === 1 ? "Fixture word" : "Corrected fixture word");
+  await page.route("**/data/mushaf/42.json", async (route) => {
+    if (control.offline) return route.abort("internetdisconnected");
+    const printed = source(control.printedVersion);
+    await route.fulfill({
+      json: [
+        {
+          k: "2:255",
+          w: printed.words.map((word) => [word.position, word.line, Number(word.end), word.text, word.code]),
+        },
+      ],
+    });
+  });
+  const data = () => {
+    const candidate = source(control.version);
+    if (control.mismatch) candidate.words[2]!.line = 2;
+    return JSON.stringify(candidate);
+  };
   const descriptor = () => {
     const body = data();
     const payload = {

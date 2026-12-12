@@ -60,7 +60,7 @@ export function MushafTajweedOptions({
                 : tt[status]}
         </p>
       )}
-      {enabled && status === "error" && (
+      {enabled && (status === "error" || status === "mismatch") && (
         <Button variant="outline" onClick={onRetry}>
           {tt.retry}
         </Button>

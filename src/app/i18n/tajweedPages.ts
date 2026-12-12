@@ -7,6 +7,8 @@ const copy = {
     otherColour: "Additional grey marking from the source",
     title: "Tajweed colours",
     hint: "Opened colour pages are saved on this device when possible.",
+    mismatch:
+      "Matching Tajweed colours are unavailable for this view. The standard Mushaf stays in place. Colours will return when the page data matches.",
     off: "Standard Mushaf",
     loading: "Preparing Tajweed pages…",
     saved: "These pages are saved offline",
@@ -41,6 +43,8 @@ const copy = {
     otherColour: "علامة رمادية إضافية في المصدر",
     title: "ألوان التجويد",
     hint: "تُحفظ صفحات الألوان التي تفتحها على هذا الجهاز إذا أمكن.",
+    mismatch:
+      "ألوان التجويد المطابقة غير متاحة لهذا العرض. يبقى المصحف المعتاد كما هو، وستعود الألوان عند توفّر بيانات مطابقة.",
     off: "المصحف المعتاد",
     loading: "جارٍ إعداد صفحات التجويد…",
     saved: "هذه الصفحات محفوظة دون اتصال",

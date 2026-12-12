@@ -89,11 +89,21 @@ test("signed corrections replace saved pages and withdrawal prevents old-copy re
 }) => {
   const control = await installTajweedFixture(page);
   await enter(page);
-  const { panel, toggle } = await options(page);
+  let { panel, toggle } = await options(page);
   await toggle.click();
   await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
   control.version = 2;
   await toggle.click();
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").mismatch);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+  // The corrected text may only appear once the default page also matches.
+  control.printedVersion = 2;
+  await page.evaluate(async () => {
+    await (await caches.open("azkar-mushaf-v3")).delete("/data/mushaf/42.json");
+  });
+  await page.reload();
+  ({ panel, toggle } = await options(page));
   await toggle.click();
   await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("en").saved);
   await panel.locator("summary").click();
@@ -186,4 +196,25 @@ test("system contrast keeps standard reading and requests no optional resource @
   await toggle.click();
   await page.emulateMedia({ forcedColors: "none" });
   expect(control.requests).toBe(0);
+});
+
+test("a different marker line keeps the standard page until matching colours return @cross-browser", async ({
+  page,
+}) => {
+  const control = await installTajweedFixture(page);
+  control.mismatch = true;
+  await enter(page, "ar");
+  const { panel, toggle } = await options(page, "ar");
+  const canvas = page.locator(".mushaf-page-canvas").first();
+  const before = await canvas.textContent();
+  await toggle.click();
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("ar").mismatch);
+  await expect(page.locator('[data-qcf-edition="v4-tajweed"]')).toHaveCount(0);
+  expect(await canvas.textContent()).toEqual(before);
+  await expect(toggle).toBeFocused();
+  control.mismatch = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("azkar-tajweed-content")));
+  await expect(panel.getByTestId("tajweed-page-status")).toHaveText(tajweedPagesText("ar").saved);
+  await expect(toggle).toBeFocused();
+  await expect(page).toHaveURL(/quran\/42$/);
 });

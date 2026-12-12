@@ -1,6 +1,6 @@
 declare const __TAJWEED_PAGE_BASE__: string;
 import type { MushafPageTheme } from "../types";
-import type { MushafVerseData, MushafWordTuple } from "./qcfMushaf";
+import { loadMushafPage, type MushafVerseData } from "./qcfMushaf";
 import {
   readTajweedResource,
   saveTajweedResources,
@@ -265,6 +265,28 @@ export async function maintainSavedTajweedPages(signal: AbortSignal) {
     throw error;
   }
 }
+/** Never substitute a different line, marker, spelling or glyph sequence for the printed page. */
+export function matchesPrintedPage(source: TajweedPage, printed: readonly MushafVerseData[]) {
+  let index = 0;
+  for (const verse of printed) {
+    for (const [position, line, end, text, code] of verse.w) {
+      const word = source.words[index++];
+      if (
+        !word ||
+        word.verse !== verse.k ||
+        word.position !== position ||
+        word.line !== line ||
+        Number(word.end) !== end ||
+        word.text !== text ||
+        word.code !== code
+      )
+        return false;
+    }
+  }
+  return index === source.words.length && index > 0;
+}
+export class TajweedEditionMismatch extends Error {}
+
 export async function resolveTajweedPage(page: number, theme: MushafPageTheme, signal: AbortSignal) {
   const own = mutation;
   let revision: number | undefined;
@@ -294,6 +316,9 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
   }
   const pageBytes = await resource(pageKey, expected, `${base()}/${page}?generation=${manifest.generation}`);
   const data = parseTajweedPage(JSON.parse(new TextDecoder().decode(pageBytes)), page);
+  const printed = await loadMushafPage(page);
+  signal.throwIfAborted();
+  if (!matchesPrintedPage(data, printed)) throw new TajweedEditionMismatch();
   const palette = tajweedPalette(theme),
     identity = data.font;
   const fontKey = `font:${identity.sha256}`;
@@ -355,15 +380,9 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
   }
   signal.throwIfAborted();
   if (own !== mutation || withdrawn) throw new Error("Tajweed request superseded");
-  const verses = new Map<string, MushafWordTuple[]>();
-  for (const word of data.words) {
-    if (!verses.has(word.verse)) verses.set(word.verse, []);
-    verses.get(word.verse)!.push([word.position, word.line, word.end ? 1 : 0, word.text, word.code]);
-  }
-  const result: MushafVerseData[] = [...verses].map(([k, w]) => ({ k, w }));
   return {
     page,
-    data: result,
+    data: printed,
     qcf: true as const,
     family,
     palette: `--${family}`,

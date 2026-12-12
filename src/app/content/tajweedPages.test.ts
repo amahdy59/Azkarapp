@@ -1,8 +1,33 @@
 import { describe, it, expect } from "vitest";
-import { parseTajweedPage, parseTajweedPageManifest } from "./tajweedPages";
+import { matchesPrintedPage, parseTajweedPage, parseTajweedPageManifest } from "./tajweedPages";
 import { syntheticTajweedPage } from "../../../e2e/helpers/tajweed-page-fixture";
 import { tajweedInkFilter, tajweedPalette } from "./tajweedPagePresentation";
 describe("optional Tajweed page integrity", () => {
+  it("requires the same verse, words, lines, markers, diacritics and glyphs", () => {
+    const source = syntheticTajweedPage();
+    const printed = [
+      {
+        k: "2:255",
+        w: source.words.map(
+          (w) => [w.position, w.line, Number(w.end), w.text, w.code] as [number, number, number, string, string],
+        ),
+      },
+    ];
+    expect(matchesPrintedPage(source, printed)).toBe(true);
+    for (const change of [
+      { verse: "2:254" },
+      { position: 2 },
+      { line: 2 },
+      { end: true },
+      { text: "Fixture wordُ" },
+      { code: "ﱂ" },
+    ]) {
+      const other = syntheticTajweedPage();
+      Object.assign(other.words[0]!, change);
+      expect(matchesPrintedPage(other, printed)).toBe(false);
+    }
+    expect(matchesPrintedPage(source, [])).toBe(false);
+  });
   it("keeps exact source words, glyph codes, positions and independently verified font identity", () => {
     const page = syntheticTajweedPage();
     expect(parseTajweedPage(page, 42)).toBe(page);
