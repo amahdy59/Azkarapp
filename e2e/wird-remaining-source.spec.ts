@@ -57,8 +57,13 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
           );
           return edit?.after ?? block.text;
         });
-        for (const paragraph of expected)
-          await expect.poll(async () => plain((await content.textContent()) ?? "")).toContain(plain(paragraph));
+        // Read and normalize the same fragment once per observation.
+        await expect
+          .poll(async () => {
+            const text = plain((await content.textContent()) ?? "");
+            return expected.filter((paragraph) => !text.includes(plain(paragraph)));
+          })
+          .toEqual([]);
         expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
         await expect(content).not.toContainText(/[♣◙¶▲♠\ue000-\uf8ff\ufffd]/u);
       }

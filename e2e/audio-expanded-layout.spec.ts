@@ -604,18 +604,15 @@ for (const appearance of [
           profile: { isGuest: true },
         }),
       );
-      HTMLMediaElement.prototype.play = function () {
-        Object.defineProperty(this, "duration", { configurable: true, value: 120 });
-        this.dispatchEvent(new Event("loadedmetadata"));
-        this.dispatchEvent(new Event("playing"));
-        return Promise.resolve();
-      };
     }, appearance);
+    await installStableLayoutAudio(page);
     await page.goto("/#/azkar/evening/1");
     await page.getByTestId("reader-audio-dock-button").click();
     await page.getByTestId("reader-audio-expand").click();
     await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${appearance.theme}`));
-    const header = page.locator(".audio-expanded-header");
+    const player = page.getByRole("region", { name: "مشغل الصوت", exact: true });
+    await expect(player).toHaveAttribute("data-variant", "expanded");
+    const header = player.locator(".audio-expanded-header");
     await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const overlap = await header.evaluate((el) => {
       const reading = document.querySelector(".audio-expanded-reading, .audio-follow-text, .audio-expanded-text");

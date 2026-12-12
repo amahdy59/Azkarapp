@@ -1,14 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 for (const scenario of [
   { language: "ar", width: 1440, height: 900, side: "right", owner: "wird", scale: 1, theme: "midnight" },
   { language: "en", width: 1024, height: 600, side: "left", owner: "surah", scale: 1, theme: "light" },
   { language: "ar", width: 1280, height: 720, side: "right", owner: "wird", scale: 2, theme: "dark" },
 ] as const) {
-  test(`sidebar settings and dock padding ${scenario.language}/${scenario.width}/${scenario.scale} @cross-browser`, async ({
-    page,
-  }, info) => {
+  async function openSidebar(page: Page) {
     await page.setViewportSize(scenario);
     await page.addInitScript((s) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -59,6 +57,12 @@ for (const scenario of [
             };
           });
       });
+    return { reader, rail, settings, dock, toggle, source, icon, utilityAlignment };
+  }
+  test(`sidebar settings and dock padding ${scenario.language}/${scenario.width}/${scenario.scale} @cross-browser`, async ({
+    page,
+  }, info) => {
+    const { reader, rail, settings, dock, toggle, source, icon, utilityAlignment } = await openSidebar(page);
     for (const utility of await utilityAlignment()) {
       expect(utility.inside).toBe(true);
       expect(utility.width).toBeLessThanOrEqual(utility.mainWidth + 1);
@@ -154,6 +158,15 @@ for (const scenario of [
     expect(await reader.locator("[data-mushaf-column]").allTextContents()).toEqual(source);
     await page.mouse.move(0, 0);
     await page.screenshot({ path: info.outputPath("sidebar-docked.png"), scale: "css" });
+  });
+  test(`collapsed sidebar and floating accessibility ${scenario.language}/${scenario.width}/${scenario.scale} @cross-browser`, async ({
+    page,
+  }, info) => {
+    const { reader, rail, settings, dock, toggle, source, icon, utilityAlignment } = await openSidebar(page);
+    await dock.focus();
+    await dock.press("Enter");
+    await expect(dock).toHaveAttribute("aria-pressed", "true");
+    await page.mouse.move(0, 0);
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     for (const utility of await utilityAlignment()) {

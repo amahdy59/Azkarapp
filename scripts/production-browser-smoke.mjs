@@ -32,6 +32,12 @@ export async function hasActivatedWorker(container = navigator.serviceWorker) {
   return (await container.getRegistration())?.active?.state === "activated";
 }
 
+// Measure app readiness on the loopback artifact independently of public network latency.
+export function verifyHomeStartup(milliseconds) {
+  assert(Number.isFinite(milliseconds) && milliseconds > 0, "Missing Home readiness measurement");
+  assert(milliseconds <= 5000, "Home exceeded the 5 s candidate budget (" + milliseconds + " ms)");
+}
+
 /** Fresh disposable guest contexts; never writes an account or production API. */
 export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }) {
   const target = validateSmokeTarget(baseUrl, expectedSha);
@@ -59,6 +65,15 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         }, language);
         const page = await context.newPage();
         const errors = [];
+        let reportedErrors = 0;
+        await page.exposeFunction("recordSmokeError", () => {
+          reportedErrors++;
+        });
+        await page.addInitScript(() => {
+          globalThis.addEventListener("azkar:telemetry", (event) => {
+            if (event.detail?.type === "error") void globalThis.recordSmokeError();
+          });
+        });
         page.on("pageerror", (error) => errors.push(error.message));
         const metadata = await context.request.get(new URL(`deployment-meta.json?smoke=${Date.now()}`, target).href);
         assert.equal(metadata.status(), 200, "Deployment metadata is unavailable");
@@ -70,6 +85,10 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         await page.goto(target.href);
         await expect(page.getByTestId("home-hero")).toBeVisible({ timeout: 30000 });
         await expect(page.locator("html")).toHaveAttribute("dir", language === "ar" ? "rtl" : "ltr");
+
+        const homeReadyMs = await page.evaluate(() => Math.ceil(globalThis.performance.now()));
+        console.log(language + " Home ready in " + homeReadyMs + " ms");
+        if (target.hostname === "127.0.0.1" || target.hostname === "localhost") verifyHomeStartup(homeReadyMs);
 
         await page.goto(`${target.href}#/settings/appearance`);
         await page.getByTestId("theme-option-dark").click();
@@ -105,7 +124,15 @@ export async function productionBrowserSmoke({ baseUrl, expectedSha, outputDir }
         await page.goto(`${target.href}#/settings/appearance`);
         await expect(page.getByTestId("theme-option-dark")).toHaveAttribute("aria-checked", "true");
         assert.deepEqual(errors, [], "The ordinary production app raised an uncaught error");
-        results.push({ language, home: true, settingsReload: true, bookBookmarkReload: true, offlineReader: true });
+        results.push({
+          language,
+          homeReadyMs,
+          reportedErrors,
+          home: true,
+          settingsReload: true,
+          bookBookmarkReload: true,
+          offlineReader: true,
+        });
       } finally {
         await context.close();
       }

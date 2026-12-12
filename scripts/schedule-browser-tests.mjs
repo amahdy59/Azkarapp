@@ -23,12 +23,16 @@ export function scheduleBrowserTests(report, baseline, partitions = BROWSER_PART
   if (!groups.size) throw new Error("Cannot schedule an empty browser inventory.");
   const timings = new Map(baseline.files.map((entry) => [`${entry.project}:${entry.file}`, entry]));
   const schedule = partitions.map((partition) => ({ ...partition, files: [], tests: 0, durationMs: 0 }));
+  const projectTotals = new Map();
+  for (const entry of baseline.files) {
+    const totals = projectTotals.get(entry.project) ?? { tests: 0, durationMs: 0 };
+    totals.tests += entry.tests;
+    totals.durationMs += entry.durationMs;
+    projectTotals.set(entry.project, totals);
+  }
   const weighted = [...groups.values()].map((group) => {
-    const recorded = timings.get(`${group.project}:${group.file}`);
-    const peers = baseline.files.filter((entry) => entry.project === group.project);
-    const perTest = recorded
-      ? recorded.durationMs / recorded.tests
-      : peers.reduce((sum, entry) => sum + entry.durationMs, 0) / peers.reduce((sum, entry) => sum + entry.tests, 0);
+    const estimate = timings.get(`${group.project}:${group.file}`) ?? projectTotals.get(group.project);
+    const perTest = estimate ? estimate.durationMs / estimate.tests : 0;
     return { ...group, durationMs: group.tests * (Number.isFinite(perTest) && perTest > 0 ? perTest : 5_000) };
   });
   weighted.sort(
