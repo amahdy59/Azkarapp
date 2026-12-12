@@ -82,6 +82,7 @@ async function checkGeometry(page: Page) {
     const heading = document.querySelector('[data-testid="prayer-actions-card"] [id^="prayer-actions-heading"]')!;
     return {
       rootSize,
+      viewportWidth: innerWidth,
       contentWidth: content.width,
       headerWidth: header.width,
       headerAlignment: content.x - header.x,
@@ -100,7 +101,7 @@ async function checkGeometry(page: Page) {
   expect(measures.contentWidth).toBeCloseTo(measures.headerWidth, 0);
   expect(Math.abs(measures.headerAlignment)).toBeLessThanOrEqual(1);
   expect(measures.stripWidth).toBeLessThanOrEqual(measures.contentWidth);
-  expect(measures.panelWidth).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+  expect(measures.panelWidth).toBeLessThanOrEqual(measures.viewportWidth);
   expect(Math.abs(measures.centerOffset)).toBeLessThanOrEqual(1);
   expect(measures.quoteFont).toBe(measures.headingFont);
   expect(measures.summaryOverflow).toBe(false);
@@ -176,8 +177,6 @@ for (const language of ["ar", "en"] as const) {
         await page.setViewportSize({ width, height: 1000 });
         await openHome(page, language);
         const panel = page.getByTestId("home-prayer-moment");
-        const strip = page.getByTestId("home-prayer-strip");
-        const primary = page.getByTestId("home-primary-card");
         let fixedPosition: { x: number; width: number } | undefined;
         const selectPrayer = async (prayer: (typeof prayers)[number]) => {
           const time = getEstimatedPrayerTimes(new Date("2026-09-05T12:00:00+03:00"))[prayer];
@@ -193,18 +192,14 @@ for (const language of ["ar", "en"] as const) {
         };
         for (const prayer of prayerGroup) {
           await selectPrayer(prayer);
-          const [detail, summary, context] = await Promise.all([
-            panel.boundingBox(),
-            strip.boundingBox(),
-            primary.boundingBox(),
-          ]);
+
           const focusInset = 0;
-          expect(detail!.x).toBeGreaterThanOrEqual(0);
-          expect(detail!.width).toBeLessThanOrEqual(width);
-          expect(summary!.width).toBeGreaterThan(0);
           const homeMeasure = await page.evaluate(() => {
             const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
             return {
+              detail: rect('[data-testid="home-prayer-moment"]'),
+              summary: rect('[data-testid="home-prayer-strip"]'),
+              context: rect('[data-testid="home-primary-card"]'),
               heading: rect('[data-testid="home-header-content"]'),
               gutter: parseFloat(
                 getComputedStyle(document.querySelector('[data-testid="home-header-content"]')!).paddingLeft,
@@ -214,6 +209,10 @@ for (const language of ["ar", "en"] as const) {
               lower: rect('[data-testid="situational-shortcuts"]'),
             };
           });
+          const { detail, summary, context } = homeMeasure;
+          expect(detail.x).toBeGreaterThanOrEqual(0);
+          expect(detail.width).toBeLessThanOrEqual(width);
+          expect(summary.width).toBeGreaterThan(0);
           for (const box of [homeMeasure.grid, homeMeasure.wird, homeMeasure.lower]) {
             expect(box.x).toBeCloseTo(homeMeasure.heading.x + homeMeasure.gutter + focusInset, 0);
             expect(box.width).toBeCloseTo(homeMeasure.heading.width - 2 * homeMeasure.gutter - 2 * focusInset, 0);
@@ -234,7 +233,6 @@ for (const language of ["ar", "en"] as const) {
             // Real pointer activation in the text area of the full-width input.
             await checkbox.click({ position: { x: 60, y: 20 } });
             await expect(checkbox).toBeChecked();
-            await checkbox.focus();
             await checkbox.press("Space");
             await expect(checkbox).not.toBeChecked();
             await checkbox.press("Space");
