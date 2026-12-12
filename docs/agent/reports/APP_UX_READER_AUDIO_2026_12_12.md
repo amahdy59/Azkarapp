@@ -28,3 +28,16 @@ This report supplements the branch checkpoint. The owner selected the standard M
 ## Remaining risks and recommended next phase
 
 The signed-resource samples establish fallback behavior. Real ink contrast for matching colored pages, physical-device assistive technology and field responsiveness still require acceptance. The dashboard, remaining Home and learning layouts, and download recovery remain in the broader register.
+
+## Review stops
+
+Pause at each row for owner validation. Use the branch preview to review both Arabic and English. Keep each phase in its own commits with targeted tests, visual evidence, the relevant repository gates and a new preview link.
+
+| Phase                              | Deliverable                                                             | Review before continuing                                                                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Reading and playback (current)  | Printed-page protection, shared player and timed word feedback          | Toggle colors on pages 42 and 562. Play, seek, expand and minimize. Check focus, position, motion and retained page.                             |
+| 2. Progress dashboard              | Summary cards, calendar navigation, day details and large-text layout   | Compare a populated day, an empty period and a day with a goal. Check keyboard selection, Arabic numerals and 320px reflow.                      |
+| 3. Home, Qiblah and Masbaha        | Finish discovery, toolbar utilities, situational cards and dock spacing | Resume a count and return from Qiblah on a phone. Check enlarged text, rotation, denied sensors and live bearing on hardware.                    |
+| 4. Reading and learning            | Restore reading space in books and prioritize the active worship step   | Review enlarged Arabic and English text, step order, audio and offline continuation. Review new source material independently before activation. |
+| 5. Account, settings and downloads | Complete input, confirmation, backup and interrupted-download recovery  | Exercise cancellation, retry, offline restart, saved preferences and keyboard focus.                                                             |
+| 6. Integration and release review  | Finish theme, overlay, onboarding, accessibility and performance checks | Review keyboard and screen-reader flows, real-device measurements and conflicts with concurrent development before merging.                      |
