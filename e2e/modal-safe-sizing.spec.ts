@@ -94,6 +94,11 @@ for (const scenario of scenarios) {
       await expectBounds(page, dialog);
       const close = dialog.getByTestId("modal-close-button");
       await expectTarget(close);
+      await page.evaluate(() => document.fonts.ready);
+      const custom = dialog.getByRole("radio", { name: /^(Custom design|تصميم مخصص)$/u });
+      await custom.check();
+      await expect(custom).toBeChecked();
+      await expect(dialog.locator(".sharing-collection")).not.toHaveAttribute("data-curated", "true");
       await sharingStep(dialog, "content");
       const select = dialog.getByRole("combobox").first();
       await select.click();

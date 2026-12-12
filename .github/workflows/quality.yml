@@ -62,8 +62,19 @@ jobs:
           node-version-file: ".nvmrc"
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile && pnpm verify:toolchain
+      - name: Read verified main browser history
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if node scripts/browser-history.mjs; then
+            echo "file=output/browser-history.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Using checked-in scheduling weights because history could not be loaded"
+          fi
       - name: Prove every browser test belongs to exactly one shard
         env:
+          BROWSER_HISTORY_FILE: ${{ steps.history.outputs.file }}
           BROWSER_PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: pnpm test:e2e:inventory
       - name: Preserve the complete required inventory
@@ -143,6 +154,12 @@ jobs:
       matrix: ${{ fromJSON(needs.prepare-browser.outputs.browser_matrix) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Historical screenshots are never browser fixtures. Keep PDFs for downloads.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/agent/evidence/
       - name: Download the verified duration-balanced schedule
         uses: actions/download-artifact@v8
         with:
@@ -243,6 +260,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/agent/evidence/
+            !/docs/learning/assets/*.pdf
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:

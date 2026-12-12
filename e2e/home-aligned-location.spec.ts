@@ -234,11 +234,14 @@ for (const language of ["ar", "en"] as const) {
     await page.setViewportSize({ width: 834, height: 1100 });
     await openHome(page, language, "solid");
     const change = page.locator(".home-location-change");
+    const summary = page.getByTestId("home-prayer-interval");
     await change.focus();
     await page.setViewportSize({ width: 390, height: 1000 });
+    await expect(summary).toHaveAttribute("data-mobile-compact", "true");
     await expect(change).toBeFocused();
     await expect(page.getByTestId("home-location")).toHaveCount(1);
     await page.setViewportSize({ width: 834, height: 1100 });
+    await expect(summary).not.toHaveAttribute("data-mobile-compact", "true");
     await expect(change).toBeFocused();
     await page.locator("html").evaluate((node) => {
       node.style.fontSize = "200%";

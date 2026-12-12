@@ -95,3 +95,16 @@ test("main verification fails with an unrelated checkout or pending edits", () =
   expect(() => verifyMainPushCheckout("candidate", "candidate", " M src/app/App.tsx\0")).toThrow("clean checkout");
   expect(() => verifyMainPushCheckout("candidate", "candidate", "?? src/new-content/\0")).toThrow("clean checkout");
 });
+
+test("selects owned surfaces and their colocated unit edits while retaining shared fallbacks", () => {
+  const files = ["src/app/components/ShareFormatSelect.tsx", "src/app/components/ShareFormatSelect.test.tsx"];
+  const match = pullRequestFilters(files, () => true);
+  expect(match.some((pattern) => pattern.test("e2e/modal-safe-sizing.spec.ts"))).toBe(true);
+  expect(match.some((pattern) => pattern.test("e2e/offline-core.spec.ts"))).toBe(true);
+  expect(pullRequestFilters([...files, "src/app/App.tsx"], () => true)).toEqual([]);
+  expect(pullRequestFilters(["src/app/App.test.tsx"], () => false)).toEqual([]);
+  expect(affectedBrowserSelection(["src/app/components/ReminderPicker.tsx"]).features).toEqual([
+    "reminders",
+    "settings",
+  ]);
+});

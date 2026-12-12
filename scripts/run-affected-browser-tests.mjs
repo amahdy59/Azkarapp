@@ -5,6 +5,8 @@ import { fileURLToPath, URL } from "node:url";
 import { FEATURE_SPECS, featureBrowserArguments } from "./run-feature-browser-tests.mjs";
 
 const SOURCE_OWNERS = [
+  [/^src\/app\/components\/(?:ShareFormatSelect|CollectionShareModal)\.tsx$/, ["sharing"]],
+  [/^src\/app\/components\/(?:Notification|Reminder)[^/]*\.tsx$/, ["reminders", "settings"]],
   [/^src\/app\/(?:learning\/|screens\/(?:Learn|Worship|Wird))/, ["learning"]],
   [/^src\/app\/(?:audio\/|components\/(?:Audio|FloatingAudio))/, ["audio"]],
   [/^src\/app\/(?:components\/|screens\/)(?:Mushaf|Quran|Khatmah)/, ["quran"]],
@@ -75,6 +77,7 @@ export function pullRequestFilters(files, specExists = existsSync) {
   if (!files.length) return [];
   for (const file of files) {
     const exact = normalSpec.test(file) && !ignoredSpec.test(file) && specExists(file);
+    if (/^src\/.*\.test\.tsx?$/.test(file) && specExists(file)) continue;
     if (!exact && !SOURCE_OWNERS.some(([pattern]) => pattern.test(file))) return [];
   }
   const { filters } = affectedBrowserSelection(files, specExists);

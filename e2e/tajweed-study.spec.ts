@@ -116,78 +116,87 @@ const modes = [
 ];
 for (const language of ["ar", "en"] as const)
   for (const mode of modes) {
-    test(`word study and nested removal geometry ${language} ${mode.id}`, async ({ page }, info) => {
-      await seed(page, language, mode);
-      await page.setViewportSize({ width: 1440, height: 900 });
-      const { section } = await open(page, language);
-      for (const view of [
-        { id: "desktop", width: 1440, height: 900, font: "" },
-        { id: "tablet", width: 820, height: 1180, font: "" },
-        { id: "phone", width: 390, height: 844, font: "" },
-        { id: "320-text200", width: 320, height: 844, font: "200%" },
-      ]) {
-        await page.setViewportSize(view);
-        await page.locator("html").evaluate((el, font) => {
-          el.style.fontSize = font;
-        }, view.font);
-        if (!(await section.evaluate((el) => (el as HTMLDetailsElement).open)))
-          await section.locator("summary").first().click();
-        const select = section.getByTestId("tajweed-word-select");
-        await select.selectOption("20");
-        await select.scrollIntoViewIfNeeded();
-        await select.focus();
-        await expect(select).toBeInViewport();
-        const sheet = page.getByTestId("ayah-interaction-sheet");
-        expect(await sheet.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-        const remove = section.getByRole("button", { name: tt(language, "remove"), exact: true });
-        await remove.focus();
-        await remove.press("Enter");
-        const confirm = page.getByRole("alertdialog");
-        const box = (await confirm.boundingBox())!;
-        expect(box.x).toBeGreaterThanOrEqual(-1);
-        expect(box.y).toBeGreaterThanOrEqual(-1);
-        expect(box.x + box.width).toBeLessThanOrEqual(view.width + 1);
-        expect(box.y + box.height).toBeLessThanOrEqual(view.height + 1);
-        expect(await confirm.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-        const titleBox = (await confirm.getByRole("heading").boundingBox())!;
-        expect(titleBox.y).toBeGreaterThanOrEqual(box.y - 1);
-        expect(
-          await confirm.evaluate((el) => {
-            const canvas = document.createElement("canvas");
-            canvas.width = canvas.height = 1;
-            const c = canvas.getContext("2d")!;
-            c.fillStyle = getComputedStyle(el).backgroundColor;
-            c.fillRect(0, 0, 1, 1);
-            return c.getImageData(0, 0, 1, 1).data[3];
-          }),
-        ).toBe(255);
-        for (const label of [tt(language, "keep"), tt(language, "confirm")]) {
-          const button = confirm.getByRole("button", { name: label, exact: true });
-          await button.focus();
-          await expect(button).toBeInViewport();
-          const hit = await button.evaluate((el) => {
-            const r = el.getBoundingClientRect();
-            const node = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-            const span = el.querySelector("span");
-            const singleWordSingleLine =
-              !span ||
-              /\s/.test(span.textContent?.trim() ?? "") ||
-              span.getBoundingClientRect().height <= parseFloat(getComputedStyle(span).lineHeight) + 2;
-            return { hit: !!node && (el === node || el.contains(node)), w: r.width, h: r.height, singleWordSingleLine };
-          });
-          expect(hit.hit).toBe(true);
-          expect(hit.singleWordSingleLine).toBe(true);
-          expect(hit.w).toBeGreaterThanOrEqual(44);
-          expect(hit.h).toBeGreaterThanOrEqual(44);
-        }
-        if (view.font) await page.screenshot({ path: info.outputPath(`tajweed-confirm-${language}-${mode.id}.png`) });
-        await confirm.getByRole("button", { name: tt(language, "keep"), exact: true }).click();
-        await expect(remove).toBeFocused();
-        if (mode.id === "light-solid") {
+    for (const group of ["wide", "compact"] as const) {
+      test(`word study and nested removal geometry ${language} ${mode.id} ${group}`, async ({ page }, info) => {
+        await seed(page, language, mode);
+        await page.setViewportSize({ width: 1440, height: 900 });
+        const { section } = await open(page, language);
+        for (const view of [
+          { id: "desktop", width: 1440, height: 900, font: "" },
+          { id: "tablet", width: 820, height: 1180, font: "" },
+          { id: "phone", width: 390, height: 844, font: "" },
+          { id: "320-text200", width: 320, height: 844, font: "200%" },
+        ]) {
+          if (view.width >= 600 !== (group === "wide")) continue;
+          await page.setViewportSize(view);
+          await page.locator("html").evaluate((el, font) => {
+            el.style.fontSize = font;
+          }, view.font);
+          if (!(await section.evaluate((el) => (el as HTMLDetailsElement).open)))
+            await section.locator("summary").first().click();
+          const select = section.getByTestId("tajweed-word-select");
+          await select.selectOption("20");
           await select.scrollIntoViewIfNeeded();
           await select.focus();
-          await page.screenshot({ path: info.outputPath(`tajweed-${language}-${view.id}.png`) });
+          await expect(select).toBeInViewport();
+          const sheet = page.getByTestId("ayah-interaction-sheet");
+          expect(await sheet.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+          const remove = section.getByRole("button", { name: tt(language, "remove"), exact: true });
+          await remove.focus();
+          await remove.press("Enter");
+          const confirm = page.getByRole("alertdialog");
+          await expect(confirm).toBeVisible();
+          const box = (await confirm.boundingBox())!;
+          expect(box.x).toBeGreaterThanOrEqual(-1);
+          expect(box.y).toBeGreaterThanOrEqual(-1);
+          expect(box.x + box.width).toBeLessThanOrEqual(view.width + 1);
+          expect(box.y + box.height).toBeLessThanOrEqual(view.height + 1);
+          expect(await confirm.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+          const titleBox = (await confirm.getByRole("heading").boundingBox())!;
+          expect(titleBox.y).toBeGreaterThanOrEqual(box.y - 1);
+          expect(
+            await confirm.evaluate((el) => {
+              const canvas = document.createElement("canvas");
+              canvas.width = canvas.height = 1;
+              const c = canvas.getContext("2d")!;
+              c.fillStyle = getComputedStyle(el).backgroundColor;
+              c.fillRect(0, 0, 1, 1);
+              return c.getImageData(0, 0, 1, 1).data[3];
+            }),
+          ).toBe(255);
+          for (const label of [tt(language, "keep"), tt(language, "confirm")]) {
+            const button = confirm.getByRole("button", { name: label, exact: true });
+            await button.focus();
+            await expect(button).toBeInViewport();
+            const hit = await button.evaluate((el) => {
+              const r = el.getBoundingClientRect();
+              const node = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              const span = el.querySelector("span");
+              const singleWordSingleLine =
+                !span ||
+                /\s/.test(span.textContent?.trim() ?? "") ||
+                span.getBoundingClientRect().height <= parseFloat(getComputedStyle(span).lineHeight) + 2;
+              return {
+                hit: !!node && (el === node || el.contains(node)),
+                w: r.width,
+                h: r.height,
+                singleWordSingleLine,
+              };
+            });
+            expect(hit.hit).toBe(true);
+            expect(hit.singleWordSingleLine).toBe(true);
+            expect(hit.w).toBeGreaterThanOrEqual(44);
+            expect(hit.h).toBeGreaterThanOrEqual(44);
+          }
+          if (view.font) await page.screenshot({ path: info.outputPath(`tajweed-confirm-${language}-${mode.id}.png`) });
+          await confirm.getByRole("button", { name: tt(language, "keep"), exact: true }).click();
+          await expect(remove).toBeFocused();
+          if (mode.id === "light-solid") {
+            await select.scrollIntoViewIfNeeded();
+            await select.focus();
+            await page.screenshot({ path: info.outputPath(`tajweed-${language}-${view.id}.png`) });
+          }
         }
-      }
-    });
+      });
+    }
   }

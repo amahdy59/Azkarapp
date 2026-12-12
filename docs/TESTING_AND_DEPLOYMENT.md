@@ -165,3 +165,7 @@ Dependabot currently checks GitHub Actions monthly, with no configured npm versi
 - Obtain complete exact-commit CI success, then Pages build/deploy success and observed production behavior. Record evidence and remaining human acceptance limits in the phase report.
 
 No fixed speedup or complete compliance is promised by this audit. Proposed timing targets should be set after a stable baseline; all automated checks supplement the product's manual accessibility and religious-source review contracts.
+
+For full browser runs, Quality balances partitions using the median per-test duration for each file and project across the three most recent successful main pushes. Two verified observations are required. Missing history falls back to the checked-in baseline or a project estimate. The job summary lists tests that needed retries on multiple runs. History changes scheduling weights only. The candidate inventory still determines every required test identity.
+
+The production browser smoke records Arabic and English Home readiness and application-reported error counts in its result. The loopback candidate must show Home with the expected direction within five seconds. Live readiness is recorded separately because it includes public network latency.

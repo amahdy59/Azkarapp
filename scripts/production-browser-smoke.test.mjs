@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { hasActivatedWorker, validateSmokeTarget, verifyDeploymentIdentity } from "./production-browser-smoke.mjs";
+import {
+  verifyHomeStartup,
+  hasActivatedWorker,
+  validateSmokeTarget,
+  verifyDeploymentIdentity,
+} from "./production-browser-smoke.mjs";
 
 test("waits for the current document's worker to finish activation before reloading", async () => {
   for (const state of [undefined, "installing", "activating", "activated", "redundant"]) {
@@ -39,4 +44,9 @@ test("never uses async predicates inside page.waitForFunction", async () => {
   const { readFileSync } = await import("node:fs");
   const source = readFileSync("scripts/production-browser-smoke.mjs", "utf8");
   expect(source).not.toMatch(/waitForFunction\s*\(\s*async\b/);
+});
+
+test("checks the candidate startup ceiling and rejects missing observations", () => {
+  expect(() => verifyHomeStartup(5000)).not.toThrow();
+  for (const value of [0, -1, NaN, Infinity, 5001]) expect(() => verifyHomeStartup(value)).toThrow();
 });
