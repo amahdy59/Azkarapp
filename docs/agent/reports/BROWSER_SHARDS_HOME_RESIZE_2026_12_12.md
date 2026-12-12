@@ -17,6 +17,8 @@ Make the Home resize regression distinguish a completed responsive layout from a
 - The scheduler and pipeline Vitest suites passed 10 tests. The browser inventory command verified 7,791 cases across 16 shards.
 - The resize scenario passed 18 of 18 local cases with retries disabled across both languages and three engines, repeating each combination three times. An earlier draft waited for an optional Qibla button absent from the desktop fixture. The final check uses the prayer summary rendered in both layouts.
 
+- Hosted Chromium also exposed a separate tracking-dialog race during the desktop-to-phone switch. The RTL geometry test now measures both edges in the mounted phone drawer and checks the original 12 px gap. Five local Chromium repetitions passed with retries disabled.
+
 ## Release verification
 
 Compare the merged report, first-attempt failures and slowest shard against the prior release. The exact-commit Quality, Security and Cloudflare runs provide the release evidence. Passing this fixture does not establish that all resize or device interactions are free of intermittent failures.

@@ -304,10 +304,16 @@ test("tracking uses rounded-square checkbox focus and mirrors in RTL", async ({ 
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByTestId("prayer-actions-more-info")).toHaveCount(0);
-  const phoneIndicator = await indicator.boundingBox();
-  const phoneCopy = (await copy.boundingBox())!;
-  expect(phoneIndicator).not.toBeNull();
-  expect(phoneIndicator!.x).toBeGreaterThan(phoneCopy.x + phoneCopy.width);
-  expect(phoneIndicator!.x - (phoneCopy.x + phoneCopy.width)).toBeCloseTo(12, 0);
-  await expect(page.getByTestId("home-prayer-moment").getByTestId("modal-close-button")).toBeInViewport();
+  // Crossing the compact breakpoint replaces the desktop dialog with a new drawer.
+  const drawer = page.getByTestId("home-prayer-moment").and(page.locator(".overlay-sheet"));
+  const phoneRow = drawer.getByTestId("prayer-action-location");
+  await expect(phoneRow).toBeVisible();
+  const gap = await phoneRow.evaluate((label) => {
+    const indicator = label.querySelector(".tracking-check")!;
+    const copy = label.querySelector("div")!;
+    return indicator.getBoundingClientRect().left - copy.getBoundingClientRect().right;
+  });
+  expect(gap).toBeGreaterThan(0);
+  expect(gap).toBeCloseTo(12, 0);
+  await expect(drawer.getByTestId("modal-close-button")).toBeInViewport();
 });
