@@ -19,6 +19,33 @@ for (const language of ["ar", "en"] as const) {
       await page.setViewportSize({ width: 390, height: 1000 });
       await page.goto("/#/home");
     });
+    test("situational cards reflow and retain expansion focus", async ({ page }, info) => {
+      const section = page.getByTestId("situational-shortcuts");
+      const toggle = section.getByRole("button");
+      const links = section.getByRole("link");
+      await expect(links).toHaveCount(3);
+      await toggle.focus();
+      await toggle.press("Enter");
+      await expect(toggle).toBeFocused();
+      await expect(links).toHaveCount(6);
+      for (const width of [1440, 834, 390, 320]) {
+        await page.setViewportSize({ width, height: 950 });
+        await page
+          .locator("html")
+          .evaluate((node, large) => (node.style.fontSize = large ? "200%" : "100%"), width === 320);
+        await section.scrollIntoViewIfNeeded();
+        const layout = await links.evaluateAll((nodes) => ({
+          cols: new Set(nodes.map((n) => n.getBoundingClientRect().left)).size,
+          fits: nodes.every((n) => n.scrollWidth <= n.clientWidth + 1 && n.clientHeight >= 44),
+        }));
+        expect(layout.fits).toBe(true);
+        expect(layout.cols).toBe(width === 1440 ? 3 : width === 834 ? 2 : 1);
+        await section.screenshot({ path: info.outputPath("categories-" + width + ".png") });
+      }
+      await toggle.press("Enter");
+      await expect(toggle).toBeFocused();
+      await expect(links).toHaveCount(3);
+    });
     for (const [width, scale] of [
       [320, 1],
       [575, 1],
@@ -37,11 +64,11 @@ for (const language of ["ar", "en"] as const) {
         }, scale);
         await page.evaluate(() => document.fonts.ready);
         await expect(settings).toBeVisible();
-        await expect(qibla).toBeVisible();
+        await expect(masbaha).toBeVisible();
         await expect(page.getByTestId("nav-progress")).toHaveCount(0);
         const optional = width >= 576 * scale;
-        if (optional) await expect(masbaha).toBeVisible();
-        else await expect(masbaha).toBeHidden();
+        if (optional) await expect(qibla).toBeVisible();
+        else await expect(qibla).toBeHidden();
         const links = page.locator(".bottom-nav a:visible");
         await expect(links).toHaveCount(optional ? 6 : 5);
         for (const link of await links.all()) {
@@ -71,8 +98,29 @@ for (const language of ["ar", "en"] as const) {
             `${language}/${width}/${scale}/${await link.getAttribute("data-testid")}`,
           ).toBe(true);
         }
-        await qibla.click();
-        await expect(qibla).toHaveAttribute("aria-current", "page");
+        if (width === 320 && scale === 2) {
+          for (const link of [masbaha, settings]) {
+            expect(
+              await link.locator(".bottom-nav-label").evaluate((node) => {
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                return range.getClientRects().length;
+              }),
+            ).toBe(1);
+          }
+        }
+        const utility = optional ? qibla : masbaha;
+        await utility.click();
+        if (!optional && width < 600) {
+          await expect(page).toHaveURL(/#\/counter$/);
+          await expect(page.locator(".bottom-nav")).toHaveCount(0);
+          await page.goBack();
+          await expect(page).toHaveURL(/#\/home$/);
+          await masbaha.click();
+          await expect(page).toHaveURL(/#\/counter$/);
+          await page.setViewportSize({ width: 834, height: 1000 });
+        }
+        await expect(utility).toHaveAttribute("aria-current", "page");
         await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);
         await settings.focus();
         await page.keyboard.press("Enter");

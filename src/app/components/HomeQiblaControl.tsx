@@ -364,6 +364,11 @@ export function HomeQiblaControl({
             )}
           </span>
         )}
+        {inline && (
+          <span aria-hidden="true" className="home-qibla-inline-title">
+            {t(language, "qibla.title")}
+          </span>
+        )}
         <span className={`home-qibla-copy ${inline ? "sr-only" : ""}`}>
           <span className="home-qibla-title text-foreground">{t(language, "qibla.title")}</span>
           <span
