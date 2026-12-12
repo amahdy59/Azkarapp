@@ -28,7 +28,18 @@ Book scrolling checks both bar rectangles during 70 increments. Book layout, res
 
 ## Commands run
 
-Final verification is in progress. Existing focused results include 15 Chromium reader cases, six fixed-bar cases across two previews, six worship geometry cases across three engines, 23 offline units, seven worship units and three production-style offline cases. TypeScript, focused lint and formatting passed. Production dependency audit found no known vulnerabilities.
+Application commit `17271ddc` passed these local checks.
+
+| Command                                                       | Result                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm check --serial`                                         | All 18 stages passed in 1,176.4 seconds, including unit coverage, type checks, formatting, lint and bundle budgets. An earlier parallel run had 4,272 passes and one 45-second Mushaf cache-test timeout. The serial run used the original timeout and assertions. |
+| `pnpm build:pages`                                            | Exit 0. Generated 371 service-worker precache entries and passed bundle and CSS checks.                                                                                                                                                                            |
+| `pnpm test:e2e:fast`                                          | All 28 Chromium smoke tests passed, including first offline use after install.                                                                                                                                                                                     |
+| `pnpm exec playwright test e2e/book-scroll-stability.spec.ts` | Passed on port 43290 in Chromium, Firefox and mobile WebKit. WebKit used simulated touch scrolling.                                                                                                                                                                |
+
+Earlier focused checks included 15 Chromium reader cases, six worship geometry cases across three engines, 23 offline units, seven worship units and three production-style offline cases. Firefox and WebKit passed 81 of 82 extended cases on the first attempt. The English paging case passed its isolated Firefox rerun. The production dependency audit found no known vulnerabilities.
+
+The new interface labels changed the learning translation checksum. The old and new labels produced identical print HTML hashes and byte counts for all six language and theme combinations. The saved-PDF integrity test passed with the refreshed input checksum.
 
 ## Visual/manual evidence
 
@@ -44,7 +55,7 @@ Owner requires both header and footer to remain visible while scrolling. This su
 
 ## Known limitations or remaining risks
 
-Physical-device screen-reader and touch/rotation acceptance require real hardware. Browser simulations and accessibility scans cover only their tested conditions. PDF input evidence verification and complete quality gates are being finalized.
+Physical-device screen-reader and touch/rotation acceptance require real hardware. Browser simulations and accessibility scans cover only their tested conditions. The Android SDK listed no attached devices. Owner visual review and human TalkBack/VoiceOver acceptance remain open.
 
 ## Recommended next step
 
