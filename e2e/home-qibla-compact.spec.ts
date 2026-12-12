@@ -1,3 +1,4 @@
+import { installStableLayoutAudio } from "./helpers/stable-layout-audio";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { getMagneticDeclination } from "../src/app/content/geomagnetic";
@@ -446,4 +447,76 @@ test("Home Qiblah responsive matrix: 320px at 200% text with long city, 768px ta
   await page.screenshot({
     path: "output/playwright/milestone-1-home-qibla/milestone-1-ar-desktop-1440.png",
   });
+});
+
+for (const language of ["ar", "en"] as const) {
+  test("Home Qiblah return and Masbaha count recovery in " + language + " @cross-browser", async ({ page }, info) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await installCompassHarness(page, { requirePermission: "denied" });
+    await openHomeWithSettings(page, language);
+    const qibla = page.getByTestId("home-qibla-control");
+    await expect(qibla).toHaveAttribute("data-qibla-state", "permissionRequired");
+    await qibla.click();
+    await expect(qibla).toHaveAttribute("data-qibla-state", "unavailable");
+    await qibla.click();
+    await expect(page).toHaveURL(/qibla/);
+    await expect(page.locator(".qibla-dial")).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId("home-hero")).toBeVisible();
+    const nav = page.getByTestId("nav-masbaha");
+    await nav.click();
+    await expect(page).toHaveURL(/#\/counter$/);
+    const counter = page.getByTestId("custom-counter-surface");
+    await counter.click();
+    const counted = await counter.getAttribute("aria-label");
+    await page.getByTestId("masbaha-reference-direct").click();
+    await expect(page.getByTestId("custom-counter-reference-sheet")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("masbaha-reference-direct")).toBeFocused();
+    await page.getByTestId("masbaha-share-direct").click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("masbaha-share-direct")).toBeFocused();
+    await page.getByTestId("masbaha-reset-direct").click();
+    await page.getByRole("button", { name: t(language, "common.cancel"), exact: true }).click();
+    await expect(page.getByTestId("masbaha-reset-direct")).toBeFocused();
+    await expect(counter).toHaveAttribute("aria-label", counted!);
+    await page.goBack();
+    await expect(page.getByTestId("home-hero")).toBeVisible();
+    await nav.click();
+    await expect(counter).toHaveAttribute("aria-label", counted!);
+    await page.screenshot({ path: info.outputPath("phase3-" + language + "-phone.png") });
+    await page.getByTestId("masbaha-reset-direct").click();
+    await page.getByRole("button", { name: t(language, "counter.resetToZero"), exact: true }).click();
+    await expect(page.getByTestId("counter-zikr-filter")).toBeFocused();
+    await expect(page.getByTestId("masbaha-reset-direct")).toBeDisabled();
+  });
+}
+
+test("Arabic Home utilities stay reachable with enlarged text and a playing dock @cross-browser", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await installStableLayoutAudio(page);
+  await installCompassHarness(page);
+  await openHomeWithSettings(page, "ar");
+  await page.goto("/#/azkar/morning/1");
+  await page.getByTestId("reader-audio-dock-button").click();
+  const player = page.getByRole("region", { name: t("ar", "audioPlayer.region"), exact: true });
+  await expect(player).toBeVisible();
+  await page.evaluate(() => {
+    location.hash = "#/home";
+    document.documentElement.style.fontSize = "200%";
+  });
+  const qibla = page.getByTestId("home-qibla-control");
+  await qibla.click();
+  await expect(page).toHaveURL(/#\/qibla$/);
+  await page.goBack();
+  await page.getByTestId("nav-masbaha").click();
+  await expect(player).toBeVisible();
+  const counter = page.getByTestId("custom-counter-surface");
+  await counter.click();
+  const count = await counter.getAttribute("aria-label");
+  await page.getByTestId("masbaha-reference-direct").click();
+  await expect(page.getByTestId("custom-counter-reference-sheet")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(counter).toHaveAttribute("aria-label", count!);
 });

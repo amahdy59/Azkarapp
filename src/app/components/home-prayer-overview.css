@@ -1091,14 +1091,14 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
 /* Phone-only composition: countdown, Qiblah, city in the app's reading order. */
 .home-prayer-interval[data-mobile-compact] {
   min-block-size: 3.5rem;
-  padding: calc(0.25rem + 2px) 0.75rem;
+  padding: calc(0.25rem + 1px) 0.75rem;
 }
 .home-prayer-interval[data-mobile-compact] .home-prayer-summary-context {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 0.375rem;
 }
 .home-prayer-interval[data-mobile-compact][data-has-qibla] .home-prayer-summary-context {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
 }
 .home-prayer-interval[data-mobile-compact] .home-prayer-summary-context > .home-qibla-slot {
   position: relative;
@@ -1227,8 +1227,14 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
 .home-qibla-inline-title {
   display: none;
 }
+.home-qibla-inline-status {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
 .home-prayer-interval[data-mobile-compact] .home-qibla-inline-title {
-  display: block;
+  display: grid;
+  min-inline-size: 0;
+  text-align: start;
   font-size: var(--text-xs);
   font-weight: 600;
   line-height: 1.4;

@@ -141,7 +141,7 @@ export const DEFAULT_APP_STATE: AppStateSnapshot = {
     readerMeaningOnly: false,
     reduceTransparency: false,
     paperTexture: true,
-    masbahaAppearance: "landscape",
+    masbahaAppearance: "beads",
     appMaterial: "solid",
     homeMaterial: "inherit",
     homeWirdImages: false,
@@ -343,7 +343,8 @@ export function resetDailyPartialCounts(counts: Record<string, number>): Record<
 function normalizeMasbahaAppearance(value: unknown): NonNullable<AppStateSnapshot["settings"]["masbahaAppearance"]> {
   if (value === "minimal" || value === "emerald") return "minimal";
   if (value === "beads" || value === "ivory") return "beads";
-  return "landscape";
+  if (value === "landscape" || value === "midnight") return "landscape";
+  return "beads";
 }
 
 export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbahaState"] {

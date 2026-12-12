@@ -50,7 +50,10 @@ for (const language of ["ar", "en"] as const) {
         const city = bar.locator(".home-location-change");
         await expect(qibla.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
         await expect(qibla.locator(".home-qibla-inline-title")).toBeVisible();
-        await expect(qibla.locator(".home-qibla-inline-title")).toHaveText(language === "ar" ? "القبلة" : "Qibla");
+        await expect(qibla.locator(".home-qibla-inline-title > span").first()).toHaveText(
+          language === "ar" ? "القبلة" : "Qibla",
+        );
+        await expect(qibla.locator(".home-qibla-inline-status")).toBeVisible();
         await expect(city.locator("svg")).toHaveCount(1);
         await expect(bar.locator(".home-prayer-identity, .home-prayer-summary-time")).toHaveCount(0);
         await expect(page.getByTestId("home-location")).toHaveCount(1);

@@ -5,6 +5,9 @@
   aspect-ratio: 1;
   margin: 0 auto;
 }
+.masbaha-screen[data-reading-focus="false"] .masbaha-counter-frame {
+  width: min(100%, 20rem, max(160px, calc(100cqh - 23rem)));
+}
 .masbaha-look-beads .masbaha-counter-frame {
   margin-bottom: 44px;
 }

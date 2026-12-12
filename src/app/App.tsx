@@ -433,7 +433,7 @@ function AppContent({
   const resolvedHomeMaterial = homeMaterial === "inherit" ? appMaterial : homeMaterial;
   const [reduceTransparency, setReduceTransparency] = useState(initialState.settings.reduceTransparency);
   const [paperTexture, setPaperTexture] = useState(initialState.settings.paperTexture ?? true);
-  const [masbahaAppearance, setMasbahaAppearance] = useState(initialState.settings.masbahaAppearance ?? "landscape");
+  const [masbahaAppearance, setMasbahaAppearance] = useState(initialState.settings.masbahaAppearance ?? "beads");
   const [homeWirdImages, setHomeWirdImages] = useState(initialState.settings.homeWirdImages);
   const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
@@ -1296,7 +1296,7 @@ function AppContent({
     setHomeWirdImages(state.settings.homeWirdImages);
     setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
     setPaperTexture(state.settings.paperTexture ?? true);
-    setMasbahaAppearance(state.settings.masbahaAppearance ?? "landscape");
+    setMasbahaAppearance(state.settings.masbahaAppearance ?? "beads");
     setHapticFeedback(state.settings.hapticFeedback);
     setForceRtl(state.settings.forceRtl);
     setColorBlindSupport(state.settings.colorBlindSupport);

@@ -49,7 +49,7 @@ export function AppearancePanel({
   onWirdProgressStyleChange,
   paperTexture = true,
   onPaperTextureChange,
-  masbahaAppearance = "landscape",
+  masbahaAppearance = "beads",
   onMasbahaAppearanceChange,
   appMaterial = "solid",
   onAppMaterialChange,

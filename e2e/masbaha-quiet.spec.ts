@@ -66,7 +66,7 @@ for (const language of ["ar", "en"] as const) {
         ).toBe(true);
       }
       const actions = page.getByTestId("masbaha-support-actions").getByRole("button");
-      await expect(actions).toHaveCount(3);
+      await expect(actions).toHaveCount(4);
       const boxes = await actions.evaluateAll((nodes) =>
         nodes.map((node) => {
           const box = node.getBoundingClientRect();

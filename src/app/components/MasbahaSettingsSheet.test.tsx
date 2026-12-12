@@ -58,12 +58,7 @@ it("stages direct presets and custom digits until Save, with an inline invalid-t
   expect(apply).not.toHaveBeenCalled();
   fireEvent.change(input, { target: { value: "٥٥" } });
   await user.click(screen.getByRole("button", { name: "Save", exact: true }));
-  expect(apply).toHaveBeenCalledWith(
-    55,
-    expect.objectContaining({ sound: true, haptics: true }),
-    "medium",
-    "landscape",
-  );
+  expect(apply).toHaveBeenCalledWith(55, expect.objectContaining({ sound: true, haptics: true }), "medium", "beads");
   await user.click(screen.getByRole("button", { name: "Cancel" }));
   expect(close).toHaveBeenCalledOnce();
 });
@@ -88,12 +83,7 @@ it("stages sound, vibration and typography together and uses real switch semanti
   await user.click(screen.getByText("More options", { selector: "summary" }));
   await user.click(screen.getByRole("radio", { name: "Large" }));
   await user.click(screen.getByRole("button", { name: "Save", exact: true }));
-  expect(apply).toHaveBeenCalledWith(
-    100,
-    expect.objectContaining({ sound: false, haptics: false }),
-    "large",
-    "landscape",
-  );
+  expect(apply).toHaveBeenCalledWith(100, expect.objectContaining({ sound: false, haptics: false }), "large", "beads");
   expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
 });
 

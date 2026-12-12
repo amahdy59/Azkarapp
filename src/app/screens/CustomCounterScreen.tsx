@@ -16,7 +16,10 @@ import {
   BookOpen,
   Check,
   Keyboard,
-  List,
+  Mosque,
+  ChevronDown,
+  Headphones,
+  Lightbulb,
   Lock,
   Maximize,
   Minimize,
@@ -40,7 +43,6 @@ import { vibrateIfEnabled } from "../motionPreferences";
 import { getProgressDayKey } from "../progress";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { COMPACT_TOUCH_KEYBOARD_HELP_QUERY, isCounterShortcutBlocked } from "../keyboardShortcuts";
-import { getReadingFontSize } from "./readingTypography";
 import type { AppLanguage, MasbahaAppearance, TextSizeOption, Zikr } from "../types";
 
 const SharingPreview = lazy(() =>
@@ -92,7 +94,7 @@ export function CustomCounterScreen({
   reduceMotion = false,
   textSize = "medium",
   onTextSizeChange,
-  appearance = "landscape",
+  appearance = "beads",
   onAppearanceChange,
   initialMasbahaState,
   onSaveMasbahaState,
@@ -138,6 +140,9 @@ export function CustomCounterScreen({
   const [panel, setPanel] = useState<"settings" | "dhikr" | "reference" | "reset" | "keyboard" | "share" | null>(null);
   const keyboardHelpOpen = panel === "keyboard";
   const setKeyboardHelpOpen = (open: boolean) => setPanel(open ? "keyboard" : null);
+  const dhikrSelectorRef = useRef<HTMLButtonElement>(null);
+  const [audioNotice, setAudioNotice] = useState(false);
+  const utilityTriggerRef = useRef<HTMLButtonElement | null>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
 
   const [savedItems, setSavedItems] = useState<Record<string, MasbahaZikrItemState>>(() => {
@@ -408,6 +413,7 @@ export function CustomCounterScreen({
         handleTap();
       } else if (event.key === "r" || event.key === "R" || event.key === "ق") {
         event.preventDefault();
+        utilityTriggerRef.current = null;
         requestReset();
       }
     };
@@ -462,7 +468,10 @@ export function CustomCounterScreen({
                 aria-label={t(language, "counter.settings")}
                 aria-haspopup="dialog"
                 aria-expanded={settingsOpen}
-                onClick={() => setPanel("settings")}
+                onClick={() => {
+                  utilityTriggerRef.current = null;
+                  setPanel("settings");
+                }}
               >
                 <SlidersHorizontal size={20} aria-hidden="true" />
               </button>
@@ -541,29 +550,41 @@ export function CustomCounterScreen({
                 suppressTapRef.current = true;
               }}
             >
-              <div className="masbaha-dhikr" data-testid="custom-counter-content">
-                <div style={pressStyle} className="w-full">
-                  <p
-                    className="zikr-text text-center font-medium leading-[2.1] text-foreground"
-                    dir="rtl"
-                    lang="ar"
-                    style={{
-                      fontFamily: "var(--font-zikr)",
-                      fontSize: getReadingFontSize({
-                        textSize: currentTextSize,
-                        arabicLength: activeText.length,
-                        longSurah: false,
-                      }),
+              <div className="masbaha-dhikr" data-testid="custom-counter-content" style={pressStyle}>
+                {!focusMode ? (
+                  <button
+                    type="button"
+                    ref={dhikrSelectorRef}
+                    className="masbaha-dhikr-selector"
+                    data-testid="counter-zikr-filter"
+                    data-prevent-count="true"
+                    aria-label={t(language, "counter.chooseDhikr")}
+                    aria-haspopup="dialog"
+                    aria-expanded={panel === "dhikr"}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      setPanel("dhikr");
                     }}
                   >
+                    <Mosque aria-hidden="true" size={24} />
+                    <span>
+                      <span
+                        lang="ar"
+                        dir="rtl"
+                        className="masbaha-selected-text zikr-text font-medium"
+                        style={{ fontFamily: "var(--font-zikr)" }}
+                      >
+                        {activeText}
+                      </span>
+                      {!isArabic && <span className="masbaha-selected-translation">{selectedAuthentic.textEn}</span>}
+                    </span>
+                    <ChevronDown aria-hidden="true" size={22} />
+                  </button>
+                ) : (
+                  <p className="zikr-text text-center" lang="ar" dir="rtl">
                     {activeText}
                   </p>
-                  {!isArabic && (
-                    <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground" dir="ltr">
-                      {selectedAuthentic.textEn}
-                    </p>
-                  )}
-                </div>
+                )}
               </div>
               <div className="masbaha-counter-area">
                 <div className="masbaha-counter-frame">
@@ -582,8 +603,13 @@ export function CustomCounterScreen({
                   />
                   {activeAppearance === "beads" && !focusMode && <MasbahaScenery tassel />}
                 </div>
-                {showCompletionDialog && isTargetComplete && (
-                  <section className="masbaha-completion" data-testid="masbaha-completion" data-prevent-count="true">
+                {isTargetComplete && (
+                  <section
+                    data-expanded={showCompletionDialog || undefined}
+                    className="masbaha-completion"
+                    data-testid="masbaha-completion"
+                    data-prevent-count="true"
+                  >
                     <p className="text-sm font-semibold" role="status">
                       <Check size={18} aria-hidden="true" className="inline-block me-2" />
                       {t(language, "counter.completeQuiet")}
@@ -603,28 +629,43 @@ export function CustomCounterScreen({
                   </section>
                 )}
               </div>
-              <div className="masbaha-actions" data-prevent-count="true" data-testid="masbaha-support-actions">
+
+              <div className="masbaha-utilities" data-prevent-count="true" data-testid="masbaha-support-actions">
                 {!focusMode && (
-                  <DevotionalAction
-                    onClick={undoCount}
-                    disabled={count === 0}
-                    aria-label={t(language, "counter.undoCount")}
-                  >
-                    <Undo size={20} aria-hidden="true" />
-                    <span>{t(language, "common.undo")}</span>
-                  </DevotionalAction>
-                )}
-                {!focusMode && (
-                  <DevotionalAction
-                    data-testid="counter-zikr-filter"
-                    aria-label={t(language, "counter.chooseDhikr")}
-                    aria-haspopup="dialog"
-                    aria-expanded={panel === "dhikr"}
-                    onClick={() => setPanel("dhikr")}
-                  >
-                    <List size={20} aria-hidden="true" />
-                    <span>{t(language, "counter.dhikrShort")}</span>
-                  </DevotionalAction>
+                  <>
+                    <DevotionalAction
+                      data-testid="masbaha-reference-direct"
+                      aria-haspopup="dialog"
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        utilityTriggerRef.current = event.currentTarget;
+                        setPanel("reference");
+                      }}
+                    >
+                      <Lightbulb aria-hidden="true" size={24} />
+                      <span>{t(language, "counter.informationShort")}</span>
+                    </DevotionalAction>
+                    <DevotionalAction
+                      aria-disabled="true"
+                      aria-describedby="masbaha-audio-availability"
+                      onClick={() => setAudioNotice((value) => !value)}
+                    >
+                      <Headphones aria-hidden="true" size={24} />
+                      <span>{t(language, "counter.listenShort")}</span>
+                    </DevotionalAction>
+                    <DevotionalAction
+                      data-testid="masbaha-share-direct"
+                      aria-haspopup="dialog"
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        utilityTriggerRef.current = event.currentTarget;
+                        setPanel("share");
+                      }}
+                    >
+                      <Share2 aria-hidden="true" size={24} />
+                      <span>{t(language, "reader.shareAction")}</span>
+                    </DevotionalAction>
+                  </>
                 )}
                 <DevotionalAction
                   ref={focusToggleRef}
@@ -633,10 +674,44 @@ export function CustomCounterScreen({
                   aria-pressed={focusMode}
                   onClick={() => setFocusMode((value) => !value)}
                 >
-                  {focusMode ? <Minimize size={20} aria-hidden="true" /> : <Maximize size={20} aria-hidden="true" />}
-                  <span>{t(language, focusMode ? "reader.exitFocusShort" : "reader.focusShort")}</span>
+                  {focusMode ? <Minimize size={24} aria-hidden="true" /> : <Maximize size={24} aria-hidden="true" />}
+                  <span>{t(language, focusMode ? "reader.exitFocusShort" : "counter.expandShort")}</span>
                 </DevotionalAction>
               </div>
+              {!focusMode && (
+                <>
+                  <p
+                    id="masbaha-audio-availability"
+                    className={audioNotice ? "masbaha-audio-notice" : "sr-only"}
+                    role={audioNotice ? "status" : undefined}
+                  >
+                    {t(language, "counter.noVerifiedRecording")}
+                  </p>
+                  <div className="masbaha-actions" data-prevent-count="true">
+                    <DevotionalAction
+                      onClick={undoCount}
+                      disabled={count === 0}
+                      aria-label={t(language, "counter.undoCount")}
+                    >
+                      <Undo size={24} aria-hidden="true" />
+                      <span>{t(language, "common.undo")}</span>
+                    </DevotionalAction>
+                    <DevotionalAction
+                      disabled={count === 0 && laps === 0}
+                      data-testid="masbaha-reset-direct"
+                      aria-label={t(language, "reader.resetCounter")}
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        utilityTriggerRef.current = event.currentTarget;
+                        requestReset();
+                      }}
+                    >
+                      <RotateCcw size={24} aria-hidden="true" />
+                      <span>{t(language, "counter.reset")}</span>
+                    </DevotionalAction>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -745,7 +820,7 @@ export function CustomCounterScreen({
           showTrigger={false}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            moreTriggerRef.current?.focus();
+            (utilityTriggerRef.current ?? moreTriggerRef.current)?.focus();
           }}
           shortcuts={[
             { keys: ["Space"], label: t(language, "reader.shortcutCount") },
@@ -759,7 +834,7 @@ export function CustomCounterScreen({
             onClose={() => setShowResetDialog(false)}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
-              moreTriggerRef.current?.focus();
+              (utilityTriggerRef.current ?? moreTriggerRef.current)?.focus();
             }}
             title={t(language, "counter.resetConfirmTitle")}
             direction={direction}
@@ -787,6 +862,7 @@ export function CustomCounterScreen({
                   <Button
                     variant="destructive"
                     onClick={() => {
+                      if (utilityTriggerRef.current) utilityTriggerRef.current = dhikrSelectorRef.current;
                       handleReset();
                       setShowResetDialog(false);
                     }}
@@ -851,7 +927,7 @@ export function CustomCounterScreen({
             onClose={() => setShowReference(false)}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
-              moreTriggerRef.current?.focus();
+              (utilityTriggerRef.current ?? moreTriggerRef.current)?.focus();
             }}
             title={t(language, "counter.virtueReference")}
             direction={direction}

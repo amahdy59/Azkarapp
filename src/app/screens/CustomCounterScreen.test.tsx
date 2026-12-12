@@ -81,7 +81,16 @@ describe("CustomCounterScreen", () => {
     expect(screen.queryByText(/اضغط|بقي|الهدف:/u)).not.toBeInTheDocument();
     expect(screen.queryByTestId("custom-counter-next-btn")).not.toBeInTheDocument();
     expect(screen.queryByTestId("custom-counter-prev-btn")).not.toBeInTheDocument();
-    expect(within(screen.getByTestId("masbaha-support-actions")).getAllByRole("button")).toHaveLength(3);
+    expect(within(screen.getByTestId("masbaha-support-actions")).getAllByRole("button")).toHaveLength(4);
+  });
+  it("keeps unavailable listening explicit without advancing the count", async () => {
+    const user = userEvent.setup();
+    render(<CustomCounterScreen isArabic={false} direction="ltr" onBack={vi.fn()} />);
+    const listen = screen.getByRole("button", { name: "Listen", exact: true });
+    expect(listen).toHaveAttribute("aria-disabled", "true");
+    await user.click(listen);
+    expect(screen.getByText("No verified recording is available for this dhikr.")).toHaveAttribute("role", "status");
+    expect(screen.getByTestId("custom-counter-surface")).toHaveAccessibleName(expect.stringContaining("0 / 100"));
   });
   it("keeps the existing saved tally on initial render", () => {
     render(

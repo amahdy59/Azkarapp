@@ -366,7 +366,10 @@ export function HomeQiblaControl({
         )}
         {inline && (
           <span aria-hidden="true" className="home-qibla-inline-title">
-            {t(language, "qibla.title")}
+            <span>{t(language, "qibla.title")}</span>
+            <span className="home-qibla-inline-status">
+              {derived.visualState === "unavailable" ? t(language, "qibla.staticLabel") : compactStatus}
+            </span>
           </span>
         )}
         <span className={`home-qibla-copy ${inline ? "sr-only" : ""}`}>

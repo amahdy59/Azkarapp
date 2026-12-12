@@ -42,7 +42,7 @@
   min-height: 100%;
   flex-direction: column;
   align-items: center;
-  gap: clamp(12px, 3cqh, 24px);
+  gap: clamp(8px, 1.5cqh, 16px);
   justify-content: safe center;
   width: 100%;
   max-width: 34rem;
@@ -245,4 +245,140 @@
     outline: 2px solid Highlight;
     outline-offset: -3px;
   }
+}
+
+.masbaha-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.masbaha-utilities p {
+  flex-basis: 100%;
+  text-align: center;
+}
+.masbaha-utilities button,
+.masbaha-dhikr-selector {
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Owner's selected Masbaha composition. */
+.masbaha-dhikr-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  text-align: center;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+.masbaha-dhikr-selector:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.masbaha-dhikr-selector > svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.masbaha-dhikr-selector > span {
+  min-width: 0;
+}
+.masbaha-selected-text {
+  display: block;
+  font-family: var(--font-zikr);
+  font-size: var(--text-xl);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.masbaha-selected-translation {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+.masbaha-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.masbaha-actions button {
+  border-radius: 999px;
+  flex-direction: row;
+  min-height: 52px;
+}
+.masbaha-actions button:first-child {
+  border-color: var(--primary);
+}
+.masbaha-utilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.masbaha-utilities > button {
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 4px;
+  min-width: 0;
+}
+.masbaha-utilities > button > svg {
+  box-sizing: content-box;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+}
+.masbaha-utilities > button > span {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.masbaha-utilities > button[aria-disabled="true"] > svg {
+  opacity: 0.55;
+}
+.masbaha-utilities > button:only-child {
+  grid-column: 2 / 4;
+}
+.masbaha-audio-notice {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+.masbaha-completion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.masbaha-completion > p {
+  width: fit-content;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--primary);
+}
+.masbaha-completion:not([data-expanded]) > button {
+  display: none;
+}
+@container masbaha (width < 20rem) {
+  .masbaha-utilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.masbaha-utilities button {
+  scroll-margin-block-end: calc(16px + var(--floating-audio-clearance, 0px));
+}
+.masbaha-selected-text {
+  font-size: 1.25rem;
 }
