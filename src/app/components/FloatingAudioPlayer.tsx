@@ -964,11 +964,13 @@ export function FloatingAudioPlayer({
         data-reader-category={canonicalListening ? undefined : state.plan?.context.category}
       >
         <div className="audio-options-heading flex shrink-0 items-center justify-between border-b border-border/60">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <SlidersHorizontal size={15} aria-hidden="true" />
             </div>
-            <span className="text-sm font-bold text-foreground">{t(language, "audioPlayer.options")}</span>
+            <span className="line-clamp-2 [overflow-wrap:anywhere] text-sm font-bold text-foreground">
+              {compact ? title : t(language, "audioPlayer.options")}
+            </span>
           </div>
           <button
             type="button"

@@ -87,7 +87,7 @@ export function CategoryBadge({ catId, language }: { catId: CategoryId; language
 
   return (
     <div className={`flex items-center justify-center rounded-full px-2 py-1 shrink-0 ${className}`}>
-      <p className="text-xs font-medium font-sans leading-[16px] whitespace-nowrap">{label}</p>
+      <p className="text-xs font-medium font-sans leading-normal [overflow-wrap:anywhere]">{label}</p>
     </div>
   );
 }
@@ -258,7 +258,7 @@ export function SearchScreen({
               aria-atomic="true"
               className={
                 results.length
-                  ? "mb-1 text-label text-muted-foreground font-semibold font-sans leading-[18px]"
+                  ? "mb-1 text-label text-muted-foreground font-semibold font-sans leading-normal"
                   : "sr-only"
               }
             >
@@ -301,29 +301,31 @@ export function SearchScreen({
                       title: accessibleTitle,
                       category: isArabic ? category.nameArabic : category.name,
                     })}
-                    className="flex min-h-[72px] w-full items-center justify-between rounded-3xl border border-border/40 bg-card px-4 py-3 shadow-raised hover:border-primary/40 transition-[color,background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                    className="flex min-h-[72px] w-full flex-wrap items-center justify-between gap-2 [overflow-wrap:anywhere] rounded-3xl border border-border/40 bg-card px-4 py-3 shadow-raised hover:border-primary/40 transition-[color,background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                   >
-                    <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                    <div className="flex min-w-0 flex-[1_1_14rem] flex-col items-start gap-1">
                       <p
-                        className={`w-full truncate text-start ${isArabic ? "zikr-text" : "font-sans"} text-title font-semibold leading-[24px] text-foreground`}
+                        className={`w-full text-start ${isArabic ? "zikr-text" : "font-sans"} text-title font-semibold leading-relaxed text-foreground`}
                         style={isArabic && !surahTitle && isQuranPassage(z) ? QURAN_TEXT_STYLE : undefined}
                         dir={isArabic ? "rtl" : "ltr"}
                         lang={isArabic ? "ar" : "en"}
                       >
                         {renderHighlightedText(label, deferredQuery)}
                       </p>
-                      <p
-                        // Two lines rather than one: Arabic previews lose their
-                        // sense far earlier than Latin text when clipped mid-phrase.
-                        className="line-clamp-2 w-full text-start font-sans text-sm leading-[22px] text-muted-foreground"
-                        style={isArabic && surahTitle && isQuranPassage(z) ? QURAN_TEXT_STYLE : undefined}
-                        dir={isArabic ? "rtl" : "ltr"}
-                        lang={isArabic ? "ar" : "en"}
-                      >
-                        {renderHighlightedText(subtitle, deferredQuery)}
-                      </p>
+                      {subtitle && (
+                        <p
+                          // Two lines rather than one: Arabic previews lose their
+                          // sense far earlier than Latin text when clipped mid-phrase.
+                          className="line-clamp-2 w-full text-start font-sans text-sm leading-relaxed text-muted-foreground"
+                          style={isArabic && surahTitle && isQuranPassage(z) ? QURAN_TEXT_STYLE : undefined}
+                          dir={isArabic ? "rtl" : "ltr"}
+                          lang={isArabic ? "ar" : "en"}
+                        >
+                          {renderHighlightedText(subtitle, deferredQuery)}
+                        </p>
+                      )}
                     </div>
-                    <div className="ms-2">
+                    <div className="max-w-full">
                       <CategoryBadge catId={z.category} language={language} />
                     </div>
                   </button>

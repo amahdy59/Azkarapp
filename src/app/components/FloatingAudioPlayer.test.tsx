@@ -287,6 +287,9 @@ describe("FloatingAudioPlayer", () => {
     render(<FloatingAudioPlayer controller={controller} language="en" dockedInReader />);
     fireEvent.click(screen.getByTestId("compact-audio-options"));
     expect(document.querySelector(".audio-options-context")).toHaveAttribute("data-reader-category", "morning");
+    expect(
+      screen.getByTestId("compact-audio-options-modal").querySelector(".audio-options-heading"),
+    ).not.toHaveTextContent("Audio options");
     fireEvent.keyDown(screen.getByRole("dialog", { name: "Audio options" }), { key: "Escape" });
     fireEvent.click(screen.getByTestId("reader-audio-expand"));
     expect(document.querySelector(".audio-player-surface")).toHaveAttribute("data-reader-category", "morning");
