@@ -280,11 +280,11 @@ export function CustomCounterScreen({
       const start = getComputedStyle(tassel).rotate;
       for (const animation of tassel.getAnimations()) animation.cancel();
       tassel.animate(
-        [start === "none" ? "0deg" : start, "5.5deg", "-2deg", "0.6deg", "0deg"].map((rotate) => ({
+        [start === "none" ? "0deg" : start, "2.25deg", "0deg"].map((rotate) => ({
           rotate,
           easing: "ease-in-out",
         })),
-        { duration: 340 },
+        { duration: 260 },
       );
     }
 

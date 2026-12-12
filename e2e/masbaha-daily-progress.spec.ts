@@ -149,7 +149,15 @@ test("tassel pivots at the bead edge and settles after repeated taps @cross-brow
   const animations = () =>
     counter.evaluate((el: HTMLButtonElement) => {
       el.click();
-      return el.querySelector(".masbaha-tassel")!.getAnimations().length;
+      const active = el.querySelector(".masbaha-tassel")!.getAnimations();
+      for (const animation of active) {
+        const effect = animation.effect as KeyframeEffect;
+        const angles = effect.getKeyframes().map((frame) => parseFloat(String(frame.rotate)));
+        if (angles.some((angle) => !Number.isFinite(angle) || angle < 0 || angle > 2.25)) {
+          throw new Error("Tassel exceeded its single-sided sway limit");
+        }
+      }
+      return active.length;
     });
   expect(await animations()).toBe(1);
   expect(await animations()).toBe(1);
