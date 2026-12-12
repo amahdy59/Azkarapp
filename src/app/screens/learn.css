@@ -466,19 +466,6 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   min-inline-size: 44px;
   border-radius: 14px;
 }
-.learn-reader-header[data-chrome-collapsed] {
-  display: none;
-}
-.learn-reader-footer[data-chrome-collapsed] {
-  display: none;
-}
-.learn-chrome-restore-bar {
-  display: flex;
-  justify-content: center;
-  padding: 0.25rem max(16px, var(--app-safe-area-right)) 0.25rem max(16px, var(--app-safe-area-left));
-  background: var(--reading-canvas);
-  border-block-end: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-}
 .learn-skip-links {
   position: relative;
   z-index: 40;
@@ -2101,9 +2088,6 @@ mark[data-active-match="true"] {
 /* Approved immersive books: chrome stays outside the only reading scrollport. */
 .learning-reader .learn-reader-chrome-surface {
   padding: 8px max(12px, var(--app-safe-area-right)) 4px max(12px, var(--app-safe-area-left));
-}
-.learn-reader-chrome-surface:has([data-chrome-collapsed]) {
-  display: none;
 }
 .learn-reader-header-tools {
   display: flex;

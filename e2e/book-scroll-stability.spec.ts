@@ -14,17 +14,13 @@ test("@cross-browser scrolling to the end of an Arabic book page keeps the readi
   await expect(pane).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await pane.hover();
-  const changes = await pane.evaluateHandle((element) => {
-    const mutations: MutationRecord[] = [];
-    const observer = new MutationObserver((records) => mutations.push(...records));
-    observer.observe(element.closest(".learning-reader")!, {
-      attributes: true,
-      attributeFilter: ["data-chrome-collapsed"],
-    });
-    return mutations;
-  });
-  // Small repeated wheel movements exercise the extra scroll range created
-  // when the footer returns. One large jump would skip the failure.
+  const header = page.locator(".learn-reader-header");
+  const headerBounds = await header.boundingBox();
+  expect(headerBounds).not.toBeNull();
+  const footer = page.locator(".learn-reader-footer");
+  const initialBounds = await footer.boundingBox();
+  expect(initialBounds).not.toBeNull();
+  // Check the footer throughout the gesture, including at the end of the page.
   for (let step = 0; step < 70; step++) {
     if (isMobile && browserName === "webkit") {
       // Playwright's mobile WebKit driver does not implement mouse.wheel.
@@ -36,10 +32,11 @@ test("@cross-browser scrolling to the end of an Arabic book page keeps the readi
     await pane.evaluate(
       () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
     );
+    expect(await header.boundingBox()).toEqual(headerBounds);
+    expect(await footer.boundingBox()).toEqual(initialBounds);
   }
   await expect
     .poll(() => pane.evaluate((el) => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop)))
     .toBeLessThan(2);
   await expect(page.locator(".learn-reader-footer")).toBeVisible();
-  expect(await changes.evaluate((mutations) => mutations.length)).toBe(2);
 });
