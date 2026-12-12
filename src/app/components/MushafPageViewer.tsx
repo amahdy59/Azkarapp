@@ -194,6 +194,15 @@ type LineDetail =
   | { type: "empty" }
   | { type: "text"; words: MushafWordToken[] };
 
+type PlaybackWord = { verseKey: string; position: number; arrivalMs?: number };
+
+function lineHighlight(words: MushafWordToken[], active?: PlaybackWord | null) {
+  if (!active) return null;
+  const index = words.findIndex((w) => w.verseKey === active.verseKey && w.position === active.position && !w.isEnd);
+  if (index < 0) return null;
+  return index === 0 && active.arrivalMs ? { ...active, arrivalMs: 0 } : active;
+}
+
 interface ActiveWord {
   verseKey: string;
   wordPosition: number;
@@ -230,7 +239,7 @@ const MushafTextLine = memo(function MushafTextLine({
   highlightedVerseKey?: string | null;
   selectedVerseKey?: string | null;
   readOnly?: boolean;
-  highlightedWord?: { verseKey: string; position: number } | null;
+  highlightedWord?: PlaybackWord | null;
   justifyCenter?: boolean;
   onActiveWordChange: (word: ActiveWord | null) => void;
   onAyahAction?: (verseKey: string) => void;
@@ -249,12 +258,17 @@ const MushafTextLine = memo(function MushafTextLine({
       {/* QCF glyph advances preserve printed spacing; the canvas never stretches word gaps. */}
       <div
         data-mushaf-line-content=""
+        style={
+          {
+            ...(!justifyCenter && { maxWidth: "var(--mushaf-measure, 100%)" }),
+            "--cue-arrival": (highlightedWord?.arrivalMs ?? 0) + "ms",
+          } as CSSProperties
+        }
         className={`flex shrink-0 flex-nowrap items-baseline whitespace-nowrap ${
           justifyCenter
             ? `w-auto justify-center ${useQcfGlyphs ? "gap-x-1 min-[360px]:gap-x-1.5" : "gap-x-1.5 min-[360px]:gap-x-2"}`
             : `w-full justify-center ${useQcfGlyphs ? "gap-x-0" : "gap-x-[0.16em]"}`
         }`}
-        style={justifyCenter ? undefined : { maxWidth: "var(--mushaf-measure, 100%)" }}
       >
         {words.map((w, wIdx) => {
           const key = `${w.verseKey}:${w.position}:${wIdx}`;
@@ -892,7 +906,7 @@ function MushafPageCanvas({
   highlightedVerseKey?: string | null;
   selectedVerseKey?: string | null;
   readOnly?: boolean;
-  highlightedWord?: { verseKey: string; position: number } | null;
+  highlightedWord?: PlaybackWord | null;
   onSurahClick?: () => void;
   onJuzClick?: () => void;
   onPageClick?: () => void;
@@ -901,7 +915,6 @@ function MushafPageCanvas({
   const isFloating = isFloatingLayout ?? false;
   const sourceWord = lines.flat().find((word) => word.qcfFont);
   const pageFont = sourceWord?.qcfFont ?? `qcf-v2-page-${pageNumber}`;
-  const sourceLineHeight = sourceWord?.qcfInkHeight ? sourceWord.qcfInkHeight + 0.08 : undefined;
   const showPageFurnitureHead = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const showPageFurnitureFoot = !focusMode && showPageIdentity && (Boolean(spreadSide) || !isFloating);
   const [activeWord, setActiveWord] = useState<ActiveWord | null>(null);
@@ -948,7 +961,6 @@ function MushafPageCanvas({
     // measures its previously fitted frame and cancels part of the zoom.
     `${pageNumber}:${useQcfGlyphs}:${pageFont}:${lines.length}:${textScale}`,
     resolveInkAllowance(useQcfGlyphs, textScale),
-    sourceWord ? 0.1 : 0.6,
   );
 
   /* Each page names itself, so a spread is not two anonymous columns under one
@@ -965,11 +977,15 @@ function MushafPageCanvas({
   const pageJuzNumber = useMemo(() => getJuzNumberForPage(pageNumber), [pageNumber]);
   const handleActiveWordChange = useCallback((word: ActiveWord | null) => setActiveWord(word), []);
 
-  const handleAyahAction = useCallback(
-    (verseKey: string) => {
-      onAyahAction?.(verseKey, pageNumber);
-    },
-    [onAyahAction, pageNumber],
+  // Keep line handlers stable when the host updates its playback clock.
+  const handlers = useRef({ onAyahAction, onAyahContext });
+  useLayoutEffect(() => {
+    handlers.current = { onAyahAction, onAyahContext };
+  }, [onAyahAction, onAyahContext]);
+  const handleAyahAction = useCallback((key: string) => handlers.current.onAyahAction?.(key, pageNumber), [pageNumber]);
+  const handleAyahContext = useCallback(
+    (key: string) => handlers.current.onAyahContext?.(key, pageNumber),
+    [pageNumber],
   );
 
   return (
@@ -1014,7 +1030,6 @@ function MushafPageCanvas({
               style={{
                 gridTemplateRows: "repeat(8, minmax(0, 1fr))",
                 fontFamily: useQcfGlyphs ? `${pageFont}, var(--font-mushaf)` : "var(--font-mushaf)",
-                lineHeight: sourceLineHeight,
                 fontPalette: sourceWord?.qcfPalette,
                 fontSize: useQcfGlyphs
                   ? "calc(min(4.6cqi, 4.6cqh) * var(--mushaf-fit, 1))"
@@ -1057,10 +1072,10 @@ function MushafPageCanvas({
                       highlightedVerseKey={highlightedVerseKey}
                       selectedVerseKey={selectedVerseKey}
                       readOnly={readOnly}
-                      highlightedWord={highlightedWord}
+                      highlightedWord={lineHighlight(line.words, highlightedWord)}
                       onActiveWordChange={handleActiveWordChange}
                       onAyahAction={handleAyahAction}
-                      onAyahContext={onAyahContext ? (key) => onAyahContext(key, pageNumber) : undefined}
+                      onAyahContext={onAyahContext ? handleAyahContext : undefined}
                     />
                   ) : (
                     <div className="h-full" aria-hidden="true" />
@@ -1091,7 +1106,6 @@ function MushafPageCanvas({
             className="flex min-h-0 w-full flex-1 flex-col"
             style={{
               fontFamily: useQcfGlyphs ? `${pageFont}, var(--font-mushaf)` : "var(--font-mushaf)",
-              lineHeight: sourceLineHeight,
               fontPalette: sourceWord?.qcfPalette,
               fontSize: useQcfGlyphs
                 ? "calc(min(4.6cqi, 4.6cqh) * var(--mushaf-fit, 1))"
@@ -1134,10 +1148,10 @@ function MushafPageCanvas({
                     highlightedVerseKey={highlightedVerseKey}
                     selectedVerseKey={selectedVerseKey}
                     readOnly={readOnly}
-                    highlightedWord={highlightedWord}
+                    highlightedWord={lineHighlight(line.words, highlightedWord)}
                     onActiveWordChange={handleActiveWordChange}
                     onAyahAction={handleAyahAction}
-                    onAyahContext={onAyahContext ? (key) => onAyahContext(key, pageNumber) : undefined}
+                    onAyahContext={onAyahContext ? handleAyahContext : undefined}
                   />
                 ) : (
                   <div className="h-full" aria-hidden="true" />
@@ -1338,7 +1352,7 @@ export function MushafPageViewer({
   onAyahContext?: (verseKey: string, pageNumber: number) => void;
   highlightedVerseKey?: string | null;
   selectedVerseKey?: string | null;
-  highlightedWord?: { verseKey: string; position: number } | null;
+  highlightedWord?: PlaybackWord | null;
   onSurahClick?: () => void;
   onJuzClick?: () => void;
   onPageClick?: () => void;
@@ -2214,7 +2228,7 @@ export function MushafExcerptCanvas({
   pageNumber: number;
   language: AppLanguage;
   useQcfGlyphs: boolean;
-  highlightedWord?: { verseKey: string; position: number } | null;
+  highlightedWord?: PlaybackWord | null;
   textSize?: TextSizeOption;
   theme?: MushafPageTheme;
   readingScale?: number;
@@ -2319,7 +2333,7 @@ export function MushafListeningPage({
   following?: boolean;
   onManualBrowse?: () => void;
   highlightedVerseKey?: string | null;
-  highlightedWord?: { verseKey: string; position: number } | null;
+  highlightedWord?: PlaybackWord | null;
 }) {
   const zoomWords = useMemo(
     () =>

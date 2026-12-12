@@ -169,6 +169,11 @@ export function getQuranPlaybackCue(annotation: QuranTimingAnnotation | null, cu
     annotation?.wordOccurrences && Number.isFinite(ms) ? occurrenceCue(annotation.wordOccurrences, ms) : null;
   const verseKey = occurrence?.active?.verseKey ?? verse?.verseKey ?? null;
   return {
+    wordEndMs: annotation?.wordOccurrences
+      ? occurrence?.active?.endMs
+      : word && ms < word.endMs
+        ? word.endMs
+        : undefined,
     followVerseKey: occurrence?.started?.verseKey ?? started?.verseKey ?? null,
     followWord: occurrence?.started
       ? { verseKey: occurrence.started.verseKey, position: occurrence.started.position }

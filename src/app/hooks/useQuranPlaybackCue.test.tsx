@@ -60,6 +60,32 @@ describe("bounded listening media clock", () => {
     unmount();
     visibility.mockRestore();
   });
+  it("decorates only adjacent clock advances and keeps jumps immediate", () => {
+    let tick: FrameRequestCallback = () => {};
+    const frame = vi.fn((fn: FrameRequestCallback) => {
+      tick = fn;
+      return 1;
+    });
+    vi.stubGlobal("requestAnimationFrame", frame);
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    let seconds = 0.98;
+    const read = () => seconds;
+    const { result, rerender } = renderHook((time: number) => useQuranPlaybackCue(timing, time, true, read), {
+      initialProps: seconds,
+    });
+    const before = frame.mock.calls.length;
+    rerender(0.99);
+    expect(frame).toHaveBeenCalledTimes(before);
+    seconds = 1.01;
+    act(() => tick(16));
+    expect(result.current.word).toMatchObject({ position: 2, arrivalMs: 90 });
+    seconds = 0.2;
+    act(() => tick(32));
+    seconds = 1.4;
+    act(() => tick(48));
+    expect(result.current.word?.position).toBe(2);
+    expect(result.current.word).not.toHaveProperty("arrivalMs");
+  });
   it("follows native time updates while hidden and catches up on focus without a new timeupdate", () => {
     const visibility = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
     const frame = vi.fn(() => 1);
