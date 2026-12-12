@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AccountDataPanel } from "./AccountDataPanel";
 
+vi.mock("../../../lib/supabase", () => ({ authProviderFlags: { google: false, email: false, apple: false } }));
 afterEach(() => vi.unstubAllGlobals());
 
 describe("AccountDataPanel", () => {
@@ -26,6 +27,8 @@ describe("AccountDataPanel", () => {
       onBack: vi.fn(),
     };
     const { container } = render(<AccountDataPanel {...props} />);
+    expect(screen.getByText(/Sign-in is unavailable/)).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Sign in/i })).toBeNull();
     const input = container.querySelector<HTMLInputElement>('input[type="file"]');
     const file = new File(["{}"], "azkar-backup.json", { type: "application/json" });
     Object.defineProperty(file, "text", { value: () => Promise.resolve('{"format":"azkarapp-backup"}') });

@@ -1,3 +1,4 @@
+import { useDeadlineSeconds } from "./useDeadlineSeconds";
 import { useEffect, useState } from "react";
 import { claimCloudflarePairing, createCloudflarePairing, unlinkCloudflareDevice } from "../../lib/cloudflareSync";
 import { useDeviceLinkStatus } from "./useDeviceLinkStatus";
@@ -7,10 +8,15 @@ import type { AppLanguage } from "../types";
 /** Owns pairing requests and expiry; the panel only presents their current state. */
 export function useDevicePairing(language: AppLanguage) {
   const isLinked = useDeviceLinkStatus();
-  const [confirmingUnlink, setConfirmingUnlink] = useState(false);
+  const [confirmingUnlink, setUnlinkOpen] = useState(false);
+  const [unlinkFailed, setUnlinkFailed] = useState(false);
+  function setConfirmingUnlink(open: boolean) {
+    setUnlinkFailed(false);
+    setUnlinkOpen(open);
+  }
   const [qr, setQr] = useState<string>();
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState<number>(0);
+  const secondsLeft = useDeadlineSeconds(expiresAt);
   const [pairingToken, setPairingToken] = useState("");
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
@@ -21,20 +27,6 @@ export function useDevicePairing(language: AppLanguage) {
     setPairingToken(token);
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.hash}`);
   }, []);
-
-  useEffect(() => {
-    if (!expiresAt) {
-      setSecondsLeft(0);
-      return;
-    }
-    const update = () => {
-      const remaining = Math.max(0, Math.round((expiresAt - Date.now()) / 1000));
-      setSecondsLeft(remaining);
-    };
-    update();
-    const interval = window.setInterval(update, 1000);
-    return () => window.clearInterval(interval);
-  }, [expiresAt]);
 
   const generate = async () => {
     if (pending) return;
@@ -73,6 +65,7 @@ export function useDevicePairing(language: AppLanguage) {
     if (pending) return;
     setPending(true);
     try {
+      setUnlinkFailed(false);
       await unlinkCloudflareDevice();
       setConfirmingUnlink(false);
       setQr(undefined);
@@ -80,7 +73,7 @@ export function useDevicePairing(language: AppLanguage) {
       setPairingToken("");
       setMessage(t(language, "accountData.qrSyncUnlinked"));
     } catch {
-      setMessage(t(language, "accountData.qrSyncCreateError"));
+      setUnlinkFailed(true);
     } finally {
       setPending(false);
     }
@@ -88,6 +81,7 @@ export function useDevicePairing(language: AppLanguage) {
 
   return {
     isLinked,
+    unlinkFailed,
     confirmingUnlink,
     setConfirmingUnlink,
     qr,

@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react";
 import { Button } from "../../components/ui/button";
 import type { AppLanguage } from "../../types";
 import { useDevicePairing } from "../../hooks/useDevicePairing";
@@ -16,6 +17,7 @@ export function QrSyncPanel({ language }: { language: AppLanguage }) {
   const syncStatus = useDeviceSyncStatus();
   const {
     isLinked,
+    unlinkFailed,
     confirmingUnlink,
     setConfirmingUnlink,
     qr,
@@ -29,6 +31,14 @@ export function QrSyncPanel({ language }: { language: AppLanguage }) {
     unlink,
   } = useDevicePairing(language);
 
+  const trigger = useRef<HTMLButtonElement>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const wasConfirming = useRef(false);
+  useEffect(() => {
+    if (confirmingUnlink) cancel.current?.focus();
+    else if (wasConfirming.current) trigger.current?.focus();
+    wasConfirming.current = confirmingUnlink;
+  }, [confirmingUnlink]);
   return (
     <fieldset
       disabled={pending}
@@ -72,12 +82,17 @@ export function QrSyncPanel({ language }: { language: AppLanguage }) {
                 <p className="text-xs font-medium text-destructive leading-relaxed">
                   {t(language, "accountData.qrSyncUnlinkConfirm")}
                 </p>
-                <div className="mt-3 flex items-center gap-2">
+                {unlinkFailed && (
+                  <p role="alert" className="mt-2 text-sm text-destructive">
+                    {t(language, "accountData.qrSyncUnlinkError")}
+                  </p>
+                )}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   <Button
                     type="button"
                     variant="destructive"
                     size="sm"
-                    className="flex-1"
+                    className="min-h-11 flex-[1_1_8rem]"
                     onClick={() => void unlink()}
                   >
                     {t(language, "accountData.qrSyncConfirmUnlinkAction")}
@@ -86,7 +101,8 @@ export function QrSyncPanel({ language }: { language: AppLanguage }) {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="min-h-11 flex-[1_1_8rem]"
+                    ref={cancel}
                     onClick={() => setConfirmingUnlink(false)}
                   >
                     {t(language, "accountData.qrSyncCancel")}
@@ -98,6 +114,7 @@ export function QrSyncPanel({ language }: { language: AppLanguage }) {
                 type="button"
                 variant="ghost"
                 className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+                ref={trigger}
                 onClick={() => setConfirmingUnlink(true)}
               >
                 {t(language, "accountData.qrSyncUnlink")}

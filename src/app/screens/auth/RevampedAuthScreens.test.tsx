@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { t } from "../../i18n";
-import { EmailInputScreen, LoginScreen } from "./RevampedAuthScreens";
+import { EmailInputScreen, LoginScreen, OTPScreen } from "./RevampedAuthScreens";
 
 describe("shared authentication actions", () => {
   it("preserves guest entry when account providers are unavailable", () => {
@@ -43,4 +43,42 @@ describe("shared authentication actions", () => {
     fireEvent.click(pending);
     expect(props.onSend).toHaveBeenCalledOnce();
   });
+});
+
+it("accepts mixed numeral forms and only restarts the timer after a successful resend", async () => {
+  vi.useFakeTimers();
+  try {
+    const onVerify = vi.fn();
+    const onResend = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    render(
+      <OTPScreen
+        language="ar"
+        maskedEmail="a***@example.com"
+        errorMessage=""
+        isVerifying={false}
+        isResending={false}
+        onVerify={onVerify}
+        onResend={onResend}
+        onBack={vi.fn()}
+        onDifferent={vi.fn()}
+      />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "١٢۳۴56" } });
+    fireEvent.click(screen.getByRole("button", { name: t("ar", "common.verify") }));
+    expect(onVerify).toHaveBeenCalledWith("123456");
+    act(() => {
+      vi.advanceTimersByTime(60000);
+    });
+    const resend = () => screen.getByRole("button", { name: t("ar", "common.resend") });
+    await act(async () => {
+      fireEvent.click(resend());
+    });
+    expect(resend()).toBeEnabled();
+    await act(async () => {
+      fireEvent.click(resend());
+    });
+    expect(screen.getByText("1:00")).toBeVisible();
+  } finally {
+    vi.useRealTimers();
+  }
 });
