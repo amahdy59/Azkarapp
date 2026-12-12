@@ -73,6 +73,9 @@ for (const language of ["ar", "en"] as const) {
       await page.goto("/#/home");
       await page.getByTestId("daily-evidence-share").click();
       const modal = page.getByTestId("collection-share-modal");
+      // Preview generation can resize the scrollable dialog as the image arrives.
+      await expect(modal.getByTestId("sharing-preview").getByRole("img")).toBeVisible();
+      await expect(modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true })).toBeEnabled();
       await sharingContent(modal);
       await modal.getByRole("checkbox", { name: t(language, "shareStudio.meaning"), exact: true }).check();
       await sharingStep(modal, "design");

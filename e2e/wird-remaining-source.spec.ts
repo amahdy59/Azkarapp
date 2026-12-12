@@ -42,7 +42,7 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
         localStorage.setItem("azkarapp.learning-reader-prefs.v1", JSON.stringify({ readingMode: "continuous" }));
       }, variant);
       for (const sample of selected) {
-        await page.goto(`/#/learn/al-wird-an-nabawi/p-${sample.page}`);
+        await page.goto(`/#/learn/al-wird-an-nabawi/p-${sample.page}`, { waitUntil: "domcontentloaded" });
         const content = page.locator(sourceUnit(sample.page));
         await expect(content.and(page.getByTestId("learning-content"))).toHaveAttribute("lang", "ar");
         // The active marker can move to the next page when enlarged text reflows.
@@ -55,13 +55,13 @@ for (let start = 0; start < pages.length; start += pagesPerCase)
               change.unitId === `p-${sample.page}` &&
               plain(change.before) === plain(block.text),
           );
-          return edit?.after ?? block.text;
+          return plain(edit?.after ?? block.text);
         });
         // Read and normalize the same fragment once per observation.
         await expect
           .poll(async () => {
             const text = plain((await content.textContent()) ?? "");
-            return expected.filter((paragraph) => !text.includes(plain(paragraph)));
+            return expected.filter((paragraph) => !text.includes(paragraph));
           })
           .toEqual([]);
         expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);

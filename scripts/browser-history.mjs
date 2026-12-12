@@ -14,7 +14,7 @@ async function gh(args) {
 }
 
 // Only successful main pushes supply weights. The current inventory still defines all test identities.
-async function loadRun(run, directory) {
+export async function loadRun(run, directory) {
   const destination = path.join(directory, String(run.databaseId));
   await gh([
     "run",
@@ -31,7 +31,14 @@ async function loadRun(run, directory) {
   const report = await read("browser-timings/e2e-results.json");
   const inventory = await read("browser-inventory/browser-inventory/0.json");
   const baseline = buildBrowserTimingBaseline([report], { inventory, run: run.databaseId, commit: run.headSha });
-  return { ...baseline, retried: summarizeBrowserTimings(report).retried };
+  const { tests, retried } = summarizeBrowserTimings(report);
+  const executed = tests.filter((test) => test.attempts > 0 && test.status !== "skipped");
+  return {
+    ...baseline,
+    retried,
+    executed: executed.length,
+    firstPasses: executed.filter((test) => test.firstAttemptPassed).length,
+  };
 }
 
 export function rollingHistory(samples, fallback) {
