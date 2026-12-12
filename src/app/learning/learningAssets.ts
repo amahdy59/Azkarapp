@@ -250,6 +250,14 @@ export interface LearningOfflineStatus {
   textSaved?: boolean;
   previousEdition?: true;
 }
+/** Only a verified current or earlier text pack can be reopened for reading. */
+export function readableOfflineLabel(status?: LearningOfflineStatus) {
+  if (status?.complete) return "savedOffline";
+  if (status?.textSaved) return "textOffline";
+  if (status?.previousEdition) return "previousSaved";
+  return undefined;
+}
+
 export async function learningOfflineStatus(resource: LearningResource): Promise<LearningOfflineStatus> {
   const cache = await openCache();
   const assets = [resource.pack, ...resource.images];

@@ -29,7 +29,11 @@ test("@cross-browser a book update retains a verified older offline copy and sav
     );
   }, previous);
   await page.route(`**/__learning-assets__/${resource.pack.path}`, (route) => route.abort());
-  await page.goto("/#/learn/al-mukhtar/p-14");
+  await page.reload();
+  const book = page.getByRole("article").filter({ hasText: "An earlier edition is saved on this device" });
+  await expect(book).toBeVisible();
+  await book.getByRole("button", { name: "Continue reading", exact: true }).click();
+  await expect(page).toHaveURL(/#\/learn\/al-mukhtar\/p-14$/);
   await expect(page.getByTestId("learning-content")).toBeVisible();
   await expect(
     page.getByText(

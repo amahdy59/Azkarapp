@@ -418,6 +418,34 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) :is(.worship-instru
   border-color: var(--primary);
   background: var(--muted);
 }
+@container worship-lesson (max-width: 18rem) {
+  .worship-progress {
+    display: grid;
+    gap: 4px;
+  }
+  .worship-progress progress {
+    inline-size: 100%;
+  }
+  .worship-progress .worship-step-picker-trigger > svg:first-child {
+    display: none;
+  }
+  .worship-guide-scroll .worship-page {
+    padding-inline: 0.5rem;
+  }
+  .worship-guide-scroll .worship-instruction {
+    padding: 0.5rem;
+  }
+  .worship-guide-scroll .worship-stage-title {
+    margin-block: 0.375rem 0.5rem;
+  }
+  .worship-guide-scroll .worship-step-control-caption {
+    min-block-size: 1.5em;
+  }
+  .worship-guide-scroll .worship-step-control-face svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}
 @media (max-width: 700px) {
   .worship-guide-cards,
   .worship-lesson-grid,

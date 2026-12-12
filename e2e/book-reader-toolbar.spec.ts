@@ -65,6 +65,13 @@ for (const variant of [
     } else {
       const title = await reader.locator(".learn-reader-title").boundingBox();
       expect(title!.width).toBeGreaterThan(variant.width * 0.7);
+      const prevBox = (await previous.boundingBox())!;
+      const nextBox = (await next.boundingBox())!;
+      const location = (await reader.locator(".learn-reader-position").boundingBox())!;
+      for (const turn of [prevBox, nextBox]) {
+        expect(turn.y + turn.height).toBeGreaterThan(location.y);
+        expect(turn.y).toBeLessThan(location.y + location.height);
+      }
     }
     const footerBefore = await page.locator(".learn-reader-footer").boundingBox();
     if (!variant.enlarged) {

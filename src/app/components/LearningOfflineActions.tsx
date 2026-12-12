@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { learningT } from "../i18n/learning";
 import { formatNumerals } from "../formatting";
 import type { AppLanguage } from "../types";
-import type { LearningOfflineStatus } from "../learning/learningAssets";
+import { readableOfflineLabel, type LearningOfflineStatus } from "../learning/learningAssets";
 import type { LearningDownload } from "../learning/learningDownloads";
 import type { LearningEditionId } from "../learning/types";
 
@@ -35,13 +35,7 @@ export function LearningOfflineActions({
       ? "checking"
       : !status.available
         ? "storageUnavailable"
-        : status.complete
-          ? "savedOffline"
-          : status.previousEdition
-            ? "previousSaved"
-            : status.savedFiles
-              ? "partial"
-              : "notSaved";
+        : (readableOfflineLabel(status) ?? (status.savedFiles ? "partial" : "notSaved"));
   return (
     <div className="space-y-2">
       <p
