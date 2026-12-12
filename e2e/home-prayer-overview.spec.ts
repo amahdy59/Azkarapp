@@ -7,13 +7,13 @@ import { t } from "../src/app/i18n";
 for (const language of ["ar", "en"] as const) {
   test(`Home retains reading position after desktop to phone resize ${language} @cross-browser`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await openHome(page, language, "glass");
-    await page.clock.setFixedTime(new Date("2026-09-05T16:29:00+03:00"));
-    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await openHome(page, language, "glass", { time: "2026-09-05T16:29:00+03:00" });
     await expect(page.getByTestId("home-prayer-moment")).toHaveCount(0);
     await expect(page.getByTestId("home-context-companion")).toBeVisible();
     await expect(page.getByTestId("prayer-card-asr").locator("button")).toBeEnabled();
     const scroll = page.locator(".home-content-scroll");
+    const sticky = page.getByTestId("home-sticky-prayers");
+    const interval = page.getByTestId("home-prayer-interval");
     const anchor = page.getByTestId("home-primary-card");
     const documentTop = () =>
       anchor.evaluate((node) => node.getBoundingClientRect().top + node.closest(".home-content-scroll")!.scrollTop);
@@ -27,13 +27,27 @@ for (const language of ["ar", "en"] as const) {
         node.scrollTop = 0;
       });
       await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
+      await expect(interval).not.toHaveAttribute("data-mobile-compact", "true");
       await page.setViewportSize(viewport);
-      await expect(page.getByTestId("home-prayer-interval")).toBeVisible();
+      if (viewport.width < 600) await expect(interval).toHaveAttribute("data-mobile-compact", "true");
+      else await expect(interval).not.toHaveAttribute("data-mobile-compact", "true");
       await page.evaluate(() => document.fonts.ready);
+      // ResizeObserver switches an oversized header to normal flow on short viewports.
+      // Capture the baseline only after its positioning agrees with the resized scroll region.
+      await expect
+        .poll(() =>
+          sticky.evaluate((header) => {
+            const scroller = header.closest(".home-content-scroll")!;
+            const fits = header.getBoundingClientRect().height + 44 < scroller.clientHeight;
+            return getComputedStyle(header).position === (fits ? "sticky" : "relative");
+          }),
+        )
+        .toBe(true);
       const before = await documentTop();
       await scroll.evaluate((node) => {
         node.scrollTop = 180;
       });
+      await expect.poll(() => scroll.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
       await expect(page.getByTestId("home-prayer-disclosure")).toHaveAttribute("aria-expanded", "true");
       expect(Math.abs((await documentTop()) - before)).toBeLessThanOrEqual(64);
       await openPrayerDialog(page, "asr");
@@ -45,9 +59,18 @@ for (const language of ["ar", "en"] as const) {
   });
 }
 
-async function openHome(page: Page, language: "ar" | "en", material: string, large = false, locationName?: string) {
+async function openHome(
+  page: Page,
+  language: "ar" | "en",
+  material: string,
+  {
+    large = false,
+    locationName,
+    time = "2026-11-24T12:30:00+02:00",
+  }: { large?: boolean; locationName?: string; time?: string } = {},
+) {
   await fixtureReminderCatalogue(page);
-  await page.clock.setFixedTime(new Date("2026-11-24T12:30:00+02:00"));
+  await page.clock.setFixedTime(new Date(time));
   await page.addInitScript(
     ({ language, material, large, locationName }) => {
       localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
@@ -334,7 +357,7 @@ for (const language of ["ar", "en"] as const) {
   for (const width of [390, 834, 1440, 320]) {
     test(`Home overview ${language} ${width}px @cross-browser`, async ({ page }, info) => {
       await page.setViewportSize({ width, height: width === 834 ? 1112 : 900 });
-      await openHome(page, language, width === 1440 ? "solid" : "glass", width === 320);
+      await openHome(page, language, width === 1440 ? "solid" : "glass", { large: width === 320 });
       await assertSummary(page, width >= 390);
       await assertLocationFooter(page);
       const row = page.getByTestId("home-all-prayers-row");
@@ -413,7 +436,7 @@ for (const language of ["ar", "en"] as const) {
         language === "ar"
           ? "العاصمة الإدارية الجديدة، الحي السكني الشرقي"
           : "New Administrative Capital, eastern residential district";
-      await openHome(page, language, "glass", large, name);
+      await openHome(page, language, "glass", { large, locationName: name });
       const group = page.getByTestId("home-location");
       await expect(group.getByTestId("home-location-caption")).toContainText(name);
       await expect(group.locator(".home-location-change")).toHaveAccessibleName(new RegExp(name));

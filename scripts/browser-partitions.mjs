@@ -8,7 +8,6 @@ export const BROWSER_PARTITIONS = [
   { name: "firefox-2", projects: "desktop-firefox-smoke" },
   { name: "firefox-3", projects: "desktop-firefox-smoke" },
   { name: "firefox-4", projects: "desktop-firefox-smoke" },
-  { name: "firefox-5", projects: "desktop-firefox-smoke" },
   { name: "webkit-1", projects: "mobile-webkit-smoke" },
   { name: "webkit-2", projects: "mobile-webkit-smoke" },
   { name: "webkit-3", projects: "mobile-webkit-smoke" },
@@ -16,4 +15,5 @@ export const BROWSER_PARTITIONS = [
   { name: "webkit-5", projects: "mobile-webkit-smoke" },
   { name: "webkit-6", projects: "mobile-webkit-smoke" },
   { name: "webkit-7", projects: "mobile-webkit-smoke" },
+  { name: "webkit-8", projects: "mobile-webkit-smoke" },
 ];
