@@ -15,6 +15,7 @@
  */
 
 import { CATEGORIES } from "./content/categories";
+
 import { isPrayerName } from "./content/prayerTimes";
 import type { CategoryId, PrayerName, RoutineMode, View } from "./types";
 import type { LearningResourceId } from "./learning/types";
@@ -70,6 +71,7 @@ const VIEW_PATHS = {
   home: "/home",
   more: "/more",
   learn: "/learn",
+  nawawi: "/learn/nawawi",
   qibla: "/qibla",
   library: "/azkar",
   progress: "/progress",
@@ -159,6 +161,7 @@ export function parseHash(hash: string): RouteState | null {
   const path = raw.startsWith("/") ? raw : `/${raw}`;
   const segments = path.split("/").filter(Boolean);
 
+  if (path === "/learn/nawawi") return { view: "nawawi" };
   if (segments[0] === "learn" && segments[1] === "guides") {
     const guideId = segments[2];
     if (!isWorshipGuide(guideId) || segments.length > 4 || (segments[3] && !isWorshipStage(guideId, segments[3])))

@@ -1,0 +1,960 @@
+[
+  {
+    "ar": [
+      {
+        "term": "هِجْرَتُهُ",
+        "definition": "انتقاله من بلد إلى آخر"
+      },
+      {
+        "term": "الْأَعْمَالُ",
+        "definition": "فعل"
+      }
+    ],
+    "en": [
+      {
+        "term": "migration",
+        "definition": "Moving from one place to settle in another."
+      },
+      {
+        "term": "worldly gain",
+        "definition": "Money, possessions, status, or another material benefit."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "الْإِحْسَانِ",
+        "definition": "أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك"
+      },
+      {
+        "term": "السَّائِلِ",
+        "definition": "سائل"
+      }
+    ],
+    "en": [
+      {
+        "term": "Jibril",
+        "definition": "Gabriel, the angel who came to teach through questions."
+      },
+      {
+        "term": "inform me about",
+        "definition": "A request for someone to explain a topic."
+      },
+      {
+        "term": "believe in",
+        "definition": "To accept something as true or have faith in it."
+      },
+      {
+        "term": "perform",
+        "definition": "To carry out an action or duty."
+      },
+      {
+        "term": "questioner",
+        "definition": "A person who asks a question."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "وَإِيتَاءِ",
+        "definition": "وإعطاء"
+      },
+      {
+        "term": "شَهَادَةِ",
+        "definition": "ينطق بالشهادتين"
+      },
+      {
+        "term": "الزَّكَاةِ",
+        "definition": "يدفع الزكاة"
+      },
+      {
+        "term": "رَمَضَانَ",
+        "definition": "يصوم رمضان"
+      }
+    ],
+    "en": [
+      {
+        "term": "zakat",
+        "definition": "The obligatory charity due on qualifying wealth."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "ذِرَاعٌ",
+        "definition": "مقدار ما بين المرفق وأطراف الأصابع"
+      },
+      {
+        "term": "يُجْمَعُ خَلْقُهُ",
+        "definition": "جُمِعَ"
+      },
+      {
+        "term": "مِثْلَ ذَلِكَ",
+        "definition": "لمدّة مماثلة"
+      }
+    ],
+    "en": [
+      {
+        "term": "nutfah",
+        "definition": "A drop of fluid, the first stage named here."
+      },
+      {
+        "term": "alaqah",
+        "definition": "The stage described in this translation as a clot."
+      },
+      {
+        "term": "mudghah",
+        "definition": "A small piece of flesh."
+      },
+      {
+        "term": "rizq",
+        "definition": "The provision a person receives."
+      },
+      {
+        "term": "brought together",
+        "definition": "Gathered or assembled."
+      },
+      {
+        "term": "for a like period",
+        "definition": "For the same length of time."
+      },
+      {
+        "term": "write down",
+        "definition": "To record something in writing."
+      },
+      {
+        "term": "sustenance",
+        "definition": "Food, income, or other resources that support life."
+      },
+      {
+        "term": "life span",
+        "definition": "The length of a person's life."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "رَدٌّ",
+        "definition": "مردود على صاحبه"
+      },
+      {
+        "term": "عَنْ",
+        "definition": "بناءً على رواية"
+      },
+      {
+        "term": "أَحْدَثَ",
+        "definition": "يستحدث شيئًا"
+      },
+      {
+        "term": "مَا لَيْسَ مِنْهُ",
+        "definition": "ليس منه"
+      },
+      {
+        "term": "فَهُوَ رَدٌّ",
+        "definition": "سيُرفض"
+      }
+    ],
+    "en": [
+      {
+        "term": "innovates",
+        "definition": "Introduces something new into religious practice."
+      },
+      {
+        "term": "On the authority of",
+        "definition": "As reported or narrated by someone."
+      },
+      {
+        "term": "innovates something",
+        "definition": "Introduces something new; here, an addition to religious practice."
+      },
+      {
+        "term": "this matter of ours",
+        "definition": "The religion and practice of Islam referred to in the narration."
+      },
+      {
+        "term": "is not of it",
+        "definition": "Does not belong to it or form part of it."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "مُضْغَةً",
+        "definition": "قطعة صغيرة من اللحم"
+      },
+      {
+        "term": "الشُّبُهَاتِ",
+        "definition": "أمور مشتبهة"
+      },
+      {
+        "term": "وَقَعَ فِي",
+        "definition": "يقع في"
+      }
+    ],
+    "en": [
+      {
+        "term": "doubtful",
+        "definition": "Unclear in its ruling."
+      },
+      {
+        "term": "lawful",
+        "definition": "Permitted; here, permitted under Islamic religious law."
+      },
+      {
+        "term": "unlawful",
+        "definition": "Not permitted; here, forbidden under Islamic religious law."
+      },
+      {
+        "term": "doubtful matters",
+        "definition": "Issues whose permissibility is unclear to many people."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "النَّصِيحَةُ",
+        "definition": "إرادة الخير والصدق في القيام بالحق"
+      }
+    ],
+    "en": [
+      {
+        "term": "common folk",
+        "definition": "Ordinary members of the community."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "عَصَمُوا",
+        "definition": "حفظوا وحموا"
+      }
+    ],
+    "en": [
+      {
+        "term": "reckoning",
+        "definition": "Being held to account."
+      },
+      {
+        "term": "fight against",
+        "definition": "To oppose or engage in conflict with someone or something."
+      },
+      {
+        "term": "testify that",
+        "definition": "To state formally that something is true."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "اسْتَطَعْتُمْ",
+        "definition": "قدرتم عليه"
+      },
+      {
+        "term": "مَا اسْتَطَعْتُمْ",
+        "definition": "قدر استطاعتك"
+      }
+    ],
+    "en": [
+      {
+        "term": "excessive",
+        "definition": "Going beyond what is needed."
+      },
+      {
+        "term": "forbidden",
+        "definition": "Not allowed; here, prohibited by religious guidance."
+      },
+      {
+        "term": "avoid",
+        "definition": "To keep away from something."
+      },
+      {
+        "term": "excessive questioning",
+        "definition": "Asking more questions than is useful or necessary."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "فَأَنَّى",
+        "definition": "فكيف"
+      }
+    ],
+    "en": [
+      {
+        "term": "supplication",
+        "definition": "A prayer asking Allah for something."
+      },
+      {
+        "term": "lawful",
+        "definition": "Permitted; here, permitted under Islamic religious law."
+      },
+      {
+        "term": "journeyed far",
+        "definition": "Travelled a long distance."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "يُرِيبُك",
+        "definition": "يوقعك في الشك"
+      }
+    ],
+    "en": []
+  },
+  {
+    "ar": [
+      {
+        "term": "يَعْنِيهِ",
+        "definition": "يخصه ويهمه"
+      }
+    ],
+    "en": []
+  },
+  {
+    "ar": [],
+    "en": []
+  },
+  {
+    "ar": [
+      {
+        "term": "الثَّيِّبُ",
+        "definition": "من سبق له الزواج والدخول"
+      }
+    ],
+    "en": [
+      {
+        "term": "forsakes",
+        "definition": "Leaves or abandons."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "فَلْيُكْرِمْ",
+        "definition": "فليحسن معاملة"
+      }
+    ],
+    "en": [
+      {
+        "term": "the Last Day",
+        "definition": "The Day of Resurrection and Judgment."
+      },
+      {
+        "term": "keep silent",
+        "definition": "To say nothing."
+      },
+      {
+        "term": "neighbour",
+        "definition": "A person who lives near you."
+      },
+      {
+        "term": "be generous",
+        "definition": "To give or share willingly."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "مِرَارًا",
+        "definition": "مرات متكررة"
+      }
+    ],
+    "en": [
+      {
+        "term": "Counsel me",
+        "definition": "Give me advice."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "الْإِحْسَانَ",
+        "definition": "إتقان العمل والرفق بمن يقع عليه"
+      },
+      {
+        "term": "شَفْرَتَهُ",
+        "definition": "حدّ سكينه."
+      }
+    ],
+    "en": [
+      {
+        "term": "proficiency",
+        "definition": "Skill in carrying out an action well."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "تَمْحُهَا",
+        "definition": "تذهب أثرها"
+      }
+    ],
+    "en": [
+      {
+        "term": "taqwa",
+        "definition": "Mindfulness of Allah that guides a person away from wrongdoing."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "الصُّحُفُ",
+        "definition": "ما كُتبت فيه المقادير"
+      }
+    ],
+    "en": [
+      {
+        "term": "prescribed",
+        "definition": "Decreed or determined."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "تَسْتَحِ",
+        "definition": "تشعر بالحياء"
+      }
+    ],
+    "en": [
+      {
+        "term": "prophecy",
+        "definition": "The message transmitted by prophets."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "اسْتَقِمْ",
+        "definition": "اثبت على الطاعة"
+      }
+    ],
+    "en": [
+      {
+        "term": "steadfast",
+        "definition": "Firm and consistent over time."
+      },
+      {
+        "term": "believe in",
+        "definition": "To have faith or trust in someone or something."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "وَأَحْلَلْت",
+        "definition": "واعتقدت أنه مباح"
+      }
+    ],
+    "en": [
+      {
+        "term": "voluntary",
+        "definition": "Done by choice beyond what is required."
+      },
+      {
+        "term": "lawful",
+        "definition": "Permitted under Islamic religious law."
+      },
+      {
+        "term": "forbidden",
+        "definition": "Not permitted under Islamic religious law."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "مُوبِقُهَا",
+        "definition": "مهلكها"
+      },
+      {
+        "term": "الطَّهُورُ",
+        "definition": "طهارة"
+      }
+    ],
+    "en": [
+      {
+        "term": "vendor",
+        "definition": "A seller."
+      },
+      {
+        "term": "Purity",
+        "definition": "Cleanliness; here, ritual purification."
+      },
+      {
+        "term": "praise",
+        "definition": "Words expressing gratitude or admiration; here, praise of Allah."
+      },
+      {
+        "term": "charity",
+        "definition": "Giving money, help, or other support to others."
+      },
+      {
+        "term": "patience",
+        "definition": "The ability to persevere without giving up under difficulty."
+      },
+      {
+        "term": "proof",
+        "definition": "Evidence that shows or supports something."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "الظُّلْمَ",
+        "definition": "وضع الشيء في غير موضعه والتعدي على الحقوق"
+      }
+    ],
+    "en": [
+      {
+        "term": "dominion",
+        "definition": "Sovereignty or rule."
+      },
+      {
+        "term": "recompense",
+        "definition": "What someone receives for their deeds."
+      },
+      {
+        "term": "oppress",
+        "definition": "To treat someone unjustly or abuse power over them."
+      },
+      {
+        "term": "feed",
+        "definition": "To give someone food."
+      },
+      {
+        "term": "forgive",
+        "definition": "To pardon a wrong or offence."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "وِزْرٌ",
+        "definition": "إثم"
+      }
+    ],
+    "en": [
+      {
+        "term": "glorification",
+        "definition": "Declaring Allah free of imperfection."
+      },
+      {
+        "term": "give charity",
+        "definition": "To provide money, help, or kindness to others."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "وَتُمِيطُ",
+        "definition": "وتزيل"
+      }
+    ],
+    "en": [
+      {
+        "term": "mount",
+        "definition": "Here, to get onto a riding animal."
+      },
+      {
+        "term": "joint",
+        "definition": "A place in the body where two bones meet."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "حَاكَ",
+        "definition": "تردد ولم يطمئن إليه القلب"
+      }
+    ],
+    "en": [
+      {
+        "term": "verdict",
+        "definition": "A judgment or ruling."
+      },
+      {
+        "term": "good character",
+        "definition": "Kind, honest, and respectful behaviour."
+      },
+      {
+        "term": "wrongdoing",
+        "definition": "Behaviour that is morally wrong or harmful."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "بِالنَّوَاجِذِ",
+        "definition": "بالأضراس، كناية عن شدة التمسك"
+      }
+    ],
+    "en": [
+      {
+        "term": "innovation",
+        "definition": "Here, a newly introduced religious practice."
+      },
+      {
+        "term": "sermon",
+        "definition": "A religious talk given to an audience."
+      },
+      {
+        "term": "counsel",
+        "definition": "Advice or guidance."
+      },
+      {
+        "term": "obey a leader",
+        "definition": "To follow a leader's instructions; the lesson discusses lawful guidance."
+      },
+      {
+        "term": "disagreement",
+        "definition": "A difference of opinion."
+      },
+      {
+        "term": "Hold firmly",
+        "definition": "To keep a strong grip or remain committed; here, remain committed to received guidance."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "حَصَائِدُ",
+        "definition": "ما يجنيه الإنسان من نتائج كلامه"
+      },
+      {
+        "term": "الصَّوْمُ جُنَّةٌ",
+        "definition": "الصوم وقاية"
+      }
+    ],
+    "en": [
+      {
+        "term": "zakat",
+        "definition": "The obligatory charity due on qualifying wealth."
+      },
+      {
+        "term": "great matter",
+        "definition": "A very important issue or undertaking."
+      },
+      {
+        "term": "fasting is a shield",
+        "definition": "A metaphor comparing fasting to protection from wrongdoing."
+      },
+      {
+        "term": "charity",
+        "definition": "Giving help, money, or support to others."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "تَنْتَهِكُوهَا",
+        "definition": "تتعدوا حرمتها"
+      }
+    ],
+    "en": [
+      {
+        "term": "fara'id",
+        "definition": "Religious obligations."
+      },
+      {
+        "term": "neglect",
+        "definition": "To fail to give something the care or action it needs."
+      },
+      {
+        "term": "overstep",
+        "definition": "To go beyond a permitted boundary."
+      },
+      {
+        "term": "forbidden",
+        "definition": "Not allowed; here, prohibited by religious guidance."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "ازْهَدْ",
+        "definition": "اترك التعلق به"
+      }
+    ],
+    "en": [
+      {
+        "term": "Renounce",
+        "definition": "Willingly give up a claim or attachment."
+      },
+      {
+        "term": "Renounce worldly things",
+        "definition": "Here, to reduce attachment to worldly possessions."
+      },
+      {
+        "term": "possessions",
+        "definition": "Things that someone owns."
+      },
+      {
+        "term": "love from Allah",
+        "definition": "Divine love referred to in the narration."
+      },
+      {
+        "term": "love from people",
+        "definition": "The affection or goodwill of other people."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "ضِرَارَ",
+        "definition": "إيقاع الأذى بالغير"
+      }
+    ],
+    "en": [
+      {
+        "term": "reciprocating",
+        "definition": "Doing something in return."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "الْبَيِّنَةُ",
+        "definition": "الدليل الذي يثبت الدعوى"
+      }
+    ],
+    "en": [
+      {
+        "term": "claimant",
+        "definition": "The person bringing a claim."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "مُنْكَرًا",
+        "definition": "ما عُرف في الشرع قبحه"
+      }
+    ],
+    "en": [
+      {
+        "term": "Whosoever",
+        "definition": "Whoever."
+      },
+      {
+        "term": "speak against",
+        "definition": "To express opposition to something."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "وَعِرْضُهُ",
+        "definition": "وسمعته وكرامته"
+      }
+    ],
+    "en": [
+      {
+        "term": "honour",
+        "definition": "A person's dignity and good name."
+      },
+      {
+        "term": "envy",
+        "definition": "To resent another person's advantages or wish you had them."
+      },
+      {
+        "term": "inflate prices",
+        "definition": "To make prices higher; here, through deceptive bidding."
+      },
+      {
+        "term": "hate one another",
+        "definition": "To feel strong hostility towards each other."
+      },
+      {
+        "term": "turn away",
+        "definition": "To withdraw or refuse to engage with someone."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "نَسَبُهُ",
+        "definition": "انتماؤه إلى أسرته وأجداده"
+      }
+    ],
+    "en": [
+      {
+        "term": "lineage",
+        "definition": "Family descent."
+      },
+      {
+        "term": "seek knowledge",
+        "definition": "To try to learn and understand."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "هَمَّ",
+        "definition": "قصد وعزم"
+      },
+      {
+        "term": "كَتَبَهَا اللَّهُ",
+        "definition": "يدوّن"
+      }
+    ],
+    "en": []
+  },
+  {
+    "ar": [
+      {
+        "term": "اسْتَعَاذَنِي",
+        "definition": "طلب مني الحماية"
+      },
+      {
+        "term": "عَادَى",
+        "definition": "يُظهر العداوة"
+      },
+      {
+        "term": "تَقَرَّبَ",
+        "definition": "يتقرّب"
+      }
+    ],
+    "en": [
+      {
+        "term": "refuge",
+        "definition": "Shelter or protection."
+      },
+      {
+        "term": "wali",
+        "definition": "In this narration, a close servant or friend of Allah."
+      },
+      {
+        "term": "draw near",
+        "definition": "To become closer; here, through worship."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "اسْتُكْرِهُوا",
+        "definition": "أُجبروا"
+      },
+      {
+        "term": "الْخَطَأَ",
+        "definition": "خطأ"
+      }
+    ],
+    "en": [
+      {
+        "term": "duress",
+        "definition": "Pressure or force that takes away free choice."
+      },
+      {
+        "term": "Ummah",
+        "definition": "The community of Muslims."
+      },
+      {
+        "term": "forgetfulness",
+        "definition": "Failure to remember something."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "عَابِرُ",
+        "definition": "مارّ في طريقه"
+      },
+      {
+        "term": "تَنْتَظِرِ",
+        "definition": "يتوقّع"
+      }
+    ],
+    "en": []
+  },
+  {
+    "ar": [
+      {
+        "term": "هَوَاهُ",
+        "definition": "ميل نفسه ورغبتها"
+      },
+      {
+        "term": "تَبَعًا",
+        "definition": "تابع"
+      }
+    ],
+    "en": [
+      {
+        "term": "subservient",
+        "definition": "Subject to the direction of something else."
+      },
+      {
+        "term": "desire",
+        "definition": "A strong wish or inclination."
+      }
+    ]
+  },
+  {
+    "ar": [
+      {
+        "term": "بِقُرَابِ",
+        "definition": "بما يقارب الملء"
+      },
+      {
+        "term": "دَعَوْتَنِي",
+        "definition": "يدعو"
+      },
+      {
+        "term": "غَفَرْتُ لَكَ",
+        "definition": "يغفر"
+      }
+    ],
+    "en": [
+      {
+        "term": "ascribing",
+        "definition": "Attributing something to someone."
+      },
+      {
+        "term": "forgive",
+        "definition": "To pardon a wrong or offence."
+      },
+      {
+        "term": "sins",
+        "definition": "Actions that violate religious or moral guidance."
+      },
+      {
+        "term": "reach the clouds",
+        "definition": "A metaphor describing something extremely high or great in amount."
+      }
+    ]
+  }
+]

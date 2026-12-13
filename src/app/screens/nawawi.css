@@ -1,0 +1,1612 @@
+.nawawi-shell {
+  --nawawi-rule: var(--border);
+  --nawawi-tint: var(--muted);
+}
+
+.nawawi-index-number {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.25em;
+  min-block-size: 2.25em;
+  padding-inline: 0.25em;
+  border-radius: 0.65rem;
+  background: var(--nawawi-tint);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.nawawi-shell :is(input, select, summary, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.nawawi-passage,
+#nawawi-text-en {
+  font-size: calc(clamp(1.2rem, 1.02rem + 0.45vw, 1.425rem) * var(--nawawi-scale, 1));
+}
+.nawawi-passage {
+  line-height: 1.95;
+  padding: 0.75rem 0;
+}
+#nawawi-text-en {
+  line-height: 1.62;
+}
+.nawawi-frame {
+  overflow: hidden;
+  padding-block-end: 0;
+  min-height: 0;
+}
+.nawawi-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.nawawi-reader {
+  gap: 0.7rem;
+}
+.nawawi-frame .nawawi-shell {
+  padding-bottom: 1rem;
+}
+.nawawi-passages,
+.nawawi-lexicon {
+  display: grid;
+  gap: 1rem;
+}
+.nawawi-passages {
+  background: var(--card);
+  padding: clamp(0.8rem, 2vw, 1.4rem);
+  border-radius: 1rem;
+}
+.nawawi-passages h3,
+.nawawi-lexicon h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin-block-end: 0.6rem;
+}
+.nawawi-passages h3 svg,
+.nawawi-citation svg {
+  width: 1.1em;
+  flex: none;
+}
+.nawawi-passages p {
+  padding: 0;
+}
+.nawawi-citation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: underline;
+}
+.nawawi-links {
+  display: grid;
+  gap: 0.5rem;
+}
+.nawawi-links h3 {
+  font-weight: 700;
+}
+.nawawi-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-block-end: 1px solid var(--border);
+  color: var(--primary);
+  text-decoration: underline;
+}
+.nawawi-popover {
+  z-index: 110;
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--ds-radius-overlay);
+  padding: 1rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  width: min(20rem, var(--radix-popover-content-available-width));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  box-shadow: var(--shadow-overlay);
+}
+.nawawi-frame .nawawi-dock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+  padding: 0.25rem max(1rem, calc((100% - 68rem) / 2)) max(0.3rem, env(safe-area-inset-bottom));
+  border: 0;
+  border-block-start: 1px solid var(--border-control);
+  border-radius: 0;
+  background: var(--card);
+}
+.nawawi-dock .nawawi-transport {
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+}
+.nawawi-dock [role="status"]:not(:empty) {
+  position: absolute;
+  inset-block-end: 100%;
+  background: var(--card);
+  padding: 0.35rem;
+}
+@media (min-width: 48rem) {
+  .nawawi-lexicon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    direction: rtl;
+  }
+}
+@media (min-width: 56rem) {
+  .nawawi-frame .nawawi-dock {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+  .nawawi-dock .audio-seek-row {
+    flex: 1;
+  }
+}
+.nawawi-links a {
+  gap: 0.6rem;
+}
+.nawawi-links svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+
+.nawawi-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.nawawi-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nawawi-dock {
+  --audio-control-surface: var(--muted);
+  --audio-control-surface-hover: var(--accent);
+}
+.nawawi-dock button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.nawawi-dock .nawawi-transport {
+  gap: clamp(2px, 1vw, 10px);
+  min-width: 0;
+}
+.nawawi-dock .nawawi-transport > button:not(.audio-primary-play) {
+  border-radius: 9999px;
+  padding: 0.3rem 0.65rem;
+  background: var(--audio-control-surface);
+}
+.nawawi-dock .nawawi-transport button[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: inset 0 -2px var(--primary);
+}
+.nawawi-dock .audio-ten-second-icon > span {
+  text-align: center;
+}
+.nawawi-dock [role="status"]:empty {
+  display: none;
+}
+.nawawi-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nawawi-search-field svg {
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  width: 1.1rem;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+.nawawi-search-field input {
+  padding-inline-start: 2.6rem;
+}
+@media (max-width: 40rem) {
+  .nawawi-voice-name {
+    display: none;
+  }
+  .nawawi-frame .nawawi-dock {
+    padding-inline: 4px;
+  }
+  .nawawi-transport > button {
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+    min-height: 44px;
+  }
+  .nawawi-dock .audio-primary-play {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.nawawi-directory-frame {
+  overflow: hidden;
+}
+.nawawi-directory-frame > div:first-child,
+.nawawi-directory-frame .nawawi-shell,
+.nawawi-directory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.nawawi-directory-frame .nawawi-shell {
+  padding-block-end: 0;
+}
+.nawawi-directory-frame .nawawi-shell > p:empty {
+  display: none;
+}
+.nawawi-directory-controls {
+  flex: none;
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 0.3rem 0.65rem;
+}
+.nawawi-directory-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.nawawi-directory-actions button[aria-pressed="true"] {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.nawawi-directory .nawawi-search-field {
+  min-width: 0;
+  flex: 1;
+  max-width: 34rem;
+}
+.nawawi-search-field input {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border-control);
+  border-radius: 0.75rem;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  padding-inline-start: 2.65rem;
+}
+.nawawi-search-field input:focus-visible,
+.nawawi-index-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.nawawi-directory .nawawi-search-field svg {
+  z-index: 1;
+}
+.nawawi-count,
+.nawawi-index-titles > span {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.nawawi-directory .nawawi-resume {
+  justify-self: start;
+  color: var(--primary);
+}
+.nawawi-results {
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  column-gap: 1.25rem;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scroll-padding: 4px;
+  padding: 2px 2px 1rem;
+  border-block-start: 1px solid var(--border);
+}
+.nawawi-index-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  gap: 0.75rem;
+  padding: 0.65rem 0.25rem;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+}
+.nawawi-index-row:hover,
+.nawawi-index-row[aria-current="page"] {
+  background: var(--muted);
+}
+.nawawi-index-row[aria-current="page"] .nawawi-index-number {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.nawawi-index-number {
+  color: var(--primary);
+  background: var(--muted);
+}
+.nawawi-index-titles {
+  display: grid;
+  justify-items: start;
+  flex: 1;
+}
+.nawawi-index-row > svg {
+  width: 1.1rem;
+  color: var(--primary);
+  flex: none;
+}
+.nawawi-index-modal .nawawi-directory {
+  height: min(70dvh, 36rem);
+  max-height: 100%;
+  overflow: hidden;
+}
+.nawawi-index-modal .nawawi-directory h2 {
+  padding-inline-end: 3.25rem;
+}
+.nawawi-index-modal .nawawi-results {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 40rem) {
+  .nawawi-directory-actions button > span {
+    display: none;
+  }
+  .nawawi-directory-actions > button {
+    min-width: 44px;
+    padding-inline: 0.65rem;
+  }
+}
+@media (max-height: 32rem) {
+  .nawawi-directory-frame .nawawi-shell {
+    gap: 0;
+  }
+  .nawawi-directory-frame .nawawi-directory-controls {
+    gap: 2px;
+  }
+  .nawawi-directory-frame .nawawi-directory-controls h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.nawawi-index-modal {
+  padding: clamp(0.8rem, 2vw, 1.35rem);
+}
+.nawawi-index-modal .nawawi-directory-controls h2 {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nawawi-header-marker {
+  height: 1px;
+  position: absolute;
+  inset-block-start: 0;
+  pointer-events: none;
+}
+.nawawi-scroll {
+  scroll-padding-block-start: 4.5rem;
+  overflow-anchor: none;
+}
+
+.nawawi-index-row {
+  border-radius: 0.75rem;
+  padding-inline: 0.65rem;
+}
+.nawawi-frame .nawawi-dock {
+  border-radius: 1rem 1rem 0 0;
+  padding-inline: max(0.5rem, calc((100% - 68rem) / 2));
+}
+.nawawi-frame .nawawi-shell {
+  padding-top: 0.25rem;
+}
+.nawawi-frame .nawawi-reader {
+  margin-top: 0;
+}
+.nawawi-reader {
+  gap: 0.5rem;
+}
+.nawawi-frame {
+  overflow: hidden !important;
+}
+.nawawi-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+}
+.nawawi-frame .nawawi-dock {
+  padding-block: 0.65rem max(0.65rem, env(safe-area-inset-bottom));
+  gap: 0.35rem;
+}
+.nawawi-lesson-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin-block-start: 1rem;
+  padding-block: 0.5rem 1rem;
+}
+.nawawi-lesson-navigation button {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 0.65rem 1rem;
+}
+.nawawi-lesson-navigation button svg {
+  flex: none;
+}
+@container (min-width: 40rem) {
+  .nawawi-lesson-navigation {
+    grid-template-columns: repeat(2, minmax(0, 12rem));
+    justify-content: space-between;
+  }
+}
+.nawawi-citation {
+  color: var(--muted-foreground);
+  gap: 0.4rem;
+}
+
+.nawawi-tool-actions {
+  display: flex;
+  align-items: center;
+}
+.nawawi-tool-actions {
+  gap: 0.4rem;
+  margin-inline-start: auto;
+}
+.nawawi-tool-actions button,
+.nawawi-settings button {
+  border: 1px solid var(--border-control);
+  background: var(--card);
+  border-radius: 0.8rem;
+}
+.nawawi-tool-actions button,
+.nawawi-settings button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.nawawi-tool-actions button[aria-pressed="true"] {
+  color: var(--primary);
+  border-color: currentColor;
+}
+.nawawi-reading-head {
+  display: grid;
+  grid-template-columns: 44px fit-content(55%) auto minmax(max-content, 1fr);
+  gap: clamp(0.25rem, 1.4vw, 1rem);
+  align-items: center;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  padding-block: clamp(0.5rem, 1.8vw, 1.5rem);
+}
+.nawawi-reading-head[data-compact="true"] {
+  padding: 0.25rem;
+  border: 1px solid var(--border-control);
+  border-radius: 0.9rem;
+  background: var(--card);
+  box-shadow: var(--shadow-overlay);
+}
+.nawawi-return {
+  width: 44px;
+  height: 44px;
+}
+.nawawi-lesson-title {
+  display: grid;
+  gap: 0.1em;
+  min-width: 0;
+  line-height: 1.4;
+}
+.nawawi-lesson-title b {
+  font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+}
+.nawawi-reading-head[data-compact="true"][data-language="en"] b {
+  display: none;
+}
+.nawawi-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border-control);
+  padding: 4px;
+  gap: 3px;
+  background: var(--card);
+  border-radius: 1.2rem;
+}
+.nawawi-tabs .nawawi-tab {
+  min-height: clamp(52px, 6vw, 70px);
+  padding: 0.35rem 0.12rem;
+  white-space: normal;
+  border-radius: 0.9rem;
+  background: transparent;
+  box-shadow: none;
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+  line-height: 1.2;
+}
+.nawawi-tab > span {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.nawawi-tab svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.nawawi-tabs .nawawi-tab[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}
+.nawawi-tab:not([aria-selected="true"]):hover {
+  background: var(--muted);
+}
+.nawawi-reader {
+  container-type: inline-size;
+}
+
+.nawawi-passages[data-mode="both"] .nawawi-passage-grid {
+  display: grid;
+  gap: 32px;
+  overflow: clip;
+  direction: rtl;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(28rem * var(--nawawi-scale, 1))), 1fr));
+}
+/* The grid clips the outside rules, leaving only the divider in its gap. */
+.nawawi-passages[data-mode="both"] section + section {
+  position: relative;
+}
+.nawawi-passages[data-mode="both"] section + section::before,
+.nawawi-passages[data-mode="both"] section + section::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.nawawi-passages[data-mode="both"] section + section::before {
+  inset-block: 0;
+  right: -16px;
+  border-right: 1px solid var(--border);
+}
+.nawawi-passages[data-mode="both"] section + section::after {
+  inset-inline: 0;
+  top: -16px;
+  border-top: 1px solid var(--border);
+}
+.nawawi-passages:not([data-mode="both"]) {
+  max-inline-size: calc(46rem * var(--nawawi-scale, 1));
+  margin-inline: auto;
+}
+.nawawi-frame {
+  container: nawawi-frame / inline-size;
+}
+.nawawi-dock .nawawi-player-disclosure {
+  display: none;
+}
+@container nawawi-frame (max-width:55rem) {
+  .nawawi-dock .nawawi-player-disclosure {
+    display: inline-flex;
+  }
+  .nawawi-dock[data-expanded="true"] .nawawi-player-disclosure svg {
+    transform: rotate(180deg);
+  }
+  .nawawi-dock[data-expanded="false"] .audio-seek-row,
+  .nawawi-dock[data-expanded="false"] .nawawi-transport > :not(.audio-primary-play, .nawawi-player-disclosure) {
+    display: none;
+  }
+  .nawawi-dock .nawawi-transport {
+    flex-wrap: wrap;
+  }
+}
+@container nawawi-frame (max-width: 17rem) {
+  .nawawi-shell {
+    padding-inline: 10px;
+  }
+  .nawawi-reading-head {
+    padding-block: 0.25rem;
+  }
+  .nawawi-lesson-title {
+    line-height: 1.25;
+  }
+  .nawawi-tool-actions button,
+  .nawawi-settings button {
+    min-height: 44px;
+  }
+  .nawawi-tabs .nawawi-tab {
+    padding-block: 0.15rem;
+  }
+  .nawawi-passages {
+    padding-inline: 0.4rem;
+  }
+}
+
+.nawawi-menu-tools {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: min(13rem, 100%);
+}
+.nawawi-bookmark-label,
+.nawawi-menu-bookmark {
+  display: none;
+}
+.nawawi-menu-bookmark .nawawi-bookmark-label {
+  display: inline;
+}
+.nawawi-menu-bookmark button {
+  width: 100%;
+  justify-content: space-between;
+}
+@media (max-width: 48rem) {
+  .nawawi-direct-bookmark {
+    display: none;
+  }
+  .nawawi-menu-bookmark {
+    display: block;
+  }
+}
+@container (max-width:36rem) {
+  .nawawi-reading-head {
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    column-gap: 3px;
+  }
+  .nawawi-tool-actions {
+    gap: 3px;
+  }
+}
+@container (max-width:17rem) {
+  .nawawi-tabs {
+    display: flex;
+    overflow-x: auto;
+  }
+  .nawawi-tabs .nawawi-tab {
+    flex: 1 0 auto;
+    min-width: 4rem;
+    padding-inline: 0.3rem;
+  }
+  .nawawi-reading-head .nawawi-lesson-title b {
+    font-size: 1.05rem;
+  }
+}
+
+.nawawi-directory-frame {
+  container: nawawi-frame / inline-size;
+}
+.nawawi-directory-frame .nawawi-shell {
+  padding-block-start: 0.25rem;
+  container-type: inline-size;
+}
+.nawawi-reader {
+  position: relative;
+}
+.nawawi-reading-head {
+  align-items: start;
+  column-gap: 8px;
+}
+.nawawi-directory-head {
+  position: static;
+  flex: none;
+}
+.nawawi-reading-head .nawawi-return {
+  min-height: 44px;
+}
+.nawawi-lesson-title {
+  margin: 0;
+}
+.nawawi-lesson-title b {
+  line-height: 1.35;
+}
+.nawawi-reading-head[data-compact="true"] {
+  align-items: center;
+}
+@media (min-width: 48.001rem) {
+  .nawawi-settings[data-reading="false"] {
+    display: none;
+  }
+}
+@container (max-width:36rem) {
+  .nawawi-reading-head {
+    column-gap: 3px;
+  }
+}
+
+.nawawi-reading-head {
+  grid-template-columns: 44px fit-content(74%) minmax(max-content, 1fr);
+}
+.nawawi-title-lines {
+  display: grid;
+  gap: 0.1em;
+  min-width: 0;
+}
+.nawawi-title-lines > * {
+  justify-self: start;
+  max-inline-size: 100%;
+}
+.nawawi-title-lines > span {
+  font-size: clamp(0.94rem, 1.6vw, 1.25rem);
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.nawawi-identity-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  min-height: 44px;
+  text-align: start;
+  border-radius: 0.5rem;
+}
+.nawawi-number-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--primary);
+  background: var(--card);
+  border: 1px solid currentColor;
+  border-radius: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nawawi-number-badge svg {
+  width: 1em;
+  height: 1em;
+}
+.nawawi-reading-head[data-compact="true"] .nawawi-title-lines > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1rem;
+  min-width: 0;
+}
+.nawawi-reading-head[data-compact="true"][data-language="ar"] .nawawi-title-lines > span {
+  display: none;
+}
+@container (max-width:36rem) {
+  .nawawi-reading-head {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+  .nawawi-identity-picker {
+    gap: 4px;
+  }
+  .nawawi-number-badge {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    min-height: 0;
+  }
+  .nawawi-number-badge span {
+    display: inline;
+  }
+}
+
+.nawawi-lexicon {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  direction: inherit;
+  align-items: start;
+}
+.nawawi-lexicon section {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  min-width: 0;
+  padding: 0.8rem 1rem;
+}
+.nawawi-lexicon h3 {
+  color: var(--foreground);
+  font-size: 1.05rem;
+}
+.nawawi-term {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  padding-block: 0.85rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.nawawi-term dt {
+  font-weight: 700;
+  color: var(--primary);
+}
+.nawawi-term dd {
+  margin: 0;
+  line-height: 1.65;
+}
+.nawawi-lexicon section > p {
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+.nawawi-summary {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  line-height: 1.85;
+  max-inline-size: 65ch;
+}
+.nawawi-index-row {
+  border-radius: 0;
+  background: var(--card);
+  align-items: start;
+  padding: 0.75rem;
+}
+.nawawi-index-titles {
+  min-width: 0;
+  justify-items: stretch;
+  line-height: 1.5;
+  gap: 0.12rem;
+}
+.nawawi-index-titles > *,
+.nawawi-title-lines > * {
+  text-align: var(--nawawi-title-align);
+  width: 100%;
+}
+[dir="rtl"]:is(.nawawi-frame, .nawawi-directory-frame, .nawawi-index-modal) {
+  --nawawi-title-align: right;
+}
+[dir="ltr"]:is(.nawawi-frame, .nawawi-directory-frame, .nawawi-index-modal) {
+  --nawawi-title-align: left;
+}
+.nawawi-results {
+  border-radius: 0.8rem;
+}
+.nawawi-index-number {
+  align-self: start;
+  min-width: 2.25em;
+}
+@container (max-width:17rem) {
+  .nawawi-term {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+.nawawi-explanations {
+  display: grid;
+  gap: 1.5rem;
+}
+.nawawi-explanations .nawawi-summary {
+  max-inline-size: none;
+}
+.nawawi-explanations .nawawi-summary p {
+  max-inline-size: 65ch;
+}
+.nawawi-explanations .nawawi-summary a {
+  margin-block-start: 1rem;
+  font-size: 0.875rem;
+}
+
+@container (max-width:36rem) {
+  .nawawi-identity-picker {
+    display: grid;
+    justify-items: stretch;
+  }
+  .nawawi-number-badge {
+    font-size: 0.75rem;
+    justify-self: start;
+    gap: 0.25em;
+  }
+  .nawawi-number-badge span {
+    display: inline;
+  }
+}
+.nawawi-identity-picker:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.nawawi-tabs {
+  scroll-padding-inline: 4px;
+}
+@container (max-width:17rem) {
+  .nawawi-tabs {
+    padding-inline-end: 1.5rem;
+  }
+}
+
+.nawawi-summary h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--foreground);
+}
+.nawawi-summary h3::before {
+  content: "";
+  width: 0.35rem;
+  height: 0.85em;
+  flex: none;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.nawawi-links a {
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-block: 0.75rem;
+  text-decoration: none;
+  text-align: start;
+  line-height: 1.5;
+}
+.nawawi-links a:hover .nawawi-source-label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.nawawi-links a > svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--muted-foreground);
+}
+.nawawi-source-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 0.15rem;
+}
+.nawawi-source-label small {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.nawawi-tool-actions > .nawawi-share,
+.nawawi-settings > button {
+  border-color: var(--border-control);
+  border-radius: 0.8rem;
+}
+.nawawi-tool-actions > .nawawi-share svg,
+.nawawi-settings > button svg {
+  width: 20px;
+  height: 20px;
+}
+.nawawi-number-badge {
+  color: var(--muted-foreground);
+  border-color: var(--border-control);
+  font-weight: 500;
+}
+.nawawi-lexicon dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+}
+.nawawi-lexicon .nawawi-term {
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+}
+.nawawi-term dt {
+  font-weight: 700;
+}
+@container (max-width:28rem) {
+  .nawawi-lexicon dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nawawi-lexicon .nawawi-term {
+    gap: 0.2rem;
+  }
+}
+
+/* Keep navigation and playback outside the reading scroll area. */
+.nawawi-frame .nawawi-scroll {
+  display: flex;
+  overflow: hidden;
+}
+.nawawi-frame .nawawi-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 0;
+}
+.nawawi-frame .nawawi-reader {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.nawawi-frame .nawawi-reading-head,
+.nawawi-frame .nawawi-tabs {
+  flex-shrink: 0;
+}
+.nawawi-content-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0.25rem 0.25rem 1rem;
+  scroll-padding-block: 1rem;
+}
+.nawawi-frame .nawawi-shell > [role="status"]:empty {
+  display: none;
+}
+.nawawi-index-row:hover {
+  background: color-mix(in srgb, var(--primary) 7%, var(--card));
+}
+.nawawi-index-row[aria-current="page"] {
+  background: color-mix(in srgb, var(--primary) 11%, var(--card));
+  box-shadow: inset -3px 0 var(--primary);
+}
+[dir="ltr"] .nawawi-index-row[aria-current="page"] {
+  box-shadow: inset 3px 0 var(--primary);
+}
+.nawawi-index-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+/* Shared control sizing with separate rounded index surfaces. */
+.nawawi-results {
+  gap: 0.5rem 1rem;
+  border-block-start: 0;
+}
+.nawawi-results .nawawi-index-row {
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card, 1rem);
+  padding: 0.75rem;
+  overflow: hidden;
+}
+.nawawi-reading-head .nawawi-lesson-title b {
+  font-size: var(--text-headline);
+}
+.nawawi-title-lines > span {
+  font-size: 1rem;
+}
+.nawawi-tabs .nawawi-tab {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: var(--ds-radius-control);
+}
+.nawawi-tab > span {
+  flex-direction: row;
+  gap: 0.5rem;
+}
+.nawawi-tab svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.nawawi-lesson-navigation {
+  grid-template-columns: repeat(2, minmax(0, 8rem));
+  justify-content: space-between;
+}
+.nawawi-lesson-navigation button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+}
+@container (max-width:28rem) {
+  .nawawi-tabs .nawawi-tab {
+    padding-inline: 0.5rem;
+  }
+  .nawawi-tab > span {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+.nawawi-hadith-selector {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ds-radius-control);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.nawawi-tool-actions {
+  align-items: center;
+  gap: 0.5rem;
+}
+@container (max-width:36rem) {
+  .nawawi-hadith-selector {
+    padding-inline: 0.5rem;
+    white-space: normal;
+  }
+}
+.nawawi-tool-actions .nawawi-hadith-selector {
+  width: auto;
+  padding: 0.5rem 0.75rem;
+  flex-shrink: 0;
+}
+.nawawi-selector-number {
+  display: none;
+}
+@container (max-width:36rem) {
+  .nawawi-selector-label {
+    display: none;
+  }
+  .nawawi-selector-number {
+    display: inline;
+  }
+  .nawawi-tool-actions .nawawi-hadith-selector {
+    padding-inline: 0.4rem;
+    gap: 0.2rem;
+  }
+}
+
+/* Even tab surfaces and readable, separated vocabulary entries. */
+.nawawi-tabs {
+  background-image: none;
+}
+.nawawi-lexicon dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+.nawawi-lexicon .nawawi-term {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-control);
+  background: color-mix(in srgb, var(--muted) 35%, var(--card));
+}
+.nawawi-term dt {
+  color: var(--foreground);
+  line-height: 1.65;
+}
+.nawawi-term dd {
+  color: var(--muted-foreground);
+}
+@container (max-width:28rem) {
+  .nawawi-lexicon .nawawi-term {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+.nawawi-directory-frame .nawawi-shell {
+  gap: 0.375rem;
+}
+.nawawi-directory-frame .nawawi-shell > * {
+  margin-block: 0;
+}
+.nawawi-directory-frame .nawawi-directory-head {
+  padding-block-end: 0;
+}
+.nawawi-directory-actions .nawawi-resume {
+  flex: none;
+}
+@container (max-width: 40rem) {
+  .nawawi-directory-actions button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nawawi-directory-actions button {
+    width: 44px;
+    padding-inline: 0;
+  }
+}
+.nawawi-glossary-word {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  border-radius: 0.18em;
+  background: transparent;
+  text-decoration: underline solid color-mix(in srgb, var(--primary) 65%, var(--foreground));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.23em;
+  text-decoration-skip-ink: auto;
+  cursor: help;
+}
+.nawawi-glossary-word:focus-visible {
+  outline: 2px solid var(--ring);
+  border-radius: 0.15em;
+}
+.nawawi-definition {
+  display: grid;
+  gap: 0.12rem;
+  width: max-content;
+  max-inline-size: min(18rem, var(--radix-popover-content-available-width));
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.65rem;
+  font-size: var(--text-subtitle);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.nawawi-definition strong {
+  color: var(--primary);
+}
+.nawawi-glossary-word:is(:hover, :focus-visible, [data-state="open"]) {
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  border-radius: 0.2em;
+}
+#nawawi-text-ar {
+  font-family: var(--font-reading-arabic);
+  line-height: 1.95;
+}
+#nawawi-text-en {
+  line-height: 1.65;
+}
+.nawawi-listen-slot {
+  margin-inline-start: auto;
+}
+.nawawi-inline-listen {
+  min-height: 44px;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+  font-size: 0.85rem;
+}
+.nawawi-dock[data-expanded="false"] .nawawi-transport > .nawawi-close-player {
+  display: inline-flex;
+}
+.nawawi-passages,
+.nawawi-passage-grid,
+.nawawi-passage-grid > section {
+  min-inline-size: 0;
+}
+.nawawi-passages {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nawawi-passage-grid h3 {
+  flex-wrap: wrap;
+}
+@container (max-width: 24rem) {
+  .nawawi-inline-listen {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    padding: 0;
+  }
+  .nawawi-inline-listen svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+.nawawi-explanation-text {
+  font-size: calc(1.125rem * var(--nawawi-scale, 1));
+  line-height: 1.8;
+}
+[lang="ar"] > .nawawi-explanation-text {
+  font-family: var(--font-reading-arabic);
+  line-height: 2;
+}
+@container nawawi-frame (min-width: 48rem) {
+  .nawawi-explanation-text {
+    font-size: calc(1.25rem * var(--nawawi-scale, 1));
+  }
+  [lang="ar"] > .nawawi-explanation-text {
+    font-size: calc(1.5rem * var(--nawawi-scale, 1));
+  }
+}
+@container (max-width: 24rem) {
+  .nawawi-tool-actions {
+    gap: 3px;
+  }
+}
+@container (max-width: 21rem) {
+  .nawawi-tool-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    align-content: start;
+    gap: 3px;
+  }
+  .nawawi-tool-actions .nawawi-hadith-selector {
+    width: 44px;
+    padding-inline: 0;
+  }
+  .nawawi-title-lines {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .nawawi-tabs {
+    display: flex;
+    overflow-x: auto;
+  }
+  .nawawi-tabs .nawawi-tab {
+    flex: 1 0 auto;
+    padding-inline: 0.25rem;
+  }
+  .nawawi-tab span {
+    white-space: nowrap;
+  }
+}
+@container (max-width: 21rem) {
+  /* The title also opens the index. Reuse that entry when reset needs a slot. */
+  .nawawi-tool-actions:has(.nawawi-reset-size) .nawawi-hadith-selector {
+    display: none;
+  }
+}
+
+/* Reference-inspired reading surfaces, using the app's own palette. */
+.nawawi-passages,
+.nawawi-summary {
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card);
+  padding: clamp(0.875rem, 2vw, 1.5rem);
+  background: var(--card);
+}
+.nawawi-passages h3,
+.nawawi-summary h3 {
+  margin-block-end: 1rem;
+  padding-block-end: 0.6rem;
+  border-block-end: 1px solid var(--border);
+  font-size: var(--text-title);
+}
+.nawawi-citation {
+  padding: 0.75rem 1rem;
+  border-radius: var(--ds-radius-control);
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+  font-size: var(--text-subtitle);
+  line-height: 1.65;
+}
+.nawawi-summary > .nawawi-source-label {
+  margin-block-start: 1.25rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--text-subtitle);
+}
+.nawawi-summary h3::before {
+  display: none;
+}
+.nawawi-category-language {
+  display: flex;
+  justify-content: end;
+  margin-block-end: 0.75rem;
+}
+.nawawi-benefits-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.nawawi-benefits {
+  border-inline-start: 3px solid var(--primary);
+}
+.nawawi-benefit-list {
+  counter-reset: benefit;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+.nawawi-benefit-list li {
+  counter-increment: benefit;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border-radius: var(--ds-radius-control);
+  background: var(--muted);
+}
+.nawawi-benefit-list li::before {
+  content: counter(benefit);
+  font-size: var(--text-subtitle);
+  color: var(--primary);
+}
+.nawawi-language-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--ds-radius-control);
+  background: var(--muted);
+  margin: 0;
+  min-inline-size: 0;
+}
+.nawawi-language-switch label {
+  position: relative;
+  cursor: pointer;
+}
+.nawawi-language-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.nawawi-language-switch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border-radius: calc(var(--ds-radius-control) - 3px);
+  font-size: var(--text-subtitle);
+}
+.nawawi-language-switch svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.nawawi-language-switch input:checked + span {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+.nawawi-language-switch input:focus-visible + span {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.nawawi-category-language {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-card);
+  background: var(--card);
+}
+.nawawi-copy-status {
+  font-size: var(--text-label);
+}
+.nawawi-copy-status:empty {
+  display: none;
+}
+.nawawi-passages:not([data-mode="both"]) {
+  width: 100%;
+}
+.nawawi-explanations {
+  gap: 1rem;
+}
+.nawawi-category-language,
+.nawawi-benefits-controls {
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 0.75rem;
+  margin-block: 0 1rem;
+  border-block-end: 1px solid var(--border);
+  background: transparent;
+  direction: var(--nawawi-control-direction);
+}
+.nawawi-frame[dir="rtl"] {
+  --nawawi-control-direction: rtl;
+}
+.nawawi-frame[dir="ltr"] {
+  --nawawi-control-direction: ltr;
+}
+.nawawi-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-inline-start: auto;
+}
+.nawawi-card-actions button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.nawawi-passages:not([data-mode="both"]) {
+  max-inline-size: none;
+}
+.nawawi-passages .nawawi-passage-grid {
+  max-inline-size: 68ch;
+  margin-inline: auto;
+}
+.nawawi-summary .nawawi-explanation-text {
+  margin-inline: auto;
+}
+.nawawi-category-language > button {
+  margin-inline-start: auto;
+}
+.nawawi-language-switch {
+  flex: none;
+}
+.nawawi-category-language .nawawi-copy-status {
+  flex-basis: 100%;
+}
+.nawawi-passages h3 {
+  border: 0;
+  margin-block: 0 0.75rem;
+  padding: 0;
+}
+.nawawi-passages {
+  gap: 0;
+}
+.nawawi-listen-slot {
+  margin-inline-start: 0;
+}
+.nawawi-card-actions .nawawi-inline-listen {
+  width: 44px;
+  padding: 0;
+  font-size: 0;
+}
+.nawawi-card-actions .nawawi-inline-listen svg {
+  width: 20px;
+  height: 20px;
+}
+.nawawi-citation {
+  margin-block: 1rem 0;
+  text-decoration: none;
+}
+.nawawi-language-switch {
+  max-inline-size: 100%;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+}
+.nawawi-language-switch label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.nawawi-card-actions {
+  max-inline-size: 100%;
+}
+.nawawi-category-language > button {
+  flex-shrink: 0;
+}
+
+.nawawi-frame .nawawi-reading-head {
+  padding-block-end: 0;
+  margin-block-end: 0;
+}
+.nawawi-tabs,
+.nawawi-passages,
+.nawawi-summary {
+  border-color: transparent;
+}
+.nawawi-passages,
+.nawawi-summary {
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+.nawawi-category-language,
+.nawawi-benefits-controls,
+.nawawi-summary h3,
+.nawawi-summary > .nawawi-source-label {
+  border-block: 0;
+}
+.nawawi-passages > :is(.nawawi-category-language, .nawawi-passage-grid) {
+  inline-size: min(100%, 68ch);
+  margin-inline: auto;
+}
+.nawawi-card-actions button {
+  padding-inline: 0.65rem;
+  background: var(--muted);
+  border: 0;
+  border-radius: var(--ds-radius-control);
+}
+.nawawi-card-actions button:hover {
+  background: var(--accent);
+}
+.nawawi-language-switch {
+  align-items: center;
+  border: 0;
+}
+.nawawi-language-switch > svg {
+  margin-inline-start: 0.35rem;
+}
+.nawawi-language-switch label svg {
+  visibility: hidden;
+  width: 0.9em;
+}
+.nawawi-language-switch input:checked + span svg {
+  visibility: visible;
+}
+.nawawi-passages .nawawi-citation {
+  justify-content: flex-start;
+  text-align: start;
+  min-height: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.nawawi-size-controls {
+  display: grid;
+  gap: 0.5rem;
+}
+.nawawi-size-controls > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nawawi-size-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  white-space: normal;
+  height: auto;
+}
+@media (min-width: 580px) {
+  .nawawi-card-actions .nawawi-inline-listen {
+    width: auto;
+    font-size: var(--text-subtitle);
+    padding-inline: 0.75rem;
+  }
+}

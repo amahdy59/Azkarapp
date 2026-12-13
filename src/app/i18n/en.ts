@@ -1589,6 +1589,7 @@ const en = {
     translationUnavailable: "The English meaning for this page is unavailable.",
   },
   audioPlayer: {
+    durationUnknown: "Recording duration not yet available",
     keepListening: "Keep listening",
     returnToWord: "Return to current word",
     hideKeepsPlaying: "Hide controls and keep listening",

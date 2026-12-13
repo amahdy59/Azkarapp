@@ -7,6 +7,7 @@ import "./select-field.css";
 export function SelectField<Value extends string>({
   label,
   hint,
+  hideLabel = false,
   value,
   options,
   onChange,
@@ -15,6 +16,7 @@ export function SelectField<Value extends string>({
 }: {
   label: string;
   hint?: string;
+  hideLabel?: boolean;
   value: Value;
   options: readonly { value: Value; label: string }[];
   onChange: (value: Value) => void;
@@ -25,7 +27,7 @@ export function SelectField<Value extends string>({
   const id = useId();
   return (
     <div className="min-w-0 space-y-1.5">
-      <label id={`${id}-label`} htmlFor={id} className={FIELD_LABEL_CLASS}>
+      <label id={`${id}-label`} htmlFor={id} className={hideLabel ? "sr-only" : FIELD_LABEL_CLASS}>
         {label}
       </label>
       <Select
@@ -38,6 +40,7 @@ export function SelectField<Value extends string>({
       >
         <SelectTrigger
           id={id}
+          data-selected-value={value}
           aria-labelledby={`${id}-label`}
           aria-describedby={hint ? `${id}-hint` : undefined}
           className="select-field-trigger"
@@ -46,7 +49,7 @@ export function SelectField<Value extends string>({
         </SelectTrigger>
         <SelectContent className={contentClassName}>
           {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
+            <SelectItem data-option-value={option.value} key={option.value} value={option.value}>
               {option.label}
             </SelectItem>
           ))}

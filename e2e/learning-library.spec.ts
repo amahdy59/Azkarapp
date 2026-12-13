@@ -665,7 +665,7 @@ test("@cross-browser Learn reaches the last book on a short Arabic viewport", as
   const header = page.getByTestId("shared-screen-header");
   await expect(header.getByRole("button")).toHaveCount(1);
   const surface = page.locator(".learn-library");
-  const lastBook = surface.locator(".learn-catalogue article").last();
+  const lastBook = surface.locator('[aria-labelledby="learn-books-title"] .learn-catalogue article').last();
   await expect(lastBook).toBeAttached();
   const covers = surface.locator(".learn-book-cover");
   const coverUrls = await covers.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src));

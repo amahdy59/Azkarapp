@@ -35,7 +35,7 @@ test.describe("reader experience, themes, non-splitting passages, and interactiv
     });
     await page.setViewportSize({ width: 1280, height: 860 });
     await page.goto("/#/learn");
-    const cards = page.locator(".learn-book-card");
+    const cards = page.locator('[aria-labelledby="learn-books-title"] .learn-book-card');
     await expect(cards).toHaveCount(4);
     await expect(cards.first().locator(".learn-book-lang-pill")).toBeVisible();
     await expect(cards.first().locator(".learn-book-progress-label")).toContainText("١٦");

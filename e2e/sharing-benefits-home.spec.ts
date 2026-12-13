@@ -88,6 +88,9 @@ for (const language of ["ar", "en"] as const) {
   });
 
   test(`Quran Benefits exports use the Mushaf page font in ${language} @cross-browser`, async ({ page }, testInfo) => {
+    const fontUrl = "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p23.woff2";
+    const fontBytes = await readFile("e2e/fixtures/qcf-v2-page-23.woff2");
+    await page.route(fontUrl, (route) => route.fulfill({ status: 200, contentType: "font/woff2", body: fontBytes }));
     await page.setViewportSize({ width: language === "ar" ? 320 : 1280, height: 900 });
     await seed(page, language);
     await page.goto("/#/benefits");
@@ -98,10 +101,15 @@ for (const language of ["ar", "en"] as const) {
     await expect(modal.getByRole("button", { name: t(language, "shareStudio.save"), exact: true })).toBeEnabled({
       timeout: 60000,
     });
-    const fonts = await page.evaluate(() =>
-      (window as unknown as { sharingDraws: { text: string; font: string }[] }).sharingDraws.map((draw) => draw.font),
-    );
-    expect(fonts.some((font) => font.includes("qcf-v2-page-23"))).toBe(true);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          (window as unknown as { sharingDraws: { text: string; font: string }[] }).sharingDraws.some((draw) =>
+            draw.font.includes("qcf-v2-page-23"),
+          ),
+        ),
+      )
+      .toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`quran-mushaf-${language}.png`) });
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "200%";

@@ -1558,6 +1558,7 @@ const ar = {
     translationUnavailable: "المعنى بالإنجليزية غير متاح لهذه الصفحة.",
   },
   audioPlayer: {
+    durationUnknown: "مدة التسجيل غير متاحة بعد",
     keepListening: "متابعة الاستماع",
     returnToWord: "العودة إلى الكلمة الحالية",
     hideKeepsPlaying: "إخفاء الأزرار مع استمرار الاستماع",

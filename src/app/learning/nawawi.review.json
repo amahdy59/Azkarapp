@@ -1,0 +1,1055 @@
+{
+  "base": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/",
+  "lessons": [
+    {
+      "id": "hadith-01",
+      "number": 1,
+      "title": "Actions and Intentions",
+      "arabic": "عَنْ أَمِيرِ الْمُؤْمِنِينَ أَبِي حَفْصٍ عُمَرَ بْنِ الْخَطَّابِ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: سَمِعُتُ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ: \"إنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إلَى اللَّهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوْ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إلَى مَا هَاجَرَ إلَيْهِ\".",
+      "translation": "On the authority of Amir al-Mu'minin, Abu Hafs Umar bin al-Khattab, may Allah be pleased with him, who said: I heard the Messenger of Allah, peace and blessings be upon him, say: \"Actions are (judged) by motives (niyyah), so each man will have what he intended. Thus, he whose migration (hijrah) was to Allah and His Messenger, his migration is to Allah and His Messenger; but he whose migration was for some worldly gain, or for a wife he might marry, his migration is to that for which he migrated.\"",
+      "citation": "Source: Sahih al-Bukhari and Sahih Muslim · Hadith 1, Nawawi's Forty Hadith · sunnah.com/nawawi40/1",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-01/ar-93ff25729d940e9a0ef9f7df15318bd2982fe46d98ae81a2e9ce898ad162e1e2.mp3",
+          "sha256": "93ff25729d940e9a0ef9f7df15318bd2982fe46d98ae81a2e9ce898ad162e1e2",
+          "bytes": 515805
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-01/en-1588146e3251e889a5dd3a7639c95986feeae4d11eb25c7cab721f8fae3ff834.mp3",
+          "sha256": "1588146e3251e889a5dd3a7639c95986feeae4d11eb25c7cab721f8fae3ff834",
+          "bytes": 558019
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-01/en-nadine-990cb3ac0784c26f730c568b6ecfe4a6f56d22a8041b3aaa6f10ceab193fc21e.mp3",
+          "sha256": "990cb3ac0784c26f730c568b6ecfe4a6f56d22a8041b3aaa6f10ceab193fc21e",
+          "bytes": 199279
+        }
+      }
+    },
+    {
+      "id": "hadith-02",
+      "number": 2,
+      "title": "Questions That Teach Religion",
+      "arabic": "عَنْ عُمَرَ، رَضِيَ اللَّهُ عَنْهُ، أَيْضًا قَالَ: \"بَيْنَمَا نَحْنُ جُلُوسٌ عِنْدَ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، ذَاتَ يَوْمٍ، إذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ، شَدِيدُ سَوَادِ الشَّعْرِ، لَا يُرَى عَلَيْهِ أَثَرُ السَّفَرِ، وَلَا يَعْرِفُهُ مِنَّا أَحَدٌ. حَتَّى جَلَسَ إلَى النَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، . فَأَسْنَدَ رُكْبَتَيْهِ إلَى رُكْبَتَيْهِ، وَوَضَعَ كَفَّيْهِ عَلَى فَخِذَيْهِ، وَقَالَ: يَا مُحَمَّدُ أَخْبِرْنِي عَنْ الْإِسْلَامِ. فَقَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، الْإِسْلَامُ أَنْ تَشْهَدَ أَنْ لَا إلَهَ إلَّا اللَّهُ وَأَنْ مُحَمَّدًا رَسُولُ اللَّهِ، وَتُقِيمَ الصَّلَاةَ، وَتُؤْتِيَ الزَّكَاةَ، وَتَصُومَ رَمَضَانَ، وَتَحُجَّ الْبَيْتَ إنْ اسْتَطَعْت إلَيْهِ سَبِيلًا. قَالَ: صَدَقْت. فَعَجِبْنَا لَهُ يَسْأَلُهُ وَيُصَدِّقُهُ! قَالَ: فَأَخْبِرْنِي عَنْ الْإِيمَانِ. قَالَ: أَنْ تُؤْمِنَ بِاَللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ. قَالَ: صَدَقْت. قَالَ: فَأَخْبِرْنِي عَنْ الْإِحْسَانِ. قَالَ: أَنْ تَعْبُدَ اللَّهَ كَأَنَّك تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاك. قَالَ: فَأَخْبِرْنِي عَنْ السَّاعَةِ. قَالَ: مَا الْمَسْئُولُ عَنْهَا بِأَعْلَمَ مِنْ السَّائِلِ. قَالَ: فَأَخْبِرْنِي عَنْ أَمَارَاتِهَا؟ قَالَ: أَنْ تَلِدَ الْأَمَةُ رَبَّتَهَا، وَأَنْ تَرَى الْحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ الشَّاءِ يَتَطَاوَلُونَ فِي الْبُنْيَانِ. ثُمَّ انْطَلَقَ، فَلَبِثْتُ مَلِيًّا، ثُمَّ قَالَ: يَا عُمَرُ أَتَدْرِي مَنْ السَّائِلُ؟ قُلْتُ: اللَّهُ وَرَسُولُهُ أَعْلَمُ. قَالَ: فَإِنَّهُ جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ دِينَكُمْ\".",
+      "translation": "Also on the authority of Umar, may Allah be pleased with him, who said: While we were one day sitting with the Messenger of Allah, peace and blessings be upon him, there appeared before us a man with extremely white garments and extremely black hair. No signs of journeying were visible on him, and none of us knew him. He sat down by the Prophet, peace and blessings be upon him, and leaned his knees against his, and placed his palms on his thighs, and said: 'O Muhammad, inform me about Islam' The Messenger of Allah, peace and blessings be upon him, said: 'Islam is to testify that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah, to perform the prayers, to pay the zakat, to fast in Ramadan, and to perform the pilgrimage to the House if you are able to find a way to it.' He said: 'You have spoken truthfully.' We were astonished at him, that he should ask him and then confirm his truthfulness! He said: 'Then inform me about Iman.' He, peace and blessings be upon him, said: 'It is to believe in Allah, His angels, His books, His messengers, and the Last Day, and to believe in qadar (divine decree), both the good and the evil of it.' He said: 'You have spoken truthfully.' He said: 'Then inform me about Ihsan.' He, peace and blessings be upon him, said: 'It is to worship Allah as though you see Him, and if you do not see Him, then surely He sees you.' He said: 'Then inform me about the Hour.' He, peace and blessings be upon him, said: 'The one questioned about it knows no more than the questioner.' He said: 'Then inform me about its signs.' He said: 'That the slave-girl will give birth to her mistress, and that you will see the barefooted, naked, destitute herdsmen competing in making lofty buildings.' Then he departed and I stayed for a while. Then he, peace and blessings be upon him, said to me: 'O Umar, do you know who the questioner was?' I said: 'Allah and His Messenger know best.' He said: 'He was Jibril (Gabriel), who came to teach you your religion.'",
+      "citation": "Source: Sahih Muslim · sunnah.com/nawawi40/2",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-02/ar-05ee23c5a565dd2bf24a0929ab76c95a64639c0208b00e050c4aaa102cdfa4dc.mp3",
+          "sha256": "05ee23c5a565dd2bf24a0929ab76c95a64639c0208b00e050c4aaa102cdfa4dc",
+          "bytes": 1901758
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-02/en-bb1bf56b709602319e0c4f7ed271732bcd1bb5f46ac6d5361269ab4b61a4386c.mp3",
+          "sha256": "bb1bf56b709602319e0c4f7ed271732bcd1bb5f46ac6d5361269ab4b61a4386c",
+          "bytes": 2231946
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-02/en-nadine-1f0e3cdada846d54c7f1b99145c99be3cc6a72e19583b8679466efd54d1e8d61.mp3",
+          "sha256": "1f0e3cdada846d54c7f1b99145c99be3cc6a72e19583b8679466efd54d1e8d61",
+          "bytes": 790012
+        }
+      }
+    },
+    {
+      "id": "hadith-03",
+      "number": 3,
+      "title": "The Five Pillars of Islam",
+      "arabic": "عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللَّهِ بْنِ عُمَرَ بْنِ الْخَطَّابِ، رَضِيَ اللَّهُ عَنْهُمَا، قَالَ: سَمِعْت رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ: \"بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إلَهَ إلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَحَجِّ الْبَيْتِ، وَصَوْمِ رَمَضَانَ\".",
+      "translation": "On the authority of Abu Abdur-Rahman Abdullah, the son of Umar ibn al-Khattab, may Allah be pleased with them both, who said: I heard the Messenger of Allah, peace and blessings be upon him, say: \"Islam has been built on five: testifying that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing the prayer, paying zakat, pilgrimage to the House, and fasting Ramadan.\"",
+      "citation": "Source: al-Bukhari & Muslim · Hadith 3, Nawawi's Forty Hadith · sunnah.com/nawawi40/3",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-03/ar-69c9ee2c4d09dc165f7fa52a7afcf6595e2ecf990eae989dce7f399373962dc0.mp3",
+          "sha256": "69c9ee2c4d09dc165f7fa52a7afcf6595e2ecf990eae989dce7f399373962dc0",
+          "bytes": 402120
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-03/en-1b76a9aba20bb17dfec139d43c03c528e74996af2065ecc59d851cc5d7b0f50e.mp3",
+          "sha256": "1b76a9aba20bb17dfec139d43c03c528e74996af2065ecc59d851cc5d7b0f50e",
+          "bytes": 456873
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-03/en-nadine-4e4dd7413d367ad1c7c20bdf916eb9de9d7b2449209d5a86ce8f02bf78dc355e.mp3",
+          "sha256": "4e4dd7413d367ad1c7c20bdf916eb9de9d7b2449209d5a86ce8f02bf78dc355e",
+          "bytes": 163230
+        }
+      }
+    },
+    {
+      "id": "hadith-04",
+      "number": 4,
+      "title": "Creation, Life, and Human Actions",
+      "arabic": "عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: حَدَّثَنَا رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، -وَهُوَ الصَّادِقُ الْمَصْدُوقُ-: \"إنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا نُطْفَةً، ثُمَّ يَكُونُ عَلَقَةً مِثْلَ ذَلِكَ، ثُمَّ يَكُونُ مُضْغَةً مِثْلَ ذَلِكَ، ثُمَّ يُرْسَلُ إلَيْهِ الْمَلَكُ فَيَنْفُخُ فِيهِ الرُّوحَ، وَيُؤْمَرُ بِأَرْبَعِ كَلِمَاتٍ: بِكَتْبِ رِزْقِهِ، وَأَجَلِهِ، وَعَمَلِهِ، وَشَقِيٍّ أَمْ سَعِيدٍ؛ فَوَاَللَّهِ الَّذِي لَا إلَهَ غَيْرُهُ إنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إلَّا ذِرَاعٌ فَيَسْبِقُ عَلَيْهِ الْكِتَابُ فَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ فَيَدْخُلُهَا. وَإِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إلَّا ذِرَاعٌ فَيَسْبِقُ عَلَيْهِ الْكِتَابُ فَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ فَيَدْخُلُهَا\".",
+      "translation": "On the authority of Abdullah ibn Masood, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, and he is the truthful, the believed, narrated to us, “Verily the creation of each one of you is brought together in his mother’s womb for forty days in the form of a nutfah (a drop), then he becomes an alaqah (clot of blood) for a like period, then a mudghah (morsel of flesh) for a like period, then there is sent to him the angel who blows his soul into him and who is commanded with four matters: to write down his rizq (sustenance), his life span, his actions, and whether he will be happy or unhappy (i.e., whether or not he will enter Paradise). By the One, other than Whom there is no deity, verily one of you performs the actions of the people of Paradise until there is but an arms length between him and it, and that which has been written overtakes him, and so he acts with the actions of the people of the Hellfire and thus enters it; and verily one of you performs the actions of the people of the Hellfire, until there is but an arms length between him and it, and that which has been written overtakes him and so he acts with the actions of the people of Paradise and thus he enters it.” [Bukhari & Muslim]",
+      "citation": "Source: sunnah.com/nawawi40/4",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-04/ar-e2988d0b3ef8956ce46ce8922596560be4fa34a2e11f99befc02055144805528.mp3",
+          "sha256": "e2988d0b3ef8956ce46ce8922596560be4fa34a2e11f99befc02055144805528",
+          "bytes": 1070855
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-04/en-36c03831f432f7818ce61b1e1aec8a739b99df54cf5a30b8464ee4ca2b92e5dc.mp3",
+          "sha256": "36c03831f432f7818ce61b1e1aec8a739b99df54cf5a30b8464ee4ca2b92e5dc",
+          "bytes": 1315779
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-04/en-nadine-81979f7745082ef40cfc44880ced928a4a2780160b2cd16fc35af07673ba559a.mp3",
+          "sha256": "81979f7745082ef40cfc44880ced928a4a2780160b2cd16fc35af07673ba559a",
+          "bytes": 438456
+        }
+      }
+    },
+    {
+      "id": "hadith-05",
+      "number": 5,
+      "title": "Following Established Guidance",
+      "arabic": "عَنْ أُمِّ الْمُؤْمِنِينَ أُمِّ عَبْدِ اللَّهِ عَائِشَةَ، رَضِيَ اللَّهُ عَنْهَا، قَالَتْ: قَالَ: رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، \"مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ، وَفِي رِوَايَةٍ لِمُسْلِمٍ: مَنْ عَمِلَ عَمَلًا لَيْسَ عَلَيْهِ أَمْرُنَا فَهُوَ رَدٌّ\".",
+      "translation": "On the authority of the mother of the faithful, Aisha, may Allah be pleased with her, who said: The Messenger of Allah, peace and blessings be upon him, said, “He who innovates something in this matter of ours (i.e., Islam) that is not of it will have it rejected (by Allah).” [Bukhari & Muslim] In another version in Muslim it reads: “He who does an act which we have not commanded, will have it rejected (by Allah).”",
+      "citation": "Source Citation: sunnah.com/nawawi40/5 (Hadith 5, Nawawi's Forty Hadith)",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-05/ar-e263c1ab46517266e266bc4b8e1e3218659853f8a23513ecc840c9dae2e614f2.mp3",
+          "sha256": "e263c1ab46517266e266bc4b8e1e3218659853f8a23513ecc840c9dae2e614f2",
+          "bytes": 385820
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-05/en-e40c57eab967b9f3a83e379a738570cf1540339b5da7617867fc4661285c95d4.mp3",
+          "sha256": "e40c57eab967b9f3a83e379a738570cf1540339b5da7617867fc4661285c95d4",
+          "bytes": 447678
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-05/en-nadine-b865d058ebbebd4d697eb0643ae1be1e3e516daba7c61d68537286f5a2eceb59.mp3",
+          "sha256": "b865d058ebbebd4d697eb0643ae1be1e3e516daba7c61d68537286f5a2eceb59",
+          "bytes": 145519
+        }
+      }
+    },
+    {
+      "id": "hadith-06",
+      "number": 6,
+      "title": "Clear Choices and Doubtful Matters",
+      "arabic": "عَنْ أَبِي عَبْدِ اللَّهِ النُّعْمَانِ بْنِ بَشِيرٍ، رَضِيَ اللَّهُ عَنْهُ، مَا، قَالَ: سَمِعْت رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ: \"إنَّ الْحَلَالَ بَيِّنٌ، وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا أُمُورٌ مُشْتَبِهَاتٌ لَا يَعْلَمُهُنَّ كَثِيرٌ مِنْ النَّاسِ، فَمَنْ اتَّقَى الشُّبُهَاتِ فَقَد اسْتَبْرَأَ لِدِينِهِ وَعِرْضِهِ، وَمَنْ وَقَعَ فِي الشُّبُهَاتِ وَقَعَ فِي الْحَرَامِ، كَالرَّاعِي يَرْعَى حَوْلَ الْحِمَى يُوشِكُ أَنْ يَرْتَعَ فِيهِ، أَلَا وَإِنَّ لِكُلِّ مَلِكٍ حِمًى، أَلَا وَإِنَّ حِمَى اللَّهِ مَحَارِمُهُ، أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ\".",
+      "translation": "On the authority of Abu `Abdullah al-Nu`man ibn Bashir, may Allah be pleased with him, who said: I heard the Messenger of Allah, peace and blessings be upon him, say: \"That which is lawful is clear and that which is unlawful is clear, and between the two of them are doubtful matters about which many people do not know. Thus he who avoids doubtful matters clears himself in regard to his religion and his honor, but he who falls into doubtful matters falls into that which is unlawful, like the shepherd who pastures around a sanctuary, almost pasturing therein. Truly every king has a sanctuary, and truly Allah's sanctuary is His prohibitions. Truly in the body there is a morsel of flesh which, if it be whole, all the body is whole, and which, if it be diseased, all of it is diseased. Truly it is the heart.\"",
+      "citation": "Source: Sahih al-Bukhari & Sahih Muslim · sunnah.com/nawawi40/6",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-06/ar-5bcab7cbcae4e06ae7c4c4b4d54eb474821fbb0f9377316d18c3cc5ef75b2ed6.mp3",
+          "sha256": "5bcab7cbcae4e06ae7c4c4b4d54eb474821fbb0f9377316d18c3cc5ef75b2ed6",
+          "bytes": 802107
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-06/en-e2510fb9dfdd7582444e23c0551b09fb24881fdfd0faad7c49021fc32ea7d825.mp3",
+          "sha256": "e2510fb9dfdd7582444e23c0551b09fb24881fdfd0faad7c49021fc32ea7d825",
+          "bytes": 870235
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-06/en-nadine-1dc50bcb2300d547e44c346bc1da195bdb62d1adac9d713505074c58263c6a65.mp3",
+          "sha256": "1dc50bcb2300d547e44c346bc1da195bdb62d1adac9d713505074c58263c6a65",
+          "bytes": 310090
+        }
+      }
+    },
+    {
+      "id": "hadith-07",
+      "number": 7,
+      "title": "Sincere Advice and Respectful Communication",
+      "arabic": "عَنْ أَبِي رُقَيَّةَ تَمِيمِ بْنِ أَوْسٍ الدَّارِيِّ، رَضِيَ اللَّهُ عَنْهُ، أَنَّ النَّبِيَّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"الدِّينُ النَّصِيحَةُ.\" قُلْنَا: لِمَنْ؟ قَالَ: \"لِلَّهِ، وَلِكِتَابِهِ، وَلِرَسُولِهِ، وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ.\"",
+      "translation": "‘On the authority of Tameem ibn Aus ad-Daree, may Allah be pleased with him, : The Prophet, peace and blessings be upon him, said, “The deen (religion) is naseehah (advice, sincerity).” We said, “To whom?” He, peace and blessings be upon him, said, “To Allah, His Book, His Messenger, and to the leaders of the Muslims and their common folk.” [Muslim]’",
+      "citation": "Nawawi's Forty Hadith · Hadith 7",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-07/ar-55f6001489a829475146c6eee3ba1d8b8c7c2bf7fc7a634c5ee050052f265796.mp3",
+          "sha256": "55f6001489a829475146c6eee3ba1d8b8c7c2bf7fc7a634c5ee050052f265796",
+          "bytes": 336083
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-07/en-01541aaf61a03ad2637cba9ff5d5ab7afc228ceb903f778ed8c63cd738eab999.mp3",
+          "sha256": "01541aaf61a03ad2637cba9ff5d5ab7afc228ceb903f778ed8c63cd738eab999",
+          "bytes": 409226
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-07/en-nadine-576592cc793ef47ba7d43fd8de1d711995417571d67980eddb8cb68808a6de55.mp3",
+          "sha256": "576592cc793ef47ba7d43fd8de1d711995417571d67980eddb8cb68808a6de55",
+          "bytes": 139249
+        }
+      }
+    },
+    {
+      "id": "hadith-08",
+      "number": 8,
+      "title": "Authority, Public Duties, and Accountability",
+      "arabic": "عَنْ ابْنِ عُمَرَ، رَضِيَ اللَّهُ عَنْهُمَا، أَنَّ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إلَهَ إلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَيُقِيمُوا الصَّلَاةَ، وَيُؤْتُوا الزَّكَاةَ؛ فَإِذَا فَعَلُوا ذَلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ إلَّا بِحَقِّ الْإِسْلَامِ، وَحِسَابُهُمْ عَلَى اللَّهِ تَعَالَى\".",
+      "translation": "On the authority of Abdullah ibn Umar, may Allah be pleased with them both, : The Messenger of Allah, peace and blessings be upon him, said, “I have been ordered to fight against the people until they testify that there is none worthy of worship except Allah and that Muhammad is the Messenger of Allah, and until they establish the salah and pay the zakat. And if they do that then they will have gained protection from me for their lives and property, unless [they commit acts that are punishable] in Islam, and their reckoning will be with Allah.” [Bukhari & Muslim]",
+      "citation": "Primary: sunnah.com/nawawi40/8 · Contextual: IslamWeb pending scholar review",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-08/ar-6dfe6ee9cb20c356a57f938edda6beefd3a0208bfa4d2d04ba5f9b79e2c6e0f1.mp3",
+          "sha256": "6dfe6ee9cb20c356a57f938edda6beefd3a0208bfa4d2d04ba5f9b79e2c6e0f1",
+          "bytes": 455619
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-08/en-d607fc6c797194113e6eeb9bde52054106139433323131e27187fafc1e82cdd8.mp3",
+          "sha256": "d607fc6c797194113e6eeb9bde52054106139433323131e27187fafc1e82cdd8",
+          "bytes": 561781
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-08/en-nadine-c19f051437b66e2cec2f60270d511f5af1dbecd7b8d4b8f3e20be1e4ccce94ba.mp3",
+          "sha256": "c19f051437b66e2cec2f60270d511f5af1dbecd7b8d4b8f3e20be1e4ccce94ba",
+          "bytes": 176239
+        }
+      }
+    },
+    {
+      "id": "hadith-09",
+      "number": 9,
+      "title": "Following Guidance Within Our Ability",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ عَبْدِ الرَّحْمَنِ بْنِ صَخْرٍ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: سَمِعْت رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ: \"مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ، وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ، فَإِنَّمَا أَهْلَكَ الَّذِينَ مِنْ قَبْلِكُمْ كَثْرَةُ مَسَائِلِهِمْ وَاخْتِلَافُهُمْ عَلَى أَنْبِيَائِهِمْ\".",
+      "translation": "\"On the authority of Abu Hurayrah, may Allah be pleased with him, : I heard the Messenger of Allah, peace and blessings be upon him, say, “What I have forbidden for you, avoid. What I have ordered you [to do], do as much of it as you can. For verily, it was only the excessive questioning and their disagreeing with their Prophets that destroyed [the nations] who were before you.” [Bukhari & Muslim]\"",
+      "citation": "Source: sunnah.com/nawawi40/9",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-09/ar-c700a69a71227119da899b28ae4d5adb7190acafc607a900c8d70434b5ffe061.mp3",
+          "sha256": "c700a69a71227119da899b28ae4d5adb7190acafc607a900c8d70434b5ffe061",
+          "bytes": 402120
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-09/en-b4fe37971489b440086ef3653a64f9b8da92c5a09aecc10b2847c6afd0d29588.mp3",
+          "sha256": "b4fe37971489b440086ef3653a64f9b8da92c5a09aecc10b2847c6afd0d29588",
+          "bytes": 405464
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-09/en-nadine-ebba7a737df4722602efcd4d2f5f4347c33346f24ad819fb83eb0f3b25c71e29.mp3",
+          "sha256": "ebba7a737df4722602efcd4d2f5f4347c33346f24ad819fb83eb0f3b25c71e29",
+          "bytes": 128278
+        }
+      }
+    },
+    {
+      "id": "hadith-10",
+      "number": 10,
+      "title": "Choosing What Is Lawful and Good",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، \"إنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إلَّا طَيِّبًا، وَإِنَّ اللَّهَ أَمَرَ الْمُؤْمِنِينَ بِمَا أَمَرَ بِهِ الْمُرْسَلِينَ فَقَالَ تَعَالَى: يَا أَيُّهَا الرُّسُلُ كُلُوا مِنْ الطَّيِّبَاتِ وَاعْمَلُوا صَالِحًا، وَقَالَ تَعَالَى: يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ ثُمَّ ذَكَرَ الرَّجُلَ يُطِيلُ السَّفَرَ أَشْعَثَ أَغْبَرَ يَمُدُّ يَدَيْهِ إلَى السَّمَاءِ: يَا رَبِّ! يَا رَبِّ! وَمَطْعَمُهُ حَرَامٌ، وَمَشْرَبُهُ حَرَامٌ، وَمَلْبَسُهُ حَرَامٌ، وَغُذِّيَ بِالْحَرَامِ، فَأَنَّى يُسْتَجَابُ لَهُ؟\".",
+      "translation": "On the authority of Abu Hurayrah, may Allah be pleased with him, : The Messenger of Allah, peace and blessings be upon him, said, \"Allah the Almighty is Pure and accepts only that which is pure. And verily Allah has commanded the Believers to do that which He has commanded the Messengers. So the Almighty has said: 'O (you) Messengers! Eat of the Tayyibat [all kinds of Halal (lawful) foods] and perform righteous deeds.' [23:51] and the Almighty has said: 'O you who believe! Eat of the lawful things that We have provided you with' [2:172] Then he, peace and blessings be upon him, mentioned [the case of] a man who, having journeyed far, is disheveled and dusty, who spreads out his hands to the sky saying, \"O Lord! O Lord!\" while his food is unlawful, his drink is unlawful, his clothing is unlawful, and he has been nourished unlawfully, so how can his supplication be answered?\"",
+      "citation": "Nawawi's Forty Hadith · Hadith 10",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-10/ar-f5bab459b369048b4e98e58b3d24df3bf6a211b6c84aef13e7b09c867370b8b0.mp3",
+          "sha256": "f5bab459b369048b4e98e58b3d24df3bf6a211b6c84aef13e7b09c867370b8b0",
+          "bytes": 758222
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-10/en-21136aec0324dcfe25240473618deafbdbcf7d9b2f6afbfe3f153fc67056bceb.mp3",
+          "sha256": "21136aec0324dcfe25240473618deafbdbcf7d9b2f6afbfe3f153fc67056bceb",
+          "bytes": 1009833
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-10/en-nadine-46fe46f7d9f1e87eada536b6e55adce0070da4d743fda8c05be82324b9362fe8.mp3",
+          "sha256": "46fe46f7d9f1e87eada536b6e55adce0070da4d743fda8c05be82324b9362fe8",
+          "bytes": 323883
+        }
+      }
+    },
+    {
+      "id": "hadith-11",
+      "number": 11,
+      "title": "Moving From Doubt to Clarity",
+      "arabic": "\"دَعْ مَا يُرِيبُك إلَى مَا لَا يُرِيبُك\"",
+      "translation": "Leave that which makes you doubt for that which does not make you doubt.",
+      "citation": "Source: sunnah.com/nawawi40/11",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-11/ar-7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31.mp3",
+          "sha256": "7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31",
+          "bytes": 45601
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-11/en-700d50ffe57d2ceb062ef86c860ab9b42ae817a1092f0524d2a42c1925768fc4.mp3",
+          "sha256": "700d50ffe57d2ceb062ef86c860ab9b42ae817a1092f0524d2a42c1925768fc4",
+          "bytes": 71515
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-11/en-nadine-fc13dc3ec8dcbff7ec3aa8a8b567df2107ee8fc0b2b5e8b5e3b252e6721e0200.mp3",
+          "sha256": "fc13dc3ec8dcbff7ec3aa8a8b567df2107ee8fc0b2b5e8b5e3b252e6721e0200",
+          "bytes": 26087
+        }
+      }
+    },
+    {
+      "id": "hadith-12",
+      "number": 12,
+      "title": "Focusing on What Concerns Us",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، \"مِنْ حُسْنِ إسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ\".",
+      "translation": "On the authority of Abu Hurayrah (may Allah be pleased with him) who said: The Messenger of Allah (peace and blessings of Allah be upon him) said, “Part of the perfection of one’s Islam is his leaving that which does not concern him.”",
+      "citation": "Source: sunnah.com/nawawi40/12",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-12/ar-4faa4f47abe1787fb8ff7c80d3bf077f9f3970ca0b1367d8d4707fa8407b68ca.mp3",
+          "sha256": "4faa4f47abe1787fb8ff7c80d3bf077f9f3970ca0b1367d8d4707fa8407b68ca",
+          "bytes": 194395
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-12/en-057d7240f655f632cf2969d0bbcf2df1dfabf31fa36ee0351199080a5d381729.mp3",
+          "sha256": "057d7240f655f632cf2969d0bbcf2df1dfabf31fa36ee0351199080a5d381729",
+          "bytes": 241624
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-12/en-nadine-ba593b4bd2f0906b3a46f4a126bc908c03297911189e7e23c35870139981a0e6.mp3",
+          "sha256": "ba593b4bd2f0906b3a46f4a126bc908c03297911189e7e23c35870139981a0e6",
+          "bytes": 97401
+        }
+      }
+    },
+    {
+      "id": "hadith-13",
+      "number": 13,
+      "title": "Wanting Good for Others",
+      "arabic": "عَنْ أَبِي حَمْزَةَ أَنَسِ بْنِ مَالِكٍ، رَضِيَ اللَّهُ عَنْهُ، خَادِمِ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، عَنْ النَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ\".",
+      "translation": "None of you [truly] believes until he loves for his brother that which he loves for himself.",
+      "citation": "Source: sunnah.com/nawawi40/13",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-13/ar-12537c6839c2299b0dad2fe87eff61f31d29d9fb329c3fae0c96eac12b9db341.mp3",
+          "sha256": "12537c6839c2299b0dad2fe87eff61f31d29d9fb329c3fae0c96eac12b9db341",
+          "bytes": 291779
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-13/en-538047f8be90561999c83671c0e331dd252de91d73d51a0fb43f3376c7c38dd9.mp3",
+          "sha256": "538047f8be90561999c83671c0e331dd252de91d73d51a0fb43f3376c7c38dd9",
+          "bytes": 106205
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-13/en-nadine-425e9ad7773de72e12648918856d0c236027eb3c893272c2a018ddb8ae1cfea8.mp3",
+          "sha256": "425e9ad7773de72e12648918856d0c236027eb3c893272c2a018ddb8ae1cfea8",
+          "bytes": 30319
+        }
+      }
+    },
+    {
+      "id": "hadith-14",
+      "number": 14,
+      "title": "The Sanctity of Life and Due Process",
+      "arabic": "عَنْ ابْنِ مَسْعُودٍ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، \"لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ [يشهد أن لا إله إلا الله، وأني رسول الله] إلَّا بِإِحْدَى ثَلَاثٍ: الثَّيِّبُ الزَّانِي، وَالنَّفْسُ بِالنَّفْسِ، وَالتَّارِكُ لِدِينِهِ الْمُفَارِقُ لِلْجَمَاعَةِ\".",
+      "translation": "“On the authority of Ibn Masood (may Allah be pleased with him) who said: The Messenger of Allah (peace and blessings of Allah be upon him) said, “It is not permissible to spill the blood of a Muslim except in three [instances]: the married person who commits adultery, a life for a life, and the one who forsakes his religion and separates from the community.” [Al-Bukhari and Muslim]”",
+      "citation": "Source Reference: sunnah.com/nawawi40/14",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-14/ar-8d662b799bc95c2461932356dbe36ed0cbd472ccefbe294c5c7ccd17830098d3.mp3",
+          "sha256": "8d662b799bc95c2461932356dbe36ed0cbd472ccefbe294c5c7ccd17830098d3",
+          "bytes": 368266
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-14/en-e54cd2d4a83c4ec3314f99de98e06a3ab95e6314bb0540d92436f0dbe77923bd.mp3",
+          "sha256": "e54cd2d4a83c4ec3314f99de98e06a3ab95e6314bb0540d92436f0dbe77923bd",
+          "bytes": 401702
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-14/en-nadine-395db7939df90db7e8608b0dd780e9537acd0f74d7627755ed94b2c5c28fc0d3.mp3",
+          "sha256": "395db7939df90db7e8608b0dd780e9537acd0f74d7627755ed94b2c5c28fc0d3",
+          "bytes": 119031
+        }
+      }
+    },
+    {
+      "id": "hadith-15",
+      "number": 15,
+      "title": "Speaking Well and Welcoming Others",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"مَنْ كَانَ يُؤْمِنُ بِاَللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاَللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاَللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ\".",
+      "translation": "“On the authority of Abu Hurayrah (may Allah be pleased with him) that the Messenger of Allah (peace and blessings of Allah be upon him) said: Let him who believes in Allah and the Last Day speak good, or keep silent; and let him who believes in Allah and the Last Day be generous to his neighbour; and let him who believes in Allah and the Last Day be generous to his guest.”",
+      "citation": "Source Reference: sunnah.com/nawawi40/15 [Al-Bukhari and Muslim]",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-15/ar-569923db59cd619e6e4e6eb7fca1a90d71f86d4c44a35494ec882fad4144a57c.mp3",
+          "sha256": "569923db59cd619e6e4e6eb7fca1a90d71f86d4c44a35494ec882fad4144a57c",
+          "bytes": 409644
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-15/en-758ad2cb615347dd6d19d9681d3181b10135e9cd99c2429ed1fe607c83225915.mp3",
+          "sha256": "758ad2cb615347dd6d19d9681d3181b10135e9cd99c2429ed1fe607c83225915",
+          "bytes": 382476
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-15/en-nadine-b634010f4c9be4bf956c0ac16bb72d322450ca668ff2b4baa630fdcdb006826c.mp3",
+          "sha256": "b634010f4c9be4bf956c0ac16bb72d322450ca668ff2b4baa630fdcdb006826c",
+          "bytes": 130472
+        }
+      }
+    },
+    {
+      "id": "hadith-16",
+      "number": 16,
+      "title": "Responding to Anger Wisely",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَجُلًا قَالَ لِلنَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، أَوْصِنِي. قَالَ: لَا تَغْضَبْ، فَرَدَّدَ مِرَارًا، قَالَ: لَا تَغْضَبْ.",
+      "translation": "“On the authority of Abu Hurayrah (may Allah be pleased with him) that a man said to the Prophet (peace and blessings of Allah be upon him), “Counsel me,” so he said, “Do not become angry.” The man repeated his request several times, and each time he said, “Do not become angry.” [Al-Bukhari]”",
+      "citation": "Source Reference: sunnah.com/nawawi40/16",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-16/ar-a895dbea525376b4930986ea97637f53c7c58ac384bab50ac8a4b0b29ddfb568.mp3",
+          "sha256": "a895dbea525376b4930986ea97637f53c7c58ac384bab50ac8a4b0b29ddfb568",
+          "bytes": 229921
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-16/en-76eaf27fa016af64e455bad41411929aaa44cf9891216b1345531319167adcd5.mp3",
+          "sha256": "76eaf27fa016af64e455bad41411929aaa44cf9891216b1345531319167adcd5",
+          "bytes": 328559
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-16/en-nadine-52e4249e3c1bf905bef772f642fc431ff1eca8f220f08f0beaaaf7dfa5c396fc.mp3",
+          "sha256": "52e4249e3c1bf905bef772f642fc431ff1eca8f220f08f0beaaaf7dfa5c396fc",
+          "bytes": 105551
+        }
+      }
+    },
+    {
+      "id": "hadith-17",
+      "number": 17,
+      "title": "Excellence With Mercy",
+      "arabic": "عَنْ أَبِي يَعْلَى شَدَّادِ بْنِ أَوْسٍ، رَضِيَ اللَّهُ عَنْهُ، عَنْ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"إنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ، فَإِذَا قَتَلْتُمْ فَأَحْسِنُوا الْقِتْلَةَ، وَإِذَا ذَبَحْتُمْ فَأَحْسِنُوا الذِّبْحَةَ، وَلْيُحِدَّ أَحَدُكُمْ شَفْرَتَهُ، وَلْيُرِحْ ذَبِيحَتَهُ\".",
+      "translation": "“Shaddad ibn Aws reported: Verily Allah has prescribed ihsan (proficiency, perfection) in all things. So if you kill then kill well; and if you slaughter, then slaughter well. Let each one of you sharpen his blade and let him spare suffering to the animal he slaughters.”",
+      "citation": "Source: Al-Nawawi Forty, sunnah.com/nawawi40/17 [Muslim]",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-17/ar-ce0d59f69c73fa314c504c24095d1259fad3cff8802e4e7e5b79746d93e77c73.mp3",
+          "sha256": "ce0d59f69c73fa314c504c24095d1259fad3cff8802e4e7e5b79746d93e77c73",
+          "bytes": 412151
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-17/en-eb404c049f00d349e6302626876c379f067ab343ccda3557891c60aa05dc526a.mp3",
+          "sha256": "eb404c049f00d349e6302626876c379f067ab343ccda3557891c60aa05dc526a",
+          "bytes": 316021
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-17/en-nadine-6049be1ec8a4680f724b2f8497f06995dca4d235071792e02f324c4cfd520e1c.mp3",
+          "sha256": "6049be1ec8a4680f724b2f8497f06995dca4d235071792e02f324c4cfd520e1c",
+          "bytes": 106022
+        }
+      }
+    },
+    {
+      "id": "hadith-18",
+      "number": 18,
+      "title": "Repairing a Mistake With Good",
+      "arabic": "عَنْ أَبِي ذَرٍّ جُنْدَبِ بْنِ جُنَادَةَ، وَأَبِي عَبْدِ الرَّحْمَنِ مُعَاذِ بْنِ جَبَلٍ، رَضِيَ اللَّهُ عَنْهُ، مَا، عَنْ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"اتَّقِ اللَّهَ حَيْثُمَا كُنْت، وَأَتْبِعْ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقْ النَّاسَ بِخُلُقٍ حَسَنٍ\".",
+      "translation": "On the authority of Abu Dharr Jundub ibn Junadah and Abu Abdur-Rahman Muadh bin Jabal, may Allah be pleased with him, from the Messenger of Allah, peace and blessings be upon him, who said: \"Have taqwa (fear) of Allah wherever you may be, and follow up a bad deed with a good deed which will wipe it out, and behave well towards the people.\"",
+      "citation": "Source: Al-Tirmidhi (Hadith 18, Nawawi's 40) · sunnah.com/nawawi40/18",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-18/ar-96bdafaaf0d935fc63d9d639009ca282252492516f3161f8e2464392c3096395.mp3",
+          "sha256": "96bdafaaf0d935fc63d9d639009ca282252492516f3161f8e2464392c3096395",
+          "bytes": 331067
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-18/en-ffe65bec83e6289e20ce64f24c0725a552ba829c4ad4362dce525c823933e9e3.mp3",
+          "sha256": "ffe65bec83e6289e20ce64f24c0725a552ba829c4ad4362dce525c823933e9e3",
+          "bytes": 353219
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-18/en-nadine-7d4d3d870d06968c07347c1348c5a0abdda5e097925350131d2890b7a07c65e4.mp3",
+          "sha256": "7d4d3d870d06968c07347c1348c5a0abdda5e097925350131d2890b7a07c65e4",
+          "bytes": 122009
+        }
+      }
+    },
+    {
+      "id": "hadith-19",
+      "number": 19,
+      "title": "Trust, Help, and Divine Decree",
+      "arabic": "عَنْ أَبِي الْعَبَّاسِ عَبْدِ اللَّهِ بْنِ عَبَّاسٍ، رَضِيَ اللَّهُ عَنْهُمَا، قَالَ: كُنْت خَلْفَ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَوْمًا، فَقَالَ: \"يَا غُلَامُ! إنِّي أُعَلِّمُك كَلِمَاتٍ: احْفَظْ اللَّهَ يَحْفَظْك، احْفَظْ اللَّهَ تَجِدْهُ تُجَاهَك، إذَا سَأَلْت فَاسْأَلْ اللَّهَ، وَإِذَا اسْتَعَنْت فَاسْتَعِنْ بِاللَّهِ، وَاعْلَمْ أَنَّ الْأُمَّةَ لَوْ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوك بِشَيْءٍ لَمْ يَنْفَعُوك إلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّه لَك، وَلَوْ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوك بِشَيْءٍ لَمْ يَضُرُّوك إلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّه عَلَيْك؛ رُفِعَتْ الْأَقْلَامُ، وَجَفَّتْ الصُّحُفُ\".",
+      "translation": "On the authority of Abu al-Abbas Abdullah bin Abbas, may Allah be pleased with them both, who said: One day I was behind the Messenger of Allah, peace and blessings be upon him, and he said: \"O young man, I shall teach you some words: Be mindful of Allah and Allah will protect you. Be mindful of Allah and you will find Him in front of you. If you ask, ask of Allah; if you seek help, seek help of Allah. Know that if the nation were to gather together to benefit you with anything, they would not benefit you except with what Allah had already prescribed for you, and if they were to gather together to harm you with anything, they would not harm you except with what Allah had already prescribed against you. The pens have been lifted and the pages have dried.\"",
+      "citation": "Source: Jami` at-Tirmidhi (Hadith 19, sunnah.com/nawawi40/19)",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-19/ar-1b5c093bdadf22153ef2e83163ce83ab726366906e10815a68d3eaa4fc1ee5d4.mp3",
+          "sha256": "1b5c093bdadf22153ef2e83163ce83ab726366906e10815a68d3eaa4fc1ee5d4",
+          "bytes": 712246
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-19/en-29eb6731415a76ac6ceaf249bfd245908b5c3a78e55a72958b8ee4da1faa06eb.mp3",
+          "sha256": "29eb6731415a76ac6ceaf249bfd245908b5c3a78e55a72958b8ee4da1faa06eb",
+          "bytes": 795838
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-19/en-nadine-535b41267a3618fa9c7096d8725d6bfab89da46e1c2069304ccd841025164bf2.mp3",
+          "sha256": "535b41267a3618fa9c7096d8725d6bfab89da46e1c2069304ccd841025164bf2",
+          "bytes": 269809
+        }
+      }
+    },
+    {
+      "id": "hadith-20",
+      "number": 20,
+      "title": "Modesty as Moral Awareness",
+      "arabic": "عَنْ أَبِي مَسْعُودٍ عُقْبَةَ بْنِ عَمْرٍو الْأَنْصَارِيِّ الْبَدْرِيِّ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، \"إنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلَامِ النُّبُوَّةِ الْأُولَى: إذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْت\"",
+      "translation": "On the authority of Abu Masood Uqbah bin ’Amr al-Ansaree al-Badree, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: \"Verily, from what was learnt by the people from the speech of the earliest prophecy is: If you feel no shame, then do as you wish.\" [Al-Bukhari]",
+      "citation": "Source: Sahih al-Bukhari · Hadith 20, Nawawi's Forty Hadith · sunnah.com/nawawi40/20",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-20/ar-564270241a60a41794af86f5d6320591fc26f5e439449343a4787e12b1194ea4.mp3",
+          "sha256": "564270241a60a41794af86f5d6320591fc26f5e439449343a4787e12b1194ea4",
+          "bytes": 287182
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-20/en-82dd25ae63b72c2c7c3a323deeba7727abc97e1d5e8c8438da732397627472fe.mp3",
+          "sha256": "82dd25ae63b72c2c7c3a323deeba7727abc97e1d5e8c8438da732397627472fe",
+          "bytes": 346532
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-20/en-nadine-c11d0a7153da6759b15a7ce93009e71549c598b605179c020579f3cd477116b2.mp3",
+          "sha256": "c11d0a7153da6759b15a7ce93009e71549c598b605179c020579f3cd477116b2",
+          "bytes": 115582
+        }
+      }
+    },
+    {
+      "id": "hadith-21",
+      "number": 21,
+      "title": "Believe and Remain Steadfast",
+      "arabic": "عَنْ أَبِي عَمْرٍو وَقِيلَ: أَبِي عَمْرَةَ سُفْيَانَ بْنِ عَبْدِ اللَّهِ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: \"قُلْت: يَا رَسُولَ اللَّهِ! قُلْ لِي فِي الْإِسْلَامِ قَوْلًا لَا أَسْأَلُ عَنْهُ أَحَدًا غَيْرَك؛ قَالَ: قُلْ: آمَنْت بِاَللَّهِ ثُمَّ اسْتَقِمْ\".",
+      "translation": "On the authority of Abu Amr — and he is also called Abu Amrah — Sufyan bin Abdullah ath-Thaqafee… I said, “O Messenger of Allah, tell me something about al-Islam which I can ask of no one but you.” He said, “Say I believe in Allah — and then be steadfast .” [Muslim]",
+      "citation": "Source: sunnah.com/nawawi40/21",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-21/ar-87130ce3266e8fb22f0410f025369c1607b4d98aed7f20425d45ef8aa73fff05.mp3",
+          "sha256": "87130ce3266e8fb22f0410f025369c1607b4d98aed7f20425d45ef8aa73fff05",
+          "bytes": 299720
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-21/en-29be9a23d862a5a6246fe0d56d7c858fe442b2de66c220aeb8bd6aa18f583494.mp3",
+          "sha256": "29be9a23d862a5a6246fe0d56d7c858fe442b2de66c220aeb8bd6aa18f583494",
+          "bytes": 331485
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-21/en-nadine-4ee5884ba984c2da4e746d269e6f4c7635334c752b285849244721c50726f31f.mp3",
+          "sha256": "4ee5884ba984c2da4e746d269e6f4c7635334c752b285849244721c50726f31f",
+          "bytes": 102103
+        }
+      }
+    },
+    {
+      "id": "hadith-22",
+      "number": 22,
+      "title": "Obligatory Practice and Paradise",
+      "arabic": "عَنْ أَبِي عَبْدِ اللَّهِ جَابِرِ بْنِ عَبْدِ اللَّهِ الْأَنْصَارِيِّ، رَضِيَ اللَّهُ عَنْهُ، مَا: \"أَنَّ رَجُلًا سَأَلَ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَقَالَ: أَرَأَيْت إذَا صَلَّيْت الْمَكْتُوبَاتِ، وَصُمْت رَمَضَانَ، وَأَحْلَلْت الْحَلَالَ، وَحَرَّمْت الْحَرَامَ، وَلَمْ أَزِدْ عَلَى ذَلِكَ شَيْئًا؛ أَأَدْخُلُ الْجَنَّةَ؟ قَالَ: نَعَمْ\".",
+      "translation": "On the authority of Abu Abdullah Jabir bin Abdullah al-Ansaree, may Allah be pleased with him, that a man questioned the Messenger of Allah, peace and blessings be upon him, saying: \"Do you think that if I perform the obligatory prayers, fast in Ramadhan, treat as lawful that which is halal, and treat as forbidden that which is haram, and do not increase upon that in voluntary good deeds, then I shall enter Paradise?\" He replied, \"Yes.\"",
+      "citation": "Source: Sahih Muslim · Hadith 22, Nawawi's Forty Hadith · sunnah.com/nawawi40/22",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-22/ar-027e35419879cca38e6c6950e0f7e5aa7d1bfe0177c7c70d2c3c622b0f59ea9d.mp3",
+          "sha256": "027e35419879cca38e6c6950e0f7e5aa7d1bfe0177c7c70d2c3c622b0f59ea9d",
+          "bytes": 423854
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-22/en-3c4765cf92b5eccc62769deb658de563f7e0b35c993b0976c1b6887d55e31c20.mp3",
+          "sha256": "3c4765cf92b5eccc62769deb658de563f7e0b35c993b0976c1b6887d55e31c20",
+          "bytes": 451439
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-22/en-nadine-cef83fd7f406b1a7ba688c67a906db2d1cf431bc7d54675f97b258f8c53d15fa.mp3",
+          "sha256": "cef83fd7f406b1a7ba688c67a906db2d1cf431bc7d54675f97b258f8c53d15fa",
+          "bytes": 162446
+        }
+      }
+    },
+    {
+      "id": "hadith-23",
+      "number": 23,
+      "title": "Purity, Patience, and Daily Choice",
+      "arabic": "عَنْ أَبِي مَالِكٍ الْحَارِثِ بْنِ عَاصِمٍ الْأَشْعَرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: \"الطَّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ، وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلأَنِ -أَوْ تَمْلأُ- مَا بَيْنَ السَّمَوَاتِ وَالْأَرْضِ، وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَك أَوْ عَلَيْك، كُلُّ النَّاسِ يَغْدُو، فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا\". (رواه مسلم)",
+      "translation": "“Purity is half of iman (faith). ‘Al-hamdu lillah’ (all praise and gratitude belong to Allah) fills the scales, and ‘subhan Allah’ (free from imperfection is Allah) and ‘Al-hamdu lillah’ fill that which is between heaven and earth. Prayer is a light, charity is a proof, patience is illumination, and the Qur’an is a proof either for you or against you. Every person starts his day as a vendor of his soul, either freeing it or bringing about its ruin.”",
+      "citation": "Source Reference: sunnah.com/nawawi40/23",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-23/ar-277f0517509b5d00a843a5d095ab30e7f814241ea010b780a4beab6d78a36ee7.mp3",
+          "sha256": "277f0517509b5d00a843a5d095ab30e7f814241ea010b780a4beab6d78a36ee7",
+          "bytes": 596053
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-23/en-c38477397d32f0e0c7f0be4467a44900054889d1060769ad818e78c83282e6ee.mp3",
+          "sha256": "c38477397d32f0e0c7f0be4467a44900054889d1060769ad818e78c83282e6ee",
+          "bytes": 543808
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-23/en-nadine-15ff2575991ae93466bde4bb71cb2c5c1e1f9716f8e2861380210d3a15f38dfe.mp3",
+          "sha256": "15ff2575991ae93466bde4bb71cb2c5c1e1f9716f8e2861380210d3a15f38dfe",
+          "bytes": 170596
+        }
+      }
+    },
+    {
+      "id": "hadith-24",
+      "number": 24,
+      "title": "Do Not Oppress One Another",
+      "arabic": "عَنْ أَبِي ذَرٍّ الْغِفَارِيِّ، رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فِيمَا يَرْوِيهِ عَنْ رَبِّهِ تَبَارَكَ وَتَعَالَى أَنَّهُ قَالَ: «يَا عِبَادِي، إِنِّي حَرَّمْتُ الظُّلْمَ عَلَى نَفْسِي، وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا، فَلَا تَظَالَمُوا. يَا عِبَادِي، كُلُّكُمْ ضَالٌّ إِلَّا مَنْ هَدَيْتُهُ، فَاسْتَهْدُونِي أَهْدِكُمْ. يَا عِبَادِي، كُلُّكُمْ جَائِعٌ إِلَّا مَنْ أَطْعَمْتُهُ، فَاسْتَطْعِمُونِي أُطْعِمْكُمْ. يَا عِبَادِي، كُلُّكُمْ عَارٍ إِلَّا مَنْ كَسَوْتُهُ، فَاسْتَكْسُونِي أَكْسُكُمْ. يَا عِبَادِي، إِنَّكُمْ تُخْطِئُونَ بِاللَّيْلِ وَالنَّهَارِ، وَأَنَا أَغْفِرُ الذُّنُوبَ جَمِيعًا، فَاسْتَغْفِرُونِي أَغْفِرْ لَكُمْ. يَا عِبَادِي، إِنَّكُمْ لَنْ تَبْلُغُوا ضَرِّي فَتَضُرُّونِي، وَلَنْ تَبْلُغُوا نَفْعِي فَتَنْفَعُونِي. يَا عِبَادِي، لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ كَانُوا عَلَى أَتْقَى قَلْبِ رَجُلٍ وَاحِدٍ مِنْكُمْ، مَا زَادَ ذَلِكَ فِي مُلْكِي شَيْئًا. يَا عِبَادِي، لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ كَانُوا عَلَى أَفْجَرِ قَلْبِ رَجُلٍ وَاحِدٍ مِنْكُمْ، مَا نَقَصَ ذَلِكَ مِنْ مُلْكِي شَيْئًا. يَا عِبَادِي، لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ قَامُوا فِي صَعِيدٍ وَاحِدٍ، فَسَأَلُونِي، فَأَعْطَيْتُ كُلَّ وَاحِدٍ مَسْأَلَتَهُ، مَا نَقَصَ ذَلِكَ مِمَّا عِنْدِي إِلَّا كَمَا يَنْقُصُ الْمِخْيَطُ إِذَا أُدْخِلَ الْبَحْرَ. يَا عِبَادِي، إِنَّمَا هِيَ أَعْمَالُكُمْ أُحْصِيهَا لَكُمْ، ثُمَّ أُوَفِّيكُمْ إِيَّاهَا، فَمَنْ وَجَدَ خَيْرًا فَلْيَحْمَدِ اللَّهَ، وَمَنْ وَجَدَ غَيْرَ ذَلِكَ فَلَا يَلُومَنَّ إِلَّا نَفْسَهُ». رَوَاهُ مُسْلِمٌ.",
+      "translation": "Abu Dharr reported that the Prophet related these words from his Lord: “My servants, I have prohibited oppression for Myself and have prohibited it among you; therefore, do not oppress each other. My servants, you are all without guidance except those I guide. Ask Me for guidance, and I will guide you. My servants, you are all hungry except those I feed. Ask Me for food, and I will feed you. My servants, you are all without clothing except those I clothe. Ask Me for clothing, and I will clothe you. My servants, you sin during the night and day, and I forgive every sin. Ask Me for forgiveness, and I will forgive you. My servants, you cannot reach Me with harm or benefit. My servants, if all of you, from the first to the last, humans and jinn, had the most devout heart, that would add nothing to My dominion. If all of you had the most wicked heart, that would take nothing from My dominion. My servants, if all of you stood together and asked Me, and I gave each person what they requested, My possessions would diminish only as the sea diminishes when a needle enters it. My servants, I count your deeds and give you their recompense. Whoever finds good should praise Allah; whoever finds otherwise should blame only themselves.”",
+      "citation": "Nawawi's Forty Hadith · Hadith 24",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-24/ar-90cc109334c498b96f95acdc57c5b4b3a4141a0ffd8d76cda64663de2fa43336.mp3",
+          "sha256": "90cc109334c498b96f95acdc57c5b4b3a4141a0ffd8d76cda64663de2fa43336",
+          "bytes": 1804373
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-24/en-e95818577f62a30f7bbd444ef3e275092e30a91bd99dd980114ba67fc4b8c61a.mp3",
+          "sha256": "e95818577f62a30f7bbd444ef3e275092e30a91bd99dd980114ba67fc4b8c61a",
+          "bytes": 1382235
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-24/en-nadine-dda7139fc31a0eb152ed2e66419415e6d19f5727de4f268554d969acb642c5ec.mp3",
+          "sha256": "dda7139fc31a0eb152ed2e66419415e6d19f5727de4f268554d969acb642c5ec",
+          "bytes": 471527
+        }
+      }
+    },
+    {
+      "id": "hadith-25",
+      "number": 25,
+      "title": "Many Forms of Charity",
+      "arabic": "عَنْ أَبِي ذَرٍّ، رَضِيَ اللَّهُ عَنْهُ، أَنَّ نَاسًا مِنْ أَصْحَابِ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالُوا لِلنَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، : يَا رَسُولَ اللَّهِ، ذَهَبَ أَهْلُ الدُّثُورِ بِالْأُجُورِ؛ يُصَلُّونَ كَمَا نُصَلِّي، وَيَصُومُونَ كَمَا نَصُومُ، وَيَتَصَدَّقُونَ بِفُضُولِ أَمْوَالِهِمْ. قَالَ: «أَوَلَيْسَ قَدْ جَعَلَ اللَّهُ لَكُمْ مَا تَصَّدَّقُونَ؟ إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً، وَكُلِّ تَحْمِيدَةٍ صَدَقَةً، وَكُلِّ تَهْلِيلَةٍ صَدَقَةً، وَأَمْرٌ بِالْمَعْرُوفِ صَدَقَةٌ، وَنَهْيٌ عَنْ مُنْكَرٍ صَدَقَةٌ، وَفِي بُضْعِ أَحَدِكُمْ صَدَقَةٌ». قَالُوا: يَا رَسُولَ اللَّهِ، أَيَأْتِي أَحَدُنَا شَهْوَتَهُ وَيَكُونُ لَهُ فِيهَا أَجْرٌ؟ قَالَ: «أَرَأَيْتُمْ لَوْ وَضَعَهَا فِي حَرَامٍ، أَكَانَ عَلَيْهِ فِيهَا وِزْرٌ؟ فَكَذَلِكَ إِذَا وَضَعَهَا فِي الْحَلَالِ كَانَ لَهُ أَجْرٌ». رَوَاهُ مُسْلِمٌ.",
+      "translation": "Abu Dharr reported that some companions said to the Messenger of Allah: “Those with wealth have taken the rewards. They pray and fast as we do, and they also give charity from their extra wealth.” He replied: “Has Allah not given you things with which to give charity? Each glorification of Allah is charity, each declaration of His greatness is charity, each expression of praise is charity, and each declaration of His oneness is charity. Encouraging good is charity, discouraging wrongdoing is charity, and sexual intimacy within marriage is charity.” They asked whether fulfilling their desire could earn a reward. He asked: “If someone fulfilled it unlawfully, would they not be committing a sin? Likewise, fulfilling it lawfully earns a reward.”",
+      "citation": "Nawawi's Forty Hadith · Hadith 25",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-25/ar-74e85723f4b42eee68bd95b9eb784bc802f0c5b70488b5f1c7e1c43c59f567bf.mp3",
+          "sha256": "74e85723f4b42eee68bd95b9eb784bc802f0c5b70488b5f1c7e1c43c59f567bf",
+          "bytes": 1080886
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-25/en-0b682006a2a7c84630dab2b9ad6c54f2d9a8127e01ad8de7c0397e1d7ea3279a.mp3",
+          "sha256": "0b682006a2a7c84630dab2b9ad6c54f2d9a8127e01ad8de7c0397e1d7ea3279a",
+          "bytes": 793330
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-25/en-nadine-e023f019aebbf27a404ea4158d20b99bc4f300a41db7808b1ecb790a7387c70f.mp3",
+          "sha256": "e023f019aebbf27a404ea4158d20b99bc4f300a41db7808b1ecb790a7387c70f",
+          "bytes": 281878
+        }
+      }
+    },
+    {
+      "id": "hadith-26",
+      "number": 26,
+      "title": "Everyday Acts of Charity",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، : «كُلُّ سُلَامَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ، كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ: تَعْدِلُ بَيْنَ اثْنَيْنِ صَدَقَةٌ، وَتُعِينُ الرَّجُلَ فِي دَابَّتِهِ فَتَحْمِلُهُ عَلَيْهَا أَوْ تَرْفَعُ لَهُ عَلَيْهَا مَتَاعَهُ صَدَقَةٌ، وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ، وَبِكُلِّ خَطْوَةٍ تَمْشِيهَا إِلَى الصَّلَاةِ صَدَقَةٌ، وَتُمِيطُ الْأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ». رَوَاهُ الْبُخَارِيُّ وَمُسْلِمٌ.",
+      "translation": "Abu Hurayrah reported that the Messenger of Allah said: “For every joint in a person's body, charity is due on each day the sun comes up. Bringing justice between two people is charity. Helping someone with their riding animal, by assisting them to mount or lifting their belongings onto it, is charity. A good word is charity. Each step taken towards prayer is charity. Taking something harmful off the road is charity.”",
+      "citation": "Nawawi's Forty Hadith · Hadith 26",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-26/ar-67124f2de1ea3d8f0c194dfc4ccadd61da078d3e3d99405a76d62af260a28ad9.mp3",
+          "sha256": "67124f2de1ea3d8f0c194dfc4ccadd61da078d3e3d99405a76d62af260a28ad9",
+          "bytes": 608174
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-26/en-aff726b0ef890edb88735948406710f20f9f65203b15ff8f13198d249e2bd0b9.mp3",
+          "sha256": "aff726b0ef890edb88735948406710f20f9f65203b15ff8f13198d249e2bd0b9",
+          "bytes": 463142
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-26/en-nadine-7c1cfca23153f6e51e05230ee81d1332ee2d2b4a707e300dec68ed2822184c71.mp3",
+          "sha256": "7c1cfca23153f6e51e05230ee81d1332ee2d2b4a707e300dec68ed2822184c71",
+          "bytes": 160095
+        }
+      }
+    },
+    {
+      "id": "hadith-27",
+      "number": 27,
+      "title": "Character, Conscience, and Wrongdoing",
+      "arabic": "عَنِ النَّوَّاسِ بْنِ سَمْعَانَ، رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"الْبِرُّ حُسْنُ الْخُلُقِ، وَالإِثْمُ مَا حَاكَ فِي نَفْسِكَ وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ\" وَعَنْ وَابِصَةَ بْنِ مَعْبَدٍ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: أَتَيْتُ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَقَالَ: \"جِئْتَ تَسْأَلُ عَنِ الْبِرِّ؟\" قُلْتُ: نَعَمْ. قَالَ: \"اسْتَفْتِ قَلْبَكَ، الْبِرُّ مَا اطْمَأَنَّتْ إِلَيْهِ النَّفْسُ وَاطْمَأَنَّ إِلَيْهِ الْقَلْبُ، وَالإِثْمُ مَا حَاكَ فِي النَّفْسِ وَتَرَدَّدَ فِي الصَّدْرِ، وَإِنْ أَفْتَاكَ النَّاسُ وَأَفْتَوْكَ\"",
+      "translation": "On the authority of al-Nawas bin Sam'an, may Allah be pleased with him, from the Prophet, peace and blessings be upon him, who said: \"Righteousness is good character, and wrongdoing is that which wavers in your soul and you dislike that people should find out about it.\" And on the authority of Wabisah bin Ma'bad, may Allah be pleased with him, who said: I came to the Messenger of Allah, peace and blessings be upon him, and he said: \"You have come to ask about righteousness?\" I said: \"Yes.\" He said: \"Consult your heart. Righteousness is that with which the soul feels at ease and the heart feels at ease, and wrongdoing is that which wavers in the soul and hesitates in the chest, even if people give you their verdict again and again.\"",
+      "citation": "Sahih Muslim · Hadith 27a",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-27/ar-9baaab05c11add5e209390a6d08e54a47024e9991073e2216531bbd35cda3e42.mp3",
+          "sha256": "9baaab05c11add5e209390a6d08e54a47024e9991073e2216531bbd35cda3e42",
+          "bytes": 687586
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-27/en-a172c10081677a7fb0bc6d9fc746d64fcefeea0d2862272cf7f373ac1f090f7a.mp3",
+          "sha256": "a172c10081677a7fb0bc6d9fc746d64fcefeea0d2862272cf7f373ac1f090f7a",
+          "bytes": 748608
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-27/en-nadine-7bee881fb47964347fb9c884bd4608f5152b88380f0a2761001dafa58cb84a24.mp3",
+          "sha256": "7bee881fb47964347fb9c884bd4608f5152b88380f0a2761001dafa58cb84a24",
+          "bytes": 270123
+        }
+      }
+    },
+    {
+      "id": "hadith-28",
+      "number": 28,
+      "title": "Farewell Counsel and Received Practice",
+      "arabic": "عَنْ أَبِي نَجِيحٍ الْعِرْبَاضِ بْنِ سَارِيَةَ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: وَعَظَنَا رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، مَوْعِظَةً وَجِلَتْ مِنْهَا الْقُلُوبُ، وَذَرَفَتْ مِنْهَا الْعُيُونُ، فَقُلْنَا: يَا رَسُولَ اللَّهِ! كَأَنَّهَا مَوْعِظَةُ مُوَدِّعٍ، فَأَوْصِنَا. قَالَ: \"أُوصِيكُمْ بِتَقْوَى اللَّهِ، وَالسَّمْعِ وَالطَّاعَةِ وَإِنْ تَأَمَّرَ عَلَيْكُمْ عَبْدٌ، فَإِنَّهُ مَنْ يَعِشْ مِنْكُمْ فَسَيَرَى اخْتِلَافًا كَثِيرًا، فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ، عَضُّوا عَلَيْهَا بِالنَّوَاجِذِ، وَإِيَّاكُمْ وَمُحْدَثَاتِ الْأُمُورِ، فَإِنَّ كُلَّ بِدْعَةٍ ضَلَالَةٌ\"",
+      "translation": "On the authority of Abu Najih al-Irbad bin Sariyah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, gave us a sermon which filled our hearts with fear and brought tears to our eyes. So we said: 'O Messenger of Allah, it is as though this is a farewell counsel, so advise us!' He said: 'I counsel you to fear Allah and to hear and obey a leader, even if a slave is appointed over you. Verily, he among you who lives long will see much disagreement. So you must adhere to my Sunnah and the sunnah of the Rightly-Guided Caliphs. Hold firmly to it, biting onto it with your molars. And beware of every newly invented matter, for indeed every religious innovation is a straying path.'",
+      "citation": "Nawawi's Forty Hadith · Hadith 28",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-28/ar-68e5eed741b462da57f78b503b2e84efda078d9e92d4a3c03d3e47cd763cd34b.mp3",
+          "sha256": "68e5eed741b462da57f78b503b2e84efda078d9e92d4a3c03d3e47cd763cd34b",
+          "bytes": 731472
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-28/en-a51a88d50a4d51807af37bb9f150389824729450f2b1f56c8c497af02de5714c.mp3",
+          "sha256": "a51a88d50a4d51807af37bb9f150389824729450f2b1f56c8c497af02de5714c",
+          "bytes": 802525
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-28/en-nadine-fd91f24474ca658462cea98a649c4d5c590b8614830ebe5b0b464d372b3ab3e2.mp3",
+          "sha256": "fd91f24474ca658462cea98a649c4d5c590b8614830ebe5b0b464d372b3ab3e2",
+          "bytes": 279997
+        }
+      }
+    },
+    {
+      "id": "hadith-29",
+      "number": 29,
+      "title": "Paths of Good and Restraint of Speech",
+      "arabic": "عَنْ مُعَاذِ بْنِ جَبَلٍ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قُلْتُ يَا رَسُولَ اللَّهِ، أَخْبِرْنِي بِعَمَلٍ يُدْخِلُنِي الْجَنَّةَ وَيُبَاعِدُنِي مِنَ النَّارِ. قَالَ: «لَقَدْ سَأَلْتَ عَنْ عَظِيمٍ، وَإِنَّهُ لَيَسِيرٌ عَلَى مَنْ يَسَّرَهُ اللَّهُ عَلَيْهِ: تَعْبُدُ اللَّهَ لَا تُشْرِكُ بِهِ شَيْئًا، وَتُقِيمُ الصَّلَاةَ، وَتُؤْتِي الزَّكَاةَ، وَتَصُومُ رَمَضَانَ، وَتَحُجُّ الْبَيْتَ». ثُمَّ قَالَ: «أَلَا أَدُلُّكَ عَلَى أَبْوَابِ الْخَيْرِ؟ الصَّوْمُ جُنَّةٌ، وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ كَمَا يُطْفِئُ الْمَاءُ النَّارَ، وَصَلَاةُ الرَّجُلِ فِي جَوْفِ اللَّيْلِ». ثُمَّ تَلَا: «تَتَجَافَى جُنُوبُهُمْ عَنِ الْمَضَاجِعِ» حَتَّى بَلَغَ «يَعْمَلُونَ». ثُمَّ قَالَ: «أَلَا أُخْبِرُكَ بِرَأْسِ الْأَمْرِ وَعَمُودِهِ وَذِرْوَةِ سَنَامِهِ؟» قُلْتُ: بَلَى يَا رَسُولَ اللَّهِ. قَالَ: «رَأْسُ الْأَمْرِ الْإِسْلَامُ، وَعَمُودُهُ الصَّلَاةُ، وَذِرْوَةُ سَنَامِهِ الْجِهَادُ». ثُمَّ قَالَ: «أَلَا أُخْبِرُكَ بِمِلَاكِ ذَلِكَ كُلِّهِ؟» قُلْتُ: بَلَى يَا نَبِيَّ اللَّهِ. فَأَخَذَ بِلِسَانِهِ وَقَالَ: «كُفَّ عَلَيْكَ هَذَا». قُلْتُ: يَا نَبِيَّ اللَّهِ، وَإِنَّا لَمُؤَاخَذُونَ بِمَا نَتَكَلَّمُ بِهِ؟ فَقَالَ: «ثَكِلَتْكَ أُمُّكَ، وَهَلْ يَكُبُّ النَّاسَ عَلَى وُجُوهِهِمْ، أَوْ قَالَ عَلَى مَنَاخِرِهِمْ، إِلَّا حَصَائِدُ أَلْسِنَتِهِمْ؟» رَوَاهُ التِّرْمِذِيُّ وَقَالَ: حَدِيثٌ حَسَنٌ صَحِيحٌ.",
+      "translation": "Muadh ibn Jabal said: I asked the Messenger of Allah to tell me of a deed that would admit me to Paradise and distance me from the Fire. He replied: “You have asked about a great matter, but it is easy for someone whom Allah helps: worship Allah without associating anything with Him, establish prayer, give zakat, fast Ramadan, and make pilgrimage to the House.” Then he said: “Let me show you the entrances to goodness: fasting is a shield, charity puts out sin as water puts out fire, and prayer during the middle of the night.” He then recited the verses beginning “Their sides leave their beds” through “what they used to do” (Qur'an 32:16–17). He asked: “Shall I tell you the head of the matter, its pillar, and its highest point?” I said yes. He replied: “Its head is Islam, its pillar is prayer, and its highest point is jihad.” He asked: “Shall I tell you what holds all of this together?” I said yes. Taking hold of his tongue, he said: “Keep this under control.” I asked whether we would be accountable for what we say. He replied with the Arabic expression “May your mother lose you, Muadh!” and asked whether anything throws people into the Fire on their faces—or their noses—except what their tongues have produced.",
+      "citation": "Source: Nawawi's Forty Hadith 29 · Tirmidhi · sunnah.com/nawawi40/29",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-29/ar-eb0ea7e84d6dce7bfc1c077798e4fa95ce08ed8f6e7046402938fb0021098716.mp3",
+          "sha256": "eb0ea7e84d6dce7bfc1c077798e4fa95ce08ed8f6e7046402938fb0021098716",
+          "bytes": 1528938
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-29/en-d84b227386359963878e4c8451f5577e8b60076e88d414a08bfd633eac65c47c.mp3",
+          "sha256": "d84b227386359963878e4c8451f5577e8b60076e88d414a08bfd633eac65c47c",
+          "bytes": 1351306
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-29/en-nadine-d8ef6fe63791744a4c3f059f4b0e5f8bf29e3bd830d2877c70033969b8a04f55.mp3",
+          "sha256": "d8ef6fe63791744a4c3f059f4b0e5f8bf29e3bd830d2877c70033969b8a04f55",
+          "bytes": 456794
+        }
+      }
+    },
+    {
+      "id": "hadith-30",
+      "number": 30,
+      "title": "Duties, Limits, and Silence",
+      "arabic": "إِنَّ اللَّهَ تَعَالَى فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا، وَحَدَّ حُدُودًا فَلَا تَعْتَدُوهَا، وَحَرَّمَ أَشْيَاءَ فَلَا تَنْتَهِكُوهَا، وَسَكَتَ عَنْ أَشْيَاءَ رَحْمَةً لَكُمْ غَيْرَ نِسْيَانٍ فَلَا تَبْحَثُوا عَنْهَا",
+      "translation": "Verily Allah ta'ala has laid down religious obligations (fara'id), so do not neglect them; and He has set limits, so do not overstep them; and He has forbidden some things, so do not violate them; and He has remained silent about some things out of compassion for you, not out of forgetfulness — so do not search after them.",
+      "citation": "Source: Al-Arba'un an-Nawawiyyah · Hadith 30 · sunnah.com/nawawi40/30",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-30/ar-3a477280a8abd4abfb99ec143053a831f8fdd3f8331e486e039a2f6e28faee38.mp3",
+          "sha256": "3a477280a8abd4abfb99ec143053a831f8fdd3f8331e486e039a2f6e28faee38",
+          "bytes": 284256
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-30/en-d01a0bf9f3bd8be3fdc7ce2fde152311d4a33832c1505777c4af7a4da1635290.mp3",
+          "sha256": "d01a0bf9f3bd8be3fdc7ce2fde152311d4a33832c1505777c4af7a4da1635290",
+          "bytes": 356981
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-30/en-nadine-da28e8c1886b1af4d5b67d4726019d8909625125dd6c48c8897257fbc057479c.mp3",
+          "sha256": "da28e8c1886b1af4d5b67d4726019d8909625125dd6c48c8897257fbc057479c",
+          "bytes": 119814
+        }
+      }
+    },
+    {
+      "id": "hadith-31",
+      "number": 31,
+      "title": "Renouncing Possessions",
+      "arabic": "عَنْ سَهْلِ بْنِ سَعْدٍ السَّاعِدِيِّ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: جَاءَ رَجُلٌ إلَى النَّبِيِّ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَقَالَ: يَا رَسُولَ اللَّهِ! دُلَّنِي عَلَى عَمَلٍ إذَا عَمِلْتُهُ أَحَبَّنِي اللَّهُ وَأَحَبَّنِي النَّاسُ؛ فَقَالَ: \"ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللَّهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبَّكَ النَّاسُ\".",
+      "translation": "On the authority of Sahl bin Sa'd al-Sa'idi, may Allah be pleased with him, who said: A man came to the Prophet, peace and blessings be upon him, and said: \"O Messenger of Allah, guide me to an action which, if I do it, will earn me the love of Allah and the love of people.\" So he, peace and blessings be upon him, said: \"Renounce worldly things, and you will gain love from Allah; and renounce what possessions people have, and you will gain love from people.\"",
+      "citation": "Source: Sunan Ibn Majah · Hadith 31, Nawawi's Forty Hadith · sunnah.com/nawawi40/31",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-31/ar-2bd3a707295f2c9fab2d7a1d3a1c30cf043c82900469f50c288f2a399cd97eec.mp3",
+          "sha256": "2bd3a707295f2c9fab2d7a1d3a1c30cf043c82900469f50c288f2a399cd97eec",
+          "bytes": 402956
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-31/en-b829ebd305f481ee402e62fe22bb3d7e0b2510b9e1df4829bbddb6f048fda984.mp3",
+          "sha256": "b829ebd305f481ee402e62fe22bb3d7e0b2510b9e1df4829bbddb6f048fda984",
+          "bytes": 486130
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-31/en-nadine-5ad1249c5a7cdee658076aef45b35c682f4e3202de33c51ccf7434075bf9386f.mp3",
+          "sha256": "5ad1249c5a7cdee658076aef45b35c682f4e3202de33c51ccf7434075bf9386f",
+          "bytes": 172791
+        }
+      }
+    },
+    {
+      "id": "hadith-32",
+      "number": 32,
+      "title": "Neither Harm nor Return of Harm",
+      "arabic": "عَنْ أَبِي سَعِيدٍ سَعْدِ بْنِ مَالِكِ بْنِ سِنَانٍ الْخُدْرِيِّ، رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"لَا ضَرَرَ وَلَا ضِرَارَ\"",
+      "translation": "There should be neither harming nor reciprocating harm.",
+      "citation": "Source note (sunnah.com/nawawi40/32): A hasan Hadith related by Ibn Majah, ad-Daraqutni and others as a musnad hadith. It was also related by Malik in al-Muwatta in mursal form from Amr bin Yahya from his father from the Prophet (ﷺ), leaving out Abu Sa'id, but it has chains of transmission which strengthen one another.",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-32/ar-664cb555005eb9018e92acf0eea887941bc4336d39f2bf7b14080ed52a4f97f2.mp3",
+          "sha256": "664cb555005eb9018e92acf0eea887941bc4336d39f2bf7b14080ed52a4f97f2",
+          "bytes": 219472
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-32/en-36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9.mp3",
+          "sha256": "36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9",
+          "bytes": 57304
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-32/en-nadine-7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4.mp3",
+          "sha256": "7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4",
+          "bytes": 21228
+        }
+      }
+    },
+    {
+      "id": "hadith-33",
+      "number": 33,
+      "title": "Claims, Proof, and Oaths",
+      "arabic": "عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، قَالَ: \"لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ، لَادَّعَى رِجَالٌ أَمْوَالَ قَوْمٍ وَدِمَاءَهُمْ، وَلَكِنِ الْبَيِّنَةُ عَلَى الْمُدَّعِي، وَالْيَمِينُ عَلَى مَنْ أَنْكَرَ\"",
+      "translation": "On the authority of Ibn Abbas, may Allah be pleased with him, that the Messenger of Allah, peace and blessings be upon him, said: \"Were people to be given according to their claims, men would claim the fortunes and lives of people, but the onus of proof is upon the claimant, and the taking of an oath is upon him who denies.\"",
+      "citation": "Source: Forty Hadith of al-Nawawi · Hadith 33 · sunnah.com/nawawi40/33",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-33/ar-a8fbb2d3710d9930a8d3c2e063873db833a146f562a39b832e4025b1348dde62.mp3",
+          "sha256": "a8fbb2d3710d9930a8d3c2e063873db833a146f562a39b832e4025b1348dde62",
+          "bytes": 305154
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-33/en-877d245c5b6f60f9923e2cfd8a349e6b5ab3fb00a2dfd7576696ba3b57d9ed77.mp3",
+          "sha256": "877d245c5b6f60f9923e2cfd8a349e6b5ab3fb00a2dfd7576696ba3b57d9ed77",
+          "bytes": 324798
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-33/en-nadine-7c580471d9b0fcd3ad8ae780f58c2e6d6311b69b0e7a385477ce4030996ffe39.mp3",
+          "sha256": "7c580471d9b0fcd3ad8ae780f58c2e6d6311b69b0e7a385477ce4030996ffe39",
+          "bytes": 117934
+        }
+      }
+    },
+    {
+      "id": "hadith-34",
+      "number": 34,
+      "title": "Responding to Wrongdoing",
+      "arabic": "عَنْ أَبِي سَعِيدٍ الْخُدْرِيّ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: سَمِعْت رَسُولَ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ: \"مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِن *لَمْ يَسْتَطِعْ فَبِقَلْبِهِ، وَذَلِكَ أَضْعَفُ الْإِيمَانِ\".",
+      "translation": "On the authority of Abu Sa`eed al-Khudri, may Allah be pleased with him, who said: I heard the Messenger of Allah, peace and blessings be upon him, say: \"Whosoever of you sees wrongdoing, let him change it with his hand [by lawful authority]; and if he is not able to do so, then let him speak against it; and if he is not able to do so, then let him reject it in his heart — and that is the weakest of faith.\"",
+      "citation": "COMPLETE TRANSLATION (SAHIH MUSLIM)",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-34/ar-c776d0d8e5838fff52c10d7eaab17f2b7708a66c8e70117f78d187e5b0b2706c.mp3",
+          "sha256": "c776d0d8e5838fff52c10d7eaab17f2b7708a66c8e70117f78d187e5b0b2706c",
+          "bytes": 328142
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-34/en-12dbf1423e21cc7a87a4b122135fc226f2629d9f6f23b5fcd8a32f38af266d32.mp3",
+          "sha256": "12dbf1423e21cc7a87a4b122135fc226f2629d9f6f23b5fcd8a32f38af266d32",
+          "bytes": 430959
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-34/en-nadine-392b9380cb6b44cc227577ba42bd979a526c7e52486d5f3721c3a7cb224686a7.mp3",
+          "sha256": "392b9380cb6b44cc227577ba42bd979a526c7e52486d5f3721c3a7cb224686a7",
+          "bytes": 142071
+        }
+      }
+    },
+    {
+      "id": "hadith-35",
+      "number": 35,
+      "title": "Respect, Fair Trade, and Protection",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، : \"لَا تَحَاسَدُوا، وَلَا تَنَاجَشُوا، وَلَا تَبَاغَضُوا، وَلَا تَدَابَرُوا، وَلَا يَبِعْ بَعْضُكُمْ عَلَى بَيْعِ بَعْضٍ، وَكُونُوا عِبَادَ اللَّهِ إخْوَانًا. الْمُسْلِمُ أَخُو الْمُسْلِمِ: لَا يَظْلِمُهُ، وَلَا يَخْذُلُهُ، وَلَا يَكْذِبُهُ، وَلَا يَحْقِرُهُ. التَّقْوَى هَاهُنَا\" -وَيُشِيرُ إلَى صَدْرِهِ ثَلَاثَ مَرَّاتٍ- \"بِحَسْبِ امْرِئٍ مِنْ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ. كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ\".",
+      "translation": "On the authority of Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: \"Do not envy one another, do not inflate prices to mislead, do not hate one another, do not turn away from one another, and do not undercut one another in trade, but be servants of Allah, brothers. A Muslim is a brother of a Muslim: he does not oppress him, nor does he fail him, nor does he lie to him, nor does he hold him in contempt. Piety is right here\" —and he pointed to his chest three times— \"It is evil enough for a man to hold his brother Muslim in contempt. Everything of a Muslim is sacred to another Muslim: his blood, his wealth, and his honour.\"",
+      "citation": "Source: Sahih Muslim · Nawawi's Forty Hadith · sunnah.com/nawawi40/35",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-35/ar-5d7cd2187322491206b95f417f53f198430e40c22bf157a676e8d62a0ab74e33.mp3",
+          "sha256": "5d7cd2187322491206b95f417f53f198430e40c22bf157a676e8d62a0ab74e33",
+          "bytes": 663763
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-35/en-9a0214dfc7b6ca29bbf37712cc5f75686c6c301b71ba5d90e40222bb5d2bbe66.mp3",
+          "sha256": "9a0214dfc7b6ca29bbf37712cc5f75686c6c301b71ba5d90e40222bb5d2bbe66",
+          "bytes": 771596
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-35/en-nadine-23a549bed1e62828597f679301b63d91bace909cc899029af5f32e7d292d6f39.mp3",
+          "sha256": "23a549bed1e62828597f679301b63d91bace909cc899029af5f32e7d292d6f39",
+          "bytes": 260876
+        }
+      }
+    },
+    {
+      "id": "hadith-36",
+      "number": 36,
+      "title": "Helping Others and Seeking Knowledge",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: \"مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا، نَفَّسَ اللهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ، وَمَنْ يَسَّرَ عَلَى مُعْسِرٍ، يَسَّرَ اللهُ عَلَيْهِ فِي الدُّنْيَا وَالْآخِرَةِ، وَمَنْ سَتَرَ مُسْلِمًا، سَتَرَهُ اللهُ فِي الدُّنْيَا وَالْآخِرَةِ، وَاللهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ، وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ، وَمَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللهِ يَتْلُونَ كِتَابَ اللهِ وَيَتَدَارَسُونَهُ بَيْنَهُمْ، إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ، وَغَشِيَتْهُمُ الرَّحْمَةُ وَحَفَّتْهُمُ الْمَلَائِكَةُ، وَذَكَرَهُمُ اللهُ فِيمَنْ عِنْدَهُ، وَمَنْ بَطَّأَ بِهِ عَمَلُهُ، لَمْ يُسْرِعْ بِهِ نَسَبُهُ.\"",
+      "translation": "Whoever relieves a believer of some worldly distress, Allah will relieve him of some of the distress of the Day of Resurrection. And whoever makes things easy for those who are in difficulty, Allah will make things easy for him in this world and in the Next. And whoever shields a Muslim, Allah will shield him in this world and in the Next. Allah will aid His servant as long as the servant aids his brother. And whoever follows a path to seek knowledge, Allah will make easy for him a path to Paradise. No people gather in one of the houses of Allah, reciting the Book of Allah and studying it together, but tranquility descends upon them, mercy envelops them, angels surround them, and Allah mentions them to those near Him. And he whose deeds slow him down will not be hastened forward by his lineage.",
+      "citation": "Source: Sahih Muslim · Hadith 36, Nawawi's Forty Hadith · sunnah.com/nawawi40/36",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-36/ar-8ca06629bb435c74b2123f8cd3b72eb6666893e56e5ef9076ad2cabaf5cc94bd.mp3",
+          "sha256": "8ca06629bb435c74b2123f8cd3b72eb6666893e56e5ef9076ad2cabaf5cc94bd",
+          "bytes": 930003
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-36/en-aba04418c6e241af5792d42b720bfab990b418a82257beb424a7c47cf23bbf85.mp3",
+          "sha256": "aba04418c6e241af5792d42b720bfab990b418a82257beb424a7c47cf23bbf85",
+          "bytes": 849755
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-36/en-nadine-361b826cdc816a8fc3c8af535a47bc00b02de20b4d6dfd6181ed42219f962f68.mp3",
+          "sha256": "361b826cdc816a8fc3c8af535a47bc00b02de20b4d6dfd6181ed42219f962f68",
+          "bytes": 291125
+        }
+      }
+    },
+    {
+      "id": "hadith-37",
+      "number": 37,
+      "title": "Intentions and Recorded Deeds",
+      "arabic": "عَنِ ابْنِ عَبَّاسٍ، رَضِيَ اللَّهُ عَنْهُمَا، عَنْ رَسُولِ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فِيمَا يَرْوِيهِ عَنْ رَبِّهِ تَبَارَكَ وَتَعَالَى قَالَ: «إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ، ثُمَّ بَيَّنَ ذَلِكَ: فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً، وَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ عِنْدَهُ عَشْرَ حَسَنَاتٍ إِلَى سَبْعِمِائَةِ ضِعْفٍ إِلَى أَضْعَافٍ كَثِيرَةٍ. وَإِنْ هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً، وَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ سَيِّئَةً وَاحِدَةً». رَوَاهُ الْبُخَارِيُّ وَمُسْلِمٌ.",
+      "translation": "Ibn Abbas reported that the Prophet related from his Lord: “Allah has recorded good deeds and bad deeds, and has explained them. If someone intends a good deed without doing it, Allah records one complete good deed. If they intend it and do it, Allah records ten good deeds, up to seven hundred times and still more. If someone intends a bad deed without doing it, Allah records one complete good deed. If they intend it and do it, Allah records one bad deed.”",
+      "citation": "Sahih al-Bukhari & Sahih Muslim · Hadith 37, Nawawi's Forty Hadith",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-37/ar-bc0c9c3584acd6c41efd4f14cffba3606da2f38fa823d827c88a85497257d7d9.mp3",
+          "sha256": "bc0c9c3584acd6c41efd4f14cffba3606da2f38fa823d827c88a85497257d7d9",
+          "bytes": 768671
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-37/en-4ff01a223f0c0869fa52e9adb2e98736b947a7c604cd485ac31c51e6d1895b29.mp3",
+          "sha256": "4ff01a223f0c0869fa52e9adb2e98736b947a7c604cd485ac31c51e6d1895b29",
+          "bytes": 510372
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-37/en-nadine-20f8d0c1b87464b560535153bcf0d5e90d54a304762e501cd94e59f042d13392.mp3",
+          "sha256": "20f8d0c1b87464b560535153bcf0d5e90d54a304762e501cd94e59f042d13392",
+          "bytes": 186740
+        }
+      }
+    },
+    {
+      "id": "hadith-38",
+      "number": 38,
+      "title": "Drawing Near Through Worship",
+      "arabic": "عَنْ أَبِي هُرَيْرَةَ، رَضِيَ اللَّهُ عَنْهُ، قَالَ: قَالَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، : \"إِنَّ اللَّهَ قَالَ: مَنْ عَادَى لِي وَلِيًّا فَقَدْ آذَنْتُهُ بِالْحَرْبِ، وَمَا تَقَرَّبَ إِلَيَّ عَبْدِي بِشَيْءٍ أَحَبَّ إِلَيَّ مِمَّا افْتَرَضْتُ عَلَيْهِ، وَمَا يَزَالُ عَبْدِي يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّى أُحِبَّهُ، فَإِذَا أَحْبَبْتُهُ كُنْتُ سَمْعَهُ الَّذِي يَسْمَعُ بِهِ، وَبَصَرَهُ الَّذِي يُبْصِرُ بِهِ، وَيَدَهُ الَّتِي يَبْطِشُ بِهَا، وَرِجْلَهُ الَّتِي يَمْشِي بِهَا، وَإِنْ سَأَلَنِي لَأُعْطِيَنَّهُ، وَلَئِنِ اسْتَعَاذَنِي لَأُعِيذَنَّهُ\".",
+      "translation": "On the authority of Abu Hurayrah, may Allah be pleased with him, who said: The Messenger of Allah, peace and blessings be upon him, said: \"Allah (mighty and sublime be He) said: Whosoever shows enmity to a friend (wali) of Mine, I shall be at war with him. My servant draws not near to Me with anything more loved by Me than the religious duties I have imposed upon him, and My servant continues to draw near to Me with voluntary deeds so that I shall love him. When I love him I am his hearing with which he hears, his seeing with which he sees, his hand with which he strikes, and his foot with which he walks. Were he to ask [something] of Me, I would surely give it to him, and were he to ask Me for refuge, I would surely grant him it.\"",
+      "citation": "Source: Sahih al-Bukhari · sunnah.com/nawawi40/38",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-38/ar-9e2cfe26b008a39d4cf7d0d1c821b894c562df4a7f9a2d46ea391584e797bc6d.mp3",
+          "sha256": "9e2cfe26b008a39d4cf7d0d1c821b894c562df4a7f9a2d46ea391584e797bc6d",
+          "bytes": 673376
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-38/en-b82ac66d66e2f2baf070f9b4e332b4b31ea84ab5af8290211d9ec79765150fe2.mp3",
+          "sha256": "b82ac66d66e2f2baf070f9b4e332b4b31ea84ab5af8290211d9ec79765150fe2",
+          "bytes": 784553
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-38/en-nadine-3d4a48d3175cedcdc274e6b455fc1a0025db30c3e70268612d871248702c5aeb.mp3",
+          "sha256": "3d4a48d3175cedcdc274e6b455fc1a0025db30c3e70268612d871248702c5aeb",
+          "bytes": 273258
+        }
+      }
+    },
+    {
+      "id": "hadith-39",
+      "number": 39,
+      "title": "Mistakes, Forgetfulness, and Duress",
+      "arabic": "\"إِنَّ اللَّهَ تَجَاوَزَ لِي عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ وَمَا اسْتُكْرِهُوا عَلَيْهِ\"",
+      "translation": "Indeed, Allah has pardoned for my Ummah their mistakes, their forgetfulness, and what they are forced to do under duress.",
+      "citation": "Source: Ibn Majah 2045 & al-Bayhaqi. Hasan (good) hadith.",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-39/ar-2b84abe519415ebab22872d0efe0b752bd94fd5e1e0ffc43a8dcbb4e57cd6dda.mp3",
+          "sha256": "2b84abe519415ebab22872d0efe0b752bd94fd5e1e0ffc43a8dcbb4e57cd6dda",
+          "bytes": 126685
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-39/en-3f1cb012b447a9db6d71e5765198136208daf4912e9d18009a063e276b83b848.mp3",
+          "sha256": "3f1cb012b447a9db6d71e5765198136208daf4912e9d18009a063e276b83b848",
+          "bytes": 126685
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-39/en-nadine-3d1ba673cc847257c4c54d9351f1d69fda5b65ce9135fd39df9cfebfc2dc69fb.mp3",
+          "sha256": "3d1ba673cc847257c4c54d9351f1d69fda5b65ce9135fd39df9cfebfc2dc69fb",
+          "bytes": 46306
+        }
+      }
+    },
+    {
+      "id": "hadith-40",
+      "number": 40,
+      "title": "A Traveler in This World",
+      "arabic": "عَنِ ابْنِ عُمَرَ، رَضِيَ اللَّهُ عَنْهُمَا، قَالَ: أَخَذَ رَسُولُ اللَّهِ، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، بِمَنْكِبِي وَقَالَ: «كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ». وَكَانَ ابْنُ عُمَرَ، رَضِيَ اللَّهُ عَنْهُمَا، يَقُولُ: إِذَا أَمْسَيْتَ فَلَا تَنْتَظِرِ الصَّبَاحَ، وَإِذَا أَصْبَحْتَ فَلَا تَنْتَظِرِ الْمَسَاءَ، وَخُذْ مِنْ صِحَّتِكَ لِمَرَضِكَ، وَمِنْ حَيَاتِكَ لِمَوْتِكَ. رَوَاهُ الْبُخَارِيُّ.",
+      "translation": "\"Be in this world as if you were a stranger or a traveler.\" Ibn Umar added: \"In the evening do not expect to live until the morning, and in the morning do not expect to live until the evening. Take advantage of your health before your sickness, and your life before your death.\"",
+      "citation": "Source: Al-Bukhari 81/5.",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-40/ar-420965a020724c59573022d0f7599cb4cd4e3352832396f9ce3e94db449783b4.mp3",
+          "sha256": "420965a020724c59573022d0f7599cb4cd4e3352832396f9ce3e94db449783b4",
+          "bytes": 474427
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-40/en-94f882ea018927055cd38b8b4b9142534acf045bcb9d9b504e9ac3761ba91f02.mp3",
+          "sha256": "94f882ea018927055cd38b8b4b9142534acf045bcb9d9b504e9ac3761ba91f02",
+          "bytes": 291779
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-40/en-nadine-ca508fbeb09ab184167d8a4df1bcf7846b89c2c60f7b860dbeb5f3fe99b8c395.mp3",
+          "sha256": "ca508fbeb09ab184167d8a4df1bcf7846b89c2c60f7b860dbeb5f3fe99b8c395",
+          "bytes": 96618
+        }
+      }
+    },
+    {
+      "id": "hadith-41",
+      "number": 41,
+      "title": "Guiding Desires by Revelation",
+      "arabic": "\"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يَكُونَ هَوَاهُ تَبَعًا لِمَا جِئْتُ بِهِ\"",
+      "translation": "None of you [truly] believes until his desire is subservient to what I have brought.",
+      "citation": "Nawawi's Forty Hadith · Hadith 41",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-41/ar-ecbab90614c642afe53359045c84f6b32d8c04da85c6d927d6dddbd2f525382a.mp3",
+          "sha256": "ecbab90614c642afe53359045c84f6b32d8c04da85c6d927d6dddbd2f525382a",
+          "bytes": 94084
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-41/en-25bbaad52ed55af5bb69b88436922aed10dfa82873acc66eb4ceb64635155ab2.mp3",
+          "sha256": "25bbaad52ed55af5bb69b88436922aed10dfa82873acc66eb4ceb64635155ab2",
+          "bytes": 102026
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-41/en-nadine-670d946ea928bfc8cad60ca7e6ede720c4d2cc787d27f089bc0da7d71a2aefc6.mp3",
+          "sha256": "670d946ea928bfc8cad60ca7e6ede720c4d2cc787d27f089bc0da7d71a2aefc6",
+          "bytes": 28908
+        }
+      }
+    },
+    {
+      "id": "hadith-42",
+      "number": 42,
+      "title": "Hope, Prayer, and Forgiveness",
+      "arabic": "\"يَا ابْنِ آدَمَ إِنَّكَ مَا دَعَوْتَنِي وَرَجَوْتَنِي غَفَرْتُ لَكَ عَلَى مَا كَانَ فِيكَ وَلَا أُبَالِي، يَا ابْنَ آدَمَ لَوْ بَلَغَتْ ذُنُوبُكَ عَنَانَ السَّمَاءِ ثُمَّ اسْتَغْفَرْتَنِي غَفَرْتُ لَكَ وَلَا أُبَالِي، يَا ابْنَ آدَمَ إِنَّكَ لَوْ أَتَيْتَنِي بِقُرَابِ الْأَرْضِ خَطَايَا ثُمَّ لَقِيتَنِي لَا تُشْرِكُ بِي شَيْئًا لَأَتَيْتُكَ بِقُرَابِهَا مَغْفِرَةً\"",
+      "translation": "\"O son of Adam, so long as you call upon Me and ask of Me, I shall forgive you for what you have done, and I shall not mind. O son of Adam, were your sins to reach the clouds of the sky and were you then to ask forgiveness of Me, I would forgive you. O son of Adam, were you to come to Me with sins nearly as great as the earth and were you then to face Me, ascribing no partner to Me, I would bring you forgiveness nearly as great as it.\"",
+      "citation": "Reported in Jami` at-Tirmidhi (Hadith 3540). It is classified as a Hasan (good) hadith.",
+      "audio": {
+        "ar": {
+          "path": "learning/nawawi40/v1/hadith-42/ar-c706237961ef19899aa582854d607cbc640a659309c9dd43007a9c74b24542c8.mp3",
+          "sha256": "c706237961ef19899aa582854d607cbc640a659309c9dd43007a9c74b24542c8",
+          "bytes": 466904
+        },
+        "en": {
+          "path": "learning/nawawi40/v1/hadith-42/en-8d30a05c27d4b5f2c84676e3ca58f379a2186334566044ecde6efd9f5f089822.mp3",
+          "sha256": "8d30a05c27d4b5f2c84676e3ca58f379a2186334566044ecde6efd9f5f089822",
+          "bytes": 463142
+        },
+        "en-nadine": {
+          "path": "learning/nawawi40/v1/hadith-42/en-nadine-b643fe7bb8b27439b8dcf451c2505cbd395cc4efd10cc8a33dc2964e39724819.mp3",
+          "sha256": "b643fe7bb8b27439b8dcf451c2505cbd395cc4efd10cc8a33dc2964e39724819",
+          "bytes": 164014
+        }
+      }
+    }
+  ]
+}

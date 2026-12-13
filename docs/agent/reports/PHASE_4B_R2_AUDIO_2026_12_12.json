@@ -1,0 +1,1016 @@
+{
+  "wordpixRevision": "c78687f40d592c0b7bd5b7668c0f2803adb8f154",
+  "source": "https://pub-e84a3f9882a141ac9f33296bbad85e2a.r2.dev",
+  "destination": "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev",
+  "bucket": "azkar-audio",
+  "tracks": [
+    {
+      "id": "hadith-01",
+      "track": "ar",
+      "sourceKey": "audio/76/7665cc4505cc559eec11a2c99ae59676f910e428b9f24af7b2e2f84a4538ecae.mp3",
+      "key": "learning/nawawi40/v1/hadith-01/ar-93ff25729d940e9a0ef9f7df15318bd2982fe46d98ae81a2e9ce898ad162e1e2.mp3",
+      "bytes": 515805,
+      "sha256": "93ff25729d940e9a0ef9f7df15318bd2982fe46d98ae81a2e9ce898ad162e1e2"
+    },
+    {
+      "id": "hadith-01",
+      "track": "en",
+      "sourceKey": "audio/c0/c0ed46267c0e9f8e54d80a8959cc018e996dbd26c87ee5e072dcb9a5603b784b.mp3",
+      "key": "learning/nawawi40/v1/hadith-01/en-1588146e3251e889a5dd3a7639c95986feeae4d11eb25c7cab721f8fae3ff834.mp3",
+      "bytes": 558019,
+      "sha256": "1588146e3251e889a5dd3a7639c95986feeae4d11eb25c7cab721f8fae3ff834"
+    },
+    {
+      "id": "hadith-01",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/edc2f965338379cb61c60fc743f613132d9167618a0749895de4296773721bf9.mp3",
+      "key": "learning/nawawi40/v1/hadith-01/en-nadine-990cb3ac0784c26f730c568b6ecfe4a6f56d22a8041b3aaa6f10ceab193fc21e.mp3",
+      "bytes": 199279,
+      "sha256": "990cb3ac0784c26f730c568b6ecfe4a6f56d22a8041b3aaa6f10ceab193fc21e"
+    },
+    {
+      "id": "hadith-02",
+      "track": "ar",
+      "sourceKey": "audio/df/df7c052f19f5add8de62627421f6e510d67fab0b23e53b63b36c2be1fba4b77f.mp3",
+      "key": "learning/nawawi40/v1/hadith-02/ar-05ee23c5a565dd2bf24a0929ab76c95a64639c0208b00e050c4aaa102cdfa4dc.mp3",
+      "bytes": 1901758,
+      "sha256": "05ee23c5a565dd2bf24a0929ab76c95a64639c0208b00e050c4aaa102cdfa4dc"
+    },
+    {
+      "id": "hadith-02",
+      "track": "en",
+      "sourceKey": "audio/84/8431e3e91b85d3aedea73e11dbc51fe8537fb666153e2b44444b88febd347a77.mp3",
+      "key": "learning/nawawi40/v1/hadith-02/en-bb1bf56b709602319e0c4f7ed271732bcd1bb5f46ac6d5361269ab4b61a4386c.mp3",
+      "bytes": 2231946,
+      "sha256": "bb1bf56b709602319e0c4f7ed271732bcd1bb5f46ac6d5361269ab4b61a4386c"
+    },
+    {
+      "id": "hadith-02",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/94fd58ed838519c3f827ac586dc24509c3f483ee6e0db213ad4eecdebc60d3b5.mp3",
+      "key": "learning/nawawi40/v1/hadith-02/en-nadine-1f0e3cdada846d54c7f1b99145c99be3cc6a72e19583b8679466efd54d1e8d61.mp3",
+      "bytes": 790012,
+      "sha256": "1f0e3cdada846d54c7f1b99145c99be3cc6a72e19583b8679466efd54d1e8d61"
+    },
+    {
+      "id": "hadith-03",
+      "track": "ar",
+      "sourceKey": "audio/bb/bb5f8fd1a98ff3832ab67d6a87c00efe2ad150dc7c66fcb666deb1fa7af02c4d.mp3",
+      "key": "learning/nawawi40/v1/hadith-03/ar-69c9ee2c4d09dc165f7fa52a7afcf6595e2ecf990eae989dce7f399373962dc0.mp3",
+      "bytes": 402120,
+      "sha256": "69c9ee2c4d09dc165f7fa52a7afcf6595e2ecf990eae989dce7f399373962dc0"
+    },
+    {
+      "id": "hadith-03",
+      "track": "en",
+      "sourceKey": "audio/f8/f8db06eaeedc03027b5748ea910850dc25ca207a1078134daf7b3c17cd3fdf18.mp3",
+      "key": "learning/nawawi40/v1/hadith-03/en-1b76a9aba20bb17dfec139d43c03c528e74996af2065ecc59d851cc5d7b0f50e.mp3",
+      "bytes": 456873,
+      "sha256": "1b76a9aba20bb17dfec139d43c03c528e74996af2065ecc59d851cc5d7b0f50e"
+    },
+    {
+      "id": "hadith-03",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/002fec033f37ee12d615724a541e104e9dfc21a24461a7e97312a9f6fbfb5225.mp3",
+      "key": "learning/nawawi40/v1/hadith-03/en-nadine-4e4dd7413d367ad1c7c20bdf916eb9de9d7b2449209d5a86ce8f02bf78dc355e.mp3",
+      "bytes": 163230,
+      "sha256": "4e4dd7413d367ad1c7c20bdf916eb9de9d7b2449209d5a86ce8f02bf78dc355e"
+    },
+    {
+      "id": "hadith-04",
+      "track": "ar",
+      "sourceKey": "audio/0b/0baf889bdd2ec2bd3b74c958d6b72dbb3e3c8c39c6eee15aeda6dffbc773ebf5.mp3",
+      "key": "learning/nawawi40/v1/hadith-04/ar-e2988d0b3ef8956ce46ce8922596560be4fa34a2e11f99befc02055144805528.mp3",
+      "bytes": 1070855,
+      "sha256": "e2988d0b3ef8956ce46ce8922596560be4fa34a2e11f99befc02055144805528"
+    },
+    {
+      "id": "hadith-04",
+      "track": "en",
+      "sourceKey": "audio/79/795338dcb388ecc276c996b10b031e2991d1f1a836fc6b625f064975ec446cd7.mp3",
+      "key": "learning/nawawi40/v1/hadith-04/en-36c03831f432f7818ce61b1e1aec8a739b99df54cf5a30b8464ee4ca2b92e5dc.mp3",
+      "bytes": 1315779,
+      "sha256": "36c03831f432f7818ce61b1e1aec8a739b99df54cf5a30b8464ee4ca2b92e5dc"
+    },
+    {
+      "id": "hadith-04",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/0a3680194c3e4bec11cd794e90d8d345635c585ad8ea8b168fd67a0a285dbafd.mp3",
+      "key": "learning/nawawi40/v1/hadith-04/en-nadine-81979f7745082ef40cfc44880ced928a4a2780160b2cd16fc35af07673ba559a.mp3",
+      "bytes": 438456,
+      "sha256": "81979f7745082ef40cfc44880ced928a4a2780160b2cd16fc35af07673ba559a"
+    },
+    {
+      "id": "hadith-05",
+      "track": "ar",
+      "sourceKey": "audio/f8/f88e8e1d7d0b2bae5f95bdea1d2dd845fd6760dec9f45f81533db9630f29a65f.mp3",
+      "key": "learning/nawawi40/v1/hadith-05/ar-e263c1ab46517266e266bc4b8e1e3218659853f8a23513ecc840c9dae2e614f2.mp3",
+      "bytes": 385820,
+      "sha256": "e263c1ab46517266e266bc4b8e1e3218659853f8a23513ecc840c9dae2e614f2"
+    },
+    {
+      "id": "hadith-05",
+      "track": "en",
+      "sourceKey": "audio/54/542532098d6cc7f2890000615039dde485d89bf9304f4caa42a77349d6bbcba3.mp3",
+      "key": "learning/nawawi40/v1/hadith-05/en-e40c57eab967b9f3a83e379a738570cf1540339b5da7617867fc4661285c95d4.mp3",
+      "bytes": 447678,
+      "sha256": "e40c57eab967b9f3a83e379a738570cf1540339b5da7617867fc4661285c95d4"
+    },
+    {
+      "id": "hadith-05",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/21c8a1791749fe03a7e1d1ed1141f62da387cb8cbee08e4eb7982bbd7a8186b9.mp3",
+      "key": "learning/nawawi40/v1/hadith-05/en-nadine-b865d058ebbebd4d697eb0643ae1be1e3e516daba7c61d68537286f5a2eceb59.mp3",
+      "bytes": 145519,
+      "sha256": "b865d058ebbebd4d697eb0643ae1be1e3e516daba7c61d68537286f5a2eceb59"
+    },
+    {
+      "id": "hadith-06",
+      "track": "ar",
+      "sourceKey": "audio/95/95fd22e8adcf422193d32733b8ac7850a69041a093954216692c8e3a0e510dd7.mp3",
+      "key": "learning/nawawi40/v1/hadith-06/ar-5bcab7cbcae4e06ae7c4c4b4d54eb474821fbb0f9377316d18c3cc5ef75b2ed6.mp3",
+      "bytes": 802107,
+      "sha256": "5bcab7cbcae4e06ae7c4c4b4d54eb474821fbb0f9377316d18c3cc5ef75b2ed6"
+    },
+    {
+      "id": "hadith-06",
+      "track": "en",
+      "sourceKey": "audio/e4/e442b8e35c331870444db52f04cee17a1d7f5ed4105052ff47f769f8e9e998b7.mp3",
+      "key": "learning/nawawi40/v1/hadith-06/en-e2510fb9dfdd7582444e23c0551b09fb24881fdfd0faad7c49021fc32ea7d825.mp3",
+      "bytes": 870235,
+      "sha256": "e2510fb9dfdd7582444e23c0551b09fb24881fdfd0faad7c49021fc32ea7d825"
+    },
+    {
+      "id": "hadith-06",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/326faa81f6012d867276fc75a298f4e7b756725f28e52a733568161b54e0870c.mp3",
+      "key": "learning/nawawi40/v1/hadith-06/en-nadine-1dc50bcb2300d547e44c346bc1da195bdb62d1adac9d713505074c58263c6a65.mp3",
+      "bytes": 310090,
+      "sha256": "1dc50bcb2300d547e44c346bc1da195bdb62d1adac9d713505074c58263c6a65"
+    },
+    {
+      "id": "hadith-07",
+      "track": "ar",
+      "sourceKey": "audio/2b/2b8357f1eac91d140e298613e026ff42c7f537e0ba018091c1a55267c5709e9f.mp3",
+      "key": "learning/nawawi40/v1/hadith-07/ar-55f6001489a829475146c6eee3ba1d8b8c7c2bf7fc7a634c5ee050052f265796.mp3",
+      "bytes": 336083,
+      "sha256": "55f6001489a829475146c6eee3ba1d8b8c7c2bf7fc7a634c5ee050052f265796"
+    },
+    {
+      "id": "hadith-07",
+      "track": "en",
+      "sourceKey": "audio/21/2152a9360fd5b67613651cc7231ac1b7ddc8301e37ff07f8813f42f7ad0db53a.mp3",
+      "key": "learning/nawawi40/v1/hadith-07/en-01541aaf61a03ad2637cba9ff5d5ab7afc228ceb903f778ed8c63cd738eab999.mp3",
+      "bytes": 409226,
+      "sha256": "01541aaf61a03ad2637cba9ff5d5ab7afc228ceb903f778ed8c63cd738eab999"
+    },
+    {
+      "id": "hadith-07",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/cd92bb089cb9ffdc0bdd4e52a3b6dfdf46f0a1f821a42dc91443776157ce7595.mp3",
+      "key": "learning/nawawi40/v1/hadith-07/en-nadine-576592cc793ef47ba7d43fd8de1d711995417571d67980eddb8cb68808a6de55.mp3",
+      "bytes": 139249,
+      "sha256": "576592cc793ef47ba7d43fd8de1d711995417571d67980eddb8cb68808a6de55"
+    },
+    {
+      "id": "hadith-08",
+      "track": "ar",
+      "sourceKey": "audio/8a/8a977fa828b050515a1004ed0a956d8826897abc8879124f4444f90ee48be212.mp3",
+      "key": "learning/nawawi40/v1/hadith-08/ar-6dfe6ee9cb20c356a57f938edda6beefd3a0208bfa4d2d04ba5f9b79e2c6e0f1.mp3",
+      "bytes": 455619,
+      "sha256": "6dfe6ee9cb20c356a57f938edda6beefd3a0208bfa4d2d04ba5f9b79e2c6e0f1"
+    },
+    {
+      "id": "hadith-08",
+      "track": "en",
+      "sourceKey": "audio/79/7925c4d51d4ba7fea69191f85edefe20507f186d2d8440b01986be293fc72d8c.mp3",
+      "key": "learning/nawawi40/v1/hadith-08/en-d607fc6c797194113e6eeb9bde52054106139433323131e27187fafc1e82cdd8.mp3",
+      "bytes": 561781,
+      "sha256": "d607fc6c797194113e6eeb9bde52054106139433323131e27187fafc1e82cdd8"
+    },
+    {
+      "id": "hadith-08",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/53ddb2e285ecf9a5246157cd05d495548fd5edc93131c7c1206105aa22eb56cb.mp3",
+      "key": "learning/nawawi40/v1/hadith-08/en-nadine-c19f051437b66e2cec2f60270d511f5af1dbecd7b8d4b8f3e20be1e4ccce94ba.mp3",
+      "bytes": 176239,
+      "sha256": "c19f051437b66e2cec2f60270d511f5af1dbecd7b8d4b8f3e20be1e4ccce94ba"
+    },
+    {
+      "id": "hadith-09",
+      "track": "ar",
+      "sourceKey": "audio/b1/b1bee154d01d664e9ea2ffa422c0f762792ec7dc2674722ba01045ed972f1bd9.mp3",
+      "key": "learning/nawawi40/v1/hadith-09/ar-c700a69a71227119da899b28ae4d5adb7190acafc607a900c8d70434b5ffe061.mp3",
+      "bytes": 402120,
+      "sha256": "c700a69a71227119da899b28ae4d5adb7190acafc607a900c8d70434b5ffe061"
+    },
+    {
+      "id": "hadith-09",
+      "track": "en",
+      "sourceKey": "audio/09/0920d52facb78540f6420615a9fc5ca50f181751c34487c99f39e111797283ff.mp3",
+      "key": "learning/nawawi40/v1/hadith-09/en-b4fe37971489b440086ef3653a64f9b8da92c5a09aecc10b2847c6afd0d29588.mp3",
+      "bytes": 405464,
+      "sha256": "b4fe37971489b440086ef3653a64f9b8da92c5a09aecc10b2847c6afd0d29588"
+    },
+    {
+      "id": "hadith-09",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/46dc36a5eea700b3f228c587d939ff643cd429ba87a244db9bd1a220a65c3f89.mp3",
+      "key": "learning/nawawi40/v1/hadith-09/en-nadine-ebba7a737df4722602efcd4d2f5f4347c33346f24ad819fb83eb0f3b25c71e29.mp3",
+      "bytes": 128278,
+      "sha256": "ebba7a737df4722602efcd4d2f5f4347c33346f24ad819fb83eb0f3b25c71e29"
+    },
+    {
+      "id": "hadith-10",
+      "track": "ar",
+      "sourceKey": "audio/bb/bb724dc1b28ca6fa465dac59d48677206b5dab38b056e8bcf4d49725aaf0d901.mp3",
+      "key": "learning/nawawi40/v1/hadith-10/ar-f5bab459b369048b4e98e58b3d24df3bf6a211b6c84aef13e7b09c867370b8b0.mp3",
+      "bytes": 758222,
+      "sha256": "f5bab459b369048b4e98e58b3d24df3bf6a211b6c84aef13e7b09c867370b8b0"
+    },
+    {
+      "id": "hadith-10",
+      "track": "en",
+      "sourceKey": "audio/ef/ef11d10297f21142221177b6d3e429b42a081d59cc63e5a4aab1f542042aaa9e.mp3",
+      "key": "learning/nawawi40/v1/hadith-10/en-21136aec0324dcfe25240473618deafbdbcf7d9b2f6afbfe3f153fc67056bceb.mp3",
+      "bytes": 1009833,
+      "sha256": "21136aec0324dcfe25240473618deafbdbcf7d9b2f6afbfe3f153fc67056bceb"
+    },
+    {
+      "id": "hadith-10",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/e653e9a16b92a6295d20873d3239d9c173065d00cd3cd02d49cf61de34a8b6a3.mp3",
+      "key": "learning/nawawi40/v1/hadith-10/en-nadine-46fe46f7d9f1e87eada536b6e55adce0070da4d743fda8c05be82324b9362fe8.mp3",
+      "bytes": 323883,
+      "sha256": "46fe46f7d9f1e87eada536b6e55adce0070da4d743fda8c05be82324b9362fe8"
+    },
+    {
+      "id": "hadith-11",
+      "track": "ar",
+      "sourceKey": "audio/23/231e9537491a3191d5b81d070181be1e29d3e7c195c757dd7ffae11242e5f382.mp3",
+      "key": "learning/nawawi40/v1/hadith-11/ar-7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31.mp3",
+      "bytes": 45601,
+      "sha256": "7f7c57108efbee48b872646739cfdf24156b87d88eb4bffd72aee22345a66a31"
+    },
+    {
+      "id": "hadith-11",
+      "track": "en",
+      "sourceKey": "audio/70/705b7faa53b7ab309dbca60293af341c714bde37f45474d4ef9d749b7f7348e0.mp3",
+      "key": "learning/nawawi40/v1/hadith-11/en-700d50ffe57d2ceb062ef86c860ab9b42ae817a1092f0524d2a42c1925768fc4.mp3",
+      "bytes": 71515,
+      "sha256": "700d50ffe57d2ceb062ef86c860ab9b42ae817a1092f0524d2a42c1925768fc4"
+    },
+    {
+      "id": "hadith-11",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/9ead858955de4bdedbbf88bb6536493543c2dc10adc888f24f1f7f14fff3f4ae.mp3",
+      "key": "learning/nawawi40/v1/hadith-11/en-nadine-fc13dc3ec8dcbff7ec3aa8a8b567df2107ee8fc0b2b5e8b5e3b252e6721e0200.mp3",
+      "bytes": 26087,
+      "sha256": "fc13dc3ec8dcbff7ec3aa8a8b567df2107ee8fc0b2b5e8b5e3b252e6721e0200"
+    },
+    {
+      "id": "hadith-12",
+      "track": "ar",
+      "sourceKey": "audio/e3/e390f16165d65af9ba482670e7f6b15dff0e63b3a1f99f3268c71297a66200c4.mp3",
+      "key": "learning/nawawi40/v1/hadith-12/ar-4faa4f47abe1787fb8ff7c80d3bf077f9f3970ca0b1367d8d4707fa8407b68ca.mp3",
+      "bytes": 194395,
+      "sha256": "4faa4f47abe1787fb8ff7c80d3bf077f9f3970ca0b1367d8d4707fa8407b68ca"
+    },
+    {
+      "id": "hadith-12",
+      "track": "en",
+      "sourceKey": "audio/86/86c506e57297e0e45bab2e6f76f6d7572be9fc3300576214aac324bbf56f8bc7.mp3",
+      "key": "learning/nawawi40/v1/hadith-12/en-057d7240f655f632cf2969d0bbcf2df1dfabf31fa36ee0351199080a5d381729.mp3",
+      "bytes": 241624,
+      "sha256": "057d7240f655f632cf2969d0bbcf2df1dfabf31fa36ee0351199080a5d381729"
+    },
+    {
+      "id": "hadith-12",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/7c61db429dfd2dd70d525c30cd05ac38bd99767142b9ed10b3ba1ffc6aa7b11b.mp3",
+      "key": "learning/nawawi40/v1/hadith-12/en-nadine-ba593b4bd2f0906b3a46f4a126bc908c03297911189e7e23c35870139981a0e6.mp3",
+      "bytes": 97401,
+      "sha256": "ba593b4bd2f0906b3a46f4a126bc908c03297911189e7e23c35870139981a0e6"
+    },
+    {
+      "id": "hadith-13",
+      "track": "ar",
+      "sourceKey": "audio/e5/e5269b0bc4026b2c54c0379cd3576e3c67f943592291b61de06a4a5357771b66.mp3",
+      "key": "learning/nawawi40/v1/hadith-13/ar-12537c6839c2299b0dad2fe87eff61f31d29d9fb329c3fae0c96eac12b9db341.mp3",
+      "bytes": 291779,
+      "sha256": "12537c6839c2299b0dad2fe87eff61f31d29d9fb329c3fae0c96eac12b9db341"
+    },
+    {
+      "id": "hadith-13",
+      "track": "en",
+      "sourceKey": "audio/34/34375111c72092a2c90216b03b083d442e9e1f9a026de6ed93520c5aa4e00ee7.mp3",
+      "key": "learning/nawawi40/v1/hadith-13/en-538047f8be90561999c83671c0e331dd252de91d73d51a0fb43f3376c7c38dd9.mp3",
+      "bytes": 106205,
+      "sha256": "538047f8be90561999c83671c0e331dd252de91d73d51a0fb43f3376c7c38dd9"
+    },
+    {
+      "id": "hadith-13",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/e7bc8edb18b092869e8df06f3bc22c3888783f290600b595713d8b3117ce1529.mp3",
+      "key": "learning/nawawi40/v1/hadith-13/en-nadine-425e9ad7773de72e12648918856d0c236027eb3c893272c2a018ddb8ae1cfea8.mp3",
+      "bytes": 30319,
+      "sha256": "425e9ad7773de72e12648918856d0c236027eb3c893272c2a018ddb8ae1cfea8"
+    },
+    {
+      "id": "hadith-14",
+      "track": "ar",
+      "sourceKey": "audio/b7/b76bea8dc95892ba3df67e5707b7f597fd43c1fe412b49bba0c5ff84eddf6a07.mp3",
+      "key": "learning/nawawi40/v1/hadith-14/ar-8d662b799bc95c2461932356dbe36ed0cbd472ccefbe294c5c7ccd17830098d3.mp3",
+      "bytes": 368266,
+      "sha256": "8d662b799bc95c2461932356dbe36ed0cbd472ccefbe294c5c7ccd17830098d3"
+    },
+    {
+      "id": "hadith-14",
+      "track": "en",
+      "sourceKey": "audio/a7/a785d220309f1169b63e09e7fd22c3067884a7c4f8ccff67e8b30aa7fd6c06ce.mp3",
+      "key": "learning/nawawi40/v1/hadith-14/en-e54cd2d4a83c4ec3314f99de98e06a3ab95e6314bb0540d92436f0dbe77923bd.mp3",
+      "bytes": 401702,
+      "sha256": "e54cd2d4a83c4ec3314f99de98e06a3ab95e6314bb0540d92436f0dbe77923bd"
+    },
+    {
+      "id": "hadith-14",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/27ecbf03659af1e55815bfd1dcb0a791b61f2f0bf699e02a8d5888e02275242b.mp3",
+      "key": "learning/nawawi40/v1/hadith-14/en-nadine-395db7939df90db7e8608b0dd780e9537acd0f74d7627755ed94b2c5c28fc0d3.mp3",
+      "bytes": 119031,
+      "sha256": "395db7939df90db7e8608b0dd780e9537acd0f74d7627755ed94b2c5c28fc0d3"
+    },
+    {
+      "id": "hadith-15",
+      "track": "ar",
+      "sourceKey": "audio/50/50569d398743b0cce8bbc975b65c7729e29a9e33ce82631b1322dd8728b53818.mp3",
+      "key": "learning/nawawi40/v1/hadith-15/ar-569923db59cd619e6e4e6eb7fca1a90d71f86d4c44a35494ec882fad4144a57c.mp3",
+      "bytes": 409644,
+      "sha256": "569923db59cd619e6e4e6eb7fca1a90d71f86d4c44a35494ec882fad4144a57c"
+    },
+    {
+      "id": "hadith-15",
+      "track": "en",
+      "sourceKey": "audio/53/533e9fc7a3f4e648cc36c4d626a877bf821e12860fc0ce5f57362f7692317d92.mp3",
+      "key": "learning/nawawi40/v1/hadith-15/en-758ad2cb615347dd6d19d9681d3181b10135e9cd99c2429ed1fe607c83225915.mp3",
+      "bytes": 382476,
+      "sha256": "758ad2cb615347dd6d19d9681d3181b10135e9cd99c2429ed1fe607c83225915"
+    },
+    {
+      "id": "hadith-15",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/24c12f4b981e3ed7656788d3457a44947305ff9b949f033cb13141f45dca8cea.mp3",
+      "key": "learning/nawawi40/v1/hadith-15/en-nadine-b634010f4c9be4bf956c0ac16bb72d322450ca668ff2b4baa630fdcdb006826c.mp3",
+      "bytes": 130472,
+      "sha256": "b634010f4c9be4bf956c0ac16bb72d322450ca668ff2b4baa630fdcdb006826c"
+    },
+    {
+      "id": "hadith-16",
+      "track": "ar",
+      "sourceKey": "audio/b5/b5dcfb751b6091cf20510baef2a7d65b9dcdb430b83c18df554921cbffd56a53.mp3",
+      "key": "learning/nawawi40/v1/hadith-16/ar-a895dbea525376b4930986ea97637f53c7c58ac384bab50ac8a4b0b29ddfb568.mp3",
+      "bytes": 229921,
+      "sha256": "a895dbea525376b4930986ea97637f53c7c58ac384bab50ac8a4b0b29ddfb568"
+    },
+    {
+      "id": "hadith-16",
+      "track": "en",
+      "sourceKey": "audio/72/724071d692a949c2195acd553a10ac71ff9076b5cdd1101e4a790e7af829edd7.mp3",
+      "key": "learning/nawawi40/v1/hadith-16/en-76eaf27fa016af64e455bad41411929aaa44cf9891216b1345531319167adcd5.mp3",
+      "bytes": 328559,
+      "sha256": "76eaf27fa016af64e455bad41411929aaa44cf9891216b1345531319167adcd5"
+    },
+    {
+      "id": "hadith-16",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/fff5d3a4c74b0b946260230e875557d3733e57ab8e536325733a00c599c9796f.mp3",
+      "key": "learning/nawawi40/v1/hadith-16/en-nadine-52e4249e3c1bf905bef772f642fc431ff1eca8f220f08f0beaaaf7dfa5c396fc.mp3",
+      "bytes": 105551,
+      "sha256": "52e4249e3c1bf905bef772f642fc431ff1eca8f220f08f0beaaaf7dfa5c396fc"
+    },
+    {
+      "id": "hadith-17",
+      "track": "ar",
+      "sourceKey": "audio/e9/e92a2e23dff25a3bffe3bda0afabc52ef3d4c4009d62375452b9899fcc8077dd.mp3",
+      "key": "learning/nawawi40/v1/hadith-17/ar-ce0d59f69c73fa314c504c24095d1259fad3cff8802e4e7e5b79746d93e77c73.mp3",
+      "bytes": 412151,
+      "sha256": "ce0d59f69c73fa314c504c24095d1259fad3cff8802e4e7e5b79746d93e77c73"
+    },
+    {
+      "id": "hadith-17",
+      "track": "en",
+      "sourceKey": "audio/34/34d54166c6a4418c9ab50467747bec9c55b670774b0315f5f21a2b5ce0995667.mp3",
+      "key": "learning/nawawi40/v1/hadith-17/en-eb404c049f00d349e6302626876c379f067ab343ccda3557891c60aa05dc526a.mp3",
+      "bytes": 316021,
+      "sha256": "eb404c049f00d349e6302626876c379f067ab343ccda3557891c60aa05dc526a"
+    },
+    {
+      "id": "hadith-17",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/886894c91c07b9bd55f6de13ac44e76f55cf26e6b24722c753e82de2372a4459.mp3",
+      "key": "learning/nawawi40/v1/hadith-17/en-nadine-6049be1ec8a4680f724b2f8497f06995dca4d235071792e02f324c4cfd520e1c.mp3",
+      "bytes": 106022,
+      "sha256": "6049be1ec8a4680f724b2f8497f06995dca4d235071792e02f324c4cfd520e1c"
+    },
+    {
+      "id": "hadith-18",
+      "track": "ar",
+      "sourceKey": "audio/5a/5a7233ebeff3cc113fcc4480a623c8b0cc1f61feb4e084879eb1950371514773.mp3",
+      "key": "learning/nawawi40/v1/hadith-18/ar-96bdafaaf0d935fc63d9d639009ca282252492516f3161f8e2464392c3096395.mp3",
+      "bytes": 331067,
+      "sha256": "96bdafaaf0d935fc63d9d639009ca282252492516f3161f8e2464392c3096395"
+    },
+    {
+      "id": "hadith-18",
+      "track": "en",
+      "sourceKey": "audio/2e/2ec8da624aa46138e3ecb1685e4dcf9f060f676a7f73cb7c7a7b139be62d6a43.mp3",
+      "key": "learning/nawawi40/v1/hadith-18/en-ffe65bec83e6289e20ce64f24c0725a552ba829c4ad4362dce525c823933e9e3.mp3",
+      "bytes": 353219,
+      "sha256": "ffe65bec83e6289e20ce64f24c0725a552ba829c4ad4362dce525c823933e9e3"
+    },
+    {
+      "id": "hadith-18",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/c0ea80defb15a711b20592ffadb74ba71d3a18ea63c53894a75813833e471e47.mp3",
+      "key": "learning/nawawi40/v1/hadith-18/en-nadine-7d4d3d870d06968c07347c1348c5a0abdda5e097925350131d2890b7a07c65e4.mp3",
+      "bytes": 122009,
+      "sha256": "7d4d3d870d06968c07347c1348c5a0abdda5e097925350131d2890b7a07c65e4"
+    },
+    {
+      "id": "hadith-19",
+      "track": "ar",
+      "sourceKey": "audio/aa/aa87918378ffa3857b41e2ab9c1b9aac54a38ffd4fbc255e952f0b34c207959f.mp3",
+      "key": "learning/nawawi40/v1/hadith-19/ar-1b5c093bdadf22153ef2e83163ce83ab726366906e10815a68d3eaa4fc1ee5d4.mp3",
+      "bytes": 712246,
+      "sha256": "1b5c093bdadf22153ef2e83163ce83ab726366906e10815a68d3eaa4fc1ee5d4"
+    },
+    {
+      "id": "hadith-19",
+      "track": "en",
+      "sourceKey": "audio/f8/f8ed436c1e17a7c9c46eacd8603df98d64c8da1eb601649ef569e93e57f9cf95.mp3",
+      "key": "learning/nawawi40/v1/hadith-19/en-29eb6731415a76ac6ceaf249bfd245908b5c3a78e55a72958b8ee4da1faa06eb.mp3",
+      "bytes": 795838,
+      "sha256": "29eb6731415a76ac6ceaf249bfd245908b5c3a78e55a72958b8ee4da1faa06eb"
+    },
+    {
+      "id": "hadith-19",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/26ba0612a65d767b24af5231494e319437904776bcfdd8c5ef7b085f67133bd4.mp3",
+      "key": "learning/nawawi40/v1/hadith-19/en-nadine-535b41267a3618fa9c7096d8725d6bfab89da46e1c2069304ccd841025164bf2.mp3",
+      "bytes": 269809,
+      "sha256": "535b41267a3618fa9c7096d8725d6bfab89da46e1c2069304ccd841025164bf2"
+    },
+    {
+      "id": "hadith-20",
+      "track": "ar",
+      "sourceKey": "audio/c6/c698d1eee93a1772f3b39146c7fae68f39a8c960f9005f572f259ca52c8ce258.mp3",
+      "key": "learning/nawawi40/v1/hadith-20/ar-564270241a60a41794af86f5d6320591fc26f5e439449343a4787e12b1194ea4.mp3",
+      "bytes": 287182,
+      "sha256": "564270241a60a41794af86f5d6320591fc26f5e439449343a4787e12b1194ea4"
+    },
+    {
+      "id": "hadith-20",
+      "track": "en",
+      "sourceKey": "audio/1e/1e44c732eaa3b4e5b92e06a8cb0c1d46ae7403a5d952cba011ccfd90a362a118.mp3",
+      "key": "learning/nawawi40/v1/hadith-20/en-82dd25ae63b72c2c7c3a323deeba7727abc97e1d5e8c8438da732397627472fe.mp3",
+      "bytes": 346532,
+      "sha256": "82dd25ae63b72c2c7c3a323deeba7727abc97e1d5e8c8438da732397627472fe"
+    },
+    {
+      "id": "hadith-20",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/8c3835b5f014e2f9b1a8335825ed244abc86c8b1d403131c43b300afd37575fc.mp3",
+      "key": "learning/nawawi40/v1/hadith-20/en-nadine-c11d0a7153da6759b15a7ce93009e71549c598b605179c020579f3cd477116b2.mp3",
+      "bytes": 115582,
+      "sha256": "c11d0a7153da6759b15a7ce93009e71549c598b605179c020579f3cd477116b2"
+    },
+    {
+      "id": "hadith-21",
+      "track": "ar",
+      "sourceKey": "audio/5c/5c3a498fd3d92970d2a2b20536aa956d4920b07ecebdfd6665b3e664bc1ba377.mp3",
+      "key": "learning/nawawi40/v1/hadith-21/ar-87130ce3266e8fb22f0410f025369c1607b4d98aed7f20425d45ef8aa73fff05.mp3",
+      "bytes": 299720,
+      "sha256": "87130ce3266e8fb22f0410f025369c1607b4d98aed7f20425d45ef8aa73fff05"
+    },
+    {
+      "id": "hadith-21",
+      "track": "en",
+      "sourceKey": "audio/09/09c1f50005549d49d582a11f5a39567556fcf97176f4f7fc6a91f3519364d586.mp3",
+      "key": "learning/nawawi40/v1/hadith-21/en-29be9a23d862a5a6246fe0d56d7c858fe442b2de66c220aeb8bd6aa18f583494.mp3",
+      "bytes": 331485,
+      "sha256": "29be9a23d862a5a6246fe0d56d7c858fe442b2de66c220aeb8bd6aa18f583494"
+    },
+    {
+      "id": "hadith-21",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/94121fe53a9049b0e6e1b1761f493d5bb56b4e97db90915dddc7817793dbbd56.mp3",
+      "key": "learning/nawawi40/v1/hadith-21/en-nadine-4ee5884ba984c2da4e746d269e6f4c7635334c752b285849244721c50726f31f.mp3",
+      "bytes": 102103,
+      "sha256": "4ee5884ba984c2da4e746d269e6f4c7635334c752b285849244721c50726f31f"
+    },
+    {
+      "id": "hadith-22",
+      "track": "ar",
+      "sourceKey": "audio/54/5462ecf4d477db12896ae0cba82bd09c430443703877d6f06668a2d44c7e1699.mp3",
+      "key": "learning/nawawi40/v1/hadith-22/ar-027e35419879cca38e6c6950e0f7e5aa7d1bfe0177c7c70d2c3c622b0f59ea9d.mp3",
+      "bytes": 423854,
+      "sha256": "027e35419879cca38e6c6950e0f7e5aa7d1bfe0177c7c70d2c3c622b0f59ea9d"
+    },
+    {
+      "id": "hadith-22",
+      "track": "en",
+      "sourceKey": "audio/84/84d73790a5ee4900e66c240fee97d312241a91b1abdc72702d3e163402b70d2b.mp3",
+      "key": "learning/nawawi40/v1/hadith-22/en-3c4765cf92b5eccc62769deb658de563f7e0b35c993b0976c1b6887d55e31c20.mp3",
+      "bytes": 451439,
+      "sha256": "3c4765cf92b5eccc62769deb658de563f7e0b35c993b0976c1b6887d55e31c20"
+    },
+    {
+      "id": "hadith-22",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/3c0c76a590d1b72f9d86fd628a5498c7b6067d6ce5bdf61598b7e48cbb3d636a.mp3",
+      "key": "learning/nawawi40/v1/hadith-22/en-nadine-cef83fd7f406b1a7ba688c67a906db2d1cf431bc7d54675f97b258f8c53d15fa.mp3",
+      "bytes": 162446,
+      "sha256": "cef83fd7f406b1a7ba688c67a906db2d1cf431bc7d54675f97b258f8c53d15fa"
+    },
+    {
+      "id": "hadith-23",
+      "track": "ar",
+      "sourceKey": "audio/7c/7cf2e24b96e83ae33ab110ead45a2d077f16b7a1a93bbca46a11ccc9e1bf8513.mp3",
+      "key": "learning/nawawi40/v1/hadith-23/ar-277f0517509b5d00a843a5d095ab30e7f814241ea010b780a4beab6d78a36ee7.mp3",
+      "bytes": 596053,
+      "sha256": "277f0517509b5d00a843a5d095ab30e7f814241ea010b780a4beab6d78a36ee7"
+    },
+    {
+      "id": "hadith-23",
+      "track": "en",
+      "sourceKey": "audio/f5/f5b347336ba45870830553511e908095e81a51dd2f497a67dc1564d0dc36c3f2.mp3",
+      "key": "learning/nawawi40/v1/hadith-23/en-c38477397d32f0e0c7f0be4467a44900054889d1060769ad818e78c83282e6ee.mp3",
+      "bytes": 543808,
+      "sha256": "c38477397d32f0e0c7f0be4467a44900054889d1060769ad818e78c83282e6ee"
+    },
+    {
+      "id": "hadith-23",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/55fe0f19603d35e9273b135660755bd0b2925b8db4ce96cf5bc625f962d833c6.mp3",
+      "key": "learning/nawawi40/v1/hadith-23/en-nadine-15ff2575991ae93466bde4bb71cb2c5c1e1f9716f8e2861380210d3a15f38dfe.mp3",
+      "bytes": 170596,
+      "sha256": "15ff2575991ae93466bde4bb71cb2c5c1e1f9716f8e2861380210d3a15f38dfe"
+    },
+    {
+      "id": "hadith-24",
+      "track": "ar",
+      "sourceKey": "audio/57/570daccc08775b4ec6fd05127aee29fcd312959744a2c57dcd2705ccd4ce65c8.mp3",
+      "key": "learning/nawawi40/v1/hadith-24/ar-90cc109334c498b96f95acdc57c5b4b3a4141a0ffd8d76cda64663de2fa43336.mp3",
+      "bytes": 1804373,
+      "sha256": "90cc109334c498b96f95acdc57c5b4b3a4141a0ffd8d76cda64663de2fa43336"
+    },
+    {
+      "id": "hadith-24",
+      "track": "en",
+      "sourceKey": "audio/5a/5a70c2b826d56231e972fade3dda8722e68d703b40ffa3190c6b9095af51d3be.mp3",
+      "key": "learning/nawawi40/v1/hadith-24/en-e95818577f62a30f7bbd444ef3e275092e30a91bd99dd980114ba67fc4b8c61a.mp3",
+      "bytes": 1382235,
+      "sha256": "e95818577f62a30f7bbd444ef3e275092e30a91bd99dd980114ba67fc4b8c61a"
+    },
+    {
+      "id": "hadith-24",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/43db909388dd30c851a650ccd8a91a82299d1ce384c5558ae0ee5df7520415db.mp3",
+      "key": "learning/nawawi40/v1/hadith-24/en-nadine-dda7139fc31a0eb152ed2e66419415e6d19f5727de4f268554d969acb642c5ec.mp3",
+      "bytes": 471527,
+      "sha256": "dda7139fc31a0eb152ed2e66419415e6d19f5727de4f268554d969acb642c5ec"
+    },
+    {
+      "id": "hadith-25",
+      "track": "ar",
+      "sourceKey": "audio/20/20e27a08d4283e19efeaa40575a1fd4509ea4dc0bba5ddaafa0b968a30178eb6.mp3",
+      "key": "learning/nawawi40/v1/hadith-25/ar-74e85723f4b42eee68bd95b9eb784bc802f0c5b70488b5f1c7e1c43c59f567bf.mp3",
+      "bytes": 1080886,
+      "sha256": "74e85723f4b42eee68bd95b9eb784bc802f0c5b70488b5f1c7e1c43c59f567bf"
+    },
+    {
+      "id": "hadith-25",
+      "track": "en",
+      "sourceKey": "audio/b0/b06b6146d21e2851bf665c6b93b1217082da58d400930a266d8f9ed4b7369c46.mp3",
+      "key": "learning/nawawi40/v1/hadith-25/en-0b682006a2a7c84630dab2b9ad6c54f2d9a8127e01ad8de7c0397e1d7ea3279a.mp3",
+      "bytes": 793330,
+      "sha256": "0b682006a2a7c84630dab2b9ad6c54f2d9a8127e01ad8de7c0397e1d7ea3279a"
+    },
+    {
+      "id": "hadith-25",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/11aa488443a084907eeb9d4eb125efcd622d2465f7a8861bdb7d96cc3ccaad9a.mp3",
+      "key": "learning/nawawi40/v1/hadith-25/en-nadine-e023f019aebbf27a404ea4158d20b99bc4f300a41db7808b1ecb790a7387c70f.mp3",
+      "bytes": 281878,
+      "sha256": "e023f019aebbf27a404ea4158d20b99bc4f300a41db7808b1ecb790a7387c70f"
+    },
+    {
+      "id": "hadith-26",
+      "track": "ar",
+      "sourceKey": "audio/39/393af01148074d688e8f691c9bebed757fefe0d5b3cc01093f3cfd15e5b47773.mp3",
+      "key": "learning/nawawi40/v1/hadith-26/ar-67124f2de1ea3d8f0c194dfc4ccadd61da078d3e3d99405a76d62af260a28ad9.mp3",
+      "bytes": 608174,
+      "sha256": "67124f2de1ea3d8f0c194dfc4ccadd61da078d3e3d99405a76d62af260a28ad9"
+    },
+    {
+      "id": "hadith-26",
+      "track": "en",
+      "sourceKey": "audio/18/185bf3f2c2f14ae22029944a448b3a8e2179301d653a1cfc774db8dce5bf5c01.mp3",
+      "key": "learning/nawawi40/v1/hadith-26/en-aff726b0ef890edb88735948406710f20f9f65203b15ff8f13198d249e2bd0b9.mp3",
+      "bytes": 463142,
+      "sha256": "aff726b0ef890edb88735948406710f20f9f65203b15ff8f13198d249e2bd0b9"
+    },
+    {
+      "id": "hadith-26",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/f42513b3da8c3e74eecfbb6f1f1ae7aa9a52c23a261cde3438576b3681fb175b.mp3",
+      "key": "learning/nawawi40/v1/hadith-26/en-nadine-7c1cfca23153f6e51e05230ee81d1332ee2d2b4a707e300dec68ed2822184c71.mp3",
+      "bytes": 160095,
+      "sha256": "7c1cfca23153f6e51e05230ee81d1332ee2d2b4a707e300dec68ed2822184c71"
+    },
+    {
+      "id": "hadith-27",
+      "track": "ar",
+      "sourceKey": "audio/5c/5c972bd02107a5bd63318c9f8509dbf7d7cc2c08a2c0b1ccf4bf90553c86cb32.mp3",
+      "key": "learning/nawawi40/v1/hadith-27/ar-9baaab05c11add5e209390a6d08e54a47024e9991073e2216531bbd35cda3e42.mp3",
+      "bytes": 687586,
+      "sha256": "9baaab05c11add5e209390a6d08e54a47024e9991073e2216531bbd35cda3e42"
+    },
+    {
+      "id": "hadith-27",
+      "track": "en",
+      "sourceKey": "audio/b3/b36323a00f587bce02c5cf45929e76e338e72d051f750ebb3477835a7e11c385.mp3",
+      "key": "learning/nawawi40/v1/hadith-27/en-a172c10081677a7fb0bc6d9fc746d64fcefeea0d2862272cf7f373ac1f090f7a.mp3",
+      "bytes": 748608,
+      "sha256": "a172c10081677a7fb0bc6d9fc746d64fcefeea0d2862272cf7f373ac1f090f7a"
+    },
+    {
+      "id": "hadith-27",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/9b36f767eb4112396af3453138861c0b3f848dd8b924c761f57b1831749c219a.mp3",
+      "key": "learning/nawawi40/v1/hadith-27/en-nadine-7bee881fb47964347fb9c884bd4608f5152b88380f0a2761001dafa58cb84a24.mp3",
+      "bytes": 270123,
+      "sha256": "7bee881fb47964347fb9c884bd4608f5152b88380f0a2761001dafa58cb84a24"
+    },
+    {
+      "id": "hadith-28",
+      "track": "ar",
+      "sourceKey": "audio/e4/e4725d3eb40044adc1dc6ba9e8854addf58fb05c9ecdd4f1c44a3d6b99b275cb.mp3",
+      "key": "learning/nawawi40/v1/hadith-28/ar-68e5eed741b462da57f78b503b2e84efda078d9e92d4a3c03d3e47cd763cd34b.mp3",
+      "bytes": 731472,
+      "sha256": "68e5eed741b462da57f78b503b2e84efda078d9e92d4a3c03d3e47cd763cd34b"
+    },
+    {
+      "id": "hadith-28",
+      "track": "en",
+      "sourceKey": "audio/d1/d1386aba9f6848d863099076b71883998548ef9b986303d7d449eb5ab493a0c7.mp3",
+      "key": "learning/nawawi40/v1/hadith-28/en-a51a88d50a4d51807af37bb9f150389824729450f2b1f56c8c497af02de5714c.mp3",
+      "bytes": 802525,
+      "sha256": "a51a88d50a4d51807af37bb9f150389824729450f2b1f56c8c497af02de5714c"
+    },
+    {
+      "id": "hadith-28",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/5a90b1ab2d5184f9eed01da62ebdf94270a8cf04b1c7baa7711d78d98708c392.mp3",
+      "key": "learning/nawawi40/v1/hadith-28/en-nadine-fd91f24474ca658462cea98a649c4d5c590b8614830ebe5b0b464d372b3ab3e2.mp3",
+      "bytes": 279997,
+      "sha256": "fd91f24474ca658462cea98a649c4d5c590b8614830ebe5b0b464d372b3ab3e2"
+    },
+    {
+      "id": "hadith-29",
+      "track": "ar",
+      "sourceKey": "audio/2a/2aedc7a844b80b40688b8548e176cf6a0331adc6194fed040b6b6b507aea24de.mp3",
+      "key": "learning/nawawi40/v1/hadith-29/ar-eb0ea7e84d6dce7bfc1c077798e4fa95ce08ed8f6e7046402938fb0021098716.mp3",
+      "bytes": 1528938,
+      "sha256": "eb0ea7e84d6dce7bfc1c077798e4fa95ce08ed8f6e7046402938fb0021098716"
+    },
+    {
+      "id": "hadith-29",
+      "track": "en",
+      "sourceKey": "audio/55/556590f537a69891a0937e7d7bfd9229e17b873806affb5381d3cf8ce6b3214a.mp3",
+      "key": "learning/nawawi40/v1/hadith-29/en-d84b227386359963878e4c8451f5577e8b60076e88d414a08bfd633eac65c47c.mp3",
+      "bytes": 1351306,
+      "sha256": "d84b227386359963878e4c8451f5577e8b60076e88d414a08bfd633eac65c47c"
+    },
+    {
+      "id": "hadith-29",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/2c68b2c9d6d72d13391914df51df64b1cadd6401ced99dff2c5fa1280bca6cf2.mp3",
+      "key": "learning/nawawi40/v1/hadith-29/en-nadine-d8ef6fe63791744a4c3f059f4b0e5f8bf29e3bd830d2877c70033969b8a04f55.mp3",
+      "bytes": 456794,
+      "sha256": "d8ef6fe63791744a4c3f059f4b0e5f8bf29e3bd830d2877c70033969b8a04f55"
+    },
+    {
+      "id": "hadith-30",
+      "track": "ar",
+      "sourceKey": "audio/8b/8b5498dbae9bcc80b3ca6622903a4389d3277de3e974e1638e6a8ce68b0566ae.mp3",
+      "key": "learning/nawawi40/v1/hadith-30/ar-3a477280a8abd4abfb99ec143053a831f8fdd3f8331e486e039a2f6e28faee38.mp3",
+      "bytes": 284256,
+      "sha256": "3a477280a8abd4abfb99ec143053a831f8fdd3f8331e486e039a2f6e28faee38"
+    },
+    {
+      "id": "hadith-30",
+      "track": "en",
+      "sourceKey": "audio/c6/c632980d6fae5592ea6546b3013260f909be83d4aeda8b239f97ab676a86aaa2.mp3",
+      "key": "learning/nawawi40/v1/hadith-30/en-d01a0bf9f3bd8be3fdc7ce2fde152311d4a33832c1505777c4af7a4da1635290.mp3",
+      "bytes": 356981,
+      "sha256": "d01a0bf9f3bd8be3fdc7ce2fde152311d4a33832c1505777c4af7a4da1635290"
+    },
+    {
+      "id": "hadith-30",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/3e227989eb3c0f18f3c78c321672a233a75b8a16c4b5798b492822a0a8976922.mp3",
+      "key": "learning/nawawi40/v1/hadith-30/en-nadine-da28e8c1886b1af4d5b67d4726019d8909625125dd6c48c8897257fbc057479c.mp3",
+      "bytes": 119814,
+      "sha256": "da28e8c1886b1af4d5b67d4726019d8909625125dd6c48c8897257fbc057479c"
+    },
+    {
+      "id": "hadith-31",
+      "track": "ar",
+      "sourceKey": "audio/a7/a7665f4a66edec30d3720bc387cb509149cd901433f3bfa7733ee71c1fd19d11.mp3",
+      "key": "learning/nawawi40/v1/hadith-31/ar-2bd3a707295f2c9fab2d7a1d3a1c30cf043c82900469f50c288f2a399cd97eec.mp3",
+      "bytes": 402956,
+      "sha256": "2bd3a707295f2c9fab2d7a1d3a1c30cf043c82900469f50c288f2a399cd97eec"
+    },
+    {
+      "id": "hadith-31",
+      "track": "en",
+      "sourceKey": "audio/2f/2ff82a83674e361375495d1d1edb7707f1c905cfddb1f5e7203026135793ff7e.mp3",
+      "key": "learning/nawawi40/v1/hadith-31/en-b829ebd305f481ee402e62fe22bb3d7e0b2510b9e1df4829bbddb6f048fda984.mp3",
+      "bytes": 486130,
+      "sha256": "b829ebd305f481ee402e62fe22bb3d7e0b2510b9e1df4829bbddb6f048fda984"
+    },
+    {
+      "id": "hadith-31",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/b6d8dc13baaeed1e432ddb763b5b4d090f3bc2406d0e663ae8f4700529deb0eb.mp3",
+      "key": "learning/nawawi40/v1/hadith-31/en-nadine-5ad1249c5a7cdee658076aef45b35c682f4e3202de33c51ccf7434075bf9386f.mp3",
+      "bytes": 172791,
+      "sha256": "5ad1249c5a7cdee658076aef45b35c682f4e3202de33c51ccf7434075bf9386f"
+    },
+    {
+      "id": "hadith-32",
+      "track": "ar",
+      "sourceKey": "audio/a4/a43ed65d180a63e365c68f96bbc98d355bde17792a273a47864e18b0e4f57ed0.mp3",
+      "key": "learning/nawawi40/v1/hadith-32/ar-664cb555005eb9018e92acf0eea887941bc4336d39f2bf7b14080ed52a4f97f2.mp3",
+      "bytes": 219472,
+      "sha256": "664cb555005eb9018e92acf0eea887941bc4336d39f2bf7b14080ed52a4f97f2"
+    },
+    {
+      "id": "hadith-32",
+      "track": "en",
+      "sourceKey": "audio/18/1830a7b88d41e7fdd5dbaa7d4aecfe2fb4e4b90b3d70dd0c19c3238c57d2fe31.mp3",
+      "key": "learning/nawawi40/v1/hadith-32/en-36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9.mp3",
+      "bytes": 57304,
+      "sha256": "36345fb3fb51b67c055ba254d3af5e4917d0f79e0ed685e668394d9e87e052e9"
+    },
+    {
+      "id": "hadith-32",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/01e941bbbd293fe1ddca89bb79f95155c08bd9b3db250ac20044529ec42f0003.mp3",
+      "key": "learning/nawawi40/v1/hadith-32/en-nadine-7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4.mp3",
+      "bytes": 21228,
+      "sha256": "7922d01eadb42f6e9a75d6b6e75033568ff7489a838ae368c7a7ffd397abedc4"
+    },
+    {
+      "id": "hadith-33",
+      "track": "ar",
+      "sourceKey": "audio/5f/5f596686612f7151b3e346d9144f690f83c76ae7442e02cd6695195ea85e594f.mp3",
+      "key": "learning/nawawi40/v1/hadith-33/ar-a8fbb2d3710d9930a8d3c2e063873db833a146f562a39b832e4025b1348dde62.mp3",
+      "bytes": 305154,
+      "sha256": "a8fbb2d3710d9930a8d3c2e063873db833a146f562a39b832e4025b1348dde62"
+    },
+    {
+      "id": "hadith-33",
+      "track": "en",
+      "sourceKey": "audio/26/263cbe635c10a83e01028e8c9f5eea5a4d342e750dbe8fec76759274357aa80d.mp3",
+      "key": "learning/nawawi40/v1/hadith-33/en-877d245c5b6f60f9923e2cfd8a349e6b5ab3fb00a2dfd7576696ba3b57d9ed77.mp3",
+      "bytes": 324798,
+      "sha256": "877d245c5b6f60f9923e2cfd8a349e6b5ab3fb00a2dfd7576696ba3b57d9ed77"
+    },
+    {
+      "id": "hadith-33",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/a65d38b4f6b8b458bf557b4c2d6c11d5f2c571f1ee10798bc0ff766eeed38d2a.mp3",
+      "key": "learning/nawawi40/v1/hadith-33/en-nadine-7c580471d9b0fcd3ad8ae780f58c2e6d6311b69b0e7a385477ce4030996ffe39.mp3",
+      "bytes": 117934,
+      "sha256": "7c580471d9b0fcd3ad8ae780f58c2e6d6311b69b0e7a385477ce4030996ffe39"
+    },
+    {
+      "id": "hadith-34",
+      "track": "ar",
+      "sourceKey": "audio/75/7589e049f018992f88ca75bb57d914fce122fbdd25a2be4fbab4da725277355e.mp3",
+      "key": "learning/nawawi40/v1/hadith-34/ar-c776d0d8e5838fff52c10d7eaab17f2b7708a66c8e70117f78d187e5b0b2706c.mp3",
+      "bytes": 328142,
+      "sha256": "c776d0d8e5838fff52c10d7eaab17f2b7708a66c8e70117f78d187e5b0b2706c"
+    },
+    {
+      "id": "hadith-34",
+      "track": "en",
+      "sourceKey": "audio/3a/3a6c9dc88ffadb1a18f017403d631e1d35570eb86d913e761470e59b2288726d.mp3",
+      "key": "learning/nawawi40/v1/hadith-34/en-12dbf1423e21cc7a87a4b122135fc226f2629d9f6f23b5fcd8a32f38af266d32.mp3",
+      "bytes": 430959,
+      "sha256": "12dbf1423e21cc7a87a4b122135fc226f2629d9f6f23b5fcd8a32f38af266d32"
+    },
+    {
+      "id": "hadith-34",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/413e39376bc2b175393ddd66c2df06c269c421dfdbe6e088ca23cecd935a8680.mp3",
+      "key": "learning/nawawi40/v1/hadith-34/en-nadine-392b9380cb6b44cc227577ba42bd979a526c7e52486d5f3721c3a7cb224686a7.mp3",
+      "bytes": 142071,
+      "sha256": "392b9380cb6b44cc227577ba42bd979a526c7e52486d5f3721c3a7cb224686a7"
+    },
+    {
+      "id": "hadith-35",
+      "track": "ar",
+      "sourceKey": "audio/b0/b03bdc915e02b69875b7f6416651537f0eaaf4be3b9b313dbd273fb14dabd3ad.mp3",
+      "key": "learning/nawawi40/v1/hadith-35/ar-5d7cd2187322491206b95f417f53f198430e40c22bf157a676e8d62a0ab74e33.mp3",
+      "bytes": 663763,
+      "sha256": "5d7cd2187322491206b95f417f53f198430e40c22bf157a676e8d62a0ab74e33"
+    },
+    {
+      "id": "hadith-35",
+      "track": "en",
+      "sourceKey": "audio/29/29c7bcd6c54b6e36086cbd45c5baba8068bf5ef7884dd02c846b323b42c79266.mp3",
+      "key": "learning/nawawi40/v1/hadith-35/en-9a0214dfc7b6ca29bbf37712cc5f75686c6c301b71ba5d90e40222bb5d2bbe66.mp3",
+      "bytes": 771596,
+      "sha256": "9a0214dfc7b6ca29bbf37712cc5f75686c6c301b71ba5d90e40222bb5d2bbe66"
+    },
+    {
+      "id": "hadith-35",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/30ae9c9c1b44893a810640d584e2aaef9b122bb8e7fba65f5634b0136c24dd2b.mp3",
+      "key": "learning/nawawi40/v1/hadith-35/en-nadine-23a549bed1e62828597f679301b63d91bace909cc899029af5f32e7d292d6f39.mp3",
+      "bytes": 260876,
+      "sha256": "23a549bed1e62828597f679301b63d91bace909cc899029af5f32e7d292d6f39"
+    },
+    {
+      "id": "hadith-36",
+      "track": "ar",
+      "sourceKey": "audio/97/97f71bcd10692e45d6dbddbafa997b44e3c4ae0d52d0571bc52ddb2bc1abfdcf.mp3",
+      "key": "learning/nawawi40/v1/hadith-36/ar-8ca06629bb435c74b2123f8cd3b72eb6666893e56e5ef9076ad2cabaf5cc94bd.mp3",
+      "bytes": 930003,
+      "sha256": "8ca06629bb435c74b2123f8cd3b72eb6666893e56e5ef9076ad2cabaf5cc94bd"
+    },
+    {
+      "id": "hadith-36",
+      "track": "en",
+      "sourceKey": "audio/d4/d4cc093b857624f2fded47e5185b69ebd96a5bb5af966023e40f56e01466b20d.mp3",
+      "key": "learning/nawawi40/v1/hadith-36/en-aba04418c6e241af5792d42b720bfab990b418a82257beb424a7c47cf23bbf85.mp3",
+      "bytes": 849755,
+      "sha256": "aba04418c6e241af5792d42b720bfab990b418a82257beb424a7c47cf23bbf85"
+    },
+    {
+      "id": "hadith-36",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/cc91743ffd41875eb3f737e874fc8afabd993780a0b8ecf04fab8ad01ac725e5.mp3",
+      "key": "learning/nawawi40/v1/hadith-36/en-nadine-361b826cdc816a8fc3c8af535a47bc00b02de20b4d6dfd6181ed42219f962f68.mp3",
+      "bytes": 291125,
+      "sha256": "361b826cdc816a8fc3c8af535a47bc00b02de20b4d6dfd6181ed42219f962f68"
+    },
+    {
+      "id": "hadith-37",
+      "track": "ar",
+      "sourceKey": "audio/88/88323f3d65d7b81953c85f56a00c0d2344e5b5048f51d494d1dfa216889a0f24.mp3",
+      "key": "learning/nawawi40/v1/hadith-37/ar-bc0c9c3584acd6c41efd4f14cffba3606da2f38fa823d827c88a85497257d7d9.mp3",
+      "bytes": 768671,
+      "sha256": "bc0c9c3584acd6c41efd4f14cffba3606da2f38fa823d827c88a85497257d7d9"
+    },
+    {
+      "id": "hadith-37",
+      "track": "en",
+      "sourceKey": "audio/9b/9b96b3e82b1e0b4239271bb3575c36cf175b8c4229c9df0d0fc89fbb21d28535.mp3",
+      "key": "learning/nawawi40/v1/hadith-37/en-4ff01a223f0c0869fa52e9adb2e98736b947a7c604cd485ac31c51e6d1895b29.mp3",
+      "bytes": 510372,
+      "sha256": "4ff01a223f0c0869fa52e9adb2e98736b947a7c604cd485ac31c51e6d1895b29"
+    },
+    {
+      "id": "hadith-37",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/389972efe27b81b706fdc3b091d3d3de938b6610d48c3ed3c44f654a875c43db.mp3",
+      "key": "learning/nawawi40/v1/hadith-37/en-nadine-20f8d0c1b87464b560535153bcf0d5e90d54a304762e501cd94e59f042d13392.mp3",
+      "bytes": 186740,
+      "sha256": "20f8d0c1b87464b560535153bcf0d5e90d54a304762e501cd94e59f042d13392"
+    },
+    {
+      "id": "hadith-38",
+      "track": "ar",
+      "sourceKey": "audio/c6/c67ced8de179863354dfe4cc597e58eb0e7cc391dcba4d5d20cf95580b215557.mp3",
+      "key": "learning/nawawi40/v1/hadith-38/ar-9e2cfe26b008a39d4cf7d0d1c821b894c562df4a7f9a2d46ea391584e797bc6d.mp3",
+      "bytes": 673376,
+      "sha256": "9e2cfe26b008a39d4cf7d0d1c821b894c562df4a7f9a2d46ea391584e797bc6d"
+    },
+    {
+      "id": "hadith-38",
+      "track": "en",
+      "sourceKey": "audio/77/7740db1450e1a21ec3efb6a40deccbe590176ef7d6e1875f3e98e0e3f96aab24.mp3",
+      "key": "learning/nawawi40/v1/hadith-38/en-b82ac66d66e2f2baf070f9b4e332b4b31ea84ab5af8290211d9ec79765150fe2.mp3",
+      "bytes": 784553,
+      "sha256": "b82ac66d66e2f2baf070f9b4e332b4b31ea84ab5af8290211d9ec79765150fe2"
+    },
+    {
+      "id": "hadith-38",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/940d13b94dbc93a50e55dc9512f6a653c97b342a942137d7d7412522202277fa.mp3",
+      "key": "learning/nawawi40/v1/hadith-38/en-nadine-3d4a48d3175cedcdc274e6b455fc1a0025db30c3e70268612d871248702c5aeb.mp3",
+      "bytes": 273258,
+      "sha256": "3d4a48d3175cedcdc274e6b455fc1a0025db30c3e70268612d871248702c5aeb"
+    },
+    {
+      "id": "hadith-39",
+      "track": "ar",
+      "sourceKey": "audio/f7/f7e821445d45db0ceb1a9470cf9b57c3fc16144484d0f00c979ab41e3bf3c973.mp3",
+      "key": "learning/nawawi40/v1/hadith-39/ar-2b84abe519415ebab22872d0efe0b752bd94fd5e1e0ffc43a8dcbb4e57cd6dda.mp3",
+      "bytes": 126685,
+      "sha256": "2b84abe519415ebab22872d0efe0b752bd94fd5e1e0ffc43a8dcbb4e57cd6dda"
+    },
+    {
+      "id": "hadith-39",
+      "track": "en",
+      "sourceKey": "audio/99/999ef61601d9d67a2d12a1b4ab4519c5dbe1dc301d33f163e7f51d80443d6954.mp3",
+      "key": "learning/nawawi40/v1/hadith-39/en-3f1cb012b447a9db6d71e5765198136208daf4912e9d18009a063e276b83b848.mp3",
+      "bytes": 126685,
+      "sha256": "3f1cb012b447a9db6d71e5765198136208daf4912e9d18009a063e276b83b848"
+    },
+    {
+      "id": "hadith-39",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/c4b509bc89f1a9c33ec5666263060054dcc0a18b0ceec26f6f29749b720020d0.mp3",
+      "key": "learning/nawawi40/v1/hadith-39/en-nadine-3d1ba673cc847257c4c54d9351f1d69fda5b65ce9135fd39df9cfebfc2dc69fb.mp3",
+      "bytes": 46306,
+      "sha256": "3d1ba673cc847257c4c54d9351f1d69fda5b65ce9135fd39df9cfebfc2dc69fb"
+    },
+    {
+      "id": "hadith-40",
+      "track": "ar",
+      "sourceKey": "audio/46/4659231e9fba94a7f4bf50df51c895fc9030e5fb5da9af5091acdde252cb063f.mp3",
+      "key": "learning/nawawi40/v1/hadith-40/ar-420965a020724c59573022d0f7599cb4cd4e3352832396f9ce3e94db449783b4.mp3",
+      "bytes": 474427,
+      "sha256": "420965a020724c59573022d0f7599cb4cd4e3352832396f9ce3e94db449783b4"
+    },
+    {
+      "id": "hadith-40",
+      "track": "en",
+      "sourceKey": "audio/c1/c182988a07dfd54b1c7ef3c1302eef22a4178d28ec765de88b5acc8449ab979e.mp3",
+      "key": "learning/nawawi40/v1/hadith-40/en-94f882ea018927055cd38b8b4b9142534acf045bcb9d9b504e9ac3761ba91f02.mp3",
+      "bytes": 291779,
+      "sha256": "94f882ea018927055cd38b8b4b9142534acf045bcb9d9b504e9ac3761ba91f02"
+    },
+    {
+      "id": "hadith-40",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/bf57c025b0f3cce9cb7023d67a76773ee3e0480e18de14599d9e539ebfeda81d.mp3",
+      "key": "learning/nawawi40/v1/hadith-40/en-nadine-ca508fbeb09ab184167d8a4df1bcf7846b89c2c60f7b860dbeb5f3fe99b8c395.mp3",
+      "bytes": 96618,
+      "sha256": "ca508fbeb09ab184167d8a4df1bcf7846b89c2c60f7b860dbeb5f3fe99b8c395"
+    },
+    {
+      "id": "hadith-41",
+      "track": "ar",
+      "sourceKey": "audio/6a/6a39c1328a980bc7ea7788cf9ee396916a1e3bc85420afc20958ae3d1d54696b.mp3",
+      "key": "learning/nawawi40/v1/hadith-41/ar-ecbab90614c642afe53359045c84f6b32d8c04da85c6d927d6dddbd2f525382a.mp3",
+      "bytes": 94084,
+      "sha256": "ecbab90614c642afe53359045c84f6b32d8c04da85c6d927d6dddbd2f525382a"
+    },
+    {
+      "id": "hadith-41",
+      "track": "en",
+      "sourceKey": "audio/e4/e47dbf719c78ba2ed995e6ed35f1d4de73e1324a38f0ef2b64fd9fe811cfed51.mp3",
+      "key": "learning/nawawi40/v1/hadith-41/en-25bbaad52ed55af5bb69b88436922aed10dfa82873acc66eb4ceb64635155ab2.mp3",
+      "bytes": 102026,
+      "sha256": "25bbaad52ed55af5bb69b88436922aed10dfa82873acc66eb4ceb64635155ab2"
+    },
+    {
+      "id": "hadith-41",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/093e653dc53c6f6bdfe0071321f6fcc6f177530f912fa19e3390ffd390a0f21f.mp3",
+      "key": "learning/nawawi40/v1/hadith-41/en-nadine-670d946ea928bfc8cad60ca7e6ede720c4d2cc787d27f089bc0da7d71a2aefc6.mp3",
+      "bytes": 28908,
+      "sha256": "670d946ea928bfc8cad60ca7e6ede720c4d2cc787d27f089bc0da7d71a2aefc6"
+    },
+    {
+      "id": "hadith-42",
+      "track": "ar",
+      "sourceKey": "audio/aa/aa996246dc1c24a2ba0310b95a4ce7128563ac6846a6ff0cb8900938a60bf7b9.mp3",
+      "key": "learning/nawawi40/v1/hadith-42/ar-c706237961ef19899aa582854d607cbc640a659309c9dd43007a9c74b24542c8.mp3",
+      "bytes": 466904,
+      "sha256": "c706237961ef19899aa582854d607cbc640a659309c9dd43007a9c74b24542c8"
+    },
+    {
+      "id": "hadith-42",
+      "track": "en",
+      "sourceKey": "audio/d0/d02c1cb836f44736aba803d9ac9eb35cfc9222793f1d04c3d269bbf35bfa70af.mp3",
+      "key": "learning/nawawi40/v1/hadith-42/en-8d30a05c27d4b5f2c84676e3ca58f379a2186334566044ecde6efd9f5f089822.mp3",
+      "bytes": 463142,
+      "sha256": "8d30a05c27d4b5f2c84676e3ca58f379a2186334566044ecde6efd9f5f089822"
+    },
+    {
+      "id": "hadith-42",
+      "track": "en-nadine",
+      "sourceKey": "audio/heygen-v1/nadine/be5afc185ffc9680b20fe35c4a29e5fc6aa060219768a6803f6b9609a3ebfe27.mp3",
+      "key": "learning/nawawi40/v1/hadith-42/en-nadine-b643fe7bb8b27439b8dcf451c2505cbd395cc4efd10cc8a33dc2964e39724819.mp3",
+      "bytes": 164014,
+      "sha256": "b643fe7bb8b27439b8dcf451c2505cbd395cc4efd10cc8a33dc2964e39724819"
+    }
+  ]
+}

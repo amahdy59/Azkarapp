@@ -94,6 +94,7 @@ export interface CollectionShareModalProps {
   dialogTitle?: string;
   dialogDescription?: string;
   initialFormat?: ShareFormat;
+  initialMeaning?: boolean;
   initialScope?: "current" | "selected" | "all";
   collection?: { items: Zikr[]; title: string; titleArabic?: string; titleEnglish?: string };
   contentAlignment?: "start" | "center" | "balanced";
@@ -133,6 +134,7 @@ export function CollectionShareModal({
   dialogTitle,
   dialogDescription,
   initialFormat,
+  initialMeaning = false,
   initialScope = "current",
   contentAlignment = "balanced",
 }: CollectionShareModalProps) {
@@ -157,7 +159,7 @@ export function CollectionShareModal({
     defaultShareAppearance(categoryId, themeMode) === "ivory" ? "editorial" : "classic",
   );
   const [format, setFormat] = useState<ShareFormat>(() => initialFormat ?? "story");
-  const [meaning, setMeaning] = useState(false);
+  const [meaning, setMeaning] = useState(initialMeaning);
   const [wordMeanings, setWordMeanings] = useState(false);
   const [exportLanguage, setExportLanguage] = useState<AppLanguage>(language);
   const [pronunciation, setPronunciation] = useState(false);

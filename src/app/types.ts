@@ -98,6 +98,7 @@ export type View =
   | "learn"
   | "learning_reader"
   | "learning_guide"
+  | "nawawi"
   | "progress"
   | "benefits"
   | "wird_benefits"

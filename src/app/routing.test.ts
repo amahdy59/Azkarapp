@@ -2,6 +2,18 @@ import { describe, expect, it, vi } from "vitest";
 import { parseHash, parseLocation, routeToHash } from "./routing";
 
 describe("routeToHash", () => {
+  it("opens Forty Hadith in ordinary production without a review flag", () => {
+    vi.stubEnv("DEV", false);
+    vi.stubGlobal("__LEARNING_REVIEW__", false);
+    try {
+      const route = { view: "nawawi" as const };
+      expect(routeToHash(route)).toBe("#/learn/nawawi");
+      expect(parseHash("#/learn/nawawi")).toEqual(route);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
   it("round-trips all complete English source routes in ordinary production and rejects unknown languages", () => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("__LEARNING_REVIEW__", false);

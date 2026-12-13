@@ -1,13 +1,13 @@
 {
-  "release": "2026-12-11-learning",
+  "release": "2026-12-13-nawawi",
   "ar": [
-    "افتح دروس الوضوء والصلاة من شاشة التعلّم وتابع من حيث توقفت.",
-    "اقرأ المختار والورد النبوي بالإنجليزية، واحتفظ بموضع القراءة في كل نسخة على حدة.",
-    "بعد تحميل الدروس، يمكنك الرجوع إلى خطوات الوضوء والصلاة حتى عند انقطاع الاتصال."
+    "اقرأ الأربعين النووية من شاشة التعلّم مع النص العربي والترجمة الإنجليزية.",
+    "استمع إلى تسجيلات الأحاديث واختر سرعة التشغيل المناسبة لك.",
+    "احفظ الأحاديث وتابع قراءتك مع المفردات والشرح والفوائد وروابط المصادر."
   ],
   "en": [
-    "Open the ablution and prayer lessons from Learn and pick up where you left off.",
-    "Read Al-Mukhtar and Al-Wird in English, with a separate reading position for each edition.",
-    "Once the lessons have loaded, revisit the steps of ablution and prayer offline."
+    "Read Al-Nawawi’s Forty Hadith from Learn with Arabic text and English translation.",
+    "Listen to the hadith recordings and choose your playback speed.",
+    "Bookmark hadiths and continue reading with vocabulary, explanations, benefits and source links."
   ]
 }

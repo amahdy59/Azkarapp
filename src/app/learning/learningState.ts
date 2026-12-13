@@ -1,7 +1,7 @@
 import type { LearningEditionId, LearningLanguage } from "./types";
 import { isWorshipStage } from "./worshipIdentity";
 
-export type LearningStateId = LearningEditionId | "guide-wudu" | "guide-prayer";
+export type LearningStateId = LearningEditionId | "guide-wudu" | "guide-prayer" | "nawawi";
 
 export const LEARNING_STATE_KEY = "azkar.learning.v1";
 export const LEARNING_READER_PREFS_KEY = "azkarapp.learning-reader-prefs.v1";
@@ -58,6 +58,7 @@ const ids: LearningStateId[] = [
   "dalil-al-mutamir:en",
   "dalil-al-mutamir-full",
 
+  "nawawi",
   "guide-wudu",
   "guide-prayer",
   "al-mukhtar:en",
@@ -79,7 +80,11 @@ export function normalizeLearningState(value: unknown): LearningState {
       raw as Partial<LearningReadingState>;
     const guide = id === "guide-wudu" ? "wudu" : id === "guide-prayer" ? "prayer" : undefined;
     const validPosition = (value: unknown): value is string =>
-      guide ? isWorshipStage(guide, value) : validUnit(value);
+      id === "nawawi"
+        ? typeof value === "string" && /^hadith-(0[1-9]|[1-3]\d|4[0-2])$/.test(value)
+        : guide
+          ? isWorshipStage(guide, value)
+          : validUnit(value);
     const normalizedPassages = Array.isArray(passageBookmarks)
       ? passageBookmarks
           .filter(

@@ -1,0 +1,1346 @@
+[
+  [
+    {
+      "term": "action",
+      "definition": "Something you do; a deed or act.",
+      "arabic": "الْأَعْمَال",
+      "gloss": "فعل"
+    },
+    {
+      "term": "intention",
+      "definition": "Your purpose or plan for doing something.",
+      "arabic": "النِّيَّات",
+      "gloss": "نيّة"
+    },
+    {
+      "term": "motive",
+      "definition": "The reason behind an action.",
+      "arabic": "نِيَّة",
+      "gloss": "دافع"
+    },
+    {
+      "term": "migrate",
+      "definition": "To move to another place to live.",
+      "arabic": "هِجْرَة",
+      "gloss": "يهاجر"
+    },
+    {
+      "term": "worldly gain",
+      "definition": "Money, possessions, status, or another material benefit.",
+      "arabic": "دُنْيَا",
+      "gloss": "مكسب دنيوي"
+    }
+  ],
+  [
+    {
+      "term": "inform me about",
+      "definition": "A request for someone to explain a topic.",
+      "arabic": "أَخْبِرْنِي عَنْ",
+      "gloss": "أخبرني عن"
+    },
+    {
+      "term": "believe in",
+      "definition": "To accept something as true or have faith in it.",
+      "arabic": "تُؤْمِنَ بِـ",
+      "gloss": "يؤمن بـ"
+    },
+    {
+      "term": "perform",
+      "definition": "To carry out an action or duty.",
+      "arabic": "تُقِيمَ / تَحُجَّ",
+      "gloss": "يؤدّي"
+    },
+    {
+      "term": "sign",
+      "definition": "Something that shows or suggests that an event will happen.",
+      "arabic": "أَمَارَات",
+      "gloss": "علامة"
+    },
+    {
+      "term": "questioner",
+      "definition": "A person who asks a question.",
+      "arabic": "السَّائِل",
+      "gloss": "سائل"
+    }
+  ],
+  [
+    {
+      "term": "declare the testimony of faith",
+      "definition": "To state that Allah alone is worthy of worship and Muhammad is His Messenger.",
+      "arabic": "شَهَادَة",
+      "gloss": "ينطق بالشهادتين"
+    },
+    {
+      "term": "establish the daily prayers",
+      "definition": "To perform the prescribed prayers regularly.",
+      "arabic": "إِقَام",
+      "gloss": "يقيم الصلوات اليومية"
+    },
+    {
+      "term": "pay zakat",
+      "definition": "To give the required charity on wealth that meets its conditions.",
+      "arabic": "الزَّكَاة",
+      "gloss": "يدفع الزكاة"
+    },
+    {
+      "term": "perform Hajj or go on pilgrimage",
+      "definition": "To make the prescribed pilgrimage to Makkah when able.",
+      "arabic": "حَجّ",
+      "gloss": "يؤدّي الحج أو يذهب للحج"
+    },
+    {
+      "term": "fast during Ramadan",
+      "definition": "To refrain from food, drink, and sexual activity from dawn to sunset during Ramadan.",
+      "arabic": "رَمَضَان",
+      "gloss": "يصوم رمضان"
+    }
+  ],
+  [
+    {
+      "term": "brought together",
+      "definition": "Gathered or assembled.",
+      "arabic": "يُجْمَعُ خَلْقُهُ",
+      "gloss": "جُمِعَ"
+    },
+    {
+      "term": "for a like period",
+      "definition": "For the same length of time.",
+      "arabic": "مِثْلَ ذَلِكَ",
+      "gloss": "لمدّة مماثلة"
+    },
+    {
+      "term": "write down",
+      "definition": "To record something in writing.",
+      "arabic": "كَتْبُ الرِّزْقِ وَالأَجَلِ",
+      "gloss": "يدوّن"
+    },
+    {
+      "term": "sustenance",
+      "definition": "Food, income, or other resources that support life.",
+      "arabic": "رِزْقٌ",
+      "gloss": "رزق"
+    },
+    {
+      "term": "life span",
+      "definition": "The length of a person's life.",
+      "arabic": "أَجَلٌ",
+      "gloss": "مدّة الحياة"
+    }
+  ],
+  [
+    {
+      "term": "on the authority of",
+      "definition": "As reported or narrated by someone.",
+      "arabic": "عَنْ",
+      "gloss": "بناءً على رواية"
+    },
+    {
+      "term": "innovates something",
+      "definition": "Introduces something new; here, an addition to religious practice.",
+      "arabic": "أَحْدَثَ",
+      "gloss": "يستحدث شيئًا"
+    },
+    {
+      "term": "this matter of ours",
+      "definition": "The religion and practice of Islam referred to in the narration.",
+      "arabic": "أَمْرِنَا هَذَا",
+      "gloss": "أمرنا هذا"
+    },
+    {
+      "term": "is not of it",
+      "definition": "Does not belong to it or form part of it.",
+      "arabic": "مَا لَيْسَ مِنْهُ",
+      "gloss": "ليس منه"
+    },
+    {
+      "term": "will be rejected",
+      "definition": "Will not be accepted.",
+      "arabic": "فَهُوَ رَدٌّ",
+      "gloss": "سيُرفض"
+    }
+  ],
+  [
+    {
+      "term": "lawful",
+      "definition": "Permitted; here, permitted under Islamic religious law.",
+      "arabic": "حَلَالٌ",
+      "gloss": "حلال"
+    },
+    {
+      "term": "unlawful",
+      "definition": "Not permitted; here, forbidden under Islamic religious law.",
+      "arabic": "حَرَامٌ",
+      "gloss": "حرام"
+    },
+    {
+      "term": "doubtful matters",
+      "definition": "Issues whose permissibility is unclear to many people.",
+      "arabic": "الشُّبُهَاتُ",
+      "gloss": "أمور مشتبهة"
+    },
+    {
+      "term": "avoid",
+      "definition": "To stay away from someone or something.",
+      "arabic": "اتَّقَى / يَجْتَنِبُ",
+      "gloss": "يتجنّب"
+    },
+    {
+      "term": "fall into",
+      "definition": "To enter or become involved in a situation.",
+      "arabic": "وَقَعَ فِي",
+      "gloss": "يقع في"
+    }
+  ],
+  [
+    {
+      "term": "give sincere advice",
+      "definition": "To offer honest guidance intended to help someone.",
+      "arabic": "تَقْدِيمُ النَّصِيحَةِ",
+      "gloss": "يقدّم نصيحة صادقة"
+    },
+    {
+      "term": "ask for advice",
+      "definition": "To request guidance or suggestions.",
+      "arabic": "طَلَبُ النَّصِيحَةِ",
+      "gloss": "يطلب النصيحة"
+    },
+    {
+      "term": "in private",
+      "definition": "Without other people present.",
+      "arabic": "عَلَى انْفِرَادٍ",
+      "gloss": "على انفراد"
+    },
+    {
+      "term": "speak gently",
+      "definition": "To speak calmly and considerately.",
+      "arabic": "التَّحَدُّثُ بِلُطْفٍ",
+      "gloss": "يتحدّث بلطف"
+    },
+    {
+      "term": "accept advice",
+      "definition": "To receive guidance with an open mind.",
+      "arabic": "قَبُولُ النَّصِيحَةِ",
+      "gloss": "يقبل النصيحة"
+    }
+  ],
+  [
+    {
+      "term": "be ordered to",
+      "definition": "To be given a command to do something.",
+      "arabic": "مَأْمُورٌ بِـ",
+      "gloss": "يُؤمَر بأن"
+    },
+    {
+      "term": "fight against",
+      "definition": "To oppose or engage in conflict with someone or something.",
+      "arabic": "يُقَاتِلُ دِفَاعاً",
+      "gloss": "يقاتل أو يقاوم"
+    },
+    {
+      "term": "testify that",
+      "definition": "To state formally that something is true.",
+      "arabic": "يَشْهَدُ بِأَنَّ",
+      "gloss": "يشهد بأنّ"
+    },
+    {
+      "term": "gain protection",
+      "definition": "To become protected from harm.",
+      "arabic": "يَعْصِمُ الدَّمَ وَالمَالَ",
+      "gloss": "ينال الحماية"
+    },
+    {
+      "term": "reckoning",
+      "definition": "An accounting of actions; here, accountability before Allah.",
+      "arabic": "الحِسَابُ",
+      "gloss": "حساب"
+    }
+  ],
+  [
+    {
+      "term": "forbidden",
+      "definition": "Not allowed; here, prohibited by religious guidance.",
+      "arabic": "مُحَرَّمٌ",
+      "gloss": "محرّم"
+    },
+    {
+      "term": "avoid",
+      "definition": "To keep away from something.",
+      "arabic": "يَجْتَنِبُ",
+      "gloss": "يتجنّب"
+    },
+    {
+      "term": "ordered to",
+      "definition": "Instructed to do something.",
+      "arabic": "مَأْمُورٌ بِـ",
+      "gloss": "مأمور بأن"
+    },
+    {
+      "term": "as much as you can",
+      "definition": "To the extent that you are able.",
+      "arabic": "مَا اسْتَطَعْتُمْ",
+      "gloss": "قدر استطاعتك"
+    },
+    {
+      "term": "excessive questioning",
+      "definition": "Asking more questions than is useful or necessary.",
+      "arabic": "كَثْرَةُ السُّؤَالِ",
+      "gloss": "الإكثار من الأسئلة"
+    }
+  ],
+  [
+    {
+      "term": "lawful",
+      "definition": "Permitted; here, permitted under Islamic religious law.",
+      "arabic": "حَلَالٌ / طَيِّبٌ",
+      "gloss": "حلال"
+    },
+    {
+      "term": "provision",
+      "definition": "Resources supplied to meet someone's needs.",
+      "arabic": "رِزْقٌ",
+      "gloss": "رزق"
+    },
+    {
+      "term": "righteous deed",
+      "definition": "An action considered morally and religiously good.",
+      "arabic": "عَمَلٌ صَالِحٌ",
+      "gloss": "عمل صالح"
+    },
+    {
+      "term": "journeyed far",
+      "definition": "Travelled a long distance.",
+      "arabic": "أَطَالَ السَّفَرَ",
+      "gloss": "سافر مسافة بعيدة"
+    },
+    {
+      "term": "supplication",
+      "definition": "A prayer asking Allah for help, guidance, or forgiveness.",
+      "arabic": "دُعَاءٌ",
+      "gloss": "دعاء"
+    }
+  ],
+  [
+    {
+      "term": "doubt",
+      "definition": "Uncertainty about whether something is true or right.",
+      "arabic": "الرِّيبَةُ / الشَّكُّ",
+      "gloss": "شكّ"
+    },
+    {
+      "term": "clear choice",
+      "definition": "An option that is easy to understand or decide on.",
+      "arabic": "الخِيَارُ البَيِّنُ",
+      "gloss": "خيار واضح"
+    },
+    {
+      "term": "feel sure",
+      "definition": "To be confident that something is true or right.",
+      "arabic": "يَطْمَئِنُّ / يَسْتَيْقِنُ",
+      "gloss": "يشعر باليقين"
+    },
+    {
+      "term": "check first",
+      "definition": "To verify information before acting.",
+      "arabic": "التَّثَبُّتُ أَوَّلاً",
+      "gloss": "يتحقّق أولًا"
+    },
+    {
+      "term": "safer option",
+      "definition": "An alternative with less risk.",
+      "arabic": "الخِيَارُ الأَحْوَطُ",
+      "gloss": "خيار أكثر أمانًا"
+    }
+  ],
+  [
+    {
+      "term": "concern someone",
+      "definition": "To affect someone or be relevant to them.",
+      "arabic": "يَعْنِيهِ / يَخُصُّهُ",
+      "gloss": "يعني شخصًا أو يخصّه"
+    },
+    {
+      "term": "private matter",
+      "definition": "A personal issue that is not public business.",
+      "arabic": "أَمْرٌ خَاصٌّ",
+      "gloss": "أمر خاص"
+    },
+    {
+      "term": "leave alone",
+      "definition": "To stop interfering with someone or something.",
+      "arabic": "يَدَعُهُ وَشَأْنَهُ",
+      "gloss": "يدع وشأنه"
+    },
+    {
+      "term": "pay attention",
+      "definition": "To focus on something carefully.",
+      "arabic": "يُرَكِّزُ الِانْتِبَاهَ",
+      "gloss": "ينتبه"
+    },
+    {
+      "term": "responsibility",
+      "definition": "A duty to take care of something or act properly.",
+      "arabic": "مَسْؤُولِيَّةٌ",
+      "gloss": "مسؤولية"
+    }
+  ],
+  [
+    {
+      "term": "hope you succeed",
+      "definition": "To wish that someone achieves a good result.",
+      "arabic": "يَرْجُو لَهُ النَّجَاحَ",
+      "gloss": "أتمنّى لك النجاح"
+    },
+    {
+      "term": "happy for you",
+      "definition": "Pleased about another person's good news.",
+      "arabic": "يَفْرَحُ لِفَرَحِهِ",
+      "gloss": "سعيد من أجلك"
+    },
+    {
+      "term": "share with you",
+      "definition": "To give someone part of something or enjoy it together.",
+      "arabic": "يُشَارِكُهُ الخَيْرَ",
+      "gloss": "يشاركك"
+    },
+    {
+      "term": "both do well",
+      "definition": "For two people or groups to succeed.",
+      "arabic": "يَنْجَحَانِ مَعاً",
+      "gloss": "ينجح كلاهما"
+    },
+    {
+      "term": "support you",
+      "definition": "To help or encourage someone.",
+      "arabic": "يُعِينُهُ وَيَنْصُرُهُ",
+      "gloss": "يدعمك"
+    }
+  ],
+  [
+    {
+      "term": "life must be protected",
+      "definition": "A statement that human life should be kept safe from unlawful harm.",
+      "arabic": "عِصْمَةُ الدَّمِ",
+      "gloss": "يجب حماية الحياة"
+    },
+    {
+      "term": "no one may act alone",
+      "definition": "A statement that individuals must not take unauthorized action.",
+      "arabic": "حَظْرُ التَّصَرُّفِ الفَرْدِيِّ",
+      "gloss": "لا يجوز لأحد أن يتصرّف منفردًا"
+    },
+    {
+      "term": "evidence",
+      "definition": "Information that helps show whether a claim is true.",
+      "arabic": "البَيِّنَةُ / الدَّلِيلُ",
+      "gloss": "دليل"
+    },
+    {
+      "term": "judge",
+      "definition": "An official who hears cases and makes decisions in a court.",
+      "arabic": "القَاضِي",
+      "gloss": "قاضٍ"
+    },
+    {
+      "term": "rights",
+      "definition": "Things that people are entitled to have or do.",
+      "arabic": "الحُقُوقُ",
+      "gloss": "حقوق"
+    }
+  ],
+  [
+    {
+      "term": "speak well",
+      "definition": "To say something truthful, helpful, or kind.",
+      "arabic": "قَوْلُ الخَيْرِ",
+      "gloss": "يقول خيرًا"
+    },
+    {
+      "term": "keep silent",
+      "definition": "To say nothing.",
+      "arabic": "الصَّمْتُ",
+      "gloss": "يلتزم الصمت"
+    },
+    {
+      "term": "neighbour",
+      "definition": "A person who lives near you.",
+      "arabic": "الجَارُ",
+      "gloss": "جار"
+    },
+    {
+      "term": "welcome a guest",
+      "definition": "To receive a visitor warmly and respectfully.",
+      "arabic": "إِكْرَامُ الضَّيْفِ",
+      "gloss": "يرحّب بضيف"
+    },
+    {
+      "term": "be generous",
+      "definition": "To give or share willingly.",
+      "arabic": "الجُودُ وَالكَرَمُ",
+      "gloss": "يكون كريمًا"
+    }
+  ],
+  [
+    {
+      "term": "feel angry",
+      "definition": "To experience anger or annoyance.",
+      "arabic": "الشُّعُورُ بِالغَضَبِ",
+      "gloss": "يشعر بالغضب"
+    },
+    {
+      "term": "need a pause",
+      "definition": "To require a short break before continuing.",
+      "arabic": "الحَاجَةُ إِلَى التَّرَيُّثِ",
+      "gloss": "يحتاج إلى استراحة"
+    },
+    {
+      "term": "talk later",
+      "definition": "To have a conversation at another time.",
+      "arabic": "تَأْجِيلُ الكَلَامِ",
+      "gloss": "يتحدّث لاحقًا"
+    },
+    {
+      "term": "calm down",
+      "definition": "To become less upset or angry.",
+      "arabic": "تَسْكِينُ النَّفْسِ",
+      "gloss": "يهدأ"
+    },
+    {
+      "term": "not hurt anyone",
+      "definition": "To avoid causing pain or harm to others.",
+      "arabic": "كَفُّ الأَذَى",
+      "gloss": "لا يؤذي أحدًا"
+    }
+  ],
+  [
+    {
+      "term": "handle with care",
+      "definition": "To touch or manage something carefully.",
+      "arabic": "الرِّفْقُ فِي التَّعَامُلِ",
+      "gloss": "يتعامل بحرص"
+    },
+    {
+      "term": "reduce suffering",
+      "definition": "To make pain or distress less severe.",
+      "arabic": "إِرَاحَةُ الذَّبِيحَةِ / تَخْفِيفُ الأَلَمِ",
+      "gloss": "يخفّف المعاناة"
+    },
+    {
+      "term": "right tool",
+      "definition": "The equipment suitable for a particular task.",
+      "arabic": "الشَّفْرَةُ المُنَاسِبَةُ",
+      "gloss": "الأداة المناسبة"
+    },
+    {
+      "term": "prepare before",
+      "definition": "To get ready ahead of an activity.",
+      "arabic": "الإِعْدَادُ المُسْبَقُ",
+      "gloss": "يستعدّ مسبقًا"
+    },
+    {
+      "term": "treat kindly",
+      "definition": "To behave gently and considerately towards someone.",
+      "arabic": "الإِحْسَانُ فِي المُعَامَلَةِ",
+      "gloss": "يعامل بلطف"
+    }
+  ],
+  [
+    {
+      "term": "made a mistake",
+      "definition": "Did something incorrectly or made an error.",
+      "arabic": "أَخْطَأَ",
+      "gloss": "ارتكب خطأً"
+    },
+    {
+      "term": "sorry for",
+      "definition": "Feeling regret about something.",
+      "arabic": "نَادِمٌ عَلَى",
+      "gloss": "آسف على"
+    },
+    {
+      "term": "put it right",
+      "definition": "To correct a mistake or repair a problem.",
+      "arabic": "يُصْلِحُ الخَطَأَ",
+      "gloss": "يصحّح الأمر"
+    },
+    {
+      "term": "what good can I do",
+      "definition": "A question asking which helpful action is possible.",
+      "arabic": "مَا الخَيْرُ الَّذِي أُقَدِّمُهُ",
+      "gloss": "ما الخير الذي أستطيع فعله؟"
+    },
+    {
+      "term": "treat people well",
+      "definition": "To behave towards others with kindness and respect.",
+      "arabic": "خَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",
+      "gloss": "يعامل الناس بإحسان"
+    }
+  ],
+  [
+    {
+      "term": "trust Allah",
+      "definition": "To rely on Allah while taking appropriate practical steps.",
+      "arabic": "التَّوَكُّلُ عَلَى اللَّهِ",
+      "gloss": "يتوكّل على الله"
+    },
+    {
+      "term": "ask for help",
+      "definition": "To request assistance.",
+      "arabic": "الِاسْتِعَانَةُ",
+      "gloss": "يطلب المساعدة"
+    },
+    {
+      "term": "do what I can",
+      "definition": "To make the effort that is within my ability.",
+      "arabic": "بَذْلُ الوُسْعِ وَالأَسْبَابِ",
+      "gloss": "أبذل ما أستطيع"
+    },
+    {
+      "term": "beyond my control",
+      "definition": "Outside what I can determine or change.",
+      "arabic": "خَارِجٌ عَنِ الإِرَادَةِ",
+      "gloss": "خارج عن سيطرتي"
+    },
+    {
+      "term": "take the next step",
+      "definition": "To do the next action needed to move forward.",
+      "arabic": "المُضِيُّ فِي العَمَلِ",
+      "gloss": "يتّخذ الخطوة التالية"
+    }
+  ],
+  [
+    {
+      "term": "right thing",
+      "definition": "An action considered correct or morally good.",
+      "arabic": "الأَمْرُ الصَّائِبُ",
+      "gloss": "التصرّف الصائب"
+    },
+    {
+      "term": "openly",
+      "definition": "In a way that others can see or hear; without secrecy.",
+      "arabic": "عَلَانِيَةً",
+      "gloss": "علنًا"
+    },
+    {
+      "term": "privacy",
+      "definition": "Freedom from unwanted access to personal information or affairs.",
+      "arabic": "الخُصُوصِيَّةُ",
+      "gloss": "خصوصية"
+    },
+    {
+      "term": "may harm someone",
+      "definition": "Might cause injury, pain, or damage to another person.",
+      "arabic": "قَدْ يُؤْذِي غَيْرَهُ",
+      "gloss": "قد يؤذي شخصًا"
+    },
+    {
+      "term": "better choice",
+      "definition": "An alternative that is more suitable or beneficial.",
+      "arabic": "الخِيَارُ الأَفْضَلُ",
+      "gloss": "خيار أفضل"
+    }
+  ],
+  [
+    {
+      "term": "believe in",
+      "definition": "To have faith or trust in someone or something.",
+      "arabic": "آمَنَ بِـ",
+      "gloss": "يؤمن بـ"
+    },
+    {
+      "term": "remain steadfast",
+      "definition": "To stay committed and consistent despite difficulty.",
+      "arabic": "الِاسْتِقَامَةُ",
+      "gloss": "يثبت على نهجه"
+    },
+    {
+      "term": "keep going",
+      "definition": "To continue doing something.",
+      "arabic": "المُوَاظَبَةُ وَالِاسْتِمْرَارُ",
+      "gloss": "يواصل"
+    },
+    {
+      "term": "consistent action",
+      "definition": "A deed or practice repeated reliably over time.",
+      "arabic": "العَمَلُ المُسْتَمِرُّ",
+      "gloss": "عمل منتظم"
+    },
+    {
+      "term": "ask for guidance",
+      "definition": "To request advice or direction.",
+      "arabic": "طَلَبُ الهِدَايَةِ",
+      "gloss": "يطلب التوجيه"
+    }
+  ],
+  [
+    {
+      "term": "obligatory prayer",
+      "definition": "A prescribed prayer that Muslims are required to perform.",
+      "arabic": "الصَّلَوَاتُ المَكْتُوبَاتُ",
+      "gloss": "صلاة مفروضة"
+    },
+    {
+      "term": "fast in Ramadan",
+      "definition": "To refrain from food, drink, and sexual activity from dawn to sunset during Ramadan.",
+      "arabic": "صِيَامُ رَمَضَانَ",
+      "gloss": "يصوم رمضان"
+    },
+    {
+      "term": "lawful",
+      "definition": "Permitted under Islamic religious law.",
+      "arabic": "حَلَالٌ",
+      "gloss": "حلال"
+    },
+    {
+      "term": "forbidden",
+      "definition": "Not permitted under Islamic religious law.",
+      "arabic": "حَرَامٌ",
+      "gloss": "حرام"
+    },
+    {
+      "term": "voluntary deed",
+      "definition": "An extra good act beyond what is required.",
+      "arabic": "عَمَلٌ نَافِلَةٌ",
+      "gloss": "عمل تطوّعي أو نافلة"
+    }
+  ],
+  [
+    {
+      "term": "purity",
+      "definition": "Cleanliness; here, ritual purification.",
+      "arabic": "الطُّهُورُ",
+      "gloss": "طهارة"
+    },
+    {
+      "term": "praise",
+      "definition": "Words expressing gratitude or admiration; here, praise of Allah.",
+      "arabic": "الحَمْدُ لِلَّهِ",
+      "gloss": "حمد"
+    },
+    {
+      "term": "charity",
+      "definition": "Giving money, help, or other support to others.",
+      "arabic": "الصَّدَقَةُ",
+      "gloss": "صدقة"
+    },
+    {
+      "term": "patience",
+      "definition": "The ability to persevere without giving up under difficulty.",
+      "arabic": "الصَّبْرُ",
+      "gloss": "صبر"
+    },
+    {
+      "term": "proof",
+      "definition": "Evidence that shows or supports something.",
+      "arabic": "بُرْهَانٌ / حُجَّةٌ",
+      "gloss": "برهان"
+    }
+  ],
+  [
+    {
+      "term": "oppress",
+      "definition": "To treat someone unjustly or abuse power over them.",
+      "arabic": "يَظْلِمُ",
+      "gloss": "يظلم"
+    },
+    {
+      "term": "seek guidance",
+      "definition": "To ask for direction or help in choosing what is right.",
+      "arabic": "طَلَبُ الهُدَى",
+      "gloss": "يطلب الهداية"
+    },
+    {
+      "term": "feed",
+      "definition": "To give someone food.",
+      "arabic": "إِطْعَامُ المِسْكِينِ",
+      "gloss": "يُطعِم"
+    },
+    {
+      "term": "forgive",
+      "definition": "To pardon a wrong or offence.",
+      "arabic": "يَغْفِرُ",
+      "gloss": "يغفر"
+    },
+    {
+      "term": "take responsibility",
+      "definition": "To accept accountability for what you do.",
+      "arabic": "تَحَمُّلُ المَسْؤُولِيَّةِ",
+      "gloss": "يتحمّل المسؤولية"
+    }
+  ],
+  [
+    {
+      "term": "give charity",
+      "definition": "To provide money, help, or kindness to others.",
+      "arabic": "التَّصَدُّقُ",
+      "gloss": "يتصدّق"
+    },
+    {
+      "term": "remember Allah",
+      "definition": "To keep Allah in mind through remembrance and praise.",
+      "arabic": "ذِكْرُ اللَّهِ",
+      "gloss": "يذكر الله"
+    },
+    {
+      "term": "good action",
+      "definition": "A helpful or morally good deed.",
+      "arabic": "المَعْرُوفُ",
+      "gloss": "عمل صالح"
+    },
+    {
+      "term": "lawful relationship",
+      "definition": "Here, a marital relationship permitted under Islamic religious law.",
+      "arabic": "العَلَاقَةُ المَشْرُوعَةُ",
+      "gloss": "علاقة زوجية مشروعة"
+    },
+    {
+      "term": "receive a reward",
+      "definition": "To be given a benefit in return for an action.",
+      "arabic": "نَيْلُ الأَجْرِ",
+      "gloss": "ينال أجرًا"
+    }
+  ],
+  [
+    {
+      "term": "joint",
+      "definition": "A place in the body where two bones meet.",
+      "arabic": "صَدَقَةُ السُّلَامَى",
+      "gloss": "مفصل"
+    },
+    {
+      "term": "judge fairly",
+      "definition": "To reach a decision without unfairly favouring either side.",
+      "arabic": "العَدْلُ بَيْنَ اثْنَيْنِ",
+      "gloss": "يحكم بعدل"
+    },
+    {
+      "term": "help with belongings",
+      "definition": "To assist someone in carrying or loading their possessions.",
+      "arabic": "مُعَاوَنَةُ الرَّجُلِ فِي مَتَاعِهِ",
+      "gloss": "يساعد في حمل الأمتعة"
+    },
+    {
+      "term": "kind word",
+      "definition": "A considerate or encouraging statement.",
+      "arabic": "الكَلِمَةُ الطَّيِّبَةُ",
+      "gloss": "كلمة طيّبة"
+    },
+    {
+      "term": "steps to prayer",
+      "definition": "Walking steps taken towards prayer.",
+      "arabic": "الخُطْوَةُ إِلَى الصَّلَاةِ",
+      "gloss": "خطوات إلى الصلاة"
+    }
+  ],
+  [
+    {
+      "term": "good character",
+      "definition": "Kind, honest, and respectful behaviour.",
+      "arabic": "حُسْنُ الخُلُقِ",
+      "gloss": "حسن الخلق"
+    },
+    {
+      "term": "feel at ease",
+      "definition": "To feel comfortable and relaxed.",
+      "arabic": "اطْمِئْنَانُ النَّفْسِ",
+      "gloss": "يشعر بالطمأنينة"
+    },
+    {
+      "term": "feel uneasy",
+      "definition": "To feel worried or uncomfortable.",
+      "arabic": "حَاكَ فِي الصَّدْرِ",
+      "gloss": "يشعر بعدم الارتياح"
+    },
+    {
+      "term": "conscience",
+      "definition": "A person's sense of right and wrong.",
+      "arabic": "الضَّمِيرُ",
+      "gloss": "ضمير"
+    },
+    {
+      "term": "wrongdoing",
+      "definition": "Behaviour that is morally wrong or harmful.",
+      "arabic": "الإِثْمُ",
+      "gloss": "فعل سيّئ"
+    }
+  ],
+  [
+    {
+      "term": "sermon",
+      "definition": "A religious talk given to an audience.",
+      "arabic": "المَوْعِظَةُ",
+      "gloss": "موعظة"
+    },
+    {
+      "term": "counsel",
+      "definition": "Advice or guidance.",
+      "arabic": "الوَصِيَّةُ",
+      "gloss": "نصيحة"
+    },
+    {
+      "term": "obey a leader",
+      "definition": "To follow a leader's instructions; the lesson discusses lawful guidance.",
+      "arabic": "طَاعَةُ وَلِيِّ الأَمْرِ",
+      "gloss": "يطيع قائدًا"
+    },
+    {
+      "term": "disagreement",
+      "definition": "A difference of opinion.",
+      "arabic": "الِاخْتِلَافُ",
+      "gloss": "اختلاف"
+    },
+    {
+      "term": "hold firmly",
+      "definition": "To keep a strong grip or remain committed; here, remain committed to received guidance.",
+      "arabic": "التَّمَسُّكُ بِالسُّنَّةِ",
+      "gloss": "يتمسّك بقوّة"
+    }
+  ],
+  [
+    {
+      "term": "great matter",
+      "definition": "A very important issue or undertaking.",
+      "arabic": "أَمْرٌ عَظِيمٌ",
+      "gloss": "أمر عظيم"
+    },
+    {
+      "term": "doors of goodness",
+      "definition": "A metaphor for ways to do good.",
+      "arabic": "أَبْوَابُ الخَيْرِ",
+      "gloss": "أبواب الخير"
+    },
+    {
+      "term": "fasting is a shield",
+      "definition": "A metaphor comparing fasting to protection from wrongdoing.",
+      "arabic": "الصَّوْمُ جُنَّةٌ",
+      "gloss": "الصوم وقاية"
+    },
+    {
+      "term": "charity",
+      "definition": "Giving help, money, or support to others.",
+      "arabic": "الصَّدَقَةُ",
+      "gloss": "صدقة"
+    },
+    {
+      "term": "restrain the tongue",
+      "definition": "To control what you say.",
+      "arabic": "كَفُّ اللِّسَانِ",
+      "gloss": "يضبط لسانه"
+    }
+  ],
+  [
+    {
+      "term": "religious obligation",
+      "definition": "A duty required by religious guidance.",
+      "arabic": "فَرَائِضُ اللَّهِ",
+      "gloss": "واجب ديني"
+    },
+    {
+      "term": "neglect",
+      "definition": "To fail to give something the care or action it needs.",
+      "arabic": "تَضْيِيعُ الوَاجِبِ",
+      "gloss": "يهمل"
+    },
+    {
+      "term": "set a limit",
+      "definition": "To establish a boundary or restriction.",
+      "arabic": "حَدَّ حُدُوداً",
+      "gloss": "يضع حدًّا"
+    },
+    {
+      "term": "overstep",
+      "definition": "To go beyond a permitted boundary.",
+      "arabic": "تَجَاوُزُ الحُدُودِ",
+      "gloss": "يتجاوز الحدّ"
+    },
+    {
+      "term": "forbidden",
+      "definition": "Not allowed; here, prohibited by religious guidance.",
+      "arabic": "مُحَرَّمٌ",
+      "gloss": "محرّم"
+    }
+  ],
+  [
+    {
+      "term": "renounce worldly things",
+      "definition": "Here, to reduce attachment to worldly possessions.",
+      "arabic": "الزُّهْدُ فِي الدُّنْيَا",
+      "gloss": "يزهد في متاع الدنيا"
+    },
+    {
+      "term": "possessions",
+      "definition": "Things that someone owns.",
+      "arabic": "مَا فِي أَيْدِي النَّاسِ",
+      "gloss": "ممتلكات"
+    },
+    {
+      "term": "attachment",
+      "definition": "A strong emotional connection to someone or something.",
+      "arabic": "التَّعَلُّقُ الدُّنْيَوِيُّ",
+      "gloss": "تعلّق"
+    },
+    {
+      "term": "love from Allah",
+      "definition": "Divine love referred to in the narration.",
+      "arabic": "مَحَبَّةُ اللَّهِ",
+      "gloss": "محبّة الله"
+    },
+    {
+      "term": "love from people",
+      "definition": "The affection or goodwill of other people.",
+      "arabic": "مَحَبَّةُ النَّاسِ",
+      "gloss": "محبّة الناس"
+    }
+  ],
+  [
+    {
+      "term": "cause harm",
+      "definition": "To injure someone or damage something.",
+      "arabic": "إِلْحَاقُ الضَّرَرِ",
+      "gloss": "يسبّب ضررًا"
+    },
+    {
+      "term": "return harm",
+      "definition": "To respond to harm by causing harm in return.",
+      "arabic": "المُضَارَّةُ بِالمِثْلِ",
+      "gloss": "يردّ الضرر بضرر"
+    },
+    {
+      "term": "avoid damage",
+      "definition": "To prevent injury, breakage, or loss.",
+      "arabic": "تَفَادِي التَّلَفِ",
+      "gloss": "يتجنّب التلف"
+    },
+    {
+      "term": "protect rights",
+      "definition": "To keep people's entitlements safe.",
+      "arabic": "حِمَايَةُ الحُقُوقِ",
+      "gloss": "يحمي الحقوق"
+    },
+    {
+      "term": "seek fair resolution",
+      "definition": "To look for a just way to settle a disagreement.",
+      "arabic": "فَضُّ النِّزَاعِ بِالعَدْلِ",
+      "gloss": "يسعى إلى حلّ عادل"
+    }
+  ],
+  [
+    {
+      "term": "make a claim",
+      "definition": "To state that something is true or that you are entitled to something.",
+      "arabic": "الدَّعْوَى",
+      "gloss": "يقدّم ادّعاءً"
+    },
+    {
+      "term": "provide proof",
+      "definition": "To supply evidence supporting a statement.",
+      "arabic": "إِقَامَةُ البَيِّنَةِ",
+      "gloss": "يقدّم دليلًا"
+    },
+    {
+      "term": "deny a claim",
+      "definition": "To state that an assertion is untrue.",
+      "arabic": "إِنْكَارُ الدَّعْوَى",
+      "gloss": "ينكر ادّعاءً"
+    },
+    {
+      "term": "take an oath",
+      "definition": "To make a solemn declaration that something is true.",
+      "arabic": "أَدَاءُ اليَمِينِ",
+      "gloss": "يحلف يمينًا"
+    },
+    {
+      "term": "property",
+      "definition": "Things, land, or money that someone owns.",
+      "arabic": "المَالُ وَالأَمْلَاكُ",
+      "gloss": "ممتلكات"
+    }
+  ],
+  [
+    {
+      "term": "see wrongdoing",
+      "definition": "To witness behaviour that is wrong or harmful.",
+      "arabic": "رَأَى مُنْكَراً",
+      "gloss": "يرى فعلًا سيّئًا"
+    },
+    {
+      "term": "change through lawful action",
+      "definition": "To address a problem through actions that are legally permitted.",
+      "arabic": "التَّغْيِيرُ بِمُقْتَضَى السُّلْطَةِ",
+      "gloss": "يغيّر بإجراء مشروع"
+    },
+    {
+      "term": "speak against",
+      "definition": "To express opposition to something.",
+      "arabic": "التَّغْيِيرُ بِاللِّسَانِ",
+      "gloss": "يعبّر عن معارضته"
+    },
+    {
+      "term": "be able to",
+      "definition": "To have the ability to do something.",
+      "arabic": "الِاسْتِطَاعَةُ",
+      "gloss": "يستطيع أن"
+    },
+    {
+      "term": "reject in the heart",
+      "definition": "To disapprove inwardly of wrongdoing.",
+      "arabic": "الإِنْكَارُ بِالقَلْبِ",
+      "gloss": "ينكر بقلبه"
+    }
+  ],
+  [
+    {
+      "term": "envy",
+      "definition": "To resent another person's advantages or wish you had them.",
+      "arabic": "الحَسَدُ",
+      "gloss": "يحسد"
+    },
+    {
+      "term": "inflate prices",
+      "definition": "To make prices higher; here, through deceptive bidding.",
+      "arabic": "النَّجَشُ",
+      "gloss": "يرفع الأسعار"
+    },
+    {
+      "term": "hate one another",
+      "definition": "To feel strong hostility towards each other.",
+      "arabic": "التَّبَاغُضُ",
+      "gloss": "يبغض بعضهم بعضًا"
+    },
+    {
+      "term": "turn away",
+      "definition": "To withdraw or refuse to engage with someone.",
+      "arabic": "التَّدَابُرُ",
+      "gloss": "يُعرض"
+    },
+    {
+      "term": "undercut in trade",
+      "definition": "Here, to interfere unfairly in another person's sale.",
+      "arabic": "بَيْعُ الرَّجُلِ عَلَى بَيْعِ أَخِيهِ",
+      "gloss": "يتدخّل ظلمًا في بيع غيره"
+    }
+  ],
+  [
+    {
+      "term": "relieve hardship",
+      "definition": "To make a difficult situation less severe.",
+      "arabic": "تَنْفِيسُ الكُرَبِ",
+      "gloss": "يفرّج كربة"
+    },
+    {
+      "term": "person in need",
+      "definition": "Someone who requires help or essential resources.",
+      "arabic": "المُعْسِرُ",
+      "gloss": "شخص محتاج"
+    },
+    {
+      "term": "offer help",
+      "definition": "To say that you are willing to assist.",
+      "arabic": "تَقْدِيمُ العَوْنِ",
+      "gloss": "يعرض المساعدة"
+    },
+    {
+      "term": "seek knowledge",
+      "definition": "To try to learn and understand.",
+      "arabic": "طَلَبُ العِلْمِ",
+      "gloss": "يطلب العلم"
+    },
+    {
+      "term": "study together",
+      "definition": "To learn or review material with others.",
+      "arabic": "التَّدَارُسُ",
+      "gloss": "يدرسون معًا"
+    }
+  ],
+  [
+    {
+      "term": "intend to",
+      "definition": "To plan to do something.",
+      "arabic": "يَهُمُّ بِـ",
+      "gloss": "ينوي أن"
+    },
+    {
+      "term": "carry out",
+      "definition": "To perform or complete a planned action.",
+      "arabic": "يَعْمَلُ بِهَا",
+      "gloss": "ينفّذ"
+    },
+    {
+      "term": "good deed",
+      "definition": "A helpful or morally good action.",
+      "arabic": "حَسَنَةٌ",
+      "gloss": "حسنة"
+    },
+    {
+      "term": "wrong deed",
+      "definition": "A morally bad action.",
+      "arabic": "سَيِّئَةٌ",
+      "gloss": "سيّئة"
+    },
+    {
+      "term": "write down",
+      "definition": "To record something in writing.",
+      "arabic": "كَتَبَهَا اللَّهُ",
+      "gloss": "يدوّن"
+    }
+  ],
+  [
+    {
+      "term": "show enmity",
+      "definition": "To act with hostility towards someone.",
+      "arabic": "عَادَى",
+      "gloss": "يُظهر العداوة"
+    },
+    {
+      "term": "wali",
+      "definition": "In this narration, a close servant or friend of Allah.",
+      "arabic": "وَلِيٌّ",
+      "gloss": "وليّ لله"
+    },
+    {
+      "term": "draw near",
+      "definition": "To become closer; here, through worship.",
+      "arabic": "تَقَرَّبَ",
+      "gloss": "يتقرّب"
+    },
+    {
+      "term": "religious duty",
+      "definition": "An obligation required by religious guidance.",
+      "arabic": "مَا افْتَرَضْتُ عَلَيْهِ",
+      "gloss": "واجب ديني"
+    },
+    {
+      "term": "voluntary deed",
+      "definition": "An extra act of worship beyond what is required.",
+      "arabic": "النَّوَافِلُ",
+      "gloss": "عمل تطوّعي أو نافلة"
+    }
+  ],
+  [
+    {
+      "term": "pardon",
+      "definition": "To forgive or excuse an offence.",
+      "arabic": "تَجَاوَزَ عَنْ",
+      "gloss": "يعفو"
+    },
+    {
+      "term": "ummah",
+      "definition": "The community of Muslims.",
+      "arabic": "أُمَّةٌ",
+      "gloss": "أمّة"
+    },
+    {
+      "term": "mistake",
+      "definition": "An error in an action or decision.",
+      "arabic": "الخَطَأُ",
+      "gloss": "خطأ"
+    },
+    {
+      "term": "forgetfulness",
+      "definition": "Failure to remember something.",
+      "arabic": "النِّسْيَانُ",
+      "gloss": "نسيان"
+    },
+    {
+      "term": "be forced to",
+      "definition": "To be made to do something against your will.",
+      "arabic": "اسْتُكْرِهَ عَلَيْهِ",
+      "gloss": "يُجبر على"
+    }
+  ],
+  [
+    {
+      "term": "stranger",
+      "definition": "Someone unfamiliar or away from their own community.",
+      "arabic": "غَرِيبٌ",
+      "gloss": "غريب"
+    },
+    {
+      "term": "wayfarer",
+      "definition": "A traveller passing through a place.",
+      "arabic": "عَابِرُ سَبِيلٍ",
+      "gloss": "عابر سبيل"
+    },
+    {
+      "term": "expect",
+      "definition": "To think that something will happen.",
+      "arabic": "تَنْتَظِرْ",
+      "gloss": "يتوقّع"
+    },
+    {
+      "term": "take advantage of",
+      "definition": "To make good use of an opportunity or resource.",
+      "arabic": "خُذْ مِنْ",
+      "gloss": "يغتنم"
+    },
+    {
+      "term": "health",
+      "definition": "A person's physical and mental condition.",
+      "arabic": "صِحَّةٌ",
+      "gloss": "صحّة"
+    }
+  ],
+  [
+    {
+      "term": "truly believe",
+      "definition": "To have sincere faith; the expression is used in the narration.",
+      "arabic": "الإِيمَانُ الكَامِلُ",
+      "gloss": "يؤمن بصدق"
+    },
+    {
+      "term": "desire",
+      "definition": "A strong wish or inclination.",
+      "arabic": "الهَوَى",
+      "gloss": "رغبة أو هوى"
+    },
+    {
+      "term": "subservient",
+      "definition": "Following or subject to another authority.",
+      "arabic": "تَبَعاً",
+      "gloss": "تابع"
+    },
+    {
+      "term": "guidance",
+      "definition": "Advice or direction that helps someone choose a course of action.",
+      "arabic": "الهُدَى",
+      "gloss": "هداية"
+    },
+    {
+      "term": "align with",
+      "definition": "To agree with or act in accordance with something.",
+      "arabic": "يُطَابِقُ / يَتَّبِعُ",
+      "gloss": "يتوافق مع"
+    }
+  ],
+  [
+    {
+      "term": "invoke",
+      "definition": "To call upon Allah in prayer.",
+      "arabic": "دَعَوْتَنِي",
+      "gloss": "يدعو"
+    },
+    {
+      "term": "hope",
+      "definition": "A wish and expectation that something good will happen.",
+      "arabic": "الرَّجَاءُ",
+      "gloss": "رجاء"
+    },
+    {
+      "term": "forgive",
+      "definition": "To pardon a wrong or offence.",
+      "arabic": "غَفَرْتُ لَكَ",
+      "gloss": "يغفر"
+    },
+    {
+      "term": "sins",
+      "definition": "Actions that violate religious or moral guidance.",
+      "arabic": "الذُّنُوبُ",
+      "gloss": "ذنوب"
+    },
+    {
+      "term": "reach the clouds",
+      "definition": "A metaphor describing something extremely high or great in amount.",
+      "arabic": "بَلَغَتْ عَنَانَ السَّمَاءِ",
+      "gloss": "يبلغ السحاب"
+    }
+  ]
+]

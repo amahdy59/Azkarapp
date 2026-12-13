@@ -17,6 +17,7 @@ import {
   useLearningState,
 } from "../hooks/useLearningLibrary";
 import { learningT } from "../i18n/learning";
+import { nawawiT } from "../i18n/nawawi";
 import { worshipAvailabilityT } from "../i18n/worshipAvailability";
 import { formatNumerals } from "../formatting";
 import type { AppLanguage } from "../types";
@@ -38,10 +39,12 @@ export function LearnScreen({
   onBack,
   onOpenResource,
   onOpenGuide,
+  onOpenNawawi,
 }: {
   language: AppLanguage;
   direction: "ltr" | "rtl";
   onBack: () => void;
+  onOpenNawawi?: () => void;
   onOpenResource: (id: LearningResourceId, unitId?: string, contentLanguage?: LearningLanguage) => void;
   onOpenGuide: (id: WorshipGuideId, stageId?: string) => void;
 }) {
@@ -58,6 +61,7 @@ export function LearnScreen({
   );
   const [storageNotice, setStorageNotice] = useState(false);
   const [detailsResourceId, setDetailsResourceId] = useState<LearningResourceId | null>(null);
+  const hadithHeading = useRef<HTMLHeadingElement>(null);
   const booksHeading = useRef<HTMLHeadingElement>(null);
   const { statuses, job } = useLearningOffline(resources);
   const prefs = useLearningReaderPreferences();
@@ -94,6 +98,20 @@ export function LearnScreen({
             <BookOpen className="learn-destination-icon" aria-hidden="true" />
             {learningT(language, "books")}
           </Button>
+          {onOpenNawawi && (
+            <Button
+              variant="outline"
+              data-destination="section"
+              aria-controls="learn-hadith"
+              onClick={() => {
+                hadithHeading.current?.scrollIntoView({ block: "start" });
+                hadithHeading.current?.focus({ preventScroll: true });
+              }}
+            >
+              <BookOpen className="learn-destination-icon" aria-hidden="true" />
+              {nawawiT(language, "hadithCategory")}
+            </Button>
+          )}
           <Button variant="outline" data-destination="course" onClick={() => onOpenGuide("wudu", "lessons")}>
             <span>{worshipAvailabilityT(language, "wudu")}</span>
             <ArrowNext className="learn-destination-arrow" aria-hidden="true" />
@@ -240,6 +258,35 @@ export function LearnScreen({
             {storageNotice ? learningT(language, "sessionOnly") : ""}
           </p>
         </section>
+        {onOpenNawawi && (
+          <section aria-labelledby="learn-hadith" className="space-y-4 py-4">
+            <h2 ref={hadithHeading} tabIndex={-1} id="learn-hadith" className="text-title font-bold">
+              {nawawiT(language, "hadithCategory")}
+            </h2>
+            <div className="learn-catalogue learn-hadith-catalogue">
+              <article className="learn-book-card" aria-labelledby="learn-nawawi-title">
+                <div className="learn-book-summary">
+                  <BookOpen className="size-10 text-primary" aria-hidden="true" />
+                  <div>
+                    <h3 id="learn-nawawi-title" className="text-title font-bold">
+                      {nawawiT(language, "nawawi")}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {nawawiT(language, "resultCount", { count: formatNumerals(42, language) })}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground">{nawawiT(language, "collectionDescription")}</p>
+                <div className="learn-book-card-actions mt-auto">
+                  <Button className="flex-1" onClick={onOpenNawawi} aria-label={nawawiT(language, "nawawi")}>
+                    <BookOpen aria-hidden="true" />
+                    {nawawiT(language, "hadithIndex")}
+                  </Button>
+                </div>
+              </article>
+            </div>
+          </section>
+        )}
         <WorshipGuideCards language={language} onOpen={onOpenGuide} />
       </div>
     </ScreenContainer>

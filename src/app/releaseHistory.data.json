@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-13-nawawi",
+    "ar": [
+      "اقرأ الأربعين النووية من شاشة التعلّم مع النص العربي والترجمة الإنجليزية.",
+      "استمع إلى تسجيلات الأحاديث واختر سرعة التشغيل المناسبة لك.",
+      "احفظ الأحاديث وتابع قراءتك مع المفردات والشرح والفوائد وروابط المصادر."
+    ],
+    "en": [
+      "Read Al-Nawawi’s Forty Hadith from Learn with Arabic text and English translation.",
+      "Listen to the hadith recordings and choose your playback speed.",
+      "Bookmark hadiths and continue reading with vocabulary, explanations, benefits and source links."
+    ]
+  },
+  {
     "release": "2026-12-11-learning",
     "ar": [
       "افتح دروس الوضوء والصلاة من شاشة التعلّم وتابع من حيث توقفت.",

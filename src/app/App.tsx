@@ -156,6 +156,7 @@ const WorshipGuideScreen = retryableScreen(() =>
     import("./screens/WorshipGuideScreen"),
   ]).then(([, module]) => ({ default: module.WorshipGuideScreen })),
 );
+const NawawiScreen = retryableScreen(() => import("./screens/NawawiScreen"));
 const LearningReaderScreen = retryableScreen(() =>
   import("./screens/LearningReaderScreen").then((module) => ({ default: module.LearningReaderScreen })),
 );
@@ -330,7 +331,11 @@ function AppContent({
   useEffect(() => {
     if (audioWarmViewRef.current === view) return;
     audioWarmViewRef.current = view;
-    if (["reader", "category", "library", "prayer", "settings", "friday", "friday_salawat", "khatmah"].includes(view)) {
+    if (
+      ["reader", "category", "library", "prayer", "settings", "friday", "friday_salawat", "khatmah", "nawawi"].includes(
+        view,
+      )
+    ) {
       requestAudioModule();
     }
   }, [view, requestAudioModule]);
@@ -2288,8 +2293,18 @@ function AppContent({
                   language={selectedLang}
                   direction={layoutDirection}
                   onBack={() => push("more")}
+                  onOpenNawawi={() => push("nawawi")}
                   onOpenResource={navigateLearningResource}
                   onOpenGuide={navigateWorshipGuide}
+                />
+              )}
+              {view === "nawawi" && (
+                <NawawiScreen
+                  themeMode={themeMode}
+                  language={selectedLang}
+                  direction={layoutDirection}
+                  onBack={backLearningResource}
+                  controller={audioController}
                 />
               )}
               {view === "learning_guide" && guideId && (

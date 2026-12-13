@@ -25,7 +25,7 @@ for (const language of ["ar", "en"] as const) {
         document.documentElement.style.fontSize = enlarged ? "200%" : "100%";
       }, variant.enlarged);
       await page.evaluate(() => document.fonts.ready);
-      const cards = library.locator(".learn-book-card");
+      const cards = library.locator('[aria-labelledby="learn-books-title"] .learn-book-card');
       await expect(cards).toHaveCount(4);
       expect(
         await library.evaluate((element) => {

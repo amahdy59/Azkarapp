@@ -2229,34 +2229,6 @@ html[data-app-material-resolved]
   line-height: 1.8;
   color: var(--muted-foreground);
 }
-.learn-select-wrap {
-  position: relative;
-}
-.learn-reader-size-select {
-  appearance: none;
-  -webkit-appearance: none;
-  min-block-size: 44px;
-  inline-size: 100%;
-  border: 1px solid var(--border-control);
-  border-radius: 12px;
-  background: var(--background);
-  color: var(--foreground);
-  padding-block: 8px;
-  padding-inline: 12px 40px;
-  font: inherit;
-  cursor: pointer;
-}
-.learn-select-chevron {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: 12px;
-  transform: translateY(-50%);
-  inline-size: 18px;
-  block-size: 18px;
-  color: var(--muted-foreground);
-  pointer-events: none;
-}
-.learn-reader-size-select:focus-visible,
 .learn-reader-panel summary:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: -3px;
@@ -2485,4 +2457,17 @@ details[open] > summary .learn-disclosure-chevron {
     flex-basis: 100%;
     order: 1;
   }
+}
+
+.learn-hadith-catalogue {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+#learn-hadith {
+  border-inline-start: 0.25rem solid var(--primary);
+  padding-inline-start: 0.65rem;
+  scroll-margin-block-start: 1rem;
+}
+.learn-hadith-catalogue .learn-book-card {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 7%, var(--card)), var(--card) 75%);
 }

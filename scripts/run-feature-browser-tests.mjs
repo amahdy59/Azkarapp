@@ -17,6 +17,7 @@ export const FEATURE_SPECS = {
     "worship-learning.spec.ts",
     "home-learning-entry.spec.ts",
     "learning-library.spec.ts",
+    "nawawi-review.spec.ts",
     "learning-production.spec.ts",
     "navigation.spec.ts",
     "offline-core.spec.ts",

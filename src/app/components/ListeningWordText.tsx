@@ -10,7 +10,7 @@ export function ListeningWordText({
   quranLanguage,
 }: {
   text: string;
-  cue: ListeningWordTiming | null;
+  cue: Pick<ListeningWordTiming, "startOffset" | "endOffset"> | null;
   quranLanguage?: AppLanguage;
 }) {
   const tokens = useMemo(() => [...text.matchAll(/﴿[٠-٩0-9]+﴾|[\p{L}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu)], [text]);

@@ -140,6 +140,16 @@ export {
 
 import { createElement, type SVGProps } from "react";
 
+/** Standalone bars for the already circular playback control. */
+export function PauseBars({ size = 24, ...props }: { size?: number } & SVGProps<SVGSVGElement>) {
+  return createElement(
+    "svg",
+    { width: size, height: size, viewBox: "0 0 24 24", fill: "currentColor", ...props },
+    createElement("rect", { x: 5, y: 4, width: 5, height: 16, rx: 1.25 }),
+    createElement("rect", { x: 14, y: 4, width: 5, height: 16, rx: 1.25 }),
+  );
+}
+
 /** Devotional tap gesture: a pointing hand and touch ripple, matching line icons. */
 export function HandTap({ size = 24, ...props }: { size?: number } & SVGProps<SVGSVGElement>) {
   return createElement(
