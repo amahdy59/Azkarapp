@@ -112,7 +112,8 @@ function EvidenceCard({
   );
 }
 
-import { CatIcon } from "../components/CatIcon";
+import "../components/reading-header-surface.css";
+import { READING_HEADER_ACTION_CLASS } from "../components/ReadingHeaderSurface";
 import { CategoryDiscoveryImage } from "../components/CategoryDiscoveryImage";
 import type { ThemeMode } from "../types";
 
@@ -155,28 +156,24 @@ export function BenefitsScreen({
 
   return (
     <ScreenContainer dir={direction} className="relative !pb-0" screenName={t(language, "benefits.title")}>
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col min-h-screen">
+      <div
+        data-reading-chrome
+        data-testid={showImages ? "zikr-importance-photo" : undefined}
+        className={showImages ? "reader-photo-header" : "shrink-0"}
+      >
+        {showImages && <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />}
         <Header
           pageGutters
           title={t(language, "benefits.title")}
           subtitle={t(language, "benefits.subtitle")}
           onBack={onBack}
           language={language}
+          elevateOnScroll={false}
+          backButtonClassName={showImages ? READING_HEADER_ACTION_CLASS : undefined}
         />
+      </div>
 
-        {showImages && (
-          <div className="px-page pb-3">
-            <div
-              className="benefits-photo relative flex items-center justify-center overflow-hidden rounded-3xl bg-muted text-primary"
-              data-testid="zikr-importance-photo"
-            >
-              <span className="benefits-photo-fallback" aria-hidden="true">
-                <CatIcon type="sparkles" size={40} />
-              </span>
-              <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />
-            </div>
-          </div>
-        )}
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
         {/* The filter sits outside the scroll region, not sticky inside it.
             Sticky put it in the same scroll box as the cards, which meant its
             background had to be stretched back over the region's gutters and its

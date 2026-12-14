@@ -86,6 +86,20 @@ describe("BenefitsScreen", () => {
     expect(onBack).toHaveBeenCalledOnce();
   });
 
+  it("integrates header photography inside the shared group-header contract", () => {
+    const view = render(
+      <BenefitsScreen language="ar" direction="rtl" onBack={() => undefined} showImages themeMode="midnight" />,
+    );
+    const photoHeader = screen.getByTestId("zikr-importance-photo");
+    expect(photoHeader).toHaveClass("reader-photo-header");
+    expect(photoHeader).toContainElement(screen.getByTestId("shared-screen-header"));
+    expect(photoHeader).toContainElement(screen.getByTestId("category-discovery-image"));
+    expect(photoHeader).toContainElement(screen.getByRole("heading", { name: "فوائد الذكر", level: 1 }));
+    view.rerender(<BenefitsScreen language="ar" direction="rtl" onBack={() => undefined} showImages={false} />);
+    expect(screen.queryByTestId("zikr-importance-photo")).toBeNull();
+    expect(screen.queryByTestId("category-discovery-image")).toBeNull();
+  });
+
   it("encodes WhatsApp messages without changing their content", () => {
     const message = "Benefit & source / فائدة";
     expect(decodeURIComponent(buildWhatsAppBenefitUrl(message))).toBe(`https://wa.me/?text=${message}`);
