@@ -113,7 +113,6 @@ describe("prepareAuthenticatedState", () => {
       profile: {
         displayName: "Account A",
         email: "a@example.com",
-        phone: "",
         avatarUrl: "",
         accountUserId: "account-a",
         isGuest: false,

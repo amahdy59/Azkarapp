@@ -116,7 +116,6 @@ describe("profileFromSession", () => {
     expect(profileFromSession(session)).toEqual({
       displayName: "Ahmed",
       email: "ahmed@example.com",
-      phone: "+966501234567",
       avatarUrl: "https://example.com/avatar.png",
       isGuest: false,
       accountUserId: "user-123",
@@ -138,7 +137,6 @@ describe("profileFromSession", () => {
     expect(profileFromSession(null)).toEqual({
       displayName: "Guest",
       email: "",
-      phone: "",
       avatarUrl: "",
       isGuest: true,
       accountUserId: "",
@@ -236,6 +234,21 @@ function database(responses: Record<string, QueryResult[]> = {}) {
 const sessionFor = (id: string) => ({ user: { id, email: "reader@example.test" } }) as unknown as Session;
 
 describe("remote synchronization boundaries", () => {
+  it("does not restore or upload obsolete phone fields through account hydration", async () => {
+    const session = { user: { id: "no-phone", phone: "+201000000000" } } as unknown as Session;
+    const calls = database({
+      profiles: [{ data: { display_name: "Reader", phone: "+201000000001" }, error: null }],
+    });
+    const loaded = await loadRemoteState(session, DEFAULT_APP_STATE);
+    expect(loaded.profile).not.toHaveProperty("phone");
+    expect(calls.find(({ table }) => table === "profiles")!.query.select).toHaveBeenCalledWith(
+      "display_name, email, avatar_url, preferred_language",
+    );
+    const writes = database();
+    await syncRemoteState(session, loaded, { currentStreak: 0, longestStreak: 0 });
+    expect(writes.find(({ table }) => table === "profiles")!.query.upsert.mock.calls[0][0]).not.toHaveProperty("phone");
+  });
+
   it("keeps main reading language on this device and omits it from uploads", async () => {
     const local = { ...DEFAULT_APP_STATE, settings: { ...DEFAULT_APP_STATE.settings, readerMeaningOnly: true } };
     expect(buildRemoteSettingsJson(local)).not.toHaveProperty("readerMeaningOnly");

@@ -6409,3 +6409,7 @@ The owner reports completing physical-device listening, interruption/upgrade ret
 ## 2026-12-13 — Shared card hover reference
 
 The owner supplies the Library Zikr Benefits card screenshot and requests the same hover effect for similar cards throughout the app, with a design-system update. Use its semantic primary edge and muted fill in the existing shared card recipe, with material-aware paint, stationary geometry, stronger keyboard focus, both Reduce Motion preferences and opaque accessibility fallbacks. This supersedes older shared hover-paint guidance only. Passive cards and specialized controls retain their existing owners. See phases/CARD_HOVER_CONSISTENCY_2026_12_13.md.
+
+## 2026-12-14 — Remove obsolete application phone persistence
+
+The owner approves removing the unused stored phone number after CodeQL identifies legacy contact persistence. Remove phone and lastPhoneNumber through the application normalization/merge and backup boundaries, and prevent profile hydration from restoring provider or remote phone values. Preserve account ownership, authentication, other profile fields, all progress and preferences. This is an application-state migration; no live account database or authentication-provider records are deleted.

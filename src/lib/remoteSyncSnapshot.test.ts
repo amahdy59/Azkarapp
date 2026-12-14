@@ -65,7 +65,6 @@ describe("remoteSyncSnapshot privacy boundary", () => {
     profile: {
       displayName: "Devoted Reader",
       email: "private.user@example.com",
-      phone: "+201234567890",
       avatarUrl: "https://example.com/avatar.jpg",
       isGuest: false,
       accountUserId: "user-uuid-9876",

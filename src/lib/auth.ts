@@ -129,7 +129,6 @@ export function profileFromSession(
   return {
     displayName,
     email,
-    phone: user?.phone ?? fallback.phone ?? "",
     avatarUrl: metadataString(metadata, "avatar_url", "picture") || fallback.avatarUrl?.trim() || "",
     isGuest: !user,
     accountUserId: user?.id ?? "",
@@ -139,7 +138,6 @@ export function profileFromSession(
 type RemoteProfileRow = {
   display_name: string | null;
   email: string | null;
-  phone: string | null;
   avatar_url: string | null;
   preferred_language: AppLanguage | null;
 };
@@ -319,7 +317,7 @@ export async function loadRemoteState(
     await Promise.all([
       client
         .from("profiles")
-        .select("display_name, email, phone, avatar_url, preferred_language")
+        .select("display_name, email, avatar_url, preferred_language")
         .eq("id", userId)
         .maybeSingle<RemoteProfileRow>(),
       client
@@ -437,7 +435,6 @@ export async function loadRemoteState(
     profile: {
       displayName: profile?.display_name?.trim() || profileFromSession(session, localState.profile).displayName,
       email: profile?.email?.trim() || session.user.email?.trim() || localState.profile.email,
-      phone: profile?.phone ?? session.user.phone ?? localState.profile.phone,
       avatarUrl: profile?.avatar_url?.trim() || profileFromSession(session, localState.profile).avatarUrl,
       isGuest: false,
       accountUserId: userId,
@@ -485,7 +482,6 @@ export async function syncRemoteState(
     id: userId,
     display_name: state.profile.displayName,
     email: state.profile.email || session.user.email || null,
-    phone: state.profile.phone || session.user.phone || null,
     avatar_url: state.profile.avatarUrl || null,
     preferred_language: state.settings.language,
     updated_at: new Date().toISOString(),

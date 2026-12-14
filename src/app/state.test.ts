@@ -640,7 +640,6 @@ describe("app state persistence", () => {
       profile: {
         displayName: "Ahmed",
         email: "ahmed@example.com",
-        phone: "+201000000000",
         avatarUrl: "",
         isGuest: false,
         accountUserId: "account-a",
@@ -728,13 +727,23 @@ describe("state merging", () => {
     });
   });
 
-  it("migrates the legacy phone profile field without retaining phone auth behavior", () => {
-    const state = normalizeAppState({
-      profile: { displayName: "Legacy", lastPhoneNumber: "+201000000000", isGuest: false },
-    });
-
-    expect(state.profile.phone).toBe("+201000000000");
-    expect(state.profile.email).toBe("");
+  it.each(["phone", "lastPhoneNumber"])("discards obsolete %s data without losing saved progress", (field) => {
+    const input = {
+      settings: { ...DEFAULT_APP_STATE.settings, forceRtl: true },
+      profile: { ...DEFAULT_APP_STATE.profile, displayName: "Legacy", [field]: "+201000000000" },
+      savedZikrIds: ["m-hm-75a"],
+      partialZikrCounts: { "m-hm-75a": 2 },
+    };
+    const state = normalizeAppState(input);
+    expect(state.profile).toEqual({ ...DEFAULT_APP_STATE.profile, displayName: "Legacy" });
+    expect(state.settings.forceRtl).toBe(true);
+    expect(state.savedZikrIds).toEqual(input.savedZikrIds);
+    expect(state.partialZikrCounts).toEqual(input.partialZikrCounts);
+    const merged = mergeAppStates(state, input as unknown as typeof state);
+    expect(merged.profile).not.toHaveProperty(field);
+    expect(saveAppState(merged)).toBe(true);
+    expect(window.localStorage.getItem("azkarapp.state.v1")).not.toContain("+201000000000");
+    expect(loadAppState().savedZikrIds).toEqual(input.savedZikrIds);
   });
 
   it("normalizes invalid remote preferences during merge", () => {

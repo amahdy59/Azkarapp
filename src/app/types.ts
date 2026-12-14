@@ -347,7 +347,6 @@ export interface UserSettingsState {
 export interface UserProfileState {
   displayName: string;
   email: string;
-  phone: string;
   avatarUrl: string;
   isGuest: boolean;
   /** Supabase user ID that owns the locally cached private progress. Empty for guest data. */

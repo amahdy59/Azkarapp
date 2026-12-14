@@ -766,7 +766,6 @@ function AppContent({
   const [savedZikrIds, setSavedZikrIds] = useState<Set<string>>(() => new Set(initialState.savedZikrIds));
   const [displayName, setDisplayName] = useState(initialState.profile.displayName);
   const [email, setEmail] = useState(initialState.profile.email);
-  const [phone, setPhone] = useState(initialState.profile.phone);
   const [avatarUrl, setAvatarUrl] = useState(initialState.profile.avatarUrl);
   const [isGuest, setIsGuest] = useState(initialState.profile.isGuest);
   const [accountUserId, setAccountUserId] = useState(initialState.profile.accountUserId);
@@ -856,7 +855,7 @@ function AppContent({
         hijriDateOffset,
         routineModes,
       },
-      profile: { displayName, email, phone, avatarUrl, isGuest, accountUserId },
+      profile: { displayName, email, avatarUrl, isGuest, accountUserId },
       completed: fromCompletedSets(completed),
       sessions,
       dailyCompletions,
@@ -904,7 +903,6 @@ function AppContent({
       masbahaAppearance,
       appMaterial,
       homeMaterial,
-      phone,
       avatarUrl,
       reduceMotion,
       readerToolLabels,
@@ -1330,7 +1328,6 @@ function AppContent({
     setRoutineModes(state.settings.routineModes);
     setDisplayName(state.profile.displayName);
     setEmail(state.profile.email);
-    setPhone(state.profile.phone);
     setAvatarUrl(state.profile.avatarUrl);
     setIsGuest(state.profile.isGuest);
     setAccountUserId(state.profile.accountUserId);
