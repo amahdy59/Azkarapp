@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { AppLanguage } from "../types";
 import type { TajweedPageStatus } from "../hooks/useTajweedPages";
 import { tajweedPagesText } from "../i18n/tajweedPages";
@@ -25,6 +25,7 @@ export function MushafTajweedOptions({
   onRemove,
   words,
 }: MushafTajweedOptionsProps) {
+  const toggle = useRef<HTMLButtonElement>(null);
   const tt = tajweedPagesText(language);
   const [removal, setRemoval] = useState<"busy" | "removed" | "error" | null>(null);
   const [wordKey, setWordKey] = useState("");
@@ -38,10 +39,12 @@ export function MushafTajweedOptions({
       <button
         type="button"
         role="switch"
+        ref={toggle}
         aria-checked={enabled}
         aria-label={tt.title}
         className="mushaf-follow-app"
-        onClick={() => {
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
           setRemoval(null);
           onSelect(!enabled);
         }}
@@ -60,8 +63,14 @@ export function MushafTajweedOptions({
                 : tt[status]}
         </p>
       )}
-      {enabled && status === "error" && (
-        <Button variant="outline" onClick={onRetry}>
+      {enabled && (status === "error" || status === "mismatch") && (
+        <Button
+          variant="outline"
+          onClick={() => {
+            toggle.current?.focus();
+            onRetry();
+          }}
+        >
           {tt.retry}
         </Button>
       )}

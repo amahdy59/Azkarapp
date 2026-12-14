@@ -66,7 +66,6 @@ function accountSession(userId: string): Session {
   return {
     user: {
       id: userId,
-      phone: "+201000000002",
       user_metadata: { display_name: "Remote owner" },
     },
   } as unknown as Session;
@@ -106,7 +105,6 @@ function expectSanitizedBoundaryState(state: AppStateSnapshot, expectedAccountId
   expect(state.profile).toEqual({
     displayName: "Remote owner",
     email: "",
-    phone: "+201000000002",
     avatarUrl: "",
     isGuest: false,
     accountUserId: expectedAccountId,
@@ -130,7 +128,6 @@ describe("useRemoteAccountSync account boundaries", () => {
     const initialState = privateState({
       displayName: "Account A",
       email: "",
-      phone: "+201000000001",
       avatarUrl: "",
       isGuest: false,
       accountUserId: "account-a",
@@ -173,7 +170,6 @@ describe("useRemoteAccountSync account boundaries", () => {
     const initialState = privateState({
       displayName: "Guest",
       email: "",
-      phone: "",
       avatarUrl: "",
       isGuest: true,
       accountUserId: "",

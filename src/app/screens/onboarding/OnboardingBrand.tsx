@@ -61,7 +61,7 @@ export function FeatureCheck({ children }: { children: React.ReactNode }) {
       <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-primary text-primary">
         <Check size={13} strokeWidth={2.2} />
       </span>
-      <p className="flex-1 text-start text-sm font-medium leading-[22px] text-foreground">{children}</p>
+      <p className="min-w-0 flex-1 text-start text-sm font-medium leading-relaxed text-foreground">{children}</p>
     </div>
   );
 }

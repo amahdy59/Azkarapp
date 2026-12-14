@@ -129,7 +129,6 @@ export function profileFromSession(
   return {
     displayName,
     email,
-    phone: user?.phone ?? fallback.phone ?? "",
     avatarUrl: metadataString(metadata, "avatar_url", "picture") || fallback.avatarUrl?.trim() || "",
     isGuest: !user,
     accountUserId: user?.id ?? "",
@@ -139,7 +138,6 @@ export function profileFromSession(
 type RemoteProfileRow = {
   display_name: string | null;
   email: string | null;
-  phone: string | null;
   avatar_url: string | null;
   preferred_language: AppLanguage | null;
 };
@@ -148,6 +146,7 @@ type RemoteSettingsJson = Partial<AppStateSnapshot["settings"]> & {
   savedZikrIds?: AppStateSnapshot["savedZikrIds"];
   dailyCompletions?: AppStateSnapshot["dailyCompletions"];
   zikrHistory?: AppStateSnapshot["zikrHistory"];
+  occasions?: AppStateSnapshot["occasions"];
   /**
    * State, not settings, and optional because rows written before this shipped
    * do not carry it. Reading one of those is the ordinary case for a while: the
@@ -174,6 +173,7 @@ export function buildRemoteSettingsJson(state: AppStateSnapshot): RemoteSettings
     readerToolLabels: state.settings.readerToolLabels,
     reduceTransparency: state.settings.reduceTransparency,
     homeWirdImages: state.settings.homeWirdImages,
+    categoryImages: state.settings.categoryImages,
     hapticFeedback: state.settings.hapticFeedback,
     forceRtl: state.settings.forceRtl,
     colorBlindSupport: state.settings.colorBlindSupport,
@@ -187,6 +187,7 @@ export function buildRemoteSettingsJson(state: AppStateSnapshot): RemoteSettings
     savedZikrIds: state.savedZikrIds,
     dailyCompletions: state.dailyCompletions,
     zikrHistory: recentZikrHistory(state.zikrHistory),
+    occasions: state.occasions ? { events: state.occasions.events, active: {} } : undefined,
     /* Prayer tracking and the wird were device-local until now, so two of the
        three things a day is derived from stopped at whichever device recorded
        them. They ride in settings_json rather than in tables of their own: it
@@ -316,7 +317,7 @@ export async function loadRemoteState(
     await Promise.all([
       client
         .from("profiles")
-        .select("display_name, email, phone, avatar_url, preferred_language")
+        .select("display_name, email, avatar_url, preferred_language")
         .eq("id", userId)
         .maybeSingle<RemoteProfileRow>(),
       client
@@ -411,6 +412,10 @@ export async function loadRemoteState(
             typeof settings?.settings_json?.homeWirdImages === "boolean"
               ? settings.settings_json.homeWirdImages
               : localState.settings.homeWirdImages,
+          categoryImages:
+            typeof settings?.settings_json?.categoryImages === "boolean"
+              ? settings.settings_json.categoryImages
+              : localState.settings.categoryImages,
           hapticFeedback: settings?.settings_json?.hapticFeedback ?? localState.settings.hapticFeedback,
           forceRtl: settings?.settings_json?.forceRtl ?? localState.settings.forceRtl,
           colorBlindSupport: settings?.settings_json?.colorBlindSupport ?? localState.settings.colorBlindSupport,
@@ -430,7 +435,6 @@ export async function loadRemoteState(
     profile: {
       displayName: profile?.display_name?.trim() || profileFromSession(session, localState.profile).displayName,
       email: profile?.email?.trim() || session.user.email?.trim() || localState.profile.email,
-      phone: profile?.phone ?? session.user.phone ?? localState.profile.phone,
       avatarUrl: profile?.avatar_url?.trim() || profileFromSession(session, localState.profile).avatarUrl,
       isGuest: false,
       accountUserId: userId,
@@ -447,6 +451,7 @@ export async function loadRemoteState(
     })),
     ...(remoteDailyCompletions.length > 0 ? { dailyCompletions: remoteDailyCompletions } : {}),
     zikrHistory: mergeZikrHistory(localState.zikrHistory, settings?.settings_json?.zikrHistory),
+    occasions: settings?.settings_json?.occasions,
     savedZikrIds: savedZikrTableMissing
       ? (settings?.settings_json?.savedZikrIds ?? localState.savedZikrIds)
       : (savedZikrResult.data ?? []).map((row) => row.zikr_id),
@@ -477,7 +482,6 @@ export async function syncRemoteState(
     id: userId,
     display_name: state.profile.displayName,
     email: state.profile.email || session.user.email || null,
-    phone: state.profile.phone || session.user.phone || null,
     avatar_url: state.profile.avatarUrl || null,
     preferred_language: state.settings.language,
     updated_at: new Date().toISOString(),

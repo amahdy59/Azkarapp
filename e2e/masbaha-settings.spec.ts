@@ -65,10 +65,8 @@ for (const language of ["ar", "en"] as const) {
     await page.getByTestId("counter-zikr-filter").click();
     const chooser = page.getByTestId("masbaha-dhikr-sheet");
     await chooser.getByTestId("zikr-option-auth_la_hawla_wala_quwwata").click();
-    await chooser.getByRole("button", { name: t(language, "common.continue"), exact: true }).click();
     await page.getByTestId("counter-zikr-filter").click();
     await chooser.getByTestId("zikr-option-auth_subhanallah_wabihamdihi").click();
-    await chooser.getByRole("button", { name: t(language, "common.continue"), exact: true }).click();
     await expect(counter.locator(".counter-number")).toHaveText(formatNumerals(3, language));
     await expect(counter).toHaveAttribute("aria-label", new RegExp(formatNumerals(55, language)));
   });

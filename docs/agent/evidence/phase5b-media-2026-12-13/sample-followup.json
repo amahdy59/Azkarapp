@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-13T11:25:51.804Z",
+  "results": [
+    {
+      "voice": "mp3quran-ali-jaber",
+      "status": 200,
+      "receivedBytes": 390837,
+      "matchesExpectedSize": true,
+      "matchesExpectedHash": true
+    },
+    {
+      "voice": "muhammad-alshara",
+      "expectedBytes": 77256100,
+      "disposition": "Full-byte sample exceeds the 20 MB audit bound; metadata/range only, full verification remains open"
+    }
+  ]
+}

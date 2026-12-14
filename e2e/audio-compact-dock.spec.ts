@@ -300,7 +300,6 @@ for (const scenario of scenarios) {
     const { player, desktop } = await openCompactDock(page, scenario);
     const previous = player.getByRole("button", { name: t(language, "audioPlayer.previousSurah"), exact: true });
     const next = player.getByRole("button", { name: t(language, "audioPlayer.nextSurah"), exact: true });
-    const desktopVolume = player.getByTestId("audio-desktop-volume");
     const expand = player.getByTestId("reader-audio-expand");
     await test.step("Change recording, seek and expand by keyboard", async () => {
       await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
@@ -319,8 +318,23 @@ for (const scenario of scenarios) {
       await expect(seek).toHaveValue("0");
       await page.keyboard.press(language === "ar" ? "ArrowLeft" : "ArrowRight");
       await expect(seek).toHaveValue("5");
+      const clock = await page.evaluateHandle(
+        () => (window as unknown as { __compactAudio: HTMLAudioElement }).__compactAudio,
+      );
+      const spoken = await seek.getAttribute("aria-valuetext");
+      const fill = await seek.evaluate((node) => node.style.getPropertyValue("--audio-range-fill"));
       await expand.focus();
       await page.keyboard.press("Enter");
+      const expandedSeek = player.getByRole("slider", { name: t(language, "audioPlayer.seek") });
+      await expect(expandedSeek).toHaveValue("5");
+      expect(await expandedSeek.getAttribute("aria-valuetext")).toBe(spoken);
+      expect(await expandedSeek.evaluate((node) => node.style.getPropertyValue("--audio-range-fill"))).toBe(fill);
+      expect(
+        await clock.evaluate(
+          (audio) => audio === (window as unknown as { __compactAudio: HTMLAudioElement }).__compactAudio,
+        ),
+      ).toBe(true);
+      await clock.dispose();
       await expect(player).toHaveAttribute("data-variant", "expanded");
       await expect(player.getByRole("button", { name: t(language, "audioPlayer.collapse"), exact: true })).toHaveText(
         t(language, "audioPlayer.minimizeShort"),
@@ -348,8 +362,8 @@ for (const scenario of scenarios) {
       await page.screenshot({ path: info.outputPath(`${scenario.name}-expanded.png`), scale: "css" });
       if (desktop) {
         const footer = player.locator(".audio-expanded-controls");
-        await expect(footer.getByRole("combobox")).toHaveCount(0);
-        const row = player.locator(".audio-expanded-transport-row");
+        await expect(footer.getByRole("combobox")).toHaveCount(2);
+        const row = player.locator(".audio-reference-transport");
         const play = row.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true });
         await expect(play).toHaveAttribute("title", t(language, "audioPlayer.play"));
         const rowBounds = (await row.boundingBox())!;
@@ -358,12 +372,15 @@ for (const scenario of scenarios) {
           1,
         );
         await expect(
-          desktopVolume.getByRole("button", { name: t(language, "audioPlayer.volume"), exact: true }),
+          player
+            .locator(".audio-reading-header")
+            .getByRole("button", { name: t(language, "audioPlayer.volume"), exact: true }),
         ).toBeVisible();
         await page.screenshot({ path: info.outputPath(`${scenario.name}-expanded.png`), scale: "css" });
       }
       await page.keyboard.press("Escape");
       await expect(expand).toBeFocused();
+      await expect(player.getByRole("slider", { name: t(language, "audioPlayer.seek") })).toHaveValue("5");
       await player.getByRole("button", { name: t(language, "audioPlayer.stop"), exact: true }).click();
       await expect(player).toHaveCount(0);
     });

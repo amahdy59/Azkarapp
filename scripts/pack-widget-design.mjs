@@ -25,10 +25,20 @@ const palettes = {};
 for (const mode of ["light", "dark", "midnight"]) {
   const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]+)\\}`))?.[1];
   if (!block) throw new Error(`Missing app theme: ${mode}`);
+  // Theme snapshots can alias an opaque canvas token. Resolve only local,
+  // exact var(--token) aliases; missing, cyclic or unsupported values fail.
+  const colorFor = (token, seen = new Set()) => {
+    if (seen.has(token)) throw new Error(`Cyclic app colour ${mode}/${token}`);
+    seen.add(token);
+    const value = block.match(new RegExp(`--${token}:\\s*([^;]+);`))?.[1]?.trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(value ?? "")) return value;
+    const alias = value?.match(/^var\(--([a-z-]+)\)$/)?.[1];
+    if (alias) return colorFor(alias, seen);
+    throw new Error(`Missing app colour ${mode}/${token}`);
+  };
   palettes[mode] = Object.fromEntries(
     Object.entries(roles).map(([role, token]) => {
-      const color = block.match(new RegExp(`--${token}:\\s*(#[0-9a-fA-F]+)`))?.[1];
-      if (!color) throw new Error(`Missing app colour ${mode}/${token}`);
+      const color = colorFor(token);
       return [role, color];
     }),
   );

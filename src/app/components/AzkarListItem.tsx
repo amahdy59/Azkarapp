@@ -155,6 +155,7 @@ export function AzkarListItem({
       data-material-card={!isActive || undefined}
       data-card-action={onClickText ? "true" : undefined}
       data-zikr-card
+      data-completed={isCardCompleted || undefined}
       ref={isActive ? activeRef : undefined}
       aria-current={isActive ? "step" : undefined}
       className={`group relative flex w-full flex-col ${onClickText ? "card-hover-surface" : ""} ${grouped ? "" : "rounded-2xl border"} transition-[background-color,border-color,box-shadow,opacity] duration-200 ${

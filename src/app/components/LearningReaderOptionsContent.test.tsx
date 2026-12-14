@@ -38,7 +38,8 @@ it("keeps existing supported reading groups separate from edition and file tools
   ).toEqual(["Book text size", "Line spacing", "Reading paper", "Reading view"]);
   expect(screen.getByRole("radio", { name: "App theme" })).toBeChecked();
   expect(screen.queryByText("Downloads & PDF", { exact: true })).not.toBeInTheDocument();
-  fireEvent.change(screen.getByRole("combobox", { name: "Book text size" }), { target: { value: "3" } });
+  fireEvent.keyDown(screen.getByRole("combobox", { name: "Book text size" }), { key: "Enter" });
+  fireEvent.click(screen.getByRole("option", { name: "120%" }));
   expect(props.onUpdatePrefs).toHaveBeenLastCalledWith({ readerTextStep: 3 });
   fireEvent.click(screen.getByRole("radio", { name: "Warm paper" }));
   expect(props.onUpdatePrefs).toHaveBeenLastCalledWith({ readerTheme: "paper" });
@@ -49,13 +50,15 @@ it("keeps existing supported reading groups separate from edition and file tools
 it("retains explicit app text-size controls and all normalized override values", () => {
   const props = options();
   const { rerender } = render(<LearningReaderOptionsContent {...props} />);
-  expect(screen.getByRole("combobox")).toHaveValue("0");
+  expect(screen.getByRole("combobox")).toHaveAttribute("data-selected-value", "0");
+  fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
   expect(screen.getAllByRole("option")).toHaveLength(7);
+  fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
   fireEvent.click(screen.getByText("Reading text size", { exact: true }));
   fireEvent.click(screen.getByRole("radio", { name: "Large" }));
   expect(props.onTextSizeChange).toHaveBeenCalledWith("large");
   rerender(<LearningReaderOptionsContent {...props} prefs={{ ...props.prefs, readerTextStep: 6 }} />);
-  expect(screen.getByRole("combobox")).toHaveValue("6");
+  expect(screen.getByRole("combobox")).toHaveAttribute("data-selected-value", "6");
   expect(screen.queryByRole("radio", { name: "Large" })).not.toBeInTheDocument();
 });
 
@@ -88,5 +91,6 @@ it("keeps visible reading-paper names aligned with accessible names, renders swa
     expect(tile.querySelector(".learn-theme-swatch")).toBeInTheDocument();
   }
   rerender(<LearningReaderOptionsContent {...arProps} />);
+  fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
   expect(screen.getByRole("option", { name: /١٢٠٪/ })).toBeInTheDocument();
 });

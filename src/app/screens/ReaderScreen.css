@@ -252,3 +252,64 @@ html.theme-light:not(.high-contrast)[data-app-material-resolved="solid"] [data-t
     max-block-size: 22rem;
   }
 }
+
+/* Header photography is an absolute decoration and contributes no layout height. */
+.reader-photo-header {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+}
+.reader-photo-header > .category-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+html:not(.high-contrast) .reader-photo-header:has(> .category-photo:not([hidden]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(0 0 0 / 0.76);
+  pointer-events: none;
+}
+.reader-photo-header:has(> .category-photo) {
+  --foreground: var(--on-media);
+  --muted-foreground: var(--on-media);
+  --primary: var(--on-media-accent);
+  --muted: rgb(255 255 255 / 0.14);
+}
+.reader-photo-header:has(> .category-photo) .shared-screen-header {
+  background: transparent;
+}
+.reader-photo-header:has(> .category-photo) .category-photo img {
+  object-position: 50% 55% !important;
+}
+.high-contrast .reader-photo-header > .category-photo {
+  display: none;
+}
+.high-contrast .reader-photo-header:has(> .category-photo) {
+  --foreground: inherit;
+  --muted-foreground: inherit;
+  --primary: inherit;
+  --muted: inherit;
+}
+.high-contrast .reader-photo-header:has(> .category-photo)::before {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .reader-photo-header > .category-photo {
+    display: none;
+  }
+  html:not(.high-contrast) .reader-photo-header:has(> .category-photo:not([hidden]))::before {
+    display: none;
+  }
+  html:not(.high-contrast) .reader-photo-header:has(> .category-photo:not([hidden])) {
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --primary: Highlight;
+    --muted: Canvas;
+  }
+}

@@ -69,7 +69,10 @@ export const ProgressHeatmap = memo(function ProgressHeatmap({
   const byDay = useMemo(() => new Map(records.map((row) => [row.dayKey, row])), [records]);
   const day = (dayKey: string, key = metric) =>
     progressHeatmapDay(byDay.get(dayKey), dayKey, key, applied, windows[key]);
+  const missingRecord = (entry: HeatmapDay, key: HeatmapMetric) =>
+    entry.kind === "none" && key !== "quranGoals" && !(key === "prayers" && byDay.get(entry.dayKey)?.hasPrayerRecord);
   const value = (entry: HeatmapDay, key = metric) => {
+    if (missingRecord(entry, key)) return text(language, key === "pages" ? "noPagesRecorded" : "noActivityRecord");
     if (entry.value === null)
       return text(
         language,
@@ -102,18 +105,18 @@ export const ProgressHeatmap = memo(function ProgressHeatmap({
     [language, calendar],
   );
   const dateLabel = (key: string) => fullDateFormat.format(new Date(`${key}T12:00:00`));
-  const weekdays = useMemo(
-    () =>
-      Array.from({ length: 7 }, (_, index) => {
-        const date = new Date(2026, 9, language === "ar" ? 17 + index : 18 + index, 12);
-        return {
-          short: new Intl.DateTimeFormat(language, { weekday: "short" }).format(date),
-          label: new Intl.DateTimeFormat(language, { weekday: "short" }).format(date),
-          full: new Intl.DateTimeFormat(language, { weekday: "long" }).format(date),
-        };
-      }),
-    [language],
-  );
+  const weekdays = useMemo(() => {
+    const short = new Intl.DateTimeFormat(language, { weekday: "short" });
+    const long = new Intl.DateTimeFormat(language, { weekday: "long" });
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(2026, 9, language === "ar" ? 17 + index : 18 + index, 12);
+      return {
+        short: short.format(date),
+        label: short.format(date),
+        full: long.format(date),
+      };
+    });
+  }, [language]);
   const enabledKeys = grid.days.filter((key) => key >= applied.startKey && key <= window.endKey);
   const months = useMemo(
     () => (period === "year" ? getCalendarYearPeriods(displayDate, calendar, language) : []),
@@ -141,14 +144,25 @@ export const ProgressHeatmap = memo(function ProgressHeatmap({
       <dl className="divide-y divide-border">
         {practices
           .filter((key) => key !== metric)
-          .map((key) => (
-            <div key={key} className="progress-date-detail-row">
-              <dt>{text(language, `short_${key}`)}</dt>
-              <dd className="font-semibold">
-                <bdi>{value(day(selectedKey, key), key)}</bdi>
-              </dd>
-            </div>
-          ))}
+          .map((key) => {
+            const entry = day(selectedKey, key);
+            return (
+              <div key={key} className="progress-date-detail-row">
+                <dt>{text(language, `short_${key}`)}</dt>
+                <dd className="font-semibold">
+                  <bdi>{value(entry, key)}</bdi>
+                  {entry.possible !== null && entry.value !== null && !missingRecord(entry, key) && (
+                    <progress
+                      aria-hidden="true"
+                      className="progress-day-target"
+                      value={entry.value}
+                      max={entry.possible}
+                    />
+                  )}
+                </dd>
+              </div>
+            );
+          })}
       </dl>
     </section>
   );
@@ -333,6 +347,8 @@ export const ProgressHeatmap = memo(function ProgressHeatmap({
                       <span className="heatmap-count" aria-hidden="true">
                         {metric === "quranGoals" && entry.value === 1 ? (
                           <Check size={14} />
+                        ) : missingRecord(entry, metric) ? (
+                          "○"
                         ) : entry.value === null ? (
                           "—"
                         ) : (
@@ -345,6 +361,7 @@ export const ProgressHeatmap = memo(function ProgressHeatmap({
               </div>
             </div>
           </div>
+          {compact && !detailsOpen && details}
           {compact && legend}
         </div>
         {!compact && (

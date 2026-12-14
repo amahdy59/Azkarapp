@@ -334,21 +334,21 @@ test("dhikr picker supports arrow keys, explicit activation and cancellation @cr
   const trigger = page.getByTestId("counter-zikr-filter");
   await trigger.click();
   const sheet = page.getByTestId("masbaha-dhikr-sheet");
-  const radios = sheet.getByRole("radio");
+  const radios = sheet.locator('[data-testid^="zikr-option-"]');
   await radios.first().focus();
-  await expect(radios.first()).toBeChecked();
+  await expect(radios.first()).toHaveAttribute("aria-current", "true");
   await page.keyboard.press("ArrowDown");
   await expect(radios.nth(1)).toBeFocused();
-  await expect(radios.nth(1)).toBeChecked();
-  // Radio navigation stages a choice; explicit Continue commits it.
+  await expect(radios.nth(1)).not.toHaveAttribute("aria-current", "true");
+  // Arrow keys explore rows, Enter selects and closes.
   const oldText = await page.getByTestId("custom-counter-content").textContent();
   await expect(page.getByTestId("custom-counter-content")).toHaveText(oldText!);
-  await sheet.getByRole("button", { name: t("en", "common.continue"), exact: true }).click();
+  await page.keyboard.press("Enter");
   await expect(sheet).toBeHidden();
   const chosen = await page.getByTestId("custom-counter-content").textContent();
   expect(chosen).not.toBe(oldText);
   await trigger.click();
-  await expect(radios.nth(1)).toBeChecked();
+  await expect(radios.nth(1)).toHaveAttribute("aria-current", "true");
   await radios.nth(1).focus();
   await page.keyboard.press("ArrowDown");
   await expect(radios.nth(2)).toBeFocused();

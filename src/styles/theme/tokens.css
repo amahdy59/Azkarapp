@@ -69,14 +69,11 @@
      not fall under the rule that keeps ayah medallions in the page's own ink —
      a border at the edge cannot pull the eye out of a line. */
   --mushaf-rule-ink: #d4b47c;
-  /* The paper the page is printed on.
-     The page used to be transparent, so the rule was the only thing saying
-     where a page began and ended — and on a spread, the only thing dividing
-     two of them. Giving the paper a ground of its own makes the page an object
-     the frame decorates rather than the frame's only evidence. Each theme lifts
-     it from its own background by about as much as a card, warm-tinted, so it
-     reads as paper under the shell's light rather than as another panel. */
-  --mushaf-paper: #101010;
+  /* Snapshot the opaque theme canvas before reader/Glass surfaces override
+     --background. Both app and selected reading palette use the same stock;
+     aliasing paper to --background directly would create a reader CSS cycle. */
+  --theme-canvas: #080808;
+  --mushaf-paper: var(--theme-canvas);
   --mushaf-ink: #f2f2ea;
   --font-mushaf: "Amiri Quran", "IBM Plex Sans Arabic", "Noto Sans Arabic Variable", serif;
   /* The zikr face follows the reader's choice. The default is the value above,
@@ -85,7 +82,7 @@
      face that fails to decode still lands on a real Arabic family rather than a
      system fallback that may not have the letterforms at all. */
   --font-zikr: var(--font-reading-arabic);
-  --background: #080808;
+  --background: var(--theme-canvas);
   --foreground: #f2f2ea;
   --card: #0c0c0c;
   --card-foreground: #e3e8f2;
@@ -164,10 +161,11 @@
 
 .dark,
 .theme-dark {
-  --mushaf-paper: #141312;
+  --theme-canvas: #0d0d0d;
+  --mushaf-paper: var(--theme-canvas);
   --mushaf-ink: #f5f0e8;
   color-scheme: dark;
-  --background: #0d0d0d;
+  --background: var(--theme-canvas);
   --foreground: #f5f0e8;
   --card: #171717;
   --card-foreground: #d4d0e0;
@@ -206,11 +204,11 @@
 .theme-light {
   /* Deeper, so the rule reads against light paper. */
   --mushaf-rule-ink: #a97f36;
-  /* Brighter than the ground, the way a sheet sits on a table. */
-  --mushaf-paper: #fffdf8;
+  --theme-canvas: #f8f5f0;
+  --mushaf-paper: var(--theme-canvas);
   --mushaf-ink: #171717;
   color-scheme: light;
-  --background: #f8f5f0;
+  --background: var(--theme-canvas);
   --foreground: #171717;
   --card: #ffffff;
   --card-foreground: #353052;
@@ -247,9 +245,10 @@
 
 .theme-midnight {
   color-scheme: dark;
-  --mushaf-paper: #101b3a;
+  --theme-canvas: #0a1228;
+  --mushaf-paper: var(--theme-canvas);
   --mushaf-ink: #f5f0e8;
-  --background: #0a1228;
+  --background: var(--theme-canvas);
   --foreground: #f5f0e8;
   --card: #111b35;
   --card-foreground: #d4d0e0;
@@ -286,10 +285,11 @@
 
 .theme-oled {
   color-scheme: dark;
-  --mushaf-paper: #000000;
+  --theme-canvas: #000000;
+  --mushaf-paper: var(--theme-canvas);
   --mushaf-ink: #ffffff;
   --mushaf-rule-ink: #d4b47c;
-  --background: #000000;
+  --background: var(--theme-canvas);
   --foreground: #ffffff;
   --card: #09090b;
   --card-foreground: #f4f4f5;
@@ -301,6 +301,7 @@
   --secondary-foreground: #ffffff;
   --muted: #18181b;
   --muted-foreground: #a1a1aa;
+  --nav-inactive: #a1a1aa;
   --accent: #27272a;
   --accent-foreground: #ffffff;
   --border: #27272a;

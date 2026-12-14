@@ -1,0 +1,11 @@
+# Media organization — 14 December 2026
+
+The owner approves applying the catalogue, naming, immutable publication, shared-use, lifecycle and validation recommendations in order. The earlier no-media-download instruction continues. The four large Al-Baqarah files with incomplete fresh verification remain at their current locations. Preserve all historical URLs, private Quran storage and packaged offline delivery.
+
+Implement this scoped authoring and migration phase in an isolated checkout based on current main. Reconcile the inspected local UX candidate as a separately identified catalogue input. Create a deterministic catalogue with byte identities, use associations, source/review metadata, current locations, aliases and lifecycle status. Validate source and destination conflicts, actual formats, recording sets and timing associations. Add a normal command and quality-gate integration. Prepare and test immutable publication and resumable server-side copy tooling before executing eligible batches. Preserve original keys and metadata. Maintain a per-object journal and explicit held items.
+
+Inspect existing platform cache identity before changing runtime code. Exercise legacy cache reuse, interrupted copy/retry, shared recording identity and Hadith timing lookup. Any URL cutover follows confirmed destination availability and offline acceptance. Refresh live CORS before the narrowly scoped Android Range remediation and retain every other current rule.
+
+Use existing scripts, platform APIs and dependencies. Read current Cloudflare contracts before resource operations. R2 content stays within Cloudflare during server-side copies. Local authoring assets already present may be hashed or uploaded. No media GET, download, range acquisition or external-source intake to this computer. Keep source/rights and religious-content approval metadata intact. No deletion of legacy objects is included.
+
+Run focused meaningful tests and the applicable repository quality gates. Preserve failures and exact scope. Record local changes, remote operations, verification, remaining holds and deployment status in the phase report. Current application publication remains separate from the additive media organization work.

@@ -257,7 +257,10 @@ describe("native comprehensive worship lessons", () => {
     expect(tip.querySelector("summary")).toBeVisible();
     fireEvent.click(tip.querySelector("summary")!);
     expect(tip).toHaveAttribute("open");
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "face" } });
+    const viewPicker = screen.getByRole("combobox");
+    fireEvent.keyDown(viewPicker, { key: "Enter" });
+    fireEvent.click(screen.getByRole("option", { name: "Wash the face", exact: true }));
+    expect(viewPicker).toHaveAttribute("data-selected-value", "face");
     expect(wudu.container.querySelectorAll("ul.curriculum-action-groups > li")[1]).toHaveAttribute(
       "data-active-clause",
       "true",

@@ -33,19 +33,25 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
           .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-listening-verse")!)))
           keys.add(key);
         if (language === "en") {
-          await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+          await revealAudioReadingOptions(page);
+          await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
           await page
             .getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true })
             .click();
+          await page.keyboard.press("Escape");
           await expect(translation).toBeVisible();
           for (const key of await translation
             .locator("[data-translation-verse]")
             .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-translation-verse")!)))
             meaningKeys.add(key);
-          await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+          await revealAudioReadingOptions(page);
+          await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
           await page
             .getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true })
             .click();
+          await page.keyboard.press("Escape");
         } else await expect(translation).toHaveCount(0);
         if (index < zikr.mushafPages!.length - 1) {
           await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
@@ -70,7 +76,7 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       const surface = await player.boundingBox();
       const main = await page.locator("#main-content").boundingBox();
       expect(Math.abs(surface!.y - main!.y)).toBeLessThanOrEqual(1);
-      const headerTargets = await player.locator(".audio-expanded-header button").evaluateAll((buttons) =>
+      const headerTargets = await player.locator(".audio-expanded-header button:visible").evaluateAll((buttons) =>
         buttons.map((button) => {
           const bounds = button.getBoundingClientRect();
           const hit = document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
@@ -94,7 +100,7 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
       await viewport.focus();
       const before = await passages.first().boundingBox();
       const header = player.locator(".audio-expanded-header");
-      const footer = player.locator(".audio-expanded-controls");
+      const footer = player.getByTestId("audio-reference-dock");
       const headerTop = (await header.boundingBox())!.y;
       const footerBefore = (await footer.boundingBox())!;
       await page.keyboard.press("ArrowDown");

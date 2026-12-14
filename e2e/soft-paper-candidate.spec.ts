@@ -43,6 +43,8 @@ for (const profile of [
     await expect(card).toBeVisible();
     await expect(card).toHaveCSS("background-image", /paper-grain-light/);
     await page.evaluate(() => document.fonts.ready);
+    await card.getByRole("button").scrollIntoViewIfNeeded();
+    await expect(card.getByRole("button")).toBeInViewport();
     const geometry = await card.boundingBox();
     const hit = () =>
       card.getByRole("button").evaluate((node) => {

@@ -1,9 +1,10 @@
+import { CategoryDiscoveryImage } from "./CategoryDiscoveryImage";
 import { homeArtworkUrl } from "./azkar-backgrounds";
 import { BookOpen, Calendar, Check, ChevronNext, Info, MoonStar, Sunrise, Sunset } from "./icons";
 import { formatNumerals, formatRatio } from "../formatting";
 import { THIMAR_PER_ROUTINE, TOTAL_DAILY_THIMAR } from "../oasis/oasisModel";
 import { t } from "../i18n";
-import type { AppLanguage, CategoryId, WirdProgressStyle } from "../types";
+import type { AppLanguage, CategoryId, ThemeMode, WirdProgressStyle } from "../types";
 import type { GardenSummary } from "../progress";
 import type { QuranWirdTile } from "./ProgressViews";
 import "./home-wird.css";
@@ -12,9 +13,9 @@ import { homeWirdProgress } from "../i18n/homeWird";
 import { progressFillStyle } from "./progressFillStyle";
 
 const ROUTINES = [
-  { id: "morning", label: "progress.morningAzkar", Icon: Sunrise, image: "wird-morning.jpg" },
-  { id: "evening", label: "progress.eveningAzkar", Icon: Sunset, image: "wird-evening.jpg" },
-  { id: "before_sleep", label: "progress.sleepAzkar", Icon: MoonStar, image: "wird-sleep.jpg" },
+  { id: "morning", label: "progress.morningAzkar", Icon: Sunrise },
+  { id: "evening", label: "progress.eveningAzkar", Icon: Sunset },
+  { id: "before_sleep", label: "progress.sleepAzkar", Icon: MoonStar },
 ] as const;
 
 /** Home-only presentation; all completion and reading actions remain owned by the screen. */
@@ -25,6 +26,7 @@ export function HomeWirdSection({
   onOpenWirdBenefits,
   quranWird,
   recommendedCategoryId,
+  themeMode = "light",
   showImages = false,
   onGlass = false,
   routineProgress,
@@ -35,6 +37,7 @@ export function HomeWirdSection({
   onSelectCategory: (category: CategoryId) => void;
   onOpenWirdBenefits?: () => void;
   quranWird: QuranWirdTile;
+  themeMode?: ThemeMode;
   showImages?: boolean;
   recommendedCategoryId?: CategoryId;
   onGlass?: boolean;
@@ -42,11 +45,11 @@ export function HomeWirdSection({
   progressStyle?: WirdProgressStyle;
 }) {
   const items = [
-    ...ROUTINES.map(({ id, label, Icon, image }) => ({
+    ...ROUTINES.map(({ id, label, Icon }) => ({
       id,
       name: t(language, label),
       Icon,
-      image,
+
       complete: summary.today.completedCategories.includes(id),
       progress: {
         value: summary.today.completedCategories.includes(id) ? routineProgress[id].total : routineProgress[id].done,
@@ -68,7 +71,7 @@ export function HomeWirdSection({
       id: "quran",
       name: t(language, "mushaf.wirdTitle"),
       Icon: BookOpen,
-      image: "wird-quran.jpg",
+
       complete: quranWird.complete,
       progress: quranWird.active
         ? { value: quranWird.complete ? quranWird.goal : quranWird.progress, max: quranWird.goal }
@@ -134,7 +137,7 @@ export function HomeWirdSection({
         </span>
       </div>
       <div className="home-wird-grid">
-        {items.map(({ id, name, Icon, image, complete, status, progress, onPress }) => (
+        {items.map(({ id, name, Icon, complete, status, progress, onPress }) => (
           <button
             key={id}
             type="button"
@@ -152,20 +155,27 @@ export function HomeWirdSection({
             data-card-action
             className={`home-wird-tile card-hover-surface interactive-elem group focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 ${showImages ? "home-wird-photo" : onGlass ? "hero-glass home-glass-surface" : "border border-border bg-card text-foreground"}`}
           >
-            {showImages && (
+            {showImages && id !== "quran" && (
+              <CategoryDiscoveryImage
+                imageClassName="home-wird-photo-image"
+                category={id as CategoryId}
+                themeMode={themeMode}
+              />
+            )}
+            {showImages && id === "quran" && (
               <picture>
                 <source
                   type="image/avif"
-                  srcSet={`${homeArtworkUrl(`assets/cards/${image.replace(".jpg", "-360.avif")}`)} 360w, ${homeArtworkUrl(`assets/cards/${image.replace(".jpg", "-720.avif")}`)} 720w`}
+                  srcSet={`${homeArtworkUrl(`assets/cards/wird-quran-360.avif`)} 360w, ${homeArtworkUrl(`assets/cards/wird-quran-720.avif`)} 720w`}
                   sizes="(min-width: 1280px) 240px, 50vw"
                 />
                 <source
                   type="image/webp"
-                  srcSet={`${homeArtworkUrl(`assets/cards/${image.replace(".jpg", "-360.webp")}`)} 360w, ${homeArtworkUrl(`assets/cards/${image.replace(".jpg", "-720.webp")}`)} 720w`}
+                  srcSet={`${homeArtworkUrl(`assets/cards/wird-quran-360.webp`)} 360w, ${homeArtworkUrl(`assets/cards/wird-quran-720.webp`)} 720w`}
                   sizes="(min-width: 1280px) 240px, 50vw"
                 />
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/cards/${image.replace(".jpg", "-720.webp")}`}
+                  src={`${import.meta.env.BASE_URL}assets/cards/wird-quran-720.webp`}
                   alt=""
                   loading="lazy"
                   decoding="async"

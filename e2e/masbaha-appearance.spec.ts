@@ -256,6 +256,7 @@ test("@cross-browser desktop landscape scenery spans full screen width with cent
       )
       .toBe(true);
 
+    await page.evaluate(() => document.fonts.ready);
     const geometry = await page.evaluate(() => {
       const screen = document.querySelector(".masbaha-screen")!.getBoundingClientRect();
       const scenery = document.querySelector(".masbaha-scenery")!.getBoundingClientRect();

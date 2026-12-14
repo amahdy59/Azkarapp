@@ -85,6 +85,9 @@ for (const language of ["ar", "en"] as const) {
               });
             });
             expect(geometry).toHaveLength(4);
+            const rows = new Set(geometry.map((card) => Math.round(card.top))).size;
+            if (width === 1440) expect(rows).toBe(1);
+            if (width === 834) expect(rows).toBe(2);
             for (const card of geometry) {
               expect(card.overflow).toBe(false);
               expect(card.buttonHeight).toBeGreaterThanOrEqual(44);
@@ -124,7 +127,9 @@ for (const language of ["ar", "en"] as const) {
           ).toEqual([]);
           const prayers = page.getByTestId("progress-metric-prayers");
           if (!recorded)
-            await expect(prayers).toContainText(language === "ar" ? "لا سجلات محفوظة بعد" : "No saved records yet");
+            await expect(prayers).toContainText(
+              language === "ar" ? "سجّل صلاة لتظهر هنا." : "Record a prayer to see it here.",
+            );
           const button = prayers.getByRole("button");
           await button.focus();
           await expect(button).toBeFocused();

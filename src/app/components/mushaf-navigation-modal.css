@@ -691,3 +691,41 @@ html [data-mushaf-index-theme] :is(button, input, summary, [role="tabpanel"]):fo
     border-color: Highlight;
   }
 }
+
+@media (forced-colors: none) {
+  [data-mushaf-index-theme] .mushaf-index-panel,
+  [data-mushaf-index-theme][data-index-recovery] {
+    scrollbar-color: var(--primary) var(--mushaf-paper);
+  }
+
+  @supports not (scrollbar-color: red blue) {
+    [data-mushaf-index-theme] .mushaf-index-panel::-webkit-scrollbar-thumb,
+    [data-mushaf-index-theme][data-index-recovery]::-webkit-scrollbar-thumb {
+      background-color: var(--primary);
+    }
+
+    [data-mushaf-index-theme] .mushaf-index-panel::-webkit-scrollbar-track,
+    [data-mushaf-index-theme][data-index-recovery]::-webkit-scrollbar-track {
+      background-color: var(--mushaf-paper);
+    }
+  }
+
+  [data-mushaf-index-theme] .mushaf-index-header :is(h2, svg),
+  [data-mushaf-index-theme] .mushaf-destinations h3,
+  [data-mushaf-index-theme] .mushaf-index-tabs [aria-selected="true"] {
+    color: var(--primary);
+  }
+
+  [data-mushaf-index-theme] .mushaf-index-tabs [aria-selected="true"],
+  [data-mushaf-index-theme] .mushaf-destinations [aria-pressed="true"] {
+    background-color: color-mix(in srgb, var(--primary) 10%, var(--mushaf-paper));
+    border-color: var(--primary);
+  }
+
+  [data-mushaf-index-theme] .mushaf-index-footer button:disabled {
+    opacity: 1;
+    color: var(--muted-foreground);
+    background-color: var(--muted);
+    border-color: var(--border-control);
+  }
+}

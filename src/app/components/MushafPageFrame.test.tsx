@@ -65,19 +65,21 @@ describe("the Mushaf page frame", () => {
     expect(frame).not.toContain("border-radius:");
     expect(frame).not.toContain("box-shadow:");
 
-    expect(tokens).toContain("--mushaf-paper: #101010"); // root fallback
-    expect(tokens).toContain("--mushaf-paper: #141312"); // dark
-    expect(tokens).toContain("--mushaf-paper: #fffdf8"); // light
-    expect(tokens).toContain("--mushaf-paper: #101b3a"); // midnight
+    for (const scope of [":root", ".theme-dark", ".theme-light", ".theme-midnight", ".theme-oled"]) {
+      const palette = tokens.slice(tokens.indexOf(`${scope} {`)).split("}")[0]!;
+      // Each explicit reader palette snapshots its own opaque app canvas.
+      // Direct --background/--mushaf-paper aliases would form a CSS cycle.
+      expect(palette).toContain("--mushaf-paper: var(--theme-canvas)");
+      expect(palette).toContain("--background: var(--theme-canvas)");
+    }
     expect(tokens).toContain("--mushaf-paper: #02050d"); // high-contrast
-    expect(tokens).toContain("--mushaf-paper: #000000"); // oled
   });
 
   it("isolates OLED mode so it does not inherit a lighter ground from the app theme", () => {
     // When the app is in light theme, selecting OLED in Mushaf settings must
-    // still keep the page pure black rather than inheriting #fffdf8.
+    // still keep the page pure black rather than inheriting light stock.
     expect(viewer).toContain('theme === "oled" ? "theme-oled"');
-    expect(tokens).toMatch(/\.theme-oled\s*\{[^}]*--mushaf-paper:\s*#000000/);
+    expect(tokens).toMatch(/\.theme-oled\s*\{[^}]*--theme-canvas:\s*#000000/);
 
     expect(layout).not.toContain(".theme-oled .mushaf-page-frame");
   });

@@ -29,14 +29,13 @@ describe("accessible image lesson", () => {
     );
     const choices = screen.getByRole("group", { name: "Views for this instruction" });
     const picker = within(choices).getByRole("combobox");
-    expect(
-      within(picker)
-        .getAllByRole("option")
-        .map((option) => option.textContent),
-    ).toEqual(["Feet", "Hand"]);
+    fireEvent.keyDown(picker, { key: "Enter" });
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["Feet", "Hand"]);
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
     expect(screen.getByText("Image 1 of 2")).toBeInTheDocument();
-    fireEvent.change(picker, { target: { value: "tashahhud-pointing" } });
-    expect(picker).toHaveValue("tashahhud-pointing");
+    fireEvent.keyDown(picker, { key: "Enter" });
+    fireEvent.click(document.querySelector('[data-option-value="tashahhud-pointing"]')!);
+    expect(picker).toHaveAttribute("data-selected-value", "tashahhud-pointing");
     expect(screen.getByRole("img")).toHaveAttribute(
       "alt",
       "Close view of a hand resting on the thigh with the index finger extended for tashahhud.",
@@ -75,12 +74,14 @@ describe("accessible image lesson", () => {
     render(<WorshipLessonScene guide="wudu" stage="w04" language="en" reduceMotion />);
     fireEvent.load(screen.getByRole("img"));
     const picker = screen.getByRole("combobox");
-    fireEvent.change(picker, { target: { value: "nose-expel" } });
-    expect(picker).toHaveValue("nose-expel");
+    fireEvent.keyDown(picker, { key: "Enter" });
+    fireEvent.click(document.querySelector('[data-option-value="nose-expel"]')!);
+    expect(picker).toHaveAttribute("data-selected-value", "nose-expel");
     expect(screen.getByRole("img")).toHaveAttribute("alt", "A separate view of expelling nose water.");
     expect(screen.getByRole("img").style.transform).toBe("");
     fireEvent.error(screen.getByRole("img"));
-    fireEvent.change(picker, { target: { value: "nose-intake" } });
+    fireEvent.keyDown(picker, { key: "Enter" });
+    fireEvent.click(document.querySelector('[data-option-value="nose-intake"]')!);
     expect(screen.getByRole("img")).toHaveAttribute("alt", "Bringing water gently toward the nostrils.");
     expect(screen.getByRole("status")).toHaveTextContent("Preparing");
     expect(screen.queryByRole("button", { name: "Reload illustration" })).toBeNull();
@@ -101,7 +102,8 @@ describe("accessible image lesson", () => {
     expect(screen.getByRole("button", { name: "Previous image" })).toBeDisabled();
     const picker = screen.getByRole("combobox");
     picker.focus();
-    fireEvent.change(picker, { target: { value: "face" } });
+    fireEvent.keyDown(picker, { key: "Enter" });
+    fireEvent.click(document.querySelector('[data-option-value="face"]')!);
     expect(onViewChange).toHaveBeenCalledWith("face");
     expect(picker).toHaveFocus();
     expect(screen.getByRole("button", { name: "Next image" })).toBeDisabled();
@@ -128,9 +130,9 @@ describe("accessible image lesson", () => {
     expect(dialog).toBeInTheDocument();
     const lbNext = within(dialog).getByRole("button", { name: "Next image" });
     fireEvent.click(lbNext);
-    expect(within(dialog).getByRole("combobox")).toHaveValue("face");
+    expect(within(dialog).getByRole("combobox")).toHaveAttribute("data-selected-value", "face");
     fireEvent.keyDown(within(dialog).getByRole("button", { name: "Previous image" }), { key: "ArrowLeft" });
-    expect(within(dialog).getByRole("combobox")).toHaveValue("mouth");
+    expect(within(dialog).getByRole("combobox")).toHaveAttribute("data-selected-value", "mouth");
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(screen.queryByTestId("worship-image-lightbox")).toBeNull();
   });

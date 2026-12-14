@@ -12,7 +12,7 @@ import { displayLocationName } from "../content/prayerLocations";
 import { lazy, Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { LearningLanguage, LearningResourceId } from "../learning/types";
 import { scheduleIdleAfterPaint } from "../startupMaintenance";
-import { ArrowNext, Sparkles, Zap } from "../components/icons";
+import { ArrowNext, Tasbih, Zap } from "../components/icons";
 import { getValidCoordinates } from "../qibla";
 import { useQiblaGuidance } from "../hooks/useQiblaGuidance";
 import { HomeQiblaControl } from "../components/HomeQiblaControl";
@@ -57,6 +57,7 @@ import { fridayKahfOpenedKey } from "../fridayProgress";
 import { SituationalShortcuts } from "../components/SituationalShortcuts";
 import type {
   AppLanguage,
+  ThemeMode,
   CategoryId,
   DailyCollectionCompletion,
   LocationSettings,
@@ -165,6 +166,7 @@ export function HomeScreen({
   dailyCompletions,
   quietProgressEnabled,
   homeVisualEffects: requestedHomeVisualEffects = true,
+  themeMode = "light",
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   homeMaterial = "system",
@@ -214,6 +216,7 @@ export function HomeScreen({
   quietProgressEnabled: boolean;
   /** Photograph and translucent Home surfaces; false uses normal theme cards. */
   homeVisualEffects?: boolean;
+  themeMode?: ThemeMode;
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
@@ -701,10 +704,10 @@ export function HomeScreen({
   const hasContextStackContent = Boolean(hasPrimaryContext || dailyEvidence);
 
   /* The named scroll region must itself be keyboard-scrollable. */
-  const toolCardClass = `group flex items-center justify-between gap-4 rounded-3xl px-4 py-3 text-start transition-[background-color,border-color,transform] active:scale-[0.99] ${NAVIGATION_FOCUS} ${
+  const toolCardClass = `card-hover-surface group flex items-center justify-between gap-4 rounded-3xl px-4 py-3 text-start transition-[background-color,border-color,transform] active:scale-[0.99] ${NAVIGATION_FOCUS} ${
     homeVisualEffects
-      ? "hero-glass home-glass-surface text-on-media hover:border-white/30"
-      : "border border-border bg-card text-foreground shadow-raised hover:bg-muted"
+      ? "hero-glass home-glass-surface text-on-media"
+      : "border border-border bg-card text-foreground shadow-raised"
   }`;
   const toolIconClass = `control-cue flex size-11 shrink-0 items-center justify-center rounded-2xl ${
     homeVisualEffects
@@ -1013,6 +1016,7 @@ export function HomeScreen({
                   {quietProgressEnabled && (
                     <div data-testid="home-wird-row" className="w-full min-w-0 justify-self-center md:col-span-2">
                       <HomeWirdSection
+                        themeMode={themeMode}
                         summary={gardenSummary}
                         language={language}
                         onSelectCategory={onResume}
@@ -1097,7 +1101,7 @@ export function HomeScreen({
                   {
                     id: "masbaha",
                     title: t(language, "counter.tasbeehTitle"),
-                    Icon: Sparkles,
+                    Icon: Tasbih,
                     onClick: onOpenMasbaha,
                     description: t(language, "more.masbahaDescription"),
                   },
@@ -1108,6 +1112,7 @@ export function HomeScreen({
                       key={id}
                       type="button"
                       onClick={onClick}
+                      data-card-action
                       data-testid={`home-tool-${id}`}
                       className={toolCardClass}
                     >

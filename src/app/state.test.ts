@@ -640,7 +640,6 @@ describe("app state persistence", () => {
       profile: {
         displayName: "Ahmed",
         email: "ahmed@example.com",
-        phone: "+201000000000",
         avatarUrl: "",
         isGuest: false,
         accountUserId: "account-a",
@@ -728,13 +727,23 @@ describe("state merging", () => {
     });
   });
 
-  it("migrates the legacy phone profile field without retaining phone auth behavior", () => {
-    const state = normalizeAppState({
-      profile: { displayName: "Legacy", lastPhoneNumber: "+201000000000", isGuest: false },
-    });
-
-    expect(state.profile.phone).toBe("+201000000000");
-    expect(state.profile.email).toBe("");
+  it.each(["phone", "lastPhoneNumber"])("discards obsolete %s data without losing saved progress", (field) => {
+    const input = {
+      settings: { ...DEFAULT_APP_STATE.settings, forceRtl: true },
+      profile: { ...DEFAULT_APP_STATE.profile, displayName: "Legacy", [field]: "+201000000000" },
+      savedZikrIds: ["m-hm-75a"],
+      partialZikrCounts: { "m-hm-75a": 2 },
+    };
+    const state = normalizeAppState(input);
+    expect(state.profile).toEqual({ ...DEFAULT_APP_STATE.profile, displayName: "Legacy" });
+    expect(state.settings.forceRtl).toBe(true);
+    expect(state.savedZikrIds).toEqual(input.savedZikrIds);
+    expect(state.partialZikrCounts).toEqual(input.partialZikrCounts);
+    const merged = mergeAppStates(state, input as unknown as typeof state);
+    expect(merged.profile).not.toHaveProperty(field);
+    expect(saveAppState(merged)).toBe(true);
+    expect(window.localStorage.getItem("azkarapp.state.v1")).not.toContain("+201000000000");
+    expect(loadAppState().savedZikrIds).toEqual(input.savedZikrIds);
   });
 
   it("normalizes invalid remote preferences during merge", () => {
@@ -1031,3 +1040,25 @@ it("preserves valid per-prayer completion IDs through save, reload and additive 
   expect(mergeAppStates(remote, local).completed.after_prayer).toEqual(expected);
   expect(normalizeAppState(local).completed.after_prayer).toEqual(local.completed.after_prayer);
 });
+
+it("rejects prototype-related counter keys while preserving ordinary saved rounds", () => {
+  const items = JSON.parse(
+    '{"__proto__":{"count":2,"target":33,"laps":0},"constructor":{"count":3,"target":33,"laps":0},"prototype":{"count":5,"target":33,"laps":0},"normal":{"count":4,"target":33,"laps":0}}',
+  );
+  const saved = normalizeMasbahaState({ count: 0, target: 33, laps: 0, items });
+  expect(Object.getPrototypeOf(saved!.items!)).toBeNull();
+  for (const key of ["__proto__", "constructor", "prototype"]) expect(Object.hasOwn(saved!.items!, key)).toBe(false);
+  expect(saved!.items!.normal.count).toBe(4);
+  expect(normalizeMasbahaState(JSON.parse(JSON.stringify(saved)))?.items).toEqual(saved!.items);
+  expect(({} as Record<string, unknown>).count).toBeUndefined();
+});
+
+it.each([true, false, undefined, null, "true", 1, { value: true }])(
+  "persists the RTL override only as a normalized boolean for %j",
+  (forceRtl) => {
+    const state = normalizeAppState({ settings: { forceRtl } });
+    expect(state.settings.forceRtl).toBe(forceRtl === true);
+    expect(saveAppState(state)).toBe(true);
+    expect(JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.forceRtl).toBe(forceRtl === true);
+  },
+);

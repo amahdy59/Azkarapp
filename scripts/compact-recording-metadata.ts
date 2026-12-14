@@ -71,6 +71,11 @@ export function compactRecordingMetadata(): Plugin {
         "/src/app/content/quranWordMeanings.data.json",
         "/src/app/content/reviewedCollectionCitations.json",
         "/src/app/content/homeReminderFallbacks.json",
+        "/src/app/learning/nawawi.review.json",
+        "/src/app/learning/nawawi-benefits.review.json",
+        "/src/app/learning/nawawi-commentary.review.json",
+        "/src/app/learning/nawawi-glossary.review.json",
+        "/src/app/learning/nawawi-vocabulary.review.json",
       ];
       if (!files.some((file) => id.replaceAll("\\", "/").endsWith(file)) || !code.includes("export default")) return;
       const data = JSON.parse(readFileSync(id, "utf8"));

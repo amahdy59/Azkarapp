@@ -45,7 +45,7 @@
    translucent or changes a light page's explanation to a navy surface. */
 html [data-dropdown-surface].quran-word-popover {
   background-color: var(--background) !important;
-  background-image: none !important;
+  background-image: var(--paper-grain, none) !important;
   color: var(--foreground);
   backdrop-filter: none;
 }

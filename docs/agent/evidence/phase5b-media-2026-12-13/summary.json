@@ -1,0 +1,39 @@
+{
+  "buckets": [
+    {
+      "bucket": "azkar-audio",
+      "objects": 1639,
+      "bytes": 11438724033
+    },
+    {
+      "bucket": "azkar-quran",
+      "objects": 3,
+      "bytes": 546077465
+    },
+    {
+      "bucket": "azkar-quran-content",
+      "objects": 608,
+      "bytes": 29040190
+    }
+  ],
+  "counts": {
+    "metadata-match": 1489,
+    "missing": 2
+  },
+  "recordings": 1202,
+  "uniqueRecordings": 1155,
+  "mappedReferences": 1491,
+  "uniqueMappedObjects": 1450,
+  "notEnumeratedCandidates": 802,
+  "expectedAliases": 6,
+  "externalResources": 746,
+  "domains": {
+    "devotional": 396,
+    "mushaf": 680,
+    "instruction-image": 58,
+    "tafsir": 115,
+    "tajweed": 115,
+    "reminder-data": 1,
+    "hadith-review": 126
+  }
+}

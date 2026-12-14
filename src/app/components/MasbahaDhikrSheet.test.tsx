@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { MasbahaDhikrSheet } from "./MasbahaDhikrSheet";
 import { AUTHENTIC_AZKAR_COLLECTION } from "../content/authenticAzkar";
 
-it("stages the candidate until Continue and keeps saved counts visible", async () => {
+it("applies a row immediately and keeps saved counts visible", async () => {
   const choose = vi.fn();
   render(
     <MasbahaDhikrSheet
@@ -20,8 +20,8 @@ it("stages the candidate until Continue and keeps saved counts visible", async (
   const user = userEvent.setup();
   expect(screen.getByText("64 / 100")).toBeVisible();
   await user.click(screen.getByTestId("zikr-option-auth_la_hawla_wala_quwwata"));
-  expect(choose).not.toHaveBeenCalled();
-  await user.click(screen.getByRole("button", { name: "Continue", exact: true }));
+  expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Continue", exact: true })).not.toBeInTheDocument();
   expect(choose).toHaveBeenCalledWith(
     AUTHENTIC_AZKAR_COLLECTION.find((item) => item.id === "auth_la_hawla_wala_quwwata"),
   );
@@ -32,7 +32,10 @@ it("finds diacritic-free Arabic phrases and provides empty-search recovery witho
     close = vi.fn();
   render(
     <MasbahaDhikrSheet
-      items={AUTHENTIC_AZKAR_COLLECTION}
+      items={[
+        ...AUTHENTIC_AZKAR_COLLECTION,
+        ...AUTHENTIC_AZKAR_COLLECTION.slice(0, 5).map((item) => ({ ...item, id: item.id + "-extra" })),
+      ]}
       current={AUTHENTIC_AZKAR_COLLECTION[0]!}
       savedItems={{}}
       language="ar"
@@ -46,9 +49,9 @@ it("finds diacritic-free Arabic phrases and provides empty-search recovery witho
   expect(screen.getByTestId("zikr-option-auth_subhanallah_wabihamdihi")).toBeVisible();
   fireEvent.change(input, { target: { value: "zzzz" } });
   expect(screen.getByRole("status")).toHaveTextContent("لا يوجد ذكر مأثور يطابق هذا البحث.");
-  expect(screen.getByRole("button", { name: "متابعة", exact: true })).toBeDisabled();
+  expect(screen.queryByRole("button", { name: "متابعة", exact: true })).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "مسح البحث", exact: true }));
-  expect(screen.getAllByRole("radio")).toHaveLength(AUTHENTIC_AZKAR_COLLECTION.length);
+  expect(screen.getAllByTestId(/^zikr-option-/)).toHaveLength(14);
   await userEvent.click(screen.getByRole("button", { name: "إغلاق", exact: true }));
   expect(close).toHaveBeenCalledOnce();
   expect(choose).not.toHaveBeenCalled();

@@ -33,7 +33,7 @@ describe("HomeQiblaControl", () => {
     expect(screen.getByTestId("home-qibla-state-symbol")).toBeInTheDocument();
   });
 
-  it("keeps the phone compass icon-only with full permission guidance available to assistive technology", () => {
+  it("labels the phone compass and exposes both the permission action and full accessible guidance", () => {
     const requestPermission = vi.fn();
     render(
       <HomeQiblaControl
@@ -52,6 +52,7 @@ describe("HomeQiblaControl", () => {
     );
     const control = screen.getByTestId("home-qibla-control");
     expect(control).toHaveAccessibleName(/Compass permission needed/);
+    expect(control.querySelector(".home-qibla-inline-status")).toHaveTextContent("Enable");
     expect(control.querySelector(".home-qibla-copy")).toHaveClass("sr-only");
     expect(control.querySelector(".home-qibla-glyph")).not.toBeNull();
     expect(screen.queryByTestId("home-qibla-mini-needle")).toBeNull();

@@ -16,7 +16,7 @@ export function EnglishOnboarding1Screen({ onNext, onSkip }: { onNext: () => voi
         <WelcomeArtwork />
       </div>
       <div className="flex flex-col items-center gap-5 px-6 pb-7 pt-4">
-        <h1 className="text-center text-display font-extrabold leading-9 tracking-[-0.28px] text-foreground">
+        <h1 className="text-center text-display font-extrabold leading-snug tracking-[-0.28px] text-foreground">
           {t("en", "onboarding.title")}
         </h1>
         <div className="flex w-full flex-col gap-3" data-testid="onboarding-feature-list">
@@ -24,10 +24,16 @@ export function EnglishOnboarding1Screen({ onNext, onSkip }: { onNext: () => voi
           <FeatureCheck>{t("en", "onboarding.feature2")}</FeatureCheck>
           <FeatureCheck>{t("en", "onboarding.feature3")}</FeatureCheck>
         </div>
+        <p
+          className="w-full text-start text-sm leading-relaxed text-muted-foreground"
+          data-testid="onboarding-offline-resources"
+        >
+          {t("en", "onboarding.offlineResources")}
+        </p>
         <button
           data-testid="onboarding-get-started"
           onClick={onNext}
-          className="h-[52px] w-full rounded-2xl border-2 border-white/10 bg-primary text-title font-bold text-primary-foreground shadow-[inset_0_-2px_0_rgba(10,13,18,0.12)] transition-transform"
+          className="min-h-[52px] w-full rounded-2xl border-2 border-white/10 bg-primary px-3 py-2 text-title font-bold text-primary-foreground shadow-[inset_0_-2px_0_rgba(10,13,18,0.12)] transition-transform"
         >
           {t("en", "onboarding.getStarted")}
         </button>

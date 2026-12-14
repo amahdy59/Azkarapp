@@ -163,7 +163,9 @@ for (const language of ["ar", "en"] as const) {
       } else {
         await expect(qibla).toHaveCount(0);
       }
-      await expect(page.getByTestId("nav-qibla")).toBeVisible();
+      await expect(page.getByTestId("nav-masbaha")).toBeVisible();
+      if (width >= 576) await expect(page.getByTestId("nav-qibla")).toBeVisible();
+      else await expect(page.getByTestId("nav-qibla")).toBeHidden();
       const masbaha = page.getByTestId("home-tool-masbaha");
       await expect(masbaha).toBeVisible();
       if (width >= 900) {

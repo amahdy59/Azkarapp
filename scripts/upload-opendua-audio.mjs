@@ -5,13 +5,32 @@ import { Buffer } from "node:buffer";
 import { pathToFileURL } from "node:url";
 import { URL } from "node:url";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+import { validateUpload } from "./media-catalogue.mjs";
 
 const { fetch, AbortSignal } = globalThis;
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const hmac = (key, value) => createHmac("sha256", key).update(value).digest();
 
-export async function uploadImmutableAudio({ variant, bytes, configuration, fetchImpl = fetch, timeoutMs = 30_000 }) {
+export async function uploadImmutableAudio({
+  variant,
+  bytes,
+  configuration,
+  publicationMetadata,
+  fetchImpl = fetch,
+  timeoutMs = 30_000,
+}) {
+  if (variant.relativePath.startsWith("audio/")) {
+    validateUpload(
+      {
+        ...publicationMetadata,
+        sha256: variant.sha256,
+        bytes: variant.byteSize,
+        mime: variant.mimeType,
+      },
+      variant.relativePath,
+    );
+  }
   if (bytes.length !== variant.byteSize || hash(bytes) !== variant.sha256)
     throw new Error("Local recording checksum/size mismatch");
   if (!/^[\w.-]+(?:\/[\w.-]+)*$/.test(variant.relativePath) || variant.relativePath.includes(".."))

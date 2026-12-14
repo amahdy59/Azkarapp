@@ -16,6 +16,17 @@ function setup(target = document.createElement("button")) {
 }
 
 describe("Mushaf keyboard ownership", () => {
+  it("reserves Escape for visible help attached to the active control", () => {
+    const { root, target, key } = setup();
+    const tooltip = document.createElement("div");
+    tooltip.id = "control-help";
+    tooltip.setAttribute("role", "tooltip");
+    document.body.append(tooltip);
+    target.setAttribute("aria-describedby", "control-help");
+    expect(isMushafShortcutBlocked(key({ key: "Escape" }), root)).toBe(true);
+    tooltip.remove();
+    expect(isMushafShortcutBlocked(key({ key: "Escape" }), root)).toBe(false);
+  });
   it.each(["mushaf-study", "mushaf-study-header"])("keeps page and scroll keys inside %s", (className) => {
     const target = document.createElement("div");
     target.className = className;

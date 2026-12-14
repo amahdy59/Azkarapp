@@ -1,9 +1,10 @@
 import { BookOpen, CheckCircle2, Download } from "./icons";
 import { Button } from "./ui/button";
 import { learningT } from "../i18n/learning";
+import { learningDownloadT } from "../i18n/learningDownloads";
 import { formatNumerals } from "../formatting";
 import type { AppLanguage } from "../types";
-import type { LearningOfflineStatus } from "../learning/learningAssets";
+import { readableOfflineLabel, type LearningOfflineStatus } from "../learning/learningAssets";
 import type { LearningDownload } from "../learning/learningDownloads";
 import type { LearningEditionId } from "../learning/types";
 
@@ -30,22 +31,18 @@ export function LearningOfflineActions({
   // A concurrent cache check may see all files before the active job finishes
   // its verification. Announce readiness only after that job has completed.
   const label = saving
-    ? "downloading"
+    ? ownJob.checking
+      ? "checking"
+      : "downloading"
     : !status
       ? "checking"
       : !status.available
         ? "storageUnavailable"
-        : status.complete
-          ? "savedOffline"
-          : status.previousEdition
-            ? "previousSaved"
-            : status.savedFiles
-              ? "partial"
-              : "notSaved";
+        : (readableOfflineLabel(status) ?? (status.savedFiles ? "partial" : "notSaved"));
   return (
     <div className="space-y-2">
       <p
-        role={ownJob?.phase === "ready" ? "status" : undefined}
+        role={ownJob?.phase === "ready" || saving ? "status" : undefined}
         className="flex items-start gap-2 text-sm text-muted-foreground"
       >
         {status?.complete && !saving ? (
@@ -55,7 +52,7 @@ export function LearningOfflineActions({
         )}
         {learningT(language, label)}
       </p>
-      {saving && (
+      {saving && !ownJob.checking && (
         <div role="status" className="space-y-1 text-sm">
           <p>
             {learningT(language, "downloadProgress", {
@@ -71,9 +68,12 @@ export function LearningOfflineActions({
           />
         </div>
       )}
+      {saving && <p className="text-sm text-muted-foreground">{learningDownloadT(language, "downloadKeepOpen")}</p>}
       {ownJob?.phase === "failed" && (
         <p role="alert" className="text-sm text-foreground">
-          {learningT(language, "downloadFailed")}
+          {ownJob.failure
+            ? learningDownloadT(language, ownJob.failure === "space" ? "downloadSpaceFailed" : "downloadStorageFailed")
+            : learningT(language, "downloadFailed")}
         </p>
       )}
       {ownJob?.phase === "cancelled" && (
@@ -90,7 +90,7 @@ export function LearningOfflineActions({
           !status?.complete && (
             <Button variant="outline" disabled={!status?.available || busy} onClick={onSave}>
               <Download aria-hidden="true" />
-              {learningT(language, "saveOffline")}
+              {status?.savedFiles ? learningDownloadT(language, "resumeDownload") : learningT(language, "saveOffline")}
             </Button>
           )
         )}

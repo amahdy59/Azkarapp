@@ -18,6 +18,8 @@ export async function openMushafOptions(page: Page, tab: "view" | "appearance" |
 export async function openMushafResource(page: Page, mode: "translation" | "tafsir") {
   const panel = page.getByTestId("mushaf-study");
   if (!(await panel.isVisible())) await page.getByTestId("mushaf-study-trigger").click();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveAttribute("data-study-mode", /^(translation|tafsir)$/);
   if ((await panel.getAttribute("data-study-mode")) !== mode) {
     const language = (await page.locator("html").getAttribute("dir")) === "rtl" ? "ar" : "en";
     await page.getByTestId("mushaf-study-resource").click();

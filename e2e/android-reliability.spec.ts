@@ -32,7 +32,7 @@ for (const language of ["ar", "en"] as const) {
     });
     await indexButton.click();
     const dialog = page.getByTestId("mushaf-index-inline");
-    await expect(dialog).toHaveCSS("background-color", "rgb(16, 27, 58)");
+    await expect(dialog).toHaveCSS("background-color", "rgb(10, 18, 40)");
     const panel = dialog.getByRole("tabpanel");
     for (const label of [dialog.getByRole("heading"), ...(await dialog.getByRole("tab").all())]) {
       expect(await label.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);

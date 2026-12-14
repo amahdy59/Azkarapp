@@ -3,27 +3,48 @@
   inline-size: max-content;
   max-inline-size: min(20rem, var(--radix-popover-content-available-width));
   max-block-size: var(--radix-popover-content-available-height);
-  overflow: auto;
-  padding: 8px 12px;
+  overflow: visible;
+  padding: 0;
   border: 1px solid var(--border-control);
   border-radius: 12px;
   background: var(--popover);
+  background-image: var(--paper-grain, none);
   color: var(--popover-foreground);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.6;
   overflow-wrap: anywhere;
-  box-shadow: var(--shadow-overlay);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+.control-tooltip-label {
+  display: block;
+  max-block-size: calc(var(--radix-popover-content-available-height) - 2px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px;
+  border-radius: inherit;
+}
+.control-tooltip-arrow {
+  display: block;
+  fill: var(--popover);
+  stroke: var(--border-control);
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
 
 /* Local reading help must retain its paper/ink pair across the portal, including Glass. */
 html [data-dropdown-surface].control-tooltip[data-reading-palette][role="tooltip"] {
-  background: var(--popover) !important;
+  background-color: var(--popover) !important;
+  background-image: var(--paper-grain, none) !important;
   color: var(--popover-foreground);
   border-color: var(--border-control);
   backdrop-filter: none;
 }
 @media (forced-colors: active) {
+  .control-tooltip-arrow {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
   html [data-dropdown-surface].control-tooltip[data-reading-palette][role="tooltip"] {
     background: Canvas !important;
     color: CanvasText;

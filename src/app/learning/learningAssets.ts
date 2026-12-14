@@ -250,32 +250,53 @@ export interface LearningOfflineStatus {
   textSaved?: boolean;
   previousEdition?: true;
 }
-export async function learningOfflineStatus(resource: LearningResource): Promise<LearningOfflineStatus> {
+/** Only a verified current or earlier text pack can be reopened for reading. */
+export function readableOfflineLabel(status?: LearningOfflineStatus) {
+  if (status?.complete) return "savedOffline";
+  if (status?.textSaved) return "textOffline";
+  if (status?.previousEdition) return "previousSaved";
+  return undefined;
+}
+
+/** Inspect verified bytes once for both readiness and explicit download recovery. */
+export async function learningDownloadPlan(resource: LearningResource) {
   const cache = await openCache();
   const assets = [resource.pack, ...resource.images];
+  const missingAssets: LearningAsset[] = [];
   let savedFiles = 0;
   let textSaved = false;
   for (const asset of assets) {
     const url = learningAssetUrl(asset);
     const response = await cache?.match(url).catch(() => undefined);
-    if (!response) continue;
+    if (!response) {
+      missingAssets.push(asset);
+      continue;
+    }
     try {
       await verified(response, asset);
       savedFiles++;
       if (asset.path === resource.pack.path) textSaved = true;
     } catch (error) {
+      missingAssets.push(asset);
       if (!pageClosing && error instanceof LearningIntegrityError) await cache?.delete(url).catch(() => false);
     }
   }
   const previousEdition = !textSaved && Boolean(await previousSavedPack(resource));
   return {
-    complete: savedFiles === assets.length,
-    available: Boolean(cache),
-    savedFiles,
-    totalFiles: assets.length,
-    textSaved,
-    ...(previousEdition ? { previousEdition: true as const } : {}),
+    missingAssets,
+    status: {
+      complete: savedFiles === assets.length,
+      available: Boolean(cache),
+      savedFiles,
+      totalFiles: assets.length,
+      textSaved,
+      ...(previousEdition ? { previousEdition: true as const } : {}),
+    } satisfies LearningOfflineStatus,
   };
+}
+
+export async function learningOfflineStatus(resource: LearningResource): Promise<LearningOfflineStatus> {
+  return (await learningDownloadPlan(resource)).status;
 }
 
 export async function removeLearningDownload(resource: LearningResource) {

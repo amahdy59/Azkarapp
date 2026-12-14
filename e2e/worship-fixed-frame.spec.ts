@@ -138,22 +138,22 @@ for (const config of [
         const media = page.locator("[data-lesson-media]");
         await media.scrollIntoViewIfNeeded();
         const picker = media.getByRole("combobox");
-        const first = await picker.inputValue();
+        const first = (await picker.getAttribute("data-selected-value"))!;
         await media.focus();
         const before = await pane.evaluate((el) => el.scrollTop);
         await page.keyboard.press(nextKey);
-        await expect(picker).not.toHaveValue(first);
+        await expect(picker).not.toHaveAttribute("data-selected-value", first);
         await expect(heading).toHaveAccessibleName(/(?:Step 1|الخطوة 1)/);
         expect(Math.abs((await pane.evaluate((el) => el.scrollTop)) - before)).toBeLessThanOrEqual(1);
         await page.keyboard.press(previousKey);
-        await expect(picker).toHaveValue(first);
+        await expect(picker).toHaveAttribute("data-selected-value", first);
         const enlarge = media.getByRole("button", { name: ar ? "تكبير الصورة" : "Enlarge image", exact: true });
         await enlarge.click();
         const dialog = page.getByRole("dialog");
         await expect(dialog).toBeVisible();
         await dialog.getByRole("button", { name: ar ? "الصورة التالية" : "Next image", exact: true }).focus();
         await page.keyboard.press(nextKey);
-        await expect(dialog.getByRole("combobox")).not.toHaveValue(first);
+        await expect(dialog.getByRole("combobox")).not.toHaveAttribute("data-selected-value", first);
         // The modal correctly hides the underlying lesson from the accessibility tree.
         await expect(heading).toHaveAttribute("aria-label", /(?:Step 1|الخطوة 1)/);
         await page.keyboard.press("Escape");

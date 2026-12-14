@@ -33,9 +33,9 @@ for (const language of ["ar", "en"] as const) {
     await expect(gloss).toBeVisible();
     // The dismissible non-modal gloss keeps the protected reading material.
     await expect(gloss).toHaveAttribute("role", "dialog");
-    await expect(gloss).toHaveCSS("background-color", "rgb(16, 27, 58)");
+    await expect(gloss).toHaveCSS("background-color", "rgb(10, 18, 40)");
     await expect(gloss).toHaveCSS("backdrop-filter", "none");
-    await expect(gloss).toHaveCSS("background-image", "none");
+    await expect(gloss).toHaveCSS("background-image", /paper-grain-dark/);
     await expect(gloss).toHaveCSS("opacity", "1");
     const bounds = (await gloss.boundingBox())!;
     expect(bounds.x).toBeGreaterThanOrEqual(0);
@@ -54,7 +54,7 @@ for (const language of ["ar", "en"] as const) {
     await page.getByTestId("mushaf-theme-option-light").click();
     await expect(hint).toBeVisible();
     await expect(page.getByTestId("mushaf-theme-option-light")).toHaveAttribute("aria-checked", "true");
-    await expect(page.getByTestId("mushaf-settings-sheet")).toHaveCSS("background-color", "rgb(255, 253, 248)");
+    await expect(page.getByTestId("mushaf-settings-sheet")).toHaveCSS("background-color", "rgb(242, 240, 235)");
     await expect(page.getByTestId("mushaf-settings-sheet").getByTestId("mushaf-material-hint")).toBeVisible();
     await page.screenshot({ path: info.outputPath(`mushaf-glass-colors-${language}.png`) });
     expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations).toEqual(
@@ -69,7 +69,7 @@ for (const language of ["ar", "en"] as const) {
     const hud = page.getByTestId("mushaf-theme-hud");
     await expect(hud).toHaveAttribute("data-notice-theme", "midnight");
     await expect(hud).toContainText(t(language, "mushaf.themeMidnight"));
-    await expect(hud).toHaveCSS("background-color", "rgb(16, 27, 58)");
+    await expect(hud).toHaveCSS("background-color", "rgb(10, 18, 40)");
     await expect(hud).toHaveCSS("backdrop-filter", "none");
     await page.getByTestId("mushaf-more-actions").click();
     await openMushafOptions(page, "appearance");

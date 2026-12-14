@@ -226,7 +226,7 @@ for (const language of ["ar", "en"] as const) {
       await expect(page.getByTestId("open-wird-benefits")).toBeVisible();
       await expect(page.getByTestId("situational-shortcuts").locator("a svg")).toHaveCount(3);
       await page.goto("/#/settings/appearance");
-      const images = page.getByRole("switch", { name: new RegExp(t(language, "settings.homeWirdImages")) });
+      const images = page.getByRole("switch", { name: new RegExp(t(language, "settings.categoryImages")) });
       const homeAppearance = page.getByRole("radiogroup", { name: t(language, "settings.homeMaterial"), exact: true });
       const transparency = homeAppearance.getByRole("radio", {
         name: t(language, "settings.homeMaterial_solid"),

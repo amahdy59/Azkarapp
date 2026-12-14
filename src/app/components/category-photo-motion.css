@@ -1,0 +1,32 @@
+.category-photo {
+  display: block;
+}
+[data-testid="zikr-importance-photo"] .category-photo {
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) :is(.category-tile, .home-wird-photo)[data-card-action] .category-photo img {
+    transition: scale var(--motion-duration-standard) var(--motion-ease-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html:not(.reduce-motion) :is(.category-tile, .home-wird-photo)[data-card-action]:hover .category-photo img {
+      scale: 1.035;
+    }
+  }
+  html:not(.reduce-motion)
+    :is(.category-tile, .home-wird-photo)[data-card-action]:is(:active, [data-key-pressed])
+    .category-photo
+    img {
+    scale: 1.012;
+  }
+}
+
+.benefits-photo {
+  width: min(100%, 32rem);
+  aspect-ratio: 3/2;
+  min-height: 14rem;
+}
+.benefits-photo:has(picture) .benefits-photo-fallback {
+  visibility: hidden;
+}

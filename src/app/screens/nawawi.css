@@ -1610,3 +1610,37 @@
     padding-inline: 0.75rem;
   }
 }
+/* Match shared playback controls while preserving the narrow dock's target geometry. */
+.nawawi-dock .nawawi-transport > button:not(.audio-primary-play) {
+  border-radius: 14px;
+  gap: 8px;
+}
+@media (min-width: 48rem) {
+  .nawawi-dock .nawawi-transport {
+    gap: 8px;
+  }
+  .nawawi-dock .nawawi-transport > button:not(.audio-primary-play) {
+    padding: 10px 12px;
+  }
+}
+@media (min-width: 75rem) {
+  .nawawi-dock .nawawi-transport {
+    gap: 10px;
+  }
+  .nawawi-dock .nawawi-transport > button:not(.audio-primary-play) {
+    padding-inline: 16px;
+  }
+}
+
+.nawawi-dock .nawawi-player-disclosure {
+  display: inline-flex;
+}
+.nawawi-dock[data-player-form="expanded"] .nawawi-player-disclosure svg {
+  transform: rotate(180deg);
+}
+.nawawi-dock[data-player-form="collapsed"] .audio-seek-row,
+.nawawi-dock[data-player-form="collapsed"]
+  .nawawi-transport
+  > :not(.audio-primary-play, .nawawi-player-disclosure, .nawawi-close-player) {
+  display: none;
+}

@@ -82,6 +82,39 @@ for (const language of ["ar", "en"] as const) {
   });
 }
 
+test("enlarged search results retain titles and previews @cross-browser", async ({ page }) => {
+  await returningGuest(page, "en");
+  await page.goto("/#/search/mercy");
+  const results = page.getByTestId("search-result");
+  await expect(results.first()).toBeVisible();
+  await page.addStyleTag({ content: "html {font-size:200% !important}" });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const forcedColors of ["none", "active"] as const) {
+      await page.emulateMedia({ forcedColors });
+      const broken = await results.evaluateAll((cards) =>
+        cards
+          .filter((card) => {
+            const text = Array.from(card.querySelectorAll(":scope > div:first-child > p"));
+            return (
+              !text[0]?.textContent?.trim() ||
+              card.scrollWidth > card.clientWidth + 1 ||
+              text.some(
+                (p) =>
+                  p.getBoundingClientRect().width < 100 || (p.textContent?.trim() && !p.getBoundingClientRect().height),
+              )
+            );
+          })
+          .map((card) => card.getAttribute("aria-label")),
+      );
+      expect(broken).toEqual([]);
+      await test
+        .info()
+        .attach("Search " + width + " " + forcedColors, { body: await page.screenshot(), contentType: "image/png" });
+    }
+  }
+});
+
 test("search keeps the same inventory, edited query and saved routine preference @cross-browser", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await returningGuest(page, "en");

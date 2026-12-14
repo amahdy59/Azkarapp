@@ -27,17 +27,23 @@ export function parseAppBackup(raw: string): AppStateSnapshot {
   }
 
   const record = parsed as Record<string, unknown>;
-  if (record.format === APP_BACKUP_FORMAT) {
-    if (record.version !== APP_BACKUP_VERSION || !record.state || typeof record.state !== "object") {
+  let candidate: unknown = record;
+  if ("format" in record) {
+    if (record.format !== APP_BACKUP_FORMAT) throw new Error("invalid-backup");
+    if (record.version !== APP_BACKUP_VERSION) {
       throw new Error("unsupported-backup");
     }
-    return normalizeAppState(record.state);
+    candidate = record.state;
   }
 
   // Exports produced before the versioned envelope were the normalized state
   // object itself. Keep those files restorable rather than stranding readers.
-  if ("settings" in record || "sessions" in record || "savedZikrIds" in record) {
-    return normalizeAppState(record);
+  if (candidate && typeof candidate === "object" && !Array.isArray(candidate)) {
+    const state = candidate as Record<string, unknown>;
+    const hasSettings = !!state.settings && typeof state.settings === "object" && !Array.isArray(state.settings);
+    if (hasSettings || Array.isArray(state.sessions) || Array.isArray(state.savedZikrIds)) {
+      return normalizeAppState(state);
+    }
   }
 
   throw new Error("invalid-backup");

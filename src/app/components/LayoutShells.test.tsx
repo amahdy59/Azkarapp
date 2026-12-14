@@ -94,7 +94,7 @@ describe("Header", () => {
 });
 
 describe("BottomNav", () => {
-  it("retains Settings, replaces compact Progress with Qibla, and exposes a responsive Masbaha link", () => {
+  it("retains Settings, keeps Masbaha on phones and adds Qibla when space permits", () => {
     const handleChange = vi.fn();
     const onQibla = vi.fn(),
       onMasbaha = vi.fn();
@@ -114,7 +114,8 @@ describe("BottomNav", () => {
     expect(screen.getByTestId("nav-azkar")).toBeInTheDocument();
     expect(screen.queryByTestId("nav-progress")).not.toBeInTheDocument();
     expect(screen.getByTestId("nav-qibla")).toHaveAttribute("href", "#/qibla");
-    expect(screen.getByTestId("nav-masbaha")).toHaveAttribute("data-navigation-optional", "true");
+    expect(screen.getByTestId("nav-masbaha")).not.toHaveAttribute("data-navigation-optional");
+    expect(screen.getByTestId("nav-qibla")).toHaveAttribute("data-navigation-optional", "true");
     expect(screen.getByTestId("nav-settings")).toBeInTheDocument();
 
     expect(screen.getByTestId("nav-home")).toHaveAttribute("aria-current", "page");

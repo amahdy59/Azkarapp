@@ -1,6 +1,7 @@
 import type { Plugin } from "vite";
 import ts from "typescript";
 import { Buffer } from "node:buffer";
+import { javascriptLiteral } from "./javascript-literal";
 
 /** Repeated draft field names need not be shipped once for every devotional item. */
 export function compactAzkarRows(code: string, id: string): string {
@@ -57,8 +58,15 @@ export function compactAzkarRows(code: string, id: string): string {
             return;
           const key = property.name.text;
           if (key === "__proto__" || keys.includes(key)) return;
+          if (ts.isNumericLiteral(value) && !Number.isFinite(Number(value.text))) return;
           keys.push(key);
-          values.push(value.getText(source));
+          values.push(
+            ts.isStringLiteral(value)
+              ? javascriptLiteral(value.text)
+              : ts.isNumericLiteral(value)
+                ? javascriptLiteral(Number(value.text))
+                : value.getText(source),
+          );
         }
         let index = localShapes.findIndex((shape) => JSON.stringify(shape) === JSON.stringify(keys));
         if (index < 0) index = localShapes.push(keys) - 1;
@@ -76,33 +84,34 @@ export function compactAzkarRows(code: string, id: string): string {
   if (!edits.length) return code;
   for (const edit of edits.sort((a, b) => b.start - a.start))
     code = code.slice(0, edit.start) + edit.value + code.slice(edit.end);
-  const plain = `const ${helper}Keys=${JSON.stringify(shapes)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[key,values[index]]));}\n${code}`;
+  const plain = `const ${helper}Keys=${javascriptLiteral(shapes)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[key,values[index]]));}\n${code}`;
   // Different property orders can share field names without changing own-key order.
   const fields = [...new Set(shapes.flat())];
   const orders = shapes.map((shape) => shape.map((key) => fields.indexOf(key)));
-  const indexed = `const ${helper}Fields=${JSON.stringify(fields)},${helper}Keys=${JSON.stringify(orders)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[${helper}Fields[key],values[index]]));}\n${code}`;
+  const indexed = `const ${helper}Fields=${javascriptLiteral(fields)},${helper}Keys=${javascriptLiteral(orders)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[${helper}Fields[key],values[index]]));}\n${code}`;
   return Buffer.byteLength(indexed) < Buffer.byteLength(plain) ? indexed : plain;
 }
 
-/** Keep authored surah/juz records intact; omit repeated keys only in builds. */
+/** Keep authored Qur'an records intact; omit repeated keys only in builds. */
 function compactSurahMetadata(code: string, id: string) {
   const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, true);
   const edits: { start: number; end: number; value: string }[] = [];
   const visit = (node: ts.Node) => {
-    if (
-      ts.isVariableDeclaration(node) &&
-      ts.isIdentifier(node.name) &&
-      ["SURAHS", "JUZS"].includes(node.name.text) &&
-      node.initializer &&
-      ts.isArrayLiteralExpression(node.initializer)
-    ) {
-      const rows = node.initializer.elements;
+    const selected =
+      (ts.isVariableDeclaration(node) &&
+        ts.isIdentifier(node.name) &&
+        ["SURAHS", "JUZS", "VERSES"].includes(node.name.text)) ||
+      (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name) && node.name.text === "mushafPages");
+    let initializer = selected ? (node as ts.VariableDeclaration | ts.PropertyAssignment).initializer : undefined;
+    if (initializer && ts.isAsExpression(initializer)) initializer = initializer.expression;
+    if (initializer && ts.isArrayLiteralExpression(initializer)) {
+      const rows = initializer.elements;
       const first = rows[0];
       if (!first || !ts.isObjectLiteralExpression(first)) return;
       const keys = first.properties.map((property) =>
         ts.isPropertyAssignment(property) && ts.isIdentifier(property.name) ? property.name.text : null,
       );
-      if (keys.some((key) => key === null) || new Set(keys).size !== keys.length) return;
+      if (keys.some((key) => key === null || key === "__proto__") || new Set(keys).size !== keys.length) return;
       const values: string[] = [];
       for (const row of rows) {
         if (!ts.isObjectLiteralExpression(row) || row.properties.length !== keys.length) return;
@@ -115,13 +124,18 @@ function compactSurahMetadata(code: string, id: string) {
             !(ts.isStringLiteral(property.initializer) || ts.isNumericLiteral(property.initializer))
           )
             return;
-          cells.push(property.initializer.getText(source));
+          if (ts.isNumericLiteral(property.initializer) && !Number.isFinite(Number(property.initializer.text))) return;
+          cells.push(
+            ts.isStringLiteral(property.initializer)
+              ? javascriptLiteral(property.initializer.text)
+              : javascriptLiteral(Number(property.initializer.text)),
+          );
         }
         values.push(`[${cells.join(",")}]`);
       }
       edits.push({
-        start: node.initializer.getStart(source),
-        end: node.initializer.end,
+        start: initializer.getStart(source),
+        end: initializer.end,
         value: `[${values.join(",")}].map(([${keys.join(",")}])=>({${keys.join(",")}}))`,
       });
       return;
@@ -144,7 +158,8 @@ export function compactAudioLiterals(): Plugin {
     transform(code, id) {
       const originalCode = code;
       code = compactAzkarRows(code, id);
-      if (id.replaceAll("\\", "/").endsWith("/src/app/content/surahInfo.ts")) return compactSurahMetadata(code, id);
+      if (/\/src\/app\/content\/(surahInfo|fridayKahf|baqarahSurah)\.ts$/.test(id.replaceAll("\\", "/")))
+        return compactSurahMetadata(code, id);
       if (
         !/\/src\/app\/(?:audio\/audioAssets(?:Core|Duas)|content\/(?:azkarCore|fastingRamadan|comprehensiveDuas|inPrayerSupplications|authenticAzkar)|i18n\/(?:ar|en))\.ts$/.test(
           id.replaceAll("\\", "/"),
@@ -181,7 +196,7 @@ export function compactAudioLiterals(): Plugin {
         )
           continue;
         const name = `${prefix}${declarations.length}`;
-        declarations.push(`const ${name} = ${JSON.stringify(value)};`);
+        declarations.push(`const ${name} = ${javascriptLiteral(value)};`);
         edits.push(...occurrences.map((occurrence) => ({ ...occurrence, name })));
       }
       if (!edits.length) return code !== originalCode ? { code, map: null } : undefined;

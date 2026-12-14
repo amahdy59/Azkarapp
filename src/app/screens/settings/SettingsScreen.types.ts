@@ -41,6 +41,8 @@ export interface SettingsScreenProps {
   boldText: boolean;
   reduceMotion: boolean;
   reduceTransparency: boolean;
+  categoryImages?: boolean;
+  onCategoryImagesChange?: (value: boolean) => void;
   homeWirdImages?: boolean;
   wirdProgressStyle?: WirdProgressStyle;
   onWirdProgressStyleChange?: (value: WirdProgressStyle) => void;

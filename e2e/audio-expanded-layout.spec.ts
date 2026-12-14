@@ -168,15 +168,19 @@ for (const scenario of listeningScenarios) {
     await expect(page.locator(".audio-player-surface")).toHaveCSS("background-image", "none");
     await expect(player.getByTestId("audio-queue-position")).toHaveCount(0);
     await expect(player.getByTestId("audio-expanded-identity")).not.toContainText(arabic ? "المقطع" : "Track");
-    const waveformContrast = await player.getByTestId("audio-seek-waveform").evaluate((element) => {
+    const timelineContrast = await player.locator(".audio-timeline-range").evaluate((element) => {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 1;
       const context = canvas.getContext("2d")!;
-      const surface = element.closest(".audio-player-surface")!;
+      const surface = element.closest(".audio-reference-dock, .audio-player-surface")!;
       context.fillStyle = getComputedStyle(surface).backgroundColor;
       context.fillRect(0, 0, 1, 1);
       const background = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
-      context.fillStyle = getComputedStyle(element.querySelector(":scope > span")!).backgroundColor;
+      const trackColor = document.createElement("span");
+      trackColor.style.color = "var(--muted-foreground)";
+      surface.append(trackColor);
+      context.fillStyle = getComputedStyle(trackColor).color;
+      trackColor.remove();
       context.fillRect(0, 0, 1, 1);
       const track = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
       const luminance = (rgb: number[]) =>
@@ -191,7 +195,7 @@ for (const scenario of listeningScenarios) {
       const b = luminance(track);
       return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     });
-    expect(waveformContrast).toBeGreaterThanOrEqual(3);
+    expect(timelineContrast).toBeGreaterThanOrEqual(3);
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByTestId("audio-attribution-trigger")).toHaveCount(0);
     await expect
@@ -238,10 +242,11 @@ for (const scenario of listeningScenarios) {
     expect(symmetry.direction).toBe(arabic ? "rtl" : "ltr");
     expect(symmetry.mirrorError).toBeLessThanOrEqual(1);
     expect(symmetry.alignmentError).toBeLessThanOrEqual(1);
-    await expect(player.getByTestId("audio-seek-waveform")).toBeVisible();
+    await expect(player.locator(".audio-timeline-range")).toBeVisible();
     // Secondary preferences now share the header's protected panel.
-    await expect(player.locator(".audio-expanded-controls [role=switch]")).toHaveCount(0);
-    await expect(player.locator(".audio-expanded-controls [data-testid=audio-lock-controls]")).toHaveCount(0);
+    if (await player.locator(".audio-wide-seek").isVisible()) {
+      await expect(player.locator(".audio-reference-settings")).toBeVisible();
+    }
     await expect(player.locator(".audio-header-names")).toBeVisible();
     await expect(player.locator(".audio-header-reciter")).toBeVisible();
     const optionsTrigger = player.getByRole("button", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true });
@@ -251,6 +256,7 @@ for (const scenario of listeningScenarios) {
     const audioOptions = page
       .getByRole("dialog", { name: arabic ? "خيارات الصوت" : "Audio options", exact: true })
       .or(player.getByTestId("audio-options-sidebar"));
+    await expect(audioOptions.getByTestId("audio-lock-controls")).toBeVisible();
     const autoPlay = audioOptions.getByRole("switch", {
       name: arabic ? "تشغيل التالي تلقائيًا" : "Auto-play next",
       exact: true,
@@ -403,24 +409,17 @@ for (const scenario of listeningScenarios) {
     const optionsBounds = (await player.getByTestId("audio-expanded-identity").boundingBox())!;
     const transport = (await player.locator(".audio-expanded-transport").boundingBox())!;
     const controlsBounds = (await player.locator(".audio-expanded-controls").boundingBox())!;
-    if (!docked) {
-      expect(
-        Math.abs(optionsBounds.x + optionsBounds.width / 2 - (headerBounds.x + headerBounds.width / 2)),
-      ).toBeLessThanOrEqual(1);
-      expect(optionsBounds.y + optionsBounds.height).toBeLessThanOrEqual((await reading.boundingBox())!.y + 1);
-    } else {
-      const text = (await reading.boundingBox())!;
-      expect(optionsBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height - 1);
-      expect(arabic ? optionsBounds.x + optionsBounds.width <= text.x : optionsBounds.x >= text.x + text.width).toBe(
-        true,
-      );
-    }
+    // Recording identity leads into the reading area above a single transport row.
+    const readingBounds = (await reading.boundingBox())!;
+    const dockBounds = (await player.getByTestId("audio-reference-dock").boundingBox())!;
+    expect(readingBounds.y + readingBounds.height).toBeLessThanOrEqual(dockBounds.y + 1);
+    expect(optionsBounds.y + optionsBounds.height).toBeLessThanOrEqual(readingBounds.y + 1);
     expect(
       Math.abs(transport.x + transport.width / 2 - (controlsBounds.x + controlsBounds.width / 2)),
     ).toBeLessThanOrEqual(1);
     expect(optionsBounds.x).toBeGreaterThanOrEqual(headerBounds.x - 1);
     expect(optionsBounds.x + optionsBounds.width).toBeLessThanOrEqual(headerBounds.x + headerBounds.width + 1);
-    await expect(player.locator(".audio-expanded-controls .audio-options-trigger")).toHaveCount(0);
+    await expect(player.locator(".audio-expanded-header .audio-options-trigger")).toHaveCount(1);
     await expect(reading).toBeVisible();
     if (!arabic) {
       await expect(player.getByTestId("audio-player-zikr-text")).toHaveAttribute("lang", "en");
@@ -615,7 +614,7 @@ for (const appearance of [
     const header = player.locator(".audio-expanded-header");
     await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const overlap = await header.evaluate((el) => {
-      const reading = document.querySelector(".audio-expanded-reading, .audio-follow-text, .audio-expanded-text");
+      const reading = document.querySelector(".audio-expanded-text");
       return reading ? el.getBoundingClientRect().bottom > reading.getBoundingClientRect().top + 1 : false;
     });
     expect(overlap).toBe(false);

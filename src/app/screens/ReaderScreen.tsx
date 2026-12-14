@@ -1,3 +1,7 @@
+import { CategoryDiscoveryImage } from "../components/CategoryDiscoveryImage";
+import { OccasionTracker } from "../components/OccasionTracker";
+import { isOccasionCategory, type OccasionState } from "../occasions";
+import type { Dispatch, SetStateAction } from "react";
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex */
 import {
   lazy,
@@ -173,6 +177,8 @@ function getReaderZikrTitle(zikr: Zikr, language: AppLanguage): string | null {
 }
 
 export function ReaderScreen({
+  occasions,
+  onOccasionsChange,
   catId,
   subCategory,
   idx,
@@ -181,6 +187,7 @@ export function ReaderScreen({
   isArabic,
   direction,
   themeMode,
+  categoryImages = false,
   isDone,
   collectionCompletedCount,
   hapticFeedback,
@@ -230,6 +237,8 @@ export function ReaderScreen({
   audioController,
   floatingCounterHost = null,
 }: {
+  occasions?: OccasionState;
+  onOccasionsChange?: Dispatch<SetStateAction<OccasionState>>;
   catId: CategoryId;
   subCategory?: string;
   idx: number;
@@ -238,6 +247,7 @@ export function ReaderScreen({
   isArabic: boolean;
   direction: "ltr" | "rtl";
   themeMode: ThemeMode;
+  categoryImages?: boolean;
   isDone: boolean;
   collectionCompletedCount: number;
   hapticFeedback: boolean;
@@ -1655,6 +1665,20 @@ export function ReaderScreen({
     );
   };
 
+  const occasionControl = (
+    <>
+      {occasions && onOccasionsChange && isOccasionCategory(catId) && (
+        <OccasionTracker
+          key={catId}
+          state={occasions}
+          onChange={onOccasionsChange}
+          category={catId}
+          items={azkar}
+          language={language}
+        />
+      )}
+    </>
+  );
   return (
     // The canvas delegates pointer clicks while its explicit reading and counter surfaces own keyboard activation.
     <ScreenContainer
@@ -1766,8 +1790,9 @@ export function ReaderScreen({
               {/* In-flow chrome borrows the same canvas as the reading area. */}
               <ReadingHeaderSurface
                 data-testid="reader-desktop-hero"
-                className={longSurah ? "reader-surah-header" : ""}
+                className={`reader-photo-header ${longSurah ? "reader-surah-header" : ""}`}
               >
+                {categoryImages && <CategoryDiscoveryImage category={catId} themeMode={themeMode} />}
                 <ReadingHeroToolbar
                   title={readerHeaderTitle}
                   testId="reader-header-toolbar"
@@ -1786,6 +1811,7 @@ export function ReaderScreen({
                     className="flex min-w-0 flex-wrap items-center justify-end gap-2"
                     data-testid="reader-hero-actions"
                   >
+                    {occasionControl}
                     {longSurah ? renderSurahShare() : renderAppearanceMenu(READER_HEADER_ACTION_CLASS)}
                     <DropdownMenu dir={direction}>
                       <DropdownMenuTrigger
@@ -1970,7 +1996,8 @@ export function ReaderScreen({
           </div>
         ) : (
           <>
-            <div data-reading-chrome>
+            <div data-reading-chrome className="reader-photo-header">
+              {categoryImages && <CategoryDiscoveryImage category={catId} themeMode={themeMode} />}
               <Header
                 pageGutters={false}
                 title={readerHeaderTitle}
@@ -1984,6 +2011,7 @@ export function ReaderScreen({
                   // The entry has no adjustable reading text. Its two actions
                   // are Share and More; reading appearance stays in the Mushaf.
                   <div className="flex items-center gap-1" data-testid="reader-actions">
+                    {occasionControl}
                     {longSurah ? renderSurahShare() : renderAppearanceMenu(READER_HEADER_ACTION_CLASS)}
 
                     <DropdownMenu dir={direction}>

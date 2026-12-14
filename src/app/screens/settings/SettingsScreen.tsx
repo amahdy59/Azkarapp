@@ -57,6 +57,8 @@ export function SettingsScreen({
   boldText,
   reduceMotion,
   reduceTransparency,
+  categoryImages = false,
+  onCategoryImagesChange,
   homeWirdImages = false,
   wirdProgressStyle = "ring",
   onWirdProgressStyleChange,
@@ -294,6 +296,8 @@ export function SettingsScreen({
             onAppMaterialChange={onAppMaterialChange}
             homeMaterial={homeMaterial}
             onHomeMaterialChange={onHomeMaterialChange}
+            categoryImages={categoryImages}
+            onCategoryImagesChange={onCategoryImagesChange}
             homeWirdImages={homeWirdImages}
             wirdProgressStyle={wirdProgressStyle}
             onWirdProgressStyleChange={onWirdProgressStyleChange}

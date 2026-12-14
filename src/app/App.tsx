@@ -1,3 +1,5 @@
+import type { LibraryPosition } from "./screens/AzkarLibraryScreen";
+import { normalizeOccasions } from "./occasions";
 import { completionEntry, readFinishedReading } from "./finishedReading";
 import { useControlFeedback } from "./hooks/useControlFeedback";
 import { recommendedReminders } from "./contextReminders";
@@ -327,6 +329,7 @@ function AppContent({
     setReadingRoutineMode,
   } = useAppRouting({ routineModes, hasCompletedOnboarding, reduceMotion });
 
+  const libraryPosition = useRef<LibraryPosition | null>(null);
   const audioWarmViewRef = useRef<View | null>(null);
   useEffect(() => {
     if (audioWarmViewRef.current === view) return;
@@ -438,8 +441,13 @@ function AppContent({
   const resolvedHomeMaterial = homeMaterial === "inherit" ? appMaterial : homeMaterial;
   const [reduceTransparency, setReduceTransparency] = useState(initialState.settings.reduceTransparency);
   const [paperTexture, setPaperTexture] = useState(initialState.settings.paperTexture ?? true);
-  const [masbahaAppearance, setMasbahaAppearance] = useState(initialState.settings.masbahaAppearance ?? "landscape");
-  const [homeWirdImages, setHomeWirdImages] = useState(initialState.settings.homeWirdImages);
+  const [masbahaAppearance, setMasbahaAppearance] = useState(initialState.settings.masbahaAppearance ?? "beads");
+  const [categoryImages, setCategoryImages] = useState(initialState.settings.categoryImages ?? false);
+  const homeWirdImages = categoryImages;
+  const [audioPlayerExpanded, setAudioPlayerExpanded] = useState(false);
+  useEffect(() => {
+    if (!audioController?.state.plan) setAudioPlayerExpanded(false);
+  }, [audioController?.state.plan]);
   const [wirdProgressStyle, setWirdProgressStyle] = useState(initialState.settings.wirdProgressStyle ?? "ring");
   const [hapticFeedback, setHapticFeedback] = useState(initialState.settings.hapticFeedback);
   const [forceRtl, setForceRtl] = useState(initialState.settings.forceRtl);
@@ -466,6 +474,7 @@ function AppContent({
   );
   const [hijriDateOffset, setHijriDateOffset] = useState<number>(initialState.settings.hijriDateOffset ?? 0);
   const [masbahaState, setMasbahaState] = useState(initialState.masbahaState);
+  const [occasions, setOccasions] = useState(() => normalizeOccasions(initialState.occasions));
   const [dailyCompletions, setDailyCompletions] = useState(initialState.dailyCompletions);
   const [zikrHistory, setZikrHistory] = useState(initialState.zikrHistory ?? []);
   const [prayerTracking, setPrayerTracking] = useState(initialState.prayerTracking);
@@ -757,7 +766,6 @@ function AppContent({
   const [savedZikrIds, setSavedZikrIds] = useState<Set<string>>(() => new Set(initialState.savedZikrIds));
   const [displayName, setDisplayName] = useState(initialState.profile.displayName);
   const [email, setEmail] = useState(initialState.profile.email);
-  const [phone, setPhone] = useState(initialState.profile.phone);
   const [avatarUrl, setAvatarUrl] = useState(initialState.profile.avatarUrl);
   const [isGuest, setIsGuest] = useState(initialState.profile.isGuest);
   const [accountUserId, setAccountUserId] = useState(initialState.profile.accountUserId);
@@ -829,6 +837,7 @@ function AppContent({
         masbahaAppearance,
         reduceTransparency,
         homeWirdImages,
+        categoryImages,
         wirdProgressStyle,
         appMaterial,
         homeMaterial,
@@ -846,11 +855,12 @@ function AppContent({
         hijriDateOffset,
         routineModes,
       },
-      profile: { displayName, email, phone, avatarUrl, isGuest, accountUserId },
+      profile: { displayName, email, avatarUrl, isGuest, accountUserId },
       completed: fromCompletedSets(completed),
       sessions,
       dailyCompletions,
       zikrHistory,
+      occasions,
       prayerTracking,
       dailyHabits,
       savedZikrIds: [...savedZikrIds].sort(),
@@ -887,12 +897,12 @@ function AppContent({
       highContrast,
       isGuest,
       homeWirdImages,
+      categoryImages,
       wirdProgressStyle,
       paperTexture,
       masbahaAppearance,
       appMaterial,
       homeMaterial,
-      phone,
       avatarUrl,
       reduceMotion,
       readerToolLabels,
@@ -910,6 +920,7 @@ function AppContent({
       sessions,
       dailyCompletions,
       zikrHistory,
+      occasions,
       prayerTracking,
       dailyHabits,
       savedZikrIds,
@@ -1298,10 +1309,10 @@ function AppContent({
     setReduceTransparency(state.settings.reduceTransparency);
     setAppMaterial(state.settings.appMaterial ?? "solid");
     setHomeMaterial(state.settings.homeMaterial ?? "inherit");
-    setHomeWirdImages(state.settings.homeWirdImages);
+    setCategoryImages(state.settings.categoryImages ?? false);
     setWirdProgressStyle(state.settings.wirdProgressStyle ?? "ring");
     setPaperTexture(state.settings.paperTexture ?? true);
-    setMasbahaAppearance(state.settings.masbahaAppearance ?? "landscape");
+    setMasbahaAppearance(state.settings.masbahaAppearance ?? "beads");
     setHapticFeedback(state.settings.hapticFeedback);
     setForceRtl(state.settings.forceRtl);
     setColorBlindSupport(state.settings.colorBlindSupport);
@@ -1317,11 +1328,11 @@ function AppContent({
     setRoutineModes(state.settings.routineModes);
     setDisplayName(state.profile.displayName);
     setEmail(state.profile.email);
-    setPhone(state.profile.phone);
     setAvatarUrl(state.profile.avatarUrl);
     setIsGuest(state.profile.isGuest);
     setAccountUserId(state.profile.accountUserId);
     setDailyCompletions(state.dailyCompletions);
+    setOccasions(normalizeOccasions(state.occasions));
     setZikrHistory(state.zikrHistory ?? []);
     // Any snapshot written before this field existed — which is every stored
     // or synced state from an earlier version — has no prayerTracking. The
@@ -1430,11 +1441,15 @@ function AppContent({
   useCloudflareDeviceSync(appStateSnapshot, applyStateSnapshot);
   useNativeServices(appStateSnapshot);
   const restoreNativeCounter = useCallback((state: NonNullable<AppStateSnapshot["masbahaState"]>) => {
-    setMasbahaState(state);
+    setMasbahaState((previous) => ({ ...state, completions: { ...previous?.completions, ...state.completions } }));
     setCounterResetVersion((version) => version + 1);
   }, []);
   const saveMasbaha = useCallback((state: NonNullable<AppStateSnapshot["masbahaState"]>) => {
-    setMasbahaState((previous) => ({ ...state, nativeSessionId: previous?.nativeSessionId }));
+    setMasbahaState((previous) => ({
+      ...state,
+      completions: { ...previous?.completions, ...state.completions },
+      nativeSessionId: previous?.nativeSessionId,
+    }));
   }, []);
   const nativeCounter = useNativeCounter(appStateSnapshot, restoreNativeCounter, view);
 
@@ -2200,6 +2215,7 @@ function AppContent({
               {/* Phase 1 — core app */}
               {view === "home" && (
                 <HomeScreen
+                  themeMode={themeMode}
                   completed={completed}
                   dailyCompletions={dailyCompletions}
                   quietProgressEnabled={true}
@@ -2343,10 +2359,20 @@ function AppContent({
                 <WirdBenefitsScreen language={selectedLang} direction={layoutDirection} onBack={pop} />
               )}
               {view === "benefits" && (
-                <BenefitsScreen language={selectedLang} direction={layoutDirection} onBack={pop} />
+                <BenefitsScreen
+                  showImages={categoryImages}
+                  themeMode={themeMode}
+                  language={selectedLang}
+                  direction={layoutDirection}
+                  onBack={pop}
+                />
               )}
               {view === "library" && (
                 <AzkarLibraryScreen
+                  position={libraryPosition}
+                  occasions={occasions}
+                  themeMode={themeMode}
+                  categoryImages={categoryImages}
                   completed={completed}
                   language={selectedLang}
                   direction={layoutDirection}
@@ -2369,6 +2395,7 @@ function AppContent({
               )}
               {view === "progress" && (
                 <ProgressScreen
+                  occasions={occasions}
                   zikrHistory={zikrHistory}
                   dailyCompletions={dailyCompletions}
                   progressDayStartHour={progressDayStartHour}
@@ -2548,6 +2575,9 @@ function AppContent({
               )}
               {view === "reader" && !routeContentLoading && !routeContentError && activeZikr && (
                 <ReaderScreen
+                  categoryImages={categoryImages}
+                  occasions={occasions}
+                  onOccasionsChange={setOccasions}
                   catId={activeCat}
                   subCategory={activeSubCategory}
                   idx={activeIdx}
@@ -2732,6 +2762,8 @@ function AppContent({
                       ? (onClose, dockSlots) => (
                           <Suspense fallback={null}>
                             <FloatingAudioPlayer
+                              expanded={audioPlayerExpanded}
+                              onExpandedChange={setAudioPlayerExpanded}
                               controller={audioController}
                               textSize={textSize}
                               mushafTheme={mushafTheme === "follow-app" ? themeMode : mushafTheme}
@@ -2840,6 +2872,8 @@ function AppContent({
                   reduceMotion={reduceMotion}
                   reduceTransparency={reduceTransparency}
                   homeWirdImages={homeWirdImages}
+                  categoryImages={categoryImages}
+                  onCategoryImagesChange={setCategoryImages}
                   homeMaterial={homeMaterial}
                   appMaterial={appMaterial}
                   onAppMaterialChange={setAppMaterial}
@@ -2868,7 +2902,7 @@ function AppContent({
                   onReaderToolLabelsChange={setReaderToolLabels}
                   onReduceMotionChange={setReduceMotion}
                   onReduceTransparencyChange={setReduceTransparency}
-                  onHomeWirdImagesChange={setHomeWirdImages}
+                  onHomeWirdImagesChange={setCategoryImages}
                   wirdProgressStyle={wirdProgressStyle}
                   onWirdProgressStyleChange={setWirdProgressStyle}
                   paperTexture={paperTexture}
@@ -3068,6 +3102,8 @@ function AppContent({
         {!isAudioPlayerDockedInReader && audioController?.state.plan && (
           <Suspense fallback={null}>
             <FloatingAudioPlayer
+              expanded={audioPlayerExpanded}
+              onExpandedChange={setAudioPlayerExpanded}
               controller={audioController}
               textSize={textSize}
               mushafTheme={mushafTheme === "follow-app" ? themeMode : mushafTheme}

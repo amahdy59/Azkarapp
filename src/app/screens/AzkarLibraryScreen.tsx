@@ -1,6 +1,9 @@
+import { isOccasionCategory, type OccasionState } from "../occasions";
+import type { MutableRefObject } from "react";
+import { CategoryDiscoveryImage } from "../components/CategoryDiscoveryImage";
 import { QURAN_TEXT_STYLE, isQuranPassage } from "../quranTypography";
 import { QuranVerseText } from "../components/QuranVerseText";
-import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Search, Bookmark, ChevronNext, Lightbulb, X, Grid } from "../components/icons";
 import "./AzkarLibraryScreen.css";
 import { ScreenContainer } from "../components/ScreenContainer";
@@ -24,10 +27,18 @@ import { formatNumerals } from "../formatting";
 import { matchesSearch, normalizeSearchText, searchKeyFor } from "../content/searchNormalization";
 import { FIELD_LABEL_CLASS } from "../components/FormField";
 import { t } from "../i18n";
-import type { AppLanguage, CategoryId, RoutineCategoryId, RoutineMode, Zikr } from "../types";
+import type { AppLanguage, CategoryId, RoutineCategoryId, RoutineMode, Zikr, ThemeMode } from "../types";
 import { categorySlug } from "../routing";
 import { vibrateIfEnabled } from "../motionPreferences";
 
+export type LibraryPosition = {
+  query: string;
+  group: string;
+  section: LibrarySection;
+  top: number;
+  anchor?: string;
+  offset: number;
+};
 export type LibrarySection = "collections" | "saved";
 type SavedLibraryItem = Pick<
   Zikr,
@@ -38,7 +49,11 @@ type SavedLibraryItem = Pick<
 };
 
 export function AzkarLibraryScreen({
+  categoryImages = false,
+  themeMode = "light",
   completed,
+  occasions,
+  position,
   language,
   direction,
   onCategory,
@@ -51,6 +66,10 @@ export function AzkarLibraryScreen({
   onSectionChange,
   hapticFeedback = true,
 }: {
+  categoryImages?: boolean;
+  themeMode?: ThemeMode;
+  occasions?: OccasionState;
+  position?: MutableRefObject<LibraryPosition | null>;
   completed: Record<CategoryId, Set<string>>;
   language: AppLanguage;
   direction: "ltr" | "rtl";
@@ -74,8 +93,8 @@ export function AzkarLibraryScreen({
     setSection(next);
     onSectionChange?.(next);
   };
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedGroupId, setSelectedGroupId] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState(position?.current?.query ?? "");
+  const [selectedGroupId, setSelectedGroupId] = useState<string>(position?.current?.group ?? "all");
   const searchInputId = useId();
   const selectedGroupRef = useRef<HTMLButtonElement>(null);
   const isArabic = language === "ar";
@@ -201,6 +220,105 @@ export function AzkarLibraryScreen({
     checkScrollAffordance();
   }, [selectedGroupId, checkScrollAffordance]);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!position || !panel) return;
+    const previous = position.current;
+    if (previous?.section === section && previous.query === searchQuery && previous.group === selectedGroupId) {
+      const anchor = previous.anchor ? panel.querySelector<HTMLElement>(`[data-testid="${previous.anchor}"]`) : null;
+      const target = anchor
+        ? panel.scrollTop + anchor.getBoundingClientRect().top - panel.getBoundingClientRect().top - previous.offset
+        : previous.top;
+      const missing = target - (panel.scrollHeight - panel.clientHeight);
+      if (missing > 0) panel.style.paddingBottom = parseFloat(getComputedStyle(panel).paddingBottom) + missing + "px";
+      panel.scrollTop = target;
+    }
+    const remember = () => {
+      const top = panel.getBoundingClientRect().top;
+      const anchor = Array.from(panel.querySelectorAll<HTMLElement>('[data-testid^="category-card-"]')).find(
+        (card) => card.getBoundingClientRect().bottom > top,
+      );
+      position.current = {
+        section,
+        query: searchQuery,
+        group: selectedGroupId,
+        top: panel.scrollTop,
+        anchor: anchor?.dataset.testid,
+        offset: anchor ? anchor.getBoundingClientRect().top - top : 0,
+      };
+    };
+    remember();
+    panel.addEventListener("scroll", remember, { passive: true });
+    return () => {
+      panel.removeEventListener("scroll", remember);
+      panel.style.removeProperty("padding-bottom");
+    };
+  }, [position, section, searchQuery, selectedGroupId]);
+  function renderCategory(category: (typeof CATEGORIES)[number]) {
+    const isComprehensiveDuas = category.id === "comprehensive_duas";
+    const routineMode = isRoutineCategory(category.id) ? routineModes[category.id] : "complete";
+    const visibleItems = isComprehensiveDuas ? COMPREHENSIVE_DUA_ITEMS : getAzkarForMode(category.id, routineMode);
+    const progress = isRoutineCategory(category.id)
+      ? getRoutineProgress(category.id, routineMode, completed[category.id] ?? [])
+      : {
+          done: visibleItems.filter((item) => completed[category.id]?.has(item.id)).length,
+          total: visibleItems.length,
+        };
+    const active = isOccasionCategory(category.id) ? occasions?.active[category.id] : undefined;
+    const total = active?.selected.length ?? progress.total;
+    const done = active
+      ? visibleItems.filter(
+          (item) => active.selected.includes(item.id) && (active.counts[item.id] ?? 0) >= item.repetitionCount,
+        ).length
+      : progress.done;
+    const isOccasional = !active && isOccasionalCategory(category.id);
+    const routineSummary = isRoutineCategory(category.id)
+      ? t(language, `category.${routineMode}Summary`, {
+          count: formatNumerals(total, language),
+        })
+      : undefined;
+    const progressLabel = t(language, "library.progressOfTotal", {
+      done: formatNumerals(done, language),
+      total: formatNumerals(total, language),
+    });
+
+    return (
+      <CategoryCard
+        showImage={categoryImages}
+        themeMode={themeMode}
+        key={category.id}
+        id={category.id}
+        href={`#/azkar/${categorySlug(category.id)}`}
+        title={isArabic ? category.nameArabic : category.name}
+        icon={category.icon}
+        direction={direction}
+        isOccasional={isOccasional}
+        totalCount={total}
+        completedCount={done}
+        routineSummary={routineSummary}
+        progressText={t(language, "library.progressOfTotal", {
+          done: formatNumerals(done, language),
+          total: formatNumerals(total, language),
+        })}
+        occasionalSubtitle={`${formatNumerals(total, language)} ${t(language, "library.occasionalSupplications")}`}
+        ariaLabel={
+          isOccasional
+            ? `${isArabic ? category.nameArabic : category.name}, ${formatNumerals(
+                total,
+                language,
+              )} ${t(language, "library.supplications")}`
+            : [isArabic ? category.nameArabic : category.name, routineSummary, progressLabel].filter(Boolean).join(", ")
+        }
+        onClick={() => {
+          if (isComprehensiveDuas) {
+            registerLazyCollection("comprehensive_duas", COMPREHENSIVE_DUAS);
+          }
+          onCategory(category.id);
+        }}
+      />
+    );
+  }
   return (
     <ScreenContainer
       dir={direction}
@@ -464,6 +582,7 @@ export function AzkarLibraryScreen({
 
         <div
           key={section}
+          ref={panelRef}
           data-testid="library-content-scroll"
           className="library-panel min-h-0 flex-1 overflow-y-auto px-page pb-5 outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
           {...tabPanelProps("library-sections", section)}
@@ -509,70 +628,8 @@ export function AzkarLibraryScreen({
                           {t(language, "library.matchingCollections")} (
                           {formatNumerals(matchingCategories.length, language)})
                         </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                          {matchingCategories.map((category) => {
-                            const isComprehensiveDuas = category.id === "comprehensive_duas";
-                            const routineMode = isRoutineCategory(category.id) ? routineModes[category.id] : "complete";
-                            const visibleItems = isComprehensiveDuas
-                              ? COMPREHENSIVE_DUA_ITEMS
-                              : getAzkarForMode(category.id, routineMode);
-                            const progress = isRoutineCategory(category.id)
-                              ? getRoutineProgress(category.id, routineMode, completed[category.id] ?? [])
-                              : {
-                                  done: visibleItems.filter((item) => completed[category.id]?.has(item.id)).length,
-                                  total: visibleItems.length,
-                                };
-                            const { done, total } = progress;
-                            const isOccasional = isOccasionalCategory(category.id);
-                            const routineSummary = isRoutineCategory(category.id)
-                              ? t(language, `category.${routineMode}Summary`, {
-                                  count: formatNumerals(total, language),
-                                })
-                              : undefined;
-                            const progressLabel = t(language, "library.progressOfTotal", {
-                              done: formatNumerals(done, language),
-                              total: formatNumerals(total, language),
-                            });
-
-                            return (
-                              <CategoryCard
-                                key={category.id}
-                                id={category.id}
-                                href={`#/azkar/${categorySlug(category.id)}`}
-                                title={isArabic ? category.nameArabic : category.name}
-                                icon={category.icon}
-                                direction={direction}
-                                isOccasional={isOccasional}
-                                totalCount={total}
-                                completedCount={done}
-                                routineSummary={routineSummary}
-                                progressText={t(language, "library.progressOfTotal", {
-                                  done: formatNumerals(done, language),
-                                  total: formatNumerals(total, language),
-                                })}
-                                occasionalSubtitle={`${formatNumerals(total, language)} ${t(
-                                  language,
-                                  "library.occasionalSupplications",
-                                )}`}
-                                ariaLabel={
-                                  isOccasional
-                                    ? `${isArabic ? category.nameArabic : category.name}, ${formatNumerals(
-                                        total,
-                                        language,
-                                      )} ${t(language, "library.supplications")}`
-                                    : [isArabic ? category.nameArabic : category.name, routineSummary, progressLabel]
-                                        .filter(Boolean)
-                                        .join(", ")
-                                }
-                                onClick={() => {
-                                  if (isComprehensiveDuas) {
-                                    registerLazyCollection("comprehensive_duas", COMPREHENSIVE_DUAS);
-                                  }
-                                  onCategory(category.id);
-                                }}
-                              />
-                            );
-                          })}
+                        <div className="library-category-grid grid gap-3.5">
+                          {matchingCategories.map(renderCategory)}
                         </div>
                       </section>
                     )}
@@ -618,7 +675,7 @@ export function AzkarLibraryScreen({
                                   onZikr(zikr.category, Math.max(0, itemIndex));
                                 }}
                                 data-card-action
-                                className="card-hover-surface interactive-elem flex w-full flex-col items-start gap-2 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised hover:border-primary/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+                                className="card-hover-surface interactive-elem flex w-full flex-col items-start gap-2 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
                                 aria-label={
                                   isArabic ? zikr.arabicText.slice(0, 60) : zikr.translation.split(".")[0] || zikr.id
                                 }
@@ -707,98 +764,43 @@ export function AzkarLibraryScreen({
                     >
                       {t(language, `library.groups.${group.labelKey}`)}
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                      {categories.map((categoryId) => {
-                        const category = CATEGORIES.find((item) => item.id === categoryId);
-                        if (!category) return null;
-                        const isComprehensiveDuas = category.id === "comprehensive_duas";
-                        const routineMode = isRoutineCategory(category.id) ? routineModes[category.id] : "complete";
-                        const visibleItems = isComprehensiveDuas
-                          ? COMPREHENSIVE_DUA_ITEMS
-                          : getAzkarForMode(category.id, routineMode);
-                        const progress = isRoutineCategory(category.id)
-                          ? getRoutineProgress(category.id, routineMode, completed[category.id] ?? [])
-                          : {
-                              done: visibleItems.filter((item) => completed[category.id]?.has(item.id)).length,
-                              total: visibleItems.length,
-                            };
-                        const { done, total } = progress;
-                        const isOccasional = isOccasionalCategory(category.id);
-                        const routineSummary = isRoutineCategory(category.id)
-                          ? t(language, `category.${routineMode}Summary`, { count: formatNumerals(total, language) })
-                          : undefined;
-                        const progressLabel = t(language, "library.progressOfTotal", {
-                          done: formatNumerals(done, language),
-                          total: formatNumerals(total, language),
-                        });
-
-                        return (
-                          <CategoryCard
-                            key={category.id}
-                            id={category.id}
-                            href={`#/azkar/${categorySlug(category.id)}`}
-                            title={isArabic ? category.nameArabic : category.name}
-                            icon={category.icon}
-                            direction={direction}
-                            isOccasional={isOccasional}
-                            totalCount={total}
-                            completedCount={done}
-                            routineSummary={routineSummary}
-                            progressText={t(language, "library.progressOfTotal", {
-                              done: formatNumerals(done, language),
-                              total: formatNumerals(total, language),
-                            })}
-                            occasionalSubtitle={`${formatNumerals(total, language)} ${t(
-                              language,
-                              "library.occasionalSupplications",
-                            )}`}
-                            ariaLabel={
-                              isOccasional
-                                ? `${isArabic ? category.nameArabic : category.name}, ${formatNumerals(
-                                    total,
-                                    language,
-                                  )} ${t(language, "library.supplications")}`
-                                : [isArabic ? category.nameArabic : category.name, routineSummary, progressLabel]
-                                    .filter(Boolean)
-                                    .join(", ")
-                            }
-                            onClick={() => {
-                              if (isComprehensiveDuas) {
-                                registerLazyCollection("comprehensive_duas", COMPREHENSIVE_DUAS);
-                              }
-                              onCategory(category.id);
-                            }}
-                          />
-                        );
+                    <div className="library-category-grid grid gap-3.5">
+                      {categories.map((id) => {
+                        const category = CATEGORIES.find((item) => item.id === id);
+                        return category ? renderCategory(category) : null;
                       })}
+                      {onOpenBenefits && group.id === filteredGroups.at(-1)?.group.id && (
+                        <button
+                          type="button"
+                          onClick={onOpenBenefits}
+                          data-testid="library-benefits-tool"
+                          data-card-action
+                          className={`card-hover-surface category-tile ${categoryImages ? "category-tile-images" : ""} interactive-elem flex min-h-16 w-full items-center gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring`}
+                        >
+                          {categoryImages && (
+                            <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />
+                          )}
+                          <span
+                            data-slot="category-icon"
+                            className="control-cue flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"
+                            aria-hidden="true"
+                          >
+                            <Lightbulb size={22} />
+                          </span>
+                          <span data-slot="category-copy" className="min-w-0 flex-1">
+                            <span className="block text-subtitle font-black text-foreground">
+                              {t(language, "benefits.title")}
+                            </span>
+                            <span className="mt-0.5 line-clamp-1 block text-label font-semibold text-muted-foreground">
+                              {t(language, "benefits.open")}
+                            </span>
+                          </span>
+                          <ChevronNext className="category-chevron size-5 shrink-0 text-primary" aria-hidden="true" />
+                        </button>
+                      )}
                     </div>
                   </section>
                 ))}
-                {onOpenBenefits && filteredGroups.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={onOpenBenefits}
-                    data-testid="library-benefits-tool"
-                    data-card-action
-                    className="interactive-elem mt-2 flex min-h-16 w-full items-center gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-                  >
-                    <span
-                      className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"
-                      aria-hidden="true"
-                    >
-                      <Lightbulb size={22} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-subtitle font-black text-foreground">
-                        {t(language, "benefits.title")}
-                      </span>
-                      <span className="mt-0.5 line-clamp-1 block text-label font-semibold text-muted-foreground">
-                        {t(language, "benefits.open")}
-                      </span>
-                    </span>
-                    <ChevronNext className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                  </button>
-                )}
               </>
             )
           ) : filteredSavedAzkar.length > 0 ? (
@@ -830,7 +832,7 @@ export function AzkarLibraryScreen({
                         onZikr(zikr.category, Math.max(0, itemIndex));
                       }}
                       data-card-action
-                      className="flex min-h-24 w-full items-start gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                      className="card-hover-surface flex min-h-24 w-full items-start gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                       aria-label={`${isArabic ? category.nameArabic : category.name}: ${
                         isArabic ? zikr.arabicText.split("\n")[0] : zikr.translation
                       }`}

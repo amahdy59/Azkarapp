@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { clearAllLocalData } from "./useSettingsHandlers";
+import { renderHook } from "@testing-library/react";
+import { clearAllLocalData, useSettingsHandlers } from "./useSettingsHandlers";
+import { DEFAULT_APP_STATE } from "../state";
+import { t } from "../i18n";
 
 const removeDownloadedAudio = vi.hoisted(() => vi.fn(async () => undefined));
 const removeDownloadedMushaf = vi.hoisted(() => vi.fn(async () => undefined));
@@ -78,4 +81,43 @@ describe("clearAllLocalData", () => {
 
     expect(window.localStorage.getItem("sb-project-ref-auth-token")).toBeNull();
   });
+});
+
+describe("preference reset recovery", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.localStorage.clear();
+  });
+
+  it.each(["ar", "en"] as const)(
+    "keeps the saved snapshot and reports a retryable save failure in %s",
+    (selectedLang) => {
+      const original = JSON.stringify({
+        ...DEFAULT_APP_STATE,
+        savedZikrIds: ["m-hm-75"],
+        settings: { ...DEFAULT_APP_STATE.settings, language: selectedLang, theme: "dark" },
+      });
+      window.localStorage.setItem("azkarapp.state.v1", original);
+      const showConfirm = vi.fn();
+      const { result } = renderHook(() =>
+        useSettingsHandlers({ selectedLang, appStateSnapshot: DEFAULT_APP_STATE, showConfirm }),
+      );
+      result.current.handleResetPreferences();
+      expect(window.localStorage.getItem("azkarapp.state.v1")).toBe(original);
+      expect(showConfirm).toHaveBeenCalledWith(
+        t(selectedLang, "settings.resetPreferencesTitle"),
+        t(selectedLang, "settings.resetPreferencesConfirm"),
+        t(selectedLang, "common.reset"),
+        t(selectedLang, "common.cancel"),
+        expect.any(Function),
+        false,
+      );
+      vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+        throw new DOMException("Storage full", "QuotaExceededError");
+      });
+      const confirm = showConfirm.mock.calls[0][4] as () => void;
+      expect(confirm).toThrow(t(selectedLang, "accountData.preferencesSaveError"));
+      expect(window.localStorage.getItem("azkarapp.state.v1")).toBe(original);
+    },
+  );
 });

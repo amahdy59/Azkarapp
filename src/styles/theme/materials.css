@@ -31,8 +31,8 @@
         [role="listbox"],
         .quran-word-popover
       ):not([data-mushaf-index-theme]):not(
-        :where([data-dropdown-surface]:is(.theme-light, .theme-dark, .theme-midnight, .theme-oled))
-      ) {
+        :where(.mushaf-reader-viewer, .mushaf-protected-overlay, .mushaf-study-sheet, .mushaf-theme-hud-surface)
+      ):not(:where([data-dropdown-surface]:is(.theme-light, .theme-dark, .theme-midnight, .theme-oled))) {
       --background: transparent;
       --card: var(--glass-card-tint);
       --popover: var(--glass-reading-tint);
@@ -306,4 +306,14 @@ html [data-dropdown-surface] .accessible-combobox-options[role="listbox"] {
     color: CanvasText !important;
     border-color: CanvasText !important;
   }
+}
+
+/* Dense functional overlays use their inherited theme in every material mode. */
+html[data-app-material-resolved="glass"]:not(.high-contrast)
+  :is([role="dialog"], [role="menu"], [role="listbox"], .audio-options-menu, .quran-word-popover):not(
+    .audio-lock-shield
+  ) {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--border-control);
 }

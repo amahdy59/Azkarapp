@@ -16,6 +16,18 @@ describe("Card", () => {
     expect(screen.getByText("Sheet")).toHaveClass("shadow-overlay", "rounded-3xl");
   });
 
+  it("reserves the shared hover treatment for actionable cards", () => {
+    render(
+      <>
+        <Card>Passive</Card>
+        <Card as="button">Open</Card>
+      </>,
+    );
+    expect(screen.getByText("Passive")).not.toHaveClass("card-hover-surface");
+    expect(screen.getByRole("button", { name: "Open" })).toHaveClass("card-hover-surface");
+    expect(screen.getByRole("button", { name: "Open" })).toHaveAttribute("data-card-action");
+  });
+
   it("renders flat elevation with no shadow class", () => {
     render(<Card elevation="flat">Flat</Card>);
     const el = screen.getByText("Flat");

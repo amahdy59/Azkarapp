@@ -59,7 +59,7 @@
   stroke-width: 3;
 }
 .mushaf-goal-ring-track {
-  stroke: color-mix(in srgb, var(--mushaf-ink) 24%, var(--mushaf-paper));
+  stroke: color-mix(in srgb, var(--mushaf-ink) 55%, var(--mushaf-paper));
 }
 .mushaf-goal-ring-fill {
   stroke: currentColor;

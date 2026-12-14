@@ -1,6 +1,3 @@
-.mushaf-reader-viewer:has(.mushaf-study) {
-  --paper-grain: none;
-}
 .mushaf-study {
   --study-focus: #005ea8;
   container: mushaf-study / inline-size;
@@ -11,6 +8,7 @@
   min-width: 0;
   color: var(--mushaf-ink, var(--foreground));
   background: var(--mushaf-paper, var(--background));
+  background-image: var(--paper-grain, none);
   border: 0;
   border-radius: 0;
   overflow: hidden;
@@ -285,7 +283,8 @@
   :is([data-mushaf-page], [data-mushaf-meaning]:has(.mushaf-study)) {
   border: 1px solid color-mix(in srgb, var(--mushaf-ink) 18%, var(--mushaf-paper));
   border-radius: 16px;
-  background: color-mix(in srgb, var(--mushaf-paper) 96%, var(--mushaf-ink));
+  background: var(--mushaf-paper);
+  background-image: var(--paper-grain, none);
 }
 .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning] .mushaf-study {
   background: transparent;

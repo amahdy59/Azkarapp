@@ -1,7 +1,8 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { AccessibleCombobox } from "./AccessibleCombobox";
 import { Modal } from "./ResponsiveSheet";
+import { dismissTopOverlay } from "../hooks/useOverlayBack";
 
 const testOptions = [
   { id: 1, label: "Al-Fatihah", secondaryLabel: "1–1", badge: 1 },
@@ -10,6 +11,68 @@ const testOptions = [
 ];
 
 describe("AccessibleCombobox", () => {
+  it.each([
+    ["ArrowUp", 18],
+    ["Home", 1],
+    ["End", 18],
+  ])("starts %s navigation from the touch-focused popup", (key, id) => {
+    render(<AccessibleCombobox label="Surah" options={testOptions} value={1} onChange={vi.fn()} />);
+    const trigger = screen.getByRole("combobox");
+    const pointer = new Event("pointerdown", { bubbles: true });
+    Object.defineProperty(pointer, "pointerType", { value: "touch" });
+    fireEvent(trigger, pointer);
+    fireEvent.click(trigger);
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Surah" }), { key });
+    const search = screen.getByRole("textbox");
+    expect(search).toHaveFocus();
+    expect(search.getAttribute("aria-activedescendant")).toBe(
+      screen.getAllByRole("option").find((option) => option.id.endsWith(`-option-${id}`))!.id,
+    );
+  });
+
+  it("dismisses the touch picker with Back before its parent dialog", async () => {
+    const closeParent = vi.fn();
+    render(
+      <Modal open onClose={closeParent} title="Reading plan" direction="ltr">
+        <AccessibleCombobox label="Surah" options={testOptions} value={1} onChange={vi.fn()} />
+      </Modal>,
+    );
+    const trigger = screen.getByRole("combobox");
+    const pointer = new Event("pointerdown", { bubbles: true });
+    Object.defineProperty(pointer, "pointerType", { value: "touch" });
+    fireEvent(trigger, pointer);
+    fireEvent.click(trigger);
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Surah" }), { key: "ArrowDown" });
+    // Use the same dispatcher as the Android Back owner.
+    act(() => expect(dismissTopOverlay()).toBe(true));
+    await waitFor(() => expect(screen.queryByRole("textbox")).not.toBeInTheDocument());
+    expect(closeParent).not.toHaveBeenCalled();
+    expect(trigger).toHaveFocus();
+    expect(screen.getByRole("dialog", { name: "Reading plan" })).toBeVisible();
+  });
+
+  it("continues with keyboard navigation after touch opening without processing input arrows twice", () => {
+    const onChange = vi.fn();
+    render(<AccessibleCombobox label="Surah" options={testOptions} value={1} onChange={onChange} />);
+    const trigger = screen.getByRole("combobox");
+    const pointer = new Event("pointerdown", { bubbles: true });
+    Object.defineProperty(pointer, "pointerType", { value: "touch" });
+    fireEvent(trigger, pointer);
+    fireEvent.click(trigger);
+    const popup = screen.getByRole("dialog", { name: "Surah" });
+    const search = screen.getByRole("textbox");
+    expect(popup).toHaveFocus();
+    fireEvent.keyDown(popup, { key: "ArrowDown" });
+    expect(search).toHaveFocus();
+    expect(search).toHaveAttribute("aria-activedescendant", screen.getAllByRole("option")[0]!.id);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(search, { key: "ArrowDown" });
+    expect(search).toHaveAttribute("aria-activedescendant", screen.getAllByRole("option")[1]!.id);
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(2);
+    expect(trigger).toHaveFocus();
+  });
+
   it("opens a touch picker without focusing search or summoning its keyboard", () => {
     render(<AccessibleCombobox label="Surah" options={testOptions} value={1} onChange={vi.fn()} />);
     const trigger = screen.getByRole("combobox");

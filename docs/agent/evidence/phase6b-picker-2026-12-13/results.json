@@ -1,0 +1,1001 @@
+{
+  "base": "66862515",
+  "stats": {
+    "startTime": "2026-12-13T13:38:08.579Z",
+    "duration": 826907.201,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker phone-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 7894,
+      "geometry": {
+        "width": 332,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-phone-solid.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker narrow-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 8306,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 280, 248, 248, 248, 248, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280,
+          280, 280, 280, 312, 280, 280, 280, 248
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-narrow-glass.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker tablet-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 6616,
+      "geometry": {
+        "width": 503,
+        "height": 363.75,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-tablet-glass.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker desktop-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5751,
+      "geometry": {
+        "width": 503,
+        "height": 371.75,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-desktop-solid.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker high-contrast",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4941,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 232, 200, 200, 200, 200, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232,
+          232, 232, 232, 264, 232, 232, 232, 200
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-high-contrast.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker reduce-transparency",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5894,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 280, 248, 248, 248, 248, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280,
+          280, 280, 280, 312, 280, 280, 280, 248
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-reduce-transparency.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker forced-colors",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5276,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 232, 200, 200, 200, 200, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232,
+          232, 232, 232, 264, 232, 232, 232, 200
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "ar-forced-colors.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker phone-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 4970,
+      "geometry": {
+        "width": 332,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-phone-solid.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker narrow-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 6597,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196,
+          196, 196, 196, 196, 196, 196, 196, 196
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-narrow-glass.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker tablet-glass",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 7684,
+      "geometry": {
+        "width": 503,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-tablet-glass.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker desktop-solid",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5976,
+      "geometry": {
+        "width": 503,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-desktop-solid.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker high-contrast",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5181,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148,
+          148, 148, 148, 148, 148, 148, 148, 148
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-high-contrast.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker reduce-transparency",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5468,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196,
+          196, 196, 196, 196, 196, 196, 196, 196
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-reduce-transparency.png"
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker forced-colors",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5391,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148,
+          148, 148, 148, 148, 148, 148, 148, 148
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      },
+      "screenshot": "en-forced-colors.png"
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker phone-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 16802,
+      "geometry": {
+        "width": 332,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker narrow-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 17802,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 280, 248, 248, 248, 248, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280,
+          280, 280, 280, 312, 280, 280, 280, 248
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker tablet-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 21884,
+      "geometry": {
+        "width": 518,
+        "height": 363.75,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker desktop-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 25663,
+      "geometry": {
+        "width": 518,
+        "height": 371.75,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker high-contrast",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 19462,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 232, 200, 200, 200, 200, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232,
+          232, 232, 232, 264, 232, 232, 232, 200
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker reduce-transparency",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 18935,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 280, 248, 248, 248, 248, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280, 280,
+          280, 280, 280, 312, 280, 280, 280, 248
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker forced-colors",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 30105,
+      "geometry": {
+        "width": 238,
+        "height": 386,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          232, 200, 200, 200, 200, 232, 200, 200, 200, 200, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232,
+          232, 232, 232, 264, 232, 232, 232, 200
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker phone-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 30605,
+      "geometry": {
+        "width": 332,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker narrow-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 23488,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196,
+          196, 196, 196, 196, 196, 196, 196, 196
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker tablet-glass",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 23412,
+      "geometry": {
+        "width": 518,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker desktop-solid",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 29624,
+      "geometry": {
+        "width": 518,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker high-contrast",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 24139,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148,
+          148, 148, 148, 148, 148, 148, 148, 148
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker reduce-transparency",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 15013,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196,
+          196, 196, 196, 196, 196, 196, 196, 196
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker forced-colors",
+      "project": "desktop-firefox-smoke",
+      "status": "passed",
+      "durationMs": 16319,
+      "geometry": {
+        "width": 238,
+        "height": 416,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          200, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148,
+          148, 148, 148, 148, 148, 148, 148, 148
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker phone-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 69260,
+      "geometry": {
+        "width": 332,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44.00006103515625, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44, 44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker narrow-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 47497,
+      "geometry": {
+        "width": 238,
+        "height": 386.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          231.96875, 199.984375, 199.984375, 199.984375, 199.984375, 279.96875, 247.984375, 247.984375, 247.984375,
+          247.984375, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875,
+          279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 311.953125, 279.96875, 279.96875, 279.96875,
+          247.984375
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker tablet-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 75944,
+      "geometry": {
+        "width": 518,
+        "height": 363.7187194824219,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 43.999969482421875, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44, 44, 44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker desktop-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 76251,
+      "geometry": {
+        "width": 518,
+        "height": 371.7187194824219,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 43.999969482421875, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44, 44, 44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker high-contrast",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 18153,
+      "geometry": {
+        "width": 238,
+        "height": 386.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          231.96875, 199.984375, 199.984375, 199.984375, 199.984375, 231.96875, 199.984375, 199.984375, 199.984375,
+          199.984375, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875,
+          231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 263.953125, 231.96875, 231.96875, 231.96875,
+          199.984375
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker reduce-transparency",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 19633,
+      "geometry": {
+        "width": 238,
+        "height": 386.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          231.96875, 199.984375, 199.984375, 199.984375, 199.984375, 279.96875, 247.984375, 247.984375, 247.984375,
+          247.984375, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875,
+          279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 279.96875, 311.953125, 279.96875, 279.96875, 279.96875,
+          247.984375
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser ar touch-to-keyboard picker forced-colors",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 16007,
+      "geometry": {
+        "width": 238,
+        "height": 386.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          231.96875, 199.984375, 199.984375, 199.984375, 199.984375, 231.96875, 199.984375, 199.984375, 199.984375,
+          199.984375, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875,
+          231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 231.96875, 263.953125, 231.96875, 231.96875, 231.96875,
+          199.984375
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker phone-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 29856,
+      "geometry": {
+        "width": 332,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44.00006103515625, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44, 44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker narrow-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 29385,
+      "geometry": {
+        "width": 238,
+        "height": 416.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          199.984375, 148, 148, 148, 148, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196,
+          196, 196, 196, 196, 196, 196, 196, 196, 196, 196
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker tablet-glass",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 59061,
+      "geometry": {
+        "width": 518,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker desktop-solid",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 59097,
+      "geometry": {
+        "width": 518,
+        "height": 384,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44.00006103515625, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44, 44, 44, 44
+        ],
+        "targetMinimums": [
+          44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44,
+          44, 44, 44
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker high-contrast",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 12655,
+      "geometry": {
+        "width": 238,
+        "height": 416.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          199.984375, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148,
+          148, 148, 148, 148, 148, 148, 148, 148, 148, 148
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker reduce-transparency",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 16356,
+      "geometry": {
+        "width": 238,
+        "height": 416.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          199.984375, 148, 148, 148, 148, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196, 196,
+          196, 196, 196, 196, 196, 196, 196, 196, 196, 196
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    },
+    {
+      "title": "@cross-browser en touch-to-keyboard picker forced-colors",
+      "project": "mobile-webkit-smoke",
+      "status": "passed",
+      "durationMs": 13471,
+      "geometry": {
+        "width": 238,
+        "height": 416.984375,
+        "alpha": 255,
+        "overflow": false,
+        "aboveContent": true,
+        "targetHeights": [
+          199.984375, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148, 148,
+          148, 148, 148, 148, 148, 148, 148, 148, 148, 148
+        ],
+        "targetMinimums": [
+          88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88,
+          88, 88, 88
+        ],
+        "labelsFit": true,
+        "parentDialog": true
+      }
+    }
+  ]
+}

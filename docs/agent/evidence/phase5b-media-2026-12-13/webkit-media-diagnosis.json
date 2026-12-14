@@ -1,0 +1,884 @@
+{
+  "observedAt": "2026-12-13T12:23:02.584Z",
+  "platform": "win32",
+  "node": "v24.15.0",
+  "sample": {
+    "voiceId": "mp3quran-al-minshawi",
+    "variantId": "mushaf-112-mp3quran-al-minshawi-91781f5be9fd",
+    "url": "https://media.wa-zaker.com/quran/mp3quran/112/r1/112.mp3?sha256=91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31",
+    "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31",
+    "byteSize": 311705,
+    "expectedDurationMs": 18921
+  },
+  "controls": {
+    "mp3Sha256": "2c17791c0916dedfe5fefaf8f44b6b132b3783c5dd76a555079a7a035e94c6b1",
+    "wavSha256": "d1840f20f4af40e113a18314f88227cd2ffce670c7b48a82f4f1ceff3279f8b8"
+  },
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "executable": "C:\\Users\\AhmedMahdy\\AppData\\Local\\ms-playwright\\chromium-1228\\chrome-win64\\chrome.exe",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.55 Safari/537.36",
+      "formats": {
+        "audio/mpeg": "probably",
+        "audio/mpeg; codecs=\"mp3\"": "probably",
+        "audio/wav": "maybe",
+        "audio/wav; codecs=\"1\"": "probably",
+        "audio/ogg; codecs=\"opus\"": "probably",
+        "audio/mp4; codecs=\"mp4a.40.2\"": "probably"
+      },
+      "decoded": {
+        "mp3": {
+          "duration": 8.173416666666666,
+          "sampleRate": 48000,
+          "channels": 1
+        },
+        "wav": {
+          "duration": 1,
+          "sampleRate": 48000,
+          "channels": 1
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "151.0",
+      "executable": "C:\\Users\\AhmedMahdy\\AppData\\Local\\ms-playwright\\firefox-1532\\firefox\\firefox.exe",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+      "formats": {
+        "audio/mpeg": "maybe",
+        "audio/mpeg; codecs=\"mp3\"": "probably",
+        "audio/wav": "maybe",
+        "audio/wav; codecs=\"1\"": "probably",
+        "audio/ogg; codecs=\"opus\"": "probably",
+        "audio/mp4; codecs=\"mp4a.40.2\"": "probably"
+      },
+      "decoded": {
+        "mp3": {
+          "duration": 8.190458333333334,
+          "sampleRate": 48000,
+          "channels": 1
+        },
+        "wav": {
+          "duration": 1,
+          "sampleRate": 48000,
+          "channels": 1
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "executable": "C:\\Users\\AhmedMahdy\\AppData\\Local\\ms-playwright\\webkit-2311\\Playwright.exe",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15",
+      "formats": {
+        "audio/mpeg": "probably",
+        "audio/mpeg; codecs=\"mp3\"": "probably",
+        "audio/wav": "probably",
+        "audio/wav; codecs=\"1\"": "probably",
+        "audio/ogg; codecs=\"opus\"": "",
+        "audio/mp4; codecs=\"mp4a.40.2\"": "probably"
+      },
+      "decoded": {
+        "context": {
+          "error": "ReferenceError",
+          "message": "Can't find variable: AudioContext"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "engine": "chromium",
+      "id": "control-mp3-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.165109,
+      "duration": 8.173424,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "control-wav-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.173723,
+      "duration": 1,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.151894,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "control-mp3-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 131701,
+        "sha256": "2c17791c0916dedfe5fefaf8f44b6b132b3783c5dd76a555079a7a035e94c6b1"
+      },
+      "advanced": true,
+      "currentTime": 0.176758,
+      "duration": 8.173424,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "control-wav-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 16044,
+        "sha256": "d1840f20f4af40e113a18314f88227cd2ffce670c7b48a82f4f1ceff3279f8b8"
+      },
+      "advanced": true,
+      "currentTime": 0.174136,
+      "duration": 1,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31"
+      },
+      "advanced": true,
+      "currentTime": 0.153021,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-blob-offline",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31"
+      },
+      "advanced": true,
+      "currentTime": 0.153035,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.167213,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-cors",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": false,
+      "currentTime": 0,
+      "duration": null,
+      "readyState": 0,
+      "networkState": 3,
+      "mediaError": {
+        "code": 4,
+        "message": "MEDIA_ELEMENT_ERROR: Format error"
+      },
+      "playError": {
+        "name": "NotSupportedError",
+        "message": "Failed to load because no supported source was found."
+      },
+      "events": ["error"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-production-origin",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.169799,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-cors-production-origin",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.167096,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-mp3quran-yasser-al-dosari",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.165891,
+      "duration": 11.4155,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-mp3quran-bandar-baleela",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.166181,
+      "duration": 19.983625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-mp3quran-abdullah-al-juhani",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.169078,
+      "duration": 12.996,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-mp3quran-ali-jaber",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.16886,
+      "duration": 19.017156,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "chromium",
+      "id": "reciter-hosted-mp3quran-al-hussary",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.168138,
+      "duration": 32.530438,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "control-mp3-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.162075,
+      "duration": 8.190453,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "control-wav-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.162806,
+      "duration": 1,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.167495,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "control-mp3-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 131701,
+        "sha256": "2c17791c0916dedfe5fefaf8f44b6b132b3783c5dd76a555079a7a035e94c6b1"
+      },
+      "advanced": true,
+      "currentTime": 0.16217,
+      "duration": 8.190453,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "control-wav-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 16044,
+        "sha256": "d1840f20f4af40e113a18314f88227cd2ffce670c7b48a82f4f1ceff3279f8b8"
+      },
+      "advanced": true,
+      "currentTime": 0.162787,
+      "duration": 1,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31"
+      },
+      "advanced": true,
+      "currentTime": 0.161743,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-blob-offline",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31"
+      },
+      "advanced": true,
+      "currentTime": 0.167244,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 1,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.16234,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-cors",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": false,
+      "currentTime": 0,
+      "duration": null,
+      "readyState": 0,
+      "networkState": 3,
+      "mediaError": {
+        "code": 4,
+        "message": "Failed to open media"
+      },
+      "playError": {
+        "name": "NotSupportedError",
+        "message": "The media resource indicated by the src attribute or assigned media provider object was not suitable."
+      },
+      "events": []
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-production-origin",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.167252,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-cors-production-origin",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.162406,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-mp3quran-yasser-al-dosari",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.16236,
+      "duration": 11.4155,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-mp3quran-bandar-baleela",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.162143,
+      "duration": 19.983625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-mp3quran-abdullah-al-juhani",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.163253,
+      "duration": 12.996,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-mp3quran-ali-jaber",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.162772,
+      "duration": 19.01715,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "firefox",
+      "id": "reciter-hosted-mp3quran-al-hussary",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.161369,
+      "duration": 32.530437,
+      "readyState": 3,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "control-mp3-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1769167,
+      "duration": 8.2285,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "control-wav-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1559583,
+      "duration": 1,
+      "readyState": 3,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-http",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1782917,
+      "duration": 18.912625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "control-mp3-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 131701,
+        "sha256": "2c17791c0916dedfe5fefaf8f44b6b132b3783c5dd76a555079a7a035e94c6b1"
+      },
+      "advanced": false,
+      "currentTime": 0,
+      "duration": null,
+      "readyState": 0,
+      "networkState": 3,
+      "mediaError": {
+        "code": 4,
+        "message": ""
+      },
+      "playError": {
+        "name": "NotSupportedError",
+        "message": "The operation is not supported."
+      },
+      "events": ["error"]
+    },
+    {
+      "engine": "webkit",
+      "id": "control-wav-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 16044,
+        "sha256": "d1840f20f4af40e113a18314f88227cd2ffce670c7b48a82f4f1ceff3279f8b8"
+      },
+      "advanced": false,
+      "currentTime": 0,
+      "duration": null,
+      "readyState": 0,
+      "networkState": 3,
+      "mediaError": {
+        "code": 4,
+        "message": ""
+      },
+      "playError": {
+        "name": "NotSupportedError",
+        "message": "The operation is not supported."
+      },
+      "events": ["error"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-blob-online",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31"
+      },
+      "advanced": false,
+      "currentTime": 0,
+      "duration": null,
+      "readyState": 0,
+      "networkState": 3,
+      "mediaError": {
+        "code": 4,
+        "message": ""
+      },
+      "playError": {
+        "name": "NotSupportedError",
+        "message": "The operation is not supported."
+      },
+      "events": ["error"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-blob-offline",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": {
+        "byteSize": 311705,
+        "sha256": "91781f5be9fd72199603eb5ee99617b9233be6a8a2bb5318b57309a3bafc3a31"
+      },
+      "advanced": false,
+      "currentTime": 0,
+      "duration": null,
+      "readyState": 0,
+      "networkState": 3,
+      "mediaError": {
+        "code": 4,
+        "message": ""
+      },
+      "playError": {
+        "name": "NotSupportedError",
+        "message": "The operation is not supported."
+      },
+      "events": ["error"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1656875,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-cors",
+      "documentOrigin": "http://127.0.0.1:58203",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1612917,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-production-origin",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1789792,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-cors-production-origin",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1521458,
+      "duration": 18.920625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-mp3quran-yasser-al-dosari",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1627917,
+      "duration": 11.4155,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-mp3quran-bandar-baleela",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1576875,
+      "duration": 19.983625,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-mp3quran-abdullah-al-juhani",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1560833,
+      "duration": 13.032,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-mp3quran-ali-jaber",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1512917,
+      "duration": 19.01715,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    },
+    {
+      "engine": "webkit",
+      "id": "reciter-hosted-mp3quran-al-hussary",
+      "documentOrigin": "https://wa-zaker.com",
+      "blobIdentity": null,
+      "advanced": true,
+      "currentTime": 0.1566458,
+      "duration": 32.5304375,
+      "readyState": 4,
+      "networkState": 2,
+      "mediaError": null,
+      "playError": null,
+      "events": ["loadedmetadata", "canplay", "playing"]
+    }
+  ],
+  "requests": [
+    {
+      "path": "/control.mp3",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/control.wav",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/reciter.mp3",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/control.mp3",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/control.wav",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/reciter.mp3",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/control.mp3",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/control.wav",
+      "range": "bytes=0-",
+      "status": 206
+    },
+    {
+      "path": "/reciter.mp3",
+      "range": "bytes=0-",
+      "status": 206
+    }
+  ]
+}

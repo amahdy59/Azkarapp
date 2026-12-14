@@ -203,3 +203,25 @@
     display: block;
   }
 }
+
+/* At enlarged text, let the heading use the full measure before the utility. */
+.prayer-actions-main {
+  container-name: prayer-actions;
+  container-type: inline-size;
+}
+@container prayer-actions (max-width:16rem) {
+  .prayer-actions-header {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .prayer-actions-header > div:first-child:not(:has(.sr-only)) {
+    flex-basis: 100%;
+  }
+  .prayer-actions-list label {
+    padding-inline: 0.25rem;
+    gap: 0.375rem;
+  }
+  .prayer-actions-list label > div {
+    overflow-wrap: anywhere;
+  }
+}

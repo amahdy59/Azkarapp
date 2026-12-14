@@ -1,3 +1,5 @@
+import { canSignIn, termsUrl, privacyUrl } from "../../accountAvailability";
+import { useDeadlineSeconds } from "../../hooks/useDeadlineSeconds";
 import { buttonVariants } from "../../components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { FIELD_LABEL_CLASS } from "../../components/FormField";
@@ -8,9 +10,6 @@ import { IconButton } from "../../components/LayoutShells";
 import { PreAppLayout } from "../../components/PreAppLayout";
 import type { AppLanguage } from "../../types";
 import { BrandLockup } from "../onboarding/OnboardingBrand";
-
-const termsUrl = (import.meta.env.VITE_TERMS_URL as string | undefined)?.trim() || "";
-const privacyUrl = (import.meta.env.VITE_PRIVACY_URL as string | undefined)?.trim() || "";
 
 function LegalConsent({ language, compact = false }: { language: AppLanguage; compact?: boolean }) {
   if (!termsUrl || !privacyUrl) {
@@ -71,8 +70,7 @@ export function LoginScreen({
   isAuthenticating?: boolean;
 }) {
   const ar = language === "ar";
-  const legalReady = Boolean(termsUrl) && Boolean(privacyUrl);
-  const accountAuthEnabled = legalReady && Object.values(providerFlags).some(Boolean);
+  const accountAuthEnabled = canSignIn(providerFlags);
   return (
     <PreAppLayout
       className="slide-in-from-right"
@@ -86,13 +84,13 @@ export function LoginScreen({
           <p className="mt-2 text-sm leading-[22px] text-muted-foreground">{t(language, "auth.syncSubtitle")}</p>
         </div>
         <div className="flex w-full flex-col gap-2">
-          {providerFlags.google && legalReady && (
+          {providerFlags.google && accountAuthEnabled && (
             <ProviderButton label={t(language, "auth.continueGoogle")} onClick={onGoogle} disabled={isAuthenticating} />
           )}
-          {providerFlags.email && legalReady && (
+          {providerFlags.email && accountAuthEnabled && (
             <ProviderButton label={t(language, "auth.continueEmail")} onClick={onEmail} disabled={isAuthenticating} />
           )}
-          {providerFlags.apple && legalReady && (
+          {providerFlags.apple && accountAuthEnabled && (
             <ProviderButton label={t(language, "auth.continueApple")} onClick={onApple} disabled={isAuthenticating} />
           )}
           {!accountAuthEnabled && (
@@ -206,6 +204,12 @@ export function EmailInputScreen({
   );
 }
 
+function otpDigits(value: string) {
+  return value
+    .replace(/[\u0660-\u0669\u06f0-\u06f9]/gu, (digit) => String(digit.charCodeAt(0) % 16))
+    .replace(/\D/g, "")
+    .slice(0, 6);
+}
 export function OTPScreen({
   language,
   maskedEmail,
@@ -223,16 +227,13 @@ export function OTPScreen({
   isVerifying: boolean;
   isResending: boolean;
   onVerify: (token: string) => void;
-  onResend: () => void;
+  onResend: () => Promise<boolean>;
   onBack: () => void;
   onDifferent: () => void;
 }) {
   const [token, setToken] = useState("");
-  const [countdown, setCountdown] = useState(60);
-  useEffect(() => {
-    const timer = window.setInterval(() => setCountdown((value) => Math.max(0, value - 1)), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const [deadline, setDeadline] = useState(() => Date.now() + 60000);
+  const countdown = useDeadlineSeconds(deadline);
   const ar = language === "ar";
   return (
     <PreAppLayout className="slide-in-from-right" dir={ar ? "rtl" : "ltr"}>
@@ -261,7 +262,9 @@ export function OTPScreen({
         <InputOTP
           maxLength={6}
           value={token}
-          onChange={(value) => setToken(value.replace(/\D/g, "").slice(0, 6))}
+          pasteTransformer={otpDigits}
+          dir="ltr"
+          onChange={(value) => setToken(otpDigits(value))}
           containerClassName="w-full justify-center"
           inputMode="numeric"
           autoComplete="one-time-code"
@@ -286,10 +289,9 @@ export function OTPScreen({
           <button
             type="button"
             className="min-h-11 font-bold text-primary"
-            disabled={isResending}
-            onClick={() => {
-              setCountdown(60);
-              onResend();
+            disabled={isResending || isVerifying}
+            onClick={async () => {
+              if (await onResend()) setDeadline(Date.now() + 60000);
             }}
           >
             {isResending ? t(language, "common.resending") : t(language, "common.resend")}
@@ -300,8 +302,8 @@ export function OTPScreen({
       <div className="flex flex-col gap-3 px-6 pb-6 min-[900px]:mt-8">
         <button
           type="button"
-          onClick={token.length === 6 && !isVerifying ? () => onVerify(token) : undefined}
-          disabled={token.length !== 6 || isVerifying}
+          onClick={token.length === 6 && !isVerifying && !isResending ? () => onVerify(token) : undefined}
+          disabled={token.length !== 6 || isVerifying || isResending}
           className={buttonVariants({ size: "lg", className: "min-h-[52px]" })}
         >
           {isVerifying ? t(language, "common.verifying") : t(language, "common.verify")}

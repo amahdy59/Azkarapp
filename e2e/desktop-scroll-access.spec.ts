@@ -26,9 +26,10 @@ async function expectNativeScrollbar(scroller: Locator) {
   const palette = await scroller.evaluate((el) => {
     const reference = document.createElement("span");
     el.append(reference);
-    reference.style.color = "var(--muted-foreground)";
+    const readingIndex = el.closest("[data-mushaf-index-theme]");
+    reference.style.color = readingIndex ? "var(--primary)" : "var(--muted-foreground)";
     const thumb = getComputedStyle(reference).color;
-    reference.style.color = "var(--muted)";
+    reference.style.color = readingIndex ? "var(--mushaf-paper)" : "var(--muted)";
     const track = getComputedStyle(reference).color;
     reference.remove();
     return { thumb, track, supportsColor: CSS.supports("scrollbar-color", "red blue") };

@@ -81,10 +81,12 @@ describe("theme token contracts (Phase 02 delta)", () => {
     }
   });
 
-  it("defines --mushaf-paper across all named themes", () => {
+  it("pairs Mushaf paper with an opaque app canvas in every named theme", () => {
     for (const selector of namedThemeSelectors) {
       const block = themeBlock(selector);
-      expect(block).toMatch(/--mushaf-paper:\s*#[0-9a-f]{6}/i);
+      expect(block).toMatch(/--theme-canvas:\s*#[0-9a-f]{6}/i);
+      expect(block).toContain("--mushaf-paper: var(--theme-canvas)");
+      expect(block).toContain("--background: var(--theme-canvas)");
     }
   });
 });

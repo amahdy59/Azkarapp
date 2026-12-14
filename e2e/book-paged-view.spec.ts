@@ -29,12 +29,22 @@ for (const language of ["en", "ar"]) {
             elements.flatMap((element) => (element.getAttribute("data-source-units") || "").split(",")),
           ),
       ).toContain(`p-${target}`);
+      const bookTitle = page.locator(".learn-reader-title h1");
+      expect(await bookTitle.evaluate((heading) => heading.scrollWidth <= heading.clientWidth + 1)).toBe(true);
       const initialPage = await paged.getAttribute("data-reading-page");
+      await expect(page.locator(".learn-resume-banner")).toHaveCount(0);
       const initialText = await paged.textContent();
       const initialIndex = Number(await page.getByRole("progressbar").getAttribute("aria-valuenow"));
       await expect(region.locator(".learn-page-boundary")).toHaveCount(
         await region.locator("[data-learning-unit]").count(),
       );
+      const segmentCount = await paged.locator("[data-source-units]").count();
+      if (segmentCount === 1) {
+        await expect(paged.locator(".learn-page-boundary")).toBeHidden();
+        await expect(page.locator(".learn-reader-position")).toBeVisible();
+      } else {
+        await expect(paged.locator(".learn-page-boundary").first()).toBeVisible();
+      }
       await expect(page.locator(".learn-edition-badge")).toHaveCount(0);
       if (ar)
         await page.evaluate(() => {
@@ -51,7 +61,7 @@ for (const language of ["en", "ar"]) {
       await page.getByRole("radio", { name: ar ? "تمرير متواصل" : "Continuous scrolling", exact: true }).check();
       await page.keyboard.press("Escape");
       await expect.poll(() => region.locator("[data-learning-unit]").count()).toBeGreaterThan(10);
-      await expect(region.locator(".learn-page-boundary").first()).toBeAttached();
+      await expect(region.locator(".learn-page-boundary").first()).toBeVisible();
       await page.reload();
       await expect.poll(() => region.locator("[data-learning-unit]").count()).toBeGreaterThan(10);
       await options.click();
@@ -64,6 +74,7 @@ for (const language of ["en", "ar"]) {
       await expect(paged).toHaveCount(1);
       await expect(paged).toHaveAttribute("data-reading-page", initialPage!);
       await expect.poll(() => paged.textContent()).toBe(initialText);
+      await expect(page.locator(".learn-resume-banner")).toBeVisible();
       if (book === "al-mukhtar") {
         const number = region
           .locator(".learn-panel > [data-item-number], .learn-prose > section > [data-item-number]:not([hidden])")

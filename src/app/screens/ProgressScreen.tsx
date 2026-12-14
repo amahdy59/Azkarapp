@@ -1,3 +1,5 @@
+import { OccasionHistory } from "../components/OccasionHistory";
+import type { OccasionState } from "../occasions";
 import { useScrollElevation } from "../hooks/useScrollElevation";
 import "./progress-screen.css";
 import "../components/responsive-filters.css";
@@ -50,6 +52,7 @@ const EMPTY_HISTORY: Record<string, number[]> = {};
 const EMPTY_GOALS: Record<string, number> = {};
 
 type ProgressScreenProps = {
+  occasions?: OccasionState;
   dailyCompletions: DailyCollectionCompletion[];
   progressDayStartHour: number;
   calendarType: "hijri" | "gregorian";
@@ -79,6 +82,7 @@ type ProgressScreenProps = {
 };
 
 export function ProgressScreen({
+  occasions,
   dailyCompletions,
   progressDayStartHour,
   calendarType: initialCalendarType,
@@ -373,6 +377,12 @@ export function ProgressScreen({
           className="mx-auto w-full max-w-7xl shrink-0 px-page pb-8 outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
           {...tabPanelProps(viewId, view)}
         >
+          <OccasionHistory
+            state={occasions}
+            startKey={selectedRange.startKey}
+            endKey={selectedRange.endKey}
+            language={language}
+          />
           <ProgressDashboard
             view={view}
             onChooseWeek={() => {

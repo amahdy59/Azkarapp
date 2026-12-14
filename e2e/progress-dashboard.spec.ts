@@ -111,7 +111,7 @@ for (const language of ["ar", "en"] as const) {
     await expect(page.getByTestId("progress-empty-period")).toHaveCount(0);
     const emptyPages = page.getByTestId("progress-metric-pages");
     await expect(emptyPages.locator(".progress-metric-count")).toHaveText("—");
-    await expect(emptyPages).toContainText(dashboardText(language, "noMetricRecords"));
+    await expect(emptyPages).toContainText(dashboardText(language, "empty_pages"));
     await chooseProgressOption(dateButton, "day");
     await expect(page.getByTestId("progress-metric-pages")).toContainText(ar ? "٤" : "4");
     await openDates();

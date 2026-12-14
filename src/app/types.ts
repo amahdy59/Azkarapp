@@ -309,6 +309,7 @@ export interface UserSettingsState {
   homeMaterial?: "inherit" | "system" | "glass" | "solid";
   /** Optional Home daily-wird photography; independent of transparency. */
   homeWirdImages: boolean;
+  categoryImages?: boolean;
   /** Device-only progress presentation on Home's daily zikr/wird cards. */
   wirdProgressStyle?: WirdProgressStyle;
   hapticFeedback: boolean;
@@ -346,7 +347,6 @@ export interface UserSettingsState {
 export interface UserProfileState {
   displayName: string;
   email: string;
-  phone: string;
   avatarUrl: string;
   isGuest: boolean;
   /** Supabase user ID that owns the locally cached private progress. Empty for guest data. */
@@ -472,6 +472,7 @@ export interface AppStateSnapshot {
   sessions: StoredSession[];
   dailyCompletions: DailyCollectionCompletion[];
   zikrHistory?: ZikrDayRecord[];
+  occasions?: import("./occasions").OccasionState;
   /** Per-prayer mosque/adhkar tracking, by day and stable prayer id. */
   prayerTracking: PrayerTrackingRecord[];
   /** Companion daily spiritual habits (Quran wird, mosque prayers) recorded per day. */
@@ -548,13 +549,15 @@ export interface AppStateSnapshot {
    * Persisted state for custom digital masbaha counter.
    */
   masbahaState?: {
+    completions?: Record<string, { dayKey: string; zikrId: string; repetitions: number; undone?: boolean }>;
     /** Device-only receipt for an already persisted native counter handoff. */
     nativeSessionId?: string;
     count: number;
     target: number;
     laps: number;
     selectedZikrId?: string;
+    roundId?: string;
     dayKey?: string;
-    items?: Record<string, { count: number; target: number; laps: number; dayKey?: string }>;
+    items?: Record<string, { count: number; target: number; laps: number; dayKey?: string; roundId?: string }>;
   };
 }

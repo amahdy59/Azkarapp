@@ -1,18 +1,16 @@
 import { useId, useMemo, useState } from "react";
-import * as RadioGroup from "@radix-ui/react-radio-group";
 import type { AuthenticZikrItem } from "../content/authenticAzkar";
 import type { AppLanguage } from "../types";
 import { formatNumerals } from "../formatting";
 import { t } from "../i18n";
-import { ResponsiveSheet, SheetHeader } from "./ResponsiveSheet";
-import { ChoiceRadioItem } from "./ChoiceRadioItem";
+import { Modal, SheetHeader } from "./ResponsiveSheet";
 import { FIELD_CONTROL_CLASS, FIELD_LABEL_CLASS } from "./FormField";
 import { normalizeDhikrSearch } from "./masbahaControls";
 import { Button } from "./ui/button";
-import { X } from "./icons";
+import { X, Check } from "./icons";
 import "./masbaha.css";
 
-/** Screen-owned persistence is invoked only by Continue, never by row selection. */
+/** Choosing a row immediately restores its screen-owned counter state. */
 export function MasbahaDhikrSheet({
   items,
   current,
@@ -32,7 +30,7 @@ export function MasbahaDhikrSheet({
 }) {
   const searchId = useId();
   const [query, setQuery] = useState("");
-  const [candidate, setCandidate] = useState(current.id);
+  const searchable = items.length > 13;
   const filtered = useMemo(() => {
     const terms = normalizeDhikrSearch(query).split(/\s+/u).filter(Boolean);
     return items.filter((item) => {
@@ -42,9 +40,8 @@ export function MasbahaDhikrSheet({
       return terms.every((term) => searchable.includes(term));
     });
   }, [items, query]);
-  const selected = filtered.find((item) => item.id === candidate);
   return (
-    <ResponsiveSheet
+    <Modal
       protectedSurface
       open
       onClose={onClose}
@@ -52,10 +49,8 @@ export function MasbahaDhikrSheet({
       language={language}
       direction={direction}
       showCloseButton={false}
-      focusOnOpen
       testId="masbaha-dhikr-sheet"
-      drawerClassName="masbaha-sheet"
-      dialogClassName="masbaha-sheet"
+      className="masbaha-sheet"
     >
       <SheetHeader
         title={t(language, "counter.chooseDhikr")}
@@ -63,52 +58,71 @@ export function MasbahaDhikrSheet({
         language={language}
         direction={direction}
       />
-      <div className="masbaha-search">
-        <label htmlFor={searchId} className={FIELD_LABEL_CLASS}>
-          {t(language, "counter.searchLabel")}
-        </label>
-        <div className="relative">
-          <input
-            id={searchId}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            className={`${FIELD_CONTROL_CLASS} pe-12`}
-            placeholder={t(language, "counter.searchDhikrPlaceholder")}
-            autoComplete="off"
-          />
-          {query && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute end-0 top-0"
-              aria-label={t(language, "common.clear")}
-              onClick={() => setQuery("")}
-            >
-              <X aria-hidden="true" />
-            </Button>
-          )}
+      {searchable && (
+        <div className="masbaha-search">
+          <label htmlFor={searchId} className={FIELD_LABEL_CLASS}>
+            {t(language, "counter.searchLabel")}
+          </label>
+          <div className="relative">
+            <input
+              id={searchId}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className={`${FIELD_CONTROL_CLASS} pe-12`}
+              placeholder={t(language, "counter.searchDhikrPlaceholder")}
+              autoComplete="off"
+            />
+            {query && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="absolute end-0 top-0"
+                aria-label={t(language, "common.clear")}
+                onClick={() => setQuery("")}
+              >
+                <X aria-hidden="true" />
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
       <div className="masbaha-sheet-body">
         {filtered.length ? (
-          <RadioGroup.Root
-            value={candidate}
-            onValueChange={setCandidate}
-            dir={direction}
-            aria-label={t(language, "counter.chooseDhikr")}
-            className="masbaha-dhikr-choices"
-          >
+          <div role="group" aria-label={t(language, "counter.chooseDhikr")} className="masbaha-dhikr-choices">
             {filtered.map((item) => {
               const saved = savedItems[item.id];
               const label = language === "ar" ? item.textAr : item.textEn;
               return (
-                <ChoiceRadioItem
+                <button
+                  type="button"
                   key={item.id}
-                  value={item.id}
+                  aria-current={item.id === current.id ? "true" : undefined}
+                  onClick={() => onContinue(item)}
+                  onKeyDown={(event) => {
+                    const buttons = Array.from(
+                      event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>("button"),
+                    );
+                    const index = buttons.indexOf(event.currentTarget);
+                    const next =
+                      event.key === "ArrowDown"
+                        ? Math.min(index + 1, buttons.length - 1)
+                        : event.key === "ArrowUp"
+                          ? Math.max(index - 1, 0)
+                          : event.key === "Home"
+                            ? 0
+                            : event.key === "End"
+                              ? buttons.length - 1
+                              : null;
+                    if (next !== null) {
+                      event.preventDefault();
+                      buttons[next]?.focus();
+                    }
+                  }}
                   className="masbaha-dhikr-choice"
                   data-testid={`zikr-option-${item.id}`}
                 >
+                  {item.id === current.id && <Check aria-hidden="true" size={18} className="text-primary shrink-0" />}
                   <span className="min-w-0 w-full text-start">
                     <span className="block leading-relaxed" lang={language} dir="auto">
                       {label}
@@ -125,10 +139,10 @@ export function MasbahaDhikrSheet({
                       )}
                     </span>
                   </span>
-                </ChoiceRadioItem>
+                </button>
               );
             })}
-          </RadioGroup.Root>
+          </div>
         ) : (
           <div className="py-8 text-center space-y-3">
             <p role="status">{t(language, "counter.noDhikrResults")}</p>
@@ -138,17 +152,6 @@ export function MasbahaDhikrSheet({
           </div>
         )}
       </div>
-      <div className="masbaha-sheet-footer">
-        <Button
-          className="w-full"
-          disabled={!selected}
-          onClick={() => {
-            if (selected) onContinue(selected);
-          }}
-        >
-          {t(language, "common.continue")}
-        </Button>
-      </div>
-    </ResponsiveSheet>
+    </Modal>
   );
 }

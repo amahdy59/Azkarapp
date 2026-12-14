@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import ts from "typescript";
 import { transformWithEsbuild } from "vite";
 import { compactAudioLiterals, compactAzkarRows } from "./compact-audio-literals.ts";
+import { javascriptLiteral } from "./javascript-literal.ts";
 import { BAQARAH_SURAH } from "../src/app/content/baqarahSurah";
 
 function evaluate(code, require = () => ({ BAQARAH_SURAH })) {
@@ -60,6 +61,14 @@ test.each(["fastingRamadan", "comprehensiveDuas", "inPrayerSupplications"])(
   },
 );
 
+test("leaves overflowing numeric source literals unchanged instead of serializing them as null", () => {
+  const rows = Array(40).fill("{longRepeatedPropertyName:1e400,anotherRepeatedPropertyName:33}").join(",");
+  const source = `export const TEST_AZKAR=[${rows}];`;
+  expect(compactAzkarRows(source, "/repo/src/app/content/azkarCore.ts")).toBe(source);
+  const metadata = `export const SURAHS=[${rows}];`;
+  expect(compactAudioLiterals().transform(metadata, "/repo/src/app/content/surahInfo.ts")).toBeUndefined();
+});
+
 test("Masbaha row packing preserves every reviewed byte, key order, target and category result", () => {
   const source = readFileSync("src/app/content/authenticAzkar.ts", "utf8");
   const packed = compactAudioLiterals().transform(source, "/repo/src/app/content/authenticAzkar.ts");
@@ -93,7 +102,7 @@ test("only build-owned audio value literals are interned, preserving syntax and 
   expect(plugin.apply).toBe("build");
   expect(plugin.transform("export const x = 1", "/src/app/content/reviewed.ts")).toBeUndefined();
   const value = 'Quoted "Arabic: ذِكْر"\n'.repeat(10);
-  const code = `const __azkarAudioText = 0; export const data = { first: ${JSON.stringify(value)}, second: ${JSON.stringify(value)}, unique: 'unchanged' };`;
+  const code = `const __azkarAudioText = 0; export const data = { first: ${javascriptLiteral(value)}, second: ${javascriptLiteral(value)}, unique: 'unchanged' };`;
   const transformed = plugin.transform(code, "C:\\repo\\src\\app\\audio\\audioAssetsCore.ts");
   expect(evaluate(transformed.code)).toEqual(evaluate(code));
 });
@@ -101,7 +110,7 @@ test("only build-owned audio value literals are interned, preserving syntax and 
 test.each(["A repeated recording label for listeners", "Recording edition"])(
   "repeated labels are shared without changing %s",
   (value) => {
-    const code = `export const data = { first: ${JSON.stringify(value)}, second: ${JSON.stringify(value)}, short: 'unchanged' };`;
+    const code = `export const data = { first: ${javascriptLiteral(value)}, second: ${javascriptLiteral(value)}, short: 'unchanged' };`;
     const transformed = compactAudioLiterals().transform(code, "/repo/src/app/audio/audioAssetsCore.ts");
     expect(transformed.code.split(value)).toHaveLength(2);
     expect(evaluate(transformed.code)).toEqual(evaluate(code));
@@ -132,7 +141,7 @@ test("frequent short metadata is shared but low-frequency tiny strings stay lite
     mimeType: "audio/mpeg",
     kind: "single",
   }));
-  const original = `export const assets = ${JSON.stringify(values)};`;
+  const original = `export const assets = ${javascriptLiteral(values)};`;
   const result = compactAudioLiterals().transform(original, "/repo/src/app/audio/audioAssetsCore.ts");
   expect(evaluate(result.code)).toEqual(evaluate(original));
   expect(result.code.match(/"approved"/g)).toHaveLength(1);
@@ -178,3 +187,22 @@ test("metadata packing refuses getters, reordered keys and executable initialize
   for (const rows of ["[{a:1,b:2},{b:3,a:4}]", "[{get a(){return 1}}]", "[{a:doSomething()}]"])
     expect(plugin.transform(`export const SURAHS=${rows}`, id)).toBeUndefined();
 });
+
+test.each(["fridayKahf", "baqarahSurah"])(
+  "build packing preserves every %s text byte, page bound and property order",
+  async (name) => {
+    const original = readFileSync(`src/app/content/${name}.ts`, "utf8");
+    const result = compactAudioLiterals().transform(original, `/repo/src/app/content/${name}.ts`);
+    const dependency = (id) =>
+      id === "./contentReview" ? { applyContentReview: (rows) => rows } : { BAQARAH_METADATA: {} };
+    const before = evaluate(original, dependency),
+      after = evaluate(result.code, dependency);
+    expect(after).toEqual(before);
+    expect(JSON.stringify(after)).toBe(JSON.stringify(before));
+    const [plain, compact] = await Promise.all([
+      transformWithEsbuild(original, `${name}.ts`, { minify: true }),
+      transformWithEsbuild(result.code, `${name}.ts`, { minify: true }),
+    ]);
+    expect(Buffer.byteLength(compact.code)).toBeLessThan(Buffer.byteLength(plain.code) - 1000);
+  },
+);

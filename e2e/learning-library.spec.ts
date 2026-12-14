@@ -29,7 +29,11 @@ test("@cross-browser a book update retains a verified older offline copy and sav
     );
   }, previous);
   await page.route(`**/__learning-assets__/${resource.pack.path}`, (route) => route.abort());
-  await page.goto("/#/learn/al-mukhtar/p-14");
+  await page.reload();
+  const book = page.getByRole("article").filter({ hasText: "An earlier edition is saved on this device" });
+  await expect(book).toBeVisible();
+  await book.getByRole("button", { name: "Continue reading", exact: true }).click();
+  await expect(page).toHaveURL(/#\/learn\/al-mukhtar\/p-14$/);
   await expect(page.getByTestId("learning-content")).toBeVisible();
   await expect(
     page.getByText(
@@ -250,7 +254,8 @@ test("@cross-browser English offline reopening and removal preserve the saved Ar
     const english = books.getByRole("region", { name: "The Umrah Guide", exact: true });
     await arabic.getByRole("button", { name: "Save offline", exact: true }).click();
     await expect(arabic.getByText("Available offline", { exact: true })).toBeVisible();
-    await english.getByRole("button", { name: "Save offline", exact: true }).click();
+    // Shared assets from the Arabic edition can make English partly saved.
+    await english.getByRole("button", { name: /^(Save offline|Resume saving)$/ }).click();
     await expect(english.getByText("Available offline", { exact: true })).toBeVisible();
     await page.goto(`${origin.url}/#/learn/dalil-al-mutamir/p-8?lang=en`);
     await expect(page.getByTestId("learning-content")).toBeVisible();

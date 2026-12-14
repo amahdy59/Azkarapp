@@ -1,0 +1,16 @@
+dist/assets/App-Dg8Zc31f.js                      145.67 kB │ gzip:  49.24 kB
+dist/assets/CPPycGWN.js                          156.75 kB │ gzip:  46.56 kB
+dist/assets/baqarah-B0o8NIhr.js                  177.95 kB │ gzip:  58.19 kB
+dist/assets/audio-Bv0DYs8A.js                    227.69 kB │ gzip:  79.08 kB
+dist/assets/B7KgsE5q.js                          304.80 kB │ gzip: 102.03 kB
+dist/assets/index-Czyw1Tn7.js                    399.06 kB │ gzip: 129.66 kB
+✓ built in 1m 56s
+
+PWA v1.3.0
+mode      generateSW
+precache  371 entries (7782.82 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-998283a6.js
+Home startup JavaScript, CSS and HTML: 569284 gzip bytes.
+Bundle budget passed.

@@ -7,6 +7,7 @@ describe("situational shortcuts", () => {
     const onOpen = vi.fn();
     render(<SituationalShortcuts language="en" onOpen={onOpen} />);
     const travel = screen.getByRole("link", { name: "Travel" });
+    expect(travel).toHaveAccessibleDescription("Setting out and travelling");
     expect(travel).toHaveAttribute("href", "#/azkar/travel/1");
     fireEvent.click(travel);
     expect(onOpen).toHaveBeenCalledWith("travel");

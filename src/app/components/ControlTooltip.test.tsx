@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { MushafChromeButton } from "./MushafReadingChrome";
 
 describe("ControlTooltip", () => {
-  it.each(["mushaf-study-header", "mushaf-control-band--top"])(
+  it.each(["mushaf-study-header", "mushaf-control-band--top", "mushaf-desktop-header"])(
     "places help below the complete %s while preserving keyboard focus",
     async (headerClass) => {
       // jsdom has no layout viewport; give collision handling a real usable area.
@@ -97,6 +97,8 @@ describe("ControlTooltip", () => {
     expect(ref.current).not.toHaveAttribute("title");
     expect(ref.current).toHaveAccessibleDescription("Dock tools");
     expect(tip).toHaveAttribute("data-dropdown-surface");
+    expect(screen.getByTestId("control-tooltip-arrow")).toHaveAttribute("aria-hidden", "true");
+    expect(tip.querySelector(".control-tooltip-label")).toHaveTextContent("Dock tools");
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
     expect(ref.current).toHaveFocus();
@@ -149,4 +151,27 @@ describe("ControlTooltip", () => {
     fireEvent.pointerDown(screen.getByRole("button", { name: "Settings" }));
     expect(down).toHaveBeenCalledOnce();
   });
+});
+
+it("dismisses pointer help after leaving a mouse-focused trigger", async () => {
+  const user = userEvent.setup();
+  render(<MushafChromeButton tooltip="Reading options">Options</MushafChromeButton>);
+  const button = screen.getByRole("button");
+  await user.click(button);
+  await user.unhover(button);
+  await user.hover(button);
+  await screen.findByRole("tooltip");
+  await user.unhover(button);
+  await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
+});
+
+it("keeps enlarged help open while scrolling its content and dismisses when the page moves", async () => {
+  const user = userEvent.setup();
+  render(<MushafChromeButton tooltip="Reading options">Options</MushafChromeButton>);
+  await user.tab();
+  const tooltip = await screen.findByRole("tooltip");
+  fireEvent.scroll(tooltip);
+  expect(tooltip).toBeInTheDocument();
+  fireEvent.scroll(document);
+  await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
 });

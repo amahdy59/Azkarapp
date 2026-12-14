@@ -1,13 +1,15 @@
 {
-  "release": "2026-12-13-nawawi",
+  "release": "2026-12-14-phase8-rc6",
   "ar": [
-    "اقرأ الأربعين النووية من شاشة التعلّم مع النص العربي والترجمة الإنجليزية.",
-    "استمع إلى تسجيلات الأحاديث واختر سرعة التشغيل المناسبة لك.",
-    "احفظ الأحاديث وتابع قراءتك مع المفردات والشرح والفوائد وروابط المصادر."
+    "استمع بمشغّل محسّن يحافظ على التركيز عند فتح قائمة المقاطع، مع عناوين واضحة وأدوات مصحف ملائمة للهاتف واللوحي.",
+    "خصّص صور البطاقات من إعداد موحّد، وتصفّح البطاقات بعناوين أوضح وصور محدّثة.",
+    "واصل جولات المسبحة والمناسبات المتكررة، واحتفظ بعدّك غير المكتمل عند التراجع عن الإكمال.",
+    "استعد تقدّمك ومواضع القراءة والتنزيلات بخيارات أوضح، مع معالجة أفضل للحقول غير الصالحة في النسخ الاحتياطية."
   ],
   "en": [
-    "Read Al-Nawawi’s Forty Hadith from Learn with Arabic text and English translation.",
-    "Listen to the hadith recordings and choose your playback speed.",
-    "Bookmark hadiths and continue reading with vocabulary, explanations, benefits and source links."
+    "Listen with improved playback controls that preserve focus when reopening the track queue, clearer titles and Mushaf tools sized for phones and tablets.",
+    "Customize card images from one setting and browse cards with clearer titles and updated photos.",
+    "Resume daily Masbaha rounds and recurring occasions while retaining unfinished counts when undoing completion.",
+    "Restore progress, reading positions and downloads through clearer recovery options with improved handling of invalid backup fields."
   ]
 }

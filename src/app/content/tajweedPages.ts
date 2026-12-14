@@ -1,12 +1,13 @@
 declare const __TAJWEED_PAGE_BASE__: string;
 import type { MushafPageTheme } from "../types";
-import type { MushafVerseData, MushafWordTuple } from "./qcfMushaf";
+import { loadQcfFont, loadMushafPage, type MushafVerseData } from "./qcfMushaf";
 import {
   readTajweedResource,
   saveTajweedResources,
   removeTajweedPages,
   tajweedStorageRevision,
 } from "./tajweedPageStore";
+import { matchesPrintedFont } from "./matchesPrintedFont";
 import { tajweedPalette, tajweedInkFilter } from "./tajweedPagePresentation";
 import { verifyTajweedManifest, type SignedTajweedManifest } from "./tajweedPageManifest";
 type Identity = { sha256: string; bytes: number };
@@ -187,6 +188,9 @@ const base = () =>
     : "https://azkarapp-api.amahdy59.workers.dev/v1/mushaf-tajweed";
 const faces = new Map<string, { page: number; style: HTMLStyleElement; url: string }>();
 const leases = new Map<number, number>();
+// Remember only verified incompatibility for this signed page and the current
+// in-memory printed copy. A fresh descriptor or default page can recover.
+let mismatches = new WeakMap<MushafVerseData[], string>();
 let mutation = 0;
 let withdrawn = false;
 export function retainTajweedPages(pages: number[]) {
@@ -212,6 +216,7 @@ function trim() {
 }
 export async function clearTajweedPages() {
   mutation++;
+  mismatches = new WeakMap();
   await removeTajweedPages();
 }
 async function currentManifest(timeout: AbortSignal, signal = timeout) {
@@ -265,7 +270,29 @@ export async function maintainSavedTajweedPages(signal: AbortSignal) {
     throw error;
   }
 }
-export async function resolveTajweedPage(page: number, theme: MushafPageTheme, signal: AbortSignal) {
+/** Never substitute a different line, marker, spelling or glyph sequence for the printed page. */
+export function matchesPrintedPage(source: TajweedPage, printed: readonly MushafVerseData[]) {
+  let index = 0;
+  for (const verse of printed) {
+    for (const [position, line, end, text, code] of verse.w) {
+      const word = source.words[index++];
+      if (
+        !word ||
+        word.verse !== verse.k ||
+        word.position !== position ||
+        word.line !== line ||
+        Number(word.end) !== end ||
+        word.text !== text ||
+        word.code !== code
+      )
+        return false;
+    }
+  }
+  return index === source.words.length && index > 0;
+}
+export class TajweedEditionMismatch extends Error {}
+
+export async function resolveTajweedPages(pages: readonly number[], theme: MushafPageTheme, signal: AbortSignal) {
   const own = mutation;
   let revision: number | undefined;
   try {
@@ -275,6 +302,20 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
   }
   const timeout = AbortSignal.any([signal, AbortSignal.timeout(20000)]);
   const manifest = await currentManifest(timeout, signal);
+  signal.throwIfAborted();
+  // Both leaves must use the same signed descriptor, including during a catalogue update.
+  return Promise.all(pages.map((page) => resolvePage(page, theme, signal, timeout, manifest, revision, own)));
+}
+
+async function resolvePage(
+  page: number,
+  theme: MushafPageTheme,
+  signal: AbortSignal,
+  timeout: AbortSignal,
+  manifest: TajweedPageManifest,
+  revision: number | undefined,
+  own: number,
+) {
   const expected = manifest.pages[page - 1];
   if (!expected || expected.page !== page) throw new Error("Invalid Tajweed page number");
   const pageKey = `page:${page}:${expected.sha256}`;
@@ -292,13 +333,24 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
       );
     }
   }
+  const printed = await loadMushafPage(page);
+  signal.throwIfAborted();
+  if (mismatches.get(printed) === expected.sha256) throw new TajweedEditionMismatch();
+  const rejectMismatch = (): never => {
+    if (own === mutation) mismatches.set(printed, expected.sha256);
+    throw new TajweedEditionMismatch();
+  };
   const pageBytes = await resource(pageKey, expected, `${base()}/${page}?generation=${manifest.generation}`);
   const data = parseTajweedPage(JSON.parse(new TextDecoder().decode(pageBytes)), page);
+  signal.throwIfAborted();
+  if (!matchesPrintedPage(data, printed)) rejectMismatch();
+  if (!(await loadQcfFont(page))) throw new TajweedEditionMismatch();
+  signal.throwIfAborted();
   const palette = tajweedPalette(theme),
     identity = data.font;
   const fontKey = `font:${identity.sha256}`;
   const bytes = await resource(fontKey, identity, identity.url);
-  const family = `qcf-v4-${page}-${palette}-${identity.sha256.slice(0, 12)}`;
+  const family = `qcf-v4-${page}-${palette}-${expected.sha256}`;
   if (!faces.has(family)) {
     const url = URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer], { type: "font/woff2" }));
     const style = document.createElement("style");
@@ -322,6 +374,7 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
       const [font] = loaded;
       signal.throwIfAborted();
       if (!font || own !== mutation) throw new Error("Tajweed font unavailable");
+      if (!matchesPrintedFont(page, data.words, family)) rejectMismatch();
       const duplicate = faces.get(family);
       if (duplicate) {
         duplicate.style.remove();
@@ -355,15 +408,9 @@ export async function resolveTajweedPage(page: number, theme: MushafPageTheme, s
   }
   signal.throwIfAborted();
   if (own !== mutation || withdrawn) throw new Error("Tajweed request superseded");
-  const verses = new Map<string, MushafWordTuple[]>();
-  for (const word of data.words) {
-    if (!verses.has(word.verse)) verses.set(word.verse, []);
-    verses.get(word.verse)!.push([word.position, word.line, word.end ? 1 : 0, word.text, word.code]);
-  }
-  const result: MushafVerseData[] = [...verses].map(([k, w]) => ({ k, w }));
   return {
     page,
-    data: result,
+    data: printed,
     qcf: true as const,
     family,
     palette: `--${family}`,

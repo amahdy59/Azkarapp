@@ -138,6 +138,10 @@ for (const language of ["ar", "en"]) {
     // Changing the Reader's presentation tier remounts its existing compact
     // dock; playback remains owned by the same controller and recovery is explicit.
     await page.setViewportSize({ width: 390, height: 844 });
+    await expect(player).toHaveAttribute("data-variant", "expanded");
+    await player
+      .getByRole("button", { name: language === "ar" ? "تصغير المشغل" : "Minimize player", exact: true })
+      .click();
     await expect(player.getByTestId("reader-audio-expand")).toBeFocused();
     await player.getByTestId("reader-audio-expand").click();
     expect(

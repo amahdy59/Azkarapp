@@ -113,6 +113,8 @@ export const FEATURE_SPECS = {
     "manual-checklist.spec.ts",
   ],
   controls: [
+    "category-photo-replacements.spec.ts",
+    "ux-completion-*.spec.ts",
     "android-safe-areas.spec.ts",
     "modal-safe-sizing.spec.ts",
     "qibla-automatic-mobile.spec.ts",
@@ -146,6 +148,7 @@ export const FEATURE_SPECS = {
     "first-use-calm-controls.spec.ts",
     "accessibility*.spec.ts",
     "app-materials.spec.ts",
+    "design-system-materials.spec.ts",
     "app-motion-audit*.spec.ts",
     "card-frost-reference.spec.ts",
     "chrome-material-parity.spec.ts",

@@ -38,12 +38,20 @@ export function ListeningQueueContent({
   );
   useLayoutEffect(() => {
     if (!active || query.trim() || !current.current || !list.current) return;
-    const item = current.current.getBoundingClientRect();
-    const viewport = list.current.getBoundingClientRect();
-    // Scroll only this list: opening a hidden tab must not move the player or
-    // reading canvas, and clearing a search must not move keyboard focus.
-    if (item.top < viewport.top || item.height > viewport.height) list.current.scrollTop += item.top - viewport.top;
-    else if (item.bottom > viewport.bottom) list.current.scrollTop += item.bottom - viewport.bottom;
+    const button = current.current;
+    const queue = list.current;
+    const reveal = () => {
+      const item = button.getBoundingClientRect();
+      const viewport = queue.getBoundingClientRect();
+      // Scroll only this list: opening a hidden tab must not move the player or
+      // reading canvas, and clearing a search must not move keyboard focus.
+      if (item.top < viewport.top || item.height > viewport.height) queue.scrollTop += item.top - viewport.top;
+      else if (item.bottom > viewport.bottom) queue.scrollTop += item.bottom - viewport.bottom;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(queue);
+    return () => observer.disconnect();
   }, [active, query, selected]);
   return (
     <>

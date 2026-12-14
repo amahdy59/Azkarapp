@@ -70,6 +70,7 @@ export function retryableScreen<Loaded extends ComponentType<any>>(loader: () =>
 
     if (failed) {
       const retried = attempt > 0;
+      const failedLibrary = /^#\/azkar(?:[/?]|$)/.test(window.location.hash);
       const refreshApp = () => {
         setRefreshing(true);
         window.dispatchEvent(new Event("azkar-apply-update"));
@@ -84,9 +85,9 @@ export function retryableScreen<Loaded extends ComponentType<any>>(loader: () =>
             actionLabel={t(language, refreshing ? "pwa.updating" : retried ? "common.refreshApp" : "common.tryAgain")}
             onAction={retried ? refreshApp : () => setAttempt((value) => value + 1)}
             isBusy={refreshing}
-            secondaryActionLabel={t(language, "common.goToLibrary")}
+            secondaryActionLabel={t(language, failedLibrary ? "common.home" : "common.goToLibrary")}
             onSecondaryAction={() => {
-              window.location.hash = "#/library";
+              window.location.hash = failedLibrary ? "#/home" : "#/azkar";
             }}
           />
         </div>

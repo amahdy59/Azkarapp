@@ -56,7 +56,14 @@ for (const scenario of [
         await page.locator("html").evaluate((element) => {
           element.style.fontSize = "32px";
         });
-      await page.getByTestId("quran-recording-disclosure").locator("summary").click();
+      const disclosure = page.getByTestId("quran-recording-disclosure");
+      const showRecordings = async () => {
+        const summary = disclosure.locator("summary");
+        await expect(summary).toBeVisible();
+        if (!(await disclosure.evaluate((node: HTMLDetailsElement) => node.open))) await summary.press("Enter");
+        await expect(disclosure).toHaveJSProperty("open", true);
+      };
+      await showRecordings();
       const panel = page.getByTestId("quran-recording-downloads");
       const reciter = panel.getByRole("combobox", { name: new RegExp(`^${t(language, "audioPlayer.voice")}`) });
       await panel.scrollIntoViewIfNeeded();
@@ -114,7 +121,7 @@ for (const scenario of [
       // Reload without network for optional catalogue/timings/audio. Existing app chunks stay available.
       await page.route(/\/__timing-assets__\//, (route) => route.abort());
       await page.reload();
-      await page.getByTestId("quran-recording-disclosure").locator("summary").click();
+      await showRecordings();
       // Pointer acquisition above; keyboard search/selection after reload also verifies recovery.
       await expect(reciter).toBeEnabled();
       await reciter.press("Enter");

@@ -1,3 +1,4 @@
+import { SelectField } from "./SelectField";
 import { useState, type ReactNode } from "react";
 import { ChevronDown, Download } from "./icons";
 import { LearningLanguageChoices } from "./LearningLanguageChoices";
@@ -88,23 +89,19 @@ export function LearningReaderOptionsContent({
         <div {...tabPanelProps(`${idPrefix}-opts`, "display")} className="learn-reader-options-body">
           <p className="learn-reader-settings-help">{learningT(language, "readerFollowAppHelp")}</p>
           <BookSetting title={learningT(language, "readerTextSize")}>
-            <div className="learn-select-wrap">
-              <select
-                className="learn-reader-size-select"
-                aria-label={learningT(language, "readerTextSize")}
-                value={prefs.readerTextStep}
-                onChange={(event) => onUpdatePrefs({ readerTextStep: Number(event.target.value) })}
-              >
-                <option value={0}>{learningT(language, "readerSizeFollowApp")}</option>
-                {[1, 2, 3, 4, 5, 6].map((step) => (
-                  <option key={step} value={step}>
-                    {formatNumerals(90 + step * 10, language)}
-                    {language === "ar" ? "\u066A" : "%"}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="learn-select-chevron" aria-hidden="true" />
-            </div>
+            <SelectField
+              hideLabel
+              label={learningT(language, "readerTextSize")}
+              direction={direction}
+              value={String(prefs.readerTextStep)}
+              onChange={(value) => onUpdatePrefs({ readerTextStep: Number(value) })}
+              options={Array.from({ length: 7 }, (_, step) => ({
+                value: String(step),
+                label: step
+                  ? formatNumerals(90 + step * 10, language) + (language === "ar" ? "\u066A" : "%")
+                  : learningT(language, "readerSizeFollowApp"),
+              }))}
+            />
             {prefs.readerTextStep === 0 && (
               <details className="learn-app-text-setting">
                 <summary className="learn-options-summary">

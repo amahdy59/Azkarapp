@@ -42,14 +42,14 @@ for (const language of ["ar", "en"] as const) {
             };
           }),
         );
-        expect(styles.length).toBe(masbaha ? 3 : 4);
+        expect(styles.length).toBe(4);
         for (const style of styles) {
           expect(style.radius).toBe(styles[0]!.radius);
           expect(style.border).toBe(styles[0]!.border);
           expect(style.background).toBe(styles[0]!.background);
           expect(style.shadow).toBe(styles[0]!.shadow);
           expect(style.height).toBeGreaterThanOrEqual(44);
-          expect(style.icon).toBe(20);
+          expect(style.icon).toBe(masbaha ? 54 : 20);
         }
         for (const textScale of [1, 2]) {
           await page.evaluate((scale) => {
@@ -74,7 +74,7 @@ for (const language of ["ar", "en"] as const) {
           );
           expect(new Set(geometry.map((item) => Math.round(item.top))).size).toBe(
             // Labelled controls wrap on enlarged phones; help lives in More.
-            textScale === 2 && width < 600 ? (masbaha ? 3 : 2) : 1,
+            textScale === 2 && width < 600 ? 2 : 1,
           );
           for (const item of geometry) {
             expect(item.left).toBeGreaterThanOrEqual(0);

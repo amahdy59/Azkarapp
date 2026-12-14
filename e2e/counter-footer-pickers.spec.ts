@@ -36,7 +36,7 @@ for (const language of ["ar", "en"] as const) {
       if (route === "/counter") {
         await expect(counter).toBeVisible();
         const actions = page.getByTestId("masbaha-support-actions").getByRole("button");
-        await expect(actions).toHaveCount(3);
+        await expect(actions).toHaveCount(4);
         for (const action of await actions.all()) {
           await expect(action).toHaveAccessibleName(/\S/);
           await expect(action).toBeInViewport({ ratio: 1 });

@@ -17,3 +17,8 @@ export function parseMasbahaTarget(value: string): number | null {
   const target = Number(digits);
   return Number.isInteger(target) && target >= 1 && target <= 100000 ? target : null;
 }
+
+/** Keep beads legible while retaining an exact numeric tally. */
+export function getMasbahaBeadCount(total: number) {
+  return total <= 33 ? Math.max(1, Math.floor(total)) : total <= 100 ? 25 : 20;
+}

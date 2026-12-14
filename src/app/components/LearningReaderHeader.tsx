@@ -11,7 +11,6 @@ export function LearningReaderHeader({
   title,
   ready,
   bookmarked,
-  chromeCollapsed,
   onBack,
   onBookmark,
   onOptions,
@@ -21,14 +20,13 @@ export function LearningReaderHeader({
   title: string;
   ready: boolean;
   bookmarked: boolean;
-  chromeCollapsed?: boolean;
   onBack: () => void;
   onBookmark: () => void;
   onOptions: (opener: HTMLButtonElement) => void;
 }) {
   return (
     <ReadingHeaderSurface className="learn-reader-chrome-surface">
-      <header className="learn-reader-header" data-chrome-collapsed={chromeCollapsed || undefined}>
+      <header className="learn-reader-header">
         <Button variant="ghost" size="icon" onClick={onBack} aria-label={learningT(language, "back")}>
           <ArrowPrevious aria-hidden="true" />
         </Button>

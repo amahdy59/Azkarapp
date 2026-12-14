@@ -260,7 +260,8 @@
   align-items: center;
   min-block-size: 1.5rem;
   padding: 0.125rem 0.5625rem;
-  border-radius: 999px;
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
   border: 1px solid var(--border);
   background: var(--muted);
   color: var(--foreground);
@@ -466,19 +467,6 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   min-inline-size: 44px;
   border-radius: 14px;
 }
-.learn-reader-header[data-chrome-collapsed] {
-  display: none;
-}
-.learn-reader-footer[data-chrome-collapsed] {
-  display: none;
-}
-.learn-chrome-restore-bar {
-  display: flex;
-  justify-content: center;
-  padding: 0.25rem max(16px, var(--app-safe-area-right)) 0.25rem max(16px, var(--app-safe-area-left));
-  background: var(--reading-canvas);
-  border-block-end: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-}
 .learn-skip-links {
   position: relative;
   z-index: 40;
@@ -521,18 +509,6 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .learn-book-card {
   line-height: 1.6;
   font-weight: 700;
   overflow-wrap: anywhere;
-}
-@media (max-width: 40rem) {
-  .learning-reader .learn-reader-header .learn-reader-title h1 {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-@container learning-reader (max-width: 18rem) {
-  .learning-reader .learn-reader-header .learn-reader-title h1 {
-    white-space: normal;
-  }
 }
 .learn-toolbar-action {
   min-inline-size: 0;
@@ -654,6 +630,9 @@ button.learn-reader-position,
   line-height: 1.5;
   overflow-wrap: anywhere;
   cursor: pointer;
+}
+.learn-source-page-compact {
+  display: none;
 }
 button.learn-reader-position:hover {
   background: var(--muted);
@@ -2102,9 +2081,6 @@ mark[data-active-match="true"] {
 .learning-reader .learn-reader-chrome-surface {
   padding: 8px max(12px, var(--app-safe-area-right)) 4px max(12px, var(--app-safe-area-left));
 }
-.learn-reader-chrome-surface:has([data-chrome-collapsed]) {
-  display: none;
-}
 .learn-reader-header-tools {
   display: flex;
   justify-content: end;
@@ -2437,25 +2413,40 @@ details[open] > summary .learn-disclosure-chevron {
     font-size: 0.75rem;
     padding-inline: 0.625rem;
   }
-  .learn-reader-navigation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .learn-source-page-full {
+    display: none;
   }
-  .learn-reader-dock-center {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  .learn-source-page-compact {
+    display: inline;
+  }
+  button.learn-reader-position {
+    padding-inline: 4px;
+  }
+  .learn-reader-navigation {
+    grid-template-columns: 45px minmax(0, 1fr) 45px;
+    gap: 4px;
+    padding-inline: 4px;
   }
   .learn-turn {
-    grid-row: 2;
-    inline-size: 100%;
-    justify-self: stretch;
-    flex-wrap: wrap;
-    align-self: stretch;
-    padding: 6px;
-    gap: 4px;
+    inline-size: 45px;
+    align-self: center;
+    padding: 0;
   }
-  .learn-turn > span {
-    flex-basis: 100%;
-    order: 1;
+  .learn-turn .learn-action-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 40rem) {
+  .learning-reader .learn-paged-book > .learn-prose:only-child > .learn-page-boundary {
+    display: none;
   }
 }
 

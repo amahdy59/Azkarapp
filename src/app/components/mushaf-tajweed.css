@@ -12,3 +12,22 @@
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* Meaning selection uses the reader's ink and paper without covering its marks. */
+.mushaf-page-canvas [data-word-active="true"] {
+  background-color: color-mix(in srgb, var(--primary) 12%, var(--mushaf-paper)) !important;
+  color: var(--mushaf-ink) !important;
+  text-decoration-color: var(--mushaf-ink) !important;
+  text-decoration-style: solid !important;
+  text-underline-offset: 0.15em;
+}
+[data-qcf-edition="v4-tajweed"] [data-word-active="true"] {
+  background-color: transparent !important;
+}
+@media (forced-colors: active) {
+  .mushaf-page-canvas [data-word-active="true"] {
+    background-color: Canvas !important;
+    color: CanvasText !important;
+    outline: 2px solid Highlight;
+  }
+}

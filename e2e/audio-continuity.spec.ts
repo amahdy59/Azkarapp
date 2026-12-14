@@ -91,7 +91,7 @@ for (const scenario of scenarios) {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-checked", "false");
     await expectContainedThumb();
-    const lockControl = page.getByTestId("audio-lock-controls");
+    const lockControl = page.getByRole("dialog").getByTestId("audio-lock-controls");
     await lockControl.scrollIntoViewIfNeeded();
     const bounds = await toggle.boundingBox();
     const lock = await lockControl.boundingBox();
@@ -108,7 +108,8 @@ for (const scenario of scenarios) {
     const panel = page.getByRole("dialog", { name: t(scenario.language, "audioPlayer.options"), exact: true });
     await expect(panel).toHaveCSS("background-color", /^rgb\(/);
     await expect(panel).toHaveAttribute("data-dropdown-surface", "");
-    const anchor = (await queueTrigger.locator("[data-audio-menu-anchor]").boundingBox())!;
+    // Popover.Anchor uses the full trigger, including its 44px hit target.
+    const anchor = (await queueTrigger.boundingBox())!;
     const popup = (await panel.boundingBox())!;
     expect(popup.x).toBeGreaterThanOrEqual(7);
     expect(popup.x + popup.width).toBeLessThanOrEqual(scenario.width - 7);
@@ -183,7 +184,9 @@ for (const scenario of scenarios) {
     await page.getByRole("button", { name: t(scenario.language, "audioPlayer.pause"), exact: true }).click();
     await page.getByRole("button", { name: ar ? "خيارات الصوت" : "Audio options", exact: true }).click();
     await page.getByRole("tab", { name: t(scenario.language, "audioPlayer.playbackTab"), exact: true }).click();
-    const sleep = page.getByRole("combobox", { name: ar ? "مؤقت النوم" : "Sleep timer", exact: true });
+    const sleep = page
+      .getByRole("tabpanel")
+      .getByRole("combobox", { name: ar ? "مؤقت النوم" : "Sleep timer", exact: true });
     await sleep.click();
     await page.getByRole("option", { name: ar ? "بعد ١٥ دقيقة" : "After 15 minutes", exact: true }).click();
     await expect(sleep).toContainText(ar ? "يتوقف مؤقتًا عند" : "Pauses at");

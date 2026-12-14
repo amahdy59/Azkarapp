@@ -28,7 +28,7 @@ export function MasbahaSettingsSheet({
   feedback,
   textSize,
   actions,
-  appearance = "landscape",
+  appearance = "beads",
 }: {
   target: number;
   language: AppLanguage;

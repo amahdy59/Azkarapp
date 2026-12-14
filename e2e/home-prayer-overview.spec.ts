@@ -120,7 +120,18 @@ async function assertSummary(page: Page, singleLine = false) {
     const control = button.getBoundingClientRect();
     const content = node.querySelector(".home-prayer-summary-context")!.getBoundingClientRect();
     const qibla = node.querySelector(".home-qibla-control[data-inline]");
-    const dial = qibla?.querySelector(".home-qibla-glyph")?.getBoundingClientRect();
+    const parts = [...(qibla?.querySelectorAll(".home-qibla-glyph, .home-qibla-inline-title") ?? [])]
+      .filter((part) => part.checkVisibility())
+      .map((part) => part.getBoundingClientRect());
+    // The approved Home control centers its dial together with its state label.
+    const dial = parts.length
+      ? {
+          left: Math.min(...parts.map((part) => part.left)),
+          right: Math.max(...parts.map((part) => part.right)),
+          top: Math.min(...parts.map((part) => part.top)),
+          bottom: Math.max(...parts.map((part) => part.bottom)),
+        }
+      : null;
     const target = qibla?.closest(".home-qibla-slot")?.getBoundingClientRect();
     const elements = [...node.querySelectorAll("[data-summary-cell], .home-qibla-glyph, .home-location-caption")];
     const positions = () =>
@@ -156,8 +167,8 @@ async function assertSummary(page: Page, singleLine = false) {
       qiblaCenter:
         dial && target
           ? [
-              Math.abs(dial.left + dial.width / 2 - target.left - target.width / 2),
-              Math.abs(dial.top + dial.height / 2 - target.top - target.height / 2),
+              Math.abs((dial.left + dial.right) / 2 - target.left - target.width / 2),
+              Math.abs((dial.top + dial.bottom) / 2 - target.top - target.height / 2),
             ]
           : [],
     };

@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { getMagneticDeclination } from "../src/app/content/geomagnetic";
+import { t } from "../src/app/i18n";
 
 async function openQibla(page: Page, language: "ar" | "en", settings: Record<string, unknown> = {}) {
   await page.addInitScript(
@@ -166,7 +167,7 @@ for (const language of ["ar", "en"] as const) {
   test(`@cross-browser Qibla essential view fits an ordinary phone in ${language}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openQibla(page, language);
-    const dial = page.getByRole("img");
+    const dial = page.locator('.qibla-dial[role="img"]');
     const main = page.locator(".qibla-main");
     await expect(dial).toBeVisible();
     await expect(page.getByTestId("qibla-location")).toContainText(
@@ -417,9 +418,7 @@ for (const language of ["ar", "en"] as const) {
     };
     await sample(136.14095496068893 - 12 - correction);
     await expect(page.getByTestId("device-forward")).toBeVisible();
-    await expect(
-      page.getByText(language === "ar" ? "أعلى الهاتف • ضعه أفقيًا" : "Top of phone • hold flat"),
-    ).toBeVisible();
+    await expect(page.getByText(t(language, "qibla.phoneTopHint"))).toBeVisible();
     await expect(
       page.getByRole("heading", { name: language === "ar" ? "استدر ١٢° يمينًا" : "Turn 12° right" }),
     ).toBeVisible();

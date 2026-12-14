@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import nawawi from "../src/app/learning/nawawi.review.json" with { type: "json" };
 
 for (const language of ["ar", "en"] as const) {
   test(`Forty Hadith index and reading position in ${language}`, async ({ page }) => {
@@ -84,10 +85,10 @@ for (const language of ["ar", "en"] as const) {
       "href",
       "https://sunnah.com/nawawi40/16",
     );
-    await expect(page.getByRole("tabpanel").getByRole("link").last()).toHaveAttribute(
-      "href",
-      language === "ar" ? /youtube\.com\/watch/ : /hadithcommentary\.com/,
-    );
+    const sourceUrl = new URL((await page.getByRole("tabpanel").getByRole("link").last().getAttribute("href"))!);
+    expect(sourceUrl.protocol).toBe("https:");
+    expect(sourceUrl.hostname).toBe(language === "ar" ? "www.youtube.com" : "hadithcommentary.com");
+    if (language === "ar") expect(sourceUrl.pathname).toBe("/watch");
     await tabs.first().click();
     const indexTrigger = page.locator(".nawawi-index-trigger button");
     await indexTrigger.click();
@@ -741,4 +742,51 @@ test("card controls stay inside their surface and copy the active language", asy
   expect(await page.evaluate(() => (window as unknown as { copiedText: string }).copiedText)).toContain(
     "On the authority",
   );
+});
+test("Hadith player exposes both forms at every screen width and retains playback when opening options @cross-browser", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("azkarapp.onboarding-complete.v1", "true");
+    localStorage.setItem(
+      "azkarapp.state.v1",
+      JSON.stringify({ settings: { language: "en", reduceMotion: true }, profile: { isGuest: true } }),
+    );
+  });
+  const lesson = nawawi.lessons.find((entry) => entry.id === "hadith-01");
+  if (!lesson) throw new Error("Missing catalogue entry for Hadith 1");
+  await page.route(nawawi.base + lesson.audio.en.path, (route) =>
+    route.fulfill({ path: "e2e/fixtures/audio/nawawi-hadith-01-en.mp3", contentType: "audio/mpeg" }),
+  );
+  await page.goto("/#/learn/nawawi");
+  await page.locator(".nawawi-index-row").first().click();
+  await page.getByRole("button", { name: "Listen · English recording", exact: true }).click();
+  const dock = page.locator(".nawawi-dock");
+  await dock.locator(".nawawi-player-disclosure").click();
+  for (const width of [1440, 834, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(dock).toHaveAttribute("data-player-form", "collapsed");
+    const disclosure = dock.locator(".nawawi-player-disclosure");
+    await disclosure.click();
+    await expect(dock).toHaveAttribute("data-player-form", "expanded");
+    await expect(dock.getByRole("button", { name: "Pause", exact: true })).toBeEnabled();
+    await expect(dock.getByRole("button", { name: "Cancel download", exact: true })).toHaveCount(0);
+    const names = await dock
+      .getByRole("button")
+      .evaluateAll((nodes) =>
+        nodes.filter((node) => node.getClientRects().length).map((node) => node.getAttribute("aria-label")),
+      );
+    const options = dock.getByRole("button", { name: "Listening controls", exact: true });
+    await options.click();
+    expect(
+      await dock
+        .getByRole("button")
+        .evaluateAll((nodes) =>
+          nodes.filter((node) => node.getClientRects().length).map((node) => node.getAttribute("aria-label")),
+        ),
+    ).toEqual(names);
+    await page.keyboard.press("Escape");
+    await expect(options).toBeFocused();
+    await disclosure.click();
+  }
 });

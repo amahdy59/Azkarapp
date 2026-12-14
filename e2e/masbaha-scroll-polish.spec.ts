@@ -37,14 +37,14 @@ async function open(
 }
 
 for (const [count, target, filled] of [
-  [33, 100, 10],
-  [100, 1000, 3],
-  [1000, 1000, 33],
+  [33, 100, 8],
+  [100, 1000, 2],
+  [1000, 1000, 20],
 ] as const) {
   test(`@cross-browser bead goal evidence ${count} of ${target}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "ar", "beads", "midnight", count, target);
-    await expect(page.locator(".masbaha-bead")).toHaveCount(33);
+    await expect(page.locator(".masbaha-bead")).toHaveCount(target <= 33 ? target : target <= 100 ? 25 : 20);
     await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(filled);
     await expect(page.locator(".masbaha-ring-progress")).toBeHidden();
     await page.screenshot({ path: info.outputPath(`beads-${count}-of-${target}.png`) });
@@ -58,11 +58,11 @@ for (const language of ["ar", "en"] as const) {
     const first = page.locator(".masbaha-bead").first();
     await expect
       .poll(() => first.evaluate((node) => parseFloat((node as HTMLElement).style.getPropertyValue("--bead-fill"))))
-      .toBeCloseTo(3.3);
+      .toBeCloseTo(2);
     await page.getByTestId("custom-counter-surface").click();
     await expect
       .poll(() => first.evaluate((node) => parseFloat((node as HTMLElement).style.getPropertyValue("--bead-fill"))))
-      .toBeCloseTo(6.6);
+      .toBeCloseTo(4);
     await expect(page.locator(".masbaha-bead-glint")).toHaveCount(0);
     await page.screenshot({ path: info.outputPath(`${language}-fractional-midnight.png`), scale: "css" });
     await page.getByTestId("masbaha-settings-trigger").click();
@@ -152,7 +152,7 @@ for (const language of ["ar", "en"] as const) {
           expect(Math.max(...geometry.radii) - Math.min(...geometry.radii)).toBeLessThan(1);
           expect(Math.max(...geometry.sizes)).toBeLessThan(1);
           await expect(page.locator(".masbaha-ring-progress")).toBeHidden();
-          await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(9);
+          await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(7);
         }
         const actions = page.locator(".masbaha-actions");
         const rect = (await actions.boundingBox())!;
@@ -173,9 +173,9 @@ for (const language of ["ar", "en"] as const) {
     await counter.focus();
     await counter.press("Space");
     await expect(page.locator(".counter-number")).toHaveText(language === "ar" ? "٣١" : "31");
-    await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(10);
+    await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(7);
     await page.getByRole("button", { name: language === "ar" ? "التراجع عن عدّة واحدة" : "Undo one count" }).click();
-    await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(9);
+    await expect(page.locator('.masbaha-bead[data-state="filled"]')).toHaveCount(7);
     await page.getByTestId("reader-tools-toggle").click();
     await expect(page.locator(".masbaha-beads")).toBeVisible();
     await expect(page.locator(".masbaha-ring-progress")).toBeHidden();

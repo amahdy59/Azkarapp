@@ -128,8 +128,11 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await expect(paper).toHaveAttribute("data-mushaf-rendering", "unicode-fallback");
       const translation = player.getByTestId("quran-page-translation");
       if (language === "en") {
-        await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+        await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+        await revealAudioReadingOptions(page);
+        await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
         await page.getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true }).click();
+        await page.keyboard.press("Escape");
         await expect(translation).toBeVisible();
         const visibleKeys = await paper
           .locator("[data-listening-verse]")
@@ -161,8 +164,11 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
         expect(typography.bottomPadding - typography.topPadding).toBe(2);
         expect(typography.leftPadding).toBe(14);
         expect(typography.rightPadding).toBe(typography.leftPadding);
-        await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+        await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+        await revealAudioReadingOptions(page);
+        await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
         await page.getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true }).click();
+        await page.keyboard.press("Escape");
       } else {
         await expect(translation).toHaveCount(0);
       }
@@ -229,6 +235,17 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       ).toEqual([]);
       await page.keyboard.press("Escape");
       await expect(explanation).toHaveCount(0);
+      await testInfo.attach("options-close-focus", {
+        contentType: "application/json",
+        body: JSON.stringify(
+          await information.evaluate((node) => ({
+            active: document.activeElement?.outerHTML.slice(0, 350),
+            connected: node.isConnected,
+            inert: node.closest("[inert]")?.outerHTML.slice(0, 350),
+            bounds: node.getBoundingClientRect().toJSON(),
+          })),
+        ),
+      });
       await expect(information).toBeFocused();
       const annotation = listeningTiming(item);
       const first = annotation.verses.find((verse) => verse.words?.length)!;

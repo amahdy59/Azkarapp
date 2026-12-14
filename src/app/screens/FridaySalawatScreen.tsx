@@ -1,3 +1,4 @@
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ReferenceCard } from "../components/ReferenceCard";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -207,7 +208,12 @@ export function FridaySalawatScreen({
     onBack();
   }, [onBack]);
 
+  const [confirmReset, setConfirmReset] = useState(false);
   const reset = useCallback(() => {
+    if (progress.count || rounds) setConfirmReset(true);
+  }, [progress.count, rounds]);
+  const clearCounter = useCallback(() => {
+    setConfirmReset(false);
     persist(0, progress.target);
     setRounds(0);
     setCompletedRoundCount(0);
@@ -348,7 +354,7 @@ export function FridaySalawatScreen({
                         )}
                         <span>{t(language, soundEnabled ? "counter.muteSound" : "counter.enableSound")}</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={reset} disabled={progress.count === 0}>
+                      <DropdownMenuItem onClick={reset} disabled={progress.count === 0 && rounds === 0}>
                         <RotateCcw size={16} className="text-muted-foreground me-2" aria-hidden="true" />
                         <span>{t(language, "fridaySalawat.reset")}</span>
                       </DropdownMenuItem>
@@ -433,7 +439,7 @@ export function FridaySalawatScreen({
                     soundEnabled={soundEnabled}
                     onToggleSound={toggleSound}
                     onReset={reset}
-                    resetDisabled={progress.count === 0}
+                    resetDisabled={progress.count === 0 && rounds === 0}
                     onShare={() => setShareOpen(true)}
                     benefit={
                       <DevotionalAction
@@ -475,6 +481,16 @@ export function FridaySalawatScreen({
         </div>
       </div>
 
+      <ConfirmDialog
+        open={confirmReset}
+        title={t(language, "fridaySalawat.reset")}
+        description={t(language, "fridaySalawat.resetDescription")}
+        confirmLabel={t(language, "fridaySalawat.reset")}
+        cancelLabel={t(language, "common.cancel")}
+        destructive
+        onConfirm={clearCounter}
+        onCancel={() => setConfirmReset(false)}
+      />
       <CounterKeyboardHelp
         language={language}
         direction={direction}

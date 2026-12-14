@@ -60,7 +60,10 @@ for (const language of ["ar", "en"] as const) {
       const legend = calendar.getByTestId("progress-heatmap-legend");
       const details = calendar.getByTestId("progress-date-details");
       await expect(legend).toBeVisible();
+      const gridBox = await calendar.locator('.heatmap-grid[role="group"]').boundingBox();
       const [dateBox, legendBox] = await Promise.all([details.boundingBox(), legend.boundingBox()]);
+      if (width === 834) expect(dateBox!.y).toBeGreaterThanOrEqual(gridBox!.y + gridBox!.height);
+      else expect(dateBox!.y).toBeLessThan(gridBox!.y + gridBox!.height);
       expect(legendBox!.y).toBeGreaterThanOrEqual(dateBox!.y + dateBox!.height);
       expect(legendBox!.x).toBeGreaterThanOrEqual(dateBox!.x);
       const control = (await page.getByTestId("progress-filters-toggle").boundingBox())!;
@@ -79,6 +82,7 @@ for (const language of ["ar", "en"] as const) {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(heatmap.locator(".heatmap-detail-rail")).toHaveCount(0);
+    await expect(heatmap.getByTestId("progress-date-details")).toBeVisible();
     await expect(heatmap.getByTestId("progress-heatmap-legend")).toBeVisible();
     await recorded.click();
     const dateSheet = page.getByTestId("progress-date-sheet");

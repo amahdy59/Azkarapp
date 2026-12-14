@@ -2272,3 +2272,15 @@ Keep Page view, browser fullscreen and playback outside the enlarged text scroll
 ## Compact Mushaf face alignment — 9 December 2026
 
 The compact header/footer center their row groups consistently, with no center-only bottom inset. Their button faces share a 40px minimum height and existing 14px corners within minimum 44px targets. Natural enlarged-text growth remains available. This supersedes the earlier mixed 36px text/40px icon faces for compact bars only; source-page fitting and desktop rail controls retain their owners. See [scope](agent/phases/MUSHAF_COMPACT_ALIGNMENT_2026_12_09.md).
+
+## Phase 8 player utility labels — 14 December 2026
+
+Playback dock utility labels remain on one line with normal text sizes and at least 44px targets. Use existing localized Timer / المؤقت for the concise trigger, retain the full Sleep timer accessible name, and show an active deadline in the same trigger. Similar dock controls share nonshrinking single-line labels; compact/enlarged layouts retain access through Options rather than compressing text. The shared protected picker owns the complete choices and keyboard recovery. This is a local candidate pending combined and physical acceptance.
+
+## Shared card interaction contract — Phase 8 final inclusion
+
+The owner-approved Benefits reference is the common hover recipe for similar actionable cards. Shared Card and destination peers opt into card-hover-surface: a 40% primary edge, muted paint and existing shadow, with no change to target geometry. Photo/Glass surfaces retain their material; current/completed states keep meaningful borders. Disabled controls, nested actions, focus, fine-pointer gating, app/OS reduced motion, reduced-transparency and forced-color fallbacks retain their existing owners. The final integration preserves the current photographic Benefits placement and adds its hover opt-in rather than restoring an older separate row. See the Card Hover Consistency phase/report.
+
+## Phase 8 release-gate corrections — 14 December 2026
+
+Keep compact and expanded playback on the same collection/material accent pair; the expanded dock inherits the existing semantic palette instead of substituting gold only in one form. Shared hover fills use their paired foreground token. At enlarged text, worship content keeps narrow fixed pixel insets so text enlargement does not multiply nested gutters. Shortcut rows use equal fractional tracks. Masbaha bead centers reserve the bead radius and an edge inset; counter sizing observes the actual scrollport content height so reserved audio space is deducted once across engines. These corrections preserve existing text, source, counting and playback owners.

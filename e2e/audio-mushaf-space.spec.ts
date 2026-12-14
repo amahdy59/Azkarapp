@@ -115,7 +115,7 @@ for (const scenario of [
       await resume.scrollIntoViewIfNeeded();
       await verifyTools();
       await player.getByRole("button", { name: t(scenario.language, "audioPlayer.options"), exact: true }).click();
-      await page.getByTestId("audio-focus-toggle").click();
+      await page.getByRole("dialog").getByTestId("audio-focus-toggle").click();
       await expect(player).toHaveAttribute("data-listening-focus");
       await verifyTools();
       const spacing = await player.evaluate((element) => {
@@ -206,7 +206,7 @@ test("exact Mushaf glyphs retain word geometry and clear neighboring ayah ink @c
   await expect(word).toHaveCSS("animation-name", "none");
   await player.screenshot({ path: testInfo.outputPath("exact-glyphs-normal.png"), scale: "css" });
   await player.getByRole("button", { name: t("ar", "audioPlayer.options"), exact: true }).click();
-  await page.getByTestId("audio-focus-toggle").click();
+  await page.getByRole("dialog").getByTestId("audio-focus-toggle").click();
   await expect(player).toHaveAttribute("data-listening-focus");
   await player.locator(".audio-expanded-text").focus();
   await page.keyboard.press("ArrowDown");

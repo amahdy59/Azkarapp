@@ -16,7 +16,7 @@ it.each([
 });
 
 it.each([undefined, null, "green", 1, {}, []])("defaults invalid/legacy appearance %j safely", (value) => {
-  expect(normalizeAppState({ settings: { masbahaAppearance: value } }).settings.masbahaAppearance).toBe("landscape");
+  expect(normalizeAppState({ settings: { masbahaAppearance: value } }).settings.masbahaAppearance).toBe("beads");
 });
 
 it.each(["landscape", "minimal", "beads"])("restores %s without changing counting state or app theme", (style) => {

@@ -1,10 +1,11 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { afterEach, describe, it, expect, vi, beforeEach } from "vitest";
 import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { DEVICE_SYNC_RETRY_EVENT, publishDeviceSyncStatus } from "../../deviceSyncStatus";
 import { QrSyncPanel } from "./QrSyncPanel";
 import { CLOUDFLARE_DEVICE_SECRET_KEY } from "../../../lib/cloudflareSync";
 
 describe("QrSyncPanel", () => {
+  afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
@@ -48,11 +49,11 @@ describe("QrSyncPanel", () => {
     fireEvent.click(unlinkBtn);
     expect(screen.getByText(/Are you sure you want to unlink this device\?/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Yes, unlink device" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
 
     // Clicking Cancel returns to normal
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    expect(screen.getByRole("button", { name: "Unlink this device" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Unlink this device" })).toHaveFocus();
   });
 
   it("generates QR code and displays countdown timer", async () => {
@@ -96,6 +97,18 @@ describe("QrSyncPanel", () => {
     expect(screen.getByText("غير متصل بأجهزة أخرى")).toBeInTheDocument();
     expect(screen.getByText("ربط جهاز آخر")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "إنشاء رمز" })).toBeInTheDocument();
+  });
+
+  it("reports an unlink failure inside the decision and keeps the device linked", async () => {
+    localStorage.setItem(CLOUDFLARE_DEVICE_SECRET_KEY, "test-secret");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    render(<QrSyncPanel language="en" />);
+    fireEvent.click(screen.getByRole("button", { name: "Unlink this device" }));
+    fireEvent.click(screen.getByRole("button", { name: "Yes, unlink device" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not unlink this device");
+    expect(localStorage.getItem(CLOUDFLARE_DEVICE_SECRET_KEY)).toBe("test-secret");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("allows an already revoked device to unlink locally and blocks duplicate actions", async () => {

@@ -1,0 +1,2171 @@
+{
+  "images": 20,
+  "pairs": 20,
+  "derivatives": 240,
+  "totalDerivativeBytes": 9206141,
+  "averageSmallAvifBytes": 5426,
+  "maxSmallAvifBytes": 8972,
+  "allDecoded": true,
+  "results": [
+    {
+      "category": "friday_kahf",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5794,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 7986,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 20148,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 30554,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 76593,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 116698,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4700,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6032,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 15955,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 21618,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 59404,
+      "decoded": true
+    },
+    {
+      "category": "friday_kahf",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 83808,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5077,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 7794,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 17592,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 26840,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 62950,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 94106,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4270,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5868,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 13855,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 19498,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 48588,
+      "decoded": true
+    },
+    {
+      "category": "miscellaneous",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 68742,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4096,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6242,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 16170,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 26000,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 72585,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 116718,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 3369,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 4572,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 13013,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 19146,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 58589,
+      "decoded": true
+    },
+    {
+      "category": "travel",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 89852,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 6454,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 10116,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 23565,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 37822,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 90833,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 149836,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5734,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 7866,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 20123,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 29734,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 75362,
+      "decoded": true
+    },
+    {
+      "category": "mosque",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 116886,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5738,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 8790,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 20303,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 31762,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 71770,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 113066,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4800,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6660,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 16651,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 23580,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 58560,
+      "decoded": true
+    },
+    {
+      "category": "clothing",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 83148,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4671,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6914,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 14855,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 22292,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 49558,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 71500,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 3857,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5254,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 11907,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 16234,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 39141,
+      "decoded": true
+    },
+    {
+      "category": "fasting_ramadan",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 53548,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5297,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 7806,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 18673,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 27748,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 71799,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 108060,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4435,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5946,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 14937,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 20468,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 56936,
+      "decoded": true
+    },
+    {
+      "category": "comprehensive_duas",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 80678,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4757,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6952,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 15482,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 21492,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 54524,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 80556,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4055,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5064,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 12342,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 15792,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 40553,
+      "decoded": true
+    },
+    {
+      "category": "in_prayer",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 55368,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 7790,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 12998,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 28076,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 47100,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 96852,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 161116,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 6816,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 10676,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 24426,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 38014,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 84166,
+      "decoded": true
+    },
+    {
+      "category": "natural_events",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 129428,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4110,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6512,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 12280,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 19828,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 43805,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 70922,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 3394,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5070,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 9918,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 15452,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 33391,
+      "decoded": true
+    },
+    {
+      "category": "illness_ruqyah",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 49514,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 6465,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 10644,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 20595,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 33610,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 71072,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 114374,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5411,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 8338,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 17094,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 25596,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 56582,
+      "decoded": true
+    },
+    {
+      "category": "food_drink",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 85484,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 8972,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 14404,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 35359,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 58994,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 142343,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 237638,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 7807,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 11452,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 31242,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 48978,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 125395,
+      "decoded": true
+    },
+    {
+      "category": "distress_anxiety",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 198152,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 7530,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 12040,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 27358,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 45994,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 106881,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 178210,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 6710,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 9530,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 23816,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 36632,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 90691,
+      "decoded": true
+    },
+    {
+      "category": "social_community",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 141538,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 7889,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 12980,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 25783,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 43408,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 81628,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 136202,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 7042,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 10272,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 22115,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 34544,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 67177,
+      "decoded": true
+    },
+    {
+      "category": "home",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 104982,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 8741,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 14460,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 32228,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 55476,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 120340,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 207472,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 7698,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 11588,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 28630,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 45168,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 106246,
+      "decoded": true
+    },
+    {
+      "category": "morning",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 165504,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4320,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6234,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 12817,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 19388,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 43714,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 68070,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 3865,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5086,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 10955,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 15378,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 35684,
+      "decoded": true
+    },
+    {
+      "category": "evening",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 51766,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5024,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 7820,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 14655,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 21536,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "light",
+      "width": 720,
+      "height": 540,
+      "format": "heif",
+      "bytes": 32075,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "light",
+      "width": 720,
+      "height": 540,
+      "format": "webp",
+      "bytes": 35408,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4525,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6460,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 12918,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 17096,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "dark",
+      "width": 720,
+      "height": 540,
+      "format": "heif",
+      "bytes": 27868,
+      "decoded": true
+    },
+    {
+      "category": "before_sleep",
+      "mode": "dark",
+      "width": 720,
+      "height": 540,
+      "format": "webp",
+      "bytes": 31452,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4110,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6512,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 12280,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 19828,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 43805,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 70922,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 3394,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5070,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 9918,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 15452,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 33391,
+      "decoded": true
+    },
+    {
+      "category": "waking_up",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 49514,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4804,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 7588,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 17282,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 26486,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 67336,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 105954,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4132,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 5656,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 14145,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 19352,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 52183,
+      "decoded": true
+    },
+    {
+      "category": "after_prayer",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 73784,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 5087,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "light",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 8168,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 19651,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "light",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 30746,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 61554,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "light",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 92344,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "heif",
+      "bytes": 4302,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "dark",
+      "width": 240,
+      "height": 160,
+      "format": "webp",
+      "bytes": 6372,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "heif",
+      "bytes": 15607,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "dark",
+      "width": 480,
+      "height": 320,
+      "format": "webp",
+      "bytes": 22738,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "heif",
+      "bytes": 49478,
+      "decoded": true
+    },
+    {
+      "category": "restroom",
+      "mode": "dark",
+      "width": 960,
+      "height": 640,
+      "format": "webp",
+      "bytes": 67492,
+      "decoded": true
+    }
+  ]
+}
