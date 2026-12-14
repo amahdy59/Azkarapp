@@ -213,7 +213,11 @@ export function ControlTooltip<T extends HTMLElement = HTMLButtonElement>({
           style={readingPalette}
           onOpenAutoFocus={(event) => event.preventDefault()}
           onCloseAutoFocus={(event) => event.preventDefault()}
-          onEscapeKeyDown={(event) => event.stopPropagation()}
+          onEscapeKeyDown={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            dismiss();
+          }}
           onPointerEnter={() => {
             hovered.current = true;
             clearTimer();

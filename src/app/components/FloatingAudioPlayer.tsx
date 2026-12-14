@@ -1705,7 +1705,17 @@ export function FloatingAudioPlayer({
                             event.preventDefault();
                             queueReturnTarget.current.focus({ preventScroll: true });
                             queueReturnTarget.current = null;
-                          } else optionsFocus(event);
+                          } else {
+                            optionsFocus(event);
+                            if (!event.defaultPrevented) {
+                              event.preventDefault();
+                              // The header lives in a separate portal. Restore its current
+                              // trigger after the closing focus scope has been removed.
+                              requestAnimationFrame(() => {
+                                if (!focusModeRef.current) optionsTrigger.current?.focus({ preventScroll: true });
+                              });
+                            }
+                          }
                         }}
                         side={queueReturnTarget.current ? "top" : "bottom"}
                         collisionPadding={8}

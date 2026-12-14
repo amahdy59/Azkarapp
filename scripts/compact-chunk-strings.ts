@@ -187,6 +187,7 @@ export function compactChunkStringsPlugin(): Plugin {
         const multibyteCandidates = isEntry
           ? []
           : [
+              compactMultibyteStrings(code),
               compactMultibyteStrings(pooled ?? code),
               pooledFragments && compactMultibyteStrings(pooledFragments),
             ].filter((candidate): candidate is string => Boolean(candidate));

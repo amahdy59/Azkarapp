@@ -4,6 +4,14 @@ export function isMushafShortcutBlocked(event: KeyboardEvent, root: HTMLElement 
     return true;
   const target = event.target instanceof Element ? event.target : null;
   if (target && target !== document.body && target.id !== "main-content" && !root?.contains(target)) return true;
+  if (
+    event.key === "Escape" &&
+    target
+      ?.getAttribute("aria-describedby")
+      ?.split(/\s+/)
+      .some((id) => document.getElementById(id)?.getAttribute("role") === "tooltip")
+  )
+    return true;
   if (document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]')) return true;
   return Boolean(
     target?.closest(

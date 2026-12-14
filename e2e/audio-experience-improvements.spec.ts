@@ -137,7 +137,11 @@ for (const language of ["ar", "en"] as const)
       await expect(title).toHaveAttribute("title", fullTitle);
       const titleBounds = (await title.boundingBox())!;
       const header = (await player.locator(".audio-expanded-header").boundingBox())!;
-      expect(titleBounds.width).toBeGreaterThanOrEqual(header.width - 2);
+      const contentWidth = await player.locator(".audio-expanded-header").evaluate((node) => {
+        const style = getComputedStyle(node);
+        return node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      });
+      expect(titleBounds.width).toBeGreaterThanOrEqual(contentWidth - 2);
       expect(Math.abs(titleBounds.x + titleBounds.width / 2 - header.x - header.width / 2)).toBeLessThanOrEqual(1);
       // The reported ordinary Arabic title fits completely without truncation.
       if (language === "ar" && scale === 1)

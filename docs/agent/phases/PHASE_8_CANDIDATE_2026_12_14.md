@@ -17,4 +17,8 @@ Candidate: `codex/phase8-candidate-20261214`, initially `79213fb1`.
 
 ## Coordination and carried limitations
 
+## Hosted failure remediation — 14 December 2026
+
+The owner requests diagnosis and permanent correction of the failed PR checks, with a candid account of poor handling. Continue on the existing candidate and preserve unrelated worktrees. Inspect actual hosted logs and CodeQL SARIF, correct state-key validation and boolean normalization, serialize generated literal values safely, and reduce emitted bytes without changing ceilings or reviewed content. Run focused regressions, the complete local hook and exact-commit hosted Quality/Security. The acceptance decision remains owner-reported; no security alert dismissal or test exclusion is part of remediation. Record any remaining backlog separately. The owning current deployment remains Cloudflare; do not reactivate the retired GitHub Pages site.
+
 The player and media-organization source chats have been contacted. Their checks are source evidence, not combined-candidate receipts. The Mushaf report contains broader WebKit failures despite focused passing reruns; assess these explicitly. Source reports also carry device/listening and source-fidelity acceptance limits.

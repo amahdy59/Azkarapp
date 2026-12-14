@@ -233,6 +233,7 @@
 }
 .home-prayer-interval[data-mobile-compact] .home-prayer-disclosure {
   block-size: 48px;
+  padding-inline-start: 3px;
   inset-inline-start: 0;
   inset-inline-end: auto;
   justify-content: flex-start;

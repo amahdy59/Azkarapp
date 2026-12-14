@@ -184,7 +184,9 @@ for (const scenario of scenarios) {
     await page.getByRole("button", { name: t(scenario.language, "audioPlayer.pause"), exact: true }).click();
     await page.getByRole("button", { name: ar ? "خيارات الصوت" : "Audio options", exact: true }).click();
     await page.getByRole("tab", { name: t(scenario.language, "audioPlayer.playbackTab"), exact: true }).click();
-    const sleep = page.getByRole("combobox", { name: ar ? "مؤقت النوم" : "Sleep timer", exact: true });
+    const sleep = page
+      .getByRole("tabpanel")
+      .getByRole("combobox", { name: ar ? "مؤقت النوم" : "Sleep timer", exact: true });
     await sleep.click();
     await page.getByRole("option", { name: ar ? "بعد ١٥ دقيقة" : "After 15 minutes", exact: true }).click();
     await expect(sleep).toContainText(ar ? "يتوقف مؤقتًا عند" : "Pauses at");

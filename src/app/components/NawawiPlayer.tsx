@@ -223,7 +223,6 @@ export function NawawiPlayer({
       audio.onplaying = () => {
         if (media.current === audio) {
           settings.current.pauseOther?.();
-          setExpanded(true);
           setPlaying(true);
           setPhase("ready");
         }

@@ -12,7 +12,7 @@
   z-index: 60;
   width: max-content;
   min-inline-size: 0;
-  max-width: min(22rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
+  max-width: min(18rem, calc(100vw - var(--app-safe-area-left) - var(--app-safe-area-right) - 1.5rem));
   max-block-size: calc(100dvh - var(--app-safe-area-top) - var(--app-safe-area-bottom) - 2rem);
   /* Keeps the box off the screen edge when it is clamped. Without it the
      browser parks it flush against the edge on a phone, which reads as

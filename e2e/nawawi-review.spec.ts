@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import nawawi from "../src/app/learning/nawawi.review.json" with { type: "json" };
 
 for (const language of ["ar", "en"] as const) {
   test(`Forty Hadith index and reading position in ${language}`, async ({ page }) => {
@@ -752,9 +753,14 @@ test("Hadith player exposes both forms at every screen width and retains playbac
       JSON.stringify({ settings: { language: "en", reduceMotion: true }, profile: { isGuest: true } }),
     );
   });
+  const lesson = nawawi.lessons.find((entry) => entry.id === "hadith-01");
+  if (!lesson) throw new Error("Missing catalogue entry for Hadith 1");
+  await page.route(nawawi.base + lesson.audio.en.path, (route) =>
+    route.fulfill({ path: "e2e/fixtures/audio/nawawi-hadith-01-en.mp3", contentType: "audio/mpeg" }),
+  );
   await page.goto("/#/learn/nawawi");
   await page.locator(".nawawi-index-row").first().click();
-  await page.locator(".nawawi-inline-listen").first().click();
+  await page.getByRole("button", { name: "Listen · English recording", exact: true }).click();
   const dock = page.locator(".nawawi-dock");
   await dock.locator(".nawawi-player-disclosure").click();
   for (const width of [1440, 834, 390, 320]) {

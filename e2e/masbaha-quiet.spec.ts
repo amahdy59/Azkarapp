@@ -165,19 +165,22 @@ test.describe("masbaha progress with motion enabled", () => {
     await expect(counter.locator(".counter-number")).toHaveText(formatNumerals(28, "ar"));
     await expect(counter.locator(".masbaha-ring-pulse")).toHaveCount(1);
     await page.screenshot({ path: info.outputPath("masbaha-radar-28-pulse.png") });
-    const readingClearance = await page.locator(".masbaha-reading").evaluate((node) => {
-      const main = document.getElementById("main-content");
-      main?.style.setProperty("--floating-audio-clearance", "96px");
-      const bounds = node.getBoundingClientRect();
-      const actions = node.querySelector(".masbaha-actions")!.getBoundingClientRect();
-      return {
-        padding: parseFloat(getComputedStyle(node).paddingBottom),
-        gap: bounds.bottom - actions.bottom,
-        overflow: node.scrollHeight - node.clientHeight,
-      };
-    });
-    expect(readingClearance.padding).toBeGreaterThanOrEqual(96);
-    expect(readingClearance.gap).toBeGreaterThanOrEqual(96);
-    expect(readingClearance.overflow).toBeLessThanOrEqual(1);
+    await page
+      .locator("#main-content")
+      .evaluate((main) => main.style.setProperty("--floating-audio-clearance", "96px"));
+    const readingClearance = () =>
+      page.locator(".masbaha-reading").evaluate((node) => {
+        const bounds = node.getBoundingClientRect();
+        const actions = node.querySelector(".masbaha-actions")!.getBoundingClientRect();
+        return {
+          padding: parseFloat(getComputedStyle(node).paddingBottom),
+          gap: bounds.bottom - actions.bottom,
+          overflow: node.scrollHeight - node.clientHeight,
+        };
+      });
+    await expect.poll(async () => (await readingClearance()).gap).toBeGreaterThanOrEqual(96);
+    const { padding, overflow } = await readingClearance();
+    expect(padding).toBeGreaterThanOrEqual(96);
+    expect(overflow).toBeLessThanOrEqual(1);
   });
 });

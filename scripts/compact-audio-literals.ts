@@ -1,6 +1,7 @@
 import type { Plugin } from "vite";
 import ts from "typescript";
 import { Buffer } from "node:buffer";
+import { javascriptLiteral } from "./javascript-literal";
 
 /** Repeated draft field names need not be shipped once for every devotional item. */
 export function compactAzkarRows(code: string, id: string): string {
@@ -57,8 +58,15 @@ export function compactAzkarRows(code: string, id: string): string {
             return;
           const key = property.name.text;
           if (key === "__proto__" || keys.includes(key)) return;
+          if (ts.isNumericLiteral(value) && !Number.isFinite(Number(value.text))) return;
           keys.push(key);
-          values.push(value.getText(source));
+          values.push(
+            ts.isStringLiteral(value)
+              ? javascriptLiteral(value.text)
+              : ts.isNumericLiteral(value)
+                ? javascriptLiteral(Number(value.text))
+                : value.getText(source),
+          );
         }
         let index = localShapes.findIndex((shape) => JSON.stringify(shape) === JSON.stringify(keys));
         if (index < 0) index = localShapes.push(keys) - 1;
@@ -76,11 +84,11 @@ export function compactAzkarRows(code: string, id: string): string {
   if (!edits.length) return code;
   for (const edit of edits.sort((a, b) => b.start - a.start))
     code = code.slice(0, edit.start) + edit.value + code.slice(edit.end);
-  const plain = `const ${helper}Keys=${JSON.stringify(shapes)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[key,values[index]]));}\n${code}`;
+  const plain = `const ${helper}Keys=${javascriptLiteral(shapes)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[key,values[index]]));}\n${code}`;
   // Different property orders can share field names without changing own-key order.
   const fields = [...new Set(shapes.flat())];
   const orders = shapes.map((shape) => shape.map((key) => fields.indexOf(key)));
-  const indexed = `const ${helper}Fields=${JSON.stringify(fields)},${helper}Keys=${JSON.stringify(orders)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[${helper}Fields[key],values[index]]));}\n${code}`;
+  const indexed = `const ${helper}Fields=${javascriptLiteral(fields)},${helper}Keys=${javascriptLiteral(orders)};function ${helper}(shape,values){return Object.fromEntries(${helper}Keys[shape].map((key,index)=>[${helper}Fields[key],values[index]]));}\n${code}`;
   return Buffer.byteLength(indexed) < Buffer.byteLength(plain) ? indexed : plain;
 }
 
@@ -116,7 +124,12 @@ function compactSurahMetadata(code: string, id: string) {
             !(ts.isStringLiteral(property.initializer) || ts.isNumericLiteral(property.initializer))
           )
             return;
-          cells.push(property.initializer.getText(source));
+          if (ts.isNumericLiteral(property.initializer) && !Number.isFinite(Number(property.initializer.text))) return;
+          cells.push(
+            ts.isStringLiteral(property.initializer)
+              ? javascriptLiteral(property.initializer.text)
+              : javascriptLiteral(Number(property.initializer.text)),
+          );
         }
         values.push(`[${cells.join(",")}]`);
       }
@@ -183,7 +196,7 @@ export function compactAudioLiterals(): Plugin {
         )
           continue;
         const name = `${prefix}${declarations.length}`;
-        declarations.push(`const ${name} = ${JSON.stringify(value)};`);
+        declarations.push(`const ${name} = ${javascriptLiteral(value)};`);
         edits.push(...occurrences.map((occurrence) => ({ ...occurrence, name })));
       }
       if (!edits.length) return code !== originalCode ? { code, map: null } : undefined;

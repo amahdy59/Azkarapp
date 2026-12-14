@@ -364,12 +364,19 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
     Record<string, { count: number; target: number; laps: number; dayKey?: string; roundId?: string }> | undefined =
     undefined;
   if (v.items && typeof v.items === "object" && !Array.isArray(v.items)) {
-    const parsedItems: Record<
+    const parsedItems = new Map<
       string,
       { count: number; target: number; laps: number; dayKey?: string; roundId?: string }
-    > = Object.create(null);
+    >();
     for (const [id, item] of Object.entries(v.items)) {
-      if (id.length > 0 && item && typeof item === "object") {
+      if (
+        id.length > 0 &&
+        id !== "__proto__" &&
+        id !== "constructor" &&
+        id !== "prototype" &&
+        item &&
+        typeof item === "object"
+      ) {
         const itemObj = item as Record<string, unknown>;
         const itemCount =
           typeof itemObj.count === "number" && Number.isFinite(itemObj.count) && itemObj.count >= 0
@@ -385,7 +392,7 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
             : 0;
         const itemDayKey =
           typeof itemObj.dayKey === "string" && /^\d{4}-\d{2}-\d{2}$/.test(itemObj.dayKey) ? itemObj.dayKey : undefined;
-        parsedItems[id] = {
+        parsedItems.set(id, {
           count: itemCount,
           target: itemTarget,
           laps: itemLaps,
@@ -393,11 +400,11 @@ export function normalizeMasbahaState(value: unknown): AppStateSnapshot["masbaha
           ...(typeof itemObj.roundId === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(itemObj.roundId)
             ? { roundId: itemObj.roundId }
             : {}),
-        };
+        });
       }
     }
-    if (Object.keys(parsedItems).length > 0) {
-      items = parsedItems;
+    if (parsedItems.size > 0) {
+      items = Object.setPrototypeOf(Object.fromEntries(parsedItems), null);
     }
   }
 
@@ -1054,7 +1061,7 @@ export function normalizeAppState(value: unknown, fallbackSavedZikrIds: string[]
         typeof settings?.hapticFeedback === "boolean"
           ? settings.hapticFeedback
           : DEFAULT_APP_STATE.settings.hapticFeedback,
-      forceRtl: typeof settings?.forceRtl === "boolean" ? settings.forceRtl : DEFAULT_APP_STATE.settings.forceRtl,
+      forceRtl: settings?.forceRtl === true,
       colorBlindSupport:
         settings?.colorBlindSupport && isColorBlindSupport(settings.colorBlindSupport)
           ? settings.colorBlindSupport

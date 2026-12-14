@@ -235,6 +235,17 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       ).toEqual([]);
       await page.keyboard.press("Escape");
       await expect(explanation).toHaveCount(0);
+      await testInfo.attach("options-close-focus", {
+        contentType: "application/json",
+        body: JSON.stringify(
+          await information.evaluate((node) => ({
+            active: document.activeElement?.outerHTML.slice(0, 350),
+            connected: node.isConnected,
+            inert: node.closest("[inert]")?.outerHTML.slice(0, 350),
+            bounds: node.getBoundingClientRect().toJSON(),
+          })),
+        ),
+      });
       await expect(information).toBeFocused();
       const annotation = listeningTiming(item);
       const first = annotation.verses.find((verse) => verse.words?.length)!;

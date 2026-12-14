@@ -1041,16 +1041,24 @@ it("preserves valid per-prayer completion IDs through save, reload and additive 
   expect(normalizeAppState(local).completed.after_prayer).toEqual(local.completed.after_prayer);
 });
 
-it("normalizes saved counter identities without invoking prototype setters", () => {
+it("rejects prototype-related counter keys while preserving ordinary saved rounds", () => {
   const items = JSON.parse(
-    '{"__proto__":{"count":2,"target":33,"laps":0},"constructor":{"count":3,"target":33,"laps":0},"normal":{"count":4,"target":33,"laps":0}}',
+    '{"__proto__":{"count":2,"target":33,"laps":0},"constructor":{"count":3,"target":33,"laps":0},"prototype":{"count":5,"target":33,"laps":0},"normal":{"count":4,"target":33,"laps":0}}',
   );
   const saved = normalizeMasbahaState({ count: 0, target: 33, laps: 0, items });
   expect(Object.getPrototypeOf(saved!.items!)).toBeNull();
-  expect(Object.hasOwn(saved!.items!, "__proto__")).toBe(true);
-  expect(saved!.items!["__proto__"].count).toBe(2);
-  expect(saved!.items!["constructor"].count).toBe(3);
+  for (const key of ["__proto__", "constructor", "prototype"]) expect(Object.hasOwn(saved!.items!, key)).toBe(false);
   expect(saved!.items!.normal.count).toBe(4);
   expect(normalizeMasbahaState(JSON.parse(JSON.stringify(saved)))?.items).toEqual(saved!.items);
   expect(({} as Record<string, unknown>).count).toBeUndefined();
 });
+
+it.each([true, false, undefined, null, "true", 1, { value: true }])(
+  "persists the RTL override only as a normalized boolean for %j",
+  (forceRtl) => {
+    const state = normalizeAppState({ settings: { forceRtl } });
+    expect(state.settings.forceRtl).toBe(forceRtl === true);
+    expect(saveAppState(state)).toBe(true);
+    expect(JSON.parse(localStorage.getItem("azkarapp.state.v1")!).settings.forceRtl).toBe(forceRtl === true);
+  },
+);

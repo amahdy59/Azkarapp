@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-14-phase8-rc5",
+    "ar": [
+      "استخدم مشغّل الصوت وأدوات المصحف المحسّنة، مع تحكم أوضح بالقفل والتركيز ومؤقت النوم على الهاتف واللوحي.",
+      "تحكم بصور البطاقات من مكان واحد، واستمتع بعناوين أوضح وصور جديدة وتفاعل متناسق أثناء التصفح.",
+      "تابع جولات المسبحة والمناسبات المتكررة مع حفظ العدّ غير المكتمل وإمكانية التراجع عن الإكمال.",
+      "استعد تقدمك وقراءاتك وتنزيلاتك بخيارات تعافٍ أوضح، مع تجاهل بيانات الهاتف القديمة والحقول غير الصالحة في النسخ الاحتياطية."
+    ],
+    "en": [
+      "Use the refined audio player and Mushaf tools, with clearer Lock, Focus and sleep timer controls on phones and tablets.",
+      "Control card images in one place and browse refreshed photos, clearer titles and consistent card feedback.",
+      "Continue daily Masbaha rounds and repeated occasions, keeping unfinished counts when you undo completion.",
+      "Recover progress, reading and downloads more easily, while old phone data and invalid backup fields are discarded."
+    ]
+  },
+  {
     "release": "2026-12-14-phase8-rc4",
     "ar": [
       "استمع بمشغّل أوضح على الهاتف واللوحي، مع أزرار متناسقة للقفل والتركيز والمؤقت وأدوات مصحف أسهل استخدامًا.",
