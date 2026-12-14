@@ -101,7 +101,7 @@ test("@cross-browser additional exact-file estimates load on demand, keep gaps a
     }, time);
   await seek((annotation.words[0]!.startMs + 1) / 1000);
   await expect(player.locator("[data-listening-word]")).toHaveCount(1);
-  await expect(reading).toBeFocused();
+  await expect(reading, await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 500))).toBeFocused();
   const gap = annotation.words.find(
     (word, index) => annotation.words[index + 1] && annotation.words[index + 1]!.startMs - word.endMs > 40,
   );

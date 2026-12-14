@@ -268,7 +268,13 @@ export function FloatingAudioPlayer({
     optionsTrigger.current = node;
     if (node && !focusModeRef.current && focusReturnPending.current) {
       requestAnimationFrame(() => {
-        if (node.isConnected && !focusModeRef.current && !optionsOpenRef.current && focusReturnPending.current) {
+        if (
+          node.isConnected &&
+          !focusModeRef.current &&
+          !optionsOpenRef.current &&
+          focusReturnPending.current &&
+          (document.activeElement === document.body || !document.activeElement?.isConnected)
+        ) {
           node.focus({ preventScroll: true });
           focusReturnPending.current = document.activeElement !== node;
         }
@@ -1730,7 +1736,11 @@ export function FloatingAudioPlayer({
                               // The header lives in a separate portal. Restore its current
                               // trigger after the closing focus scope has been removed.
                               requestAnimationFrame(() => {
-                                if (!focusModeRef.current && !optionsOpenRef.current)
+                                if (
+                                  !focusModeRef.current &&
+                                  !optionsOpenRef.current &&
+                                  (document.activeElement === document.body || !document.activeElement?.isConnected)
+                                )
                                   optionsTrigger.current?.focus({ preventScroll: true });
                               });
                             }

@@ -15,3 +15,7 @@ The initial build totals 13,591,846 bytes, leaving 39,642 bytes below 13 MiB. Ho
 ## Release acceptance
 
 The owner authorizes repair, deployment and verification. The final handoff records the hosted production build measurements, deployment SHA and production smoke verdict.
+
+## Hosted browser follow-up
+
+The first headroom commit passed non-browser gates and fifteen browser shards. WebKit exposed a delayed audio-options focus restoration overriding a reader's newly focused text. Both restoration paths now act only when focus is on the body or a disconnected element. The existing exact-file timing focus regression and queue recovery each passed three consecutive WebKit runs (six passed). The diagnostic assertion now reports the active element on failure. The bilingual release notes and archive were refreshed for the user-visible fix. Production verification remains required after the new full Quality verdict.

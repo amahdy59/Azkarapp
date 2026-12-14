@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-14-phase8-rc7",
+    "ar": [
+      "استمع بعناوين أوضح وأدوات ملائمة للهاتف واللوحي، واحتفظ بتركيز لوحة المفاتيح عند العودة إلى القراءة.",
+      "اضبط صور البطاقات من مكان واحد، واستمتع بصور محدّثة وعناوين أسهل في التصفح.",
+      "تابع المسبحة والمناسبات المتكررة، مع استئناف العدّ غير المكتمل بعد التراجع عن الإكمال.",
+      "استرجع تقدمك ومواضع قراءتك وتنزيلاتك بخطوات تعافٍ أوضح ومعالجة أفضل لبيانات النسخ الاحتياطية."
+    ],
+    "en": [
+      "Listen with clearer titles and controls sized for phones and tablets, keeping keyboard focus when returning to reading.",
+      "Manage card images in one place and browse updated photos with easier-to-read titles.",
+      "Continue Masbaha rounds and recurring occasions, resuming unfinished counts after undoing completion.",
+      "Recover progress, reading positions and downloads with clearer recovery steps and improved backup handling."
+    ]
+  },
+  {
     "release": "2026-12-14-phase8-rc6",
     "ar": [
       "استمع بمشغّل محسّن يحافظ على التركيز عند فتح قائمة المقاطع، مع عناوين واضحة وأدوات مصحف ملائمة للهاتف واللوحي.",
