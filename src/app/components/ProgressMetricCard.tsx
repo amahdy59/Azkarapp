@@ -31,7 +31,7 @@ export function ProgressMetricCard({
   const unknown = valueText === "—";
   return (
     <div
-      className="progress-metric-card surface-card-finish"
+      className="progress-metric-card surface-card-finish card-hover-surface"
       data-material-card
       data-metric={metric}
       data-empty={value.count === 0}

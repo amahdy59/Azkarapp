@@ -1,3 +1,4 @@
+import "../components/card-action.css";
 import { BarChart3, BookOpen, Compass, Settings, Sparkles } from "../components/icons";
 import { Header } from "../components/LayoutShells";
 import { NAVIGATION_FOCUS } from "../components/ui/controlStyles";
@@ -23,12 +24,13 @@ function ToolCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex min-h-32 min-w-0 w-full flex-wrap items-start gap-4 rounded-3xl border p-5 text-start shadow-raised transition-[background-color,border-color,transform] active:scale-[0.99] ${NAVIGATION_FOCUS} ${
-        featured ? "border-primary/45 bg-primary/10 hover:bg-primary/15" : "border-border/50 bg-card hover:bg-muted"
+      data-card-action
+      className={`card-hover-surface group flex min-h-32 min-w-0 w-full flex-wrap items-start gap-4 rounded-3xl border p-5 text-start shadow-raised transition-[background-color,border-color,transform] active:scale-[0.99] ${NAVIGATION_FOCUS} ${
+        featured ? "border-primary/45 bg-primary/10" : "border-border/50 bg-card"
       }`}
     >
       <span
-        className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${
+        className={`control-cue flex size-12 shrink-0 items-center justify-center rounded-2xl ${
           featured ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
         }`}
         aria-hidden="true"

@@ -1,3 +1,4 @@
+import "./card-action.css";
 import React from "react";
 import { ArrowNext } from "./icons";
 import { t } from "../i18n";
@@ -61,16 +62,17 @@ export function TasbeehCounterButton({
   return (
     <button
       type="button"
+      data-card-action
       data-testid="home-glass-masbaha"
       onClick={() => {
         vibrateIfEnabled(hapticFeedback, 12);
         onClick();
       }}
       dir={direction}
-      className={`interactive-elem group relative mx-auto flex min-h-16 w-full max-w-[80rem] items-center justify-between rounded-2xl p-3 shadow-sm transition-[background-color,border-color,box-shadow,transform] duration-standard hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring sm:min-h-[4.5rem] sm:rounded-3xl sm:p-4 md:p-5 cursor-pointer ${
+      className={`card-hover-surface interactive-elem group relative mx-auto flex min-h-16 w-full max-w-[80rem] items-center justify-between rounded-2xl p-3 shadow-sm transition-[background-color,border-color,box-shadow,transform] duration-standard focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring sm:min-h-[4.5rem] sm:rounded-3xl sm:p-4 md:p-5 cursor-pointer ${
         onGlass
-          ? "hero-glass home-glass-surface text-on-media hover:bg-black/45"
-          : "border border-white/40 bg-card/65 text-foreground backdrop-blur-xl hover:bg-card/75 dark:border-white/15 dark:bg-black/55 dark:hover:bg-black/65"
+          ? "hero-glass home-glass-surface text-on-media"
+          : "border border-white/40 bg-card/65 text-foreground backdrop-blur-xl dark:border-white/15 dark:bg-black/55"
       }`}
       aria-label={t(language, "counter.tasbeehTitle")}
     >

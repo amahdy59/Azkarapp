@@ -29,13 +29,14 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   { as: Component = "div", elevation = "raised", padding = "md", className = "", children, ...rest },
   ref,
 ) {
+  const actionable = Boolean(rest.onClick || Component === "button" || Component === "a");
   return (
     <Component
       ref={ref}
       data-material-card
-      data-card-action={rest.onClick || Component === "button" || Component === "a" ? true : undefined}
+      data-card-action={actionable || undefined}
       data-material-elevation={elevation}
-      className={`surface-card-finish ${elevation === "overlay" ? "rounded-3xl" : "rounded-2xl"} border border-border/40 bg-card ${PADDING_CLASS[padding]} ${ELEVATION_CLASS[elevation]} ${className}`.trim()}
+      className={`surface-card-finish ${actionable ? "card-hover-surface" : ""} ${elevation === "overlay" ? "rounded-3xl" : "rounded-2xl"} border border-border/40 bg-card ${PADDING_CLASS[padding]} ${ELEVATION_CLASS[elevation]} ${className}`.trim()}
       {...rest}
     >
       {children}

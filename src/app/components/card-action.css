@@ -32,7 +32,7 @@
 }
 
 /* Paint changes never resize the target or establish a new containing block.
-   An inset tint preserves each Solid/Glass surface and its contrast tokens. */
+   The Benefits reference supplies the primary edge and semantic muted fill. */
 .surface-card-finish.surface-card-finish {
   border-color: color-mix(in srgb, var(--border) 45%, transparent);
 }
@@ -67,18 +67,73 @@
   [data-card-action].card-hover-surface:not(:disabled, [aria-disabled="true"], [data-disabled]):not(:focus-visible):not(
       :has(:focus-visible)
     ):hover:not([data-zikr-card]),
-  [data-card-action].card-hover-surface[data-zikr-card]:has([data-zikr-select]:hover):not(:has(:focus-visible)) {
+  [data-card-action].card-hover-surface[data-zikr-card]:not(:disabled, [aria-disabled="true"], [data-disabled]):has(
+      [data-zikr-select]:hover
+    ):not(:has(:focus-visible)),
+  .surface-card-finish.card-hover-surface:has(.progress-metric-link:hover):not(:has(:focus-visible)) {
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, currentColor 16%, transparent),
-      inset 0 0 0 999px color-mix(in srgb, var(--primary) 6%, transparent),
+      inset 0 0 0 999px var(--card-hover-fill, var(--muted)),
       var(--shadow-raised);
   }
-  [data-card-action].card-hover-surface:hover .card-hover-cue {
+  [data-card-action].card-hover-surface:not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled],
+      [aria-current],
+      [data-complete="true"],
+      [data-completed="true"],
+      [data-zikr-card]
+    ):not(:focus-visible):not(:has(:focus-visible)):hover,
+  [data-card-action].card-hover-surface[data-zikr-card]:not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled],
+      [aria-current],
+      [data-completed="true"]
+    ):has([data-zikr-select]:hover):not(:has(:focus-visible)),
+  .surface-card-finish.card-hover-surface:has(.progress-metric-link:hover):not(:has(:focus-visible)) {
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  }
+  [data-card-action].card-hover-surface:not(:disabled, [aria-disabled="true"], [data-disabled]):hover .card-hover-cue {
     color: var(--primary);
   }
+}
+
+/* Media cards retain their material/photograph under the same muted feedback.
+   Completed/selected states keep their meaningful border while tinting. */
+.card-hover-surface:is(.hero-glass, .home-wird-photo) {
+  --card-hover-fill: color-mix(in srgb, var(--muted) 35%, transparent);
 }
 @media (forced-colors: active) {
   [data-card-action]:hover {
     outline: 2px solid Highlight;
+  }
+}
+
+/* Accessibility materials intentionally remove decorative shadows. Keep the
+   same static muted feedback through opaque background paint instead. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.high-contrast, .reduce-transparency)
+    [data-card-action].card-hover-surface:not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled],
+      [data-zikr-card]
+    ):hover,
+  :is(.high-contrast, .reduce-transparency) .surface-card-finish.card-hover-surface:has(.progress-metric-link:hover),
+  :is(.high-contrast, .reduce-transparency)
+    [data-card-action].card-hover-surface[data-zikr-card]:not(:disabled, [aria-disabled="true"], [data-disabled]):has(
+      [data-zikr-select]:hover
+    ) {
+    background-color: var(--muted);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-transparency: reduce) {
+  [data-card-action].card-hover-surface:not(:disabled, [aria-disabled="true"], [data-disabled], [data-zikr-card]):hover,
+  .surface-card-finish.card-hover-surface:has(.progress-metric-link:hover),
+  [data-card-action].card-hover-surface[data-zikr-card]:not(:disabled, [aria-disabled="true"], [data-disabled]):has(
+      [data-zikr-select]:hover
+    ) {
+    background-color: var(--muted);
   }
 }

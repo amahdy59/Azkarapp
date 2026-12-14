@@ -675,7 +675,7 @@ export function AzkarLibraryScreen({
                                   onZikr(zikr.category, Math.max(0, itemIndex));
                                 }}
                                 data-card-action
-                                className="card-hover-surface interactive-elem flex w-full flex-col items-start gap-2 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised hover:border-primary/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+                                className="card-hover-surface interactive-elem flex w-full flex-col items-start gap-2 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
                                 aria-label={
                                   isArabic ? zikr.arabicText.slice(0, 60) : zikr.translation.split(".")[0] || zikr.id
                                 }
@@ -775,14 +775,14 @@ export function AzkarLibraryScreen({
                           onClick={onOpenBenefits}
                           data-testid="library-benefits-tool"
                           data-card-action
-                          className={`category-tile ${categoryImages ? "category-tile-images" : ""} interactive-elem flex min-h-16 w-full items-center gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring`}
+                          className={`card-hover-surface category-tile ${categoryImages ? "category-tile-images" : ""} interactive-elem flex min-h-16 w-full items-center gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring`}
                         >
                           {categoryImages && (
                             <CategoryDiscoveryImage category="zikr_importance" themeMode={themeMode} />
                           )}
                           <span
                             data-slot="category-icon"
-                            className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"
+                            className="control-cue flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"
                             aria-hidden="true"
                           >
                             <Lightbulb size={22} />
@@ -832,7 +832,7 @@ export function AzkarLibraryScreen({
                         onZikr(zikr.category, Math.max(0, itemIndex));
                       }}
                       data-card-action
-                      className="flex min-h-24 w-full items-start gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                      className="card-hover-surface flex min-h-24 w-full items-start gap-3 rounded-3xl border border-border/40 bg-card p-4 text-start shadow-raised transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                       aria-label={`${isArabic ? category.nameArabic : category.name}: ${
                         isArabic ? zikr.arabicText.split("\n")[0] : zikr.translation
                       }`}

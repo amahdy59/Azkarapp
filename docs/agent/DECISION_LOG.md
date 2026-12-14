@@ -6405,3 +6405,7 @@ The owner requests review of both local previews and one combined release candid
 ## 2026-12-14 — Phase 8 acceptance and release preparation
 
 The owner reports completing physical-device listening, interruption/upgrade retention and TalkBack/VoiceOver checks and accepts the combined candidate. Apply the final recommendations and prepare merge/push readiness. Mandatory CI may acquire hosted audio for integrity verification; local media downloads remain prohibited. Record acceptance as owner-reported and retain the normal local hooks, exact-commit CI and Cloudflare deployment checks.
+
+## 2026-12-13 — Shared card hover reference
+
+The owner supplies the Library Zikr Benefits card screenshot and requests the same hover effect for similar cards throughout the app, with a design-system update. Use its semantic primary edge and muted fill in the existing shared card recipe, with material-aware paint, stationary geometry, stronger keyboard focus, both Reduce Motion preferences and opaque accessibility fallbacks. This supersedes older shared hover-paint guidance only. Passive cards and specialized controls retain their existing owners. See phases/CARD_HOVER_CONSISTENCY_2026_12_13.md.

@@ -2276,3 +2276,7 @@ The compact header/footer center their row groups consistently, with no center-o
 ## Phase 8 player utility labels — 14 December 2026
 
 Playback dock utility labels remain on one line with normal text sizes and at least 44px targets. Use existing localized Timer / المؤقت for the concise trigger, retain the full Sleep timer accessible name, and show an active deadline in the same trigger. Similar dock controls share nonshrinking single-line labels; compact/enlarged layouts retain access through Options rather than compressing text. The shared protected picker owns the complete choices and keyboard recovery. This is a local candidate pending combined and physical acceptance.
+
+## Shared card interaction contract — Phase 8 final inclusion
+
+The owner-approved Benefits reference is the common hover recipe for similar actionable cards. Shared Card and destination peers opt into card-hover-surface: a 40% primary edge, muted paint and existing shadow, with no change to target geometry. Photo/Glass surfaces retain their material; current/completed states keep meaningful borders. Disabled controls, nested actions, focus, fine-pointer gating, app/OS reduced motion, reduced-transparency and forced-color fallbacks retain their existing owners. The final integration preserves the current photographic Benefits placement and adds its hover opt-in rather than restoring an older separate row. See the Card Hover Consistency phase/report.
