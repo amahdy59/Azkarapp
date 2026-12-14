@@ -5,6 +5,22 @@ import { getProgressDayKey } from "../progress";
 import { parseHash } from "../routing";
 
 describe("native widget v2 projection", () => {
+  it("projects calculated sunrise separately without inventing Dhuha or changing the five prayer identities", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    for (const language of ["ar", "en"] as const) {
+      state.settings.language = language;
+      const plan = await buildWidgetPlan(state, new Date("2026-11-30T08:30:00Z"));
+      for (const day of plan.prayerDays) {
+        expect(day.prayers.map((entry) => entry.id)).toEqual(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
+        expect(day.sunrise?.id).toBe("sunrise");
+        expect(day.sunrise?.label).toBe(language === "ar" ? "الشروق" : "Sunrise");
+        expect(day.sunrise!.at).toBeGreaterThan(day.prayers[0]!.at);
+        expect(day.sunrise!.at).toBeLessThan(day.prayers[1]!.at);
+        expect(day.sunrise!.route).toBe("#/home");
+        expect(day).not.toHaveProperty("dhuha");
+      }
+    }
+  });
   it("prepares bounded offline days and tomorrow's Fajr without exposing personal state or devotional text", async () => {
     const state = structuredClone(DEFAULT_APP_STATE);
     state.settings.appMaterial = "glass";

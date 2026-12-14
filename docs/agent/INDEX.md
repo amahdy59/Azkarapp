@@ -12,3 +12,7 @@
 - [Device acceptance](DEVICE_ACCEPTANCE.md)
 - [Phase report template](templates/PHASE_REPORT.md)
 - [Phase history and verification reports](HISTORY.md)
+
+## Android widget refinement — approved 14 December 2026
+
+[Isolated widget program](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md): retain owner references, implement one verified stage at a time and preserve concurrent integrations.

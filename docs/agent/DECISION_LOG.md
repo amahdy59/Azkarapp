@@ -6381,3 +6381,7 @@ The owner removes the misleading location dropdown arrow and requests centered Q
 ## 2026-12-13 — Owner approval of public Forty Hadith activation
 
 After reviewing the Phase 4B closeout and its retained content and audible-timing review requirements, the owner states “I reviewed it. everything is fine. activate publicly.” This authorizes public activation and release of the accepted Forty Hadith reader. Record acceptance as owner-reported review. Enable the ordinary Learn entry and direct route in production, retaining source attribution and the estimated timing descriptions. Release from a focused current-main checkout and verify the deployed feature.
+
+## Android widget refinement — 14 December 2026
+
+The owner approves the pre-implementation recommendations and requires retaining supplied boards/artwork as references. The [isolated phase](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md) records the new metadata-header scope, unchanged provider identities, native dynamic content, three semantic themes and separate durable counting boundary. Work stays on the requested side branch while other integration continues. Source review remains required for an exact Dhuha time; visual approval does not supply a religious timing definition.

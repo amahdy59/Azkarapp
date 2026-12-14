@@ -35,7 +35,14 @@ export interface WidgetPlan {
   timeZone: string;
   deviceTimeZone: string;
   location: string;
-  prayerDays: { from: number; until: number; date: string; hijriDate?: string; prayers: WidgetPrayer[] }[];
+  prayerDays: {
+    from: number;
+    until: number;
+    date: string;
+    hijriDate?: string;
+    prayers: WidgetPrayer[];
+    sunrise?: WidgetPrayer;
+  }[];
   routines: WidgetRoutine[];
   showProgress: boolean;
   quran: { title: string; page: string; juz: string; route: string };
@@ -153,6 +160,17 @@ export async function buildWidgetPlan(
         at: locationTime(date, times[id], zone),
         route: `#/prayer/${id}`,
       })),
+      ...(times.shrouk
+        ? {
+            sunrise: {
+              id: "sunrise",
+              label: t(language, "notifications.shrouk"),
+              time: formatPrayerTimeLabel(times.shrouk, language === "ar"),
+              at: locationTime(date, times.shrouk, zone),
+              route: "#/home",
+            },
+          }
+        : {}),
     });
     if (offset < 7) {
       for (

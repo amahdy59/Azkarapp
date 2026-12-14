@@ -27,7 +27,7 @@ import org.junit.runner.RunWith;
 public class WidgetIntegrationTest {
     Context context;
 
-    private void shell(String command) throws Exception {
+    void shell(String command) throws Exception {
         try (ParcelFileDescriptor result = InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command);
                 InputStream input = new ParcelFileDescriptor.AutoCloseInputStream(result)) {
             byte[] buffer = new byte[4096];
@@ -790,7 +790,7 @@ public class WidgetIntegrationTest {
         }
         if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
             View child = ((ViewGroup) view).getChildAt(i);
-            if (child.getVisibility() == View.VISIBLE) assertTrue("Widget child exceeds its native surface", child.getBottom() <= view.getHeight() + 1);
+            if (child.getVisibility() == View.VISIBLE) assertTrue("Widget child exceeds its native surface: id=" + child.getId() + " class=" + child.getClass().getSimpleName() + " bottom=" + child.getBottom() + " parentHeight=" + view.getHeight(), child.getBottom() <= view.getHeight() + 1);
             assertGeometry(child);
         }
     }

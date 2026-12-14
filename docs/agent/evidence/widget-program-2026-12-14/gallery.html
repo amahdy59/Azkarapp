@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    Wa-Zaker — actual Android widget evidence</title
+  ><style>
+    body {
+      margin: 0;
+      background: #f8f5f0;
+      color: #171717;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 24px;
+    }
+    h1 {
+      color: #111b35;
+    }
+    p {
+      max-width: 78ch;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    figure {
+      margin: 0;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #c4bcb0;
+      border-radius: 16px;
+      align-self: start;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: auto;
+    }
+    figcaption {
+      overflow-wrap: anywhere;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 16px 20px 0;
+      min-height: 44px;
+    }
+    select {
+      min-height: 44px;
+      padding: 8px;
+    }
+    a {
+      color: #6d4800;
+    }
+    figure[hidden] {
+      display: none;
+    }
+    .special img {
+      max-height: 600px;
+    }
+  </style>
+  <main>
+    <h1>Actual Android widget evidence</h1>
+    <p>
+      Native AppWidgetHostView and RemoteViews captures from the isolated Android emulator, using labelled Cairo
+      fixtures calculated by the real application. These are implementation screenshots, not generated mockups or
+      current personal prayer times. The six supplied boards and original artwork archive are retained as references.
+    </p>
+    <p>
+      <a href="REQUIREMENTS.md">Requirement ledger and remaining phases</a> ·
+      <a href="references/manifest.json">Original board names/checksums</a> ·
+      <a href="references/artwork-v2.zip">Original artwork pack</a>
+    </p>
+    <h2>Responsive provider — same anatomy across themes</h2>
+    <label
+      >Language
+      <select id="language">
+        <option value="all">Both</option>
+        <option value="ar">Arabic</option>
+        <option value="en">English</option>
+      </select></label
+    ><label
+      >Appearance
+      <select id="theme">
+        <option value="all">All three</option>
+        <option value="midnight">Night / Midnight</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select></label
+    >
+    <div class="grid" id="renders">
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-128x80-surface.png"
+          ><img
+            src="after/responsive-ar-dark-128x80-surface.png"
+            alt="Actual native widget: responsive-ar-dark-128x80-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-128x80</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-160x100-surface.png"
+          ><img
+            src="after/responsive-ar-dark-160x100-surface.png"
+            alt="Actual native widget: responsive-ar-dark-160x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-160x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-160x180-surface.png"
+          ><img
+            src="after/responsive-ar-dark-160x180-surface.png"
+            alt="Actual native widget: responsive-ar-dark-160x180-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-160x180</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-300x280-surface.png"
+          ><img
+            src="after/responsive-ar-dark-300x280-surface.png"
+            alt="Actual native widget: responsive-ar-dark-300x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-300x280</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-340x100-surface.png"
+          ><img
+            src="after/responsive-ar-dark-340x100-surface.png"
+            alt="Actual native widget: responsive-ar-dark-340x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-340x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-340x240-surface.png"
+          ><img
+            src="after/responsive-ar-dark-340x240-surface.png"
+            alt="Actual native widget: responsive-ar-dark-340x240-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-340x240</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-340x280-surface.png"
+          ><img
+            src="after/responsive-ar-dark-340x280-surface.png"
+            alt="Actual native widget: responsive-ar-dark-340x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-340x280</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="dark">
+        <a href="after/responsive-ar-dark-340x340-surface.png"
+          ><img
+            src="after/responsive-ar-dark-340x340-surface.png"
+            alt="Actual native widget: responsive-ar-dark-340x340-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-dark-340x340</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-128x80-surface.png"
+          ><img
+            src="after/responsive-ar-light-128x80-surface.png"
+            alt="Actual native widget: responsive-ar-light-128x80-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-128x80</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-160x100-surface.png"
+          ><img
+            src="after/responsive-ar-light-160x100-surface.png"
+            alt="Actual native widget: responsive-ar-light-160x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-160x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-160x180-surface.png"
+          ><img
+            src="after/responsive-ar-light-160x180-surface.png"
+            alt="Actual native widget: responsive-ar-light-160x180-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-160x180</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-300x280-surface.png"
+          ><img
+            src="after/responsive-ar-light-300x280-surface.png"
+            alt="Actual native widget: responsive-ar-light-300x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-300x280</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-340x100-surface.png"
+          ><img
+            src="after/responsive-ar-light-340x100-surface.png"
+            alt="Actual native widget: responsive-ar-light-340x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-340x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-340x240-surface.png"
+          ><img
+            src="after/responsive-ar-light-340x240-surface.png"
+            alt="Actual native widget: responsive-ar-light-340x240-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-340x240</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-340x280-surface.png"
+          ><img
+            src="after/responsive-ar-light-340x280-surface.png"
+            alt="Actual native widget: responsive-ar-light-340x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-340x280</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-340x340-surface.png"
+          ><img
+            src="after/responsive-ar-light-340x340-surface.png"
+            alt="Actual native widget: responsive-ar-light-340x340-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-340x340</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-128x80-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-128x80-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-128x80-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-128x80</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-160x100-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-160x100-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-160x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-160x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-160x180-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-160x180-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-160x180-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-160x180</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-300x280-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-300x280-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-300x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-300x280</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-340x100-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-340x100-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-340x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-340x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-340x240-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-340x240-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-340x240-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-340x240</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-340x280-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-340x280-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-340x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-340x280</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-midnight-340x340-surface.png"
+          ><img
+            src="after/responsive-ar-midnight-340x340-surface.png"
+            alt="Actual native widget: responsive-ar-midnight-340x340-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-midnight-340x340</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-128x80-surface.png"
+          ><img
+            src="after/responsive-en-dark-128x80-surface.png"
+            alt="Actual native widget: responsive-en-dark-128x80-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-128x80</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-160x100-surface.png"
+          ><img
+            src="after/responsive-en-dark-160x100-surface.png"
+            alt="Actual native widget: responsive-en-dark-160x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-160x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-160x180-surface.png"
+          ><img
+            src="after/responsive-en-dark-160x180-surface.png"
+            alt="Actual native widget: responsive-en-dark-160x180-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-160x180</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-300x280-surface.png"
+          ><img
+            src="after/responsive-en-dark-300x280-surface.png"
+            alt="Actual native widget: responsive-en-dark-300x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-300x280</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-340x100-surface.png"
+          ><img
+            src="after/responsive-en-dark-340x100-surface.png"
+            alt="Actual native widget: responsive-en-dark-340x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-340x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-340x240-surface.png"
+          ><img
+            src="after/responsive-en-dark-340x240-surface.png"
+            alt="Actual native widget: responsive-en-dark-340x240-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-340x240</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-340x280-surface.png"
+          ><img
+            src="after/responsive-en-dark-340x280-surface.png"
+            alt="Actual native widget: responsive-en-dark-340x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-340x280</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="dark">
+        <a href="after/responsive-en-dark-340x340-surface.png"
+          ><img
+            src="after/responsive-en-dark-340x340-surface.png"
+            alt="Actual native widget: responsive-en-dark-340x340-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-dark-340x340</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-128x80-surface.png"
+          ><img
+            src="after/responsive-en-light-128x80-surface.png"
+            alt="Actual native widget: responsive-en-light-128x80-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-128x80</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-160x100-surface.png"
+          ><img
+            src="after/responsive-en-light-160x100-surface.png"
+            alt="Actual native widget: responsive-en-light-160x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-160x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-160x180-surface.png"
+          ><img
+            src="after/responsive-en-light-160x180-surface.png"
+            alt="Actual native widget: responsive-en-light-160x180-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-160x180</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-300x280-surface.png"
+          ><img
+            src="after/responsive-en-light-300x280-surface.png"
+            alt="Actual native widget: responsive-en-light-300x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-300x280</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-340x100-surface.png"
+          ><img
+            src="after/responsive-en-light-340x100-surface.png"
+            alt="Actual native widget: responsive-en-light-340x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-340x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-340x240-surface.png"
+          ><img
+            src="after/responsive-en-light-340x240-surface.png"
+            alt="Actual native widget: responsive-en-light-340x240-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-340x240</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-340x280-surface.png"
+          ><img
+            src="after/responsive-en-light-340x280-surface.png"
+            alt="Actual native widget: responsive-en-light-340x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-340x280</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="light">
+        <a href="after/responsive-en-light-340x340-surface.png"
+          ><img
+            src="after/responsive-en-light-340x340-surface.png"
+            alt="Actual native widget: responsive-en-light-340x340-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-light-340x340</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-128x80-surface.png"
+          ><img
+            src="after/responsive-en-midnight-128x80-surface.png"
+            alt="Actual native widget: responsive-en-midnight-128x80-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-128x80</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-160x100-surface.png"
+          ><img
+            src="after/responsive-en-midnight-160x100-surface.png"
+            alt="Actual native widget: responsive-en-midnight-160x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-160x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-160x180-surface.png"
+          ><img
+            src="after/responsive-en-midnight-160x180-surface.png"
+            alt="Actual native widget: responsive-en-midnight-160x180-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-160x180</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-300x280-surface.png"
+          ><img
+            src="after/responsive-en-midnight-300x280-surface.png"
+            alt="Actual native widget: responsive-en-midnight-300x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-300x280</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-340x100-surface.png"
+          ><img
+            src="after/responsive-en-midnight-340x100-surface.png"
+            alt="Actual native widget: responsive-en-midnight-340x100-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-340x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-340x240-surface.png"
+          ><img
+            src="after/responsive-en-midnight-340x240-surface.png"
+            alt="Actual native widget: responsive-en-midnight-340x240-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-340x240</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-340x280-surface.png"
+          ><img
+            src="after/responsive-en-midnight-340x280-surface.png"
+            alt="Actual native widget: responsive-en-midnight-340x280-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-340x280</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-midnight-340x340-surface.png"
+          ><img
+            src="after/responsive-en-midnight-340x340-surface.png"
+            alt="Actual native widget: responsive-en-midnight-340x340-surface.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-midnight-340x340</figcaption>
+      </figure>
+    </div>
+    <h2>Existing overview retained</h2>
+    <p>
+      These are the unchanged original provider rendered in the same final preview application. Its physical metadata
+      corners remain independent of the approved new header.
+    </p>
+    <div class="grid">
+      <figure>
+        <img src="baseline/original-overview-midnight.png" alt="Existing overview, midnight" />
+        <figcaption>Original overview · midnight</figcaption>
+      </figure>
+      <figure>
+        <img src="baseline/original-overview-light.png" alt="Existing overview, light" />
+        <figcaption>Original overview · light</figcaption>
+      </figure>
+      <figure>
+        <img src="baseline/original-overview-dark.png" alt="Existing overview, dark" />
+        <figcaption>Original overview · dark</figcaption>
+      </figure>
+    </div>
+    <h2>Enlargement, recovery, privacy and time formats</h2>
+    <div class="grid special">
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-200-128x80.png"
+          ><img
+            src="after/responsive-ar-200-128x80.png"
+            alt="Actual native widget: responsive-ar-200-128x80.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-200-128x80</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-200-160x100.png"
+          ><img
+            src="after/responsive-ar-200-160x100.png"
+            alt="Actual native widget: responsive-ar-200-160x100.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-200-160x100</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-200-340x240.png"
+          ><img
+            src="after/responsive-ar-200-340x240.png"
+            alt="Actual native widget: responsive-ar-200-340x240.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-200-340x240</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="midnight">
+        <a href="after/responsive-ar-200-340x340.png"
+          ><img
+            src="after/responsive-ar-200-340x340.png"
+            alt="Actual native widget: responsive-ar-200-340x340.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-200-340x340</figcaption>
+      </figure>
+      <figure data-language="ar" data-theme="light">
+        <a href="after/responsive-ar-light-artwork-private-24h.png"
+          ><img
+            src="after/responsive-ar-light-artwork-private-24h.png"
+            alt="Actual native widget: responsive-ar-light-artwork-private-24h.png"
+            loading="lazy"
+        /></a>
+        <figcaption>ar-light-artwork-private-24h</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-200-128x80.png"
+          ><img
+            src="after/responsive-en-200-128x80.png"
+            alt="Actual native widget: responsive-en-200-128x80.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-200-128x80</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-200-160x100.png"
+          ><img
+            src="after/responsive-en-200-160x100.png"
+            alt="Actual native widget: responsive-en-200-160x100.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-200-160x100</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-200-340x240.png"
+          ><img
+            src="after/responsive-en-200-340x240.png"
+            alt="Actual native widget: responsive-en-200-340x240.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-200-340x240</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-en-200-340x340.png"
+          ><img
+            src="after/responsive-en-200-340x340.png"
+            alt="Actual native widget: responsive-en-200-340x340.png"
+            loading="lazy"
+        /></a>
+        <figcaption>en-200-340x340</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-expanded-next-day-fajr.png"
+          ><img
+            src="after/responsive-expanded-next-day-fajr.png"
+            alt="Actual native widget: responsive-expanded-next-day-fajr.png"
+            loading="lazy"
+        /></a>
+        <figcaption>expanded-next-day-fajr</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-expired.png"
+          ><img src="after/responsive-expired.png" alt="Actual native widget: responsive-expired.png" loading="lazy"
+        /></a>
+        <figcaption>expired</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-follow-app-clock-latin-numerals.png"
+          ><img
+            src="after/responsive-follow-app-clock-latin-numerals.png"
+            alt="Actual native widget: responsive-follow-app-clock-latin-numerals.png"
+            loading="lazy"
+        /></a>
+        <figcaption>follow-app-clock-latin-numerals</figcaption>
+      </figure>
+      <figure data-language="en" data-theme="midnight">
+        <a href="after/responsive-next-day-fajr.png"
+          ><img
+            src="after/responsive-next-day-fajr.png"
+            alt="Actual native widget: responsive-next-day-fajr.png"
+            loading="lazy"
+        /></a>
+        <figcaption>next-day-fajr</figcaption>
+      </figure>
+    </div>
+    <h2>Owner references</h2>
+    <p>
+      <a href="references/board-1.png">Board 1</a> · <a href="references/board-2.png">Board 2</a> ·
+      <a href="references/board-3.png">Board 3</a> · <a href="references/board-4.png">Board 4</a> ·
+      <a href="references/board-5.png">Board 5</a> · <a href="references/board-6.png">Board 6</a>
+    </p>
+    <p>
+      Dhuha has no invented exact time. The native host controls timer seconds/numerals, and Android can defer the
+      existing prayer-boundary refresh. Physical TalkBack/OEM launcher, battery and memory profiling remain open. The
+      broader W2–W4 program is not implemented by this checkpoint.
+    </p>
+  </main>
+  <script>
+    const language = document.querySelector("#language"),
+      theme = document.querySelector("#theme");
+    const update = () => {
+      for (const f of document.querySelectorAll("#renders figure"))
+        f.hidden =
+          (language.value !== "all" && f.dataset.language !== language.value) ||
+          (theme.value !== "all" && f.dataset.theme !== theme.value);
+    };
+    document.querySelector("#language").addEventListener("change", update);
+    document.querySelector("#theme").addEventListener("change", update);
+  </script>
+</html>

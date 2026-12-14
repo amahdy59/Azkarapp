@@ -1,0 +1,62 @@
+$ node scripts/run-browser-tests.mjs test e2e/settings-experience.spec.ts e2e/navigation.spec.ts e2e/legal-pages.spec.ts e2e/offline-core.spec.ts --project=desktop-chromium "--workers=1"
+Browser run: http://127.0.0.1:59737 (output/browser-runs/6912-400a56c2/report.json)
+[WebServer] (node:29252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ node scripts/serve-browser-tests.mjs
+[WebServer] (node:38020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/fridayKahf.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/FridayModeScreen.tsx, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/azkar.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/SearchScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/comprehensiveDuas.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/App.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/buildPlaybackPlan.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/lazyAudio.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useWorshipAudio.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/AudioProvider.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/mushafAudio.ts, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/localNotifications.browser.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/notificationPresentation.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] (node:39956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:29588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop-chromium] › e2e\legal-pages.spec.ts:19:3 › /privacy.html is published rather than drafted (38ms)
+  ok  2 [desktop-chromium] › e2e\legal-pages.spec.ts:19:3 › /terms.html is published rather than drafted (13ms)
+  ok  3 [desktop-chromium] › e2e\legal-pages.spec.ts:19:3 › /account-deletion.html is published rather than drafted (16ms)
+  ok  4 [desktop-chromium] › e2e\legal-pages.spec.ts:31:1 › the policy and terms say who is responsible and under which law (17ms)
+  ok  5 [desktop-chromium] › e2e\legal-pages.spec.ts:39:1 › deletion is reachable by someone who cannot sign in (16ms)
+  ok  6 [desktop-chromium] › e2e\navigation.spec.ts:22:1 › @cross-browser Azkar tab opens the library and exposes search (2.1s)
+  ok  7 [desktop-chromium] › e2e\navigation.spec.ts:52:3 › @cross-browser navigation keeps Qibla and Masbaha reachable at 320px (1.9s)
+  ok  8 [desktop-chromium] › e2e\navigation.spec.ts:52:3 › @cross-browser navigation keeps Qibla and Masbaha reachable at 834px (1.4s)
+  ok  9 [desktop-chromium] › e2e\navigation.spec.ts:123:1 › @cross-browser navigation switches to wide utilities and opens Settings (3.0s)
+  ok 10 [desktop-chromium] › e2e\navigation.spec.ts:150:3 › @cross-browser Qibla shortcuts follow phone/tablet layouts in ar (3.1s)
+  ok 11 [desktop-chromium] › e2e\navigation.spec.ts:150:3 › @cross-browser Qibla shortcuts follow phone/tablet layouts in en (1.5s)
+  ok 12 [desktop-chromium] › e2e\navigation.spec.ts:184:1 › Qibla keeps the static bearing and explains Android sensor denial (1.2s)
+  ok 13 [desktop-chromium] › e2e\navigation.spec.ts:208:1 › hash routes restore lazy collections, reject invalid positions, and preserve PWA shortcuts (1.6s)
+  ok 14 [desktop-chromium] › e2e\navigation.spec.ts:224:1 › secondary app state is deep-linkable and browser Back restores Settings root (2.4s)
+  ok 15 [desktop-chromium] › e2e\navigation.spec.ts:251:1 › saved zikr is visible from the first-class Saved library tab (2.0s)
+  ok 16 [desktop-chromium] › e2e\navigation.spec.ts:274:1 › Continue Azkar resumes at the first incomplete zikr (1.2s)
+  ok 17 [desktop-chromium] › e2e\navigation.spec.ts:308:1 › collection keeps canonical order and reset stays inside the app canvas (2.2s)
+  ok 18 [desktop-chromium] › e2e\offline-core.spec.ts:4:1 › core Reader and Settings are available on a first offline visit after install (7.3s)
+  ok 19 [desktop-chromium] › e2e\settings-experience.spec.ts:30:1 › all product themes apply atomically and remain accessible (5.1s)
+  ok 20 [desktop-chromium] › e2e\settings-experience.spec.ts:59:1 › high contrast explains why a selected theme is visually overridden (2.0s)
+  ok 21 [desktop-chromium] › e2e\settings-experience.spec.ts:75:1 › Reading owns typography and Accessibility links to it (2.2s)
+  ok 22 [desktop-chromium] › e2e\settings-experience.spec.ts:90:1 › language changes in place from the Settings selector (1.8s)
+  ok 23 [desktop-chromium] › e2e\settings-experience.spec.ts:115:1 › segmented controls expose radio-group semantics and arrow-key focus movement (2.0s)
+  ok 24 [desktop-chromium] › e2e\settings-experience.spec.ts:153:1 › forced RTL updates settings controls and their keyboard direction (2.1s)
+  ok 25 [desktop-chromium] › e2e\settings-experience.spec.ts:176:1 › launch-critical settings screens are discoverable and accessible (6.9s)
+  ok 26 [desktop-chromium] › e2e\settings-experience.spec.ts:230:1 › prayer reminder lead time is configurable and persisted after opt-in (5.4s)
+  ok 27 [desktop-chromium] › e2e\settings-experience.spec.ts:272:1 › malformed legacy preferences recover without a blank screen (563ms)
+  ok 28 [desktop-chromium] › e2e\settings-experience.spec.ts:297:1 › onboarding is shown once and returning users resume at Home (2.0s)
+
+  28 passed (1.8m)

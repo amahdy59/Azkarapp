@@ -17,6 +17,7 @@ import org.json.JSONObject;
 final class WidgetRenderer {
     private WidgetRenderer() {}
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
+        if (family == 6) return WidgetPrayerRenderer.render(original, id, options, now);
         android.appwidget.AppWidgetProviderInfo provider = AppWidgetManager.getInstance(original).getAppWidgetInfo(id);
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
         if (family == 5) family = 0;
@@ -200,7 +201,7 @@ final class WidgetRenderer {
         open(context, views, R.id.widget_root, id, next.getString("route"));
     }
 
-    private static CharSequence prayerTimeLabel(String value, boolean period) {
+    static CharSequence prayerTimeLabel(String value, boolean period) {
         java.util.regex.Matcher parts = java.util.regex.Pattern.compile("^(.*?)\\s*(AM|PM|ص|م)$").matcher(value);
         if (!parts.matches()) return value;
         String number = parts.group(1).trim();
@@ -210,7 +211,7 @@ final class WidgetRenderer {
         return text;
     }
 
-    private static float prayerTextSize(Context context, JSONArray prayers, boolean time, boolean bold, float maximum, float widthDp, boolean period) throws Exception {
+    static float prayerTextSize(Context context, JSONArray prayers, boolean time, boolean bold, float maximum, float widthDp, boolean period) throws Exception {
         android.text.TextPaint paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         paint.setTypeface(android.graphics.Typeface.create("sans-serif", bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
         float pixels = Math.max(1, widthDp * context.getResources().getDisplayMetrics().density);

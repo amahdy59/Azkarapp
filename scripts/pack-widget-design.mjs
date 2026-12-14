@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { packResponsivePrayer } from "./pack-widget-responsive.mjs";
 
 const require = createRequire(import.meta.url);
 const css = readFileSync("src/styles/theme/tokens.css", "utf8");
@@ -22,6 +23,7 @@ const output = (path, content) => {
   } else writeFileSync(path, content);
 };
 const palettes = {};
+packResponsivePrayer(output);
 for (const mode of ["light", "dark", "midnight"]) {
   const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]+)\\}`))?.[1];
   if (!block) throw new Error(`Missing app theme: ${mode}`);

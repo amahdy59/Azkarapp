@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_prayer_countdown">مواقيت الصلاة · عد تنازلي مباشر</string>
+    <string name="widget_remaining">باقٍ</string>
+    <string name="widget_sunrise">الشروق</string>
+    <string name="widget_dhuha">الضحى</string>
+    <string name="widget_time_unavailable">الوقت غير متاح</string>
+    <string name="widget_clock">صيغة الوقت</string>
+    <string name="widget_clock_12">١٢ ساعة</string>
+    <string name="widget_clock_24">٢٤ ساعة</string>
+    <string name="widget_numerals">أرقام المواقيت</string>
+    <string name="widget_numerals_arabic">عربية · ٠١٢</string>
+    <string name="widget_numerals_latin">لاتينية · 012</string>
+    <string name="widget_location_visibility">إظهار الموقع</string>
+    <string name="widget_show">إظهار</string>
+    <string name="widget_hide">إخفاء</string>
+    <string name="widget_artwork">الرسم الزخرفي</string>
+    <string name="widget_artwork_hint">يظهر عند توفر المساحة، ويُخفى مع تكبير الخط وفي الجداول المختصرة والموسعة.</string>
     <string name="widget_prayer_rail">مواقيت الصلاة · شريط مختصر</string>
     <string name="widget_expanded">موسّع</string>
     <string name="widget_collapsed">مطوي</string>

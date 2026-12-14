@@ -44,6 +44,12 @@ final class WidgetPlanStore {
                             || prayer.getLong("at") < from || prayer.getLong("at") >= until) return false;
                 }
                 previous = until;
+                if (day.has("sunrise")) {
+                    JSONObject sunrise = day.getJSONObject("sunrise");
+                    if (!"sunrise".equals(sunrise.getString("id")) || !"#/home".equals(sunrise.getString("route"))
+                            || sunrise.getString("label").length() > 100 || sunrise.getString("time").length() > 60
+                            || sunrise.getLong("at") < from || sunrise.getLong("at") >= until) return false;
+                }
             }
             JSONArray routines = plan.getJSONArray("routines");
             if (routines.length() != 4) return false;

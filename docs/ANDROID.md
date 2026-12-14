@@ -52,6 +52,8 @@ Native instrumentation uses an isolated emulator and labelled generated test ton
 
 ## Build
 
+The side-branch [widget refinement](agent/phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md) adds a separate responsive live-countdown provider. Existing overview, rail, routine, Quran, Tasbih and Hadith providers keep their identities. This is a native-binary change: install the isolated `-PwidgetPreview` APK for review; a web OTA cannot add it. Host countdown ticking does not keep the app running. Boundary refresh can still be delayed by Android/OEM power policy, and a native Chronometer may continue past zero until that refresh. Timer numeral/seconds formatting follows the host platform; timetable numerals and 12/24-hour formatting can be overridden independently. No exact-alarm permission, foreground service or network polling is added. Dhuha exact-time activation awaits a reviewed definition; sunrise uses the existing calculation. Physical launcher/TalkBack, power and memory acceptance remain separate from emulator evidence.
+
 Install Java 21 and Android SDK platform 36, platform-tools and build-tools. Set `JAVA_HOME` and `ANDROID_HOME` in your environment. Never commit `local.properties`, credentials, keystores or generated web assets.
 
 The web development watcher excludes the native Android tree, including Gradle intermediates. Native edits use the Android sync/build workflow rather than triggering web hot reloads for thousands of build outputs.

@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_prayer_countdown">Prayer times · live countdown</string>
+    <string name="widget_remaining">Remaining</string>
+    <string name="widget_sunrise">Sunrise</string>
+    <string name="widget_dhuha">Dhuha</string>
+    <string name="widget_time_unavailable">Time unavailable</string>
+    <string name="widget_clock">Time format</string>
+    <string name="widget_clock_12">12-hour</string>
+    <string name="widget_clock_24">24-hour</string>
+    <string name="widget_numerals">Time numerals</string>
+    <string name="widget_numerals_arabic">Arabic · ٠١٢</string>
+    <string name="widget_numerals_latin">Latin · 012</string>
+    <string name="widget_location_visibility">Location visibility</string>
+    <string name="widget_show">Show</string>
+    <string name="widget_hide">Hide</string>
+    <string name="widget_artwork">Decorative artwork</string>
+    <string name="widget_artwork_hint">Shown only when space allows. Hidden with enlarged text and in compact or expanded timetables.</string>
     <string name="widget_prayer_rail">Prayer times · compact rail</string>
     <string name="widget_expanded">Expanded</string>
     <string name="widget_collapsed">Collapsed</string>

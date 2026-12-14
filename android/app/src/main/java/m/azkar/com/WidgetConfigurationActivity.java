@@ -30,7 +30,8 @@ public class WidgetConfigurationActivity extends Activity {
         int id = getIntent().getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         AppWidgetProviderInfo info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id);
         if (info == null || !getPackageName().equals(info.provider.getPackageName())) { finish(); return; }
-        boolean prayers = PrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerRailWidget.class.getName().equals(info.provider.getClassName());
+        boolean countdown = PrayerCountdownWidget.class.getName().equals(info.provider.getClassName());
+        boolean prayers = countdown || PrayerWidget.class.getName().equals(info.provider.getClassName()) || PrayerRailWidget.class.getName().equals(info.provider.getClassName());
         String language = WidgetPlanStore.read(this).optString("language", getResources().getConfiguration().getLocales().get(0).getLanguage());
         localized = WidgetAppearance.localized(this, language);
         palette = WidgetAppearance.palette(this, id);
@@ -52,6 +53,16 @@ public class WidgetConfigurationActivity extends Activity {
                 new int[]{R.string.widget_follow_app, R.string.widget_solid, R.string.widget_glass}, prefs.getString("material-" + id, "app"), 0);
         section(root, "density", R.string.widget_spacing, new String[]{"compact", "fill"},
                 new int[]{R.string.widget_compact, R.string.widget_fill}, prefs.getString("density-" + id, "compact"), 0);
+        if (countdown) {
+            section(root, "clock", R.string.widget_clock, new String[]{"app", "12", "24"},
+                    new int[]{R.string.widget_follow_app, R.string.widget_clock_12, R.string.widget_clock_24}, prefs.getString("clock-" + id, "app"), 0);
+            section(root, "numerals", R.string.widget_numerals, new String[]{"app", "arabic", "latin"},
+                    new int[]{R.string.widget_follow_app, R.string.widget_numerals_arabic, R.string.widget_numerals_latin}, prefs.getString("numerals-" + id, "app"), 0);
+            section(root, "location", R.string.widget_location_visibility, new String[]{"show", "hide"},
+                    new int[]{R.string.widget_show, R.string.widget_hide}, prefs.getString("location-" + id, "show"), 0);
+            section(root, "artwork", R.string.widget_artwork, new String[]{"hide", "show"},
+                    new int[]{R.string.widget_hide, R.string.widget_show}, prefs.getString("artwork-" + id, "hide"), R.string.widget_artwork_hint);
+        }
         for (Section item : sections) update(item);
         LinearLayout actions = new LinearLayout(this);
         actions.setTag("widget-settings-actions");

@@ -1,0 +1,353 @@
+$ vite build --mode github-pages && node scripts/check-bundle-budget.mjs && node scripts/check-css-utilities.mjs
+vite v6.4.6 building for github-pages...
+transforming...
+✓ 4736 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/fridayKahf.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/FridayModeScreen.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/azkar.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/SearchScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/comprehensiveDuas.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/App.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/buildPlaybackPlan.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/lazyAudio.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useWorshipAudio.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/AudioProvider.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/mushafAudio.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/localNotifications.browser.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/notificationPresentation.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/manifest.webmanifest                          0.93 kB
+dist/index.html                                    3.08 kB │ gzip:   1.17 kB
+dist/assets/paper-grain-dark-Rj0_7jbV.png          6.27 kB
+dist/assets/paper-grain-light-DHgZSLmn.png         6.28 kB
+dist/assets/BJ6p-EzA.woff2                        14.58 kB
+dist/assets/CIz31GGw.woff2                        16.82 kB
+dist/.vite/manifest.json                          18.79 kB │ gzip:   4.84 kB
+dist/assets/BQEJrIpl.woff2                        31.42 kB
+dist/assets/editorialData.runtime-DvYiCogh.bin    40.95 kB
+dist/assets/CyU-ddYS.woff2                        42.85 kB
+dist/assets/DrtBj6UE.woff2                        44.28 kB
+dist/assets/C4MQITzh.woff2                        45.30 kB
+dist/assets/wRcqfVJx.woff2                        45.68 kB
+dist/assets/0pRdybE_.woff2                        45.69 kB
+dist/assets/worshipData.runtime-Ct9Um_S5.bin      56.20 kB
+dist/assets/home-reminder-readings-XWa9OEO_.bin   91.45 kB
+dist/assets/release-history-Dm7-zmed.bin         109.29 kB
+dist/assets/BhzieyvS.woff2                       165.96 kB
+dist/assets/D576WvUt.css                           0.25 kB │ gzip:   0.19 kB
+dist/assets/BqdoH7i1.css                           0.30 kB │ gzip:   0.21 kB
+dist/assets/CbCkDS90.css                           0.38 kB │ gzip:   0.21 kB
+dist/assets/MC4U1l4B.css                           0.42 kB │ gzip:   0.25 kB
+dist/assets/DuYD8Zb_.css                           0.48 kB │ gzip:   0.28 kB
+dist/assets/bes4o3Yd.css                           0.64 kB │ gzip:   0.28 kB
+dist/assets/Az9XHBYO.css                           0.73 kB │ gzip:   0.39 kB
+dist/assets/CGRrTDw4.css                           0.86 kB │ gzip:   0.39 kB
+dist/assets/t_E21SrQ.css                           0.91 kB │ gzip:   0.44 kB
+dist/assets/CezIySmp.css                           1.00 kB │ gzip:   0.40 kB
+dist/assets/DH9NxBbh.css                           1.15 kB │ gzip:   0.54 kB
+dist/assets/DrGmbzNl.css                           1.16 kB │ gzip:   0.51 kB
+dist/assets/A32jvm1t.css                           1.18 kB │ gzip:   0.46 kB
+dist/assets/DZhfgaPO.css                           1.20 kB │ gzip:   0.47 kB
+dist/assets/CQEvdCAI.css                           1.28 kB │ gzip:   0.55 kB
+dist/assets/DF5hMcn7.css                           1.35 kB │ gzip:   0.46 kB
+dist/assets/wFpboIJO.css                           1.37 kB │ gzip:   0.60 kB
+dist/assets/DkQPRbY5.css                           1.39 kB │ gzip:   0.55 kB
+dist/assets/CYUtQV4y.css                           1.56 kB │ gzip:   0.36 kB
+dist/assets/IV1_9yPA.css                           1.57 kB │ gzip:   0.61 kB
+dist/assets/BGgypUgB.css                           1.72 kB │ gzip:   0.68 kB
+dist/assets/BylgabYY.css                           2.08 kB │ gzip:   0.54 kB
+dist/assets/BlGa1F4h.css                           2.38 kB │ gzip:   0.64 kB
+dist/assets/0zVUX-o4.css                           2.93 kB │ gzip:   0.98 kB
+dist/assets/BCzln_us.css                           3.61 kB │ gzip:   1.19 kB
+dist/assets/asy72yeW.css                           3.79 kB │ gzip:   1.12 kB
+dist/assets/B_mm22E0.css                           3.94 kB │ gzip:   1.39 kB
+dist/assets/BmuxjIKa.css                           4.07 kB │ gzip:   1.13 kB
+dist/assets/IgXeO6me.css                           4.28 kB │ gzip:   1.00 kB
+dist/assets/Cd7Oc2UR.css                           4.62 kB │ gzip:   1.33 kB
+dist/assets/CZQY86Yz.css                           5.35 kB │ gzip:   1.53 kB
+dist/assets/V_VQkzc8.css                           5.91 kB │ gzip:   1.50 kB
+dist/assets/DYoqOtpI.css                           8.34 kB │ gzip:   2.07 kB
+dist/assets/bQ5jyLGQ.css                           8.52 kB │ gzip:   2.11 kB
+dist/assets/DdtoQfQd.css                           9.27 kB │ gzip:   2.47 kB
+dist/assets/CargBenA.css                           9.85 kB │ gzip:   2.33 kB
+dist/assets/CJcIXfJj.css                          11.07 kB │ gzip:   2.52 kB
+dist/assets/zSlHfTyV.css                          13.72 kB │ gzip:   3.01 kB
+dist/assets/mYDAZmMS.css                          14.33 kB │ gzip:   2.94 kB
+dist/assets/DV7_0yRB.css                          16.99 kB │ gzip:   3.64 kB
+dist/assets/C_EgEhag.css                          28.63 kB │ gzip:   5.63 kB
+dist/assets/BbDrrKR6.css                          35.94 kB │ gzip:   6.78 kB
+dist/assets/DJYjiEaz.css                          36.58 kB │ gzip:   6.79 kB
+dist/assets/DilRbZtT.css                          37.82 kB │ gzip:   6.53 kB
+dist/assets/exLoW82R.css                          46.69 kB │ gzip:   7.73 kB
+dist/assets/CMRtE5iF.css                          50.11 kB │ gzip:   9.26 kB
+dist/assets/CXysRKpx.css                          72.12 kB │ gzip:  10.97 kB
+dist/assets/index-B8lEBujO.css                   164.00 kB │ gzip:  28.21 kB
+dist/assets/CzldpLk9.js                            0.07 kB │ gzip:   0.09 kB
+dist/assets/DozeHuEj.js                            0.16 kB │ gzip:   0.15 kB
+dist/assets/VhqDwPjB.js                            0.17 kB │ gzip:   0.16 kB
+dist/assets/C10l-YIn.js                            0.22 kB │ gzip:   0.17 kB
+dist/assets/qu-d0A20.js                            0.28 kB │ gzip:   0.20 kB
+dist/assets/fa7iHBvB.js                            0.28 kB │ gzip:   0.24 kB
+dist/assets/Ib196J2B.js                            0.33 kB │ gzip:   0.25 kB
+dist/assets/BiiK7bXM.js                            0.34 kB │ gzip:   0.23 kB
+dist/assets/DQo1bWss.js                            0.34 kB │ gzip:   0.26 kB
+dist/assets/BvA3oboz.js                            0.34 kB │ gzip:   0.26 kB
+dist/assets/kkCvGz7A.js                            0.34 kB │ gzip:   0.26 kB
+dist/assets/lrbTZApr.js                            0.34 kB │ gzip:   0.26 kB
+dist/assets/B6Q8s9-P.js                            0.35 kB │ gzip:   0.27 kB
+dist/assets/CoosbmWu.js                            0.35 kB │ gzip:   0.25 kB
+dist/assets/D5NGjbGM.js                            0.36 kB │ gzip:   0.27 kB
+dist/assets/CeKobRIq.js                            0.37 kB │ gzip:   0.28 kB
+dist/assets/CYCmjhZw.js                            0.37 kB │ gzip:   0.28 kB
+dist/assets/UUjRhTIE.js                            0.37 kB │ gzip:   0.28 kB
+dist/assets/KY1DG_Vc.js                            0.37 kB │ gzip:   0.28 kB
+dist/assets/976gDzz9.js                            0.38 kB │ gzip:   0.28 kB
+dist/assets/Cn_x7oe5.js                            0.38 kB │ gzip:   0.29 kB
+dist/assets/L5y2hH5D.js                            0.39 kB │ gzip:   0.29 kB
+dist/assets/BbI1M8Tc.js                            0.40 kB │ gzip:   0.30 kB
+dist/assets/Bysshp_I.js                            0.40 kB │ gzip:   0.31 kB
+dist/assets/CeLY2NK9.js                            0.41 kB │ gzip:   0.30 kB
+dist/assets/B0jTtlq8.js                            0.42 kB │ gzip:   0.31 kB
+dist/assets/Dihc5dFD.js                            0.42 kB │ gzip:   0.31 kB
+dist/assets/BnZxur50.js                            0.42 kB │ gzip:   0.31 kB
+dist/assets/axjhW7tK.js                            0.42 kB │ gzip:   0.31 kB
+dist/assets/Ca5vkL9y.js                            0.43 kB │ gzip:   0.31 kB
+dist/assets/CVuOfPSm.js                            0.43 kB │ gzip:   0.28 kB
+dist/assets/DYfiztXr.js                            0.44 kB │ gzip:   0.29 kB
+dist/assets/CehnNENF.js                            0.44 kB │ gzip:   0.33 kB
+dist/assets/B2YhNCfc.js                            0.45 kB │ gzip:   0.29 kB
+dist/assets/DLOJkU9x.js                            0.45 kB │ gzip:   0.33 kB
+dist/assets/BW1OkygV.js                            0.47 kB │ gzip:   0.32 kB
+dist/assets/CvvAxPhr.js                            0.49 kB │ gzip:   0.31 kB
+dist/assets/BTHCmORe.js                            0.49 kB │ gzip:   0.28 kB
+dist/assets/CiVBK9rZ.js                            0.49 kB │ gzip:   0.28 kB
+dist/assets/DSWRmWnp.js                            0.50 kB │ gzip:   0.32 kB
+dist/assets/BJbEwXQn.js                            0.51 kB │ gzip:   0.37 kB
+dist/assets/DC6i0XIZ.js                            0.53 kB │ gzip:   0.37 kB
+dist/assets/0FCRAl4k.js                            0.53 kB │ gzip:   0.36 kB
+dist/assets/D9PozMzF.js                            0.54 kB │ gzip:   0.35 kB
+dist/assets/BRX99qfY.js                            0.56 kB │ gzip:   0.35 kB
+dist/assets/AV30sNEt.js                            0.58 kB │ gzip:   0.35 kB
+dist/assets/BOEM1Ejm.js                            0.58 kB │ gzip:   0.40 kB
+dist/assets/gZoggUvM.js                            0.58 kB │ gzip:   0.40 kB
+dist/assets/BEieeko9.js                            0.58 kB │ gzip:   0.39 kB
+dist/assets/CZEki0Xl.js                            0.59 kB │ gzip:   0.37 kB
+dist/assets/Cb3CoSZU.js                            0.60 kB │ gzip:   0.37 kB
+dist/assets/CHbUzPaN.js                            0.61 kB │ gzip:   0.43 kB
+dist/assets/BBMBfVog.js                            0.62 kB │ gzip:   0.41 kB
+dist/assets/DFNtxqOH.js                            0.64 kB │ gzip:   0.54 kB
+dist/assets/CKnRVAp1.js                            0.65 kB │ gzip:   0.29 kB
+dist/assets/DoQPE458.js                            0.65 kB │ gzip:   0.45 kB
+dist/assets/CU5TvJzY.js                            0.65 kB │ gzip:   0.41 kB
+dist/assets/BZnz9Ob-.js                            0.67 kB │ gzip:   0.43 kB
+dist/assets/GsbYTF9a.js                            0.67 kB │ gzip:   0.42 kB
+dist/assets/DxDoFqMb.js                            0.67 kB │ gzip:   0.43 kB
+dist/assets/CeIAGtkl.js                            0.69 kB │ gzip:   0.42 kB
+dist/assets/C39Oucbc.js                            0.70 kB │ gzip:   0.41 kB
+dist/assets/_n28WlmZ.js                            0.74 kB │ gzip:   0.48 kB
+dist/assets/J6MUpK8u.js                            0.74 kB │ gzip:   0.42 kB
+dist/assets/SRFD1a-j.js                            0.76 kB │ gzip:   0.45 kB
+dist/assets/CE6282HD.js                            0.78 kB │ gzip:   0.46 kB
+dist/assets/CK2irTxZ.js                            0.79 kB │ gzip:   0.40 kB
+dist/assets/NLcbmFWW.js                            0.82 kB │ gzip:   0.47 kB
+dist/assets/BImbF-40.js                            0.84 kB │ gzip:   0.52 kB
+dist/assets/BbKtAmvi.js                            0.84 kB │ gzip:   0.44 kB
+dist/assets/CtOPK50D.js                            0.88 kB │ gzip:   0.46 kB
+dist/assets/BkdmyiRr.js                            0.90 kB │ gzip:   0.56 kB
+dist/assets/DWxsdfh3.js                            0.91 kB │ gzip:   0.46 kB
+dist/assets/B7ZDwwBa.js                            0.94 kB │ gzip:   0.57 kB
+dist/assets/DT5sAtgJ.js                            0.94 kB │ gzip:   0.53 kB
+dist/assets/KVXDHFqK.js                            0.96 kB │ gzip:   0.52 kB
+dist/assets/uoH5dTXg.js                            0.97 kB │ gzip:   0.51 kB
+dist/assets/MOOKiZFm.js                            1.00 kB │ gzip:   0.58 kB
+dist/assets/pVV4Cd23.js                            1.02 kB │ gzip:   0.63 kB
+dist/assets/CmcC0Olc.js                            1.04 kB │ gzip:   0.60 kB
+dist/assets/Fjd1ucR7.js                            1.04 kB │ gzip:   0.59 kB
+dist/assets/CHO89e5B.js                            1.12 kB │ gzip:   0.69 kB
+dist/assets/BbpqmX44.js                            1.15 kB │ gzip:   0.66 kB
+dist/assets/BRfChkwe.js                            1.16 kB │ gzip:   0.57 kB
+dist/assets/CiRJojPT.js                            1.17 kB │ gzip:   0.68 kB
+dist/assets/Dn_NL7fy.js                            1.18 kB │ gzip:   0.63 kB
+dist/assets/vyhzAgse.js                            1.25 kB │ gzip:   0.64 kB
+dist/assets/BYrniRSN.js                            1.28 kB │ gzip:   0.69 kB
+dist/assets/Ce_7LTzU.js                            1.28 kB │ gzip:   0.76 kB
+dist/assets/CX176Pw3.js                            1.28 kB │ gzip:   0.56 kB
+dist/assets/CDX2FPFe.js                            1.31 kB │ gzip:   0.65 kB
+dist/assets/CDb9wxkb.js                            1.38 kB │ gzip:   0.73 kB
+dist/assets/BIjT23FJ.js                            1.40 kB │ gzip:   0.69 kB
+dist/assets/CglPMP_o.js                            1.42 kB │ gzip:   0.69 kB
+dist/assets/vxxkzjiU.js                            1.48 kB │ gzip:   0.52 kB
+dist/assets/PiADKzUd.js                            1.50 kB │ gzip:   0.81 kB
+dist/assets/DF_75bFi.js                            1.50 kB │ gzip:   0.76 kB
+dist/assets/BMeny4e-.js                            1.55 kB │ gzip:   0.89 kB
+dist/assets/DooJjPLY.js                            1.56 kB │ gzip:   0.82 kB
+dist/assets/CKAjvsSB.js                            1.58 kB │ gzip:   0.86 kB
+dist/assets/B8h0x0Pf.js                            1.59 kB │ gzip:   0.80 kB
+dist/assets/bo39bylk.js                            1.60 kB │ gzip:   0.90 kB
+dist/assets/BZYNO3D1.js                            1.73 kB │ gzip:   0.80 kB
+dist/assets/CBa8b5ng.js                            1.74 kB │ gzip:   0.84 kB
+dist/assets/cmrkW1nx.js                            1.74 kB │ gzip:   0.81 kB
+dist/assets/0di0aNSc.js                            1.76 kB │ gzip:   0.90 kB
+dist/assets/DIjrVFEf.js                            1.79 kB │ gzip:   0.83 kB
+dist/assets/DNyWwcLD.js                            1.90 kB │ gzip:   0.98 kB
+dist/assets/EsCuw0n-.js                            2.01 kB │ gzip:   0.83 kB
+dist/assets/BAHdOzxy.js                            2.03 kB │ gzip:   0.90 kB
+dist/assets/BhOTjZ1d.js                            2.10 kB │ gzip:   0.99 kB
+dist/assets/C-cMP0Gn.js                            2.10 kB │ gzip:   0.84 kB
+dist/assets/Wqe2l662.js                            2.11 kB │ gzip:   1.02 kB
+dist/assets/BArK6uli.js                            2.16 kB │ gzip:   0.95 kB
+dist/assets/BDWPyp45.js                            2.22 kB │ gzip:   0.97 kB
+dist/assets/BFXv5vSP.js                            2.24 kB │ gzip:   1.05 kB
+dist/assets/opDUyM8-.js                            2.25 kB │ gzip:   1.07 kB
+dist/assets/GHkUWhbg.js                            2.26 kB │ gzip:   1.22 kB
+dist/assets/DZxwTccV.js                            2.32 kB │ gzip:   1.26 kB
+dist/assets/CmBsb5B0.js                            2.33 kB │ gzip:   0.67 kB
+dist/assets/CiS-ODdZ.js                            2.33 kB │ gzip:   0.95 kB
+dist/assets/DAxgT7C3.js                            2.38 kB │ gzip:   1.16 kB
+dist/assets/Dh2IsP5p.js                            2.41 kB │ gzip:   1.11 kB
+dist/assets/B795cviF.js                            2.47 kB │ gzip:   1.08 kB
+dist/assets/3xnJS4HS.js                            2.64 kB │ gzip:   1.16 kB
+dist/assets/rnS9BcVx.js                            2.67 kB │ gzip:   1.32 kB
+dist/assets/9bkZ_gvh.js                            2.71 kB │ gzip:   1.16 kB
+dist/assets/Cqjif_qX.js                            2.83 kB │ gzip:   1.19 kB
+dist/assets/BZF_3o8N.js                            3.04 kB │ gzip:   1.26 kB
+dist/assets/6fcVT28f.js                            3.07 kB │ gzip:   1.29 kB
+dist/assets/CQy4GBOg.js                            3.14 kB │ gzip:   1.20 kB
+dist/assets/DEfpNnXY.js                            3.16 kB │ gzip:   1.43 kB
+dist/assets/D6PiYVqM.js                            3.17 kB │ gzip:   1.30 kB
+dist/assets/Ct1CEB7K.js                            3.19 kB │ gzip:   1.31 kB
+dist/assets/DzsQJ65i.js                            3.20 kB │ gzip:   1.36 kB
+dist/assets/B4KEE9l0.js                            3.27 kB │ gzip:   1.34 kB
+dist/assets/Stdzv8M-.js                            3.29 kB │ gzip:   1.53 kB
+dist/assets/jAsvBXjC.js                            3.35 kB │ gzip:   1.49 kB
+dist/assets/Bbwbe6HX.js                            3.35 kB │ gzip:   1.41 kB
+dist/assets/DDviPx7I.js                            3.37 kB │ gzip:   1.62 kB
+dist/assets/SNh-ZaYs.js                            3.41 kB │ gzip:   1.32 kB
+dist/assets/1jzbvfOq.js                            3.52 kB │ gzip:   1.68 kB
+dist/assets/BnGO24B1.js                            3.67 kB │ gzip:   1.48 kB
+dist/assets/D8VBjjoE.js                            3.70 kB │ gzip:   1.51 kB
+dist/assets/DB8M0cBP.js                            3.81 kB │ gzip:   1.56 kB
+dist/assets/C1cCAzc3.js                            3.82 kB │ gzip:   1.44 kB
+dist/assets/Bhh5sB4y.js                            3.84 kB │ gzip:   1.55 kB
+dist/assets/DtB3Ahq2.js                            3.86 kB │ gzip:   1.53 kB
+dist/assets/CF2MKgp-.js                            3.90 kB │ gzip:   1.60 kB
+dist/assets/ZzQhbvor.js                            3.95 kB │ gzip:   1.60 kB
+dist/assets/fn5mQOWE.js                            3.99 kB │ gzip:   1.63 kB
+dist/assets/DT9M_7NU.js                            4.06 kB │ gzip:   1.57 kB
+dist/assets/BEkEpY5_.js                            4.11 kB │ gzip:   1.65 kB
+dist/assets/C3iA7j9g.js                            4.17 kB │ gzip:   1.84 kB
+dist/assets/DDV9SoEP.js                            4.23 kB │ gzip:   1.73 kB
+dist/assets/CuVAMM2B.js                            4.32 kB │ gzip:   1.97 kB
+dist/assets/DpWZlMQC.js                            4.38 kB │ gzip:   1.84 kB
+dist/assets/DdGvHx9P.js                            4.41 kB │ gzip:   1.83 kB
+dist/assets/CC6xrfbM.js                            4.42 kB │ gzip:   1.78 kB
+dist/assets/hEeW7IfW.js                            4.62 kB │ gzip:   1.69 kB
+dist/assets/DZ9XIATi.js                            4.79 kB │ gzip:   1.91 kB
+dist/assets/BPJdWZPM.js                            4.84 kB │ gzip:   1.96 kB
+dist/assets/D4GjyjO3.js                            4.99 kB │ gzip:   1.99 kB
+dist/assets/RpcwUu7y.js                            5.07 kB │ gzip:   2.26 kB
+dist/assets/D7lbEgrv.js                            5.12 kB │ gzip:   2.07 kB
+dist/assets/BKsUUZVq.js                            5.46 kB │ gzip:   4.08 kB
+dist/assets/DlaqI8Q3.js                            5.59 kB │ gzip:   2.03 kB
+dist/assets/DVrcyT5d.js                            5.67 kB │ gzip:   2.27 kB
+dist/assets/MarketingLanding-DnrhD0ik.js           5.86 kB │ gzip:   2.31 kB
+dist/assets/ByH4k5La.js                            5.87 kB │ gzip:   2.35 kB
+dist/assets/DcnFSzc2.js                            6.07 kB │ gzip:   2.63 kB
+dist/assets/C6WoVPhO.js                            6.77 kB │ gzip:   2.70 kB
+dist/assets/DRQ2OJ3A.js                            6.82 kB │ gzip:   2.82 kB
+dist/assets/DMKmHU_F.js                            6.90 kB │ gzip:   2.72 kB
+dist/assets/BrvqyVvM.js                            6.96 kB │ gzip:   2.77 kB
+dist/assets/Dwy2M0Ja.js                            7.09 kB │ gzip:   2.88 kB
+dist/assets/D6924Tg2.js                            7.30 kB │ gzip:   2.93 kB
+dist/assets/BXWVNn1p.js                            7.38 kB │ gzip:   3.19 kB
+dist/assets/pPgYGG8R.js                            7.39 kB │ gzip:   2.76 kB
+dist/assets/2q3P1RFD.js                            7.40 kB │ gzip:   2.96 kB
+dist/assets/kiJa0VdR.js                            7.52 kB │ gzip:   2.90 kB
+dist/assets/BQh-tkDR.js                            7.66 kB │ gzip:   2.25 kB
+dist/assets/CnFNVWRN.js                            7.74 kB │ gzip:   3.12 kB
+dist/assets/jUT9Q63c.js                            7.78 kB │ gzip:   3.11 kB
+dist/assets/Bu3JXq1-.js                            7.87 kB │ gzip:   3.32 kB
+dist/assets/CbFP8WRf.js                            8.09 kB │ gzip:   3.36 kB
+dist/assets/C9tIUGsh.js                            8.15 kB │ gzip:   3.29 kB
+dist/assets/3s0P0t3g.js                            8.41 kB │ gzip:   3.74 kB
+dist/assets/CWP4AOGw.js                            9.08 kB │ gzip:   3.90 kB
+dist/assets/kJk5ZJJf.js                            9.10 kB │ gzip:   3.13 kB
+dist/assets/IGrgbMX7.js                            9.28 kB │ gzip:   3.09 kB
+dist/assets/IMJccVvY.js                            9.53 kB │ gzip:   3.71 kB
+dist/assets/B_nKnDyb.js                           10.06 kB │ gzip:   3.41 kB
+dist/assets/CBlQwmAA.js                           10.36 kB │ gzip:   3.81 kB
+dist/assets/D0WPWm00.js                           10.39 kB │ gzip:   4.24 kB
+dist/assets/CKDBi383.js                           10.91 kB │ gzip:   3.84 kB
+dist/assets/5MEefn4x.js                           11.66 kB │ gzip:   3.99 kB
+dist/assets/DF9rsVpg.js                           11.94 kB │ gzip:   4.72 kB
+dist/assets/CfmcLQ2b.js                           12.03 kB │ gzip:   4.71 kB
+dist/assets/FridayModeScreen-Qvzuapx_.js          12.12 kB │ gzip:   4.10 kB
+dist/assets/BIWXDV3u.js                           12.40 kB │ gzip:   4.91 kB
+dist/assets/DK7WFd8E.js                           13.47 kB │ gzip:   5.36 kB
+dist/assets/CQA-0Svm.js                           14.05 kB │ gzip:   5.04 kB
+dist/assets/B2aqeLh3.js                           14.97 kB │ gzip:   7.90 kB
+dist/assets/Dd6w4gep.js                           16.87 kB │ gzip:   6.76 kB
+dist/assets/C4ZWJg03.js                           17.44 kB │ gzip:   6.84 kB
+dist/assets/QiblaScreen-CCBfSkwi.js               18.18 kB │ gzip:   6.09 kB
+dist/assets/DAO9cZEV.js                           19.21 kB │ gzip:   6.71 kB
+dist/assets/DHS9QWjq.js                           20.62 kB │ gzip:   7.95 kB
+dist/assets/DPrWbL9K.js                           20.64 kB │ gzip:   6.32 kB
+dist/assets/BhFaOVL7.js                           20.68 kB │ gzip:   8.01 kB
+dist/assets/BWelYwOd.js                           21.34 kB │ gzip:   8.67 kB
+dist/assets/0bK9BeHx.js                           21.39 kB │ gzip:   8.84 kB
+dist/assets/By8HylhM.js                           21.79 kB │ gzip:   7.67 kB
+dist/assets/CVSCIIGP.js                           22.61 kB │ gzip:   8.18 kB
+dist/assets/BxF7sQV8.js                           23.87 kB │ gzip:   7.65 kB
+dist/assets/BWbiQLGU.js                           24.15 kB │ gzip:   8.13 kB
+dist/assets/B7mcHqkb.js                           27.05 kB │ gzip:   7.54 kB
+dist/assets/C5Tz61vD.js                           27.61 kB │ gzip:  10.43 kB
+dist/assets/DgtlvtzF.js                           27.98 kB │ gzip:   9.76 kB
+dist/assets/CojBGbfz.js                           28.44 kB │ gzip:   9.04 kB
+dist/assets/D3oq4G7m.js                           28.72 kB │ gzip:  10.09 kB
+dist/assets/C2NDBJH1.js                           32.30 kB │ gzip:  11.25 kB
+dist/assets/C_bsiHQO.js                           32.97 kB │ gzip:  10.60 kB
+dist/assets/ZT_umjwe.js                           34.97 kB │ gzip:  13.67 kB
+dist/assets/kf1ZIQVR.js                           35.61 kB │ gzip:  16.82 kB
+dist/assets/7gmVltc6.js                           37.13 kB │ gzip:  12.98 kB
+dist/assets/BhGFg4cc.js                           39.06 kB │ gzip:  11.93 kB
+dist/assets/DxYBjyt7.js                           40.05 kB │ gzip:  29.51 kB
+dist/assets/BrtGvPGV.js                           41.21 kB │ gzip:  14.38 kB
+dist/assets/hbmDccfl.js                           53.18 kB │ gzip:  17.03 kB
+dist/assets/DiMokrVg.js                           57.19 kB │ gzip:  21.72 kB
+dist/assets/1xkWh_3j.js                           60.70 kB │ gzip:  18.03 kB
+dist/assets/DSUqPO8g.js                           61.26 kB │ gzip:  20.30 kB
+dist/assets/Db1EujOV.js                           68.30 kB │ gzip:  21.03 kB
+dist/assets/DVGs_-ft.js                           73.93 kB │ gzip:  24.09 kB
+dist/assets/DxVHsmYZ.js                           80.02 kB │ gzip:  27.84 kB
+dist/assets/BPWm6-xe.js                           87.73 kB │ gzip:  26.79 kB
+dist/assets/audio-core-BeNUXJqL.js                90.87 kB │ gzip:  27.28 kB
+dist/assets/DKzIqCDR.js                           95.65 kB │ gzip:  32.27 kB
+dist/assets/audio-duas-_4x41dwc.js                98.72 kB │ gzip:  27.03 kB
+dist/assets/DkZ4ge_3.js                          104.67 kB │ gzip:  34.81 kB
+dist/assets/HomeScreen-yWxi1TQ9.js               113.63 kB │ gzip:  36.64 kB
+dist/assets/DHEM_SBg.js                          128.13 kB │ gzip:  42.48 kB
+dist/assets/CIJjnC-D.js                          134.36 kB │ gzip:  38.15 kB
+dist/assets/Ds4jXoPC.js                          139.92 kB │ gzip:  46.29 kB
+dist/assets/App-DNuZMNT2.js                      145.79 kB │ gzip:  49.31 kB
+dist/assets/T_OemqyK.js                          154.89 kB │ gzip:  45.98 kB
+dist/assets/baqarah-B0o8NIhr.js                  177.95 kB │ gzip:  58.19 kB
+dist/assets/audio-DI90FrrL.js                    227.69 kB │ gzip:  79.08 kB
+dist/assets/CkGPKzte.js                          272.94 kB │ gzip: 105.84 kB
+dist/assets/B7KgsE5q.js                          304.80 kB │ gzip: 102.03 kB
+dist/assets/index-limLswsN.js                    394.70 kB │ gzip: 128.35 kB
+✓ built in 26.93s
+
+PWA v1.3.0
+mode      generateSW
+precache  422 entries (8277.51 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-998283a6.js
+Home startup JavaScript, CSS and HTML: 567537 gzip bytes.
+Bundle budget passed.

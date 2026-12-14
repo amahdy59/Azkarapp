@@ -50,7 +50,14 @@
           "at": 1796055420000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٣ ص",
+        "at": 1796013180000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796076000000,
@@ -93,7 +100,14 @@
           "at": 1796141820000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٣ ص",
+        "at": 1796099580000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796162400000,
@@ -136,7 +150,14 @@
           "at": 1796228220000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٤ ص",
+        "at": 1796186040000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796248800000,
@@ -179,7 +200,14 @@
           "at": 1796314620000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٥ ص",
+        "at": 1796272500000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796335200000,
@@ -222,7 +250,14 @@
           "at": 1796401020000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٦ ص",
+        "at": 1796358960000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796421600000,
@@ -265,7 +300,14 @@
           "at": 1796487420000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٧ ص",
+        "at": 1796445420000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796508000000,
@@ -308,7 +350,14 @@
           "at": 1796573820000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٧ ص",
+        "at": 1796531820000,
+        "route": "#/home"
+      }
     },
     {
       "from": 1796594400000,
@@ -351,7 +400,14 @@
           "at": 1796660280000,
           "route": "#/prayer/isha"
         }
-      ]
+      ],
+      "sunrise": {
+        "id": "sunrise",
+        "label": "الشروق",
+        "time": "٦:٣٨ ص",
+        "at": 1796618280000,
+        "route": "#/home"
+      }
     }
   ],
   "showProgress": true,
