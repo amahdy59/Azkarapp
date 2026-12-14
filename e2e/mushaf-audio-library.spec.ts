@@ -103,7 +103,7 @@ for (const language of ["ar", "en"] as const) {
       expect(createHash("sha256").update(bytes).digest("hex")).toBe(variant.sha256);
       files.set(variant.relativePath, bytes);
     }
-    await page.route("**/*.r2.dev/**", async (route) => {
+    await page.route(/https:\/\/(?:media\.wa-zaker\.com|[^/]+\.r2\.dev)\//, async (route) => {
       const path = new URL(route.request().url()).pathname.slice(1),
         bytes = files.get(path);
       if (!bytes) return route.abort();

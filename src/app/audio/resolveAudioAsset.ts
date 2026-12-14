@@ -2,11 +2,11 @@ import type { AppLanguage, Zikr } from "../types";
 import { AUDIO_CATALOG } from "./audioManifest";
 import { createArabicTextFingerprint } from "./arabicMatching";
 import { isAndroidRelease, isAudioSourceAllowed } from "./platformAudioPolicy";
+import { getMediaBaseUrl } from "../content/mediaOrigin";
 import type { AudioCatalog, AudioPreferences, AudioResolution, ResolvedAudioSegment } from "./audioTypes";
 
 export function getAudioBaseUrl(): string {
-  const url = import.meta.env.VITE_AUDIO_BASE_URL || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev";
-  return url.trim().replace(/\/+$/, "");
+  return getMediaBaseUrl();
 }
 
 function joinAudioUrl(baseUrl: string, relativePath: string): string {

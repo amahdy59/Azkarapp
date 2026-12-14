@@ -224,7 +224,7 @@ def main():
     parser.add_argument("--variant", help="Optional exact recording variant pilot")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--background", action="store_true", help="Use idle Windows process priority during local authoring")
-    parser.add_argument("--base-url", default="https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev")
+    parser.add_argument("--base-url", default="https://media.wa-zaker.com")
     args = parser.parse_args()
     if args.background:
         import ctypes

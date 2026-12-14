@@ -23,7 +23,7 @@ for (const language of ["en", "ar"] as const) {
       const originalFetch = window.fetch.bind(window);
       window.fetch = async (input, options) => {
         const url = String(input);
-        if (!url.includes("r2.dev/")) return originalFetch(input, options);
+        if (!url.includes("media.wa-zaker.com/") && !url.includes("r2.dev/")) return originalFetch(input, options);
         return new Response(
           new ReadableStream<Uint8Array>({
             start(controller) {

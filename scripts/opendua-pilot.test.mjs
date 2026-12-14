@@ -17,7 +17,9 @@ describe("pinned OpenDua review inputs", () => {
       expect(bytes.length).toBe(candidate.byteSize);
       expect(hash(bytes)).toBe(candidate.sha256);
       expect(candidate.sourceUrl).toBe(`https://audio.opendua.org/hisn/v0.0.2/${candidate.file}`);
-      expect(candidate.relativePath).toBe(`dua/opendua/muhammad-jumah/v0.0.2/${candidate.file}`);
+      expect(candidate.relativePath).toBe(
+        `audio/devotional/${candidate.assetId}/${pilot.voiceId}/${candidate.sha256}.mp3`,
+      );
       expect(candidate.reviewStatus).toBe("pending");
     }
   });

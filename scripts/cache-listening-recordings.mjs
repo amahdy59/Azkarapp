@@ -25,10 +25,9 @@ async function worker() {
         /* First download. */
       }
       if (!bytes) {
-        const response = await fetch(
-          new URL(job.relativePath, "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/"),
-          { signal: AbortSignal.timeout(900000) },
-        );
+        const response = await fetch(new URL(job.relativePath, "https://media.wa-zaker.com/"), {
+          signal: AbortSignal.timeout(900000),
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         bytes = Buffer.from(await response.arrayBuffer());
       }

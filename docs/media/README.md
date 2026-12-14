@@ -24,4 +24,6 @@ For an update, add or revise the immutable asset, its locations and every conten
 
 Any future app URL cutover needs browser/PWA old-cache recovery as well as native checksum-storage checks. Android storage already keys files by the recording SHA-256, and its existing tests verify source retention until migration succeeds. Browser Cache Storage remains URL-based. Keep current playback URLs until a tested compatibility step can reuse existing verified downloads and serve them through the service worker offline. R2 organization can progress independently while these URLs remain stable.
 
-The current authoring phase is documented in `docs/agent/phases/MEDIA_ORGANIZATION_2026_12_14.md`. Its phase report records exact remote copies, CORS changes, test results, retained holds and publication status.
+The active bucket layout, naming rules, archive policy, custom domain caching (`https://media.wa-zaker.com`), and legacy-prefix retirement criteria are documented in [`R2_LAYOUT.md`](R2_LAYOUT.md).
+
+The authoring phase notes are in `docs/agent/phases/MEDIA_ORGANIZATION_2026_12_14.md`. Its phase report records exact remote copies, CORS changes, test results, retained holds and publication status.

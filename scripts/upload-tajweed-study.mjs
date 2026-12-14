@@ -11,7 +11,7 @@ assert(
   configuration.bucket === "azkar-audio" && configuration.endpoint?.includes("6afd7942d94b35e0de2336b58eab93a8"),
   "Unexpected R2 target",
 );
-assert.equal(configuration.publicBase.replace(/\/$/u, ""), "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev");
+assert.equal(configuration.publicBase.replace(/\/$/u, ""), "https://media.wa-zaker.com");
 const root = "docs/external-sources/tajweed-study";
 const evidence = JSON.parse(await readFile(`${root}/activation.json`, "utf8"));
 assert.equal(evidence.acceptedBy, "owner");
@@ -26,7 +26,7 @@ const results = [];
 const verifiedOrigins = ["https://amahdy59.github.io", "https://wa-zaker.com", "https://localhost"];
 async function publish(path, bytes, expected, mimeType) {
   assert.equal(digest(bytes), expected);
-  const relativePath = `tajweed/${manifest.release}/${path}`;
+  const relativePath = `data/tajweed/${manifest.release}/${path}`;
   const status = await uploadImmutableAudio({
     variant: { relativePath, byteSize: bytes.length, sha256: expected, mimeType },
     bytes,

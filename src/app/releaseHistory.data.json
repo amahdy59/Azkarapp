@@ -1,5 +1,18 @@
 [
   {
+    "release": "2026-12-14-r2-media",
+    "ar": [
+      "تحميل أسرع وأكثر استقراراً للتسجيلات الصوتية والصور وبيانات التفسير والتجويد عبر نطاق الوسائط المخصص.",
+      "الحفاظ على التنزيلات الصوتية ودراسة التجويد المحفوظة مسبقاً على جهازك دون الحاجة لإعادة تنزيلها.",
+      "استمرار تشغيل الصوتيات والصور التعليمية وعناوين السور بسلاسة عبر الاتصال أو دون اتصال بالإنترنت."
+    ],
+    "en": [
+      "Faster, more reliable loading for audio recitations, images, and Tafsir and Tajweed packs through our dedicated media CDN.",
+      "Keep your previously downloaded audio and Tajweed study chapters working offline without re-downloading them.",
+      "Smooth playback and artwork loading across devotional readings, surahs, and learning guides online and offline."
+    ]
+  },
+  {
     "release": "2026-12-14-phase8-rc7",
     "ar": [
       "استمع بعناوين أوضح وأدوات ملائمة للهاتف واللوحي، واحتفظ بتركيز لوحة المفاتيح عند العودة إلى القراءة.",

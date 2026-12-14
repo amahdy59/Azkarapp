@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { DEFAULT_MEDIA_ORIGIN } from "../content/mediaOrigin";
 
 const BASE = import.meta.env.BASE_URL || "/";
 const GENERIC_COVER = `${BASE}assets/cards/wird-quran-720.webp`;
-const HOSTED_COVERS = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/visuals/surah/2026-11-04";
+const HOSTED_COVERS = `${DEFAULT_MEDIA_ORIGIN}/images/surah`;
 
 export function SurahArtwork({ name, focus }: { name?: string; focus?: string }) {
   const [fallback, setFallback] = useState(false);

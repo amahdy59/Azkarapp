@@ -3,7 +3,8 @@ import { webcrypto } from "node:crypto";
 import { Blob } from "node:buffer";
 import { readFile } from "node:fs/promises";
 import { createStudyReader, resolveStudyRows, TAJWEED_CACHE, validateStudyChapter } from "./tajweedStudy";
-import { TAJWEED_RELEASE } from "./tajweedAnchor";
+import { TAJWEED_BASE, TAJWEED_RELEASE } from "./tajweedAnchor";
+import { LEGACY_MEDIA_ORIGIN } from "./mediaOrigin";
 
 beforeEach(() => {
   vi.stubGlobal("crypto", webcrypto);
@@ -146,5 +147,31 @@ describe("Tajweed study integrity and explicit offline scope", () => {
     await expect(resolveStudyRows({ ayahs: {} } as never, "1:1", [{ position: 2, text: "fixture" }])).rejects.toThrow(
       "Incomplete canonical word identity",
     );
+  });
+
+  it("promotes cached manifest and chapter bytes from the legacy r2.dev origin without fetching", async () => {
+    const cache = cacheFixture();
+    const manifestBytes = await readFile(`${root}/manifest.json`);
+    const chapterBytes = await readFile(`${root}/1.json.gz`);
+    await cache.store.put(
+      `${LEGACY_MEDIA_ORIGIN}/tajweed/${TAJWEED_RELEASE}/manifest.json`,
+      new Response(manifestBytes, { status: 200 }),
+    );
+    await cache.store.put(
+      `${LEGACY_MEDIA_ORIGIN}/tajweed/${TAJWEED_RELEASE}/1.json.gz`,
+      new Response(chapterBytes, { status: 200 }),
+    );
+    const network = vi.fn(() => {
+      throw new Error("Should promote cached legacy tajweed files offline");
+    });
+
+    const reader = createStudyReader(network as unknown as typeof fetch, TAJWEED_BASE);
+    const { chapter, saved } = await reader.read(1);
+
+    expect(saved).toBe(true);
+    expect(chapter.surah).toBe(1);
+    expect(network).not.toHaveBeenCalled();
+    expect(cache.rows.has(`${TAJWEED_BASE}${TAJWEED_RELEASE}/manifest.json`)).toBe(true);
+    expect(cache.rows.has(`${TAJWEED_BASE}${TAJWEED_RELEASE}/1.json.gz`)).toBe(true);
   });
 });

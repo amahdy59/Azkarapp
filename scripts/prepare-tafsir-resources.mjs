@@ -96,7 +96,7 @@ export async function prepareTafsir(inputDirectory, outputDirectory) {
   await writeFile(`${outputDirectory}/trusted-releases.json`, JSON.stringify(trusted, null, 2) + "\n");
   await writeFile(
     "src/app/content/tafsirAnchor.ts",
-    `/** Generated source anchors. Preserve older approved releases unless explicitly withdrawn. */\nexport const TAFSIR_RELEASE = ${JSON.stringify(releaseId)};\nexport const TAFSIR_MANIFEST_SHA256 = ${JSON.stringify(digest(bytes))};\nexport const TAFSIR_MANIFESTS: Readonly<Record<string, string>> = ${JSON.stringify(trusted, null, 2)};\nexport const TAFSIR_BASE = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tafsir/";\n`,
+    `/** Generated source anchors. Preserve older approved releases unless explicitly withdrawn. */\nexport const TAFSIR_RELEASE = ${JSON.stringify(releaseId)};\nexport const TAFSIR_MANIFEST_SHA256 = ${JSON.stringify(digest(bytes))};\nexport const TAFSIR_MANIFESTS: Readonly<Record<string, string>> = ${JSON.stringify(trusted, null, 2)};\nexport const TAFSIR_BASE = "https://media.wa-zaker.com/data/tafsir/";\n`,
   );
   return {
     releaseId,

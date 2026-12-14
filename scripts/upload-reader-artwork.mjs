@@ -25,15 +25,8 @@ const results = [];
 for (const row of ledger.selected) {
   const objects = [
     {
-      file: row.original.master,
-      relativePath: `learning/reader-images/originals/${row.original.sha256}.jpg`,
-      sha256: row.original.sha256,
-      byteSize: row.original.bytes,
-      mimeType: "image/jpeg",
-    },
-    {
       file: `docs/learning/assets/${row.asset.path}`,
-      relativePath: `learning/reader-images/${row.asset.path}`,
+      relativePath: `images/learning/${row.asset.path}`,
       sha256: row.asset.sha256,
       byteSize: row.asset.bytes,
       mimeType: "image/webp",

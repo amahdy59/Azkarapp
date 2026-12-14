@@ -96,6 +96,32 @@ describe("media ownership and migration catalogue", () => {
       "metadata",
     );
   });
+  it("enforces flat canonical families and rejects legacy folder clutter", () => {
+    const webp = {
+      sha256: sha,
+      bytes: 10,
+      mime: "image/webp",
+      source: "owner",
+      rights: { status: "owner-authorized" },
+      reviewStatus: "approved",
+    };
+    expect(() => validateUpload(webp, `images/learning/${sha}.webp`)).not.toThrow();
+    expect(() => validateUpload(webp, `images/learning/hands/${sha}.webp`)).toThrow("flat");
+    const gz = { ...webp, mime: "application/gzip" };
+    expect(() => validateUpload(gz, `data/tafsir/1/${sha}.json.gz`)).toThrow("release folders");
+    expect(() => validateUpload(gz, `data/tajweed/1/${sha}.json.gz`)).toThrow("release folders");
+    expect(() => validateUpload(gz, `data/reminder-data/${sha}.bin`)).toThrow("data/reminders/");
+    const built = buildCatalogue([
+      row({
+        domain: "instruction-image",
+        appUse: "hands-step",
+        currentUrl: "https://media.wa-zaker.com/images/learning/" + sha + ".webp",
+        observedMime: "image/webp",
+        finalProposedR2Key: "images/learning/" + sha + ".webp",
+      }),
+    ]);
+    expect(built.assets[0].locations[0].destination?.key).toBe(`images/learning/${sha}.webp`);
+  });
   it("holds incomplete audio and keeps external delivery separate", () => {
     const catalogue = buildCatalogue([
       row({ audioVerification: "fresh-complete-file-verification-incomplete" }),

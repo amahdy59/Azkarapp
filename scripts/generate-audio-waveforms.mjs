@@ -19,10 +19,7 @@ const variants = [
   ).values(),
 ];
 const output = path.resolve("src/app/audio/audioWaveforms.json");
-const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev").replace(
-  /\/+$/,
-  "",
-);
+const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://media.wa-zaker.com").replace(/\/+$/, "");
 const browser = await chromium.launch({ headless: true });
 const peaks = JSON.parse(await fs.readFile(output, "utf8").catch(() => "{}"));
 const failures = [];

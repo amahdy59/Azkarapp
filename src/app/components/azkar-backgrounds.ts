@@ -1,3 +1,5 @@
+import { DEFAULT_MEDIA_ORIGIN } from "../content/mediaOrigin";
+
 export type AzkarBackgroundKey = "morning" | "evening" | "sleep" | "friday_morning" | "friday" | "prayer";
 
 export interface ResponsiveBackgroundAsset {
@@ -219,7 +221,8 @@ export function toSrcSet(items: readonly { src: string; width: number }[]): stri
 
 export function backgroundAssetUrl(path: string): string {
   if (usesHostedHomeArtwork()) {
-    return `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/visuals/home/2026-10-16${path}`;
+    const file = path.split("/").pop() ?? path;
+    return `${DEFAULT_MEDIA_ORIGIN}/images/home/backgrounds/${file}`;
   }
   const base = import.meta.env.BASE_URL || "/";
   const cleanBase = base.endsWith("/") ? base.slice(0, -1) : base;
@@ -228,9 +231,11 @@ export function backgroundAssetUrl(path: string): string {
 
 /** Versioned Home artwork; native/local builds retain packaged offline assets. */
 export function homeArtworkUrl(path: string): string {
-  return usesHostedHomeArtwork()
-    ? `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/visuals/home/2026-10-16-cards/${path}`
-    : `${import.meta.env.BASE_URL}${path}`;
+  if (usesHostedHomeArtwork()) {
+    const file = path.split("/").pop() ?? path;
+    return `${DEFAULT_MEDIA_ORIGIN}/images/home/cards/${file}`;
+  }
+  return `${import.meta.env.BASE_URL}${path}`;
 }
 
 function usesHostedHomeArtwork(): boolean {

@@ -17,7 +17,7 @@ for (const language of ["en", "ar"] as const) {
     expect(bytes.byteLength).toBe(variant.byteSize);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(variant.sha256);
     let audioRequests = 0;
-    await page.route("**/*.r2.dev/**", async (route) => {
+    await page.route(/https:\/\/(?:media\.wa-zaker\.com|[^/]+\.r2\.dev)\//, async (route) => {
       audioRequests++;
       await route.abort();
     });
@@ -33,7 +33,7 @@ for (const language of ["en", "ar"] as const) {
     await page.goto("/#/settings/downloads");
     await openDownloadManagement(page);
     await expect(page.getByTestId("downloads-scroll")).toBeVisible();
-    const url = `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/${variant.relativePath}?sha256=${variant.sha256}`;
+    const url = `https://media.wa-zaker.com/${variant.relativePath}?sha256=${variant.sha256}`;
     await page.evaluate(
       async ({ bytes, url, version }) => {
         const cache = await caches.open(`azkar-audio-v${version}`);

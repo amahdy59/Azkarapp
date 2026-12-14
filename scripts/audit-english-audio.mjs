@@ -6,10 +6,7 @@ import { loadTypeScriptModule } from "./load-typescript-module.mjs";
 
 const root = process.cwd();
 const manifest = loadTypeScriptModule(path.join(root, "src/app/audio/audioManifest.ts"));
-const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev").replace(
-  /\/+$/,
-  "",
-);
+const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://media.wa-zaker.com").replace(/\/+$/, "");
 
 const variants = Object.values(manifest.AUDIO_CATALOG.assets).flatMap((asset) =>
   asset.segments.flatMap((segment) =>

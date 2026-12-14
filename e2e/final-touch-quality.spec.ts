@@ -181,7 +181,8 @@ test("download survives navigation and cancels from the returning screen @cross-
     const original = fetch.bind(window);
     Object.assign(window, { __downloadAborts: 0 });
     window.fetch = async (input, options) => {
-      if (!String(input).includes("r2.dev/")) return original(input, options);
+      if (!String(input).includes("media.wa-zaker.com/") && !String(input).includes("r2.dev/"))
+        return original(input, options);
       return new Response(
         new ReadableStream<Uint8Array>({
           start(controller) {

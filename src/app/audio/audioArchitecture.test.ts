@@ -429,7 +429,7 @@ describe("explicit audio content architecture", () => {
     expect(morningAzkar.length).toBeGreaterThan(0);
 
     for (const zikr of morningAzkar) {
-      const resolution = resolveAudioAsset(zikr, { baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev" });
+      const resolution = resolveAudioAsset(zikr, { baseUrl: "https://media.wa-zaker.com" });
       expect(resolution.available, `Expected audio for ${zikr.id} to be available, but got: ${resolution.reason}`).toBe(
         true,
       );
@@ -444,7 +444,7 @@ describe("explicit audio content architecture", () => {
     expect(duas).toHaveLength(47);
 
     for (const dua of duas) {
-      const resolution = resolveAudioAsset(dua, { baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev" });
+      const resolution = resolveAudioAsset(dua, { baseUrl: "https://media.wa-zaker.com" });
       if (["friday-dua-13", "friday-dua-31"].includes(dua.id)) {
         expect(resolution).toEqual({ available: false, reason: "unassigned" });
         continue;
@@ -474,7 +474,7 @@ describe("explicit audio content architecture", () => {
     for (const id of expectedEnglishIds) {
       const zikr = ALL_AZKAR.find((item) => item.id === id)!;
       expect(zikr, `Expected zikr ${id} to exist`).toBeDefined();
-      const resolution = resolveAudioAsset(zikr, { baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev" });
+      const resolution = resolveAudioAsset(zikr, { baseUrl: "https://media.wa-zaker.com" });
       expect(resolution.available, `Expected audio for ${id} to be available, but got: ${resolution.reason}`).toBe(
         true,
       );
@@ -516,33 +516,33 @@ describe("explicit audio content architecture", () => {
     });
     expect(plan.entries).toHaveLength(1);
     expect(plan.entries[0]?.segmentsByVoice["abdullah-muhammad"]?.[0]?.url).toContain(
-      "quran/wu-hm-4/abdullah-muhammad/v1/wu-hm-4.mp3?sha256=f4ba5b49",
+      "audio/devotional/wu-hm-4/abdullah-muhammad/f4ba5b49fef6bb91d693276907cb6d6bdfac22118b768fe13ebb1625516d4607.mp3?sha256=f4ba5b49",
     );
   });
 
   it("maps shared morning and evening adhkar to their matching Arabic recordings", () => {
     const bismiAllahZikr = ALL_AZKAR.find((item) => item.id === "e-hm-86")!;
     const bismiAllahRes = resolveAudioAsset(bismiAllahZikr, {
-      baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev",
+      baseUrl: "https://media.wa-zaker.com",
     });
     expect(bismiAllahRes.available).toBe(true);
     if (bismiAllahRes.available) {
       expect(bismiAllahRes.segmentsByVoice["abdullah-muhammad"]?.[0]?.url).toContain(
-        "dua/m-hm-88/abdullah-muhammad/v1/m-hm-88.mp3",
+        "audio/devotional/m-hm-86/abdullah-muhammad/781817411e87cf1864861a426da96e36164bbdb3878818b8cbb18d1b32eb9171.mp3",
       );
       expect(bismiAllahRes.segmentsByVoice["english-george"]?.[0]?.url).toContain(
-        "dua/e-hm-86/english-george/v1/e-hm-86.mp3",
+        "audio/devotional/m-hm-86/english-george/a4e0b03970289404eebeb9780edc96a6df40e66213b12d0a533fc193ea6a6c6c.mp3",
       );
     }
 
     const aafiniZikr = ALL_AZKAR.find((item) => item.id === "e-hm-82")!;
     const aafiniRes = resolveAudioAsset(aafiniZikr, {
-      baseUrl: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev",
+      baseUrl: "https://media.wa-zaker.com",
     });
     expect(aafiniRes.available).toBe(true);
     if (aafiniRes.available) {
       expect(aafiniRes.segmentsByVoice["abdullah-muhammad"]?.[0]?.url).toContain(
-        "dua/m-hm-86/abdullah-muhammad/v1/m-hm-86.mp3",
+        "audio/devotional/m-hm-82/abdullah-muhammad/75fba4fa41967d3dbfac2e9b0193f173e719c88512ae706aaa0c8098f4048555.mp3",
       );
     }
   });

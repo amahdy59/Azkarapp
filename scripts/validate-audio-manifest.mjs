@@ -127,10 +127,7 @@ issues.push(
     { isSourceAllowed: allowAndroidSource, label: "Android" },
   ),
 );
-const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev").replace(
-  /\/+$/,
-  "",
-);
+const baseUrl = (process.env.VITE_AUDIO_BASE_URL || "https://media.wa-zaker.com").replace(/\/+$/, "");
 if (approvedVariants.length > 0 && !baseUrl) {
   issues.push({ code: "missing-base-url", message: "VITE_AUDIO_BASE_URL is required when approved assets exist." });
 }

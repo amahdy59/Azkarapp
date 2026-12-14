@@ -127,7 +127,7 @@ await writeImmutable(manifestPath, Buffer.from(`${JSON.stringify(manifest, null,
 const { AUDIO_CATALOG } = loadTypeScriptModule("src/app/audio/audioManifest.ts");
 const current = AUDIO_CATALOG.assets["s-hm-110b"];
 const original = current.segments[0].variants.find((variant) => variant.voiceId === current.defaultVoiceId);
-const currentUrl = `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/${original.relativePath}?sha256=${original.sha256}`;
+const currentUrl = `https://media.wa-zaker.com/${original.relativePath}?sha256=${original.sha256}`;
 const cards = recordings
   .map(
     (recording) =>

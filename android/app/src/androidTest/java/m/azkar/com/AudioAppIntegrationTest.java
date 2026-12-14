@@ -83,7 +83,7 @@ public class AudioAppIntegrationTest {
         String checksum = "28317506a10d61e8d8387d15a20527f24aef33af8002273a9fefcd65861d083d";
         assertEquals(checksum, hex(java.security.MessageDigest.getInstance("SHA-256").digest(recording)));
         String savedPreferences = null, savedOnboarding = null, savedBookmark = null;
-        String url = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/opendua/muhammad-jumah/v0.0.2/OD-003.mp3?sha256=" + checksum;
+        String url = "https://media.wa-zaker.com/audio/devotional/wu-hm-3/opendua-muhammad-jumah/28317506a10d61e8d8387d15a20527f24aef33af8002273a9fefcd65861d083d.mp3?sha256=" + checksum;
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(new Intent(context, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK))) {
             activity = scenario;

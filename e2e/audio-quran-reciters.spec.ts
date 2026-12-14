@@ -63,7 +63,9 @@ for (const language of ["ar", "en"] as const) {
           () => (window as unknown as { __quranSelectionAudio: HTMLAudioElement }).__quranSelectionAudio.src,
         ),
       )
-      .toContain("azkar/before_sleep/abdullah-muhammad/v1/s-hm-110b.mp3");
+      .toContain(
+        "audio/devotional/s-hm-110b/abdullah-muhammad/5aa6ef9f13ea737bdfdb3ebcda699ba5c1700d6d83d98f6668f4b686727a7555.mp3",
+      );
     await page.getByTestId("reader-audio-expand").click();
     await page.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
     const reciter = page.getByTestId("audio-reciter-select");
@@ -87,7 +89,14 @@ for (const language of ["ar", "en"] as const) {
             () => (window as unknown as { __quranSelectionAudio: HTMLAudioElement }).__quranSelectionAudio.src,
           ),
         )
-        .toContain(`quran/067/${candidate.id}/v1/067.mp3?sha256=`);
+        .toContain(`audio/devotional/s-hm-110b/${candidate.id}/`);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => (window as unknown as { __quranSelectionAudio: HTMLAudioElement }).__quranSelectionAudio.src,
+          ),
+        )
+        .toContain(".mp3?sha256=");
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem("azkar.audio-preferences.v1")!))).toMatchObject({
         quranReciterId: candidate.id,
         duaVoiceId: "opendua-muhammad-jumah",

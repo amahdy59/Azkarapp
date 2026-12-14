@@ -5,7 +5,7 @@
         {
           "id": "evening-e-hm-77e-segment-1-opendua-recording-000076",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-077-2.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-77e/opendua-muhammad-jumah/20ab2391214d2e73024fd313305d80fd40426556d7384cd96ec4a10da636312c.mp3",
           "durationMs": 83251,
           "byteSize": 833434,
           "sha256": "20ab2391214d2e73024fd313305d80fd40426556d7384cd96ec4a10da636312c",
@@ -18,7 +18,7 @@
         {
           "id": "evening-e-hm-78e-segment-1-opendua-recording-000078",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-078-2.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-78e/opendua-muhammad-jumah/3f91bdc30cad9cb53e3670b333aab3ded5c87eb05474b7d54aa55ff4323bcebe.mp3",
           "durationMs": 21428,
           "byteSize": 215194,
           "sha256": "3f91bdc30cad9cb53e3670b333aab3ded5c87eb05474b7d54aa55ff4323bcebe",
@@ -31,7 +31,7 @@
         {
           "id": "evening-e-hm-79-segment-1-opendua-recording-000079",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-079.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-79/opendua-muhammad-jumah/f6fc003736bd524e651eab7b510a3a34675d6a1c96c42400e5dc04cc54042338.mp3",
           "durationMs": 49634,
           "byteSize": 497432,
           "sha256": "f6fc003736bd524e651eab7b510a3a34675d6a1c96c42400e5dc04cc54042338",
@@ -44,7 +44,7 @@
         {
           "id": "evening-e-hm-80e-segment-1-opendua-recording-000081",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-080-2.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-80e/opendua-muhammad-jumah/5344f5c4fcaa9707fa46f0ca8c01b51421e34674012a735c8057ad9f3555e8b7.mp3",
           "durationMs": 46915,
           "byteSize": 470074,
           "sha256": "5344f5c4fcaa9707fa46f0ca8c01b51421e34674012a735c8057ad9f3555e8b7",
@@ -57,7 +57,7 @@
         {
           "id": "evening-e-hm-81e-segment-1-opendua-recording-000083",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-081-2.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-81e/opendua-muhammad-jumah/db1cab400e2e87763e79940fd3165b3e18182918696eb64223f6eea2f34bcf1a.mp3",
           "durationMs": 19730,
           "byteSize": 198394,
           "sha256": "db1cab400e2e87763e79940fd3165b3e18182918696eb64223f6eea2f34bcf1a",
@@ -70,7 +70,7 @@
         {
           "id": "evening-e-hm-82-segment-1-opendua-recording-000084",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-082.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-82/opendua-muhammad-jumah/ec79046d1d53bd0ecb2ebc3026d5da38f80194f171883557ef56d5a51663567f.mp3",
           "durationMs": 53119,
           "byteSize": 532232,
           "sha256": "ec79046d1d53bd0ecb2ebc3026d5da38f80194f171883557ef56d5a51663567f",
@@ -83,7 +83,7 @@
         {
           "id": "evening-e-hm-83-segment-1-opendua-recording-000085",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-083.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-83/opendua-muhammad-jumah/049ef4e5ef32aa2d0736656aae0c32fe496d8f6c412dd53e9f336ddfffd12842.mp3",
           "durationMs": 13898,
           "byteSize": 140072,
           "sha256": "049ef4e5ef32aa2d0736656aae0c32fe496d8f6c412dd53e9f336ddfffd12842",
@@ -96,7 +96,7 @@
         {
           "id": "evening-e-hm-84-segment-1-opendua-recording-000086",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-084.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-84/opendua-muhammad-jumah/1f5f1113cb8ea4bcce864cd8232bd4ec395320319d48b77a66a8c8fa6c86d054.mp3",
           "durationMs": 72021,
           "byteSize": 721112,
           "sha256": "1f5f1113cb8ea4bcce864cd8232bd4ec395320319d48b77a66a8c8fa6c86d054",
@@ -109,7 +109,7 @@
         {
           "id": "evening-e-hm-86-segment-1-opendua-recording-000088",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-086.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-86/opendua-muhammad-jumah/09cc95c1a30ada18c3383ce1930aeff1993c69fe51afc55a1c8d86c89b286e65.mp3",
           "durationMs": 16198,
           "byteSize": 162872,
           "sha256": "09cc95c1a30ada18c3383ce1930aeff1993c69fe51afc55a1c8d86c89b286e65",
@@ -122,7 +122,7 @@
         {
           "id": "evening-e-hm-87-segment-1-opendua-recording-000089",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-087.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-87/opendua-muhammad-jumah/25a44eb0e1824e0ecf8a6e756539cea35661905215eba55a9c991cf11db4efa9.mp3",
           "durationMs": 17072,
           "byteSize": 171752,
           "sha256": "25a44eb0e1824e0ecf8a6e756539cea35661905215eba55a9c991cf11db4efa9",
@@ -135,7 +135,7 @@
         {
           "id": "evening-e-hm-88-segment-1-opendua-recording-000090",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-088.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-88/opendua-muhammad-jumah/67c6a14f436d19b5da4e0033bcc7ccf1eaa20908a82d6b2b6bd665ed02b5687e.mp3",
           "durationMs": 24149,
           "byteSize": 242552,
           "sha256": "67c6a14f436d19b5da4e0033bcc7ccf1eaa20908a82d6b2b6bd665ed02b5687e",
@@ -148,7 +148,7 @@
         {
           "id": "evening-e-hm-89e-segment-1-opendua-recording-000092",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-089-2.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-89e/opendua-muhammad-jumah/a7410b0b7705643eb2c25db521201f32a69124d5a7a5d62bc152f8d1fee13dee.mp3",
           "durationMs": 36077,
           "byteSize": 361834,
           "sha256": "a7410b0b7705643eb2c25db521201f32a69124d5a7a5d62bc152f8d1fee13dee",
@@ -161,7 +161,7 @@
         {
           "id": "evening-e-hm-90e-segment-1-opendua-recording-000094",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-090-2.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-90e/opendua-muhammad-jumah/8d43cce6a8b3bd915b75ac614c38cf2c5eb04bd72ad90da9f0d37bce41f2ceb4.mp3",
           "durationMs": 46172,
           "byteSize": 462634,
           "sha256": "8d43cce6a8b3bd915b75ac614c38cf2c5eb04bd72ad90da9f0d37bce41f2ceb4",
@@ -174,7 +174,7 @@
         {
           "id": "evening-e-hm-91-segment-1-opendua-recording-000095",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-091.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-91/opendua-muhammad-jumah/41dbbf2db698c7189a205fb358458216b2a80a5df1c6615a599df2dcb46ebd2a.mp3",
           "durationMs": 3500,
           "byteSize": 35912,
           "sha256": "41dbbf2db698c7189a205fb358458216b2a80a5df1c6615a599df2dcb46ebd2a",
@@ -187,7 +187,7 @@
         {
           "id": "evening-e-hm-92-segment-1-opendua-recording-000096",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-092.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-92/opendua-muhammad-jumah/9a4cb219468ef60132392b370eafc3b2ea1326648630d20f468b50209edf1f99.mp3",
           "durationMs": 18103,
           "byteSize": 182072,
           "sha256": "9a4cb219468ef60132392b370eafc3b2ea1326648630d20f468b50209edf1f99",
@@ -200,7 +200,7 @@
         {
           "id": "evening-e-hm-96-segment-1-opendua-recording-000100",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-096.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-96/opendua-muhammad-jumah/e33a17bb7dec1821f76705d9d8a125e60f303fb8d10f69b80550ec3612a2f048.mp3",
           "durationMs": 6415,
           "byteSize": 65192,
           "sha256": "e33a17bb7dec1821f76705d9d8a125e60f303fb8d10f69b80550ec3612a2f048",
@@ -213,7 +213,7 @@
         {
           "id": "evening-e-hm-97-segment-1-opendua-recording-000101",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-097.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-97/opendua-muhammad-jumah/ada8ec3d2a902ca936e6b913c04d3cc7ae6f72b53448045231efcfc4ddb6d511.mp3",
           "durationMs": 8695,
           "byteSize": 87992,
           "sha256": "ada8ec3d2a902ca936e6b913c04d3cc7ae6f72b53448045231efcfc4ddb6d511",
@@ -226,7 +226,7 @@
         {
           "id": "evening-e-hm-98-segment-1-opendua-recording-000102",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-098.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-98/opendua-muhammad-jumah/27a6d4d94fa54c369980e6599c4f1fffdafa1044acdccc9e2989d27d46bc4e7d.mp3",
           "durationMs": 9170,
           "byteSize": 92792,
           "sha256": "27a6d4d94fa54c369980e6599c4f1fffdafa1044acdccc9e2989d27d46bc4e7d",
@@ -239,7 +239,7 @@
         {
           "id": "s-hm-108-1-opendua-recording-000112",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-108.mp3",
+          "relativePath": "audio/devotional/s-hm-108/opendua-muhammad-jumah/b73f58fc064f659372fef65d5feeabdbab7c32507cd5d7da8dd94de5725ef805.mp3",
           "durationMs": 17786,
           "byteSize": 178952,
           "sha256": "b73f58fc064f659372fef65d5feeabdbab7c32507cd5d7da8dd94de5725ef805",
@@ -252,7 +252,7 @@
         {
           "id": "s-hm-106-alhamdulillah-1-opendua-recording-000187",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-188-1.mp3",
+          "relativePath": "audio/devotional/s-hm-106-alhamdulillah/opendua-muhammad-jumah/7a3ec1d90cbcc849356963d87254a449d60cc96b42fcc46f1308d9684cbc9866.mp3",
           "durationMs": 2378,
           "byteSize": 24847,
           "sha256": "7a3ec1d90cbcc849356963d87254a449d60cc96b42fcc46f1308d9684cbc9866",
@@ -265,7 +265,7 @@
         {
           "id": "s-hm-106-allahu-akbar-1-opendua-recording-000231",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-241.mp3",
+          "relativePath": "audio/devotional/s-hm-106-allahu-akbar/opendua-muhammad-jumah/52da9f6ef5853117f05681595f37ac5741d784386fd98ba64252010dd2ccdcbb.mp3",
           "durationMs": 1826,
           "byteSize": 19352,
           "sha256": "52da9f6ef5853117f05681595f37ac5741d784386fd98ba64252010dd2ccdcbb",
@@ -278,7 +278,7 @@
         {
           "id": "s-hm-111-1-opendua-recording-000114",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-111.mp3",
+          "relativePath": "audio/devotional/s-hm-111/opendua-muhammad-jumah/4bef95667d39e04d782720f61ae0e871598c691942663173b99db9515ad18188.mp3",
           "durationMs": 38014,
           "byteSize": 381032,
           "sha256": "4bef95667d39e04d782720f61ae0e871598c691942663173b99db9515ad18188",
@@ -291,7 +291,7 @@
         {
           "id": "s-hm-104-1-opendua-recording-000108",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-104.mp3",
+          "relativePath": "audio/devotional/s-hm-104/opendua-muhammad-jumah/2d5167d9db7e1002521d5226615dc4d9579223aca117a7921370ddf5e8917d4c.mp3",
           "durationMs": 6353,
           "byteSize": 64472,
           "sha256": "2d5167d9db7e1002521d5226615dc4d9579223aca117a7921370ddf5e8917d4c",
@@ -304,7 +304,7 @@
         {
           "id": "s-hm-105-1-opendua-recording-000109",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-105.mp3",
+          "relativePath": "audio/devotional/s-hm-105/opendua-muhammad-jumah/c4e2e6ea1b19cea62178832d40357bf6839a00a8b08b601b273de88e898ea43f.mp3",
           "durationMs": 5699,
           "byteSize": 57992,
           "sha256": "c4e2e6ea1b19cea62178832d40357bf6839a00a8b08b601b273de88e898ea43f",
@@ -317,7 +317,7 @@
         {
           "id": "s-hm-102-1-opendua-recording-000106",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-102.mp3",
+          "relativePath": "audio/devotional/s-hm-102/opendua-muhammad-jumah/94573b654228c380cfb653cf51831e828d25e61c89880c0bec5fa3d5d811c7c2.mp3",
           "durationMs": 26215,
           "byteSize": 263192,
           "sha256": "94573b654228c380cfb653cf51831e828d25e61c89880c0bec5fa3d5d811c7c2",
@@ -330,7 +330,7 @@
         {
           "id": "s-hm-106-subhanallah-1-opendua-recording-000230",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-240.mp3",
+          "relativePath": "audio/devotional/s-hm-106-subhanallah/opendua-muhammad-jumah/9447189125a07d06a65e1549aa508deb24e456843c0364daa6605ff477ac6114.mp3",
           "durationMs": 2429,
           "byteSize": 25352,
           "sha256": "9447189125a07d06a65e1549aa508deb24e456843c0364daa6605ff477ac6114",
@@ -343,7 +343,7 @@
         {
           "id": "m-hm-79-1-opendua-recording-000079",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-079.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-79/opendua-muhammad-jumah/f6fc003736bd524e651eab7b510a3a34675d6a1c96c42400e5dc04cc54042338.mp3",
           "durationMs": 49634,
           "byteSize": 497432,
           "sha256": "f6fc003736bd524e651eab7b510a3a34675d6a1c96c42400e5dc04cc54042338",
@@ -356,7 +356,7 @@
         {
           "id": "m-hm-82-1-opendua-recording-000084",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-082.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-82/opendua-muhammad-jumah/ec79046d1d53bd0ecb2ebc3026d5da38f80194f171883557ef56d5a51663567f.mp3",
           "durationMs": 53119,
           "byteSize": 532232,
           "sha256": "ec79046d1d53bd0ecb2ebc3026d5da38f80194f171883557ef56d5a51663567f",
@@ -369,7 +369,7 @@
         {
           "id": "m-hm-83-1-opendua-recording-000085",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-083.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-83/opendua-muhammad-jumah/049ef4e5ef32aa2d0736656aae0c32fe496d8f6c412dd53e9f336ddfffd12842.mp3",
           "durationMs": 13898,
           "byteSize": 140072,
           "sha256": "049ef4e5ef32aa2d0736656aae0c32fe496d8f6c412dd53e9f336ddfffd12842",
@@ -382,7 +382,7 @@
         {
           "id": "m-hm-84-1-opendua-recording-000086",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-084.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-84/opendua-muhammad-jumah/1f5f1113cb8ea4bcce864cd8232bd4ec395320319d48b77a66a8c8fa6c86d054.mp3",
           "durationMs": 72021,
           "byteSize": 721112,
           "sha256": "1f5f1113cb8ea4bcce864cd8232bd4ec395320319d48b77a66a8c8fa6c86d054",
@@ -395,7 +395,7 @@
         {
           "id": "m-hm-86-1-opendua-recording-000088",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-086.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-86/opendua-muhammad-jumah/09cc95c1a30ada18c3383ce1930aeff1993c69fe51afc55a1c8d86c89b286e65.mp3",
           "durationMs": 16198,
           "byteSize": 162872,
           "sha256": "09cc95c1a30ada18c3383ce1930aeff1993c69fe51afc55a1c8d86c89b286e65",
@@ -408,7 +408,7 @@
         {
           "id": "m-hm-87-1-opendua-recording-000089",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-087.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-87/opendua-muhammad-jumah/25a44eb0e1824e0ecf8a6e756539cea35661905215eba55a9c991cf11db4efa9.mp3",
           "durationMs": 17072,
           "byteSize": 171752,
           "sha256": "25a44eb0e1824e0ecf8a6e756539cea35661905215eba55a9c991cf11db4efa9",
@@ -421,7 +421,7 @@
         {
           "id": "m-hm-88-1-opendua-recording-000090",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-088.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-88/opendua-muhammad-jumah/67c6a14f436d19b5da4e0033bcc7ccf1eaa20908a82d6b2b6bd665ed02b5687e.mp3",
           "durationMs": 24149,
           "byteSize": 242552,
           "sha256": "67c6a14f436d19b5da4e0033bcc7ccf1eaa20908a82d6b2b6bd665ed02b5687e",
@@ -434,7 +434,7 @@
         {
           "id": "m-hm-94-1-opendua-recording-000098",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-094.mp3",
+          "relativePath": "audio/devotional/m-hm-94/opendua-muhammad-jumah/daf91827f523a5fd39de671632e56ccd26de682e3519dea49e039a30c39c0d11.mp3",
           "durationMs": 17852,
           "byteSize": 179432,
           "sha256": "daf91827f523a5fd39de671632e56ccd26de682e3519dea49e039a30c39c0d11",
@@ -447,7 +447,7 @@
         {
           "id": "m-hm-96-1-opendua-recording-000100",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-096.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-96/opendua-muhammad-jumah/e33a17bb7dec1821f76705d9d8a125e60f303fb8d10f69b80550ec3612a2f048.mp3",
           "durationMs": 6415,
           "byteSize": 65192,
           "sha256": "e33a17bb7dec1821f76705d9d8a125e60f303fb8d10f69b80550ec3612a2f048",
@@ -460,7 +460,7 @@
         {
           "id": "m-hm-97-1-opendua-recording-000101",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-097.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-97/opendua-muhammad-jumah/ada8ec3d2a902ca936e6b913c04d3cc7ae6f72b53448045231efcfc4ddb6d511.mp3",
           "durationMs": 8695,
           "byteSize": 87992,
           "sha256": "ada8ec3d2a902ca936e6b913c04d3cc7ae6f72b53448045231efcfc4ddb6d511",
@@ -473,7 +473,7 @@
         {
           "id": "m-hm-98-1-opendua-recording-000102",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-098.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-98/opendua-muhammad-jumah/27a6d4d94fa54c369980e6599c4f1fffdafa1044acdccc9e2989d27d46bc4e7d.mp3",
           "durationMs": 9170,
           "byteSize": 92792,
           "sha256": "27a6d4d94fa54c369980e6599c4f1fffdafa1044acdccc9e2989d27d46bc4e7d",
@@ -486,7 +486,7 @@
         {
           "id": "ap-tasbeeh-tawhid-1-opendua-recording-000096",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-092.mp3",
+          "relativePath": "audio/devotional/evening-e-hm-92/opendua-muhammad-jumah/9a4cb219468ef60132392b370eafc3b2ea1326648630d20f468b50209edf1f99.mp3",
           "durationMs": 18103,
           "byteSize": 182072,
           "sha256": "9a4cb219468ef60132392b370eafc3b2ea1326648630d20f468b50209edf1f99",
@@ -499,7 +499,7 @@
         {
           "id": "wu-hm-1-seg-1-en-opendua-recording-000001",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-001.mp3",
+          "relativePath": "audio/devotional/wu-hm-1-english/opendua-muhammad-jumah/5ec821cf0c6538f5fc1f34833af8bdbff4da515849ae6e29a8a9d2430644f128.mp3",
           "durationMs": 16006,
           "byteSize": 160952,
           "sha256": "5ec821cf0c6538f5fc1f34833af8bdbff4da515849ae6e29a8a9d2430644f128",
@@ -512,7 +512,7 @@
         {
           "id": "m-hm-90m-1-opendua-recording-000093",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-090-1.mp3",
+          "relativePath": "audio/devotional/m-hm-90m/opendua-muhammad-jumah/8373a9052cd86eaaa741e9343dc55e2f5197689906e0f6398717e5ba0800b04c.mp3",
           "durationMs": 46586,
           "byteSize": 466954,
           "sha256": "8373a9052cd86eaaa741e9343dc55e2f5197689906e0f6398717e5ba0800b04c",
@@ -525,7 +525,7 @@
         {
           "id": "m-hm-89m-1-opendua-recording-000091",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-089-1.mp3",
+          "relativePath": "audio/devotional/m-hm-89m/opendua-muhammad-jumah/398cd51f6bc9b6c9738b1f3e104ba6676200e0bc31e4bea90f329d12f5807083.mp3",
           "durationMs": 37630,
           "byteSize": 377194,
           "sha256": "398cd51f6bc9b6c9738b1f3e104ba6676200e0bc31e4bea90f329d12f5807083",
@@ -538,7 +538,7 @@
         {
           "id": "m-hm-77m-1-opendua-recording-000075",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-077-1.mp3",
+          "relativePath": "audio/devotional/m-hm-77m/opendua-muhammad-jumah/bb5fbcd0cce781c52d225aba7b6a200eaaa1f6fceef75b69e75ac4f80e906e6d.mp3",
           "durationMs": 78050,
           "byteSize": 781594,
           "sha256": "bb5fbcd0cce781c52d225aba7b6a200eaaa1f6fceef75b69e75ac4f80e906e6d",
@@ -551,7 +551,7 @@
         {
           "id": "m-hm-80m-1-opendua-recording-000080",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-080-1.mp3",
+          "relativePath": "audio/devotional/m-hm-80m/opendua-muhammad-jumah/371efbbe72e36c2d1d09448b07031d6f606d3e496f138cbb75c2d4f8246b0fae.mp3",
           "durationMs": 41679,
           "byteSize": 417754,
           "sha256": "371efbbe72e36c2d1d09448b07031d6f606d3e496f138cbb75c2d4f8246b0fae",
@@ -564,7 +564,7 @@
         {
           "id": "m-hm-95-1-opendua-recording-000071",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-073.mp3",
+          "relativePath": "audio/devotional/m-hm-95/opendua-muhammad-jumah/724fbaf854e00dd8e138a699fc2a85b78b07fd62fd889ea933cd7a2127cdc7fe.mp3",
           "durationMs": 18297,
           "byteSize": 183992,
           "sha256": "724fbaf854e00dd8e138a699fc2a85b78b07fd62fd889ea933cd7a2127cdc7fe",
@@ -577,7 +577,7 @@
         {
           "id": "m-hm-78m-1-opendua-recording-000077",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-078-1.mp3",
+          "relativePath": "audio/devotional/m-hm-78m/opendua-muhammad-jumah/a078a281afb99a48205da157a2329fa1428502a0d9bc88b3746fcc2f454a2f95.mp3",
           "durationMs": 18974,
           "byteSize": 190714,
           "sha256": "a078a281afb99a48205da157a2329fa1428502a0d9bc88b3746fcc2f454a2f95",
@@ -590,7 +590,7 @@
         {
           "id": "m-hm-81m-1-opendua-recording-000082",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-081-1.mp3",
+          "relativePath": "audio/devotional/m-hm-81m/opendua-muhammad-jumah/044e3d601b2984d1365bada321b15218898eb9b7e4896ec79ce1a0e024141573.mp3",
           "durationMs": 22558,
           "byteSize": 226474,
           "sha256": "044e3d601b2984d1365bada321b15218898eb9b7e4896ec79ce1a0e024141573",
@@ -603,7 +603,7 @@
         {
           "id": "wu-hm-2-1-opendua-recording-000002",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-002.mp3",
+          "relativePath": "audio/devotional/wu-hm-2/opendua-muhammad-jumah/3414621c99d694cad116cdf6c4560c77222fdbb47f722fb114fe890a8b2c0035.mp3",
           "durationMs": 49337,
           "byteSize": 494312,
           "sha256": "3414621c99d694cad116cdf6c4560c77222fdbb47f722fb114fe890a8b2c0035",
@@ -616,7 +616,7 @@
         {
           "id": "ap-ref-7-seg-1-en-opendua-recording-000070",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-072.mp3",
+          "relativePath": "audio/devotional/ap-ref-7-english/opendua-muhammad-jumah/6c76beede422ec3c212b19b6e4fe7eaf1f208e3bd2fbf55d94b7d977d113854c.mp3",
           "durationMs": 23220,
           "byteSize": 233192,
           "sha256": "6c76beede422ec3c212b19b6e4fe7eaf1f208e3bd2fbf55d94b7d977d113854c",
@@ -629,7 +629,7 @@
         {
           "id": "clo-ref-4-seg-1-en-opendua-recording-000009",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-009.mp3",
+          "relativePath": "audio/devotional/clo-ref-4-english/opendua-muhammad-jumah/fc2a12f8010c5f53128b25d742a7c90fcf0e27c40d7bd3fa2ac0336d23a77eb3.mp3",
           "durationMs": 2237,
           "byteSize": 23432,
           "sha256": "fc2a12f8010c5f53128b25d742a7c90fcf0e27c40d7bd3fa2ac0336d23a77eb3",
@@ -642,7 +642,7 @@
         {
           "id": "da-ref-3-seg-1-en-opendua-recording-000126",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-125.mp3",
+          "relativePath": "audio/devotional/da-ref-3-english/opendua-muhammad-jumah/46348f230a394645ec360fd2d8ef4e3f8de4a4cde6a3a011d8a2c12eed5106ef.mp3",
           "durationMs": 9270,
           "byteSize": 93752,
           "sha256": "46348f230a394645ec360fd2d8ef4e3f8de4a4cde6a3a011d8a2c12eed5106ef",
@@ -655,7 +655,7 @@
         {
           "id": "da-ref-4-seg-1-en-opendua-recording-000124",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-123.mp3",
+          "relativePath": "audio/devotional/da-ref-4-english/opendua-muhammad-jumah/17d506b7c6e46a7a781f6fe8fdeeeebf6d3ce1171e4091ab46095fce2f880743.mp3",
           "durationMs": 19838,
           "byteSize": 199352,
           "sha256": "17d506b7c6e46a7a781f6fe8fdeeeebf6d3ce1171e4091ab46095fce2f880743",
@@ -668,7 +668,7 @@
         {
           "id": "da-ref-6-seg-1-en-opendua-recording-000121",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-120.mp3",
+          "relativePath": "audio/devotional/da-ref-6-english/opendua-muhammad-jumah/5f65378cce9af9443c9319357dde37f9124398f65ea75e871173396dd5bd02e4.mp3",
           "durationMs": 62225,
           "byteSize": 623192,
           "sha256": "5f65378cce9af9443c9319357dde37f9124398f65ea75e871173396dd5bd02e4",
@@ -681,7 +681,7 @@
         {
           "id": "fd-ref-2-seg-1-en-opendua-recording-000177",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-178-2.mp3",
+          "relativePath": "audio/devotional/fd-ref-2-english/opendua-muhammad-jumah/07f9ce087551e351d13e1b62fd61b6ef10b19f7169bcee4e20b537b96f14af67.mp3",
           "durationMs": 4246,
           "byteSize": 43327,
           "sha256": "07f9ce087551e351d13e1b62fd61b6ef10b19f7169bcee4e20b537b96f14af67",
@@ -694,7 +694,7 @@
         {
           "id": "fd-ref-4-seg-1-en-opendua-recording-000181",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-181.mp3",
+          "relativePath": "audio/devotional/fd-ref-4-english/opendua-muhammad-jumah/8902057c6e6315fdae2448586e46cd026c2f7f2c7da00d4ce795fabd63bf0091.mp3",
           "durationMs": 21698,
           "byteSize": 218072,
           "sha256": "8902057c6e6315fdae2448586e46cd026c2f7f2c7da00d4ce795fabd63bf0091",
@@ -707,7 +707,7 @@
         {
           "id": "ir-ref-4-seg-1-en-opendua-recording-000145",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-148.mp3",
+          "relativePath": "audio/devotional/ir-ref-4-english/opendua-muhammad-jumah/482e478c4d56485cb621528497d03ace5bc37bf634761a1c4c58129c021f2345.mp3",
           "durationMs": 5414,
           "byteSize": 55085,
           "sha256": "482e478c4d56485cb621528497d03ace5bc37bf634761a1c4c58129c021f2345",
@@ -720,7 +720,7 @@
         {
           "id": "misc-ref-4-seg-1-en-opendua-recording-000239",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-256.mp3",
+          "relativePath": "audio/devotional/misc-ref-4-english/opendua-muhammad-jumah/4c36d2db12f54bbdacb3d20714164dc5c786c33946e69d26a07654e5b4f9d095.mp3",
           "durationMs": 7456,
           "byteSize": 75512,
           "sha256": "4c36d2db12f54bbdacb3d20714164dc5c786c33946e69d26a07654e5b4f9d095",
@@ -733,7 +733,7 @@
         {
           "id": "misc-ref-6-seg-1-en-opendua-recording-000022",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-022.mp3",
+          "relativePath": "audio/devotional/misc-ref-6-english/opendua-muhammad-jumah/ab427080f1f3ee5f3ca7fa1e97be67ffd9b2e48219bc71132855863957311854.mp3",
           "durationMs": 5811,
           "byteSize": 59192,
           "sha256": "ab427080f1f3ee5f3ca7fa1e97be67ffd9b2e48219bc71132855863957311854",
@@ -746,7 +746,7 @@
         {
           "id": "misc-ref-7-seg-1-en-opendua-recording-000245",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-262-2.mp3",
+          "relativePath": "audio/devotional/misc-ref-7-english/opendua-muhammad-jumah/1347cbe383cf3a150f51cf35536f8feb5b479646bcc3709b191681362efdccd6.mp3",
           "durationMs": 8369,
           "byteSize": 84634,
           "sha256": "1347cbe383cf3a150f51cf35536f8feb5b479646bcc3709b191681362efdccd6",
@@ -759,7 +759,7 @@
         {
           "id": "msq-hm-20-seg-1-en-opendua-recording-000020",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-020.mp3",
+          "relativePath": "audio/devotional/msq-hm-20-english/opendua-muhammad-jumah/6cb854f2f767112e8700c35ad18c45f11bde7c005d4a8bc7c355068abbb3eac1.mp3",
           "durationMs": 31421,
           "byteSize": 315272,
           "sha256": "6cb854f2f767112e8700c35ad18c45f11bde7c005d4a8bc7c355068abbb3eac1",
@@ -772,7 +772,7 @@
         {
           "id": "msq-hm-21-seg-1-en-opendua-recording-000021",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-021.mp3",
+          "relativePath": "audio/devotional/msq-hm-21-english/opendua-muhammad-jumah/5b900ddca06233b5aa491477503700385f0b8be41d00d8f4536615807738f14d.mp3",
           "durationMs": 22619,
           "byteSize": 227192,
           "sha256": "5b900ddca06233b5aa491477503700385f0b8be41d00d8f4536615807738f14d",
@@ -785,7 +785,7 @@
         {
           "id": "ne-ref-2-seg-1-en-opendua-recording-000170",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-172.mp3",
+          "relativePath": "audio/devotional/ne-ref-2-english/opendua-muhammad-jumah/31d0e4c3e665c1188e8acd59fba27737e50856ceb09c32736c3870cb1ca4c8e3.mp3",
           "durationMs": 5121,
           "byteSize": 52232,
           "sha256": "31d0e4c3e665c1188e8acd59fba27737e50856ceb09c32736c3870cb1ca4c8e3",
@@ -798,7 +798,7 @@
         {
           "id": "ne-ref-3-seg-1-en-opendua-recording-000171",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-173.mp3",
+          "relativePath": "audio/devotional/ne-ref-3-english/opendua-muhammad-jumah/8580d943a389a4072b039ec5b2fee6f8f8f558b5fad4fd3e66c35ad5deb425c7.mp3",
           "durationMs": 4813,
           "byteSize": 49112,
           "sha256": "8580d943a389a4072b039ec5b2fee6f8f8f558b5fad4fd3e66c35ad5deb425c7",
@@ -811,7 +811,7 @@
         {
           "id": "ne-ref-4-seg-1-en-opendua-recording-000166",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-168.mp3",
+          "relativePath": "audio/devotional/ne-ref-4-english/opendua-muhammad-jumah/b4f5d49830d911aedfdc795e3eaa057bf34253aacff5d3e38e96dc979e2dc743.mp3",
           "durationMs": 10525,
           "byteSize": 106232,
           "sha256": "b4f5d49830d911aedfdc795e3eaa057bf34253aacff5d3e38e96dc979e2dc743",
@@ -824,7 +824,7 @@
         {
           "id": "pur-ref-4-seg-1-en-opendua-recording-000011",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-011.mp3",
+          "relativePath": "audio/devotional/pur-ref-4-english/opendua-muhammad-jumah/f4c32bf530de8ee45599cbfe9de32a6b46015c946f684d8e952b3bc35735624d.mp3",
           "durationMs": 1645,
           "byteSize": 17432,
           "sha256": "f4c32bf530de8ee45599cbfe9de32a6b46015c946f684d8e952b3bc35735624d",
@@ -837,7 +837,7 @@
         {
           "id": "pur-ref-5-seg-1-en-opendua-recording-000013",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-013.mp3",
+          "relativePath": "audio/devotional/pur-ref-5-english/opendua-muhammad-jumah/2baf9b29015694376eb651a96793c31bba9add9604efd5949207f5892271819c.mp3",
           "durationMs": 19148,
           "byteSize": 192392,
           "sha256": "2baf9b29015694376eb651a96793c31bba9add9604efd5949207f5892271819c",
@@ -850,7 +850,7 @@
         {
           "id": "pur-ref-6-seg-1-en-opendua-recording-000015",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-015.mp3",
+          "relativePath": "audio/devotional/pur-ref-6-english/opendua-muhammad-jumah/23c005d55ef8acb4ad5e997dc3007644958f7e2da94296fedc9a2647d8cab2c0.mp3",
           "durationMs": 16822,
           "byteSize": 169112,
           "sha256": "23c005d55ef8acb4ad5e997dc3007644958f7e2da94296fedc9a2647d8cab2c0",
@@ -863,7 +863,7 @@
         {
           "id": "sc-ref-3-seg-1-en-opendua-recording-000188",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-188-2.mp3",
+          "relativePath": "audio/devotional/sc-ref-3-english/opendua-muhammad-jumah/c52f61864ea4404529a945d236c6eae2e65c743dbbae759b2f80061f9f1f5010.mp3",
           "durationMs": 2894,
           "byteSize": 29887,
           "sha256": "c52f61864ea4404529a945d236c6eae2e65c743dbbae759b2f80061f9f1f5010",
@@ -876,7 +876,7 @@
         {
           "id": "sc-ref-4-seg-1-en-opendua-recording-000189",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-188-3.mp3",
+          "relativePath": "audio/devotional/sc-ref-4-english/opendua-muhammad-jumah/2a50d247a9fb3ab83cb328e5ba3d3e69020086f906d5158c3a9786cfa79cf332.mp3",
           "durationMs": 4889,
           "byteSize": 49807,
           "sha256": "2a50d247a9fb3ab83cb328e5ba3d3e69020086f906d5158c3a9786cfa79cf332",
@@ -889,7 +889,7 @@
         {
           "id": "sc-ref-5-seg-1-en-opendua-recording-000199",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-198.mp3",
+          "relativePath": "audio/devotional/sc-ref-5-english/opendua-muhammad-jumah/83467ff882dc0a50aa7bf48902f42973685b974a92b723635e78a04a0db28191.mp3",
           "durationMs": 3173,
           "byteSize": 32792,
           "sha256": "83467ff882dc0a50aa7bf48902f42973685b974a92b723635e78a04a0db28191",
@@ -902,7 +902,7 @@
         {
           "id": "sc-ref-7-seg-1-en-opendua-recording-000191",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-190.mp3",
+          "relativePath": "audio/devotional/sc-ref-7-english/opendua-muhammad-jumah/775408b327ce9e01ccef010188a4ae8faf210c4286ccf516234b71fa64c8778a.mp3",
           "durationMs": 10582,
           "byteSize": 106712,
           "sha256": "775408b327ce9e01ccef010188a4ae8faf210c4286ccf516234b71fa64c8778a",
@@ -915,7 +915,7 @@
         {
           "id": "sc-ref-8-seg-1-en-opendua-recording-000150",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-154.mp3",
+          "relativePath": "audio/devotional/sc-ref-8-english/opendua-muhammad-jumah/6fabd47bfc3f340f30afbed21bd9582ee4657695c799ff34b36110fb88abdfcb.mp3",
           "durationMs": 19886,
           "byteSize": 199832,
           "sha256": "6fabd47bfc3f340f30afbed21bd9582ee4657695c799ff34b36110fb88abdfcb",
@@ -928,7 +928,7 @@
         {
           "id": "tr-ref-1-seg-1-en-opendua-recording-000207",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-207-1.mp3",
+          "relativePath": "audio/devotional/tr-ref-1-english/opendua-muhammad-jumah/26f75d751bc3f87da62a9a86691ea6dfdceb41a4232a994e0696d8bbb3dd9660.mp3",
           "durationMs": 78377,
           "byteSize": 784714,
           "sha256": "26f75d751bc3f87da62a9a86691ea6dfdceb41a4232a994e0696d8bbb3dd9660",
@@ -941,7 +941,7 @@
         {
           "id": "friday-dua-03-complete-opendua-recording-000055",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-057.mp3",
+          "relativePath": "audio/devotional/friday-dua-03-english/opendua-muhammad-jumah/d984b1a8ce123208402dc02f24b8f22c4bf71dbe7f1085d9f29f391057fbbf62.mp3",
           "durationMs": 23359,
           "byteSize": 234632,
           "sha256": "d984b1a8ce123208402dc02f24b8f22c4bf71dbe7f1085d9f29f391057fbbf62",
@@ -954,7 +954,7 @@
         {
           "id": "friday-dua-06-1-opendua-recording-000057",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-059.mp3",
+          "relativePath": "audio/devotional/friday-dua-06/opendua-muhammad-jumah/4241744f6c3575f7c74620f535f080ad14f1249c3643e9f63ec89f303a622b57.mp3",
           "durationMs": 9615,
           "byteSize": 97112,
           "sha256": "4241744f6c3575f7c74620f535f080ad14f1249c3643e9f63ec89f303a622b57",
@@ -967,7 +967,7 @@
         {
           "id": "friday-dua-19-1-opendua-recording-000059",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-061.mp3",
+          "relativePath": "audio/devotional/friday-dua-19/opendua-muhammad-jumah/bbe998b93e317f72ec5868330266829df1a03c66ddfb78583966833428ab914b.mp3",
           "durationMs": 11976,
           "byteSize": 120632,
           "sha256": "bbe998b93e317f72ec5868330266829df1a03c66ddfb78583966833428ab914b",
@@ -980,7 +980,7 @@
         {
           "id": "friday-dua-29-1-opendua-recording-000045",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-047.mp3",
+          "relativePath": "audio/devotional/friday-dua-29/opendua-muhammad-jumah/f40acdd211e3fa5a5162fed15bcfe655dc8e46389f3f06b6b7277e68d13dedf9.mp3",
           "durationMs": 23276,
           "byteSize": 233672,
           "sha256": "f40acdd211e3fa5a5162fed15bcfe655dc8e46389f3f06b6b7277e68d13dedf9",
@@ -993,7 +993,7 @@
         {
           "id": "comprehensive-dua-36-1-opendua-recording-000246",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-263.mp3",
+          "relativePath": "audio/devotional/comprehensive-dua-36/opendua-muhammad-jumah/45b37cd77d05029b8397424591e74d7ee5561d6e177f6f0038ea0b18c572001b.mp3",
           "durationMs": 9129,
           "byteSize": 92312,
           "sha256": "45b37cd77d05029b8397424591e74d7ee5561d6e177f6f0038ea0b18c572001b",
@@ -1006,7 +1006,7 @@
         {
           "id": "friday-dua-33-1-opendua-recording-000136",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-136.mp3",
+          "relativePath": "audio/devotional/friday-dua-33/opendua-muhammad-jumah/f4a857bc183555253f5380111f7b5135ef136ab8105f7c864f5f93adf0f137ea.mp3",
           "durationMs": 14415,
           "byteSize": 145112,
           "sha256": "f4a857bc183555253f5380111f7b5135ef136ab8105f7c864f5f93adf0f137ea",
@@ -1019,7 +1019,7 @@
         {
           "id": "friday-dua-04-1-opendua-recording-000225",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-235.mp3",
+          "relativePath": "audio/devotional/friday-dua-04/opendua-muhammad-jumah/a96c2d139f9dd41d22a3bab43dee9815045c4d2658a7e6224c463b164bd4cb81.mp3",
           "durationMs": 14340,
           "byteSize": 144392,
           "sha256": "a96c2d139f9dd41d22a3bab43dee9815045c4d2658a7e6224c463b164bd4cb81",
@@ -1032,7 +1032,7 @@
         {
           "id": "friday-dua-20-1-opendua-recording-000125",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-124.mp3",
+          "relativePath": "audio/devotional/friday-dua-20/opendua-muhammad-jumah/e5d5239e0e269750fd46b4cd7c3a66e0860fe4fbf31a8129009c739493a99135.mp3",
           "durationMs": 13898,
           "byteSize": 140072,
           "sha256": "e5d5239e0e269750fd46b4cd7c3a66e0860fe4fbf31a8129009c739493a99135",
@@ -1045,7 +1045,7 @@
         {
           "id": "friday-dua-03-1-opendua-recording-000055",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-057.mp3",
+          "relativePath": "audio/devotional/friday-dua-03-english/opendua-muhammad-jumah/d984b1a8ce123208402dc02f24b8f22c4bf71dbe7f1085d9f29f391057fbbf62.mp3",
           "durationMs": 23359,
           "byteSize": 234632,
           "sha256": "d984b1a8ce123208402dc02f24b8f22c4bf71dbe7f1085d9f29f391057fbbf62",
@@ -1058,7 +1058,7 @@
         {
           "id": "friday-dua-12-1-opendua-recording-000124",
           "voiceId": "opendua-muhammad-jumah",
-          "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-123.mp3",
+          "relativePath": "audio/devotional/da-ref-4-english/opendua-muhammad-jumah/17d506b7c6e46a7a781f6fe8fdeeeebf6d3ce1171e4091ab46095fce2f880743.mp3",
           "durationMs": 19838,
           "byteSize": 199352,
           "sha256": "17d506b7c6e46a7a781f6fe8fdeeeebf6d3ce1171e4091ab46095fce2f880743",
@@ -1071,7 +1071,7 @@
         {
           "id": "quran-002-mp3quran-al-minshawi-5587a9c67978",
           "voiceId": "mp3quran-al-minshawi",
-          "relativePath": "quran/mp3quran/112/r1/002.mp3",
+          "relativePath": "audio/quran/mp3quran-al-minshawi/mp3quran-reading-112-r1/surah-002/5587a9c679781aac634409cf36af2925957ce459087c052ae69ec1fba53afbdb.mp3",
           "durationMs": 8216563,
           "byteSize": 131473974,
           "sha256": "5587a9c679781aac634409cf36af2925957ce459087c052ae69ec1fba53afbdb",
@@ -1080,7 +1080,7 @@
         {
           "id": "quran-002-mp3quran-al-hussary-49e6bc731092",
           "voiceId": "mp3quran-al-hussary",
-          "relativePath": "quran/mp3quran/118/r1/002.mp3",
+          "relativePath": "audio/quran/mp3quran-al-hussary/mp3quran-reading-118-r1/surah-002/49e6bc7310928aa360addc5b7ad8a034c049ec1613ce6bf36a0bb0390581f9d3.mp3",
           "durationMs": 11957350,
           "byteSize": 191343486,
           "sha256": "49e6bc7310928aa360addc5b7ad8a034c049ec1613ce6bf36a0bb0390581f9d3",
@@ -1089,7 +1089,7 @@
         {
           "id": "quran-002-mp3quran-yasser-al-dosari-d390ae18bf32",
           "voiceId": "mp3quran-yasser-al-dosari",
-          "relativePath": "quran/mp3quran/92/r1/002.mp3",
+          "relativePath": "audio/quran/mp3quran-yasser-al-dosari/mp3quran-reading-92-r1/surah-002/d390ae18bf320e6073e4736a72e8dd4a24ea363a80ab4696281e2b990d2aeb25.mp3",
           "durationMs": 7247412,
           "byteSize": 115965282,
           "sha256": "d390ae18bf320e6073e4736a72e8dd4a24ea363a80ab4696281e2b990d2aeb25",
@@ -1098,7 +1098,7 @@
         {
           "id": "quran-002-mp3quran-abdullah-al-juhani-1d3e1c4f78f7",
           "voiceId": "mp3quran-abdullah-al-juhani",
-          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/1d3e1c4f78f73bdda01369b21bc4253aec67cef248b512806d3c4c1d012901f7.mp3",
+          "relativePath": "audio/quran/mp3quran-abdullah-al-juhani/mp3quran-recitation-60-r1/surah-002/1d3e1c4f78f73bdda01369b21bc4253aec67cef248b512806d3c4c1d012901f7.mp3",
           "durationMs": 5964000,
           "byteSize": 95427205,
           "sha256": "1d3e1c4f78f73bdda01369b21bc4253aec67cef248b512806d3c4c1d012901f7",
@@ -1109,7 +1109,7 @@
         {
           "id": "quran-002-mp3quran-bandar-baleela-1677e8025c4f",
           "voiceId": "mp3quran-bandar-baleela",
-          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8.mp3",
+          "relativePath": "audio/quran/mp3quran-bandar-baleela/mp3quran-recitation-181-r1/surah-002/1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8.mp3",
           "durationMs": 6328790,
           "byteSize": 202544646,
           "sha256": "1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8",
@@ -1120,7 +1120,7 @@
         {
           "id": "quran-002-mp3quran-ali-jaber-512e2fc22621",
           "voiceId": "mp3quran-ali-jaber",
-          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee.mp3",
+          "relativePath": "audio/quran/mp3quran-ali-jaber/mp3quran-recitation-74-r1/surah-002/512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee.mp3",
           "durationMs": 6227984,
           "byteSize": 249129842,
           "sha256": "512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee",
@@ -1135,7 +1135,7 @@
         {
           "id": "quran-018-mp3quran-al-minshawi-906edf29272e",
           "voiceId": "mp3quran-al-minshawi",
-          "relativePath": "quran/mp3quran/112/r1/018.mp3",
+          "relativePath": "audio/quran/mp3quran-al-minshawi/mp3quran-reading-112-r1/surah-018/906edf29272ecc1e87a74e3496f48bc5cc344a04abd1dabc2eb94b37bce06009.mp3",
           "durationMs": 2102343,
           "byteSize": 33646454,
           "sha256": "906edf29272ecc1e87a74e3496f48bc5cc344a04abd1dabc2eb94b37bce06009",
@@ -1144,7 +1144,7 @@
         {
           "id": "quran-018-mp3quran-al-hussary-a310366fb99a",
           "voiceId": "mp3quran-al-hussary",
-          "relativePath": "quran/mp3quran/118/r1/018.mp3",
+          "relativePath": "audio/quran/mp3quran-al-hussary/mp3quran-reading-118-r1/surah-018/a310366fb99a45aeb4b371a893ee1bf3af5b3cbf43ea1ff4fe8fbd2c27a664a4.mp3",
           "durationMs": 2869350,
           "byteSize": 45935480,
           "sha256": "a310366fb99a45aeb4b371a893ee1bf3af5b3cbf43ea1ff4fe8fbd2c27a664a4",
@@ -1153,7 +1153,7 @@
         {
           "id": "quran-018-mp3quran-yasser-al-dosari-1da146d6f2ab",
           "voiceId": "mp3quran-yasser-al-dosari",
-          "relativePath": "quran/mp3quran/92/r1/018.mp3",
+          "relativePath": "audio/quran/mp3quran-yasser-al-dosari/mp3quran-reading-92-r1/surah-018/1da146d6f2abbdfc8dcadc0404ad66aa217da41c127b93c6b9f7687526105b92.mp3",
           "durationMs": 1743517,
           "byteSize": 27902951,
           "sha256": "1da146d6f2abbdfc8dcadc0404ad66aa217da41c127b93c6b9f7687526105b92",
@@ -1162,7 +1162,7 @@
         {
           "id": "quran-018-mp3quran-abdullah-al-juhani-881f6b6a516b",
           "voiceId": "mp3quran-abdullah-al-juhani",
-          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/881f6b6a516b4529f0c9109b5c923348ea76582131f545c819690ae964df1cc8.mp3",
+          "relativePath": "audio/quran/mp3quran-abdullah-al-juhani/mp3quran-recitation-60-r1/surah-018/881f6b6a516b4529f0c9109b5c923348ea76582131f545c819690ae964df1cc8.mp3",
           "durationMs": 1272000,
           "byteSize": 20350975,
           "sha256": "881f6b6a516b4529f0c9109b5c923348ea76582131f545c819690ae964df1cc8",
@@ -1173,7 +1173,7 @@
         {
           "id": "quran-018-mp3quran-bandar-baleela-91712635244c",
           "voiceId": "mp3quran-bandar-baleela",
-          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0.mp3",
+          "relativePath": "audio/quran/mp3quran-bandar-baleela/mp3quran-recitation-181-r1/surah-018/91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0.mp3",
           "durationMs": 1451755,
           "byteSize": 23234940,
           "sha256": "91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0",
@@ -1184,7 +1184,7 @@
         {
           "id": "quran-018-mp3quran-ali-jaber-b97f333b701c",
           "voiceId": "mp3quran-ali-jaber",
-          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0.mp3",
+          "relativePath": "audio/quran/mp3quran-ali-jaber/mp3quran-recitation-74-r1/surah-018/b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0.mp3",
           "durationMs": 1740016,
           "byteSize": 41770883,
           "sha256": "b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0",
@@ -1199,7 +1199,7 @@
         {
           "id": "s-hm-110a-mp3quran-al-minshawi-990eb9d15753",
           "voiceId": "mp3quran-al-minshawi",
-          "relativePath": "quran/mp3quran/112/r1/032.mp3",
+          "relativePath": "audio/quran/mp3quran-al-minshawi/mp3quran-reading-112-r1/surah-032/990eb9d15753a70e380f44c3561d777440d400e844ca273cae6ff1749c818177.mp3",
           "durationMs": 448243,
           "byteSize": 7180865,
           "sha256": "990eb9d15753a70e380f44c3561d777440d400e844ca273cae6ff1749c818177",
@@ -1208,7 +1208,7 @@
         {
           "id": "s-hm-110a-mp3quran-al-hussary-9b8e4c8776ba",
           "voiceId": "mp3quran-al-hussary",
-          "relativePath": "quran/mp3quran/118/r1/032.mp3",
+          "relativePath": "audio/quran/mp3quran-al-hussary/mp3quran-reading-118-r1/surah-032/9b8e4c8776ba7f947e10b4e128217347b6c5adbc869924778015bc401acc6151.mp3",
           "durationMs": 826810,
           "byteSize": 13254837,
           "sha256": "9b8e4c8776ba7f947e10b4e128217347b6c5adbc869924778015bc401acc6151",
@@ -1217,7 +1217,7 @@
         {
           "id": "s-hm-110a-mp3quran-yasser-al-dosari-43373a3f1448",
           "voiceId": "mp3quran-yasser-al-dosari",
-          "relativePath": "quran/mp3quran/92/r1/032.mp3",
+          "relativePath": "audio/quran/mp3quran-yasser-al-dosari/mp3quran-reading-92-r1/surah-032/43373a3f14481b1216c53ec2f0eeedac3a3f1c1427939fd427a73ed92d482385.mp3",
           "durationMs": 494707,
           "byteSize": 7921996,
           "sha256": "43373a3f14481b1216c53ec2f0eeedac3a3f1c1427939fd427a73ed92d482385",
@@ -1226,7 +1226,7 @@
         {
           "id": "s-hm-110a-mp3quran-abdullah-al-juhani-40b16eec0e1e",
           "voiceId": "mp3quran-abdullah-al-juhani",
-          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/40b16eec0e1e9e7adbb53612ac5da4813e59b550a751315c2c91e07264ee1e83.mp3",
+          "relativePath": "audio/quran/mp3quran-abdullah-al-juhani/mp3quran-recitation-60-r1/surah-032/40b16eec0e1e9e7adbb53612ac5da4813e59b550a751315c2c91e07264ee1e83.mp3",
           "durationMs": 309000,
           "byteSize": 4948355,
           "sha256": "40b16eec0e1e9e7adbb53612ac5da4813e59b550a751315c2c91e07264ee1e83",
@@ -1237,7 +1237,7 @@
         {
           "id": "s-hm-110a-mp3quran-bandar-baleela-5d7bbac28619",
           "voiceId": "mp3quran-bandar-baleela",
-          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a.mp3",
+          "relativePath": "audio/quran/mp3quran-bandar-baleela/mp3quran-recitation-181-r1/surah-032/5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a.mp3",
           "durationMs": 458240,
           "byteSize": 7355199,
           "sha256": "5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a",
@@ -1248,7 +1248,7 @@
         {
           "id": "s-hm-110a-mp3quran-ali-jaber-31e49918d7c1",
           "voiceId": "mp3quran-ali-jaber",
-          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144.mp3",
+          "relativePath": "audio/quran/mp3quran-ali-jaber/mp3quran-recitation-74-r1/surah-032/31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144.mp3",
           "durationMs": 395024,
           "byteSize": 9491063,
           "sha256": "31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144",
@@ -1263,7 +1263,7 @@
         {
           "id": "s-hm-110b-mp3quran-abdullah-al-juhani-15c427f738ea",
           "voiceId": "mp3quran-abdullah-al-juhani",
-          "relativePath": "quran/mp3quran/mp3quran-abdullah-al-juhani/15c427f738ea994ae54085c9944c8897d48248f6a251622a5b4ab658bb44141c.mp3",
+          "relativePath": "audio/quran/mp3quran-abdullah-al-juhani/mp3quran-recitation-60-r1/surah-067/15c427f738ea994ae54085c9944c8897d48248f6a251622a5b4ab658bb44141c.mp3",
           "durationMs": 300996,
           "byteSize": 4822015,
           "sha256": "15c427f738ea994ae54085c9944c8897d48248f6a251622a5b4ab658bb44141c",
@@ -1274,7 +1274,7 @@
         {
           "id": "s-hm-110b-mp3quran-bandar-baleela-0883be0a29ab",
           "voiceId": "mp3quran-bandar-baleela",
-          "relativePath": "quran/mp3quran/mp3quran-bandar-baleela/0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552.mp3",
+          "relativePath": "audio/quran/mp3quran-bandar-baleela/mp3quran-recitation-181-r1/surah-067/0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552.mp3",
           "durationMs": 405473,
           "byteSize": 12998482,
           "sha256": "0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552",
@@ -1285,7 +1285,7 @@
         {
           "id": "s-hm-110b-mp3quran-ali-jaber-1bdc7be681e9",
           "voiceId": "mp3quran-ali-jaber",
-          "relativePath": "quran/mp3quran/mp3quran-ali-jaber/1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255.mp3",
+          "relativePath": "audio/quran/mp3quran-ali-jaber/mp3quran-recitation-74-r1/surah-067/1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255.mp3",
           "durationMs": 373002,
           "byteSize": 8962550,
           "sha256": "1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255",
@@ -1315,7 +1315,7 @@
             {
               "id": "opendua-home-hm-15-recording-000016",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-016.mp3",
+              "relativePath": "audio/devotional/opendua-home-hm-15/opendua-muhammad-jumah/509d426c9cbd355e29943ee6f20fbb9b9aee422f412e8b673439c1db51d21eca.mp3",
               "durationMs": 13605,
               "byteSize": 136952,
               "sha256": "509d426c9cbd355e29943ee6f20fbb9b9aee422f412e8b673439c1db51d21eca",
@@ -1346,7 +1346,7 @@
             {
               "id": "opendua-home-hm-18-recording-000017",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-017.mp3",
+              "relativePath": "audio/devotional/opendua-home-hm-18/opendua-muhammad-jumah/08d0d9120a9c11b6e2d8483dbb5797e3488c73f9ff8a1d7ee9966c4932c5bce9.mp3",
               "durationMs": 18170,
               "byteSize": 182792,
               "sha256": "08d0d9120a9c11b6e2d8483dbb5797e3488c73f9ff8a1d7ee9966c4932c5bce9",
@@ -1377,7 +1377,7 @@
             {
               "id": "opendua-in-prayer-opening-praise-recording-000026",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-028.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-opening-praise/opendua-muhammad-jumah/982af3b30889296f32cc3e7627422fa340512334ca0aa07b969f6d19b4a9a158.mp3",
               "durationMs": 16020,
               "byteSize": 161192,
               "sha256": "982af3b30889296f32cc3e7627422fa340512334ca0aa07b969f6d19b4a9a158",
@@ -1408,7 +1408,7 @@
             {
               "id": "opendua-in-prayer-ruku-tasbih-recording-000031",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-033.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-tasbih/opendua-muhammad-jumah/70e8490b837dc86ec1b36642dd8f4b57a9b611c71cf05e1b81742ad8879bc1b5.mp3",
               "durationMs": 3807,
               "byteSize": 39032,
               "sha256": "70e8490b837dc86ec1b36642dd8f4b57a9b611c71cf05e1b81742ad8879bc1b5",
@@ -1439,7 +1439,7 @@
             {
               "id": "opendua-in-prayer-ruku-sujud-forgiveness-recording-000032",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-034.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-sujud-forgiveness/opendua-muhammad-jumah/b132c6f690bac402d6d0d57d03dc2c71a484b429dfa6af3a24e1b0abf32a874a.mp3",
               "durationMs": 10305,
               "byteSize": 104072,
               "sha256": "b132c6f690bac402d6d0d57d03dc2c71a484b429dfa6af3a24e1b0abf32a874a",
@@ -1470,7 +1470,7 @@
             {
               "id": "opendua-in-prayer-ruku-sujud-holy-recording-000033",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-035.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-sujud-holy/opendua-muhammad-jumah/16e4ebaa7ab9722ab7f23cd8ec7c1f715e93c4f4edee587d27610483deba1b5d.mp3",
               "durationMs": 7442,
               "byteSize": 75512,
               "sha256": "16e4ebaa7ab9722ab7f23cd8ec7c1f715e93c4f4edee587d27610483deba1b5d",
@@ -1501,7 +1501,7 @@
             {
               "id": "opendua-in-prayer-ruku-sujud-majesty-recording-000035",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-037.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-ruku-sujud-majesty/opendua-muhammad-jumah/6c938682cae82653fd07a861f9ff3dc75a9bae7f14b0ddd6eeb04df1211033e6.mp3",
               "durationMs": 14028,
               "byteSize": 141272,
               "sha256": "6c938682cae82653fd07a861f9ff3dc75a9bae7f14b0ddd6eeb04df1211033e6",
@@ -1532,7 +1532,7 @@
             {
               "id": "opendua-in-prayer-rising-abundant-praise-recording-000037",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-039.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-rising-abundant-praise/opendua-muhammad-jumah/6b3886ec724032276a6ff25cdbb8beaed54fbf0b7bc336e029b592afe303ec51.mp3",
               "durationMs": 11322,
               "byteSize": 114152,
               "sha256": "6b3886ec724032276a6ff25cdbb8beaed54fbf0b7bc336e029b592afe303ec51",
@@ -1563,7 +1563,7 @@
             {
               "id": "opendua-in-prayer-sujud-tasbih-recording-000039",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-041.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-sujud-tasbih/opendua-muhammad-jumah/9fa9c9aaf60bd583b45e72c074390b406243ee6c8c88de6b22936772bbe96ada.mp3",
               "durationMs": 3638,
               "byteSize": 37352,
               "sha256": "9fa9c9aaf60bd583b45e72c074390b406243ee6c8c88de6b22936772bbe96ada",
@@ -1594,7 +1594,7 @@
             {
               "id": "opendua-in-prayer-sujud-submission-recording-000042",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-044.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-sujud-submission/opendua-muhammad-jumah/65254151ee96f53e2a3ba8f686d13007519704f6a597330e6cc54995d9a0dfe6.mp3",
               "durationMs": 29207,
               "byteSize": 292952,
               "sha256": "65254151ee96f53e2a3ba8f686d13007519704f6a597330e6cc54995d9a0dfe6",
@@ -1625,7 +1625,7 @@
             {
               "id": "opendua-in-prayer-sujud-tilawah-recording-000048",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-050.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-sujud-tilawah/opendua-muhammad-jumah/b5e288acf2f076ac22201171399f936bd5bd64d158c45bdf644e606a9df274cc.mp3",
               "durationMs": 25229,
               "byteSize": 253352,
               "sha256": "b5e288acf2f076ac22201171399f936bd5bd64d158c45bdf644e606a9df274cc",
@@ -1656,7 +1656,7 @@
             {
               "id": "opendua-in-prayer-between-prostrations-brief-recording-000046",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-048.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-between-prostrations-brief/opendua-muhammad-jumah/509369ed6ee327d7c9d101cd59440e7aa54dd7ff980353b488c0f0e30e6471fc.mp3",
               "durationMs": 3694,
               "byteSize": 37832,
               "sha256": "509369ed6ee327d7c9d101cd59440e7aa54dd7ff980353b488c0f0e30e6471fc",
@@ -1687,7 +1687,7 @@
             {
               "id": "opendua-in-prayer-tashahhud-recording-000050",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-052.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-tashahhud/opendua-muhammad-jumah/6d3209b86fe61e14c0d53c456bc89dfae78500959a7aa3463584a539455645eb.mp3",
               "durationMs": 43085,
               "byteSize": 431912,
               "sha256": "6d3209b86fe61e14c0d53c456bc89dfae78500959a7aa3463584a539455645eb",
@@ -1718,7 +1718,7 @@
             {
               "id": "opendua-in-prayer-before-salam-forgiveness-recording-000056",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-058.mp3",
+              "relativePath": "audio/devotional/opendua-in-prayer-before-salam-forgiveness/opendua-muhammad-jumah/31cb991ed277e2091d06af305db53b420d8e85e66fcdc166d479893e26f310b2.mp3",
               "durationMs": 28641,
               "byteSize": 287432,
               "sha256": "31cb991ed277e2091d06af305db53b420d8e85e66fcdc166d479893e26f310b2",
@@ -1749,7 +1749,7 @@
             {
               "id": "opendua-fasting-iftar-supplication-recording-000174",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-176.mp3",
+              "relativePath": "audio/devotional/opendua-fasting-iftar-supplication/opendua-muhammad-jumah/727f772c89d1b4d741a04ebfc2cc9a625de8fae4d03cffdcd04753c1055021a6.mp3",
               "durationMs": 13759,
               "byteSize": 138632,
               "sha256": "727f772c89d1b4d741a04ebfc2cc9a625de8fae4d03cffdcd04753c1055021a6",
@@ -1780,7 +1780,7 @@
             {
               "id": "opendua-fasting-iftar-host-recording-000184",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-184.mp3",
+              "relativePath": "audio/devotional/opendua-fasting-iftar-host/opendua-muhammad-jumah/cafe7516692652c320e7017ea31e00fd59915476eb90075fc5396ce6f9530560.mp3",
               "durationMs": 18549,
               "byteSize": 186392,
               "sha256": "cafe7516692652c320e7017ea31e00fd59915476eb90075fc5396ce6f9530560",
@@ -1811,7 +1811,7 @@
             {
               "id": "opendua-fd-ref-5-recording-000178",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-179-1.mp3",
+              "relativePath": "audio/devotional/opendua-fd-ref-5/opendua-muhammad-jumah/26c96b055e3300b06610f8690ab108d02714250f89fefb4b5246b976c2eea8e6.mp3",
               "durationMs": 10315,
               "byteSize": 104074,
               "sha256": "26c96b055e3300b06610f8690ab108d02714250f89fefb4b5246b976c2eea8e6",
@@ -1842,7 +1842,7 @@
             {
               "id": "opendua-fd-ref-6-recording-000183",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-183.mp3",
+              "relativePath": "audio/devotional/opendua-fd-ref-6/opendua-muhammad-jumah/acc06b9e7810ca41b1f905f575567f4749c38dcd353ff26a632f41dd1e4cbc9a.mp3",
               "durationMs": 10574,
               "byteSize": 106712,
               "sha256": "acc06b9e7810ca41b1f905f575567f4749c38dcd353ff26a632f41dd1e4cbc9a",
@@ -1873,7 +1873,7 @@
             {
               "id": "opendua-fd-ref-8-recording-000179",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-179-2.mp3",
+              "relativePath": "audio/devotional/opendua-fd-ref-8/opendua-muhammad-jumah/28461ff74557c11077067c1bfcd4d6b6c2ed4ca78e181be491d5158f6d9c376a.mp3",
               "durationMs": 8272,
               "byteSize": 83674,
               "sha256": "28461ff74557c11077067c1bfcd4d6b6c2ed4ca78e181be491d5158f6d9c376a",
@@ -1904,7 +1904,7 @@
             {
               "id": "opendua-tr-ref-3-recording-000212",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-211.mp3",
+              "relativePath": "audio/devotional/opendua-tr-ref-3/opendua-muhammad-jumah/69709bcc0f324989588a0e459672dffad5f704cef84e00a11f85e61d1f0da7bf.mp3",
               "durationMs": 6656,
               "byteSize": 67592,
               "sha256": "69709bcc0f324989588a0e459672dffad5f704cef84e00a11f85e61d1f0da7bf",
@@ -1935,7 +1935,7 @@
             {
               "id": "opendua-tr-ref-5-recording-000213",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-212.mp3",
+              "relativePath": "audio/devotional/opendua-tr-ref-5/opendua-muhammad-jumah/13f48137dce501242e046582f78aabe93a9d01faaf7cc9f45637b87c513a1ac7.mp3",
               "durationMs": 8649,
               "byteSize": 87512,
               "sha256": "13f48137dce501242e046582f78aabe93a9d01faaf7cc9f45637b87c513a1ac7",
@@ -1966,7 +1966,7 @@
             {
               "id": "opendua-tr-ref-8-recording-000215",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-215.mp3",
+              "relativePath": "audio/devotional/opendua-tr-ref-8/opendua-muhammad-jumah/735d849b9e8283c24a2645f3b72603e00c2c7a3253658c6a6d5295139b7da260.mp3",
               "durationMs": 23405,
               "byteSize": 235112,
               "sha256": "735d849b9e8283c24a2645f3b72603e00c2c7a3253658c6a6d5295139b7da260",
@@ -1997,7 +1997,7 @@
             {
               "id": "opendua-ir-ref-7-recording-000149",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-153.mp3",
+              "relativePath": "audio/devotional/opendua-ir-ref-7/opendua-muhammad-jumah/56c0da9868c2f5e88165169dab4cc4173604bdd7912ac80cebcb40fc4a5bc444.mp3",
               "durationMs": 5498,
               "byteSize": 56072,
               "sha256": "56c0da9868c2f5e88165169dab4cc4173604bdd7912ac80cebcb40fc4a5bc444",
@@ -2028,7 +2028,7 @@
             {
               "id": "opendua-sc-ref-11-recording-000193",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-192.mp3",
+              "relativePath": "audio/devotional/opendua-sc-ref-11/opendua-muhammad-jumah/b80e10a5a14d9f9300b21965435173c2f571ee0afd08b7fb2f3f003af348d04e.mp3",
               "durationMs": 15842,
               "byteSize": 159512,
               "sha256": "b80e10a5a14d9f9300b21965435173c2f571ee0afd08b7fb2f3f003af348d04e",
@@ -2059,7 +2059,7 @@
             {
               "id": "opendua-sc-ref-13-recording-000195",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-194.mp3",
+              "relativePath": "audio/devotional/opendua-sc-ref-13/opendua-muhammad-jumah/378fbe9c04aeb111f58587356bb4cac4bb715dfe977792e09cb137018009b92f.mp3",
               "durationMs": 16727,
               "byteSize": 168152,
               "sha256": "378fbe9c04aeb111f58587356bb4cac4bb715dfe977792e09cb137018009b92f",
@@ -2090,7 +2090,7 @@
             {
               "id": "opendua-ne-ref-1-recording-000165",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-167.mp3",
+              "relativePath": "audio/devotional/opendua-ne-ref-1/opendua-muhammad-jumah/dcbbb4a44739de9e49eb1ad5df58adcedb128365cc0dd914ab26061f714db957.mp3",
               "durationMs": 20989,
               "byteSize": 210872,
               "sha256": "dcbbb4a44739de9e49eb1ad5df58adcedb128365cc0dd914ab26061f714db957",
@@ -2121,7 +2121,7 @@
             {
               "id": "opendua-ne-ref-7-recording-000172",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-174.mp3",
+              "relativePath": "audio/devotional/opendua-ne-ref-7/opendua-muhammad-jumah/5ba32c25aa8494015758fa761184371499ec2f17051b02e723ec74beb854416b.mp3",
               "durationMs": 22619,
               "byteSize": 227192,
               "sha256": "5ba32c25aa8494015758fa761184371499ec2f17051b02e723ec74beb854416b",
@@ -2152,7 +2152,7 @@
             {
               "id": "opendua-misc-ref-11-recording-000210",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-209.mp3",
+              "relativePath": "audio/devotional/opendua-misc-ref-11/opendua-muhammad-jumah/6c166934e5a89ea93a0c802e5b347ec7b5f80aa696d6e557545e33bcd3020b4f.mp3",
               "durationMs": 30076,
               "byteSize": 301832,
               "sha256": "6c166934e5a89ea93a0c802e5b347ec7b5f80aa696d6e557545e33bcd3020b4f",
@@ -2183,7 +2183,7 @@
             {
               "id": "opendua-misc-ref-12-recording-000203",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-203.mp3",
+              "relativePath": "audio/devotional/opendua-misc-ref-12/opendua-muhammad-jumah/6307fb6a6032b034b216b2d6035da54c7b564161568ef0e2023c86a7b27e0e18.mp3",
               "durationMs": 15257,
               "byteSize": 153512,
               "sha256": "6307fb6a6032b034b216b2d6035da54c7b564161568ef0e2023c86a7b27e0e18",
@@ -2214,7 +2214,7 @@
             {
               "id": "opendua-misc-ref-14-recording-000138",
               "voiceId": "opendua-muhammad-jumah",
-              "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-138.mp3",
+              "relativePath": "audio/devotional/opendua-misc-ref-14/opendua-muhammad-jumah/98fc6347d9d25f2b095cfb006eb6ead5f237301da560dd1e31bddd613766be4b.mp3",
               "durationMs": 5472,
               "byteSize": 55592,
               "sha256": "98fc6347d9d25f2b095cfb006eb6ead5f237301da560dd1e31bddd613766be4b",
@@ -2244,7 +2244,7 @@
               "id": "friday-dua-18-abdullah-muhammad-v2",
               "voiceId": "abdullah-muhammad",
               "voiceName": "عبد الله محمد",
-              "relativePath": "dua/friday-dua-18/abdullah-muhammad/v2/friday-dua-18.mp3",
+              "relativePath": "audio/devotional/friday-dua-18-v2/abdullah-muhammad/ba1fbd3f3442eea87d1a76ebe8271cdefb425c008a38d3e42a87d37219460f9d.mp3",
               "mimeType": "audio/mpeg",
               "durationMs": 28150,
               "byteSize": 338444,
@@ -2260,7 +2260,7 @@
               "id": "friday-dua-18-english-george-v2",
               "voiceId": "english-george",
               "voiceName": "جورج (الترجمة الإنجليزية)",
-              "relativePath": "dua/friday-dua-18/english-george/v2/friday-dua-18.mp3",
+              "relativePath": "audio/devotional/friday-dua-18-v2/english-george/eba18b0ef6d6dbc6acd451894e0a488743f21f551f494341e2c4a476e0dbba18.mp3",
               "mimeType": "audio/mpeg",
               "durationMs": 22100,
               "byteSize": 265868,
@@ -2300,7 +2300,7 @@
               "id": "m-hm-85-abdullah-muhammad-v2",
               "voiceId": "abdullah-muhammad",
               "voiceName": "عبد الله محمد",
-              "relativePath": "dua/m-hm-85/abdullah-muhammad/v2/m-hm-85.mp3",
+              "relativePath": "audio/devotional/m-hm-85-v2/abdullah-muhammad/c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2.mp3",
               "mimeType": "audio/mpeg",
               "durationMs": 25100,
               "byteSize": 301868,
@@ -2316,7 +2316,7 @@
               "id": "m-hm-85-english-george-v2",
               "voiceId": "english-george",
               "voiceName": "جورج (الترجمة الإنجليزية)",
-              "relativePath": "dua/m-hm-85/english-george/v2/m-hm-85.mp3",
+              "relativePath": "audio/devotional/m-hm-85-v2/english-george/54b3f658fc7556a5f02b54c5c67bcdbeaf4214a678e041c3cd9c99633deb5d46.mp3",
               "mimeType": "audio/mpeg",
               "durationMs": 15300,
               "byteSize": 184364,

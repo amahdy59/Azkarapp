@@ -28,11 +28,11 @@ test("verified partial downloads remain recognizable after a full reload @cross-
     {
       bytes: [...bytes],
       version: AUDIO_MANIFEST_VERSION,
-      url: `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/${variant.relativePath}?sha256=${variant.sha256}`,
+      url: `https://media.wa-zaker.com/${variant.relativePath}?sha256=${variant.sha256}`,
     },
   );
   let requests = 0;
-  await page.route("**/*.r2.dev/**", async (route) => {
+  await page.route(/https:\/\/(?:media\.wa-zaker\.com|[^/]+\.r2\.dev)\//, async (route) => {
     requests++;
     await route.abort();
   });
@@ -164,7 +164,8 @@ test("bulk start is single, stable on return, and cancellable outside management
     Object.assign(window, { __offlineRequests: 0, __offlineAborts: 0 });
     const original = fetch.bind(window);
     window.fetch = async (input, options) => {
-      if (!String(input).includes("r2.dev/")) return original(input, options);
+      if (!String(input).includes("media.wa-zaker.com/") && !String(input).includes("r2.dev/"))
+        return original(input, options);
       const metrics = window as unknown as { __offlineRequests: number; __offlineAborts: number };
       metrics.__offlineRequests++;
       return new Response(

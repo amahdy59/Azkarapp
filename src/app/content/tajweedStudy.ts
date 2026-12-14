@@ -1,5 +1,6 @@
 declare const __TAJWEED_ASSET_BASE__: string;
 import { TAJWEED_BASE, TAJWEED_MANIFEST_SHA256, TAJWEED_RELEASE } from "./tajweedAnchor";
+import { LEGACY_MEDIA_ORIGIN } from "./mediaOrigin";
 import { SURAHS } from "./surahInfo";
 import { loadMushafPage } from "./qcfMushaf";
 
@@ -214,6 +215,7 @@ export function createStudyReader(
   let generation = 0;
   const url = (path: string) =>
     new URL(`${TAJWEED_RELEASE}/${path}`, new URL(base, globalThis.location?.href ?? "http://localhost/")).href;
+  const legacyUrl = (path: string) => `${LEGACY_MEDIA_ORIGIN}/tajweed/${TAJWEED_RELEASE}/${path}`;
   const cache = async () => {
     try {
       return await globalThis.caches?.open(TAJWEED_CACHE);
@@ -221,6 +223,16 @@ export function createStudyReader(
       return undefined;
     }
   };
+  async function matchOrPromoteCached(store: Cache | undefined, path: string) {
+    if (!store) return undefined;
+    const primary = await store.match(url(path));
+    if (primary) return primary;
+    const legacy = await store.match(legacyUrl(path));
+    if (!legacy) return undefined;
+    const clone = legacy.clone();
+    await store.put(url(path), legacy);
+    return clone;
+  }
   async function manifest(bytes: Uint8Array): Promise<Manifest> {
     if (bytes.length > 64000 || (await sha(bytes)) !== TAJWEED_MANIFEST_SHA256)
       throw new Error("Untrusted study manifest");
@@ -267,8 +279,8 @@ export function createStudyReader(
     signal?.throwIfAborted();
     const store = await cache();
     try {
-      const cachedManifest = await store?.match(url("manifest.json"));
-      const cachedChapter = await store?.match(url(`${surah}.json.gz`));
+      const cachedManifest = await matchOrPromoteCached(store, "manifest.json");
+      const cachedChapter = await matchOrPromoteCached(store, `${surah}.json.gz`);
       if (cachedManifest && cachedChapter) {
         const manifestBytes = await bounded(cachedManifest, 64000, signal);
         const source = await manifest(manifestBytes);

@@ -202,7 +202,7 @@ function flattenLayers(css: string) {
  * be a permission granted for nothing.
  */
 function contentSecurityPolicy(audioBaseUrl?: string, cloudflareApiUrl?: string, liveUpdateManifestUrl?: string) {
-  const imageOrigin = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev";
+  const imageOrigin = "https://media.wa-zaker.com";
   const audioOrigin = audioBaseUrl ? new URL(audioBaseUrl).origin : undefined;
   const cloudflareApiOrigin = cloudflareApiUrl
     ? new URL(cloudflareApiUrl).origin
@@ -264,7 +264,7 @@ export default defineConfig(({ mode, command }) => {
   const liveUpdateManifestUrl =
     loadEnv(mode, process.cwd(), "").VITE_NATIVE_LIVE_UPDATE_MANIFEST_URL ||
     "https://amahdy59.github.io/Azkarapp/live-updates/manifest.json";
-  const audioBaseUrl = (envBaseUrl || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev").replace(/\/+$/, "");
+  const audioBaseUrl = (envBaseUrl || "https://media.wa-zaker.com").replace(/\/+$/, "");
   const audioUrlPattern = audioBaseUrl
     ? new RegExp(`^${audioBaseUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/`)
     : undefined;
@@ -286,17 +286,17 @@ export default defineConfig(({ mode, command }) => {
       __READER_ARTWORK_BASE__: JSON.stringify(
         command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
           ? "/__learning-assets__/"
-          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/learning/reader-images/",
+          : "https://media.wa-zaker.com/images/learning/",
       ),
       __TAFSIR_ASSET_BASE__: JSON.stringify(
         command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
           ? "/__tafsir-assets__/"
-          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tafsir/",
+          : "https://media.wa-zaker.com/data/tafsir/",
       ),
       __TAJWEED_ASSET_BASE__: JSON.stringify(
         command === "serve" || process.env.VITE_CLOUDFLARE_API_URL?.includes("/__browser-test-api")
           ? "/__tajweed-assets__/"
-          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/",
+          : "https://media.wa-zaker.com/data/tajweed/",
       ),
       __TAJWEED_PAGES_ENABLED__: JSON.stringify(
         command === "serve" ||
@@ -420,8 +420,7 @@ export default defineConfig(({ mode, command }) => {
           ],
           runtimeCaching: [
             {
-              urlPattern:
-                /^https:\/\/pub-6e537fd865454e599c23a2bcfc22136e\.r2\.dev\/visuals\/surah\/2026-11-04\/[a-z-]+-768\.webp$/,
+              urlPattern: /^https:\/\/media\.wa-zaker\.com\/images\/surah\/[a-z-]+-768\.webp$/,
               handler: "CacheFirst" as const,
               method: "GET" as const,
               options: {
@@ -627,6 +626,7 @@ export default defineConfig(({ mode, command }) => {
             // audio queue. Keep Rollup from absorbing that shared index into
             // the audio owner and making Home fetch the entire audio graph.
             if (id.endsWith("/src/app/content/surahInfo.ts")) return "surah-info";
+            if (id.endsWith("/src/app/content/mediaOrigin.ts")) return "media-origin";
             if (id.endsWith("/src/app/content/baqarahMetadata.ts")) return "baqarah-metadata";
             if (id.endsWith("/src/app/content/baqarahSurah.ts")) return "baqarah";
             if (id.includes("node_modules/motion")) return "motion";

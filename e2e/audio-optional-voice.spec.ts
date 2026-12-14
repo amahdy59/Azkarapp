@@ -134,7 +134,7 @@ for (const candidate of pilot.candidates) {
     });
     const bytes = await readFile(`docs/audio/opendua-pilot/media/${candidate.file}`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(candidate.sha256);
-    await page.route("**/*.r2.dev/**", async (route) => {
+    await page.route(/https:\/\/(?:media\.wa-zaker\.com|[^/]+\.r2\.dev)\//, async (route) => {
       if (route.request().url().includes(candidate.relativePath)) {
         const range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range ?? "");
         const start = range ? Number(range[1]) : 0;
@@ -195,10 +195,10 @@ test("accepted optional recording can be exported with identical bytes while off
   )!;
   const bytes = await readFile(`docs/audio/opendua-pilot/media/${candidate.file}`);
   await seed(page, "ar", true);
-  await page.route("**/*.r2.dev/**", (route) => route.abort());
+  await page.route(/https:\/\/(?:media\.wa-zaker\.com|[^/]+\.r2\.dev)\//, (route) => route.abort());
   await page.goto("/#/settings/downloads");
   await openDownloadManagement(page);
-  const url = `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/${variant.relativePath}?sha256=${variant.sha256}`;
+  const url = `https://media.wa-zaker.com/${variant.relativePath}?sha256=${variant.sha256}`;
   await page.evaluate(
     async ({ bytes, url, version }) => {
       await (

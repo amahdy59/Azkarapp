@@ -17,7 +17,14 @@ describe("owner-accepted corrected recording restoration", () => {
       expect(resolution.available, id).toBe(true);
       if (!resolution.available) throw new Error(`Restoration unavailable: ${id}`);
       const accepted = acceptance.assets[assetId as keyof typeof acceptance.assets];
-      expect(resolution.asset).toMatchObject(accepted);
+      const acceptedWithoutLegacyPaths = {
+        ...accepted,
+        segments: accepted.segments.map((segment) => ({
+          ...segment,
+          variants: segment.variants.map(({ relativePath: _legacyPath, ...rest }) => rest),
+        })),
+      };
+      expect(resolution.asset).toMatchObject(acceptedWithoutLegacyPaths);
       expect(resolution.asset.id).toBe(assetId);
       expect(resolution.asset.canonicalArabicText).toBe(zikr.arabicText);
       expect(resolution.availableVoiceIds).toEqual(["abdullah-muhammad", "english-george"]);
@@ -26,7 +33,7 @@ describe("owner-accepted corrected recording restoration", () => {
         const segment = resolution.segmentsByVoice[voice][0];
         const variant = accepted.segments[0].variants.find((v) => v.voiceId === voice)!;
         expect(segment.sha256).toBe(variant.sha256);
-        expect(segment.url).toContain(`/v2/`);
+        expect(segment.url).toContain(`/audio/devotional/${assetId}/${voice}/${variant.sha256}.mp3`);
         expect(segment.durationMs).toBe(variant.durationMs);
         expect(
           resolveListeningTiming(segment, language === "ar" ? zikr.arabicText : zikr.translation, language),

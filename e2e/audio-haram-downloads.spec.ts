@@ -40,17 +40,14 @@ for (const scenario of [
       }, scenario);
       // Real original bytes exercise MIME/size/hash acquisition; playback clock is controlled separately.
       const requests: string[] = [];
-      await page.route(
-        /\/quran\/mp3quran\/mp3quran-(?:abdullah-al-juhani|bandar-baleela|ali-jaber)\//,
-        async (route) => {
-          const requestedVoice = voices.find((item) => route.request().url().includes(`/${item.id}/`))!;
-          requests.push(requestedVoice.id);
-          await route.fulfill({
-            contentType: "audio/mpeg",
-            body: readFileSync(`media/haram-reciter-fixtures/${requestedVoice.file}-112.mp3`),
-          });
-        },
-      );
+      await page.route(/\/audio\/quran\/mp3quran-(?:abdullah-al-juhani|bandar-baleela|ali-jaber)\//, async (route) => {
+        const requestedVoice = voices.find((item) => route.request().url().includes(`/${item.id}/`))!;
+        requests.push(requestedVoice.id);
+        await route.fulfill({
+          contentType: "audio/mpeg",
+          body: readFileSync(`media/haram-reciter-fixtures/${requestedVoice.file}-112.mp3`),
+        });
+      });
       await page.goto("/#/settings/downloads");
       if (scenario.scale > 1)
         await page.locator("html").evaluate((element) => {

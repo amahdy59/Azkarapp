@@ -84,16 +84,18 @@ export function validateAudioCatalog(catalog: AudioCatalog, zikrs: readonly Zikr
         if (/^(?:https?:)?\/\//i.test(variant.relativePath) || variant.relativePath.includes("..")) {
           issues.push({ code: "unsafe-path", message: `${variant.id} must use a safe relative path.`, assetId });
         }
-        const previousTranscript = paths.get(variant.relativePath);
-        const fingerprint = segment.normalizedTranscriptHash;
-        if (previousTranscript && previousTranscript !== fingerprint) {
-          issues.push({
-            code: "conflicting-path",
-            message: `${variant.relativePath} has conflicting transcripts.`,
-            assetId,
-          });
+        if (variant.reviewStatus !== "rejected") {
+          const previousTranscript = paths.get(variant.relativePath);
+          const fingerprint = segment.normalizedTranscriptHash;
+          if (previousTranscript && previousTranscript !== fingerprint) {
+            issues.push({
+              code: "conflicting-path",
+              message: `${variant.relativePath} has conflicting transcripts.`,
+              assetId,
+            });
+          }
+          paths.set(variant.relativePath, fingerprint);
         }
-        paths.set(variant.relativePath, fingerprint);
       }
     });
 

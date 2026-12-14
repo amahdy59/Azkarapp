@@ -20,7 +20,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ap-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-1/english-george/v1/ap-ref-1.mp3",
+            relativePath:
+              "audio/devotional/ap-ref-1-english/english-george/d7ea1e81aff37974bd733fbb2c0d4ee9f4f77897906b12895f0147800b24f7a6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4598,
             byteSize: 74440,
@@ -59,7 +60,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ap-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-2/english-george/v1/ap-ref-2.mp3",
+            relativePath:
+              "audio/devotional/ap-ref-2-english/english-george/742b47c74495c8cfa9d8ec66a1734527ab9a20c1b23e927579ee493bc4de2767.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7384,
             byteSize: 119162,
@@ -99,7 +101,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ap-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-4/english-george/v1/ap-ref-4.mp3",
+            relativePath:
+              "audio/devotional/ap-ref-4-english/english-george/c7a7bb17a466d57213cdf962c924b723b01b85041c3d7c955cbc376c8866b538.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8313,
             byteSize: 134208,
@@ -140,7 +143,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ap-ref-7-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-7/english-george/v1/ap-ref-7.mp3",
+            relativePath:
+              "audio/devotional/ap-ref-7-english/english-george/6c40b37a884df7482cce51c6406e2674f0d2661f20491c2ba1b7263f355e2c7a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10310,
             byteSize: 165973,
@@ -177,7 +181,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ap-ref-8-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-8/english-george/v1/ap-ref-8.mp3",
+            relativePath:
+              "audio/devotional/ap-ref-8-english/english-george/0a05cfc69c3ed0d11cc14f4fb14ea1c9ce4a8dd6e29073bd6b609817c4f370cc.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6594,
             byteSize: 106623,
@@ -214,7 +219,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "clo-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/clo-ref-1/english-george/v1/clo-ref-1.mp3",
+            relativePath:
+              "audio/devotional/clo-ref-1-english/english-george/038b7d48958c57ab32f62624e3427160353f26a4ad5715424151e5b3299cfb3a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6455,
             byteSize: 104533,
@@ -254,7 +260,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "clo-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/clo-ref-2/english-george/v1/clo-ref-2.mp3",
+            relativePath:
+              "audio/devotional/clo-ref-2-english/english-george/bb1820c4fdf3c724bdb17be23e6367540c617ae7e9fe84e27cbb85930e40968a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13468,
             byteSize: 216546,
@@ -291,7 +298,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "clo-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/clo-ref-3/english-george/v1/clo-ref-3.mp3",
+            relativePath:
+              "audio/devotional/clo-ref-3-english/english-george/99efa78e9bbdecaf58b5558c279980d4abe4f8e68a0bef58a39c97706f8df136.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2183,
             byteSize: 35988,
@@ -328,7 +336,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "clo-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/clo-ref-4/english-george/v1/clo-ref-4.mp3",
+            relativePath:
+              "audio/devotional/clo-ref-4-english/english-george/245bfdfa2e182406ea051e684ad912e489ba90d032b40a0e915491b4e55220e6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1207,
             byteSize: 20524,
@@ -365,7 +374,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "da-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/da-ref-3/english-george/v1/da-ref-3.mp3",
+            relativePath:
+              "audio/devotional/da-ref-3-english/english-george/9de83ad6c3f1097629d7cf4249da77f45a29765ed0304ba5041f3ffc1cfcea0c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3158,
             byteSize: 51453,
@@ -405,7 +415,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "da-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/da-ref-4/english-george/v1/da-ref-4.mp3",
+            relativePath:
+              "audio/devotional/da-ref-4-english/english-george/aa27b4ba6c7965f62c2edc4f7e0d4898786e0d0cf2e82b37463c2e5a3b8f7719.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9799,
             byteSize: 158032,
@@ -445,7 +456,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "da-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/da-ref-6/english-george/v1/da-ref-6.mp3",
+            relativePath:
+              "audio/devotional/da-ref-6-english/english-george/b729d83349c076726e28b9cfc07df2957716ddff55265345484aac109170ccfd.mp3",
             mimeType: "audio/mpeg",
             durationMs: 31811,
             byteSize: 509954,
@@ -482,7 +494,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "fd-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/fd-ref-2/english-george/v1/fd-ref-2.mp3",
+            relativePath:
+              "audio/devotional/fd-ref-2-english/english-george/4f398f8920a8a6a708581481de81ba8705d415f3fc6bae33d0cf616485635927.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3251,
             byteSize: 53124,
@@ -519,7 +532,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "fd-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/fd-ref-3/english-george/v1/fd-ref-3.mp3",
+            relativePath:
+              "audio/devotional/fd-ref-3-english/english-george/12cc9b5026ad66dbb4aa28742d57fe6debaa8d79e047422c9b9d9c4cf6a178b1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4505,
             byteSize: 73186,
@@ -559,7 +573,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "fd-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/fd-ref-4/english-george/v1/fd-ref-4.mp3",
+            relativePath:
+              "audio/devotional/fd-ref-4-english/english-george/bd054fa4c686cd0b9772c476327a1cad6e2a3a80d2b6351a44f95f77abe8a2b8.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9056,
             byteSize: 145911,
@@ -597,7 +612,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "home-hm-16-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/home-hm-16/english-george/v1/home-hm-16.mp3",
+            relativePath:
+              "audio/devotional/home-hm-16-english/english-george/d1b5a30ded1a9baa758f1beb3cbb339a1bebcfcf002344ae32b5fb1bc9dfd774.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5294,
             byteSize: 85725,
@@ -634,7 +650,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ir-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ir-ref-1/english-george/v1/ir-ref-1.mp3",
+            relativePath:
+              "audio/devotional/ir-ref-1-english/english-george/07c30b9d59dfcc1154fcbae1fe682b36a0d6e05ae3e2e006b5cda4a5f14b4d0f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4969,
             byteSize: 80710,
@@ -674,7 +691,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ir-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ir-ref-2/english-george/v1/ir-ref-2.mp3",
+            relativePath:
+              "audio/devotional/ir-ref-2-english/english-george/a9195ab8cfe9717b93f04d461584688b1b158cff2a4e31f4849d376c8a75d788.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7663,
             byteSize: 123759,
@@ -714,7 +732,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ir-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ir-ref-3/english-george/v1/ir-ref-3.mp3",
+            relativePath:
+              "audio/devotional/ir-ref-3-english/english-george/92fbada4d0462a14bbfd2685e02a8664e7b287d6b79da113233c2ce92914cb4f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8963,
             byteSize: 144657,
@@ -751,7 +770,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ir-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ir-ref-4/english-george/v1/ir-ref-4.mp3",
+            relativePath:
+              "audio/devotional/ir-ref-4-english/english-george/7573f592a88b5d551629b8d7b8caf51c1a04608825ac53ec9ebec51289d5ea6f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4690,
             byteSize: 76112,
@@ -788,7 +808,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "misc-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/misc-ref-4/english-george/v1/misc-ref-4.mp3",
+            relativePath:
+              "audio/devotional/misc-ref-4-english/english-george/f7714b7ef2a330d8b3416f4b34de9c43602e16d39ff70514e972277ded502a84.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4923,
             byteSize: 79874,
@@ -825,7 +846,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "misc-ref-5-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/misc-ref-5/english-george/v1/misc-ref-5.mp3",
+            relativePath:
+              "audio/devotional/misc-ref-5-english/english-george/6d3c9f86379d4fdaa4df41a0577aa347161f6d5631b1e5775b0a302ab6e1efe7.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4505,
             byteSize: 73186,
@@ -862,7 +884,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "misc-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/misc-ref-6/english-george/v1/misc-ref-6.mp3",
+            relativePath:
+              "audio/devotional/misc-ref-6-english/english-george/f25690c7b0630cfc6c6b27f9853aaa649a52098f773062a9ed7cef985fa9eec0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2879,
             byteSize: 47273,
@@ -899,7 +922,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "misc-ref-7-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/misc-ref-7/english-george/v1/misc-ref-7.mp3",
+            relativePath:
+              "audio/devotional/misc-ref-7-english/english-george/e0da25cc7b2d10ae1f14e52e88b6b528028b1a5adf7d0c007a35f8aadb4b3050.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4505,
             byteSize: 73186,
@@ -939,7 +963,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "msq-hm-20-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/msq-hm-20/english-george/v1/msq-hm-20.mp3",
+            relativePath:
+              "audio/devotional/msq-hm-20-english/english-george/459885a38db71c8312239665355aa7ca642b1159bb976f351056b217f26734dd.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14814,
             byteSize: 238280,
@@ -979,7 +1004,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "msq-hm-21-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/msq-hm-21/english-george/v1/msq-hm-21.mp3",
+            relativePath:
+              "audio/devotional/msq-hm-21-english/english-george/64a8f6416cb09a9884df971ea0b372c6f3fbaadf3373cf7932e96222e428ad54.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9334,
             byteSize: 150509,
@@ -1019,7 +1045,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ne-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ne-ref-1/english-george/v1/ne-ref-1.mp3",
+            relativePath:
+              "audio/devotional/ne-ref-1-english/english-george/e1029b0d1ad7bfe5875a427ea856b671c847a64107ffc98e2f2a70c90a3f4d5e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6409,
             byteSize: 103697,
@@ -1056,7 +1083,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ne-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ne-ref-2/english-george/v1/ne-ref-2.mp3",
+            relativePath:
+              "audio/devotional/ne-ref-2-english/english-george/a6b497725758c22da227ea3b24955828001469b5b634d068a600ed52479fc9e1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2229,
             byteSize: 36824,
@@ -1093,7 +1121,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ne-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ne-ref-3/english-george/v1/ne-ref-3.mp3",
+            relativePath:
+              "audio/devotional/ne-ref-3-english/english-george/54304354f6d972093dab9aa4670da82be49cb6568c94a6d4628a2b9638e71fd4.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3297,
             byteSize: 53960,
@@ -1130,7 +1159,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ne-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ne-ref-4/english-george/v1/ne-ref-4.mp3",
+            relativePath:
+              "audio/devotional/ne-ref-4-english/english-george/6fdb28d915bcae7c8653ce10762b1af0e861b1a94e2d089abe27c8b1822f83b0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5805,
             byteSize: 94084,
@@ -1170,7 +1200,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ne-ref-5-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ne-ref-5/english-george/v1/ne-ref-5.mp3",
+            relativePath:
+              "audio/devotional/ne-ref-5-english/english-george/256b080c9840a74bca3e3b648870ee7c1c667ac015f83f5414baed175c4c8179.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8127,
             byteSize: 131283,
@@ -1207,7 +1238,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ne-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ne-ref-6/english-george/v1/ne-ref-6.mp3",
+            relativePath:
+              "audio/devotional/ne-ref-6-english/english-george/7bdfe069204e933b26b00f2df09f6dbbc5ffeefe38e8cd27570c5827d652c40e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4319,
             byteSize: 70261,
@@ -1244,7 +1276,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "pur-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/pur-ref-2/english-george/v1/pur-ref-2.mp3",
+            relativePath:
+              "audio/devotional/pur-ref-2-english/english-george/e5368c9c90283af1728ba4a3309acedd2b1203a1da6ca4df1d072f060bd668c8.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4783,
             byteSize: 77784,
@@ -1281,7 +1314,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "pur-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/pur-ref-3/english-george/v1/pur-ref-3.mp3",
+            relativePath:
+              "audio/devotional/pur-ref-3-english/english-george/e01f736e87eae8bfce07733049dff793d60fd1529bbe12d9267777840bd7ab6a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4040,
             byteSize: 65663,
@@ -1318,7 +1352,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "pur-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/pur-ref-4/english-george/v1/pur-ref-4.mp3",
+            relativePath:
+              "audio/devotional/pur-ref-4-english/english-george/aa06c154ca58e7341b13db085cbf7e7892a8a038b89b57804abd30d96d7b4ddb.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1533,
             byteSize: 25539,
@@ -1358,7 +1393,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "pur-ref-5-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/pur-ref-5/english-george/v1/pur-ref-5.mp3",
+            relativePath:
+              "audio/devotional/pur-ref-5-english/english-george/c4a5059df9f7b3dea85f0cc404f1055e5527e47ef30b91013864a6ca88e3b5e6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7477,
             byteSize: 120834,
@@ -1397,7 +1433,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "pur-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/pur-ref-6/english-george/v1/pur-ref-6.mp3",
+            relativePath:
+              "audio/devotional/pur-ref-6-english/english-george/579ea716f193adbafe8aafa6ca240ad95a264de3a5c41b207a1321778824ab72.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9056,
             byteSize: 145911,
@@ -1434,7 +1471,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-1/english-george/v1/sc-ref-1.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-1-english/english-george/32a879d403e43ba1c8721c25d83b21e32a8a9ed37117cc58cd882e4aef2daedc.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3111,
             byteSize: 51035,
@@ -1471,7 +1509,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-2/english-george/v1/sc-ref-2.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-2-english/english-george/56fd1437e5bccc78d35a11b48eeb886b659f576381d3cdde515d298086f41a2d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3204,
             byteSize: 52288,
@@ -1508,7 +1547,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-3/english-george/v1/sc-ref-3.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-3-english/english-george/1050f9feee59d6ac56d3274772b15a26c3634a9a330834e5bd35ccd6e5b7a120.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4690,
             byteSize: 76112,
@@ -1545,7 +1585,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-4/english-george/v1/sc-ref-4.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-4-english/english-george/d0b65ba3f6b6a99c828b2101975c3b3a6ffad39889baf1a50e7b90bc2496d7b1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2461,
             byteSize: 40586,
@@ -1582,7 +1623,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-5-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-5/english-george/v1/sc-ref-5.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-5-english/english-george/fe2df3c958ef32e78e7670f41addca234e2c4d4f27fd562e442b077093ce12db.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1858,
             byteSize: 30973,
@@ -1619,7 +1661,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-6/english-george/v1/sc-ref-6.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-6-english/english-george/d76df2c6782fba49c1aedb28096c1f363125b5ec063b6ec4a8e853b9ae59a5f4.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1347,
             byteSize: 22613,
@@ -1656,7 +1699,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-7-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-7/english-george/v1/sc-ref-7.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-7-english/english-george/e2d54cb86cc3cbf0ba345ce5c9abaf595ac723e1f29639b7a147b737893c3326.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4737,
             byteSize: 76948,
@@ -1696,7 +1740,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-8-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-8/english-george/v1/sc-ref-8.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-8-english/english-george/2802e9e44ebefd2bef8dfece0d77b36adb7bf076818b1da38153d9a4e0bab091.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8220,
             byteSize: 132537,
@@ -1736,7 +1781,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "sc-ref-9-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/sc-ref-9/english-george/v1/sc-ref-9.mp3",
+            relativePath:
+              "audio/devotional/sc-ref-9-english/english-george/a1a8db47163c2a960865d9167942f961b8d4976c73fdf371e506560bca34f740.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6827,
             byteSize: 110385,
@@ -1777,7 +1823,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "tr-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/tr-ref-1/english-george/v1/tr-ref-1.mp3",
+            relativePath:
+              "audio/devotional/tr-ref-1-english/english-george/dcc462cf5f539160d9fc86fc93f18948a863a95fc265d6baa6fa0be4b9a95078.mp3",
             mimeType: "audio/mpeg",
             durationMs: 34876,
             byteSize: 559273,
@@ -1817,7 +1864,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "tr-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/tr-ref-4/english-george/v1/tr-ref-4.mp3",
+            relativePath:
+              "audio/devotional/tr-ref-4-english/english-george/3025dd0b59efef824ffc18c7c517f991f5478a92342abda5175c099ad5dbe963.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12446,
             byteSize: 200246,
@@ -1857,7 +1905,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "tr-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/tr-ref-6/english-george/v1/tr-ref-6.mp3",
+            relativePath:
+              "audio/devotional/tr-ref-6-english/english-george/37db4efd57528c0156346a0bb7c420dea3c7382968f98e0bd62e6ea746be888a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 22616,
             byteSize: 362832,
@@ -1898,7 +1947,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-03-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-03/english-george/v1/friday-dua-03.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-03-english/english-george/8ff03b515222b7e7b7a5ae24f8ae03390195918e22ae3bf2114d1fbdea2ce6fc.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12632,
             byteSize: 203172,
@@ -1936,7 +1986,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-07-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-07/english-george/v1/friday-dua-07.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-07-english/english-george/6d5dfaeb85c31815bd47faebd28da849b70629b4e6d4779d17d447d17b23797d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3529,
             byteSize: 57722,
@@ -1974,7 +2025,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-08-abdullah-muhammad-v2",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-08/abdullah-muhammad/v2/friday-dua-08.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-08-english/abdullah-muhammad/58c80cb54e7a893e241bb9192b304af10493fd2f07e1a920a596dc773f621962.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7344,
             byteSize: 293760,
@@ -1987,7 +2039,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-08-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-08/english-george/v1/friday-dua-08.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-08-english/english-george/0946473d7b4842504c7e37ccafb49365dcb7781fbf0b41700898d7df0b67d53e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3947,
             byteSize: 64409,
@@ -2026,7 +2079,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-13-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-13/english-george/v1/friday-dua-13.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-13-english/english-george/818275f3dd55ffe7b8f0d6f29e138fd099490a2386df0bc4e53261a20aa9ef2e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10588,
             byteSize: 170571,
@@ -2068,7 +2122,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-37-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-37/english-george/v1/comprehensive-dua-37.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-37-english/english-george/5da92a4bdb8eb90c95715a1f2647cf21daf6b31fb9f81a4d21e401db4a8ff987.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13607,
             byteSize: 218636,
@@ -2107,7 +2162,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-42-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-42/english-george/v1/comprehensive-dua-42.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-42-english/english-george/e16a29576e80bf9e10f67e42e10acb2df8c2369e0c94faafcf2b101366a3a76d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7430,
             byteSize: 119998,
@@ -2149,7 +2205,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-47-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-47/english-george/v1/comprehensive-dua-47.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-47-english/english-george/18bc0d386b379b8e0bcf4ab659dccaf37d1cd2ff8cb0f9486275c11fd729c149.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8870,
             byteSize: 142986,
@@ -2190,7 +2247,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-10-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-10/abdullah-muhammad/v1/friday-dua-10.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-10/abdullah-muhammad/1be3f3d3744b801c5971fb3b15baffbc9fbc53c941e05f76ab36eefd33a7baee.mp3",
             mimeType: "audio/mpeg",
             durationMs: 28152,
             byteSize: 1126080,
@@ -2202,7 +2260,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-10-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-10/english-george/v1/friday-dua-10.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-10/english-george/23b5411403d1ec41c6632745eb104f5d4f5afe818e755f41db2a4a604ba04ef0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 18715,
             byteSize: 300556,
@@ -2240,7 +2299,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-06-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-06/abdullah-muhammad/v1/friday-dua-06.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-06/abdullah-muhammad/4ac6c3ba3e9e61305f74bb483e211b93a986787df5a71457f7dea66751744820.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7392,
             byteSize: 295680,
@@ -2252,7 +2312,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "ap-ref-6-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-6/english-george/v1/ap-ref-6.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-06/english-george/29dac1ffca3dcbb973fe1092dfd98442bb7017395f7bbeec9b5a81bec881b381.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3901,
             byteSize: 63573,
@@ -2291,7 +2352,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-35-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-35/abdullah-muhammad/v1/friday-dua-35.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-35/abdullah-muhammad/576098a65268cc02f80327bd3f55c350695da953ba5929f6425931ead2d59f89.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7008,
             byteSize: 280320,
@@ -2303,7 +2365,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-35-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-35/english-george/v1/friday-dua-35.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-35/english-george/43fc2bb0fd4d1424cd9a04cadc2ca3e17a78ae1dfbc2528a11bdcbaf28397907.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5387,
             byteSize: 87397,
@@ -2344,7 +2407,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-11-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-11/abdullah-muhammad/v1/friday-dua-11.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-11/abdullah-muhammad/7478038b4f6165d582a36902cb63b7d0f0d4416b7a2881cda7ce6241d084dbde.mp3",
             mimeType: "audio/mpeg",
             durationMs: 39480,
             byteSize: 1579200,
@@ -2356,7 +2420,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-11-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-11/english-george/v1/friday-dua-11.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-11/english-george/73d56a29c2ac515ae250147b1f2ce86353a425b8d6a7718099a550bf392bd680.mp3",
             mimeType: "audio/mpeg",
             durationMs: 25635,
             byteSize: 411315,
@@ -2395,7 +2460,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-05-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-05/abdullah-muhammad/v1/friday-dua-05.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-05/abdullah-muhammad/9520564ceea316480a48ee8d516ce132a030b804214c0954b030daa1801a56db.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7728,
             byteSize: 309120,
@@ -2407,7 +2473,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-05-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-05/english-george/v1/friday-dua-05.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-05/english-george/eccfba6409e7cffbb3d18f274da8d11b3d2106330a948ef5ba87f5015a73ea75.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7523,
             byteSize: 121252,
@@ -2449,7 +2516,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-38-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-38/abdullah-muhammad/v1/comprehensive-dua-38.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-38/abdullah-muhammad/bde4fe6567c135ad2e167c1831a7ae1416ca583a2ff995ff134677b06795584d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 19488,
             byteSize: 779520,
@@ -2461,7 +2529,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-38-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-38/english-george/v1/comprehensive-dua-38.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-38/english-george/5a2c104d76cffd1eb08753aa6d873027cab3f2e0f159f82af2361891dea37a2b.mp3",
             mimeType: "audio/mpeg",
             durationMs: 16486,
             byteSize: 265030,
@@ -2503,7 +2572,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-43-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-43/abdullah-muhammad/v1/comprehensive-dua-43.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-43/abdullah-muhammad/8cd388735b5f88403716696afd29da1351f7fca4e8e72b7fefdb325e3f8f2389.mp3",
             mimeType: "audio/mpeg",
             durationMs: 31488,
             byteSize: 1259520,
@@ -2515,7 +2585,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-43-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-43/english-george/v1/comprehensive-dua-43.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-43/english-george/b5bd5ce22b04215d850ff3d088bbb98ec0bd044b3576d968974ba1d9bcad21ea.mp3",
             mimeType: "audio/mpeg",
             durationMs: 23034,
             byteSize: 369519,
@@ -2557,7 +2628,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-16-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-16/abdullah-muhammad/v1/friday-dua-16.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-16/abdullah-muhammad/c9ad62e6d826d2979638f8c6c8643e24251f02f7c92316c36b3f046d88dd8b8a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 54768,
             byteSize: 2190720,
@@ -2569,7 +2641,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-16-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-16/english-george/v1/friday-dua-16.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-16/english-george/8b0dda7913f7607c85d5d1e5267ceaa3548ab3e9c50cb3eaa1d2ad183cb0034d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 38266,
             byteSize: 613190,
@@ -2611,7 +2684,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-18-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-18/abdullah-muhammad/v1/friday-dua-18.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-18/abdullah-muhammad/e8c8075b87cc1293c566116ca1a4933fbde5fe00add8dde687b58f27d984bf26.mp3",
             mimeType: "audio/mpeg",
             durationMs: 33600,
             byteSize: 1344000,
@@ -2623,7 +2697,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-18-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-18/english-george/v1/friday-dua-18.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-18/english-george/77212a97607739a5dca04599b7adeb04af5a1790e3f414ee50092e50ae560575.mp3",
             mimeType: "audio/mpeg",
             durationMs: 25635,
             byteSize: 411315,
@@ -2665,7 +2740,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-24-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-24/abdullah-muhammad/v1/friday-dua-24.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-24/abdullah-muhammad/ce62fd47f92073cda84fa6902ad5b5550c4ca56b2458ab6e63c84fd62235e7ea.mp3",
             mimeType: "audio/mpeg",
             durationMs: 51480,
             byteSize: 2059200,
@@ -2677,7 +2753,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-24-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-24/english-george/v1/friday-dua-24.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-24/english-george/0a5a96d7fcb39112224eca839f1c4904a091d35481c559f0d2fe34bc2b3b53fc.mp3",
             mimeType: "audio/mpeg",
             durationMs: 32369,
             byteSize: 519149,
@@ -2719,7 +2796,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-09-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-09/abdullah-muhammad/v1/friday-dua-09.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-09/abdullah-muhammad/b959569de5a8051b834f7dcd29a5ca8c88fce033ca5a008d354468bb135d8124.mp3",
             mimeType: "audio/mpeg",
             durationMs: 40776,
             byteSize: 1631040,
@@ -2731,7 +2809,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-09-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-09/english-george/v1/friday-dua-09.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-09/english-george/17770630ac8b4465732b858df28402c58a06efad4f9c560f1d19b0729f5de813.mp3",
             mimeType: "audio/mpeg",
             durationMs: 30697,
             byteSize: 492399,
@@ -2770,7 +2849,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-15-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-15/abdullah-muhammad/v1/friday-dua-15.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-15/abdullah-muhammad/8421a7f199ab205bfaad679a6a01774ce6b1c5be43a856c1c3ca85a0c5eb452b.mp3",
             mimeType: "audio/mpeg",
             durationMs: 16776,
             byteSize: 671040,
@@ -2782,7 +2862,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-15-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-15/english-george/v1/friday-dua-15.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-15/english-george/7ed7fe594aa000ee69a664d925a8c701c9048e332b4301774855ddd3e3a63a12.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10449,
             byteSize: 168063,
@@ -2823,7 +2904,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-23-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-23/abdullah-muhammad/v1/friday-dua-23.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-23/abdullah-muhammad/a87c7cf304ac99e0ccb32472c07740e3b1abf7c86b8380a38419a09d1e7c20a2.mp3",
             mimeType: "audio/mpeg",
             durationMs: 20352,
             byteSize: 814080,
@@ -2835,7 +2917,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-23-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-23/english-george/v1/friday-dua-23.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-23/english-george/de2b7fea8ef16868028f300b0fd152b5313634b01fd96b653b881be2b52b8339.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12121,
             byteSize: 194813,
@@ -2874,7 +2957,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-19-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-19/abdullah-muhammad/v1/friday-dua-19.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-19/abdullah-muhammad/5bf2360e1bd2b70609abc1f5738967781a7174301fd7f8a4ec76bae7d39e0af4.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7800,
             byteSize: 312000,
@@ -2886,7 +2970,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-19-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-19/english-george/v1/friday-dua-19.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-19/english-george/914824d906707cbce889ad8b0378361d5fdd49b88ef06c1e8670484c0abd3a07.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4783,
             byteSize: 77784,
@@ -2928,7 +3013,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-29-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-29/abdullah-muhammad/v1/friday-dua-29.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-29/abdullah-muhammad/93fe46514bf34e090fe584949664e42f2b1d3f16bbe9e410ab7372515b583a58.mp3",
             mimeType: "audio/mpeg",
             durationMs: 19272,
             byteSize: 770880,
@@ -2940,7 +3026,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-29-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-29/english-george/v1/friday-dua-29.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-29/english-george/e2eae9ff6ec42b8eb141f771d5d35e6114b73b2121b2758d5e1cd0984c5eeaf9.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13514,
             byteSize: 217382,
@@ -2982,7 +3069,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-46-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-46/abdullah-muhammad/v1/comprehensive-dua-46.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-46/abdullah-muhammad/2fb8b55ba8b9abf0f945ee31f6a17df198b1f16e36e1626fdb6b62506b03bf9b.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11136,
             byteSize: 445440,
@@ -2994,7 +3082,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-46-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-46/english-george/v1/comprehensive-dua-46.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-46/english-george/24832254060f14a18d2846a31df903e3f242521921ae700da1a37c1b39a72426.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7059,
             byteSize: 114146,
@@ -3033,7 +3122,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-14-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-14/abdullah-muhammad/v1/friday-dua-14.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-14/abdullah-muhammad/7c34cc6c6f6a74d99b433e28fad87f41c6e252d615ee6049a248041358b53c24.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13152,
             byteSize: 526080,
@@ -3045,7 +3135,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-14-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-14/english-george/v1/friday-dua-14.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-14/english-george/8d9492603700547b90293a0b8407c672b301f7b3d684b551ce241e332d55d6b6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11564,
             byteSize: 186035,
@@ -3083,7 +3174,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-26-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-26/abdullah-muhammad/v1/friday-dua-26.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-26/abdullah-muhammad/017929be929b251529ffb9b0f7ee874e2a090493eede2bef022569389e15ebf0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9552,
             byteSize: 382080,
@@ -3095,7 +3187,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-26-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-26/english-george/v1/friday-dua-26.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-26/english-george/9b4e1dfa09d1fdde805828228f3d94ce3a0e616ac30ac57d9d6bc2f5fe3c46c1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7848,
             byteSize: 126685,
@@ -3137,7 +3230,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-45-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-45/abdullah-muhammad/v1/comprehensive-dua-45.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-45/abdullah-muhammad/6932b6c3e8bf13c5348a1215b8413526446965206addd0b2aba39fa53c44a428.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9840,
             byteSize: 393600,
@@ -3149,7 +3243,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-45-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-45/english-george/v1/comprehensive-dua-45.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-45/english-george/6c7d121d95303f5f06fecd680e7571a8b09e676d313e4effb36cecc8cb445953.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6409,
             byteSize: 103697,
@@ -3191,7 +3286,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-41-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-41/abdullah-muhammad/v1/comprehensive-dua-41.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-41/abdullah-muhammad/a196456bcc12516075fae972ef57dcf8d20abaf87b2c5678498ccb6d28dbf4d9.mp3",
             mimeType: "audio/mpeg",
             durationMs: 22560,
             byteSize: 902400,
@@ -3203,7 +3299,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-41-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-41/english-george/v1/comprehensive-dua-41.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-41/english-george/68ba6feacf541d92cc122a2e467f685cd4388f46983d1ef054fca71459917532.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11378,
             byteSize: 183110,
@@ -3245,7 +3342,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-21-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-21/abdullah-muhammad/v1/friday-dua-21.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-21/abdullah-muhammad/1b8d9b03faa9e93029fc0701284ce4cf4f298b23c71390cf48cb5bea8d65092d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 44016,
             byteSize: 1760640,
@@ -3257,7 +3355,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-21-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-21/english-george/v1/friday-dua-21.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-21/english-george/8ccbcb81fd598287602408ff4d357daac5edd7fcc1131b5f5acea5735d5a56c6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 29489,
             byteSize: 472755,
@@ -3295,7 +3394,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-22-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-22/abdullah-muhammad/v1/friday-dua-22.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-22/abdullah-muhammad/d0c76731933c047154ff7ff414a561264f5789affe7b870f3205393af7ee6cab.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14592,
             byteSize: 583680,
@@ -3307,7 +3407,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-22-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-22/english-george/v1/friday-dua-22.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-22/english-george/3fcefa961c75ff06f7a2932b0684f7633b4a080353910e43a3799ed363db9e9d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6920,
             byteSize: 111639,
@@ -3319,7 +3420,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-22-opendua-muhammad-jumah-v0.0.2",
             voiceId: "opendua-muhammad-jumah",
             voiceName: "محمد جمعة",
-            relativePath: "dua/opendua/muhammad-jumah/v0.0.2/OD-046.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-22/opendua-muhammad-jumah/2f573a215507f86d57243950dc8f3e4e160b165cf3d6fac09a3c75b09e97b0da.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13783,
             byteSize: 138872,
@@ -3364,7 +3466,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-36-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-36/abdullah-muhammad/v1/comprehensive-dua-36.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-36/abdullah-muhammad/5d01d86484f44c99876e0a945633424ee438506e74740fb5303f307a3c9788c5.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7776,
             byteSize: 311040,
@@ -3376,7 +3479,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-36-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-36/english-george/v1/comprehensive-dua-36.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-36/english-george/b781d17b82d97daff1579423c53ceef99d22b44bf3c381d1f3594d0d6a693cad.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5805,
             byteSize: 94084,
@@ -3416,7 +3520,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-33-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-33/abdullah-muhammad/v1/friday-dua-33.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-33/abdullah-muhammad/f4f7c33d7aef7a2530cd3f83a094d45e1b3c5199bd4261366e0f7e9158fbb3ef.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10176,
             byteSize: 407040,
@@ -3428,7 +3533,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-33-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-33/english-george/v1/friday-dua-33.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-33/english-george/5b97e0991c681d087329ac225fb280976382555bd3c53ee10e3009216f63fbdf.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9567,
             byteSize: 154271,
@@ -3468,7 +3574,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-40-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-40/abdullah-muhammad/v1/comprehensive-dua-40.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-40/abdullah-muhammad/559d3c28e87f2eecd48925bcc757289744c3495a5c63a35810b49a65ce68d769.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7320,
             byteSize: 292800,
@@ -3480,7 +3587,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-40-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-40/english-george/v1/comprehensive-dua-40.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-40/english-george/f45cd6235734dbe05ff6b8e901296ccbe5edfbfd0ee2236b102193035ffa51d8.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5759,
             byteSize: 93248,
@@ -3520,7 +3628,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-39-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-39/abdullah-muhammad/v1/comprehensive-dua-39.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-39/abdullah-muhammad/3886962f8c000afa8b68c3721b03bc32b119f65d3d3c1282d34b25e5d5cc97d1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 23904,
             byteSize: 956160,
@@ -3532,7 +3641,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "misc-ref-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/misc-ref-1/english-george/v1/misc-ref-1.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-39/english-george/9a55b6cd9031e68dc5384429bb9b5ca665364c25e442c0e930cc6c906758ca33.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2276,
             byteSize: 37660,
@@ -3573,7 +3683,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-25-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-25/abdullah-muhammad/v1/friday-dua-25.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-39/abdullah-muhammad/3886962f8c000afa8b68c3721b03bc32b119f65d3d3c1282d34b25e5d5cc97d1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 23904,
             byteSize: 956160,
@@ -3585,7 +3696,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-25-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-25/english-george/v1/friday-dua-25.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-25/english-george/41abf1f22ecccbca84c825334a4f67e6f197bf13fd5d4e6605ee5a60bd60bee7.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13886,
             byteSize: 223234,
@@ -3627,7 +3739,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-17-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-17/abdullah-muhammad/v1/friday-dua-17.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-17/abdullah-muhammad/7bba3d364242bf8114abc58c494f22cde1f0baa7b76854af820d43f748d5f2b6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 68760,
             byteSize: 2750400,
@@ -3639,7 +3752,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-17-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-17/english-george/v1/friday-dua-17.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-17/english-george/b7ea739e00b5ab543c8c6ed0af88fa769184694e83304077d9484467a35b3e1e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 40356,
             byteSize: 646626,
@@ -3680,7 +3794,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-28-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-28/abdullah-muhammad/v1/friday-dua-28.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-28/abdullah-muhammad/8555056b6543ce50b66d3865e2d718c0aa90ee33d93f30dac142bac6e6905802.mp3",
             mimeType: "audio/mpeg",
             durationMs: 34680,
             byteSize: 1387200,
@@ -3692,7 +3807,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-28-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-28/english-george/v1/friday-dua-28.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-28/english-george/d4d26b92861d3273f64c1062679bfa93d48a052d226212c8f9664e1c69bd22d1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 21687,
             byteSize: 348204,
@@ -3734,7 +3850,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-01-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-01/abdullah-muhammad/v1/friday-dua-01.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-01/abdullah-muhammad/048afa93179e842b6c1b036d643606bee49bcc38f8b7d27a8b447a8d01f888cc.mp3",
             mimeType: "audio/mpeg",
             durationMs: 34392,
             byteSize: 1375680,
@@ -3746,7 +3863,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-01-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-01/english-george/v1/friday-dua-01.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-01/english-george/6ced9e64762034755ee37ec88e19a9c6c935952b5c82ff89b7d14c552aad7195.mp3",
             mimeType: "audio/mpeg",
             durationMs: 19133,
             byteSize: 307244,
@@ -3788,7 +3906,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-31-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-31/abdullah-muhammad/v1/friday-dua-31.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-31/abdullah-muhammad/1551ca16f1ac15a0ba9dbc8d49477548aa607202e3716f8451f7e05a889fa484.mp3",
             mimeType: "audio/mpeg",
             durationMs: 31512,
             byteSize: 1260480,
@@ -3800,7 +3919,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-31-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-31/english-george/v1/friday-dua-31.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-31/english-george/55dba1c418f41fe715dddd50ab5fbf7191696e445b1e0c4611741130efcac38c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 21502,
             byteSize: 345278,
@@ -3842,7 +3962,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-27-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-27/abdullah-muhammad/v1/friday-dua-27.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-27/abdullah-muhammad/ec141a9bcc002144c418dca3fe75c24b68451a2558540587aae275742c71ff5f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7152,
             byteSize: 286080,
@@ -3854,7 +3975,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-27-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-27/english-george/v1/friday-dua-27.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-27/english-george/e65f2363b563e52a43d33057447214aff386efdb4d1cb3c6aa703df4acb55d78.mp3",
             mimeType: "audio/mpeg",
             durationMs: 21641,
             byteSize: 347368,
@@ -3895,7 +4017,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-30-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-30/abdullah-muhammad/v1/friday-dua-30.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-30/abdullah-muhammad/61ca8d7dff891a5b5e07331c92270fb0ac918ec1dd111463a27ddf08d9d2bbfb.mp3",
             mimeType: "audio/mpeg",
             durationMs: 38808,
             byteSize: 1552320,
@@ -3907,7 +4030,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-30-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-30/english-george/v1/friday-dua-30.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-30/english-george/e37e017c6c29776274f95b7eaf470d746db1c05c0876189aa36317191dcbf0a9.mp3",
             mimeType: "audio/mpeg",
             durationMs: 16347,
             byteSize: 262522,
@@ -3949,7 +4073,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-34-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-34/abdullah-muhammad/v1/friday-dua-34.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-34/abdullah-muhammad/8702b5c8d14e810e6657221379eec2c164d6f9ad91a075f19b115f313845200a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 53928,
             byteSize: 2157120,
@@ -3961,7 +4086,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-34-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-34/english-george/v1/friday-dua-34.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-34/english-george/2dfe60246c82caf9e6de3b54316c948f3231998411d148c1ddb3c6bb10e34317.mp3",
             mimeType: "audio/mpeg",
             durationMs: 40403,
             byteSize: 647462,
@@ -4000,7 +4126,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-04-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-04/abdullah-muhammad/v1/friday-dua-04.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-04/abdullah-muhammad/ded618cf8654c4793d74794634cd180c3bcca50bffd44af5cc9f7294a6e55c49.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13152,
             byteSize: 526080,
@@ -4012,7 +4139,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-04-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-04/english-george/v1/friday-dua-04.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-04/english-george/759527efa271d1d30819c18f2ed12a2eebfb14df2c31f27504aba2a2f2b903f5.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7059,
             byteSize: 114146,
@@ -4052,7 +4180,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-20-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-20/abdullah-muhammad/v1/friday-dua-20.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-20/abdullah-muhammad/85d46f61073ae6b32d22b16841c471c04edbabc6eda7091a731b308d0734f5e0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 20976,
             byteSize: 839040,
@@ -4064,7 +4193,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "da-ref-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/da-ref-2/english-george/v1/da-ref-2.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-20/english-george/ded96d6b361872c56164c4a24074164c830ae285e11473d087758f9d9a138a4e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7616,
             byteSize: 122924,
@@ -4105,7 +4235,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-03-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-03/abdullah-muhammad/v1/friday-dua-03.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-03/abdullah-muhammad/b701c0ab1d539bfc136ff77b66d25471e7d41baa2aeed65dbd91285c60d2c27a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 20592,
             byteSize: 823680,
@@ -4117,7 +4248,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-03-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-03/english-george/v1/friday-dua-03.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-03-english/english-george/8ff03b515222b7e7b7a5ae24f8ae03390195918e22ae3bf2114d1fbdea2ce6fc.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12632,
             byteSize: 203172,
@@ -4155,7 +4287,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-07-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-07/abdullah-muhammad/v1/friday-dua-07.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-07/abdullah-muhammad/c7f42c4ce0b064a5c27a28c8d88f0b1c6239dfdb961065fd68bbd5dda54e978e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7152,
             byteSize: 286080,
@@ -4167,7 +4300,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-07-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-07/english-george/v1/friday-dua-07.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-07-english/english-george/6d5dfaeb85c31815bd47faebd28da849b70629b4e6d4779d17d447d17b23797d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3529,
             byteSize: 57722,
@@ -4205,7 +4339,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-12-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-12/abdullah-muhammad/v1/friday-dua-12.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-12/abdullah-muhammad/39755f1f690d055a7dbb4efb0928f9843541469e420f3388105654bdf92ec68f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 15144,
             byteSize: 605760,
@@ -4217,7 +4352,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "da-ref-4-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/da-ref-4/english-george/v1/da-ref-4.mp3",
+            relativePath:
+              "audio/devotional/da-ref-4-english/english-george/aa27b4ba6c7965f62c2edc4f7e0d4898786e0d0cf2e82b37463c2e5a3b8f7719.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9799,
             byteSize: 158032,
@@ -4255,7 +4391,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-13-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/friday-dua-13/abdullah-muhammad/v1/friday-dua-13.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-13/abdullah-muhammad/3cebecf4e654821361da8a98a7a8af0418bbe1f08280851ff2bc2dd308718c1f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 15096,
             byteSize: 603840,
@@ -4267,7 +4404,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "friday-dua-13-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/friday-dua-13/english-george/v1/friday-dua-13.mp3",
+            relativePath:
+              "audio/devotional/friday-dua-13-english/english-george/818275f3dd55ffe7b8f0d6f29e138fd099490a2386df0bc4e53261a20aa9ef2e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10588,
             byteSize: 170571,
@@ -4308,7 +4446,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-37-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-37/abdullah-muhammad/v1/comprehensive-dua-37.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-37/abdullah-muhammad/913166476fc461fc58e21d43ba490a01afa8e3cdf0cf035459541673d6209f5a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13608,
             byteSize: 544320,
@@ -4320,7 +4459,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-37-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-37/english-george/v1/comprehensive-dua-37.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-37-english/english-george/5da92a4bdb8eb90c95715a1f2647cf21daf6b31fb9f81a4d21e401db4a8ff987.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13607,
             byteSize: 218636,
@@ -4359,7 +4499,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-42-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-42/abdullah-muhammad/v1/comprehensive-dua-42.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-42/abdullah-muhammad/1939f47c759e250fe43cda11640d495c0faa286a49c7f521fa706863a0289a56.mp3",
             mimeType: "audio/mpeg",
             durationMs: 23928,
             byteSize: 957120,
@@ -4372,7 +4513,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-42-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-42/english-george/v1/comprehensive-dua-42.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-42-english/english-george/e16a29576e80bf9e10f67e42e10acb2df8c2369e0c94faafcf2b101366a3a76d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7430,
             byteSize: 119998,
@@ -4413,7 +4555,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-47-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/comprehensive-dua-47/abdullah-muhammad/v1/comprehensive-dua-47.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-47/abdullah-muhammad/45cc343432c95a953f6c542aecbd4838083784c7340206f3dd14f89b5ee873a1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11424,
             byteSize: 456960,
@@ -4425,7 +4568,8 @@ export const DUA_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fre
             id: "comprehensive-dua-47-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/comprehensive-dua-47/english-george/v1/comprehensive-dua-47.mp3",
+            relativePath:
+              "audio/devotional/comprehensive-dua-47-english/english-george/18bc0d386b379b8e0bcf4ab659dccaf37d1cd2ff8cb0f9486275c11fd729c149.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8870,
             byteSize: 142986,

@@ -22,15 +22,16 @@ it("retains all numbered source passages and citations from the audited WordPix 
   );
 });
 it("maps each voice to its verified Azkar copy", () => {
-  expect(edition.base).toBe(ledger.destination + "/");
+  expect(edition.base).toBe("https://media.wa-zaker.com/");
   expect(ledger.tracks).toHaveLength(126);
   for (const lesson of edition.lessons)
     for (const [voice, asset] of Object.entries(lesson.audio)) {
-      expect(ledger.tracks.find((track) => track.id === lesson.id && track.track === voice)).toMatchObject({
-        key: asset.path,
+      const track = ledger.tracks.find((entry) => entry.id === lesson.id && entry.track === voice);
+      expect(track).toMatchObject({
         bytes: asset.bytes,
         sha256: asset.sha256,
       });
+      expect(asset.path).toBe(track!.key.replace(/^learning\//, "audio/hadith/"));
     }
 });
 it("accepts only numbered hadith positions and preserves book positions", () => {

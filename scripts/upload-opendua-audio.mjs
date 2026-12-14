@@ -91,7 +91,7 @@ export function loadAudioUploadConfiguration(file) {
     secretKey: values.AZKAR_R2_SECRET_ACCESS_KEY,
     bucket: values.AZKAR_R2_BUCKET_NAME,
     endpoint: values.R2_ENDPOINT || values.R2_S3_API_ENDPOINT,
-    publicBase: values.VITE_AUDIO_BASE_URL || "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev",
+    publicBase: values.VITE_AUDIO_BASE_URL || "https://media.wa-zaker.com",
   };
 }
 

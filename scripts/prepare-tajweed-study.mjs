@@ -230,7 +230,7 @@ export async function prepareStudy(input, output) {
   await writeFile(`${output}/activation.json`, JSON.stringify(evidence, null, 2) + "\n");
   await writeFile(
     "src/app/content/tajweedAnchor.ts",
-    `/** Generated from the owner-accepted, exact-word study projection. */\nexport const TAJWEED_RELEASE = ${JSON.stringify(release)};\nexport const TAJWEED_MANIFEST_SHA256 = ${JSON.stringify(hash(bytes))};\nexport const TAJWEED_BASE = "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/tajweed/";\n`,
+    `/** Generated from the owner-accepted, exact-word study projection. */\nexport const TAJWEED_RELEASE = ${JSON.stringify(release)};\nexport const TAJWEED_MANIFEST_SHA256 = ${JSON.stringify(hash(bytes))};\nexport const TAJWEED_BASE = "https://media.wa-zaker.com/data/tajweed/";\n`,
   );
   return evidence;
 }

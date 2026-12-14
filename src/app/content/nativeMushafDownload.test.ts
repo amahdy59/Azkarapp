@@ -75,24 +75,40 @@ describe("native Mushaf downloads", () => {
       });
     });
 
-    const response = await fetchMushafResource(
-      "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/duas/morning-core.mp3?sha256=test",
-    );
+    const response = await fetchMushafResource("https://media.wa-zaker.com/duas/morning-core.mp3?sha256=test");
     await expect(response.arrayBuffer()).resolves.toEqual(new TextEncoder().encode("audio!!").buffer);
     expect(native.get).toHaveBeenNthCalledWith(1, {
-      url: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/duas/morning-core.mp3?sha256=test",
+      url: "https://media.wa-zaker.com/duas/morning-core.mp3?sha256=test",
       headers: { Range: "bytes=0-1048575" },
       responseType: "arraybuffer",
       connectTimeout: 30_000,
       readTimeout: 30_000,
     });
     expect(native.get).toHaveBeenNthCalledWith(2, {
-      url: "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/duas/morning-core.mp3?sha256=test",
+      url: "https://media.wa-zaker.com/duas/morning-core.mp3?sha256=test",
       headers: { Range: "bytes=5-1048580" },
       responseType: "arraybuffer",
       connectTimeout: 30_000,
       readTimeout: 30_000,
     });
+  });
+
+  it("also routes legacy r2.dev media URLs through native range requests on Android", async () => {
+    native.isNativePlatform.mockReturnValue(true);
+    native.getPlatform.mockReturnValue("android");
+    native.get.mockResolvedValue({
+      status: 206,
+      headers: { "content-type": "audio/mpeg", "content-range": "bytes 0-3/4" },
+      data: btoa("ok!!"),
+    });
+
+    const response = await fetchMushafResource(
+      "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/friday-dua-01/abdullah-muhammad/v1/friday-dua-01.mp3?sha256=test",
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.arrayBuffer()).resolves.toEqual(new TextEncoder().encode("ok!!").buffer);
+    expect(native.get).toHaveBeenCalledOnce();
   });
 
   it("routes custom VITE_AUDIO_BASE_URL hosts through native range requests on Android", async () => {
@@ -124,7 +140,7 @@ describe("native Mushaf downloads", () => {
     });
 
     const response = await fetchMushafResource(
-      "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/azkar/morning/example.wav?sha256=test",
+      "https://media.wa-zaker.com/audio/devotional/m-hm-88/abdullah-muhammad/example.wav?sha256=test",
     );
 
     expect(response.headers.get("content-type")).toBe("audio/wav");
@@ -141,7 +157,7 @@ describe("native Mushaf downloads", () => {
         data: btoa("test"),
       });
       const variant = { id: "native-format", mimeType, byteSize: 4 } as AudioVariant;
-      const result = await transferAudio("https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/test.wav", variant, {
+      const result = await transferAudio("https://media.wa-zaker.com/test.wav", variant, {
         onTransfer: vi.fn(),
       });
       expect(Array.from(new Uint8Array(result.buffer))).toEqual([116, 101, 115, 116]);
@@ -159,7 +175,7 @@ describe("native Mushaf downloads", () => {
     });
     const variant = { id: "bad-range", mimeType: "audio/mpeg", byteSize: 7 } as AudioVariant;
     await expect(
-      transferAudio("https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/test.mp3", variant, {
+      transferAudio("https://media.wa-zaker.com/test.mp3", variant, {
         onTransfer: vi.fn(),
       }),
     ).rejects.toMatchObject({ code: "integrity" });
@@ -170,7 +186,7 @@ describe("native Mushaf downloads", () => {
     native.isNativePlatform.mockReturnValue(true);
     native.getPlatform.mockReturnValue("android");
     native.get.mockResolvedValue({ status: 429, headers: { "Retry-After": "4" }, data: "" });
-    const response = await fetchMushafResource("https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/test.mp3");
+    const response = await fetchMushafResource("https://media.wa-zaker.com/test.mp3");
     expect(response.status).toBe(429);
     expect(response.headers.get("retry-after")).toBe("4");
   });
@@ -195,7 +211,7 @@ describe("native Mushaf downloads", () => {
       const url =
         stage === "font"
           ? "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p1.woff2"
-          : "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/test.mp3";
+          : "https://media.wa-zaker.com/test.mp3";
       const result = fetchMushafResource(url, controller.signal).then((response) => response.arrayBuffer());
       const rejected = expect(result).rejects.toMatchObject({ name: "AbortError" });
       await vi.waitFor(() => expect(native.get).toHaveBeenCalledTimes(stage === "following" ? 2 : 1));

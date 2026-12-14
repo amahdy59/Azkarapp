@@ -46,10 +46,10 @@ describe("owner-reviewed Arabic audio restoration", () => {
       const segment = segments[0]!;
       expect(segment.url).toContain(
         isDua
-          ? "/dua/friday-dua-08/abdullah-muhammad/v2/friday-dua-08.mp3"
+          ? "/audio/devotional/friday-dua-08-english/abdullah-muhammad/58c80cb54e7a893e241bb9192b304af10493fd2f07e1a920a596dc773f621962.mp3"
           : isIstighfar
-            ? "/dua/m-hm-96/abdullah-muhammad/v2/m-hm-96.wav"
-            : "/dua/m-hm-91/abdullah-muhammad/v2/m-hm-91.wav",
+            ? "/audio/devotional/evening-e-hm-96/abdullah-muhammad/4d8202df6bc5801c9a272bee31152c9871806e41ff91a671033b6953854d93c0.wav"
+            : "/audio/devotional/evening-e-hm-91/abdullah-muhammad/d8a955ce62ce89037c4e61bbf5d686e75205c7e44f9577cf2c7efc2aea4b75ed.wav",
       );
       expect(segment.url).toContain(
         isDua
@@ -64,7 +64,7 @@ describe("owner-reviewed Arabic audio restoration", () => {
       const english = buildPlaybackPlan({ ...options, audioLanguage: "en" });
       expect(english.entries).toHaveLength(1);
       expect(english.entries[0]?.availableVoiceIds).toEqual(["english-george"]);
-      expect(english.entries[0]?.segmentsByVoice["english-george"]?.[0]?.url).toContain("/english-george/v1/");
+      expect(english.entries[0]?.segmentsByVoice["english-george"]?.[0]?.url).toContain("/english-george/");
       expect(AUDIO_CATALOG.assets[entry.audioAssetId]?.version).toBe(2);
     });
   }

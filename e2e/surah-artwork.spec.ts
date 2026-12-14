@@ -44,7 +44,7 @@ test("the local surah cover paints while optional desktop detail stalls or fails
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.addInitScript(() => localStorage.setItem("azkarapp.onboarding-complete.v1", "true"));
   let detailRequested = false;
-  await page.route("**/visuals/surah/**", () => {
+  await page.route("**/images/surah/**", () => {
     detailRequested = true;
   });
   await page.goto("/#/azkar/friday-kahf/1", { waitUntil: "domcontentloaded" });
@@ -55,8 +55,8 @@ test("the local surah cover paints while optional desktop detail stalls or fails
   const detail = page.getByTestId("surah-artwork-detail");
   await expect(detail).toHaveCSS("opacity", "0");
   await expect(page.getByTestId("reader-mushaf-button")).toBeEnabled();
-  await page.unroute("**/visuals/surah/**");
-  await page.route("**/visuals/surah/**", (route) => route.abort());
+  await page.unroute("**/images/surah/**");
+  await page.route("**/images/surah/**", (route) => route.abort());
   await page.reload({ waitUntil: "domcontentloaded" });
   await readyCover(page);
   await expect(detail).toHaveCount(0);
@@ -76,7 +76,7 @@ test("all three phone covers load locally and recover to generic offline artwork
   });
   const hostedRequests: string[] = [];
   page.on("request", (request) => {
-    if (request.url().includes("/visuals/surah/")) hostedRequests.push(request.url());
+    if (request.url().includes("/images/surah/")) hostedRequests.push(request.url());
   });
   for (const [id, artwork] of [
     ["friday-kahf", "al-kahf"],

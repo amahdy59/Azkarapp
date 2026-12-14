@@ -31,7 +31,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "quran-002-voice-muhammad-alshara-v1",
             voiceId: "muhammad-alshara",
             voiceName: "Muhammad Al-Shara",
-            relativePath: "quran/002-baqarah/muhammad-alshara/v1/002-baqarah.mp3",
+            relativePath:
+              "audio/devotional/quran-002/muhammad-alshara/5fe3319c48293dc8a954a43a0b2a2536e614c90bab9ffb6b714430285273062d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6825000,
             byteSize: 273038727,
@@ -80,7 +81,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "quran-018-voice-muhammad-alshara-v1",
             voiceId: "muhammad-alshara",
             voiceName: "Muhammad Al-Shara",
-            relativePath: "quran/friday-kahf/muhammad-alshara/v1/friday-kahf.mp3",
+            relativePath:
+              "audio/devotional/quran-018/muhammad-alshara/1551ea74e07229f36bee297efa0ca8c169425bab3acf7c247e99453ffdebe6b4.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1931376,
             byteSize: 77256100,
@@ -120,7 +122,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-76a-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-76a.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-76a/abdullah-muhammad/7edc735f78d45d52592f42edd858314317257b75b63f552b180702d5ef682198.wav",
             mimeType: "audio/wav",
             durationMs: 18172,
             byteSize: 1744556,
@@ -160,7 +163,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-76b-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-76b.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-76b/abdullah-muhammad/4cc4775c176cb74c1ad551ef7769a9f3858c7a6b76d1f130122f7525578ee3ba.wav",
             mimeType: "audio/wav",
             durationMs: 28290,
             byteSize: 2715884,
@@ -200,7 +204,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-76c-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-76c.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-76c/abdullah-muhammad/2b3f9907fb7a2ce2d35641b18506cf3a0ed86e1ad715a5835e14b21b2164c1b6.wav",
             mimeType: "audio/wav",
             durationMs: 37040,
             byteSize: 3555884,
@@ -240,7 +245,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-77e-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-77e.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-77e/abdullah-muhammad/6e404ac58dccfc4e3ecd5132654cf820930598ad87f8a1fc95672f9a0278f859.wav",
             mimeType: "audio/wav",
             durationMs: 54820,
             byteSize: 5262764,
@@ -252,7 +258,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-77e-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-77e/english-george/v1/e-hm-77e.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-77e/english-george/f53fc6de09e7bd5a3b412543692e2f423a1e4c868120084b06e0f03c518bf3ae.mp3",
             mimeType: "audio/mpeg",
             durationMs: 34969,
             byteSize: 560527,
@@ -292,7 +299,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-78e-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-78e.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-78e/abdullah-muhammad/31bf23f648f2f43d84f5854f795958a42fab979d458137024d29641b1333c52d.wav",
             mimeType: "audio/wav",
             durationMs: 12880,
             byteSize: 1236524,
@@ -304,7 +312,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-78e-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-78e/english-george/v1/e-hm-78e.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-78e/english-george/9b0ea133e6bdaf9056948266563a876491c96349164ebed2f24267d159b3a697.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8545,
             byteSize: 137970,
@@ -344,7 +353,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-79-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-79.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-79/abdullah-muhammad/1ab7482ff6c4a17e5c0bad8e22ff2da637798fd7f4bcbbac673449de9b4c8e02.wav",
             mimeType: "audio/wav",
             durationMs: 37660,
             byteSize: 3615404,
@@ -384,7 +394,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-80e-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-80e.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-80e/abdullah-muhammad/507d2d37584fe170e97a2c8d77299332671babcf366faf7bb933cd408ab4dda8.wav",
             mimeType: "audio/wav",
             durationMs: 25092,
             byteSize: 2408876,
@@ -396,7 +407,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-80e-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-80e/english-george/v1/e-hm-80e.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-80e/english-george/a47fc07fa8ccbdf3ddcf2abf095bc5919c6c205a3f01bb0aa31ae1c7a6180162.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14721,
             byteSize: 236608,
@@ -436,7 +448,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-81e-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-81e.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-81e/abdullah-muhammad/3bbb5dfd039aa761cd182ac00ec9ec779a9faf70fdd72c33ca4ec43afb891586.wav",
             mimeType: "audio/wav",
             durationMs: 17470,
             byteSize: 1677164,
@@ -448,7 +461,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-81e-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-81e/english-george/v1/e-hm-81e.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-81e/english-george/dcfaa7c2b64dc1fbfd5e17b6007d1e74e4a6ce243fa733d1db0e72ac2f173cda.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10217,
             byteSize: 164719,
@@ -488,7 +502,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-82-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-82.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-82/abdullah-muhammad/b03271176fc9ebf7259f370e286f32b955272c63b6349695353d9589c5020a2e.wav",
             mimeType: "audio/wav",
             durationMs: 28620,
             byteSize: 2747564,
@@ -528,7 +543,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-83-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-83.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-83/abdullah-muhammad/e446c6b95cd2591e69f6e7119912854ff07a9b05359c988ba15f646adeb88339.wav",
             mimeType: "audio/wav",
             durationMs: 11550,
             byteSize: 1108844,
@@ -568,7 +584,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-84-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-84.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-84/abdullah-muhammad/2bfd365072b5083681f3395c02c05dc6e352388f3e15e0c0e331115f045c1a8b.wav",
             mimeType: "audio/wav",
             durationMs: 42780,
             byteSize: 4106924,
@@ -608,7 +625,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-85-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-85.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-85/abdullah-muhammad/70dd7e4d2169e82e97784a0dab4d0a605037f05fb62fa96c8985eb300332778a.wav",
             mimeType: "audio/wav",
             durationMs: 33830,
             byteSize: 3247724,
@@ -648,7 +666,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-86-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-86.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-86/abdullah-muhammad/1d7e59984c7a74dd8819fbf3add398a6f56762fe40b71e3f53ed228c662fcd47.wav",
             mimeType: "audio/wav",
             durationMs: 13962,
             byteSize: 1340396,
@@ -686,7 +705,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-87-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-87.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-87/abdullah-muhammad/925bbeb88c73a47f39a41967b24682eacdeeeaf3700d0d889de36b15f0a66065.wav",
             mimeType: "audio/wav",
             durationMs: 12882,
             byteSize: 1236716,
@@ -726,7 +746,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-88-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-88.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-88/abdullah-muhammad/fe398cf73425959d341c97fc5aaaaa3aa37df862a230fdf64857c371c43f7fad.wav",
             mimeType: "audio/wav",
             durationMs: 16340,
             byteSize: 1568684,
@@ -766,7 +787,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-89e-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-89e.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-89e/abdullah-muhammad/fa630fa7f5db2615d61951124c997adb432fea4e4e3ba42398b2d9502ac5d2cf.wav",
             mimeType: "audio/wav",
             durationMs: 29180,
             byteSize: 2801324,
@@ -778,7 +800,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-89e-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-89e/english-george/v1/e-hm-89e.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-89e/english-george/1f05e372b1c3eeb9d5244874305f2a066dcc34d8843eb681b271dbd7f0257b56.mp3",
             mimeType: "audio/mpeg",
             durationMs: 16068,
             byteSize: 258342,
@@ -818,7 +841,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-90e-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-90e.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-90e/abdullah-muhammad/8d5728735ad62b89b8d7814976730a1f781f74866d090c2a8b31d8e06dd87902.wav",
             mimeType: "audio/wav",
             durationMs: 26360,
             byteSize: 2530604,
@@ -830,7 +854,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-90e-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-90e/english-george/v1/e-hm-90e.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-90e/english-george/ec7eda0b9fb3eb02056ac4fe9153ccbd20439ad79d9d81b528b7e1ee420ab75f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12910,
             byteSize: 207769,
@@ -868,7 +893,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-91-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-91.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-91/abdullah-muhammad/d8a955ce62ce89037c4e61bbf5d686e75205c7e44f9577cf2c7efc2aea4b75ed.wav",
             mimeType: "audio/wav",
             durationMs: 4780,
             byteSize: 458924,
@@ -908,7 +934,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-92-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-92.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-92/abdullah-muhammad/628e9e61ced01f1fd73d75a6f25c2a10498e8877e55ba54392680e1ae5e92ead.wav",
             mimeType: "audio/wav",
             durationMs: 13540,
             byteSize: 1299884,
@@ -946,7 +973,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-96-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-96.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-96/abdullah-muhammad/4d8202df6bc5801c9a272bee31152c9871806e41ff91a671033b6953854d93c0.wav",
             mimeType: "audio/wav",
             durationMs: 5220,
             byteSize: 501164,
@@ -984,7 +1012,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-97-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-97.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-97/abdullah-muhammad/1e2542ef60a7ff2b7926cd662dd533add800b9faf74c85fc2e63b30c5267cb22.wav",
             mimeType: "audio/wav",
             durationMs: 8420,
             byteSize: 808364,
@@ -1022,7 +1051,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-98-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-98.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-98/abdullah-muhammad/ba29d446dc30fd44b9a43475700a711843d56299ad5e68c1a6c1115bb1ca2750.wav",
             mimeType: "audio/wav",
             durationMs: 6400,
             byteSize: 614444,
@@ -1060,7 +1090,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "evening-e-hm-75a-voice-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "Abdullah Muhammad",
-            relativePath: "azkar/evening/abdullah-muhammad/v1/e-hm-75a.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-75a/abdullah-muhammad/69796ece483837a9e67b8512768fe3fb74964029b4100b433e424f04ba098512.wav",
             mimeType: "audio/wav",
             durationMs: 72942,
             byteSize: 7002476,
@@ -1072,7 +1103,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-75a-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/e-hm-75a/english-george/v1/e-hm-75a.mp3",
+            relativePath:
+              "audio/devotional/evening-e-hm-75a/english-george/54bf96afbd7bdc8d26c275cf51f656396aa6e3e8e575a7fb6a17c301f8a82f2c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6269,
             byteSize: 101190,
@@ -1112,7 +1144,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-108-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-108.mp3",
+            relativePath:
+              "audio/devotional/s-hm-108/abdullah-muhammad/e6e1cc6be223a99a9e8f42a147987cf25063bb6a65d12976ed40c8db5ae3dddb.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14424,
             byteSize: 576960,
@@ -1124,7 +1157,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-108-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/s-hm-108/english-george/v1/s-hm-108.mp3",
+            relativePath:
+              "audio/devotional/s-hm-108/english-george/1958e4e07a141249c5ba2ec96374cd76b9169a5a7d0ccd9cdb46208264dbdddd.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7988,
             byteSize: 128775,
@@ -1162,7 +1196,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-106-alhamdulillah-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/s-hm-106-alhamdulillah/abdullah-muhammad/v1/s-hm-106-alhamdulillah.mp3",
+            relativePath:
+              "audio/devotional/s-hm-106-alhamdulillah/abdullah-muhammad/ccbdaeaeab307a9293f416f6ffc9081381541665b196f8e6d1b59cfe4613d1f2.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12528,
             byteSize: 501120,
@@ -1175,7 +1210,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "ap-tasbeeh-alhamdulillah-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-tasbeeh-alhamdulillah/english-george/v1/ap-tasbeeh-alhamdulillah.mp3",
+            relativePath:
+              "audio/devotional/s-hm-106-alhamdulillah/english-george/d21f50c8e69f5565e4642e166ca620340c819c4e3070d196d1420906cef1a80c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1858,
             byteSize: 30973,
@@ -1213,7 +1249,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-106-allahu-akbar-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/s-hm-106-allahu-akbar/abdullah-muhammad/v1/s-hm-106-allahu-akbar.mp3",
+            relativePath:
+              "audio/devotional/s-hm-106-allahu-akbar/abdullah-muhammad/17171b84b34e8c60631d6e1ddd481dea71ee49da58339f88440d423756c13976.mp3",
             mimeType: "audio/mpeg",
             durationMs: 10680,
             byteSize: 427200,
@@ -1226,7 +1263,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "ap-tasbeeh-allahuakbar-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-tasbeeh-allahuakbar/english-george/v1/ap-tasbeeh-allahuakbar.mp3",
+            relativePath:
+              "audio/devotional/s-hm-106-allahu-akbar/english-george/467508986da82b74310694ec580ee1c1f55d5c2b4648864ff1992aa4f42a5d4b.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1486,
             byteSize: 24703,
@@ -1266,7 +1304,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-111-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-111.mp3",
+            relativePath:
+              "audio/devotional/s-hm-111/abdullah-muhammad/8c8fe6eea2627fbf6dd541b3041b03d32e21abd46c1f066f5ca3c235db69b18c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 37008,
             byteSize: 1480320,
@@ -1278,7 +1317,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-111-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/s-hm-111/english-george/v1/s-hm-111.mp3",
+            relativePath:
+              "audio/devotional/s-hm-111/english-george/5cb10e4d903792ee3dfae6d48cbf1bdfa9d0dafbff816f1b20ab5885397d21db.mp3",
             mimeType: "audio/mpeg",
             durationMs: 17694,
             byteSize: 284256,
@@ -1318,7 +1358,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-107-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-107.mp3",
+            relativePath:
+              "audio/devotional/s-hm-107/abdullah-muhammad/837451a0fd355e6fb8f374d923584c63a5ca82f00e21499a3044b3a19d33ddb3.mp3",
             mimeType: "audio/mpeg",
             durationMs: 60888,
             byteSize: 2435520,
@@ -1330,7 +1371,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-107-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/s-hm-107/english-george/v1/s-hm-107.mp3",
+            relativePath:
+              "audio/devotional/s-hm-107/english-george/270770ba519a54fd93d0420e1025a74cd038c13944c7b8e88a9252dd7095b479.mp3",
             mimeType: "audio/mpeg",
             durationMs: 32276,
             byteSize: 517477,
@@ -1368,7 +1410,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-104-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-104.mp3",
+            relativePath:
+              "audio/devotional/s-hm-104/abdullah-muhammad/26b3c48415a065b7c4a10a1fc8ff31e16af5a1541a0ae78979288c84653ad503.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6480,
             byteSize: 259200,
@@ -1380,7 +1423,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-104-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/s-hm-104/english-george/v1/s-hm-104.mp3",
+            relativePath:
+              "audio/devotional/s-hm-104/english-george/79e5b575be1619cf02b3469e1914e084da3da2ef218bed575cce33be07c27652.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4598,
             byteSize: 74440,
@@ -1418,7 +1462,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-105-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-105.mp3",
+            relativePath:
+              "audio/devotional/s-hm-105/abdullah-muhammad/ff0272420787eaeb13a4ce909120a78f83c87a2efb5809ff22a2c8138aeab038.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5400,
             byteSize: 216000,
@@ -1430,7 +1475,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-105-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/s-hm-105/english-george/v1/s-hm-105.mp3",
+            relativePath:
+              "audio/devotional/s-hm-105/english-george/ba43dd9ba7f658406571b241b05131d0b69d504b70d75258548f571e8f06bcf5.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2786,
             byteSize: 45601,
@@ -1470,7 +1516,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-102-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-102.mp3",
+            relativePath:
+              "audio/devotional/s-hm-102/abdullah-muhammad/493f14b4d23c169bdbeaa11f89c088bcec568cee2732b33af5480adc2060c64d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 19056,
             byteSize: 762240,
@@ -1482,7 +1529,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-102-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/s-hm-102/english-george/v1/s-hm-102.mp3",
+            relativePath:
+              "audio/devotional/s-hm-102/english-george/d49d4f130fb8da2a3b85aa70b042599b041a28c53b5a4032896012c553137dff.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11285,
             byteSize: 181438,
@@ -1520,7 +1568,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-106-subhanallah-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/s-hm-106-subhanallah/abdullah-muhammad/v1/s-hm-106-subhanallah.mp3",
+            relativePath:
+              "audio/devotional/s-hm-106-subhanallah/abdullah-muhammad/594893c784164a5d3efbca0071f37122ddb8c278da09a5d26a330ed47d486215.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11232,
             byteSize: 449280,
@@ -1533,7 +1582,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "ap-tasbeeh-subhanallah-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-tasbeeh-subhanallah/english-george/v1/ap-tasbeeh-subhanallah.mp3",
+            relativePath:
+              "audio/devotional/s-hm-106-subhanallah/english-george/3fb33d8537b740dee42f2e246ee816b9828f9c928e683a43959727bd254b9546.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1347,
             byteSize: 22613,
@@ -1575,7 +1625,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-110b-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-110b.mp3",
+            relativePath:
+              "audio/devotional/s-hm-110b/abdullah-muhammad/5aa6ef9f13ea737bdfdb3ebcda699ba5c1700d6d83d98f6668f4b686727a7555.mp3",
             mimeType: "audio/mpeg",
             durationMs: 429264,
             byteSize: 17170560,
@@ -1587,7 +1638,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-110b-mp3quran-al-minshawi-v1",
             voiceId: "mp3quran-al-minshawi",
             voiceName: "محمد صديق المنشاوي",
-            relativePath: "quran/067/mp3quran-al-minshawi/v1/067.mp3",
+            relativePath:
+              "audio/devotional/s-hm-110b/mp3quran-al-minshawi/627d89a5dff939c67ded14d47737a0770192b505a261fca4a10c6d6b230c5016.mp3",
             mimeType: "audio/mpeg",
             durationMs: 416530,
             byteSize: 6673458,
@@ -1604,7 +1656,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-110b-mp3quran-al-hussary-v1",
             voiceId: "mp3quran-al-hussary",
             voiceName: "محمود خليل الحصري",
-            relativePath: "quran/067/mp3quran-al-hussary/v1/067.mp3",
+            relativePath:
+              "audio/devotional/s-hm-110b/mp3quran-al-hussary/5ac9965a7dbb77092492bf879d4e56b83412c13ff22115e78ead08cb35d5d2cd.mp3",
             mimeType: "audio/mpeg",
             durationMs: 673131,
             byteSize: 10795979,
@@ -1621,7 +1674,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-110b-mp3quran-yasser-al-dosari-v1",
             voiceId: "mp3quran-yasser-al-dosari",
             voiceName: "ياسر الدوسري",
-            relativePath: "quran/067/mp3quran-yasser-al-dosari/v1/067.mp3",
+            relativePath:
+              "audio/devotional/s-hm-110b/mp3quran-yasser-al-dosari/a5f4312a63c77c9f831a9a1afb741c6a1d6197fdbb32908e2135ef3408fe9911.mp3",
             mimeType: "audio/mpeg",
             durationMs: 382824,
             byteSize: 6131875,
@@ -1676,7 +1730,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-110a-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-110a.mp3",
+            relativePath:
+              "audio/devotional/s-hm-110a/abdullah-muhammad/4841c555aa82e13d974cb01051341bb00b4aec13aa672a8724fdf95a0e082a90.mp3",
             mimeType: "audio/mpeg",
             durationMs: 527640,
             byteSize: 21105600,
@@ -1716,7 +1771,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-109a-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "azkar/before_sleep/abdullah-muhammad/v1/s-hm-109a.mp3",
+            relativePath:
+              "audio/devotional/s-hm-109a/abdullah-muhammad/1f5f9b2d74775d7cbc47a021274fa784416fda0daba0cc6ef08cbcc68dcc19a0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 37680,
             byteSize: 1507200,
@@ -1756,7 +1812,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-75-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/m-hm-75/abdullah-muhammad/v1/m-hm-75.mp3",
+            relativePath:
+              "audio/devotional/m-hm-75/abdullah-muhammad/a57f1ce7797eb75821e73e3bca1ddbff4002a7b79936d6d1121da49077e74158.mp3",
             mimeType: "audio/mpeg",
             durationMs: 73008,
             byteSize: 2920320,
@@ -1768,7 +1825,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-75-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "quran/m-hm-75/english-george/v1/m-hm-75.mp3",
+            relativePath:
+              "audio/devotional/m-hm-75/english-george/50cf6b39b700060d0d9b31b151148291a2cc6cd999ba88a1d826c2f425d2dbdf.mp3",
             mimeType: "audio/mpeg",
             durationMs: 30650,
             byteSize: 491564,
@@ -1808,7 +1866,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-76a-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/m-hm-76a/abdullah-muhammad/v1/m-hm-76a.mp3",
+            relativePath:
+              "audio/devotional/m-hm-76a/abdullah-muhammad/cf738f6041c8c5213200d9ca33962163138df74ffdd9cf3ea37219877aac84ef.mp3",
             mimeType: "audio/mpeg",
             durationMs: 18264,
             byteSize: 730560,
@@ -1820,7 +1879,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-76a-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "quran/m-hm-76a/english-george/v1/m-hm-76a.mp3",
+            relativePath:
+              "audio/devotional/m-hm-76a/english-george/ae7ee28c9b1f2fc790175dfe990c3c3afb254effbfec375eeddbf086c7830699.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9799,
             byteSize: 158032,
@@ -1860,7 +1920,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-76b-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/m-hm-76b/abdullah-muhammad/v1/m-hm-76b.mp3",
+            relativePath:
+              "audio/devotional/m-hm-76b/abdullah-muhammad/926e73e92f1704e73fa3380c4e11c28b0f93b3f6d0a7765b6ca63ae04525eac9.mp3",
             mimeType: "audio/mpeg",
             durationMs: 28344,
             byteSize: 1133760,
@@ -1872,7 +1933,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-76b-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "quran/m-hm-76b/english-george/v1/m-hm-76b.mp3",
+            relativePath:
+              "audio/devotional/m-hm-76b/english-george/e8a9d69a6b17f9b0d4f3bfe74ddeb7da401fff32b4e208c4d512cf4fd318dc00.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14303,
             byteSize: 229921,
@@ -1912,7 +1974,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-76c-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/m-hm-76c/abdullah-muhammad/v1/m-hm-76c.mp3",
+            relativePath:
+              "audio/devotional/m-hm-76c/abdullah-muhammad/ef47bf325f2299ee74e5dc527b17e732d8951531911afc8d96addbde0e1ab247.mp3",
             mimeType: "audio/mpeg",
             durationMs: 37104,
             byteSize: 1484160,
@@ -1924,7 +1987,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-76c-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "quran/m-hm-76c/english-george/v1/m-hm-76c.mp3",
+            relativePath:
+              "audio/devotional/m-hm-76c/english-george/38f96fb490f293a2b7d5b4b116fce58984cc2f8698365cd50ab1ae99e88cd705.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14211,
             byteSize: 228249,
@@ -1964,7 +2028,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-79-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-82/abdullah-muhammad/v1/m-hm-82.mp3",
+            relativePath:
+              "audio/devotional/m-hm-79/abdullah-muhammad/55feaf28e89096a301c16ef416dc1e3b87732533b6dd27be278cdf16d12e6678.mp3",
             mimeType: "audio/mpeg",
             durationMs: 37728,
             byteSize: 1509120,
@@ -1976,7 +2041,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-79-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-79/english-george/v1/e-hm-79.mp3",
+            relativePath:
+              "audio/devotional/m-hm-79/english-george/526ae48f4a05ed10a48470f587f3df644f8edce529917f09b34457be0348be64.mp3",
             mimeType: "audio/mpeg",
             durationMs: 21177,
             byteSize: 339844,
@@ -2016,7 +2082,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-82-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-86/abdullah-muhammad/v1/m-hm-86.mp3",
+            relativePath:
+              "audio/devotional/m-hm-82/abdullah-muhammad/75fba4fa41967d3dbfac2e9b0193f173e719c88512ae706aaa0c8098f4048555.mp3",
             mimeType: "audio/mpeg",
             durationMs: 28680,
             byteSize: 1147200,
@@ -2028,7 +2095,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-82-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-82/english-george/v1/e-hm-82.mp3",
+            relativePath:
+              "audio/devotional/m-hm-82/english-george/808b44e4e9cb385211dc146b8eb638702fd1a2499de28a174d2ad0b3abcbdbba.mp3",
             mimeType: "audio/mpeg",
             durationMs: 20201,
             byteSize: 324380,
@@ -2068,7 +2136,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-83-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/m-hm-83/abdullah-muhammad/v1/m-hm-83.mp3",
+            relativePath:
+              "audio/devotional/m-hm-83/abdullah-muhammad/2d1a672636fe05de9613cbf7bc351a0a2433fb55b1d73864fdfc6279d5e9eb10.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11640,
             byteSize: 465600,
@@ -2080,7 +2149,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-83-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/m-hm-83/english-george/v1/m-hm-83.mp3",
+            relativePath:
+              "audio/devotional/m-hm-83/english-george/ebf3aa1d9d693d1a244044412e83baa2ffa8c65d3c6d458a3ed0903286925833.mp3",
             mimeType: "audio/mpeg",
             durationMs: 7570,
             byteSize: 122088,
@@ -2120,7 +2190,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-84-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-87/abdullah-muhammad/v1/m-hm-87.mp3",
+            relativePath:
+              "audio/devotional/m-hm-84/abdullah-muhammad/8c6bfd72cdd127977345f73c1b6a4257fe34a030d4b33fb6cd6fcb2f046852a6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 42840,
             byteSize: 1713600,
@@ -2132,7 +2203,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-84-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-84/english-george/v1/e-hm-84.mp3",
+            relativePath:
+              "audio/devotional/m-hm-84/english-george/49ed24bbef00d74bf2c63d69d486485ccb90fe83c6bda0ee925cd48a98b85cd2.mp3",
             mimeType: "audio/mpeg",
             durationMs: 24381,
             byteSize: 391253,
@@ -2172,7 +2244,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-85-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-93/abdullah-muhammad/v1/m-hm-93.mp3",
+            relativePath:
+              "audio/devotional/m-hm-85/abdullah-muhammad/7e2f9375e5db6186b0df9c79c60dd5c06898f42b644fa8ebcbb7e6bece642c5c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 33888,
             byteSize: 1355520,
@@ -2184,7 +2257,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-85-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-85/english-george/v1/e-hm-85.mp3",
+            relativePath:
+              "audio/devotional/m-hm-85/english-george/6fc5c5553bed6f75d8f1a69e097f98d1ae724b48cabdad8999e6ec2be7eeb95e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 22105,
             byteSize: 354891,
@@ -2224,7 +2298,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-86-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-88/abdullah-muhammad/v1/m-hm-88.mp3",
+            relativePath:
+              "audio/devotional/m-hm-86/abdullah-muhammad/781817411e87cf1864861a426da96e36164bbdb3878818b8cbb18d1b32eb9171.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14064,
             byteSize: 562560,
@@ -2236,7 +2311,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-86-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-86/english-george/v1/e-hm-86.mp3",
+            relativePath:
+              "audio/devotional/m-hm-86/english-george/a4e0b03970289404eebeb9780edc96a6df40e66213b12d0a533fc193ea6a6c6c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6548,
             byteSize: 105787,
@@ -2274,7 +2350,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-87-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-92/abdullah-muhammad/v1/m-hm-92.mp3",
+            relativePath:
+              "audio/devotional/m-hm-87/abdullah-muhammad/8c920e2ee6c73d3e0ed739fbbd01a10a9b27008a073f6abed0c643a67e2a1e85.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12984,
             byteSize: 519360,
@@ -2286,7 +2363,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-87-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-87/english-george/v1/e-hm-87.mp3",
+            relativePath:
+              "audio/devotional/m-hm-87/english-george/5c6b2e7a21eed2b3fef4980a24b2eb87970a2d7b4f464cb4d24530e723c3359e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5619,
             byteSize: 91159,
@@ -2326,7 +2404,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-88-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-89/abdullah-muhammad/v1/m-hm-89.mp3",
+            relativePath:
+              "audio/devotional/m-hm-88/abdullah-muhammad/f36232b3ef165da2d2dc5547af09409e0a222e3660c3a3c66bf649629e2e68a7.mp3",
             mimeType: "audio/mpeg",
             durationMs: 16440,
             byteSize: 657600,
@@ -2338,7 +2417,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-88-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-88/english-george/v1/e-hm-88.mp3",
+            relativePath:
+              "audio/devotional/m-hm-88/english-george/12edbbbd96940b98833118a94f0c9cf803514677955aeacd9b10890546ff836f.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9799,
             byteSize: 158032,
@@ -2376,7 +2456,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-91-abdullah-muhammad-v2",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-91/abdullah-muhammad/v2/m-hm-91.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-91/abdullah-muhammad/d8a955ce62ce89037c4e61bbf5d686e75205c7e44f9577cf2c7efc2aea4b75ed.wav",
             mimeType: "audio/wav",
             durationMs: 4780,
             byteSize: 458924,
@@ -2389,7 +2470,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-91-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-91/english-george/v1/e-hm-91.mp3",
+            relativePath:
+              "audio/devotional/m-hm-91/english-george/3e25cbb17dbc783eb9ba647876fcef331115bf1c9bde92ee0a2e94cd6bed83f1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 1811,
             byteSize: 30137,
@@ -2401,7 +2483,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-91-opendua-muhammad-jumah-v0.0.2",
             voiceId: "opendua-muhammad-jumah",
             voiceName: "محمد جمعة",
-            relativePath: "dua/opendua/muhammad-jumah/v0.0.2/OD-254.mp3",
+            relativePath:
+              "audio/devotional/m-hm-91/opendua-muhammad-jumah/3a9ec6c9dd0cf80a0626cf3ad80dbc890efcf424ccba28dc0d8e257929572936.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3500,
             byteSize: 35912,
@@ -2447,7 +2530,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-94-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-94/abdullah-muhammad/v1/m-hm-94.mp3",
+            relativePath:
+              "audio/devotional/m-hm-94/abdullah-muhammad/2bb78808ab7e6211ba4a1a0b74c35bbcb0007d88a0401ad4fe87f0483dcc426c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 15552,
             byteSize: 622080,
@@ -2459,7 +2543,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-94-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-94/english-george/v1/m-hm-94.mp3",
+            relativePath:
+              "audio/devotional/m-hm-94/english-george/34dbc475f5aa04011ee54bb1decf644f5e9fb40e83ffb6d42d81347f502c98b6.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8034,
             byteSize: 129611,
@@ -2497,7 +2582,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-96-abdullah-muhammad-v2",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-96/abdullah-muhammad/v2/m-hm-96.wav",
+            relativePath:
+              "audio/devotional/evening-e-hm-96/abdullah-muhammad/4d8202df6bc5801c9a272bee31152c9871806e41ff91a671033b6953854d93c0.wav",
             mimeType: "audio/wav",
             durationMs: 5220,
             byteSize: 501164,
@@ -2510,7 +2596,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-96-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-96/english-george/v1/e-hm-96.mp3",
+            relativePath:
+              "audio/devotional/m-hm-96/english-george/d6dea6b7a0cdb399b7c80d6e302021e2f357997898f0fe1886814e3208a036d7.mp3",
             mimeType: "audio/mpeg",
             durationMs: 2554,
             byteSize: 41839,
@@ -2549,7 +2636,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-97-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-98/abdullah-muhammad/v1/m-hm-98.mp3",
+            relativePath:
+              "audio/devotional/m-hm-97/abdullah-muhammad/93c5d0f7fe995fb53a710c2ffc8337a35eacb929f11e5da8b28773f449306a5a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8520,
             byteSize: 340800,
@@ -2561,7 +2649,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "e-hm-97-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/e-hm-97/english-george/v1/e-hm-97.mp3",
+            relativePath:
+              "audio/devotional/m-hm-97/english-george/2d3fe2b5ffbed7e13c50a04342e0fdaef74a70eefc8171e2a786fe376d0633d8.mp3",
             mimeType: "audio/mpeg",
             durationMs: 4830,
             byteSize: 78202,
@@ -2599,7 +2688,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-98-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-91/abdullah-muhammad/v1/m-hm-91.mp3",
+            relativePath:
+              "audio/devotional/m-hm-98/abdullah-muhammad/6fd5e89055f6cf5307890ffff5fe0732c555968d158585697114ef72fdbe5c42.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6480,
             byteSize: 259200,
@@ -2611,7 +2701,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-98-english-george-v1",
             voiceId: "english-george",
             voiceName: "George",
-            relativePath: "dua/m-hm-98/english-george/v1/m-hm-98.mp3",
+            relativePath:
+              "audio/devotional/m-hm-98/english-george/cf901e394d8107c94597ece464ee56d5f1d823690e4082997a036c8a580d86bb.mp3",
             mimeType: "audio/mpeg",
             durationMs: 3390,
             byteSize: 55214,
@@ -2651,7 +2742,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "ap-tasbeeh-tawhid-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/ap-tasbeeh-tawhid/abdullah-muhammad/v1/ap-tasbeeh-tawhid.mp3",
+            relativePath:
+              "audio/devotional/ap-tasbeeh-tawhid/abdullah-muhammad/696290f3989a5cd54908d7599f9fa7b3ef96ce575dd55edb623763d5d0286a3b.mp3",
             mimeType: "audio/mpeg",
             durationMs: 13344,
             byteSize: 533760,
@@ -2663,7 +2755,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "ap-ref-3-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-3/english-george/v1/ap-ref-3.mp3",
+            relativePath:
+              "audio/devotional/ap-tasbeeh-tawhid/english-george/798459ec3b4fc220f89e04519b7310a40522ab9a2899382eae80ca17192ecb97.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9706,
             byteSize: 156360,
@@ -2701,7 +2794,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "wu-hm-1-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/wu-hm-1/english-george/v1/wu-hm-1.mp3",
+            relativePath:
+              "audio/devotional/wu-hm-1-english/english-george/782d3959a10110e3fcf0b6236dce3303131edf718469c95bf30e21449710385e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 6130,
             byteSize: 99100,
@@ -2740,7 +2834,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-101-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/s-hm-101/abdullah-muhammad/v1/s-hm-101.mp3",
+            relativePath:
+              "audio/devotional/s-hm-101/abdullah-muhammad/1d9839c4c3220123772af4a144244fb758643eebfbf02d29f43a6a76e77a7f2a.mp3",
             mimeType: "audio/mpeg",
             durationMs: 99600,
             byteSize: 3984000,
@@ -2752,7 +2847,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "s-hm-101-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "quran/s-hm-101/english-george/v1/s-hm-101.mp3",
+            relativePath:
+              "audio/devotional/s-hm-101/english-george/76cd86bac4dedea3902945041d87c6240d95f81c15a70093486e708e1174fc30.mp3",
             mimeType: "audio/mpeg",
             durationMs: 53592,
             byteSize: 858532,
@@ -2793,7 +2889,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-90m-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-90m/abdullah-muhammad/v1/m-hm-90m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-90m/abdullah-muhammad/16c1a16ee08320c3a78369f7286bbffe7d94962a05a9a866de6f09e6a5b90263.mp3",
             mimeType: "audio/mpeg",
             durationMs: 24384,
             byteSize: 975360,
@@ -2805,7 +2902,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-90m-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-90m/english-george/v1/m-hm-90m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-90m/english-george/2bf84ab87dd8e7d897c3cb7f49fa1030e41c4799aae5d2d9ed675967830d9cab.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12260,
             byteSize: 197320,
@@ -2845,7 +2943,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-89m-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-89m/abdullah-muhammad/v1/m-hm-89m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-89m/abdullah-muhammad/94fa6f11b672798492059f4a17f20cd287a645381d375a2aab39d5f057fcf3c0.mp3",
             mimeType: "audio/mpeg",
             durationMs: 25848,
             byteSize: 1033920,
@@ -2857,7 +2956,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-89m-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-89m/english-george/v1/m-hm-89m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-89m/english-george/9a11f90e0d9cbe79b19b9db014e330f6544bdc260773c776c670180b1b5a3bd1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 16393,
             byteSize: 263358,
@@ -2898,7 +2998,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-77m-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-77m/abdullah-muhammad/v1/m-hm-77m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-77m/abdullah-muhammad/563fc61a602ad483511a1fbf9e2c9185faa1c50b8529aa69182373bbbefc0356.mp3",
             mimeType: "audio/mpeg",
             durationMs: 52320,
             byteSize: 2092800,
@@ -2910,7 +3011,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-77m-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-77m/english-george/v1/m-hm-77m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-77m/english-george/af5c378f8b8fea8086e2b2d78af86987b46cd8bdc468a1d59a36347859cf0d1c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 34830,
             byteSize: 558437,
@@ -2950,7 +3052,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "wu-hm-3-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/wu-hm-3/abdullah-muhammad/v1/wu-hm-3.mp3",
+            relativePath:
+              "audio/devotional/wu-hm-3/abdullah-muhammad/75dae427c1a1812d0c5c02f876c8a7f3cbe7ebbd004a282b853a04cb387fdb20.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12984,
             byteSize: 519360,
@@ -2962,7 +3065,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "wu-hm-3-opendua-muhammad-jumah-v0.0.2",
             voiceId: "opendua-muhammad-jumah",
             voiceName: "محمد جمعة",
-            relativePath: "dua/opendua/muhammad-jumah/v0.0.2/OD-003.mp3",
+            relativePath:
+              "audio/devotional/wu-hm-3/opendua-muhammad-jumah/28317506a10d61e8d8387d15a20527f24aef33af8002273a9fefcd65861d083d.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12947,
             byteSize: 130472,
@@ -3007,7 +3111,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-80m-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-80m/abdullah-muhammad/v1/m-hm-80m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-80m/abdullah-muhammad/2117d4a1fa10e84fb3349bc1c3c641ffff0dc50ce6ccfd36a9be8290806b89d8.mp3",
             mimeType: "audio/mpeg",
             durationMs: 24984,
             byteSize: 999360,
@@ -3019,7 +3124,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-80m-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-80m/english-george/v1/m-hm-80m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-80m/english-george/41e8b226ec733e5e0615f24cc35a63fe900ef8d177bce87968f2f229ad686b1e.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14721,
             byteSize: 236608,
@@ -3057,7 +3163,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-95-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-95/abdullah-muhammad/v1/m-hm-95.mp3",
+            relativePath:
+              "audio/devotional/m-hm-95/abdullah-muhammad/3f36ecc8cf5086cc65fd2314e8caf7af5fb4af12932c7af28a0b1744105fe26c.mp3",
             mimeType: "audio/mpeg",
             durationMs: 11688,
             byteSize: 467520,
@@ -3069,7 +3176,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "ap-ref-10-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/ap-ref-10/english-george/v1/ap-ref-10.mp3",
+            relativePath:
+              "audio/devotional/m-hm-95/english-george/9f5de8a8e018a3f4c463d9641aaf86a30d8b7160e63e8181f38b000eec876671.mp3",
             mimeType: "audio/mpeg",
             durationMs: 5016,
             byteSize: 81128,
@@ -3110,7 +3218,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-78m-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-78m/abdullah-muhammad/v1/m-hm-78m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-78m/abdullah-muhammad/999bdd09c9523bd00309c3d23776e077ebe346cf7d829ed3e127ed3724c0bad8.mp3",
             mimeType: "audio/mpeg",
             durationMs: 12192,
             byteSize: 487680,
@@ -3122,7 +3231,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-78m-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-78m/english-george/v1/m-hm-78m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-78m/english-george/2c17791c0916dedfe5fefaf8f44b6b132b3783c5dd76a555079a7a035e94c6b1.mp3",
             mimeType: "audio/mpeg",
             durationMs: 8173,
             byteSize: 131701,
@@ -3163,7 +3273,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-81m-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/m-hm-81m/abdullah-muhammad/v1/m-hm-81m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-81m/abdullah-muhammad/2d05504143a94ce1ec2e5f35826b42da7b8a47908349dcddfc641bf6deb9eb17.mp3",
             mimeType: "audio/mpeg",
             durationMs: 14520,
             byteSize: 580800,
@@ -3175,7 +3286,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "m-hm-81m-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/m-hm-81m/english-george/v1/m-hm-81m.mp3",
+            relativePath:
+              "audio/devotional/m-hm-81m/english-george/4441cff55759e27834c2de21907d5427170f8674632d8a538eb6ca833b5232c5.mp3",
             mimeType: "audio/mpeg",
             durationMs: 9613,
             byteSize: 154688,
@@ -3217,7 +3329,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "wu-hm-4-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "quran/wu-hm-4/abdullah-muhammad/v1/wu-hm-4.mp3",
+            relativePath:
+              "audio/devotional/wu-hm-4/abdullah-muhammad/f4ba5b49fef6bb91d693276907cb6d6bdfac22118b768fe13ebb1625516d4607.mp3",
             mimeType: "audio/mpeg",
             durationMs: 282432,
             byteSize: 11297280,
@@ -3259,7 +3372,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "wu-hm-2-abdullah-muhammad-v1",
             voiceId: "abdullah-muhammad",
             voiceName: "عبد الله محمد",
-            relativePath: "dua/wu-hm-2/abdullah-muhammad/v1/wu-hm-2.mp3",
+            relativePath:
+              "audio/devotional/wu-hm-2/abdullah-muhammad/204010347685fafe77d3e3d3606b47a001ed54b76d558f090fc84f34649c0c09.mp3",
             mimeType: "audio/mpeg",
             durationMs: 33936,
             byteSize: 1357440,
@@ -3271,7 +3385,8 @@ export const CORE_AUDIO_ASSETS: Readonly<Record<string, AudioAsset>> = Object.fr
             id: "wu-hm-2-english-george-v1",
             voiceId: "english-george",
             voiceName: "جورج (الترجمة الإنجليزية)",
-            relativePath: "dua/wu-hm-2/english-george/v1/wu-hm-2.mp3",
+            relativePath:
+              "audio/devotional/wu-hm-2/english-george/2ef489ec293717877ff9f92e8681bd2b504671f0eec8a64d33d14faa5e5b3fb9.mp3",
             mimeType: "audio/mpeg",
             durationMs: 21920,
             byteSize: 351965,

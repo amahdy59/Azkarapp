@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { webcrypto } from "node:crypto";
 import {
   cleanupStaleAudioDownloads,
   downloadAudioForZikrs,
+  getAudioDownloadStatus,
   getDownloadedAudioSummary,
   getNativeCachedAudioUrl,
+  prepareSavedAudioFile,
   removeDownloadedAudio,
   AUDIO_CACHE_NAME,
 } from "./audioOfflineCache";
@@ -307,5 +310,128 @@ describe("audio offline cache registry writes", () => {
       "blob:cached-recording",
     );
     expect(match).toHaveBeenCalledWith("https://audio.example.test/recording.mp3");
+  });
+
+  it("verifies and promotes cached legacy r2.dev recordings by SHA-256 without re-downloading", async () => {
+    const payload = new TextEncoder().encode("cached-mp3-bytes");
+    const digest = await webcrypto.subtle.digest("SHA-256", payload);
+    const sha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+
+    const zikr = ALL_AZKAR.find((item) => item.id === "wu-hm-3")!;
+    const catalog = structuredClone(AUDIO_CATALOG);
+    const asset = catalog.assets["wu-hm-3"]!;
+    const variant = asset.segments[0]!.variants[0]!;
+    variant.mimeType = "audio/mpeg";
+    variant.byteSize = payload.byteLength;
+    variant.sha256 = sha256;
+    variant.relativePath = `audio/devotional/wu-hm-3/${variant.voiceId}/${sha256}.mp3`;
+
+    const resolve = audioResolver.resolveAudioAsset;
+    vi.spyOn(audioResolver, "resolveAudioAsset").mockImplementation((target, options) =>
+      resolve(target, { ...options, catalog, baseUrl: "https://media.wa-zaker.com" }),
+    );
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const legacyUrl = `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/wu-hm-3/abdullah-muhammad/v1/wu-hm-3.mp3?sha256=${sha256}`;
+    const canonicalUrl = `https://media.wa-zaker.com/${variant.relativePath}?sha256=${sha256}`;
+    const stored = new Map<string, Response>([
+      [
+        legacyUrl,
+        new Response(payload, {
+          status: 200,
+          headers: { "content-type": "audio/mpeg", "content-length": String(payload.byteLength) },
+        }),
+      ],
+    ]);
+    const activeCache = {
+      keys: vi.fn(async () => [...stored.keys()].map((url) => ({ url }) as Request)),
+      match: vi.fn(async (url: string) => stored.get(url)?.clone()),
+      put: vi.fn(async (url: string, res: Response) => {
+        stored.set(url, res);
+      }),
+      delete: vi.fn(async (url: string) => stored.delete(url)),
+    };
+    Object.defineProperty(window, "caches", {
+      configurable: true,
+      writable: true,
+      value: {
+        open: vi.fn(async () => activeCache),
+        keys: vi.fn(async () => [AUDIO_CACHE_NAME]),
+        delete: vi.fn(async () => true),
+      },
+    });
+    localStorage.setItem(
+      REGISTRY_KEY,
+      JSON.stringify({
+        [asset.id]: {
+          assetId: asset.id,
+          assetVersion: asset.version,
+          manifestVersion: catalog.version,
+          variantIds: [variant.id],
+          urls: [legacyUrl],
+          byteSize: payload.byteLength,
+          downloadedAt: "2026-12-01T00:00:00.000Z",
+        },
+      }),
+    );
+
+    const beforePromotionExport = await prepareSavedAudioFile([zikr], DEFAULT_AUDIO_PREFERENCES, variant.id);
+    expect(beforePromotionExport.size).toBe(payload.byteLength);
+
+    const status = await getAudioDownloadStatus([zikr], DEFAULT_AUDIO_PREFERENCES);
+    expect(status.completed).toBe(1);
+    expect(status.total).toBe(1);
+    expect(status.remainingBytes).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(stored.has(canonicalUrl)).toBe(true);
+    expect(stored.has(legacyUrl)).toBe(false);
+    expect(JSON.parse(localStorage.getItem(REGISTRY_KEY)!)[asset.id].urls).toEqual([canonicalUrl]);
+  });
+
+  it("promotes legacy URLs inside the active audio cache during cleanup maintenance", async () => {
+    const zikr = ALL_AZKAR.find((item) => item.id === "wu-hm-3")!;
+    const resolved = audioResolver.resolveAudioAsset(zikr);
+    if (!resolved.available) throw new Error(resolved.reason);
+    const segment = Object.values(resolved.segmentsByVoice).flat()[0]!;
+    const legacyUrl = `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/dua/wu-hm-3/abdullah-muhammad/v1/wu-hm-3.mp3?sha256=${segment.sha256}`;
+    const stored = new Map<string, Response>([[legacyUrl, new Response(new Uint8Array([1, 2, 3]), { status: 200 })]]);
+
+    localStorage.setItem(
+      REGISTRY_KEY,
+      JSON.stringify({
+        [resolved.asset.id]: {
+          assetId: resolved.asset.id,
+          assetVersion: resolved.asset.version,
+          manifestVersion: AUDIO_CATALOG.version,
+          variantIds: [segment.variantId],
+          urls: [legacyUrl],
+          byteSize: 3,
+          downloadedAt: "2026-12-01T00:00:00.000Z",
+        },
+      }),
+    );
+    const activeCache = {
+      match: vi.fn(async (url: string) => stored.get(url)?.clone()),
+      put: vi.fn(async (url: string, res: Response) => {
+        stored.set(url, res);
+      }),
+      delete: vi.fn(async (url: string) => stored.delete(url)),
+    };
+    Object.defineProperty(window, "caches", {
+      configurable: true,
+      writable: true,
+      value: {
+        open: vi.fn(async () => activeCache),
+        keys: vi.fn(async () => [AUDIO_CACHE_NAME]),
+        delete: vi.fn(async () => true),
+      },
+    });
+
+    await cleanupStaleAudioDownloads();
+
+    expect(stored.has(segment.url)).toBe(true);
+    expect(stored.has(legacyUrl)).toBe(false);
+    expect(JSON.parse(localStorage.getItem(REGISTRY_KEY)!)[resolved.asset.id].urls).toEqual([segment.url]);
   });
 });

@@ -44,6 +44,11 @@ export function validateUpload(asset, key) {
   if (!key.includes(asset.sha256)) throw new Error("New immutable key must contain its complete SHA-256");
   if (MIME[extension(key)] !== asset.mime) throw new Error("File extension and MIME disagree");
   if (!/^(audio|images|data)\//.test(key)) throw new Error("New uploads require an audio, images or data family");
+  if (/^images\/learning\/[^/]+\//.test(key))
+    throw new Error("Learning images must sit flat under images/learning/<sha256>.<ext>");
+  if (/^data\/(?:tafsir|tajweed)\/\d+\//.test(key))
+    throw new Error("Use release folders under data/tafsir/<release>/ or data/tajweed/<release>/");
+  if (key.startsWith("data/reminder-data/")) throw new Error("Use data/reminders/ for reminder data");
   if (!asset.source || !asset.reviewStatus || !asset.rights)
     throw new Error("Upload requires source, review and rights metadata");
 }
@@ -115,13 +120,10 @@ export function validateCatalogue(catalogue) {
 function normalizeDestination(row) {
   if (row.migrationAction !== "copy-after-approval") return null;
   if (row.domain === "instruction-image") {
-    const identity = String(row.appUse)
-      .toLowerCase()
-      .replace(/[^a-z0-9-]/g, "-");
     return {
       bucket: "azkar-audio",
       key: validateMediaKey(
-        "images/learning/" + identity + "/" + row.expectedSha256 + "." + extension(new URL(row.currentUrl).pathname),
+        "images/learning/" + row.expectedSha256 + "." + extension(new URL(row.currentUrl).pathname),
       ),
     };
   }
@@ -265,13 +267,24 @@ export function checkAudioCoverage(catalogue) {
   );
   recordings.push(...read("src/app/audio/mushafAudio.data.json").flatMap((surah) => surah.variants));
   for (const variant of recordings) {
+    if (!variant.relativePath.startsWith("audio/"))
+      throw new Error("Runtime recording must use canonical audio/ prefix: " + variant.relativePath);
     const asset = known.get(variant.relativePath);
     if (!asset || asset.sha256 !== variant.sha256 || asset.bytes !== variant.byteSize)
       throw new Error("Runtime recording is missing or changed in media catalogue: " + variant.id);
+    if (
+      !asset.locations.some(
+        (location) =>
+          location.lifecycle === "active" && location.url === "https://media.wa-zaker.com/" + variant.relativePath,
+      )
+    )
+      throw new Error("Runtime recording lacks an active media.wa-zaker.com location: " + variant.id);
   }
   const edition = read("src/app/learning/nawawi.review.json");
   for (const lesson of edition.lessons)
     for (const track of Object.values(lesson.audio)) {
+      if (!track.path.startsWith("audio/"))
+        throw new Error("Hadith recording must use canonical audio/ prefix: " + track.path);
       const asset = known.get(track.path);
       if (!asset || asset.sha256 !== track.sha256 || asset.bytes !== track.bytes)
         throw new Error("Hadith recording is missing or changed: " + lesson.id);

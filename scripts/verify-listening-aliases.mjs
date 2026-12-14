@@ -12,7 +12,7 @@ for (const job of jobs) {
     job.variants.map((variant) => variant.relativePath).filter((value) => value && value !== job.relativePath),
   )) {
     try {
-      const response = await fetch(new URL(relativePath, "https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/"), {
+      const response = await fetch(new URL(relativePath, "https://media.wa-zaker.com/"), {
         signal: AbortSignal.timeout(180000),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);

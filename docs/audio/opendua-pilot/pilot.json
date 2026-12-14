@@ -22,7 +22,7 @@
       "sourceDeclaredDurationMs": 13000,
       "byteSize": 130472,
       "sha256": "28317506a10d61e8d8387d15a20527f24aef33af8002273a9fefcd65861d083d",
-      "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-003.mp3",
+      "relativePath": "audio/devotional/wu-hm-3/opendua-muhammad-jumah/28317506a10d61e8d8387d15a20527f24aef33af8002273a9fefcd65861d083d.mp3",
       "reviewStatus": "pending"
     },
     {
@@ -36,7 +36,7 @@
       "sourceDeclaredDurationMs": 14000,
       "byteSize": 138872,
       "sha256": "2f573a215507f86d57243950dc8f3e4e160b165cf3d6fac09a3c75b09e97b0da",
-      "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-046.mp3",
+      "relativePath": "audio/devotional/friday-dua-22/opendua-muhammad-jumah/2f573a215507f86d57243950dc8f3e4e160b165cf3d6fac09a3c75b09e97b0da.mp3",
       "reviewStatus": "pending"
     },
     {
@@ -50,7 +50,7 @@
       "sourceDeclaredDurationMs": 4000,
       "byteSize": 35912,
       "sha256": "3a9ec6c9dd0cf80a0626cf3ad80dbc890efcf424ccba28dc0d8e257929572936",
-      "relativePath": "dua/opendua/muhammad-jumah/v0.0.2/OD-254.mp3",
+      "relativePath": "audio/devotional/m-hm-91/opendua-muhammad-jumah/3a9ec6c9dd0cf80a0626cf3ad80dbc890efcf424ccba28dc0d8e257929572936.mp3",
       "reviewStatus": "pending"
     }
   ]

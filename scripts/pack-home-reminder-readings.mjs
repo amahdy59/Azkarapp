@@ -39,7 +39,7 @@ writeFileSync(
       schema: 1,
       sha256,
       bytes: packed.length,
-      url: `https://pub-6e537fd865454e599c23a2bcfc22136e.r2.dev/content/home-reminders/v1/home-reminder-readings-${sha256}.bin`,
+      url: `https://media.wa-zaker.com/data/reminders/home-reminder-readings-${sha256}.bin`,
     },
     null,
     2,

@@ -26,7 +26,9 @@ test("complete Al-Imran reading offers its exact recording without stale word cu
   const source = await page.evaluate(
     () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
   );
-  expect(source).toContain("quran/wu-hm-4/abdullah-muhammad/v1/wu-hm-4.mp3");
+  expect(source).toContain(
+    "audio/devotional/wu-hm-4/abdullah-muhammad/f4ba5b49fef6bb91d693276907cb6d6bdfac22118b768fe13ebb1625516d4607.mp3",
+  );
   expect(new URL(source).searchParams.get("sha256")).toBe(
     "f4ba5b49fef6bb91d693276907cb6d6bdfac22118b768fe13ebb1625516d4607",
   );
@@ -131,7 +133,11 @@ for (const audioLanguage of ["ar", "en"] as const)
       () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
     );
     expect(source).toContain(
-      `/dua/friday-dua-18/${audioLanguage === "ar" ? "abdullah-muhammad" : "english-george"}/v2/friday-dua-18.mp3`,
+      `audio/devotional/friday-dua-18-v2/${
+        audioLanguage === "ar"
+          ? "abdullah-muhammad/ba1fbd3f3442eea87d1a76ebe8271cdefb425c008a38d3e42a87d37219460f9d"
+          : "english-george/eba18b0ef6d6dbc6acd451894e0a488743f21f551f494341e2c4a476e0dbba18"
+      }.mp3`,
     );
     expect(new URL(source).searchParams.get("sha256")).toBe(
       audioLanguage === "ar"
@@ -168,7 +174,11 @@ for (const category of ["morning", "evening", "before_sleep"] as const)
         () => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src,
       );
       expect(source).toContain(
-        `/dua/m-hm-85/${audioLanguage === "ar" ? "abdullah-muhammad" : "english-george"}/v2/m-hm-85.mp3`,
+        `audio/devotional/m-hm-85-v2/${
+          audioLanguage === "ar"
+            ? "abdullah-muhammad/c070ddbe8f542be666cddc93ca0b673f47c2d02bf7ae8de0964716fd03fa5cf2"
+            : "english-george/54b3f658fc7556a5f02b54c5c67bcdbeaf4214a678e041c3cd9c99633deb5d46"
+        }.mp3`,
       );
       expect(new URL(source).searchParams.get("sha256")).toBe(
         audioLanguage === "ar"
@@ -278,10 +288,11 @@ for (const id of ["m-hm-91", "e-hm-91", "misc-ref-3", "m-hm-96", "e-hm-96", "fri
     await listen.click();
     const player = page.getByRole("region", { name: "Audio player", exact: true });
     await expect(player).toBeVisible();
-    const path = id === "friday-dua-08" ? "friday-dua-08" : id.endsWith("96") ? "m-hm-96" : "m-hm-91";
+    const path =
+      id === "friday-dua-08" ? "friday-dua-08-english" : id.endsWith("96") ? "evening-e-hm-96" : "evening-e-hm-91";
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src))
-      .toContain(`/dua/${path}/abdullah-muhammad/v2/`);
+      .toContain(`/audio/devotional/${path}/abdullah-muhammad/`);
     await player.getByRole("button", { name: "Stop audio and close player", exact: true }).click();
     const counter = page.getByTestId("counter-surface");
     if (id !== "friday-dua-08") {
@@ -353,7 +364,7 @@ test("ordinary Reader retains an early Listen tap while audio code loads @cross-
   await expect(player).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { __reviewAudio: HTMLAudioElement }).__reviewAudio.src))
-    .toContain("/dua/m-hm-91/abdullah-muhammad/v2/");
+    .toContain("/audio/devotional/evening-e-hm-91/abdullah-muhammad/");
 });
 
 test("Al-Kahf retains its default alongside verified Quran reciters and Escape preserves the expanded player @cross-browser", async ({

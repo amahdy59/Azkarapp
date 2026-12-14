@@ -1,7 +1,7 @@
 import type { Zikr } from "../types";
 import { AUDIO_CATALOG, AUDIO_MANIFEST_VERSION } from "./audioManifest";
 import type { AudioPreferences, AudioVariant } from "./audioTypes";
-import { getPreferredVoiceId, resolveAudioAsset } from "./resolveAudioAsset";
+import { getPreferredVoiceId, resolveAudioAsset, resolveAudioAssetById } from "./resolveAudioAsset";
 import { isAudioSourceAllowed } from "./platformAudioPolicy";
 import { AudioDownloadError, transferAudio, type AudioDownloadPhase } from "./audioDownloadTransfer";
 import { isNativeAndroid } from "../native/capacitorPlatform";
@@ -195,6 +195,38 @@ export async function getSavedAudioFiles(
   return files;
 }
 
+function urlSha256(rawUrl: string): string | null {
+  try {
+    const value = new URL(rawUrl, "https://media.wa-zaker.com").searchParams.get("sha256");
+    return value && /^[a-f0-9]{64}$/i.test(value) ? value.toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function findAliasUrl(cache: AudioStore, item: VerifiedAudioDownload): Promise<string | null> {
+  const keysFn = (cache as Partial<Cache>).keys;
+  if (typeof keysFn !== "function") return null;
+  const targetSha = item.variant.sha256.toLowerCase();
+  const requests = await keysFn.call(cache);
+  for (const request of requests) {
+    if (request.url !== item.url && urlSha256(request.url) === targetSha) {
+      return request.url;
+    }
+  }
+  return null;
+}
+
+function replaceRegistryUrl(item: VerifiedAudioDownload, oldUrl: string, newUrl: string) {
+  const registry = loadRegistry();
+  const record = registry[item.assetId];
+  if (!record || !Array.isArray(record.urls)) return;
+  const index = record.urls.indexOf(oldUrl);
+  if (index < 0) return;
+  record.urls[index] = newUrl;
+  saveRegistry(registry);
+}
+
 /** Export only the selected approved, complete recording. Never redownload or export invalid bytes. */
 export async function prepareSavedAudioFile(
   zikrs: readonly Zikr[],
@@ -205,7 +237,11 @@ export async function prepareSavedAudioFile(
   const item = getDownloadVariants(zikrs, preferences).find((candidate) => candidate.variant.id === id);
   if (!item || !audioStoreAvailable()) throw new AudioDownloadError("unsupported", id);
   const cache = await openAudioStore(AUDIO_CACHE_NAME);
-  const response = await cache.match(item.url);
+  let response = await cache.match(item.url);
+  if (!response) {
+    const aliasUrl = await findAliasUrl(cache, item);
+    if (aliasUrl) response = await cache.match(aliasUrl);
+  }
   if (
     !response ||
     response.status !== 200 ||
@@ -220,12 +256,12 @@ export async function prepareSavedAudioFile(
 async function isVerifiedCachedAudio(cache: AudioStore, item: VerifiedAudioDownload) {
   return withAudioEntry(item.url, async () => {
     if (cache.verified) return cache.verified(item.url, item.variant);
-    const discard = async () => {
-      await cache.delete(item.url);
+    const discard = async (targetUrl: string) => {
+      await cache.delete(targetUrl);
       const registry = loadRegistry();
       const record = registry[item.assetId];
       if (!Array.isArray(record?.urls) || !Array.isArray(record?.variantIds)) return;
-      const index = record?.urls?.indexOf(item.url) ?? -1;
+      const index = record?.urls?.indexOf(targetUrl) ?? -1;
       if (!record || record.assetVersion !== item.assetVersion || index < 0) return;
       record.urls.splice(index, 1);
       record.variantIds.splice(index, 1);
@@ -233,22 +269,39 @@ async function isVerifiedCachedAudio(cache: AudioStore, item: VerifiedAudioDownl
       if (!record.urls.length) delete registry[item.assetId];
       saveRegistry(registry);
     };
-    const response = await cache.match(item.url);
+    let response = await cache.match(item.url);
+    let matchedUrl = item.url;
+    if (!response) {
+      const aliasUrl = await findAliasUrl(cache, item);
+      if (aliasUrl) {
+        response = await cache.match(aliasUrl);
+        matchedUrl = aliasUrl;
+      }
+    }
     if (!response) return false;
     if (
       response.status !== 200 ||
       response.headers.get("content-type")?.split(";")[0]?.trim() !== item.variant.mimeType
     ) {
-      await discard();
+      await discard(matchedUrl);
       return false;
     }
     try {
-      await verifyDownload(await response.arrayBuffer(), item.variant);
+      const buffer = await response.arrayBuffer();
+      await verifyDownload(buffer, item.variant);
+      if (matchedUrl !== item.url) {
+        const headers = new Headers(response.headers);
+        headers.set("content-length", String(buffer.byteLength));
+        headers.set("content-type", item.variant.mimeType);
+        await cache.put(item.url, new Response(buffer, { status: 200, headers }));
+        replaceRegistryUrl(item, matchedUrl, item.url);
+        await cache.delete(matchedUrl);
+      }
       return true;
     } catch (error) {
       // Only definite integrity failures are repairable. Preserve unreadable data
       // after a transient I/O error so a later check can recover it.
-      if (error instanceof AudioDownloadError && error.code === "integrity") await discard();
+      if (error instanceof AudioDownloadError && error.code === "integrity") await discard(matchedUrl);
       return false;
     }
   });
@@ -522,13 +575,24 @@ export async function cleanupStaleAudioDownloads() {
       for (const record of Object.values(registry)) {
         const asset = AUDIO_CATALOG.assets[record.assetId];
         if ((!asset && !isMushaf(record)) || (asset && record.assetVersion !== asset.version)) continue;
-        for (const url of record.urls) {
-          const cachedInActive = await activeCache.match(url);
+        for (const [index, url] of record.urls.entries()) {
+          const resolved = !isMushaf(record) ? resolveAudioAssetById(record.assetId) : null;
+          const canonicalUrl = resolved
+            ? Object.values(resolved.segmentsByVoice)
+                .flat()
+                .find((seg) => seg.variantId === record.variantIds[index])?.url
+            : undefined;
+          const targetUrl = canonicalUrl ?? url;
+          const cachedInActive = await activeCache.match(targetUrl);
           if (!cachedInActive) {
-            const cachedInOld = await oldCache.match(url);
+            const cachedInOld = (await oldCache.match(targetUrl)) ?? (await oldCache.match(url));
             if (cachedInOld) {
-              await activeCache.put(url, cachedInOld);
+              await activeCache.put(targetUrl, cachedInOld);
             }
+          }
+          if (canonicalUrl && canonicalUrl !== url) {
+            record.urls[index] = canonicalUrl;
+            registryChanged = true;
           }
         }
         if (record.manifestVersion !== AUDIO_MANIFEST_VERSION) {
@@ -540,6 +604,37 @@ export async function cleanupStaleAudioDownloads() {
     } catch {
       // Keep the source cache if any copy fails (for example, storage quota).
       // A later maintenance pass can retry without losing the only offline copy.
+    }
+  }
+
+  // 1b. Promote any legacy URLs already sitting inside the active cache to canonical URLs
+  for (const record of Object.values(registry)) {
+    const asset = AUDIO_CATALOG.assets[record.assetId];
+    if (!asset || record.assetVersion !== asset.version) continue;
+    const resolved = resolveAudioAssetById(record.assetId);
+    if (!resolved) continue;
+    const variantsById = new Map(
+      Object.values(resolved.segmentsByVoice)
+        .flat()
+        .map((seg) => [seg.variantId, seg]),
+    );
+    for (const [index, url] of record.urls.entries()) {
+      const current = variantsById.get(record.variantIds[index]!);
+      if (!current || current.url === url) continue;
+      try {
+        const cachedAtTarget = await activeCache.match(current.url);
+        if (!cachedAtTarget) {
+          const cachedAtLegacy = await activeCache.match(url);
+          if (cachedAtLegacy) {
+            await activeCache.put(current.url, cachedAtLegacy);
+            await activeCache.delete(url);
+          }
+        }
+        record.urls[index] = current.url;
+        registryChanged = true;
+      } catch {
+        // Keep legacy URL if quota prevents copying.
+      }
     }
   }
 
