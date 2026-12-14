@@ -13,6 +13,7 @@ public final class WidgetSvgConverter {
             // Intrinsic display bounds are small; viewport/path precision remains
             // the original 480×320 and scales without a raster fallback.
             String vector=output.toString(StandardCharsets.UTF_8)
+                    .replace("\r\n", "\n")
                     .replace("android:width=\"480dp\"", "android:width=\"120dp\"")
                     .replace("android:height=\"320dp\"", "android:height=\"80dp\"");
             Files.writeString(Path.of(args[1]),vector,StandardCharsets.UTF_8);

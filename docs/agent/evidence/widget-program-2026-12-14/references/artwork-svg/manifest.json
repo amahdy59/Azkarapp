@@ -6,106 +6,106 @@
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/quran_rehal.svg",
       "sourceSha256": "9aaefdca385842d69f494eda820ef7546d65a0297c0b7c402b9bb462f098791d",
       "target": "android/app/src/main/res/drawable/wz_quran_rehal_light.xml",
-      "targetSha256": "d1dd2c12e2e55d17f3c4afe800cc62a90ea268160f6b3c5c9168dd0ec2f97bc4",
-      "bytes": 5297
+      "targetSha256": "a2c97e11f2d712e5d92c89ad24b2ee0ff6e4bea1d6663782bc106f1f15ddf0de",
+      "bytes": 5151
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/horizon_sunrise.svg",
       "sourceSha256": "05dcb39688b57e0322584dd8837acd2831463e09778f82aba88b3fc58992c8d8",
       "target": "android/app/src/main/res/drawable/wz_horizon_sunrise_light.xml",
-      "targetSha256": "a43afa32f827fd1486caff4b61134ad29dfe01b94add68e62dc06e84aab089d1",
-      "bytes": 3459
+      "targetSha256": "3733a2265421283e418286abd4de65ee8bdacb31303f223aad72cff8bc5759bd",
+      "bytes": 3364
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/horizon_sunset.svg",
       "sourceSha256": "4daf5bafda14c13b380ea2e628502b65e2d7c964c59ac7658b8e1e84127a5d84",
       "target": "android/app/src/main/res/drawable/wz_horizon_sunset_light.xml",
-      "targetSha256": "96f4027f17c1fc17b07e285dc5d6d94db188775c24bb436ce00f918c037e8067",
-      "bytes": 2020
+      "targetSha256": "af19d1afdb2a9cf3b256b04d4646347ec3b5846ae9a69b67b7c8a3f31040403f",
+      "bytes": 1967
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/horizon_night.svg",
       "sourceSha256": "8b2da94b123a907fe811e35d2d775429a29c22946e14dfbc9153546f05e2dd52",
       "target": "android/app/src/main/res/drawable/wz_horizon_night_light.xml",
-      "targetSha256": "94e4cf2946d18122ee2225420ac7d10f650165e158b07f9847f97f7e3774c386",
-      "bytes": 2540
+      "targetSha256": "0b24aa3526cd05361c8315cd82cecc1ddb012cdbd248206f8fa58e4ae9d807fc",
+      "bytes": 2478
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/mosque_compact.svg",
       "sourceSha256": "8797c6d81607ec3837f13d4236cb27d70a7e0eada50835d1bb25654a88fe4581",
       "target": "android/app/src/main/res/drawable/wz_mosque_compact_light.xml",
-      "targetSha256": "91d7cbfe61dc6110cc80f176fa0797a7e883d2c85944ecef1cb08d93da750531",
-      "bytes": 4906
+      "targetSha256": "9da1d8ed739e9c912e90643eb467a0aa3cb43e9439d2a46061b05a57a355f5c4",
+      "bytes": 4796
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/quran_rehal.svg",
       "sourceSha256": "977f2ee635a4921ecf875030c59b14a641e508c39541ab5f8ff963e4bfdb3fe9",
       "target": "android/app/src/main/res/drawable/wz_quran_rehal_dark.xml",
-      "targetSha256": "904b225e681591f24f5c37f67cf02e46964e6b0b695d80bdfe8881276a58c987",
-      "bytes": 5297
+      "targetSha256": "f61884d1683817f66bad4d926eb9f6bb54ab444918bec35824baa1c71963df66",
+      "bytes": 5151
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/horizon_sunrise.svg",
       "sourceSha256": "c15b6096b659329dd8deb1f69cbbdf4dbd9b344c6f9ce919a50838b1f193d126",
       "target": "android/app/src/main/res/drawable/wz_horizon_sunrise_dark.xml",
-      "targetSha256": "5e7674001f3c96a508dff6a2ed3e6410e3a73a1c4cc415f7102576baa9fb1d2c",
-      "bytes": 3459
+      "targetSha256": "c0b08d6306eb7d98efa99d693cddf12f8280d0b1d9bf18acb829dc1f03573907",
+      "bytes": 3364
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/horizon_sunset.svg",
       "sourceSha256": "1449349d5e98a0acad08d287866e51e42dd4c6943ae89331c2aaff14620f7ca9",
       "target": "android/app/src/main/res/drawable/wz_horizon_sunset_dark.xml",
-      "targetSha256": "fa4d7edf35d55226ef39f42d64afe0be5b19630f4621dcd9f54a39e49f3d2207",
-      "bytes": 2020
+      "targetSha256": "520f0498175defe2ce2444899c508d6cffb96c5c9067fe8a68efc0f6a4ae69d5",
+      "bytes": 1967
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/horizon_night.svg",
       "sourceSha256": "771dd11f6c5e6df2a86eefa7808036d55826e55645caf7055f3733fae04a26f4",
       "target": "android/app/src/main/res/drawable/wz_horizon_night_dark.xml",
-      "targetSha256": "2f9e3790f868ecc32cf73352400e2f7fe72f0d025e46e13e96fb9b1d5ad3a1a5",
-      "bytes": 2540
+      "targetSha256": "dd74e72d256bd1ef62fc615f2b912b8d0522f5b6be850a14c46fef34d1be8c2f",
+      "bytes": 2478
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/mosque_compact.svg",
       "sourceSha256": "ad0c6e6441ea64438e0ed667c23551f6248f3c524af551be6f6f58f01d6b2ad2",
       "target": "android/app/src/main/res/drawable/wz_mosque_compact_dark.xml",
-      "targetSha256": "b57fb27c488cd1689501b3c5c2534fcfc852416eedd03653c1b2d5718ad84978",
-      "bytes": 4906
+      "targetSha256": "d4b6bbf14850ab2b35318228aa4da66de5d35cdab69462573f34bc74c41b0442",
+      "bytes": 4796
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/quran_rehal.svg",
       "sourceSha256": "428691069107daf8a13ab3c0a590bd5580b5ace81783e0e943bfd8eb52ee38f0",
       "target": "android/app/src/main/res/drawable/wz_quran_rehal_midnight.xml",
-      "targetSha256": "47dd929afcbdf01103ce95ea7bac4e9f3c73a2f4d5c88a0cb47de5d1b9808dbb",
-      "bytes": 5297
+      "targetSha256": "6e64d02c0c3080490d0bc2506f32aaddffc601a4eeda78cd16902fb54731cb02",
+      "bytes": 5151
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/horizon_sunrise.svg",
       "sourceSha256": "da9cfa89a259c17f8f80e8d26cc94921b7b3d4869afd3e26bc6023a6fb292f58",
       "target": "android/app/src/main/res/drawable/wz_horizon_sunrise_midnight.xml",
-      "targetSha256": "4a5d810f1cb6829357ff1f23852746b3a3805827f17a87feb98ee6993f8dfada",
-      "bytes": 3459
+      "targetSha256": "03de61a347d875542373a86b227e17cc814ec7eefee92d35de063111287ddde9",
+      "bytes": 3364
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/horizon_sunset.svg",
       "sourceSha256": "a9b6db49fe55efdc1906aba4487dd2543815529177ea5c39b6039f9692197405",
       "target": "android/app/src/main/res/drawable/wz_horizon_sunset_midnight.xml",
-      "targetSha256": "a6031db2954b5453fc90544885995614afb766ff7b493178aaef6bc968d2f574",
-      "bytes": 2020
+      "targetSha256": "6bb568b0c7cc96c085e6049a9d812a03ae2b8c79f49990764dc96a7283b74c7d",
+      "bytes": 1967
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/horizon_night.svg",
       "sourceSha256": "16f55cf943fc67bc535f6cdf887e9c883dc381400c0ca3be1549250470aed6cc",
       "target": "android/app/src/main/res/drawable/wz_horizon_night_midnight.xml",
-      "targetSha256": "595082cc58dd1da9eb12e671639d23d5eaf7494c240fbe5a97d54b2ae195b740",
-      "bytes": 2540
+      "targetSha256": "ef9351b6de1c5a1e9ac036b482cb597882c1295189d58f7729b8770ed3b19405",
+      "bytes": 2478
     },
     {
       "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/mosque_compact.svg",
       "sourceSha256": "df9427b6390f2d564249c0e5ae92a19e0628a8394aae06f2f51640051ec1a4f3",
       "target": "android/app/src/main/res/drawable/wz_mosque_compact_midnight.xml",
-      "targetSha256": "f1db791d37ccadbe9f3f68d3e1c550a81fe313c45dfe7981f6ac0479f0c173bb",
-      "bytes": 4906
+      "targetSha256": "42950832862805a54a9cfda2d12ca33a87c3c0d3389bb08ddf789acef34805d8",
+      "bytes": 4796
     }
   ]
 }
