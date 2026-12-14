@@ -3,22 +3,22 @@ vite v6.4.6 building for github-pages...
 transforming...
 ✓ 4736 modules transformed.
 rendering chunks...
-[plugin vite:reporter] 
+[plugin vite:reporter]
 (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/fridayKahf.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/FridayModeScreen.tsx, dynamic import will not move module into another chunk.
 
-[plugin vite:reporter] 
+[plugin vite:reporter]
 (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/azkar.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/SearchScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx, dynamic import will not move module into another chunk.
 
-[plugin vite:reporter] 
+[plugin vite:reporter]
 (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/comprehensiveDuas.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/App.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, dynamic import will not move module into another chunk.
 
-[plugin vite:reporter] 
+[plugin vite:reporter]
 (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/buildPlaybackPlan.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/lazyAudio.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useWorshipAudio.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/AudioProvider.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/mushafAudio.ts, dynamic import will not move module into another chunk.
 
-[plugin vite:reporter] 
+[plugin vite:reporter]
 (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/localNotifications.browser.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
 
-[plugin vite:reporter] 
+[plugin vite:reporter]
 (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/notificationPresentation.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
 
 computing gzip size...

@@ -5,24 +5,24 @@ Browser run: http://127.0.0.1:59737 (output/browser-runs/6912-400a56c2/report.js
 [WebServer] $ node scripts/serve-browser-tests.mjs
 [WebServer] (node:38020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] [plugin vite:reporter] 
+[WebServer] [plugin vite:reporter]
 [WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/fridayKahf.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/FridayModeScreen.tsx, dynamic import will not move module into another chunk.
-[WebServer] 
-[WebServer] [plugin vite:reporter] 
+[WebServer]
+[WebServer] [plugin vite:reporter]
 [WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/azkar.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/SearchScreen.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx, dynamic import will not move module into another chunk.
-[WebServer] 
-[WebServer] [plugin vite:reporter] 
+[WebServer]
+[WebServer] [plugin vite:reporter]
 [WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/comprehensiveDuas.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/App.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useAppRouting.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/settings/DownloadsPanel.tsx but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/audioManifest.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/content/searchCatalog.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/screens/AzkarLibraryScreen.tsx, dynamic import will not move module into another chunk.
-[WebServer] 
-[WebServer] [plugin vite:reporter] 
+[WebServer]
+[WebServer] [plugin vite:reporter]
 [WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/buildPlaybackPlan.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/lazyAudio.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/listeningBookmark.ts, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/hooks/useWorshipAudio.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/AudioProvider.tsx, C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/audio/mushafAudio.ts, dynamic import will not move module into another chunk.
-[WebServer] 
-[WebServer] [plugin vite:reporter] 
+[WebServer]
+[WebServer] [plugin vite:reporter]
 [WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/localNotifications.browser.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
-[WebServer] 
-[WebServer] [plugin vite:reporter] 
+[WebServer]
+[WebServer] [plugin vite:reporter]
 [WebServer] (!) C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/notificationPresentation.ts is dynamically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/notifications.ts but also statically imported by C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp/src/app/native/reminders.ts, dynamic import will not move module into another chunk.
-[WebServer] 
+[WebServer]
 [WebServer] (node:39956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 

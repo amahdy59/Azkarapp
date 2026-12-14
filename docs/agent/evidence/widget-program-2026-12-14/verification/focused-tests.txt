@@ -6,4 +6,3 @@
       Tests  14 passed (14)
    Start at  06:59:24
    Duration  27.91s (transform 1.51s, setup 3.34s, import 2.06s, tests 25.85s, environment 3.16s)
-

@@ -58,5 +58,3 @@ java.lang.AssertionError: Text clips: ١١:٤٦ ص layout=83 height=50
 
 FAILURES!!!
 Tests run: 26,  Failures: 1
-
-
