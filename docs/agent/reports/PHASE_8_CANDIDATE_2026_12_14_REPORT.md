@@ -104,3 +104,11 @@ The final tooltip run passed all nine cases across Chromium, Firefox and WebKit,
 Final evidence is retained under docs/agent/evidence/phase8-2026-12-14. The production artifact is dist; output/phase8/build-receipt.json binds its exact files to the input snapshot. Physical checks remain pending in output/phase8/PHYSICAL_ACCEPTANCE.md. The final report/evidence closeout adds documentation after the automated gate; no application, test or tooling input changed afterward and no reusable full-check receipt is claimed for the documentation closeout. Main merge, push and publication remain held.
 
 The final production-style artifact opened successfully at http://127.0.0.1:5202/Azkarapp/ (HTTP 200) and the public Forty Hadith route displayed its full 42-entry index. The local checkpoint contains the verified application snapshot plus final report/evidence documentation. This is a candidate branch checkpoint, not a merge to main or a published release.
+
+## Owner acceptance and release preparation — 14 December 2026
+
+The owner reports completing physical-device listening, interruption/upgrade retention and TalkBack/VoiceOver checks and accepts the candidate. This is owner-reported acceptance; no device models or per-case observations were supplied to this chat. The owner permits mandatory hosted CI audio verification only; local media downloads remain prohibited.
+
+Final recommendations are applied: retained reviewed crops/player spacing, concise single-line Timer labels, correct repeated-occasion undo and preserved partial progress, and protected Mushaf tooltip recovery. Release notes are rewritten for this release alone with four matching bilingual outcomes and a fresh stamp; the previous published Forty Hadith notes remain in the offline history. Current production and remote main were independently observed at 79213fb1, with successful Quality and Cloudflare deployment. GitHub Pages publication remains disabled.
+
+Prepare the final release commit and let the normal hooks and exact-commit hosted Quality decide readiness. Do not claim deployment or merge from local validation alone. Keep mandatory tests, assertions, coverage and budgets intact.

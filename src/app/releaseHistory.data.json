@@ -1,5 +1,20 @@
 [
   {
+    "release": "2026-12-14-phase8",
+    "ar": [
+      "استمع بمشغّل أوضح على الهاتف واللوحي، مع تحكم متناسق بالقفل والتركيز والمؤقت وتحسين أدوات المصحف.",
+      "اختر صور البطاقات من إعداد واحد، مع صور جديدة للمجموعات وعناوين قراءة أوضح.",
+      "سجّل المناسبات المتكررة وتراجع عن الإكمال مع الاحتفاظ بالجلسة غير المكتملة، وتابع جولات المسبحة اليومية.",
+      "استعد القراءة والتنزيلات والنسخ الاحتياطية بسهولة أكبر، مع خيارات أوضح عند تعذّر تحميل المكتبة."
+    ],
+    "en": [
+      "Listen with clearer phone and tablet controls, consistent Lock, Focus and Timer actions, and improved Mushaf tools.",
+      "Control card images with one setting, with new collection photos and clearer reading headers.",
+      "Record repeated occasions and undo a completion while keeping an unfinished session, and follow your daily Masbaha rounds.",
+      "Recover reading, downloads and backups more easily, with clearer options when the Library cannot load."
+    ]
+  },
+  {
     "release": "2026-12-13-nawawi",
     "ar": [
       "اقرأ الأربعين النووية من شاشة التعلّم مع النص العربي والترجمة الإنجليزية.",

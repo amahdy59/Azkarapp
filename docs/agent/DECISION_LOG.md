@@ -6401,3 +6401,7 @@ The owner requests completion feedback in a modal, daily accomplishments in a pr
 ## 2026-12-14 — Phase 8 integration and one-line playback controls
 
 The owner requests review of both local previews and one combined release candidate based on refreshed current main, preserving the released Forty Hadith work. Hold merge until combined checks pass. Coordinate active source chats to avoid duplicate heavy testing. The owner additionally requires the sleep-timer and similar utility buttons to remain on one line; use concise visible labels with complete accessible names and preserve target sizes and enlarged-text recovery. Physical listening, interruption, upgrade retention and TalkBack/VoiceOver remain exact-candidate acceptance.
+
+## 2026-12-14 — Phase 8 acceptance and release preparation
+
+The owner reports completing physical-device listening, interruption/upgrade retention and TalkBack/VoiceOver checks and accepts the combined candidate. Apply the final recommendations and prepare merge/push readiness. Mandatory CI may acquire hosted audio for integrity verification; local media downloads remain prohibited. Record acceptance as owner-reported and retain the normal local hooks, exact-commit CI and Cloudflare deployment checks.
