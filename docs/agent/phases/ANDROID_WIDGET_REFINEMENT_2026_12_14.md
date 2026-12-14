@@ -25,6 +25,10 @@ Each stage is separately reviewable. Run focused tests, native compilation/lint/
 
 ## Current checkpoint
 
+### Owner continuation approval
+
+The owner now explicitly requests extending the current timing engine for Dhuha/other important timings and completing all widget refinement. Proceed through the already-approved stages sequentially without another planning gate. The supporting engine exposes approximate Dhuha opening (sunrise +20m), closing (Dhuhr -10m), a mid-morning suggestion and dated sunset/next-Fajr night midpoint/last-third instants. The five obligatory prayer times, prayer identities and tracking rules are unchanged. Source evidence and approximate labels are mandatory. This supersedes leaving Dhuha unavailable in W1.
+
 W0 references and W1 native prayer-family implementation/verification are recorded in the [phase report](../reports/ANDROID_WIDGET_REFINEMENT_W1_2026_12_14_REPORT.md) and [requirement ledger](../evidence/widget-program-2026-12-14/REQUIREMENTS.md). Exact Dhuha timing remains a source gate. W2–W4 are approved future stages, not completed work.
 
 ## Reference integrity
