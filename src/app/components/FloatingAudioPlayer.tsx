@@ -260,7 +260,7 @@ export function FloatingAudioPlayer({
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [compactOptionsOpen, setCompactOptionsOpen] = useState(false);
   const compactOptionsCloseRef = useRef<HTMLButtonElement>(null);
-  const optionsTrigger = useRef<HTMLButtonElement>(null);
+  const optionsTrigger = useRef<HTMLButtonElement | null>(null);
   const setOptionsTrigger = useCallback((node: HTMLButtonElement | null) => {
     if (!node && optionsTrigger.current === document.activeElement) focusReturnPending.current = true;
     optionsTrigger.current = node;
