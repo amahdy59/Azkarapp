@@ -128,8 +128,11 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
       await expect(paper).toHaveAttribute("data-mushaf-rendering", "unicode-fallback");
       const translation = player.getByTestId("quran-page-translation");
       if (language === "en") {
-        await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+        await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+        await revealAudioReadingOptions(page);
+        await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
         await page.getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true }).click();
+        await page.keyboard.press("Escape");
         await expect(translation).toBeVisible();
         const visibleKeys = await paper
           .locator("[data-listening-verse]")
@@ -161,8 +164,11 @@ for (const item of listeningCases.filter((item) => item.id === "ir-baqarah")) {
         expect(typography.bottomPadding - typography.topPadding).toBe(2);
         expect(typography.leftPadding).toBe(14);
         expect(typography.rightPadding).toBe(typography.leftPadding);
-        await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+        await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+        await revealAudioReadingOptions(page);
+        await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
         await page.getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true }).click();
+        await page.keyboard.press("Escape");
       } else {
         await expect(translation).toHaveCount(0);
       }

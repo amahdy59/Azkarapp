@@ -4,6 +4,18 @@ import { ZikrCounterSurface } from "./ZikrComponents";
 import { MasbahaBeads } from "./MasbahaArtwork";
 
 describe("ZikrCounterSurface", () => {
+  it.each([1, 20, 33, 34, 100, 101, 1000])("keeps all beads inside the counter for goal %s", (total) => {
+    const { container } = render(<MasbahaBeads count={0} total={total} />);
+    const half =
+      parseFloat(container.querySelector<HTMLElement>(".masbaha-beads")!.style.getPropertyValue("--bead-size")) / 2;
+    for (const bead of container.querySelectorAll<HTMLElement>(".masbaha-bead")) {
+      for (const axis of ["--bead-x", "--bead-y"]) {
+        const center = parseFloat(bead.style.getPropertyValue(axis));
+        expect(center - half).toBeGreaterThanOrEqual(1);
+        expect(center + half).toBeLessThanOrEqual(99);
+      }
+    }
+  });
   it("fills fractional beads, reverses undo and suppresses reduced-motion feedback", () => {
     const { container, rerender } = render(<MasbahaBeads count={1} total={1000} tapSequence={1} />);
     const bead = () => container.querySelector<HTMLElement>(".masbaha-bead")!;

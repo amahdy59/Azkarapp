@@ -49,11 +49,19 @@ for (const language of ["ar", "en"] as const) {
       const progressFace = await header
         .getByTestId("mushaf-daily-progress")
         .getByRole("button")
-        .evaluate((node) => ({
-          background: getComputedStyle(node, "::before").backgroundColor,
-          radius: getComputedStyle(node).borderRadius,
-        }));
-      expect(progressFace.background).toBe(selectorFill.background);
+        .evaluate((node) => {
+          const reference = document.createElement("span");
+          reference.style.backgroundColor = "color-mix(in srgb, var(--mushaf-ink) 7%, var(--mushaf-paper))";
+          node.append(reference);
+          const expected = getComputedStyle(reference).backgroundColor;
+          reference.remove();
+          return {
+            background: getComputedStyle(node, "::before").backgroundColor,
+            expected,
+            radius: getComputedStyle(node).borderRadius,
+          };
+        });
+      expect(progressFace.background).toBe(progressFace.expected);
       expect(progressFace.radius).toBe(selectorFill.radius);
       await expect(selector.locator(".mushaf-location-name")).toBeVisible();
       if (width < 600) {

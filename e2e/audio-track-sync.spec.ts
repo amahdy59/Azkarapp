@@ -344,7 +344,7 @@ for (const scenario of scenarios) {
     await player.getByRole("button", { name: t(language, "audioPlayer.pause"), exact: true }).click();
     await optionsTrigger.click();
     await page.getByRole("tab", { name: t(language, "audioPlayer.playbackTab"), exact: true }).click();
-    await page.getByTestId("audio-focus-toggle").click();
+    await page.getByRole("dialog").getByTestId("audio-focus-toggle").click();
     const exitFocus = player.getByTestId("audio-focus-toggle");
     await expect(exitFocus).toBeVisible();
     await expect(exitFocus).toBeFocused();
@@ -353,7 +353,29 @@ for (const scenario of scenarios) {
     await page.screenshot({ path: info.outputPath("player-focus.png"), scale: "css" });
     await page.keyboard.press("Escape");
     await expect(optionsTrigger).toBeVisible();
-    await expect(optionsTrigger).toBeFocused();
+    try {
+      await expect(optionsTrigger).toBeFocused();
+    } catch (error) {
+      await info.attach("focus-return-state", {
+        contentType: "application/json",
+        body: JSON.stringify(
+          await optionsTrigger.evaluate((node) => ({
+            active: document.activeElement?.outerHTML.slice(0, 800),
+            parents: Array.from(
+              (function* () {
+                for (let parent: Element | null = node; parent; parent = parent.parentElement) yield parent;
+              })(),
+            ).map((parent) => ({
+              tag: parent.tagName,
+              class: parent.className,
+              inert: parent.hasAttribute("inert"),
+              hidden: parent.getAttribute("aria-hidden"),
+            })),
+          })),
+        ),
+      });
+      throw error;
+    }
     await expect(player.getByRole("button", { name: t(language, "audioPlayer.play"), exact: true })).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { __trackAudioCount: number }).__trackAudioCount)).toBe(1);
   });

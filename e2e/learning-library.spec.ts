@@ -254,7 +254,8 @@ test("@cross-browser English offline reopening and removal preserve the saved Ar
     const english = books.getByRole("region", { name: "The Umrah Guide", exact: true });
     await arabic.getByRole("button", { name: "Save offline", exact: true }).click();
     await expect(arabic.getByText("Available offline", { exact: true })).toBeVisible();
-    await english.getByRole("button", { name: "Save offline", exact: true }).click();
+    // Shared assets from the Arabic edition can make English partly saved.
+    await english.getByRole("button", { name: /^(Save offline|Resume saving)$/ }).click();
     await expect(english.getByText("Available offline", { exact: true })).toBeVisible();
     await page.goto(`${origin.url}/#/learn/dalil-al-mutamir/p-8?lang=en`);
     await expect(page.getByTestId("learning-content")).toBeVisible();

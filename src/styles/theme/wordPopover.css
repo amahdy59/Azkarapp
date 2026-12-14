@@ -112,7 +112,7 @@ html [data-dropdown-surface].quran-word-popover {
   font-family: var(--font-zikr);
   font-size: var(--text-base);
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.5;
   text-align: start;
   overflow-wrap: anywhere;
 }

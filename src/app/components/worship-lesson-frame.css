@@ -98,6 +98,11 @@
   max-inline-size: none;
   padding: 0.75rem 1rem 1.25rem;
 }
+@container worship-lesson (max-width: 18rem) {
+  .worship-lesson-shell .worship-page {
+    padding-inline: 8px;
+  }
+}
 /* Capacity in rem switches enlarged text to the same protected bottom row. */
 @container worship-lesson (min-width: 64rem) {
   .worship-navigation {

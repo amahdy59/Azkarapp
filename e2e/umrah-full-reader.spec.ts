@@ -207,13 +207,15 @@ test("full Umrah saves offline independently, reopens and retains reading record
     .filter({ has: page.getByRole("heading", { name: "دليل المعتمر — الأصل الكامل", exact: true }) });
   await book.getByRole("button", { name: /^Book details:/ }).click();
   const bookModal = page.getByRole("dialog");
-  await bookModal.getByRole("button", { name: "Save offline", exact: true }).click();
+  await bookModal.getByRole("button", { name: /^(Save offline|Resume saving)$/ }).click();
   await expect(bookModal.getByText("Available offline", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(book.getByText("Available offline", { exact: true })).toBeVisible();
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  // An active worker can control the new document before Learn has hydrated.
+  await expect(book.getByRole("button", { name: "Continue reading", exact: true })).toBeVisible();
   await context.setOffline(true);
   await page.goto("/#/learn/dalil-al-mutamir-full/p-103");
   await expect(page.getByTestId("learning-content")).toBeVisible();

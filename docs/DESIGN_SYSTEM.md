@@ -2280,3 +2280,7 @@ Playback dock utility labels remain on one line with normal text sizes and at le
 ## Shared card interaction contract — Phase 8 final inclusion
 
 The owner-approved Benefits reference is the common hover recipe for similar actionable cards. Shared Card and destination peers opt into card-hover-surface: a 40% primary edge, muted paint and existing shadow, with no change to target geometry. Photo/Glass surfaces retain their material; current/completed states keep meaningful borders. Disabled controls, nested actions, focus, fine-pointer gating, app/OS reduced motion, reduced-transparency and forced-color fallbacks retain their existing owners. The final integration preserves the current photographic Benefits placement and adds its hover opt-in rather than restoring an older separate row. See the Card Hover Consistency phase/report.
+
+## Phase 8 release-gate corrections — 14 December 2026
+
+Keep compact and expanded playback on the same collection/material accent pair; the expanded dock inherits the existing semantic palette instead of substituting gold only in one form. Shared hover fills use their paired foreground token. At enlarged text, worship content keeps narrow fixed pixel insets so text enlargement does not multiply nested gutters. Shortcut rows use equal fractional tracks. Masbaha bead centers reserve the bead radius and an edge inset; counter sizing observes the actual scrollport content height so reserved audio space is deducted once across engines. These corrections preserve existing text, source, counting and playback owners.

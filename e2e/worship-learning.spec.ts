@@ -126,7 +126,13 @@ test("@cross-browser actual image decoding, concise image choices and reduced mo
   await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalHeight)).toBe(1448);
   await expect(page.getByRole("button", { name: /Full image|Look at the detail|Show all views/ })).toHaveCount(0);
   await expect(page.getByRole("group", { name: "Views for this instruction" }).getByRole("button")).toHaveCount(2);
-  await expect(page.getByRole("combobox").getByRole("option")).toHaveCount(3);
+  const view = page.getByRole("group", { name: "Views for this instruction" }).getByRole("combobox");
+  await view.click();
+  const choices = page.getByRole("listbox").getByRole("option");
+  await expect(choices).toHaveCount(3);
+  const chosenLabel = (await choices.first().textContent())!.trim();
+  await choices.first().click();
+  await expect(view).toContainText(chosenLabel);
   await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transform)).toBe("none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => image.evaluate((node) => getComputedStyle(node).transitionDuration)).toBe("0s");

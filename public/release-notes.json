@@ -1,15 +1,15 @@
 {
-  "release": "2026-12-14-phase8-rc2",
+  "release": "2026-12-14-phase8-rc3",
   "ar": [
-    "استمع بأدوات أوضح على الهاتف واللوحي، مع أزرار متناسقة للقفل والتركيز والمؤقت وتحسين أدوات المصحف.",
-    "تحكّم بصور البطاقات من إعداد واحد، واستمتع بصور جديدة وعناوين قراءة أوضح وتفاعل متناسق للبطاقات.",
+    "استمع بمشغّل أوضح على الهاتف واللوحي، مع أزرار متناسقة للقفل والتركيز والمؤقت وأدوات مصحف أسهل استخدامًا.",
+    "اختر صور البطاقات من إعداد واحد، مع صور مجموعات جديدة وعناوين قراءة أوضح وتفاعل متناسق للبطاقات.",
     "تابع جولات المسبحة والمناسبات المتكررة، وتراجع عن الإكمال مع الاحتفاظ بعدّ الجلسة غير المكتملة.",
-    "استأنف القراءة واستعد التنزيلات والنسخ الاحتياطية، مع خيارات أوضح للتعافي عند تعذّر تحميل المكتبة."
+    "استعد القراءة والتنزيلات والنسخ الاحتياطية بخيارات أوضح للتعافي، دون الاحتفاظ بأرقام الهاتف القديمة غير المستخدمة."
   ],
   "en": [
-    "Listen with clearer phone and tablet controls, consistent Lock, Focus and Timer buttons, and improved Mushaf tools.",
+    "Listen with clearer phone and tablet controls, consistent Lock, Focus and Timer buttons, and easier Mushaf tools.",
     "Choose card images in one setting, with refreshed collection photos, clearer reading headers and consistent card feedback.",
-    "Keep track of daily Masbaha rounds and repeated occasions, and undo a completion while retaining unfinished counts.",
-    "Resume reading and recover downloads and backups, with clearer recovery options when the Library cannot load."
+    "Track daily Masbaha rounds and repeated occasions, and undo a completion while keeping unfinished counts.",
+    "Recover reading, downloads and backups with clearer options. The app no longer keeps unused legacy phone numbers."
   ]
 }

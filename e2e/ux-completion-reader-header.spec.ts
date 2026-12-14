@@ -125,7 +125,10 @@ test("header image opt-out and failed photography retain readable compact contro
   await expect(page.locator(".reader-photo-header picture")).toHaveCount(0);
   expect(requests).toEqual([]);
   await page.goto("/#/settings/appearance");
-  await page.getByRole("radio", { name: "Images", exact: true }).click();
+  const images = page.getByRole("switch", { name: /^Card images/ });
+  await expect(images).not.toBeChecked();
+  await images.click();
+  await expect(images).toBeChecked();
   await page.route("**/categories/home/**", (route) => route.abort());
   await page.goto("/#/azkar/home/1");
   await expect(page.locator(".reader-photo-header picture")).toHaveCount(0);

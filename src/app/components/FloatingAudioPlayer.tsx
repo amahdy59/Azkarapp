@@ -200,24 +200,14 @@ export function FloatingAudioPlayer({
   const lockingControls = useRef(false);
   const lockReturnRef = useRef<HTMLElement | null>(null);
   const [focusMode, setFocusMode] = useState(false);
+  const focusModeRef = useRef(focusMode);
+  focusModeRef.current = focusMode;
   const focusEntryRef = useRef<HTMLButtonElement>(null);
   const focusExitRef = useRef<HTMLButtonElement>(null);
   const enteringFocus = useRef(false);
   const focusOpenedFromOptions = useRef(false);
   const previousFocusMode = useRef(false);
-  useLayoutEffect(() => {
-    if (!focusMode && !previousFocusMode.current) return;
-    previousFocusMode.current = focusMode;
-    const frame = requestAnimationFrame(() =>
-      (focusMode
-        ? focusExitRef.current
-        : focusOpenedFromOptions.current
-          ? optionsTrigger.current
-          : focusEntryRef.current
-      )?.focus({ preventScroll: true }),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, [focusMode]);
+  const focusReturnPending = useRef(false);
   const [readingDockHidden, setReadingDockHidden] = useState(false);
   useEffect(() => {
     if (controller.surahNavigation?.errorIndex != null) setReadingDockHidden(false);
@@ -228,6 +218,42 @@ export function FloatingAudioPlayer({
   useEffect(() => setReadingDockHidden(false), [currentEntry?.entryId, readingOverlay]);
   const [readingViewHost, setReadingViewHost] = useState<HTMLDivElement | null>(null);
   const [audioOptionsHost, setAudioOptionsHost] = useState<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    if (!focusMode && previousFocusMode.current) focusReturnPending.current = true;
+    previousFocusMode.current = focusMode;
+    if (!focusMode && !focusReturnPending.current) return;
+    let frame = 0;
+    let restored = false;
+    const queueFocus = () => {
+      if (restored) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const target = focusMode
+          ? focusExitRef.current
+          : focusOpenedFromOptions.current
+            ? optionsTrigger.current
+            : focusEntryRef.current;
+        if (target?.isConnected && target.getClientRects().length) {
+          target.focus({ preventScroll: true });
+          if (document.activeElement === target) {
+            restored = true;
+            focusReturnPending.current = false;
+            observer?.disconnect();
+          }
+        }
+      });
+    };
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(queueFocus);
+    if (audioOptionsHost) observer?.observe(audioOptionsHost);
+    if (focusExitRef.current) observer?.observe(focusExitRef.current);
+    queueFocus();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
+    // The header portal remounts after leaving Focus. Keep restoration pending
+    // until its host and trigger have both committed.
+  }, [focusMode, audioOptionsHost]);
   const [listeningRecoveryHost, setListeningRecoveryHost] = useState<HTMLDivElement | null>(null);
   const [timingStatusHost, setTimingStatusHost] = useState<HTMLDivElement | null>(null);
   const [quranPreferencesHost, setQuranPreferencesHost] = useState<HTMLDivElement | null>(null);
@@ -235,6 +261,18 @@ export function FloatingAudioPlayer({
   const [compactOptionsOpen, setCompactOptionsOpen] = useState(false);
   const compactOptionsCloseRef = useRef<HTMLButtonElement>(null);
   const optionsTrigger = useRef<HTMLButtonElement>(null);
+  const setOptionsTrigger = useCallback((node: HTMLButtonElement | null) => {
+    if (!node && optionsTrigger.current === document.activeElement) focusReturnPending.current = true;
+    optionsTrigger.current = node;
+    if (node && !focusModeRef.current && focusReturnPending.current) {
+      requestAnimationFrame(() => {
+        if (node.isConnected && !focusModeRef.current && focusReturnPending.current) {
+          node.focus({ preventScroll: true });
+          focusReturnPending.current = document.activeElement !== node;
+        }
+      });
+    }
+  }, []);
   const queueReturnTarget = useRef<HTMLButtonElement | null>(null);
   const optionsContent = useRef<HTMLElement | null>(null);
   const optionsFocus = usePopoverOutsideDismiss(
@@ -898,8 +936,10 @@ export function FloatingAudioPlayer({
       aria-label={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
       title={t(language, focusMode ? "reader.exitFocus" : "reader.enterFocus")}
       onClick={() => {
-        if (!focusMode) focusOpenedFromOptions.current = optionsOpen;
-        enteringFocus.current = !focusMode && optionsOpen;
+        if (!focusMode) {
+          focusOpenedFromOptions.current = optionsOpen;
+          enteringFocus.current = optionsOpen;
+        }
         setOptionsOpen(false);
         setFocusMode(!focusMode);
       }}
@@ -1632,7 +1672,7 @@ export function FloatingAudioPlayer({
                           aria-label={t(language, "audioPlayer.options")}
                           title={t(language, "audioPlayer.options")}
                           data-card-action
-                          ref={optionsTrigger}
+                          ref={setOptionsTrigger}
                           onClick={(event) => {
                             queueReturnTarget.current = null;
                             event.currentTarget.focus({ preventScroll: true });
@@ -1658,7 +1698,9 @@ export function FloatingAudioPlayer({
                           else if (enteringFocus.current) {
                             enteringFocus.current = false;
                             event.preventDefault();
-                            focusExitRef.current?.focus();
+                            (focusModeRef.current ? focusExitRef.current : optionsTrigger.current)?.focus({
+                              preventScroll: true,
+                            });
                           } else if (queueReturnTarget.current?.isConnected) {
                             event.preventDefault();
                             queueReturnTarget.current.focus({ preventScroll: true });

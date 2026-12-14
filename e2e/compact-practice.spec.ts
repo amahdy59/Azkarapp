@@ -143,13 +143,14 @@ for (const profile of [
         const player = page.getByRole("region", { name: t(profile.language, "audioPlayer.region"), exact: true });
         await player.getByTestId("reader-audio-expand").click();
         await player.getByRole("button", { name: t(profile.language, "audioPlayer.options"), exact: true }).click();
-        const toggle = page.getByTestId("audio-focus-toggle");
+        const entry = page.getByRole("dialog").getByTestId("audio-focus-toggle");
+        const toggle = player.locator(".audio-focus-actions").getByTestId("audio-focus-toggle");
         const pauses = () => page.evaluate(() => (window as unknown as { __focusPauses: number }).__focusPauses);
         const before = await pauses();
         await player
           .locator(".audio-expanded-text")
           .evaluate((node) => node.setAttribute("data-preserved-reading", "true"));
-        await toggle.click();
+        await entry.click();
         await expect(toggle).toBeFocused();
         await expect(toggle).toHaveAttribute("aria-pressed", "true");
         await expect(player.locator(".audio-expanded-transport")).toBeHidden();
@@ -177,7 +178,7 @@ for (const profile of [
         await expect(player.locator(".audio-expanded-controls")).toBeVisible();
         expect(await pauses()).toBe(before);
         await optionsTrigger.click();
-        await toggle.click();
+        await entry.click();
         await expect(toggle).toHaveAttribute("aria-pressed", "true");
         await toggle.click();
         await expect(optionsTrigger).toBeFocused();

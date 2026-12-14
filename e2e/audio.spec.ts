@@ -147,8 +147,9 @@ for (const { language, width } of (["ar", "en"] as const).flatMap((language) =>
       .getByRole("button", { name: language === "ar" ? "الذكر السابق" : "Previous item", exact: true })
       .click();
     await expect(reader).toHaveAttribute("data-zikr-id", firstId!);
-    await expect(player.getByTestId("audio-seek-waveform")).toBeVisible();
+    await expect(player.getByTestId("audio-seek-waveform")).toBeHidden();
     const seek = player.getByRole("slider", { name: language === "ar" ? "تقديم أو تأخير الصوت" : "Seek audio" });
+    await expect(seek).toBeVisible();
     const prevBounds = (await player
       .getByRole("button", { name: language === "ar" ? "الذكر السابق" : "Previous item", exact: true })
       .boundingBox())!;

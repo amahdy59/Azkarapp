@@ -1,12 +1,12 @@
 /* Design changes shape and artwork only. The application owns every colour. */
 .masbaha-counter-frame {
   position: relative;
-  width: min(100%, 20rem, max(180px, 54cqh));
+  width: min(100%, 20rem, max(180px, calc(var(--masbaha-reading-height, 100cqh) * 0.54)));
   aspect-ratio: 1;
   margin: 0 auto;
 }
 .masbaha-screen[data-reading-focus="false"] .masbaha-counter-frame {
-  width: min(100%, 20rem, max(160px, calc(100cqh - 29rem)));
+  width: min(100%, 20rem, max(160px, calc(var(--masbaha-reading-height, 100cqh) - 29rem)));
 }
 .masbaha-look-beads .masbaha-counter-frame {
   margin-bottom: 44px;

@@ -71,7 +71,7 @@ test.describe("Mushaf tooltip presentation", () => {
                   ? triggerBox.y - arrowBox.y - arrowBox.height
                   : arrowBox.y - triggerBox.y - triggerBox.height;
           const clearance = await trigger.evaluate((node) => {
-            const header = node.closest(".mushaf-study-header, .mushaf-control-band--top");
+            const header = node.closest(".mushaf-study-header, .mushaf-control-band--top, .mushaf-desktop-header");
             return header
               ? Math.max(0, header.getBoundingClientRect().bottom - node.getBoundingClientRect().bottom)
               : 0;

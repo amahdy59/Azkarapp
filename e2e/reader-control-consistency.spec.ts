@@ -74,7 +74,7 @@ for (const language of ["ar", "en"] as const) {
           );
           expect(new Set(geometry.map((item) => Math.round(item.top))).size).toBe(
             // Labelled controls wrap on enlarged phones; help lives in More.
-            textScale === 2 && width < 600 ? (masbaha ? 3 : 2) : 1,
+            textScale === 2 && width < 600 ? 2 : 1,
           );
           for (const item of geometry) {
             expect(item.left).toBeGreaterThanOrEqual(0);

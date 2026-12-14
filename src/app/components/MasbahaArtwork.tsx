@@ -119,13 +119,12 @@ export function MasbahaBeads({
   calm?: boolean;
 }) {
   const beadCount = getMasbahaBeadCount(total);
+  const beadSize = Math.min(10, 235 / beadCount);
+  // Include each bead's radius in the ring bounds for larger grouped beads.
+  const radius = Math.min(46, 49 - beadSize / 2);
   const progress = total > 0 ? (Math.max(0, Math.min(total, count)) * beadCount) / total : 0;
   return (
-    <span
-      className="masbaha-beads"
-      aria-hidden="true"
-      style={{ "--bead-size": Math.min(10, 235 / beadCount) + "%" } as CSSProperties}
-    >
+    <span className="masbaha-beads" aria-hidden="true" style={{ "--bead-size": beadSize + "%" } as CSSProperties}>
       {Array.from({ length: beadCount }, (_, index) => {
         const angle = (index / beadCount) * Math.PI * 2 + Math.PI / 2;
         const filled = index < Math.floor(progress);
@@ -137,8 +136,8 @@ export function MasbahaBeads({
             data-state={filled ? "filled" : current ? "current" : "pending"}
             style={
               {
-                "--bead-x": `${50 + 46 * Math.cos(angle)}%`,
-                "--bead-y": `${50 + 46 * Math.sin(angle)}%`,
+                "--bead-x": `${50 + radius * Math.cos(angle)}%`,
+                "--bead-y": `${50 + radius * Math.sin(angle)}%`,
                 "--bead-fill": `${Math.max(0, Math.min(1, progress - index)) * 100}%`,
               } as CSSProperties
             }

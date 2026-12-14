@@ -237,9 +237,9 @@ for (const scenario of [
       await control.scrollIntoViewIfNeeded();
       const box = await control.boundingBox();
       if (!box) continue;
-      // WebKit can represent a 44px layout box as 43.999996 CSS pixels.
-      expect(box.width + 0.00001).toBeGreaterThanOrEqual(44);
-      expect(box.height + 0.00001).toBeGreaterThanOrEqual(44);
+      // Normalize transform rounding to 1/1000px while retaining the 44px floor.
+      expect(Math.round(box.width * 1000) / 1000).toBeGreaterThanOrEqual(44);
+      expect(Math.round(box.height * 1000) / 1000).toBeGreaterThanOrEqual(44);
       expect(box.y).toBeGreaterThanOrEqual(optionBounds.y);
       expect(box.y + box.height).toBeLessThanOrEqual(optionBounds.y + optionBounds.height);
     }

@@ -763,6 +763,8 @@ test("Hadith player exposes both forms at every screen width and retains playbac
     const disclosure = dock.locator(".nawawi-player-disclosure");
     await disclosure.click();
     await expect(dock).toHaveAttribute("data-player-form", "expanded");
+    await expect(dock.getByRole("button", { name: "Pause", exact: true })).toBeEnabled();
+    await expect(dock.getByRole("button", { name: "Cancel download", exact: true })).toHaveCount(0);
     const names = await dock
       .getByRole("button")
       .evaluateAll((nodes) =>

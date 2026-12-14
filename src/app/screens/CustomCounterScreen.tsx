@@ -259,6 +259,17 @@ export function CustomCounterScreen({
   useEffect(() => setSessionHaptics(hapticFeedback), [hapticFeedback]);
 
   const counterFrameRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const reading = readingScrollRef.current;
+    if (!reading || typeof ResizeObserver === "undefined") return;
+    // Use the observed content box: engines differ in cqh when audio adds
+    // padding to the scrollport. Reserve that padding exactly once.
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) reading.style.setProperty("--masbaha-reading-height", `${entry.contentRect.height}px`);
+    });
+    observer.observe(reading);
+    return () => observer.disconnect();
+  }, [readingScrollRef]);
   const suppressTapRef = useRef(false);
   const touchGesture = useRef<{ x: number; y: number; cancelled: boolean } | null>(null);
   const handleTap = useCallback(() => {

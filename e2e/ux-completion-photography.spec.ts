@@ -1,5 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { t } from "../src/app/i18n";
+
+async function expectDecodedSource(image: Locator) {
+  await expect
+    .poll(() =>
+      image.evaluate(async (node: HTMLImageElement) => {
+        const source = node.currentSrc;
+        try {
+          await node.decode();
+          return node.complete && node.naturalWidth > 0 && node.naturalHeight > 0 && node.currentSrc === source;
+        } catch {
+          return false;
+        }
+      }),
+    )
+    .toBe(true);
+}
 
 for (const language of ["ar", "en"] as const) {
   test(`category photo geometry at enlarged phone, tablet and desktop in ${language}`, async ({ page }, testInfo) => {
@@ -287,7 +303,7 @@ for (const language of ["ar", "en"] as const) {
           "src",
           new RegExp("zikr_importance-" + (mode === "light" ? "light" : "dark") + "-dd32275458cb"),
         );
-        await card.locator("img").evaluate((el: HTMLImageElement) => el.decode());
+        await expectDecodedSource(card.locator("img"));
         await expect(card.locator("img")).toHaveAttribute("srcset", /1600w/);
         const rect = await card.boundingBox();
         expect(rect!.width).toBeGreaterThan(44);
@@ -301,7 +317,7 @@ for (const language of ["ar", "en"] as const) {
         await card.click();
         const hero = page.getByTestId("zikr-importance-photo");
         await expect(hero).toBeVisible();
-        await hero.locator("img").evaluate((el: HTMLImageElement) => el.decode());
+        await expectDecodedSource(hero.locator("img"));
         expect((await hero.boundingBox())!.height).toBeGreaterThanOrEqual(224);
         await page.screenshot({ path: testInfo.outputPath(`walnut-screen-${language}-${mode}-${width}.png`) });
       }

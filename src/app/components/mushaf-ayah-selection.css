@@ -41,6 +41,7 @@
 }
 .mushaf-ayah-selection button:hover {
   background: var(--accent);
+  color: var(--accent-foreground);
 }
 .mushaf-ayah-selection button:focus-visible {
   outline: 3px solid var(--ring);

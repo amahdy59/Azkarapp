@@ -10,6 +10,16 @@ const decode = (code) => {
   runInNewContext(code.replace("export default", "result="), context);
   return JSON.parse(JSON.stringify(context.result));
 };
+it("keeps code-looking authored strings inert in generated external modules", () => {
+  const text = '";globalThis.injected=true;//\\\n\u2028\u2029</script><script>globalThis.injected=true</script>';
+  for (const shared of [false, true]) {
+    const data = { first: text.repeat(20), second: text.repeat(20), quoted: { ['";throw 1;//']: text } };
+    const context = { injected: false };
+    runInNewContext(recordingMetadataCode(data, shared).replace("export default", "result="), context);
+    expect(context.injected).toBe(false);
+    expect(JSON.parse(JSON.stringify(context.result))).toEqual(data);
+  }
+});
 it("restores every recording field, array order, path and checksum from the actual catalogue", async () => {
   const source = JSON.parse(fs.readFileSync("src/app/audio/additionalAudio.data.json", "utf8")),
     code = recordingMetadataCode(source);

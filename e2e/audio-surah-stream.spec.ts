@@ -33,19 +33,25 @@ for (const item of listeningCases.filter((item) => item.id !== "ir-baqarah")) {
           .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-listening-verse")!)))
           keys.add(key);
         if (language === "en") {
-          await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+          await revealAudioReadingOptions(page);
+          await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
           await page
             .getByRole("menuitemradio", { name: t(language, "quranListening.englishPage"), exact: true })
             .click();
+          await page.keyboard.press("Escape");
           await expect(translation).toBeVisible();
           for (const key of await translation
             .locator("[data-translation-verse]")
             .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-translation-verse")!)))
             meaningKeys.add(key);
-          await player.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
+          await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();
+          await revealAudioReadingOptions(page);
+          await page.getByRole("button", { name: t(language, "quranListening.readingView"), exact: true }).click();
           await page
             .getByRole("menuitemradio", { name: t(language, "quranListening.arabicPage"), exact: true })
             .click();
+          await page.keyboard.press("Escape");
         } else await expect(translation).toHaveCount(0);
         if (index < zikr.mushafPages!.length - 1) {
           await player.getByRole("button", { name: t(language, "audioPlayer.options"), exact: true }).click();

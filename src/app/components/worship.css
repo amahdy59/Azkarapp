@@ -430,10 +430,11 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) :is(.worship-instru
     display: none;
   }
   .worship-guide-scroll .worship-page {
-    padding-inline: 0.5rem;
+    padding-inline: 8px;
   }
   .worship-guide-scroll .worship-instruction {
-    padding: 0.5rem;
+    padding-block: 0.5rem;
+    padding-inline: 8px;
   }
   .worship-guide-scroll .worship-stage-title {
     margin-block: 0.375rem 0.5rem;

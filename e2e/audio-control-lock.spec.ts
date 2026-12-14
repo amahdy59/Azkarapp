@@ -49,7 +49,10 @@ for (const language of ["ar", "en"] as const) {
       await page.getByTestId("reader-audio-expand").click();
       const focus = page.getByTestId("audio-focus-toggle");
       if (focusMode) {
-        await focus.click();
+        await page
+          .getByRole("button", { name: language === "ar" ? "خيارات الصوت" : "Audio options", exact: true })
+          .click();
+        await page.getByRole("dialog").getByTestId("audio-focus-toggle").click();
         await expect(focus).toHaveAttribute("aria-pressed", "true");
       }
       const trigger = page.getByTestId("audio-lock-controls");

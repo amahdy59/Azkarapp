@@ -91,7 +91,7 @@ for (const scenario of scenarios) {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-checked", "false");
     await expectContainedThumb();
-    const lockControl = page.getByTestId("audio-lock-controls");
+    const lockControl = page.getByRole("dialog").getByTestId("audio-lock-controls");
     await lockControl.scrollIntoViewIfNeeded();
     const bounds = await toggle.boundingBox();
     const lock = await lockControl.boundingBox();
@@ -108,7 +108,8 @@ for (const scenario of scenarios) {
     const panel = page.getByRole("dialog", { name: t(scenario.language, "audioPlayer.options"), exact: true });
     await expect(panel).toHaveCSS("background-color", /^rgb\(/);
     await expect(panel).toHaveAttribute("data-dropdown-surface", "");
-    const anchor = (await queueTrigger.locator("[data-audio-menu-anchor]").boundingBox())!;
+    // Popover.Anchor uses the full trigger, including its 44px hit target.
+    const anchor = (await queueTrigger.boundingBox())!;
     const popup = (await panel.boundingBox())!;
     expect(popup.x).toBeGreaterThanOrEqual(7);
     expect(popup.x + popup.width).toBeLessThanOrEqual(scenario.width - 7);
