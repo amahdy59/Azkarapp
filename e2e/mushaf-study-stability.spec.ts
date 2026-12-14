@@ -22,12 +22,9 @@ for (const layout of ["single", "spread"] as const) {
 
     await page.getByTestId("mushaf-study-trigger").click();
     await expect(page.getByTestId(layout === "single" ? "mushaf-study-sheet" : "mushaf-study")).toBeVisible();
-    // Study uses the approved 24px gutter in place of the 48px spread gutter.
-    // The fitted source size and vertical position remain fixed; the pair's
-    // right page moves inward by half the reclaimed gutter.
-    await expect
-      .poll(() => canvas.boundingBox())
-      .toEqual(layout === "spread" ? { ...before!, x: before!.x - 12 } : before);
+    // Study keeps the spread gutter width so the fitted source size and
+    // position stay completely fixed when Tafsir opens or closes.
+    await expect.poll(() => canvas.boundingBox()).toEqual(before);
     await page.screenshot({ path: info.outputPath("stable-single-tafsir.png") });
     if (layout === "single") {
       await page.locator(".mushaf-study-close").click();

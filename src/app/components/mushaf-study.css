@@ -289,10 +289,14 @@
 .mushaf-reader-viewer[data-desktop-chrome="true"] .mushaf-paper [data-mushaf-meaning] .mushaf-study {
   background: transparent;
 }
-.mushaf-meaning-gutter:has(+ [data-mushaf-meaning] .mushaf-study) {
-  align-self: stretch;
-  width: 24px;
+/* Center the Mushaf frame symmetrically inside its bordered study card while
+   preserving the same 20px total inline padding budget as spread mode. */
+.mushaf-reader-viewer[data-desktop-chrome="true"]
+  .mushaf-paper:has(.mushaf-study):not([data-magnified="true"])
+  [data-mushaf-page] {
+  padding-inline: 0.625rem;
 }
+/* Keep the spread gutter width so enabling Tafsir/translation never shifts the Mushaf pane. */
 .mushaf-meaning-gutter:has(+ [data-mushaf-meaning] .mushaf-study)::after {
   display: none;
 }
