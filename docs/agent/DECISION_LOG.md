@@ -6393,3 +6393,11 @@ The owner explicitly requests extending the current engine for Dhuha/other impor
 ## 2026-12-14 — Owner rejects initial widget composition and requests vector variations
 
 The owner identifies mismatched button/menu sizes, spacing/alignment, detached graphics and poor fidelity to the supplied boards. They explicitly request widget options with and without graphics and high-quality SVG assets. Continue on the isolated widget branch. Use original supplied SVGs imported to native Android gradient vectors, provide Minimal/With artwork in gallery and per-instance settings, preserve functional native content and capture both actual variants. This supersedes the temporary PNG fallback for these supported illustrations.
+
+## 2026-12-14 — Complete the prayer-card reference treatment
+
+The owner asks specifically about prayer cards after the reading-card correction. The five responsive native layouts exist; the latest SVG pass had left the earlier silhouette in place. Complete the already-approved prayer reference work with the supplied mosque-arch SVGs, Minimal/With artwork captures in spacious Focus/Overview cards, and a compact live countdown where available native space allows. Keep strip/expanded tables minimal and preserve calculated timing/state owners.
+
+## 2026-12-14 — Native widget density, language numerals and graphical finish
+
+The owner explicitly supersedes the earlier 48dp native widget button size: max 40px, followed by a request for smaller controls. Use 36dp as the compact Android control height for this widget scope; retain full labels through native fitting and selected values as separate text. Widget numeral script always follows its language, ignoring stale overrides. Compact prayer cards remove separators, align metadata on one row, emphasize upcoming time/icon and show elapsed progress between actual scheduled prayers. Use gentle semantic-token gradients and keep artwork/minimal choices. Subsequent feedback removes the geometric texture from behind artwork so illustrations never overlap graphics or text, and aligns the prayer headline (icon, title, time, countdown) to the language start edge (right in Arabic, left in English), superseding the earlier "texture inside illustration column" note. This is an owner-approved exception to the earlier target-size baseline, not a claim of full accessibility compliance.

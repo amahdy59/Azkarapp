@@ -25,6 +25,9 @@ final class WidgetPlanStore {
                     || !java.util.Arrays.asList(java.util.TimeZone.getAvailableIDs()).contains(plan.getString("deviceTimeZone"))) return false;
             JSONArray days = plan.getJSONArray("prayerDays");
             if (days.length() != 8) return false;
+            if(plan.has("previousPrayerAt") && (!(plan.get("previousPrayerAt") instanceof Number)
+                    || plan.getLong("previousPrayerAt")<=0 || plan.getLong("previousPrayerAt")>=days.getJSONObject(0).getLong("from")
+                    || plan.getLong("previousPrayerAt")<days.getJSONObject(0).getLong("from")-86400000L))return false;
             long previous = 0;
             for (int i = 0; i < days.length(); i++) {
                 JSONObject day = days.getJSONObject(i);

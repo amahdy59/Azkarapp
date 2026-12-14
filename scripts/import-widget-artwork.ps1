@@ -15,7 +15,7 @@ javac -cp $widgetClassPath -d $widgetBuild scripts/WidgetSvgConverter.java
 if ($LASTEXITCODE -ne 0) { throw 'SVG importer compilation failed.' }
 $widgetReferences = 'docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg'
 foreach ($widgetMode in @('light', 'dark', 'night')) {
-    foreach ($widgetAsset in @('quran_rehal', 'horizon_sunrise', 'horizon_sunset', 'horizon_night', 'mosque_compact', 'mosque_arch')) {
+    foreach ($widgetAsset in @('quran_rehal', 'horizon_sunrise', 'horizon_sunset', 'horizon_night', 'mosque_compact', 'mosque_arch', 'islamic_geometric_pattern')) {
         $widgetNativeMode = if ($widgetMode -eq 'night') { 'midnight' } else { $widgetMode }
         java -cp "$widgetBuild$([IO.Path]::PathSeparator)$widgetClassPath" WidgetSvgConverter "$widgetReferences/$widgetMode/$widgetAsset.svg" "android/app/src/main/res/drawable/wz_${widgetAsset}_${widgetNativeMode}.xml"
         if ($LASTEXITCODE -ne 0) { throw "SVG import failed: $widgetMode/$widgetAsset" }

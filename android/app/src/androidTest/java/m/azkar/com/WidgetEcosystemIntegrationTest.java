@@ -118,7 +118,7 @@ public class WidgetEcosystemIntegrationTest {
                         assertEquals(View.VISIBLE,art.getVisibility());
                         assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,art.getImportantForAccessibility());
                         View action=activity.widget.findViewById(R.id.widget_action);
-                        assertTrue("Primary target height "+action.getHeight(),action.getHeight()>=WidgetActivityLayout.dp(activity,48));
+                        assertEquals("Owner-approved primary target height",WidgetActivityLayout.dp(activity,36),action.getHeight());
                         assertTrue(action.getWidth()>WidgetActivityLayout.dp(activity,260));
                         WidgetIntegrationTest.assertGeometry(activity.widget);
                         harness.captureSurface(activity,name+"-surface");
@@ -201,7 +201,7 @@ public class WidgetEcosystemIntegrationTest {
                     host.onActivity(activity -> {
                         View action=activity.widget.findViewById(R.id.widget_action);
                         assertEquals(View.VISIBLE,action.getVisibility());
-                        assertTrue("Quran target height "+action.getHeight(),action.getHeight()>=WidgetActivityLayout.dp(activity,48));
+                        assertEquals("Owner-approved Quran target height",WidgetActivityLayout.dp(activity,36),action.getHeight());
                         WidgetIntegrationTest.assertGeometry(activity.widget);
                     });
                 }

@@ -91,4 +91,6 @@
     <string name="widget_artwork_preview">Design</string>
     <string name="widget_continue_routine">Continue adhkar</string>
     <string name="widget_routine_progress">%1$s / %2$s adhkar completed</string>
+    <string name="widget_remaining_minutes">%1$s min</string>
+    <string name="widget_selected_option">Selected: %1$s</string>
 </resources>

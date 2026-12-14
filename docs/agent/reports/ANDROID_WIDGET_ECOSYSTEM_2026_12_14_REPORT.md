@@ -119,3 +119,5 @@ Final alignment-only instrumentation passed all three selected tests in 41.451s,
 The gallery links 90 retained native captures, with the rejected screenshot beside the revised Minimal/With artwork companion. Raw additional captures remain in ignored output/widget-v2. The isolated preview APK is 13,836,698 bytes, SHA-256 6A6E9E4A4D73375C13B7210CBFABB568EA2182AC0FB57890F0E35B12D58DE03D. The evidence manifest records its hash and every linked native capture.
 
 Implementation commits: 99d1b434 (composition, native options and SVG variants) and 397d96ba (portable source/vector hashes). Original SVG bytes are preserved; imported vector XML uses canonical LF so the fidelity test also passes in fresh checkouts. All 15 committed vector blob hashes were checked against the manifest.
+
+Subsequent prayer-card work is documented in [the prayer visual follow-up](ANDROID_PRAYER_WIDGET_VISUAL_FOLLOWUP_2026_12_14.md). The preceding APK hash describes the archived output/wa-zaker-widgets-preview-99d1b434.apk; output/wa-zaker-widgets-preview.apk is the current rolling preview.

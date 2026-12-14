@@ -3,7 +3,6 @@ package m.azkar.com;
 import static org.junit.Assert.*;
 import android.os.SystemClock;
 import android.view.View;
-import android.widget.Chronometer;
 import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -52,13 +51,13 @@ public class WidgetPrayerIntegrationTest {
         }
     }
 
-    @Test public void countdownTicksInTheHostAndHandlesTomorrowAndExpiry() throws Exception {
+    @Test public void localizedCountdownAdvancesByMinuteAndHandlesTomorrowAndExpiry() throws Exception {
         harness.publish("en");
         try (ActivityScenario<WidgetEvidenceActivity> host = ActivityScenario.launch(harness.review(6, "midnight", 340, 240))) {
             String[] before = {""};
-            host.onActivity(activity -> before[0] = ((Chronometer) activity.widget.findViewById(R.id.prayer_countdown)).getText().toString());
-            SystemClock.sleep(1600);
-            host.onActivity(activity -> assertNotEquals(before[0], ((Chronometer) activity.widget.findViewById(R.id.prayer_countdown)).getText().toString()));
+            host.onActivity(activity -> before[0] = ((TextView) activity.widget.findViewById(R.id.prayer_countdown)).getText().toString());
+            host.onActivity(activity -> activity.rerender(WidgetPlanStore.read(activity).optLong("updatedAt")+60000L));
+            host.onActivity(activity -> assertNotEquals(before[0], ((TextView) activity.widget.findViewById(R.id.prayer_countdown)).getText().toString()));
             JSONObject plan = WidgetPlanStore.read(harness.context);
             long afterIsha = plan.getJSONArray("prayerDays").getJSONObject(0).getJSONArray("prayers").getJSONObject(4).getLong("at") + 1000;
             host.onActivity(activity -> activity.rerender(afterIsha));
@@ -136,7 +135,7 @@ public class WidgetPrayerIntegrationTest {
                 assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO, activity.widget.findViewById(R.id.prayer_artwork).getImportantForAccessibility());
                 assertTrue(activity.widget.findViewById(R.id.widget_content).isFocusable());
                 assertTrue(activity.widget.findViewById(R.id.widget_content).requestFocus());
-                assertTrue(((TextView) activity.widget.findViewById(R.id.prayer_next_time)).getText().toString().matches("[0-9]{2}:[0-9]{2}"));
+                assertTrue(((TextView) activity.widget.findViewById(R.id.prayer_next_time)).getText().toString().matches("[٠-٩]{2}:[٠-٩]{2}"));
                 WidgetIntegrationTest.assertGeometry(activity.widget);
                 assertHorizontalText(activity.widget);
             });
@@ -166,7 +165,7 @@ public class WidgetPrayerIntegrationTest {
                 harness.capture("responsive-follow-app-clock-latin-numerals");
                 host.onActivity(activity -> {
                     String value = ((TextView) activity.widget.findViewById(R.id.prayer_next_time)).getText().toString();
-                    assertTrue(value, value.matches(".*[0-9].*[صم]$"));
+                    assertTrue(value, value.matches(".*[٠-٩].*[صم]$"));
                     WidgetIntegrationTest.assertGeometry(activity.widget);
                 });
             }
@@ -224,7 +223,8 @@ public class WidgetPrayerIntegrationTest {
                     harness.capture(name);
                     host.onActivity(activity -> {
                         assertEquals(View.VISIBLE,activity.widget.findViewById(R.id.prayer_countdown_group).getVisibility());
-                        assertTrue(((Chronometer)activity.widget.findViewById(R.id.prayer_countdown)).isCountDown());
+                        String remaining=((TextView)activity.widget.findViewById(R.id.prayer_countdown)).getText().toString();
+                        assertTrue(remaining,remaining.matches(language.equals("ar")?"[٠-٩]+ دقيقة":"[0-9]+ min"));
                         assertEquals(View.GONE,activity.widget.findViewById(R.id.prayer_artwork).getVisibility());
                         WidgetIntegrationTest.assertGeometry(activity.widget);assertHorizontalText(activity.widget);
                         harness.captureSurface(activity,name+"-surface");

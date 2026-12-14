@@ -5,6 +5,29 @@ import { getProgressDayKey } from "../progress";
 import { parseHash } from "../routing";
 
 describe("native widget v2 projection", () => {
+  it("projects dated previous Isha for approach progress before the first Fajr", async () => {
+    const state = structuredClone(DEFAULT_APP_STATE);
+    const { getEstimatedPrayerTimes } = await import("../content/prayerTimes");
+    const { locationCalendarDate, locationTime } = await import("../content/locationTime");
+    for (const zone of ["Africa/Cairo", "America/New_York"]) {
+      state.settings.location = {
+        latitude: zone === "Africa/Cairo" ? 30.0444 : 40.7128,
+        longitude: zone === "Africa/Cairo" ? 31.2357 : -74.006,
+        timeZone: zone,
+        cityName: "Fixture",
+        calculationMethod: 5,
+        autoDetect: false,
+      };
+      const now = new Date("2026-03-08T05:30:00Z");
+      const plan = await buildWidgetPlan(state, now);
+      const previous = locationCalendarDate(now, zone);
+      previous.setDate(previous.getDate() - 1);
+      expect(plan.previousPrayerAt).toBe(
+        locationTime(previous, getEstimatedPrayerTimes(previous, state.settings.location).isha, zone),
+      );
+      expect(plan.previousPrayerAt).toBeLessThan(plan.prayerDays[0]!.from);
+    }
+  });
   it("projects real partial routine progress and an allowlisted precise continuation", async () => {
     const state = structuredClone(DEFAULT_APP_STATE);
     const now = new Date("2026-11-30T08:30:00Z");

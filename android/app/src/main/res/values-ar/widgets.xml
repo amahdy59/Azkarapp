@@ -91,4 +91,6 @@
     <string name="widget_artwork_preview">التصميم</string>
     <string name="widget_continue_routine">تابع الأذكار</string>
     <string name="widget_routine_progress">%1$s / %2$s أذكار مكتملة</string>
+    <string name="widget_remaining_minutes">%1$s دقيقة</string>
+    <string name="widget_selected_option">الحالي: %1$s</string>
 </resources>

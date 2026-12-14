@@ -9,7 +9,7 @@ test("owner artwork retains source SVGs and gradient vectors without runtime ras
   const manifest = JSON.parse(
     readFileSync("docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/manifest.json", "utf8"),
   );
-  assert.equal(manifest.entries.length, 18);
+  assert.equal(manifest.entries.length, 21);
   for (const entry of manifest.entries) {
     for (const [path, expected] of [
       [entry.source, entry.sourceSha256],
@@ -19,7 +19,7 @@ test("owner artwork retains source SVGs and gradient vectors without runtime ras
     }
     const vector = readFileSync(entry.target, "utf8");
     assert.match(vector, /<vector /);
-    assert.match(vector, /<gradient/);
+    assert.match(vector, entry.target.includes("geometric_pattern") ? /android:strokeColor/ : /<gradient/);
     assert.doesNotMatch(vector, /<bitmap/);
   }
 });
@@ -78,6 +78,17 @@ test("native widget palettes and product icons remain bound to the app design sy
     return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
   };
   for (const mode of ["light", "dark", "midnight"]) {
+    const paper = readFileSync(`android/app/src/main/res/drawable/widget_paper_${mode}.xml`, "utf8");
+    for (const match of paper.matchAll(/android:(?:start|center|end)Color="(#[a-f0-9]{6})"/gi)) {
+      for (const role of ["foreground", "muted", "primary"]) {
+        const a = luminance(color(mode, role)),
+          b = luminance(match[1]);
+        assert.ok(
+          (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
+          `${mode}/${role}: native gradient contrast`,
+        );
+      }
+    }
     // Composite actual Android ARGB fills over both wallpaper extremes.
     // Every channel is monotone between these bounds.
     const rgb = (hex) => hex.match(/[a-f0-9]{2}/gi).map((pair) => parseInt(pair, 16));

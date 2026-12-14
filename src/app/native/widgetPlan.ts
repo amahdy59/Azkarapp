@@ -39,6 +39,7 @@ export interface WidgetPlan {
   updatedAt: number;
   timeZone: string;
   deviceTimeZone: string;
+  previousPrayerAt?: number;
   location: string;
   prayerDays: {
     from: number;
@@ -186,6 +187,9 @@ export async function buildWidgetPlan(
   }
 
   const first = locationCalendarDate(now, zone);
+  const previousDate = new Date(first);
+  previousDate.setDate(previousDate.getDate() - 1);
+  plan.previousPrayerAt = locationTime(previousDate, getEstimatedPrayerTimes(previousDate, location).isha, zone);
   // Eight civil days provide tomorrow's Fajr throughout the seven-day window.
   for (let offset = 0; offset < 8; offset++) {
     signal?.throwIfAborted();

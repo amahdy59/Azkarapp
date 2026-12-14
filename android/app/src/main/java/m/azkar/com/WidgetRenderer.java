@@ -22,7 +22,7 @@ final class WidgetRenderer {
         return PendingIntent.getBroadcast(context, id, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
     private static String number(int value, Context context) {
-        return String.format(context.getResources().getConfiguration().getLocales().get(0), "%d", value);
+        return WidgetNumerals.text(Integer.toString(value),context.getResources().getConfiguration().getLocales().get(0).getLanguage());
     }
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
         if (family == 6) return WidgetPrayerRenderer.render(original, id, options, now);
@@ -30,7 +30,7 @@ final class WidgetRenderer {
         android.appwidget.AppWidgetProviderInfo provider = AppWidgetManager.getInstance(original).getAppWidgetInfo(id);
         boolean rail = family == 5 || provider != null && PrayerRailWidget.class.getName().equals(provider.provider.getClassName());
         if (family == 5) family = 0;
-        JSONObject plan = WidgetPlanStore.read(original);
+        JSONObject plan = WidgetNumerals.plan(WidgetPlanStore.read(original));
         String language = plan.optString("language", original.getResources().getConfiguration().getLocales().get(0).getLanguage());
         Context context = WidgetAppearance.localized(original, language);
         WidgetAppearance.Palette palette = WidgetAppearance.palette(context, WidgetAppearance.mode(context, id), WidgetAppearance.glass(context, id, plan));
@@ -123,6 +123,7 @@ final class WidgetRenderer {
         }
         if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
         boolean tiny = height < 140 * scale;
+        WidgetProgress.prayer(context,views,id,plan,next.getLong("at"),now,!tiny && height>=160*scale);
         JSONArray prayers = today.getJSONArray("prayers");
         int outerInset = WidgetActivityLayout.dp(context, height < 200 || scale > 1.3f ? 12 : 16);
         int cellInset = WidgetActivityLayout.dp(context, 2);
@@ -139,6 +140,7 @@ final class WidgetRenderer {
         views.setContentDescription(R.id.widget_body, null);
         views.setInt(R.id.widget_prayer_main, "setGravity", android.view.Gravity.BOTTOM);
         views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_next));
+        views.setImageViewResource(R.id.widget_icon,next.getString("id").equals("fajr")?R.drawable.widget_icon_sunrise:next.getString("id").equals("maghrib")?R.drawable.widget_icon_sunset:next.getString("id").equals("isha")?R.drawable.widget_icon_moon:next.getString("id").equals("asr")?R.drawable.widget_icon_cloud_sun:R.drawable.widget_icon_sun);
         String nextName = next.getString("label");
         if (next.getLong("at") >= today.getLong("until")) nextName = context.getString(R.string.widget_tomorrow, nextName);
         views.setTextViewText(R.id.widget_body, nextName + "  " + next.getString("time"));
@@ -404,7 +406,7 @@ final class WidgetRenderer {
             views.setTextViewText(R.id.widget_body, fits ? text.getString("text") : "");
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, quoteSize);
             views.setViewVisibility(R.id.widget_body, fits ? View.VISIBLE : View.GONE);
-            String reference = text.getString("reference");
+            String reference = WidgetNumerals.text(text.getString("reference"),language);
             boolean repeatedGrade = (grade.equals("صحيح") && reference.contains("صحيح")) || (grade.equals("Sahih") && reference.contains("Sahih"));
             views.setTextViewText(R.id.widget_source, reference + (grade.isEmpty() || repeatedGrade ? "" : " · " + grade));
             views.setViewVisibility(R.id.widget_source, View.VISIBLE);

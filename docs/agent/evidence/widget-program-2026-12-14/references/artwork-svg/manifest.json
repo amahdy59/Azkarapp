@@ -127,6 +127,27 @@
       "target": "android/app/src/main/res/drawable/wz_mosque_arch_midnight.xml",
       "targetSha256": "a6abf72e15d641d318c888093cab0684fab84f3edcab1587e9940f546c710860",
       "bytes": 28067
+    },
+    {
+      "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/light/islamic_geometric_pattern.svg",
+      "sourceSha256": "e0f8ce03b763305bf1dcca27f61a8756889cd5adc82d69ea4556b4bd34413793",
+      "target": "android/app/src/main/res/drawable/wz_islamic_geometric_pattern_light.xml",
+      "targetSha256": "fa7ca6493fb4e17b03046bbf4f313b091bd13318f920abb32f712d381a2c29b1",
+      "bytes": 23474
+    },
+    {
+      "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/dark/islamic_geometric_pattern.svg",
+      "sourceSha256": "512db41d20d8c10d7bf8daaa0cfe7755c72cced993e0c9ac3803b438922d4ad1",
+      "target": "android/app/src/main/res/drawable/wz_islamic_geometric_pattern_dark.xml",
+      "targetSha256": "d9259a7b68786b09da135a78f98cfc327714cd4c1a6119dd6e6b6ed13ab2a69f",
+      "bytes": 23474
+    },
+    {
+      "source": "docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/night/islamic_geometric_pattern.svg",
+      "sourceSha256": "fd4aa023e5f915c9570b4a46cdb4d97d19abb7f60b4ab5cae1a23043ea313fc8",
+      "target": "android/app/src/main/res/drawable/wz_islamic_geometric_pattern_midnight.xml",
+      "targetSha256": "d9259a7b68786b09da135a78f98cfc327714cd4c1a6119dd6e6b6ed13ab2a69f",
+      "bytes": 23474
     }
   ]
 }

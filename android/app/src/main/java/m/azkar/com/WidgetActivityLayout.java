@@ -46,7 +46,7 @@ final class WidgetActivityLayout {
     static Button button(Context context, String value, WidgetAppearance.Palette palette, boolean primary) {
         Button button = new Button(context);
         button.setText(value);
-        button.setMinHeight(dp(context, 48));
+        compact(button);
         button.setTextSize(14);
         button.setAllCaps(false);
         button.setTextColor(primary ? palette.onPrimary : palette.primary);
@@ -55,10 +55,25 @@ final class WidgetActivityLayout {
             String mode = palette.dark ? (palette.surface == androidx.core.content.ContextCompat.getColor(context,R.color.widget_dark_surface) ? "dark" : "midnight") : "light";
             button.setBackgroundResource(mode.equals("light") ? R.drawable.widget_action_light : mode.equals("dark") ? R.drawable.widget_action_dark : R.drawable.widget_action_midnight);
         } else button.setBackgroundResource(palette.tileDrawable);
-        button.setPadding(dp(context,12),dp(context,8),dp(context,12),dp(context,8));
+        button.setPadding(dp(context,8),0,dp(context,8),0);
         button.setStateListAnimator(null);
         button.setElevation(0);
         return button;
+    }
+
+    static void compact(TextView control) {
+        control.setHeight(dp(control.getContext(),36));
+        control.setMinimumHeight(dp(control.getContext(),36));
+        control.setMinHeight(dp(control.getContext(),36));
+        control.setMaxHeight(dp(control.getContext(),36));
+        control.setIncludeFontPadding(false);
+        control.setMaxLines(1);
+        control.setGravity(android.view.Gravity.CENTER);
+        if(android.os.Build.VERSION.SDK_INT>=26)control.setAutoSizeTextTypeUniformWithConfiguration(
+                dp(control.getContext(),10),
+                Math.max(dp(control.getContext(),10)+1,Math.round(android.util.TypedValue.applyDimension(
+                        android.util.TypedValue.COMPLEX_UNIT_SP,14,control.getResources().getDisplayMetrics()))),
+                1,android.util.TypedValue.COMPLEX_UNIT_PX);
     }
 
     static void show(Activity activity, LinearLayout root) {

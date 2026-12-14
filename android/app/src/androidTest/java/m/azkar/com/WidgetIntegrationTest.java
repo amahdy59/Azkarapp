@@ -39,6 +39,7 @@ public class WidgetIntegrationTest {
         context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         assertTrue("Never run widget fixtures against the release application", context.getPackageName().endsWith(".widgets.preview"));
         assertTrue("Evidence requires isolated emulator", "ranchu".equals(Build.HARDWARE) || "goldfish".equals(Build.HARDWARE));
+        context.getSharedPreferences("azkar_widget_instances", 0).edit().clear().commit();
         shell("appwidget grantbind --package " + context.getPackageName() + " --user 0");
     }
 
@@ -273,8 +274,9 @@ public class WidgetIntegrationTest {
                         host.onActivity(activity -> {
                             TextView action = activity.widget.findViewById(R.id.widget_action);
                             assertEquals(View.VISIBLE, action.getVisibility());
-                            int minimum = WidgetActivityLayout.dp(activity, 48);
-                            assertTrue("Action retains a native 48dp target", action.getWidth() >= minimum && action.getHeight() >= minimum);
+                            int minimum = WidgetActivityLayout.dp(activity, 36);
+                            assertTrue("Action width remains usable",action.getWidth()>=minimum);
+                            assertEquals("Owner-approved compact action height",minimum,action.getHeight());
                             android.graphics.drawable.Drawable background = action.getBackground();
                             assertNotNull(background);
                             Bitmap resting = Bitmap.createBitmap(action.getWidth(), action.getHeight(), Bitmap.Config.ARGB_8888);
@@ -466,7 +468,7 @@ public class WidgetIntegrationTest {
                 final int[] id = {0};
                 host.onActivity(activity -> {
                     id[0] = activity.widgetId;
-                    assertEquals(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0).optString("date"),
+                    assertEquals(WidgetNumerals.text(WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0).optString("date"),language),
                             ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
                 });
                 Intent settingsIntent = new Intent(context, WidgetConfigurationActivity.class)
@@ -502,7 +504,7 @@ public class WidgetIntegrationTest {
                     capture(language + "-prayer-date-" + calendar);
                     host.onActivity(activity -> {
                         JSONObject day = WidgetPlanStore.read(activity).optJSONArray("prayerDays").optJSONObject(0);
-                        assertEquals(day.optString(calendar.equals("hijri") ? "hijriDate" : "date"),
+                        assertEquals(WidgetNumerals.text(day.optString(calendar.equals("hijri") ? "hijriDate" : "date"),language),
                                 ((TextView) activity.widget.findViewById(R.id.widget_details)).getText().toString());
                         assertGeometry(activity.widget);
                         captureSurface(activity, language + "-prayer-date-" + calendar + "-surface");
@@ -564,7 +566,7 @@ public class WidgetIntegrationTest {
                     try (ActivityScenario<WidgetConfigurationActivity> settings = ActivityScenario.launch(intent)) {
                         settings.onActivity(activity -> {
                             View choice = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_hijri));
-                            assertTrue(choice.getHeight() >= WidgetActivityLayout.dp(activity, 48));
+                            assertEquals(WidgetActivityLayout.dp(activity,36),choice.getHeight());
                             choice.performClick();
                             assertGeometry(choice);
                             android.content.res.ColorStateList tint = ((android.widget.RadioButton) choice).getButtonTintList();
@@ -584,7 +586,7 @@ public class WidgetIntegrationTest {
                             View apply = exactText(activity.getWindow().getDecorView(), localized.getString(R.string.widget_apply));
                             android.graphics.Rect visible = new android.graphics.Rect();
                             assertTrue("Apply remains reachable through native scrolling", apply.getGlobalVisibleRect(visible));
-                            assertTrue("Visible Apply retains 48dp target: " + visible.height(), visible.height() >= WidgetActivityLayout.dp(activity, 48));
+                            assertEquals("Apply uses owner-approved compact height",WidgetActivityLayout.dp(activity,36),visible.height());
                             apply.performClick();
                         });
                     }
@@ -701,7 +703,7 @@ public class WidgetIntegrationTest {
                         assertEquals(View.GONE, ((View) decor.findViewWithTag("calendar").getParent()).getVisibility());
                         RadioButton option = (RadioButton) exactText(decor, WidgetAppearance.localized(activity, language).getString(R.string.widget_dark));
                         assertTrue(option.isShown()); option.performClick();
-                        assertTrue(((TextView) decor.findViewWithTag("section-theme")).getText().toString().contains(option.getText()));
+                        assertTrue(((TextView) decor.findViewWithTag("section-theme")).getContentDescription().toString().contains(option.getText()));
                         View footer = decor.findViewWithTag("widget-settings-actions");
                         android.graphics.Rect visible = new android.graphics.Rect();
                         assertTrue(footer.getGlobalVisibleRect(visible)); assertEquals(footer.getHeight(), visible.height());

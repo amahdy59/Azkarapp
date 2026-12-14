@@ -22,6 +22,18 @@ const output = (path, content) => {
     if (readFileSync(path, "utf8") !== content) throw new Error(`Stale native widget design: ${path}`);
   } else writeFileSync(path, content);
 };
+const mixColor = (base, tint, ratio) =>
+  "#" +
+  [0, 1, 2]
+    .map((i) =>
+      Math.round(
+        parseInt(base.slice(1 + i * 2, 3 + i * 2), 16) * (1 - ratio) +
+          parseInt(tint.slice(1 + i * 2, 3 + i * 2), 16) * ratio,
+      )
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("");
 const palettes = {};
 packResponsivePrayer(output);
 for (const mode of ["light", "dark", "midnight"]) {
@@ -47,23 +59,23 @@ output(
 );
 for (const [mode, colors] of Object.entries(palettes)) {
   for (const [name, fill, stroke, radius] of [
-    ["paper", colors.surface, null, 24],
+    ["paper", colors.surface, "#55" + colors.border.slice(1), 20],
     ["rail_surface", colors.surface, colors.border, 20],
     ["rail_focus", colors.surface, colors.primary, 20],
-    ["tile", colors.tile, null, 16],
+    ["tile", colors.tile, null, 12],
     ["selected", colors.tile, colors.primary, 16],
-    ["button", colors.primary, null, 16],
+    ["button", colors.primary, null, 12],
     ["focus", colors.tile, colors.primary, 16],
-    ["paper_focus", colors.surface, colors.primary, 24],
+    ["paper_focus", colors.surface, colors.primary, 20],
     ["glass", "#cc" + colors.surface.slice(1), "#55" + colors.border.slice(1), 24],
     ["glass_tile", "#55" + colors.tile.slice(1), null, 16],
     ["glass_selected", "#88" + colors.tile.slice(1), colors.primary, 16],
     ["quiet", "#00000000", null, 16],
-    ["button_focus", colors.primary, colors.on_primary, 16],
+    ["button_focus", colors.primary, colors.on_primary, 12],
   ]) {
     output(
       `android/app/src/main/res/drawable/widget_${name}_${mode}.xml`,
-      `<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="${fill}"/><corners android:radius="${radius}dp"/>${stroke ? `<stroke android:width="${name.includes("focus") ? 3 : name.includes("selected") ? 1 : 1.5}dp" android:color="${stroke}"/>` : ""}</shape>\n`,
+      `<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android">${name === "paper" || name === "paper_focus" ? `<gradient android:angle="135" android:startColor="${mixColor(colors.surface, colors.tile, 0.22)}" android:centerColor="${colors.surface}" android:endColor="${mixColor(colors.surface, colors.tile, 0.08)}"/>` : name === "button" || name === "button_focus" ? `<gradient android:angle="270" android:startColor="${mixColor(colors.primary, colors.accent, 0.15)}" android:endColor="${colors.primary}"/>` : `<solid android:color="${fill}"/>`}<corners android:radius="${radius}dp"/>${stroke ? `<stroke android:width="${name.includes("focus") ? 3 : name.includes("selected") ? 1 : 1.5}dp" android:color="${stroke}"/>` : ""}</shape>\n`,
     );
   }
   output(
@@ -170,9 +182,10 @@ output(
   </LinearLayout>
   <LinearLayout android:id="@+id/widget_prayer_row" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="92dp" android:orientation="horizontal" android:baselineAligned="false">${railCells}
   </LinearLayout>
+  <ImageView android:id="@+id/widget_progress" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="4dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
   <FrameLayout android:id="@+id/widget_rail_footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layoutDirection="ltr" android:visibility="gone">
    <TextView android:id="@+id/widget_details" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:paddingEnd="48dp" android:textSize="13sp" android:layoutDirection="ltr" android:gravity="left"/>
-   <ImageButton android:id="@+id/widget_configure" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="end|center_vertical" android:padding="14dp" android:src="@drawable/widget_icon_options" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/widget_configure"/>
+   <ImageButton android:id="@+id/widget_configure" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="end|center_vertical" android:padding="8dp" android:src="@drawable/widget_icon_options" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/widget_configure"/>
   </FrameLayout>
  </LinearLayout>
 </FrameLayout>

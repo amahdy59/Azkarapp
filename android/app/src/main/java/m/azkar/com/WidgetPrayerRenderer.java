@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.text.DateFormat;
@@ -32,7 +31,7 @@ final class WidgetPrayerRenderer {
     private static final int[] FILL_LAYOUTS = {R.layout.widget_countdown_compact_fill, R.layout.widget_countdown_focus_fill, R.layout.widget_countdown_strip_fill, R.layout.widget_countdown_overview_fill, R.layout.widget_countdown_expanded_fill};
 
     static RemoteViews render(Context original, int id, Bundle options, long now) {
-        JSONObject plan = WidgetPlanStore.read(original);
+        JSONObject plan = WidgetNumerals.plan(WidgetPlanStore.read(original));
         String language = plan.optString("language", "ar");
         Context context = WidgetAppearance.localized(original, language);
         SharedPreferences prefs = context.getSharedPreferences("azkar_widget_instances", 0);
@@ -53,8 +52,6 @@ final class WidgetPrayerRenderer {
         boolean metadata = size == WidgetPrayerLayout.Size.OVERVIEW || size == WidgetPrayerLayout.Size.EXPANDED;
         if (metadata) {
             views.setContentDescription(R.id.widget_configure, context.getString(R.string.widget_configure));
-            views.setInt(R.id.prayer_divider_0, "setColorFilter", palette.border);
-            if (size == WidgetPrayerLayout.Size.OVERVIEW) views.setInt(R.id.prayer_divider_1, "setColorFilter", palette.border);
             views.setInt(R.id.widget_configure, "setColorFilter", palette.muted);
             views.setOnClickPendingIntent(R.id.widget_configure, PendingIntent.getActivity(context, id,
                     new Intent(context, WidgetConfigurationActivity.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
@@ -75,9 +72,10 @@ final class WidgetPrayerRenderer {
             }
             if (today == null || next == null || now >= days.getJSONObject(6).getLong("until")) throw new IllegalStateException();
             JSONArray prayers = today.getJSONArray("prayers");
+            WidgetProgress.prayer(context,views,id,plan,next.getLong("at"),now,height/Math.max(1f,scale)>=100);
             if (metadata) {
                 boolean hijri = "hijri".equals(prefs.getString("calendar-" + id, "gregorian"));
-                views.setTextViewText(R.id.prayer_date, hijri ? today.optString("hijriDate", context.getString(R.string.widget_refresh)) : today.getString("date"));
+                views.setTextViewText(R.id.prayer_date, WidgetNumerals.text(hijri ? today.optString("hijriDate", context.getString(R.string.widget_refresh)) : today.getString("date"),language));
                 views.setTextViewText(R.id.prayer_location, plan.getString("location"));
                 views.setViewVisibility(R.id.prayer_location, "hide".equals(prefs.getString("location-" + id, "show")) ? View.GONE : View.VISIBLE);
                 views.setTextColor(R.id.prayer_date, palette.muted);
@@ -112,6 +110,10 @@ final class WidgetPrayerRenderer {
                     views.setTextViewText(R.id.prayer_next_time, WidgetRenderer.prayerTimeLabel(format(context, plan, prefs, id, next), true));
                     views.setTextColor(R.id.prayer_next_label, palette.primary);
                     views.setTextColor(R.id.prayer_next_time, palette.foreground);
+                    int nextIcon=next.getString("id").equals("fajr")?R.drawable.widget_icon_sunrise:next.getString("id").equals("maghrib")?R.drawable.widget_icon_sunset:next.getString("id").equals("isha")?R.drawable.widget_icon_moon:next.getString("id").equals("asr")?R.drawable.widget_icon_cloud_sun:R.drawable.widget_icon_sun;
+                    views.setImageViewResource(R.id.prayer_next_icon,nextIcon);
+                    views.setInt(R.id.prayer_next_icon,"setColorFilter",palette.primary);
+                    views.setViewVisibility(R.id.prayer_next_icon,size!=WidgetPrayerLayout.Size.COMPACT || width/Math.max(1f,scale)>=180?View.VISIBLE:View.GONE);
                     if (size == WidgetPrayerLayout.Size.COMPACT && (scale > 1.3f || height < 100)) {
                         views.setViewPadding(R.id.widget_content, dp(context, 8), dp(context, 4), dp(context, 8), dp(context, 4));
                         views.setTextViewTextSize(R.id.prayer_next_label, android.util.TypedValue.COMPLEX_UNIT_SP, 12);
@@ -137,6 +139,10 @@ final class WidgetPrayerRenderer {
                     // when a host reapplies these views; SVG gradients remain intact.
                     views.setInt(R.id.prayer_artwork, "setColorFilter", android.graphics.Color.TRANSPARENT);
                     views.setViewPadding(R.id.prayer_summary_text, 0, 0, 0, 0);
+                    if (art && size==WidgetPrayerLayout.Size.OVERVIEW) {
+                        views.setTextViewTextSize(R.id.prayer_next_label,android.util.TypedValue.COMPLEX_UNIT_SP,14);
+                        views.setTextViewTextSize(R.id.prayer_next_time,android.util.TypedValue.COMPLEX_UNIT_SP,22);
+                    }
                 }
                 if (size == WidgetPrayerLayout.Size.STRIP || size == WidgetPrayerLayout.Size.OVERVIEW) {
                     JSONArray measured = new JSONArray();
@@ -153,6 +159,7 @@ final class WidgetPrayerRenderer {
                         views.setTextViewText(TIMES[p], WidgetRenderer.prayerTimeLabel(time, true));
                         views.setTextViewTextSize(LABELS[p], android.util.TypedValue.COMPLEX_UNIT_SP, labelSize);
                         views.setTextViewTextSize(TIMES[p], android.util.TypedValue.COMPLEX_UNIT_SP, timeSize);
+                        views.setInt(TIMES[p],"setPaintFlags",android.graphics.Paint.ANTI_ALIAS_FLAG | (selected?android.graphics.Paint.FAKE_BOLD_TEXT_FLAG:0));
                         views.setTextColor(LABELS[p], selected ? palette.onPrimary : palette.foreground);
                         views.setTextColor(TIMES[p], selected ? palette.onPrimary : palette.foreground);
                         views.setInt(CELLS[p], "setBackgroundResource", selected ? emphasis(context, id) : android.R.color.transparent);
@@ -169,20 +176,19 @@ final class WidgetPrayerRenderer {
                 views.setContentDescription(R.id.prayer_countdown_group, context.getString(R.string.widget_remaining)
                         + ", " + next.getString("label") + ", " + format(context, plan, prefs, id, next));
                 views.setTextColor(R.id.prayer_countdown, palette.primary);
-                // Host owns ticking; no per-second application work, image rendering or network.
-                views.setChronometerCountDown(R.id.prayer_countdown, true);
-                views.setChronometer(R.id.prayer_countdown, SystemClock.elapsedRealtime() + next.getLong("at") - now, null, true);
+                views.setTextViewText(R.id.prayer_countdown,WidgetNumerals.remaining(context,next.getLong("at"),now,language));
                 views.setViewVisibility(R.id.prayer_countdown_group, !compactRow && height / Math.max(1, scale) < 140 ? View.GONE : View.VISIBLE);
             }
             open(context, views, R.id.widget_content, id, next.getString("route"));
         } catch (Exception unavailable) {
+            android.util.Log.w("WidgetPrayerRenderer", "Prayer projection unavailable", unavailable);
             if (metadata) views.setViewVisibility(R.id.prayer_metadata, View.GONE);
             if (size == WidgetPrayerLayout.Size.EXPANDED) views.setViewVisibility(R.id.prayer_timetable, View.GONE);
             else {
                 if (size != WidgetPrayerLayout.Size.STRIP) views.setViewVisibility(R.id.prayer_summary, View.GONE);
                 if (size == WidgetPrayerLayout.Size.STRIP || size == WidgetPrayerLayout.Size.OVERVIEW) views.setViewVisibility(R.id.prayer_strip, View.GONE);
             }
-            if (size != WidgetPrayerLayout.Size.STRIP) views.setChronometer(R.id.prayer_countdown, 0, null, false);
+            views.setViewVisibility(R.id.widget_progress, View.GONE);
             views.setViewVisibility(R.id.prayer_recovery, View.VISIBLE);
             open(context, views, R.id.widget_content, id, "#/home");
         }
@@ -191,14 +197,13 @@ final class WidgetPrayerRenderer {
 
     private static String format(Context context, JSONObject plan, SharedPreferences prefs, int id, JSONObject entry) throws Exception {
         String clock = prefs.getString("clock-" + id, "app");
-        String numerals = prefs.getString("numerals-" + id, "app");
-        if ("app".equals(clock) && "app".equals(numerals)) return entry.getString("time");
         String language = plan.getString("language");
-        Locale locale = Locale.forLanguageTag(language + ("latin".equals(numerals) ? "-u-nu-latn" : "arabic".equals(numerals) ? "-u-nu-arab" : ""));
+        if ("app".equals(clock)) return WidgetNumerals.text(entry.getString("time"),language);
+        Locale locale = Locale.forLanguageTag(language);
         boolean full = "24".equals(clock) || "app".equals(clock) && !entry.getString("time").trim().matches(".*(AM|PM|ص|م)$");
         DateFormat format = new SimpleDateFormat(full ? "HH:mm" : "h:mm a", locale);
         format.setTimeZone(TimeZone.getTimeZone(plan.getString("timeZone")));
-        return format.format(new Date(entry.getLong("at")));
+        return WidgetNumerals.text(format.format(new Date(entry.getLong("at"))),language);
     }
 
     private static int emphasis(Context context, int id) {

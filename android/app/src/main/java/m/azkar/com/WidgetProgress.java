@@ -14,4 +14,17 @@ final class WidgetProgress {
         views.setImageViewResource(R.id.widget_progress,mode.equals("light") ? R.drawable.widget_progress_light : mode.equals("dark") ? R.drawable.widget_progress_dark : R.drawable.widget_progress_midnight);
         views.setInt(R.id.widget_progress,"setImageLevel",(int)Math.min(10000,Math.max(0,10000L*done/total)));
     }
+    static void prayer(Context context,RemoteViews views,int id,org.json.JSONObject plan,long next,long now,boolean show) {
+        long previous=plan.optLong("previousPrayerAt");
+        org.json.JSONArray days=plan.optJSONArray("prayerDays");
+        if(days!=null)for(int d=0;d<days.length();d++) {
+            org.json.JSONArray prayers=days.optJSONObject(d).optJSONArray("prayers");
+            if(prayers!=null)for(int p=0;p<prayers.length();p++) {
+                long at=prayers.optJSONObject(p).optLong("at");
+                if(at<next && at<=now)previous=Math.max(previous,at);
+            }
+        }
+        int level=WidgetPrayerInterval.level(previous,next,now);
+        apply(context,views,id,show && level>=0,Math.max(0,level),10000);
+    }
 }

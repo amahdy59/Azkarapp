@@ -37,7 +37,7 @@ public class WidgetGalleryActivity extends Activity {
         int[] labels = {R.string.widget_midnight, R.string.widget_light, R.string.widget_dark};
         for (int i = 0; i < modes.length; i++) {
             RadioButton option = new RadioButton(this); option.setId(View.generateViewId()); option.setTag(modes[i]);
-            option.setText(strings.getString(labels[i])); option.setTextColor(palette.foreground); option.setMinHeight(WidgetActivityLayout.dp(this,48));
+            option.setText(strings.getString(labels[i])); option.setTextColor(palette.foreground); WidgetActivityLayout.compact(option);
             option.setTextSize(14);
             option.setButtonTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[0]},new int[]{palette.primary,palette.muted}));
             themes.addView(option,new LinearLayout.LayoutParams(0,-2,1)); option.setChecked(mode.equals(modes[i]));
@@ -51,7 +51,7 @@ public class WidgetGalleryActivity extends Activity {
         int[] widths = {160,300,300}, heights = {180,240,300};
         for(int i=0;i<sizeLabels.length;i++) {
             RadioButton option = new RadioButton(this);option.setId(View.generateViewId());option.setTag(i);
-            option.setText(sizeLabels[i]);option.setTextColor(palette.foreground);option.setMinHeight(WidgetActivityLayout.dp(this,48));option.setTextSize(14);
+            option.setText(WidgetNumerals.text(sizeLabels[i],language));option.setTextColor(palette.foreground);WidgetActivityLayout.compact(option);option.setTextSize(14);
             option.setTextDirection(View.TEXT_DIRECTION_LTR);
             option.setButtonTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[0]},new int[]{palette.primary,palette.muted}));
             sizes.addView(option,new LinearLayout.LayoutParams(0,-2,1));
@@ -65,7 +65,7 @@ public class WidgetGalleryActivity extends Activity {
         for(String style : new String[]{"hide","show"}) {
             RadioButton option = new RadioButton(this); option.setId(View.generateViewId()); option.setTag(style);
             option.setText(strings.getString(style.equals("hide") ? R.string.widget_minimal : R.string.widget_with_artwork));
-            option.setTextSize(14); option.setTextColor(palette.foreground); option.setMinHeight(WidgetActivityLayout.dp(this,48));
+            option.setTextSize(14); option.setTextColor(palette.foreground); WidgetActivityLayout.compact(option);
             option.setButtonTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[0]},new int[]{palette.primary,palette.muted}));
             designs.addView(option,new LinearLayout.LayoutParams(0,-2,1)); option.setChecked(artwork.equals(style));
         }

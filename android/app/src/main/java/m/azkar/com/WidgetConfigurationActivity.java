@@ -56,8 +56,6 @@ public class WidgetConfigurationActivity extends Activity {
         if (countdown) {
             section(root, "clock", R.string.widget_clock, new String[]{"app", "12", "24"},
                     new int[]{R.string.widget_follow_app, R.string.widget_clock_12, R.string.widget_clock_24}, prefs.getString("clock-" + id, "app"), 0);
-            section(root, "numerals", R.string.widget_numerals, new String[]{"app", "arabic", "latin"},
-                    new int[]{R.string.widget_follow_app, R.string.widget_numerals_arabic, R.string.widget_numerals_latin}, prefs.getString("numerals-" + id, "app"), 0);
             section(root, "location", R.string.widget_location_visibility, new String[]{"show", "hide"},
                     new int[]{R.string.widget_show, R.string.widget_hide}, prefs.getString("location-" + id, "show"), 0);
             section(root, "artwork", R.string.widget_artwork, new String[]{"hide", "show"},
@@ -80,8 +78,8 @@ public class WidgetConfigurationActivity extends Activity {
         String mode = WidgetAppearance.mode(this, id);
         apply.setBackgroundTintList(null);
         apply.setBackgroundResource(mode.equals("light") ? R.drawable.widget_action_light : mode.equals("dark") ? R.drawable.widget_action_dark : R.drawable.widget_action_midnight);
-        cancel.setMinHeight(dp(52)); apply.setMinHeight(dp(52));
-        LinearLayout.LayoutParams secondary = new LinearLayout.LayoutParams(0, -2, 1);
+        cancel.setHeight(dp(36)); apply.setHeight(dp(36));
+        LinearLayout.LayoutParams secondary = new LinearLayout.LayoutParams(0, dp(36), 1);
         secondary.setMarginEnd(dp(8));
         actions.addView(cancel, secondary);
         actions.addView(apply, new LinearLayout.LayoutParams(0, -2, 1));
@@ -107,12 +105,17 @@ public class WidgetConfigurationActivity extends Activity {
         item.header.setBackgroundResource(palette.tileDrawable);
         item.header.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         item.header.setTextColor(palette.foreground); item.header.setTextSize(14);
-        item.header.setMinHeight(dp(64)); item.header.setPadding(dp(14), dp(10), dp(14), dp(10));
+        item.header.setHeight(dp(36)); item.header.setPadding(dp(12), 0, dp(12), 0);
         item.header.setCompoundDrawablePadding(dp(12));
         ViewCompat.setAccessibilityHeading(item.header, true);
-        LinearLayout.LayoutParams headerLayout = new LinearLayout.LayoutParams(-1, -2);
+        LinearLayout.LayoutParams headerLayout = new LinearLayout.LayoutParams(-1, dp(36));
         headerLayout.topMargin = dp(10);
         root.addView(item.header, headerLayout);
+        item.summary=new TextView(this);
+        item.summary.setTextSize(13);item.summary.setTextColor(palette.muted);
+        item.summary.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        item.summary.setPadding(dp(12),dp(4),dp(12),dp(4));
+        root.addView(item.summary,new LinearLayout.LayoutParams(-1,-2));
         item.details = new LinearLayout(this);
         item.details.setOrientation(LinearLayout.VERTICAL); item.details.setPadding(dp(10), dp(4), dp(10), dp(4));
         item.group = new RadioGroup(this); item.group.setTag(key);
@@ -120,11 +123,11 @@ public class WidgetConfigurationActivity extends Activity {
         for (int i = 0; i < values.length; i++) {
             RadioButton option = new RadioButton(this);
             option.setId(View.generateViewId()); option.setTag(values[i]);
-            option.setText(localized.getString(labels[i])); option.setTextSize(14); option.setTextColor(palette.foreground);
-            option.setPadding(dp(4), dp(6), dp(4), dp(6)); option.setMinHeight(dp(48));
+            option.setText(WidgetNumerals.text(localized.getString(labels[i]),localized.getResources().getConfiguration().getLocales().get(0).getLanguage())); option.setTextSize(14); option.setTextColor(palette.foreground);
+            WidgetActivityLayout.compact(option); option.setPadding(dp(4),0,dp(4),0);
             option.setButtonTintList(new android.content.res.ColorStateList(
                     new int[][]{new int[]{android.R.attr.state_checked}, new int[0]}, new int[]{palette.primary, palette.muted}));
-            item.group.addView(option);
+            item.group.addView(option,new RadioGroup.LayoutParams(-1,dp(36)));
             if (values[i].equals(chosen)) item.group.check(option.getId());
         }
         if (item.group.getCheckedRadioButtonId() == -1) item.group.check(item.group.getChildAt(0).getId());
@@ -142,11 +145,9 @@ public class WidgetConfigurationActivity extends Activity {
 
     private void update(Section item) {
         RadioButton choice = item.group.findViewById(item.group.getCheckedRadioButtonId());
-        android.text.SpannableString summary = new android.text.SpannableString(item.title + "\n" + choice.getText());
-        summary.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, item.title.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        summary.setSpan(new android.text.style.RelativeSizeSpan(0.875f), item.title.length() + 1, summary.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        summary.setSpan(new android.text.style.ForegroundColorSpan(palette.muted), item.title.length() + 1, summary.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        item.header.setText(summary);
+        item.header.setText(item.title);
+        item.summary.setText(localized.getString(R.string.widget_selected_option,choice.getText()));
+        item.header.setContentDescription(item.title+", "+choice.getText());
         boolean expanded = item.key.equals(expandedKey);
         item.details.setVisibility(expanded ? View.VISIBLE : View.GONE);
         android.graphics.drawable.Drawable icon = getDrawable(expanded ? R.drawable.widget_icon_collapse : R.drawable.widget_icon_expand).mutate();
@@ -179,5 +180,5 @@ public class WidgetConfigurationActivity extends Activity {
     }
 
     private int dp(int value) { return WidgetActivityLayout.dp(this, value); }
-    private static final class Section { String key, title; Button header; RadioGroup group; LinearLayout details; }
+    private static final class Section { String key, title; Button header; TextView summary; RadioGroup group; LinearLayout details; }
 }

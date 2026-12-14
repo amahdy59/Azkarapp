@@ -20,3 +20,5 @@ The owner requests completing the widget families and extending the timing engin
 ## Android widget refinement — approved 14 December 2026
 
 [Isolated widget program](phases/ANDROID_WIDGET_REFINEMENT_2026_12_14.md): retain owner references, implement one verified stage at a time and preserve concurrent integrations.
+
+Prayer-card continuation: [SVG/minimal variants and all five layouts](evidence/widget-program-2026-12-14/prayer-gallery.html), with scoped verification in the [prayer visual follow-up](reports/ANDROID_PRAYER_WIDGET_VISUAL_FOLLOWUP_2026_12_14.md).

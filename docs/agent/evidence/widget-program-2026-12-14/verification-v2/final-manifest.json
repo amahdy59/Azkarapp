@@ -3,7 +3,7 @@
   "package": "m.azkar.com.widgets.preview",
   "fixture": "30 November 2026, fixed Cairo projection; native host uses fixture clock; gallery uses real system clock and correctly reports expired times",
   "apk": {
-    "path": "output/wa-zaker-widgets-preview.apk",
+    "path": "output/wa-zaker-widgets-preview-99d1b434.apk",
     "bytes": 13836698,
     "sha256": "6a6e9e4a4d73375c13b7210cbfabb568ea2182ac0fb57890f0e35b12d58de03d"
   },

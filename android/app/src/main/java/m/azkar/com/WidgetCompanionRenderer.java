@@ -15,7 +15,7 @@ import org.json.JSONObject;
 final class WidgetCompanionRenderer {
     private WidgetCompanionRenderer() {}
     static RemoteViews render(Context original, int family, int id, Bundle options, long now) {
-        JSONObject plan = WidgetPlanStore.read(original);
+        JSONObject plan = WidgetNumerals.plan(WidgetPlanStore.read(original));
         String language = plan.optString("language", "ar");
         Context context = WidgetAppearance.localized(original, language);
         int width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300);
@@ -67,7 +67,7 @@ final class WidgetCompanionRenderer {
                 JSONObject entry = entries.getJSONObject(index), reading = entry.getJSONObject(language);
                 boolean fits = width >= 280 && height >= 260 && scale <= 1.15f && fits(context, reading.getString("text"), width, height, 22);
                 views.setTextViewText(R.id.widget_body, fits ? reading.getString("text") : context.getString(R.string.widget_read_full));
-                views.setTextViewText(R.id.widget_source, reading.getString("reference") + (reading.optString("attribution").isEmpty() ? "" : " · " + reading.optString("attribution")));
+                views.setTextViewText(R.id.widget_source, WidgetNumerals.text(reading.getString("reference"),language) + (reading.optString("attribution").isEmpty() ? "" : " · " + reading.optString("attribution")));
                 views.setViewVisibility(R.id.widget_source, height / scale >= 200 ? View.VISIBLE : View.GONE);
                 Intent readingIntent = new Intent(context, WidgetReadingActivity.class)
                         .setData(android.net.Uri.parse("azkar-widget://reading/" + id + "/" + collection + "/" + entry.getString("id")))
@@ -109,7 +109,7 @@ final class WidgetCompanionRenderer {
                         if (active && plan.getBoolean("showProgress") && progress != null && progress.optInt("total") > 0) {
                             java.util.Locale locale = context.getResources().getConfiguration().getLocales().get(0);
                             detail = item.optBoolean("complete") ? context.getString(R.string.widget_done)
-                                    : context.getString(R.string.widget_routine_progress, String.format(locale,"%d",progress.optInt("done")), String.format(locale,"%d",progress.optInt("total")));
+                                    : context.getString(R.string.widget_routine_progress, WidgetNumerals.text(Integer.toString(progress.optInt("done")),language), WidgetNumerals.text(Integer.toString(progress.optInt("total")),language));
                         }
                         views.setTextViewText(R.id.widget_details, detail);
                         views.setViewVisibility(R.id.widget_details, detail.isEmpty() ? View.GONE : View.VISIBLE);
