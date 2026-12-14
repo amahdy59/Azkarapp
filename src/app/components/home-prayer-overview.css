@@ -166,15 +166,15 @@
 
 @media (min-width: 600px) and (max-width: 899px) {
   .home-prayer-interval[data-has-qibla] .home-prayer-summary-context {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 4rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 4.5rem;
   }
   .home-prayer-summary-context .home-qibla-control[data-inline] {
     justify-content: center;
   }
   .home-prayer-summary-context .home-qibla-control[data-inline] .home-qibla-glyph,
   .home-prayer-summary-context .home-qibla-control[data-inline] .home-qibla-mini-dial {
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
   }
 }
 .home-prayer-summary-time {
@@ -1073,6 +1073,12 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
     background: Canvas;
     color: Highlight;
   }
+  .home-qibla-mini-dial > circle:first-child {
+    stroke: ButtonBorder;
+  }
+  .home-qibla-control[data-qibla-state="aligned"] .home-qibla-mini-dial > circle:first-child {
+    stroke: Highlight;
+  }
 }
 [data-testid="home-secondary-date"] {
   margin-block-start: 2px;
@@ -1218,28 +1224,28 @@ html[data-app-material-resolved="glass"]:not(.high-contrast) .prayer-tracking-di
   .home-prayer-summary-context
   .home-qibla-control[data-compact]
   .home-qibla-glyph {
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: 3rem;
+  block-size: 3rem;
 }
 .home-prayer-interval[data-mobile-compact] .home-prayer-summary-context .home-qibla-glyph > svg {
   flex-shrink: 0;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: 3rem;
+  block-size: 3rem;
 }
-.home-qibla-inline-title {
+.home-qibla-inline-status {
   display: none;
 }
 .home-qibla-inline-status {
   font-weight: 500;
   color: var(--muted-foreground);
 }
-.home-prayer-interval[data-mobile-compact] .home-qibla-inline-title {
-  display: grid;
+.home-prayer-interval[data-mobile-compact] .home-qibla-inline-status {
+  display: block;
   min-inline-size: 0;
   text-align: start;
   font-size: var(--text-xs);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.3;
   overflow-wrap: anywhere;
   color: var(--foreground);
 }

@@ -60,6 +60,32 @@ describe("HomeQiblaControl", () => {
     expect(requestPermission).toHaveBeenCalledOnce();
   });
 
+  it.each(["waiting", "live", "aligned", "paused", "denied"] as const)(
+    "keeps the mobile inline dial uncluttered for %s while keeping full accessible status",
+    (status) => {
+      render(
+        <HomeQiblaControl
+          compact
+          inline
+          language="en"
+          hasCoordinates
+          active
+          status={status}
+          turn={status === "live" || status === "aligned" ? 25 : null}
+          aligned={status === "aligned"}
+          onActivate={vi.fn()}
+          onRequestPermission={vi.fn()}
+          onOpenFullQibla={vi.fn()}
+        />,
+      );
+      const control = screen.getByTestId("home-qibla-control");
+      expect(control.querySelector(".home-qibla-inline-status")).toBeNull();
+      expect(control.querySelector(".home-qibla-glyph")).not.toBeNull();
+      expect(control.querySelector(".home-qibla-copy")).toHaveClass("sr-only");
+      expect(control.getAttribute("aria-label")).toBeTruthy();
+    },
+  );
+
   it.each([
     ["poor", "Calibrate", /Unstable reading/],
     ["permissionRequired", "Enable compass", /Compass permission needed/],

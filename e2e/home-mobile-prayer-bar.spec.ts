@@ -49,11 +49,13 @@ for (const language of ["ar", "en"] as const) {
         const qibla = bar.getByTestId("home-qibla-control");
         const city = bar.locator(".home-location-change");
         await expect(qibla.locator(".home-qibla-copy")).toHaveClass(/sr-only/);
-        await expect(qibla.locator(".home-qibla-inline-title")).toBeVisible();
-        await expect(qibla.locator(".home-qibla-inline-title > span").first()).toHaveText(
-          language === "ar" ? "القبلة" : "Qibla",
+        // Without sensor data in headless Chromium the dial enters `uncertain`
+        // calibration state, showing one concise guidance label without repeating Qibla.
+        await expect(qibla).toHaveAttribute("data-qibla-state", "uncertain");
+        await expect(qibla.locator(".home-qibla-inline-status")).toHaveText(
+          language === "ar" ? "أعد المعايرة" : "Calibrate",
         );
-        await expect(qibla.locator(".home-qibla-inline-status")).toBeVisible();
+        await expect(qibla.getByTestId("home-qibla-mini-dial")).toBeVisible();
         await expect(city.locator("svg")).toHaveCount(1);
         await expect(bar.locator(".home-prayer-identity, .home-prayer-summary-time")).toHaveCount(0);
         await expect(page.getByTestId("home-location")).toHaveCount(1);
@@ -103,7 +105,7 @@ for (const language of ["ar", "en"] as const) {
           expect(geometry.targets[0]!.y).toBeLessThan(geometry.targets[1]!.y);
           expect(geometry.targets[1]!.y).toBeLessThan(geometry.targets[2]!.y);
         } else {
-          expect(geometry.dialSize).toBe(40);
+          expect(geometry.dialSize).toBe(48);
           expect(Math.abs(geometry.countdownCenter - geometry.compassCenter)).toBeLessThanOrEqual(1);
           expect(geometry.height).toBeLessThanOrEqual(64);
           const positions = await Promise.all(

@@ -179,7 +179,7 @@ function HomeMiniQiblaDial({
   return (
     <svg
       viewBox="0 0 36 36"
-      className="home-qibla-mini-dial size-9"
+      className="home-qibla-mini-dial size-11"
       aria-hidden="true"
       data-testid="home-qibla-mini-dial"
       data-dial-state={symbol}
@@ -187,42 +187,44 @@ function HomeMiniQiblaDial({
       <circle
         cx="18"
         cy="18"
-        r="16"
+        r="16.2"
         fill="var(--foreground)"
-        fillOpacity="0.04"
-        stroke="var(--muted-foreground)"
-        strokeWidth="1.1"
+        fillOpacity="0.06"
+        stroke="currentColor"
+        strokeOpacity={showNeedle ? "0.8" : "0.52"}
+        strokeWidth="1.4"
       />
       <circle
         cx="18"
         cy="18"
-        r="14.5"
+        r="13.8"
         fill="none"
         stroke="currentColor"
-        strokeOpacity={showNeedle ? "0.45" : "0.18"}
-        strokeWidth="0.5"
+        strokeOpacity={showNeedle ? "0.38" : "0.18"}
+        strokeWidth="0.65"
       />
-      {Array.from({ length: 24 }, (_, i) => (
+      {Array.from({ length: 8 }, (_, i) => (
         <path
           key={i}
-          d={i % 6 === 0 ? "M18 3.5v3" : "M18 4v1.5"}
-          transform={`rotate(${i * 15} 18 18)`}
-          stroke="var(--muted-foreground)"
-          strokeOpacity={i % 6 === 0 ? "0.85" : "0.45"}
-          strokeWidth={i % 6 === 0 ? "1" : "0.6"}
+          d={i % 2 === 0 ? "M18 3.1v3.2" : "M18 3.8v1.9"}
+          transform={`rotate(${i * 45} 18 18)`}
+          stroke={i % 2 === 0 ? "var(--foreground)" : "var(--muted-foreground)"}
+          strokeOpacity={i % 2 === 0 ? "0.85" : "0.55"}
+          strokeWidth={i % 2 === 0 ? "1.35" : "0.95"}
+          strokeLinecap="round"
         />
       ))}
-      <path d="M16.7 1.8h2.6L18 4Z" fill="var(--foreground)" data-testid="home-qibla-top-marker" />
+      <path d="M16.1 1.3h3.8L18 4.4Z" fill="var(--foreground)" data-testid="home-qibla-top-marker" />
       {showNeedle ? (
         <g data-testid="home-qibla-mini-needle" transform={`rotate(${rotation} 18 18)`}>
-          <path d="M18 7.5 21.2 18 18 16.9 14.8 18Z" fill="currentColor" />
-          <path d="M18 7.5v9.4l-3.2 1.1Z" fill="var(--foreground)" fillOpacity="0.3" />
-          <path d="M18 28.5 14.8 18 18 19.1 21.2 18Z" fill="var(--foreground)" />
-          <circle cx="18" cy="18" r="1.8" fill="var(--card)" stroke="currentColor" strokeWidth="0.8" />
+          <path d="M18 6.8 21.8 18 18 16.6 14.2 18Z" fill="currentColor" />
+          <path d="M18 6.8v9.8l-3.8 1.4Z" fill="var(--foreground)" fillOpacity="0.28" />
+          <path d="M18 29.2 14.2 18 18 19.4 21.8 18Z" fill="var(--foreground)" />
+          <circle cx="18" cy="18" r="2" fill="var(--card)" stroke="currentColor" strokeWidth="0.9" />
           <g data-testid="home-qibla-target">
-            <circle cx="18" cy="5" r="3.1" fill="var(--card)" stroke="currentColor" strokeWidth="0.7" />
-            <path d="m15.9 4 2.1-.7 2.1.7v2L18 7l-2.1-1Z" fill="currentColor" />
-            <path d="m15.9 4 2.1.7 2.1-.7M18 4.7V7" fill="none" stroke="var(--card)" strokeWidth="0.4" />
+            <circle cx="18" cy="5.2" r="3.4" fill="var(--card)" stroke="currentColor" strokeWidth="0.85" />
+            <path d="m15.7 4.1 2.3-.8 2.3.8v2.2L18 7.4l-2.3-1.1Z" fill="currentColor" />
+            <path d="m15.7 4.1 2.3.8 2.3-.8M18 4.9v2.5" fill="none" stroke="var(--card)" strokeWidth="0.45" />
           </g>
         </g>
       ) : (
@@ -230,51 +232,51 @@ function HomeMiniQiblaDial({
           data-testid="home-qibla-state-symbol"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.9"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
           {symbol === "waiting" ? (
             <g fill="currentColor" stroke="none">
-              <circle cx="13" cy="18" r="1" />
-              <circle cx="18" cy="18" r="1" />
-              <circle cx="23" cy="18" r="1" />
+              <circle cx="12.5" cy="18" r="1.4" />
+              <circle cx="18" cy="18" r="1.4" />
+              <circle cx="23.5" cy="18" r="1.4" />
             </g>
           ) : symbol === "permissionRequired" ? (
             <>
-              <rect x="13" y="16" width="10" height="8" rx="2" />
-              <path d="M15 16v-3a3 3 0 0 1 6 0v3" />
+              <rect x="12" y="16" width="12" height="9" rx="2.2" />
+              <path d="M14.5 16v-3.5a3.5 3.5 0 0 1 7 0V16" />
             </>
           ) : symbol === "missingCoordinates" ? (
             <>
-              <path d="M18 25s6-6 6-10a6 6 0 0 0-12 0c0 4 6 10 6 10Z" />
-              <circle cx="18" cy="15" r="2" />
+              <path d="M18 26.2s6.8-6.4 6.8-11a6.8 6.8 0 0 0-13.6 0c0 4.6 6.8 11 6.8 11Z" />
+              <circle cx="18" cy="15" r="2.3" />
             </>
           ) : symbol === "paused" ? (
-            <path d="M15 12v12m6-12v12" />
+            <path d="M14.5 11.5v13m7-13v13" />
           ) : symbol === "calibrate" ? (
             <>
-              <path d="m18 10 8 14H10Z" />
-              <path d="M18 15v4m0 2v.2" />
+              <path d="m18 9.2 8.8 15.6H9.2Z" />
+              <path d="M18 14.8v4.6m0 2.4v.2" />
             </>
           ) : symbol === "unavailable" ? (
             <>
-              <circle cx="18" cy="18" r="7" />
-              <path d="m13 23 10-10" />
+              <circle cx="18" cy="18" r="7.5" />
+              <path d="m12.7 23.3 10.6-10.6" />
             </>
           ) : (
-            <path d="m15 12 9 6-9 6Z" />
+            <path d="m14.8 11.4 9.8 6.6-9.8 6.6Z" />
           )}
         </g>
       )}
       {visualState === "aligned" && (
         <g data-testid="home-qibla-aligned-mark">
-          <circle cx="28" cy="28" r="5" fill="var(--card)" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="28" cy="28" r="5.2" fill="var(--card)" stroke="currentColor" strokeWidth="0.9" />
           <path
-            d="m25.5 28 1.6 1.7 3.4-3.6"
+            d="m25.3 28 1.7 1.8 3.6-3.8"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.7"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -335,6 +337,10 @@ export function HomeQiblaControl({
               ? t(language, "qibla.homeOpenShort")
               : derived.statusText;
   const showGlyph = inline || !compact || derived.visualState === "live" || derived.visualState === "aligned";
+  const showInlineGuidance =
+    derived.visualState === "permissionRequired" ||
+    derived.visualState === "missingCoordinates" ||
+    (derived.visualState === "uncertain" && status !== "paused");
 
   return (
     <div className="home-qibla-slot">
@@ -364,12 +370,9 @@ export function HomeQiblaControl({
             )}
           </span>
         )}
-        {inline && (
-          <span aria-hidden="true" className="home-qibla-inline-title">
-            <span>{t(language, "qibla.title")}</span>
-            <span className="home-qibla-inline-status">
-              {derived.visualState === "unavailable" ? t(language, "qibla.staticLabel") : compactStatus}
-            </span>
+        {inline && showInlineGuidance && (
+          <span aria-hidden="true" className="home-qibla-inline-status">
+            {compactStatus}
           </span>
         )}
         <span className={`home-qibla-copy ${inline ? "sr-only" : ""}`}>
