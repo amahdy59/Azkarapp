@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 C:/Users/AhmedMahdy/.codex/worktrees/android-widget-refinement-20261214/Azkarapp
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:23:26
+   Duration  1.05s (transform 26ms, setup 0ms, import 214ms, tests 613ms, environment 0ms)
