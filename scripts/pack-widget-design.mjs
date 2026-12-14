@@ -86,6 +86,14 @@ for (const [mode, colors] of Object.entries(palettes)) {
     );
   }
 }
+// A native level drawable updates only progress, without regenerating bitmaps.
+for (const mode of Object.keys(palettes)) {
+  output(
+    `android/app/src/main/res/drawable/widget_progress_${mode}.xml`,
+    `<?xml version="1.0" encoding="utf-8"?>\n<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><corners android:radius="3dp"/><solid android:color="@color/widget_${mode}_border"/></shape></item><item><clip android:clipOrientation="horizontal" android:gravity="start"><shape><corners android:radius="3dp"/><solid android:color="@color/widget_${mode}_primary"/></shape></clip></item></layer-list>\n`,
+  );
+}
+
 // Preserve the 20x3dp state slot while drawing a quieter 16x2dp capsule.
 output(
   "android/app/src/main/res/drawable/widget_prayer_indicator.xml",
@@ -356,7 +364,7 @@ for (const layout of [
   if (layout === "tasbih")
     source = source.replace(
       /(<FrameLayout android:id="@\+id\/widget_counter_frame"[^>]*?)android:layout_height="wrap_content"/,
-      '$1android:layout_height="108dp"',
+      '$1android:layout_height="88dp"',
     );
   if (layout === "prayer") {
     const start = source.lastIndexOf(

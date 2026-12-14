@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_preview_size">Preview size</string>
     <string name="widget_counter_unlimited">Open count</string>
     <string name="widget_gallery">Home-screen widgets</string>
     <string name="widget_pin">Add to home screen</string>
@@ -85,4 +86,9 @@
     <string name="widget_counter_natural">Natural</string>
     <string name="widget_companion_behavior">Companion routine</string>
     <string name="widget_companion_smart">Follow time of day</string>
+    <string name="widget_minimal">Minimal</string>
+    <string name="widget_with_artwork">With artwork</string>
+    <string name="widget_artwork_preview">Design</string>
+    <string name="widget_continue_routine">Continue adhkar</string>
+    <string name="widget_routine_progress">%1$s / %2$s adhkar completed</string>
 </resources>

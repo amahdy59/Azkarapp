@@ -61,8 +61,10 @@ public class WidgetConfigurationActivity extends Activity {
             section(root, "location", R.string.widget_location_visibility, new String[]{"show", "hide"},
                     new int[]{R.string.widget_show, R.string.widget_hide}, prefs.getString("location-" + id, "show"), 0);
             section(root, "artwork", R.string.widget_artwork, new String[]{"hide", "show"},
-                    new int[]{R.string.widget_hide, R.string.widget_show}, prefs.getString("artwork-" + id, "hide"), R.string.widget_artwork_hint);
+                    new int[]{R.string.widget_minimal, R.string.widget_with_artwork}, prefs.getString("artwork-" + id, "hide"), R.string.widget_artwork_hint);
         }
+        if (QuranWidget.class.getName().equals(info.provider.getClassName()) || DailyCompanionWidget.class.getName().equals(info.provider.getClassName()) || AfterPrayerWidget.class.getName().equals(info.provider.getClassName())) section(root, "artwork", R.string.widget_artwork,
+                new String[]{"hide","show"},new int[]{R.string.widget_minimal,R.string.widget_with_artwork},prefs.getString("artwork-"+id,"show"),R.string.widget_artwork_hint);
         if (TasbihWidget.class.getName().equals(info.provider.getClassName())) section(root, "counter-style", R.string.widget_counter_style,
                 new String[]{"app", "minimal", "beads", "landscape"}, new int[]{R.string.widget_follow_app, R.string.widget_counter_simple, R.string.widget_counter_beads, R.string.widget_counter_natural}, prefs.getString("counter-style-" + id, "app"), 0);
         if (DailyCompanionWidget.class.getName().equals(info.provider.getClassName())) section(root, "companion-mode", R.string.widget_companion_behavior,
@@ -87,6 +89,7 @@ public class WidgetConfigurationActivity extends Activity {
         apply.setOnClickListener(view -> {
             android.content.SharedPreferences.Editor edit = prefs.edit();
             for (Section item : sections) edit.putString(item.key + "-" + id, selected(item));
+            edit.putBoolean("pin-configured-"+id,true);
             edit.apply();
             WidgetProvider.refreshAll(this);
             setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
@@ -103,7 +106,7 @@ public class WidgetConfigurationActivity extends Activity {
         item.header.setBackgroundTintList(null);
         item.header.setBackgroundResource(palette.tileDrawable);
         item.header.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-        item.header.setTextColor(palette.foreground); item.header.setTextSize(16);
+        item.header.setTextColor(palette.foreground); item.header.setTextSize(14);
         item.header.setMinHeight(dp(64)); item.header.setPadding(dp(14), dp(10), dp(14), dp(10));
         item.header.setCompoundDrawablePadding(dp(12));
         ViewCompat.setAccessibilityHeading(item.header, true);
@@ -117,7 +120,7 @@ public class WidgetConfigurationActivity extends Activity {
         for (int i = 0; i < values.length; i++) {
             RadioButton option = new RadioButton(this);
             option.setId(View.generateViewId()); option.setTag(values[i]);
-            option.setText(localized.getString(labels[i])); option.setTextSize(16); option.setTextColor(palette.foreground);
+            option.setText(localized.getString(labels[i])); option.setTextSize(14); option.setTextColor(palette.foreground);
             option.setPadding(dp(4), dp(6), dp(4), dp(6)); option.setMinHeight(dp(48));
             option.setButtonTintList(new android.content.res.ColorStateList(
                     new int[][]{new int[]{android.R.attr.state_checked}, new int[0]}, new int[]{palette.primary, palette.muted}));

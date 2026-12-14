@@ -31,6 +31,7 @@ final class WidgetCompanionRenderer {
         views.setTextColor(R.id.widget_title, palette.primary);
         views.setTextColor(R.id.widget_action, palette.primary);
         views.setInt(R.id.widget_action, "setBackgroundResource", palette.actionDrawable);
+        WidgetActionStyle.primary(context,views,id,palette);
         views.setImageViewResource(R.id.widget_icon, family == 7 ? R.drawable.widget_icon_repeat : family == 8 ? R.drawable.widget_icon_book : R.drawable.widget_icon_sunrise);
         views.setInt(R.id.widget_icon, "setColorFilter", palette.primary);
         views.setInt(R.id.widget_configure, "setColorFilter", palette.muted);
@@ -41,6 +42,8 @@ final class WidgetCompanionRenderer {
         int title = family == 7 ? R.string.widget_dhikr_now : family == 8 ? R.string.widget_ayah : family == 9 ? R.string.widget_companion : R.string.widget_after_prayer;
         views.setTextViewText(R.id.widget_title, context.getString(title));
         for (int text : new int[]{R.id.widget_subtitle, R.id.widget_details, R.id.widget_source}) views.setViewVisibility(text, View.GONE);
+        views.setViewVisibility(R.id.widget_artwork, View.GONE);
+        views.setViewVisibility(R.id.widget_progress, View.GONE);
         views.setTextViewTextSize(R.id.widget_body, android.util.TypedValue.COMPLEX_UNIT_SP, scale > 1.3f ? 16 : 22);
         try {
             if (plan.optInt("version") != 2 || now < plan.optLong("updatedAt") - 300000) throw new IllegalStateException();
@@ -93,21 +96,26 @@ final class WidgetCompanionRenderer {
                     String fixed = context.getSharedPreferences("azkar_widget_instances",0).getString("companion-mode-"+id,"smart");
                     if (fixed.equals("morning")) routine=0; else if(fixed.equals("evening"))routine=1;else if(fixed.equals("before_sleep"))routine=2;
                     JSONObject item = plan.getJSONArray("routines").getJSONObject(routine);
+                    WidgetArtwork.apply(context,views,id,9,routine,width,height,scale);
                     route = item.getString("route");
                     views.setTextViewText(R.id.widget_body, item.getString("label"));
                     boolean active = now < item.getLong("validUntil") && java.util.TimeZone.getDefault().getID().equals(plan.getString("deviceTimeZone"));
                     views.setTextViewText(R.id.widget_action, context.getString(active && item.optBoolean("complete") ? R.string.widget_read_again : R.string.widget_continue));
-                    if (height / scale >= 260) {
-                        String detail = plan.getJSONObject("quran").getString("page");
+                    if (height / scale >= 220) {
+                        String detail = "";
                         JSONObject progress = item.optJSONObject("progress");
-                        if (active && plan.getBoolean("showProgress") && progress != null && progress.optInt("done") > 0) {
+                        if (progress != null) WidgetProgress.apply(context,views,id,active && plan.getBoolean("showProgress"),
+                                item.optBoolean("complete") ? progress.optInt("total") : progress.optInt("done"),progress.optInt("total"));
+                        if (active && plan.getBoolean("showProgress") && progress != null && progress.optInt("total") > 0) {
                             java.util.Locale locale = context.getResources().getConfiguration().getLocales().get(0);
-                            detail = String.format(locale,"%d / %d",progress.optInt("done"),progress.optInt("total")) + " · " + detail;
+                            detail = item.optBoolean("complete") ? context.getString(R.string.widget_done)
+                                    : context.getString(R.string.widget_routine_progress, String.format(locale,"%d",progress.optInt("done")), String.format(locale,"%d",progress.optInt("total")));
                         }
                         views.setTextViewText(R.id.widget_details, detail);
-                        views.setViewVisibility(R.id.widget_details, View.VISIBLE);
+                        views.setViewVisibility(R.id.widget_details, detail.isEmpty() ? View.GONE : View.VISIBLE);
                     }
                 }
+                if(family == 10) WidgetArtwork.apply(context,views,id,10,0,width,height,scale);
                 if (height / scale >= 220) {
                     views.setViewVisibility(R.id.widget_subtitle, View.VISIBLE);
                     String nextLabel = next.getLong("at") >= today.getLong("until") ? context.getString(R.string.widget_tomorrow, next.getString("label")) : next.getString("label");

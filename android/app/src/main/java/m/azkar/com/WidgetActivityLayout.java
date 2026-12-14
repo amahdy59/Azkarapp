@@ -47,10 +47,16 @@ final class WidgetActivityLayout {
         Button button = new Button(context);
         button.setText(value);
         button.setMinHeight(dp(context, 48));
-        button.setTextSize(16);
+        button.setTextSize(14);
         button.setAllCaps(false);
         button.setTextColor(primary ? palette.onPrimary : palette.primary);
-        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(primary ? palette.primary : palette.tile));
+        button.setBackgroundTintList(null);
+        if(primary) {
+            String mode = palette.dark ? (palette.surface == androidx.core.content.ContextCompat.getColor(context,R.color.widget_dark_surface) ? "dark" : "midnight") : "light";
+            button.setBackgroundResource(mode.equals("light") ? R.drawable.widget_action_light : mode.equals("dark") ? R.drawable.widget_action_dark : R.drawable.widget_action_midnight);
+        } else button.setBackgroundResource(palette.tileDrawable);
+        button.setPadding(dp(context,12),dp(context,8),dp(context,12),dp(context,8));
+        button.setStateListAnimator(null);
         button.setElevation(0);
         return button;
     }

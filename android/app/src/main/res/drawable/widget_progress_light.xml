@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><corners android:radius="3dp"/><solid android:color="@color/widget_light_border"/></shape></item><item><clip android:clipOrientation="horizontal" android:gravity="start"><shape><corners android:radius="3dp"/><solid android:color="@color/widget_light_primary"/></shape></clip></item></layer-list>

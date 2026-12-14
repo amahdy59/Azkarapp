@@ -296,18 +296,27 @@ final class WidgetRenderer {
         views.setTextColor(R.id.widget_source, palette.muted);
         views.setTextColor(R.id.widget_action, palette.primary);
         views.setInt(R.id.widget_action, "setBackgroundResource", palette.actionDrawable);
+        WidgetActionStyle.primary(context,views,id,palette);
         boolean compact = height < 230 * scale;
         boolean enlarged = scale > 1.3f;
         String language = plan.getString("language");
         if (family == 2) {
+            WidgetArtwork.apply(context,views,id,2,0,width,height,scale);
             JSONObject quran = plan.getJSONObject("quran");
-            views.setViewVisibility(R.id.widget_header, height < 130 ? View.GONE : View.VISIBLE);
+            views.setViewVisibility(R.id.widget_header, height < 200 ? View.GONE : View.VISIBLE);
+            views.setViewVisibility(R.id.widget_configure, height < 200 ? View.GONE : View.VISIBLE);
             views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_quran_short));
             boolean minimal = enlarged && compact || height < 170 && width < 240;
+            if (minimal && enlarged) {
+                views.setViewVisibility(R.id.widget_header,View.GONE);
+                views.setViewVisibility(R.id.widget_configure,View.GONE);
+            }
             views.setTextViewText(R.id.widget_body, minimal ? quran.getString("page") : quran.getString("title"));
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : height < 170 ? 20 : width < 240 ? 23 : 26);
             views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz"));
             JSONObject progress = quran.optJSONObject("progress");
+            if (height >= 170) WidgetProgress.apply(context,views,id,!minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil"),
+                    progress == null ? 0 : progress.optInt("done"),progress == null ? 0 : progress.optInt("total"));
             if (!minimal && !compact && plan.getBoolean("showProgress") && now < quran.optLong("validUntil")
                     && progress != null && progress.optInt("total") > 0) {
                 views.setTextViewText(R.id.widget_details, quran.getString("page") + " · " + quran.getString("juz")
@@ -334,6 +343,11 @@ final class WidgetRenderer {
             views.setViewVisibility(R.id.widget_subtitle, enlarged && compact ? View.GONE : View.VISIBLE);
             views.setTextViewText(R.id.widget_body, counter.getString("count"));
             views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, enlarged ? 24 : compact ? 30 : 36);
+            if(height < 230) {
+                views.setViewVisibility(R.id.widget_header, View.GONE);
+                views.setViewVisibility(R.id.widget_configure, View.GONE);
+                views.setTextViewTextSize(R.id.widget_body,TypedValue.COMPLEX_UNIT_SP, enlarged ? 16 : 26);
+            }
             views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_of_target, counter.getString("target")));
             if (counter.optInt("rawTarget", 1) == 0) views.setTextViewText(R.id.widget_target, context.getString(R.string.widget_counter_unlimited));
             views.setTextColor(R.id.widget_target, palette.muted);
@@ -362,6 +376,18 @@ final class WidgetRenderer {
                 views.setOnClickPendingIntent(R.id.widget_counter_undo, counterAction(context, id, "UNDO"));
                 views.setBoolean(R.id.widget_counter_undo, "setEnabled", session != null && session.optBoolean("active") && session.optInt("count") > session.optInt("initialCount"));
             }
+            if (enlarged && height < 300) {
+                views.setViewVisibility(R.id.widget_header, View.GONE);
+                views.setViewVisibility(R.id.widget_subtitle, View.GONE);
+                views.setViewVisibility(R.id.widget_ring, View.GONE);
+                views.setViewVisibility(R.id.widget_target, View.GONE);
+                views.setInt(R.id.widget_counter_frame, "setMinimumHeight", WidgetActivityLayout.dp(context, 56));
+                views.setTextViewText(R.id.widget_body, counter.getString("count") + " / " + counter.getString("target"));
+                views.setTextViewTextSize(R.id.widget_body, TypedValue.COMPLEX_UNIT_SP, 16);
+                views.setTextViewTextSize(R.id.widget_action, TypedValue.COMPLEX_UNIT_SP, 12);
+                views.setViewVisibility(R.id.widget_configure, View.GONE);
+                views.setViewPadding(R.id.widget_content, WidgetActivityLayout.dp(context,8), 0, WidgetActivityLayout.dp(context,8), 0);
+            }
         } else {
             JSONObject reading = null;
             JSONArray windows = plan.getJSONArray("readings");
@@ -389,7 +415,7 @@ final class WidgetRenderer {
             views.setOnClickPendingIntent(R.id.widget_content, openReading);
             views.setOnClickPendingIntent(R.id.widget_action, openReading);
         }
-        views.setViewVisibility(R.id.widget_action, family == 4 || family == 3 || !compact ? View.VISIBLE : View.GONE);
+        views.setViewVisibility(R.id.widget_action, family == 4 || family == 3 || family == 2 && height >= 160 || !compact ? View.VISIBLE : View.GONE);
     }
 
     private static boolean quotationFits(Context context, String text, int width, int height, int size) {

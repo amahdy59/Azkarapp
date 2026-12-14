@@ -1,8 +1,28 @@
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { loadTypeScriptModule } from "./load-typescript-module.mjs";
+
+test("owner artwork retains source SVGs and gradient vectors without runtime raster exports", () => {
+  const manifest = JSON.parse(
+    readFileSync("docs/agent/evidence/widget-program-2026-12-14/references/artwork-svg/manifest.json", "utf8"),
+  );
+  assert.equal(manifest.entries.length, 15);
+  for (const entry of manifest.entries) {
+    for (const [path, expected] of [
+      [entry.source, entry.sourceSha256],
+      [entry.target, entry.targetSha256],
+    ]) {
+      assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), expected, path);
+    }
+    const vector = readFileSync(entry.target, "utf8");
+    assert.match(vector, /<vector /);
+    assert.match(vector, /<gradient/);
+    assert.doesNotMatch(vector, /<bitmap/);
+  }
+});
 
 test("dhikr and ayah widget records preserve complete source text and attribution", () => {
   const asset = JSON.parse(readFileSync("android/app/src/main/assets/widget-content.json", "utf8"));

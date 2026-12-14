@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_preview_size">حجم المعاينة</string>
     <string name="widget_counter_unlimited">عد مفتوح</string>
     <string name="widget_gallery">أدوات الشاشة الرئيسية</string>
     <string name="widget_pin">إضافة إلى الشاشة الرئيسية</string>
@@ -85,4 +86,9 @@
     <string name="widget_counter_natural">طبيعي</string>
     <string name="widget_companion_behavior">ورد الرفيق اليومي</string>
     <string name="widget_companion_smart">بحسب وقت اليوم</string>
+    <string name="widget_minimal">بسيط</string>
+    <string name="widget_with_artwork">مع رسم توضيحي</string>
+    <string name="widget_artwork_preview">التصميم</string>
+    <string name="widget_continue_routine">تابع الأذكار</string>
+    <string name="widget_routine_progress">%1$s / %2$s أذكار مكتملة</string>
 </resources>
